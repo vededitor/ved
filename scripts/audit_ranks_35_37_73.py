@@ -68,9 +68,10 @@ def check_source(source_root, rank, module, stem, source, blob):
     assert source_comments == recorded_comments, (module, "source comments differ from pinned inventory",
                                                   len(source_comments), len(recorded_comments))
     preservation = read_json(ROOT / "docs" / (stem + "_comment_preservation.json"))
-    retained = [(entry["source_line"], entry["text"]) for entry in preservation["comments"]]
+    comment_entries = preservation.get("comments", preservation.get("entries", []))
+    retained = [(entry["source_line"], entry["text"]) for entry in comment_entries]
     assert retained == source_comments, (module, "comment mapping differs from source")
-    for entry in preservation["comments"]:
+    for entry in comment_entries:
         files = entry.get("v_files") or [entry["v_file"]]
         block = "// " + entry["marker"] + "\n" + "\n".join("// " + line for line in entry["text"].splitlines())
         assert any(block in (ROOT / file).read_text() for file in files), (module, "missing comment", entry["source_line"])

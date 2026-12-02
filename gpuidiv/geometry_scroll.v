@@ -3,6 +3,7 @@
 module gpuidiv
 
 import math
+import time
 
 pub fn (p Point) add(q Point) Point { return Point{ x: p.x + q.x, y: p.y + q.y } }
 pub fn (p Point) sub(q Point) Point { return Point{ x: p.x - q.x, y: p.y - q.y } }
@@ -156,15 +157,8 @@ pub fn (handle &ScrollHandle) apply_scroll(event &Event, overflow_x Overflow, ov
 		if event.delta_in_lines { delta.x *= line_height
 			delta.y *= line_height }
 		if restrict && event.precise {
-			// OngoingScroll is a sibling type. Retain gesture-axis state locally
-			// while preserving started/ended/cancelled gesture boundaries.
-			if event.touch_phase == .started { core.state.axis = 0 }
-			if core.state.axis == 0 && (delta.x != 0 || delta.y != 0) {
-				core.state.axis = if math.abs(delta.x) > math.abs(delta.y) { 1 } else { 2 }
-			}
-			if core.state.axis == 1 { delta.y = 0 }
-			if core.state.axis == 2 { delta.x = 0 }
-			if event.touch_phase in [.ended, .cancelled] { core.state.axis = 0 }
+			now := if event.timestamp_ms != 0 { event.timestamp_ms } else { i64(time.sys_mono_now() / 1000000) }
+			filter_scroll_axis(mut core.state, mut delta, event.touch_phase, now)
 		}
 		mut dx := f32(0)
 		mut dy := f32(0)
@@ -192,4 +186,31 @@ pub fn (anchor &ScrollAnchor) scroll_to(mut window Window) {
 pub fn (anchor &ScrollAnchor) apply_next_frame() {
 	core := anchor.core.get()
 	rlock core.state { anchor.handle.set_offset(anchor.handle.bounds().origin.sub(core.state.origin)) }
+}
+
+// Supporting OngoingScroll::filter_at from sibling gestures.rs at the same pin.
+// Native events can supply a monotonic timestamp for deterministic hosts.
+fn filter_scroll_axis(mut state ScrollData, mut delta Point, phase TouchPhase, now i64) {
+	if phase in [.ended, .cancelled] {
+		state.last_scroll_ms = none
+		state.axis = 0
+		return
+	}
+	x := f32(math.abs(delta.x))
+	y := f32(math.abs(delta.y))
+	if x == 0 && y == 0 {
+		if phase == .started { state.last_scroll_ms = none
+			state.axis = 0 }
+		return
+	}
+	last := state.last_scroll_ms or { now - 28 }
+	if phase == .started || now - last >= 28 {
+		state.axis = if x <= y { 2 } else { 1 }
+	} else if math.max(x, y) >= 6 {
+		if (state.axis == 2 && x > y && x >= y * 1.9) ||
+			(state.axis == 1 && y > x && y >= x * 1.9) { state.axis = 0 }
+	}
+	state.last_scroll_ms = now
+	if state.axis == 1 { delta.y = 0 }
+	if state.axis == 2 { delta.x = 0 }
 }

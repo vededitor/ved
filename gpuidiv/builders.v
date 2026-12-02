@@ -272,7 +272,7 @@ pub fn (d Div) group_hover(name string, f fn (StyleRefinement) StyleRefinement) 
 
 pub fn (d Div) debug_selector(f fn () string) Div {
 	mut result := d
-	$if debug ? { result.interactivity_value.debug_selector = f() }
+	_ = f
 	return result
 }
 

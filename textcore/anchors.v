@@ -239,15 +239,17 @@ pub fn (s &BufferSnapshot) summaries_for_edits_since(version &Global) []Anchored
 	}
 	return result
 }
-pub struct Edits implements Owned {
+pub struct Edits['a] {
+	snapshot &'a BufferSnapshot
+	since &'a Global
 mut:
 	items []AnchoredEdit
 	index int
 }
-pub fn (s &BufferSnapshot) edits_iterator(version &Global,range AnchorRange) Edits {
-	return Edits{items:s.anchored_edits_since_in_range(version,range)}
+pub fn (s &'a BufferSnapshot) edits_iterator['a](version &'a Global,range AnchorRange) Edits['a] {
+	return Edits['a]{snapshot:s,since:version,items:s.anchored_edits_since_in_range(version,range)}
 }
-pub fn (mut edits Edits) next() ?AnchoredEdit {
+pub fn (mut edits Edits['a]) next['a]() ?AnchoredEdit {
 	if edits.index>=edits.items.len { return none }
 	item:=edits.items[edits.index]
 	edits.index++

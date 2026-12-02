@@ -1,0 +1,13 @@
+module main
+import zedterminal
+fn release(_ u64) {}
+fn consume(handle zedterminal.NativeHandle) { assert handle.id == 7 }
+fn main() {
+	handle := zedterminal.native_handle(7, release)
+	shared := handle.clone()
+	consume(shared)
+	assert handle.id == 7
+	cell := zedterminal.IndexedCell{cell: zedterminal.Cell{character: `x`}}
+	borrow := cell.deref()
+	assert borrow.character == `x`
+}

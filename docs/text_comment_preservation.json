@@ -1,0 +1,576 @@
+{
+  "source": "crates/text/src/text.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 51,
+      "text": "/// The maximum length of a single insertion operation.",
+      "marker": "text.rs:51",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "/// Fragments larger than this will be split into multiple smaller",
+      "marker": "text.rs:52",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// fragments. This allows us to use relative `u32` offsets instead of `usize`,",
+      "marker": "text.rs:53",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "text": "/// reducing memory usage.",
+      "marker": "text.rs:54",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "text": "/// Returns Err if `id` is outside of BufferId domain.",
+      "marker": "text.rs:87",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 93,
+      "text": "/// Increments this buffer id, returning the old value.",
+      "marker": "text.rs:93",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 94,
+      "text": "/// So that's a post-increment operator in disguise.",
+      "marker": "text.rs:94",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 164,
+      "text": "// Inline the lamports to allow the replica ids to share the same alignment",
+      "marker": "text.rs:164",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "// saving 4 bytes space edit_id: clock::Lamport,",
+      "marker": "text.rs:165",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 168,
+      "text": "// insertion_id: clock::Lamport,",
+      "marker": "text.rs:168",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 225,
+      "text": "// Don't group transactions in tests unless we opt in, because it's a footgun.",
+      "marker": "text.rs:225",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 357,
+      "text": "/// Differs from `push_transaction` in that it does not clear the redo",
+      "marker": "text.rs:357",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 358,
+      "text": "/// stack. Intended to be used to create a parent transaction to merge",
+      "marker": "text.rs:358",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 359,
+      "text": "/// potential child transactions into.",
+      "marker": "text.rs:359",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 360,
+      "text": "///",
+      "marker": "text.rs:360",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 361,
+      "text": "/// The caller is responsible for removing it from the undo history using",
+      "marker": "text.rs:361",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 362,
+      "text": "/// `forget_transaction` if no edits are merged into it. Otherwise, if edits",
+      "marker": "text.rs:362",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 363,
+      "text": "/// are merged into this transaction, the caller is responsible for ensuring",
+      "marker": "text.rs:363",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 364,
+      "text": "/// the redo stack is cleared. The easiest way to ensure the redo stack is",
+      "marker": "text.rs:364",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 365,
+      "text": "/// cleared is to create transactions with the usual `start_transaction` and",
+      "marker": "text.rs:365",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 366,
+      "text": "/// `end_transaction` methods and merging the resulting transactions into",
+      "marker": "text.rs:366",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 367,
+      "text": "/// the transaction created by this method",
+      "marker": "text.rs:367",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 639,
+      "text": "/// Stores information about the indentation of a line (tabs and spaces).",
+      "marker": "text.rs:639",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 677,
+      "text": "/// Constructs a new `LineIndent` which only contains spaces.",
+      "marker": "text.rs:677",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 686,
+      "text": "/// Constructs a new `LineIndent` which only contains tabs.",
+      "marker": "text.rs:686",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 695,
+      "text": "/// Indicates whether the line is empty.",
+      "marker": "text.rs:695",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 700,
+      "text": "/// Indicates whether the line is blank (contains only whitespace).",
+      "marker": "text.rs:700",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 705,
+      "text": "/// Returns the number of indentation characters (tabs or spaces).",
+      "marker": "text.rs:705",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 710,
+      "text": "/// Returns the number of indentation characters (tabs or spaces), taking tab size into account.",
+      "marker": "text.rs:710",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 988,
+      "text": "// If the current fragment ends before this range, then jump ahead to the first fragment",
+      "marker": "text.rs:988",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 989,
+      "text": "// that extends past the start of this range, reusing any intervening fragments.",
+      "marker": "text.rs:989",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 991,
+      "text": "// If the current fragment has been partially consumed, then consume the rest of it",
+      "marker": "text.rs:991",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 992,
+      "text": "// and advance to the next fragment before slicing.",
+      "marker": "text.rs:992",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1013,
+      "text": "// If we are at the end of a non-concurrent fragment, advance to the next one.",
+      "marker": "text.rs:1013",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1027,
+      "text": "// Skip over insertions that are concurrent to this edit, but have a higher lamport",
+      "marker": "text.rs:1027",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1028,
+      "text": "// timestamp.",
+      "marker": "text.rs:1028",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1041,
+      "text": "// Preserve any portion of the current fragment that precedes this range.",
+      "marker": "text.rs:1041",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1054,
+      "text": "// Insert the new text before any existing fragments within the range.",
+      "marker": "text.rs:1054",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1081,
+      "text": "// Advance through every fragment that intersects this range, marking the intersecting",
+      "marker": "text.rs:1081",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1082,
+      "text": "// portions as deleted.",
+      "marker": "text.rs:1082",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1122,
+      "text": "// If the current fragment has been partially consumed, then consume the rest of it",
+      "marker": "text.rs:1122",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1123,
+      "text": "// and advance to the next fragment before slicing.",
+      "marker": "text.rs:1123",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1156,
+      "text": "// Get all of the insertion slices changed by the given edits.",
+      "marker": "text.rs:1156",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1189,
+      "text": "// Get all of the fragments corresponding to these insertion slices.",
+      "marker": "text.rs:1189",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1451,
+      "text": "/// Differs from `push_transaction` in that it does not clear the redo stack.",
+      "marker": "text.rs:1451",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1452,
+      "text": "/// The caller responsible for",
+      "marker": "text.rs:1452",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1453,
+      "text": "/// Differs from `push_transaction` in that it does not clear the redo",
+      "marker": "text.rs:1453",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1454,
+      "text": "/// stack. Intended to be used to create a parent transaction to merge",
+      "marker": "text.rs:1454",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1455,
+      "text": "/// potential child transactions into.",
+      "marker": "text.rs:1455",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1456,
+      "text": "///",
+      "marker": "text.rs:1456",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1457,
+      "text": "/// The caller is responsible for removing it from the undo history using",
+      "marker": "text.rs:1457",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1458,
+      "text": "/// `forget_transaction` if no edits are merged into it. Otherwise, if edits",
+      "marker": "text.rs:1458",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1459,
+      "text": "/// are merged into this transaction, the caller is responsible for ensuring",
+      "marker": "text.rs:1459",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1460,
+      "text": "/// the redo stack is cleared. The easiest way to ensure the redo stack is",
+      "marker": "text.rs:1460",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1461,
+      "text": "/// cleared is to create transactions with the usual `start_transaction` and",
+      "marker": "text.rs:1461",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1462,
+      "text": "/// `end_transaction` methods and merging the resulting transactions into",
+      "marker": "text.rs:1462",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1463,
+      "text": "/// the transaction created by this method",
+      "marker": "text.rs:1463",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1489,
+      "text": "// get fragment ranges",
+      "marker": "text.rs:1489",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1509,
+      "text": "// combine adjacent ranges",
+      "marker": "text.rs:1509",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1526,
+      "text": "// convert to the desired text dimension.",
+      "marker": "text.rs:1526",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1743,
+      "text": "// Ensure every fragment is ordered by locator in the fragment tree and corresponds",
+      "marker": "text.rs:1743",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 1744,
+      "text": "// to an insertion fragment in the insertions tree.",
+      "marker": "text.rs:1744",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2316,
+      "text": "/// A function to convert character offsets from e.g. user's `go.mod:22:33` input into byte-offset Point columns.",
+      "marker": "text.rs:2316",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2369,
+      "text": "/// Returns the line indents in the given row range, exclusive of end row, in reversed order.",
+      "marker": "text.rs:2369",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2387,
+      "text": "// Move the cursor to the start of the last line if it's not empty.",
+      "marker": "text.rs:2387",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2497,
+      "text": "// TODO verbose debug because we are seeing is_max return false unexpectedly,",
+      "marker": "text.rs:2497",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2498,
+      "text": "// remove this once that is understood and fixed",
+      "marker": "text.rs:2498",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2516,
+      "text": "// The cursor's start locator belongs to the preceding fragment.",
+      "marker": "text.rs:2516",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2651,
+      "text": "/// Returns an anchor range for the given input position range that is anchored to the text in the range.",
+      "marker": "text.rs:2651",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2656,
+      "text": "/// Returns an anchor range for the given input position range that is anchored to the text before and after.",
+      "marker": "text.rs:2656",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2661,
+      "text": "/// Returns an anchor for the given input position that is anchored to the text before the position.",
+      "marker": "text.rs:2661",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2666,
+      "text": "/// Returns an anchor for the given input position that is anchored to the text after the position.",
+      "marker": "text.rs:2666",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2694,
+      "text": "// We got a bad offset, likely out of bounds",
+      "marker": "text.rs:2694",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2870,
+      "text": "/// Converts the given sequence of offsets into their corresponding offsets",
+      "marker": "text.rs:2870",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2871,
+      "text": "/// at a prior version of this buffer.",
+      "marker": "text.rs:2871",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2901,
+      "text": "/// Visually annotates a position or range with the `Debug` representation of a value. The",
+      "marker": "text.rs:2901",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2902,
+      "text": "/// callsite of this function is used as a key - previous annotations will be removed.",
+      "marker": "text.rs:2902",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2913,
+      "text": "/// Visually annotates a position or range with the `Debug` representation of a value. Previous",
+      "marker": "text.rs:2913",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2914,
+      "text": "/// debug annotations with the same key will be removed. The key is also used to determine the",
+      "marker": "text.rs:2914",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2915,
+      "text": "/// annotation's color.",
+      "marker": "text.rs:2915",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2934,
+      "text": "/// A chunk of fragments accumulated by [`FragmentBuilder`]. `Tree` chunks are",
+      "marker": "text.rs:2934",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2935,
+      "text": "/// subtrees sliced off the previous fragment tree and are kept intact so they",
+      "marker": "text.rs:2935",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2936,
+      "text": "/// continue to share nodes with it; `Loose` chunks batch individually pushed",
+      "marker": "text.rs:2936",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2937,
+      "text": "/// fragments so they can be turned into a subtree in one shot.",
+      "marker": "text.rs:2937",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2972,
+      "text": "// Appending a `Tree` chunk only touches the right spine and grafts the",
+      "marker": "text.rs:2972",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2973,
+      "text": "// subtree by cloning `Arc`s, so the untouched regions stay shared with",
+      "marker": "text.rs:2973",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2974,
+      "text": "// the previous fragment tree. `Loose` runs (newly inserted or rewritten",
+      "marker": "text.rs:2974",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 2975,
+      "text": "// fragments) are built in one pass, parallelizing the large ones.",
+      "marker": "text.rs:2975",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 3437,
+      "text": "/// Turns this point into the next offset in the buffer that comes after this, respecting utf8 boundaries.",
+      "marker": "text.rs:3437",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 3443,
+      "text": "/// Turns this point into the previous offset in the buffer that comes before this, respecting utf8 boundaries.",
+      "marker": "text.rs:3443",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 3691,
+      "text": "/// Converts `text` to use this line ending.",
+      "marker": "text.rs:3691",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 3692,
+      "text": "///",
+      "marker": "text.rs:3692",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 3693,
+      "text": "/// Detects the existing line ending of `text` first; if it already matches",
+      "marker": "text.rs:3693",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 3694,
+      "text": "/// `self`, the string is returned unchanged. Mixed line endings are not",
+      "marker": "text.rs:3694",
+      "v_file": "textcore/source_comments.v"
+    },
+    {
+      "source_line": 3695,
+      "text": "/// supported: detection is based on the first newline found.",
+      "marker": "text.rs:3695",
+      "v_file": "textcore/source_comments.v"
+    }
+  ]
+}

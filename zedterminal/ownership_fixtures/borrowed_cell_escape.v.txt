@@ -1,0 +1,7 @@
+module main
+import zedterminal
+fn escape() &zedterminal.Cell {
+	cell := zedterminal.IndexedCell{cell: zedterminal.Cell{character: `x`}}
+	return cell.deref() // expected ownership error: reference to local storage
+}
+fn main() { println(escape().character) }

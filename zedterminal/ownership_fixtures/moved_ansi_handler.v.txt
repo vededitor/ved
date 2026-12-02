@@ -1,0 +1,9 @@
+module main
+import zedterminal
+fn main() {
+	mut handler := zedterminal.StyledAnsiTextHandler{}
+	handler.input(`x`)
+	text := zedterminal.finish_styled(handler)
+	println(text.text)
+	handler.input(`y`) // expected ownership error: use of moved value
+}

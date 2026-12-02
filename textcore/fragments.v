@@ -234,7 +234,7 @@ fn apply_remote_fragments(s &BufferSnapshot,version &Global,ranges &[]Range,text
 			} else { break }
 		}
 		// Earlier concurrent insertions sort by descending Lamport timestamp.
-		for index < old.len && position == range.start && old[index].timestamp.compare(timestamp)>0 {
+		for index < old.len && position == range.start && !version.observed(old[index].timestamp) && old[index].timestamp.compare(timestamp)>0 {
 			f := &old[index]
 			append_fragment(mut result,f.substring(consumed,int(f.len)))
 			if version.observed(f.timestamp) { position += int(f.len)-consumed }
@@ -293,8 +293,10 @@ pub fn (mut s BufferSnapshot) apply_edit_internal(edits []InputEdit,timestamp La
 	mut texts := []SharedText{}
 	mut previous_end := 0
 	for edit in edits {
-		start := s.clip_offset(edit.range.start,.left)
-		end := s.clip_offset(edit.range.end,.left)
+		start := edit.range.start
+		end := edit.range.end
+		assert start >= 0 && end <= s.len()
+		assert utf8_boundary(s.visible.as_str(),start) && utf8_boundary(s.visible.as_str(),end)
 		assert start >= previous_end && end >= start
 		previous_end = end
 		ranges << Range{visible_to_full(&s.tree.get().items,start),visible_to_full(&s.tree.get().items,end)}

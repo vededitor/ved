@@ -40,11 +40,21 @@ pub fn new_normalized(replica u16,id BufferId,ending LineEnding,normalized Rope)
 		tree:arc.new(FragmentTree{items:fragments}),visible:visible,deleted:rope('')},
 		history:history(normalized),clock:clock}
 }
-pub fn (mut b Buffer) drop() { b.give_up_waiting() }
+pub fn (mut b Buffer) drop() {
+	b.give_up_waiting()
+	// V's custom Drop replaces recursive field cleanup. Release every owning
+	// field after cancelling the sender side of outstanding wait tickets.
+	drop_owned(b.state)
+	drop_owned(b.history)
+	drop_owned(b.deferred_ops)
+	drop_owned(b.deferred_replicas)
+	drop_owned(b.waiters)
+	drop_owned(b.subscription_host)
+}
 pub fn (b &Buffer) version() Global { return b.state.version.clone() }
 pub fn (b &Buffer) snapshot() &BufferSnapshot { return &b.state }
 pub fn (b &Buffer) deref() &BufferSnapshot { return &b.state }
-pub fn (b Buffer) into_snapshot() BufferSnapshot { return b.state }
+pub fn (b Buffer) into_snapshot() BufferSnapshot { return b.state.clone() }
 pub fn (b &Buffer) branch() Buffer {
 	return Buffer{state:b.state.clone(),history:history(b.history.base_text.clone()),clock:lamport(local_branch_replica)}
 }

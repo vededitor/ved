@@ -1,0 +1,8 @@
+module main
+import gpuidiv
+fn release(_id u64) {}
+fn escaped() &gpuidiv.HostResource {
+	owner := gpuidiv.new_host_resource(1, release)
+	return &owner // expected ownership error
+}
+fn main() { println(escaped().id) }

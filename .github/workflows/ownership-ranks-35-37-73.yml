@@ -99,6 +99,26 @@ jobs:
           fail-on-cache-miss: true
       - name: Compile all declarations and run behavior checks
         run: bash scripts/build_ranks_35_37_73.sh "${{ matrix.module }}"
+      - name: Fetch and audit the pinned source
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_root=https://raw.githubusercontent.com/zed-industries/zed/1ee5d079e0c70319134f3579db345be210b808bb
+          for path in crates/terminal/src/terminal.rs crates/gpui/src/elements/div.rs crates/text/src/text.rs; do
+            mkdir -p "build/upstream/$(dirname "$path")"
+            curl -fsSL "$source_root/$path" -o "build/upstream/$path"
+          done
+          python3 scripts/audit_ranks_35_37_73.py build/upstream "${{ matrix.module }}"
+      - name: Check owned values, shared owners and borrows
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${{ matrix.module }}" in
+            zedterminal) python3 scripts/check_terminal_core_ownership.py;;
+            gpuidiv) python3 scripts/check_gpuidiv_ownership.py;;
+            textcore) python3 scripts/check_textcore_ownership.py;;
+          esac
       - name: Retain validation reports
         if: always()
         uses: actions/upload-artifact@v4

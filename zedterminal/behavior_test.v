@@ -13,16 +13,16 @@ __global (
 	test_handle_id u64
 )
 
-fn test_release(_ u64) { test_release_count++ }
-fn test_native(call NativeCall) !NativeReply {
+fn fixture_release(_ u64) { test_release_count++ }
+fn fixture_native(call NativeCall) !NativeReply {
 	match call.kind {
 		.create_event_channel, .create_completion_channel {
 			test_handle_id += 2
-			return NativeReply{handles: [native_handle(test_handle_id-1, test_release), native_handle(test_handle_id, test_release)]}
+			return NativeReply{handles: [native_handle(test_handle_id-1, fixture_release), native_handle(test_handle_id, fixture_release)]}
 		}
 		.new_term, .new_regexes, .new_output_parser, .begin_subscription, .capture_signal_mask {
 			test_handle_id++
-			return NativeReply{handles: [native_handle(test_handle_id, test_release)]}
+			return NativeReply{handles: [native_handle(test_handle_id, fixture_release)]}
 		}
 		.new_marker_id { return NativeReply{id: 77} }
 		.pty_write {
@@ -45,13 +45,14 @@ fn test_native(call NativeCall) !NativeReply {
 		.grid_point_and_side {
 			return NativeReply{point: Point{line: int(call.position.y / call.bounds.line_height)-call.count, column: int(call.position.x / call.bounds.cell_width)}, side: .left}
 		}
+		.snapshot { return NativeReply{contents: [Content{cells: [IndexedCell{point: Point{}, cell: Cell{character: `x`}}]}]} }
 		.last_non_empty_lines { return NativeReply{strings: ['__zed_init_command_ready_77__']} }
 		else { return error('unexpected native test call: ' + call.kind.str()) }
 	}
 }
-fn test_host() Host { return Host{call: test_native, app_version: 'test'} }
+fn fixture_host() Host { return Host{call: fixture_native, app_version: 'test'} }
 fn make_display() Terminal {
-	host := test_host()
+	host := fixture_host()
 	builder := new_display_only(.block, false, 100, 1, false, &host) or { panic(err) }
 	return builder.terminal
 }
@@ -63,7 +64,7 @@ fn test_ansi_handler_spans_and_carriage_returns() {
 	for c in 'blue-bg'.runes() { styled.input(c) }
 	styled.terminal_attribute(AnsiEvent{kind: .reset})
 	for c in 'plain'.runes() { styled.input(c) }
-	parsed := finish_styled(mut styled)
+	parsed := finish_styled(styled)
 	assert parsed.text == 'redblue-bgplain'
 	assert parsed.foreground_spans.len == 3
 	assert parsed.foreground_spans[0].start == 0 && parsed.foreground_spans[0].end == 0
@@ -96,8 +97,8 @@ fn test_paste_modes_and_handshake_order() {
 	test_shutdown_count = 0
 	mut t := make_display()
 	t.terminal_type = .pty
-	t.pty_resources << native_handle(1001, test_release)
-	t.process_info << native_handle(1002, test_release)
+	t.pty_resources << native_handle(1001, fixture_release)
+	t.process_info << native_handle(1002, fixture_release)
 	t.content.mode = bracketed_paste
 	test_write_mode = 1
 	text := 'ab\x1b[31mcd'
@@ -143,7 +144,7 @@ fn test_selection_jitter_and_resize_coalescing() {
 fn test_cwd_history_and_cap_fallback() {
 	mut t := make_display()
 	t.terminal_type = .pty
-	t.process_info << native_handle(2010, test_release)
+	t.process_info << native_handle(2010, fixture_release)
 	t.pending_cwd_boundary = 3
 	t.record_cwd_change('/old') or { panic(err) }
 	t.pending_cwd_boundary = 15
@@ -159,7 +160,7 @@ fn test_cwd_history_and_cap_fallback() {
 	assert remote.value == none
 }
 fn share_extra() {
-	cell := Cell{extra: [native_handle(10000, test_release)]}
+	cell := Cell{extra: [native_handle(10000, fixture_release)]}
 	other := cell.clone()
 	assert cell.extra[0].core.strong_count() == 2
 	assert other.extra[0].id == 10000
@@ -181,4 +182,22 @@ fn test_palette_bounds_and_command_names() {
 	assert normalize_path_command_name(&invalid) == none
 	args := ['node', '/packages/claude-cli/bin/index.js']
 	assert foreground_process_command_from_argv(&args) == ?string('claude')
+}
+
+fn count_cells(cells &[]IndexedCell) int { return cells.len }
+fn test_render_callback_preserves_return_value() {
+	t := make_display()
+	count := t.with_renderable_cells[int](count_cells) or { panic(err) }
+	assert count == 1
+}
+
+fn retain_then_release_terminal() {
+	terminal := make_display()
+	assert terminal.content.cells.len == 0
+}
+fn test_custom_terminal_drop_releases_inferred_owned_fields() {
+	test_release_count = 0
+	retain_then_release_terminal()
+	// event sender, event receiver, Alacritty grid and regex set.
+	assert test_release_count == 4
 }

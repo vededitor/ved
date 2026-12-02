@@ -1,0 +1,4134 @@
+{
+  "source": "crates/gpui/src/elements/div.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Div is the central, reusable element that most GPUI trees will be built from.",
+      "marker": "DIV-C0001-L1",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "text": "//! It functions as a container for other elements, and provides a number of",
+      "marker": "DIV-C0002-L2",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "text": "//! useful features for laying out and styling its children as well as binding",
+      "marker": "DIV-C0003-L3",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "text": "//! mouse events and action handlers. It is meant to be similar to the HTML `<div>`",
+      "marker": "DIV-C0004-L4",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "text": "//! element, but for GPUI.",
+      "marker": "DIV-C0005-L5",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "text": "//!",
+      "marker": "DIV-C0006-L6",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "text": "//! # Build your own div",
+      "marker": "DIV-C0007-L7",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "text": "//!",
+      "marker": "DIV-C0008-L8",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "text": "//! GPUI does not directly provide APIs for stateful, multi step events like `click`",
+      "marker": "DIV-C0009-L9",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "text": "//! and `drag`. We want GPUI users to be able to build their own abstractions for",
+      "marker": "DIV-C0010-L10",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "text": "//! their own needs. However, as a UI framework, we're also obliged to provide some",
+      "marker": "DIV-C0011-L11",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "text": "//! building blocks to make the process of building your own elements easier.",
+      "marker": "DIV-C0012-L12",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "text": "//! For this we have the [`Interactivity`] and the [`StyleRefinement`] structs, as well",
+      "marker": "DIV-C0013-L13",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "text": "//! as several associated traits. Together, these provide the full suite of Dom-like events",
+      "marker": "DIV-C0014-L14",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "text": "//! and Tailwind-like styling that you can use to build your own custom elements. Div is",
+      "marker": "DIV-C0015-L15",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "text": "//! constructed by combining these two systems into an all-in-one element.",
+      "marker": "DIV-C0016-L16",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "text": "/// The styling information for a given group.",
+      "marker": "DIV-C0017-L56",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 58,
+      "text": "/// The identifier for this group.",
+      "marker": "DIV-C0018-L58",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "text": "/// The specific style refinement that this group would apply",
+      "marker": "DIV-C0019-L61",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 62,
+      "text": "/// to its children.",
+      "marker": "DIV-C0020-L62",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// An event for when a drag is moving over this element, with the given state type.",
+      "marker": "DIV-C0021-L66",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 68,
+      "text": "/// The mouse move event that triggered this drag move event.",
+      "marker": "DIV-C0022-L68",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 71,
+      "text": "/// The bounds of this element.",
+      "marker": "DIV-C0023-L71",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "/// Returns the drag state for this event.",
+      "marker": "DIV-C0024-L78",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 86,
+      "text": "/// An item that is about to be dropped.",
+      "marker": "DIV-C0025-L86",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 93,
+      "text": "/// Create an `Interactivity`, capturing the caller location in debug mode.",
+      "marker": "DIV-C0026-L93",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "text": "/// Create an `Interactivity`, capturing the caller location in debug mode.",
+      "marker": "DIV-C0027-L103",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "text": "/// Gets the source location of construction. Returns `None` when not in debug mode.",
+      "marker": "DIV-C0028-L109",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 122,
+      "text": "/// Bind the given callback to the mouse down event for the given mouse button, during the bubble phase.",
+      "marker": "DIV-C0029-L122",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 123,
+      "text": "/// The imperative API equivalent of [`InteractiveElement::on_mouse_down`].",
+      "marker": "DIV-C0030-L123",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 124,
+      "text": "///",
+      "marker": "DIV-C0031-L124",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 125,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to the view state from this callback.",
+      "marker": "DIV-C0032-L125",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 142,
+      "text": "/// Bind the given callback to the mouse down event for any button, during the capture phase.",
+      "marker": "DIV-C0033-L142",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 143,
+      "text": "/// The imperative API equivalent of [`InteractiveElement::capture_any_mouse_down`].",
+      "marker": "DIV-C0034-L143",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 144,
+      "text": "///",
+      "marker": "DIV-C0035-L144",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 145,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0036-L145",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "/// Bind the given callback to the mouse down event for any button, during the bubble phase.",
+      "marker": "DIV-C0037-L158",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_any_mouse_down`].",
+      "marker": "DIV-C0038-L159",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "text": "///",
+      "marker": "DIV-C0039-L160",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0040-L161",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 174,
+      "text": "/// Bind the given callback to the mouse pressure event, during the bubble phase",
+      "marker": "DIV-C0041-L174",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 175,
+      "text": "/// the imperative API equivalent to [`InteractiveElement::on_mouse_pressure`].",
+      "marker": "DIV-C0042-L175",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 176,
+      "text": "///",
+      "marker": "DIV-C0043-L176",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 177,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0044-L177",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 190,
+      "text": "/// Bind the given callback to the mouse pressure event, during the capture phase",
+      "marker": "DIV-C0045-L190",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 191,
+      "text": "/// the imperative API equivalent to [`InteractiveElement::on_mouse_pressure`].",
+      "marker": "DIV-C0046-L191",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 192,
+      "text": "///",
+      "marker": "DIV-C0047-L192",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 193,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0048-L193",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 206,
+      "text": "/// Bind the given callback to the mouse up event for the given button, during the bubble phase.",
+      "marker": "DIV-C0049-L206",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 207,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_mouse_up`].",
+      "marker": "DIV-C0050-L207",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 208,
+      "text": "///",
+      "marker": "DIV-C0051-L208",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 209,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0052-L209",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 226,
+      "text": "/// Bind the given callback to the mouse up event for any button, during the capture phase.",
+      "marker": "DIV-C0053-L226",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 227,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::capture_any_mouse_up`].",
+      "marker": "DIV-C0054-L227",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 228,
+      "text": "///",
+      "marker": "DIV-C0055-L228",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 229,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0056-L229",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 242,
+      "text": "/// Bind the given callback to the mouse up event for any button, during the bubble phase.",
+      "marker": "DIV-C0057-L242",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 243,
+      "text": "/// The imperative API equivalent to [`Interactivity::on_any_mouse_up`].",
+      "marker": "DIV-C0058-L243",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 244,
+      "text": "///",
+      "marker": "DIV-C0059-L244",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 245,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0060-L245",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 258,
+      "text": "/// Bind the given callback to the mouse down event, on any button, during the capture phase,",
+      "marker": "DIV-C0061-L258",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 259,
+      "text": "/// when the mouse is outside of the bounds of this element.",
+      "marker": "DIV-C0062-L259",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 260,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_mouse_down_out`].",
+      "marker": "DIV-C0063-L260",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 261,
+      "text": "///",
+      "marker": "DIV-C0064-L261",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 262,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0065-L262",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 278,
+      "text": "/// Bind the given callback to the mouse up event, for the given button, during the capture phase,",
+      "marker": "DIV-C0066-L278",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 279,
+      "text": "/// when the mouse is outside of the bounds of this element.",
+      "marker": "DIV-C0067-L279",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 280,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_mouse_up_out`].",
+      "marker": "DIV-C0068-L280",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 281,
+      "text": "///",
+      "marker": "DIV-C0069-L281",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 282,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0070-L282",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 299,
+      "text": "/// Bind the given callback to the mouse move event, during the bubble phase.",
+      "marker": "DIV-C0071-L299",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 300,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_mouse_move`].",
+      "marker": "DIV-C0072-L300",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 301,
+      "text": "///",
+      "marker": "DIV-C0073-L301",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 302,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0074-L302",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 315,
+      "text": "/// Bind the given callback to the mouse exit event, during the bubble phase.",
+      "marker": "DIV-C0075-L315",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 316,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_mouse_exit`].",
+      "marker": "DIV-C0076-L316",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 317,
+      "text": "///",
+      "marker": "DIV-C0077-L317",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 318,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0078-L318",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 331,
+      "text": "/// Bind the given callback to [`FileDropEvent::Exited`] when a platform file drag",
+      "marker": "DIV-C0079-L331",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 332,
+      "text": "/// leaves this element's window while the element is hovered.",
+      "marker": "DIV-C0080-L332",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 333,
+      "text": "///",
+      "marker": "DIV-C0081-L333",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 334,
+      "text": "/// This is a window-local exit event, not notification that the platform drag session ended.",
+      "marker": "DIV-C0082-L334",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 335,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_file_drop_exit`].",
+      "marker": "DIV-C0083-L335",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 336,
+      "text": "///",
+      "marker": "DIV-C0084-L336",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 337,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0085-L337",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 353,
+      "text": "/// Bind the given callback to the mouse drag event of the given type. Note that this",
+      "marker": "DIV-C0086-L353",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 354,
+      "text": "/// will be called for all move events, inside or outside of this element, as long as the",
+      "marker": "DIV-C0087-L354",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 355,
+      "text": "/// drag was started with this element under the mouse. Useful for implementing draggable",
+      "marker": "DIV-C0088-L355",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 356,
+      "text": "/// UIs that don't conform to a drag and drop style interaction, like resizing.",
+      "marker": "DIV-C0089-L356",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 357,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_drag_move`].",
+      "marker": "DIV-C0090-L357",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 358,
+      "text": "///",
+      "marker": "DIV-C0091-L358",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 359,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0092-L359",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 386,
+      "text": "/// Bind the given callback to scroll events during the bubble phase.",
+      "marker": "DIV-C0093-L386",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 387,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_scroll`].",
+      "marker": "DIV-C0094-L387",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 388,
+      "text": "///",
+      "marker": "DIV-C0095-L388",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 389,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0096-L389",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 399,
+      "text": "/// The former name of [`Interactivity::on_scroll`].",
+      "marker": "DIV-C0097-L399",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 408,
+      "text": "/// Bind the given callback to pinch gesture events during the bubble phase.",
+      "marker": "DIV-C0098-L408",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 409,
+      "text": "///",
+      "marker": "DIV-C0099-L409",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 410,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0100-L410",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 420,
+      "text": "/// Bind the given callback to back-navigation gestures that start over this element.",
+      "marker": "DIV-C0101-L420",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 421,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_back_gesture`].",
+      "marker": "DIV-C0102-L421",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 422,
+      "text": "///",
+      "marker": "DIV-C0103-L422",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 423,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0104-L423",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 438,
+      "text": "/// Bind the given callback to pinch gesture events during the capture phase.",
+      "marker": "DIV-C0105-L438",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 439,
+      "text": "///",
+      "marker": "DIV-C0106-L439",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 440,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0107-L440",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 455,
+      "text": "/// Bind the given callback to an action dispatch during the capture phase.",
+      "marker": "DIV-C0108-L455",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 456,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::capture_action`].",
+      "marker": "DIV-C0109-L456",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 457,
+      "text": "///",
+      "marker": "DIV-C0110-L457",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 458,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0111-L458",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 476,
+      "text": "/// Bind the given callback to an action dispatch during the bubble phase.",
+      "marker": "DIV-C0112-L476",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 477,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_action`].",
+      "marker": "DIV-C0113-L477",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 478,
+      "text": "///",
+      "marker": "DIV-C0114-L478",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 479,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0115-L479",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 494,
+      "text": "/// Bind the given callback to an action dispatch, based on a dynamic action parameter",
+      "marker": "DIV-C0116-L494",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 495,
+      "text": "/// instead of a type parameter. Useful for component libraries that want to expose",
+      "marker": "DIV-C0117-L495",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 496,
+      "text": "/// action bindings to their users.",
+      "marker": "DIV-C0118-L496",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 497,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_boxed_action`].",
+      "marker": "DIV-C0119-L497",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 498,
+      "text": "///",
+      "marker": "DIV-C0120-L498",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 499,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0121-L499",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 516,
+      "text": "/// Bind the given callback to key down events during the bubble phase.",
+      "marker": "DIV-C0122-L516",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 517,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_key_down`].",
+      "marker": "DIV-C0123-L517",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 518,
+      "text": "///",
+      "marker": "DIV-C0124-L518",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 519,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0125-L519",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 532,
+      "text": "/// Bind the given callback to key down events during the capture phase.",
+      "marker": "DIV-C0126-L532",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 533,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::capture_key_down`].",
+      "marker": "DIV-C0127-L533",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 534,
+      "text": "///",
+      "marker": "DIV-C0128-L534",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 535,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0129-L535",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 548,
+      "text": "/// Bind the given callback to key up events during the bubble phase.",
+      "marker": "DIV-C0130-L548",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 549,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_key_up`].",
+      "marker": "DIV-C0131-L549",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 550,
+      "text": "///",
+      "marker": "DIV-C0132-L550",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 551,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0133-L551",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 561,
+      "text": "/// Bind the given callback to key up events during the capture phase.",
+      "marker": "DIV-C0134-L561",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 562,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_key_up`].",
+      "marker": "DIV-C0135-L562",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 563,
+      "text": "///",
+      "marker": "DIV-C0136-L563",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 564,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0137-L564",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 577,
+      "text": "/// Bind the given callback to modifiers changing events.",
+      "marker": "DIV-C0138-L577",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 578,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_modifiers_changed`].",
+      "marker": "DIV-C0139-L578",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 579,
+      "text": "///",
+      "marker": "DIV-C0140-L579",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 580,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0141-L580",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 588,
+      "text": "/// Bind the given callback to drop events of the given type, whether or not the drag started on this element.",
+      "marker": "DIV-C0142-L588",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 589,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::on_drop`].",
+      "marker": "DIV-C0143-L589",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 590,
+      "text": "///",
+      "marker": "DIV-C0144-L590",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 591,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0145-L591",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 601,
+      "text": "/// Use the given predicate to determine whether or not a drop event should be dispatched to this element.",
+      "marker": "DIV-C0146-L601",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 602,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::can_drop`].",
+      "marker": "DIV-C0147-L602",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 610,
+      "text": "/// Bind the given callback to click events of this element.",
+      "marker": "DIV-C0148-L610",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 611,
+      "text": "/// The imperative API equivalent to [`StatefulInteractiveElement::on_click`].",
+      "marker": "DIV-C0149-L611",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 612,
+      "text": "///",
+      "marker": "DIV-C0150-L612",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 613,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0151-L613",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 622,
+      "text": "/// Bind the given callback to non-primary click events of this element.",
+      "marker": "DIV-C0152-L622",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 623,
+      "text": "/// The imperative API equivalent to [`StatefulInteractiveElement::on_aux_click`].",
+      "marker": "DIV-C0153-L623",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 624,
+      "text": "///",
+      "marker": "DIV-C0154-L624",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 625,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0155-L625",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 633,
+      "text": "/// On drag initiation, this callback will be used to create a new view to render the dragged value for a",
+      "marker": "DIV-C0156-L633",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 634,
+      "text": "/// drag and drop operation. This API should also be used as the equivalent of 'on drag start' with",
+      "marker": "DIV-C0157-L634",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 635,
+      "text": "/// the [`Self::on_drag_move`] API.",
+      "marker": "DIV-C0158-L635",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 636,
+      "text": "/// The imperative API equivalent to [`StatefulInteractiveElement::on_drag`].",
+      "marker": "DIV-C0159-L636",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 637,
+      "text": "///",
+      "marker": "DIV-C0160-L637",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 638,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0161-L638",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 661,
+      "text": "/// Registers a callback resolving a payload to offer the platform if a drag started by this",
+      "marker": "DIV-C0162-L661",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 662,
+      "text": "/// element leaves the window. It is invoked at most once per drag gesture, when the pointer",
+      "marker": "DIV-C0163-L662",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 663,
+      "text": "/// exits the viewport. Must be called after [`Self::on_drag`], with the same dragged value",
+      "marker": "DIV-C0164-L663",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 664,
+      "text": "/// type `T`.",
+      "marker": "DIV-C0165-L664",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 689,
+      "text": "/// Bind the given callback on the hover start and end events of this element. Note that the boolean",
+      "marker": "DIV-C0166-L689",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 690,
+      "text": "/// passed to the callback is true when the hover starts and false when it ends.",
+      "marker": "DIV-C0167-L690",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 691,
+      "text": "/// Transitions caused by layout changes under a stationary mouse also invoke the callback.",
+      "marker": "DIV-C0168-L691",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 692,
+      "text": "///",
+      "marker": "DIV-C0169-L692",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 693,
+      "text": "/// By default, keyboard input suppresses hover until the next mouse move, mouse down, or touch. Set",
+      "marker": "DIV-C0170-L693",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 694,
+      "text": "/// [`HoverListenerMode::InputModalityIndependent`] with [`Self::hover_listener_mode`] to",
+      "marker": "DIV-C0171-L694",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 695,
+      "text": "/// continue hit-testing hover after keyboard input.",
+      "marker": "DIV-C0172-L695",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 696,
+      "text": "/// The imperative API equivalent to [`StatefulInteractiveElement::on_hover`].",
+      "marker": "DIV-C0173-L696",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 697,
+      "text": "///",
+      "marker": "DIV-C0174-L697",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 698,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0175-L698",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 710,
+      "text": "/// Sets how [`Self::on_hover`] responds to key presses while the mouse is stationary.",
+      "marker": "DIV-C0176-L710",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 711,
+      "text": "/// This affects only the hover listener, not hover styles or tooltips. The imperative API",
+      "marker": "DIV-C0177-L711",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 712,
+      "text": "/// equivalent to [`StatefulInteractiveElement::hover_listener_mode`].",
+      "marker": "DIV-C0178-L712",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 720,
+      "text": "/// Constructs a tooltip when the element is hovered or long-pressed.",
+      "marker": "DIV-C0179-L720",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 721,
+      "text": "/// The imperative API equivalent to [`StatefulInteractiveElement::tooltip`].",
+      "marker": "DIV-C0180-L721",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 736,
+      "text": "/// Constructs a tooltip when the element is hovered or long-pressed.",
+      "marker": "DIV-C0181-L736",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 737,
+      "text": "/// The tooltip itself is also hoverable and won't disappear when the user moves the mouse into",
+      "marker": "DIV-C0182-L737",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 738,
+      "text": "/// the tooltip. The imperative API equivalent to [`StatefulInteractiveElement::hoverable_tooltip`].",
+      "marker": "DIV-C0183-L738",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 755,
+      "text": "/// Sets the delay before this element's tooltip is shown on hover.",
+      "marker": "DIV-C0184-L755",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 756,
+      "text": "///",
+      "marker": "DIV-C0185-L756",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 757,
+      "text": "/// Touch long presses show the tooltip immediately once the gesture is recognized.",
+      "marker": "DIV-C0186-L757",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 758,
+      "text": "/// The imperative API equivalent to [`StatefulInteractiveElement::tooltip_show_delay`].",
+      "marker": "DIV-C0187-L758",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 763,
+      "text": "/// Block the mouse from all interactions with elements behind this element's hitbox. Typically",
+      "marker": "DIV-C0188-L763",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 764,
+      "text": "/// `block_mouse_except_scroll` should be preferred.",
+      "marker": "DIV-C0189-L764",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 765,
+      "text": "///",
+      "marker": "DIV-C0190-L765",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 766,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::occlude`]",
+      "marker": "DIV-C0191-L766",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 771,
+      "text": "/// Set the bounds of this element as a window control area for the platform window.",
+      "marker": "DIV-C0192-L771",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 772,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::window_control_area`]",
+      "marker": "DIV-C0193-L772",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 777,
+      "text": "/// Block non-scroll mouse interactions with elements behind this element's hitbox.",
+      "marker": "DIV-C0194-L777",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 778,
+      "text": "/// The imperative API equivalent to [`InteractiveElement::block_mouse_except_scroll`].",
+      "marker": "DIV-C0195-L778",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 779,
+      "text": "///",
+      "marker": "DIV-C0196-L779",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 780,
+      "text": "/// See [`Hitbox::is_hovered`] for details.",
+      "marker": "DIV-C0197-L780",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 790,
+      "text": "/// A trait for elements that want to use the standard GPUI event handlers that don't",
+      "marker": "DIV-C0198-L790",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 791,
+      "text": "/// require any state.",
+      "marker": "DIV-C0199-L791",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 793,
+      "text": "/// Retrieve the interactivity state associated with this element",
+      "marker": "DIV-C0200-L793",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 796,
+      "text": "/// Assign this element to a group of elements that can be styled together",
+      "marker": "DIV-C0201-L796",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 802,
+      "text": "/// Assign this element an ID, so that it can be used with interactivity",
+      "marker": "DIV-C0202-L802",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 809,
+      "text": "/// Track the focus state of the given focus handle on this element.",
+      "marker": "DIV-C0203-L809",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 810,
+      "text": "/// If the focus handle is focused by the application, this element will",
+      "marker": "DIV-C0204-L810",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 811,
+      "text": "/// apply its focused styles.",
+      "marker": "DIV-C0205-L811",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 818,
+      "text": "/// Set whether this element is a tab stop.",
+      "marker": "DIV-C0206-L818",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 819,
+      "text": "///",
+      "marker": "DIV-C0207-L819",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 820,
+      "text": "/// When false, the element remains in tab-index order but cannot be reached via keyboard navigation.",
+      "marker": "DIV-C0208-L820",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 821,
+      "text": "/// Useful for container elements: focus the container, then call `window.focus_next(cx)` to focus",
+      "marker": "DIV-C0209-L821",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 822,
+      "text": "/// the first tab stop inside it while having the container element itself be unreachable via the keyboard.",
+      "marker": "DIV-C0210-L822",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 823,
+      "text": "/// Should only be used with `tab_index`.",
+      "marker": "DIV-C0211-L823",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 829,
+      "text": "/// Set index of the tab stop order, and set this node as a tab stop.",
+      "marker": "DIV-C0212-L829",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 830,
+      "text": "/// This will default the element to being a tab stop. See [`Self::tab_stop`] for more information.",
+      "marker": "DIV-C0213-L830",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 831,
+      "text": "/// This should only be used in conjunction with `tab_group`",
+      "marker": "DIV-C0214-L831",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 832,
+      "text": "/// in order to not interfere with the tab index of other elements.",
+      "marker": "DIV-C0215-L832",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 840,
+      "text": "/// Designate this div as a \"tab group\". Tab groups have their own location in the tab-index order,",
+      "marker": "DIV-C0216-L840",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 841,
+      "text": "/// but for children of the tab group, the tab index is reset to 0. This can be useful for swapping",
+      "marker": "DIV-C0217-L841",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 842,
+      "text": "/// the order of tab stops within the group, without having to renumber all the tab stops in the whole",
+      "marker": "DIV-C0218-L842",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 843,
+      "text": "/// application.",
+      "marker": "DIV-C0219-L843",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 852,
+      "text": "/// Set the keymap context for this element. This will be used to determine",
+      "marker": "DIV-C0220-L852",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 853,
+      "text": "/// which action to dispatch from the keymap.",
+      "marker": "DIV-C0221-L853",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 865,
+      "text": "/// Apply the given style to this element when the mouse hovers over it",
+      "marker": "DIV-C0222-L865",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 875,
+      "text": "/// Apply the given style to this element when the mouse hovers over a group member",
+      "marker": "DIV-C0223-L875",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 888,
+      "text": "/// Bind the given callback to the mouse down event for the given mouse button.",
+      "marker": "DIV-C0224-L888",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 889,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_mouse_down`].",
+      "marker": "DIV-C0225-L889",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 890,
+      "text": "///",
+      "marker": "DIV-C0226-L890",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 891,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to the view state from this callback.",
+      "marker": "DIV-C0227-L891",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 902,
+      "text": "/// Set a key that can be used to look up this element's bounds",
+      "marker": "DIV-C0228-L902",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 903,
+      "text": "/// in the [`crate::VisualTestContext::debug_bounds`] map.",
+      "marker": "DIV-C0229-L903",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 904,
+      "text": "///",
+      "marker": "DIV-C0230-L904",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 905,
+      "text": "/// Selectors are only recorded in debug builds with the `test-support`",
+      "marker": "DIV-C0231-L905",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 906,
+      "text": "/// feature. Elsewhere this is a no-op, so `test-support` can stay enabled",
+      "marker": "DIV-C0232-L906",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 907,
+      "text": "/// in release builds without the per-frame cost.",
+      "marker": "DIV-C0233-L907",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 914,
+      "text": "/// Set a key that can be used to look up this element's bounds",
+      "marker": "DIV-C0234-L914",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 915,
+      "text": "/// in the [`crate::VisualTestContext::debug_bounds`] map.",
+      "marker": "DIV-C0235-L915",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 916,
+      "text": "///",
+      "marker": "DIV-C0236-L916",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 917,
+      "text": "/// Selectors are only recorded in debug builds with the `test-support`",
+      "marker": "DIV-C0237-L917",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 918,
+      "text": "/// feature. Elsewhere this is a no-op, so `test-support` can stay enabled",
+      "marker": "DIV-C0238-L918",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 919,
+      "text": "/// in release builds without the per-frame cost.",
+      "marker": "DIV-C0239-L919",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 926,
+      "text": "/// Bind the given callback to the mouse down event for any button, during the capture phase.",
+      "marker": "DIV-C0240-L926",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 927,
+      "text": "/// The fluent API equivalent to [`Interactivity::capture_any_mouse_down`].",
+      "marker": "DIV-C0241-L927",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 928,
+      "text": "///",
+      "marker": "DIV-C0242-L928",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 929,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0243-L929",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 938,
+      "text": "/// Bind the given callback to the mouse down event for any button, during the capture phase.",
+      "marker": "DIV-C0244-L938",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 939,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_any_mouse_down`].",
+      "marker": "DIV-C0245-L939",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 940,
+      "text": "///",
+      "marker": "DIV-C0246-L940",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 941,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0247-L941",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 950,
+      "text": "/// Bind the given callback to the mouse up event for the given button, during the bubble phase.",
+      "marker": "DIV-C0248-L950",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 951,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_mouse_up`].",
+      "marker": "DIV-C0249-L951",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 952,
+      "text": "///",
+      "marker": "DIV-C0250-L952",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 953,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0251-L953",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 963,
+      "text": "/// Bind the given callback to the mouse up event for any button, during the capture phase.",
+      "marker": "DIV-C0252-L963",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 964,
+      "text": "/// The fluent API equivalent to [`Interactivity::capture_any_mouse_up`].",
+      "marker": "DIV-C0253-L964",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 965,
+      "text": "///",
+      "marker": "DIV-C0254-L965",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 966,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0255-L966",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 975,
+      "text": "/// Bind the given callback to the mouse pressure event, during the bubble phase",
+      "marker": "DIV-C0256-L975",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 976,
+      "text": "/// the fluent API equivalent to [`Interactivity::on_mouse_pressure`]",
+      "marker": "DIV-C0257-L976",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 977,
+      "text": "///",
+      "marker": "DIV-C0258-L977",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 978,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0259-L978",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 987,
+      "text": "/// Bind the given callback to the mouse pressure event, during the capture phase",
+      "marker": "DIV-C0260-L987",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 988,
+      "text": "/// the fluent API equivalent to [`Interactivity::on_mouse_pressure`]",
+      "marker": "DIV-C0261-L988",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 989,
+      "text": "///",
+      "marker": "DIV-C0262-L989",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 990,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0263-L990",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 999,
+      "text": "/// Bind the given callback to the mouse down event, on any button, during the capture phase,",
+      "marker": "DIV-C0264-L999",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1000,
+      "text": "/// when the mouse is outside of the bounds of this element.",
+      "marker": "DIV-C0265-L1000",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1001,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_mouse_down_out`].",
+      "marker": "DIV-C0266-L1001",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1002,
+      "text": "///",
+      "marker": "DIV-C0267-L1002",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1003,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0268-L1003",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1012,
+      "text": "/// Bind the given callback to the mouse up event, for the given button, during the capture phase,",
+      "marker": "DIV-C0269-L1012",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1013,
+      "text": "/// when the mouse is outside of the bounds of this element.",
+      "marker": "DIV-C0270-L1013",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1014,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_mouse_up_out`].",
+      "marker": "DIV-C0271-L1014",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1015,
+      "text": "///",
+      "marker": "DIV-C0272-L1015",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1016,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0273-L1016",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1026,
+      "text": "/// Bind the given callback to the mouse move event, during the bubble phase.",
+      "marker": "DIV-C0274-L1026",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1027,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_mouse_move`].",
+      "marker": "DIV-C0275-L1027",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1028,
+      "text": "///",
+      "marker": "DIV-C0276-L1028",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1029,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0277-L1029",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1038,
+      "text": "/// Bind the given callback to the mouse exit event, during the bubble phase.",
+      "marker": "DIV-C0278-L1038",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1039,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_mouse_exit`].",
+      "marker": "DIV-C0279-L1039",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1040,
+      "text": "///",
+      "marker": "DIV-C0280-L1040",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1041,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0281-L1041",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1050,
+      "text": "/// Bind the given callback to [`FileDropEvent::Exited`] when a platform file drag",
+      "marker": "DIV-C0282-L1050",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1051,
+      "text": "/// leaves this element's window while the element is hovered.",
+      "marker": "DIV-C0283-L1051",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1052,
+      "text": "///",
+      "marker": "DIV-C0284-L1052",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1053,
+      "text": "/// This is a window-local exit event, not notification that the platform drag session ended.",
+      "marker": "DIV-C0285-L1053",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1054,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_file_drop_exit`].",
+      "marker": "DIV-C0286-L1054",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1055,
+      "text": "///",
+      "marker": "DIV-C0287-L1055",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1056,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0288-L1056",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1065,
+      "text": "/// Bind the given callback to the mouse drag event of the given type. Note that this",
+      "marker": "DIV-C0289-L1065",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1066,
+      "text": "/// will be called for all move events, inside or outside of this element, as long as the",
+      "marker": "DIV-C0290-L1066",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1067,
+      "text": "/// drag was started with this element under the mouse. Useful for implementing draggable",
+      "marker": "DIV-C0291-L1067",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1068,
+      "text": "/// UIs that don't conform to a drag and drop style interaction, like resizing.",
+      "marker": "DIV-C0292-L1068",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1069,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_drag_move`].",
+      "marker": "DIV-C0293-L1069",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1070,
+      "text": "///",
+      "marker": "DIV-C0294-L1070",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1071,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0295-L1071",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1080,
+      "text": "/// Bind the given callback to scroll events during the bubble phase.",
+      "marker": "DIV-C0296-L1080",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1081,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_scroll`].",
+      "marker": "DIV-C0297-L1081",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1082,
+      "text": "///",
+      "marker": "DIV-C0298-L1082",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1083,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0299-L1083",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1092,
+      "text": "/// The former name of [`InteractiveElement::on_scroll`].",
+      "marker": "DIV-C0300-L1092",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1101,
+      "text": "/// Bind the given callback to pinch gesture events during the bubble phase.",
+      "marker": "DIV-C0301-L1101",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1102,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_pinch`].",
+      "marker": "DIV-C0302-L1102",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1103,
+      "text": "///",
+      "marker": "DIV-C0303-L1103",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1104,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0304-L1104",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1110,
+      "text": "/// Bind the given callback to back-navigation gestures that start over this",
+      "marker": "DIV-C0305-L1110",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1111,
+      "text": "/// element, such as the iOS swipe from the leading screen edge. The innermost",
+      "marker": "DIV-C0306-L1111",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1112,
+      "text": "/// element with a back listener claims the gesture and receives every phase.",
+      "marker": "DIV-C0307-L1112",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1113,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_back_gesture`].",
+      "marker": "DIV-C0308-L1113",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1114,
+      "text": "///",
+      "marker": "DIV-C0309-L1114",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1115,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0310-L1115",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1124,
+      "text": "/// Bind the given callback to pinch gesture events during the capture phase.",
+      "marker": "DIV-C0311-L1124",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1125,
+      "text": "/// The fluent API equivalent to [`Interactivity::capture_pinch`].",
+      "marker": "DIV-C0312-L1125",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1126,
+      "text": "///",
+      "marker": "DIV-C0313-L1126",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1127,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0314-L1127",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1135,
+      "text": "/// Capture the given action, before normal action dispatch can fire.",
+      "marker": "DIV-C0315-L1135",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1136,
+      "text": "/// The fluent API equivalent to [`Interactivity::capture_action`].",
+      "marker": "DIV-C0316-L1136",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1137,
+      "text": "///",
+      "marker": "DIV-C0317-L1137",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1138,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0318-L1138",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1147,
+      "text": "/// Bind the given callback to an action dispatch during the bubble phase.",
+      "marker": "DIV-C0319-L1147",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1148,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_action`].",
+      "marker": "DIV-C0320-L1148",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1149,
+      "text": "///",
+      "marker": "DIV-C0321-L1149",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1150,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0322-L1150",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1161,
+      "text": "/// Bind the given callback to an action dispatch, based on a dynamic action parameter",
+      "marker": "DIV-C0323-L1161",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1162,
+      "text": "/// instead of a type parameter. Useful for component libraries that want to expose",
+      "marker": "DIV-C0324-L1162",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1163,
+      "text": "/// action bindings to their users.",
+      "marker": "DIV-C0325-L1163",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1164,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_boxed_action`].",
+      "marker": "DIV-C0326-L1164",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1165,
+      "text": "///",
+      "marker": "DIV-C0327-L1165",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1166,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0328-L1166",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1176,
+      "text": "/// Bind the given callback to key down events during the bubble phase.",
+      "marker": "DIV-C0329-L1176",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1177,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_key_down`].",
+      "marker": "DIV-C0330-L1177",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1178,
+      "text": "///",
+      "marker": "DIV-C0331-L1178",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1179,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0332-L1179",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1188,
+      "text": "/// Bind the given callback to key down events during the capture phase.",
+      "marker": "DIV-C0333-L1188",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1189,
+      "text": "/// The fluent API equivalent to [`Interactivity::capture_key_down`].",
+      "marker": "DIV-C0334-L1189",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1190,
+      "text": "///",
+      "marker": "DIV-C0335-L1190",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1191,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0336-L1191",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1200,
+      "text": "/// Bind the given callback to key up events during the bubble phase.",
+      "marker": "DIV-C0337-L1200",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1201,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_key_up`].",
+      "marker": "DIV-C0338-L1201",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1202,
+      "text": "///",
+      "marker": "DIV-C0339-L1202",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1203,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0340-L1203",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1212,
+      "text": "/// Bind the given callback to key up events during the capture phase.",
+      "marker": "DIV-C0341-L1212",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1213,
+      "text": "/// The fluent API equivalent to [`Interactivity::capture_key_up`].",
+      "marker": "DIV-C0342-L1213",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1214,
+      "text": "///",
+      "marker": "DIV-C0343-L1214",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1215,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0344-L1215",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1224,
+      "text": "/// Bind the given callback to modifiers changing events.",
+      "marker": "DIV-C0345-L1224",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1225,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_modifiers_changed`].",
+      "marker": "DIV-C0346-L1225",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1226,
+      "text": "///",
+      "marker": "DIV-C0347-L1226",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1227,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0348-L1227",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1237,
+      "text": "/// Apply the given style when the given data type is dragged over this element",
+      "marker": "DIV-C0349-L1237",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1256,
+      "text": "/// Apply the given style when the given data type is dragged over this element's group",
+      "marker": "DIV-C0350-L1256",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1272,
+      "text": "/// Bind the given callback to drop events of the given type, whether or not the drag started on this element.",
+      "marker": "DIV-C0351-L1272",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1273,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_drop`].",
+      "marker": "DIV-C0352-L1273",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1274,
+      "text": "///",
+      "marker": "DIV-C0353-L1274",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1275,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0354-L1275",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1284,
+      "text": "/// Use the given predicate to determine whether or not a drop event should be dispatched to this element.",
+      "marker": "DIV-C0355-L1284",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1285,
+      "text": "/// The fluent API equivalent to [`Interactivity::can_drop`].",
+      "marker": "DIV-C0356-L1285",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1294,
+      "text": "/// Block the mouse from all interactions with elements behind this element's hitbox. Typically",
+      "marker": "DIV-C0357-L1294",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1295,
+      "text": "/// `block_mouse_except_scroll` should be preferred.",
+      "marker": "DIV-C0358-L1295",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1296,
+      "text": "/// The fluent API equivalent to [`Interactivity::occlude_mouse`].",
+      "marker": "DIV-C0359-L1296",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1302,
+      "text": "/// Set the bounds of this element as a window control area for the platform window.",
+      "marker": "DIV-C0360-L1302",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1303,
+      "text": "/// The fluent API equivalent to [`Interactivity::window_control_area`].",
+      "marker": "DIV-C0361-L1303",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1309,
+      "text": "/// Block non-scroll mouse interactions with elements behind this element's hitbox.",
+      "marker": "DIV-C0362-L1309",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1310,
+      "text": "/// The fluent API equivalent to [`Interactivity::block_mouse_except_scroll`].",
+      "marker": "DIV-C0363-L1310",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1311,
+      "text": "///",
+      "marker": "DIV-C0364-L1311",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1312,
+      "text": "/// See [`Hitbox::is_hovered`] for details.",
+      "marker": "DIV-C0365-L1312",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1318,
+      "text": "/// Set the given styles to be applied when this element, specifically, is focused.",
+      "marker": "DIV-C0366-L1318",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1319,
+      "text": "/// Requires that the element is focusable. Elements can be made focusable using [`InteractiveElement::track_focus`].",
+      "marker": "DIV-C0367-L1319",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1328,
+      "text": "/// Set the given styles to be applied when this element is inside another element that is focused.",
+      "marker": "DIV-C0368-L1328",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1329,
+      "text": "/// Requires that the element is focusable. Elements can be made focusable using [`InteractiveElement::track_focus`].",
+      "marker": "DIV-C0369-L1329",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1338,
+      "text": "/// Set the given styles to be applied when this element is focused via keyboard navigation.",
+      "marker": "DIV-C0370-L1338",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1339,
+      "text": "/// This is similar to CSS's `:focus-visible` pseudo-class - it only applies when the element",
+      "marker": "DIV-C0371-L1339",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1340,
+      "text": "/// is focused AND the user is navigating via keyboard (not mouse clicks).",
+      "marker": "DIV-C0372-L1340",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1341,
+      "text": "/// Requires that the element is focusable. Elements can be made focusable using [`InteractiveElement::track_focus`].",
+      "marker": "DIV-C0373-L1341",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1351,
+      "text": "/// A trait for elements that want to use the standard GPUI interactivity features",
+      "marker": "DIV-C0374-L1351",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1352,
+      "text": "/// that require state.",
+      "marker": "DIV-C0375-L1352",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1354,
+      "text": "/// Set the accessible role for this element.",
+      "marker": "DIV-C0376-L1354",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1355,
+      "text": "///",
+      "marker": "DIV-C0377-L1355",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1356,
+      "text": "/// See the [accessibility guide](crate::_accessibility) for an overview.",
+      "marker": "DIV-C0378-L1356",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1366,
+      "text": "/// Set the author-provided identifier exposed to accessibility clients.",
+      "marker": "DIV-C0379-L1366",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1367,
+      "text": "///",
+      "marker": "DIV-C0380-L1367",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1368,
+      "text": "/// Unlike the GPUI element ID, this value is visible outside the process.",
+      "marker": "DIV-C0381-L1368",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1369,
+      "text": "/// Keep it stable and unique within its accessibility tree.",
+      "marker": "DIV-C0382-L1369",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1370,
+      "text": "/// AccessKit maps it to platform identifiers where supported, including",
+      "marker": "DIV-C0383-L1370",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1371,
+      "text": "/// UIA `AutomationId` on Windows, `AXIdentifier` on macOS, and AT-SPI",
+      "marker": "DIV-C0384-L1371",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1372,
+      "text": "/// `AccessibleId` on Linux stacks whose deployed adapter exposes it.",
+      "marker": "DIV-C0385-L1372",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1378,
+      "text": "/// Set the accessible label for this element.",
+      "marker": "DIV-C0386-L1378",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1384,
+      "text": "/// Set the accessible description for this element. Unlike the label (which",
+      "marker": "DIV-C0387-L1384",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1385,
+      "text": "/// names the element), the description provides supplementary information",
+      "marker": "DIV-C0388-L1385",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1386,
+      "text": "/// that assistive technology announces after the name, role, and value -",
+      "marker": "DIV-C0389-L1386",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1387,
+      "text": "/// for example a settings subtitle or a hint.",
+      "marker": "DIV-C0390-L1387",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1393,
+      "text": "/// Set the keyboard shortcut(s) that activate this element, announced by",
+      "marker": "DIV-C0391-L1393",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1394,
+      "text": "/// assistive technology (maps to AccessKit's `keyboard_shortcut`).",
+      "marker": "DIV-C0392-L1394",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1395,
+      "text": "///",
+      "marker": "DIV-C0393-L1395",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1396,
+      "text": "/// Note that this does not create a keymap. It simply instructs assistive",
+      "marker": "DIV-C0394-L1396",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1397,
+      "text": "/// technology what the keymap is.",
+      "marker": "DIV-C0395-L1397",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1403,
+      "text": "/// Report this element as the focused node in the accessibility tree,",
+      "marker": "DIV-C0396-L1403",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1404,
+      "text": "/// overriding the element that holds real keyboard focus — but only while",
+      "marker": "DIV-C0397-L1404",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1405,
+      "text": "/// one of its ancestors actually holds focus.",
+      "marker": "DIV-C0398-L1405",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1406,
+      "text": "///",
+      "marker": "DIV-C0399-L1406",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1407,
+      "text": "/// This implements the `aria-activedescendant` pattern for composite",
+      "marker": "DIV-C0400-L1407",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1408,
+      "text": "/// widgets that keep keyboard focus on a container (e.g. a menu or",
+      "marker": "DIV-C0401-L1408",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1409,
+      "text": "/// listbox) while a child is \"selected\": set this on the selected child so",
+      "marker": "DIV-C0402-L1409",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1410,
+      "text": "/// assistive technology announces and highlights it as focused.",
+      "marker": "DIV-C0403-L1410",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1411,
+      "text": "///",
+      "marker": "DIV-C0404-L1411",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1412,
+      "text": "/// The element must also have a [`role`][Self::role] (and an id) so it",
+      "marker": "DIV-C0405-L1412",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1413,
+      "text": "/// produces an accessibility node. Unlike the web's container-side",
+      "marker": "DIV-C0406-L1413",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1414,
+      "text": "/// `aria-activedescendant`, this is set on the descendant; GPUI honors it",
+      "marker": "DIV-C0407-L1414",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1415,
+      "text": "/// only when a focused ancestor is present in the tree, so it is safe to",
+      "marker": "DIV-C0408-L1415",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1416,
+      "text": "/// set unconditionally on the selected child — if the container isn't",
+      "marker": "DIV-C0409-L1416",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1417,
+      "text": "/// focused, the claim is ignored.",
+      "marker": "DIV-C0410-L1417",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1423,
+      "text": "/// Contribute synthetic accessibility nodes — nodes that don't correspond",
+      "marker": "DIV-C0411-L1423",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1424,
+      "text": "/// to any element — as children of this element's a11y node. For example,",
+      "marker": "DIV-C0412-L1424",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1425,
+      "text": "/// text runs describing an editor's text content.",
+      "marker": "DIV-C0413-L1425",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1426,
+      "text": "///",
+      "marker": "DIV-C0414-L1426",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1427,
+      "text": "/// The closure is called after this element is prepainted, and only if it",
+      "marker": "DIV-C0415-L1427",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1428,
+      "text": "/// contributed a node to the accessibility tree (i.e. it has an id and a",
+      "marker": "DIV-C0416-L1428",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1429,
+      "text": "/// [`role`][StatefulInteractiveElement::role]).",
+      "marker": "DIV-C0417-L1429",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1430,
+      "text": "///",
+      "marker": "DIV-C0418-L1430",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1431,
+      "text": "/// See [`Element::a11y_synthetic_children`] for details.",
+      "marker": "DIV-C0419-L1431",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1440,
+      "text": "/// Set the selected state for this element.",
+      "marker": "DIV-C0420-L1440",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1446,
+      "text": "/// Set the expanded state for this element.",
+      "marker": "DIV-C0421-L1446",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1452,
+      "text": "/// Set the toggled state for this element.",
+      "marker": "DIV-C0422-L1452",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1458,
+      "text": "/// Set the numeric value for this element.",
+      "marker": "DIV-C0423-L1458",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1464,
+      "text": "/// Set the step by which assistive technology should expect the numeric",
+      "marker": "DIV-C0424-L1464",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1465,
+      "text": "/// value of this element to change (e.g. when incrementing a spin button).",
+      "marker": "DIV-C0425-L1465",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1471,
+      "text": "/// Set the string value of this element, e.g. the text content of a simple",
+      "marker": "DIV-C0426-L1471",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1472,
+      "text": "/// text input.",
+      "marker": "DIV-C0427-L1472",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1478,
+      "text": "/// Set the placeholder text reported to assistive technology for this",
+      "marker": "DIV-C0428-L1478",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1479,
+      "text": "/// element, shown when a text input is empty.",
+      "marker": "DIV-C0429-L1479",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1485,
+      "text": "/// Set the minimum numeric value for this element.",
+      "marker": "DIV-C0430-L1485",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1491,
+      "text": "/// Set the maximum numeric value for this element.",
+      "marker": "DIV-C0431-L1491",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1497,
+      "text": "/// Set the orientation of this element.",
+      "marker": "DIV-C0432-L1497",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1503,
+      "text": "/// Set the heading level of this element.",
+      "marker": "DIV-C0433-L1503",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1509,
+      "text": "/// Set the position in set of this element.",
+      "marker": "DIV-C0434-L1509",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1515,
+      "text": "/// Set the size of set for this element.",
+      "marker": "DIV-C0435-L1515",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1521,
+      "text": "/// Set the row index for this element.",
+      "marker": "DIV-C0436-L1521",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1527,
+      "text": "/// Set the column index for this element.",
+      "marker": "DIV-C0437-L1527",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1533,
+      "text": "/// Set the row count for this element.",
+      "marker": "DIV-C0438-L1533",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1539,
+      "text": "/// Set the column count for this element.",
+      "marker": "DIV-C0439-L1539",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1545,
+      "text": "/// Register a handler for an accessibility action on this element.",
+      "marker": "DIV-C0440-L1545",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1546,
+      "text": "/// The handler is called when a screen reader requests the given action.",
+      "marker": "DIV-C0441-L1546",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1547,
+      "text": "///",
+      "marker": "DIV-C0442-L1547",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1548,
+      "text": "/// See the [accessibility guide](crate::_accessibility) for an overview.",
+      "marker": "DIV-C0443-L1548",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1562,
+      "text": "/// Set this element to focusable.",
+      "marker": "DIV-C0444-L1562",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1568,
+      "text": "/// Set the overflow x and y to scroll.",
+      "marker": "DIV-C0445-L1568",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1575,
+      "text": "/// Set the overflow x to scroll.",
+      "marker": "DIV-C0446-L1575",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1581,
+      "text": "/// Set the overflow y to scroll.",
+      "marker": "DIV-C0447-L1581",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1587,
+      "text": "/// Restrict scrolling of this element to the axis of the input gesture.",
+      "marker": "DIV-C0448-L1587",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1588,
+      "text": "///",
+      "marker": "DIV-C0449-L1588",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1589,
+      "text": "/// See [`Style::restrict_scroll_to_axis`](crate::Style::restrict_scroll_to_axis) for details.",
+      "marker": "DIV-C0450-L1589",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1595,
+      "text": "/// Track the scroll state of this element with the given handle.",
+      "marker": "DIV-C0451-L1595",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1601,
+      "text": "/// Track the scroll state of this element with the given handle.",
+      "marker": "DIV-C0452-L1601",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1607,
+      "text": "/// Set the given styles to be applied when this element is active.",
+      "marker": "DIV-C0453-L1607",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1616,
+      "text": "/// Set the given styles to be applied when this element's group is active.",
+      "marker": "DIV-C0454-L1616",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1632,
+      "text": "/// Bind the given callback to click events of this element.",
+      "marker": "DIV-C0455-L1632",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1633,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_click`].",
+      "marker": "DIV-C0456-L1633",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1634,
+      "text": "///",
+      "marker": "DIV-C0457-L1634",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1635,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0458-L1635",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1645,
+      "text": "/// Bind the given callback to non-primary click events of this element.",
+      "marker": "DIV-C0459-L1645",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1646,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_aux_click`].",
+      "marker": "DIV-C0460-L1646",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1647,
+      "text": "///",
+      "marker": "DIV-C0461-L1647",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1648,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0462-L1648",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1660,
+      "text": "/// On drag initiation, this callback will be used to create a new view to render the dragged value for a",
+      "marker": "DIV-C0463-L1660",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1661,
+      "text": "/// drag and drop operation. This API should also be used as the equivalent of 'on drag start' with",
+      "marker": "DIV-C0464-L1661",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1662,
+      "text": "/// the [`InteractiveElement::on_drag_move`] API.",
+      "marker": "DIV-C0465-L1662",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1663,
+      "text": "/// The callback also has access to the offset of triggering click from the origin of parent element.",
+      "marker": "DIV-C0466-L1663",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1664,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_drag`].",
+      "marker": "DIV-C0467-L1664",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1665,
+      "text": "///",
+      "marker": "DIV-C0468-L1665",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1666,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0469-L1666",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1681,
+      "text": "/// Registers a callback resolving a payload to offer the platform if a drag started by this",
+      "marker": "DIV-C0470-L1681",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1682,
+      "text": "/// element leaves the window. It is invoked at most once per drag gesture, when the pointer",
+      "marker": "DIV-C0471-L1682",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1683,
+      "text": "/// exits the viewport. Must be called after [`Self::on_drag`], with the same dragged value",
+      "marker": "DIV-C0472-L1683",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1684,
+      "text": "/// type `T`.",
+      "marker": "DIV-C0473-L1684",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1685,
+      "text": "/// The fluent API equivalent to [`Interactivity::external_drag_payload`].",
+      "marker": "DIV-C0474-L1685",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1698,
+      "text": "/// Bind the given callback on the hover start and end events of this element. Note that the boolean",
+      "marker": "DIV-C0475-L1698",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1699,
+      "text": "/// passed to the callback is true when the hover starts and false when it ends.",
+      "marker": "DIV-C0476-L1699",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1700,
+      "text": "/// Transitions caused by layout changes under a stationary mouse also invoke the callback.",
+      "marker": "DIV-C0477-L1700",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1701,
+      "text": "///",
+      "marker": "DIV-C0478-L1701",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1702,
+      "text": "/// By default, keyboard input suppresses hover until the next mouse move, mouse down, or touch. Set",
+      "marker": "DIV-C0479-L1702",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1703,
+      "text": "/// [`HoverListenerMode::InputModalityIndependent`] with [`Self::hover_listener_mode`] to",
+      "marker": "DIV-C0480-L1703",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1704,
+      "text": "/// continue hit-testing hover after keyboard input.",
+      "marker": "DIV-C0481-L1704",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1705,
+      "text": "/// The fluent API equivalent to [`Interactivity::on_hover`].",
+      "marker": "DIV-C0482-L1705",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1706,
+      "text": "///",
+      "marker": "DIV-C0483-L1706",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1707,
+      "text": "/// See [`Context::listener`](crate::Context::listener) to get access to a view's state from this callback.",
+      "marker": "DIV-C0484-L1707",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1716,
+      "text": "/// Sets how [`Self::on_hover`] responds to key presses while the mouse is stationary.",
+      "marker": "DIV-C0485-L1716",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1717,
+      "text": "/// This affects only the hover listener, not hover styles or tooltips. The fluent API",
+      "marker": "DIV-C0486-L1717",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1718,
+      "text": "/// equivalent to [`Interactivity::hover_listener_mode`].",
+      "marker": "DIV-C0487-L1718",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1727,
+      "text": "/// Constructs a tooltip when the element is hovered or long-pressed.",
+      "marker": "DIV-C0488-L1727",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1728,
+      "text": "/// The fluent API equivalent to [`Interactivity::tooltip`].",
+      "marker": "DIV-C0489-L1728",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1737,
+      "text": "/// Constructs a tooltip when the element is hovered or long-pressed.",
+      "marker": "DIV-C0490-L1737",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1738,
+      "text": "/// The tooltip itself is also hoverable and won't disappear when the user moves the mouse into",
+      "marker": "DIV-C0491-L1738",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1739,
+      "text": "/// the tooltip. The fluent API equivalent to [`Interactivity::hoverable_tooltip`].",
+      "marker": "DIV-C0492-L1739",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1751,
+      "text": "/// Sets the delay before this element's tooltip is shown on hover.",
+      "marker": "DIV-C0493-L1751",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1752,
+      "text": "///",
+      "marker": "DIV-C0494-L1752",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1753,
+      "text": "/// Touch long presses show the tooltip immediately once the gesture is recognized.",
+      "marker": "DIV-C0495-L1753",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1754,
+      "text": "/// The fluent API equivalent to [`Interactivity::tooltip_show_delay`].",
+      "marker": "DIV-C0496-L1754",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1789,
+      "text": "/// Controls how [`StatefulInteractiveElement::on_hover`] responds to key presses while the mouse",
+      "marker": "DIV-C0497-L1789",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1790,
+      "text": "/// is stationary.",
+      "marker": "DIV-C0498-L1790",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1793,
+      "text": "/// Use input-modality-aware hit testing. Keyboard input suppresses hover until the mouse moves",
+      "marker": "DIV-C0499-L1793",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1794,
+      "text": "/// again, unless pointer capture or an active mouse-down interaction keeps the listener hovered.",
+      "marker": "DIV-C0500-L1794",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1797,
+      "text": "/// Use hit testing even when the last input was from the keyboard. This changes only",
+      "marker": "DIV-C0501-L1797",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1798,
+      "text": "/// keyboard-modality filtering; all other [`StatefulInteractiveElement::on_hover`] behavior",
+      "marker": "DIV-C0502-L1798",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1799,
+      "text": "/// remains unchanged.",
+      "marker": "DIV-C0503-L1799",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1842,
+      "text": "/// Construct a new [`Div`] element",
+      "marker": "DIV-C0504-L1842",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1860,
+      "text": "/// Where a [`Div`]'s [`Interactivity`] lives. Divs built while a frame is drawn, which is",
+      "marker": "DIV-C0505-L1860",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1861,
+      "text": "/// nearly all of them, use the element arena so they don't each cost a heap allocation;",
+      "marker": "DIV-C0506-L1861",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1862,
+      "text": "/// the arena outlives every element built during the frame.",
+      "marker": "DIV-C0507-L1862",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1869,
+      "text": "/// Builds the `Interactivity` in place, since moving one in would copy over a kilobyte.",
+      "marker": "DIV-C0508-L1869",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1904,
+      "text": "/// A [`Div`] element, the all-in-one element for building complex UIs in GPUI",
+      "marker": "DIV-C0509-L1904",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1906,
+      "text": "// Kept out of line because builder methods move the `Div` by value on every call,",
+      "marker": "DIV-C0510-L1906",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1907,
+      "text": "// and `Interactivity` is over a kilobyte.",
+      "marker": "DIV-C0511-L1907",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1916,
+      "text": "/// Add a listener to be called when the children of this `Div` are prepainted.",
+      "marker": "DIV-C0512-L1916",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1917,
+      "text": "/// This allows you to store the [`Bounds`] of the children for later use.",
+      "marker": "DIV-C0513-L1917",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1926,
+      "text": "/// Add an image cache at the location of this div in the element tree.",
+      "marker": "DIV-C0514-L1926",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1932,
+      "text": "/// Specify a function that determines the order in which children are prepainted.",
+      "marker": "DIV-C0515-L1932",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1933,
+      "text": "///",
+      "marker": "DIV-C0516-L1933",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1934,
+      "text": "/// The function is called at prepaint time and should return a vector of child indices",
+      "marker": "DIV-C0517-L1934",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1935,
+      "text": "/// in the desired prepaint order. Each index should appear exactly once.",
+      "marker": "DIV-C0518-L1935",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1936,
+      "text": "///",
+      "marker": "DIV-C0519-L1936",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1937,
+      "text": "/// This is useful when the prepaint of one child affects state that another child reads.",
+      "marker": "DIV-C0520-L1937",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1938,
+      "text": "/// For example, in split editor views, the editor with an autoscroll request should",
+      "marker": "DIV-C0521-L1938",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1939,
+      "text": "/// be prepainted first so its scroll position update is visible to the other editor.",
+      "marker": "DIV-C0522-L1939",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1949,
+      "text": "/// A frame state for a `Div` element, which contains layout IDs for its children.",
+      "marker": "DIV-C0523-L1949",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1950,
+      "text": "///",
+      "marker": "DIV-C0524-L1950",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1951,
+      "text": "/// This struct is used internally by the `Div` element to manage the layout state of its children",
+      "marker": "DIV-C0525-L1951",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1952,
+      "text": "/// during the UI update cycle. It holds a small vector of `LayoutId` values, each corresponding to",
+      "marker": "DIV-C0526-L1952",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1953,
+      "text": "/// a child element of the `Div`. These IDs are used to query the layout engine for the computed",
+      "marker": "DIV-C0527-L1953",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1954,
+      "text": "/// bounds of the children after the layout phase is complete.",
+      "marker": "DIV-C0528-L1954",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1959,
+      "text": "/// Interactivity state displayed an manipulated in the inspector.",
+      "marker": "DIV-C0529-L1959",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1962,
+      "text": "/// The inspected element's base style. This is used for both inspecting and modifying the",
+      "marker": "DIV-C0530-L1962",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1963,
+      "text": "/// state. In the future it will make sense to separate the read and write, possibly tracking",
+      "marker": "DIV-C0531-L1963",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1964,
+      "text": "/// the modifications.",
+      "marker": "DIV-C0532-L1964",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1967,
+      "text": "/// Inspects the bounds of the element.",
+      "marker": "DIV-C0533-L1967",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 1969,
+      "text": "/// Size of the children of the element, or `bounds.size` if it has no children.",
+      "marker": "DIV-C0534-L1969",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2008,
+      "text": "// Nodes with `GenericContainer` should never be reported to accesskit.",
+      "marker": "DIV-C0535-L2008",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2009,
+      "text": "// Equivalent to an HTML div with no role.",
+      "marker": "DIV-C0536-L2009",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2125,
+      "text": "// skip children",
+      "marker": "DIV-C0537-L2125",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2181,
+      "text": "// skip children",
+      "marker": "DIV-C0538-L2181",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2220,
+      "text": "/// The interactivity struct. Powers all of the general-purpose",
+      "marker": "DIV-C0539-L2220",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2221,
+      "text": "/// interactivity in the `Div` element.",
+      "marker": "DIV-C0540-L2221",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2224,
+      "text": "/// The element ID of the element. In id is required to support a stateful subset of the interactivity such as on_click.",
+      "marker": "DIV-C0541-L2224",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2226,
+      "text": "/// Whether the element was clicked. This will only be present after layout.",
+      "marker": "DIV-C0542-L2226",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2228,
+      "text": "/// Whether the element was hovered. This will only be present after paint if an hitbox",
+      "marker": "DIV-C0543-L2228",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2229,
+      "text": "/// was created for the interactive element.",
+      "marker": "DIV-C0544-L2229",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2241,
+      "text": "/// The base style of the element, before any modifications are applied",
+      "marker": "DIV-C0545-L2241",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2242,
+      "text": "/// by focus, active, etc.",
+      "marker": "DIV-C0546-L2242",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2299,
+      "text": "/// Layout this element according to this interactivity state's configured styles",
+      "marker": "DIV-C0547-L2299",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2342,
+      "text": "// Ensure we store a focus handle in our element state if we're focusable.",
+      "marker": "DIV-C0548-L2342",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2343,
+      "text": "// If there's an explicit focus handle we're tracking, use that. Otherwise",
+      "marker": "DIV-C0549-L2343",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2344,
+      "text": "// create a new handle and store it in the element state, which lives for as",
+      "marker": "DIV-C0550-L2344",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2345,
+      "text": "// as frames contain an element with this id.",
+      "marker": "DIV-C0551-L2345",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2392,
+      "text": "/// Commit the bounds of this element according to this interactivity state's configured styles.",
+      "marker": "DIV-C0552-L2392",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2428,
+      "text": "// Focusable, but with no element id it can't have an",
+      "marker": "DIV-C0553-L2428",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2429,
+      "text": "// accessibility node, so screen readers fall back to the",
+      "marker": "DIV-C0554-L2429",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2430,
+      "text": "// whole window.",
+      "marker": "DIV-C0555-L2430",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2466,
+      "text": "// If there is no longer a tooltip builder, remove the active tooltip.",
+      "marker": "DIV-C0556-L2466",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2546,
+      "text": "// Scrolling to an item needs this frame's bounds and overflow.",
+      "marker": "DIV-C0557-L2546",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2547,
+      "text": "// What the handle remembers is from the last frame, and is",
+      "marker": "DIV-C0558-L2547",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2548,
+      "text": "// empty the first time the element is drawn.",
+      "marker": "DIV-C0559-L2548",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2560,
+      "text": "// Taffy lays the box out with the padding snapped to the device pixel",
+      "marker": "DIV-C0560-L2560",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2561,
+      "text": "// grid (`to_taffy`); recomputed unsnapped, e.g. py_1 at a fractional",
+      "marker": "DIV-C0561-L2561",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2562,
+      "text": "// rem size, it exceeds `bounds` and leaves the box scrollable by the",
+      "marker": "DIV-C0562-L2562",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2563,
+      "text": "// sub-pixel difference.",
+      "marker": "DIV-C0563-L2563",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2569,
+      "text": "// The floating point values produced by Taffy and ours often vary",
+      "marker": "DIV-C0564-L2569",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2570,
+      "text": "// slightly after ~5 decimal places. This can lead to cases where after",
+      "marker": "DIV-C0565-L2570",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2571,
+      "text": "// subtracting these, the container becomes scrollable for less than",
+      "marker": "DIV-C0566-L2571",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2572,
+      "text": "// 0.00000x pixels. As we generally don't benefit from a precision that",
+      "marker": "DIV-C0567-L2572",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2573,
+      "text": "// high for the maximum scroll, we round the scroll max to 2 decimal",
+      "marker": "DIV-C0568-L2573",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2574,
+      "text": "// places here.",
+      "marker": "DIV-C0569-L2574",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2579,
+      "text": "// Clamp scroll offset in case scroll max is smaller now (e.g., if children",
+      "marker": "DIV-C0570-L2579",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2580,
+      "text": "// were removed or the bounds became larger).",
+      "marker": "DIV-C0571-L2580",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2601,
+      "text": "/// Paint this element according to this interactivity state's configured styles",
+      "marker": "DIV-C0572-L2601",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2602,
+      "text": "/// and bind the element's mouse and keyboard events.",
+      "marker": "DIV-C0573-L2602",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2603,
+      "text": "///",
+      "marker": "DIV-C0574-L2603",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2604,
+      "text": "/// content_size is the size of the content of the element, which may be larger than the",
+      "marker": "DIV-C0575-L2604",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2605,
+      "text": "/// element's bounds if the element is scrollable.",
+      "marker": "DIV-C0576-L2605",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2606,
+      "text": "///",
+      "marker": "DIV-C0577-L2606",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2607,
+      "text": "/// the final computed style will be passed to the provided function, along",
+      "marker": "DIV-C0578-L2607",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2608,
+      "text": "/// with the current scroll offset",
+      "marker": "DIV-C0579-L2608",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2653,
+      "text": "// Register the container's own focus handle *inside* its",
+      "marker": "DIV-C0580-L2653",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2654,
+      "text": "// tab group, so that focusing the container and then",
+      "marker": "DIV-C0581-L2654",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2655,
+      "text": "// calling `focus_next` descends into this group's first",
+      "marker": "DIV-C0582-L2655",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2656,
+      "text": "// item. Inserting it before `with_tab_group` would give the",
+      "marker": "DIV-C0583-L2656",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2657,
+      "text": "// container a shallower tab path than its children; with",
+      "marker": "DIV-C0584-L2657",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2658,
+      "text": "// sibling groups every container would then sort ahead of",
+      "marker": "DIV-C0585-L2658",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2659,
+      "text": "// every item, and `focus_next` from a container would jump",
+      "marker": "DIV-C0586-L2659",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2660,
+      "text": "// to the first item in the whole window instead of its own.",
+      "marker": "DIV-C0587-L2660",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2873,
+      "text": "// If this element can be focused, register a mouse down listener",
+      "marker": "DIV-C0588-L2873",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2874,
+      "text": "// that will automatically transfer focus when hitting the element.",
+      "marker": "DIV-C0589-L2874",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2875,
+      "text": "// This behavior can be suppressed by using `cx.prevent_default()`.",
+      "marker": "DIV-C0590-L2875",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2884,
+      "text": "// If there is a parent that is also focusable, prevent it",
+      "marker": "DIV-C0591-L2884",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 2885,
+      "text": "// from transferring focus because we already did so.",
+      "marker": "DIV-C0592-L2885",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3126,
+      "text": "// Record the focus generation at which an enter/space key",
+      "marker": "DIV-C0593-L3126",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3127,
+      "text": "// down event happened on this element. The next key up",
+      "marker": "DIV-C0594-L3127",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3128,
+      "text": "// event will be mapped to a click event if both of the",
+      "marker": "DIV-C0595-L3128",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3129,
+      "text": "// following are true:",
+      "marker": "DIV-C0596-L3129",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3130,
+      "text": "// - no other key events happen in between",
+      "marker": "DIV-C0597-L3130",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3131,
+      "text": "// - the focus generation is the same (implying focus did not move)",
+      "marker": "DIV-C0598-L3131",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3132,
+      "text": "//",
+      "marker": "DIV-C0599-L3132",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3133,
+      "text": "// This design avoids an ABA problem that happens if you",
+      "marker": "DIV-C0600-L3133",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3134,
+      "text": "// store the focus handle that registered the keypress.",
+      "marker": "DIV-C0601-L3134",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3149,
+      "text": "// Press enter, space to trigger click, when the element is focused.",
+      "marker": "DIV-C0602-L3149",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3182,
+      "text": "// Releasing any other key mid-press means",
+      "marker": "DIV-C0603-L3182",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3183,
+      "text": "// this isn't a clean activation, so cancel",
+      "marker": "DIV-C0604-L3183",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3184,
+      "text": "// the pending keydown.",
+      "marker": "DIV-C0605-L3184",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3196,
+      "text": "// Clear the pending mouse down during the capture phase,",
+      "marker": "DIV-C0606-L3196",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3197,
+      "text": "// so that it happens even if another event handler stops",
+      "marker": "DIV-C0607-L3197",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3198,
+      "text": "// propagation.",
+      "marker": "DIV-C0608-L3198",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3205,
+      "text": "// Clear the pending mouse down event (without firing click handlers)",
+      "marker": "DIV-C0609-L3205",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3206,
+      "text": "// if the hitbox is not being hovered.",
+      "marker": "DIV-C0610-L3206",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3207,
+      "text": "// This avoids dragging elements that changed their position",
+      "marker": "DIV-C0611-L3207",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3208,
+      "text": "// immediately after being clicked.",
+      "marker": "DIV-C0612-L3208",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3209,
+      "text": "// See https://github.com/zed-industries/zed/issues/24600 for more details",
+      "marker": "DIV-C0613-L3209",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3214,
+      "text": "// Fire click handlers during the bubble phase.",
+      "marker": "DIV-C0614-L3214",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3287,
+      "text": "// The pointer can leave the window without a final MouseMove, so also",
+      "marker": "DIV-C0615-L3287",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3288,
+      "text": "// clear hover on MouseExited.",
+      "marker": "DIV-C0616-L3288",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3314,
+      "text": "// Use bounds instead of testing hitbox since this is called during prepaint.",
+      "marker": "DIV-C0617-L3314",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3342,
+      "text": "// We unconditionally bind both the mouse up and mouse down active state handlers",
+      "marker": "DIV-C0618-L3342",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3343,
+      "text": "// Because we might not get a chance to render a frame before the mouse up event arrives.",
+      "marker": "DIV-C0619-L3343",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3498,
+      "text": "/// Compute the visual style for this element, based on the current bounds and the element's state.",
+      "marker": "DIV-C0620-L3498",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3514,
+      "text": "/// Called from internal methods that have already called with_element_state.",
+      "marker": "DIV-C0621-L3514",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3715,
+      "text": "/// The per-frame state of an interactive element. Used for tracking stateful interactions like clicks",
+      "marker": "DIV-C0622-L3715",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3716,
+      "text": "/// and scroll offsets.",
+      "marker": "DIV-C0623-L3716",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3724,
+      "text": "/// Set to the window's [`focus_generation`](crate::Window::focus_generation)",
+      "marker": "DIV-C0624-L3724",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3725,
+      "text": "/// when an Enter/Space keydown is received while this element is focused,",
+      "marker": "DIV-C0625-L3725",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3726,
+      "text": "/// recording that we are waiting for the matching keyup to fire a keyboard",
+      "marker": "DIV-C0626-L3726",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3727,
+      "text": "/// click. On keyup the click only fires if the stored generation still",
+      "marker": "DIV-C0627-L3727",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3728,
+      "text": "/// matches the window's current one, i.e. focus never moved during the",
+      "marker": "DIV-C0628-L3728",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3729,
+      "text": "/// press (mirroring the browser clearing a control's pressed state on",
+      "marker": "DIV-C0629-L3729",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3730,
+      "text": "/// blur). `None` means no activation key is pending.",
+      "marker": "DIV-C0630-L3730",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3738,
+      "text": "/// Whether or not the element or a group that contains it is clicked by the mouse.",
+      "marker": "DIV-C0631-L3738",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3741,
+      "text": "/// True if this element's group has been clicked, false otherwise",
+      "marker": "DIV-C0632-L3741",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3744,
+      "text": "/// True if this element has been clicked, false otherwise",
+      "marker": "DIV-C0633-L3744",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3754,
+      "text": "/// Whether or not the element or a group that contains it is hovered.",
+      "marker": "DIV-C0634-L3754",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3757,
+      "text": "/// True if this element's group is hovered, false otherwise",
+      "marker": "DIV-C0635-L3757",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3760,
+      "text": "/// True if this element is hovered, false otherwise",
+      "marker": "DIV-C0636-L3760",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3765,
+      "text": "/// Currently delaying before showing the tooltip.",
+      "marker": "DIV-C0637-L3765",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3767,
+      "text": "/// Tooltip is visible, element was hovered or for hoverable tooltips, the tooltip was hovered.",
+      "marker": "DIV-C0638-L3767",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3772,
+      "text": "/// Tooltip is visible and hoverable, but the mouse is no longer hovering. Currently delaying",
+      "marker": "DIV-C0639-L3772",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3773,
+      "text": "/// before hiding it.",
+      "marker": "DIV-C0640-L3773",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3912,
+      "text": "/// Handles displaying tooltips when an element is hovered.",
+      "marker": "DIV-C0641-L3912",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3913,
+      "text": "///",
+      "marker": "DIV-C0642-L3913",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3914,
+      "text": "/// The mouse hovering logic also relies on being called from window prepaint in order to handle the",
+      "marker": "DIV-C0643-L3914",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3915,
+      "text": "/// case where the element the tooltip is on is not rendered - in that case its mouse listeners are",
+      "marker": "DIV-C0644-L3915",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3916,
+      "text": "/// also not registered. During window prepaint, the hitbox information is not available, so",
+      "marker": "DIV-C0645-L3916",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3917,
+      "text": "/// `check_is_hovered_during_prepaint` is used which bases the check off of the absolute bounds of",
+      "marker": "DIV-C0646-L3917",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3918,
+      "text": "/// the element.",
+      "marker": "DIV-C0647-L3918",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3919,
+      "text": "///",
+      "marker": "DIV-C0648-L3919",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3920,
+      "text": "/// TODO: There's a minor bug due to the use of absolute bounds while checking during prepaint - it",
+      "marker": "DIV-C0649-L3920",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3921,
+      "text": "/// does not know if the hitbox is occluded. In the case where a tooltip gets displayed and then",
+      "marker": "DIV-C0650-L3921",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3922,
+      "text": "/// gets occluded after display, it will stick around until the mouse exits the hover bounds.",
+      "marker": "DIV-C0651-L3922",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3935,
+      "text": "// Separates logic for what mutation should occur from applying it, to avoid overlapping",
+      "marker": "DIV-C0652-L3935",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3936,
+      "text": "// RefCell borrows.",
+      "marker": "DIV-C0653-L3936",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 3987,
+      "text": "// Cancel waiting to show tooltip when it is no longer hovered.",
+      "marker": "DIV-C0654-L3987",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4067,
+      "text": "/// Returns a callback which will be called by window prepaint to update tooltip visibility. The",
+      "marker": "DIV-C0655-L4067",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4068,
+      "text": "/// purpose of doing this logic here instead of the mouse move handler is that the mouse move",
+      "marker": "DIV-C0656-L4068",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4069,
+      "text": "/// handler won't get called when the element is not painted (e.g. via use of `visible_on_hover`).",
+      "marker": "DIV-C0657-L4069",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4078,
+      "text": "// Separates logic for what mutation should occur from applying it, to avoid overlapping RefCell",
+      "marker": "DIV-C0658-L4078",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4079,
+      "text": "// borrows.",
+      "marker": "DIV-C0659-L4079",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4137,
+      "text": "// Cancel waiting to hide tooltip when it becomes hovered.",
+      "marker": "DIV-C0660-L4137",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4175,
+      "text": "/// A wrapper around an element that can store state, produced after assigning an ElementId.",
+      "marker": "DIV-C0661-L4175",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4290,
+      "text": "/// Represents an element that can be scrolled *to* in its parent element.",
+      "marker": "DIV-C0662-L4290",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4291,
+      "text": "/// Contrary to [ScrollHandle::scroll_to_active_item], an anchored element does not have to be an immediate child of the parent.",
+      "marker": "DIV-C0663-L4291",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4299,
+      "text": "/// Creates a [ScrollAnchor] associated with a given [ScrollHandle].",
+      "marker": "DIV-C0664-L4299",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4306,
+      "text": "/// Request scroll to this item on the next frame.",
+      "marker": "DIV-C0665-L4306",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4343,
+      "text": "/// A handle to the scrollable aspects of an element.",
+      "marker": "DIV-C0666-L4343",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4344,
+      "text": "/// Used for accessing scroll state, like the current scroll offset,",
+      "marker": "DIV-C0667-L4344",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4345,
+      "text": "/// and for mutating the scroll state, like scrolling to a specific child.",
+      "marker": "DIV-C0668-L4345",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4356,
+      "text": "/// Construct a new scroll handle.",
+      "marker": "DIV-C0669-L4356",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4361,
+      "text": "/// Get the current scroll offset.",
+      "marker": "DIV-C0670-L4361",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4366,
+      "text": "/// Get the maximum scroll offset.",
+      "marker": "DIV-C0671-L4366",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4371,
+      "text": "/// Get the top child that's scrolled into view.",
+      "marker": "DIV-C0672-L4371",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4390,
+      "text": "/// Get the bottom child that's scrolled into view.",
+      "marker": "DIV-C0673-L4390",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4409,
+      "text": "/// Return the bounds into which this child is painted",
+      "marker": "DIV-C0674-L4409",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4414,
+      "text": "/// Get the bounds for a specific child.",
+      "marker": "DIV-C0675-L4414",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4419,
+      "text": "/// Update [ScrollHandleState]'s active item for scrolling to in prepaint",
+      "marker": "DIV-C0676-L4419",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4428,
+      "text": "/// Update [ScrollHandleState]'s active item for scrolling to in prepaint",
+      "marker": "DIV-C0677-L4428",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4429,
+      "text": "/// This scrolls the minimal amount to ensure that the child is the first visible element",
+      "marker": "DIV-C0678-L4429",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4438,
+      "text": "/// Scrolls the minimal amount to either ensure that the child is",
+      "marker": "DIV-C0679-L4438",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4439,
+      "text": "/// fully visible or the top element of the view depends on the",
+      "marker": "DIV-C0680-L4439",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4440,
+      "text": "/// scroll strategy",
+      "marker": "DIV-C0681-L4440",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4489,
+      "text": "/// Scrolls to the bottom.",
+      "marker": "DIV-C0682-L4489",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4495,
+      "text": "/// Set the offset explicitly. The offset is the distance from the top left of the",
+      "marker": "DIV-C0683-L4495",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4496,
+      "text": "/// parent container to the top left of the first child.",
+      "marker": "DIV-C0684-L4496",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4497,
+      "text": "/// As you scroll further down the offset becomes more negative.",
+      "marker": "DIV-C0685-L4497",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4503,
+      "text": "/// Get the logical scroll top, based on a child index and a pixel offset.",
+      "marker": "DIV-C0686-L4503",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4518,
+      "text": "/// Get the logical scroll bottom, based on a child index and a pixel offset.",
+      "marker": "DIV-C0687-L4518",
+      "v_file": "gpuidiv/source_comments.v"
+    },
+    {
+      "source_line": 4533,
+      "text": "/// Get the count of children for scrollable item.",
+      "marker": "DIV-C0688-L4533",
+      "v_file": "gpuidiv/source_comments.v"
+    }
+  ]
+}

@@ -27,7 +27,8 @@ pub fn (mut handle ScrollHandle) drop() { drop_scroll_handle(mut handle) }
 fn drop_scroll_handle(mut handle ScrollHandle) { handle.core.drop() }
 @[markused]
 fn (mut core ScrollCore) drop() {
-	lock core.state { core.state.child_bounds.clear() }
+	lock core.state { core.state.child_bounds.clear()
+		unsafe { core.state.child_bounds.free() } }
 }
 
 pub fn new_scroll_anchor(handle ScrollHandle) ScrollAnchor {
@@ -64,6 +65,9 @@ fn (mut core TooltipCore) drop() {
 		core.state.task.clear()
 		core.state.view.clear()
 		core.state.pending.clear()
+		unsafe { core.state.task.free()
+			core.state.view.free()
+			core.state.pending.free() }
 	}
 }
 
@@ -80,7 +84,9 @@ fn drop_element_state(mut state ElementState) { state.core.drop()
 @[markused]
 fn (mut core StateCore) drop() {
 	lock core.state { core.state.focus.clear()
-		core.state.scroll.clear() }
+		core.state.scroll.clear()
+		unsafe { core.state.focus.free()
+			core.state.scroll.free() } }
 }
 pub fn (state &ElementState) snapshot() StateSnapshot {
 	core := state.core.get()

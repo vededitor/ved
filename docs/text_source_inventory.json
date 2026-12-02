@@ -1,0 +1,2693 @@
+{
+  "functions": [
+    {
+      "rust_owner": "impl Display for BufferId",
+      "rust_name": "fmt",
+      "source_line": 75,
+      "end_line": 77,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<NonZeroU64> for BufferId",
+      "rust_name": "from",
+      "source_line": 81,
+      "end_line": 83,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferId",
+      "rust_name": "new",
+      "source_line": 87,
+      "end_line": 91,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferId",
+      "rust_name": "next",
+      "source_line": 93,
+      "end_line": 99,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferId",
+      "rust_name": "to_proto",
+      "source_line": 101,
+      "end_line": 103,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<BufferId> for u64",
+      "rust_name": "from",
+      "source_line": 107,
+      "end_line": 109,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Transaction",
+      "rust_name": "merge_in",
+      "source_line": 142,
+      "end_line": 144,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HistoryEntry",
+      "rust_name": "transaction_id",
+      "source_line": 148,
+      "end_line": 150,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Ord for InsertionSlice",
+      "rust_name": "cmp",
+      "source_line": 175,
+      "end_line": 196,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PartialOrd for InsertionSlice",
+      "rust_name": "partial_cmp",
+      "source_line": 200,
+      "end_line": 202,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl InsertionSlice",
+      "rust_name": "from_fragment",
+      "source_line": 206,
+      "end_line": 214,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "new",
+      "source_line": 218,
+      "end_line": 232,
+      "test_only": false,
+      "body_comments": [
+        "// Don't group transactions in tests unless we opt in, because it's a footgun."
+      ]
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "push",
+      "source_line": 234,
+      "end_line": 236,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "start_transaction",
+      "source_line": 238,
+      "end_line": 261,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "end_transaction",
+      "source_line": 263,
+      "end_line": 286,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "group",
+      "source_line": 288,
+      "end_line": 304,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "group_until",
+      "source_line": 306,
+      "end_line": 318,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "group_trailing",
+      "source_line": 320,
+      "end_line": 337,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "finalize_last_transaction",
+      "source_line": 339,
+      "end_line": 345,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "push_transaction",
+      "source_line": 347,
+      "end_line": 355,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "push_empty_transaction",
+      "source_line": 357,
+      "end_line": 388,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "push_undo",
+      "source_line": 390,
+      "end_line": 396,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "pop_undo",
+      "source_line": 398,
+      "end_line": 406,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "remove_from_undo",
+      "source_line": 408,
+      "end_line": 418,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "remove_from_undo_until",
+      "source_line": 420,
+      "end_line": 433,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "forget",
+      "source_line": 435,
+      "end_line": 452,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "transaction",
+      "source_line": 454,
+      "end_line": 465,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "transaction_mut",
+      "source_line": 467,
+      "end_line": 478,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "merge_transactions",
+      "source_line": 480,
+      "end_line": 486,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "pop_redo",
+      "source_line": 488,
+      "end_line": 496,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl History",
+      "rust_name": "remove_from_redo",
+      "source_line": 498,
+      "end_line": 511,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<D> Edit<D>\nwhere\n    D: PartialEq,",
+      "rust_name": "is_empty",
+      "source_line": 535,
+      "end_line": 537,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<D, DDelta> Edit<D>\nwhere\n    D: Sub<D, Output = DDelta> + Copy,",
+      "rust_name": "old_len",
+      "source_line": 544,
+      "end_line": 546,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<D, DDelta> Edit<D>\nwhere\n    D: Sub<D, Output = DDelta> + Copy,",
+      "rust_name": "new_len",
+      "source_line": 548,
+      "end_line": 550,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<D1, D2> Edit<(D1, D2)>",
+      "rust_name": "flatten",
+      "source_line": 554,
+      "end_line": 565,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, FragmentSummary> for FragmentTextSummary",
+      "rust_name": "zero",
+      "source_line": 595,
+      "end_line": 597,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, FragmentSummary> for FragmentTextSummary",
+      "rust_name": "add_summary",
+      "source_line": 599,
+      "end_line": 602,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineIndent",
+      "rust_name": "from_chunks",
+      "source_line": 648,
+      "end_line": 675,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineIndent",
+      "rust_name": "spaces",
+      "source_line": 677,
+      "end_line": 684,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineIndent",
+      "rust_name": "tabs",
+      "source_line": 686,
+      "end_line": 693,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineIndent",
+      "rust_name": "is_line_empty",
+      "source_line": 695,
+      "end_line": 698,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineIndent",
+      "rust_name": "is_line_blank",
+      "source_line": 700,
+      "end_line": 703,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineIndent",
+      "rust_name": "raw_len",
+      "source_line": 705,
+      "end_line": 708,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineIndent",
+      "rust_name": "len",
+      "source_line": 710,
+      "end_line": 713,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<&str> for LineIndent",
+      "rust_name": "from",
+      "source_line": 717,
+      "end_line": 719,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FromIterator<char> for LineIndent",
+      "rust_name": "from_iter",
+      "source_line": 723,
+      "end_line": 744,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "new",
+      "source_line": 748,
+      "end_line": 753,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "new_normalized",
+      "source_line": 755,
+      "end_line": 827,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "version",
+      "source_line": 829,
+      "end_line": 831,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "snapshot",
+      "source_line": 833,
+      "end_line": 835,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "into_snapshot",
+      "source_line": 837,
+      "end_line": 839,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "branch",
+      "source_line": 841,
+      "end_line": 852,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "replica_id",
+      "source_line": 854,
+      "end_line": 856,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "remote_id",
+      "source_line": 858,
+      "end_line": 860,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "deferred_ops_len",
+      "source_line": 862,
+      "end_line": 864,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "transaction_group_interval",
+      "source_line": 866,
+      "end_line": 868,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "edit",
+      "source_line": 870,
+      "end_line": 890,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "apply_local_edit",
+      "source_line": 892,
+      "end_line": 903,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_line_ending",
+      "source_line": 905,
+      "end_line": 907,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "apply_ops",
+      "source_line": 909,
+      "end_line": 922,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "apply_op",
+      "source_line": 924,
+      "end_line": 955,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "apply_remote_edit",
+      "source_line": 957,
+      "end_line": 1150,
+      "test_only": false,
+      "body_comments": [
+        "// If the current fragment ends before this range, then jump ahead to the first fragment",
+        "// that extends past the start of this range, reusing any intervening fragments.",
+        "// If the current fragment has been partially consumed, then consume the rest of it",
+        "// and advance to the next fragment before slicing.",
+        "// If we are at the end of a non-concurrent fragment, advance to the next one.",
+        "// Skip over insertions that are concurrent to this edit, but have a higher lamport",
+        "// timestamp.",
+        "// Preserve any portion of the current fragment that precedes this range.",
+        "// Insert the new text before any existing fragments within the range.",
+        "// Advance through every fragment that intersects this range, marking the intersecting",
+        "// portions as deleted.",
+        "// If the current fragment has been partially consumed, then consume the rest of it",
+        "// and advance to the next fragment before slicing."
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "fragment_ids_for_edits",
+      "source_line": 1152,
+      "end_line": 1219,
+      "test_only": false,
+      "body_comments": [
+        "// Get all of the insertion slices changed by the given edits.",
+        "// Get all of the fragments corresponding to these insertion slices."
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "apply_undo",
+      "source_line": 1221,
+      "end_line": 1274,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "flush_deferred_ops",
+      "source_line": 1276,
+      "end_line": 1288,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "can_apply_op",
+      "source_line": 1290,
+      "end_line": 1299,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "has_deferred_ops",
+      "source_line": 1301,
+      "end_line": 1303,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "peek_undo_stack",
+      "source_line": 1305,
+      "end_line": 1307,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "peek_redo_stack",
+      "source_line": 1309,
+      "end_line": 1311,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "start_transaction",
+      "source_line": 1313,
+      "end_line": 1315,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "start_transaction_at",
+      "source_line": 1317,
+      "end_line": 1320,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "end_transaction",
+      "source_line": 1322,
+      "end_line": 1324,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "end_transaction_at",
+      "source_line": 1326,
+      "end_line": 1334,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "finalize_last_transaction",
+      "source_line": 1336,
+      "end_line": 1338,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "group_until_transaction",
+      "source_line": 1340,
+      "end_line": 1342,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "base_text",
+      "source_line": 1344,
+      "end_line": 1346,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "operations",
+      "source_line": 1348,
+      "end_line": 1350,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "undo",
+      "source_line": 1352,
+      "end_line": 1361,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "undo_transaction",
+      "source_line": 1363,
+      "end_line": 1370,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "undo_to_transaction",
+      "source_line": 1372,
+      "end_line": 1384,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "forget_transaction",
+      "source_line": 1386,
+      "end_line": 1388,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "get_transaction",
+      "source_line": 1390,
+      "end_line": 1392,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "merge_transactions",
+      "source_line": 1394,
+      "end_line": 1396,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "redo",
+      "source_line": 1398,
+      "end_line": 1407,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "redo_to_transaction",
+      "source_line": 1409,
+      "end_line": 1421,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "undo_or_redo",
+      "source_line": 1423,
+      "end_line": 1432,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "undo_operations",
+      "source_line": 1434,
+      "end_line": 1445,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "push_transaction",
+      "source_line": 1447,
+      "end_line": 1449,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "push_empty_transaction",
+      "source_line": 1451,
+      "end_line": 1467,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "edited_ranges_for_transaction_id",
+      "source_line": 1469,
+      "end_line": 1480,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "edited_ranges_for_edit_ids",
+      "source_line": 1482,
+      "end_line": 1536,
+      "test_only": false,
+      "body_comments": [
+        "// get fragment ranges",
+        "// combine adjacent ranges",
+        "// convert to the desired text dimension."
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "edited_ranges_for_transaction",
+      "source_line": 1538,
+      "end_line": 1546,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "subscribe",
+      "source_line": 1548,
+      "end_line": 1550,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "wait_for_edits",
+      "source_line": 1552,
+      "end_line": 1573,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "wait_for_anchors",
+      "source_line": 1575,
+      "end_line": 1599,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "wait_for_version",
+      "source_line": 1601,
+      "end_line": 1619,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "give_up_waiting",
+      "source_line": 1621,
+      "end_line": 1624,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "resolve_edit",
+      "source_line": 1626,
+      "end_line": 1635,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_group_interval",
+      "source_line": 1637,
+      "end_line": 1639,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "snapshot_with_edits",
+      "source_line": 1641,
+      "end_line": 1668,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "fast_forward",
+      "source_line": 1670,
+      "end_line": 1678,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "edit_via_marked_text",
+      "source_line": 1690,
+      "end_line": 1693,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "edits_for_marked_text",
+      "source_line": 1696,
+      "end_line": 1740,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "check_invariants",
+      "source_line": 1742,
+      "end_line": 1787,
+      "test_only": true,
+      "body_comments": [
+        "// Ensure every fragment is ordered by locator in the fragment tree and corresponds",
+        "// to an insertion fragment in the insertions tree."
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "random_byte_range",
+      "source_line": 1789,
+      "end_line": 1793,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "get_random_edits",
+      "source_line": 1795,
+      "end_line": 1819,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "randomly_edit",
+      "source_line": 1821,
+      "end_line": 1843,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "randomly_undo_redo",
+      "source_line": 1845,
+      "end_line": 1861,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_fragments_for_insertion",
+      "source_line": 1864,
+      "end_line": 1905,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Deref for Buffer",
+      "rust_name": "deref",
+      "source_line": 1910,
+      "end_line": 1912,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "apply_edit_internal",
+      "source_line": 1916,
+      "end_line": 2070,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "as_rope",
+      "source_line": 2072,
+      "end_line": 2074,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "rope_for_version",
+      "source_line": 2076,
+      "end_line": 2117,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "remote_id",
+      "source_line": 2119,
+      "end_line": 2121,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "replica_id",
+      "source_line": 2123,
+      "end_line": 2125,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "row_count",
+      "source_line": 2127,
+      "end_line": 2129,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "len",
+      "source_line": 2131,
+      "end_line": 2133,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "is_empty",
+      "source_line": 2135,
+      "end_line": 2137,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "chars",
+      "source_line": 2139,
+      "end_line": 2141,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "chars_for_range",
+      "source_line": 2143,
+      "end_line": 2145,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "reversed_chars_for_range",
+      "source_line": 2147,
+      "end_line": 2153,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "contains_str_at",
+      "source_line": 2155,
+      "end_line": 2167,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "common_prefix_at",
+      "source_line": 2169,
+      "end_line": 2191,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "text",
+      "source_line": 2193,
+      "end_line": 2195,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "text_with_line_endings",
+      "source_line": 2197,
+      "end_line": 2199,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "line_ending",
+      "source_line": 2201,
+      "end_line": 2203,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "deleted_text",
+      "source_line": 2205,
+      "end_line": 2207,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "text_summary",
+      "source_line": 2209,
+      "end_line": 2211,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "max_point",
+      "source_line": 2213,
+      "end_line": 2215,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "max_point_utf16",
+      "source_line": 2217,
+      "end_line": 2219,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "point_to_offset",
+      "source_line": 2221,
+      "end_line": 2223,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "point_to_offset_utf16",
+      "source_line": 2225,
+      "end_line": 2227,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "point_utf16_to_offset_utf16",
+      "source_line": 2229,
+      "end_line": 2231,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "point_utf16_to_offset",
+      "source_line": 2233,
+      "end_line": 2235,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "unclipped_point_utf16_to_offset",
+      "source_line": 2237,
+      "end_line": 2239,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "unclipped_point_utf16_to_point",
+      "source_line": 2241,
+      "end_line": 2243,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "offset_utf16_to_offset",
+      "source_line": 2245,
+      "end_line": 2247,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "offset_to_offset_utf16",
+      "source_line": 2249,
+      "end_line": 2251,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "offset_to_point",
+      "source_line": 2253,
+      "end_line": 2255,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "offset_to_point_utf16",
+      "source_line": 2257,
+      "end_line": 2259,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "point_to_point_utf16",
+      "source_line": 2261,
+      "end_line": 2263,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "point_utf16_to_point",
+      "source_line": 2265,
+      "end_line": 2267,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "version",
+      "source_line": 2269,
+      "end_line": 2271,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "chars_at",
+      "source_line": 2273,
+      "end_line": 2276,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "reversed_chars_at",
+      "source_line": 2278,
+      "end_line": 2281,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "reversed_chunks_in_range",
+      "source_line": 2283,
+      "end_line": 2286,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "bytes_in_range",
+      "source_line": 2288,
+      "end_line": 2292,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "reversed_bytes_in_range",
+      "source_line": 2294,
+      "end_line": 2298,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "text_for_range",
+      "source_line": 2300,
+      "end_line": 2304,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "line_len",
+      "source_line": 2306,
+      "end_line": 2314,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "point_from_external_input",
+      "source_line": 2316,
+      "end_line": 2345,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "line_indents_in_row_range",
+      "source_line": 2347,
+      "end_line": 2367,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "reversed_line_indents_in_row_range",
+      "source_line": 2369,
+      "end_line": 2412,
+      "test_only": false,
+      "body_comments": [
+        "// Move the cursor to the start of the last line if it's not empty."
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "line_indent_for_row",
+      "source_line": 2414,
+      "end_line": 2416,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "is_line_blank",
+      "source_line": 2418,
+      "end_line": 2421,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "text_summary_for_range",
+      "source_line": 2423,
+      "end_line": 2430,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "summaries_for_anchors",
+      "source_line": 2432,
+      "end_line": 2440,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "summaries_for_anchors_with_payload",
+      "source_line": 2442,
+      "end_line": 2451,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "summaries_for_anchors_unordered",
+      "source_line": 2453,
+      "end_line": 2465,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "summaries_for_anchors_with_payload_impl",
+      "source_line": 2467,
+      "end_line": 2535,
+      "test_only": false,
+      "body_comments": [
+        "// TODO verbose debug because we are seeing is_max return false unexpectedly,",
+        "// remove this once that is understood and fixed",
+        "// The cursor's start locator belongs to the preceding fragment."
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "summary_for_anchor",
+      "source_line": 2537,
+      "end_line": 2548,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "offset_for_anchor",
+      "source_line": 2550,
+      "end_line": 2584,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "panic_bad_anchor",
+      "source_line": 2587,
+      "end_line": 2604,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "fragment_id_for_anchor",
+      "source_line": 2606,
+      "end_line": 2609,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "try_fragment_id_for_anchor",
+      "source_line": 2611,
+      "end_line": 2623,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "try_find_fragment",
+      "source_line": 2625,
+      "end_line": 2649,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "anchor_range_inside",
+      "source_line": 2651,
+      "end_line": 2654,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "anchor_range_outside",
+      "source_line": 2656,
+      "end_line": 2659,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "anchor_before",
+      "source_line": 2661,
+      "end_line": 2664,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "anchor_after",
+      "source_line": 2666,
+      "end_line": 2669,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "anchor_at",
+      "source_line": 2671,
+      "end_line": 2673,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "anchor_at_offset",
+      "source_line": 2675,
+      "end_line": 2710,
+      "test_only": false,
+      "body_comments": [
+        "// We got a bad offset, likely out of bounds"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "can_resolve",
+      "source_line": 2712,
+      "end_line": 2715,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "clip_offset",
+      "source_line": 2717,
+      "end_line": 2719,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "clip_point",
+      "source_line": 2721,
+      "end_line": 2723,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "clip_offset_utf16",
+      "source_line": 2725,
+      "end_line": 2727,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "clip_point_utf16",
+      "source_line": 2729,
+      "end_line": 2731,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "edits_since",
+      "source_line": 2733,
+      "end_line": 2744,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "anchored_edits_since",
+      "source_line": 2746,
+      "end_line": 2757,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "edits_since_in_range",
+      "source_line": 2759,
+      "end_line": 2769,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "anchored_edits_since_in_range",
+      "source_line": 2771,
+      "end_line": 2820,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "has_edits_since_in_range",
+      "source_line": 2822,
+      "end_line": 2845,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "has_edits_since",
+      "source_line": 2847,
+      "end_line": 2863,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "range_to_version",
+      "source_line": 2865,
+      "end_line": 2868,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "offsets_to_version",
+      "source_line": 2870,
+      "end_line": 2899,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "debug",
+      "source_line": 2905,
+      "end_line": 2911,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "debug_with_key",
+      "source_line": 2917,
+      "end_line": 2931,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FragmentBuilder",
+      "rust_name": "new",
+      "source_line": 2949,
+      "end_line": 2956,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FragmentBuilder",
+      "rust_name": "append",
+      "source_line": 2957,
+      "end_line": 2962,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FragmentBuilder",
+      "rust_name": "push",
+      "source_line": 2963,
+      "end_line": 2970,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FragmentBuilder",
+      "rust_name": "to_sum_tree",
+      "source_line": 2971,
+      "end_line": 2990,
+      "test_only": false,
+      "body_comments": [
+        "// Appending a `Tree` chunk only touches the right spine and grafts the",
+        "// subtree by cloning `Arc`s, so the untouched regions stay shared with",
+        "// the previous fragment tree. `Loose` runs (newly inserted or rewritten",
+        "// fragments) are built in one pass, parallelizing the large ones."
+      ]
+    },
+    {
+      "rust_owner": "impl FragmentBuilder",
+      "rust_name": "summary",
+      "source_line": 2991,
+      "end_line": 2993,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> RopeBuilder<'a>",
+      "rust_name": "new",
+      "source_line": 3004,
+      "end_line": 3011,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> RopeBuilder<'a>",
+      "rust_name": "append",
+      "source_line": 3013,
+      "end_line": 3016,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> RopeBuilder<'a>",
+      "rust_name": "push_fragment",
+      "source_line": 3018,
+      "end_line": 3021,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> RopeBuilder<'a>",
+      "rust_name": "push",
+      "source_line": 3023,
+      "end_line": 3036,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> RopeBuilder<'a>",
+      "rust_name": "push_str",
+      "source_line": 3038,
+      "end_line": 3040,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> RopeBuilder<'a>",
+      "rust_name": "finish",
+      "source_line": 3042,
+      "end_line": 3046,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<D: TextDimension + Ord, F: FnMut(&FragmentSummary) -> bool> Iterator for Edits<'_, D, F>",
+      "rust_name": "next",
+      "source_line": 3052,
+      "end_line": 3153,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fragment",
+      "rust_name": "is_visible",
+      "source_line": 3157,
+      "end_line": 3159,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fragment",
+      "rust_name": "was_visible",
+      "source_line": 3161,
+      "end_line": 3167,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::Item for Fragment",
+      "rust_name": "summary",
+      "source_line": 3173,
+      "end_line": 3207,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::Summary for FragmentSummary",
+      "rust_name": "zero",
+      "source_line": 3213,
+      "end_line": 3215,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::Summary for FragmentSummary",
+      "rust_name": "add_summary",
+      "source_line": 3217,
+      "end_line": 3226,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for FragmentSummary",
+      "rust_name": "default",
+      "source_line": 3230,
+      "end_line": 3238,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::Item for InsertionFragment",
+      "rust_name": "summary",
+      "source_line": 3244,
+      "end_line": 3249,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::KeyedItem for InsertionFragment",
+      "rust_name": "key",
+      "source_line": 3255,
+      "end_line": 3257,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl InsertionFragment",
+      "rust_name": "new",
+      "source_line": 3261,
+      "end_line": 3267,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl InsertionFragment",
+      "rust_name": "insert_new",
+      "source_line": 3269,
+      "end_line": 3271,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::ContextLessSummary for InsertionFragmentKey",
+      "rust_name": "zero",
+      "source_line": 3275,
+      "end_line": 3280,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::ContextLessSummary for InsertionFragmentKey",
+      "rust_name": "add_summary",
+      "source_line": 3282,
+      "end_line": 3284,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ops::AddAssign<usize> for FullOffset",
+      "rust_name": "add_assign",
+      "source_line": 3291,
+      "end_line": 3293,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ops::Add<usize> for FullOffset",
+      "rust_name": "add",
+      "source_line": 3299,
+      "end_line": 3302,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ops::Sub for FullOffset",
+      "rust_name": "sub",
+      "source_line": 3308,
+      "end_line": 3310,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::Dimension<'_, FragmentSummary> for usize",
+      "rust_name": "zero",
+      "source_line": 3314,
+      "end_line": 3316,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::Dimension<'_, FragmentSummary> for usize",
+      "rust_name": "add_summary",
+      "source_line": 3318,
+      "end_line": 3320,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::Dimension<'_, FragmentSummary> for FullOffset",
+      "rust_name": "zero",
+      "source_line": 3324,
+      "end_line": 3326,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::Dimension<'_, FragmentSummary> for FullOffset",
+      "rust_name": "add_summary",
+      "source_line": 3328,
+      "end_line": 3330,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, FragmentSummary> for Option<&'a Locator>",
+      "rust_name": "zero",
+      "source_line": 3334,
+      "end_line": 3336,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, FragmentSummary> for Option<&'a Locator>",
+      "rust_name": "add_summary",
+      "source_line": 3338,
+      "end_line": 3340,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::SeekTarget<'_, FragmentSummary, FragmentTextSummary> for usize",
+      "rust_name": "cmp",
+      "source_line": 3344,
+      "end_line": 3350,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl VersionedFullOffset",
+      "rust_name": "full_offset",
+      "source_line": 3360,
+      "end_line": 3366,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for VersionedFullOffset",
+      "rust_name": "default",
+      "source_line": 3370,
+      "end_line": 3372,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, FragmentSummary> for VersionedFullOffset",
+      "rust_name": "zero",
+      "source_line": 3376,
+      "end_line": 3378,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, FragmentSummary> for VersionedFullOffset",
+      "rust_name": "add_summary",
+      "source_line": 3380,
+      "end_line": 3389,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::SeekTarget<'_, FragmentSummary, Self> for VersionedFullOffset",
+      "rust_name": "cmp",
+      "source_line": 3393,
+      "end_line": 3399,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Operation",
+      "rust_name": "replica_id",
+      "source_line": 3403,
+      "end_line": 3405,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Operation",
+      "rust_name": "timestamp",
+      "source_line": 3407,
+      "end_line": 3412,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Operation",
+      "rust_name": "as_edit",
+      "source_line": 3414,
+      "end_line": 3419,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Operation",
+      "rust_name": "is_edit",
+      "source_line": 3421,
+      "end_line": 3423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl operation_queue::Operation for Operation",
+      "rust_name": "lamport_timestamp",
+      "source_line": 3427,
+      "end_line": 3432,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ToOffset",
+      "rust_name": "to_offset",
+      "source_line": 3436,
+      "end_line": 3436,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait ToOffset",
+      "rust_name": "to_next_offset",
+      "source_line": 3437,
+      "end_line": 3442,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ToOffset",
+      "rust_name": "to_previous_offset",
+      "source_line": 3443,
+      "end_line": 3448,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToOffset for Point",
+      "rust_name": "to_offset",
+      "source_line": 3453,
+      "end_line": 3455,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToOffset for usize",
+      "rust_name": "to_offset",
+      "source_line": 3460,
+      "end_line": 3469,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToOffset for Anchor",
+      "rust_name": "to_offset",
+      "source_line": 3474,
+      "end_line": 3476,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T: ToOffset> ToOffset for &T",
+      "rust_name": "to_offset",
+      "source_line": 3481,
+      "end_line": 3483,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToOffset for PointUtf16",
+      "rust_name": "to_offset",
+      "source_line": 3488,
+      "end_line": 3490,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToOffset for Unclipped<PointUtf16>",
+      "rust_name": "to_offset",
+      "source_line": 3495,
+      "end_line": 3497,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ToPoint",
+      "rust_name": "to_point",
+      "source_line": 3501,
+      "end_line": 3501,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl ToPoint for Anchor",
+      "rust_name": "to_point",
+      "source_line": 3506,
+      "end_line": 3508,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToPoint for usize",
+      "rust_name": "to_point",
+      "source_line": 3513,
+      "end_line": 3515,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToPoint for Point",
+      "rust_name": "to_point",
+      "source_line": 3520,
+      "end_line": 3522,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToPoint for Unclipped<PointUtf16>",
+      "rust_name": "to_point",
+      "source_line": 3527,
+      "end_line": 3529,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ToPointUtf16",
+      "rust_name": "to_point_utf16",
+      "source_line": 3533,
+      "end_line": 3533,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl ToPointUtf16 for Anchor",
+      "rust_name": "to_point_utf16",
+      "source_line": 3538,
+      "end_line": 3540,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToPointUtf16 for usize",
+      "rust_name": "to_point_utf16",
+      "source_line": 3545,
+      "end_line": 3547,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToPointUtf16 for PointUtf16",
+      "rust_name": "to_point_utf16",
+      "source_line": 3552,
+      "end_line": 3554,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToPointUtf16 for Point",
+      "rust_name": "to_point_utf16",
+      "source_line": 3559,
+      "end_line": 3561,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ToOffsetUtf16",
+      "rust_name": "to_offset_utf16",
+      "source_line": 3565,
+      "end_line": 3565,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl ToOffsetUtf16 for Anchor",
+      "rust_name": "to_offset_utf16",
+      "source_line": 3570,
+      "end_line": 3572,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToOffsetUtf16 for usize",
+      "rust_name": "to_offset_utf16",
+      "source_line": 3577,
+      "end_line": 3579,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToOffsetUtf16 for OffsetUtf16",
+      "rust_name": "to_offset_utf16",
+      "source_line": 3584,
+      "end_line": 3586,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait FromAnchor",
+      "rust_name": "from_anchor",
+      "source_line": 3590,
+      "end_line": 3590,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl FromAnchor for Anchor",
+      "rust_name": "from_anchor",
+      "source_line": 3595,
+      "end_line": 3597,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FromAnchor for Point",
+      "rust_name": "from_anchor",
+      "source_line": 3602,
+      "end_line": 3604,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FromAnchor for PointUtf16",
+      "rust_name": "from_anchor",
+      "source_line": 3609,
+      "end_line": 3611,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FromAnchor for usize",
+      "rust_name": "from_anchor",
+      "source_line": 3616,
+      "end_line": 3618,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for LineEnding",
+      "rust_name": "default",
+      "source_line": 3628,
+      "end_line": 3634,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineEnding",
+      "rust_name": "as_str",
+      "source_line": 3638,
+      "end_line": 3643,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineEnding",
+      "rust_name": "label",
+      "source_line": 3645,
+      "end_line": 3650,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineEnding",
+      "rust_name": "detect",
+      "source_line": 3652,
+      "end_line": 3667,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineEnding",
+      "rust_name": "normalize",
+      "source_line": 3669,
+      "end_line": 3673,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineEnding",
+      "rust_name": "normalize_arc",
+      "source_line": 3675,
+      "end_line": 3681,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineEnding",
+      "rust_name": "normalize_cow",
+      "source_line": 3683,
+      "end_line": 3689,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineEnding",
+      "rust_name": "apply",
+      "source_line": 3691,
+      "end_line": 3708,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "chunks_with_line_ending",
+      "source_line": 3711,
+      "end_line": 3728,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "with_locked",
+      "source_line": 3759,
+      "end_line": 3773,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "insert",
+      "source_line": 3775,
+      "end_line": 3804,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove",
+      "source_line": 3806,
+      "end_line": 3808,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_impl",
+      "source_line": 3810,
+      "end_line": 3819,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_all_with_key_type",
+      "source_line": 3821,
+      "end_line": 3824,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "new",
+      "source_line": 3828,
+      "end_line": 3836,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_debug_ranges",
+      "source_line": 3840,
+      "end_line": 3840,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_debug_ranges",
+      "source_line": 3844,
+      "end_line": 3846,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_debug_ranges",
+      "source_line": 3850,
+      "end_line": 3852,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_debug_ranges",
+      "source_line": 3856,
+      "end_line": 3858,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_debug_ranges",
+      "source_line": 3862,
+      "end_line": 3864,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_debug_ranges",
+      "source_line": 3868,
+      "end_line": 3875,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_debug_ranges",
+      "source_line": 3879,
+      "end_line": 3883,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "line": 51,
+      "text": "/// The maximum length of a single insertion operation."
+    },
+    {
+      "line": 52,
+      "text": "/// Fragments larger than this will be split into multiple smaller"
+    },
+    {
+      "line": 53,
+      "text": "/// fragments. This allows us to use relative `u32` offsets instead of `usize`,"
+    },
+    {
+      "line": 54,
+      "text": "/// reducing memory usage."
+    },
+    {
+      "line": 87,
+      "text": "/// Returns Err if `id` is outside of BufferId domain."
+    },
+    {
+      "line": 93,
+      "text": "/// Increments this buffer id, returning the old value."
+    },
+    {
+      "line": 94,
+      "text": "/// So that's a post-increment operator in disguise."
+    },
+    {
+      "line": 164,
+      "text": "// Inline the lamports to allow the replica ids to share the same alignment"
+    },
+    {
+      "line": 165,
+      "text": "// saving 4 bytes space edit_id: clock::Lamport,"
+    },
+    {
+      "line": 168,
+      "text": "// insertion_id: clock::Lamport,"
+    },
+    {
+      "line": 225,
+      "text": "// Don't group transactions in tests unless we opt in, because it's a footgun."
+    },
+    {
+      "line": 357,
+      "text": "/// Differs from `push_transaction` in that it does not clear the redo"
+    },
+    {
+      "line": 358,
+      "text": "/// stack. Intended to be used to create a parent transaction to merge"
+    },
+    {
+      "line": 359,
+      "text": "/// potential child transactions into."
+    },
+    {
+      "line": 360,
+      "text": "///"
+    },
+    {
+      "line": 361,
+      "text": "/// The caller is responsible for removing it from the undo history using"
+    },
+    {
+      "line": 362,
+      "text": "/// `forget_transaction` if no edits are merged into it. Otherwise, if edits"
+    },
+    {
+      "line": 363,
+      "text": "/// are merged into this transaction, the caller is responsible for ensuring"
+    },
+    {
+      "line": 364,
+      "text": "/// the redo stack is cleared. The easiest way to ensure the redo stack is"
+    },
+    {
+      "line": 365,
+      "text": "/// cleared is to create transactions with the usual `start_transaction` and"
+    },
+    {
+      "line": 366,
+      "text": "/// `end_transaction` methods and merging the resulting transactions into"
+    },
+    {
+      "line": 367,
+      "text": "/// the transaction created by this method"
+    },
+    {
+      "line": 639,
+      "text": "/// Stores information about the indentation of a line (tabs and spaces)."
+    },
+    {
+      "line": 677,
+      "text": "/// Constructs a new `LineIndent` which only contains spaces."
+    },
+    {
+      "line": 686,
+      "text": "/// Constructs a new `LineIndent` which only contains tabs."
+    },
+    {
+      "line": 695,
+      "text": "/// Indicates whether the line is empty."
+    },
+    {
+      "line": 700,
+      "text": "/// Indicates whether the line is blank (contains only whitespace)."
+    },
+    {
+      "line": 705,
+      "text": "/// Returns the number of indentation characters (tabs or spaces)."
+    },
+    {
+      "line": 710,
+      "text": "/// Returns the number of indentation characters (tabs or spaces), taking tab size into account."
+    },
+    {
+      "line": 988,
+      "text": "// If the current fragment ends before this range, then jump ahead to the first fragment"
+    },
+    {
+      "line": 989,
+      "text": "// that extends past the start of this range, reusing any intervening fragments."
+    },
+    {
+      "line": 991,
+      "text": "// If the current fragment has been partially consumed, then consume the rest of it"
+    },
+    {
+      "line": 992,
+      "text": "// and advance to the next fragment before slicing."
+    },
+    {
+      "line": 1013,
+      "text": "// If we are at the end of a non-concurrent fragment, advance to the next one."
+    },
+    {
+      "line": 1027,
+      "text": "// Skip over insertions that are concurrent to this edit, but have a higher lamport"
+    },
+    {
+      "line": 1028,
+      "text": "// timestamp."
+    },
+    {
+      "line": 1041,
+      "text": "// Preserve any portion of the current fragment that precedes this range."
+    },
+    {
+      "line": 1054,
+      "text": "// Insert the new text before any existing fragments within the range."
+    },
+    {
+      "line": 1081,
+      "text": "// Advance through every fragment that intersects this range, marking the intersecting"
+    },
+    {
+      "line": 1082,
+      "text": "// portions as deleted."
+    },
+    {
+      "line": 1122,
+      "text": "// If the current fragment has been partially consumed, then consume the rest of it"
+    },
+    {
+      "line": 1123,
+      "text": "// and advance to the next fragment before slicing."
+    },
+    {
+      "line": 1156,
+      "text": "// Get all of the insertion slices changed by the given edits."
+    },
+    {
+      "line": 1189,
+      "text": "// Get all of the fragments corresponding to these insertion slices."
+    },
+    {
+      "line": 1451,
+      "text": "/// Differs from `push_transaction` in that it does not clear the redo stack."
+    },
+    {
+      "line": 1452,
+      "text": "/// The caller responsible for"
+    },
+    {
+      "line": 1453,
+      "text": "/// Differs from `push_transaction` in that it does not clear the redo"
+    },
+    {
+      "line": 1454,
+      "text": "/// stack. Intended to be used to create a parent transaction to merge"
+    },
+    {
+      "line": 1455,
+      "text": "/// potential child transactions into."
+    },
+    {
+      "line": 1456,
+      "text": "///"
+    },
+    {
+      "line": 1457,
+      "text": "/// The caller is responsible for removing it from the undo history using"
+    },
+    {
+      "line": 1458,
+      "text": "/// `forget_transaction` if no edits are merged into it. Otherwise, if edits"
+    },
+    {
+      "line": 1459,
+      "text": "/// are merged into this transaction, the caller is responsible for ensuring"
+    },
+    {
+      "line": 1460,
+      "text": "/// the redo stack is cleared. The easiest way to ensure the redo stack is"
+    },
+    {
+      "line": 1461,
+      "text": "/// cleared is to create transactions with the usual `start_transaction` and"
+    },
+    {
+      "line": 1462,
+      "text": "/// `end_transaction` methods and merging the resulting transactions into"
+    },
+    {
+      "line": 1463,
+      "text": "/// the transaction created by this method"
+    },
+    {
+      "line": 1489,
+      "text": "// get fragment ranges"
+    },
+    {
+      "line": 1509,
+      "text": "// combine adjacent ranges"
+    },
+    {
+      "line": 1526,
+      "text": "// convert to the desired text dimension."
+    },
+    {
+      "line": 1743,
+      "text": "// Ensure every fragment is ordered by locator in the fragment tree and corresponds"
+    },
+    {
+      "line": 1744,
+      "text": "// to an insertion fragment in the insertions tree."
+    },
+    {
+      "line": 2316,
+      "text": "/// A function to convert character offsets from e.g. user's `go.mod:22:33` input into byte-offset Point columns."
+    },
+    {
+      "line": 2369,
+      "text": "/// Returns the line indents in the given row range, exclusive of end row, in reversed order."
+    },
+    {
+      "line": 2387,
+      "text": "// Move the cursor to the start of the last line if it's not empty."
+    },
+    {
+      "line": 2497,
+      "text": "// TODO verbose debug because we are seeing is_max return false unexpectedly,"
+    },
+    {
+      "line": 2498,
+      "text": "// remove this once that is understood and fixed"
+    },
+    {
+      "line": 2516,
+      "text": "// The cursor's start locator belongs to the preceding fragment."
+    },
+    {
+      "line": 2651,
+      "text": "/// Returns an anchor range for the given input position range that is anchored to the text in the range."
+    },
+    {
+      "line": 2656,
+      "text": "/// Returns an anchor range for the given input position range that is anchored to the text before and after."
+    },
+    {
+      "line": 2661,
+      "text": "/// Returns an anchor for the given input position that is anchored to the text before the position."
+    },
+    {
+      "line": 2666,
+      "text": "/// Returns an anchor for the given input position that is anchored to the text after the position."
+    },
+    {
+      "line": 2694,
+      "text": "// We got a bad offset, likely out of bounds"
+    },
+    {
+      "line": 2870,
+      "text": "/// Converts the given sequence of offsets into their corresponding offsets"
+    },
+    {
+      "line": 2871,
+      "text": "/// at a prior version of this buffer."
+    },
+    {
+      "line": 2901,
+      "text": "/// Visually annotates a position or range with the `Debug` representation of a value. The"
+    },
+    {
+      "line": 2902,
+      "text": "/// callsite of this function is used as a key - previous annotations will be removed."
+    },
+    {
+      "line": 2913,
+      "text": "/// Visually annotates a position or range with the `Debug` representation of a value. Previous"
+    },
+    {
+      "line": 2914,
+      "text": "/// debug annotations with the same key will be removed. The key is also used to determine the"
+    },
+    {
+      "line": 2915,
+      "text": "/// annotation's color."
+    },
+    {
+      "line": 2934,
+      "text": "/// A chunk of fragments accumulated by [`FragmentBuilder`]. `Tree` chunks are"
+    },
+    {
+      "line": 2935,
+      "text": "/// subtrees sliced off the previous fragment tree and are kept intact so they"
+    },
+    {
+      "line": 2936,
+      "text": "/// continue to share nodes with it; `Loose` chunks batch individually pushed"
+    },
+    {
+      "line": 2937,
+      "text": "/// fragments so they can be turned into a subtree in one shot."
+    },
+    {
+      "line": 2972,
+      "text": "// Appending a `Tree` chunk only touches the right spine and grafts the"
+    },
+    {
+      "line": 2973,
+      "text": "// subtree by cloning `Arc`s, so the untouched regions stay shared with"
+    },
+    {
+      "line": 2974,
+      "text": "// the previous fragment tree. `Loose` runs (newly inserted or rewritten"
+    },
+    {
+      "line": 2975,
+      "text": "// fragments) are built in one pass, parallelizing the large ones."
+    },
+    {
+      "line": 3437,
+      "text": "/// Turns this point into the next offset in the buffer that comes after this, respecting utf8 boundaries."
+    },
+    {
+      "line": 3443,
+      "text": "/// Turns this point into the previous offset in the buffer that comes before this, respecting utf8 boundaries."
+    },
+    {
+      "line": 3691,
+      "text": "/// Converts `text` to use this line ending."
+    },
+    {
+      "line": 3692,
+      "text": "///"
+    },
+    {
+      "line": 3693,
+      "text": "/// Detects the existing line ending of `text` first; if it already matches"
+    },
+    {
+      "line": 3694,
+      "text": "/// `self`, the string is returned unchanged. Mixed line endings are not"
+    },
+    {
+      "line": 3695,
+      "text": "/// supported: detection is based on the first newline found."
+    }
+  ],
+  "excluded_inline_test_modules": [],
+  "file": "crates/text/src/text.rs",
+  "production_last_line": 3885,
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3885
+    }
+  ],
+  "production_lines": 3885,
+  "production_bytes": 130237
+}

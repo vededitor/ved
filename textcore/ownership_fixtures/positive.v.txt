@@ -1,0 +1,23 @@
+module main
+import textcore
+fn consume(value textcore.SharedText) { assert value.len() == 5 }
+fn snapshot() textcore.BufferSnapshot {
+	b := textcore.new_buffer(8, textcore.buffer_id(1) or { panic(err) }, 'owned')
+	return b.snapshot().clone()
+}
+fn main() {
+	text := textcore.shared_text('owned')
+	consume(text.clone())
+	assert text.len() == 5
+	s := snapshot()
+	assert s.text() == 'owned'
+	mut b := textcore.new_buffer(8, textcore.buffer_id(2) or { panic(err) }, 'abc')
+	{
+		borrowed := b.snapshot()
+		mut view := borrowed.chars()
+		assert (view.next() or { panic('missing character') }) == rune(97)
+	}
+	b.edit([textcore.input_edit(1, 2, 'X')])
+	assert b.snapshot().text() == 'aXc'
+	println('textcore: move, Arc clone and snapshot borrow controls passed')
+}

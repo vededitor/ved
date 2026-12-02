@@ -62,6 +62,7 @@ fn (mut i Interactivity) paint_mouse_listeners(state &[]ElementState, hitbox Hit
 		restrict_scroll_to_axis: style.restrict_scroll_to_axis
 		current_view: window.current_view
 		focused: focused
+		stateful_click: i.click_listeners.len > 0 || i.aux_click_listeners.len > 0 || i.drag_listener.len > 0
 		group_hover_hitbox: group_hover
 		group_active_hitbox: group_active
 		hover_style: i.hover_style.len > 0

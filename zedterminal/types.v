@@ -299,15 +299,14 @@ pub:
 }
 pub fn (s &SpawnInTerminal) clone() SpawnInTerminal { return SpawnInTerminal{label: s.label.clone(), full_label: s.full_label.clone(), command_label: s.command_label.clone(), show_summary: s.show_summary, show_command: s.show_command, hide: s.hide} }
 pub struct TaskState implements Owned {
+	completion_rx NativeHandle
 pub mut:
 	status TaskStatus = .running
 	success bool
 pub:
-	completion_rx NativeHandle
 	spawned_task SpawnInTerminal
 }
 pub struct TerminalMode implements Owned {
-pub:
 	kind ModeKind
 	task []TaskState
 	completion_tx []NativeHandle

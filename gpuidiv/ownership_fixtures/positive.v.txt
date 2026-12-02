@@ -1,0 +1,24 @@
+module main
+import gpuidiv
+__global ( releases int )
+fn release(_id u64) { releases++ }
+fn shared_resource() {
+	resource := gpuidiv.new_host_resource(1, release)
+	other := resource.clone()
+	assert resource.strong_count() == 2
+	assert other.id == resource.id
+}
+fn main() {
+	handle := gpuidiv.new_scroll_handle()
+	other := handle.clone()
+	handle.set_offset(gpuidiv.Point{ y: -30 })
+	assert other.offset().y == -30
+	anchor := gpuidiv.new_scroll_anchor(other)
+	second := anchor.clone()
+	second.record_origin(gpuidiv.Bounds{ origin: gpuidiv.Point{ y: 100 } }, gpuidiv.Point{})
+	anchor.apply_next_frame()
+	assert handle.offset().y == -100
+	shared_resource()
+	assert releases == 1
+	println('gpuidiv ownership positive control passed')
+}

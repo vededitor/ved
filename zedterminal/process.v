@@ -61,7 +61,9 @@ pub fn (t &Terminal) title(truncate bool) !string {
 	processes := t.process_snapshot()!
 	if processes.len == 0 { return 'Terminal' }
 	process := &processes[0]
-	parts := process.cwd.replace('\\', '/').trim_right('/').split('/')
+	mut native_path := process.cwd.clone()
+	if t.host.platform == .windows { native_path = native_path.replace('\\', '/') }
+	parts := native_path.trim_right('/').split('/')
 	mut directory := if parts.len > 0 { parts[parts.len-1].clone() } else { '' }
 	mut name := process.name.clone()
 	if process.argv.len > 0 { name += ' ' + process.argv[1..].join(' ') }
@@ -182,4 +184,29 @@ pub fn (mut t Terminal) poll_subprocess() !bool {
 pub fn (mut t Terminal) drop() {
 	for subprocess in t.subprocess { subprocess.kill(&t.host) or {} }
 	t.release_pty_resources() or {}
+	// In V ownership mode a custom drop replaces recursive field cleanup.
+	// Release the owned fields explicitly after the Rust destructor's side effects.
+	drop_owned(t.subprocess)
+	drop_owned(t.completion_tx)
+	drop_owned(t.term)
+	drop_owned(t.pty_resources)
+	drop_owned(t.process_info)
+	drop_owned(t.output_processor)
+	drop_owned(t.output_events_tx)
+	drop_owned(t.events)
+	drop_owned(t.matches)
+	drop_owned(t.content)
+	drop_owned(t.breadcrumb_text)
+	drop_owned(t.title_override)
+	drop_owned(t.hyperlink_regex_searches)
+	drop_owned(t.task_state)
+	drop_owned(t.mouse_down_hyperlink)
+	drop_owned(t.shell_program)
+	drop_owned(t.template)
+	drop_owned(t.activation_script)
+	drop_owned(t.init_command_startup_marker)
+	drop_owned(t.init_command_startup_tx)
+	drop_owned(t.event_loop_task)
+	drop_owned(t.cwd_history)
+	drop_owned(t.host)
 }

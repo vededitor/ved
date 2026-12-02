@@ -32,14 +32,15 @@ pub fn (mut h StyledAnsiTextHandler) terminal_attribute(event AnsiEvent) {
 		else {}
 	}
 }
-pub fn finish_styled(mut h StyledAnsiTextHandler) ParsedAnsiText {
+pub fn finish_styled(handler StyledAnsiTextHandler) ParsedAnsiText {
+	mut h := handler
 	if h.current_foreground_range_start < h.text.len {
 		h.foreground_spans << AnsiSpan{start: h.current_foreground_range_start, end: h.text.len, color: h.current_foreground_color}
 	}
 	if h.current_background_range_start < h.text.len {
 		h.background_spans << AnsiSpan{start: h.current_background_range_start, end: h.text.len, color: h.current_background_color}
 	}
-	return ParsedAnsiText{text: h.text.clone(), foreground_spans: h.foreground_spans.clone(), background_spans: h.background_spans.clone()}
+	return ParsedAnsiText{text: h.text, foreground_spans: h.foreground_spans, background_spans: h.background_spans}
 }
 pub struct PlainAnsiTextHandler implements Owned {
 pub mut:
@@ -63,7 +64,7 @@ pub fn parse_ansi_text(input &[]u8, host &Host) !ParsedAnsiText {
 			else { handler.terminal_attribute(event) }
 		}
 	}
-	return finish_styled(mut handler)
+	return finish_styled(handler)
 }
 pub fn strip_ansi_text(input &[]u8, host &Host) !string {
 	reply := host.call(NativeCall{kind: .parse_ansi, bytes: input.clone()})!
@@ -77,5 +78,5 @@ pub fn strip_ansi_text(input &[]u8, host &Host) !string {
 			else {}
 		}
 	}
-	return handler.text.clone()
+	return handler.text
 }

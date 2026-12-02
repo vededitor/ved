@@ -19,7 +19,10 @@ struct SubscriptionHostCore implements Owned, Drop {
 	id u64
 	callbacks SubscriptionCallbacks
 }
-fn (mut core SubscriptionHostCore) drop() { core.callbacks.release_host(core.id) }
+fn (mut core SubscriptionHostCore) drop() {
+	core.callbacks.release_host(core.id)
+	drop_owned(core.callbacks)
+}
 pub struct SubscriptionHost implements Owned, IClone {
 	core arc.Arc[SubscriptionHostCore] @[required]
 }
@@ -38,8 +41,11 @@ pub struct Subscription implements Owned, Drop {
 	id u64
 }
 pub fn (mut subscription Subscription) drop() {
-	core:=subscription.host.core.get()
-	core.callbacks.release_subscription(core.id,subscription.id)
+	{
+		core:=subscription.host.core.get()
+		core.callbacks.release_subscription(core.id,subscription.id)
+	}
+	drop_owned(subscription.host)
 }
 pub fn (mut b Buffer) set_subscription_host(host SubscriptionHost) {
 	assert b.subscription_count==0

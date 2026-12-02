@@ -1,0 +1,9 @@
+module main
+import zedterminal
+fn escape() &zedterminal.Content {
+	host := zedterminal.Host{}
+	builder := zedterminal.new_display_only(.block, false, none, 0, false, &host) or { panic(err) }
+	terminal := builder.terminal
+	return terminal.last_content() // expected ownership error: reference to local storage
+}
+fn main() { println(escape().columns) }

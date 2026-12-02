@@ -73,6 +73,7 @@ pub mut:
 	keyboard_click bool
 	a11y_action A11yAction
 	payload_id u64
+	timestamp_ms i64
 }
 
 struct ResourceCore implements Owned, Drop {
@@ -301,6 +302,7 @@ mut:
 	overflow_y Overflow
 	active_item ?ScrollActiveItem
 	axis int
+	last_scroll_ms ?i64
 }
 struct ScrollCore implements Owned, Drop {
 	state shared ScrollData
@@ -554,6 +556,7 @@ pub:
 	restrict_scroll_to_axis bool
 	current_view u64
 	focused bool
+	stateful_click bool
 	group_hover_hitbox ?u64
 	group_active_hitbox ?u64
 	hover_style bool

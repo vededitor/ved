@@ -12,7 +12,6 @@ pub enum Bias { left right }
 pub enum LineEnding { unix windows }
 
 pub struct BufferId implements Copy {
-pub:
 	value u64
 }
 
@@ -61,17 +60,24 @@ pub fn (mut g Global) observe(t Lamport) {
 	g.values[int(t.replica_id)] = max(g.values[int(t.replica_id)], t.value)
 }
 pub fn (mut g Global) join(other &Global) {
-	for i, value in other.values { g.observe(Lamport{value: value, replica_id: u16(i)}) }
+	for g.values.len < other.values.len { g.values << u32(0) }
+	for i, value in other.values { g.values[i] = max(g.values[i], value) }
 }
 pub fn (mut g Global) meet(other &Global) {
 	for g.values.len < other.values.len { g.values << u32(0) }
+	mut new_len := 0
 	for i, value in other.values {
 		if g.values[i] == 0 { g.values[i] = value }
 		else if value != 0 { g.values[i] = min(g.values[i], value) }
+		if g.values[i] != 0 { new_len = i + 1 }
+	}
+	if other.values.len == g.values.len {
+		for g.values.len > new_len { g.values.delete(g.values.len - 1) }
 	}
 }
 pub fn (g &Global) observed(t Lamport) bool { return g.get(t.replica_id) >= t.value }
 pub fn (g &Global) observed_all(other &Global) bool {
+	if g.values.len < other.values.len { return false }
 	for i, value in other.values { if g.get(u16(i)) < value { return false } }
 	return true
 }
@@ -80,6 +86,7 @@ pub fn (g &Global) observed_any(other &Global) bool {
 	return false
 }
 pub fn (g &Global) changed_since(other &Global) bool {
+	if g.values.len > other.values.len { return true }
 	for i, value in g.values { if value > other.get(u16(i)) { return true } }
 	return false
 }

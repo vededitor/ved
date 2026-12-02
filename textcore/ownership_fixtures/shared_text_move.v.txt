@@ -1,0 +1,8 @@
+module main
+import textcore
+fn consume(value textcore.SharedText) { _ = value.len() }
+fn main() {
+	text := textcore.shared_text('owned')
+	consume(text)
+	println(text.len()) // expected ownership error
+}

@@ -1,0 +1,8 @@
+module main
+import textcore
+fn consume(value textcore.Buffer) { _ = value.remote_id() }
+fn main() {
+	b := textcore.new_buffer(8, textcore.buffer_id(1) or { panic(err) }, 'owned')
+	consume(b)
+	println(b.remote_id()) // expected ownership error
+}

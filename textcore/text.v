@@ -41,19 +41,25 @@ pub fn (ending LineEnding) apply(text string) string {
 	if ending == .windows { return text.replace('\n', '\r\n') }
 	return normalize_cow(text)
 }
-pub fn chunks_with_line_ending(text &Rope, ending LineEnding) []string {
-	mut result := []string{}
-	raw := text.as_str()
-	mut start := 0
-	for i in 0 .. raw.len {
-		if raw[i] == 10 {
-			result << raw[start .. i]
-			result << ending.as_str()
-			start = i + 1
-		}
-	}
-	if start < raw.len { result << raw[start..] }
-	return result
+pub struct LineEndingChunks['a] {
+	text &'a string
+	ending LineEnding
+mut:
+	offset int
+	pending_ending bool
+}
+pub fn chunks_with_line_ending['a](text &'a Rope, ending LineEnding) LineEndingChunks['a] {
+	return LineEndingChunks['a]{text:text.as_str(),ending:ending}
+}
+pub fn (mut chunks LineEndingChunks['a]) next['a]() ?string {
+	if chunks.pending_ending { chunks.pending_ending=false;return chunks.ending.as_str() }
+	if chunks.offset>=chunks.text.len { return none }
+	mut end:=chunks.offset
+	for end<chunks.text.len && chunks.text[end]!=10 { end++ }
+	value:=chunks.text[chunks.offset..end]
+	chunks.pending_ending=end<chunks.text.len
+	chunks.offset=if chunks.pending_ending { end+1 } else { end }
+	return value
 }
 pub fn utf8_boundary(text &string, offset int) bool {
 	return offset >= 0 && offset <= text.len && (offset == text.len || (text[offset] & 0xc0) != 0x80)
@@ -205,7 +211,9 @@ pub fn (mut view TextView['a]) next_line['a]() bool {
 pub fn line_indent_from_chunks['a](mut chunks TextView['a]) LineIndent {
 	// The source peeks without consuming the first non-indentation chunk.
 	part := chunks.data[chunks.start .. chunks.end]
-	return line_indent(&part)
+	indent := line_indent(&part)
+	if int(indent.raw_len()) == part.len { chunks.start = chunks.end }
+	return indent
 }
 
 pub fn (s &BufferSnapshot) as_rope() &Rope { return &s.visible }

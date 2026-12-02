@@ -23,135 +23,193 @@ fn event_matches(binding &ListenerBinding, event &Event, hitbox Hitbox, window &
 		.hovered_ignoring_input { window.hooks.is_hovered(&window.owner, hitbox.id, true) }
 	}
 }
-pub fn (mut binding PaintedBindings) dispatch(event &Event, mut window Window, mut app App) {
-	hovered := binding.hitbox.is_hovered(window)
-	// Mouse-up capture clears active state even if bubble propagation stops.
-	if event.kind == .mouse_up && event.phase == .capture && binding.state.len > 0 {
-		core := binding.state[0].core.get()
-		mut refresh := false
-		lock core.state {
-			if core.state.clicked.is_clicked() {
-				core.state.clicked = ElementClickedState{}
-				refresh = true
-			}
-			if pending := core.state.pending_mouse_down {
-				if hovered { core.state.captured_mouse_down = pending }
-				else { core.state.captured_mouse_down = none }
-				core.state.pending_mouse_down = none
-				refresh = true
-			}
-		}
-		if refresh { window.refresh() }
-	}
+
+enum DispatchOpKind { group_notify focus custom hover_state drop pending_down drag_start keyboard_activation click hover tooltip active scroll debug }
+struct DispatchOp {
+	kind DispatchOpKind
+	index int
+}
+fn registration_order(binding &PaintedBindings) []DispatchOp {
+	mut ops := []DispatchOp{}
+	if binding.group_hover_hitbox != none { ops << DispatchOp{ kind: .group_notify } }
+	ops << DispatchOp{ kind: .debug }
+	if binding.focus.len > 0 { ops << DispatchOp{ kind: .focus } }
 	for index in 0 .. binding.listeners.len {
-		listener := &binding.listeners[index]
-		if listener.kind == event.kind && listener.propagate_other_phase && event.phase != listener.phase {
-			app.propagation_stopped = false
+		if binding.listeners[index].kind !in [.key_down, .key_up, .modifiers_changed, .action, .a11y_action, .drop] {
+			ops << DispatchOp{ kind: .custom, index: index }
 		}
-		if event_matches(listener, event, binding.hitbox, window, app) {
-			mut delivered := *event
-			if listener.hit_test == .drag_type {
-				delivered.kind = .drag_move
-				delivered.bounds = binding.hitbox.bounds
-				delivered.type_id = app.active_drag[0].type_id
-				delivered.payload_id = app.active_drag[0].value.id
+	}
+	ops << DispatchOp{ kind: .hover_state }
+	ops << DispatchOp{ kind: .drop }
+	if binding.state.len > 0 {
+		ops << DispatchOp{ kind: .pending_down }
+		ops << DispatchOp{ kind: .drag_start }
+		ops << DispatchOp{ kind: .keyboard_activation }
+		ops << DispatchOp{ kind: .click }
+		ops << DispatchOp{ kind: .hover }
+		ops << DispatchOp{ kind: .tooltip }
+		ops << DispatchOp{ kind: .active }
+	}
+	ops << DispatchOp{ kind: .scroll }
+	// Keyboard activation is registered before explicit keyboard listeners.
+	// Unlike mouse bubbling, key listeners inside a node keep insertion order.
+	for index in 0 .. binding.listeners.len {
+		if binding.listeners[index].kind in [.key_down, .key_up, .modifiers_changed, .action, .a11y_action] {
+			ops << DispatchOp{ kind: .custom, index: index }
+		}
+	}
+	return ops
+}
+pub fn (mut binding PaintedBindings) dispatch(event &Event, mut window Window, mut app App) {
+	if app.propagation_stopped { return }
+	ops := registration_order(binding)
+	mouse := event.kind !in [.key_down, .key_up, .modifiers_changed, .action, .a11y_action]
+	if mouse && event.phase == .bubble {
+		for index := ops.len - 1; index >= 0; index-- {
+			binding.dispatch_operation(ops[index], event, mut window, mut app)
+			if app.propagation_stopped { break }
+		}
+	} else {
+		for op in ops {
+			binding.dispatch_operation(op, event, mut window, mut app)
+			if app.propagation_stopped { break }
+		}
+	}
+}
+fn (mut binding PaintedBindings) dispatch_operation(op DispatchOp, event &Event, mut window Window, mut app App) {
+	hovered := binding.hitbox.is_hovered(window)
+	match op.kind {
+		.custom {
+			listener := &binding.listeners[op.index]
+			if listener.kind == event.kind && listener.propagate_other_phase && event.phase != listener.phase {
+				app.propagation_stopped = false
 			}
-			if listener.boxed_action.len > 0 { delivered.payload_id = listener.boxed_action[0].id }
-			run_listener(&listener.listener, &delivered, mut window, mut app)
-			if listener.prevent_and_stop { window.default_prevented = true
-				app.propagation_stopped = true }
-		}
-	}
-	if event.kind == .mouse_down && event.phase == .bubble && hovered &&
-		binding.focus.len > 0 && !window.default_prevented {
-		window.hooks.focus(&window.owner, &binding.focus[0])
-		// Prevent a focusable ancestor from stealing the focus just assigned.
-		window.default_prevented = true
-	}
-	if event.kind == .mouse_up && event.phase == .bubble && hovered && app.active_drag.len > 0 {
-		type_id := app.active_drag[0].type_id
-		for index in 0 .. binding.listeners.len {
-			listener := &binding.listeners[index]
-			if listener.kind == .drop && listener.type_id == type_id {
-				assert app.active_drag.len > 0, 'matching drag was already consumed'
-				drag := app.active_drag.pop()
-				mut allowed := true
-				if binding.can_drop_predicate.len > 0 {
-					predicate := &binding.can_drop_predicate[0]
-					allowed = predicate.call(&predicate.owner, &drag.value, mut window, mut app)
+			if event_matches(listener, event, binding.hitbox, window, app) {
+				mut delivered := *event
+				if listener.hit_test == .drag_type {
+					delivered.kind = .drag_move
+					delivered.bounds = binding.hitbox.bounds
+					delivered.type_id = app.active_drag[0].type_id
+					delivered.payload_id = app.active_drag[0].value.id
 				}
-				if allowed {
-					mut delivered := *event
-					delivered.kind = .drop
-					delivered.type_id = drag.type_id
-					delivered.payload_id = drag.value.id
-					run_listener(&listener.listener, &delivered, mut window, mut app)
-					window.refresh()
+				if listener.boxed_action.len > 0 { delivered.payload_id = listener.boxed_action[0].id }
+				run_listener(&listener.listener, &delivered, mut window, mut app)
+				if listener.prevent_and_stop {
+					window.default_prevented = true
 					app.propagation_stopped = true
 				}
 			}
 		}
-	}
-	if event.kind == .mouse_move && event.phase == .capture {
-		if group := binding.group_hover_hitbox {
-			group_hovered := window.hooks.is_hovered(&window.owner, group, false)
-			if group_hovered != binding.group_was_hovered { window.notify(binding.current_view) }
+		.focus {
+			if event.kind == .mouse_down && event.phase == .bubble && hovered && !window.default_prevented {
+				window.hooks.focus(&window.owner, &binding.focus[0])
+				window.default_prevented = true
+			}
 		}
-		if binding.state.len > 0 {
-			core := binding.state[0].core.get()
-			mut notify := false
-			lock core.state {
-				if binding.hover_style && core.state.hover.element != hovered {
-					core.state.hover.element = hovered
-					notify = true
+		.drop { binding.dispatch_drop(event, hovered, mut window, mut app) }
+		.group_notify {
+			if event.kind == .mouse_move && event.phase == .capture {
+				if group := binding.group_hover_hitbox {
+					if window.hooks.is_hovered(&window.owner, group, false) != binding.group_was_hovered { window.notify(binding.current_view) }
 				}
-				if binding.group_hover_style {
-					if group := binding.group_hover_hitbox {
-						group_hovered := window.hooks.is_hovered(&window.owner, group, false)
-						if core.state.hover.group != group_hovered {
-							core.state.hover.group = group_hovered
-							notify = true
+			}
+		}
+		.hover_state {
+			if event.kind == .mouse_move && event.phase == .capture && binding.state.len > 0 {
+				core := binding.state[0].core.get()
+				mut notify := false
+				lock core.state {
+					if binding.hover_style && core.state.hover.element != hovered {
+						core.state.hover.element = hovered
+						notify = true
+					}
+					if binding.group_hover_style {
+						if group := binding.group_hover_hitbox {
+							value := window.hooks.is_hovered(&window.owner, group, false)
+							if core.state.hover.group != value { core.state.hover.group = value
+								notify = true }
 						}
 					}
 				}
+				if notify { window.notify(binding.current_view) }
 			}
-			if notify { window.notify(binding.current_view) }
 		}
-	}
-	if binding.state.len > 0 {
-		binding.dispatch_stateful(event, hovered, mut window, mut app)
-	}
-	if event.kind == .scroll && event.phase == .bubble && binding.hitbox.should_handle_scroll(window) && binding.scroll.len > 0 {
-		if binding.scroll[0].apply_scroll(event, binding.style_overflow_x, binding.style_overflow_y, binding.allow_concurrent_scroll, binding.restrict_scroll_to_axis, window.line_height) {
-			window.notify(binding.current_view)
+		.pending_down, .drag_start, .keyboard_activation, .click, .hover, .active {
+			binding.dispatch_stateful(op.kind, event, hovered, mut window, mut app)
 		}
-	}
-	register_tooltip_mouse_handlers(binding, event, mut window, mut app)
-	binding.dispatch_debug(event, mut window, mut app)
-}
-fn (mut binding PaintedBindings) dispatch_stateful(event &Event, hovered bool, mut window Window, mut app App) {
-	state := &binding.state[0]
-	core := state.core.get()
-	clickable := binding.click_listeners.len > 0 || binding.aux_click_listeners.len > 0 || binding.drag_listener.len > 0
-	if event.kind == .mouse_down && event.phase == .bubble {
-		mut refresh := false
-		lock core.state {
-			if clickable && (event.button == .left || binding.aux_click_listeners.len > 0) && hovered {
-				core.state.pending_mouse_down = *event
-				refresh = true
-			}
-			if !window.default_prevented {
-				mut group_hovered := false
-				if group := binding.group_active_hitbox { group_hovered = window.hooks.is_hovered(&window.owner, group, false) }
-				if group_hovered || hovered {
-					core.state.clicked = ElementClickedState{ group: group_hovered, element: hovered }
-					refresh = true
+		.tooltip { register_tooltip_mouse_handlers(binding, event, mut window, mut app) }
+		.scroll {
+			if event.kind == .scroll && event.phase == .bubble && binding.hitbox.should_handle_scroll(window) && binding.scroll.len > 0 {
+				if binding.scroll[0].apply_scroll(event, binding.style_overflow_x, binding.style_overflow_y, binding.allow_concurrent_scroll, binding.restrict_scroll_to_axis, window.line_height) {
+					window.notify(binding.current_view)
 				}
 			}
 		}
-		if refresh { window.refresh() }
+		.debug { binding.dispatch_debug(event, mut window, mut app) }
 	}
-	if clickable && event.kind == .mouse_move && event.phase == .bubble {
+}
+fn (binding &PaintedBindings) dispatch_drop(event &Event, hovered bool, mut window Window, mut app App) {
+	if event.kind != .mouse_up || event.phase != .bubble || !hovered || app.active_drag.len == 0 { return }
+	type_id := app.active_drag[0].type_id
+	for index in 0 .. binding.listeners.len {
+		listener := &binding.listeners[index]
+		if listener.kind != .drop || listener.type_id != type_id { continue }
+		assert app.active_drag.len > 0, 'matching drag was already consumed'
+		drag := app.active_drag.pop()
+		mut allowed := true
+		if binding.can_drop_predicate.len > 0 {
+			predicate := &binding.can_drop_predicate[0]
+			allowed = predicate.call(&predicate.owner, &drag.value, mut window, mut app)
+		}
+		if allowed {
+			mut delivered := *event
+			delivered.kind = .drop
+			delivered.type_id = drag.type_id
+			delivered.payload_id = drag.value.id
+			run_listener(&listener.listener, &delivered, mut window, mut app)
+			window.refresh()
+			app.propagation_stopped = true
+		}
+	}
+}
+fn (mut binding PaintedBindings) dispatch_stateful(op DispatchOpKind, event &Event, hovered bool, mut window Window, mut app App) {
+	state := &binding.state[0]
+	core := state.core.get()
+	clickable := binding.stateful_click || binding.click_listeners.len > 0 || binding.aux_click_listeners.len > 0 || binding.drag_listener.len > 0
+
+	if op == .pending_down && clickable && event.kind == .mouse_down && event.phase == .bubble &&
+		(event.button == .left || binding.aux_click_listeners.len > 0) && hovered {
+		lock core.state { core.state.pending_mouse_down = *event }
+		window.refresh()
+	}
+	if op == .active && event.kind == .mouse_down && event.phase == .bubble && !window.default_prevented {
+		mut group_hovered := false
+		if group := binding.group_active_hitbox { group_hovered = window.hooks.is_hovered(&window.owner, group, false) }
+		if group_hovered || hovered {
+			lock core.state { core.state.clicked = ElementClickedState{ group: group_hovered, element: hovered } }
+			window.refresh()
+		}
+	}
+	if op == .active && event.kind == .mouse_up && event.phase == .capture {
+		mut changed := false
+		lock core.state {
+			changed = core.state.clicked.is_clicked()
+			core.state.clicked = ElementClickedState{}
+		}
+		if changed { window.refresh() }
+	}
+	if op == .click && event.kind == .mouse_up && event.phase == .capture {
+		mut changed := false
+		lock core.state {
+			if pending := core.state.pending_mouse_down {
+				core.state.captured_mouse_down = if hovered { ?Event(pending) } else { none }
+				core.state.pending_mouse_down = none
+				changed = true
+			}
+		}
+		if changed { window.refresh() }
+	}
+	if op == .drag_start && clickable && event.kind == .mouse_move && event.phase == .bubble {
 		snapshot := state.snapshot()
 		if down := snapshot.pending_mouse_down {
 			if app.active_drag.len == 0 && event.position.sub(down.position).magnitude() > drag_threshold &&
@@ -167,7 +225,7 @@ fn (mut binding PaintedBindings) dispatch_stateful(event &Event, hovered bool, m
 			}
 		}
 	}
-	if event.kind == .mouse_up && event.phase == .bubble {
+	if op == .click && event.kind == .mouse_up && event.phase == .bubble {
 		mut captured := ?Event(none)
 		lock core.state { captured = core.state.captured_mouse_down
 			core.state.captured_mouse_down = none }
@@ -180,7 +238,7 @@ fn (mut binding PaintedBindings) dispatch_stateful(event &Event, hovered bool, m
 			else { run_listeners(&binding.aux_click_listeners, &clicked, mut window, mut app) }
 		}
 	}
-	if clickable && binding.focused && event.phase == .bubble && !window.default_prevented {
+	if op == .keyboard_activation && clickable && binding.focused && event.phase == .bubble && !window.default_prevented {
 		if event.kind == .key_down {
 			lock core.state {
 				core.state.pending_keyboard_down = if event.key in [.enter, .space] && !event.modified { ?u64(window.focus_generation) } else { none }
@@ -198,7 +256,7 @@ fn (mut binding PaintedBindings) dispatch_stateful(event &Event, hovered bool, m
 			}
 		}
 	}
-	if binding.hover_listener.len > 0 && event.phase == .bubble {
+	if op == .hover && binding.hover_listener.len > 0 && event.phase == .bubble {
 		if event.kind == .mouse_move {
 			snapshot := state.snapshot()
 			value := snapshot.pending_mouse_down == none && app.active_drag.len == 0 &&

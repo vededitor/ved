@@ -2,6 +2,7 @@
 module zedterminal
 
 import math
+import encoding.utf8
 
 pub fn is_default_background_color(color Color) bool { return color.kind == .named && color.index == named_background }
 pub fn is_app_chosen_exact_color(color Color) bool { return color.kind == .spec || (color.kind == .indexed && color.index >= 16 && color.index <= 255) }
@@ -40,7 +41,35 @@ pub fn insert_zed_terminal_env(mut env map[string]string, version &string) {
 	env['COLORTERM'] = 'truecolor'
 	env['TERM_PROGRAM_VERSION'] = version.clone()
 }
-pub fn (e &TerminalError) fmt_directory() string { return copy_option_string(e.directory) or { '<none specified>' } }
+pub fn (e &TerminalError) fmt_directory() string {
+	if path := e.directory {
+		if utf8.validate_str(path) { return path.clone() }
+		return '<non-utf8 path> ' + lossy_utf8(&path)
+	}
+	return '<none specified>'
+}
+fn lossy_utf8(text &string) string {
+	mut output := []u8{cap: text.len}
+	mut i := 0
+	for i < text.len {
+		first := text[i]
+		if first < 128 { output << first; i++; continue }
+		count := if first >= 194 && first <= 223 { 2 } else if first >= 224 && first <= 239 { 3 } else if first >= 240 && first <= 244 { 4 } else { 0 }
+		if count == 0 { output << [u8(239), 191, 189]; i++; continue }
+		mut consumed := 1
+		for consumed < count && i+consumed < text.len {
+			next := text[i+consumed]
+			if next < 128 || next > 191 { break }
+			if consumed == 1 && ((first == 224 && next < 160) || (first == 237 && next >= 160) || (first == 240 && next < 144) || (first == 244 && next >= 144)) { break }
+			consumed++
+		}
+		if consumed == count {
+			for j in 0 .. count { output << text[i+j] }
+		} else { output << [u8(239), 191, 189] }
+		i += consumed
+	}
+	return output.bytestr()
+}
 pub fn (e &TerminalError) fmt_shell() string {
 	program := copy_option_string(e.program) or { '<system defined shell>' }
 	args := e.args.join(' ')
@@ -75,7 +104,7 @@ pub fn convert_lf_to_crlf(bytes &[]u8, mut previous_byte_was_cr bool) []u8 {
 pub fn normalize_path_command_name(command &string) ?string {
 	trimmed := command.trim_space()
 	if trimmed.len == 0 || trimmed.len > 64 || trimmed.starts_with('.') || trimmed.starts_with('-') || trimmed.contains('/') || trimmed.contains('\\') { return none }
-	mut name := trimmed.to_lower()
+	mut name := trimmed.to_lower_ascii()
 	for suffix in ['.exe', '.cmd', '.bat', '.ps1'] {
 		if name.ends_with(suffix) { name = name[..name.len-suffix.len].clone(); break }
 	}

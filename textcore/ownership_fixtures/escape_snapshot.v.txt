@@ -1,0 +1,9 @@
+module main
+import textcore
+fn leak() &textcore.BufferSnapshot {
+	b := textcore.new_buffer(8, textcore.buffer_id(1) or { panic(err) }, 'owned')
+	return b.snapshot() // expected ownership error
+}
+fn main() {
+	println(leak().len())
+}

@@ -183,3 +183,12 @@ pub fn (t &Terminal) clone_builder(cwd ?string) !TerminalBuilder {
 	directory := if value := current.value { ?string(value.clone()) } else { copy_option_string(cwd) }
 	return new_terminal(BuildOptions{working_directory: directory, template: t.template.clone(), is_remote_terminal: t.is_remote_terminal, path_windows: t.path_windows, activation_script: t.activation_script.clone()}, interactive(), &t.host)
 }
+
+// Rust's actions! macro becomes a closed Action enum plus explicit host registration.
+pub fn register_actions(host &Host) ! {
+	host.effect(NativeCall{kind: .register_actions, text: 'terminal', strings: [
+		'Clear', 'Copy', 'Paste', 'PasteText', 'ShowCharacterPalette',
+		'ScrollLineUp', 'ScrollLineDown', 'ScrollPageUp', 'ScrollPageDown',
+		'ScrollToTop', 'ScrollToBottom', 'ToggleViMode', 'SelectAll',
+	]})!
+}
