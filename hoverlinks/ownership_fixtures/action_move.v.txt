@@ -1,0 +1,9 @@
+import hoverlinks as hl
+fn consume(value hl.OpenDefinitionLocations) { println(value.location_count()) }
+fn main() {
+ h := hl.new_host(1, hl.NativeApi{})
+ entity := h.adopt_entity(1)
+ action := hl.new_definition_action(hl.DefinitionLocations{editor: entity.downgrade()})
+ consume(action)
+ println(action.location_count()) // expected ownership error
+}

@@ -1,0 +1,79 @@
+{
+  "compiler_source_commit": "1d0a3348e75283bc7075de89fc8ea617294266e8",
+  "compiler_binary_sha256": "16a96036a56c366a12f31671150cad72e8a12321cf7b4b0be1af223f3be5b13b",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/ec50d278ade2/zed.v|@vlib|@vmodules"
+  ],
+  "whole_module": {
+    "no_skip_unused": true,
+    "shared": true,
+    "exit_code": 0
+  },
+  "negative_controls": [
+    {
+      "fixture": "worktreepicker/ownership_fixtures/host_move.v.txt",
+      "line": 7,
+      "exit_code": 1,
+      "diagnostic": "use of moved value",
+      "source_sha256": "4a9145e1f12897498b8a4ed70cc27b4db30fda7833ccc6f2bb54a5b2ae5c45ce"
+    },
+    {
+      "fixture": "worktreepicker/ownership_fixtures/entity_move.v.txt",
+      "line": 8,
+      "exit_code": 1,
+      "diagnostic": "use of moved value",
+      "source_sha256": "40b84bdba4342ef3ca773ac3f767a23ff30c2e3f4cb146898a224476f218058c"
+    },
+    {
+      "fixture": "worktreepicker/ownership_fixtures/entry_move.v.txt",
+      "line": 7,
+      "exit_code": 1,
+      "diagnostic": "use of moved value",
+      "source_sha256": "c9e38763c823b84620d2f4efd09c25ebfaa6e6f0de5c91f6166da9abf0342977"
+    },
+    {
+      "fixture": "worktreepicker/ownership_fixtures/anchor_move.v.txt",
+      "line": 9,
+      "exit_code": 1,
+      "diagnostic": "use of moved value",
+      "source_sha256": "3f977b331987e8bddfbbbe47ecd8ff567c10db43bf0f594da9496c1ca642c083"
+    },
+    {
+      "fixture": "worktreepicker/ownership_fixtures/task_move.v.txt",
+      "line": 6,
+      "exit_code": 1,
+      "diagnostic": "use of moved value",
+      "source_sha256": "5eba3f04e2d7845c12d1ced8ac516ccba294d2ab3d61e6eb0725142db0370cf2"
+    }
+  ],
+  "positive_controls": [
+    {
+      "name": "positive",
+      "exit_code": 0,
+      "output": "worktreepicker: positive ownership, Arc identity, Weak expiry and owned anchor snapshots passed",
+      "binary_sha256": "ab4bdadf7eb2845d0194b572c0b5977f2cba7fabb1cd538882020ea0545d25f1"
+    },
+    {
+      "name": "behavior",
+      "exit_code": 0,
+      "output": "worktreepicker: behavior, deletion retries, fuzzy ordering, refresh retention, remote opening and ownership checks passed",
+      "binary_sha256": "c36f3d9cb5ab661c20cf9e767a34492b5c604abefad77cce59712cf5cc1ddc10"
+    }
+  ],
+  "compiler_adaptations": {
+    "borrowed_fields": "The imported borrowed-field live-mutation shape was accepted; the production API exposes independent owning PathAnchor/WorktreeRows snapshots instead. Positive control replaces the source array safely.",
+    "cleanup": "Completed task leases are released idempotently before phase transitions. Native remote, local-open and delete repository owners are explicitly closed. The pinned compiler omitted cleanup of temporary strong owners in direct-return weak-upgrade helpers; those helpers explicitly drop them. Production teardown and the lifecycle harness use consuming drop_owned before polling independent detached work. Owned HEAD parsing temporaries use pure return helpers to avoid duplicate scope cleanup emitted in the pinned compiler for nested tuple-return branches."
+  },
+  "limitations": "Native services and GPUI rendering are explicit adapters supplied by the test harness; this validates selected-file logic and ownership contracts, not a live native Zed UI."
+}

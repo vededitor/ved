@@ -24,6 +24,9 @@ fn fixture_focus(_owner &HostResource, handle &FocusHandle) { focus_id = handle.
 fn fixture_refresh(_owner &HostResource) { refresh_count++ }
 fn fixture_notify(_owner &HostResource, _view u64) { notify_count++ }
 fn fixture_layout(_owner &HostResource, _style &Style, _children &[]u64) u64 { return 1 }
+fn fixture_padding(_owner &HostResource, style &Style, _size Size) Edges { return style.padding }
+fn fixture_mask(_owner &HostResource, style &Style, bounds Bounds) ?Bounds { if style.overflow_x == .visible && style.overflow_y == .visible { return none }
+	return bounds }
 fn fixture_bounds(_owner &HostResource, id u64) Bounds { return Bounds{ origin: Point{ y: f32(id - 1) * 20 }, size: Size{ width: 100, height: 20 } } }
 fn fixture_hitbox(_owner &HostResource, _bounds Bounds, _behavior HitboxBehavior) u64 { return 1 }
 fn fixture_hovered(_owner &HostResource, id u64, _ignore bool) bool { return id != 0 && hovered_value }
@@ -59,6 +62,8 @@ fn fixture_window() Window {
 			refresh: fixture_refresh
 			notify: fixture_notify
 			request_layout: fixture_layout
+			resolve_padding: fixture_padding
+			overflow_mask: fixture_mask
 			layout_bounds: fixture_bounds
 			insert_hitbox: fixture_hitbox
 			is_hovered: fixture_hovered
@@ -165,8 +170,10 @@ fn test_callback_capture_is_retained_and_released_once() {
 }
 fn dropped_tooltip() WeakTooltipState {
 	state := new_tooltip_state()
-	core := state.core.get()
-	lock core.state {
+	mut core := state.cell()
+	{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
 		core.state.phase = .visible
 		core.state.view = [fixture_owner(46)]
 		core.state.task = [fixture_owner(47)]

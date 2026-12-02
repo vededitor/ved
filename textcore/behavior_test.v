@@ -248,3 +248,23 @@ fn test_grapheme_point_clipping_preserves_combining_clusters() {
 	assert b.snapshot().clip_point(Point{0,1},.left)==Point{0,0}
 	assert b.snapshot().clip_point(Point{0,1},.right)==Point{0,3}
 }
+
+fn test_undo_patch_after_version_observation_and_max_count_wins() {
+	mut buffer:=new_buffer(8,buffer_id(15) or { panic(err) },'abc')
+	operation:=buffer.edit([input_edit(1,2,'XY')])
+	mut snapshot:=buffer.snapshot().clone()
+	before:=snapshot.version.clone()
+	undo:=UndoOperation{timestamp:Lamport{value:100,replica_id:8},version:before.clone(),
+		counts:[UndoCount{edit_id:operation.timestamp(),count:3}]}
+	// Local undo observes the operation before applying visibility changes.
+	snapshot.version.observe(undo.timestamp)
+	patch:=snapshot.apply_undo(&undo)
+	assert patch==[Edit{old:Range{1,3},new:Range{1,2}}]
+	assert snapshot.text()=='abc'
+	assert snapshot.rope_for_version(&before).text()=='aXYc'
+	older_count:=UndoOperation{timestamp:Lamport{value:101,replica_id:8},version:snapshot.version.clone(),
+		counts:[UndoCount{edit_id:operation.timestamp(),count:2}]}
+	snapshot.version.observe(older_count.timestamp)
+	assert snapshot.apply_undo(&older_count).len==0
+	assert snapshot.text()=='abc'
+}

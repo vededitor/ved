@@ -1,0 +1,8 @@
+module main
+import worktreepicker as wp
+fn consume(entry wp.WorktreeEntry) { _ = entry.name.len }
+fn main() {
+ entry := wp.WorktreeEntry{kind:.create_named,name:'branch'.to_owned()}
+ consume(entry)
+ println(entry.name) // expected ownership error
+}

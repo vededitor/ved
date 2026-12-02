@@ -482,3 +482,9 @@ pub fn (mut s Stateful[T]) prepaint(state &[]ElementState, inspector_id &string,
 pub fn (mut s Stateful[T]) paint(state &[]ElementState, inspector_id &string, bounds Bounds, hitbox ?Hitbox, mut window Window, mut app App) {
 	s.element.paint(state, inspector_id, bounds, hitbox, mut window, mut app)
 }
+
+pub fn (s Stateful[T]) try_key_context(input string, parser fn (string) !string, report fn (&string)) Stateful[T] {
+	mut result := s
+	result.element = result.element.try_key_context(input, parser, report)
+	return result
+}

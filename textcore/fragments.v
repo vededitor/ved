@@ -93,27 +93,74 @@ pub fn (f &Fragment) was_visible(version &Global,undos &[]UndoRecord) bool {
 	return true
 }
 
+// Tree chunks retain a shared immutable root. Loose chunks batch individual
+// rewritten fragments; the native sum-tree adapter receives them in one batch.
+pub struct FragmentChunk implements Owned {
+	tree []arc.Arc[FragmentTree]
+mut:
+	loose []Fragment
+}
 pub struct FragmentBuilder implements Owned {
 mut:
-	items []Fragment
+	chunks []FragmentChunk
 	total FragmentSummary
 }
-pub fn fragment_builder(init &[]Fragment) FragmentBuilder {
-	mut builder := FragmentBuilder{total:empty_fragment_summary()}
-	for fragment in init { builder.push(fragment.clone()) }
+fn clone_fragments(items &[]Fragment) []Fragment {
+	mut result:=[]Fragment{}
+	for item in items { result<<item.clone() }
+	return result
+}
+fn fragment_tree_from_iter(items []Fragment) arc.Arc[FragmentTree] {
+	return arc.new(FragmentTree{items:items})
+}
+fn fragment_tree_from_par_iter(items []Fragment) arc.Arc[FragmentTree] {
+	// Native sum_tree::from_par_iter boundary: the self-contained vector
+	// backend already has contiguous storage and needs no parallel packing.
+	return arc.new(FragmentTree{items:items})
+}
+pub fn fragment_builder_from_tree(init arc.Arc[FragmentTree]) FragmentBuilder {
+	mut builder:=FragmentBuilder{total:empty_fragment_summary()}
+	builder.append_tree(init)
 	return builder
 }
+pub fn fragment_builder(init &[]Fragment) FragmentBuilder {
+	return fragment_builder_from_tree(fragment_tree_from_iter(clone_fragments(init)))
+}
+pub fn (mut b FragmentBuilder) append_tree(tree arc.Arc[FragmentTree]) {
+	if tree.get().items.len==0 { return }
+	mut summary:=empty_fragment_summary()
+	for item in tree.get().items { item_summary:=item.summary();summary.add_summary(&item_summary) }
+	b.total.add_summary(&summary)
+	b.chunks<<FragmentChunk{tree:[tree]}
+}
 pub fn (mut b FragmentBuilder) append(items &[]Fragment) {
-	for fragment in items { b.push(fragment.clone()) }
+	b.append_tree(fragment_tree_from_iter(clone_fragments(items)))
 }
 pub fn (mut b FragmentBuilder) push(fragment Fragment) {
-	summary := fragment.summary()
+	summary:=fragment.summary()
 	b.total.add_summary(&summary)
-	b.items << fragment
+	last:=b.chunks.len-1
+	if last>=0 && b.chunks[last].tree.len==0 {
+		b.chunks[last].loose<<fragment
+	} else {
+		b.chunks<<FragmentChunk{loose:[fragment]}
+	}
 }
 pub fn (b &FragmentBuilder) summary() &FragmentSummary { return &b.total }
 pub fn (b FragmentBuilder) to_sum_tree() arc.Arc[FragmentTree] {
-	return arc.new(FragmentTree{items:b.items})
+	mut result:=[]Fragment{}
+	for chunk in b.chunks {
+		if chunk.tree.len>0 {
+			// The tree root remains shared until the flat backend materializes
+			// its ordered view. Text allocations remain shared after that.
+			for item in chunk.tree[0].get().items { result<<item.clone() }
+		} else {
+			items:=clone_fragments(&chunk.loose)
+			subtree:=if items.len>1024 { fragment_tree_from_par_iter(items) } else { fragment_tree_from_iter(items) }
+			for item in subtree.get().items { result<<item.clone() }
+		}
+	}
+	return arc.new(FragmentTree{items:result})
 }
 
 // Cursor adapter for the missing Rope module. The input rope is borrowed;
@@ -334,8 +381,15 @@ pub fn (s &BufferSnapshot) fragment_ids_for_edits(ids &[]Lamport) []Locator {
 	}
 	return result
 }
+fn push_patch(mut patch []Edit,edit Edit) {
+	if edit.is_empty() { return }
+	last:=patch.len-1
+	if last>=0 && patch[last].old.end==edit.old.start && patch[last].new.end==edit.new.start {
+		patch[last].old.end=edit.old.end
+		patch[last].new.end=edit.new.end
+	} else { patch<<edit }
+}
 pub fn (mut s BufferSnapshot) apply_undo(undo &UndoOperation) []Edit {
-	before := s.version.clone()
 	for count in undo.counts {
 		mut exists := false
 		for record in s.undo_map {
@@ -344,6 +398,9 @@ pub fn (mut s BufferSnapshot) apply_undo(undo &UndoOperation) []Edit {
 		if !exists { s.undo_map << UndoRecord{edit_id:count.edit_id,undo_id:undo.timestamp,count:count.count} }
 	}
 	mut items := []Fragment{}
+	mut patch := []Edit{}
+	mut old_start := 0
+	mut new_start := 0
 	for f in s.tree.get().items {
 		mut fragment := f.clone()
 		mut affected := false
@@ -359,15 +416,19 @@ pub fn (mut s BufferSnapshot) apply_undo(undo &UndoOperation) []Edit {
 			fragment.visible = fragment.is_visible(&s.undo_map)
 			fragment.max_undos.observe(undo.timestamp)
 		}
+		if f.visible && !fragment.visible {
+			push_patch(mut patch,Edit{old:Range{old_start,old_start+int(f.len)},new:Range{new_start,new_start}})
+		} else if !f.visible && fragment.visible {
+			push_patch(mut patch,Edit{old:Range{old_start,old_start},new:Range{new_start,new_start+int(f.len)}})
+		}
+		if f.visible { old_start+=int(f.len) }
+		if fragment.visible { new_start+=int(fragment.len) }
 		items << fragment
 	}
 	visible,deleted := materialize(&items)
 	s.tree=arc.new(FragmentTree{items:items})
 	s.visible=visible
 	s.deleted=deleted
-	changes:=s.calculate_edits(&before,s.full_anchor_range())
-	mut patch:=[]Edit{}
-	for change in changes { patch<<change.edit }
 	return patch
 }
 pub fn (s &BufferSnapshot) rope_for_version(version &Global) Rope {

@@ -1,0 +1,1115 @@
+{
+  "source": "crates/agent_ui/src/message_editor.rs",
+  "comments": [
+    {
+      "source_line": 209,
+      "text": "// This may be called synchronously from inside a `MessageEditor`",
+      "marker": "message_editor.rs:L209:C001",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditorCompletionDelegate.slash_autocomplete_invoked"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L209-L211",
+      "translated_comment": "A completion callback can run synchronously inside a MessageEditor update, including a paste. Upgrade and retain the entity, then defer its event so updating it is not reentrant."
+    },
+    {
+      "source_line": 210,
+      "text": "// update (e.g. when pasting a slash command triggers completions),",
+      "marker": "message_editor.rs:L210:C002",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditorCompletionDelegate.slash_autocomplete_invoked"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L209-L211",
+      "translated_comment": "A completion callback can run synchronously inside a MessageEditor update, including a paste. Upgrade and retain the entity, then defer its event so updating it is not reentrant."
+    },
+    {
+      "source_line": 211,
+      "text": "// so we defer the emit to avoid a reentrant update panic.",
+      "marker": "message_editor.rs:L211:C003",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditorCompletionDelegate.slash_autocomplete_invoked"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L209-L211",
+      "translated_comment": "A completion callback can run synchronously inside a MessageEditor update, including a paste. Upgrade and retain the entity, then defer its event so updating it is not reentrant."
+    },
+    {
+      "source_line": 253,
+      "text": "/// Emitted when the user opens slash-command autocomplete in this",
+      "marker": "message_editor.rs:L253:C004",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditorCompletionDelegate.slash_autocomplete_invoked"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L253-L255",
+      "translated_comment": "SlashAutocompleteOpened tells ThreadView to trigger NativeAgent.ensure_skills_scan_started for the global skills scan."
+    },
+    {
+      "source_line": 254,
+      "text": "/// editor. Used by `ThreadView` to fire the global-skills scan",
+      "marker": "message_editor.rs:L254:C005",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditorCompletionDelegate.slash_autocomplete_invoked"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L253-L255",
+      "translated_comment": "SlashAutocompleteOpened tells ThreadView to trigger NativeAgent.ensure_skills_scan_started for the global skills scan."
+    },
+    {
+      "source_line": 255,
+      "text": "/// trigger; see `NativeAgent::ensure_skills_scan_started`.",
+      "marker": "message_editor.rs:L255:C006",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditorCompletionDelegate.slash_autocomplete_invoked"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L253-L255",
+      "translated_comment": "SlashAutocompleteOpened tells ThreadView to trigger NativeAgent.ensure_skills_scan_started for the global skills scan."
+    },
+    {
+      "source_line": 257,
+      "text": "/// Emitted when the user confirms a local slash command (scrolling,",
+      "marker": "message_editor.rs:L257:C007",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditorCompletionDelegate.run_local_command"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L257-L260",
+      "translated_comment": "Confirming a local slash command emits LocalCommandInvoked with its owned command. ThreadView handles scrolling, exporting, feedback and the corresponding action in handle_message_editor_event."
+    },
+    {
+      "source_line": 258,
+      "text": "/// exporting, feedback) in this editor's completion popup. `ThreadView`",
+      "marker": "message_editor.rs:L258:C008",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditorCompletionDelegate.run_local_command"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L257-L260",
+      "translated_comment": "Confirming a local slash command emits LocalCommandInvoked with its owned command. ThreadView handles scrolling, exporting, feedback and the corresponding action in handle_message_editor_event."
+    },
+    {
+      "source_line": 259,
+      "text": "/// handles it by running the corresponding action; see",
+      "marker": "message_editor.rs:L259:C009",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditorCompletionDelegate.run_local_command"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L257-L260",
+      "translated_comment": "Confirming a local slash command emits LocalCommandInvoked with its owned command. ThreadView handles scrolling, exporting, feedback and the corresponding action in handle_message_editor_event."
+    },
+    {
+      "source_line": 260,
+      "text": "/// `handle_message_editor_event`.",
+      "marker": "message_editor.rs:L260:C010",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditorCompletionDelegate.run_local_command"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L257-L260",
+      "translated_comment": "Confirming a local slash command emits LocalCommandInvoked with its owned command. ThreadView handles scrolling, exporting, feedback and the corresponding action in handle_message_editor_event."
+    },
+    {
+      "source_line": 270,
+      "text": "/// Each command type defines how its entries are invoked, and only `command` entries are",
+      "marker": "message_editor.rs:L270:C011",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "slash_commands"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L270-L272",
+      "translated_comment": "Only ACP Command variants are exposed as /name. Unknown or other command types are excluded from this slash catalog; AcpThread retains the complete list."
+    },
+    {
+      "source_line": 271,
+      "text": "/// invoked as `/name`. ACP forbids showing any other type as a slash command, including",
+      "marker": "message_editor.rs:L271:C012",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "slash_commands"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L270-L272",
+      "translated_comment": "Only ACP Command variants are exposed as /name. Unknown or other command types are excluded from this slash catalog; AcpThread retains the complete list."
+    },
+    {
+      "source_line": 272,
+      "text": "/// types Zed doesn't know. `AcpThread` keeps the complete list.",
+      "marker": "message_editor.rs:L272:C013",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "slash_commands"
+      ],
+      "translated_v_file": "messageeditor/capabilities.v",
+      "translated_marker": "message_editor.rs adapted L270-L272",
+      "translated_comment": "Only ACP Command variants are exposed as /name. Unknown or other command types are excluded from this slash catalog; AcpThread retains the complete list."
+    },
+    {
+      "source_line": 366,
+      "text": "// A bitmap and image files in the clipboard are usually the same image (e.g. a",
+      "marker": "message_editor.rs:L366:C014",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BackgroundTask.poll_clipboard_context"
+      ],
+      "translated_v_file": "messageeditor/tasks.v",
+      "translated_marker": "message_editor.rs adapted L366-L367",
+      "translated_comment": "Clipboard bitmaps and external image files commonly refer to one screenshot. Suppress image-file insertion when any clipboard bitmap exists, and never reinterpret a recognized image file as an ordinary project file."
+    },
+    {
+      "source_line": 367,
+      "text": "// screenshot saved to a temporary file), so skip image files when there's a bitmap.",
+      "marker": "message_editor.rs:L367:C015",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BackgroundTask.poll_clipboard_context"
+      ],
+      "translated_v_file": "messageeditor/tasks.v",
+      "translated_marker": "message_editor.rs adapted L366-L367",
+      "translated_comment": "Clipboard bitmaps and external image files commonly refer to one screenshot. Suppress image-file insertion when any clipboard bitmap exists, and never reinterpret a recognized image file as an ordinary project file."
+    },
+    {
+      "source_line": 814,
+      "text": "// Two acceptance paths:",
+      "marker": "message_editor.rs:L814:C016",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 815,
+      "text": "//",
+      "marker": "message_editor.rs:L815:C017",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 816,
+      "text": "// 1. Direct name match. Covers bare slash commands",
+      "marker": "message_editor.rs:L816:C018",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 817,
+      "text": "//    (`/help`), MCP prompts that were prefixed at the",
+      "marker": "message_editor.rs:L817:C019",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 818,
+      "text": "//    agent because of a server-name collision",
+      "marker": "message_editor.rs:L818:C020",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 819,
+      "text": "//    (`/github.create_pr`), and skills (whose bare name",
+      "marker": "message_editor.rs:L819:C021",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 820,
+      "text": "//    is registered for the unqualified `/<name>` form).",
+      "marker": "message_editor.rs:L820:C022",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 821,
+      "text": "//",
+      "marker": "message_editor.rs:L821:C023",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 822,
+      "text": "// 2. Trusted native skill scope qualifier `/<scope>:<name>`. The popup",
+      "marker": "message_editor.rs:L822:C024",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 823,
+      "text": "//    inserts this colon-separated form to disambiguate",
+      "marker": "message_editor.rs:L823:C025",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 824,
+      "text": "//    same-named skills, so the validator splits on the",
+      "marker": "message_editor.rs:L824:C026",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 825,
+      "text": "//    LAST `:` to recover scope + bare name. Skill",
+      "marker": "message_editor.rs:L825:C027",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 826,
+      "text": "//    names are restricted to `[a-z0-9-]+` (no colons),",
+      "marker": "message_editor.rs:L826:C028",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 827,
+      "text": "//    so the rightmost colon is always the scope/name",
+      "marker": "message_editor.rs:L827:C029",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 828,
+      "text": "//    boundary — this lets scope labels (e.g. worktree",
+      "marker": "message_editor.rs:L828:C030",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 829,
+      "text": "//    root names) themselves contain colons. The",
+      "marker": "message_editor.rs:L829:C031",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 830,
+      "text": "//    scope is allowed to be empty: `/:<name>` is the",
+      "marker": "message_editor.rs:L830:C032",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 831,
+      "text": "//    qualified form for a global skill (see",
+      "marker": "message_editor.rs:L831:C033",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 832,
+      "text": "//    `SkillSource::scope_prefix`). The validator then",
+      "marker": "message_editor.rs:L832:C034",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 833,
+      "text": "//    checks the `available_skills` slice for an entry",
+      "marker": "message_editor.rs:L833:C035",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 834,
+      "text": "//    whose `skill.name` matches the bare name and",
+      "marker": "message_editor.rs:L834:C036",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 835,
+      "text": "//    whose `skill.source` equals the typed scope",
+      "marker": "message_editor.rs:L835:C037",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 836,
+      "text": "//    (including empty for globals). Without this",
+      "marker": "message_editor.rs:L836:C038",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 837,
+      "text": "//    branch, every autocomplete pick of a same-named",
+      "marker": "message_editor.rs:L837:C039",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 838,
+      "text": "//    skill would be rejected as \"not supported\"",
+      "marker": "message_editor.rs:L838:C040",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 839,
+      "text": "//    before reaching the resolver.",
+      "marker": "message_editor.rs:L839:C041",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "validate_parsed_command"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L814-L839",
+      "translated_comment": "Accept a registered command or skill name directly, including server-prefixed MCP names. Otherwise split the last colon into scope and bare skill name. Skill names have no colons, but worktree scope labels may have them. Empty scope denotes a global skill, so /:name is valid when that global skill is registered. Both bare name and scope must match one available skill; this accepts disambiguated popup entries while rejecting unsupported commands."
+    },
+    {
+      "source_line": 872,
+      "text": "/// Render the available-commands list for error messages. Trusted native skills",
+      "marker": "message_editor.rs:L872:C042",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "format_available_commands"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L872-L877",
+      "translated_comment": "List trusted skills as /scope:name, including /:name for globals, before ordinary /command names. These are the exact popup forms and distinguish global and project-local skills sharing the same name."
+    },
+    {
+      "source_line": 873,
+      "text": "/// are shown in their qualified `/<scope>:<name>` form so users",
+      "marker": "message_editor.rs:L873:C043",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "format_available_commands"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L872-L877",
+      "translated_comment": "List trusted skills as /scope:name, including /:name for globals, before ordinary /command names. These are the exact popup forms and distinguish global and project-local skills sharing the same name."
+    },
+    {
+      "source_line": 874,
+      "text": "/// see the exact text the popup would insert — otherwise the",
+      "marker": "message_editor.rs:L874:C044",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "format_available_commands"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L872-L877",
+      "translated_comment": "List trusted skills as /scope:name, including /:name for globals, before ordinary /command names. These are the exact popup forms and distinguish global and project-local skills sharing the same name."
+    },
+    {
+      "source_line": 875,
+      "text": "/// listing would contain confusing duplicates like `/foo, /foo`",
+      "marker": "message_editor.rs:L875:C045",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "format_available_commands"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L872-L877",
+      "translated_comment": "List trusted skills as /scope:name, including /:name for globals, before ordinary /command names. These are the exact popup forms and distinguish global and project-local skills sharing the same name."
+    },
+    {
+      "source_line": 876,
+      "text": "/// when both a global and a project-local skill share a name.",
+      "marker": "message_editor.rs:L876:C046",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "format_available_commands"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L872-L877",
+      "translated_comment": "List trusted skills as /scope:name, including /:name for globals, before ordinary /command names. These are the exact popup forms and distinguish global and project-local skills sharing the same name."
+    },
+    {
+      "source_line": 877,
+      "text": "/// Globals carry an empty scope and so render as `/:<name>`.",
+      "marker": "message_editor.rs:L877:C047",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "format_available_commands"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L872-L877",
+      "translated_comment": "List trusted skills as /scope:name, including /:name for globals, before ordinary /command names. These are the exact popup forms and distinguish global and project-local skills sharing the same name."
+    },
+    {
+      "source_line": 968,
+      "text": "/// Snapshots the editor's current draft into a list of `ContentBlock`s",
+      "marker": "message_editor.rs:L968:C048",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.draft_content_blocks_snapshot"
+      ],
+      "translated_v_file": "messageeditor/messages.v",
+      "translated_marker": "message_editor.rs adapted L968-L969",
+      "translated_comment": "Take the editor draft snapshot immediately without awaiting pending mention resolution; known unresolved mention URIs become resource links."
+    },
+    {
+      "source_line": 969,
+      "text": "/// without awaiting any pending mention resolution.",
+      "marker": "message_editor.rs:L969:C049",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.draft_content_blocks_snapshot"
+      ],
+      "translated_v_file": "messageeditor/messages.v",
+      "translated_marker": "message_editor.rs adapted L968-L969",
+      "translated_comment": "Take the editor draft snapshot immediately without awaiting pending mention resolution; known unresolved mention URIs become resource links."
+    },
+    {
+      "source_line": 1145,
+      "text": "// Insert creases for pasted clipboard selections that:",
+      "marker": "message_editor.rs:L1145:C050",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.paste_item"
+      ],
+      "translated_v_file": "messageeditor/paste.v",
+      "translated_marker": "message_editor.rs adapted L1145-L1149",
+      "translated_comment": "A pasted selection becomes a crease only when there is exactly one selection, an associated file path, more than one source line, and a matching file in the current project."
+    },
+    {
+      "source_line": 1146,
+      "text": "// 1. Contain exactly one selection",
+      "marker": "message_editor.rs:L1146:C051",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.paste_item"
+      ],
+      "translated_v_file": "messageeditor/paste.v",
+      "translated_marker": "message_editor.rs adapted L1145-L1149",
+      "translated_comment": "A pasted selection becomes a crease only when there is exactly one selection, an associated file path, more than one source line, and a matching file in the current project."
+    },
+    {
+      "source_line": 1147,
+      "text": "// 2. Have an associated file path",
+      "marker": "message_editor.rs:L1147:C052",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.paste_item"
+      ],
+      "translated_v_file": "messageeditor/paste.v",
+      "translated_marker": "message_editor.rs adapted L1145-L1149",
+      "translated_comment": "A pasted selection becomes a crease only when there is exactly one selection, an associated file path, more than one source line, and a matching file in the current project."
+    },
+    {
+      "source_line": 1148,
+      "text": "// 3. Span multiple lines (not single-line selections)",
+      "marker": "message_editor.rs:L1148:C053",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.paste_item"
+      ],
+      "translated_v_file": "messageeditor/paste.v",
+      "translated_marker": "message_editor.rs adapted L1145-L1149",
+      "translated_comment": "A pasted selection becomes a crease only when there is exactly one selection, an associated file path, more than one source line, and a matching file in the current project."
+    },
+    {
+      "source_line": 1149,
+      "text": "// 4. Belong to a file that exists in the current project",
+      "marker": "message_editor.rs:L1149:C054",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.paste_item"
+      ],
+      "translated_v_file": "messageeditor/paste.v",
+      "translated_marker": "message_editor.rs adapted L1145-L1149",
+      "translated_comment": "A pasted selection becomes a crease only when there is exactly one selection, an associated file path, more than one source line, and a matching file in the current project."
+    },
+    {
+      "source_line": 1271,
+      "text": "// Handle text paste with potential markdown mention links before",
+      "marker": "message_editor.rs:L1271:C055",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.paste_item"
+      ],
+      "translated_v_file": "messageeditor/paste.v",
+      "translated_marker": "message_editor.rs adapted L1271-L1272",
+      "translated_comment": "Handle text containing Markdown mention links before clipboard context entries, so Markdown text remains text even when bitmap or file entries coexist."
+    },
+    {
+      "source_line": 1272,
+      "text": "// clipboard context entries so markdown text still pastes as text.",
+      "marker": "message_editor.rs:L1272:C056",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.paste_item"
+      ],
+      "translated_v_file": "messageeditor/paste.v",
+      "translated_marker": "message_editor.rs adapted L1271-L1272",
+      "translated_comment": "Handle text containing Markdown mention links before clipboard context entries, so Markdown text remains text even when bitmap or file entries coexist."
+    },
+    {
+      "source_line": 1306,
+      "text": "// Get the actual inserted text from the buffer (may differ due to auto-indent)",
+      "marker": "message_editor.rs:L1306:C057",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.paste_item"
+      ],
+      "translated_v_file": "messageeditor/paste.v",
+      "translated_marker": "message_editor.rs adapted L1306-L1306",
+      "translated_comment": "Parse the actual inserted buffer text using resolved biased selection anchors; autoindent can make it differ from the original clipboard bytes."
+    },
+    {
+      "source_line": 1340,
+      "text": "// Create the confirmation task based on the mention URI type.",
+      "marker": "message_editor.rs:L1340:C058",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.paste_item"
+      ],
+      "translated_v_file": "messageeditor/paste.v",
+      "translated_marker": "message_editor.rs adapted L1340-L1341",
+      "translated_comment": "Dispatch confirmation by MentionUri through the external MentionSet resolver, which loads file contents, fetches URLs and resolves the appropriate context."
+    },
+    {
+      "source_line": 1341,
+      "text": "// This properly loads file content, fetches URLs, etc.",
+      "marker": "message_editor.rs:L1341:C059",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.paste_item"
+      ],
+      "translated_v_file": "messageeditor/paste.v",
+      "translated_marker": "message_editor.rs adapted L1340-L1341",
+      "translated_comment": "Dispatch confirmation by MentionUri through the external MentionSet resolver, which loads file contents, fetches URLs and resolves the appropriate context."
+    },
+    {
+      "source_line": 1364,
+      "text": "// Drop the tx after inserting to signal the crease is ready",
+      "marker": "message_editor.rs:L1364:C060",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.paste_item"
+      ],
+      "translated_v_file": "messageeditor/paste.v",
+      "translated_marker": "message_editor.rs adapted L1364-L1364",
+      "translated_comment": "Keep the crease readiness sender alive through mention insertion, then drop it to signal that the crease is ready."
+    },
+    {
+      "source_line": 1756,
+      "text": "// This also replaces read-only transcript content; input actions such as",
+      "marker": "message_editor.rs:L1756:C061",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.set_message"
+      ],
+      "translated_v_file": "messageeditor/messages.v",
+      "translated_marker": "message_editor.rs adapted L1756-L1757",
+      "translated_comment": "Programmatic message replacement uses set_text even for read-only transcript content. An ordinary editor clear action intentionally cannot edit those buffers."
+    },
+    {
+      "source_line": 1757,
+      "text": "// Editor::clear intentionally cannot modify those buffers.",
+      "marker": "message_editor.rs:L1757:C062",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "MessageEditor.set_message"
+      ],
+      "translated_v_file": "messageeditor/messages.v",
+      "translated_marker": "message_editor.rs adapted L1756-L1757",
+      "translated_comment": "Programmatic message replacement uses set_text even for read-only transcript content. An ordinary editor clear action intentionally cannot edit those buffers."
+    },
+    {
+      "source_line": 2168,
+      "text": "/// Walks the editor's creases in order, interleaving plain-text chunks from",
+      "marker": "message_editor.rs:L2168:C063",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "build_chunks_from_creases"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L2168-L2169",
+      "translated_comment": "Traverse creases in display order and interleave plain text from the buffer with resolved mention blocks, retaining the same whitespace and cursor advancement rules."
+    },
+    {
+      "source_line": 2169,
+      "text": "/// `text` with mention blocks produced from `resolve`.",
+      "marker": "message_editor.rs:L2169:C064",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "build_chunks_from_creases"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L2168-L2169",
+      "translated_comment": "Traverse creases in display order and interleave plain text from the buffer with resolved mention blocks, retaining the same whitespace and cursor advancement rules."
+    },
+    {
+      "source_line": 2282,
+      "text": "/// Parses markdown mention links in the format `[@name](uri)` from text.",
+      "marker": "message_editor.rs:L2282:C065",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse_mention_links"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L2282-L2283",
+      "translated_comment": "Parse Markdown mention links in the form [@name](uri). Each result owns its URI and reports the original UTF-8 byte range of the entire link."
+    },
+    {
+      "source_line": 2283,
+      "text": "/// Returns a vector of (range, MentionUri) pairs where range is the byte range in the text.",
+      "marker": "message_editor.rs:L2283:C066",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse_mention_links"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L2282-L2283",
+      "translated_comment": "Parse Markdown mention links in the form [@name](uri). Each result owns its URI and reports the original UTF-8 byte range of the entire link."
+    },
+    {
+      "source_line": 2291,
+      "text": "// Find the matching closing bracket for the name, handling nested brackets.",
+      "marker": "message_editor.rs:L2291:C067",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse_mention_links"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L2291-L2292",
+      "translated_comment": "Begin at the opening square bracket and balance nested brackets to find the name terminator. On a malformed name resume after the initial [@."
+    },
+    {
+      "source_line": 2292,
+      "text": "// Start at the '[' character so find_matching_bracket can track depth correctly.",
+      "marker": "message_editor.rs:L2292:C068",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse_mention_links"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L2291-L2292",
+      "translated_comment": "Begin at the opening square bracket and balance nested brackets to find the name terminator. On a malformed name resume after the initial [@."
+    },
+    {
+      "source_line": 2299,
+      "text": "// Check for opening parenthesis immediately after",
+      "marker": "message_editor.rs:L2299:C069",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse_mention_links"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L2299-L2299",
+      "translated_comment": "Require an opening parenthesis immediately after the matching name bracket; otherwise resume after that bracket."
+    },
+    {
+      "source_line": 2305,
+      "text": "// Find the matching closing parenthesis for the URI, handling nested parens",
+      "marker": "message_editor.rs:L2305:C070",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse_mention_links"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L2305-L2305",
+      "translated_comment": "Balance parentheses in the URI, including nested parentheses, and resume at the URI start when no terminator exists."
+    },
+    {
+      "source_line": 2316,
+      "text": "// Try to parse the URI as a MentionUri",
+      "marker": "message_editor.rs:L2316:C071",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse_mention_links"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L2316-L2316",
+      "translated_comment": "Ask the external MentionUri parser to validate the URI for the project path style; invalid URIs are skipped and scanning resumes after the complete link."
+    },
+    {
+      "source_line": 2327,
+      "text": "/// Finds the position of the matching closing bracket, handling nested brackets.",
+      "marker": "message_editor.rs:L2327:C072",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "find_matching_bracket"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L2327-L2329",
+      "translated_comment": "Starting at an opening bracket, count nested delimiters and return the matching closing bracket position relative to the input. The returned index is a UTF-8 byte offset."
+    },
+    {
+      "source_line": 2328,
+      "text": "/// The input `text` should start with the opening bracket.",
+      "marker": "message_editor.rs:L2328:C073",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "find_matching_bracket"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L2327-L2329",
+      "translated_comment": "Starting at an opening bracket, count nested delimiters and return the matching closing bracket position relative to the input. The returned index is a UTF-8 byte offset."
+    },
+    {
+      "source_line": 2329,
+      "text": "/// Returns the index of the matching closing bracket relative to `text`.",
+      "marker": "message_editor.rs:L2329:C074",
+      "v_file": "messageeditor/source_comments.v",
+      "v_files": [
+        "messageeditor/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "find_matching_bracket"
+      ],
+      "translated_v_file": "messageeditor/content.v",
+      "translated_marker": "message_editor.rs adapted L2327-L2329",
+      "translated_comment": "Starting at an opening bracket, count nested delimiters and return the matching closing bracket position relative to the input. The returned index is a UTF-8 byte offset."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+module main
+import messageeditor as me
+fn misuse(owner me.Host) {
+    moved := owner
+    owner.runtime() // expected ownership error
+    moved.runtime()
+}
+fn main() {}

@@ -553,3 +553,14 @@ pub fn (mut d Div) a11y_synthetic_children(mut node A11yNode, mut window Window,
 	builder := d.interactivity_value.synthetic_children.pop()
 	builder.call(&builder.owner, mut node, mut window, mut app)
 }
+
+pub fn (d Div) try_key_context(input string, parser fn (string) !string, report fn (&string)) Div {
+	mut result := d
+	if context := parser(input) {
+		result.interactivity_value.key_context = context
+	} else {
+		message := err.msg()
+		report(&message)
+	}
+	return result
+}

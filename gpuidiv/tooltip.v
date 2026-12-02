@@ -5,12 +5,17 @@ module gpuidiv
 // Tooltip timers hold a Weak owner, so disappearing elements cancel pending
 // work without retaining the tooltip through its own timer callback.
 pub fn (state &TooltipState) phase() TooltipPhase {
-	core := state.core.get()
-	rlock core.state { return core.state.phase }
+	mut core := state.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
+		return core.state.phase }
 }
 fn clear_tooltip_without_refresh(state &TooltipState) bool {
-	core := state.core.get()
-	lock core.state {
+	mut core := state.cell()
+	{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
 		visible := core.state.phase in [.visible, .waiting_for_hide]
 		core.state.generation++
 		core.state.phase = .empty
@@ -25,16 +30,21 @@ pub fn clear_active_tooltip(state &TooltipState, mut window Window) {
 	if clear_tooltip_without_refresh(state) { window.refresh() }
 }
 pub fn clear_active_tooltip_if_not_hoverable(state &TooltipState, mut window Window) {
-	core := state.core.get()
+	mut core := state.cell()
 	mut clear := false
-	rlock core.state { clear = core.state.phase == .visible && !core.state.hoverable }
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
+		clear = core.state.phase == .visible && !core.state.hoverable }
 	if clear { clear_active_tooltip(state, mut window) }
 }
 pub fn set_tooltip_on_window(state &TooltipState, mut window Window) ?u64 {
-	core := state.core.get()
+	mut core := state.cell()
 	mut views := []HostResource{}
 	mut position := Point{}
-	rlock core.state {
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
 		if core.state.phase !in [.visible, .waiting_for_hide] || core.state.view.len == 0 { return none }
 		views = [core.state.view[0].clone()]
 		position = core.state.mouse_position
@@ -49,8 +59,10 @@ pub fn show_tooltip(state &TooltipState, builder &TooltipBuilder, pending &Pendi
 	view := builder.builder.call(&builder.builder.owner, mut window, mut app)
 	assert view.len <= 1
 	shown := view.len > 0
-	core := state.core.get()
-	lock core.state {
+	mut core := state.cell()
+	{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
 		core.state.task.clear()
 		core.state.view = view
 		core.state.phase = if shown { .visible } else { .empty }
@@ -66,9 +78,11 @@ pub fn show_tooltip(state &TooltipState, builder &TooltipBuilder, pending &Pendi
 }
 pub fn handle_tooltip_mouse_move(state &TooltipState, builder &TooltipBuilder, pending &PendingState, hitbox Hitbox, tooltip_id ?u64, current_view u64, phase DispatchPhase, delay_ms i64, mut window Window, mut app App) {
 	hovered := !pending.has_mouse_down() && hitbox.is_hovered(window)
-	core := state.core.get()
+	mut core := state.cell()
 	mut action := 0
-	rlock core.state {
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
 		match core.state.phase {
 			.empty { if hovered && phase == .bubble { action = 1 } }
 			.waiting_for_show { if !hovered { action = 2 } }
@@ -83,14 +97,18 @@ pub fn handle_tooltip_mouse_move(state &TooltipState, builder &TooltipBuilder, p
 	match action {
 		1 {
 			mut generation := u64(0)
-			lock core.state {
+			{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
 				core.state.generation++
 				generation = core.state.generation
 				core.state.phase = .waiting_for_show
 			}
 			timer := TooltipTimer{ state: state.downgrade(), generation: generation, show: true, builder: [builder.clone()], source_bounds: hitbox.bounds, pending: pending.clone() }
 			task := window.hooks.schedule_tooltip(&window.owner, delay_ms, timer)
-			lock core.state {
+			{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
 				if core.state.generation == generation && core.state.phase == .waiting_for_show { core.state.task = [task] }
 			}
 		}
@@ -103,9 +121,11 @@ pub fn (timer &TooltipTimer) complete(mut window Window, mut app App) {
 	owners := timer.state.upgrade()
 	if owners.len == 0 { return }
 	state := &owners[0]
-	core := state.core.get()
+	mut core := state.cell()
 	mut current := false
-	rlock core.state {
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
 		current = core.state.generation == timer.generation &&
 			core.state.phase == if timer.show { TooltipPhase.waiting_for_show } else { TooltipPhase.waiting_for_hide }
 	}
@@ -115,12 +135,14 @@ pub fn (timer &TooltipTimer) complete(mut window Window, mut app App) {
 	} else { clear_active_tooltip(state, mut window) }
 }
 pub fn handle_tooltip_check_visible_and_update(state &TooltipState, tooltip_bounds Bounds, mut window Window, mut app App) bool {
-	core := state.core.get()
+	mut core := state.cell()
 	mut action := 0
 	mut generation := u64(0)
 	mut pending := []PendingState{}
 	mut source_bounds := Bounds{}
-	rlock core.state {
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
 		if core.state.long_press { return true }
 		source_bounds = core.state.source_bounds
 		origin_hovered := !window.last_input_keyboard && source_bounds.contains(window.mouse_position) &&
@@ -132,20 +154,26 @@ pub fn handle_tooltip_check_visible_and_update(state &TooltipState, tooltip_boun
 		if core.state.pending.len > 0 { pending = [core.state.pending[0].clone()] }
 	}
 	if action == 1 && pending.len > 0 {
-		lock core.state {
+		{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
 			core.state.generation++
 			generation = core.state.generation
 			core.state.phase = .waiting_for_hide
 		}
 		timer := TooltipTimer{ state: state.downgrade(), generation: generation, show: false, source_bounds: source_bounds, pending: pending[0].clone() }
 		task := window.hooks.schedule_tooltip(&window.owner, hoverable_tooltip_hide_delay_ms, timer)
-		lock core.state {
+		{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
 			if core.state.generation == generation && core.state.phase == .waiting_for_hide { core.state.task = [task] }
 		}
 	} else if action == 2 {
 		clear_active_tooltip(state, mut window)
 	} else if action == 3 {
-		lock core.state {
+		{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
 			core.state.generation++
 			core.state.task.clear()
 			core.state.phase = .visible
@@ -173,7 +201,7 @@ pub fn register_tooltip_mouse_handlers(binding &PaintedBindings, event &Event, m
 		}
 		.long_press {
 			if event.phase != .bubble { return }
-			core := state.core.get()
+			mut core := state.cell()
 			if event.touch_phase == .started && !window.default_prevented && !pending.has_mouse_down() && binding.hitbox.is_hovered(window) {
 				if show_tooltip(state, builder, &pending, binding.hitbox.bounds, true, mut window, mut app) {
 					window.default_prevented = true
@@ -181,7 +209,10 @@ pub fn register_tooltip_mouse_handlers(binding &PaintedBindings, event &Event, m
 				}
 			} else if event.touch_phase in [.ended, .cancelled] {
 				mut was_long_press := false
-				lock core.state { was_long_press = core.state.long_press
+				{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
+		was_long_press = core.state.long_press
 					core.state.long_press = false }
 				if was_long_press { clear_active_tooltip(state, mut window)
 					app.propagation_stopped = true }

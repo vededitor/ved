@@ -101,7 +101,7 @@ pub fn (mut i Interactivity) paint(state &[]ElementState, bounds Bounds, hitbox 
 	window.hooks.begin_scope(&window.owner, &Scope{ kind: .opacity, opacity: style.opacity })
 	window.hooks.begin_scope(&window.owner, &Scope{ kind: .style_paint, bounds: bounds, native: style.native.clone() })
 	window.hooks.begin_scope(&window.owner, &Scope{ kind: .text_style, native: style.native.clone() })
-	window.hooks.begin_scope(&window.owner, &Scope{ kind: .content_mask, bounds: overflow_mask(bounds, &style), native: style.native.clone() })
+	window.hooks.begin_scope(&window.owner, &Scope{ kind: .content_mask, bounds: bounds, mask: window.hooks.overflow_mask(&window.owner, &style, bounds), native: style.native.clone() })
 	window.hooks.begin_scope(&window.owner, &Scope{ kind: .tab_group, tab_group: tab_group })
 	// A container's own tab stop belongs inside its tab group.
 	if i.tracked_focus_handle.len > 0 { window.hooks.tab_stop(&window.owner, &i.tracked_focus_handle[0]) }

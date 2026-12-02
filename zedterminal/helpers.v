@@ -213,13 +213,26 @@ pub fn task_summary(task &TaskState, status ?ExitStatus) (bool, string, string) 
 }
 pub fn (mut task TaskState) register_terminal_exit() { if task.status == .running { task.status = .unknown } }
 pub fn (mut task TaskState) register_task_exit(error_code int) { task.status = .completed; task.success = error_code == 0 }
-pub fn (e &BackendEvent) debug_text() string {
+pub fn (e &BackendEvent) debug_text(host &Host) !string {
 	return match e.kind {
+		.mouse_cursor_dirty { 'MouseCursorDirty' }
 		.title { 'Title(' + e.text + ')' }
+		.reset_title { 'ResetTitle' }
 		.clipboard_store { 'ClipboardStore(' + e.text + ')' }
+		.clipboard_load { 'ClipboardLoad' }
 		.color_request { 'ColorRequest(' + e.index.str() + ')' }
 		.pty_write { 'PtyWrite(' + e.text + ')' }
-		.child_exit { 'ChildExit(' + e.exit_status.str() + ')' }
-		else { e.kind.str() }
+		.text_area_size_request { 'TextAreaSizeRequest' }
+		.cursor_blinking_change { 'CursorBlinkingChange' }
+		.wakeup { 'Wakeup' }
+		.bell { 'Bell' }
+		.exit { 'Exit' }
+		.child_exit {
+			// ExitStatus's platform-specific Display is a standard process API.
+			status := e.exit_status or { return error('ChildExit requires an exit status') }
+			reply := host.call(NativeCall{kind: .format_exit_status, status: status})!
+			formatted := reply.text or { return error('exit-status formatter returned no text') }
+			'ChildExit(' + formatted + ')'
+		}
 	}
 }

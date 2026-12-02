@@ -3,6 +3,7 @@
 module gpuidiv
 
 import sync.arc
+import sync
 
 pub const drag_threshold = f32(2)
 pub const default_tooltip_show_delay_ms = i64(500)
@@ -165,7 +166,7 @@ pub mut:
 	debug ?bool
 	debug_below ?bool
 }
-pub struct Style implements Owned {
+pub struct Style implements Owned, IClone {
 pub mut:
 	native []HostResource
 	display Display
@@ -304,8 +305,15 @@ mut:
 	axis int
 	last_scroll_ms ?i64
 }
+@[heap]
+struct ScrollCell {
+mut:
+	mutex &sync.RwMutex @[required]
+	state ScrollData
+}
 struct ScrollCore implements Owned, Drop {
-	state shared ScrollData
+mut:
+	cell &ScrollCell @[required]
 }
 pub struct ScrollHandle implements Owned, IClone, Drop {
 	core arc.Arc[ScrollCore]
@@ -314,8 +322,15 @@ struct AnchorData {
 mut:
 	origin Point
 }
-struct AnchorCore implements Owned {
-	state shared AnchorData
+@[heap]
+struct AnchorCell {
+mut:
+	mutex &sync.RwMutex @[required]
+	state AnchorData
+}
+struct AnchorCore implements Owned, Drop {
+mut:
+	cell &AnchorCell @[required]
 }
 pub struct ScrollAnchor implements Owned, IClone, Drop {
 pub:
@@ -336,8 +351,15 @@ mut:
 	pending []PendingState
 	generation u64
 }
+@[heap]
+struct TooltipCell {
+mut:
+	mutex &sync.RwMutex @[required]
+	state TooltipData
+}
 struct TooltipCore implements Owned, Drop {
-	state shared TooltipData
+mut:
+	cell &TooltipCell @[required]
 }
 pub struct TooltipState implements Owned, IClone, Drop {
 	core arc.Arc[TooltipCore]
@@ -366,8 +388,15 @@ mut:
 	captured_mouse_down ?Event
 	pending_keyboard_down ?u64
 }
+@[heap]
+struct StateCell {
+mut:
+	mutex &sync.RwMutex @[required]
+	state StateData
+}
 struct StateCore implements Owned, Drop {
-	state shared StateData
+mut:
+	cell &StateCell @[required]
 }
 pub struct ElementState implements Owned, IClone, Drop {
 	core arc.Arc[StateCore]
@@ -457,6 +486,7 @@ pub:
 	bounds Bounds
 	offset Point
 	opacity f32 = 1
+	mask ?Bounds
 	tab_group ?int
 	native []HostResource
 }
@@ -470,6 +500,8 @@ pub:
 	refresh fn (&HostResource) @[required]
 	notify fn (&HostResource, u64) @[required]
 	request_layout fn (&HostResource, &Style, &[]u64) u64 @[required]
+	resolve_padding fn (&HostResource, &Style, Size) Edges @[required]
+	overflow_mask fn (&HostResource, &Style, Bounds) ?Bounds @[required]
 	layout_bounds fn (&HostResource, u64) Bounds @[required]
 	insert_hitbox fn (&HostResource, Bounds, HitboxBehavior) u64 @[required]
 	is_hovered fn (&HostResource, u64, bool) bool @[required]

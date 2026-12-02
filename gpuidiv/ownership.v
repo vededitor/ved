@@ -3,6 +3,7 @@
 module gpuidiv
 
 import sync.arc
+import sync
 
 pub fn new_host_resource(id u64, release fn (u64)) HostResource {
 	$if !ownership ? { $compile_error('gpuidiv requires V -ownership') }
@@ -19,7 +20,7 @@ fn drop_resource(mut resource HostResource) { resource.core.drop() }
 pub fn (resource &HostResource) strong_count() u64 { return resource.core.strong_count() }
 
 pub fn new_scroll_handle() ScrollHandle {
-	return ScrollHandle{ core: arc.new(ScrollCore{ state: ScrollData{} }) }
+	return ScrollHandle{ core: arc.new(ScrollCore{ cell: &ScrollCell{ mutex: sync.new_rwmutex(), state: ScrollData{} } }) }
 }
 pub fn (handle &ScrollHandle) clone() ScrollHandle { return ScrollHandle{ core: handle.core.clone() } }
 @[markused]
@@ -27,12 +28,21 @@ pub fn (mut handle ScrollHandle) drop() { drop_scroll_handle(mut handle) }
 fn drop_scroll_handle(mut handle ScrollHandle) { handle.core.drop() }
 @[markused]
 fn (mut core ScrollCore) drop() {
-	lock core.state { core.state.child_bounds.clear()
-		unsafe { core.state.child_bounds.free() } }
+	if isnil(core.cell) { return }
+	core.cell.mutex.lock()
+	drop_owned(core.cell.state)
+	core.cell.mutex.unlock()
+	core.cell.mutex.destroy()
+	unsafe {
+		free(core.cell.mutex)
+		free(core.cell)
+		core.cell = nil
+	}
 }
 
+
 pub fn new_scroll_anchor(handle ScrollHandle) ScrollAnchor {
-	return ScrollAnchor{ handle: handle, core: arc.new(AnchorCore{ state: AnchorData{} }) }
+	return ScrollAnchor{ handle: handle, core: arc.new(AnchorCore{ cell: &AnchorCell{ mutex: sync.new_rwmutex(), state: AnchorData{} } }) }
 }
 pub fn (anchor &ScrollAnchor) clone() ScrollAnchor {
 	return ScrollAnchor{ handle: anchor.handle.clone(), core: anchor.core.clone() }
@@ -43,7 +53,7 @@ fn drop_anchor(mut anchor ScrollAnchor) { anchor.handle.drop()
 	anchor.core.drop() }
 
 pub fn new_tooltip_state() TooltipState {
-	return TooltipState{ core: arc.new(TooltipCore{ state: TooltipData{} }) }
+	return TooltipState{ core: arc.new(TooltipCore{ cell: &TooltipCell{ mutex: sync.new_rwmutex(), state: TooltipData{} } }) }
 }
 pub fn (state &TooltipState) clone() TooltipState { return TooltipState{ core: state.core.clone() } }
 pub fn (state &TooltipState) downgrade() WeakTooltipState { return WeakTooltipState{ core: state.core.downgrade() } }
@@ -60,19 +70,21 @@ pub fn (mut state WeakTooltipState) drop() { drop_weak_tooltip_state(mut state) 
 fn drop_weak_tooltip_state(mut state WeakTooltipState) { state.core.drop() }
 @[markused]
 fn (mut core TooltipCore) drop() {
-	lock core.state {
-		// Dropping the timer lease cancels its pending native callback.
-		core.state.task.clear()
-		core.state.view.clear()
-		core.state.pending.clear()
-		unsafe { core.state.task.free()
-			core.state.view.free()
-			core.state.pending.free() }
+	if isnil(core.cell) { return }
+	core.cell.mutex.lock()
+	drop_owned(core.cell.state)
+	core.cell.mutex.unlock()
+	core.cell.mutex.destroy()
+	unsafe {
+		free(core.cell.mutex)
+		free(core.cell)
+		core.cell = nil
 	}
 }
 
+
 pub fn new_element_state() ElementState {
-	return ElementState{ core: arc.new(StateCore{ state: StateData{} }), tooltip: new_tooltip_state() }
+	return ElementState{ core: arc.new(StateCore{ cell: &StateCell{ mutex: sync.new_rwmutex(), state: StateData{} } }), tooltip: new_tooltip_state() }
 }
 pub fn (state &ElementState) clone() ElementState {
 	return ElementState{ core: state.core.clone(), tooltip: state.tooltip.clone() }
@@ -83,14 +95,23 @@ fn drop_element_state(mut state ElementState) { state.core.drop()
 	state.tooltip.drop() }
 @[markused]
 fn (mut core StateCore) drop() {
-	lock core.state { core.state.focus.clear()
-		core.state.scroll.clear()
-		unsafe { core.state.focus.free()
-			core.state.scroll.free() } }
+	if isnil(core.cell) { return }
+	core.cell.mutex.lock()
+	drop_owned(core.cell.state)
+	core.cell.mutex.unlock()
+	core.cell.mutex.destroy()
+	unsafe {
+		free(core.cell.mutex)
+		free(core.cell)
+		core.cell = nil
+	}
 }
+
 pub fn (state &ElementState) snapshot() StateSnapshot {
-	core := state.core.get()
-	rlock core.state {
+	mut core := state.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
 		return StateSnapshot{
 			clicked: core.state.clicked
 			hover: core.state.hover
@@ -155,6 +176,31 @@ pub fn (state &PendingState) clone() PendingState { return PendingState{ core: s
 pub fn (mut state PendingState) drop() { drop_pending_state(mut state) }
 fn drop_pending_state(mut state PendingState) { state.core.drop() }
 pub fn (state &PendingState) has_mouse_down() bool {
-	core := state.core.get()
-	rlock core.state { return core.state.pending_mouse_down != none }
+	mut core := state.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
+		return core.state.pending_mouse_down != none }
 }
+
+@[markused]
+fn (mut core AnchorCore) drop() {
+	if isnil(core.cell) { return }
+	core.cell.mutex.lock()
+	drop_owned(core.cell.state)
+	core.cell.mutex.unlock()
+	core.cell.mutex.destroy()
+	unsafe {
+		free(core.cell.mutex)
+		free(core.cell)
+		core.cell = nil
+	}
+}
+
+// Cell references borrow their public owner. They never escape this module.
+// The only raw-memory operations are the final-owner destructors above.
+fn (handle &ScrollHandle) cell() &ScrollCell { return handle.core.get().cell }
+fn (anchor &ScrollAnchor) cell() &AnchorCell { return anchor.core.get().cell }
+fn (state &ElementState) cell() &StateCell { return state.core.get().cell }
+fn (state &PendingState) cell() &StateCell { return state.core.get().cell }
+fn (state &TooltipState) cell() &TooltipCell { return state.core.get().cell }

@@ -22,7 +22,7 @@ pub enum NativeKind {
 	spawn_subprocess pipe_read child_status child_kill release_child
 	new_subprocess_reader next_backend_batch yield_executor
 	read_clipboard write_clipboard read_primary write_primary
-	format_clipboard format_color format_text_area
+	format_clipboard format_color format_text_area format_exit_status
 	key_escape grid_point_and_side mouse_button_report mouse_moved_report scroll_report alt_scroll
 	percent_decode append_text open_url emit notify log_error
 	begin_subscription wait_completion register_actions

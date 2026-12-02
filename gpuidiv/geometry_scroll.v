@@ -18,27 +18,41 @@ fn round_to_two_decimals(value f32) f32 { return f32(math.round(value * 100) / 1
 fn snap(value f32, scale f32) f32 { return f32(math.round(value * scale) / scale) }
 
 pub fn (handle &ScrollHandle) offset() Point {
-	core := handle.core.get()
-	rlock core.state { return core.state.offset }
+	mut core := handle.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
+		return core.state.offset }
 }
 pub fn (handle &ScrollHandle) max_offset() Point {
-	core := handle.core.get()
-	rlock core.state { return core.state.max_offset }
+	mut core := handle.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
+		return core.state.max_offset }
 }
 pub fn (handle &ScrollHandle) bounds() Bounds {
-	core := handle.core.get()
-	rlock core.state { return core.state.bounds }
+	mut core := handle.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
+		return core.state.bounds }
 }
 pub fn (handle &ScrollHandle) bounds_for_item(index int) ?Bounds {
-	core := handle.core.get()
-	rlock core.state {
+	mut core := handle.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
 		if index < 0 || index >= core.state.child_bounds.len { return none }
 		return core.state.child_bounds[index]
 	}
 }
 pub fn (handle &ScrollHandle) children_count() int {
-	core := handle.core.get()
-	rlock core.state { return core.state.child_bounds.len }
+	mut core := handle.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
+		return core.state.child_bounds.len }
 }
 fn item_at_position(bounds &[]Bounds, position f32) int {
 	// Same comparator and saturating fallback as Rust binary_search_by.
@@ -55,26 +69,41 @@ fn item_at_position(bounds &[]Bounds, position f32) int {
 	return int(math.min(low, int(math.max(0, bounds.len - 1))))
 }
 pub fn (handle &ScrollHandle) top_item() int {
-	core := handle.core.get()
-	rlock core.state { return item_at_position(&core.state.child_bounds, core.state.bounds.top() - core.state.offset.y) }
+	mut core := handle.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
+		return item_at_position(&core.state.child_bounds, core.state.bounds.top() - core.state.offset.y) }
 }
 pub fn (handle &ScrollHandle) bottom_item() int {
-	core := handle.core.get()
-	rlock core.state { return item_at_position(&core.state.child_bounds, core.state.bounds.bottom() - core.state.offset.y) }
+	mut core := handle.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
+		return item_at_position(&core.state.child_bounds, core.state.bounds.bottom() - core.state.offset.y) }
 }
 pub fn (handle &ScrollHandle) scroll_to_item(index int) {
 	assert index >= 0
-	core := handle.core.get()
-	lock core.state { core.state.active_item = ScrollActiveItem{ index: index, strategy: .first_visible } }
+	mut core := handle.cell()
+	{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
+		core.state.active_item = ScrollActiveItem{ index: index, strategy: .first_visible } }
 }
 pub fn (handle &ScrollHandle) scroll_to_top_of_item(index int) {
 	assert index >= 0
-	core := handle.core.get()
-	lock core.state { core.state.active_item = ScrollActiveItem{ index: index, strategy: .top } }
+	mut core := handle.cell()
+	{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
+		core.state.active_item = ScrollActiveItem{ index: index, strategy: .top } }
 }
 pub fn (handle &ScrollHandle) scroll_to_active_item() {
-	core := handle.core.get()
-	lock core.state { scroll_to_active(mut core.state) }
+	mut core := handle.cell()
+	{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
+		scroll_to_active(mut core.state) }
 }
 fn scroll_to_active(mut state ScrollData) {
 	active := state.active_item or { return }
@@ -99,36 +128,51 @@ fn scroll_to_active(mut state ScrollData) {
 	state.active_item = none
 }
 pub fn (handle &ScrollHandle) scroll_to_bottom() {
-	core := handle.core.get()
-	lock core.state { core.state.scroll_to_bottom = true }
+	mut core := handle.cell()
+	{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
+		core.state.scroll_to_bottom = true }
 }
 pub fn (handle &ScrollHandle) set_offset(position Point) {
-	core := handle.core.get()
-	lock core.state { core.state.offset = position }
+	mut core := handle.cell()
+	{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
+		core.state.offset = position }
 }
 pub fn (handle &ScrollHandle) set_child_bounds(bounds []Bounds) {
-	core := handle.core.get()
-	lock core.state { core.state.child_bounds = bounds }
+	mut core := handle.cell()
+	{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
+		core.state.child_bounds = bounds }
 }
 pub fn (handle &ScrollHandle) logical_scroll_top() (int, f32) {
 	ix := handle.top_item()
-	core := handle.core.get()
-	rlock core.state {
+	mut core := handle.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
 		if ix < core.state.child_bounds.len { return ix, core.state.child_bounds[ix].top() + core.state.offset.y - core.state.bounds.top() }
 		return ix, f32(0)
 	}
 }
 pub fn (handle &ScrollHandle) logical_scroll_bottom() (int, f32) {
 	ix := handle.bottom_item()
-	core := handle.core.get()
-	rlock core.state {
+	mut core := handle.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
 		if ix < core.state.child_bounds.len { return ix, core.state.child_bounds[ix].bottom() + core.state.offset.y - core.state.bounds.bottom() }
 		return ix, f32(0)
 	}
 }
 pub fn (handle &ScrollHandle) clamp_scroll_position(bounds Bounds, content Size, style &Style, scale f32) Point {
-	core := handle.core.get()
-	lock core.state {
+	mut core := handle.cell()
+	{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
 		core.state.overflow_x = style.overflow_x
 		core.state.overflow_y = style.overflow_y
 		// Use this frame's geometry before applying a pending item request.
@@ -150,8 +194,10 @@ pub fn (handle &ScrollHandle) clamp_scroll_position(bounds Bounds, content Size,
 	}
 }
 pub fn (handle &ScrollHandle) apply_scroll(event &Event, overflow_x Overflow, overflow_y Overflow, concurrent bool, restrict bool, line_height f32) bool {
-	core := handle.core.get()
-	lock core.state {
+	mut core := handle.cell()
+	{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
 		old := core.state.offset
 		mut delta := event.delta
 		if event.delta_in_lines { delta.x *= line_height
@@ -177,15 +223,21 @@ pub fn (handle &ScrollHandle) apply_scroll(event &Event, overflow_x Overflow, ov
 	}
 }
 pub fn (anchor &ScrollAnchor) record_origin(bounds Bounds, element_offset Point) {
-	core := anchor.core.get()
-	lock core.state { core.state.origin = bounds.origin.sub(element_offset) }
+	mut core := anchor.cell()
+	{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
+		core.state.origin = bounds.origin.sub(element_offset) }
 }
 pub fn (anchor &ScrollAnchor) scroll_to(mut window Window) {
 	window.hooks.next_frame_anchor(&window.owner, anchor.clone())
 }
 pub fn (anchor &ScrollAnchor) apply_next_frame() {
-	core := anchor.core.get()
-	rlock core.state { anchor.handle.set_offset(anchor.handle.bounds().origin.sub(core.state.origin)) }
+	mut core := anchor.cell()
+	{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
+		anchor.handle.set_offset(anchor.handle.bounds().origin.sub(core.state.origin)) }
 }
 
 // Supporting OngoingScroll::filter_at from sibling gestures.rs at the same pin.

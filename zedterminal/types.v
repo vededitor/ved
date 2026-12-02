@@ -168,7 +168,7 @@ pub:
 	end int
 	color ?Color
 }
-pub struct ParsedAnsiText implements Owned {
+pub struct ParsedAnsiText implements Owned, IClone {
 pub:
 	text string
 	foreground_spans []AnsiSpan
@@ -233,7 +233,7 @@ pub fn (c &Content) clone() Content {
 	return Content{cells: c.cells.clone(), mode: c.mode, total_lines: c.total_lines, display_offset: c.display_offset, columns: c.columns, screen_lines: c.screen_lines, selection_text: copy_option_string(c.selection_text), selection: c.selection, cursor: c.cursor, cursor_char: c.cursor_char, terminal_bounds: c.terminal_bounds, last_hovered_word: c.last_hovered_word.clone(), grid_lines_change: c.grid_lines_change, scrolled_to_top: c.scrolled_to_top, scrolled_to_bottom: c.scrolled_to_bottom, bottom_row_occupied: c.bottom_row_occupied}
 }
 pub fn default_content() Content { return Content{} }
-pub struct Search implements Owned {
+pub struct Search implements Owned, IClone {
 pub:
 	native NativeHandle
 }
@@ -253,14 +253,14 @@ pub:
 }
 pub fn (h &HyperlinkMatch) clone() HyperlinkMatch { return HyperlinkMatch{text: h.text.clone(), is_url: h.is_url, range: h.range} }
 pub enum EventKind { title_changed breadcrumbs_changed output_replaced close_terminal bell wakeup blink_changed selections_changed new_navigation_target open }
-pub struct Event implements Owned {
+pub struct Event implements Owned, IClone {
 pub:
 	kind EventKind
 	blinking bool
 	targets []NavigationTarget
 }
 pub enum InternalKind { resize clear scroll scroll_to_point set_selection update_selection find_hyperlink process_hyperlink copy toggle_vi_mode vi_motion move_vi_cursor_to_point }
-pub struct InternalEvent implements Owned {
+pub struct InternalEvent implements Owned, IClone {
 pub:
 	kind InternalKind
 	bounds TerminalBounds
@@ -274,7 +274,7 @@ pub:
 	motion ViMotion
 }
 pub enum BackendKind { mouse_cursor_dirty title reset_title clipboard_store clipboard_load color_request pty_write text_area_size_request cursor_blinking_change wakeup bell exit child_exit }
-pub struct BackendEvent implements Owned {
+pub struct BackendEvent implements Owned, IClone {
 pub:
 	kind BackendKind
 	generation u64
@@ -463,3 +463,10 @@ pub mut:
 	pending_cwd_boundary ?int
 	host Host
 }
+
+// Explicit clones preserve Rust's derived Clone semantics for owned payloads.
+pub fn (p &ParsedAnsiText) clone() ParsedAnsiText { return ParsedAnsiText{text: p.text.clone(), foreground_spans: p.foreground_spans.clone(), background_spans: p.background_spans.clone()} }
+pub fn (s &Search) clone() Search { return Search{native: s.native.clone()} }
+pub fn (e &Event) clone() Event { return Event{kind: e.kind, blinking: e.blinking, targets: e.targets.clone()} }
+pub fn (e &InternalEvent) clone() InternalEvent { return InternalEvent{kind: e.kind, bounds: e.bounds, scroll: e.scroll, point: e.point, selection: e.selection, position: e.position, open: e.open, hyperlinks: e.hyperlinks.clone(), keep_selection: e.keep_selection, motion: e.motion} }
+pub fn (e &BackendEvent) clone() BackendEvent { return BackendEvent{kind: e.kind, generation: e.generation, text: e.text.clone(), index: e.index, exit_status: e.exit_status, formatter: e.formatter.clone()} }

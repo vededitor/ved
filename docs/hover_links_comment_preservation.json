@@ -1,0 +1,1265 @@
+{
+  "source": "crates/editor/src/hover_links.rs",
+  "comments": [
+    {
+      "source_line": 103,
+      "text": "/// Navigate to an LSP-given location whose buffer may not be loaded yet.",
+      "marker": "hover_links.rs:L103:C001",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "document_link_target_to_hover_link"
+      ],
+      "translated_v_file": "hoverlinks/types.v",
+      "translated_marker": "hover_links.rs adapted L103-L105",
+      "translated_comment": "Navigate to an LSP-given location whose buffer may not be loaded yet.\nUsed by inlay-hint hover, code-lens references, and document-link\ntargets that point inside a workspace file (e.g. `file:///foo#9,16`)."
+    },
+    {
+      "source_line": 104,
+      "text": "/// Used by inlay-hint hover, code-lens references, and document-link",
+      "marker": "hover_links.rs:L104:C002",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "document_link_target_to_hover_link"
+      ],
+      "translated_v_file": "hoverlinks/types.v",
+      "translated_marker": "hover_links.rs adapted L103-L105",
+      "translated_comment": "Navigate to an LSP-given location whose buffer may not be loaded yet.\nUsed by inlay-hint hover, code-lens references, and document-link\ntargets that point inside a workspace file (e.g. `file:///foo#9,16`)."
+    },
+    {
+      "source_line": 105,
+      "text": "/// targets that point inside a workspace file (e.g. `file:///foo#9,16`).",
+      "marker": "hover_links.rs:L105:C003",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "document_link_target_to_hover_link"
+      ],
+      "translated_v_file": "hoverlinks/types.v",
+      "translated_marker": "hover_links.rs adapted L103-L105",
+      "translated_comment": "Navigate to an LSP-given location whose buffer may not be loaded yet.\nUsed by inlay-hint hover, code-lens references, and document-link\ntargets that point inside a workspace file (e.g. `file:///foo#9,16`)."
+    },
+    {
+      "source_line": 109,
+      "text": "/// Convert a `documentLink` target URI into a [`HoverLink`], reusing the",
+      "marker": "hover_links.rs:L109:C004",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "document_link_target_to_hover_link"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L109-L112",
+      "translated_comment": "Convert a `documentLink` target URI into a [`HoverLink`], reusing the\nexisting navigation paths: `file://` URIs go through the LSP location\npipeline (so an optional `#line[,column]` fragment is honored), while\nany other scheme is opened as a regular URL."
+    },
+    {
+      "source_line": 110,
+      "text": "/// existing navigation paths: `file://` URIs go through the LSP location",
+      "marker": "hover_links.rs:L110:C005",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "document_link_target_to_hover_link"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L109-L112",
+      "translated_comment": "Convert a `documentLink` target URI into a [`HoverLink`], reusing the\nexisting navigation paths: `file://` URIs go through the LSP location\npipeline (so an optional `#line[,column]` fragment is honored), while\nany other scheme is opened as a regular URL."
+    },
+    {
+      "source_line": 111,
+      "text": "/// pipeline (so an optional `#line[,column]` fragment is honored), while",
+      "marker": "hover_links.rs:L111:C006",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "document_link_target_to_hover_link"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L109-L112",
+      "translated_comment": "Convert a `documentLink` target URI into a [`HoverLink`], reusing the\nexisting navigation paths: `file://` URIs go through the LSP location\npipeline (so an optional `#line[,column]` fragment is honored), while\nany other scheme is opened as a regular URL."
+    },
+    {
+      "source_line": 112,
+      "text": "/// any other scheme is opened as a regular URL.",
+      "marker": "hover_links.rs:L112:C007",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "document_link_target_to_hover_link"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L109-L112",
+      "translated_comment": "Convert a `documentLink` target URI into a [`HoverLink`], reusing the\nexisting navigation paths: `file://` URIs go through the LSP location\npipeline (so an optional `#line[,column]` fragment is honored), while\nany other scheme is opened as a regular URL."
+    },
+    {
+      "source_line": 162,
+      "text": "// Exclude definition links that points back to cursor position.",
+      "marker": "hover_links.rs:L162:C008",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "exclude_link_to_position"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L162-L163",
+      "translated_comment": "Exclude definition links that points back to cursor position.\n(i.e., currently cursor upon definition)."
+    },
+    {
+      "source_line": 163,
+      "text": "// (i.e., currently cursor upon definition).",
+      "marker": "hover_links.rs:L163:C009",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "exclude_link_to_position"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L162-L163",
+      "translated_comment": "Exclude definition links that points back to cursor position.\n(i.e., currently cursor upon definition)."
+    },
+    {
+      "source_line": 277,
+      "text": "// A file link resolving to the buffer we are already in is not a navigation:",
+      "marker": "hover_links.rs:L277:C010",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "exclude_current_targets"
+      ],
+      "translated_v_file": "hoverlinks/click.v",
+      "translated_marker": "hover_links.rs adapted L277-L280",
+      "translated_comment": "A file link resolving to the buffer we are already in is not a navigation:\nopening it returns `Navigated::Yes`, which suppresses the go-to-definition\nfallback, so the click appears to do nothing. Same rule as\n`exclude_link_to_position` above, one level coarser — file rather than position."
+    },
+    {
+      "source_line": 278,
+      "text": "// opening it returns `Navigated::Yes`, which suppresses the go-to-definition",
+      "marker": "hover_links.rs:L278:C011",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "exclude_current_targets"
+      ],
+      "translated_v_file": "hoverlinks/click.v",
+      "translated_marker": "hover_links.rs adapted L277-L280",
+      "translated_comment": "A file link resolving to the buffer we are already in is not a navigation:\nopening it returns `Navigated::Yes`, which suppresses the go-to-definition\nfallback, so the click appears to do nothing. Same rule as\n`exclude_link_to_position` above, one level coarser — file rather than position."
+    },
+    {
+      "source_line": 279,
+      "text": "// fallback, so the click appears to do nothing. Same rule as",
+      "marker": "hover_links.rs:L279:C012",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "exclude_current_targets"
+      ],
+      "translated_v_file": "hoverlinks/click.v",
+      "translated_marker": "hover_links.rs adapted L277-L280",
+      "translated_comment": "A file link resolving to the buffer we are already in is not a navigation:\nopening it returns `Navigated::Yes`, which suppresses the go-to-definition\nfallback, so the click appears to do nothing. Same rule as\n`exclude_link_to_position` above, one level coarser — file rather than position."
+    },
+    {
+      "source_line": 280,
+      "text": "// `exclude_link_to_position` above, one level coarser — file rather than position.",
+      "marker": "hover_links.rs:L280:C013",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "exclude_current_targets"
+      ],
+      "translated_v_file": "hoverlinks/click.v",
+      "translated_marker": "hover_links.rs adapted L277-L280",
+      "translated_comment": "A file link resolving to the buffer we are already in is not a navigation:\nopening it returns `Navigated::Yes`, which suppresses the go-to-definition\nfallback, so the click appears to do nothing. Same rule as\n`exclude_link_to_position` above, one level coarser — file rather than position."
+    },
+    {
+      "source_line": 541,
+      "text": "// Record the requested position so a mouse move on the same point short-circuits",
+      "marker": "hover_links.rs:L541:C014",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "show_link_definition"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L541-L543",
+      "translated_comment": "Record the requested position so a mouse move on the same point short-circuits\ninstead of re-querying, even when the server returns no `originSelectionRange`\n(which would otherwise leave `symbol_range` empty)."
+    },
+    {
+      "source_line": 542,
+      "text": "// instead of re-querying, even when the server returns no `originSelectionRange`",
+      "marker": "hover_links.rs:L542:C015",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "show_link_definition"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L541-L543",
+      "translated_comment": "Record the requested position so a mouse move on the same point short-circuits\ninstead of re-querying, even when the server returns no `originSelectionRange`\n(which would otherwise leave `symbol_range` empty)."
+    },
+    {
+      "source_line": 543,
+      "text": "// (which would otherwise leave `symbol_range` empty).",
+      "marker": "hover_links.rs:L543:C016",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "show_link_definition"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L541-L543",
+      "translated_comment": "Record the requested position so a mouse move on the same point short-circuits\ninstead of re-querying, even when the server returns no `originSelectionRange`\n(which would otherwise leave `symbol_range` empty)."
+    },
+    {
+      "source_line": 548,
+      "text": "// LSP document links take priority: the server explicitly",
+      "marker": "hover_links.rs:L548:C017",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.poll"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L548-L554",
+      "translated_comment": "LSP document links take priority: the server explicitly\ndeclares which ranges are clickable, so they are more\naccurate than the heuristic-based URL/file detection.\n\nResolution is deduplicated by `LspStore`; awaiting here only\nblocks until either the cached resolved entry is returned or\nthe in-flight `Shared` task completes."
+    },
+    {
+      "source_line": 549,
+      "text": "// declares which ranges are clickable, so they are more",
+      "marker": "hover_links.rs:L549:C018",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.poll"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L548-L554",
+      "translated_comment": "LSP document links take priority: the server explicitly\ndeclares which ranges are clickable, so they are more\naccurate than the heuristic-based URL/file detection.\n\nResolution is deduplicated by `LspStore`; awaiting here only\nblocks until either the cached resolved entry is returned or\nthe in-flight `Shared` task completes."
+    },
+    {
+      "source_line": 550,
+      "text": "// accurate than the heuristic-based URL/file detection.",
+      "marker": "hover_links.rs:L550:C019",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.poll"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L548-L554",
+      "translated_comment": "LSP document links take priority: the server explicitly\ndeclares which ranges are clickable, so they are more\naccurate than the heuristic-based URL/file detection.\n\nResolution is deduplicated by `LspStore`; awaiting here only\nblocks until either the cached resolved entry is returned or\nthe in-flight `Shared` task completes."
+    },
+    {
+      "source_line": 551,
+      "text": "//",
+      "marker": "hover_links.rs:L551:C020",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.poll"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L548-L554",
+      "translated_comment": "LSP document links take priority: the server explicitly\ndeclares which ranges are clickable, so they are more\naccurate than the heuristic-based URL/file detection.\n\nResolution is deduplicated by `LspStore`; awaiting here only\nblocks until either the cached resolved entry is returned or\nthe in-flight `Shared` task completes."
+    },
+    {
+      "source_line": 552,
+      "text": "// Resolution is deduplicated by `LspStore`; awaiting here only",
+      "marker": "hover_links.rs:L552:C021",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.poll"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L548-L554",
+      "translated_comment": "LSP document links take priority: the server explicitly\ndeclares which ranges are clickable, so they are more\naccurate than the heuristic-based URL/file detection.\n\nResolution is deduplicated by `LspStore`; awaiting here only\nblocks until either the cached resolved entry is returned or\nthe in-flight `Shared` task completes."
+    },
+    {
+      "source_line": 553,
+      "text": "// blocks until either the cached resolved entry is returned or",
+      "marker": "hover_links.rs:L553:C022",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.poll"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L548-L554",
+      "translated_comment": "LSP document links take priority: the server explicitly\ndeclares which ranges are clickable, so they are more\naccurate than the heuristic-based URL/file detection.\n\nResolution is deduplicated by `LspStore`; awaiting here only\nblocks until either the cached resolved entry is returned or\nthe in-flight `Shared` task completes."
+    },
+    {
+      "source_line": 554,
+      "text": "// the in-flight `Shared` task completes.",
+      "marker": "hover_links.rs:L554:C023",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.poll"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L548-L554",
+      "translated_comment": "LSP document links take priority: the server explicitly\ndeclares which ranges are clickable, so they are more\naccurate than the heuristic-based URL/file detection.\n\nResolution is deduplicated by `LspStore`; awaiting here only\nblocks until either the cached resolved entry is returned or\nthe in-flight `Shared` task completes."
+    },
+    {
+      "source_line": 581,
+      "text": "// LSP-provided document link wins over heuristic URL/file",
+      "marker": "hover_links.rs:L581:C024",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.after_document_links"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L581-L584",
+      "translated_comment": "LSP-provided document link wins over heuristic URL/file\ndetection at the same position: the server tells us the\nexact range and target, while `find_url`/`find_file` are\nbest-effort text matches."
+    },
+    {
+      "source_line": 582,
+      "text": "// detection at the same position: the server tells us the",
+      "marker": "hover_links.rs:L582:C025",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.after_document_links"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L581-L584",
+      "translated_comment": "LSP-provided document link wins over heuristic URL/file\ndetection at the same position: the server tells us the\nexact range and target, while `find_url`/`find_file` are\nbest-effort text matches."
+    },
+    {
+      "source_line": 583,
+      "text": "// exact range and target, while `find_url`/`find_file` are",
+      "marker": "hover_links.rs:L583:C026",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.after_document_links"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L581-L584",
+      "translated_comment": "LSP-provided document link wins over heuristic URL/file\ndetection at the same position: the server tells us the\nexact range and target, while `find_url`/`find_file` are\nbest-effort text matches."
+    },
+    {
+      "source_line": 584,
+      "text": "// best-effort text matches.",
+      "marker": "hover_links.rs:L584:C027",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.after_document_links"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L581-L584",
+      "translated_comment": "LSP-provided document link wins over heuristic URL/file\ndetection at the same position: the server tells us the\nexact range and target, while `find_url`/`find_file` are\nbest-effort text matches."
+    },
+    {
+      "source_line": 611,
+      "text": "// Always also collect LSP definitions so that cmd-click",
+      "marker": "hover_links.rs:L611:C028",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.poll"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L611-L613",
+      "translated_comment": "Always also collect LSP definitions so that cmd-click\nreveals every applicable target (e.g. a position that\ncarries both a document link and a definition)."
+    },
+    {
+      "source_line": 612,
+      "text": "// reveals every applicable target (e.g. a position that",
+      "marker": "hover_links.rs:L612:C029",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.poll"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L611-L613",
+      "translated_comment": "Always also collect LSP definitions so that cmd-click\nreveals every applicable target (e.g. a position that\ncarries both a document link and a definition)."
+    },
+    {
+      "source_line": 613,
+      "text": "// carries both a document link and a definition).",
+      "marker": "hover_links.rs:L613:C030",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "HoverTask.poll"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L611-L613",
+      "translated_comment": "Always also collect LSP definitions so that cmd-click\nreveals every applicable target (e.g. a position that\ncarries both a document link and a definition)."
+    },
+    {
+      "source_line": 651,
+      "text": "// Clear any existing highlights",
+      "marker": "hover_links.rs:L651:C031",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L651-L651",
+      "translated_comment": "Clear any existing highlights"
+    },
+    {
+      "source_line": 662,
+      "text": "// Even if we have no click target yet (e.g. an",
+      "marker": "hover_links.rs:L662:C032",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L662-L665",
+      "translated_comment": "Even if we have no click target yet (e.g. an\nunresolved document link), record the link's range\nso subsequent mouse moves on the same link\nshort-circuit in `show_link_definition`."
+    },
+    {
+      "source_line": 663,
+      "text": "// unresolved document link), record the link's range",
+      "marker": "hover_links.rs:L663:C033",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L662-L665",
+      "translated_comment": "Even if we have no click target yet (e.g. an\nunresolved document link), record the link's range\nso subsequent mouse moves on the same link\nshort-circuit in `show_link_definition`."
+    },
+    {
+      "source_line": 664,
+      "text": "// so subsequent mouse moves on the same link",
+      "marker": "hover_links.rs:L664:C034",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L662-L665",
+      "translated_comment": "Even if we have no click target yet (e.g. an\nunresolved document link), record the link's range\nso subsequent mouse moves on the same link\nshort-circuit in `show_link_definition`."
+    },
+    {
+      "source_line": 665,
+      "text": "// short-circuit in `show_link_definition`.",
+      "marker": "hover_links.rs:L665:C035",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L662-L665",
+      "translated_comment": "Even if we have no click target yet (e.g. an\nunresolved document link), record the link's range\nso subsequent mouse moves on the same link\nshort-circuit in `show_link_definition`."
+    },
+    {
+      "source_line": 692,
+      "text": "// If no symbol range returned from language server, use the surrounding word.",
+      "marker": "hover_links.rs:L692:C036",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L692-L692",
+      "translated_comment": "If no symbol range returned from language server, use the surrounding word."
+    },
+    {
+      "source_line": 705,
+      "text": "// When the server reports no `originSelectionRange`, fall back",
+      "marker": "hover_links.rs:L705:C037",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L705-L708",
+      "translated_comment": "When the server reports no `originSelectionRange`, fall back\nto the highlighted word as the symbol range so that hovering\nelsewhere within the same symbol reuses this result instead\nof issuing another request."
+    },
+    {
+      "source_line": 706,
+      "text": "// to the highlighted word as the symbol range so that hovering",
+      "marker": "hover_links.rs:L706:C038",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L705-L708",
+      "translated_comment": "When the server reports no `originSelectionRange`, fall back\nto the highlighted word as the symbol range so that hovering\nelsewhere within the same symbol reuses this result instead\nof issuing another request."
+    },
+    {
+      "source_line": 707,
+      "text": "// elsewhere within the same symbol reuses this result instead",
+      "marker": "hover_links.rs:L707:C039",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L705-L708",
+      "translated_comment": "When the server reports no `originSelectionRange`, fall back\nto the highlighted word as the symbol range so that hovering\nelsewhere within the same symbol reuses this result instead\nof issuing another request."
+    },
+    {
+      "source_line": 708,
+      "text": "// of issuing another request.",
+      "marker": "hover_links.rs:L708:C040",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L705-L708",
+      "translated_comment": "When the server reports no `originSelectionRange`, fall back\nto the highlighted word as the symbol range so that hovering\nelsewhere within the same symbol reuses this result instead\nof issuing another request."
+    },
+    {
+      "source_line": 747,
+      "text": "// When no links are found, we don't want to completely",
+      "marker": "hover_links.rs:L747:C041",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L747-L750",
+      "translated_comment": "When no links are found, we don't want to completely\nthrow away the `HoveredLinkState`, we'll want to at least\nkeep the `trigger_point` around in order to avoid sending\nmultiple requests for the same point."
+    },
+    {
+      "source_line": 748,
+      "text": "// throw away the `HoveredLinkState`, we'll want to at least",
+      "marker": "hover_links.rs:L748:C042",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L747-L750",
+      "translated_comment": "When no links are found, we don't want to completely\nthrow away the `HoveredLinkState`, we'll want to at least\nkeep the `trigger_point` around in order to avoid sending\nmultiple requests for the same point."
+    },
+    {
+      "source_line": 749,
+      "text": "// keep the `trigger_point` around in order to avoid sending",
+      "marker": "hover_links.rs:L749:C043",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L747-L750",
+      "translated_comment": "When no links are found, we don't want to completely\nthrow away the `HoveredLinkState`, we'll want to at least\nkeep the `trigger_point` around in order to avoid sending\nmultiple requests for the same point."
+    },
+    {
+      "source_line": 750,
+      "text": "// multiple requests for the same point.",
+      "marker": "hover_links.rs:L750:C044",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.complete_hover"
+      ],
+      "translated_v_file": "hoverlinks/hover.v",
+      "translated_marker": "hover_links.rs adapted L747-L750",
+      "translated_comment": "When no links are found, we don't want to completely\nthrow away the `HoveredLinkState`, we'll want to at least\nkeep the `trigger_point` around in order to avoid sending\nmultiple requests for the same point."
+    },
+    {
+      "source_line": 786,
+      "text": "// Check if we didn't find the starting whitespace or if we didn't reach the start of the buffer",
+      "marker": "hover_links.rs:L786:C045",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "find_url_in_snapshot"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L786-L786",
+      "translated_comment": "Check if we didn't find the starting whitespace or if we didn't reach the start of the buffer"
+    },
+    {
+      "source_line": 801,
+      "text": "// Check if we didn't find the ending whitespace or if we read more or equal than LIMIT",
+      "marker": "hover_links.rs:L801:C046",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "find_url_in_snapshot"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L801-L802",
+      "translated_comment": "Check if we didn't find the ending whitespace or if we read more or equal than LIMIT\nwhich at this point would happen only if we reached the end of buffer"
+    },
+    {
+      "source_line": 802,
+      "text": "// which at this point would happen only if we reached the end of buffer",
+      "marker": "hover_links.rs:L802:C047",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "find_url_in_snapshot"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L801-L802",
+      "translated_comment": "Check if we didn't find the ending whitespace or if we read more or equal than LIMIT\nwhich at this point would happen only if we reached the end of buffer"
+    },
+    {
+      "source_line": 845,
+      "text": "// Skip leading whitespace",
+      "marker": "hover_links.rs:L845:C048",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "find_url_from_range"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L845-L845",
+      "translated_comment": "Skip leading whitespace"
+    },
+    {
+      "source_line": 853,
+      "text": "// Skip trailing whitespace",
+      "marker": "hover_links.rs:L853:C049",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "find_url_from_range"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L853-L853",
+      "translated_comment": "Skip trailing whitespace"
+    },
+    {
+      "source_line": 890,
+      "text": "/// After opening a file, navigate the editor to the row/column position if present.",
+      "marker": "hover_links.rs:L890:C050",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ResolvedFileTarget.navigate_item_to_position"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L890-L890",
+      "translated_comment": "After opening a file, navigate the editor to the row/column position if present."
+    },
+    {
+      "source_line": 947,
+      "text": "// Compute the highlight range for a pattern_range within the candidate string.",
+      "marker": "hover_links.rs:L947:C051",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FileSearch.poll"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L947-L947",
+      "translated_comment": "Compute the highlight range for a pattern_range within the candidate string."
+    },
+    {
+      "source_line": 955,
+      "text": "// For each candidate extracted by link_pattern_file_candidates, try resolving in order:",
+      "marker": "hover_links.rs:L955:C052",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FileSearch.next_attempt"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L955-L959",
+      "translated_comment": "For each candidate extracted by link_pattern_file_candidates, try resolving in order:\n1. The raw candidate string\n2. The path portion after stripping `:row:col` suffix\n3. With language-specific file extensions appended to raw candidate\n4. With language-specific file extensions appended to stripped path"
+    },
+    {
+      "source_line": 956,
+      "text": "// 1. The raw candidate string",
+      "marker": "hover_links.rs:L956:C053",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FileSearch.next_attempt"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L955-L959",
+      "translated_comment": "For each candidate extracted by link_pattern_file_candidates, try resolving in order:\n1. The raw candidate string\n2. The path portion after stripping `:row:col` suffix\n3. With language-specific file extensions appended to raw candidate\n4. With language-specific file extensions appended to stripped path"
+    },
+    {
+      "source_line": 957,
+      "text": "// 2. The path portion after stripping `:row:col` suffix",
+      "marker": "hover_links.rs:L957:C054",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FileSearch.next_attempt"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L955-L959",
+      "translated_comment": "For each candidate extracted by link_pattern_file_candidates, try resolving in order:\n1. The raw candidate string\n2. The path portion after stripping `:row:col` suffix\n3. With language-specific file extensions appended to raw candidate\n4. With language-specific file extensions appended to stripped path"
+    },
+    {
+      "source_line": 958,
+      "text": "// 3. With language-specific file extensions appended to raw candidate",
+      "marker": "hover_links.rs:L958:C055",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FileSearch.next_attempt"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L955-L959",
+      "translated_comment": "For each candidate extracted by link_pattern_file_candidates, try resolving in order:\n1. The raw candidate string\n2. The path portion after stripping `:row:col` suffix\n3. With language-specific file extensions appended to raw candidate\n4. With language-specific file extensions appended to stripped path"
+    },
+    {
+      "source_line": 959,
+      "text": "// 4. With language-specific file extensions appended to stripped path",
+      "marker": "hover_links.rs:L959:C056",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FileSearch.next_attempt"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L955-L959",
+      "translated_comment": "For each candidate extracted by link_pattern_file_candidates, try resolving in order:\n1. The raw candidate string\n2. The path portion after stripping `:row:col` suffix\n3. With language-specific file extensions appended to raw candidate\n4. With language-specific file extensions appended to stripped path"
+    },
+    {
+      "source_line": 961,
+      "text": "// Try the raw candidate first.",
+      "marker": "hover_links.rs:L961:C057",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FileSearch.next_attempt"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L961-L961",
+      "translated_comment": "Try the raw candidate first."
+    },
+    {
+      "source_line": 973,
+      "text": "// Parse row:col suffix once per candidate for use in fallback attempts.",
+      "marker": "hover_links.rs:L973:C058",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FileSearch.next_attempt"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L973-L974",
+      "translated_comment": "Parse row:col suffix once per candidate for use in fallback attempts.\nThis handles patterns like `file.rs:83:1`, `file.rs:83`, and `file.rs:20:in`."
+    },
+    {
+      "source_line": 974,
+      "text": "// This handles patterns like `file.rs:83:1`, `file.rs:83`, and `file.rs:20:in`.",
+      "marker": "hover_links.rs:L974:C059",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FileSearch.next_attempt"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L973-L974",
+      "translated_comment": "Parse row:col suffix once per candidate for use in fallback attempts.\nThis handles patterns like `file.rs:83:1`, `file.rs:83`, and `file.rs:20:in`."
+    },
+    {
+      "source_line": 978,
+      "text": "// Try resolving just the path portion (without :row:col).",
+      "marker": "hover_links.rs:L978:C060",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FileSearch.next_attempt"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L978-L978",
+      "translated_comment": "Try resolving just the path portion (without :row:col)."
+    },
+    {
+      "source_line": 992,
+      "text": "// Try with language-specific suffixes.",
+      "marker": "hover_links.rs:L992:C061",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FileSearch.next_attempt"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L992-L992",
+      "translated_comment": "Try with language-specific suffixes."
+    },
+    {
+      "source_line": 1014,
+      "text": "// Try with language-specific suffixes on the stripped path.",
+      "marker": "hover_links.rs:L1014:C062",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FileSearch.next_attempt"
+      ],
+      "translated_v_file": "hoverlinks/files.v",
+      "translated_marker": "hover_links.rs adapted L1014-L1014",
+      "translated_comment": "Try with language-specific suffixes on the stripped path."
+    },
+    {
+      "source_line": 1041,
+      "text": "// Generates candidate file paths by stripping common punctuation wrappers.",
+      "marker": "hover_links.rs:L1041:C063",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1041-L1044",
+      "translated_comment": "Generates candidate file paths by stripping common punctuation wrappers.\nHandles markdown patterns like [title](path), `path`, (path), as well as\npartial wrappers where punctuation only appears on one side (e.g. path) or path`).\nReturns candidates ordered from most-specific (most trimmed) to least-specific (raw)."
+    },
+    {
+      "source_line": 1042,
+      "text": "// Handles markdown patterns like [title](path), `path`, (path), as well as",
+      "marker": "hover_links.rs:L1042:C064",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1041-L1044",
+      "translated_comment": "Generates candidate file paths by stripping common punctuation wrappers.\nHandles markdown patterns like [title](path), `path`, (path), as well as\npartial wrappers where punctuation only appears on one side (e.g. path) or path`).\nReturns candidates ordered from most-specific (most trimmed) to least-specific (raw)."
+    },
+    {
+      "source_line": 1043,
+      "text": "// partial wrappers where punctuation only appears on one side (e.g. path) or path`).",
+      "marker": "hover_links.rs:L1043:C065",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1041-L1044",
+      "translated_comment": "Generates candidate file paths by stripping common punctuation wrappers.\nHandles markdown patterns like [title](path), `path`, (path), as well as\npartial wrappers where punctuation only appears on one side (e.g. path) or path`).\nReturns candidates ordered from most-specific (most trimmed) to least-specific (raw)."
+    },
+    {
+      "source_line": 1044,
+      "text": "// Returns candidates ordered from most-specific (most trimmed) to least-specific (raw).",
+      "marker": "hover_links.rs:L1044:C066",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1041-L1044",
+      "translated_comment": "Generates candidate file paths by stripping common punctuation wrappers.\nHandles markdown patterns like [title](path), `path`, (path), as well as\npartial wrappers where punctuation only appears on one side (e.g. path) or path`).\nReturns candidates ordered from most-specific (most trimmed) to least-specific (raw)."
+    },
+    {
+      "source_line": 1049,
+      "text": "// Punctuation that commonly wraps file paths in prose/markdown",
+      "marker": "hover_links.rs:L1049:C067",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1049-L1049",
+      "translated_comment": "Punctuation that commonly wraps file paths in prose/markdown"
+    },
+    {
+      "source_line": 1058,
+      "text": "// Trim leading and trailing punctuation iteratively",
+      "marker": "hover_links.rs:L1058:C068",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1058-L1058",
+      "translated_comment": "Trim leading and trailing punctuation iteratively"
+    },
+    {
+      "source_line": 1062,
+      "text": "// Trim leading punctuation",
+      "marker": "hover_links.rs:L1062:C069",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1062-L1062",
+      "translated_comment": "Trim leading punctuation"
+    },
+    {
+      "source_line": 1071,
+      "text": "// Trim trailing punctuation",
+      "marker": "hover_links.rs:L1071:C070",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1071-L1071",
+      "translated_comment": "Trim trailing punctuation"
+    },
+    {
+      "source_line": 1080,
+      "text": "// Add trimmed candidate first (highest priority) if it differs from original",
+      "marker": "hover_links.rs:L1080:C071",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1080-L1080",
+      "translated_comment": "Add trimmed candidate first (highest priority) if it differs from original"
+    },
+    {
+      "source_line": 1085,
+      "text": "// Extract markdown link destination: [title](path) or ](path) -> path",
+      "marker": "hover_links.rs:L1085:C072",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1085-L1086",
+      "translated_comment": "Extract markdown link destination: [title](path) or ](path) -> path\nThis also handles bare (path) wrapping."
+    },
+    {
+      "source_line": 1086,
+      "text": "// This also handles bare (path) wrapping.",
+      "marker": "hover_links.rs:L1086:C073",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1085-L1086",
+      "translated_comment": "Extract markdown link destination: [title](path) or ](path) -> path\nThis also handles bare (path) wrapping."
+    },
+    {
+      "source_line": 1091,
+      "text": "// Avoid duplicate if punctuation trimming already found this",
+      "marker": "hover_links.rs:L1091:C074",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1091-L1091",
+      "translated_comment": "Avoid duplicate if punctuation trimming already found this"
+    },
+    {
+      "source_line": 1098,
+      "text": "// Always include the raw candidate as fallback (lowest priority)",
+      "marker": "hover_links.rs:L1098:C075",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "link_pattern_file_candidates"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1098-L1098",
+      "translated_comment": "Always include the raw candidate as fallback (lowest priority)"
+    },
+    {
+      "source_line": 1121,
+      "text": "// Escaped whitespace",
+      "marker": "hover_links.rs:L1121:C076",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "surrounding_filename"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1121-L1121",
+      "translated_comment": "Escaped whitespace"
+    },
+    {
+      "source_line": 1133,
+      "text": "// Quote characters open a quoted region that is stripped from the",
+      "marker": "hover_links.rs:L1133:C077",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "surrounding_filename"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1133-L1137",
+      "translated_comment": "Quote characters open a quoted region that is stripped from the\nreturned filename. Backticks and parens are NOT treated this way —\nthey are kept as part of the token so that downstream candidate\ngeneration (link_pattern_file_candidates) can trim them and produce\na tight highlight range via make_range."
+    },
+    {
+      "source_line": 1134,
+      "text": "// returned filename. Backticks and parens are NOT treated this way —",
+      "marker": "hover_links.rs:L1134:C078",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "surrounding_filename"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1133-L1137",
+      "translated_comment": "Quote characters open a quoted region that is stripped from the\nreturned filename. Backticks and parens are NOT treated this way —\nthey are kept as part of the token so that downstream candidate\ngeneration (link_pattern_file_candidates) can trim them and produce\na tight highlight range via make_range."
+    },
+    {
+      "source_line": 1135,
+      "text": "// they are kept as part of the token so that downstream candidate",
+      "marker": "hover_links.rs:L1135:C079",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "surrounding_filename"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1133-L1137",
+      "translated_comment": "Quote characters open a quoted region that is stripped from the\nreturned filename. Backticks and parens are NOT treated this way —\nthey are kept as part of the token so that downstream candidate\ngeneration (link_pattern_file_candidates) can trim them and produce\na tight highlight range via make_range."
+    },
+    {
+      "source_line": 1136,
+      "text": "// generation (link_pattern_file_candidates) can trim them and produce",
+      "marker": "hover_links.rs:L1136:C080",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "surrounding_filename"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1133-L1137",
+      "translated_comment": "Quote characters open a quoted region that is stripped from the\nreturned filename. Backticks and parens are NOT treated this way —\nthey are kept as part of the token so that downstream candidate\ngeneration (link_pattern_file_candidates) can trim them and produce\na tight highlight range via make_range."
+    },
+    {
+      "source_line": 1137,
+      "text": "// a tight highlight range via make_range.",
+      "marker": "hover_links.rs:L1137:C081",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "surrounding_filename"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1133-L1137",
+      "translated_comment": "Quote characters open a quoted region that is stripped from the\nreturned filename. Backticks and parens are NOT treated this way —\nthey are kept as part of the token so that downstream candidate\ngeneration (link_pattern_file_candidates) can trim them and produce\na tight highlight range via make_range."
+    },
+    {
+      "source_line": 1158,
+      "text": "// Skip escaped whitespace",
+      "marker": "hover_links.rs:L1158:C082",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "surrounding_filename"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1158-L1158",
+      "translated_comment": "Skip escaped whitespace"
+    },
+    {
+      "source_line": 1172,
+      "text": "// If we're inside quotes, we stop when we come across the next quote",
+      "marker": "hover_links.rs:L1172:C083",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "surrounding_filename"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1172-L1172",
+      "translated_comment": "If we're inside quotes, we stop when we come across the next quote"
+    },
+    {
+      "source_line": 1177,
+      "text": "// Otherwise, we skip the quote",
+      "marker": "hover_links.rs:L1177:C084",
+      "v_file": "hoverlinks/source_comments.v",
+      "v_files": [
+        "hoverlinks/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "surrounding_filename"
+      ],
+      "translated_v_file": "hoverlinks/algorithms.v",
+      "translated_marker": "hover_links.rs adapted L1177-L1177",
+      "translated_comment": "Otherwise, we skip the quote"
+    }
+  ]
+}

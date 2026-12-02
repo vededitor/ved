@@ -16,7 +16,7 @@ report_path.parent.mkdir(parents=True, exist_ok=True)
 failures = []
 records = []
 diagnostic = re.compile(r"^(?P<path>.*?\.v):(?P<line>\d+):(?P<column>\d+):\s*(?:error|ownership error):\s*(?P<message>.*)$", re.MULTILINE)
-runtime_error = re.compile(r"double free|use.after.free|invalid (?:pointer|free)|segmentation fault|memory corruption|AddressSanitizer|runtime error:", re.IGNORECASE)
+runtime_error = re.compile(r"double free|double string\.free|use.after.free|invalid (?:pointer|free)|segmentation fault|memory corruption|AddressSanitizer|runtime error:", re.IGNORECASE)
 
 with tempfile.TemporaryDirectory(prefix="terminal-ownership-", dir=root) as work:
     work = Path(work)
@@ -33,7 +33,15 @@ with tempfile.TemporaryDirectory(prefix="terminal-ownership-", dir=root) as work
         record = {"fixture": fixture.name, "compiler_exit": result.returncode, "expected_failure": bool(markers), "passed": False}
         if markers:
             expected_line, expected_text = markers[0]
-            relevant = [e for e in errors if Path(e["path"]).resolve() == path.resolve() and int(e["line"]) == expected_line and expected_text in e["message"]]
+            allowed_locations = {(path.resolve(), expected_line)}
+            if fixture.name == "borrowed_renderable_escape.v.txt":
+                module_path = root / "zedterminal" / "events.v"
+                callback_lines = [i for i, line in enumerate(module_path.read_text().splitlines(), 1) if line.strip() == "return callback(&snapshot.cells)"]
+                if len(callback_lines) != 1:
+                    raise SystemExit("renderable callback probe requires one exact return site")
+                allowed_locations.add((module_path.resolve(), callback_lines[0]))
+            relevant = [e for e in errors if (Path(e["path"]).resolve(), int(e["line"])) in allowed_locations and expected_text in e["message"]]
+            record["allowed_locations"] = [{"path": str(p.relative_to(root)), "line": line} for p, line in sorted(allowed_locations, key=lambda item: str(item[0]))]
             unrelated = [e.group(0) for e in errors if e not in relevant]
             record.update({"expected_line": expected_line, "expected_message": expected_text, "diagnostics": [e.group(0) for e in errors]})
             if result.returncode == 0 or not relevant or unrelated:

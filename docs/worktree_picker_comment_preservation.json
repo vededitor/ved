@@ -1,0 +1,125 @@
+{
+  "source": "crates/git_ui_core/src/worktree_picker.rs",
+  "comments": [
+    {
+      "source_line": 55,
+      "text": "/// Deletes the selected git worktree.",
+      "marker": "worktree_picker.rs:L55:C001",
+      "v_file": "worktreepicker/source_comments.v",
+      "v_files": [
+        "worktreepicker/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "WorktreePickerDelegate.delete_worktree"
+      ],
+      "translated_v_file": "worktreepicker/actions.v",
+      "translated_marker": "worktree_picker.rs adapted L55-L57",
+      "translated_comment": "DeleteWorktree deletes the selected Git worktree; ForceDeleteWorktree uses\nthe same path with force enabled. Both retain the active-worktree guards."
+    },
+    {
+      "source_line": 57,
+      "text": "/// Force deletes the selected git worktree.",
+      "marker": "worktree_picker.rs:L57:C002",
+      "v_file": "worktreepicker/source_comments.v",
+      "v_files": [
+        "worktreepicker/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "WorktreePickerDelegate.delete_worktree"
+      ],
+      "translated_v_file": "worktreepicker/actions.v",
+      "translated_marker": "worktree_picker.rs adapted L55-L57",
+      "translated_comment": "DeleteWorktree deletes the selected Git worktree; ForceDeleteWorktree uses\nthe same path with force enabled. Both retain the active-worktree guards."
+    },
+    {
+      "source_line": 1049,
+      "text": "// `Picker::new` runs the first `update_matches`, possibly inside an update of the active workspace.",
+      "marker": "worktree_picker.rs:L1049:C003",
+      "v_file": "worktreepicker/source_comments.v",
+      "v_files": [
+        "worktreepicker/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "WorktreePickerDelegate.other_open_workspaces"
+      ],
+      "translated_v_file": "worktreepicker/state.v",
+      "translated_marker": "worktree_picker.rs adapted L1049-L1050",
+      "translated_comment": "The first Picker update can run during the active workspace's update. Wait\nfor the Git list before listing siblings so a Git-target row is not duplicated."
+    },
+    {
+      "source_line": 1050,
+      "text": "// Before the Git list loads, a sibling that a Git row opens would also get its own row.",
+      "marker": "worktree_picker.rs:L1050:C004",
+      "v_file": "worktreepicker/source_comments.v",
+      "v_files": [
+        "worktreepicker/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "WorktreePickerDelegate.other_open_workspaces"
+      ],
+      "translated_v_file": "worktreepicker/state.v",
+      "translated_marker": "worktree_picker.rs adapted L1049-L1050",
+      "translated_comment": "The first Picker update can run during the active workspace's update. Wait\nfor the Git list before listing siblings so a Git-target row is not duplicated."
+    },
+    {
+      "source_line": 1139,
+      "text": "// A workspace joins or leaves the group through `WorktreePathsChanged`, for which `MultiWorkspace` emits no event.",
+      "marker": "worktree_picker.rs:L1139:C005",
+      "v_file": "worktreepicker/source_comments.v",
+      "v_files": [
+        "worktreepicker/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "WorktreePickerDelegate.observe_window_workspaces"
+      ],
+      "translated_v_file": "worktreepicker/state.v",
+      "translated_marker": "worktree_picker.rs adapted L1139-L1139",
+      "translated_comment": "Workspace membership changes through WorktreePathsChanged without a\nMultiWorkspace event, so subscribe to every project in this window."
+    },
+    {
+      "source_line": 1431,
+      "text": "/// Finds the workspace in this window (other than the picker's own",
+      "marker": "worktree_picker.rs:L1431:C006",
+      "v_file": "worktreepicker/source_comments.v",
+      "v_files": [
+        "worktreepicker/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "WorktreePickerDelegate.workspace_for_open_worktree"
+      ],
+      "translated_v_file": "worktreepicker/state.v",
+      "translated_marker": "worktree_picker.rs adapted L1431-L1432",
+      "translated_comment": "Find another workspace in this window with the path visible; never return\nthe picker's own workspace or a worktree already active in its project."
+    },
+    {
+      "source_line": 1432,
+      "text": "/// workspace) that has `worktree_path` open as a visible worktree.",
+      "marker": "worktree_picker.rs:L1432:C007",
+      "v_file": "worktreepicker/source_comments.v",
+      "v_files": [
+        "worktreepicker/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "WorktreePickerDelegate.workspace_for_open_worktree"
+      ],
+      "translated_v_file": "worktreepicker/state.v",
+      "translated_marker": "worktree_picker.rs adapted L1431-L1432",
+      "translated_comment": "Find another workspace in this window with the path visible; never return\nthe picker's own workspace or a worktree already active in its project."
+    },
+    {
+      "source_line": 1790,
+      "text": "// Matches are ranked, so the first field hit determines the row's rank.",
+      "marker": "worktree_picker.rs:L1790:C008",
+      "v_file": "worktreepicker/source_comments.v",
+      "v_files": [
+        "worktreepicker/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "WorktreePickerDelegate.poll_matches"
+      ],
+      "translated_v_file": "worktreepicker/matches.v",
+      "translated_marker": "worktree_picker.rs adapted L1790-L1790",
+      "translated_comment": "Fuzzy hits arrive ranked: the first field hit fixes the row's rank.\nLater hits of the other field only add its independent highlights."
+    }
+  ]
+}

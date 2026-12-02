@@ -11,18 +11,29 @@ pub fn (mut i Interactivity) request_layout(state &[]ElementState, inspector_id 
 	if state.len > 0 {
 		core := state[0].core.get()
 		if app.active_drag.len > 0 {
-			lock core.state {
+			{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
 				core.state.pending_mouse_down = none
 				core.state.clicked = ElementClickedState{}
 			}
 		}
 		if i.focusable && i.tracked_focus_handle.len == 0 {
 			mut handles := []FocusHandle{}
-			rlock core.state { handles = core.state.focus.clone() }
+			{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
+		handles = core.state.focus.clone() }
 			if handles.len == 0 {
 				handle := FocusHandle{ owner: window.hooks.new_focus(&window.owner) }
-				lock core.state { core.state.focus = [handle] }
-				rlock core.state { handles = core.state.focus.clone() }
+				{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
+		core.state.focus = [handle] }
+				{
+		core.mutex.rlock()
+		defer { core.mutex.runlock() }
+		handles = core.state.focus.clone() }
 			}
 			handles[0].tab_stop = i.tab_stop
 			handles[0].tab_index = i.tab_index
@@ -31,9 +42,11 @@ pub fn (mut i Interactivity) request_layout(state &[]ElementState, inspector_id 
 	}
 	if i.tracked_scroll_handle.len > 0 {
 		i.scroll_offset = [i.tracked_scroll_handle[0].clone()]
-	} else if (i.base_style.overflow_x == Overflow.scroll || i.base_style.overflow_y == Overflow.scroll) && state.len > 0 {
+	} else if ((i.base_style.overflow_x or { Overflow.visible }) == .scroll || (i.base_style.overflow_y or { Overflow.visible }) == .scroll) && state.len > 0 {
 		core := state[0].core.get()
-		lock core.state {
+		{
+		core.mutex.lock()
+		defer { core.mutex.unlock() }
 			if core.state.scroll.len == 0 { core.state.scroll = [new_scroll_handle()] }
 			i.scroll_offset = core.state.scroll.clone()
 		}
@@ -88,14 +101,16 @@ pub fn (mut i Interactivity) prepaint(state &[]ElementState, inspector_id &strin
 		}
 	}
 	window.hooks.begin_scope(&window.owner, &Scope{ kind: .text_style, native: style.native.clone() })
-	window.hooks.begin_scope(&window.owner, &Scope{ kind: .content_mask, bounds: overflow_mask(bounds, &style), native: style.native.clone() })
+	window.hooks.begin_scope(&window.owner, &Scope{ kind: .content_mask, bounds: bounds, mask: window.hooks.overflow_mask(&window.owner, &style, bounds), native: style.native.clone() })
 	mut hitbox := ?Hitbox(none)
 	if i.should_insert_hitbox(&style, window) {
 		hitbox = Hitbox{ id: window.hooks.insert_hitbox(&window.owner, bounds, i.hitbox_behavior), bounds: bounds }
 	}
 	mut offset := Point{}
 	if i.scroll_offset.len > 0 {
-		offset = i.scroll_offset[0].clamp_scroll_position(bounds, content, &style, window.scale_factor)
+		mut scroll_style := style.clone()
+		scroll_style.padding = window.hooks.resolve_padding(&window.owner, &style, bounds.size)
+		offset = i.scroll_offset[0].clamp_scroll_position(bounds, content, &scroll_style, window.scale_factor)
 	}
 	window.hooks.begin_scope(&window.owner, &Scope{ kind: .opacity, opacity: style.opacity })
 	return style, offset, hitbox
@@ -106,17 +121,9 @@ pub fn finish_prepaint(mut window Window) {
 	window.hooks.end_scope(&window.owner, .content_mask)
 	window.hooks.end_scope(&window.owner, .text_style)
 }
-fn overflow_mask(bounds Bounds, style &Style) Bounds {
-	// The native content-mask adapter intersects this box on clipped axes.
-	// An effectively unbounded axis preserves visible overflow.
-	return Bounds{
-		origin: Point{ x: if style.overflow_x == .visible { -3.0e30 } else { bounds.origin.x }, y: if style.overflow_y == .visible { -3.0e30 } else { bounds.origin.y } }
-		size: Size{ width: if style.overflow_x == .visible { 6.0e30 } else { bounds.size.width }, height: if style.overflow_y == .visible { 6.0e30 } else { bounds.size.height } }
-	}
-}
 pub fn (mut d Div) prepaint(state &[]ElementState, inspector_id &string, bounds Bounds, frame &DivFrameState, mut window Window, mut app App) ?Hitbox {
 	mut child_bounds := []Bounds{cap: frame.child_layout_ids.len}
-	mut child_min := Point{ x: 3.0e30, y: 3.0e30 }
+	mut child_min := Point{ x: f32(3.402823466e38), y: f32(3.402823466e38) }
 	mut child_max := Point{}
 	if d.interactivity_value.scroll_anchor.len > 0 { d.interactivity_value.scroll_anchor[0].record_origin(bounds, window.element_offset) }
 	for id in frame.child_layout_ids {

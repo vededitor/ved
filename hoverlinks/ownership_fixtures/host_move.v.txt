@@ -1,0 +1,7 @@
+import hoverlinks as hl
+fn consume(value hl.Host) { println(value.strong_count()) }
+fn main() {
+ h := hl.new_host(1, hl.NativeApi{})
+ consume(h)
+ println(h.strong_count()) // expected ownership error
+}

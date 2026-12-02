@@ -46,3 +46,5 @@ Owned Rust strings, vectors, maps, task/channel handles and terminal resources b
 ## Validation scope
 
 The module is built in `v -ownership -gc none` mode, with every declaration checked by `-no-skip-unused -shared`. Behavior tests exercise local decisions with deterministic native leaves; they do not claim a running Alacritty/GPUI or OS terminal integration. The separately recorded batch CI run is the source of truth for compile and test results.
+
+`BackendEvent.debug_text(host)` preserves the original Rust variant spelling. Its `format_exit_status` leaf supplies the platform-specific standard-library `ExitStatus` display text; the V method adds the original `ChildExit(...)` wrapper. Owned event/search/ANSI result values have explicit `IClone` implementations matching the Rust derives.

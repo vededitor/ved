@@ -1,0 +1,8 @@
+import hoverlinks as hl
+fn consume(value hl.Editor) { println(value.entity_id()) }
+fn main() {
+ h := hl.new_host(1, hl.NativeApi{})
+ editor := hl.new_editor(h.adopt_entity(1), h.clone())
+ consume(editor)
+ println(editor.entity_id()) // expected ownership error
+}

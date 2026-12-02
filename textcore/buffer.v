@@ -186,10 +186,10 @@ pub fn (mut b Buffer) undo_operations(counts []UndoCount) Operation {
 	timestamp:=b.clock.tick()
 	version:=b.version()
 	undo:=UndoOperation{timestamp:timestamp,version:version,counts:counts}
-	// The patch uses the pre-undo version; observing the undo before building
-	// that patch would incorrectly compare the new visibility against itself.
-	b.apply_undo(&undo)
+	// Observe before publication, matching the source. apply_undo builds the
+	// patch from old fragment visibility, independently of the new version.
 	b.state.version.observe(timestamp)
+	b.apply_undo(&undo)
 	return Operation{kind:.undo,undo:undo}
 }
 pub struct TransactionOperation implements Owned {

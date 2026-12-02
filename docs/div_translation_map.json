@@ -899,13 +899,15 @@
       "status": "translated",
       "v_symbols": [
         "Div.key_context",
-        "Stateful.key_context"
+        "Stateful.key_context",
+        "Div.try_key_context",
+        "Stateful.try_key_context"
       ],
       "v_files": [
         "gpuidiv/builders.v",
         "gpuidiv/stateful.v"
       ],
-      "note": "The V boundary accepts a validated context string; fallible native parsing is a host responsibility."
+      "note": "key_context accepts a prevalidated context; try_key_context preserves the generic Rust conversion/error-reporting path."
     },
     {
       "rust_owner": "pub trait InteractiveElement: Sized",
@@ -2622,7 +2624,8 @@
       ],
       "status": "translated",
       "v_symbols": [
-        "Interactivity.request_layout"
+        "Interactivity.request_layout",
+        "Div.request_layout"
       ],
       "v_files": [
         "gpuidiv/layout.v"
@@ -2642,7 +2645,9 @@
       ],
       "status": "translated",
       "v_symbols": [
-        "Interactivity.prepaint"
+        "Interactivity.prepaint",
+        "Div.prepaint",
+        "finish_prepaint"
       ],
       "v_files": [
         "gpuidiv/layout.v"
@@ -2727,7 +2732,9 @@
       ],
       "status": "translated",
       "v_symbols": [
-        "Interactivity.paint"
+        "Interactivity.paint",
+        "Div.paint",
+        "Interactivity.finish_paint"
       ],
       "v_files": [
         "gpuidiv/paint.v"
@@ -2792,7 +2799,9 @@
       "v_symbols": [
         "Interactivity.paint_mouse_listeners",
         "PaintedBindings.dispatch",
-        "PaintedBindings.dispatch_stateful"
+        "PaintedBindings.dispatch_stateful",
+        "registration_order",
+        "PaintedBindings.dispatch_operation"
       ],
       "v_files": [
         "gpuidiv/paint.v",

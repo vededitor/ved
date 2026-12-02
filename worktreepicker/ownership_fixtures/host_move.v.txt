@@ -1,0 +1,8 @@
+module main
+import worktreepicker as wp
+fn consume(host wp.Host) { _ = host.strong_count() }
+fn main() {
+ host := wp.new_host(1,wp.NativeApi{})
+ consume(host)
+ _ = host.strong_count() // expected ownership error
+}

@@ -1,0 +1,12 @@
+module main
+import zedterminal
+fn first_cell(cells &[]zedterminal.IndexedCell) &zedterminal.Cell {
+	return cells[0].deref()
+}
+fn escape() &zedterminal.Cell {
+	host := zedterminal.Host{}
+	builder := zedterminal.new_display_only(.block, false, none, 0, false, &host) or { panic(err) }
+	terminal := builder.terminal
+	return terminal.with_renderable_cells[&zedterminal.Cell](first_cell) or { panic(err) } // expected ownership error: cannot return a reference to local storage `snapshot`
+}
+fn main() { println(escape().character) }

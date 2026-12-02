@@ -25,6 +25,7 @@ fn fixture_native(call NativeCall) !NativeReply {
 			return NativeReply{handles: [native_handle(test_handle_id, fixture_release)]}
 		}
 		.new_marker_id { return NativeReply{id: 77} }
+		.format_exit_status { return NativeReply{text: 'exit status: 0'} }
 		.pty_write {
 			test_writes++
 			text := call.bytes.bytestr()
@@ -200,4 +201,19 @@ fn test_custom_terminal_drop_releases_inferred_owned_fields() {
 	retain_then_release_terminal()
 	// event sender, event receiver, Alacritty grid and regex set.
 	assert test_release_count == 4
+}
+
+fn test_backend_debug_retains_rust_variant_spelling() {
+	host := fixture_host()
+	wakeup := BackendEvent{kind: .wakeup}
+	wakeup_text := wakeup.debug_text(&host) or { panic(err) }
+	assert wakeup_text == 'Wakeup'
+	child := BackendEvent{kind: .child_exit, exit_status: ExitStatus{code: 0}}
+	child_text := child.debug_text(&host) or { panic(err) }
+	assert child_text == 'ChildExit(exit status: 0)'
+	title := BackendEvent{kind: .title, text: 'shell'.clone()}
+	copied := title.clone()
+	assert title.text == copied.text
+	title_text := copied.debug_text(&host) or { panic(err) }
+	assert title_text == 'Title(shell)'
 }
