@@ -1,0 +1,10 @@
+module main
+import worktreepicker as wp
+fn consume(anchor wp.PathAnchor) { _ = anchor.owned() }
+fn main() {
+ values := [wp.GitWorktree{path:'/repo',is_main:true}]
+ fallback := wp.Text{}
+ anchor := wp.worktree_name_anchor(&values,&fallback)
+ consume(anchor)
+ println(anchor.owned().value) // expected ownership error
+}

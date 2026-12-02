@@ -1,0 +1,9 @@
+module main
+import worktreepicker as wp
+fn consume(entity wp.Entity) { _ = entity.id() }
+fn main() {
+ host := wp.new_host(1,wp.NativeApi{})
+ entity := wp.new_entity(&host,2)
+ consume(entity)
+ _ = entity.id() // expected ownership error
+}

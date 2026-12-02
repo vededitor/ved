@@ -1,0 +1,26 @@
+module main
+import worktreepicker as wp
+fn weak_owner() wp.WeakEntity {
+ host := wp.new_host(1,wp.NativeApi{})
+ entity := wp.new_entity(&host,9)
+ return entity.downgrade()
+}
+fn main() {
+ host := wp.new_host(1,wp.NativeApi{})
+ other := host.clone()
+ assert host.strong_count()==2
+ entity:=wp.new_entity(&host,3)
+ copy:=entity.clone()
+ assert entity.id()==copy.id()
+ weak:=weak_owner()
+ assert weak.upgrade()==none
+ mut rows:=[wp.GitWorktree{path:'/repo',is_main:true}]
+ fallback:=wp.Text{}
+ anchor:=wp.worktree_name_anchor(&rows,&fallback)
+ assert anchor.owned().value=='/repo'
+ assert rows.len==1
+ rows=[]wp.GitWorktree{}
+ assert anchor.owned().value=='/repo'
+ assert other.strong_count()>=2
+ println('worktreepicker: positive ownership, Arc identity, Weak expiry and owned anchor snapshots passed')
+}

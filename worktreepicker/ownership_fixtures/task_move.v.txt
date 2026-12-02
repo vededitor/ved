@@ -1,0 +1,8 @@
+module main
+import worktreepicker as wp
+fn consume(task wp.TaskLease) { _ = task }
+fn invalid(task wp.TaskLease) {
+ consume(task)
+ consume(task) // expected ownership error
+}
+fn main() {}
