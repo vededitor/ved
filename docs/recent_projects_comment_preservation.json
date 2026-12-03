@@ -1,0 +1,494 @@
+{
+  "source": "crates/recent_projects/src/recent_projects.rs",
+  "comments": [
+    {
+      "source_line": 75,
+      "text": "/// A currently open folder from the active workspace's \"Current Folders\" section.",
+      "marker": "recent_projects.rs:L75:C001",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// An open_folder entry indexes open_folders; positions highlight the folder name.\n// A project_group entry indexes groups already known to This Window, including\n// unloaded groups. Primary confirmation activates/loads the group; secondary\n// confirmation can move a local group to a new window when there are at least two.\n// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "is_selectable_entry",
+        "RecentProjectsDelegate.render_match"
+      ]
+    },
+    {
+      "source_line": 76,
+      "text": "///",
+      "marker": "recent_projects.rs:L76:C002",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// An open_folder entry indexes open_folders; positions highlight the folder name.\n// A project_group entry indexes groups already known to This Window, including\n// unloaded groups. Primary confirmation activates/loads the group; secondary\n// confirmation can move a local group to a new window when there are at least two.\n// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "is_selectable_entry",
+        "RecentProjectsDelegate.render_match"
+      ]
+    },
+    {
+      "source_line": 77,
+      "text": "/// `index` points into `RecentProjectsDelegate::open_folders`, and `positions` stores the",
+      "marker": "recent_projects.rs:L77:C003",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// An open_folder entry indexes open_folders; positions highlight the folder name.\n// A project_group entry indexes groups already known to This Window, including\n// unloaded groups. Primary confirmation activates/loads the group; secondary\n// confirmation can move a local group to a new window when there are at least two.\n// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "is_selectable_entry",
+        "RecentProjectsDelegate.render_match"
+      ]
+    },
+    {
+      "source_line": 78,
+      "text": "/// fuzzy-match highlight positions for rendering the folder name.",
+      "marker": "recent_projects.rs:L78:C004",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// An open_folder entry indexes open_folders; positions highlight the folder name.\n// A project_group entry indexes groups already known to This Window, including\n// unloaded groups. Primary confirmation activates/loads the group; secondary\n// confirmation can move a local group to a new window when there are at least two.\n// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "is_selectable_entry",
+        "RecentProjectsDelegate.render_match"
+      ]
+    },
+    {
+      "source_line": 83,
+      "text": "/// A project group from the current window's \"This Window\" section.",
+      "marker": "recent_projects.rs:L83:C005",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A project_group entry indexes groups already known to This Window, including\n// unloaded groups. Primary confirmation activates/loads the group; secondary\n// confirmation can move a local group to a new window when there are at least two.\n// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.confirm",
+        "RecentProjectsDelegate.update_matches"
+      ]
+    },
+    {
+      "source_line": 84,
+      "text": "///",
+      "marker": "recent_projects.rs:L84:C006",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A project_group entry indexes groups already known to This Window, including\n// unloaded groups. Primary confirmation activates/loads the group; secondary\n// confirmation can move a local group to a new window when there are at least two.\n// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.confirm",
+        "RecentProjectsDelegate.update_matches"
+      ]
+    },
+    {
+      "source_line": 85,
+      "text": "/// These entries come from `RecentProjectsDelegate::window_project_groups`, not from the",
+      "marker": "recent_projects.rs:L85:C007",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A project_group entry indexes groups already known to This Window, including\n// unloaded groups. Primary confirmation activates/loads the group; secondary\n// confirmation can move a local group to a new window when there are at least two.\n// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.confirm",
+        "RecentProjectsDelegate.update_matches"
+      ]
+    },
+    {
+      "source_line": 86,
+      "text": "/// recent-project database. Empty queries list every project group known to the current",
+      "marker": "recent_projects.rs:L86:C008",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A project_group entry indexes groups already known to This Window, including\n// unloaded groups. Primary confirmation activates/loads the group; secondary\n// confirmation can move a local group to a new window when there are at least two.\n// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.confirm",
+        "RecentProjectsDelegate.update_matches"
+      ]
+    },
+    {
+      "source_line": 87,
+      "text": "/// window; non-empty queries list matching project groups. Confirming one activates or loads",
+      "marker": "recent_projects.rs:L87:C009",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A project_group entry indexes groups already known to This Window, including\n// unloaded groups. Primary confirmation activates/loads the group; secondary\n// confirmation can move a local group to a new window when there are at least two.\n// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.confirm",
+        "RecentProjectsDelegate.update_matches"
+      ]
+    },
+    {
+      "source_line": 88,
+      "text": "/// that project group in the current window, while secondary confirm can move local project",
+      "marker": "recent_projects.rs:L88:C010",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A project_group entry indexes groups already known to This Window, including\n// unloaded groups. Primary confirmation activates/loads the group; secondary\n// confirmation can move a local group to a new window when there are at least two.\n// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.confirm",
+        "RecentProjectsDelegate.update_matches"
+      ]
+    },
+    {
+      "source_line": 89,
+      "text": "/// groups to a new window when multiple groups are available.",
+      "marker": "recent_projects.rs:L89:C011",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A project_group entry indexes groups already known to This Window, including\n// unloaded groups. Primary confirmation activates/loads the group; secondary\n// confirmation can move a local group to a new window when there are at least two.\n// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.confirm",
+        "RecentProjectsDelegate.update_matches"
+      ]
+    },
+    {
+      "source_line": 91,
+      "text": "/// A workspace from the recent-project database's \"Recent Projects\" section.",
+      "marker": "recent_projects.rs:L91:C012",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.open_recent_projects"
+      ]
+    },
+    {
+      "source_line": 92,
+      "text": "///",
+      "marker": "recent_projects.rs:L92:C013",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.open_recent_projects"
+      ]
+    },
+    {
+      "source_line": 93,
+      "text": "/// The match's `candidate_id` indexes into `RecentProjectsDelegate::workspaces`. Confirming",
+      "marker": "recent_projects.rs:L93:C014",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.open_recent_projects"
+      ]
+    },
+    {
+      "source_line": 94,
+      "text": "/// one opens that recent workspace in either the current window or a new window, depending on",
+      "marker": "recent_projects.rs:L94:C015",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.open_recent_projects"
+      ]
+    },
+    {
+      "source_line": 95,
+      "text": "/// whether the picker was invoked for new-window behavior and whether this was a primary or",
+      "marker": "recent_projects.rs:L95:C016",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.open_recent_projects"
+      ]
+    },
+    {
+      "source_line": 96,
+      "text": "/// secondary confirm.",
+      "marker": "recent_projects.rs:L96:C017",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/types.v",
+      "translated_comment": "// A recent_project entry indexes the database workspaces. Confirmation chooses\n// this window or a new one from invocation preference and primary/secondary action.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.open_recent_projects"
+      ]
+    },
+    {
+      "source_line": 466,
+      "text": "// Subscribe to worktree additions to suggest opening the project in a dev container",
+      "marker": "recent_projects.rs:L466:C018",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/registration.v",
+      "translated_comment": "// Subscribe to worktree additions so projects can suggest a dev container.",
+      "implementation_symbols": [
+        "init",
+        "worktree_updated"
+      ]
+    },
+    {
+      "source_line": 472,
+      "text": "// A workspace opened with `--dev-container` has its worktrees scanning",
+      "marker": "recent_projects.rs:L472:C019",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/registration.v",
+      "translated_comment": "// --dev-container worktrees may scan before this observer is installed, so\n\t// their entry updates cannot be relied upon to initiate the CLI auto-open.",
+      "implementation_symbols": [
+        "workspace_created"
+      ]
+    },
+    {
+      "source_line": 473,
+      "text": "// before this observer runs, so their update events can't be relied on",
+      "marker": "recent_projects.rs:L473:C020",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/registration.v",
+      "translated_comment": "// --dev-container worktrees may scan before this observer is installed, so\n\t// their entry updates cannot be relied upon to initiate the CLI auto-open.",
+      "implementation_symbols": [
+        "workspace_created"
+      ]
+    },
+    {
+      "source_line": 474,
+      "text": "// to trigger the auto-open.",
+      "marker": "recent_projects.rs:L474:C021",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/registration.v",
+      "translated_comment": "// --dev-container worktrees may scan before this observer is installed, so\n\t// their entry updates cannot be relied upon to initiate the CLI auto-open.",
+      "implementation_symbols": [
+        "workspace_created"
+      ]
+    },
+    {
+      "source_line": 588,
+      "text": "// We do not want to block the UI on a potentially lengthy call to DB, so we're gonna swap",
+      "marker": "recent_projects.rs:L588:C022",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/actions.v",
+      "translated_comment": "// Do not block the UI on the database: the detached job owns the filesystem\n\t// and replaces the workspace list only once the async query has completed.",
+      "implementation_symbols": [
+        "new_recent_projects",
+        "PendingJob.run",
+        "RecentProjects.apply_completion"
+      ]
+    },
+    {
+      "source_line": 589,
+      "text": "// out workspace locations once the future runs to completion.",
+      "marker": "recent_projects.rs:L589:C023",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/actions.v",
+      "translated_comment": "// Do not block the UI on the database: the detached job owns the filesystem\n\t// and replaces the workspace list only once the async query has completed.",
+      "implementation_symbols": [
+        "new_recent_projects",
+        "PendingJob.run",
+        "RecentProjects.apply_completion"
+      ]
+    },
+    {
+      "source_line": 931,
+      "text": "// Build candidates for recent projects (not current, not sibling, not open folder)",
+      "marker": "recent_projects.rs:L931:C024",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Build recent candidates only after excluding the current workspace,\n\t// sibling project identities, and already-open folders on the same host.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.update_matches"
+      ]
+    },
+    {
+      "source_line": 1068,
+      "text": "// Try to activate an existing workspace for this project group",
+      "marker": "recent_projects.rs:L1068:C025",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/actions.v",
+      "translated_comment": "// Activate an already-loaded group first, preserving actual worktree\n\t\t\t// paths which may differ from the key's main-git-worktree paths.",
+      "implementation_symbols": [
+        "Deferred.run"
+      ]
+    },
+    {
+      "source_line": 1069,
+      "text": "// first, so we preserve the actual worktree paths (which may",
+      "marker": "recent_projects.rs:L1069:C026",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/actions.v",
+      "translated_comment": "// Activate an already-loaded group first, preserving actual worktree\n\t\t\t// paths which may differ from the key's main-git-worktree paths.",
+      "implementation_symbols": [
+        "Deferred.run"
+      ]
+    },
+    {
+      "source_line": 1070,
+      "text": "// differ from the main git worktree paths stored in the key).",
+      "marker": "recent_projects.rs:L1070:C027",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/actions.v",
+      "translated_comment": "// Activate an already-loaded group first, preserving actual worktree\n\t\t\t// paths which may differ from the key's main-git-worktree paths.",
+      "implementation_symbols": [
+        "Deferred.run"
+      ]
+    },
+    {
+      "source_line": 1929,
+      "text": "// Compute the highlighted text for the name and path",
+      "marker": "recent_projects.rs:L1929:C028",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Compute the highlighted file name and full path. Match offsets are byte offsets\n// into the concatenation of compact path texts; they are not rune indices.",
+      "implementation_symbols": [
+        "highlights_for_path"
+      ]
+    },
+    {
+      "source_line": 1938,
+      "text": "// Get the subset of match highlight positions that line up with the given path.",
+      "marker": "recent_projects.rs:L1938:C029",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Select positions inside this path and rebase them to its first byte.",
+      "implementation_symbols": [
+        "highlights_for_path"
+      ]
+    },
+    {
+      "source_line": 1939,
+      "text": "// Also adjusts them to start at the path start",
+      "marker": "recent_projects.rs:L1939:C030",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Select positions inside this path and rebase them to its first byte.",
+      "implementation_symbols": [
+        "highlights_for_path"
+      ]
+    },
+    {
+      "source_line": 1948,
+      "text": "// Again subset the highlight positions to just those that line up with the file_name",
+      "marker": "recent_projects.rs:L1948:C031",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Subset again to the file name and rebase its highlight offsets.",
+      "implementation_symbols": [
+        "highlights_for_path"
+      ]
+    },
+    {
+      "source_line": 1949,
+      "text": "// again adjusted to the start of the file_name",
+      "marker": "recent_projects.rs:L1949:C032",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Subset again to the file name and rebase its highlight offsets.",
+      "implementation_symbols": [
+        "highlights_for_path"
+      ]
+    },
+    {
+      "source_line": 2158,
+      "text": "/// Returns the new selection index after the entry at `deleted_index`",
+      "marker": "recent_projects.rs:L2158:C033",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Choose the nearest entry in the deleted row's section, preferring the previous\n// row when pinned to the bottom. Fall back to another selectable entry, never a\n// header; returning none preserves the existing selection in an empty picker.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.replacement_index_after_deletion"
+      ]
+    },
+    {
+      "source_line": 2159,
+      "text": "/// is removed.",
+      "marker": "recent_projects.rs:L2159:C034",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Choose the nearest entry in the deleted row's section, preferring the previous\n// row when pinned to the bottom. Fall back to another selectable entry, never a\n// header; returning none preserves the existing selection in an empty picker.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.replacement_index_after_deletion"
+      ]
+    },
+    {
+      "source_line": 2160,
+      "text": "///",
+      "marker": "recent_projects.rs:L2160:C035",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Choose the nearest entry in the deleted row's section, preferring the previous\n// row when pinned to the bottom. Fall back to another selectable entry, never a\n// header; returning none preserves the existing selection in an empty picker.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.replacement_index_after_deletion"
+      ]
+    },
+    {
+      "source_line": 2161,
+      "text": "/// - Prefers the nearest entry matching `prefer_section` so the user",
+      "marker": "recent_projects.rs:L2161:C036",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Choose the nearest entry in the deleted row's section, preferring the previous\n// row when pinned to the bottom. Fall back to another selectable entry, never a\n// header; returning none preserves the existing selection in an empty picker.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.replacement_index_after_deletion"
+      ]
+    },
+    {
+      "source_line": 2162,
+      "text": "///   stays in the same section they were navigating.",
+      "marker": "recent_projects.rs:L2162:C037",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Choose the nearest entry in the deleted row's section, preferring the previous\n// row when pinned to the bottom. Fall back to another selectable entry, never a\n// header; returning none preserves the existing selection in an empty picker.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.replacement_index_after_deletion"
+      ]
+    },
+    {
+      "source_line": 2163,
+      "text": "/// - Falls back to any other selectable entry so the picker doesn't",
+      "marker": "recent_projects.rs:L2163:C038",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Choose the nearest entry in the deleted row's section, preferring the previous\n// row when pinned to the bottom. Fall back to another selectable entry, never a\n// header; returning none preserves the existing selection in an empty picker.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.replacement_index_after_deletion"
+      ]
+    },
+    {
+      "source_line": 2164,
+      "text": "///   land on a header.",
+      "marker": "recent_projects.rs:L2164:C039",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Choose the nearest entry in the deleted row's section, preferring the previous\n// row when pinned to the bottom. Fall back to another selectable entry, never a\n// header; returning none preserves the existing selection in an empty picker.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.replacement_index_after_deletion"
+      ]
+    },
+    {
+      "source_line": 2254,
+      "text": "// After deleting a project, we want to update the history manager to reflect the change.",
+      "marker": "recent_projects.rs:L2254:C040",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/actions.v",
+      "translated_comment": "// Deleting recent projects updates HistoryManager. Opening one does not\n\t\t\t// emit this update: workspace.load_workspace already handles that path.",
+      "implementation_symbols": [
+        "RecentProjects.apply_completion"
+      ]
+    },
+    {
+      "source_line": 2255,
+      "text": "// But we do not emit a update event when user opens a project, because it's handled in `workspace::load_workspace`.",
+      "marker": "recent_projects.rs:L2255:C041",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/actions.v",
+      "translated_comment": "// Deleting recent projects updates HistoryManager. Opening one does not\n\t\t\t// emit this update: workspace.load_workspace already handles that path.",
+      "implementation_symbols": [
+        "RecentProjects.apply_completion"
+      ]
+    },
+    {
+      "source_line": 2350,
+      "text": "// Prefer a loaded workspace's live connection; fall back to the persisted value for",
+      "marker": "recent_projects.rs:L2350:C042",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Prefer a loaded workspace's live connection, then persisted style for a\n\t// restored group that has not connected, then the local platform's style.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.path_style_for_project_group"
+      ]
+    },
+    {
+      "source_line": 2351,
+      "text": "// groups that haven't connected yet (e.g. restored from a previous session).",
+      "marker": "recent_projects.rs:L2351:C043",
+      "v_file": "recentprojects/source_comments.v",
+      "translated_v_file": "recentprojects/picker.v",
+      "translated_comment": "// Prefer a loaded workspace's live connection, then persisted style for a\n\t// restored group that has not connected, then the local platform's style.",
+      "implementation_symbols": [
+        "RecentProjectsDelegate.path_style_for_project_group"
+      ]
+    }
+  ]
+}

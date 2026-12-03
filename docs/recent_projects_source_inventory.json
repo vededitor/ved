@@ -1,0 +1,614 @@
+{
+  "file": "crates/recent_projects/src/recent_projects.rs",
+  "production_last_line": 3285,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "is_selectable_entry",
+      "source_line": 100,
+      "end_line": 107,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_open_folders",
+      "source_line": 115,
+      "end_line": 178,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_branch_for_worktree",
+      "source_line": 180,
+      "end_line": 199,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "default_open_in_new_window",
+      "source_line": 201,
+      "end_line": 206,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 208,
+      "end_line": 500,
+      "test_only": false,
+      "body_comments": [
+        "// Subscribe to worktree additions to suggest opening the project in a dev container",
+        "// A workspace opened with `--dev-container` has its worktrees scanning",
+        "// before this observer runs, so their update events can't be relied on",
+        "// to trigger the auto-open."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "add_wsl_distro",
+      "source_line": 503,
+      "end_line": 532,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ModalView for RecentProjects",
+      "rust_name": "on_before_dismiss",
+      "source_line": 540,
+      "end_line": 549,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjects",
+      "rust_name": "new",
+      "source_line": 553,
+      "end_line": 611,
+      "test_only": false,
+      "body_comments": [
+        "// We do not want to block the UI on a potentially lengthy call to DB, so we're gonna swap",
+        "// out workspace locations once the future runs to completion."
+      ]
+    },
+    {
+      "rust_owner": "impl RecentProjects",
+      "rust_name": "open",
+      "source_line": 613,
+      "end_line": 639,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjects",
+      "rust_name": "popover",
+      "source_line": 641,
+      "end_line": 675,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjects",
+      "rust_name": "handle_toggle_open_menu",
+      "source_line": 677,
+      "end_line": 691,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjects",
+      "rust_name": "handle_remove_selected",
+      "source_line": 693,
+      "end_line": 731,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjects",
+      "rust_name": "handle_add_to_workspace",
+      "source_line": 733,
+      "end_line": 755,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Focusable for RecentProjects",
+      "rust_name": "focus_handle",
+      "source_line": 761,
+      "end_line": 763,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for RecentProjects",
+      "rust_name": "render",
+      "source_line": 767,
+      "end_line": 774,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "new",
+      "source_line": 793,
+      "end_line": 816,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "set_workspaces",
+      "source_line": 818,
+      "end_line": 820,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "filtered_entries_include_remote_project",
+      "source_line": 822,
+      "end_line": 826,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "entry_is_remote_project",
+      "source_line": 828,
+      "end_line": 846,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for RecentProjectsDelegate",
+      "rust_name": "name",
+      "source_line": 852,
+      "end_line": 854,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for RecentProjectsDelegate",
+      "rust_name": "placeholder_text",
+      "source_line": 856,
+      "end_line": 858,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for RecentProjectsDelegate",
+      "rust_name": "match_count",
+      "source_line": 860,
+      "end_line": 862,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for RecentProjectsDelegate",
+      "rust_name": "selected_index",
+      "source_line": 864,
+      "end_line": 866,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for RecentProjectsDelegate",
+      "rust_name": "set_selected_index",
+      "source_line": 868,
+      "end_line": 875,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for RecentProjectsDelegate",
+      "rust_name": "can_select",
+      "source_line": 877,
+      "end_line": 886,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for RecentProjectsDelegate",
+      "rust_name": "update_matches",
+      "source_line": 888,
+      "end_line": 1035,
+      "test_only": false,
+      "body_comments": [
+        "// Build candidates for recent projects (not current, not sibling, not open folder)"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for RecentProjectsDelegate",
+      "rust_name": "confirm",
+      "source_line": 1037,
+      "end_line": 1123,
+      "test_only": false,
+      "body_comments": [
+        "// Try to activate an existing workspace for this project group",
+        "// first, so we preserve the actual worktree paths (which may",
+        "// differ from the main git worktree paths stored in the key)."
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for RecentProjectsDelegate",
+      "rust_name": "dismissed",
+      "source_line": 1125,
+      "end_line": 1125,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for RecentProjectsDelegate",
+      "rust_name": "no_matches_text",
+      "source_line": 1127,
+      "end_line": 1134,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for RecentProjectsDelegate",
+      "rust_name": "render_match",
+      "source_line": 1136,
+      "end_line": 1585,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for RecentProjectsDelegate",
+      "rust_name": "render_footer",
+      "source_line": 1587,
+      "end_line": 1908,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "icon_for_project_group",
+      "source_line": 1911,
+      "end_line": 1914,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "icon_for_remote_connection",
+      "source_line": 1916,
+      "end_line": 1927,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "highlights_for_path",
+      "source_line": 1929,
+      "end_line": 1982,
+      "test_only": false,
+      "body_comments": [
+        "// Get the subset of match highlight positions that line up with the given path.",
+        "// Also adjusts them to start at the path start",
+        "// Again subset the highlight positions to just those that line up with the file_name",
+        "// again adjusted to the start of the file_name"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "move_project_group_to_new_window",
+      "source_line": 1984,
+      "end_line": 1997,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_local_project",
+      "source_line": 1999,
+      "end_line": 2030,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "open_recent_projects",
+      "source_line": 2033,
+      "end_line": 2119,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "add_paths_to_project",
+      "source_line": 2121,
+      "end_line": 2156,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "replacement_index_after_deletion",
+      "source_line": 2158,
+      "end_line": 2194,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "update_picker_after_recent_project_deletion",
+      "source_line": 2196,
+      "end_line": 2219,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "delete_recent_project",
+      "source_line": 2221,
+      "end_line": 2268,
+      "test_only": false,
+      "body_comments": [
+        "// After deleting a project, we want to update the history manager to reflect the change.",
+        "// But we do not emit a update event when user opens a project, because it's handled in `workspace::load_workspace`."
+      ]
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "remove_open_folder",
+      "source_line": 2270,
+      "end_line": 2301,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "remove_project_group",
+      "source_line": 2303,
+      "end_line": 2323,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "is_current_workspace",
+      "source_line": 2325,
+      "end_line": 2338,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "path_style_for_project_group",
+      "source_line": 2340,
+      "end_line": 2372,
+      "test_only": false,
+      "body_comments": [
+        "// Prefer a loaded workspace's live connection; fall back to the persisted value for",
+        "// groups that haven't connected yet (e.g. restored from a previous session)."
+      ]
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "is_active_project_group",
+      "source_line": 2374,
+      "end_line": 2379,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "is_in_current_window_groups",
+      "source_line": 2381,
+      "end_line": 2385,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "is_open_folder",
+      "source_line": 2387,
+      "end_line": 2412,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentProjectsDelegate",
+      "rust_name": "is_valid_recent_candidate",
+      "source_line": 2414,
+      "end_line": 2422,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// A currently open folder from the active workspace's \"Current Folders\" section.",
+      "line": 75
+    },
+    {
+      "text": "///",
+      "line": 76
+    },
+    {
+      "text": "/// `index` points into `RecentProjectsDelegate::open_folders`, and `positions` stores the",
+      "line": 77
+    },
+    {
+      "text": "/// fuzzy-match highlight positions for rendering the folder name.",
+      "line": 78
+    },
+    {
+      "text": "/// A project group from the current window's \"This Window\" section.",
+      "line": 83
+    },
+    {
+      "text": "///",
+      "line": 84
+    },
+    {
+      "text": "/// These entries come from `RecentProjectsDelegate::window_project_groups`, not from the",
+      "line": 85
+    },
+    {
+      "text": "/// recent-project database. Empty queries list every project group known to the current",
+      "line": 86
+    },
+    {
+      "text": "/// window; non-empty queries list matching project groups. Confirming one activates or loads",
+      "line": 87
+    },
+    {
+      "text": "/// that project group in the current window, while secondary confirm can move local project",
+      "line": 88
+    },
+    {
+      "text": "/// groups to a new window when multiple groups are available.",
+      "line": 89
+    },
+    {
+      "text": "/// A workspace from the recent-project database's \"Recent Projects\" section.",
+      "line": 91
+    },
+    {
+      "text": "///",
+      "line": 92
+    },
+    {
+      "text": "/// The match's `candidate_id` indexes into `RecentProjectsDelegate::workspaces`. Confirming",
+      "line": 93
+    },
+    {
+      "text": "/// one opens that recent workspace in either the current window or a new window, depending on",
+      "line": 94
+    },
+    {
+      "text": "/// whether the picker was invoked for new-window behavior and whether this was a primary or",
+      "line": 95
+    },
+    {
+      "text": "/// secondary confirm.",
+      "line": 96
+    },
+    {
+      "text": "// Subscribe to worktree additions to suggest opening the project in a dev container",
+      "line": 466
+    },
+    {
+      "text": "// A workspace opened with `--dev-container` has its worktrees scanning",
+      "line": 472
+    },
+    {
+      "text": "// before this observer runs, so their update events can't be relied on",
+      "line": 473
+    },
+    {
+      "text": "// to trigger the auto-open.",
+      "line": 474
+    },
+    {
+      "text": "// We do not want to block the UI on a potentially lengthy call to DB, so we're gonna swap",
+      "line": 588
+    },
+    {
+      "text": "// out workspace locations once the future runs to completion.",
+      "line": 589
+    },
+    {
+      "text": "// Build candidates for recent projects (not current, not sibling, not open folder)",
+      "line": 931
+    },
+    {
+      "text": "// Try to activate an existing workspace for this project group",
+      "line": 1068
+    },
+    {
+      "text": "// first, so we preserve the actual worktree paths (which may",
+      "line": 1069
+    },
+    {
+      "text": "// differ from the main git worktree paths stored in the key).",
+      "line": 1070
+    },
+    {
+      "text": "// Compute the highlighted text for the name and path",
+      "line": 1929
+    },
+    {
+      "text": "// Get the subset of match highlight positions that line up with the given path.",
+      "line": 1938
+    },
+    {
+      "text": "// Also adjusts them to start at the path start",
+      "line": 1939
+    },
+    {
+      "text": "// Again subset the highlight positions to just those that line up with the file_name",
+      "line": 1948
+    },
+    {
+      "text": "// again adjusted to the start of the file_name",
+      "line": 1949
+    },
+    {
+      "text": "/// Returns the new selection index after the entry at `deleted_index`",
+      "line": 2158
+    },
+    {
+      "text": "/// is removed.",
+      "line": 2159
+    },
+    {
+      "text": "///",
+      "line": 2160
+    },
+    {
+      "text": "/// - Prefers the nearest entry matching `prefer_section` so the user",
+      "line": 2161
+    },
+    {
+      "text": "///   stays in the same section they were navigating.",
+      "line": 2162
+    },
+    {
+      "text": "/// - Falls back to any other selectable entry so the picker doesn't",
+      "line": 2163
+    },
+    {
+      "text": "///   land on a header.",
+      "line": 2164
+    },
+    {
+      "text": "// After deleting a project, we want to update the history manager to reflect the change.",
+      "line": 2254
+    },
+    {
+      "text": "// But we do not emit a update event when user opens a project, because it's handled in `workspace::load_workspace`.",
+      "line": 2255
+    },
+    {
+      "text": "// Prefer a loaded workspace's live connection; fall back to the persisted value for",
+      "line": 2350
+    },
+    {
+      "text": "// groups that haven't connected yet (e.g. restored from a previous session).",
+      "line": 2351
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 2424
+    }
+  ],
+  "production_lines": 2424,
+  "production_bytes": 98482,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 2425,
+      "end_line": 3285
+    }
+  ]
+}

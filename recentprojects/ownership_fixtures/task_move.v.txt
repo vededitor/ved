@@ -1,0 +1,9 @@
+module main
+import recentprojects
+fn consume(value recentprojects.Task) u64 { return value.ticket }
+fn main() {
+ host := recentprojects.new_host(0, recentprojects.NativeApi{})
+ task := recentprojects.start_task(&host,recentprojects.Operation{kind:.load_recent}) or {panic(err)}
+ println(consume(task))
+ println(task.ticket) // expected ownership error
+}

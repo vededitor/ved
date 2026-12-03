@@ -1,6 +1,6 @@
 Module {
 	name: 'zed_v'
-	description: 'Ownership-checked V translations of ninety-two Zed sources, including branch picking, settings and agent-server orchestration'
-	version: '0.104.0'
+	description: 'Ownership-checked V translations of ninety-three Zed sources, including editor and workspace integration'
+	version: '0.105.0'
 	license: 'GPL-3.0-or-later'
 }

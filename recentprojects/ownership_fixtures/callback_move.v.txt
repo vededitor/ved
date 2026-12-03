@@ -1,0 +1,8 @@
+module main
+import recentprojects
+fn consume(value recentprojects.Binding) int { return value.paths.len }
+fn main() {
+ callback := recentprojects.Binding{kind:.add_paths,paths:[recentprojects.path('/captured')]}
+ println(consume(callback))
+ println(callback.paths.len) // expected ownership error
+}

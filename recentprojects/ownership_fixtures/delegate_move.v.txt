@@ -1,0 +1,10 @@
+module main
+import recentprojects
+fn consume(value recentprojects.RecentProjectsDelegate) int { return value.match_count() }
+fn main() {
+ host := recentprojects.new_host(0, recentprojects.NativeApi{})
+ focus := recentprojects.retain_entity(&host,.focus,1) or {panic(err)}
+ delegate := recentprojects.new_delegate(recentprojects.invalid_workspace(&host),false,focus,[]recentprojects.OpenFolderEntry{},[]recentprojects.ProjectGroupKey{},.modal)
+ println(consume(delegate))
+ println(delegate.match_count()) // expected ownership error
+}

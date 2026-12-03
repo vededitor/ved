@@ -1,0 +1,16 @@
+module main
+import recentprojects
+fn consume_host(value recentprojects.Host) {}
+fn consume_path(value recentprojects.Path) int { return value.raw.len }
+fn main() {
+ host := recentprojects.new_host(0,recentprojects.NativeApi{})
+ copy := host.clone()
+ consume_host(copy)
+ original := recentprojects.path('/a/café.rs')
+ assert consume_path(original.clone()) == original.raw.len
+ value := recentprojects.highlights_for_path(&original.text,.unix,&[3,4],0)
+ assert value.name.text == 'café.rs'
+ assert value.name.highlight_positions == [0,1]
+ consume_host(host)
+ println('recentprojects: explicit clones, borrowed strings and owned callback paths passed')
+}

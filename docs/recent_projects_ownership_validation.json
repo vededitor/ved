@@ -1,0 +1,84 @@
+{
+  "compiler_source_commit": "4309b14acf57bfd2acbff8e1329acf11a3ee33f0",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-path",
+    "/workspace/scratch/a7d4f8d0870c/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "recentprojects/ownership_fixtures/delegate_move.v.txt",
+      "line": 9,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/recent_projects/ownership/delegate_move.v:9:10: error: use of moved value: `delegate`; move occurs because `delegate` has type `recentprojects.RecentProjectsDelegate`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "exit_code": 1,
+      "source_sha256": "b9b8ff7f24c88b2711d6e26bda0b39b7c637812bcce588689138b760ffe944ea"
+    },
+    {
+      "fixture": "recentprojects/ownership_fixtures/task_move.v.txt",
+      "line": 8,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/recent_projects/ownership/task_move.v:8:10: error: use of moved value: `task`; move occurs because `task` has type `recentprojects.Task`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "exit_code": 1,
+      "source_sha256": "81f001dc2c4a2ecc0034f8b172b7aae5e300b0e1a52a343307527549567fa2fd"
+    },
+    {
+      "fixture": "recentprojects/ownership_fixtures/live_borrow.v.txt",
+      "line": 7,
+      "expected": "cannot move .*borrowed",
+      "diagnostics": [
+        "build/recent_projects/ownership/live_borrow.v:7:18: error: cannot move `binding.paths[0]` because `binding` is borrowed by `loan`",
+        "build/recent_projects/ownership/live_borrow.v:7:18: error: cannot move `binding` because it is borrowed by `loan`"
+      ],
+      "exit_code": 1,
+      "source_sha256": "5fc2ee4d34035048b2bbe754db020c8ca5cb6cb35ccfcda7513baf7dfd728a3c"
+    },
+    {
+      "fixture": "recentprojects/ownership_fixtures/host_move.v.txt",
+      "line": 7,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/recent_projects/ownership/host_move.v:7:10: error: use of moved value: `host`; move occurs because `host` has type `recentprojects.Host`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "exit_code": 1,
+      "source_sha256": "54658829337ac5f4b290125d2fae2218aaecf03d6e9fb349e258edec049bb614"
+    },
+    {
+      "fixture": "recentprojects/ownership_fixtures/callback_move.v.txt",
+      "line": 7,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/recent_projects/ownership/callback_move.v:7:10: error: use of moved value: `callback`; move occurs because `callback` has type `recentprojects.Binding`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "exit_code": 1,
+      "source_sha256": "73abf11f3c3b5c8b232985330de6e6b92c13baaa24de14cfe674c785ad123ee1"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "recentprojects: explicit clones, borrowed strings and owned callback paths passed"
+  },
+  "behavior": {
+    "source": "recentprojects/behavior_test.v",
+    "source_sha256": "6264f458f7439ca92491a1ea8fec89a7516ec9df2090fa79d057491243725123",
+    "compiled": true,
+    "executed": true,
+    "test_functions": 13,
+    "exit_code": 0,
+    "output": ""
+  }
+}

@@ -1,0 +1,8 @@
+module main
+import recentprojects
+fn consume(value recentprojects.Host) {}
+fn main() {
+ host := recentprojects.new_host(0,recentprojects.NativeApi{})
+ consume(host)
+ consume(host.clone()) // expected ownership error
+}

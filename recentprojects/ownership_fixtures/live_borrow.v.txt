@@ -1,0 +1,9 @@
+module main
+import recentprojects
+fn consume(value recentprojects.Binding) int { return value.paths.len }
+fn main() {
+ binding := recentprojects.Binding{kind:.add_paths,paths:[recentprojects.path('/owned')]}
+ loan := &binding
+ println(consume(binding)) // expected ownership error
+ println(loan.paths.len)
+}
