@@ -44,6 +44,11 @@
     "Resources acquired through result/option paths use explicit idempotent scoped cleanup where required by observed native-reference balance checks.",
     "Stored stateful callbacks use concrete owned payload objects; NativeApi callbacks are capture-free function pointers with state owned by their host context.",
     "Captured render plans are consumed after their final read; unique owners are not given Clone implementations merely to satisfy the checker.",
-    "Public field-reference returns that the checker does not constrain are replaced with owning snapshots or scoped APIs; accepted compiler-gap probes are documented separately from expected rejections."
-  ]
+    "Public field-reference returns that the checker does not constrain are replaced with owning snapshots or scoped APIs; accepted compiler-gap probes are documented separately from expected rejections.",
+    "Named lifetime annotations are erased before checking in the pinned parser. Safety at returned-reference boundaries relies on measured checker inference and the owned-snapshot or scope adaptations documented in the module reports."
+  ],
+  "lifetime_inference_source": {
+    "parser": "https://github.com/vlang/v/blob/1c628f974fe710dfee5afe7712f96834e50b2dfe/vlib/v/parser/parser.v",
+    "checker": "https://github.com/vlang/v/blob/1c628f974fe710dfee5afe7712f96834e50b2dfe/vlib/v/types/checker_tail.v"
+  }
 }

@@ -1,0 +1,180 @@
+{
+  "status": "passed",
+  "validation_date": "2026-12-03",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "selection": {
+    "initial_target_commit": "e14f6f445ab8606518dcc52566d3d551434cb69f",
+    "ranks": [
+      77,
+      87,
+      99
+    ],
+    "all_three_modules_and_maps_absent_at_initial_commit": true,
+    "parallel_translation_agents": 3
+  },
+  "toolchain_record": "docs/ranks_77_87_99_toolchain.json",
+  "toolchain_record_sha256": "a62e1a4fc96d37e38be0b6b71a0ebcad22bd35e44ca676722d37335ae1fd2066",
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "compiler_changes": [],
+  "modules": [
+    {
+      "rank": 77,
+      "module": "branchpicker",
+      "rust_source": "crates/git_ui/src/branch_picker.rs",
+      "validation_record": "docs/branch_picker_validation.json",
+      "validation_record_sha256": "66ac8904a3b2e3af2c8eb0be5a3f24b63853bf9bb6e900150c7f768361567f74",
+      "production_bodies": 67,
+      "interface_declarations": 0,
+      "comments": 31,
+      "macros": 29,
+      "closures": 188,
+      "derives": 5,
+      "separate_async_blocks": 2,
+      "excluded_test_helpers": 2,
+      "behavior_suites": 7,
+      "ownership_negative_fixtures": 4,
+      "intended_ownership_violations": 4,
+      "api_visibility_negative_fixtures": 0,
+      "positive_control_passed": true
+    },
+    {
+      "rank": 87,
+      "module": "settingsstore",
+      "rust_source": "crates/settings/src/settings_store.rs",
+      "validation_record": "docs/settings_store_validation.json",
+      "validation_record_sha256": "f53dd287a238750405905dc407b0477cbea68f9ce72d07f07bf5dd66652461ac",
+      "production_bodies": 81,
+      "interface_declarations": 9,
+      "comments": 114,
+      "macros": 29,
+      "closures": 65,
+      "derives": 9,
+      "separate_async_blocks": 2,
+      "excluded_test_helpers": 3,
+      "behavior_suites": 7,
+      "ownership_negative_fixtures": 9,
+      "intended_ownership_violations": 10,
+      "api_visibility_negative_fixtures": 0,
+      "positive_control_passed": true
+    },
+    {
+      "rank": 99,
+      "module": "agentserverstore",
+      "rust_source": "crates/project/src/agent_server_store.rs",
+      "validation_record": "docs/agent_server_store_validation.json",
+      "validation_record_sha256": "cb29728fc39210fdb4229568463f7734039685f93a5d7092c37b9ac3c4a53692",
+      "production_bodies": 93,
+      "interface_declarations": 3,
+      "comments": 123,
+      "macros": 46,
+      "closures": 79,
+      "derives": 9,
+      "separate_async_blocks": 1,
+      "excluded_test_helpers": 1,
+      "behavior_suites": 19,
+      "ownership_negative_fixtures": 4,
+      "intended_ownership_violations": 4,
+      "api_visibility_negative_fixtures": 1,
+      "positive_control_passed": true
+    }
+  ],
+  "totals": {
+    "production_bodies": 241,
+    "interface_declarations": 12,
+    "comments": 268,
+    "macros": 104,
+    "closures": 332,
+    "derives": 23,
+    "separate_async_blocks": 5,
+    "excluded_test_helpers": 6,
+    "behavior_suites": 33,
+    "ownership_negative_fixtures": 17,
+    "intended_ownership_violations": 18,
+    "api_visibility_negative_fixtures": 1
+  },
+  "production_compilation": {
+    "passed": true,
+    "all_declarations": true,
+    "flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "commands": [
+      "bash scripts/test_branch_picker.sh",
+      "bash scripts/test_settings_store.sh",
+      "bash scripts/test_agent_server_store.sh"
+    ],
+    "reproducible_batch_build": "bash scripts/build_ranks_77_87_99.sh"
+  },
+  "combined_example": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "source": "examples/ranks_77_87_99/main.v",
+    "source_sha256": "76f60da55d59787fec7dcfbcb982f4791424e69d56ea2f9edb17acb42cb9533c",
+    "command": "$V_COMPILER -ownership -gc none -cc gcc -cflags -pipe -enable-globals -nocache -no-parallel -path \"$PWD|@vlib|@vmodules\" -o build/ranks_77_87_99/example examples/ranks_77_87_99 && ./build/ranks_77_87_99/example",
+    "binary_sha256": "a4004106a7038c070f7c7aa5fc9ad044b5889a2750b0d0f06a0a0cf1832793ed",
+    "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime_log_sha256": "de7d0073c82b72a88232fdf58d108f01e21fab52aaa1d74a43ff25385a578d32",
+    "output": [
+      "Branch picker: checkout collapses tracked remotes; diff-base selection keeps them",
+      "Settings store: precedence, component ancestry and migration outcomes passed",
+      "Agent server store: bounded npm version preserves the borrowed input"
+    ]
+  },
+  "source_audit": {
+    "command": "python3 scripts/audit_ranks_77_87_99.py /path/to/pinned/zed",
+    "exit_code": 0,
+    "log_sha256": "6b7994c97a5d77c997c5ebc8338b6ed984001f8cd11b6159ebdd579c9d3bfbc9",
+    "checks": [
+      "pinned source hashes and rank selection",
+      "production functions and interface declarations",
+      "test-only helper exclusions including nested cfg inheritance",
+      "exact original comment ledgers and adapted comments beside implementations",
+      "macros, closure capture ownership, derives and async block mappings"
+    ]
+  },
+  "repository_catalogue": {
+    "command": "python3 scripts/check_translation.py",
+    "exit_code": 0,
+    "source_inventories": 92,
+    "distinct_modules": 91,
+    "package_version": "0.104.0",
+    "log_sha256": "e0b09418cf76fd7157198d579ca679dba3bd831eeab2591249f234e4ce9bace5",
+    "scope": "Source-coverage inventory check across the repository; other modules were not rebuilt as part of this batch."
+  },
+  "address_sanitizer": {
+    "modules_passed": [
+      "branchpicker",
+      "settingsstore",
+      "agentserverstore"
+    ],
+    "behavior_suites": 33,
+    "options": "detect_leaks=0:halt_on_error=1",
+    "command_template": "bash scripts/sanitize_ranks_77_87_99.sh MODULE",
+    "scope": "Invalid-access and invalid-free checks. Native resource counts are independently asserted by behavior fixtures; this does not establish general leak freedom."
+  },
+  "ownership_notes": [
+    "All four branch, nine settings and four agent-server ownership-negative files reject at their intended marked lines. Settings has ten marked ownership violations across nine files; some violations produce multiple related diagnostics.",
+    "The additional AgentId field-access case is an API visibility check and is not counted as an ownership rejection.",
+    "Three valid owner-transfer/shared-clone/scoped-borrow controls compile and run.",
+    "Accepted historical probes and unmeasured paths are recorded separately from passing rejection checks. The agent-server snapshot-address probe demonstrates heap promotion, not a proven dangling reference.",
+    "Owned snapshots and owner-consuming settings callbacks avoid relying on the measured generic/field-projection limitations. Named lifetime syntax is erased before checking in this compiler.",
+    "Concrete owning callback payloads, real Arc/Weak allocations, generation-safe native weak tokens and explicit custom-Drop field cleanup preserve measured release/cancellation behavior."
+  ],
+  "published_translation_commits": {
+    "branch_picker": "a29b6139e1e11eb8587cf86efbec09861f8636b6",
+    "settings_store": "28a919f382441bbb047c3049609ad3144c7bb888",
+    "branch_capture_correction": "75290d56adb2bbdcf36b1970dddd461350c7e35f",
+    "agent_server_store": "4fe3b4a3e2243d92cbd1ea699a9a617252e8226e"
+  },
+  "scope": "Three production-source ports with typed external placeholders, independently built modules and a combined example. Trailing Rust inline tests and six test-only helpers are excluded under the existing ranking policy. This is not a full graphical-editor integration or a proof of complete behavioral equivalence."
+}

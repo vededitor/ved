@@ -568,5 +568,9 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('textbuffer','text_buffer','text.rs',95,3885),
         check('branchpicker','branch_picker_translation_map.json','branch_picker_source_inventory.json',expected_production_count=67),
         check_ranked_comments_and_macros('branchpicker','branch_picker','branch_picker.rs',31,2187,minimum_macros=29),
+        check('settingsstore','settings_store_translation_map.json','settings_store_source_inventory.json',expected_production_count=90),
+        check_ranked_comments_and_macros('settingsstore','settings_store','settings_store.rs',114,1707,minimum_macros=29),
+        check('agentserverstore','agent_server_store_translation_map.json','agent_server_store_source_inventory.json',expected_production_count=96),
+        check_ranked_comments_and_macros('agentserverstore','agent_server_store','agent_server_store.rs',123,2032,minimum_macros=46),
     ]
     sys.exit(0 if all(results) else 1)
