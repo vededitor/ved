@@ -1,0 +1,67 @@
+{
+  "compiler_version": "V 0.5.2 1c628f9",
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "compiler_sha256": "7a36fed4de8a433232a5127b7375ed4fd90c6f6fb1f4797c34c1d7dff35f07c0",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-check"
+  ],
+  "fixture": "tests/agent_server_store_ownership/borrowed_return_probe.vv",
+  "fixture_sha256": "0c98bb6540c18c54275c55f7aa929a1514333b7a28d9008f96ebbe2ba877b95a",
+  "exit_code": 1,
+  "diagnostics": "build/agentserverstore/ownership/borrowed_return_probe.v:34:9: error: cannot return a reference to local storage `agent`\n   32 | fn invalid_any() &agentserverstore.ExternalAgentServer {\n   33 |     agent := agentserverstore.ExternalAgentServer{}\n   34 |     return agent.as_any() // probe any\n      |            ~~~~~~~~~~~~~~\n   35 | }\n   36 |\n",
+  "log_sha256": "2994bc9e23cbbf300886958a06f13dfc28e933efe9dd0d0f510bb57347985c45",
+  "observations": [
+    {
+      "path": "id_ref",
+      "source_line": 9,
+      "status": "not_independently_measured",
+      "diagnostic": null
+    },
+    {
+      "path": "id_borrow",
+      "source_line": 14,
+      "status": "not_independently_measured",
+      "diagnostic": null
+    },
+    {
+      "path": "settings_deref",
+      "source_line": 19,
+      "status": "not_independently_measured",
+      "diagnostic": null
+    },
+    {
+      "path": "settings_deref_mut",
+      "source_line": 24,
+      "status": "not_independently_measured",
+      "diagnostic": null
+    },
+    {
+      "path": "default_options",
+      "source_line": 29,
+      "status": "not_independently_measured",
+      "diagnostic": null
+    },
+    {
+      "path": "any",
+      "source_line": 34,
+      "status": "rejected",
+      "diagnostic": "cannot return a reference to local storage `agent`"
+    },
+    {
+      "path": "any_mut",
+      "source_line": 39,
+      "status": "not_independently_measured",
+      "diagnostic": null
+    }
+  ],
+  "interpretation": "Only as_any has a measured ownership rejection. The absence of other diagnostics is not evidence of acceptance because checking may stop after an error. The fixture preserves the original returned-borrow API and is historical; current field projections return owned snapshots and mutable projections use scoped callbacks. Current safe interfaces have separate behavior and negative ownership gates."
+}

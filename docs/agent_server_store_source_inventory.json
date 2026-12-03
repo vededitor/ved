@@ -1,0 +1,1345 @@
+{
+  "file": "crates/project/src/agent_server_store.rs",
+  "production_last_line": 2892,
+  "functions": [
+    {
+      "rust_owner": "impl std::fmt::Debug for AgentServerCommand",
+      "rust_name": "fmt",
+      "source_line": 46,
+      "end_line": 67,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentId",
+      "rust_name": "new",
+      "source_line": 77,
+      "end_line": 79,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for AgentId",
+      "rust_name": "fmt",
+      "source_line": 83,
+      "end_line": 85,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<&'static str> for AgentId",
+      "rust_name": "from",
+      "source_line": 89,
+      "end_line": 91,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<AgentId> for SharedString",
+      "rust_name": "from",
+      "source_line": 95,
+      "end_line": 97,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AsRef<str> for AgentId",
+      "rust_name": "as_ref",
+      "source_line": 101,
+      "end_line": 103,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::borrow::Borrow<str> for AgentId",
+      "rust_name": "borrow",
+      "source_line": 107,
+      "end_line": 109,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ResolvedAgentServerCommand",
+      "rust_name": "without_installation_lease",
+      "source_line": 128,
+      "end_line": 134,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentInstallationLease",
+      "rust_name": "acquire",
+      "source_line": 148,
+      "end_line": 159,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentInstallationLease",
+      "rust_name": "is_held_for",
+      "source_line": 162,
+      "end_line": 166,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "get_command",
+      "source_line": 170,
+      "end_line": 175,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "version",
+      "source_line": 177,
+      "end_line": 179,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "take_new_version_available_tx",
+      "source_line": 181,
+      "end_line": 183,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "set_new_version_available_tx",
+      "source_line": 185,
+      "end_line": 185,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "take_loading_status_tx",
+      "source_line": 187,
+      "end_line": 189,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "set_loading_status_tx",
+      "source_line": 191,
+      "end_line": 191,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "as_any",
+      "source_line": 193,
+      "end_line": 193,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "as_any_mut",
+      "source_line": 194,
+      "end_line": 194,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl ExternalAgentEntry",
+      "rust_name": "new",
+      "source_line": 223,
+      "end_line": 235,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "migrate_agent_server_from_extensions",
+      "source_line": 267,
+      "end_line": 296,
+      "test_only": false,
+      "body_comments": [
+        "// Take the old settings",
+        "// If they had both installed, just remove the extension settings, leave theirregistry settings alone",
+        "// Insert the old settings, or write new ones so it is \"installed\" via the registry"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "agent_icon",
+      "source_line": 298,
+      "end_line": 302,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "agent_source",
+      "source_line": 304,
+      "end_line": 306,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "agent_display_name",
+      "source_line": 310,
+      "end_line": 314,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "init_remote",
+      "source_line": 316,
+      "end_line": 320,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "init_headless",
+      "source_line": 322,
+      "end_line": 324,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "agent_servers_settings_changed",
+      "source_line": 326,
+      "end_line": 347,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "reregister_agents",
+      "source_line": 349,
+      "end_line": 544,
+      "test_only": false,
+      "body_comments": [
+        "// If we don't have agents from the registry loaded yet, trigger a",
+        "// refresh, which will cause this function to be called again",
+        "// Drain the existing versioned agents, extracting reconnect state",
+        "// from any active connection so we can preserve it or trigger a",
+        "// reconnect when the version changes.",
+        "// For each rebuilt versioned agent, compare the version. If it",
+        "// changed, notify the active connection to reconnect. Otherwise,",
+        "// transfer the channel to the new entry so future updates can use it."
+      ]
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "node_runtime",
+      "source_line": 546,
+      "end_line": 551,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "local",
+      "source_line": 553,
+      "end_line": 583,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "remote",
+      "source_line": 585,
+      "end_line": 599,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "collab",
+      "source_line": 601,
+      "end_line": 607,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "shared",
+      "source_line": 609,
+      "end_line": 641,
+      "test_only": false,
+      "body_comments": [
+        "// Send the current list of external agents downstream, but only after a delay,",
+        "// to avoid having the message arrive before the downstream project's agent server store",
+        "// sets up its handlers."
+      ]
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "get_external_agent",
+      "source_line": 643,
+      "end_line": 650,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "no_browser",
+      "source_line": 652,
+      "end_line": 661,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "has_external_agents",
+      "source_line": 663,
+      "end_line": 665,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "external_agents",
+      "source_line": 667,
+      "end_line": 669,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "handle_get_agent_server_command",
+      "source_line": 671,
+      "end_line": 775,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "handle_external_agents_updated",
+      "source_line": 777,
+      "end_line": 853,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "handle_loading_status_updated",
+      "source_line": 855,
+      "end_line": 869,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "handle_new_version_available",
+      "source_line": 871,
+      "end_line": 885,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "take_new_version_available_tx",
+      "source_line": 898,
+      "end_line": 900,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "set_new_version_available_tx",
+      "source_line": 902,
+      "end_line": 904,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "take_loading_status_tx",
+      "source_line": 906,
+      "end_line": 908,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "set_loading_status_tx",
+      "source_line": 910,
+      "end_line": 912,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "get_command",
+      "source_line": 914,
+      "end_line": 954,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "as_any",
+      "source_line": 956,
+      "end_line": 958,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "as_any_mut",
+      "source_line": 960,
+      "end_line": 962,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "registry_archive_kind_for_url",
+      "source_line": 976,
+      "end_line": 1018,
+      "test_only": false,
+      "body_comments": [
+        "// Installer formats explicitly rejected by the registry schema.",
+        "// Archive formats we cannot extract; treating them as raw binaries",
+        "// would produce a broken install."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "raw_binary_file_name",
+      "source_line": 1020,
+      "end_line": 1039,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "github_release_archive_from_url",
+      "source_line": 1047,
+      "end_line": 1074,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "decode_path_segment",
+      "source_line": 1048,
+      "end_line": 1053,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "github_release_asset_sha256",
+      "source_line": 1076,
+      "end_line": 1095,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sanitize_path_component",
+      "source_line": 1097,
+      "end_line": 1111,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "versioned_archive_cache_dir",
+      "source_line": 1113,
+      "end_line": 1139,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "installation_lease_path",
+      "source_line": 1155,
+      "end_line": 1162,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leased_version_dir",
+      "source_line": 1164,
+      "end_line": 1170,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "retired_archive_cache_dir",
+      "source_line": 1172,
+      "end_line": 1180,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "lock_installation_leases",
+      "source_line": 1182,
+      "end_line": 1190,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_stale_versioned_archive_cache_dirs",
+      "source_line": 1203,
+      "end_line": 1213,
+      "test_only": false,
+      "body_comments": [
+        "// These go first so that a version retired again doesn't collide with them."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_unleased_archive_cache_dirs",
+      "source_line": 1215,
+      "end_line": 1242,
+      "test_only": false,
+      "body_comments": [
+        "// A version that can't be retired must not keep the others on disk.",
+        "// Launching an agent waits for the lock on the leases, and deleting a version can",
+        "// take a while, so the versions are deleted only after the lock is released."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "retire_unleased_archive_cache_dir",
+      "source_line": 1244,
+      "end_line": 1269,
+      "test_only": false,
+      "body_comments": [
+        "// A lease file that stays behind is removed as an orphan by a later cleanup."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_retired_archive_cache_dirs",
+      "source_line": 1271,
+      "end_line": 1284,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_orphaned_installation_leases",
+      "source_line": 1286,
+      "end_line": 1302,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_orphaned_installation_lease",
+      "source_line": 1304,
+      "end_line": 1322,
+      "test_only": false,
+      "body_comments": [
+        "// The version is being installed.",
+        "// The version may have been installed since the lease files were listed."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "stale_archive_cache_entries",
+      "source_line": 1324,
+      "end_line": 1388,
+      "test_only": false,
+      "body_comments": [
+        "// Only remove directories that predate the current version's directory.",
+        "// This avoids racing with a concurrent extraction of a different version",
+        "// that finished after we cached the current version's mtime."
+      ]
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "version",
+      "source_line": 1404,
+      "end_line": 1406,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "take_new_version_available_tx",
+      "source_line": 1408,
+      "end_line": 1410,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "set_new_version_available_tx",
+      "source_line": 1412,
+      "end_line": 1414,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "take_loading_status_tx",
+      "source_line": 1416,
+      "end_line": 1418,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "set_loading_status_tx",
+      "source_line": 1420,
+      "end_line": 1422,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "get_command",
+      "source_line": 1424,
+      "end_line": 1583,
+      "test_only": false,
+      "body_comments": [
+        "// Taken before looking for the installation, so that a cleanup in another",
+        "// process can't remove it between this check and the agent starting.",
+        "// Not every file system supports locking. The agent still works without",
+        "// a lease, and cleanup never removes a version it can't lock.",
+        "// Installing replaces the version directory. If another connection or",
+        "// Zed process installed this version at the same time, it would remove",
+        "// the directory that the first agent is already running from."
+      ]
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "as_any",
+      "source_line": 1585,
+      "end_line": 1587,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "as_any_mut",
+      "source_line": 1589,
+      "end_line": 1591,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryNpxAgent",
+      "rust_name": "version",
+      "source_line": 1608,
+      "end_line": 1610,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryNpxAgent",
+      "rust_name": "take_new_version_available_tx",
+      "source_line": 1612,
+      "end_line": 1614,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryNpxAgent",
+      "rust_name": "set_new_version_available_tx",
+      "source_line": 1616,
+      "end_line": 1618,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryNpxAgent",
+      "rust_name": "get_command",
+      "source_line": 1620,
+      "end_line": 1696,
+      "test_only": false,
+      "body_comments": [
+        "// Every project and connection calls this, and concurrent `npm install`s in the same",
+        "// directory can leave packages half-extracted (e.g. without a package.json)."
+      ]
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryNpxAgent",
+      "rust_name": "as_any",
+      "source_line": 1698,
+      "end_line": 1700,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryNpxAgent",
+      "rust_name": "as_any_mut",
+      "source_line": 1702,
+      "end_line": 1704,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "npx_install_lock",
+      "source_line": 1711,
+      "end_line": 1717,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "install_npx_package",
+      "source_line": 1719,
+      "end_line": 1732,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_incomplete_npm_package",
+      "source_line": 1734,
+      "end_line": 1761,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "npm_package_dir_entries",
+      "source_line": 1763,
+      "end_line": 1780,
+      "test_only": false,
+      "body_comments": [
+        "// npm keeps metadata and in-progress extractions in dot-prefixed entries."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "bounded_npm_package_spec",
+      "source_line": 1782,
+      "end_line": 1814,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalCustomAgent",
+      "rust_name": "get_command",
+      "source_line": 1822,
+      "end_line": 1845,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalCustomAgent",
+      "rust_name": "as_any",
+      "source_line": 1847,
+      "end_line": 1849,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ExternalAgentServer for LocalCustomAgent",
+      "rust_name": "as_any_mut",
+      "source_line": 1851,
+      "end_line": 1853,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::ops::Deref for AllAgentServersSettings",
+      "rust_name": "deref",
+      "source_line": 1862,
+      "end_line": 1864,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::ops::DerefMut for AllAgentServersSettings",
+      "rust_name": "deref_mut",
+      "source_line": 1868,
+      "end_line": 1870,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AllAgentServersSettings",
+      "rust_name": "has_registry_agents",
+      "source_line": 1874,
+      "end_line": 1877,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CustomAgentServerSettings",
+      "rust_name": "command",
+      "source_line": 1930,
+      "end_line": 1935,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CustomAgentServerSettings",
+      "rust_name": "default_mode",
+      "source_line": 1937,
+      "end_line": 1942,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CustomAgentServerSettings",
+      "rust_name": "default_config_option",
+      "source_line": 1944,
+      "end_line": 1946,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CustomAgentServerSettings",
+      "rust_name": "default_config_options",
+      "source_line": 1948,
+      "end_line": 1959,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CustomAgentServerSettings",
+      "rust_name": "favorite_config_option_values",
+      "source_line": 1961,
+      "end_line": 1974,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<settings::CustomAgentServerSettings> for CustomAgentServerSettings",
+      "rust_name": "from",
+      "source_line": 1978,
+      "end_line": 2009,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl settings::Settings for AllAgentServersSettings",
+      "rust_name": "from_settings",
+      "source_line": 2013,
+      "end_line": 2030,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// An [`AgentServerCommand`] together with the lease on the installation it runs from.",
+      "line": 119
+    },
+    {
+      "text": "/// Must be held for as long as the agent launched with `command` is running.",
+      "line": 123
+    },
+    {
+      "text": "/// For a command that doesn't run from an installation that Zed removes.",
+      "line": 128
+    },
+    {
+      "text": "/// Keeps an installed agent version from being removed while an agent is running from it.",
+      "line": 137
+    },
+    {
+      "text": "///",
+      "line": 138
+    },
+    {
+      "text": "/// The lease is a shared lock on a file next to the version's directory, so it is",
+      "line": 139
+    },
+    {
+      "text": "/// honored by every Zed process and released by the operating system if Zed crashes.",
+      "line": 140
+    },
+    {
+      "text": "// A remote client launches agents itself, so this store never learns when they exit",
+      "line": 241
+    },
+    {
+      "text": "// and keeps the lease of every version it resolved for one.",
+      "line": 242
+    },
+    {
+      "text": "// Unmaintained",
+      "line": 261
+    },
+    {
+      "text": "// (\"qqcode\", \"\"),",
+      "line": 262
+    },
+    {
+      "text": "// Take the old settings",
+      "line": 279
+    },
+    {
+      "text": "// If they had both installed, just remove the extension settings, leave theirregistry settings alone",
+      "line": 281
+    },
+    {
+      "text": "// Insert the old settings, or write new ones so it is \"installed\" via the registry",
+      "line": 285
+    },
+    {
+      "text": "// If we don't have agents from the registry loaded yet, trigger a",
+      "line": 370
+    },
+    {
+      "text": "// refresh, which will cause this function to be called again",
+      "line": 371
+    },
+    {
+      "text": "// Drain the existing versioned agents, extracting reconnect state",
+      "line": 392
+    },
+    {
+      "text": "// from any active connection so we can preserve it or trigger a",
+      "line": 393
+    },
+    {
+      "text": "// reconnect when the version changes.",
+      "line": 394
+    },
+    {
+      "text": "// For each rebuilt versioned agent, compare the version. If it",
+      "line": 502
+    },
+    {
+      "text": "// changed, notify the active connection to reconnect. Otherwise,",
+      "line": 503
+    },
+    {
+      "text": "// transfer the channel to the new entry so future updates can use it.",
+      "line": 504
+    },
+    {
+      "text": "// Send the current list of external agents downstream, but only after a delay,",
+      "line": 615
+    },
+    {
+      "text": "// to avoid having the message arrive before the downstream project's agent server store",
+      "line": 616
+    },
+    {
+      "text": "// sets up its handlers.",
+      "line": 617
+    },
+    {
+      "text": "/// The archive URL points directly at an executable, per the ACP registry",
+      "line": 968
+    },
+    {
+      "text": "/// schema: \"URL to download archive (.zip, .tar.gz, .tgz, .tar.bz2, .tbz2,",
+      "line": 969
+    },
+    {
+      "text": "/// or raw binary)\".",
+      "line": 970
+    },
+    {
+      "text": "// Installer formats explicitly rejected by the registry schema.",
+      "line": 978
+    },
+    {
+      "text": "// Archive formats we cannot extract; treating them as raw binaries",
+      "line": 985
+    },
+    {
+      "text": "// would produce a broken install.",
+      "line": 986
+    },
+    {
+      "text": "/// The checksum that GitHub published for a release archive, if it published one.",
+      "line": 1076
+    },
+    {
+      "text": "// The `v_` prefix here must stay in sync with `versioned_archive_cache_dir`,",
+      "line": 1141
+    },
+    {
+      "text": "// so we only ever remove directories that we created ourselves.",
+      "line": 1142
+    },
+    {
+      "text": "// A stale version is renamed with this prefix before it is deleted, so that a version",
+      "line": 1151
+    },
+    {
+      "text": "// is never left half-deleted under a name that still looks installed.",
+      "line": 1152
+    },
+    {
+      "text": "/// Serializes taking and removing the leases in `base_dir` until the returned lock is",
+      "line": 1182
+    },
+    {
+      "text": "/// dropped, so that a lease file is never removed between being opened and locked.",
+      "line": 1183
+    },
+    {
+      "text": "/// Versions installed before the current one.",
+      "line": 1194
+    },
+    {
+      "text": "/// Lease files without a version. They are left by a failed installation, or by a",
+      "line": 1196
+    },
+    {
+      "text": "/// Zed build that removes versions without taking leases.",
+      "line": 1197
+    },
+    {
+      "text": "/// Versions that an interrupted cleanup retired but didn't finish deleting.",
+      "line": 1199
+    },
+    {
+      "text": "// These go first so that a version retired again doesn't collide with them.",
+      "line": 1209
+    },
+    {
+      "text": "// A version that can't be retired must not keep the others on disk.",
+      "line": 1228
+    },
+    {
+      "text": "// Launching an agent waits for the lock on the leases, and deleting a version can",
+      "line": 1238
+    },
+    {
+      "text": "// take a while, so the versions are deleted only after the lock is released.",
+      "line": 1239
+    },
+    {
+      "text": "/// Moves `version_dir` aside unless an agent is still running from it, and returns where",
+      "line": 1244
+    },
+    {
+      "text": "/// it was moved to. The installation leases must be locked.",
+      "line": 1245
+    },
+    {
+      "text": "// A lease file that stays behind is removed as an orphan by a later cleanup.",
+      "line": 1263
+    },
+    {
+      "text": "/// The installation leases must be locked.",
+      "line": 1304
+    },
+    {
+      "text": "// The version is being installed.",
+      "line": 1310
+    },
+    {
+      "text": "// The version may have been installed since the lease files were listed.",
+      "line": 1313
+    },
+    {
+      "text": "// Only remove directories that predate the current version's directory.",
+      "line": 1377
+    },
+    {
+      "text": "// This avoids racing with a concurrent extraction of a different version",
+      "line": 1378
+    },
+    {
+      "text": "// that finished after we cached the current version's mtime.",
+      "line": 1379
+    },
+    {
+      "text": "// Taken before looking for the installation, so that a cleanup in another",
+      "line": 1476
+    },
+    {
+      "text": "// process can't remove it between this check and the agent starting.",
+      "line": 1477
+    },
+    {
+      "text": "// Not every file system supports locking. The agent still works without",
+      "line": 1480
+    },
+    {
+      "text": "// a lease, and cleanup never removes a version it can't lock.",
+      "line": 1481
+    },
+    {
+      "text": "// Installing replaces the version directory. If another connection or",
+      "line": 1491
+    },
+    {
+      "text": "// Zed process installed this version at the same time, it would remove",
+      "line": 1492
+    },
+    {
+      "text": "// the directory that the first agent is already running from.",
+      "line": 1493
+    },
+    {
+      "text": "// Every project and connection calls this, and concurrent `npm install`s in the same",
+      "line": 1648
+    },
+    {
+      "text": "// directory can leave packages half-extracted (e.g. without a package.json).",
+      "line": 1649
+    },
+    {
+      "text": "/// Returns the first top-level package directory in `node_modules` that has no package.json.",
+      "line": 1734
+    },
+    {
+      "text": "///",
+      "line": 1735
+    },
+    {
+      "text": "/// Node resolves such a package to `index.js`, so the agent fails to start with",
+      "line": 1736
+    },
+    {
+      "text": "/// `ERR_MODULE_NOT_FOUND`. `npm install` doesn't repair this on its own when it trusts its",
+      "line": 1737
+    },
+    {
+      "text": "/// hidden lockfile (`node_modules/.package-lock.json`) over the package folders.",
+      "line": 1738
+    },
+    {
+      "text": "// npm keeps metadata and in-progress extractions in dot-prefixed entries.",
+      "line": 1771
+    },
+    {
+      "text": "/// People are using min-release-age more frequently. Which means a fresh registry will likely have",
+      "line": 1782
+    },
+    {
+      "text": "/// new package versions than the user can install.",
+      "line": 1783
+    },
+    {
+      "text": "/// We set the version to now be a ceiling and not an exact pin instead. This allows npm to resolve",
+      "line": 1784
+    },
+    {
+      "text": "/// the latest version it can find that satisfies the constraint. npm seems to check regularly enough",
+      "line": 1785
+    },
+    {
+      "text": "/// that new versions are available. This does have a few downsides:",
+      "line": 1786
+    },
+    {
+      "text": "/// - The user might have an older cached version of the package that satisfies the constraint, until",
+      "line": 1787
+    },
+    {
+      "text": "///   npm checks for updates again.",
+      "line": 1788
+    },
+    {
+      "text": "/// - The registry args/env may not be valid for the resolved version.",
+      "line": 1789
+    },
+    {
+      "text": "///",
+      "line": 1790
+    },
+    {
+      "text": "/// This is a best-effort attempt to install a version that works without overriding the user's",
+      "line": 1791
+    },
+    {
+      "text": "/// security settings, as the args don't change often. The registry will need to support this better",
+      "line": 1792
+    },
+    {
+      "text": "/// at some point, but until then, this is a best-effort workaround that hopefully solves the issue",
+      "line": 1793
+    },
+    {
+      "text": "/// for most users.",
+      "line": 1794
+    },
+    {
+      "text": "///",
+      "line": 1795
+    },
+    {
+      "text": "/// We use npm's hyphen-range syntax (`0.0.0 - <version>`, equivalent to `<=<version>`) instead of",
+      "line": 1796
+    },
+    {
+      "text": "/// the more compact `<=<version>` form because on Windows, `npm` is `npm.cmd` (a batch file run by",
+      "line": 1797
+    },
+    {
+      "text": "/// cmd.exe), and the quotes our shell builder emits are PowerShell string-literal syntax that PS",
+      "line": 1798
+    },
+    {
+      "text": "/// strips during parsing. PS only re-adds CRT-style transport quotes around native command args",
+      "line": 1799
+    },
+    {
+      "text": "/// containing whitespace, so `package@<=0.25.3` reaches cmd.exe bare and the unquoted `<` is",
+      "line": 1800
+    },
+    {
+      "text": "/// interpreted as input redirection. See zed-industries/zed#55921.",
+      "line": 1801
+    },
+    {
+      "text": "/// The default mode to use for this agent.",
+      "line": 1884
+    },
+    {
+      "text": "///",
+      "line": 1885
+    },
+    {
+      "text": "/// Note: Not only all agents support modes.",
+      "line": 1886
+    },
+    {
+      "text": "///",
+      "line": 1887
+    },
+    {
+      "text": "/// Default: None",
+      "line": 1888
+    },
+    {
+      "text": "/// Default values for session config options.",
+      "line": 1890
+    },
+    {
+      "text": "///",
+      "line": 1891
+    },
+    {
+      "text": "/// This is a map from config option ID to the default value for that option.",
+      "line": 1892
+    },
+    {
+      "text": "///",
+      "line": 1893
+    },
+    {
+      "text": "/// Default: {}",
+      "line": 1894
+    },
+    {
+      "text": "/// Favorited values for session config options.",
+      "line": 1896
+    },
+    {
+      "text": "///",
+      "line": 1897
+    },
+    {
+      "text": "/// This is a map from config option ID to a list of favorited value IDs.",
+      "line": 1898
+    },
+    {
+      "text": "///",
+      "line": 1899
+    },
+    {
+      "text": "/// Default: {}",
+      "line": 1900
+    },
+    {
+      "text": "/// Additional environment variables to pass to the agent.",
+      "line": 1904
+    },
+    {
+      "text": "///",
+      "line": 1905
+    },
+    {
+      "text": "/// Default: {}",
+      "line": 1906
+    },
+    {
+      "text": "/// The default mode to use for this agent.",
+      "line": 1908
+    },
+    {
+      "text": "///",
+      "line": 1909
+    },
+    {
+      "text": "/// Note: Not only all agents support modes.",
+      "line": 1910
+    },
+    {
+      "text": "///",
+      "line": 1911
+    },
+    {
+      "text": "/// Default: None",
+      "line": 1912
+    },
+    {
+      "text": "/// Default values for session config options.",
+      "line": 1914
+    },
+    {
+      "text": "///",
+      "line": 1915
+    },
+    {
+      "text": "/// This is a map from config option ID to the default value for that option.",
+      "line": 1916
+    },
+    {
+      "text": "///",
+      "line": 1917
+    },
+    {
+      "text": "/// Default: {}",
+      "line": 1918
+    },
+    {
+      "text": "/// Favorited values for session config options.",
+      "line": 1920
+    },
+    {
+      "text": "///",
+      "line": 1921
+    },
+    {
+      "text": "/// This is a map from config option ID to a list of favorited value IDs.",
+      "line": 1922
+    },
+    {
+      "text": "///",
+      "line": 1923
+    },
+    {
+      "text": "/// Default: {}",
+      "line": 1924
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 2032
+    }
+  ],
+  "production_lines": 2032,
+  "production_bytes": 73565,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 2033,
+      "end_line": 2892
+    }
+  ]
+}

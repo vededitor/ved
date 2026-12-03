@@ -1,0 +1,3006 @@
+{
+  "source": "crates/project/src/agent_server_store.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "agentserverstore",
+  "functions": [
+    {
+      "source_line": 46,
+      "end_line": 67,
+      "rust_owner": "impl std::fmt::Debug for AgentServerCommand",
+      "rust_name": "fmt",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerCommand.debug",
+        "rust_debug_string"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 77,
+      "end_line": 79,
+      "rust_owner": "impl AgentId",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "new_agent_id"
+      ],
+      "v_files": [
+        "agentserverstore/types.v"
+      ]
+    },
+    {
+      "source_line": 83,
+      "end_line": 85,
+      "rust_owner": "impl std::fmt::Display for AgentId",
+      "rust_name": "fmt",
+      "status": "translated",
+      "v_symbols": [
+        "AgentId.str"
+      ],
+      "v_files": [
+        "agentserverstore/types.v"
+      ]
+    },
+    {
+      "source_line": 89,
+      "end_line": 91,
+      "rust_owner": "impl From<&'static str> for AgentId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "agent_id_from_static"
+      ],
+      "v_files": [
+        "agentserverstore/types.v"
+      ]
+    },
+    {
+      "source_line": 95,
+      "end_line": 97,
+      "rust_owner": "impl From<AgentId> for SharedString",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "agent_id_into_string"
+      ],
+      "v_files": [
+        "agentserverstore/types.v"
+      ]
+    },
+    {
+      "source_line": 101,
+      "end_line": 103,
+      "rust_owner": "impl AsRef<str> for AgentId",
+      "rust_name": "as_ref",
+      "status": "translated",
+      "v_symbols": [
+        "AgentId.as_ref"
+      ],
+      "v_files": [
+        "agentserverstore/types.v"
+      ]
+    },
+    {
+      "source_line": 107,
+      "end_line": 109,
+      "rust_owner": "impl std::borrow::Borrow<str> for AgentId",
+      "rust_name": "borrow",
+      "status": "translated",
+      "v_symbols": [
+        "AgentId.borrow"
+      ],
+      "v_files": [
+        "agentserverstore/types.v"
+      ]
+    },
+    {
+      "source_line": 128,
+      "end_line": 134,
+      "rust_owner": "impl ResolvedAgentServerCommand",
+      "rust_name": "without_installation_lease",
+      "status": "translated",
+      "v_symbols": [
+        "without_installation_lease"
+      ],
+      "v_files": [
+        "agentserverstore/types.v"
+      ]
+    },
+    {
+      "source_line": 148,
+      "end_line": 159,
+      "rust_owner": "impl AgentInstallationLease",
+      "rust_name": "acquire",
+      "status": "translated",
+      "v_symbols": [
+        "acquire_installation_lease",
+        "lock_installation_leases"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 162,
+      "end_line": 166,
+      "rust_owner": "impl AgentInstallationLease",
+      "rust_name": "is_held_for",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "reason": "The source cfg(test/test-support) helper is outside the production translation scope."
+    },
+    {
+      "source_line": 170,
+      "end_line": 175,
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "get_command",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 177,
+      "end_line": 179,
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "version",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.version"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 181,
+      "end_line": 183,
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "take_new_version_available_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.take_new_version_available_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 185,
+      "end_line": 185,
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "set_new_version_available_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.set_new_version_available_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 187,
+      "end_line": 189,
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "take_loading_status_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.take_loading_status_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 191,
+      "end_line": 191,
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "set_loading_status_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.set_loading_status_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 193,
+      "end_line": 193,
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "as_any",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.as_any"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 194,
+      "end_line": 194,
+      "rust_owner": "pub trait ExternalAgentServer",
+      "rust_name": "as_any_mut",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.as_any_mut"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 223,
+      "end_line": 235,
+      "rust_owner": "impl ExternalAgentEntry",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "new_external_agent_entry"
+      ],
+      "v_files": [
+        "agentserverstore/types.v"
+      ]
+    },
+    {
+      "source_line": 267,
+      "end_line": 296,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "migrate_agent_server_from_extensions",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.migrate_agent_server_from_extensions",
+        "migrate_agent_server_settings"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 298,
+      "end_line": 302,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "agent_icon",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.agent_icon"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 304,
+      "end_line": 306,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "agent_source",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.agent_source"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 310,
+      "end_line": 314,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "agent_display_name",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.agent_display_name"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 316,
+      "end_line": 320,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "init_remote",
+      "status": "translated",
+      "v_symbols": [
+        "init_remote"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 322,
+      "end_line": 324,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "init_headless",
+      "status": "translated",
+      "v_symbols": [
+        "init_headless"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 326,
+      "end_line": 347,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "agent_servers_settings_changed",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.agent_servers_settings_changed"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 349,
+      "end_line": 544,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "reregister_agents",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.reregister_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 546,
+      "end_line": 551,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "node_runtime",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.node_runtime"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 553,
+      "end_line": 583,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "local",
+      "status": "translated",
+      "v_symbols": [
+        "new_local_store"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 585,
+      "end_line": 599,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "remote",
+      "status": "translated",
+      "v_symbols": [
+        "new_remote_store"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 601,
+      "end_line": 607,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "collab",
+      "status": "translated",
+      "v_symbols": [
+        "new_collab_store"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 609,
+      "end_line": 641,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "shared",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.shared",
+        "AgentServerStore.send_shared_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 643,
+      "end_line": 650,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "get_external_agent",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.get_external_agent"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 652,
+      "end_line": 661,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "no_browser",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.no_browser"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 663,
+      "end_line": 665,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "has_external_agents",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.has_external_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 667,
+      "end_line": 669,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "external_agents",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.external_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 671,
+      "end_line": 775,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "handle_get_agent_server_command",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 777,
+      "end_line": 853,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "handle_external_agents_updated",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.handle_external_agents_updated"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 855,
+      "end_line": 869,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "handle_loading_status_updated",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.handle_loading_status_updated"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 871,
+      "end_line": 885,
+      "rust_owner": "impl AgentServerStore",
+      "rust_name": "handle_new_version_available",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.handle_new_version_available"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 898,
+      "end_line": 900,
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "take_new_version_available_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.take_new_version_available_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 902,
+      "end_line": 904,
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "set_new_version_available_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.set_new_version_available_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 906,
+      "end_line": 908,
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "take_loading_status_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.take_loading_status_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 910,
+      "end_line": 912,
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "set_loading_status_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.set_loading_status_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 914,
+      "end_line": 954,
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "get_command",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_remote_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 956,
+      "end_line": 958,
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "as_any",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.as_any"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 960,
+      "end_line": 962,
+      "rust_owner": "impl ExternalAgentServer for RemoteExternalAgentServer",
+      "rust_name": "as_any_mut",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.as_any_mut"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 976,
+      "end_line": 1018,
+      "rust_owner": "free",
+      "rust_name": "registry_archive_kind_for_url",
+      "status": "translated",
+      "v_symbols": [
+        "registry_archive_kind_for_url"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1020,
+      "end_line": 1039,
+      "rust_owner": "free",
+      "rust_name": "raw_binary_file_name",
+      "status": "translated",
+      "v_symbols": [
+        "raw_binary_file_name"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1047,
+      "end_line": 1074,
+      "rust_owner": "free",
+      "rust_name": "github_release_archive_from_url",
+      "status": "translated",
+      "v_symbols": [
+        "github_release_archive_from_url"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1048,
+      "end_line": 1053,
+      "rust_owner": "free",
+      "rust_name": "decode_path_segment",
+      "status": "translated",
+      "v_symbols": [
+        "decode_path_segment"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1076,
+      "end_line": 1095,
+      "rust_owner": "free",
+      "rust_name": "github_release_asset_sha256",
+      "status": "translated",
+      "v_symbols": [
+        "github_release_asset_sha256"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1097,
+      "end_line": 1111,
+      "rust_owner": "free",
+      "rust_name": "sanitize_path_component",
+      "status": "translated",
+      "v_symbols": [
+        "sanitize_path_component"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1113,
+      "end_line": 1139,
+      "rust_owner": "free",
+      "rust_name": "versioned_archive_cache_dir",
+      "status": "translated",
+      "v_symbols": [
+        "versioned_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1155,
+      "end_line": 1162,
+      "rust_owner": "free",
+      "rust_name": "installation_lease_path",
+      "status": "translated",
+      "v_symbols": [
+        "installation_lease_path"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1164,
+      "end_line": 1170,
+      "rust_owner": "free",
+      "rust_name": "leased_version_dir",
+      "status": "translated",
+      "v_symbols": [
+        "leased_version_dir"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1172,
+      "end_line": 1180,
+      "rust_owner": "free",
+      "rust_name": "retired_archive_cache_dir",
+      "status": "translated",
+      "v_symbols": [
+        "retired_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1182,
+      "end_line": 1190,
+      "rust_owner": "free",
+      "rust_name": "lock_installation_leases",
+      "status": "translated",
+      "v_symbols": [
+        "lock_installation_leases"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1203,
+      "end_line": 1213,
+      "rust_owner": "free",
+      "rust_name": "remove_stale_versioned_archive_cache_dirs",
+      "status": "translated",
+      "v_symbols": [
+        "remove_stale_versioned_archive_cache_dirs"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1215,
+      "end_line": 1242,
+      "rust_owner": "free",
+      "rust_name": "remove_unleased_archive_cache_dirs",
+      "status": "translated",
+      "v_symbols": [
+        "remove_unleased_archive_cache_dirs"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1244,
+      "end_line": 1269,
+      "rust_owner": "free",
+      "rust_name": "retire_unleased_archive_cache_dir",
+      "status": "translated",
+      "v_symbols": [
+        "retire_unleased_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1271,
+      "end_line": 1284,
+      "rust_owner": "free",
+      "rust_name": "remove_retired_archive_cache_dirs",
+      "status": "translated",
+      "v_symbols": [
+        "remove_retired_archive_cache_dirs"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1286,
+      "end_line": 1302,
+      "rust_owner": "free",
+      "rust_name": "remove_orphaned_installation_leases",
+      "status": "translated",
+      "v_symbols": [
+        "remove_orphaned_installation_leases"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1304,
+      "end_line": 1322,
+      "rust_owner": "free",
+      "rust_name": "remove_orphaned_installation_lease",
+      "status": "translated",
+      "v_symbols": [
+        "remove_orphaned_installation_lease"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1324,
+      "end_line": 1388,
+      "rust_owner": "free",
+      "rust_name": "stale_archive_cache_entries",
+      "status": "translated",
+      "v_symbols": [
+        "stale_archive_cache_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1404,
+      "end_line": 1406,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "version",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.version"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1408,
+      "end_line": 1410,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "take_new_version_available_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.take_new_version_available_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1412,
+      "end_line": 1414,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "set_new_version_available_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.set_new_version_available_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1416,
+      "end_line": 1418,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "take_loading_status_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.take_loading_status_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1420,
+      "end_line": 1422,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "set_loading_status_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.set_loading_status_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1424,
+      "end_line": 1583,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "get_command",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v",
+        "agentserverstore/native.v"
+      ]
+    },
+    {
+      "source_line": 1585,
+      "end_line": 1587,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "as_any",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.as_any"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1589,
+      "end_line": 1591,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryArchiveAgent",
+      "rust_name": "as_any_mut",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.as_any_mut"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1608,
+      "end_line": 1610,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryNpxAgent",
+      "rust_name": "version",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.version"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1612,
+      "end_line": 1614,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryNpxAgent",
+      "rust_name": "take_new_version_available_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.take_new_version_available_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1616,
+      "end_line": 1618,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryNpxAgent",
+      "rust_name": "set_new_version_available_tx",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.set_new_version_available_tx"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1620,
+      "end_line": 1696,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryNpxAgent",
+      "rust_name": "get_command",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_npx_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1698,
+      "end_line": 1700,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryNpxAgent",
+      "rust_name": "as_any",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.as_any"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1702,
+      "end_line": 1704,
+      "rust_owner": "impl ExternalAgentServer for LocalRegistryNpxAgent",
+      "rust_name": "as_any_mut",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.as_any_mut"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1711,
+      "end_line": 1717,
+      "rust_owner": "free",
+      "rust_name": "npx_install_lock",
+      "status": "translated",
+      "v_symbols": [
+        "npx_install_lock"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1719,
+      "end_line": 1732,
+      "rust_owner": "free",
+      "rust_name": "install_npx_package",
+      "status": "translated",
+      "v_symbols": [
+        "install_npx_package"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1734,
+      "end_line": 1761,
+      "rust_owner": "free",
+      "rust_name": "find_incomplete_npm_package",
+      "status": "translated",
+      "v_symbols": [
+        "find_incomplete_npm_package"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1763,
+      "end_line": 1780,
+      "rust_owner": "free",
+      "rust_name": "npm_package_dir_entries",
+      "status": "translated",
+      "v_symbols": [
+        "npm_package_dir_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1782,
+      "end_line": 1814,
+      "rust_owner": "free",
+      "rust_name": "bounded_npm_package_spec",
+      "status": "translated",
+      "v_symbols": [
+        "bounded_npm_package_spec"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1822,
+      "end_line": 1845,
+      "rust_owner": "impl ExternalAgentServer for LocalCustomAgent",
+      "rust_name": "get_command",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_custom_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1847,
+      "end_line": 1849,
+      "rust_owner": "impl ExternalAgentServer for LocalCustomAgent",
+      "rust_name": "as_any",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.as_any"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1851,
+      "end_line": 1853,
+      "rust_owner": "impl ExternalAgentServer for LocalCustomAgent",
+      "rust_name": "as_any_mut",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.as_any_mut"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1862,
+      "end_line": 1864,
+      "rust_owner": "impl std::ops::Deref for AllAgentServersSettings",
+      "rust_name": "deref",
+      "status": "translated",
+      "v_symbols": [
+        "AllAgentServersSettings.deref"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1868,
+      "end_line": 1870,
+      "rust_owner": "impl std::ops::DerefMut for AllAgentServersSettings",
+      "rust_name": "deref_mut",
+      "status": "translated",
+      "v_symbols": [
+        "AllAgentServersSettings.deref_mut"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1874,
+      "end_line": 1877,
+      "rust_owner": "impl AllAgentServersSettings",
+      "rust_name": "has_registry_agents",
+      "status": "translated",
+      "v_symbols": [
+        "AllAgentServersSettings.has_registry_agents"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1930,
+      "end_line": 1935,
+      "rust_owner": "impl CustomAgentServerSettings",
+      "rust_name": "command",
+      "status": "translated",
+      "v_symbols": [
+        "CustomAgentServerSettings.command"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1937,
+      "end_line": 1942,
+      "rust_owner": "impl CustomAgentServerSettings",
+      "rust_name": "default_mode",
+      "status": "translated",
+      "v_symbols": [
+        "CustomAgentServerSettings.default_mode"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1944,
+      "end_line": 1946,
+      "rust_owner": "impl CustomAgentServerSettings",
+      "rust_name": "default_config_option",
+      "status": "translated",
+      "v_symbols": [
+        "CustomAgentServerSettings.default_config_option"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1948,
+      "end_line": 1959,
+      "rust_owner": "impl CustomAgentServerSettings",
+      "rust_name": "default_config_options",
+      "status": "translated",
+      "v_symbols": [
+        "CustomAgentServerSettings.default_config_options"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1961,
+      "end_line": 1974,
+      "rust_owner": "impl CustomAgentServerSettings",
+      "rust_name": "favorite_config_option_values",
+      "status": "translated",
+      "v_symbols": [
+        "CustomAgentServerSettings.favorite_config_option_values"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1978,
+      "end_line": 2009,
+      "rust_owner": "impl From<settings::CustomAgentServerSettings> for CustomAgentServerSettings",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "convert_settings"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 2013,
+      "end_line": 2030,
+      "rust_owner": "impl settings::Settings for AllAgentServersSettings",
+      "rust_name": "from_settings",
+      "status": "translated",
+      "v_symbols": [
+        "settings_from_content"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 84,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentId.str"
+      ],
+      "v_files": [
+        "agentserverstore/types.v"
+      ]
+    },
+    {
+      "source_line": 151,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "acquire_installation_lease",
+        "lock_installation_leases"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 332,
+      "rust_name": "debug_panic!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.agent_servers_settings_changed"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 360,
+      "rust_name": "debug_panic!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.reregister_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 434,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.reregister_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 443,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.reregister_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 560,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "new_local_store"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 633,
+      "rust_name": "debug_panic!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.shared",
+        "AgentServerStore.send_shared_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 638,
+      "rust_name": "debug_panic!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.shared",
+        "AgentServerStore.send_shared_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 685,
+      "rust_name": "debug_panic!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 686,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 693,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 753,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 789,
+      "rust_name": "debug_panic!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.handle_external_agents_updated"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 792,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.handle_external_agents_updated"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1012,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "registry_archive_kind_for_url"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1015,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "registry_archive_kind_for_url"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1030,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "raw_binary_file_name"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1066,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "github_release_archive_from_url"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1124,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "versioned_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1132,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "versioned_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1134,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "versioned_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1158,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "installation_lease_path"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1177,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "retired_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1255,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "retire_unleased_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1262,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "retire_unleased_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1266,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "retire_unleased_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1281,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "remove_retired_archive_cache_dirs"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1321,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "remove_orphaned_installation_lease"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1337,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "stale_archive_cache_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1338,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "stale_archive_cache_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1344,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "stale_archive_cache_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1347,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "stale_archive_cache_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1452,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v",
+        "agentserverstore/native.v"
+      ]
+    },
+    {
+      "source_line": 1457,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v",
+        "agentserverstore/native.v"
+      ]
+    },
+    {
+      "source_line": 1487,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v",
+        "agentserverstore/native.v"
+      ]
+    },
+    {
+      "source_line": 1541,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v",
+        "agentserverstore/native.v"
+      ]
+    },
+    {
+      "source_line": 1546,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v",
+        "agentserverstore/native.v"
+      ]
+    },
+    {
+      "source_line": 1553,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v",
+        "agentserverstore/native.v"
+      ]
+    },
+    {
+      "source_line": 1661,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_npx_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1672,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_npx_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1684,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_npx_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1767,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "npm_package_dir_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1770,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "npm_package_dir_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1813,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "bounded_npm_package_spec"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1876,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "AllAgentServersSettings.has_registry_agents"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 47,
+      "source_parameters": "|env|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerCommand.debug",
+        "rust_debug_string"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 49,
+      "source_parameters": "|(k, v)|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerCommand.debug",
+        "rust_debug_string"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 151,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "acquire_installation_lease",
+        "lock_installation_leases"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 251,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "extension_registry_id"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 277,
+      "source_parameters": "|settings, _|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.migrate_agent_server_from_extensions",
+        "migrate_agent_server_settings"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 288,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.migrate_agent_server_from_extensions",
+        "migrate_agent_server_settings"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 301,
+      "source_parameters": "|entry|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.agent_icon"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 305,
+      "source_parameters": "|entry|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.agent_source"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 313,
+      "source_parameters": "|entry|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.agent_display_name"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 376,
+      "source_parameters": "|registry, cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.reregister_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 381,
+      "source_parameters": "|store|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.reregister_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 387,
+      "source_parameters": "|agent|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.reregister_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 538,
+      "source_parameters": "|name|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.reregister_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 560,
+      "source_parameters": "|this, cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "new_local_store"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 564,
+      "source_parameters": "|this, _, cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "new_local_store"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 618,
+      "source_parameters": "|this, cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.shared",
+        "AgentServerStore.send_shared_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 620,
+      "source_parameters": "|this, _|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.shared",
+        "AgentServerStore.send_shared_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 622,
+      "source_parameters": "|name|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.shared",
+        "AgentServerStore.send_shared_agents"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 649,
+      "source_parameters": "|entry|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.get_external_agent"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 658,
+      "source_parameters": "|(_, client)|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.no_browser"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 680,
+      "source_parameters": "|this, cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 692,
+      "source_parameters": "|entry|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 693,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 697,
+      "source_parameters": "|(project_id, downstream_client)|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 702,
+      "source_parameters": "|_, _|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 723,
+      "source_parameters": "|(project_id, downstream_client)|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 727,
+      "source_parameters": "|_, _|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 757,
+      "source_parameters": "|this, _|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 767,
+      "source_parameters": "|env|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 772,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.begin_get_agent_server_command",
+        "complete_get_agent_server_command",
+        "AgentServerStore.finish_get_agent_server_command",
+        "create_forwarding_channel",
+        "run_watch_forward"
+      ],
+      "v_files": [
+        "agentserverstore/native.v",
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 782,
+      "source_parameters": "|this, cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.handle_external_agents_updated"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 815,
+      "source_parameters": "|name|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.handle_external_agents_updated"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 819,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.handle_external_agents_updated"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 821,
+      "source_parameters": "|store|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.handle_external_agents_updated"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 822,
+      "source_parameters": "|s|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.handle_external_agents_updated"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 860,
+      "source_parameters": "|this, _|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.handle_loading_status_updated"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 876,
+      "source_parameters": "|this, _|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AgentServerStore.handle_new_version_available"
+      ],
+      "v_files": [
+        "agentserverstore/store.v"
+      ]
+    },
+    {
+      "source_line": 924,
+      "source_parameters": "|cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_remote_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 925,
+      "source_parameters": "|worktree_store, cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_remote_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 929,
+      "source_parameters": "|path|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_remote_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 933,
+      "source_parameters": "|upstream_client, _|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_remote_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 998,
+      "source_parameters": "|url|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "registry_archive_kind_for_url"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 999,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "registry_archive_kind_for_url"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1010,
+      "source_parameters": "|suffix|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "registry_archive_kind_for_url"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1015,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "registry_archive_kind_for_url"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1024,
+      "source_parameters": "|segment|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "raw_binary_file_name"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1052,
+      "source_parameters": "|segment|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "decode_path_segment"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1070,
+      "source_parameters": "|segment|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "github_release_archive_from_url"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1092,
+      "source_parameters": "|asset|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "github_release_asset_sha256"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1100,
+      "source_parameters": "|character|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "sanitize_path_component"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1101,
+      "source_parameters": "| 'A'..='Z' |",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "sanitize_path_component"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1101,
+      "source_parameters": "| '.' |",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "sanitize_path_component"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1158,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "installation_lease_path"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1177,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "retired_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1262,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "retire_unleased_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1266,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "retire_unleased_archive_cache_dir"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1281,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "remove_retired_archive_cache_dirs"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1321,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "remove_orphaned_installation_lease"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1337,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "stale_archive_cache_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1338,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "stale_archive_cache_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1344,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "stale_archive_cache_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1347,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "stale_archive_cache_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1440,
+      "source_parameters": "|cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v",
+        "agentserverstore/native.v"
+      ]
+    },
+    {
+      "source_line": 1442,
+      "source_parameters": "|project_environment, cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v",
+        "agentserverstore/native.v"
+      ]
+    },
+    {
+      "source_line": 1455,
+      "source_parameters": "|platform_key|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v",
+        "agentserverstore/native.v"
+      ]
+    },
+    {
+      "source_line": 1456,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v",
+        "agentserverstore/native.v"
+      ]
+    },
+    {
+      "source_line": 1635,
+      "source_parameters": "|cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_npx_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1637,
+      "source_parameters": "|project_environment, cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_npx_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1672,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_npx_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1747,
+      "source_parameters": "|name|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "find_incomplete_npm_package"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1767,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "npm_package_dir_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1770,
+      "source_parameters": "||",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "npm_package_dir_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1774,
+      "source_parameters": "|name|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "npm_package_dir_entries"
+      ],
+      "v_files": [
+        "agentserverstore/cache.v"
+      ]
+    },
+    {
+      "source_line": 1830,
+      "source_parameters": "|cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_custom_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1832,
+      "source_parameters": "|project_environment, cx|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_custom_command"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v"
+      ]
+    },
+    {
+      "source_line": 1876,
+      "source_parameters": "|s|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "AllAgentServersSettings.has_registry_agents"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 1972,
+      "source_parameters": "|v|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "CustomAgentServerSettings.favorite_config_option_values"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 2019,
+      "source_parameters": "|(k, v)|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "settings_from_content"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    },
+    {
+      "source_line": 2023,
+      "source_parameters": "|v|",
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "settings_from_content"
+      ],
+      "v_files": [
+        "agentserverstore/helpers.v"
+      ]
+    }
+  ],
+  "async_blocks": [
+    {
+      "source_line": 1561,
+      "ownership": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+      "status": "translated",
+      "v_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ],
+      "v_files": [
+        "agentserverstore/commands.v",
+        "agentserverstore/native.v"
+      ]
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 36,
+      "status": "translated",
+      "v_files": [
+        "agentserverstore/types.v",
+        "agentserverstore/helpers.v",
+        "agentserverstore/native.v"
+      ],
+      "adaptation": "Scalar enums retain copy/default equality. Owned records implement IClone; Native/Host clones retain the same atomic Arc allocation and drop the final native resource. AgentId map ordering/hash use its string key, preserving value identity. Command/settings serialization and schema generation are explicit serde/schemars dependency contracts; the typed fields preserve command rename, default args, optional env, tagged settings variants and config option payloads."
+    },
+    {
+      "source_line": 70,
+      "status": "translated",
+      "v_files": [
+        "agentserverstore/types.v",
+        "agentserverstore/helpers.v",
+        "agentserverstore/native.v"
+      ],
+      "adaptation": "Scalar enums retain copy/default equality. Owned records implement IClone; Native/Host clones retain the same atomic Arc allocation and drop the final native resource. AgentId map ordering/hash use its string key, preserving value identity. Command/settings serialization and schema generation are explicit serde/schemars dependency contracts; the typed fields preserve command rename, default args, optional env, tagged settings variants and config option payloads."
+    },
+    {
+      "source_line": 112,
+      "status": "translated",
+      "v_files": [
+        "agentserverstore/types.v",
+        "agentserverstore/helpers.v",
+        "agentserverstore/native.v"
+      ],
+      "adaptation": "Scalar enums retain copy/default equality. Owned records implement IClone; Native/Host clones retain the same atomic Arc allocation and drop the final native resource. AgentId map ordering/hash use its string key, preserving value identity. Command/settings serialization and schema generation are explicit serde/schemars dependency contracts; the typed fields preserve command rename, default args, optional env, tagged settings variants and config option payloads."
+    },
+    {
+      "source_line": 120,
+      "status": "translated",
+      "v_files": [
+        "agentserverstore/types.v",
+        "agentserverstore/helpers.v",
+        "agentserverstore/native.v"
+      ],
+      "adaptation": "Scalar enums retain copy/default equality. Owned records implement IClone; Native/Host clones retain the same atomic Arc allocation and drop the final native resource. AgentId map ordering/hash use its string key, preserving value identity. Command/settings serialization and schema generation are explicit serde/schemars dependency contracts; the typed fields preserve command rename, default args, optional env, tagged settings variants and config option payloads."
+    },
+    {
+      "source_line": 141,
+      "status": "translated",
+      "v_files": [
+        "agentserverstore/types.v",
+        "agentserverstore/helpers.v",
+        "agentserverstore/native.v"
+      ],
+      "adaptation": "Scalar enums retain copy/default equality. Owned records implement IClone; Native/Host clones retain the same atomic Arc allocation and drop the final native resource. AgentId map ordering/hash use its string key, preserving value identity. Command/settings serialization and schema generation are explicit serde/schemars dependency contracts; the typed fields preserve command rename, default args, optional env, tagged settings variants and config option payloads."
+    },
+    {
+      "source_line": 965,
+      "status": "translated",
+      "v_files": [
+        "agentserverstore/types.v",
+        "agentserverstore/helpers.v",
+        "agentserverstore/native.v"
+      ],
+      "adaptation": "Scalar enums retain copy/default equality. Owned records implement IClone; Native/Host clones retain the same atomic Arc allocation and drop the final native resource. AgentId map ordering/hash use its string key, preserving value identity. Command/settings serialization and schema generation are explicit serde/schemars dependency contracts; the typed fields preserve command rename, default args, optional env, tagged settings variants and config option payloads."
+    },
+    {
+      "source_line": 1192,
+      "status": "translated",
+      "v_files": [
+        "agentserverstore/types.v",
+        "agentserverstore/helpers.v",
+        "agentserverstore/native.v"
+      ],
+      "adaptation": "Scalar enums retain copy/default equality. Owned records implement IClone; Native/Host clones retain the same atomic Arc allocation and drop the final native resource. AgentId map ordering/hash use its string key, preserving value identity. Command/settings serialization and schema generation are explicit serde/schemars dependency contracts; the typed fields preserve command rename, default args, optional env, tagged settings variants and config option payloads."
+    },
+    {
+      "source_line": 1856,
+      "status": "translated",
+      "v_files": [
+        "agentserverstore/types.v",
+        "agentserverstore/helpers.v",
+        "agentserverstore/native.v"
+      ],
+      "adaptation": "Scalar enums retain copy/default equality. Owned records implement IClone; Native/Host clones retain the same atomic Arc allocation and drop the final native resource. AgentId map ordering/hash use its string key, preserving value identity. Command/settings serialization and schema generation are explicit serde/schemars dependency contracts; the typed fields preserve command rename, default args, optional env, tagged settings variants and config option payloads."
+    },
+    {
+      "source_line": 1880,
+      "status": "translated",
+      "v_files": [
+        "agentserverstore/types.v",
+        "agentserverstore/helpers.v",
+        "agentserverstore/native.v"
+      ],
+      "adaptation": "Scalar enums retain copy/default equality. Owned records implement IClone; Native/Host clones retain the same atomic Arc allocation and drop the final native resource. AgentId map ordering/hash use its string key, preserving value identity. Command/settings serialization and schema generation are explicit serde/schemars dependency contracts; the typed fields preserve command rename, default args, optional env, tagged settings variants and config option payloads."
+    }
+  ],
+  "ownership_adaptations": {
+    "mode": "Unmodified V -ownership; all declarations are checked. No unsafe ownership bypasses.",
+    "captures": "Move captures own CommandJob/CleanupJob/WatchForwardJob or delayed notification payloads; the executor takes each payload by value and invokes its V runner. Shared resources use real sync.arc allocations, native WeakEntity uses generation-safe native tokens, and scoped reads use & references. File-lock guards drop before deletion; process-lifetime keyed NPX mutex guards span install/repair/executable resolution. Watch senders transfer between entries.",
+    "mutable_entry": "get_external_agent uses a nonescaping update callback instead of a pointer into a mutable V map; it restores the entry on both success and error and returns an independent owned error message.",
+    "projections": "AgentId keeps its string private and returns owned projection snapshots. Settings field projections also return owned copies; mutable projections use capture-free scoped callbacks. as_any retains an inferred whole-owner borrow. Accepted raw-address probes and generated heap-promotion behavior are recorded separately from passing negative checks.",
+    "entity_tasks": "Synchronous entity updates return owned task tickets. The temporary upgraded entity is released before awaiting those tickets; task release handles success, error and cancellation.",
+    "iteration": "Owning resource arrays are explicitly borrowed while cloning their elements, preserving real Arc identity without implicit iterator-owner retention. Directory-stream tickets yield one awaited entry at a time and close on error or completion.",
+    "optionals": "OptionalString preserves None versus Some(empty). Optional native owners use zero-or-one owned arrays.",
+    "paths": "Rust URL/Path and Debug primitives have exact typed native contracts. The translated file retains archive-type decisions, URL component decoding, cache hashing, settings precedence and cleanup algorithms."
+  }
+}

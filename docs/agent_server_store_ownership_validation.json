@@ -1,0 +1,93 @@
+{
+  "compiler_version": "V 0.5.2 1c628f9",
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "compiler_sha256": "7a36fed4de8a433232a5127b7375ed4fd90c6f6fb1f4797c34c1d7dff35f07c0",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/56603b98d3a3/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "tests/agent_server_store_ownership/command_move.vv",
+      "line": 9,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/agentserverstore/ownership/command_move.v:9:10: error: use of moved value: `command.path`; move occurs because `command.path` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "exit_code": 1,
+      "source_sha256": "e5b1485f22bb10fe02de083e2c1f3c1171d1f2a16e33ab30182b1818843f5d4e",
+      "log_sha256": "5a53200a235c9c1dd216e999fa6f2e15b2af5c391a0b778a478e313c3816e470",
+      "category": "ownership"
+    },
+    {
+      "fixture": "tests/agent_server_store_ownership/native_move.vv",
+      "line": 10,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/agentserverstore/ownership/native_move.v:10:10: error: use of moved value: `native`; move occurs because `native` has type `agentserverstore.Native`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "exit_code": 1,
+      "source_sha256": "974a528a30a932b51756b0ced5e85388a9f58406dc1f30bcdf82799dcdccc606",
+      "log_sha256": "ac83f1aef6b56442caf6411d12ab03ca00ef8bfea833d1167b4aa114f45d7fc3",
+      "category": "ownership"
+    },
+    {
+      "fixture": "tests/agent_server_store_ownership/borrow_move.vv",
+      "line": 8,
+      "expected": "cannot move .*borrowed",
+      "diagnostics": [
+        "build/agentserverstore/ownership/borrow_move.v:8:10: error: cannot move `native.core` because `native` is borrowed by `borrowed`",
+        "build/agentserverstore/ownership/borrow_move.v:8:10: error: cannot move `native` because it is borrowed by `borrowed`"
+      ],
+      "exit_code": 1,
+      "source_sha256": "6cf8d45778831e5fd831ae6048cf4ee77d0e58ea84736c88d20b35af3ca132bb",
+      "log_sha256": "be92201120b09c0b6a8f6ae70a88a3fb21e5aa3b83ffda6955d99d165ac85503",
+      "category": "ownership"
+    },
+    {
+      "fixture": "tests/agent_server_store_ownership/any_escape.vv",
+      "line": 5,
+      "expected": "cannot return .*reference.*local|cannot return .*local storage",
+      "diagnostics": [
+        "build/agentserverstore/ownership/any_escape.v:5:9: error: cannot return a reference to local storage `agent`"
+      ],
+      "exit_code": 1,
+      "source_sha256": "3fe1741fe3e05a6dac083a4bbb1ef857c206753c4341d6427a8a4f11160d0370",
+      "log_sha256": "8c7ab49d4e4f5cc908e2cf8237097fff495ba9c715416d266a5358cf91032ed6",
+      "category": "ownership"
+    },
+    {
+      "fixture": "tests/agent_server_store_ownership/field_access.vv",
+      "line": 5,
+      "expected": "field .* is not public|field .* is private",
+      "diagnostics": [
+        "build/agentserverstore/ownership/field_access.v:5:13: error: field `agentserverstore.AgentId.value` is not public"
+      ],
+      "exit_code": 1,
+      "source_sha256": "77797aebafa389514b384eee644b553a29978733b292d526d9165fb4a68642d1",
+      "log_sha256": "ab6bec266f93bf406832ce8b7970578c6e33ee414aa407bba093e0984850b01a",
+      "category": "api_visibility"
+    }
+  ],
+  "positive_control": {
+    "fixture": "tests/agent_server_store_ownership/positive.vv",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "agentserverstore: valid moves, retained Arc clone and scoped borrow passed",
+    "source_sha256": "2ae3061d1cc5ff505424c07eae9cd773a3ce8f98a6aead6e7d75ad8f4afffb1a",
+    "binary_sha256": "b7661e9d5a5f24848f9d6dccd571c7d0df1932895f638a797d42883ccc74776a"
+  },
+  "summary_counts": {
+    "ownership": 4,
+    "api_visibility": 1
+  }
+}

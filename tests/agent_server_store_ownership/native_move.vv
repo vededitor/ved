@@ -1,0 +1,11 @@
+module main
+import agentserverstore
+fn consume(native agentserverstore.Native) {
+	println(native.id())
+}
+fn main() {
+	host := agentserverstore.new_host(0,agentserverstore.NativeApi{})
+	native := agentserverstore.adopt_native(&host,.environment,1)
+	consume(native)
+	println(native.id()) // expected ownership error
+}

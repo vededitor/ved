@@ -1,0 +1,88 @@
+{
+  "module": "agentserverstore",
+  "rank": 99,
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "toolchain_record": "docs/ranks_77_87_99_toolchain.json",
+  "production_build": {
+    "command": "bash scripts/test_agent_server_store.sh",
+    "exit_code": 0,
+    "all_declarations": true,
+    "ownership": true,
+    "gc": "none",
+    "no_skip_unused": true,
+    "shared_library_sha256": "682e36d0d6583e9d9b70a488b8eb9916af5fc5fc78bba83af8191cdffafccaa5"
+  },
+  "behavior": {
+    "suites": 19,
+    "exit_code": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture_sha256": "e34b7f6ed5e5fef1d393cca67cd702284dadac66cf14f9d8d9ee22877c94b257",
+    "checks": [
+      "Arc ownership and generation-safe native weak identity",
+      "archive URL parsing boundaries, filenames, extension decisions and cache hashes",
+      "bounded npm specifications and retained installation leases",
+      "cleanup ordering, nanosecond/before-epoch timestamps, locks and failure release",
+      "custom and remote command environment precedence and weak expiration",
+      "temporary entity release before awaited environment and remote tasks",
+      "process-wide NPX mutex cache identity and partial-package repair",
+      "settings migration and registry watcher replacement",
+      "watch None/empty/version handling and delayed store-generation checks",
+      "owned projections, scoped mutation, aggregate release and Debug diagnostics",
+      "directory stream entry/metadata/error ordering",
+      "unconfigured executors release their owning job payloads"
+    ]
+  },
+  "standalone_example": {
+    "exit_code": 0,
+    "output": "Agent server store: registry-agent; npm=@scope/agent@0.0.0 - 1.2.3; cache label=release-1.2.3",
+    "log_sha256": "768188d190dad449d1073988b7a79bee8127fa28ab4bcd1817ee5e16a08c7b5a"
+  },
+  "ownership": {
+    "command": "bash scripts/check_agent_server_store_ownership.sh",
+    "ownership_negative_fixtures": 4,
+    "api_visibility_negative_fixtures": 1,
+    "positive_control_passed": true,
+    "record": "docs/agent_server_store_ownership_validation.json"
+  },
+  "address_sanitizer": {
+    "command": "bash scripts/sanitize_ranks_77_87_99.sh agentserverstore",
+    "exit_code": 0,
+    "options": "detect_leaks=0:halt_on_error=1",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "Invalid accesses and frees in all 19 behavior suites; native-resource balance is asserted separately. This is not a general leak-freedom claim."
+  },
+  "source_audit": {
+    "command": "python3 scripts/audit_ranks_77_87_99.py /path/to/pinned/zed --module agentserverstore",
+    "exit_code": 0,
+    "production_bodies": 93,
+    "interface_declarations": 3,
+    "comments": 123,
+    "macros": 46,
+    "closures": 79,
+    "derives": 9,
+    "separate_async_blocks": 1
+  },
+  "borrow_projection_observations": {
+    "records": [
+      "docs/agent_server_store_borrow_probe_validation.json",
+      "docs/agent_server_store_field_escape_probe.json"
+    ],
+    "historical_combined_probe": "One measured as_any rejection; the other six paths were not independently established by that combined invocation.",
+    "accepted_address_probes": 2,
+    "counted_as_ownership_rejections": false,
+    "interpretation": "The isolated raw field address and owned snapshot address were accepted. Acceptance alone does not demonstrate dangling storage. Generated C for the snapshot probe heap-promotes the values and contains no cleanup for those promoted allocations under -gc none; neither accepted input was executed.",
+    "adaptation": "AgentId keeps its field private and exposes owned strings. Immutable projections return owning snapshots; mutable projections use scoped callbacks; as_any retains its measured whole-owner borrowing behavior."
+  },
+  "production_source_sha256": {
+    "agentserverstore/cache.v": "7b16f84c36f75ae6ae83b65e4bf7c9666cf9471e14720d68c3d5f90eea18dac9",
+    "agentserverstore/cloning.v": "43d9f7cd82b367505ad382e61c94fd4d00c0438bd7c9b767c9eaf91fd7a8e7a3",
+    "agentserverstore/commands.v": "80e9e70cc56dde45ac8a63ca0b17e63e7e27fb808a4ec16e2ef65e27cf315de2",
+    "agentserverstore/helpers.v": "7dacdf07f0ce212db843bf1767c9430c96c3feaa0aa12a15afaac7d55697c12c",
+    "agentserverstore/native.v": "e8e0c51e8ec38e819937d4984b879b0881f4446debefad99bdc037f37f7bba04",
+    "agentserverstore/source_comments.v": "866e5cd99ae4258c0ca9774cd817226bc487f8034125b44b3379a0ab2c1909d3",
+    "agentserverstore/store.v": "c1a8d8643bfe680c6e84c5a5fba1597185b391df2a6d17c883cfc201b82b6af8",
+    "agentserverstore/types.v": "65799d2c997a560a5c3536d3f13d97b34144e6b883dd03d18fe009df95a3e9d1"
+  },
+  "integration_scope": "Filesystem streams, Node/process, HTTP, RPC, WHATWG URL/Rust path primitives, GPUI, native watch and executors are typed adapter boundaries. No full-editor integration or upstream Rust test claim."
+}

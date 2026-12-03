@@ -1,0 +1,49 @@
+{
+  "compiler_version": "V 0.5.2 1c628f9",
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "compiler_sha256": "7a36fed4de8a433232a5127b7375ed4fd90c6f6fb1f4797c34c1d7dff35f07c0",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/56603b98d3a3/zed.v|@vlib|@vmodules",
+    "-check"
+  ],
+  "fixture": "tests/agent_server_store_ownership/field_borrow_escape_probe.vv",
+  "compiled_input": "build/agentserverstore/ownership/borrow_escape.v",
+  "fixture_source": "module main\nimport agentserverstore\nfn invalid_reference() &string {\n\tid := agentserverstore.new_agent_id('agent'.to_owned())\n\treturn &id.value // expected ownership error\n}\nfn main() { println(*invalid_reference()) }\n",
+  "source_sha256": "77797aebafa389514b384eee644b553a29978733b292d526d9165fb4a68642d1",
+  "production_types_sha256_at_probe": "360cd9d484f4a00e631bf273d197d9ec9c2f906069d63f70456563221e514b22",
+  "exit_code": 0,
+  "output": "",
+  "status": "accepted_local_field_address",
+  "executed": false,
+  "finding": "The isolated return of &id.value from a local AgentId was accepted by the pinned ownership checker. Acceptance alone does not establish dangling storage because V may heap-promote addressed locals. AgentId now exposes independent owned strings and keeps its field private, avoiding reliance on raw-address return semantics.",
+  "additional_probes": [
+    {
+      "fixture": "tests/agent_server_store_ownership/snapshot_address_probe.vv",
+      "fixture_source": "module main\nimport agentserverstore\nfn invalid_reference() &string {\n\tid := agentserverstore.new_agent_id('agent'.to_owned())\n\tsnapshot := id.as_ref()\n\treturn &snapshot // expected ownership error\n}\nfn main() { println(*invalid_reference()) }\n",
+      "source_sha256": "e1348fb60b45d2f4956111f191b239ad7491c2842a6e007cd408becedf67e4ff",
+      "production_types_sha256_at_probe": "65799d2c997a560a5c3536d3f13d97b34144e6b883dd03d18fe009df95a3e9d1",
+      "exit_code": 0,
+      "output": "",
+      "status": "accepted_local_snapshot_address",
+      "executed": false,
+      "finding": "Generated C heap-promotes both the AgentId and independent string snapshot with memdup, returns the snapshot pointer, and does not destroy either before return. This does not demonstrate a dangling reference. The inspected program has no cleanup for those promoted allocations under -gc none. The module returns an owned string by value and does not use this address-return shape.",
+      "compiled": true,
+      "generated_c_sha256": "a86e845e61bb1bc2e4f4b69e46d616e7b78aa63b32b6fac2dc51d6a74d8799ee",
+      "generated_function": "string* invalid_reference(void) {\n\tagentserverstore__AgentId __esc_0 = agentserverstore__new_agent_id(string__to_owned(_str_216));\n\tagentserverstore__AgentId* id = (agentserverstore__AgentId*)(memdup(&__esc_0, sizeof(agentserverstore__AgentId)));\n\tstring __esc_1 = agentserverstore__AgentId__as_ref(id);\n\tstring* snapshot = (string*)(memdup(&__esc_1, sizeof(string)));\n\treturn snapshot;\n}",
+      "build_exit_code": 0,
+      "build_output": "",
+      "binary_sha256": "09dacee06e2cf6130957c2589b376ef3326717a1068f9666c3ffb00751337106"
+    }
+  ],
+  "api_shape_at_probe": "pub struct AgentId implements IClone {\npub:\n\tvalue string\n}\n\npub fn new_agent_id(value string) AgentId { return AgentId{ value: value } }\n\npub fn (id &AgentId) as_ref() string { return id.value.clone() }",
+  "reproduction_note": "The field probe used the recorded public-field shape. Current AgentId.value is private and is independently verified by the API-visibility negative fixture; the original address probe is historical, not an ownership-pass claim."
+}

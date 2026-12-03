@@ -1,0 +1,1389 @@
+{
+  "source": "crates/project/src/agent_server_store.rs",
+  "comments": [
+    {
+      "source_line": 119,
+      "text": "/// An [`AgentServerCommand`] together with the lease on the installation it runs from.",
+      "marker": "agent_server_store.rs:L119:C001",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/types.v",
+      "translated_comment": "// An AgentServerCommand together with the lease on the installation it runs from.",
+      "implementation_symbols": [
+        "without_installation_lease"
+      ]
+    },
+    {
+      "source_line": 123,
+      "text": "/// Must be held for as long as the agent launched with `command` is running.",
+      "marker": "agent_server_store.rs:L123:C002",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/types.v",
+      "translated_comment": "// Must be held for as long as the agent launched with `command` is running.",
+      "implementation_symbols": [
+        "without_installation_lease"
+      ]
+    },
+    {
+      "source_line": 128,
+      "text": "/// For a command that doesn't run from an installation that Zed removes.",
+      "marker": "agent_server_store.rs:L128:C003",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/types.v",
+      "translated_comment": "// For a command that doesn't run from an installation that Zed removes.",
+      "implementation_symbols": [
+        "without_installation_lease"
+      ]
+    },
+    {
+      "source_line": 137,
+      "text": "/// Keeps an installed agent version from being removed while an agent is running from it.",
+      "marker": "agent_server_store.rs:L137:C004",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// Keeps an installed agent version from being removed while an agent is running from it.",
+      "implementation_symbols": [
+        "acquire_installation_lease"
+      ]
+    },
+    {
+      "source_line": 138,
+      "text": "///",
+      "marker": "agent_server_store.rs:L138:C005",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "acquire_installation_lease"
+      ]
+    },
+    {
+      "source_line": 139,
+      "text": "/// The lease is a shared lock on a file next to the version's directory, so it is",
+      "marker": "agent_server_store.rs:L139:C006",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// The lease is a shared lock on a file next to the version's directory, so it is",
+      "implementation_symbols": [
+        "acquire_installation_lease"
+      ]
+    },
+    {
+      "source_line": 140,
+      "text": "/// honored by every Zed process and released by the operating system if Zed crashes.",
+      "marker": "agent_server_store.rs:L140:C007",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// honored by every Zed process and released by the operating system if Zed crashes.",
+      "implementation_symbols": [
+        "acquire_installation_lease"
+      ]
+    },
+    {
+      "source_line": 241,
+      "text": "// A remote client launches agents itself, so this store never learns when they exit",
+      "marker": "agent_server_store.rs:L241:C008",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// A remote client launches agents itself, so this store never learns when they exit",
+      "implementation_symbols": [
+        "AgentServerStore.finish_get_agent_server_command"
+      ]
+    },
+    {
+      "source_line": 242,
+      "text": "// and keeps the lease of every version it resolved for one.",
+      "marker": "agent_server_store.rs:L242:C009",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// and keeps the lease of every version it resolved for one.",
+      "implementation_symbols": [
+        "AgentServerStore.finish_get_agent_server_command"
+      ]
+    },
+    {
+      "source_line": 261,
+      "text": "// Unmaintained",
+      "marker": "agent_server_store.rs:L261:C010",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Unmaintained",
+      "implementation_symbols": [
+        "extension_registry_id"
+      ]
+    },
+    {
+      "source_line": 262,
+      "text": "// (\"qqcode\", \"\"),",
+      "marker": "agent_server_store.rs:L262:C011",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// (\"qqcode\", \"\"),",
+      "implementation_symbols": [
+        "extension_registry_id"
+      ]
+    },
+    {
+      "source_line": 279,
+      "text": "// Take the old settings",
+      "marker": "agent_server_store.rs:L279:C012",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// Take the old settings",
+      "implementation_symbols": [
+        "AgentServerStore.migrate_agent_server_from_extensions",
+        "migrate_agent_server_settings"
+      ]
+    },
+    {
+      "source_line": 281,
+      "text": "// If they had both installed, just remove the extension settings, leave theirregistry settings alone",
+      "marker": "agent_server_store.rs:L281:C013",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// If they had both installed, just remove the extension settings, leave their registry settings alone",
+      "implementation_symbols": [
+        "AgentServerStore.migrate_agent_server_from_extensions",
+        "migrate_agent_server_settings"
+      ]
+    },
+    {
+      "source_line": 285,
+      "text": "// Insert the old settings, or write new ones so it is \"installed\" via the registry",
+      "marker": "agent_server_store.rs:L285:C014",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// Insert the old settings, or write new ones so it is \"installed\" via the registry",
+      "implementation_symbols": [
+        "AgentServerStore.migrate_agent_server_from_extensions",
+        "migrate_agent_server_settings"
+      ]
+    },
+    {
+      "source_line": 370,
+      "text": "// If we don't have agents from the registry loaded yet, trigger a",
+      "marker": "agent_server_store.rs:L370:C015",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// If we don't have agents from the registry loaded yet, trigger a",
+      "implementation_symbols": [
+        "AgentServerStore.reregister_agents"
+      ]
+    },
+    {
+      "source_line": 371,
+      "text": "// refresh, which will cause this function to be called again",
+      "marker": "agent_server_store.rs:L371:C016",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// refresh, which will cause this function to be called again",
+      "implementation_symbols": [
+        "AgentServerStore.reregister_agents"
+      ]
+    },
+    {
+      "source_line": 392,
+      "text": "// Drain the existing versioned agents, extracting reconnect state",
+      "marker": "agent_server_store.rs:L392:C017",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// Drain the existing versioned agents, extracting reconnect state",
+      "implementation_symbols": [
+        "AgentServerStore.reregister_agents"
+      ]
+    },
+    {
+      "source_line": 393,
+      "text": "// from any active connection so we can preserve it or trigger a",
+      "marker": "agent_server_store.rs:L393:C018",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// from any active connection so we can preserve it or trigger a",
+      "implementation_symbols": [
+        "AgentServerStore.reregister_agents"
+      ]
+    },
+    {
+      "source_line": 394,
+      "text": "// reconnect when the version changes.",
+      "marker": "agent_server_store.rs:L394:C019",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// reconnect when the version changes.",
+      "implementation_symbols": [
+        "AgentServerStore.reregister_agents"
+      ]
+    },
+    {
+      "source_line": 502,
+      "text": "// For each rebuilt versioned agent, compare the version. If it",
+      "marker": "agent_server_store.rs:L502:C020",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// For each rebuilt versioned agent, compare the version. If it",
+      "implementation_symbols": [
+        "AgentServerStore.reregister_agents"
+      ]
+    },
+    {
+      "source_line": 503,
+      "text": "// changed, notify the active connection to reconnect. Otherwise,",
+      "marker": "agent_server_store.rs:L503:C021",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// changed, notify the active connection to reconnect. Otherwise,",
+      "implementation_symbols": [
+        "AgentServerStore.reregister_agents"
+      ]
+    },
+    {
+      "source_line": 504,
+      "text": "// transfer the channel to the new entry so future updates can use it.",
+      "marker": "agent_server_store.rs:L504:C022",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// transfer the channel to the new entry so future updates can use it.",
+      "implementation_symbols": [
+        "AgentServerStore.reregister_agents"
+      ]
+    },
+    {
+      "source_line": 615,
+      "text": "// Send the current list of external agents downstream, but only after a delay,",
+      "marker": "agent_server_store.rs:L615:C023",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// Send the current list of external agents downstream, but only after a delay,",
+      "implementation_symbols": [
+        "AgentServerStore.shared",
+        "AgentServerStore.send_shared_agents"
+      ]
+    },
+    {
+      "source_line": 616,
+      "text": "// to avoid having the message arrive before the downstream project's agent server store",
+      "marker": "agent_server_store.rs:L616:C024",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// to avoid having the message arrive before the downstream project's agent server store",
+      "implementation_symbols": [
+        "AgentServerStore.shared",
+        "AgentServerStore.send_shared_agents"
+      ]
+    },
+    {
+      "source_line": 617,
+      "text": "// sets up its handlers.",
+      "marker": "agent_server_store.rs:L617:C025",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/store.v",
+      "translated_comment": "// sets up its handlers.",
+      "implementation_symbols": [
+        "AgentServerStore.shared",
+        "AgentServerStore.send_shared_agents"
+      ]
+    },
+    {
+      "source_line": 968,
+      "text": "/// The archive URL points directly at an executable, per the ACP registry",
+      "marker": "agent_server_store.rs:L968:C026",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// The archive URL points directly at an executable, per the ACP registry",
+      "implementation_symbols": [
+        "registry_archive_kind_for_url"
+      ]
+    },
+    {
+      "source_line": 969,
+      "text": "/// schema: \"URL to download archive (.zip, .tar.gz, .tgz, .tar.bz2, .tbz2,",
+      "marker": "agent_server_store.rs:L969:C027",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// schema: \"URL to download archive (.zip, .tar.gz, .tgz, .tar.bz2, .tbz2,",
+      "implementation_symbols": [
+        "registry_archive_kind_for_url"
+      ]
+    },
+    {
+      "source_line": 970,
+      "text": "/// or raw binary)\".",
+      "marker": "agent_server_store.rs:L970:C028",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// or raw binary)\".",
+      "implementation_symbols": [
+        "registry_archive_kind_for_url"
+      ]
+    },
+    {
+      "source_line": 978,
+      "text": "// Installer formats explicitly rejected by the registry schema.",
+      "marker": "agent_server_store.rs:L978:C029",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Installer formats explicitly rejected by the registry schema.",
+      "implementation_symbols": [
+        "registry_archive_kind_for_url"
+      ]
+    },
+    {
+      "source_line": 985,
+      "text": "// Archive formats we cannot extract; treating them as raw binaries",
+      "marker": "agent_server_store.rs:L985:C030",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Archive formats we cannot extract; treating them as raw binaries",
+      "implementation_symbols": [
+        "registry_archive_kind_for_url"
+      ]
+    },
+    {
+      "source_line": 986,
+      "text": "// would produce a broken install.",
+      "marker": "agent_server_store.rs:L986:C031",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// would produce a broken install.",
+      "implementation_symbols": [
+        "registry_archive_kind_for_url"
+      ]
+    },
+    {
+      "source_line": 1076,
+      "text": "/// The checksum that GitHub published for a release archive, if it published one.",
+      "marker": "agent_server_store.rs:L1076:C032",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// The checksum that GitHub published for a release archive, if it published one.",
+      "implementation_symbols": [
+        "github_release_asset_sha256"
+      ]
+    },
+    {
+      "source_line": 1141,
+      "text": "// The `v_` prefix here must stay in sync with `versioned_archive_cache_dir`,",
+      "marker": "agent_server_store.rs:L1141:C033",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// The `v_` prefix here must stay in sync with `versioned_archive_cache_dir`,",
+      "implementation_symbols": [
+        "versioned_archive_cache_dir"
+      ]
+    },
+    {
+      "source_line": 1142,
+      "text": "// so we only ever remove directories that we created ourselves.",
+      "marker": "agent_server_store.rs:L1142:C034",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// so we only ever remove directories that we created ourselves.",
+      "implementation_symbols": [
+        "versioned_archive_cache_dir"
+      ]
+    },
+    {
+      "source_line": 1151,
+      "text": "// A stale version is renamed with this prefix before it is deleted, so that a version",
+      "marker": "agent_server_store.rs:L1151:C035",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// A stale version is renamed with this prefix before it is deleted, so that a version",
+      "implementation_symbols": [
+        "retired_archive_cache_dir"
+      ]
+    },
+    {
+      "source_line": 1152,
+      "text": "// is never left half-deleted under a name that still looks installed.",
+      "marker": "agent_server_store.rs:L1152:C036",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// is never left half-deleted under a name that still looks installed.",
+      "implementation_symbols": [
+        "retired_archive_cache_dir"
+      ]
+    },
+    {
+      "source_line": 1182,
+      "text": "/// Serializes taking and removing the leases in `base_dir` until the returned lock is",
+      "marker": "agent_server_store.rs:L1182:C037",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// Serializes taking and removing the leases in `base_dir` until the returned lock is",
+      "implementation_symbols": [
+        "lock_installation_leases"
+      ]
+    },
+    {
+      "source_line": 1183,
+      "text": "/// dropped, so that a lease file is never removed between being opened and locked.",
+      "marker": "agent_server_store.rs:L1183:C038",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// dropped, so that a lease file is never removed between being opened and locked.",
+      "implementation_symbols": [
+        "lock_installation_leases"
+      ]
+    },
+    {
+      "source_line": 1194,
+      "text": "/// Versions installed before the current one.",
+      "marker": "agent_server_store.rs:L1194:C039",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// Versions installed before the current one.",
+      "implementation_symbols": [
+        "stale_archive_cache_entries"
+      ]
+    },
+    {
+      "source_line": 1196,
+      "text": "/// Lease files without a version. They are left by a failed installation, or by a",
+      "marker": "agent_server_store.rs:L1196:C040",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// Lease files without a version. They are left by a failed installation, or by a",
+      "implementation_symbols": [
+        "stale_archive_cache_entries"
+      ]
+    },
+    {
+      "source_line": 1197,
+      "text": "/// Zed build that removes versions without taking leases.",
+      "marker": "agent_server_store.rs:L1197:C041",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// Zed build that removes versions without taking leases.",
+      "implementation_symbols": [
+        "stale_archive_cache_entries"
+      ]
+    },
+    {
+      "source_line": 1199,
+      "text": "/// Versions that an interrupted cleanup retired but didn't finish deleting.",
+      "marker": "agent_server_store.rs:L1199:C042",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// Versions that an interrupted cleanup retired but didn't finish deleting.",
+      "implementation_symbols": [
+        "stale_archive_cache_entries"
+      ]
+    },
+    {
+      "source_line": 1209,
+      "text": "// These go first so that a version retired again doesn't collide with them.",
+      "marker": "agent_server_store.rs:L1209:C043",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// These go first so that a version retired again doesn't collide with them.",
+      "implementation_symbols": [
+        "remove_stale_versioned_archive_cache_dirs"
+      ]
+    },
+    {
+      "source_line": 1228,
+      "text": "// A version that can't be retired must not keep the others on disk.",
+      "marker": "agent_server_store.rs:L1228:C044",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// A version that can't be retired must not keep the others on disk.",
+      "implementation_symbols": [
+        "remove_unleased_archive_cache_dirs"
+      ]
+    },
+    {
+      "source_line": 1238,
+      "text": "// Launching an agent waits for the lock on the leases, and deleting a version can",
+      "marker": "agent_server_store.rs:L1238:C045",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// Launching an agent waits for the lock on the leases, and deleting a version can",
+      "implementation_symbols": [
+        "remove_unleased_archive_cache_dirs"
+      ]
+    },
+    {
+      "source_line": 1239,
+      "text": "// take a while, so the versions are deleted only after the lock is released.",
+      "marker": "agent_server_store.rs:L1239:C046",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// take a while, so the versions are deleted only after the lock is released.",
+      "implementation_symbols": [
+        "remove_unleased_archive_cache_dirs"
+      ]
+    },
+    {
+      "source_line": 1244,
+      "text": "/// Moves `version_dir` aside unless an agent is still running from it, and returns where",
+      "marker": "agent_server_store.rs:L1244:C047",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// Moves `version_dir` aside unless an agent is still running from it, and returns where",
+      "implementation_symbols": [
+        "retire_unleased_archive_cache_dir"
+      ]
+    },
+    {
+      "source_line": 1245,
+      "text": "/// it was moved to. The installation leases must be locked.",
+      "marker": "agent_server_store.rs:L1245:C048",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// it was moved to. The installation leases must be locked.",
+      "implementation_symbols": [
+        "retire_unleased_archive_cache_dir"
+      ]
+    },
+    {
+      "source_line": 1263,
+      "text": "// A lease file that stays behind is removed as an orphan by a later cleanup.",
+      "marker": "agent_server_store.rs:L1263:C049",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// A lease file that stays behind is removed as an orphan by a later cleanup.",
+      "implementation_symbols": [
+        "retire_unleased_archive_cache_dir"
+      ]
+    },
+    {
+      "source_line": 1304,
+      "text": "/// The installation leases must be locked.",
+      "marker": "agent_server_store.rs:L1304:C050",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// The installation leases must be locked.",
+      "implementation_symbols": [
+        "remove_orphaned_installation_lease"
+      ]
+    },
+    {
+      "source_line": 1310,
+      "text": "// The version is being installed.",
+      "marker": "agent_server_store.rs:L1310:C051",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// The version is being installed.",
+      "implementation_symbols": [
+        "remove_orphaned_installation_lease"
+      ]
+    },
+    {
+      "source_line": 1313,
+      "text": "// The version may have been installed since the lease files were listed.",
+      "marker": "agent_server_store.rs:L1313:C052",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// The version may have been installed since the lease files were listed.",
+      "implementation_symbols": [
+        "remove_orphaned_installation_lease"
+      ]
+    },
+    {
+      "source_line": 1377,
+      "text": "// Only remove directories that predate the current version's directory.",
+      "marker": "agent_server_store.rs:L1377:C053",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// Only remove directories that predate the current version's directory.",
+      "implementation_symbols": [
+        "stale_archive_cache_entries"
+      ]
+    },
+    {
+      "source_line": 1378,
+      "text": "// This avoids racing with a concurrent extraction of a different version",
+      "marker": "agent_server_store.rs:L1378:C054",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// This avoids racing with a concurrent extraction of a different version",
+      "implementation_symbols": [
+        "stale_archive_cache_entries"
+      ]
+    },
+    {
+      "source_line": 1379,
+      "text": "// that finished after we cached the current version's mtime.",
+      "marker": "agent_server_store.rs:L1379:C055",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// that finished after we cached the current version's mtime.",
+      "implementation_symbols": [
+        "stale_archive_cache_entries"
+      ]
+    },
+    {
+      "source_line": 1476,
+      "text": "// Taken before looking for the installation, so that a cleanup in another",
+      "marker": "agent_server_store.rs:L1476:C056",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/native.v",
+      "translated_comment": "// Taken before looking for the installation, so that a cleanup in another",
+      "implementation_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ]
+    },
+    {
+      "source_line": 1477,
+      "text": "// process can't remove it between this check and the agent starting.",
+      "marker": "agent_server_store.rs:L1477:C057",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/native.v",
+      "translated_comment": "// process can't remove it between this check and the agent starting.",
+      "implementation_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ]
+    },
+    {
+      "source_line": 1480,
+      "text": "// Not every file system supports locking. The agent still works without",
+      "marker": "agent_server_store.rs:L1480:C058",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/native.v",
+      "translated_comment": "// Not every file system supports locking. The agent still works without",
+      "implementation_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ]
+    },
+    {
+      "source_line": 1481,
+      "text": "// a lease, and cleanup never removes a version it can't lock.",
+      "marker": "agent_server_store.rs:L1481:C059",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/native.v",
+      "translated_comment": "// a lease, and cleanup never removes a version it can't lock.",
+      "implementation_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ]
+    },
+    {
+      "source_line": 1491,
+      "text": "// Installing replaces the version directory. If another connection or",
+      "marker": "agent_server_store.rs:L1491:C060",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/native.v",
+      "translated_comment": "// Installing replaces the version directory. If another connection or",
+      "implementation_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ]
+    },
+    {
+      "source_line": 1492,
+      "text": "// Zed process installed this version at the same time, it would remove",
+      "marker": "agent_server_store.rs:L1492:C061",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/native.v",
+      "translated_comment": "// Zed process installed this version at the same time, it would remove",
+      "implementation_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ]
+    },
+    {
+      "source_line": 1493,
+      "text": "// the directory that the first agent is already running from.",
+      "marker": "agent_server_store.rs:L1493:C062",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/native.v",
+      "translated_comment": "// the directory that the first agent is already running from.",
+      "implementation_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_archive_command",
+        "run_cleanup"
+      ]
+    },
+    {
+      "source_line": 1648,
+      "text": "// Every project and connection calls this, and concurrent `npm install`s in the same",
+      "marker": "agent_server_store.rs:L1648:C063",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/commands.v",
+      "translated_comment": "// Every project and connection calls this, and concurrent `npm install`s in the same",
+      "implementation_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_npx_command"
+      ]
+    },
+    {
+      "source_line": 1649,
+      "text": "// directory can leave packages half-extracted (e.g. without a package.json).",
+      "marker": "agent_server_store.rs:L1649:C064",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/commands.v",
+      "translated_comment": "// directory can leave packages half-extracted (e.g. without a package.json).",
+      "implementation_symbols": [
+        "ExternalAgentServer.get_command",
+        "ExternalAgentServer.prepare_command",
+        "run_npx_command"
+      ]
+    },
+    {
+      "source_line": 1734,
+      "text": "/// Returns the first top-level package directory in `node_modules` that has no package.json.",
+      "marker": "agent_server_store.rs:L1734:C065",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// Returns the first top-level package directory in `node_modules` that has no package.json.",
+      "implementation_symbols": [
+        "find_incomplete_npm_package"
+      ]
+    },
+    {
+      "source_line": 1735,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1735:C066",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "find_incomplete_npm_package"
+      ]
+    },
+    {
+      "source_line": 1736,
+      "text": "/// Node resolves such a package to `index.js`, so the agent fails to start with",
+      "marker": "agent_server_store.rs:L1736:C067",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// Node resolves such a package to `index.js`, so the agent fails to start with",
+      "implementation_symbols": [
+        "find_incomplete_npm_package"
+      ]
+    },
+    {
+      "source_line": 1737,
+      "text": "/// `ERR_MODULE_NOT_FOUND`. `npm install` doesn't repair this on its own when it trusts its",
+      "marker": "agent_server_store.rs:L1737:C068",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// `ERR_MODULE_NOT_FOUND`. `npm install` doesn't repair this on its own when it trusts its",
+      "implementation_symbols": [
+        "find_incomplete_npm_package"
+      ]
+    },
+    {
+      "source_line": 1738,
+      "text": "/// hidden lockfile (`node_modules/.package-lock.json`) over the package folders.",
+      "marker": "agent_server_store.rs:L1738:C069",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// hidden lockfile (`node_modules/.package-lock.json`) over the package folders.",
+      "implementation_symbols": [
+        "find_incomplete_npm_package"
+      ]
+    },
+    {
+      "source_line": 1771,
+      "text": "// npm keeps metadata and in-progress extractions in dot-prefixed entries.",
+      "marker": "agent_server_store.rs:L1771:C070",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/cache.v",
+      "translated_comment": "// npm keeps metadata and in-progress extractions in dot-prefixed entries.",
+      "implementation_symbols": [
+        "npm_package_dir_entries"
+      ]
+    },
+    {
+      "source_line": 1782,
+      "text": "/// People are using min-release-age more frequently. Which means a fresh registry will likely have",
+      "marker": "agent_server_store.rs:L1782:C071",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// People are using min-release-age more frequently. Which means a fresh registry will likely have",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1783,
+      "text": "/// new package versions than the user can install.",
+      "marker": "agent_server_store.rs:L1783:C072",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// new package versions than the user can install.",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1784,
+      "text": "/// We set the version to now be a ceiling and not an exact pin instead. This allows npm to resolve",
+      "marker": "agent_server_store.rs:L1784:C073",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// We set the version to now be a ceiling and not an exact pin instead. This allows npm to resolve",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1785,
+      "text": "/// the latest version it can find that satisfies the constraint. npm seems to check regularly enough",
+      "marker": "agent_server_store.rs:L1785:C074",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// the latest version it can find that satisfies the constraint. npm seems to check regularly enough",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1786,
+      "text": "/// that new versions are available. This does have a few downsides:",
+      "marker": "agent_server_store.rs:L1786:C075",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// that new versions are available. This does have a few downsides:",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1787,
+      "text": "/// - The user might have an older cached version of the package that satisfies the constraint, until",
+      "marker": "agent_server_store.rs:L1787:C076",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// - The user might have an older cached version of the package that satisfies the constraint, until",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1788,
+      "text": "///   npm checks for updates again.",
+      "marker": "agent_server_store.rs:L1788:C077",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//   npm checks for updates again.",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1789,
+      "text": "/// - The registry args/env may not be valid for the resolved version.",
+      "marker": "agent_server_store.rs:L1789:C078",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// - The registry args/env may not be valid for the resolved version.",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1790,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1790:C079",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1791,
+      "text": "/// This is a best-effort attempt to install a version that works without overriding the user's",
+      "marker": "agent_server_store.rs:L1791:C080",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// This is a best-effort attempt to install a version that works without overriding the user's",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1792,
+      "text": "/// security settings, as the args don't change often. The registry will need to support this better",
+      "marker": "agent_server_store.rs:L1792:C081",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// security settings, as the args don't change often. The registry will need to support this better",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1793,
+      "text": "/// at some point, but until then, this is a best-effort workaround that hopefully solves the issue",
+      "marker": "agent_server_store.rs:L1793:C082",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// at some point, but until then, this is a best-effort workaround that hopefully solves the issue",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1794,
+      "text": "/// for most users.",
+      "marker": "agent_server_store.rs:L1794:C083",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// for most users.",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1795,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1795:C084",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1796,
+      "text": "/// We use npm's hyphen-range syntax (`0.0.0 - <version>`, equivalent to `<=<version>`) instead of",
+      "marker": "agent_server_store.rs:L1796:C085",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// We use npm's hyphen-range syntax (`0.0.0 - <version>`, equivalent to `<=<version>`) instead of",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1797,
+      "text": "/// the more compact `<=<version>` form because on Windows, `npm` is `npm.cmd` (a batch file run by",
+      "marker": "agent_server_store.rs:L1797:C086",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// the more compact `<=<version>` form because on Windows, `npm` is `npm.cmd` (a batch file run by",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1798,
+      "text": "/// cmd.exe), and the quotes our shell builder emits are PowerShell string-literal syntax that PS",
+      "marker": "agent_server_store.rs:L1798:C087",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// cmd.exe), and the quotes our shell builder emits are PowerShell string-literal syntax that PS",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1799,
+      "text": "/// strips during parsing. PS only re-adds CRT-style transport quotes around native command args",
+      "marker": "agent_server_store.rs:L1799:C088",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// strips during parsing. PS only re-adds CRT-style transport quotes around native command args",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1800,
+      "text": "/// containing whitespace, so `package@<=0.25.3` reaches cmd.exe bare and the unquoted `<` is",
+      "marker": "agent_server_store.rs:L1800:C089",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// containing whitespace, so `package@<=0.25.3` reaches cmd.exe bare and the unquoted `<` is",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1801,
+      "text": "/// interpreted as input redirection. See zed-industries/zed#55921.",
+      "marker": "agent_server_store.rs:L1801:C090",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// interpreted as input redirection. See zed-industries/zed#55921.",
+      "implementation_symbols": [
+        "bounded_npm_package_spec"
+      ]
+    },
+    {
+      "source_line": 1884,
+      "text": "/// The default mode to use for this agent.",
+      "marker": "agent_server_store.rs:L1884:C091",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// The default mode to use for this agent.",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_mode"
+      ]
+    },
+    {
+      "source_line": 1885,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1885:C092",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_mode"
+      ]
+    },
+    {
+      "source_line": 1886,
+      "text": "/// Note: Not only all agents support modes.",
+      "marker": "agent_server_store.rs:L1886:C093",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Note: Not all agents support modes.",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_mode"
+      ]
+    },
+    {
+      "source_line": 1887,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1887:C094",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_mode"
+      ]
+    },
+    {
+      "source_line": 1888,
+      "text": "/// Default: None",
+      "marker": "agent_server_store.rs:L1888:C095",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Default: None",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_mode"
+      ]
+    },
+    {
+      "source_line": 1890,
+      "text": "/// Default values for session config options.",
+      "marker": "agent_server_store.rs:L1890:C096",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Default values for session config options.",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_config_options"
+      ]
+    },
+    {
+      "source_line": 1891,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1891:C097",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_config_options"
+      ]
+    },
+    {
+      "source_line": 1892,
+      "text": "/// This is a map from config option ID to the default value for that option.",
+      "marker": "agent_server_store.rs:L1892:C098",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// This is a map from config option ID to the default value for that option.",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_config_options"
+      ]
+    },
+    {
+      "source_line": 1893,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1893:C099",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_config_options"
+      ]
+    },
+    {
+      "source_line": 1894,
+      "text": "/// Default: {}",
+      "marker": "agent_server_store.rs:L1894:C100",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Default: {}",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_config_options"
+      ]
+    },
+    {
+      "source_line": 1896,
+      "text": "/// Favorited values for session config options.",
+      "marker": "agent_server_store.rs:L1896:C101",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Favorited values for session config options.",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.favorite_config_option_values"
+      ]
+    },
+    {
+      "source_line": 1897,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1897:C102",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.favorite_config_option_values"
+      ]
+    },
+    {
+      "source_line": 1898,
+      "text": "/// This is a map from config option ID to a list of favorited value IDs.",
+      "marker": "agent_server_store.rs:L1898:C103",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// This is a map from config option ID to a list of favorited value IDs.",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.favorite_config_option_values"
+      ]
+    },
+    {
+      "source_line": 1899,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1899:C104",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.favorite_config_option_values"
+      ]
+    },
+    {
+      "source_line": 1900,
+      "text": "/// Default: {}",
+      "marker": "agent_server_store.rs:L1900:C105",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Default: {}",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.favorite_config_option_values"
+      ]
+    },
+    {
+      "source_line": 1904,
+      "text": "/// Additional environment variables to pass to the agent.",
+      "marker": "agent_server_store.rs:L1904:C106",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/commands.v",
+      "translated_comment": "// Additional environment variables to pass to the agent.",
+      "implementation_symbols": [
+        "run_archive_command"
+      ]
+    },
+    {
+      "source_line": 1905,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1905:C107",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/commands.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "run_archive_command"
+      ]
+    },
+    {
+      "source_line": 1906,
+      "text": "/// Default: {}",
+      "marker": "agent_server_store.rs:L1906:C108",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/commands.v",
+      "translated_comment": "// Default: {}",
+      "implementation_symbols": [
+        "run_archive_command"
+      ]
+    },
+    {
+      "source_line": 1908,
+      "text": "/// The default mode to use for this agent.",
+      "marker": "agent_server_store.rs:L1908:C109",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// The default mode to use for this agent.",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_mode"
+      ]
+    },
+    {
+      "source_line": 1909,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1909:C110",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_mode"
+      ]
+    },
+    {
+      "source_line": 1910,
+      "text": "/// Note: Not only all agents support modes.",
+      "marker": "agent_server_store.rs:L1910:C111",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Note: Not all agents support modes.",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_mode"
+      ]
+    },
+    {
+      "source_line": 1911,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1911:C112",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_mode"
+      ]
+    },
+    {
+      "source_line": 1912,
+      "text": "/// Default: None",
+      "marker": "agent_server_store.rs:L1912:C113",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Default: None",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_mode"
+      ]
+    },
+    {
+      "source_line": 1914,
+      "text": "/// Default values for session config options.",
+      "marker": "agent_server_store.rs:L1914:C114",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Default values for session config options.",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_config_options"
+      ]
+    },
+    {
+      "source_line": 1915,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1915:C115",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_config_options"
+      ]
+    },
+    {
+      "source_line": 1916,
+      "text": "/// This is a map from config option ID to the default value for that option.",
+      "marker": "agent_server_store.rs:L1916:C116",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// This is a map from config option ID to the default value for that option.",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_config_options"
+      ]
+    },
+    {
+      "source_line": 1917,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1917:C117",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_config_options"
+      ]
+    },
+    {
+      "source_line": 1918,
+      "text": "/// Default: {}",
+      "marker": "agent_server_store.rs:L1918:C118",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Default: {}",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.default_config_options"
+      ]
+    },
+    {
+      "source_line": 1920,
+      "text": "/// Favorited values for session config options.",
+      "marker": "agent_server_store.rs:L1920:C119",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Favorited values for session config options.",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.favorite_config_option_values"
+      ]
+    },
+    {
+      "source_line": 1921,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1921:C120",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.favorite_config_option_values"
+      ]
+    },
+    {
+      "source_line": 1922,
+      "text": "/// This is a map from config option ID to a list of favorited value IDs.",
+      "marker": "agent_server_store.rs:L1922:C121",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// This is a map from config option ID to a list of favorited value IDs.",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.favorite_config_option_values"
+      ]
+    },
+    {
+      "source_line": 1923,
+      "text": "///",
+      "marker": "agent_server_store.rs:L1923:C122",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "//",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.favorite_config_option_values"
+      ]
+    },
+    {
+      "source_line": 1924,
+      "text": "/// Default: {}",
+      "marker": "agent_server_store.rs:L1924:C123",
+      "v_file": "agentserverstore/source_comments.v",
+      "translated_v_file": "agentserverstore/helpers.v",
+      "translated_comment": "// Default: {}",
+      "implementation_symbols": [
+        "CustomAgentServerSettings.favorite_config_option_values"
+      ]
+    }
+  ]
+}

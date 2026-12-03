@@ -1,0 +1,50 @@
+module main
+
+import agentserverstore
+
+// These are measured compiler probes, not expected-pass application code.
+// Public returned borrows are retained only if every local escape is rejected.
+fn invalid_id_ref() &string {
+	id := agentserverstore.new_agent_id('agent'.to_owned())
+	return id.as_ref() // probe id_ref
+}
+
+fn invalid_id_borrow() &string {
+	id := agentserverstore.new_agent_id('agent'.to_owned())
+	return id.borrow() // probe id_borrow
+}
+
+fn invalid_settings_deref() &map[string]agentserverstore.CustomAgentServerSettings {
+	settings := agentserverstore.AllAgentServersSettings{}
+	return settings.deref() // probe settings_deref
+}
+
+fn invalid_settings_deref_mut() &map[string]agentserverstore.CustomAgentServerSettings {
+	mut settings := agentserverstore.AllAgentServersSettings{}
+	return settings.deref_mut() // probe settings_deref_mut
+}
+
+fn invalid_default_options() &map[string]agentserverstore.ConfigOptionValue {
+	settings := agentserverstore.CustomAgentServerSettings{}
+	return settings.default_config_options() // probe default_options
+}
+
+fn invalid_any() &agentserverstore.ExternalAgentServer {
+	agent := agentserverstore.ExternalAgentServer{}
+	return agent.as_any() // probe any
+}
+
+fn invalid_any_mut() &agentserverstore.ExternalAgentServer {
+	mut agent := agentserverstore.ExternalAgentServer{}
+	return agent.as_any_mut() // probe any_mut
+}
+
+fn main() {
+	println(invalid_id_ref().len)
+	println(invalid_id_borrow().len)
+	println(invalid_settings_deref().len)
+	println(invalid_settings_deref_mut().len)
+	println(invalid_default_options().len)
+	println(invalid_any().kind)
+	println(invalid_any_mut().kind)
+}

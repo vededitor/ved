@@ -1,0 +1,8 @@
+module main
+import agentserverstore
+fn invalid_reference() &string {
+	id := agentserverstore.new_agent_id('agent'.to_owned())
+	snapshot := id.as_ref()
+	return &snapshot // expected ownership error
+}
+fn main() { println(*invalid_reference()) }

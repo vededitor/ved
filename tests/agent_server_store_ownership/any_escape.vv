@@ -1,0 +1,7 @@
+module main
+import agentserverstore
+fn invalid_reference() &agentserverstore.ExternalAgentServer {
+	agent := agentserverstore.ExternalAgentServer{}
+	return agent.as_any() // expected ownership error
+}
+fn main() { println(invalid_reference().kind) }

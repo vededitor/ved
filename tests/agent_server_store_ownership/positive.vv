@@ -1,0 +1,26 @@
+module main
+import agentserverstore
+fn release_native(_ u64, _ agentserverstore.ResourceKind, id u64) { assert id == 7 }
+fn release_host(_ u64) {}
+fn consume_command(command agentserverstore.AgentServerCommand) int { return command.path.len }
+fn consume_native(native agentserverstore.Native) u64 { return native.id() }
+fn main() {
+	host := agentserverstore.new_host(0,agentserverstore.NativeApi{release_resource:release_native,release_host:release_host})
+	native := agentserverstore.adopt_native(&host,.environment,7)
+	retained := native.clone()
+	assert native.strong_count() == 2
+	assert consume_native(native) == 7
+	assert retained.id() == 7
+	assert retained.strong_count() == 1
+	command := agentserverstore.AgentServerCommand{path:'agent'.to_owned(),args:['--stdio'.to_owned()]}
+	copy := command.clone()
+	assert consume_command(command) == 5
+	assert copy.path == 'agent' && copy.args[0] == '--stdio'
+	id := agentserverstore.new_agent_id('borrowed'.to_owned())
+	borrowed := &id
+	assert borrowed.str() == 'borrowed'
+	snapshot := id.as_ref()
+	assert snapshot == 'borrowed'
+	assert id.str() == 'borrowed'
+	println('agentserverstore: valid moves, retained Arc clone and scoped borrow passed')
+}

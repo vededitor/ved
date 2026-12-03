@@ -1,0 +1,10 @@
+module main
+import agentserverstore
+fn consume(command agentserverstore.AgentServerCommand) {
+	println(command.path)
+}
+fn main() {
+	command := agentserverstore.AgentServerCommand{path:'agent'.to_owned()}
+	consume(command)
+	println(command.path) // expected ownership error
+}
