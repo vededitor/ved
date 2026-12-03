@@ -139,7 +139,8 @@ pub fn (mut h History) push_empty_transaction(start Global, now i64, mut clock L
 
 pub fn (mut h History) push_undo(id Lamport) {
 	assert h.transaction_depth != 0
-	for op in h.operations {
+	for i in 0 .. h.operations.len {
+		op := &h.operations[i]
 		if op.timestamp() == id && op.is_edit() {
 			h.undo_stack[h.undo_stack.len - 1].transaction.edit_ids << id
 			return

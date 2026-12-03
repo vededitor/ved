@@ -46,6 +46,25 @@ produces the same “gave up waiting” error as the Rust future; sender destruc
 is idempotent, including explicit cancellation followed by collection cleanup.
 Subscription storage is shared, while the buffer holds weak subscription handles.
 
+`Buffer.drop` cancels pending senders and explicitly destroys every owned field.
+The current V compiler treats a custom destructor as a replacement for recursive
+field cleanup, so cancellation alone would retain history and deferred payloads.
+The destructor is idempotent. `into_snapshot` clones the snapshot before consuming
+the buffer so the remaining history and waiters are also destroyed. Incoming
+operation batches, applied operations, and temporary deferred-operation copies
+have explicit scoped cleanup. Arc/Weak checks require exact live-owner counts
+before and after history destruction, deferred delivery, and snapshot extraction.
+
+The subscription core explicitly destroys pending patch batches when its final
+Arc drops. This is necessary because generated aggregate cleanup skips `shared`
+fields. The current shared-wrapper allocation remains a V runtime integration
+limit; the public safe API does not expose its compiler-created wrapper for
+manual reclamation. Pending batch payloads and buffer weak handles are destroyed.
+An empty replacement map header also remains when the snapshot is reset during
+custom destruction. These small runtime allocations are recorded separately from
+the exact Arc/Weak checks for retained text and operation payloads; the port does
+not claim complete allocator-level reclamation under `-gc none`.
+
 ## Dependency boundaries and API adaptations
 
 | Rust dependency or abstraction | V contract |

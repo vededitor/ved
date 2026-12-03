@@ -15,6 +15,7 @@ mut:
 	edit_resolvers    []EditResolver
 	version_resolvers []VersionResolver
 	subscriptions     []arc.Weak[SubscriptionCore]
+	dropped           bool
 }
 
 pub fn Buffer.new(replica_id u16, remote_id BufferId, base_text string) Buffer {
@@ -44,7 +45,12 @@ pub fn (b &Buffer) version() Global { return b.snapshot_value.version_value.clon
 
 pub fn (b &Buffer) snapshot() BufferSnapshot { return b.snapshot_value.clone() }
 
-pub fn (b Buffer) into_snapshot() BufferSnapshot { return b.snapshot_value }
+pub fn (b Buffer) into_snapshot() BufferSnapshot {
+	// A custom destructor owns every remaining field. Retain an independent
+	// snapshot before consuming the buffer so history and waiters are released.
+	defer { drop_owned(b) }
+	return b.snapshot_value.clone()
+}
 
 pub fn (b &Buffer) deref() BufferSnapshot { return b.snapshot_value.clone() }
 
@@ -82,9 +88,11 @@ pub fn (mut b Buffer) set_line_ending(ending LineEnding) {
 }
 
 pub fn (mut b Buffer) apply_ops(operations []Operation) {
-	for operation in operations {
+	defer { drop_owned(operations) }
+	for i in 0 .. operations.len {
+		operation := &operations[i]
 		b.history.push(operation.clone())
-		if b.can_apply_op(&operation) {
+		if b.can_apply_op(operation) {
 			b.apply_op(operation.clone())
 		} else {
 			replica := operation.replica_id()
@@ -96,6 +104,7 @@ pub fn (mut b Buffer) apply_ops(operations []Operation) {
 }
 
 pub fn (mut b Buffer) apply_op(op Operation) {
+	defer { drop_owned(op) }
 	stamp := op.timestamp()
 	if !b.snapshot_value.version_value.observed(stamp) {
 		if op.kind == .edit {
@@ -172,8 +181,11 @@ pub fn (mut b Buffer) flush_deferred_ops() {
 	pending.sort_with_compare(fn (a &Operation, c &Operation) int {
 		return a.timestamp().cmp(c.timestamp())
 	})
-	for operation in pending {
-		if b.can_apply_op(&operation) {
+	ordered := pending
+	defer { drop_owned(ordered) }
+	for i in 0 .. ordered.len {
+		operation := &ordered[i]
+		if b.can_apply_op(operation) {
 			b.apply_op(operation.clone())
 		} else {
 			replica := operation.replica_id()
@@ -379,13 +391,16 @@ pub fn (mut b Buffer) snapshot_with_edits(edits []TextEdit) EditedBufferSnapshot
 	did_edit := edits.len != 0
 	if did_edit {
 		stamp := b.lamport_clock.tick()
-		snapshot.apply_edit_internal(edits, stamp)
+		operation, patch := snapshot.apply_edit_internal(edits, stamp)
+		drop_owned(operation)
+		drop_owned(patch)
 		snapshot.version_value.observe(stamp)
 	}
 	return EditedBufferSnapshot{version, snapshot, did_edit}
 }
 
 pub fn (mut b Buffer) fast_forward(edited EditedBufferSnapshot) {
+	defer { drop_owned(edited) }
 	if b.snapshot_value.version_value.changed_since(&edited.base_version) {
 		panic('buffer cannot be fast-forwarded')
 	}
@@ -394,4 +409,18 @@ pub fn (mut b Buffer) fast_forward(edited EditedBufferSnapshot) {
 }
 
 @[markused]
-pub fn (mut b Buffer) drop() { b.give_up_waiting() }
+pub fn (mut b Buffer) drop() {
+	if b.dropped { return }
+	b.dropped = true
+	b.give_up_waiting()
+	// Custom Drop replaces the compiler's recursive field destructor. Destroy
+	// every owned field explicitly, including retained history/deferred payloads.
+	b.snapshot_value = BufferSnapshot{}
+	b.history = History{}
+	b.deferred_ops = []Operation{}
+	b.deferred_replicas = []u16{}
+	b.edit_resolvers = []EditResolver{}
+	b.version_resolvers = []VersionResolver{}
+	for i in 0 .. b.subscriptions.len { b.subscriptions[i].drop() }
+	b.subscriptions = []arc.Weak[SubscriptionCore]{}
+}

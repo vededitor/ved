@@ -18,6 +18,7 @@ fn main() {
 	check_concurrency()
 	check_waiting()
 	check_shared_ownership()
+	check_buffer_resource_cleanup()
 	check_debug()
 	println('textbuffer: CRDT convergence, deferred operations, undo, anchors, history, Unicode and ownership checks passed')
 }
@@ -237,13 +238,13 @@ fn check_shared_ownership() {
 	text := tb.shared_text('shared'.to_owned())
 	assert text.strong_count() == 1
 	{
-		copy := text.clone()
-		assert copy.strong_count() == 2
-		assert copy.str() == 'shared'
+		shared_copy := text.clone()
+		assert shared_copy.strong_count() == 2
+		assert shared_copy.str() == 'shared'
 	}
 	assert text.strong_count() == 1
 	weak := text.downgrade()
-	assert weak.upgrade() != none
+	assert weak_text_owners(&weak) == 1
 	dead := make_weak()
 	assert dead.upgrade() == none
 	snapshot, text_copy, version := owned_after_buffer_drop()
@@ -270,6 +271,77 @@ fn independent_iterator() tb.Edits {
 fn make_weak() arc.Weak[string] {
 	text := tb.shared_text('temporary'.to_owned())
 	return text.downgrade()
+}
+
+// Upgrading a Weak creates a strong owner. Keep that owner inside this helper
+// so a comparison temporary cannot retain the allocation under observation.
+fn weak_text_owners(weak &arc.Weak[string]) u64 {
+	if owner := weak.upgrade() {
+		defer { drop_owned(owner) }
+		return owner.strong_count() - 1
+	}
+	return 0
+}
+
+fn retained_operation(payload string, timestamp tb.Lamport, version tb.Global) (tb.Operation, arc.Weak[string]) {
+	text := tb.shared_text(payload)
+	weak := text.downgrade()
+	return tb.edit_operation(tb.EditOperation{ timestamp: timestamp, version: version, ranges: [tb.Range[int]{0, 0}], new_text: [text] }), weak
+}
+
+fn history_weak_after_scope() arc.Weak[string] {
+	mut owner := buffer(8, 'original')
+	operation, weak := retained_operation('history payload', tb.Lamport{2, 7}, tb.Global{})
+	owner.history.push(operation)
+	assert weak_text_owners(&weak) == 1
+	return weak
+}
+
+fn check_buffer_resource_cleanup() {
+	mut edited := buffer(8, '')
+	local_edit := edited.edit([edit(0, 0, 'local')])
+	local_weak := local_edit.edit.new_text[0].downgrade()
+	assert weak_text_owners(&local_weak) == 2
+	drop_owned(local_edit)
+	assert weak_text_owners(&local_weak) == 1
+	edited.drop()
+	assert weak_text_owners(&local_weak) == 0
+
+	mut owner := buffer(8, 'original')
+	operation, history_weak := retained_operation('history payload', tb.Lamport{2, 7}, tb.Global{})
+	owner.history.push(operation)
+	assert weak_text_owners(&history_weak) == 1
+	owner.drop()
+	assert weak_text_owners(&history_weak) == 0
+	owner.drop()
+	scoped := history_weak_after_scope()
+	assert weak_text_owners(&scoped) == 0
+
+	mut deferred := buffer(8, '')
+	mut dependency := tb.Global{}
+	dependency.observe(tb.Lamport{1, 7})
+	pending, pending_weak := retained_operation('pending', tb.Lamport{2, 7}, dependency)
+	deferred.apply_ops([pending])
+	assert deferred.deferred_ops_len() == 1
+	assert weak_text_owners(&pending_weak) == 2
+	retained := deferred.into_snapshot()
+	assert retained.text() == ''
+	assert weak_text_owners(&pending_weak) == 0
+
+	mut resolved := buffer(8, '')
+	mut required := tb.Global{}
+	required.observe(tb.Lamport{1, 7})
+	child, child_weak := retained_operation('child', tb.Lamport{2, 7}, required)
+	resolved.apply_ops([child])
+	assert weak_text_owners(&child_weak) == 2
+	parent, parent_weak := retained_operation('parent', tb.Lamport{1, 7}, tb.Global{})
+	resolved.apply_ops([parent])
+	assert resolved.deferred_ops_len() == 0
+	assert weak_text_owners(&child_weak) == 1
+	assert weak_text_owners(&parent_weak) == 1
+	resolved.drop()
+	assert weak_text_owners(&child_weak) == 0
+	assert weak_text_owners(&parent_weak) == 0
 }
 
 fn check_debug() {

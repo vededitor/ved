@@ -41,7 +41,8 @@ pub struct WaitTask {
 // Hosts can await readiness in their executor. A false poll is pending, true
 // completes the translated future, and cancellation preserves its Rust error.
 pub fn (task &WaitTask) poll() !bool {
-	for state in task.states {
+	for i in 0 .. task.states.len {
+		state := &task.states[i]
 		value := state.load()
 		if value == 2 { return error('gave up waiting for ${task.kind}') }
 		if value == 0 { return false }
@@ -109,9 +110,21 @@ mut:
 	batches []PatchBatch
 }
 
-struct SubscriptionCore {
+struct SubscriptionCore implements Drop {
 mut:
-	state shared SubscriptionState
+	state   shared SubscriptionState
+	dropped bool
+}
+
+@[markused]
+fn (mut core SubscriptionCore) drop() {
+	if core.dropped { return }
+	core.dropped = true
+	// Recursive aggregate cleanup skips shared fields. Dispose the owned patch
+	// batches while retaining the shared wrapper for its synchronization protocol.
+	lock core.state {
+		core.state.batches = []PatchBatch{}
+	}
 }
 
 pub struct Subscription implements IClone {
@@ -134,13 +147,16 @@ pub fn (subscriber &Subscription) consume() []PatchBatch {
 }
 
 fn (mut b Buffer) publish(edits []Edit[int]) {
+	defer { drop_owned(edits) }
 	for i := b.subscriptions.len - 1; i >= 0; i-- {
-		if core := b.subscriptions[i].upgrade() {
+		if mut core := b.subscriptions[i].upgrade() {
+			defer { drop_owned(core) }
 			mut value := core.get()
 			lock value.state {
 				value.state.batches << PatchBatch{edits.clone()}
 			}
 		} else {
+			b.subscriptions[i].drop()
 			b.subscriptions.delete(i)
 		}
 	}
