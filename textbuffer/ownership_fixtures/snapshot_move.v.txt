@@ -1,0 +1,9 @@
+module main
+import textbuffer
+fn consume(value textbuffer.BufferSnapshot) { println(value.len()) }
+fn main() {
+	buffer := textbuffer.Buffer.new(8,textbuffer.BufferId.new(1) or {panic(err)},'owned')
+	value := buffer.snapshot().clone()
+	consume(value)
+	println(value.len()) // expected ownership error
+}

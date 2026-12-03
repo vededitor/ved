@@ -1,0 +1,8 @@
+module main
+import textbuffer
+fn invalid() &textbuffer.BufferSnapshot {
+	value := textbuffer.Buffer.new(8,textbuffer.BufferId.new(1) or {panic(err)},'owned')
+	snapshot := value.snapshot()
+	return &snapshot // expected ownership error
+}
+fn main() { println(invalid().text()) }

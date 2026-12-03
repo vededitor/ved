@@ -1,0 +1,9 @@
+module main
+import textbuffer
+fn consume(value textbuffer.Operation) { println(value.timestamp().value) }
+fn main() {
+	mut buffer := textbuffer.Buffer.new(8,textbuffer.BufferId.new(1) or {panic(err)},'')
+	value := buffer.edit([textbuffer.TextEdit{range:textbuffer.Range[int]{0,0},text:'owned'}])
+	consume(value)
+	println(value.timestamp().value) // expected ownership error
+}

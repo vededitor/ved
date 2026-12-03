@@ -1,0 +1,1430 @@
+{
+  "source": "crates/text/src/text.rs",
+  "comments": [
+    {
+      "source_line": 51,
+      "text": "/// The maximum length of a single insertion operation.",
+      "marker": "text.rs:L51:C001",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "push_fragments_for_insertion"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L51-L54",
+      "translated_comment": "Insertions are split at UTF-8 boundaries before a fragment exceeds u32::MAX bytes. Each fragment keeps a relative u32 insertion offset, matching the production Rust limit."
+    },
+    {
+      "source_line": 52,
+      "text": "/// Fragments larger than this will be split into multiple smaller",
+      "marker": "text.rs:L52:C002",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "push_fragments_for_insertion"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L51-L54",
+      "translated_comment": "Insertions are split at UTF-8 boundaries before a fragment exceeds u32::MAX bytes. Each fragment keeps a relative u32 insertion offset, matching the production Rust limit."
+    },
+    {
+      "source_line": 53,
+      "text": "/// fragments. This allows us to use relative `u32` offsets instead of `usize`,",
+      "marker": "text.rs:L53:C003",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "push_fragments_for_insertion"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L51-L54",
+      "translated_comment": "Insertions are split at UTF-8 boundaries before a fragment exceeds u32::MAX bytes. Each fragment keeps a relative u32 insertion offset, matching the production Rust limit."
+    },
+    {
+      "source_line": 54,
+      "text": "/// reducing memory usage.",
+      "marker": "text.rs:L54:C004",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "push_fragments_for_insertion"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L51-L54",
+      "translated_comment": "Insertions are split at UTF-8 boundaries before a fragment exceeds u32::MAX bytes. Each fragment keeps a relative u32 insertion offset, matching the production Rust limit."
+    },
+    {
+      "source_line": 87,
+      "text": "/// Returns Err if `id` is outside of BufferId domain.",
+      "marker": "text.rs:L87:C005",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferId.new"
+      ],
+      "translated_v_file": "textbuffer/types.v",
+      "translated_marker": "text.rs adapted L87-L87",
+      "translated_comment": "Returns Err if `id` is outside of BufferId domain."
+    },
+    {
+      "source_line": 93,
+      "text": "/// Increments this buffer id, returning the old value.",
+      "marker": "text.rs:L93:C006",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferId.next"
+      ],
+      "translated_v_file": "textbuffer/types.v",
+      "translated_marker": "text.rs adapted L93-L94",
+      "translated_comment": "Increments this buffer id, returning the old value.\nSo that's a post-increment operator in disguise."
+    },
+    {
+      "source_line": 94,
+      "text": "/// So that's a post-increment operator in disguise.",
+      "marker": "text.rs:L94:C007",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferId.next"
+      ],
+      "translated_v_file": "textbuffer/types.v",
+      "translated_marker": "text.rs adapted L93-L94",
+      "translated_comment": "Increments this buffer id, returning the old value.\nSo that's a post-increment operator in disguise."
+    },
+    {
+      "source_line": 164,
+      "text": "// Inline the lamports to allow the replica ids to share the same alignment",
+      "marker": "text.rs:L164:C008",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "InsertionSlice.from_fragment"
+      ],
+      "translated_v_file": "textbuffer/types.v",
+      "translated_marker": "text.rs adapted L164-L165",
+      "translated_comment": "InsertionSlice keeps edit and insertion Lamport identities plus a u32 range. The V dependency adapter uses ordinary fields; it preserves the key ordering without promising the Rust packed alignment optimization."
+    },
+    {
+      "source_line": 165,
+      "text": "// saving 4 bytes space edit_id: clock::Lamport,",
+      "marker": "text.rs:L165:C009",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "InsertionSlice.from_fragment"
+      ],
+      "translated_v_file": "textbuffer/types.v",
+      "translated_marker": "text.rs adapted L164-L165",
+      "translated_comment": "InsertionSlice keeps edit and insertion Lamport identities plus a u32 range. The V dependency adapter uses ordinary fields; it preserves the key ordering without promising the Rust packed alignment optimization."
+    },
+    {
+      "source_line": 168,
+      "text": "// insertion_id: clock::Lamport,",
+      "marker": "text.rs:L168:C010",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "InsertionSlice.from_fragment"
+      ],
+      "translated_v_file": "textbuffer/types.v",
+      "translated_marker": "text.rs adapted L168-L168",
+      "translated_comment": "insertion_id: clock::Lamport,"
+    },
+    {
+      "source_line": 225,
+      "text": "// Don't group transactions in tests unless we opt in, because it's a footgun.",
+      "marker": "text.rs:L225:C011",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "History.new"
+      ],
+      "translated_v_file": "textbuffer/history.v",
+      "translated_marker": "text.rs adapted L225-L225",
+      "translated_comment": "Production history groups edits within 300 milliseconds. Test harnesses explicitly set a zero interval; no test-support build changes production defaults."
+    },
+    {
+      "source_line": 357,
+      "text": "/// Differs from `push_transaction` in that it does not clear the redo",
+      "marker": "text.rs:L357:C012",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "History.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/history.v",
+      "translated_marker": "text.rs adapted L357-L367",
+      "translated_comment": "An empty parent transaction retains the redo stack. Remove it with forget if no child edits are merged; normal start/end transactions clear redo before merging edited children."
+    },
+    {
+      "source_line": 358,
+      "text": "/// stack. Intended to be used to create a parent transaction to merge",
+      "marker": "text.rs:L358:C013",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "History.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/history.v",
+      "translated_marker": "text.rs adapted L357-L367",
+      "translated_comment": "An empty parent transaction retains the redo stack. Remove it with forget if no child edits are merged; normal start/end transactions clear redo before merging edited children."
+    },
+    {
+      "source_line": 359,
+      "text": "/// potential child transactions into.",
+      "marker": "text.rs:L359:C014",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "History.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/history.v",
+      "translated_marker": "text.rs adapted L357-L367",
+      "translated_comment": "An empty parent transaction retains the redo stack. Remove it with forget if no child edits are merged; normal start/end transactions clear redo before merging edited children."
+    },
+    {
+      "source_line": 360,
+      "text": "///",
+      "marker": "text.rs:L360:C015",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "History.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/history.v",
+      "translated_marker": "text.rs adapted L357-L367",
+      "translated_comment": "An empty parent transaction retains the redo stack. Remove it with forget if no child edits are merged; normal start/end transactions clear redo before merging edited children."
+    },
+    {
+      "source_line": 361,
+      "text": "/// The caller is responsible for removing it from the undo history using",
+      "marker": "text.rs:L361:C016",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "History.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/history.v",
+      "translated_marker": "text.rs adapted L357-L367",
+      "translated_comment": "An empty parent transaction retains the redo stack. Remove it with forget if no child edits are merged; normal start/end transactions clear redo before merging edited children."
+    },
+    {
+      "source_line": 362,
+      "text": "/// `forget_transaction` if no edits are merged into it. Otherwise, if edits",
+      "marker": "text.rs:L362:C017",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "History.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/history.v",
+      "translated_marker": "text.rs adapted L357-L367",
+      "translated_comment": "An empty parent transaction retains the redo stack. Remove it with forget if no child edits are merged; normal start/end transactions clear redo before merging edited children."
+    },
+    {
+      "source_line": 363,
+      "text": "/// are merged into this transaction, the caller is responsible for ensuring",
+      "marker": "text.rs:L363:C018",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "History.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/history.v",
+      "translated_marker": "text.rs adapted L357-L367",
+      "translated_comment": "An empty parent transaction retains the redo stack. Remove it with forget if no child edits are merged; normal start/end transactions clear redo before merging edited children."
+    },
+    {
+      "source_line": 364,
+      "text": "/// the redo stack is cleared. The easiest way to ensure the redo stack is",
+      "marker": "text.rs:L364:C019",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "History.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/history.v",
+      "translated_marker": "text.rs adapted L357-L367",
+      "translated_comment": "An empty parent transaction retains the redo stack. Remove it with forget if no child edits are merged; normal start/end transactions clear redo before merging edited children."
+    },
+    {
+      "source_line": 365,
+      "text": "/// cleared is to create transactions with the usual `start_transaction` and",
+      "marker": "text.rs:L365:C020",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "History.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/history.v",
+      "translated_marker": "text.rs adapted L357-L367",
+      "translated_comment": "An empty parent transaction retains the redo stack. Remove it with forget if no child edits are merged; normal start/end transactions clear redo before merging edited children."
+    },
+    {
+      "source_line": 366,
+      "text": "/// `end_transaction` methods and merging the resulting transactions into",
+      "marker": "text.rs:L366:C021",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "History.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/history.v",
+      "translated_marker": "text.rs adapted L357-L367",
+      "translated_comment": "An empty parent transaction retains the redo stack. Remove it with forget if no child edits are merged; normal start/end transactions clear redo before merging edited children."
+    },
+    {
+      "source_line": 367,
+      "text": "/// the transaction created by this method",
+      "marker": "text.rs:L367:C022",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "History.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/history.v",
+      "translated_marker": "text.rs adapted L357-L367",
+      "translated_comment": "An empty parent transaction retains the redo stack. Remove it with forget if no child edits are merged; normal start/end transactions clear redo before merging edited children."
+    },
+    {
+      "source_line": 639,
+      "text": "/// Stores information about the indentation of a line (tabs and spaces).",
+      "marker": "text.rs:L639:C023",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LineIndent.from_chunks"
+      ],
+      "translated_v_file": "textbuffer/chunks.v",
+      "translated_marker": "text.rs adapted L639-L639",
+      "translated_comment": "Stores information about the indentation of a line (tabs and spaces)."
+    },
+    {
+      "source_line": 677,
+      "text": "/// Constructs a new `LineIndent` which only contains spaces.",
+      "marker": "text.rs:L677:C024",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LineIndent.spaces"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L677-L677",
+      "translated_comment": "Constructs a new `LineIndent` which only contains spaces."
+    },
+    {
+      "source_line": 686,
+      "text": "/// Constructs a new `LineIndent` which only contains tabs.",
+      "marker": "text.rs:L686:C025",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LineIndent.tabs"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L686-L686",
+      "translated_comment": "Constructs a new `LineIndent` which only contains tabs."
+    },
+    {
+      "source_line": 695,
+      "text": "/// Indicates whether the line is empty.",
+      "marker": "text.rs:L695:C026",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LineIndent.is_line_empty"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L695-L695",
+      "translated_comment": "Indicates whether the line is empty."
+    },
+    {
+      "source_line": 700,
+      "text": "/// Indicates whether the line is blank (contains only whitespace).",
+      "marker": "text.rs:L700:C027",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LineIndent.is_line_blank"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L700-L700",
+      "translated_comment": "Indicates whether the line is blank (contains only whitespace)."
+    },
+    {
+      "source_line": 705,
+      "text": "/// Returns the number of indentation characters (tabs or spaces).",
+      "marker": "text.rs:L705:C028",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LineIndent.raw_len"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L705-L705",
+      "translated_comment": "Returns the number of indentation characters (tabs or spaces)."
+    },
+    {
+      "source_line": 710,
+      "text": "/// Returns the number of indentation characters (tabs or spaces), taking tab size into account.",
+      "marker": "text.rs:L710:C029",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LineIndent.len"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L710-L710",
+      "translated_comment": "Returns the number of indentation characters (tabs or spaces), taking tab size into account."
+    },
+    {
+      "source_line": 988,
+      "text": "// If the current fragment ends before this range, then jump ahead to the first fragment",
+      "marker": "text.rs:L988:C030",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L988-L989",
+      "translated_comment": "Advance the ordered fragment cursor to the first fragment crossing the range start, preserving intervening fragments. Versioned coordinates include only insertions observed by the source version."
+    },
+    {
+      "source_line": 989,
+      "text": "// that extends past the start of this range, reusing any intervening fragments.",
+      "marker": "text.rs:L989:C031",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L988-L989",
+      "translated_comment": "Advance the ordered fragment cursor to the first fragment crossing the range start, preserving intervening fragments. Versioned coordinates include only insertions observed by the source version."
+    },
+    {
+      "source_line": 991,
+      "text": "// If the current fragment has been partially consumed, then consume the rest of it",
+      "marker": "text.rs:L991:C032",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L991-L992",
+      "translated_comment": "When a fragment has already been split, copy its remaining suffix and then advance the original cursor. The retained suffix keeps its insertion offset and locator."
+    },
+    {
+      "source_line": 992,
+      "text": "// and advance to the next fragment before slicing.",
+      "marker": "text.rs:L992:C033",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L991-L992",
+      "translated_comment": "When a fragment has already been split, copy its remaining suffix and then advance the original cursor. The retained suffix keeps its insertion offset and locator."
+    },
+    {
+      "source_line": 1013,
+      "text": "// If we are at the end of a non-concurrent fragment, advance to the next one.",
+      "marker": "text.rs:L1013:C034",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1013-L1013",
+      "translated_comment": "Consume a non-concurrent fragment ending at the insertion boundary before considering simultaneous insertions at that same old offset."
+    },
+    {
+      "source_line": 1027,
+      "text": "// Skip over insertions that are concurrent to this edit, but have a higher lamport",
+      "marker": "text.rs:L1027:C035",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1027-L1028",
+      "translated_comment": "Concurrent insertions with a larger Lamport timestamp precede this insertion. Ordering uses timestamp value and replica ID so delivery order cannot change the resulting text."
+    },
+    {
+      "source_line": 1028,
+      "text": "// timestamp.",
+      "marker": "text.rs:L1028:C036",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1027-L1028",
+      "translated_comment": "Concurrent insertions with a larger Lamport timestamp precede this insertion. Ordering uses timestamp value and replica ID so delivery order cannot change the resulting text."
+    },
+    {
+      "source_line": 1041,
+      "text": "// Preserve any portion of the current fragment that precedes this range.",
+      "marker": "text.rs:L1041:C037",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1041-L1041",
+      "translated_comment": "Preserve the current fragment prefix before the range; give the split prefix a locator between the preceding output and the original fragment."
+    },
+    {
+      "source_line": 1054,
+      "text": "// Insert the new text before any existing fragments within the range.",
+      "marker": "text.rs:L1054:C038",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1054-L1054",
+      "translated_comment": "Insert the new payload before existing fragments in the edited range. Carry one insertion offset across every replacement range in the operation."
+    },
+    {
+      "source_line": 1081,
+      "text": "// Advance through every fragment that intersects this range, marking the intersecting",
+      "marker": "text.rs:L1081:C039",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1081-L1082",
+      "translated_comment": "Visit every fragment intersecting the deleted range. Only fragments observed and visible in the edit source version receive the deletion; concurrent insertions remain intact."
+    },
+    {
+      "source_line": 1082,
+      "text": "// portions as deleted.",
+      "marker": "text.rs:L1082:C040",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1081-L1082",
+      "translated_comment": "Visit every fragment intersecting the deleted range. Only fragments observed and visible in the edit source version receive the deletion; concurrent insertions remain intact."
+    },
+    {
+      "source_line": 1122,
+      "text": "// If the current fragment has been partially consumed, then consume the rest of it",
+      "marker": "text.rs:L1122:C041",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1122-L1123",
+      "translated_comment": "After the last replacement, preserve a partially consumed fragment suffix before copying the remaining unchanged fragments."
+    },
+    {
+      "source_line": 1123,
+      "text": "// and advance to the next fragment before slicing.",
+      "marker": "text.rs:L1123:C042",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.apply_remote_edit"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1122-L1123",
+      "translated_comment": "After the last replacement, preserve a partially consumed fragment suffix before copying the remaining unchanged fragments."
+    },
+    {
+      "source_line": 1156,
+      "text": "// Get all of the insertion slices changed by the given edits.",
+      "marker": "text.rs:L1156:C043",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.fragment_ids_for_edits"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1156-L1156",
+      "translated_comment": "Find insertion slices affected by the requested edit IDs and resolve their current overlapping fragments; split descendants retain the same insertion identity."
+    },
+    {
+      "source_line": 1189,
+      "text": "// Get all of the fragments corresponding to these insertion slices.",
+      "marker": "text.rs:L1189:C044",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.fragment_ids_for_edits"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1189-L1189",
+      "translated_comment": "Resolve insertion slices against the current fragment index and return locator order. Each matching fragment appears once even if affected slices overlap."
+    },
+    {
+      "source_line": 1451,
+      "text": "/// Differs from `push_transaction` in that it does not clear the redo stack.",
+      "marker": "text.rs:L1451:C045",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1452,
+      "text": "/// The caller responsible for",
+      "marker": "text.rs:L1452:C046",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1453,
+      "text": "/// Differs from `push_transaction` in that it does not clear the redo",
+      "marker": "text.rs:L1453:C047",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1454,
+      "text": "/// stack. Intended to be used to create a parent transaction to merge",
+      "marker": "text.rs:L1454:C048",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1455,
+      "text": "/// potential child transactions into.",
+      "marker": "text.rs:L1455:C049",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1456,
+      "text": "///",
+      "marker": "text.rs:L1456:C050",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1457,
+      "text": "/// The caller is responsible for removing it from the undo history using",
+      "marker": "text.rs:L1457:C051",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1458,
+      "text": "/// `forget_transaction` if no edits are merged into it. Otherwise, if edits",
+      "marker": "text.rs:L1458:C052",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1459,
+      "text": "/// are merged into this transaction, the caller is responsible for ensuring",
+      "marker": "text.rs:L1459:C053",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1460,
+      "text": "/// the redo stack is cleared. The easiest way to ensure the redo stack is",
+      "marker": "text.rs:L1460:C054",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1461,
+      "text": "/// cleared is to create transactions with the usual `start_transaction` and",
+      "marker": "text.rs:L1461:C055",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1462,
+      "text": "/// `end_transaction` methods and merging the resulting transactions into",
+      "marker": "text.rs:L1462:C056",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1463,
+      "text": "/// the transaction created by this method",
+      "marker": "text.rs:L1463:C057",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1451-L1463",
+      "translated_comment": "An empty parent transaction retains redo. The caller removes unused parents or uses normal edited transactions to clear redo before merging child transactions into the parent."
+    },
+    {
+      "source_line": 1489,
+      "text": "// get fragment ranges",
+      "marker": "text.rs:L1489:C058",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.edited_ranges_for_edit_ids"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1489-L1489",
+      "translated_comment": "Resolve the affected fragment locators to visible byte ranges; deleted fragments occupy a zero-width range at their current visible offset."
+    },
+    {
+      "source_line": 1509,
+      "text": "// combine adjacent ranges",
+      "marker": "text.rs:L1509:C059",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.edited_ranges_for_edit_ids"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1509-L1509",
+      "translated_comment": "Merge adjacent visible ranges before converting coordinates, including zero-width deleted fragments."
+    },
+    {
+      "source_line": 1526,
+      "text": "// convert to the desired text dimension.",
+      "marker": "text.rs:L1526:C060",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Buffer.edited_ranges_for_edit_ids"
+      ],
+      "translated_v_file": "textbuffer/buffer.v",
+      "translated_marker": "text.rs adapted L1526-L1526",
+      "translated_comment": "Convert each range endpoint through the visible-text summary into the requested byte, Point, PointUtf16, OffsetUtf16 or TextSummary dimension."
+    },
+    {
+      "source_line": 1743,
+      "text": "// Ensure every fragment is ordered by locator in the fragment tree and corresponds",
+      "marker": "text.rs:L1743:C061",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.validate_fragment_index"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L1743-L1744",
+      "translated_comment": "The production adapter exposes validate_fragment_index for checking strictly ordered locators and corresponding insertion index entries. The original test-only random invariant helper is excluded."
+    },
+    {
+      "source_line": 1744,
+      "text": "// to an insertion fragment in the insertions tree.",
+      "marker": "text.rs:L1744:C062",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.validate_fragment_index"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L1743-L1744",
+      "translated_comment": "The production adapter exposes validate_fragment_index for checking strictly ordered locators and corresponding insertion index entries. The original test-only random invariant helper is excluded."
+    },
+    {
+      "source_line": 2316,
+      "text": "/// A function to convert character offsets from e.g. user's `go.mod:22:33` input into byte-offset Point columns.",
+      "marker": "text.rs:L2316:C063",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.point_from_external_input"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L2316-L2316",
+      "translated_comment": "A function to convert character offsets from e.g. user's `go.mod:22:33` input into byte-offset Point columns."
+    },
+    {
+      "source_line": 2369,
+      "text": "/// Returns the line indents in the given row range, exclusive of end row, in reversed order.",
+      "marker": "text.rs:L2369:C064",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.reversed_line_indents_in_row_range"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L2369-L2369",
+      "translated_comment": "Returns the line indents in the given row range, exclusive of end row, in reversed order."
+    },
+    {
+      "source_line": 2387,
+      "text": "// Move the cursor to the start of the last line if it's not empty.",
+      "marker": "text.rs:L2387:C065",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.reversed_line_indents_in_row_range"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L2387-L2387",
+      "translated_comment": "Reverse indentation starts at the beginning of the last requested line, then walks earlier line starts. The end row remains exclusive."
+    },
+    {
+      "source_line": 2497,
+      "text": "// TODO verbose debug because we are seeing is_max return false unexpectedly,",
+      "marker": "text.rs:L2497:C066",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.summaries_for_anchors_with_payload_impl"
+      ],
+      "translated_v_file": "textbuffer/anchors.v",
+      "translated_marker": "text.rs adapted L2497-L2498",
+      "translated_comment": "Anchor resolution validates the insertion timestamp and reports the buffer identity and anchor when it cannot find a matching insertion, including malformed sentinel anchors."
+    },
+    {
+      "source_line": 2498,
+      "text": "// remove this once that is understood and fixed",
+      "marker": "text.rs:L2498:C067",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.summaries_for_anchors_with_payload_impl"
+      ],
+      "translated_v_file": "textbuffer/anchors.v",
+      "translated_marker": "text.rs adapted L2497-L2498",
+      "translated_comment": "Anchor resolution validates the insertion timestamp and reports the buffer identity and anchor when it cannot find a matching insertion, including malformed sentinel anchors."
+    },
+    {
+      "source_line": 2516,
+      "text": "// The cursor's start locator belongs to the preceding fragment.",
+      "marker": "text.rs:L2516:C068",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.summaries_for_anchors_with_payload_impl"
+      ],
+      "translated_v_file": "textbuffer/anchors.v",
+      "translated_marker": "text.rs adapted L2516-L2516",
+      "translated_comment": "The SumTree cursor start refers to the preceding locator. The linear adapter resolves the matching fragment directly and enforces forward order for ordered anchor summaries."
+    },
+    {
+      "source_line": 2651,
+      "text": "/// Returns an anchor range for the given input position range that is anchored to the text in the range.",
+      "marker": "text.rs:L2651:C069",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.anchor_range_inside"
+      ],
+      "translated_v_file": "textbuffer/anchors.v",
+      "translated_marker": "text.rs adapted L2651-L2651",
+      "translated_comment": "Returns an anchor range for the given input position range that is anchored to the text in the range."
+    },
+    {
+      "source_line": 2656,
+      "text": "/// Returns an anchor range for the given input position range that is anchored to the text before and after.",
+      "marker": "text.rs:L2656:C070",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.anchor_range_outside"
+      ],
+      "translated_v_file": "textbuffer/anchors.v",
+      "translated_marker": "text.rs adapted L2656-L2656",
+      "translated_comment": "Returns an anchor range for the given input position range that is anchored to the text before and after."
+    },
+    {
+      "source_line": 2661,
+      "text": "/// Returns an anchor for the given input position that is anchored to the text before the position.",
+      "marker": "text.rs:L2661:C071",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.anchor_before"
+      ],
+      "translated_v_file": "textbuffer/anchors.v",
+      "translated_marker": "text.rs adapted L2661-L2661",
+      "translated_comment": "Returns an anchor for the given input position that is anchored to the text before the position."
+    },
+    {
+      "source_line": 2666,
+      "text": "/// Returns an anchor for the given input position that is anchored to the text after the position.",
+      "marker": "text.rs:L2666:C072",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.anchor_after"
+      ],
+      "translated_v_file": "textbuffer/anchors.v",
+      "translated_marker": "text.rs adapted L2666-L2666",
+      "translated_comment": "Returns an anchor for the given input position that is anchored to the text after the position."
+    },
+    {
+      "source_line": 2694,
+      "text": "// We got a bad offset, likely out of bounds",
+      "marker": "text.rs:L2694:C073",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.anchor_at_offset"
+      ],
+      "translated_v_file": "textbuffer/anchors.v",
+      "translated_marker": "text.rs adapted L2694-L2694",
+      "translated_comment": "An out-of-range byte position clips according to bias and returns the maximum buffer anchor if no fragment remains; valid positions preserve their insertion identity."
+    },
+    {
+      "source_line": 2870,
+      "text": "/// Converts the given sequence of offsets into their corresponding offsets",
+      "marker": "text.rs:L2870:C074",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.offsets_to_version"
+      ],
+      "translated_v_file": "textbuffer/anchors.v",
+      "translated_marker": "text.rs adapted L2870-L2871",
+      "translated_comment": "Converts the given sequence of offsets into their corresponding offsets\nat a prior version of this buffer."
+    },
+    {
+      "source_line": 2871,
+      "text": "/// at a prior version of this buffer.",
+      "marker": "text.rs:L2871:C075",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.offsets_to_version"
+      ],
+      "translated_v_file": "textbuffer/anchors.v",
+      "translated_marker": "text.rs adapted L2870-L2871",
+      "translated_comment": "Converts the given sequence of offsets into their corresponding offsets\nat a prior version of this buffer."
+    },
+    {
+      "source_line": 2901,
+      "text": "/// Visually annotates a position or range with the `Debug` representation of a value. The",
+      "marker": "text.rs:L2901:C076",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.debug"
+      ],
+      "translated_v_file": "textbuffer/debug.v",
+      "translated_marker": "text.rs adapted L2901-L2902",
+      "translated_comment": "Visually annotates a position or range with the `Debug` representation of a value. The\ncallsite of this function is used as a key - previous annotations will be removed."
+    },
+    {
+      "source_line": 2902,
+      "text": "/// callsite of this function is used as a key - previous annotations will be removed.",
+      "marker": "text.rs:L2902:C077",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.debug"
+      ],
+      "translated_v_file": "textbuffer/debug.v",
+      "translated_marker": "text.rs adapted L2901-L2902",
+      "translated_comment": "Visually annotates a position or range with the `Debug` representation of a value. The\ncallsite of this function is used as a key - previous annotations will be removed."
+    },
+    {
+      "source_line": 2913,
+      "text": "/// Visually annotates a position or range with the `Debug` representation of a value. Previous",
+      "marker": "text.rs:L2913:C078",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.debug_with_key"
+      ],
+      "translated_v_file": "textbuffer/debug.v",
+      "translated_marker": "text.rs adapted L2913-L2915",
+      "translated_comment": "Visually annotates a position or range with the `Debug` representation of a value. Previous\ndebug annotations with the same key will be removed. The key is also used to determine the\nannotation's color."
+    },
+    {
+      "source_line": 2914,
+      "text": "/// debug annotations with the same key will be removed. The key is also used to determine the",
+      "marker": "text.rs:L2914:C079",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.debug_with_key"
+      ],
+      "translated_v_file": "textbuffer/debug.v",
+      "translated_marker": "text.rs adapted L2913-L2915",
+      "translated_comment": "Visually annotates a position or range with the `Debug` representation of a value. Previous\ndebug annotations with the same key will be removed. The key is also used to determine the\nannotation's color."
+    },
+    {
+      "source_line": 2915,
+      "text": "/// annotation's color.",
+      "marker": "text.rs:L2915:C080",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "BufferSnapshot.debug_with_key"
+      ],
+      "translated_v_file": "textbuffer/debug.v",
+      "translated_marker": "text.rs adapted L2913-L2915",
+      "translated_comment": "Visually annotates a position or range with the `Debug` representation of a value. Previous\ndebug annotations with the same key will be removed. The key is also used to determine the\nannotation's color."
+    },
+    {
+      "source_line": 2934,
+      "text": "/// A chunk of fragments accumulated by [`FragmentBuilder`]. `Tree` chunks are",
+      "marker": "text.rs:L2934:C081",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FragmentBuilder.new"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L2934-L2937",
+      "translated_comment": "FragmentBuilder consumes an ordered sequence of retained and rewritten fragments. The SumTree placeholder uses independently owned arrays instead of shared tree nodes; this preserves snapshot isolation with different allocation costs."
+    },
+    {
+      "source_line": 2935,
+      "text": "/// subtrees sliced off the previous fragment tree and are kept intact so they",
+      "marker": "text.rs:L2935:C082",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FragmentBuilder.new"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L2934-L2937",
+      "translated_comment": "FragmentBuilder consumes an ordered sequence of retained and rewritten fragments. The SumTree placeholder uses independently owned arrays instead of shared tree nodes; this preserves snapshot isolation with different allocation costs."
+    },
+    {
+      "source_line": 2936,
+      "text": "/// continue to share nodes with it; `Loose` chunks batch individually pushed",
+      "marker": "text.rs:L2936:C083",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FragmentBuilder.new"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L2934-L2937",
+      "translated_comment": "FragmentBuilder consumes an ordered sequence of retained and rewritten fragments. The SumTree placeholder uses independently owned arrays instead of shared tree nodes; this preserves snapshot isolation with different allocation costs."
+    },
+    {
+      "source_line": 2937,
+      "text": "/// fragments so they can be turned into a subtree in one shot.",
+      "marker": "text.rs:L2937:C084",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FragmentBuilder.new"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L2934-L2937",
+      "translated_comment": "FragmentBuilder consumes an ordered sequence of retained and rewritten fragments. The SumTree placeholder uses independently owned arrays instead of shared tree nodes; this preserves snapshot isolation with different allocation costs."
+    },
+    {
+      "source_line": 2972,
+      "text": "// Appending a `Tree` chunk only touches the right spine and grafts the",
+      "marker": "text.rs:L2972:C085",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FragmentBuilder.to_sum_tree"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L2972-L2975",
+      "translated_comment": "The native SumTree would graft Arc-backed subtrees and batch loose fragments. The ordered-array placeholder consumes accumulated fragments without changing order or fragment identities; parallel tree construction belongs to that dependency."
+    },
+    {
+      "source_line": 2973,
+      "text": "// subtree by cloning `Arc`s, so the untouched regions stay shared with",
+      "marker": "text.rs:L2973:C086",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FragmentBuilder.to_sum_tree"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L2972-L2975",
+      "translated_comment": "The native SumTree would graft Arc-backed subtrees and batch loose fragments. The ordered-array placeholder consumes accumulated fragments without changing order or fragment identities; parallel tree construction belongs to that dependency."
+    },
+    {
+      "source_line": 2974,
+      "text": "// the previous fragment tree. `Loose` runs (newly inserted or rewritten",
+      "marker": "text.rs:L2974:C087",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FragmentBuilder.to_sum_tree"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L2972-L2975",
+      "translated_comment": "The native SumTree would graft Arc-backed subtrees and batch loose fragments. The ordered-array placeholder consumes accumulated fragments without changing order or fragment identities; parallel tree construction belongs to that dependency."
+    },
+    {
+      "source_line": 2975,
+      "text": "// fragments) are built in one pass, parallelizing the large ones.",
+      "marker": "text.rs:L2975:C088",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "FragmentBuilder.to_sum_tree"
+      ],
+      "translated_v_file": "textbuffer/editing.v",
+      "translated_marker": "text.rs adapted L2972-L2975",
+      "translated_comment": "The native SumTree would graft Arc-backed subtrees and batch loose fragments. The ordered-array placeholder consumes accumulated fragments without changing order or fragment identities; parallel tree construction belongs to that dependency."
+    },
+    {
+      "source_line": 3437,
+      "text": "/// Turns this point into the next offset in the buffer that comes after this, respecting utf8 boundaries.",
+      "marker": "text.rs:L3437:C089",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "to_next_offset"
+      ],
+      "translated_v_file": "textbuffer/conversions.v",
+      "translated_marker": "text.rs adapted L3437-L3437",
+      "translated_comment": "Advance to the next UTF-8 boundary after the position, clamping at the buffer end."
+    },
+    {
+      "source_line": 3443,
+      "text": "/// Turns this point into the previous offset in the buffer that comes before this, respecting utf8 boundaries.",
+      "marker": "text.rs:L3443:C090",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "to_previous_offset"
+      ],
+      "translated_v_file": "textbuffer/conversions.v",
+      "translated_marker": "text.rs adapted L3443-L3443",
+      "translated_comment": "Move to the preceding UTF-8 boundary, saturating subtraction at the start of the buffer."
+    },
+    {
+      "source_line": 3691,
+      "text": "/// Converts `text` to use this line ending.",
+      "marker": "text.rs:L3691:C091",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LineEnding.apply"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L3691-L3695",
+      "translated_comment": "Detect the first newline before changing line endings. An already matching input transfers ownership unchanged; mixed endings are intentionally not fully normalized in that branch."
+    },
+    {
+      "source_line": 3692,
+      "text": "///",
+      "marker": "text.rs:L3692:C092",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LineEnding.apply"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L3691-L3695",
+      "translated_comment": "Detect the first newline before changing line endings. An already matching input transfers ownership unchanged; mixed endings are intentionally not fully normalized in that branch."
+    },
+    {
+      "source_line": 3693,
+      "text": "/// Detects the existing line ending of `text` first; if it already matches",
+      "marker": "text.rs:L3693:C093",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LineEnding.apply"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L3691-L3695",
+      "translated_comment": "Detect the first newline before changing line endings. An already matching input transfers ownership unchanged; mixed endings are intentionally not fully normalized in that branch."
+    },
+    {
+      "source_line": 3694,
+      "text": "/// `self`, the string is returned unchanged. Mixed line endings are not",
+      "marker": "text.rs:L3694:C094",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LineEnding.apply"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L3691-L3695",
+      "translated_comment": "Detect the first newline before changing line endings. An already matching input transfers ownership unchanged; mixed endings are intentionally not fully normalized in that branch."
+    },
+    {
+      "source_line": 3695,
+      "text": "/// supported: detection is based on the first newline found.",
+      "marker": "text.rs:L3695:C095",
+      "v_file": "textbuffer/source_comments.v",
+      "v_files": [
+        "textbuffer/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LineEnding.apply"
+      ],
+      "translated_v_file": "textbuffer/text.v",
+      "translated_marker": "text.rs adapted L3691-L3695",
+      "translated_comment": "Detect the first newline before changing line endings. An already matching input transfers ownership unchanged; mixed endings are intentionally not fully normalized in that branch."
+    }
+  ]
+}

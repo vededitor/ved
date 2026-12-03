@@ -1,0 +1,8 @@
+module main
+import textbuffer
+fn consume(value textbuffer.SharedText) { println(value.len()) }
+fn main() {
+	value := textbuffer.shared_text('owned'.to_owned())
+	consume(value)
+	println(value.len()) // expected ownership error
+}

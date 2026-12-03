@@ -1,0 +1,11 @@
+module main
+import textbuffer
+fn consume(value textbuffer.Edits) { println(value.len()) }
+fn main() {
+ buffer := textbuffer.Buffer.new(8,textbuffer.BufferId.new(1) or {panic(err)},'owned')
+ snapshot := buffer.snapshot()
+ since := textbuffer.Global{}
+ mut iterator := snapshot.edits_iterator(&since,textbuffer.Range[textbuffer.Anchor]{textbuffer.anchor_min(buffer.remote_id()),textbuffer.anchor_max(buffer.remote_id())})
+ consume(iterator)
+ iterator.next() // expected ownership error
+}

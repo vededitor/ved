@@ -1,0 +1,8 @@
+module main
+import textbuffer
+fn consume(value textbuffer.Buffer) { println(value.replica_id()) }
+fn main() {
+	value := textbuffer.Buffer.new(8,textbuffer.BufferId.new(1) or {panic(err)},'owned')
+	consume(value)
+	println(value.replica_id()) // expected ownership error
+}

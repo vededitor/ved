@@ -1,0 +1,8 @@
+module main
+import textbuffer
+fn invalid() &string {
+	value := textbuffer.shared_text('owned'.to_owned())
+	text := value.text()
+	return &text // expected ownership error
+}
+fn main() { println(invalid()) }

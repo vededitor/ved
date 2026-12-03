@@ -1,0 +1,111 @@
+{
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "compiler_binary_sha256": "89d0fae46b5cd19bb8727dc7ae83c5474440fd5e0e5174827438f3a7bf95af2d",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/60db06178605/zed.v|@vlib|@vmodules"
+  ],
+  "whole_module": {
+    "compiled": true,
+    "all_declarations": true,
+    "flags": [
+      "-no-skip-unused",
+      "-shared"
+    ]
+  },
+  "verified_ownership_rejections": [
+    {
+      "fixture": "textbuffer/ownership_fixtures/shared_move.v.txt",
+      "expected_diagnostic": "use of moved value",
+      "line": 7,
+      "status": "rejected_at_expected_line",
+      "source_sha256": "c2e6d18642db131a1eece011de10b7e123efb336d1d4d159b64227b6e5d23c70"
+    },
+    {
+      "fixture": "textbuffer/ownership_fixtures/buffer_move.v.txt",
+      "expected_diagnostic": "use of moved value",
+      "line": 7,
+      "status": "rejected_at_expected_line",
+      "source_sha256": "86448db56edddf4603ced367a03d078935a2cb482229eb41caf9290f436e2c42"
+    },
+    {
+      "fixture": "textbuffer/ownership_fixtures/operation_move.v.txt",
+      "expected_diagnostic": "use of moved value",
+      "line": 8,
+      "status": "rejected_at_expected_line",
+      "source_sha256": "74a2861073c0c9b855929f1c1a3377c22ade584153a5066a0262ed4a1a4acda0"
+    },
+    {
+      "fixture": "textbuffer/ownership_fixtures/snapshot_move.v.txt",
+      "expected_diagnostic": "use of moved value",
+      "line": 8,
+      "status": "rejected_at_expected_line",
+      "source_sha256": "019cd53763f834fbc5dc1f8d5046a953d295df0093c8640debd6551ccbec98ce"
+    },
+    {
+      "fixture": "textbuffer/ownership_fixtures/live_snapshot_borrow.v.txt",
+      "expected_diagnostic": "cannot move",
+      "line": 7,
+      "status": "rejected_at_expected_line",
+      "source_sha256": "caaf0c15fce0d050458fa17ab44614f9c4471f71aa407f36b818259b2c4e111c"
+    },
+    {
+      "fixture": "textbuffer/ownership_fixtures/iterator_move.v.txt",
+      "expected_diagnostic": "use of moved value",
+      "line": 10,
+      "status": "rejected_at_expected_line",
+      "source_sha256": "ad8ee56327a2111357abe924fe71885a19b1f72c9952aeed1f5184af35ca9b86"
+    },
+    {
+      "fixture": "textbuffer/ownership_fixtures/wait_task_move.v.txt",
+      "expected_diagnostic": "use of moved value",
+      "line": 8,
+      "status": "rejected_at_expected_line",
+      "source_sha256": "b14b167591a5cd0588486031b9840b7e85ba0f94ae6307c8890c56c28a31f6b9"
+    }
+  ],
+  "compiler_reference_probes": [
+    {
+      "fixture": "textbuffer/ownership_fixtures/escape_shared_text.v.txt",
+      "status": "accepted_compiler_gap",
+      "exit_code": 0,
+      "mitigation": "Returned getters and Edits use independent owning values; production does not expose this reference escape."
+    },
+    {
+      "fixture": "textbuffer/ownership_fixtures/escape_snapshot.v.txt",
+      "status": "accepted_compiler_gap",
+      "exit_code": 0,
+      "mitigation": "Returned getters and Edits use independent owning values; production does not expose this reference escape."
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "textbuffer: CRDT convergence, deferred operations, undo, anchors, history, Unicode and ownership checks passed",
+    "binary_sha256": "2459b21464ecc2e076e60e0d9c5fcb748eabc2258b009dd9286621d92a76586c"
+  },
+  "coverage": [
+    "Concurrent same-position insertion ordered by Lamport and replica, and concurrent insertion surviving deletion",
+    "Multi-range replacement convergence, delayed dependencies, duplicate delivery and ordered deferred flushing",
+    "Replicated undo/redo parity and historical text reconstruction",
+    "Stable biased anchors across insertions/deletions, independent snapshots, branches and fast-forward snapshots",
+    "Nested transactions, empty completion preserving redo, empty parent transaction, strict grouping threshold and finalization",
+    "UTF-8 clipping, UTF-16 surrogate boundaries, row/character input, indentation, mutable chunk cursors and CRLF/lone-CR normalization",
+    "Rust Unicode18 context-free lowercase expansion and Point/PointUtf16/OffsetUtf16 edit dimensions",
+    "Oneshot edit/version/anchor readiness, explicit cancellation, repeated cancellation and Buffer destructor cancellation",
+    "SharedText Arc clone counts, scope release, weak expiry and immutable snapshot isolation",
+    "Subscription publication/consumption and stable debug-key occurrence indices"
+  ],
+  "limitations": "Returned-field and iterator loans are not enforced by this compiler, so public getters and iterators return independent owning copies. Rope and SumTree are ordered-array/UTF-8 dependency adapters; complexity and allocation sharing differ. Native executor scheduling is a typed WaitTask.poll boundary. These checks validate the selected text source and dependencies, not a running Zed application."
+}

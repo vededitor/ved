@@ -1,0 +1,9 @@
+module main
+import textbuffer
+fn consume(value textbuffer.WaitTask) { println(value.poll() or {false}) }
+fn main() {
+ mut buffer := textbuffer.Buffer.new(8,textbuffer.BufferId.new(1) or {panic(err)},'owned')
+ task := buffer.wait_for_edits([textbuffer.Lamport{9,8}])
+ consume(task)
+ task.poll() or {false} // expected ownership error
+}
