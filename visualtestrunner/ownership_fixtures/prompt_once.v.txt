@@ -1,0 +1,9 @@
+module main
+import visualtestrunner as vr
+fn main() {
+    host := vr.new_host(1, vr.NativeApi{})
+    handle := vr.adopt_handle(&host, .thread, 1)
+    action := vr.new_prompt_action(host.clone(), vr.ToolCall{})
+    action.run(&handle) or { panic(err) }
+    action.run(&handle) or { panic(err) } // expected-error: use of moved value: `action(?:\.[^`]+)?`(?:;.*)?
+}

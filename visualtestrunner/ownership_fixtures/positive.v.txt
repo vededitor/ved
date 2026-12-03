@@ -1,0 +1,10 @@
+module main
+import visualtestrunner
+fn main() {
+    image := visualtestrunner.Image{width: 1, height: 1, pixels: [[u8(1), 2, 3, 255]!]}
+    clone := image.clone()
+    result := visualtestrunner.compare_images(&image, &clone)
+    assert result.match_percentage == 1
+    assert image.pixels.len == 1
+    assert clone.pixels.len == 1
+}

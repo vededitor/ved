@@ -1,0 +1,8 @@
+module main
+import visualtestrunner as vr
+fn main() {
+    host := vr.new_host(1, vr.NativeApi{})
+    builder := vr.new_window_builder(host, []vr.Handle{}, []vr.Handle{}, .custom_view, false, vr.RenderView{})
+    _ := builder.build(1) or { panic(err) }
+    _ := builder.build(2) or { panic(err) } // expected-error: use of moved value: `builder(?:\.[^`]+)?`(?:;.*)?
+}

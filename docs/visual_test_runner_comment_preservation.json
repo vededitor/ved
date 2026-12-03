@@ -1,0 +1,4111 @@
+{
+  "source": "crates/zed/src/visual_test_runner.rs",
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "// Allow blocking process commands in this binary - it's a synchronous test runner",
+      "marker": "visual_test_runner.rs:L1:C001",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1: Allow blocking process commands in this binary - it's a synchronous test runner",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 4,
+      "text": "//! Visual Test Runner",
+      "marker": "visual_test_runner.rs:L4:C002",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L4: Visual Test Runner",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 5,
+      "text": "//!",
+      "marker": "visual_test_runner.rs:L5:C003",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L5:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 6,
+      "text": "//! This binary runs visual regression tests for Zed's UI. It captures screenshots",
+      "marker": "visual_test_runner.rs:L6:C004",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L6: This binary runs visual regression tests for Zed's UI. It captures screenshots",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 7,
+      "text": "//! of real Zed windows and compares them against baseline images.",
+      "marker": "visual_test_runner.rs:L7:C005",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L7: of real Zed windows and compares them against baseline images.",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 8,
+      "text": "//!",
+      "marker": "visual_test_runner.rs:L8:C006",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L8:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 9,
+      "text": "//! **Note: This tool is macOS-only** because it uses `VisualTestAppContext` which",
+      "marker": "visual_test_runner.rs:L9:C007",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L9: **Note: This tool is macOS-only** because it uses `VisualTestAppContext` which",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 10,
+      "text": "//! depends on the macOS Metal renderer for accurate screenshot capture.",
+      "marker": "visual_test_runner.rs:L10:C008",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L10: depends on the macOS Metal renderer for accurate screenshot capture.",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 11,
+      "text": "//!",
+      "marker": "visual_test_runner.rs:L11:C009",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L11:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 12,
+      "text": "//! ## How It Works",
+      "marker": "visual_test_runner.rs:L12:C010",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L12: ## How It Works",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 13,
+      "text": "//!",
+      "marker": "visual_test_runner.rs:L13:C011",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L13:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 14,
+      "text": "//! This tool uses `VisualTestAppContext` which combines:",
+      "marker": "visual_test_runner.rs:L14:C012",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L14: This tool uses `VisualTestAppContext` which combines:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 15,
+      "text": "//! - Real Metal/compositor rendering for accurate screenshots",
+      "marker": "visual_test_runner.rs:L15:C013",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L15: - Real Metal/compositor rendering for accurate screenshots",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 16,
+      "text": "//! - Deterministic task scheduling via TestDispatcher",
+      "marker": "visual_test_runner.rs:L16:C014",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L16: - Deterministic task scheduling via TestDispatcher",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 17,
+      "text": "//! - Controllable time via `advance_clock` for testing time-based behaviors",
+      "marker": "visual_test_runner.rs:L17:C015",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L17: - Controllable time via `advance_clock` for testing time-based behaviors",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 18,
+      "text": "//!",
+      "marker": "visual_test_runner.rs:L18:C016",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L18:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 19,
+      "text": "//! This approach:",
+      "marker": "visual_test_runner.rs:L19:C017",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L19: This approach:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 20,
+      "text": "//! - Does NOT require Screen Recording permission",
+      "marker": "visual_test_runner.rs:L20:C018",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L20: - Does NOT require Screen Recording permission",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 21,
+      "text": "//! - Does NOT require the window to be visible on screen",
+      "marker": "visual_test_runner.rs:L21:C019",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L21: - Does NOT require the window to be visible on screen",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 22,
+      "text": "//! - Captures raw GPUI output without system window chrome",
+      "marker": "visual_test_runner.rs:L22:C020",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L22: - Captures raw GPUI output without system window chrome",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 23,
+      "text": "//! - Is fully deterministic - tooltips, animations, etc. work reliably",
+      "marker": "visual_test_runner.rs:L23:C021",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L23: - Is fully deterministic - tooltips, animations, etc. work reliably",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 24,
+      "text": "//!",
+      "marker": "visual_test_runner.rs:L24:C022",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L24:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 25,
+      "text": "//! ## Usage",
+      "marker": "visual_test_runner.rs:L25:C023",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L25: ## Usage",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 26,
+      "text": "//!",
+      "marker": "visual_test_runner.rs:L26:C024",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L26:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 27,
+      "text": "//! Run the visual tests:",
+      "marker": "visual_test_runner.rs:L27:C025",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L27: Run the visual tests:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 28,
+      "text": "//!   cargo run -p zed --bin zed-visual-test-runner --features visual-tests",
+      "marker": "visual_test_runner.rs:L28:C026",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L28:   invoke visualtestrunner.runner_main from the native V -ownership launcher",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 29,
+      "text": "//!",
+      "marker": "visual_test_runner.rs:L29:C027",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L29:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 30,
+      "text": "//! Update baseline images (when UI intentionally changes):",
+      "marker": "visual_test_runner.rs:L30:C028",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L30: Update baseline images (when UI intentionally changes):",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 31,
+      "text": "//!   UPDATE_BASELINE=1 cargo run -p zed --bin zed-visual-test-runner --features visual-tests",
+      "marker": "visual_test_runner.rs:L31:C029",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L31:   UPDATE_BASELINE=1 invoke visualtestrunner.runner_main from the native V -ownership launcher",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 32,
+      "text": "//!",
+      "marker": "visual_test_runner.rs:L32:C030",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L32:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 33,
+      "text": "//! ## Environment Variables",
+      "marker": "visual_test_runner.rs:L33:C031",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L33: ## Environment Variables",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 34,
+      "text": "//!",
+      "marker": "visual_test_runner.rs:L34:C032",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L34:",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 35,
+      "text": "//!   UPDATE_BASELINE - Set to update baseline images instead of comparing",
+      "marker": "visual_test_runner.rs:L35:C033",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L35:   UPDATE_BASELINE - Set to update baseline images instead of comparing",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 36,
+      "text": "//!   VISUAL_TEST_OUTPUT_DIR - Directory to save test output (default: target/visual_tests)",
+      "marker": "visual_test_runner.rs:L36:C034",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L36:   VISUAL_TEST_OUTPUT_DIR - Directory to save test output (default: target/visual_tests)",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 38,
+      "text": "// Stub main for non-macOS platforms",
+      "marker": "visual_test_runner.rs:L38:C035",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L38: Stub main for non-macOS platforms",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "runner_main"
+      ]
+    },
+    {
+      "source_line": 47,
+      "text": "// Set ZED_STATELESS early to prevent file system access to real config directories",
+      "marker": "visual_test_runner.rs:L47:C036",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L47: Set ZED_STATELESS early to prevent file system access to real config directories",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "macos_main"
+      ]
+    },
+    {
+      "source_line": 48,
+      "text": "// This must be done before any code accesses zed_env_vars::ZED_STATELESS",
+      "marker": "visual_test_runner.rs:L48:C037",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L48: This must be done before any code accesses zed_env_vars::ZED_STATELESS",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "macos_main"
+      ]
+    },
+    {
+      "source_line": 49,
+      "text": "// SAFETY: We're at the start of main(), before any threads are spawned",
+      "marker": "visual_test_runner.rs:L49:C038",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L49: SAFETY: We're at the start of main(), before any threads are spawned",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "macos_main"
+      ]
+    },
+    {
+      "source_line": 60,
+      "text": "// Create a temporary directory for test files",
+      "marker": "visual_test_runner.rs:L60:C039",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L60: Create a temporary directory for test files",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "macos_main"
+      ]
+    },
+    {
+      "source_line": 61,
+      "text": "// Canonicalize the path to resolve symlinks (on macOS, /var -> /private/var)",
+      "marker": "visual_test_runner.rs:L61:C040",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L61: Canonicalize the path to resolve symlinks (on macOS, /var -> /private/var)",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "macos_main"
+      ]
+    },
+    {
+      "source_line": 62,
+      "text": "// which prevents \"path does not exist\" errors during worktree scanning",
+      "marker": "visual_test_runner.rs:L62:C041",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L62: which prevents \"path does not exist\" errors during worktree scanning",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "macos_main"
+      ]
+    },
+    {
+      "source_line": 63,
+      "text": "// Use keep() to prevent auto-cleanup - background worktree tasks may still be running",
+      "marker": "visual_test_runner.rs:L63:C042",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L63: Use keep() to prevent auto-cleanup - background worktree tasks may still be running",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "macos_main"
+      ]
+    },
+    {
+      "source_line": 64,
+      "text": "// when tests complete, so we let the OS clean up temp directories on process exit",
+      "marker": "visual_test_runner.rs:L64:C043",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L64: when tests complete, so we let the OS clean up temp directories on process exit",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "macos_main"
+      ]
+    },
+    {
+      "source_line": 73,
+      "text": "// Create test files in the real filesystem",
+      "marker": "visual_test_runner.rs:L73:C044",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L73: Create test files in the real filesystem",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "macos_main"
+      ]
+    },
+    {
+      "source_line": 78,
+      "text": "// Note: We don't delete temp_path here because background worktree tasks may still",
+      "marker": "visual_test_runner.rs:L78:C045",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L78: Note: We don't delete temp_path here because background worktree tasks may still",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "macos_main"
+      ]
+    },
+    {
+      "source_line": 79,
+      "text": "// be running. The directory will be cleaned up when the process exits or by the OS.",
+      "marker": "visual_test_runner.rs:L79:C046",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L79: be running. The directory will be cleaned up when the process exits or by the OS.",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "macos_main"
+      ]
+    },
+    {
+      "source_line": 94,
+      "text": "// All macOS-specific imports grouped together",
+      "marker": "visual_test_runner.rs:L94:C047",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L94: All macOS-specific imports grouped together",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 126,
+      "text": "// All macOS-specific constants grouped together",
+      "marker": "visual_test_runner.rs:L126:C048",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L126: All macOS-specific constants grouped together",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 131,
+      "text": "/// Baseline images are stored relative to this file",
+      "marker": "visual_test_runner.rs:L131:C049",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L131: Baseline images are stored relative to this file",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 134,
+      "text": "/// Embedded test image (Zed app icon) for visual tests.",
+      "marker": "visual_test_runner.rs:L134:C050",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L134: Embedded test image (Zed app icon) for visual tests.",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 137,
+      "text": "/// Threshold for image comparison (0.0 to 1.0)",
+      "marker": "visual_test_runner.rs:L137:C051",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L137: Threshold for image comparison (0.0 to 1.0)",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 138,
+      "text": "/// Images must match at least this percentage to pass",
+      "marker": "visual_test_runner.rs:L138:C052",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L138: Images must match at least this percentage to pass",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 141,
+      "text": "/// Tooltip show delay - must match TOOLTIP_SHOW_DELAY in gpui/src/elements/div.rs",
+      "marker": "visual_test_runner.rs:L141:C053",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L141: Tooltip show delay - must match TOOLTIP_SHOW_DELAY in gpui/src/elements/div.rs",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 150,
+      "text": "// Create the visual test context with deterministic task scheduling",
+      "marker": "visual_test_runner.rs:L150:C054",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L150: Create the visual test context with deterministic task scheduling",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 151,
+      "text": "// Use real Assets so that SVG icons render properly",
+      "marker": "visual_test_runner.rs:L151:C055",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L151: Use real Assets so that SVG icons render properly",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 157,
+      "text": "// Load embedded fonts (IBM Plex Sans, Lilex, etc.) so UI renders with correct fonts",
+      "marker": "visual_test_runner.rs:L157:C056",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L157: Load embedded fonts (IBM Plex Sans, Lilex, etc.) so UI renders with correct fonts",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 162,
+      "text": "// Initialize settings store with real default settings (not test settings)",
+      "marker": "visual_test_runner.rs:L162:C057",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L162: Initialize settings store with real default settings (not test settings)",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 163,
+      "text": "// Test settings use Courier font, but we want the real Zed fonts for visual tests",
+      "marker": "visual_test_runner.rs:L163:C058",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L163: Test settings use Courier font, but we want the real Zed fonts for visual tests",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 168,
+      "text": "// Create AppState using the test initialization",
+      "marker": "visual_test_runner.rs:L168:C059",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L168: Create AppState using the test initialization",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 171,
+      "text": "// Set the global app state so settings_ui and other subsystems can find it",
+      "marker": "visual_test_runner.rs:L171:C060",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L171: Set the global app state so settings_ui and other subsystems can find it",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 176,
+      "text": "// Initialize all Zed subsystems",
+      "marker": "visual_test_runner.rs:L176:C061",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L176: Initialize all Zed subsystems",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 228,
+      "text": "// Load default keymaps so tooltips can show keybindings like \"f9\" for ToggleBreakpoint",
+      "marker": "visual_test_runner.rs:L228:C062",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L228: Load default keymaps so tooltips can show keybindings like \"f9\" for ToggleBreakpoint",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 229,
+      "text": "// We load a minimal set of editor keybindings needed for visual tests",
+      "marker": "visual_test_runner.rs:L229:C063",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L229: We load a minimal set of editor keybindings needed for visual tests",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 236,
+      "text": "// Disable agent notifications during visual tests to avoid popup windows",
+      "marker": "visual_test_runner.rs:L236:C064",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L236: Disable agent notifications during visual tests to avoid popup windows",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 247,
+      "text": "// Run until all initialization tasks complete",
+      "marker": "visual_test_runner.rs:L247:C065",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L247: Run until all initialization tasks complete",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 250,
+      "text": "// Open workspace window",
+      "marker": "visual_test_runner.rs:L250:C066",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L250: Open workspace window",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 257,
+      "text": "// Create a project for the workspace",
+      "marker": "visual_test_runner.rs:L257:C067",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L257: Create a project for the workspace",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 294,
+      "text": "// Add the test project as a worktree",
+      "marker": "visual_test_runner.rs:L294:C068",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L294: Add the test project as a worktree",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 304,
+      "text": "// Use block_test to wait for the worktree task",
+      "marker": "visual_test_runner.rs:L304:C069",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L304: Use Context.block to wait for the worktree task",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 305,
+      "text": "// block_test runs both foreground and background tasks, which is needed because",
+      "marker": "visual_test_runner.rs:L305:C070",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L305: Context.block runs both foreground and background tasks, which is needed because",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 306,
+      "text": "// worktree creation spawns foreground tasks via cx.spawn",
+      "marker": "visual_test_runner.rs:L306:C071",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L306: worktree creation spawns foreground tasks via cx.spawn",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 307,
+      "text": "// Allow parking since filesystem operations happen outside the test dispatcher",
+      "marker": "visual_test_runner.rs:L307:C072",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L307: Allow parking since filesystem operations happen outside the test dispatcher",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 315,
+      "text": "// Create and add the project panel",
+      "marker": "visual_test_runner.rs:L315:C073",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L315: Create and add the project panel",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 337,
+      "text": "// Open the project panel",
+      "marker": "visual_test_runner.rs:L337:C074",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L337: Open the project panel",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 346,
+      "text": "// Open main.rs in the editor",
+      "marker": "visual_test_runner.rs:L346:C075",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L346: Open main.rs in the editor",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 383,
+      "text": "// Request a window refresh",
+      "marker": "visual_test_runner.rs:L383:C076",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L383: Request a window refresh",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 391,
+      "text": "// Track test results",
+      "marker": "visual_test_runner.rs:L391:C077",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L391: Track test results",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 396,
+      "text": "// Run Test 1: Project Panel (with project panel visible)",
+      "marker": "visual_test_runner.rs:L396:C078",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L396: Run Test 1: Project Panel (with project panel visible)",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 418,
+      "text": "// Run Test 2: Workspace with Editor",
+      "marker": "visual_test_runner.rs:L418:C079",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L418: Run Test 2: Workspace with Editor",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 421,
+      "text": "// Close project panel for this test",
+      "marker": "visual_test_runner.rs:L421:C080",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L421: Close project panel for this test",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 450,
+      "text": "// Run Test: ThreadItem branch names visual test",
+      "marker": "visual_test_runner.rs:L450:C081",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L450: Run Test: ThreadItem branch names visual test",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 467,
+      "text": "// Run Test 3: Multi-workspace sidebar visual tests",
+      "marker": "visual_test_runner.rs:L467:C082",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L467: Run Test 3: Multi-workspace sidebar visual tests",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 484,
+      "text": "// Run Test 4: Error wrapping visual tests",
+      "marker": "visual_test_runner.rs:L484:C083",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L484: Run Test 4: Error wrapping visual tests",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 501,
+      "text": "// Run Test 5: Agent Thread View tests",
+      "marker": "visual_test_runner.rs:L501:C084",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L501: Run Test 5: Agent Thread View tests",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 521,
+      "text": "// Run Test 6: Breakpoint Hover visual tests",
+      "marker": "visual_test_runner.rs:L521:C085",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L521: Run Test 6: Breakpoint Hover visual tests",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 538,
+      "text": "// Run Test 7: Diff Review Button visual tests",
+      "marker": "visual_test_runner.rs:L538:C086",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L538: Run Test 7: Diff Review Button visual tests",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 555,
+      "text": "// Run Test 8: ThreadItem icon decorations visual tests",
+      "marker": "visual_test_runner.rs:L555:C087",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L555: Run Test 8: ThreadItem icon decorations visual tests",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 573,
+      "text": "// Run Test: Sidebar with duplicate project names",
+      "marker": "visual_test_runner.rs:L573:C088",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L573: Run Test: Sidebar with duplicate project names",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 594,
+      "text": "// Run Test 9: Tool Permissions Settings UI visual test",
+      "marker": "visual_test_runner.rs:L594:C089",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L594: Run Test 9: Tool Permissions Settings UI visual test",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 611,
+      "text": "// Run Test 10: Settings UI sub-page auto-open visual tests",
+      "marker": "visual_test_runner.rs:L611:C090",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L611: Run Test 10: Settings UI sub-page auto-open visual tests",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 628,
+      "text": "// Clean up the main workspace's worktree to stop background scanning tasks",
+      "marker": "visual_test_runner.rs:L628:C091",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L628: Clean up the main workspace's worktree to stop background scanning tasks",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 629,
+      "text": "// This prevents \"root path could not be canonicalized\" errors when main() drops temp_dir",
+      "marker": "visual_test_runner.rs:L629:C092",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L629: This prevents \"root path could not be canonicalized\" errors when main() drops temp_dir",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 645,
+      "text": "// Close the main window",
+      "marker": "visual_test_runner.rs:L645:C093",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L645: Close the main window",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 651,
+      "text": "// Run until all cleanup tasks complete",
+      "marker": "visual_test_runner.rs:L651:C094",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L651: Run until all cleanup tasks complete",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 654,
+      "text": "// Give background tasks time to finish, including scrollbar hide timers (1 second)",
+      "marker": "visual_test_runner.rs:L654:C095",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L654: Give background tasks time to finish, including scrollbar hide timers (1 second)",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 660,
+      "text": "// Print summary",
+      "marker": "visual_test_runner.rs:L660:C096",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L660: Print summary",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "run_visual_tests",
+        "initialize_subsystems",
+        "run_group",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 690,
+      "text": "// Ensure all pending work is done",
+      "marker": "visual_test_runner.rs:L690:C097",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L690: Ensure all pending work is done",
+      "translated_v_file": "visualtestrunner/images.v",
+      "implementation_symbols": [
+        "run_visual_test"
+      ]
+    },
+    {
+      "source_line": 693,
+      "text": "// Refresh the window to ensure it's fully rendered",
+      "marker": "visual_test_runner.rs:L693:C098",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L693: Refresh the window to ensure it's fully rendered",
+      "translated_v_file": "visualtestrunner/images.v",
+      "implementation_symbols": [
+        "run_visual_test"
+      ]
+    },
+    {
+      "source_line": 700,
+      "text": "// Capture the screenshot using direct texture capture",
+      "marker": "visual_test_runner.rs:L700:C099",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L700: Capture the screenshot using direct texture capture",
+      "translated_v_file": "visualtestrunner/images.v",
+      "implementation_symbols": [
+        "run_visual_test"
+      ]
+    },
+    {
+      "source_line": 703,
+      "text": "// Get paths",
+      "marker": "visual_test_runner.rs:L703:C100",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L703: Get paths",
+      "translated_v_file": "visualtestrunner/images.v",
+      "implementation_symbols": [
+        "run_visual_test"
+      ]
+    },
+    {
+      "source_line": 709,
+      "text": "// Ensure output directory exists",
+      "marker": "visual_test_runner.rs:L709:C101",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L709: Ensure output directory exists",
+      "translated_v_file": "visualtestrunner/images.v",
+      "implementation_symbols": [
+        "run_visual_test"
+      ]
+    },
+    {
+      "source_line": 712,
+      "text": "// Always save the current screenshot",
+      "marker": "visual_test_runner.rs:L712:C102",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L712: Always save the current screenshot",
+      "translated_v_file": "visualtestrunner/images.v",
+      "implementation_symbols": [
+        "run_visual_test"
+      ]
+    },
+    {
+      "source_line": 717,
+      "text": "// Update the baseline",
+      "marker": "visual_test_runner.rs:L717:C103",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L717: Update the baseline",
+      "translated_v_file": "visualtestrunner/images.v",
+      "implementation_symbols": [
+        "run_visual_test"
+      ]
+    },
+    {
+      "source_line": 726,
+      "text": "// Compare with baseline",
+      "marker": "visual_test_runner.rs:L726:C104",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L726: Compare with baseline",
+      "translated_v_file": "visualtestrunner/images.v",
+      "implementation_symbols": [
+        "run_visual_test"
+      ]
+    },
+    {
+      "source_line": 746,
+      "text": "// Save diff image",
+      "marker": "visual_test_runner.rs:L746:C105",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L746: Save diff image",
+      "translated_v_file": "visualtestrunner/images.v",
+      "implementation_symbols": [
+        "run_visual_test"
+      ]
+    },
+    {
+      "source_line": 761,
+      "text": "// Get the workspace root (where Cargo.toml is)",
+      "marker": "visual_test_runner.rs:L761:C106",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L761: Get the workspace root (where Cargo.toml is)",
+      "translated_v_file": "visualtestrunner/images.v",
+      "implementation_symbols": [
+        "get_baseline_path",
+        "rust_parent"
+      ]
+    },
+    {
+      "source_line": 808,
+      "text": "// Semi-transparent green for matching pixels",
+      "marker": "visual_test_runner.rs:L808:C107",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L808: Semi-transparent green for matching pixels",
+      "translated_v_file": "visualtestrunner/images.v",
+      "implementation_symbols": [
+        "compare_images"
+      ]
+    },
+    {
+      "source_line": 811,
+      "text": "// Bright red for differing pixels",
+      "marker": "visual_test_runner.rs:L811:C108",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L811: Bright red for differing pixels",
+      "translated_v_file": "visualtestrunner/images.v",
+      "implementation_symbols": [
+        "compare_images"
+      ]
+    },
+    {
+      "source_line": 839,
+      "text": "// Create src directory",
+      "marker": "visual_test_runner.rs:L839:C109",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L839: Create src directory",
+      "translated_v_file": "visualtestrunner/fixtures.v",
+      "implementation_symbols": [
+        "create_test_files"
+      ]
+    },
+    {
+      "source_line": 843,
+      "text": "// Create main.rs",
+      "marker": "visual_test_runner.rs:L843:C110",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L843: Create main.rs",
+      "translated_v_file": "visualtestrunner/fixtures.v",
+      "implementation_symbols": [
+        "create_test_files"
+      ]
+    },
+    {
+      "source_line": 885,
+      "text": "// Create lib.rs",
+      "marker": "visual_test_runner.rs:L885:C111",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L885: Create lib.rs",
+      "translated_v_file": "visualtestrunner/fixtures.v",
+      "implementation_symbols": [
+        "create_test_files"
+      ]
+    },
+    {
+      "source_line": 907,
+      "text": "// Create utils.rs",
+      "marker": "visual_test_runner.rs:L907:C112",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L907: Create utils.rs",
+      "translated_v_file": "visualtestrunner/fixtures.v",
+      "implementation_symbols": [
+        "create_test_files"
+      ]
+    },
+    {
+      "source_line": 934,
+      "text": "// Create Cargo.toml",
+      "marker": "visual_test_runner.rs:L934:C113",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L934: Create Cargo.toml",
+      "translated_v_file": "visualtestrunner/fixtures.v",
+      "implementation_symbols": [
+        "create_test_files"
+      ]
+    },
+    {
+      "source_line": 945,
+      "text": "// Create README.md",
+      "marker": "visual_test_runner.rs:L945:C114",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L945: Create README.md",
+      "translated_v_file": "visualtestrunner/fixtures.v",
+      "implementation_symbols": [
+        "create_test_files"
+      ]
+    },
+    {
+      "source_line": 977,
+      "text": "// Use the real filesystem instead of FakeFs so we can access actual files on disk",
+      "marker": "visual_test_runner.rs:L977:C115",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L977: Use the real filesystem instead of FakeFs so we can access actual files on disk",
+      "translated_v_file": "visualtestrunner/app.v",
+      "implementation_symbols": [
+        "init_app_state"
+      ]
+    },
+    {
+      "source_line": 1008,
+      "text": "/// Runs visual tests for breakpoint hover states in the editor gutter.",
+      "marker": "visual_test_runner.rs:L1008:C116",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1008: Runs visual tests for breakpoint hover states in the editor gutter.",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1009,
+      "text": "///",
+      "marker": "visual_test_runner.rs:L1009:C117",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1009:",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1010,
+      "text": "/// This test captures three states:",
+      "marker": "visual_test_runner.rs:L1010:C118",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1010: This test captures three states:",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1011,
+      "text": "/// 1. Gutter with line numbers, no breakpoint hover (baseline)",
+      "marker": "visual_test_runner.rs:L1011:C119",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1011: 1. Gutter with line numbers, no breakpoint hover (baseline)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1012,
+      "text": "/// 2. Gutter with breakpoint hover indicator (gray circle)",
+      "marker": "visual_test_runner.rs:L1012:C120",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1012: 2. Gutter with breakpoint hover indicator (gray circle)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1013,
+      "text": "/// 3. Gutter with breakpoint hover AND tooltip",
+      "marker": "visual_test_runner.rs:L1013:C121",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1013: 3. Gutter with breakpoint hover AND tooltip",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1020,
+      "text": "// Create a temporary directory with a simple test file",
+      "marker": "visual_test_runner.rs:L1020:C122",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1020: Create a temporary directory with a simple test file",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1027,
+      "text": "// Create a simple file with a few lines",
+      "marker": "visual_test_runner.rs:L1027:C123",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1027: Create a simple file with a few lines",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1038,
+      "text": "// Create a small window - just big enough to show gutter and a few lines",
+      "marker": "visual_test_runner.rs:L1038:C124",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1038: Create a small window - just big enough to show gutter and a few lines",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1045,
+      "text": "// Create project",
+      "marker": "visual_test_runner.rs:L1045:C125",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1045: Create project",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1062,
+      "text": "// Open workspace window",
+      "marker": "visual_test_runner.rs:L1062:C126",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1062: Open workspace window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1083,
+      "text": "// Add the project as a worktree",
+      "marker": "visual_test_runner.rs:L1083:C127",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1083: Add the project as a worktree",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1100,
+      "text": "// Open the test file",
+      "marker": "visual_test_runner.rs:L1100:C128",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1100: Open the test file",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1125,
+      "text": "// Wait for the editor to fully load",
+      "marker": "visual_test_runner.rs:L1125:C129",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1125: Wait for the editor to fully load",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1131,
+      "text": "// Refresh window",
+      "marker": "visual_test_runner.rs:L1131:C130",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1131: Refresh window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1138,
+      "text": "// Test 1: Gutter visible with line numbers, no breakpoint hover",
+      "marker": "visual_test_runner.rs:L1138:C131",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1138: Test 1: Gutter visible with line numbers, no breakpoint hover",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1146,
+      "text": "// Test 2: Breakpoint hover indicator (circle) visible",
+      "marker": "visual_test_runner.rs:L1146:C132",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1146: Test 2: Breakpoint hover indicator (circle) visible",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1147,
+      "text": "// The gutter is on the left side. We need to position the mouse over the gutter area",
+      "marker": "visual_test_runner.rs:L1147:C133",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1147: The gutter is on the left side. We need to position the mouse over the gutter area",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1148,
+      "text": "// for line 1. The breakpoint indicator appears in the leftmost part of the gutter.",
+      "marker": "visual_test_runner.rs:L1148:C134",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1148: for line 1. The breakpoint indicator appears in the leftmost part of the gutter.",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1149,
+      "text": "//",
+      "marker": "visual_test_runner.rs:L1149:C135",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1149:",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1150,
+      "text": "// The breakpoint hover requires multiple steps:",
+      "marker": "visual_test_runner.rs:L1150:C136",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1150: The breakpoint hover requires multiple steps:",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1151,
+      "text": "// 1. Draw to register mouse listeners",
+      "marker": "visual_test_runner.rs:L1151:C137",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1151: 1. Draw to register mouse listeners",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1152,
+      "text": "// 2. Mouse move to trigger gutter_hovered and create GutterHoverButton",
+      "marker": "visual_test_runner.rs:L1152:C138",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1152: 2. Mouse move to trigger gutter_hovered and create GutterHoverButton",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1153,
+      "text": "// 3. Wait 200ms for is_active to become true",
+      "marker": "visual_test_runner.rs:L1153:C139",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1153: 3. Wait 200ms for is_active to become true",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1154,
+      "text": "// 4. Draw again to render the indicator",
+      "marker": "visual_test_runner.rs:L1154:C140",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1154: 4. Draw again to render the indicator",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1155,
+      "text": "//",
+      "marker": "visual_test_runner.rs:L1155:C141",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1155:",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1156,
+      "text": "// The gutter_position should be in the gutter area to trigger the gutter hover button.",
+      "marker": "visual_test_runner.rs:L1156:C142",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1156: The gutter_position should be in the gutter area to trigger the gutter hover button.",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1157,
+      "text": "// The button_position should be directly over the breakpoint icon button for tooltip hover.",
+      "marker": "visual_test_runner.rs:L1157:C143",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1157: The button_position should be directly over the breakpoint icon button for tooltip hover.",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1158,
+      "text": "// Based on debug output: button is at origin=(3.12, 66.5) with size=(14, 16)",
+      "marker": "visual_test_runner.rs:L1158:C144",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1158: Based on debug output: button is at origin=(3.12, 66.5) with size=(14, 16)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1160,
+      "text": "// Center of the breakpoint button",
+      "marker": "visual_test_runner.rs:L1160:C145",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1160: Center of the breakpoint button",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1162,
+      "text": "// Step 1: Initial draw to register mouse listeners",
+      "marker": "visual_test_runner.rs:L1162:C146",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1162: Step 1: Initial draw to register mouse listeners",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1168,
+      "text": "// Step 2: Simulate mouse move into gutter area",
+      "marker": "visual_test_runner.rs:L1168:C147",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1168: Step 2: Simulate mouse move into gutter area",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1176,
+      "text": "// Step 3: Advance clock past 200ms debounce",
+      "marker": "visual_test_runner.rs:L1176:C148",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1176: Step 3: Advance clock past 200ms debounce",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1180,
+      "text": "// Step 4: Draw again to pick up the indicator state change",
+      "marker": "visual_test_runner.rs:L1180:C149",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1180: Step 4: Draw again to pick up the indicator state change",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1186,
+      "text": "// Step 5: Another mouse move to keep hover state active",
+      "marker": "visual_test_runner.rs:L1186:C150",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1186: Step 5: Another mouse move to keep hover state active",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1194,
+      "text": "// Step 6: Final draw",
+      "marker": "visual_test_runner.rs:L1194:C151",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1194: Step 6: Final draw",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1207,
+      "text": "// Test 3: Breakpoint hover with tooltip visible",
+      "marker": "visual_test_runner.rs:L1207:C152",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1207: Test 3: Breakpoint hover with tooltip visible",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1208,
+      "text": "// The tooltip delay is 500ms (TOOLTIP_SHOW_DELAY constant)",
+      "marker": "visual_test_runner.rs:L1208:C153",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1208: The tooltip delay is 500ms (TOOLTIP_SHOW_DELAY constant)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1209,
+      "text": "// We need to position the mouse directly over the breakpoint button for the tooltip to show.",
+      "marker": "visual_test_runner.rs:L1209:C154",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1209: We need to position the mouse directly over the breakpoint button for the tooltip to show.",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1210,
+      "text": "// The button hitbox is approximately at (3.12, 66.5) with size (14, 16).",
+      "marker": "visual_test_runner.rs:L1210:C155",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1210: The button hitbox is approximately at (3.12, 66.5) with size (14, 16).",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1212,
+      "text": "// Move mouse directly over the button to trigger tooltip hover",
+      "marker": "visual_test_runner.rs:L1212:C156",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1212: Move mouse directly over the button to trigger tooltip hover",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1220,
+      "text": "// Draw to register the button's tooltip hover listener",
+      "marker": "visual_test_runner.rs:L1220:C157",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1220: Draw to register the button's tooltip hover listener",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1226,
+      "text": "// Move mouse over button again to trigger tooltip scheduling",
+      "marker": "visual_test_runner.rs:L1226:C158",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1226: Move mouse over button again to trigger tooltip scheduling",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1234,
+      "text": "// Advance clock past TOOLTIP_SHOW_DELAY (500ms)",
+      "marker": "visual_test_runner.rs:L1234:C159",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1234: Advance clock past TOOLTIP_SHOW_DELAY (500ms)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1238,
+      "text": "// Draw to render the tooltip",
+      "marker": "visual_test_runner.rs:L1238:C160",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1238: Draw to render the tooltip",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1244,
+      "text": "// Refresh window",
+      "marker": "visual_test_runner.rs:L1244:C161",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1244: Refresh window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1258,
+      "text": "// Clean up: remove worktrees to stop background scanning",
+      "marker": "visual_test_runner.rs:L1258:C162",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1258: Clean up: remove worktrees to stop background scanning",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1274,
+      "text": "// Close the window",
+      "marker": "visual_test_runner.rs:L1274:C163",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1274: Close the window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1282,
+      "text": "// Give background tasks time to finish",
+      "marker": "visual_test_runner.rs:L1282:C164",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1282: Give background tasks time to finish",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1288,
+      "text": "// Return combined result",
+      "marker": "visual_test_runner.rs:L1288:C165",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1288: Return combined result",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_breakpoint_hover_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1297,
+      "text": "/// Runs visual tests for the settings UI sub-page auto-open feature.",
+      "marker": "visual_test_runner.rs:L1297:C166",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1297: Runs visual tests for the settings UI sub-page auto-open feature.",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1298,
+      "text": "///",
+      "marker": "visual_test_runner.rs:L1298:C167",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1298:",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1299,
+      "text": "/// This test verifies that when opening settings via OpenSettingsAt with a path",
+      "marker": "visual_test_runner.rs:L1299:C168",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1299: This test verifies that when opening settings via OpenSettingsAt with a path",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1300,
+      "text": "/// that maps to a single SubPageLink, the sub-page is automatically opened.",
+      "marker": "visual_test_runner.rs:L1300:C169",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1300: that maps to a single SubPageLink, the sub-page is automatically opened.",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1301,
+      "text": "///",
+      "marker": "visual_test_runner.rs:L1301:C170",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1301:",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1302,
+      "text": "/// This test captures two states:",
+      "marker": "visual_test_runner.rs:L1302:C171",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1302: This test captures two states:",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1303,
+      "text": "/// 1. Settings opened with a path that maps to multiple items (no auto-open)",
+      "marker": "visual_test_runner.rs:L1303:C172",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1303: 1. Settings opened with a path that maps to multiple items (no auto-open)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1304,
+      "text": "/// 2. Settings opened with a path that maps to a single SubPageLink (auto-opens sub-page)",
+      "marker": "visual_test_runner.rs:L1304:C173",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1304: 2. Settings opened with a path that maps to a single SubPageLink (auto-opens sub-page)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1311,
+      "text": "// Create a workspace window for dispatching actions",
+      "marker": "visual_test_runner.rs:L1311:C174",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1311: Create a workspace window for dispatching actions",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1355,
+      "text": "// Test 1: Open settings with a path that maps to multiple items (e.g., \"agent\")",
+      "marker": "visual_test_runner.rs:L1355:C175",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1355: Test 1: Open settings with a path that maps to multiple items (e.g., \"agent\")",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1356,
+      "text": "// This should NOT auto-open a sub-page since multiple items match",
+      "marker": "visual_test_runner.rs:L1356:C176",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1356: This should NOT auto-open a sub-page since multiple items match",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1371,
+      "text": "// Find the settings window",
+      "marker": "visual_test_runner.rs:L1371:C177",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1371: Find the settings window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1380,
+      "text": "// Refresh and capture screenshot",
+      "marker": "visual_test_runner.rs:L1380:C178",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1380: Refresh and capture screenshot",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1393,
+      "text": "// Close the settings window",
+      "marker": "visual_test_runner.rs:L1393:C179",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1393: Close the settings window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1400,
+      "text": "// Test 2: Open settings with a path that maps to a single SubPageLink",
+      "marker": "visual_test_runner.rs:L1400:C180",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1400: Test 2: Open settings with a path that maps to a single SubPageLink",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1401,
+      "text": "// \"edit_predictions.providers\" maps to the \"Configure Providers\" SubPageLink",
+      "marker": "visual_test_runner.rs:L1401:C181",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1401: \"edit_predictions.providers\" maps to the \"Configure Providers\" SubPageLink",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1402,
+      "text": "// This should auto-open the sub-page",
+      "marker": "visual_test_runner.rs:L1402:C182",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1402: This should auto-open the sub-page",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1417,
+      "text": "// Find the new settings window",
+      "marker": "visual_test_runner.rs:L1417:C183",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1417: Find the new settings window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1426,
+      "text": "// Refresh and capture screenshot",
+      "marker": "visual_test_runner.rs:L1426:C184",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1426: Refresh and capture screenshot",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1439,
+      "text": "// Clean up: close the settings window",
+      "marker": "visual_test_runner.rs:L1439:C185",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1439: Clean up: close the settings window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1446,
+      "text": "// Clean up: close the workspace window",
+      "marker": "visual_test_runner.rs:L1446:C186",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1446: Clean up: close the workspace window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1453,
+      "text": "// Give background tasks time to finish",
+      "marker": "visual_test_runner.rs:L1453:C187",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1453: Give background tasks time to finish",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1459,
+      "text": "// Return combined result",
+      "marker": "visual_test_runner.rs:L1459:C188",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1459: Return combined result",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_settings_ui_subpage_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1468,
+      "text": "/// Runs visual tests for the diff review button in git diff views.",
+      "marker": "visual_test_runner.rs:L1468:C189",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1468: Runs visual tests for the diff review button in git diff views.",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1469,
+      "text": "///",
+      "marker": "visual_test_runner.rs:L1469:C190",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1469:",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1470,
+      "text": "/// This test captures three states:",
+      "marker": "visual_test_runner.rs:L1470:C191",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1470: This test captures three states:",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1471,
+      "text": "/// 1. Diff view with feature flag enabled (button visible)",
+      "marker": "visual_test_runner.rs:L1471:C192",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1471: 1. Diff view with feature flag enabled (button visible)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1472,
+      "text": "/// 2. Diff view with feature flag disabled (no button)",
+      "marker": "visual_test_runner.rs:L1472:C193",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1472: 2. Diff view with feature flag disabled (no button)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1473,
+      "text": "/// 3. Regular editor with feature flag enabled (no button - only shows in diff views)",
+      "marker": "visual_test_runner.rs:L1473:C194",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1473: 3. Regular editor with feature flag enabled (no button - only shows in diff views)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1480,
+      "text": "// Create a temporary directory with test files and a real git repo",
+      "marker": "visual_test_runner.rs:L1480:C195",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1480: Create a temporary directory with test files and a real git repo",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1487,
+      "text": "// Initialize a real git repository",
+      "marker": "visual_test_runner.rs:L1487:C196",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1487: Initialize a real git repository",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1493,
+      "text": "// Configure git user for commits",
+      "marker": "visual_test_runner.rs:L1493:C197",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1493: Configure git user for commits",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1503,
+      "text": "// Create a test file with original content",
+      "marker": "visual_test_runner.rs:L1503:C198",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1503: Create a test file with original content",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1507,
+      "text": "// Commit the original file",
+      "marker": "visual_test_runner.rs:L1507:C199",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1507: Commit the original file",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1517,
+      "text": "// Modify the file to create a diff",
+      "marker": "visual_test_runner.rs:L1517:C200",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1517: Modify the file to create a diff",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1525,
+      "text": "// Create window for the diff view - sized to show just the editor",
+      "marker": "visual_test_runner.rs:L1525:C201",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1525: Create window for the diff view - sized to show just the editor",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1532,
+      "text": "// Create project",
+      "marker": "visual_test_runner.rs:L1532:C202",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1532: Create project",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1549,
+      "text": "// Add the test directory as a worktree",
+      "marker": "visual_test_runner.rs:L1549:C203",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1549: Add the test directory as a worktree",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1562,
+      "text": "// Wait for worktree to be fully scanned and git status to be detected",
+      "marker": "visual_test_runner.rs:L1562:C204",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1562: Wait for worktree to be fully scanned and git status to be detected",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1568,
+      "text": "// Test 1: Diff view with feature flag enabled",
+      "marker": "visual_test_runner.rs:L1568:C205",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1568: Test 1: Diff view with feature flag enabled",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1569,
+      "text": "// Enable the feature flag",
+      "marker": "visual_test_runner.rs:L1569:C206",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1569: Enable the feature flag",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1594,
+      "text": "// Create and add the ProjectDiff using the public deploy_at method",
+      "marker": "visual_test_runner.rs:L1594:C207",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1594: Create and add the ProjectDiff using the public deploy_at method",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1601,
+      "text": "// Wait for diff to render",
+      "marker": "visual_test_runner.rs:L1601:C208",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1601: Wait for diff to render",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1607,
+      "text": "// Refresh window",
+      "marker": "visual_test_runner.rs:L1607:C209",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1607: Refresh window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1614,
+      "text": "// Capture Test 1: Diff with flag enabled",
+      "marker": "visual_test_runner.rs:L1614:C210",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1614: Capture Test 1: Diff with flag enabled",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1622,
+      "text": "// Test 2: Diff view with feature flag disabled",
+      "marker": "visual_test_runner.rs:L1622:C211",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1622: Test 2: Diff view with feature flag disabled",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1623,
+      "text": "// Disable the feature flag",
+      "marker": "visual_test_runner.rs:L1623:C212",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1623: Disable the feature flag",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1628,
+      "text": "// Refresh window",
+      "marker": "visual_test_runner.rs:L1628:C213",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1628: Refresh window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1638,
+      "text": "// Capture Test 2: Diff with flag disabled",
+      "marker": "visual_test_runner.rs:L1638:C214",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1638: Capture Test 2: Diff with flag disabled",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1646,
+      "text": "// Test 3: Regular editor with flag enabled (should NOT show button)",
+      "marker": "visual_test_runner.rs:L1646:C215",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1646: Test 3: Regular editor with flag enabled (should NOT show button)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1647,
+      "text": "// Re-enable the feature flag",
+      "marker": "visual_test_runner.rs:L1647:C216",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1647: Re-enable the feature flag",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1652,
+      "text": "// Create a new window with just a regular editor",
+      "marker": "visual_test_runner.rs:L1652:C217",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1652: Create a new window with just a regular editor",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1673,
+      "text": "// Open a regular file (not a diff view)",
+      "marker": "visual_test_runner.rs:L1673:C218",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1673: Open a regular file (not a diff view)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1696,
+      "text": "// Wait for file to open",
+      "marker": "visual_test_runner.rs:L1696:C219",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1696: Wait for file to open",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1702,
+      "text": "// Refresh window",
+      "marker": "visual_test_runner.rs:L1702:C220",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1702: Refresh window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1709,
+      "text": "// Capture Test 3: Regular editor with flag enabled (no button)",
+      "marker": "visual_test_runner.rs:L1709:C221",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1709: Capture Test 3: Regular editor with flag enabled (no button)",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1717,
+      "text": "// Test 4: Show the diff review overlay on the regular editor",
+      "marker": "visual_test_runner.rs:L1717:C222",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1717: Test 4: Show the diff review overlay on the regular editor",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1720,
+      "text": "// Get the first editor from the workspace",
+      "marker": "visual_test_runner.rs:L1720:C223",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1720: Get the first editor from the workspace",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1730,
+      "text": "// Wait for overlay to render",
+      "marker": "visual_test_runner.rs:L1730:C224",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1730: Wait for overlay to render",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1736,
+      "text": "// Refresh window",
+      "marker": "visual_test_runner.rs:L1736:C225",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1736: Refresh window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1743,
+      "text": "// Capture Test 4: Regular editor with overlay shown",
+      "marker": "visual_test_runner.rs:L1743:C226",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1743: Capture Test 4: Regular editor with overlay shown",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1751,
+      "text": "// Test 5: Type text into the diff review prompt and submit it",
+      "marker": "visual_test_runner.rs:L1751:C227",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1751: Test 5: Type text into the diff review prompt and submit it",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1752,
+      "text": "// First, get the prompt editor from the overlay and type some text",
+      "marker": "visual_test_runner.rs:L1752:C228",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1752: First, get the prompt editor from the overlay and type some text",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1758,
+      "text": "// Get the prompt editor from the overlay and insert text",
+      "marker": "visual_test_runner.rs:L1758:C229",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1758: Get the prompt editor from the overlay and insert text",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1773,
+      "text": "// Wait for text to be inserted",
+      "marker": "visual_test_runner.rs:L1773:C230",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1773: Wait for text to be inserted",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1779,
+      "text": "// Refresh window",
+      "marker": "visual_test_runner.rs:L1779:C231",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1779: Refresh window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1786,
+      "text": "// Capture Test 5: Diff review overlay with typed text",
+      "marker": "visual_test_runner.rs:L1786:C232",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1786: Capture Test 5: Diff review overlay with typed text",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1794,
+      "text": "// Test 6: Submit a comment to store it locally",
+      "marker": "visual_test_runner.rs:L1794:C233",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1794: Test 6: Submit a comment to store it locally",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1800,
+      "text": "// Submit the comment that was typed in test 5",
+      "marker": "visual_test_runner.rs:L1800:C234",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1800: Submit the comment that was typed in test 5",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1807,
+      "text": "// Wait for comment to be stored",
+      "marker": "visual_test_runner.rs:L1807:C235",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1807: Wait for comment to be stored",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1813,
+      "text": "// Refresh window",
+      "marker": "visual_test_runner.rs:L1813:C236",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1813: Refresh window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1820,
+      "text": "// Capture Test 6: Overlay with one stored comment",
+      "marker": "visual_test_runner.rs:L1820:C237",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1820: Capture Test 6: Overlay with one stored comment",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1828,
+      "text": "// Test 7: Add more comments to show multiple comments expanded",
+      "marker": "visual_test_runner.rs:L1828:C238",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1828: Test 7: Add more comments to show multiple comments expanded",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1834,
+      "text": "// Add second comment",
+      "marker": "visual_test_runner.rs:L1834:C239",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1834: Add second comment",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1842,
+      "text": "// Add third comment",
+      "marker": "visual_test_runner.rs:L1842:C240",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1842: Add third comment",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1854,
+      "text": "// Wait for comments to be stored",
+      "marker": "visual_test_runner.rs:L1854:C241",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1854: Wait for comments to be stored",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1860,
+      "text": "// Refresh window",
+      "marker": "visual_test_runner.rs:L1860:C242",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1860: Refresh window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1867,
+      "text": "// Capture Test 7: Overlay with multiple comments expanded",
+      "marker": "visual_test_runner.rs:L1867:C243",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1867: Capture Test 7: Overlay with multiple comments expanded",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1875,
+      "text": "// Test 8: Collapse the comments section",
+      "marker": "visual_test_runner.rs:L1875:C244",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1875: Test 8: Collapse the comments section",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1881,
+      "text": "// Toggle collapse using the public method",
+      "marker": "visual_test_runner.rs:L1881:C245",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1881: Toggle collapse using the public method",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1888,
+      "text": "// Wait for UI to update",
+      "marker": "visual_test_runner.rs:L1888:C246",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1888: Wait for UI to update",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1894,
+      "text": "// Refresh window",
+      "marker": "visual_test_runner.rs:L1894:C247",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1894: Refresh window",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1901,
+      "text": "// Capture Test 8: Comments collapsed",
+      "marker": "visual_test_runner.rs:L1901:C248",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1901: Capture Test 8: Comments collapsed",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1909,
+      "text": "// Clean up: remove worktrees to stop background scanning",
+      "marker": "visual_test_runner.rs:L1909:C249",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1909: Clean up: remove worktrees to stop background scanning",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1925,
+      "text": "// Close windows",
+      "marker": "visual_test_runner.rs:L1925:C250",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1925: Close windows",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1937,
+      "text": "// Give background tasks time to finish",
+      "marker": "visual_test_runner.rs:L1937:C251",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1937: Give background tasks time to finish",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1943,
+      "text": "// Return combined result",
+      "marker": "visual_test_runner.rs:L1943:C252",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1943: Return combined result",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1955,
+      "text": "// Combine results: if any test updated a baseline, return BaselineUpdated;",
+      "marker": "visual_test_runner.rs:L1955:C253",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1955: Combine results: if any test updated a baseline, return BaselineUpdated;",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1956,
+      "text": "// otherwise return Passed. The exhaustive match ensures the compiler",
+      "marker": "visual_test_runner.rs:L1956:C254",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1956: otherwise return Passed. The exhaustive match ensures the compiler",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1957,
+      "text": "// verifies we handle all TestResult variants.",
+      "marker": "visual_test_runner.rs:L1957:C255",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1957: verifies we handle all TestResult variants.",
+      "translated_v_file": "visualtestrunner/editor_scenarios.v",
+      "implementation_symbols": [
+        "run_diff_review_visual_tests"
+      ]
+    },
+    {
+      "source_line": 1967,
+      "text": "/// A stub AgentServer for visual testing that returns a pre-programmed connection.",
+      "marker": "visual_test_runner.rs:L1967:C256",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L1967: A stub AgentServer for visual testing that returns a pre-programmed connection.",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "new_stub_agent_server"
+      ]
+    },
+    {
+      "source_line": 2014,
+      "text": "// Create a temporary directory with the test image",
+      "marker": "visual_test_runner.rs:L2014:C257",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2014: Create a temporary directory with the test image",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2015,
+      "text": "// Canonicalize to resolve symlinks (on macOS, /var -> /private/var)",
+      "marker": "visual_test_runner.rs:L2015:C258",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2015: Canonicalize to resolve symlinks (on macOS, /var -> /private/var)",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2016,
+      "text": "// Use keep() to prevent auto-cleanup - we'll clean up manually after stopping background tasks",
+      "marker": "visual_test_runner.rs:L2016:C259",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2016: Use keep() to prevent auto-cleanup - we'll clean up manually after stopping background tasks",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2025,
+      "text": "// Create a project with the test image",
+      "marker": "visual_test_runner.rs:L2025:C260",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2025: Create a project with the test image",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2042,
+      "text": "// Add the test directory as a worktree",
+      "marker": "visual_test_runner.rs:L2042:C261",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2042: Add the test directory as a worktree",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2058,
+      "text": "// Create the necessary entities for the ReadFileTool",
+      "marker": "visual_test_runner.rs:L2058:C262",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2058: Create the necessary entities for the ReadFileTool",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2061,
+      "text": "// Create the ReadFileTool",
+      "marker": "visual_test_runner.rs:L2061:C263",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2061: Create the ReadFileTool",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2064,
+      "text": "// Create a test event stream to capture tool output",
+      "marker": "visual_test_runner.rs:L2064:C264",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2064: Create a test event stream to capture tool output",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2067,
+      "text": "// Run the real ReadFileTool to get the actual image content",
+      "marker": "visual_test_runner.rs:L2067:C265",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2067: Run the real ReadFileTool to get the actual image content",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2090,
+      "text": "// Collect the events from the tool execution",
+      "marker": "visual_test_runner.rs:L2090:C266",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2090: Collect the events from the tool execution",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2118,
+      "text": "// Create stub connection with the real tool output",
+      "marker": "visual_test_runner.rs:L2118:C267",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2118: Create stub connection with the real tool output",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2131,
+      "text": "// Create a window sized for the agent panel",
+      "marker": "visual_test_runner.rs:L2131:C268",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2131: Create a window sized for the agent panel",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2158,
+      "text": "// Load the AgentPanel",
+      "marker": "visual_test_runner.rs:L2158:C269",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2158: Load the AgentPanel",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2183,
+      "text": "// Inject the stub server and open the stub thread",
+      "marker": "visual_test_runner.rs:L2183:C270",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2183: Inject the stub server and open the stub thread",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2192,
+      "text": "// Get the thread view and send a message",
+      "marker": "visual_test_runner.rs:L2192:C271",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2192: Get the thread view and send a message",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2206,
+      "text": "// Send the message to trigger the image response",
+      "marker": "visual_test_runner.rs:L2206:C272",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2206: Send the message to trigger the image response",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2218,
+      "text": "// Get the tool call ID for expanding later",
+      "marker": "visual_test_runner.rs:L2218:C273",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2218: Get the tool call ID for expanding later",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2237,
+      "text": "// Capture the COLLAPSED state",
+      "marker": "visual_test_runner.rs:L2237:C274",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2237: Capture the COLLAPSED state",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2245,
+      "text": "// Now expand the tool call so the image is visible",
+      "marker": "visual_test_runner.rs:L2245:C275",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2245: Now expand the tool call so the image is visible",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2258,
+      "text": "// Capture the EXPANDED state",
+      "marker": "visual_test_runner.rs:L2258:C276",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2258: Capture the EXPANDED state",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2266,
+      "text": "// Remove the worktree from the project to stop background scanning tasks",
+      "marker": "visual_test_runner.rs:L2266:C277",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2266: Remove the worktree from the project to stop background scanning tasks",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2267,
+      "text": "// This prevents \"root path could not be canonicalized\" errors when we clean up",
+      "marker": "visual_test_runner.rs:L2267:C278",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2267: This prevents \"root path could not be canonicalized\" errors when we clean up",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2283,
+      "text": "// Close the window",
+      "marker": "visual_test_runner.rs:L2283:C279",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2283: Close the window",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2284,
+      "text": "// Note: This may cause benign \"editor::scroll window not found\" errors from scrollbar",
+      "marker": "visual_test_runner.rs:L2284:C280",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2284: Note: This may cause benign \"editor::scroll window not found\" errors from scrollbar",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2285,
+      "text": "// auto-hide timers that were scheduled before the window was closed. These errors",
+      "marker": "visual_test_runner.rs:L2285:C281",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2285: auto-hide timers that were scheduled before the window was closed. These errors",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2286,
+      "text": "// don't affect test results.",
+      "marker": "visual_test_runner.rs:L2286:C282",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2286: don't affect test results.",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2292,
+      "text": "// Run until all cleanup tasks complete",
+      "marker": "visual_test_runner.rs:L2292:C283",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2292: Run until all cleanup tasks complete",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2295,
+      "text": "// Give background tasks time to finish, including scrollbar hide timers (1 second)",
+      "marker": "visual_test_runner.rs:L2295:C284",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2295: Give background tasks time to finish, including scrollbar hide timers (1 second)",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2301,
+      "text": "// Note: We don't delete temp_path here because background worktree tasks may still",
+      "marker": "visual_test_runner.rs:L2301:C285",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2301: Note: We don't delete temp_path here because background worktree tasks may still",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2302,
+      "text": "// be running. The directory will be cleaned up when the process exits.",
+      "marker": "visual_test_runner.rs:L2302:C286",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2302: be running. The directory will be cleaned up when the process exits.",
+      "translated_v_file": "visualtestrunner/agent_scenario.v",
+      "implementation_symbols": [
+        "run_agent_thread_view_test",
+        "collect_tool_events",
+        "PromptAction.run"
+      ]
+    },
+    {
+      "source_line": 2312,
+      "text": "/// Visual test for the Tool Permissions Settings UI page",
+      "marker": "visual_test_runner.rs:L2312:C287",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2312: Visual test for the Tool Permissions Settings UI page",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2313,
+      "text": "///",
+      "marker": "visual_test_runner.rs:L2313:C288",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2313:",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2314,
+      "text": "/// Takes a screenshot showing the tool config page with matched patterns and verdict.",
+      "marker": "visual_test_runner.rs:L2314:C289",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2314: Takes a screenshot showing the tool config page with matched patterns and verdict.",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2326,
+      "text": "// Set up tool permissions with \"hi\" as both always_deny and always_allow for terminal",
+      "marker": "visual_test_runner.rs:L2326:C290",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2326: Set up tool permissions with \"hi\" as both always_deny and always_allow for terminal",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2347,
+      "text": "// Create a minimal workspace to dispatch the settings action from",
+      "marker": "visual_test_runner.rs:L2347:C291",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2347: Create a minimal workspace to dispatch the settings action from",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2391,
+      "text": "// Dispatch the OpenSettingsAt action to open settings at the tool_permissions path",
+      "marker": "visual_test_runner.rs:L2391:C292",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2391: Dispatch the OpenSettingsAt action to open settings at the tool_permissions path",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2406,
+      "text": "// Give the settings window time to open and render",
+      "marker": "visual_test_runner.rs:L2406:C293",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2406: Give the settings window time to open and render",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2412,
+      "text": "// Find the settings window - it should be the newest window (last in the list)",
+      "marker": "visual_test_runner.rs:L2412:C294",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2412: Find the settings window - it should be the newest window (last in the list)",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2420,
+      "text": "// Navigate to the tool permissions sub-page using the public API",
+      "marker": "visual_test_runner.rs:L2420:C295",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2420: Navigate to the tool permissions sub-page using the public API",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2433,
+      "text": "// Give the sub-page time to render",
+      "marker": "visual_test_runner.rs:L2433:C296",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2433: Give the sub-page time to render",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2439,
+      "text": "// Now navigate into a specific tool (Terminal) to show the tool config page",
+      "marker": "visual_test_runner.rs:L2439:C297",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2439: Now navigate into a specific tool (Terminal) to show the tool config page",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2456,
+      "text": "// Give the tool config page time to render",
+      "marker": "visual_test_runner.rs:L2456:C298",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2456: Give the tool config page time to render",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2462,
+      "text": "// Refresh and redraw so the \"Test Your Rules\" input is present",
+      "marker": "visual_test_runner.rs:L2462:C299",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2462: Refresh and redraw so the \"Test Your Rules\" input is present",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2475,
+      "text": "// Focus the first tab stop in the window (the \"Test Your Rules\" editor",
+      "marker": "visual_test_runner.rs:L2475:C300",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2475: Focus the first tab stop in the window (the \"Test Your Rules\" editor",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2476,
+      "text": "// has tab_index(0) and tab_stop(true)) and type \"hi\" into it.",
+      "marker": "visual_test_runner.rs:L2476:C301",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2476: has tab_index(0) and tab_stop(true)) and type \"hi\" into it.",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2485,
+      "text": "// Let the UI update with the matched patterns",
+      "marker": "visual_test_runner.rs:L2485:C302",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2485: Let the UI update with the matched patterns",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2491,
+      "text": "// Refresh and redraw",
+      "marker": "visual_test_runner.rs:L2491:C303",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2491: Refresh and redraw",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2504,
+      "text": "// Save screenshot: Tool config page with \"hi\" typed and matched patterns visible",
+      "marker": "visual_test_runner.rs:L2504:C304",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2504: Save screenshot: Tool config page with \"hi\" typed and matched patterns visible",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2516,
+      "text": "// Clean up - close the settings window",
+      "marker": "visual_test_runner.rs:L2516:C305",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2516: Clean up - close the settings window",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2522,
+      "text": "// Close the workspace window",
+      "marker": "visual_test_runner.rs:L2522:C306",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2522: Close the workspace window",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2530,
+      "text": "// Give background tasks time to finish",
+      "marker": "visual_test_runner.rs:L2530:C307",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2530: Give background tasks time to finish",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2536,
+      "text": "// Return success - we're just capturing screenshots, not comparing baselines",
+      "marker": "visual_test_runner.rs:L2536:C308",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2536: Return success - we're just capturing screenshots, not comparing baselines",
+      "translated_v_file": "visualtestrunner/settings_capture.v",
+      "implementation_symbols": [
+        "run_tool_permissions_visual_tests"
+      ]
+    },
+    {
+      "source_line": 2546,
+      "text": "// Create temporary directories to act as worktrees for active workspaces",
+      "marker": "visual_test_runner.rs:L2546:C309",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2546: Create temporary directories to act as worktrees for active workspaces",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2556,
+      "text": "// Create both projects upfront so we can build both workspaces during",
+      "marker": "visual_test_runner.rs:L2556:C310",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2556: Create both projects upfront so we can build both workspaces during",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2557,
+      "text": "// window creation, before the MultiWorkspace entity exists.",
+      "marker": "visual_test_runner.rs:L2557:C311",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2557: window creation, before the MultiWorkspace entity exists.",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2558,
+      "text": "// This avoids a re-entrant read panic that occurs when Workspace::new",
+      "marker": "visual_test_runner.rs:L2558:C312",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2558: This avoids a re-entrant read panic that occurs when Workspace::new",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2559,
+      "text": "// tries to access the window root (MultiWorkspace) while it's being updated.",
+      "marker": "visual_test_runner.rs:L2559:C313",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2559: tries to access the window root (MultiWorkspace) while it's being updated.",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2598,
+      "text": "// Open a MultiWorkspace window with both workspaces created at construction time",
+      "marker": "visual_test_runner.rs:L2598:C314",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2598: Open a MultiWorkspace window with both workspaces created at construction time",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2627,
+      "text": "// Add worktree to workspace 1 (index 0) so it shows as \"private-test-remote\"",
+      "marker": "visual_test_runner.rs:L2627:C315",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2627: Add worktree to workspace 1 (index 0) so it shows as \"private-test-remote\"",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2646,
+      "text": "// Add worktree to workspace 2 (index 1) so it shows as \"zed\"",
+      "marker": "visual_test_runner.rs:L2646:C316",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2646: Add worktree to workspace 2 (index 1) so it shows as \"zed\"",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2665,
+      "text": "// Switch to workspace 1 so it's highlighted as active (index 0)",
+      "marker": "visual_test_runner.rs:L2665:C317",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2665: Switch to workspace 1 so it's highlighted as active (index 0)",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2675,
+      "text": "// Create the sidebar outside the MultiWorkspace update to avoid a",
+      "marker": "visual_test_runner.rs:L2675:C318",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2675: Create the sidebar outside the MultiWorkspace update to avoid a",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2676,
+      "text": "// re-entrant read panic (Sidebar::new reads the MultiWorkspace).",
+      "marker": "visual_test_runner.rs:L2676:C319",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2676: re-entrant read panic (Sidebar::new reads the MultiWorkspace).",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2692,
+      "text": "// Save test threads to the ThreadStore for each workspace",
+      "marker": "visual_test_runner.rs:L2692:C320",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2692: Save test threads to the ThreadStore for each workspace",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2770,
+      "text": "// Open the sidebar",
+      "marker": "visual_test_runner.rs:L2770:C321",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2770: Open the sidebar",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2777,
+      "text": "// Let rendering settle",
+      "marker": "visual_test_runner.rs:L2777:C322",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2777: Let rendering settle",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2783,
+      "text": "// Refresh the window",
+      "marker": "visual_test_runner.rs:L2783:C323",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2783: Refresh the window",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2790,
+      "text": "// Capture: sidebar open with active workspaces and recent projects",
+      "marker": "visual_test_runner.rs:L2790:C324",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2790: Capture: sidebar open with active workspaces and recent projects",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2798,
+      "text": "// Clean up worktrees",
+      "marker": "visual_test_runner.rs:L2798:C325",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2798: Clean up worktrees",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 2816,
+      "text": "// Close the window",
+      "marker": "visual_test_runner.rs:L2816:C326",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L2816: Close the window",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_multi_workspace_sidebar_visual_tests",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 3331,
+      "text": "/// Helper to create a project, add a worktree at the given path, and return the project.",
+      "marker": "visual_test_runner.rs:L3331:C327",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3331: Helper to create a project, add a worktree at the given path, and return the project.",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "create_project_with_worktree"
+      ]
+    },
+    {
+      "source_line": 3419,
+      "text": "// Create the sidebar outside the MultiWorkspace update to avoid a",
+      "marker": "visual_test_runner.rs:L3419:C328",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3419: Create the sidebar outside the MultiWorkspace update to avoid a",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "open_sidebar_test_window",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 3420,
+      "text": "// re-entrant read panic (Sidebar::new reads the MultiWorkspace).",
+      "marker": "visual_test_runner.rs:L3420:C329",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3420: re-entrant read panic (Sidebar::new reads the MultiWorkspace).",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "open_sidebar_test_window",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 3438,
+      "text": "// Open the sidebar",
+      "marker": "visual_test_runner.rs:L3438:C330",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3438: Open the sidebar",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "open_sidebar_test_window",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 3445,
+      "text": "// Let rendering settle",
+      "marker": "visual_test_runner.rs:L3445:C331",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3445: Let rendering settle",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "open_sidebar_test_window",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 3451,
+      "text": "// Refresh the window",
+      "marker": "visual_test_runner.rs:L3451:C332",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3451: Refresh the window",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "open_sidebar_test_window",
+        "WindowBuilder.build"
+      ]
+    },
+    {
+      "source_line": 3504,
+      "text": "// Create directory structure where every leaf directory is named \"zed\" but",
+      "marker": "visual_test_runner.rs:L3504:C333",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3504: Create directory structure where every leaf directory is named \"zed\" but",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3505,
+      "text": "// lives at a distinct path. This lets us test that the sidebar correctly",
+      "marker": "visual_test_runner.rs:L3505:C334",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3505: lives at a distinct path. This lets us test that the sidebar correctly",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3506,
+      "text": "// disambiguates projects whose names would otherwise collide.",
+      "marker": "visual_test_runner.rs:L3506:C335",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3506: disambiguates projects whose names would otherwise collide.",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3507,
+      "text": "//",
+      "marker": "visual_test_runner.rs:L3507:C336",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3507:",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3508,
+      "text": "//   code/zed/       — project1 (single worktree)",
+      "marker": "visual_test_runner.rs:L3508:C337",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3508:   code/zed/       — project1 (single worktree)",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3509,
+      "text": "//   code/foo/zed/   — project2 (single worktree)",
+      "marker": "visual_test_runner.rs:L3509:C338",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3509:   code/foo/zed/   — project2 (single worktree)",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3510,
+      "text": "//   code/bar/zed/   — project3, first worktree",
+      "marker": "visual_test_runner.rs:L3510:C339",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3510:   code/bar/zed/   — project3, first worktree",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3511,
+      "text": "//   code/baz/zed/   — project3, second worktree",
+      "marker": "visual_test_runner.rs:L3511:C340",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3511:   code/baz/zed/   — project3, second worktree",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3512,
+      "text": "//",
+      "marker": "visual_test_runner.rs:L3512:C341",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3512:",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3513,
+      "text": "// No two projects share a worktree path, so ProjectGroupBuilder will",
+      "marker": "visual_test_runner.rs:L3513:C342",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3513: No two projects share a worktree path, so ProjectGroupBuilder will",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3514,
+      "text": "// place each in its own group.",
+      "marker": "visual_test_runner.rs:L3514:C343",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3514: place each in its own group.",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3530,
+      "text": "// Two single-worktree projects whose leaf name is \"zed\"",
+      "marker": "visual_test_runner.rs:L3530:C344",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3530: Two single-worktree projects whose leaf name is \"zed\"",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3553,
+      "text": "// Three projects, third has two worktrees (all leaf names \"zed\")",
+      "marker": "visual_test_runner.rs:L3553:C345",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3553: Three projects, third has two worktrees (all leaf names \"zed\")",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3554,
+      "text": "//",
+      "marker": "visual_test_runner.rs:L3554:C346",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3554:",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3555,
+      "text": "// project1: code/zed",
+      "marker": "visual_test_runner.rs:L3555:C347",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3555: project1: code/zed",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3556,
+      "text": "// project2: code/foo/zed",
+      "marker": "visual_test_runner.rs:L3556:C348",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3556: project2: code/foo/zed",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3557,
+      "text": "// project3: code/bar/zed + code/baz/zed",
+      "marker": "visual_test_runner.rs:L3557:C349",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3557: project3: code/bar/zed + code/baz/zed",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3558,
+      "text": "//",
+      "marker": "visual_test_runner.rs:L3558:C350",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3558:",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3559,
+      "text": "// Each project has a unique set of worktree paths, so they form",
+      "marker": "visual_test_runner.rs:L3559:C351",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3559: Each project has a unique set of worktree paths, so they form",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    },
+    {
+      "source_line": 3560,
+      "text": "// separate groups. The sidebar must disambiguate all three.",
+      "marker": "visual_test_runner.rs:L3560:C352",
+      "v_file": "visualtestrunner/source_comments.v",
+      "translated_comment": "// Source L3560: separate groups. The sidebar must disambiguate all three.",
+      "translated_v_file": "visualtestrunner/sidebar_scenarios.v",
+      "implementation_symbols": [
+        "run_sidebar_duplicate_project_names_visual_tests"
+      ]
+    }
+  ]
+}

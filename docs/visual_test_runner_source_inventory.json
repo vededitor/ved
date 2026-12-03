@@ -1,0 +1,1968 @@
+{
+  "file": "crates/zed/src/visual_test_runner.rs",
+  "production_last_line": 3601,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "main",
+      "source_line": 40,
+      "end_line": 43,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "main",
+      "source_line": 46,
+      "end_line": 92,
+      "test_only": false,
+      "body_comments": [
+        "// Set ZED_STATELESS early to prevent file system access to real config directories",
+        "// This must be done before any code accesses zed_env_vars::ZED_STATELESS",
+        "// SAFETY: We're at the start of main(), before any threads are spawned",
+        "// Create a temporary directory for test files",
+        "// Canonicalize the path to resolve symlinks (on macOS, /var -> /private/var)",
+        "// which prevents \"path does not exist\" errors during worktree scanning",
+        "// Use keep() to prevent auto-cleanup - background worktree tasks may still be running",
+        "// when tests complete, so we let the OS clean up temp directories on process exit",
+        "// Create test files in the real filesystem",
+        "// Note: We don't delete temp_path here because background worktree tasks may still",
+        "// be running. The directory will be cleaned up when the process exits or by the OS."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_visual_tests",
+      "source_line": 149,
+      "end_line": 675,
+      "test_only": false,
+      "body_comments": [
+        "// Create the visual test context with deterministic task scheduling",
+        "// Use real Assets so that SVG icons render properly",
+        "// Load embedded fonts (IBM Plex Sans, Lilex, etc.) so UI renders with correct fonts",
+        "// Initialize settings store with real default settings (not test settings)",
+        "// Test settings use Courier font, but we want the real Zed fonts for visual tests",
+        "// Create AppState using the test initialization",
+        "// Set the global app state so settings_ui and other subsystems can find it",
+        "// Initialize all Zed subsystems",
+        "// Load default keymaps so tooltips can show keybindings like \"f9\" for ToggleBreakpoint",
+        "// We load a minimal set of editor keybindings needed for visual tests",
+        "// Disable agent notifications during visual tests to avoid popup windows",
+        "// Run until all initialization tasks complete",
+        "// Open workspace window",
+        "// Create a project for the workspace",
+        "// Add the test project as a worktree",
+        "// Use block_test to wait for the worktree task",
+        "// block_test runs both foreground and background tasks, which is needed because",
+        "// worktree creation spawns foreground tasks via cx.spawn",
+        "// Allow parking since filesystem operations happen outside the test dispatcher",
+        "// Create and add the project panel",
+        "// Open the project panel",
+        "// Open main.rs in the editor",
+        "// Request a window refresh",
+        "// Track test results",
+        "// Run Test 1: Project Panel (with project panel visible)",
+        "// Run Test 2: Workspace with Editor",
+        "// Close project panel for this test",
+        "// Run Test: ThreadItem branch names visual test",
+        "// Run Test 3: Multi-workspace sidebar visual tests",
+        "// Run Test 4: Error wrapping visual tests",
+        "// Run Test 5: Agent Thread View tests",
+        "// Run Test 6: Breakpoint Hover visual tests",
+        "// Run Test 7: Diff Review Button visual tests",
+        "// Run Test 8: ThreadItem icon decorations visual tests",
+        "// Run Test: Sidebar with duplicate project names",
+        "// Run Test 9: Tool Permissions Settings UI visual test",
+        "// Run Test 10: Settings UI sub-page auto-open visual tests",
+        "// Clean up the main workspace's worktree to stop background scanning tasks",
+        "// This prevents \"root path could not be canonicalized\" errors when main() drops temp_dir",
+        "// Close the main window",
+        "// Run until all cleanup tasks complete",
+        "// Give background tasks time to finish, including scrollbar hide timers (1 second)",
+        "// Print summary"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_visual_test",
+      "source_line": 684,
+      "end_line": 757,
+      "test_only": false,
+      "body_comments": [
+        "// Ensure all pending work is done",
+        "// Refresh the window to ensure it's fully rendered",
+        "// Capture the screenshot using direct texture capture",
+        "// Get paths",
+        "// Ensure output directory exists",
+        "// Always save the current screenshot",
+        "// Update the baseline",
+        "// Compare with baseline",
+        "// Save diff image"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_baseline_path",
+      "source_line": 760,
+      "end_line": 772,
+      "test_only": false,
+      "body_comments": [
+        "// Get the workspace root (where Cargo.toml is)"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compare_images",
+      "source_line": 784,
+      "end_line": 826,
+      "test_only": false,
+      "body_comments": [
+        "// Semi-transparent green for matching pixels",
+        "// Bright red for differing pixels"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "pixels_are_similar",
+      "source_line": 829,
+      "end_line": 835,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_test_files",
+      "source_line": 838,
+      "end_line": 963,
+      "test_only": false,
+      "body_comments": [
+        "// Create src directory",
+        "// Create main.rs",
+        "// Create lib.rs",
+        "// Create utils.rs",
+        "// Create Cargo.toml",
+        "// Create README.md"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init_app_state",
+      "source_line": 966,
+      "end_line": 1006,
+      "test_only": false,
+      "body_comments": [
+        "// Use the real filesystem instead of FakeFs so we can access actual files on disk"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_breakpoint_hover_visual_tests",
+      "source_line": 1015,
+      "end_line": 1295,
+      "test_only": false,
+      "body_comments": [
+        "// Create a temporary directory with a simple test file",
+        "// Create a simple file with a few lines",
+        "// Create a small window - just big enough to show gutter and a few lines",
+        "// Create project",
+        "// Open workspace window",
+        "// Add the project as a worktree",
+        "// Open the test file",
+        "// Wait for the editor to fully load",
+        "// Refresh window",
+        "// Test 1: Gutter visible with line numbers, no breakpoint hover",
+        "// Test 2: Breakpoint hover indicator (circle) visible",
+        "// The gutter is on the left side. We need to position the mouse over the gutter area",
+        "// for line 1. The breakpoint indicator appears in the leftmost part of the gutter.",
+        "//",
+        "// The breakpoint hover requires multiple steps:",
+        "// 1. Draw to register mouse listeners",
+        "// 2. Mouse move to trigger gutter_hovered and create GutterHoverButton",
+        "// 3. Wait 200ms for is_active to become true",
+        "// 4. Draw again to render the indicator",
+        "//",
+        "// The gutter_position should be in the gutter area to trigger the gutter hover button.",
+        "// The button_position should be directly over the breakpoint icon button for tooltip hover.",
+        "// Based on debug output: button is at origin=(3.12, 66.5) with size=(14, 16)",
+        "// Center of the breakpoint button",
+        "// Step 1: Initial draw to register mouse listeners",
+        "// Step 2: Simulate mouse move into gutter area",
+        "// Step 3: Advance clock past 200ms debounce",
+        "// Step 4: Draw again to pick up the indicator state change",
+        "// Step 5: Another mouse move to keep hover state active",
+        "// Step 6: Final draw",
+        "// Test 3: Breakpoint hover with tooltip visible",
+        "// The tooltip delay is 500ms (TOOLTIP_SHOW_DELAY constant)",
+        "// We need to position the mouse directly over the breakpoint button for the tooltip to show.",
+        "// The button hitbox is approximately at (3.12, 66.5) with size (14, 16).",
+        "// Move mouse directly over the button to trigger tooltip hover",
+        "// Draw to register the button's tooltip hover listener",
+        "// Move mouse over button again to trigger tooltip scheduling",
+        "// Advance clock past TOOLTIP_SHOW_DELAY (500ms)",
+        "// Draw to render the tooltip",
+        "// Refresh window",
+        "// Clean up: remove worktrees to stop background scanning",
+        "// Close the window",
+        "// Give background tasks time to finish",
+        "// Return combined result"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_settings_ui_subpage_visual_tests",
+      "source_line": 1306,
+      "end_line": 1466,
+      "test_only": false,
+      "body_comments": [
+        "// Create a workspace window for dispatching actions",
+        "// Test 1: Open settings with a path that maps to multiple items (e.g., \"agent\")",
+        "// This should NOT auto-open a sub-page since multiple items match",
+        "// Find the settings window",
+        "// Refresh and capture screenshot",
+        "// Close the settings window",
+        "// Test 2: Open settings with a path that maps to a single SubPageLink",
+        "// \"edit_predictions.providers\" maps to the \"Configure Providers\" SubPageLink",
+        "// This should auto-open the sub-page",
+        "// Find the new settings window",
+        "// Refresh and capture screenshot",
+        "// Clean up: close the settings window",
+        "// Clean up: close the workspace window",
+        "// Give background tasks time to finish",
+        "// Return combined result"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_diff_review_visual_tests",
+      "source_line": 1475,
+      "end_line": 1965,
+      "test_only": false,
+      "body_comments": [
+        "// Create a temporary directory with test files and a real git repo",
+        "// Initialize a real git repository",
+        "// Configure git user for commits",
+        "// Create a test file with original content",
+        "// Commit the original file",
+        "// Modify the file to create a diff",
+        "// Create window for the diff view - sized to show just the editor",
+        "// Create project",
+        "// Add the test directory as a worktree",
+        "// Wait for worktree to be fully scanned and git status to be detected",
+        "// Test 1: Diff view with feature flag enabled",
+        "// Enable the feature flag",
+        "// Create and add the ProjectDiff using the public deploy_at method",
+        "// Wait for diff to render",
+        "// Refresh window",
+        "// Capture Test 1: Diff with flag enabled",
+        "// Test 2: Diff view with feature flag disabled",
+        "// Disable the feature flag",
+        "// Refresh window",
+        "// Capture Test 2: Diff with flag disabled",
+        "// Test 3: Regular editor with flag enabled (should NOT show button)",
+        "// Re-enable the feature flag",
+        "// Create a new window with just a regular editor",
+        "// Open a regular file (not a diff view)",
+        "// Wait for file to open",
+        "// Refresh window",
+        "// Capture Test 3: Regular editor with flag enabled (no button)",
+        "// Test 4: Show the diff review overlay on the regular editor",
+        "// Get the first editor from the workspace",
+        "// Wait for overlay to render",
+        "// Refresh window",
+        "// Capture Test 4: Regular editor with overlay shown",
+        "// Test 5: Type text into the diff review prompt and submit it",
+        "// First, get the prompt editor from the overlay and type some text",
+        "// Get the prompt editor from the overlay and insert text",
+        "// Wait for text to be inserted",
+        "// Refresh window",
+        "// Capture Test 5: Diff review overlay with typed text",
+        "// Test 6: Submit a comment to store it locally",
+        "// Submit the comment that was typed in test 5",
+        "// Wait for comment to be stored",
+        "// Refresh window",
+        "// Capture Test 6: Overlay with one stored comment",
+        "// Test 7: Add more comments to show multiple comments expanded",
+        "// Add second comment",
+        "// Add third comment",
+        "// Wait for comments to be stored",
+        "// Refresh window",
+        "// Capture Test 7: Overlay with multiple comments expanded",
+        "// Test 8: Collapse the comments section",
+        "// Toggle collapse using the public method",
+        "// Wait for UI to update",
+        "// Refresh window",
+        "// Capture Test 8: Comments collapsed",
+        "// Clean up: remove worktrees to stop background scanning",
+        "// Close windows",
+        "// Give background tasks time to finish",
+        "// Return combined result",
+        "// Combine results: if any test updated a baseline, return BaselineUpdated;",
+        "// otherwise return Passed. The exhaustive match ensures the compiler",
+        "// verifies we handle all TestResult variants."
+      ]
+    },
+    {
+      "rust_owner": "impl StubAgentServer",
+      "rust_name": "new",
+      "source_line": 1976,
+      "end_line": 1978,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServer for StubAgentServer",
+      "rust_name": "logo",
+      "source_line": 1983,
+      "end_line": 1985,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServer for StubAgentServer",
+      "rust_name": "agent_id",
+      "source_line": 1987,
+      "end_line": 1989,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServer for StubAgentServer",
+      "rust_name": "connect",
+      "source_line": 1991,
+      "end_line": 1998,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentServer for StubAgentServer",
+      "rust_name": "into_any",
+      "source_line": 2000,
+      "end_line": 2002,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_agent_thread_view_test",
+      "source_line": 2006,
+      "end_line": 2310,
+      "test_only": false,
+      "body_comments": [
+        "// Create a temporary directory with the test image",
+        "// Canonicalize to resolve symlinks (on macOS, /var -> /private/var)",
+        "// Use keep() to prevent auto-cleanup - we'll clean up manually after stopping background tasks",
+        "// Create a project with the test image",
+        "// Add the test directory as a worktree",
+        "// Create the necessary entities for the ReadFileTool",
+        "// Create the ReadFileTool",
+        "// Create a test event stream to capture tool output",
+        "// Run the real ReadFileTool to get the actual image content",
+        "// Collect the events from the tool execution",
+        "// Create stub connection with the real tool output",
+        "// Create a window sized for the agent panel",
+        "// Load the AgentPanel",
+        "// Inject the stub server and open the stub thread",
+        "// Get the thread view and send a message",
+        "// Send the message to trigger the image response",
+        "// Get the tool call ID for expanding later",
+        "// Capture the COLLAPSED state",
+        "// Now expand the tool call so the image is visible",
+        "// Capture the EXPANDED state",
+        "// Remove the worktree from the project to stop background scanning tasks",
+        "// This prevents \"root path could not be canonicalized\" errors when we clean up",
+        "// Close the window",
+        "// Note: This may cause benign \"editor::scroll window not found\" errors from scrollbar",
+        "// auto-hide timers that were scheduled before the window was closed. These errors",
+        "// don't affect test results.",
+        "// Run until all cleanup tasks complete",
+        "// Give background tasks time to finish, including scrollbar hide timers (1 second)",
+        "// Note: We don't delete temp_path here because background worktree tasks may still",
+        "// be running. The directory will be cleaned up when the process exits."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_tool_permissions_visual_tests",
+      "source_line": 2316,
+      "end_line": 2538,
+      "test_only": false,
+      "body_comments": [
+        "// Set up tool permissions with \"hi\" as both always_deny and always_allow for terminal",
+        "// Create a minimal workspace to dispatch the settings action from",
+        "// Dispatch the OpenSettingsAt action to open settings at the tool_permissions path",
+        "// Give the settings window time to open and render",
+        "// Find the settings window - it should be the newest window (last in the list)",
+        "// Navigate to the tool permissions sub-page using the public API",
+        "// Give the sub-page time to render",
+        "// Now navigate into a specific tool (Terminal) to show the tool config page",
+        "// Give the tool config page time to render",
+        "// Refresh and redraw so the \"Test Your Rules\" input is present",
+        "// Focus the first tab stop in the window (the \"Test Your Rules\" editor",
+        "// has tab_index(0) and tab_stop(true)) and type \"hi\" into it.",
+        "// Let the UI update with the matched patterns",
+        "// Refresh and redraw",
+        "// Save screenshot: Tool config page with \"hi\" typed and matched patterns visible",
+        "// Clean up - close the settings window",
+        "// Close the workspace window",
+        "// Give background tasks time to finish",
+        "// Return success - we're just capturing screenshots, not comparing baselines"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_multi_workspace_sidebar_visual_tests",
+      "source_line": 2541,
+      "end_line": 2830,
+      "test_only": false,
+      "body_comments": [
+        "// Create temporary directories to act as worktrees for active workspaces",
+        "// Create both projects upfront so we can build both workspaces during",
+        "// window creation, before the MultiWorkspace entity exists.",
+        "// This avoids a re-entrant read panic that occurs when Workspace::new",
+        "// tries to access the window root (MultiWorkspace) while it's being updated.",
+        "// Open a MultiWorkspace window with both workspaces created at construction time",
+        "// Add worktree to workspace 1 (index 0) so it shows as \"private-test-remote\"",
+        "// Add worktree to workspace 2 (index 1) so it shows as \"zed\"",
+        "// Switch to workspace 1 so it's highlighted as active (index 0)",
+        "// Create the sidebar outside the MultiWorkspace update to avoid a",
+        "// re-entrant read panic (Sidebar::new reads the MultiWorkspace).",
+        "// Save test threads to the ThreadStore for each workspace",
+        "// Open the sidebar",
+        "// Let rendering settle",
+        "// Refresh the window",
+        "// Capture: sidebar open with active workspaces and recent projects",
+        "// Clean up worktrees",
+        "// Close the window"
+      ]
+    },
+    {
+      "rust_owner": "impl gpui::Render for ErrorWrappingTestView",
+      "rust_name": "render",
+      "source_line": 2837,
+      "end_line": 2878,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl gpui::Render for ThreadItemBranchNameTestView",
+      "rust_name": "render",
+      "source_line": 2886,
+      "end_line": 3075,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_thread_item_branch_name_visual_tests",
+      "source_line": 3079,
+      "end_line": 3132,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl gpui::Render for ThreadItemIconDecorationsTestView",
+      "rust_name": "render",
+      "source_line": 3139,
+      "end_line": 3219,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_thread_item_icon_decorations_visual_tests",
+      "source_line": 3223,
+      "end_line": 3276,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_error_wrapping_visual_tests",
+      "source_line": 3279,
+      "end_line": 3328,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_project_with_worktree",
+      "source_line": 3331,
+      "end_line": 3367,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_sidebar_test_window",
+      "source_line": 3370,
+      "end_line": 3459,
+      "test_only": false,
+      "body_comments": [
+        "// Create the sidebar outside the MultiWorkspace update to avoid a",
+        "// re-entrant read panic (Sidebar::new reads the MultiWorkspace).",
+        "// Open the sidebar",
+        "// Let rendering settle",
+        "// Refresh the window"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "cleanup_sidebar_test_window",
+      "source_line": 3462,
+      "end_line": 3492,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_sidebar_duplicate_project_names_visual_tests",
+      "source_line": 3495,
+      "end_line": 3601,
+      "test_only": false,
+      "body_comments": [
+        "// Create directory structure where every leaf directory is named \"zed\" but",
+        "// lives at a distinct path. This lets us test that the sidebar correctly",
+        "// disambiguates projects whose names would otherwise collide.",
+        "//",
+        "//   code/zed/       — project1 (single worktree)",
+        "//   code/foo/zed/   — project2 (single worktree)",
+        "//   code/bar/zed/   — project3, first worktree",
+        "//   code/baz/zed/   — project3, second worktree",
+        "//",
+        "// No two projects share a worktree path, so ProjectGroupBuilder will",
+        "// place each in its own group.",
+        "// Two single-worktree projects whose leaf name is \"zed\"",
+        "// Three projects, third has two worktrees (all leaf names \"zed\")",
+        "//",
+        "// project1: code/zed",
+        "// project2: code/foo/zed",
+        "// project3: code/bar/zed + code/baz/zed",
+        "//",
+        "// Each project has a unique set of worktree paths, so they form",
+        "// separate groups. The sidebar must disambiguate all three."
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "text": "// Allow blocking process commands in this binary - it's a synchronous test runner",
+      "line": 1
+    },
+    {
+      "text": "//! Visual Test Runner",
+      "line": 4
+    },
+    {
+      "text": "//!",
+      "line": 5
+    },
+    {
+      "text": "//! This binary runs visual regression tests for Zed's UI. It captures screenshots",
+      "line": 6
+    },
+    {
+      "text": "//! of real Zed windows and compares them against baseline images.",
+      "line": 7
+    },
+    {
+      "text": "//!",
+      "line": 8
+    },
+    {
+      "text": "//! **Note: This tool is macOS-only** because it uses `VisualTestAppContext` which",
+      "line": 9
+    },
+    {
+      "text": "//! depends on the macOS Metal renderer for accurate screenshot capture.",
+      "line": 10
+    },
+    {
+      "text": "//!",
+      "line": 11
+    },
+    {
+      "text": "//! ## How It Works",
+      "line": 12
+    },
+    {
+      "text": "//!",
+      "line": 13
+    },
+    {
+      "text": "//! This tool uses `VisualTestAppContext` which combines:",
+      "line": 14
+    },
+    {
+      "text": "//! - Real Metal/compositor rendering for accurate screenshots",
+      "line": 15
+    },
+    {
+      "text": "//! - Deterministic task scheduling via TestDispatcher",
+      "line": 16
+    },
+    {
+      "text": "//! - Controllable time via `advance_clock` for testing time-based behaviors",
+      "line": 17
+    },
+    {
+      "text": "//!",
+      "line": 18
+    },
+    {
+      "text": "//! This approach:",
+      "line": 19
+    },
+    {
+      "text": "//! - Does NOT require Screen Recording permission",
+      "line": 20
+    },
+    {
+      "text": "//! - Does NOT require the window to be visible on screen",
+      "line": 21
+    },
+    {
+      "text": "//! - Captures raw GPUI output without system window chrome",
+      "line": 22
+    },
+    {
+      "text": "//! - Is fully deterministic - tooltips, animations, etc. work reliably",
+      "line": 23
+    },
+    {
+      "text": "//!",
+      "line": 24
+    },
+    {
+      "text": "//! ## Usage",
+      "line": 25
+    },
+    {
+      "text": "//!",
+      "line": 26
+    },
+    {
+      "text": "//! Run the visual tests:",
+      "line": 27
+    },
+    {
+      "text": "//!   cargo run -p zed --bin zed-visual-test-runner --features visual-tests",
+      "line": 28
+    },
+    {
+      "text": "//!",
+      "line": 29
+    },
+    {
+      "text": "//! Update baseline images (when UI intentionally changes):",
+      "line": 30
+    },
+    {
+      "text": "//!   UPDATE_BASELINE=1 cargo run -p zed --bin zed-visual-test-runner --features visual-tests",
+      "line": 31
+    },
+    {
+      "text": "//!",
+      "line": 32
+    },
+    {
+      "text": "//! ## Environment Variables",
+      "line": 33
+    },
+    {
+      "text": "//!",
+      "line": 34
+    },
+    {
+      "text": "//!   UPDATE_BASELINE - Set to update baseline images instead of comparing",
+      "line": 35
+    },
+    {
+      "text": "//!   VISUAL_TEST_OUTPUT_DIR - Directory to save test output (default: target/visual_tests)",
+      "line": 36
+    },
+    {
+      "text": "// Stub main for non-macOS platforms",
+      "line": 38
+    },
+    {
+      "text": "// Set ZED_STATELESS early to prevent file system access to real config directories",
+      "line": 47
+    },
+    {
+      "text": "// This must be done before any code accesses zed_env_vars::ZED_STATELESS",
+      "line": 48
+    },
+    {
+      "text": "// SAFETY: We're at the start of main(), before any threads are spawned",
+      "line": 49
+    },
+    {
+      "text": "// Create a temporary directory for test files",
+      "line": 60
+    },
+    {
+      "text": "// Canonicalize the path to resolve symlinks (on macOS, /var -> /private/var)",
+      "line": 61
+    },
+    {
+      "text": "// which prevents \"path does not exist\" errors during worktree scanning",
+      "line": 62
+    },
+    {
+      "text": "// Use keep() to prevent auto-cleanup - background worktree tasks may still be running",
+      "line": 63
+    },
+    {
+      "text": "// when tests complete, so we let the OS clean up temp directories on process exit",
+      "line": 64
+    },
+    {
+      "text": "// Create test files in the real filesystem",
+      "line": 73
+    },
+    {
+      "text": "// Note: We don't delete temp_path here because background worktree tasks may still",
+      "line": 78
+    },
+    {
+      "text": "// be running. The directory will be cleaned up when the process exits or by the OS.",
+      "line": 79
+    },
+    {
+      "text": "// All macOS-specific imports grouped together",
+      "line": 94
+    },
+    {
+      "text": "// All macOS-specific constants grouped together",
+      "line": 126
+    },
+    {
+      "text": "/// Baseline images are stored relative to this file",
+      "line": 131
+    },
+    {
+      "text": "/// Embedded test image (Zed app icon) for visual tests.",
+      "line": 134
+    },
+    {
+      "text": "/// Threshold for image comparison (0.0 to 1.0)",
+      "line": 137
+    },
+    {
+      "text": "/// Images must match at least this percentage to pass",
+      "line": 138
+    },
+    {
+      "text": "/// Tooltip show delay - must match TOOLTIP_SHOW_DELAY in gpui/src/elements/div.rs",
+      "line": 141
+    },
+    {
+      "text": "// Create the visual test context with deterministic task scheduling",
+      "line": 150
+    },
+    {
+      "text": "// Use real Assets so that SVG icons render properly",
+      "line": 151
+    },
+    {
+      "text": "// Load embedded fonts (IBM Plex Sans, Lilex, etc.) so UI renders with correct fonts",
+      "line": 157
+    },
+    {
+      "text": "// Initialize settings store with real default settings (not test settings)",
+      "line": 162
+    },
+    {
+      "text": "// Test settings use Courier font, but we want the real Zed fonts for visual tests",
+      "line": 163
+    },
+    {
+      "text": "// Create AppState using the test initialization",
+      "line": 168
+    },
+    {
+      "text": "// Set the global app state so settings_ui and other subsystems can find it",
+      "line": 171
+    },
+    {
+      "text": "// Initialize all Zed subsystems",
+      "line": 176
+    },
+    {
+      "text": "// Load default keymaps so tooltips can show keybindings like \"f9\" for ToggleBreakpoint",
+      "line": 228
+    },
+    {
+      "text": "// We load a minimal set of editor keybindings needed for visual tests",
+      "line": 229
+    },
+    {
+      "text": "// Disable agent notifications during visual tests to avoid popup windows",
+      "line": 236
+    },
+    {
+      "text": "// Run until all initialization tasks complete",
+      "line": 247
+    },
+    {
+      "text": "// Open workspace window",
+      "line": 250
+    },
+    {
+      "text": "// Create a project for the workspace",
+      "line": 257
+    },
+    {
+      "text": "// Add the test project as a worktree",
+      "line": 294
+    },
+    {
+      "text": "// Use block_test to wait for the worktree task",
+      "line": 304
+    },
+    {
+      "text": "// block_test runs both foreground and background tasks, which is needed because",
+      "line": 305
+    },
+    {
+      "text": "// worktree creation spawns foreground tasks via cx.spawn",
+      "line": 306
+    },
+    {
+      "text": "// Allow parking since filesystem operations happen outside the test dispatcher",
+      "line": 307
+    },
+    {
+      "text": "// Create and add the project panel",
+      "line": 315
+    },
+    {
+      "text": "// Open the project panel",
+      "line": 337
+    },
+    {
+      "text": "// Open main.rs in the editor",
+      "line": 346
+    },
+    {
+      "text": "// Request a window refresh",
+      "line": 383
+    },
+    {
+      "text": "// Track test results",
+      "line": 391
+    },
+    {
+      "text": "// Run Test 1: Project Panel (with project panel visible)",
+      "line": 396
+    },
+    {
+      "text": "// Run Test 2: Workspace with Editor",
+      "line": 418
+    },
+    {
+      "text": "// Close project panel for this test",
+      "line": 421
+    },
+    {
+      "text": "// Run Test: ThreadItem branch names visual test",
+      "line": 450
+    },
+    {
+      "text": "// Run Test 3: Multi-workspace sidebar visual tests",
+      "line": 467
+    },
+    {
+      "text": "// Run Test 4: Error wrapping visual tests",
+      "line": 484
+    },
+    {
+      "text": "// Run Test 5: Agent Thread View tests",
+      "line": 501
+    },
+    {
+      "text": "// Run Test 6: Breakpoint Hover visual tests",
+      "line": 521
+    },
+    {
+      "text": "// Run Test 7: Diff Review Button visual tests",
+      "line": 538
+    },
+    {
+      "text": "// Run Test 8: ThreadItem icon decorations visual tests",
+      "line": 555
+    },
+    {
+      "text": "// Run Test: Sidebar with duplicate project names",
+      "line": 573
+    },
+    {
+      "text": "// Run Test 9: Tool Permissions Settings UI visual test",
+      "line": 594
+    },
+    {
+      "text": "// Run Test 10: Settings UI sub-page auto-open visual tests",
+      "line": 611
+    },
+    {
+      "text": "// Clean up the main workspace's worktree to stop background scanning tasks",
+      "line": 628
+    },
+    {
+      "text": "// This prevents \"root path could not be canonicalized\" errors when main() drops temp_dir",
+      "line": 629
+    },
+    {
+      "text": "// Close the main window",
+      "line": 645
+    },
+    {
+      "text": "// Run until all cleanup tasks complete",
+      "line": 651
+    },
+    {
+      "text": "// Give background tasks time to finish, including scrollbar hide timers (1 second)",
+      "line": 654
+    },
+    {
+      "text": "// Print summary",
+      "line": 660
+    },
+    {
+      "text": "// Ensure all pending work is done",
+      "line": 690
+    },
+    {
+      "text": "// Refresh the window to ensure it's fully rendered",
+      "line": 693
+    },
+    {
+      "text": "// Capture the screenshot using direct texture capture",
+      "line": 700
+    },
+    {
+      "text": "// Get paths",
+      "line": 703
+    },
+    {
+      "text": "// Ensure output directory exists",
+      "line": 709
+    },
+    {
+      "text": "// Always save the current screenshot",
+      "line": 712
+    },
+    {
+      "text": "// Update the baseline",
+      "line": 717
+    },
+    {
+      "text": "// Compare with baseline",
+      "line": 726
+    },
+    {
+      "text": "// Save diff image",
+      "line": 746
+    },
+    {
+      "text": "// Get the workspace root (where Cargo.toml is)",
+      "line": 761
+    },
+    {
+      "text": "// Semi-transparent green for matching pixels",
+      "line": 808
+    },
+    {
+      "text": "// Bright red for differing pixels",
+      "line": 811
+    },
+    {
+      "text": "// Create src directory",
+      "line": 839
+    },
+    {
+      "text": "// Create main.rs",
+      "line": 843
+    },
+    {
+      "text": "// Create lib.rs",
+      "line": 885
+    },
+    {
+      "text": "// Create utils.rs",
+      "line": 907
+    },
+    {
+      "text": "// Create Cargo.toml",
+      "line": 934
+    },
+    {
+      "text": "// Create README.md",
+      "line": 945
+    },
+    {
+      "text": "// Use the real filesystem instead of FakeFs so we can access actual files on disk",
+      "line": 977
+    },
+    {
+      "text": "/// Runs visual tests for breakpoint hover states in the editor gutter.",
+      "line": 1008
+    },
+    {
+      "text": "///",
+      "line": 1009
+    },
+    {
+      "text": "/// This test captures three states:",
+      "line": 1010
+    },
+    {
+      "text": "/// 1. Gutter with line numbers, no breakpoint hover (baseline)",
+      "line": 1011
+    },
+    {
+      "text": "/// 2. Gutter with breakpoint hover indicator (gray circle)",
+      "line": 1012
+    },
+    {
+      "text": "/// 3. Gutter with breakpoint hover AND tooltip",
+      "line": 1013
+    },
+    {
+      "text": "// Create a temporary directory with a simple test file",
+      "line": 1020
+    },
+    {
+      "text": "// Create a simple file with a few lines",
+      "line": 1027
+    },
+    {
+      "text": "// Create a small window - just big enough to show gutter and a few lines",
+      "line": 1038
+    },
+    {
+      "text": "// Create project",
+      "line": 1045
+    },
+    {
+      "text": "// Open workspace window",
+      "line": 1062
+    },
+    {
+      "text": "// Add the project as a worktree",
+      "line": 1083
+    },
+    {
+      "text": "// Open the test file",
+      "line": 1100
+    },
+    {
+      "text": "// Wait for the editor to fully load",
+      "line": 1125
+    },
+    {
+      "text": "// Refresh window",
+      "line": 1131
+    },
+    {
+      "text": "// Test 1: Gutter visible with line numbers, no breakpoint hover",
+      "line": 1138
+    },
+    {
+      "text": "// Test 2: Breakpoint hover indicator (circle) visible",
+      "line": 1146
+    },
+    {
+      "text": "// The gutter is on the left side. We need to position the mouse over the gutter area",
+      "line": 1147
+    },
+    {
+      "text": "// for line 1. The breakpoint indicator appears in the leftmost part of the gutter.",
+      "line": 1148
+    },
+    {
+      "text": "//",
+      "line": 1149
+    },
+    {
+      "text": "// The breakpoint hover requires multiple steps:",
+      "line": 1150
+    },
+    {
+      "text": "// 1. Draw to register mouse listeners",
+      "line": 1151
+    },
+    {
+      "text": "// 2. Mouse move to trigger gutter_hovered and create GutterHoverButton",
+      "line": 1152
+    },
+    {
+      "text": "// 3. Wait 200ms for is_active to become true",
+      "line": 1153
+    },
+    {
+      "text": "// 4. Draw again to render the indicator",
+      "line": 1154
+    },
+    {
+      "text": "//",
+      "line": 1155
+    },
+    {
+      "text": "// The gutter_position should be in the gutter area to trigger the gutter hover button.",
+      "line": 1156
+    },
+    {
+      "text": "// The button_position should be directly over the breakpoint icon button for tooltip hover.",
+      "line": 1157
+    },
+    {
+      "text": "// Based on debug output: button is at origin=(3.12, 66.5) with size=(14, 16)",
+      "line": 1158
+    },
+    {
+      "text": "// Center of the breakpoint button",
+      "line": 1160
+    },
+    {
+      "text": "// Step 1: Initial draw to register mouse listeners",
+      "line": 1162
+    },
+    {
+      "text": "// Step 2: Simulate mouse move into gutter area",
+      "line": 1168
+    },
+    {
+      "text": "// Step 3: Advance clock past 200ms debounce",
+      "line": 1176
+    },
+    {
+      "text": "// Step 4: Draw again to pick up the indicator state change",
+      "line": 1180
+    },
+    {
+      "text": "// Step 5: Another mouse move to keep hover state active",
+      "line": 1186
+    },
+    {
+      "text": "// Step 6: Final draw",
+      "line": 1194
+    },
+    {
+      "text": "// Test 3: Breakpoint hover with tooltip visible",
+      "line": 1207
+    },
+    {
+      "text": "// The tooltip delay is 500ms (TOOLTIP_SHOW_DELAY constant)",
+      "line": 1208
+    },
+    {
+      "text": "// We need to position the mouse directly over the breakpoint button for the tooltip to show.",
+      "line": 1209
+    },
+    {
+      "text": "// The button hitbox is approximately at (3.12, 66.5) with size (14, 16).",
+      "line": 1210
+    },
+    {
+      "text": "// Move mouse directly over the button to trigger tooltip hover",
+      "line": 1212
+    },
+    {
+      "text": "// Draw to register the button's tooltip hover listener",
+      "line": 1220
+    },
+    {
+      "text": "// Move mouse over button again to trigger tooltip scheduling",
+      "line": 1226
+    },
+    {
+      "text": "// Advance clock past TOOLTIP_SHOW_DELAY (500ms)",
+      "line": 1234
+    },
+    {
+      "text": "// Draw to render the tooltip",
+      "line": 1238
+    },
+    {
+      "text": "// Refresh window",
+      "line": 1244
+    },
+    {
+      "text": "// Clean up: remove worktrees to stop background scanning",
+      "line": 1258
+    },
+    {
+      "text": "// Close the window",
+      "line": 1274
+    },
+    {
+      "text": "// Give background tasks time to finish",
+      "line": 1282
+    },
+    {
+      "text": "// Return combined result",
+      "line": 1288
+    },
+    {
+      "text": "/// Runs visual tests for the settings UI sub-page auto-open feature.",
+      "line": 1297
+    },
+    {
+      "text": "///",
+      "line": 1298
+    },
+    {
+      "text": "/// This test verifies that when opening settings via OpenSettingsAt with a path",
+      "line": 1299
+    },
+    {
+      "text": "/// that maps to a single SubPageLink, the sub-page is automatically opened.",
+      "line": 1300
+    },
+    {
+      "text": "///",
+      "line": 1301
+    },
+    {
+      "text": "/// This test captures two states:",
+      "line": 1302
+    },
+    {
+      "text": "/// 1. Settings opened with a path that maps to multiple items (no auto-open)",
+      "line": 1303
+    },
+    {
+      "text": "/// 2. Settings opened with a path that maps to a single SubPageLink (auto-opens sub-page)",
+      "line": 1304
+    },
+    {
+      "text": "// Create a workspace window for dispatching actions",
+      "line": 1311
+    },
+    {
+      "text": "// Test 1: Open settings with a path that maps to multiple items (e.g., \"agent\")",
+      "line": 1355
+    },
+    {
+      "text": "// This should NOT auto-open a sub-page since multiple items match",
+      "line": 1356
+    },
+    {
+      "text": "// Find the settings window",
+      "line": 1371
+    },
+    {
+      "text": "// Refresh and capture screenshot",
+      "line": 1380
+    },
+    {
+      "text": "// Close the settings window",
+      "line": 1393
+    },
+    {
+      "text": "// Test 2: Open settings with a path that maps to a single SubPageLink",
+      "line": 1400
+    },
+    {
+      "text": "// \"edit_predictions.providers\" maps to the \"Configure Providers\" SubPageLink",
+      "line": 1401
+    },
+    {
+      "text": "// This should auto-open the sub-page",
+      "line": 1402
+    },
+    {
+      "text": "// Find the new settings window",
+      "line": 1417
+    },
+    {
+      "text": "// Refresh and capture screenshot",
+      "line": 1426
+    },
+    {
+      "text": "// Clean up: close the settings window",
+      "line": 1439
+    },
+    {
+      "text": "// Clean up: close the workspace window",
+      "line": 1446
+    },
+    {
+      "text": "// Give background tasks time to finish",
+      "line": 1453
+    },
+    {
+      "text": "// Return combined result",
+      "line": 1459
+    },
+    {
+      "text": "/// Runs visual tests for the diff review button in git diff views.",
+      "line": 1468
+    },
+    {
+      "text": "///",
+      "line": 1469
+    },
+    {
+      "text": "/// This test captures three states:",
+      "line": 1470
+    },
+    {
+      "text": "/// 1. Diff view with feature flag enabled (button visible)",
+      "line": 1471
+    },
+    {
+      "text": "/// 2. Diff view with feature flag disabled (no button)",
+      "line": 1472
+    },
+    {
+      "text": "/// 3. Regular editor with feature flag enabled (no button - only shows in diff views)",
+      "line": 1473
+    },
+    {
+      "text": "// Create a temporary directory with test files and a real git repo",
+      "line": 1480
+    },
+    {
+      "text": "// Initialize a real git repository",
+      "line": 1487
+    },
+    {
+      "text": "// Configure git user for commits",
+      "line": 1493
+    },
+    {
+      "text": "// Create a test file with original content",
+      "line": 1503
+    },
+    {
+      "text": "// Commit the original file",
+      "line": 1507
+    },
+    {
+      "text": "// Modify the file to create a diff",
+      "line": 1517
+    },
+    {
+      "text": "// Create window for the diff view - sized to show just the editor",
+      "line": 1525
+    },
+    {
+      "text": "// Create project",
+      "line": 1532
+    },
+    {
+      "text": "// Add the test directory as a worktree",
+      "line": 1549
+    },
+    {
+      "text": "// Wait for worktree to be fully scanned and git status to be detected",
+      "line": 1562
+    },
+    {
+      "text": "// Test 1: Diff view with feature flag enabled",
+      "line": 1568
+    },
+    {
+      "text": "// Enable the feature flag",
+      "line": 1569
+    },
+    {
+      "text": "// Create and add the ProjectDiff using the public deploy_at method",
+      "line": 1594
+    },
+    {
+      "text": "// Wait for diff to render",
+      "line": 1601
+    },
+    {
+      "text": "// Refresh window",
+      "line": 1607
+    },
+    {
+      "text": "// Capture Test 1: Diff with flag enabled",
+      "line": 1614
+    },
+    {
+      "text": "// Test 2: Diff view with feature flag disabled",
+      "line": 1622
+    },
+    {
+      "text": "// Disable the feature flag",
+      "line": 1623
+    },
+    {
+      "text": "// Refresh window",
+      "line": 1628
+    },
+    {
+      "text": "// Capture Test 2: Diff with flag disabled",
+      "line": 1638
+    },
+    {
+      "text": "// Test 3: Regular editor with flag enabled (should NOT show button)",
+      "line": 1646
+    },
+    {
+      "text": "// Re-enable the feature flag",
+      "line": 1647
+    },
+    {
+      "text": "// Create a new window with just a regular editor",
+      "line": 1652
+    },
+    {
+      "text": "// Open a regular file (not a diff view)",
+      "line": 1673
+    },
+    {
+      "text": "// Wait for file to open",
+      "line": 1696
+    },
+    {
+      "text": "// Refresh window",
+      "line": 1702
+    },
+    {
+      "text": "// Capture Test 3: Regular editor with flag enabled (no button)",
+      "line": 1709
+    },
+    {
+      "text": "// Test 4: Show the diff review overlay on the regular editor",
+      "line": 1717
+    },
+    {
+      "text": "// Get the first editor from the workspace",
+      "line": 1720
+    },
+    {
+      "text": "// Wait for overlay to render",
+      "line": 1730
+    },
+    {
+      "text": "// Refresh window",
+      "line": 1736
+    },
+    {
+      "text": "// Capture Test 4: Regular editor with overlay shown",
+      "line": 1743
+    },
+    {
+      "text": "// Test 5: Type text into the diff review prompt and submit it",
+      "line": 1751
+    },
+    {
+      "text": "// First, get the prompt editor from the overlay and type some text",
+      "line": 1752
+    },
+    {
+      "text": "// Get the prompt editor from the overlay and insert text",
+      "line": 1758
+    },
+    {
+      "text": "// Wait for text to be inserted",
+      "line": 1773
+    },
+    {
+      "text": "// Refresh window",
+      "line": 1779
+    },
+    {
+      "text": "// Capture Test 5: Diff review overlay with typed text",
+      "line": 1786
+    },
+    {
+      "text": "// Test 6: Submit a comment to store it locally",
+      "line": 1794
+    },
+    {
+      "text": "// Submit the comment that was typed in test 5",
+      "line": 1800
+    },
+    {
+      "text": "// Wait for comment to be stored",
+      "line": 1807
+    },
+    {
+      "text": "// Refresh window",
+      "line": 1813
+    },
+    {
+      "text": "// Capture Test 6: Overlay with one stored comment",
+      "line": 1820
+    },
+    {
+      "text": "// Test 7: Add more comments to show multiple comments expanded",
+      "line": 1828
+    },
+    {
+      "text": "// Add second comment",
+      "line": 1834
+    },
+    {
+      "text": "// Add third comment",
+      "line": 1842
+    },
+    {
+      "text": "// Wait for comments to be stored",
+      "line": 1854
+    },
+    {
+      "text": "// Refresh window",
+      "line": 1860
+    },
+    {
+      "text": "// Capture Test 7: Overlay with multiple comments expanded",
+      "line": 1867
+    },
+    {
+      "text": "// Test 8: Collapse the comments section",
+      "line": 1875
+    },
+    {
+      "text": "// Toggle collapse using the public method",
+      "line": 1881
+    },
+    {
+      "text": "// Wait for UI to update",
+      "line": 1888
+    },
+    {
+      "text": "// Refresh window",
+      "line": 1894
+    },
+    {
+      "text": "// Capture Test 8: Comments collapsed",
+      "line": 1901
+    },
+    {
+      "text": "// Clean up: remove worktrees to stop background scanning",
+      "line": 1909
+    },
+    {
+      "text": "// Close windows",
+      "line": 1925
+    },
+    {
+      "text": "// Give background tasks time to finish",
+      "line": 1937
+    },
+    {
+      "text": "// Return combined result",
+      "line": 1943
+    },
+    {
+      "text": "// Combine results: if any test updated a baseline, return BaselineUpdated;",
+      "line": 1955
+    },
+    {
+      "text": "// otherwise return Passed. The exhaustive match ensures the compiler",
+      "line": 1956
+    },
+    {
+      "text": "// verifies we handle all TestResult variants.",
+      "line": 1957
+    },
+    {
+      "text": "/// A stub AgentServer for visual testing that returns a pre-programmed connection.",
+      "line": 1967
+    },
+    {
+      "text": "// Create a temporary directory with the test image",
+      "line": 2014
+    },
+    {
+      "text": "// Canonicalize to resolve symlinks (on macOS, /var -> /private/var)",
+      "line": 2015
+    },
+    {
+      "text": "// Use keep() to prevent auto-cleanup - we'll clean up manually after stopping background tasks",
+      "line": 2016
+    },
+    {
+      "text": "// Create a project with the test image",
+      "line": 2025
+    },
+    {
+      "text": "// Add the test directory as a worktree",
+      "line": 2042
+    },
+    {
+      "text": "// Create the necessary entities for the ReadFileTool",
+      "line": 2058
+    },
+    {
+      "text": "// Create the ReadFileTool",
+      "line": 2061
+    },
+    {
+      "text": "// Create a test event stream to capture tool output",
+      "line": 2064
+    },
+    {
+      "text": "// Run the real ReadFileTool to get the actual image content",
+      "line": 2067
+    },
+    {
+      "text": "// Collect the events from the tool execution",
+      "line": 2090
+    },
+    {
+      "text": "// Create stub connection with the real tool output",
+      "line": 2118
+    },
+    {
+      "text": "// Create a window sized for the agent panel",
+      "line": 2131
+    },
+    {
+      "text": "// Load the AgentPanel",
+      "line": 2158
+    },
+    {
+      "text": "// Inject the stub server and open the stub thread",
+      "line": 2183
+    },
+    {
+      "text": "// Get the thread view and send a message",
+      "line": 2192
+    },
+    {
+      "text": "// Send the message to trigger the image response",
+      "line": 2206
+    },
+    {
+      "text": "// Get the tool call ID for expanding later",
+      "line": 2218
+    },
+    {
+      "text": "// Capture the COLLAPSED state",
+      "line": 2237
+    },
+    {
+      "text": "// Now expand the tool call so the image is visible",
+      "line": 2245
+    },
+    {
+      "text": "// Capture the EXPANDED state",
+      "line": 2258
+    },
+    {
+      "text": "// Remove the worktree from the project to stop background scanning tasks",
+      "line": 2266
+    },
+    {
+      "text": "// This prevents \"root path could not be canonicalized\" errors when we clean up",
+      "line": 2267
+    },
+    {
+      "text": "// Close the window",
+      "line": 2283
+    },
+    {
+      "text": "// Note: This may cause benign \"editor::scroll window not found\" errors from scrollbar",
+      "line": 2284
+    },
+    {
+      "text": "// auto-hide timers that were scheduled before the window was closed. These errors",
+      "line": 2285
+    },
+    {
+      "text": "// don't affect test results.",
+      "line": 2286
+    },
+    {
+      "text": "// Run until all cleanup tasks complete",
+      "line": 2292
+    },
+    {
+      "text": "// Give background tasks time to finish, including scrollbar hide timers (1 second)",
+      "line": 2295
+    },
+    {
+      "text": "// Note: We don't delete temp_path here because background worktree tasks may still",
+      "line": 2301
+    },
+    {
+      "text": "// be running. The directory will be cleaned up when the process exits.",
+      "line": 2302
+    },
+    {
+      "text": "/// Visual test for the Tool Permissions Settings UI page",
+      "line": 2312
+    },
+    {
+      "text": "///",
+      "line": 2313
+    },
+    {
+      "text": "/// Takes a screenshot showing the tool config page with matched patterns and verdict.",
+      "line": 2314
+    },
+    {
+      "text": "// Set up tool permissions with \"hi\" as both always_deny and always_allow for terminal",
+      "line": 2326
+    },
+    {
+      "text": "// Create a minimal workspace to dispatch the settings action from",
+      "line": 2347
+    },
+    {
+      "text": "// Dispatch the OpenSettingsAt action to open settings at the tool_permissions path",
+      "line": 2391
+    },
+    {
+      "text": "// Give the settings window time to open and render",
+      "line": 2406
+    },
+    {
+      "text": "// Find the settings window - it should be the newest window (last in the list)",
+      "line": 2412
+    },
+    {
+      "text": "// Navigate to the tool permissions sub-page using the public API",
+      "line": 2420
+    },
+    {
+      "text": "// Give the sub-page time to render",
+      "line": 2433
+    },
+    {
+      "text": "// Now navigate into a specific tool (Terminal) to show the tool config page",
+      "line": 2439
+    },
+    {
+      "text": "// Give the tool config page time to render",
+      "line": 2456
+    },
+    {
+      "text": "// Refresh and redraw so the \"Test Your Rules\" input is present",
+      "line": 2462
+    },
+    {
+      "text": "// Focus the first tab stop in the window (the \"Test Your Rules\" editor",
+      "line": 2475
+    },
+    {
+      "text": "// has tab_index(0) and tab_stop(true)) and type \"hi\" into it.",
+      "line": 2476
+    },
+    {
+      "text": "// Let the UI update with the matched patterns",
+      "line": 2485
+    },
+    {
+      "text": "// Refresh and redraw",
+      "line": 2491
+    },
+    {
+      "text": "// Save screenshot: Tool config page with \"hi\" typed and matched patterns visible",
+      "line": 2504
+    },
+    {
+      "text": "// Clean up - close the settings window",
+      "line": 2516
+    },
+    {
+      "text": "// Close the workspace window",
+      "line": 2522
+    },
+    {
+      "text": "// Give background tasks time to finish",
+      "line": 2530
+    },
+    {
+      "text": "// Return success - we're just capturing screenshots, not comparing baselines",
+      "line": 2536
+    },
+    {
+      "text": "// Create temporary directories to act as worktrees for active workspaces",
+      "line": 2546
+    },
+    {
+      "text": "// Create both projects upfront so we can build both workspaces during",
+      "line": 2556
+    },
+    {
+      "text": "// window creation, before the MultiWorkspace entity exists.",
+      "line": 2557
+    },
+    {
+      "text": "// This avoids a re-entrant read panic that occurs when Workspace::new",
+      "line": 2558
+    },
+    {
+      "text": "// tries to access the window root (MultiWorkspace) while it's being updated.",
+      "line": 2559
+    },
+    {
+      "text": "// Open a MultiWorkspace window with both workspaces created at construction time",
+      "line": 2598
+    },
+    {
+      "text": "// Add worktree to workspace 1 (index 0) so it shows as \"private-test-remote\"",
+      "line": 2627
+    },
+    {
+      "text": "// Add worktree to workspace 2 (index 1) so it shows as \"zed\"",
+      "line": 2646
+    },
+    {
+      "text": "// Switch to workspace 1 so it's highlighted as active (index 0)",
+      "line": 2665
+    },
+    {
+      "text": "// Create the sidebar outside the MultiWorkspace update to avoid a",
+      "line": 2675
+    },
+    {
+      "text": "// re-entrant read panic (Sidebar::new reads the MultiWorkspace).",
+      "line": 2676
+    },
+    {
+      "text": "// Save test threads to the ThreadStore for each workspace",
+      "line": 2692
+    },
+    {
+      "text": "// Open the sidebar",
+      "line": 2770
+    },
+    {
+      "text": "// Let rendering settle",
+      "line": 2777
+    },
+    {
+      "text": "// Refresh the window",
+      "line": 2783
+    },
+    {
+      "text": "// Capture: sidebar open with active workspaces and recent projects",
+      "line": 2790
+    },
+    {
+      "text": "// Clean up worktrees",
+      "line": 2798
+    },
+    {
+      "text": "// Close the window",
+      "line": 2816
+    },
+    {
+      "text": "/// Helper to create a project, add a worktree at the given path, and return the project.",
+      "line": 3331
+    },
+    {
+      "text": "// Create the sidebar outside the MultiWorkspace update to avoid a",
+      "line": 3419
+    },
+    {
+      "text": "// re-entrant read panic (Sidebar::new reads the MultiWorkspace).",
+      "line": 3420
+    },
+    {
+      "text": "// Open the sidebar",
+      "line": 3438
+    },
+    {
+      "text": "// Let rendering settle",
+      "line": 3445
+    },
+    {
+      "text": "// Refresh the window",
+      "line": 3451
+    },
+    {
+      "text": "// Create directory structure where every leaf directory is named \"zed\" but",
+      "line": 3504
+    },
+    {
+      "text": "// lives at a distinct path. This lets us test that the sidebar correctly",
+      "line": 3505
+    },
+    {
+      "text": "// disambiguates projects whose names would otherwise collide.",
+      "line": 3506
+    },
+    {
+      "text": "//",
+      "line": 3507
+    },
+    {
+      "text": "//   code/zed/       — project1 (single worktree)",
+      "line": 3508
+    },
+    {
+      "text": "//   code/foo/zed/   — project2 (single worktree)",
+      "line": 3509
+    },
+    {
+      "text": "//   code/bar/zed/   — project3, first worktree",
+      "line": 3510
+    },
+    {
+      "text": "//   code/baz/zed/   — project3, second worktree",
+      "line": 3511
+    },
+    {
+      "text": "//",
+      "line": 3512
+    },
+    {
+      "text": "// No two projects share a worktree path, so ProjectGroupBuilder will",
+      "line": 3513
+    },
+    {
+      "text": "// place each in its own group.",
+      "line": 3514
+    },
+    {
+      "text": "// Two single-worktree projects whose leaf name is \"zed\"",
+      "line": 3530
+    },
+    {
+      "text": "// Three projects, third has two worktrees (all leaf names \"zed\")",
+      "line": 3553
+    },
+    {
+      "text": "//",
+      "line": 3554
+    },
+    {
+      "text": "// project1: code/zed",
+      "line": 3555
+    },
+    {
+      "text": "// project2: code/foo/zed",
+      "line": 3556
+    },
+    {
+      "text": "// project3: code/bar/zed + code/baz/zed",
+      "line": 3557
+    },
+    {
+      "text": "//",
+      "line": 3558
+    },
+    {
+      "text": "// Each project has a unique set of worktree paths, so they form",
+      "line": 3559
+    },
+    {
+      "text": "// separate groups. The sidebar must disambiguate all three.",
+      "line": 3560
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3601
+    }
+  ],
+  "production_lines": 3601,
+  "production_bytes": 120556,
+  "excluded_inline_test_modules": []
+}

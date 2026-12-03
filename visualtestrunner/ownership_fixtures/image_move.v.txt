@@ -1,0 +1,8 @@
+module main
+import visualtestrunner
+fn consume(image visualtestrunner.Image) int { return image.pixels.len }
+fn main() {
+    image := visualtestrunner.Image{width: 1, height: 1, pixels: [[u8(1), 2, 3, 255]!]}
+    assert consume(image) == 1
+    println(image.pixels.len) // expected-error: use of moved value: `image(?:\.pixels(?:\.len)?)?`(?:;.*)?
+}

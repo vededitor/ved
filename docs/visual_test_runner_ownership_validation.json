@@ -1,0 +1,148 @@
+{
+  "module": "visualtestrunner",
+  "compiler": "/workspace/scratch/120c1a562c5e/v/v_ownership",
+  "compiler_version": "V 0.5.2 746c313",
+  "compiler_binary_sha256": "db35521d40cc02a9d405dd71c296d8429b51653523723b0cf85e8e50a274c8df",
+  "flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-nocache",
+    "-no-parallel",
+    "-enable-globals",
+    "-no-skip-unused",
+    "-path",
+    "/workspace/scratch/120c1a562c5e/zed.v|@vlib|@vmodules"
+  ],
+  "positive_control": {
+    "fixture": "visualtestrunner/ownership_fixtures/positive.v.txt",
+    "source_sha256": "c72877eec9b04905bedf201d0a364b54c83890b82a0ae9ddba597ce2a6df8ba3",
+    "compiled": true,
+    "compile_exit_code": 0,
+    "executed": true,
+    "exit_code": 0,
+    "output": "",
+    "binary_sha256": "530788cd528155d5dbd50de9e0d06fe16406e60cf904ed77b996f19d074c6fb8",
+    "build_log": "build/visual_test_runner/ownership/positive_build.log",
+    "build_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "build/visual_test_runner/ownership/positive.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "negative_fixtures": [
+    {
+      "fixture": "visualtestrunner/ownership_fixtures/image_move.v.txt",
+      "source_sha256": "2dba47cefd796fc620c7123eeb70d0f6b71b2a8340db58fce0ad98c42ef570c5",
+      "expected_errors": [
+        {
+          "line": 7,
+          "diagnostic": "use of moved value: `image(?:\\.pixels(?:\\.len)?)?`(?:;.*)?"
+        }
+      ],
+      "diagnostics": [
+        {
+          "fixture": "visualtestrunner/ownership_fixtures/image_move.v.txt",
+          "line": 7,
+          "column": 13,
+          "message": "use of moved value: `image`; move occurs because `image` has type `visualtestrunner.Image`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "verified": true,
+      "exit_code": 1,
+      "build_log": "build/visual_test_runner/ownership/image_move_build.log",
+      "build_log_sha256": "1b31fae009f050441478cf08e9a6c6de8b3e5bbca2a1033a4b65838c8680c59f"
+    },
+    {
+      "fixture": "visualtestrunner/ownership_fixtures/builder_once.v.txt",
+      "source_sha256": "fda713f81144fc6303c617772288111661b80655bc2aef8d4c5f2824ec0d655c",
+      "expected_errors": [
+        {
+          "line": 7,
+          "diagnostic": "use of moved value: `builder(?:\\.[^`]+)?`(?:;.*)?"
+        }
+      ],
+      "diagnostics": [
+        {
+          "fixture": "visualtestrunner/ownership_fixtures/builder_once.v.txt",
+          "line": 7,
+          "column": 10,
+          "message": "use of moved value: `builder`; move occurs because `builder` has type `visualtestrunner.WindowBuilder`, which does not implement `Copy`; value moved into function `visualtestrunner.WindowBuilder.build`; consider cloning the value"
+        }
+      ],
+      "verified": true,
+      "exit_code": 1,
+      "build_log": "build/visual_test_runner/ownership/builder_once_build.log",
+      "build_log_sha256": "75d3217e0c6852bd132a0a44047007d3380babab98d720cb537e5dcdd673c4f3"
+    },
+    {
+      "fixture": "visualtestrunner/ownership_fixtures/window_once.v.txt",
+      "source_sha256": "6101357a867ce1ba8ef640c0464209ca145624627bbf57bc664c025b65103445",
+      "expected_errors": [
+        {
+          "line": 8,
+          "diagnostic": "use of moved value: `request(?:\\.[^`]+)?`(?:;.*)?"
+        }
+      ],
+      "diagnostics": [
+        {
+          "fixture": "visualtestrunner/ownership_fixtures/window_once.v.txt",
+          "line": 8,
+          "column": 10,
+          "message": "use of moved value: `request`; move occurs because `request` has type `visualtestrunner.OpenWindow`, which does not implement `Copy`; value moved into function `visualtestrunner.OpenWindow.build_root`; consider cloning the value"
+        }
+      ],
+      "verified": true,
+      "exit_code": 1,
+      "build_log": "build/visual_test_runner/ownership/window_once_build.log",
+      "build_log_sha256": "e040f35405c4690274e7ad32f209f53df318d6348f6bd7dd8b89b144f56b8722"
+    },
+    {
+      "fixture": "visualtestrunner/ownership_fixtures/prompt_once.v.txt",
+      "source_sha256": "dcbd542393c08768c08fac3b395435abf5e230cc8af0e3751ca00b7839b8ebe7",
+      "expected_errors": [
+        {
+          "line": 8,
+          "diagnostic": "use of moved value: `action(?:\\.[^`]+)?`(?:;.*)?"
+        }
+      ],
+      "diagnostics": [
+        {
+          "fixture": "visualtestrunner/ownership_fixtures/prompt_once.v.txt",
+          "line": 8,
+          "column": 5,
+          "message": "use of moved value: `action`; move occurs because `action` has type `visualtestrunner.PromptAction`, which does not implement `Copy`; value moved into function `visualtestrunner.PromptAction.run`; consider cloning the value"
+        }
+      ],
+      "verified": true,
+      "exit_code": 1,
+      "build_log": "build/visual_test_runner/ownership/prompt_once_build.log",
+      "build_log_sha256": "fabdff800b2022cff3bc796e77c1ee6bd0d7e88a83f85b69a3661efa6972e2e7"
+    },
+    {
+      "fixture": "visualtestrunner/ownership_fixtures/task_move.v.txt",
+      "source_sha256": "e4312ef7feeb71fba8d9f071fbf5342d6204fd9d65cdffd6b6cf7c0d98f97052",
+      "expected_errors": [
+        {
+          "line": 8,
+          "diagnostic": "use of moved value: `task(?:\\.[^`]+)?`(?:;.*)?"
+        }
+      ],
+      "diagnostics": [
+        {
+          "fixture": "visualtestrunner/ownership_fixtures/task_move.v.txt",
+          "line": 8,
+          "column": 13,
+          "message": "use of moved value: `task`; move occurs because `task` has type `visualtestrunner.Task`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "verified": true,
+      "exit_code": 1,
+      "build_log": "build/visual_test_runner/ownership/task_move_build.log",
+      "build_log_sha256": "65018b2fa6d02abc6038f8ef2bd53e678b8a877eba6e14c0b02d939ed8a99f8f"
+    }
+  ],
+  "passed": true,
+  "compiler_source_commit": "746c313888017163e002437f9982744d1e89bb7e"
+}

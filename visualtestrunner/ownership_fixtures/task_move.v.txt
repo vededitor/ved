@@ -1,0 +1,9 @@
+module main
+import visualtestrunner as vr
+fn consume(task vr.Task) {}
+fn main() {
+    host := vr.new_host(1, vr.NativeApi{})
+    task := vr.start_task(&host, vr.Request{}) or { panic(err) }
+    consume(task)
+    consume(task) // expected-error: use of moved value: `task(?:\.[^`]+)?`(?:;.*)?
+}
