@@ -1,0 +1,156 @@
+{
+  "module": "remotessh",
+  "upstream_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "v_commit": "58cece9a8099580f3df35101b5d5208a4a884497",
+  "compiler_modified": false,
+  "mode": "-ownership -gc none",
+  "full_declaration_build": {
+    "command": "bash scripts/build_ranks_89_97.sh remotessh",
+    "flags": [
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-path",
+      "$REPO|@vlib|@vmodules",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "no_skip_unused": true,
+    "status": "passed",
+    "log": "build/ssh/ownership_build.log",
+    "artifact": "build/ranks_89_97/libremotessh.so"
+  },
+  "source_audit": {
+    "command": "python3 scripts/audit_ranks_89_97.py /path/to/pinned/zed --module remotessh",
+    "functions": 75,
+    "comments": 108,
+    "macros": 115,
+    "closures": 17,
+    "derives": 2,
+    "async_blocks": 3,
+    "status": "passed",
+    "log": "build/ssh/source_audit.log"
+  },
+  "behavior": {
+    "command": "bash scripts/test_ssh.sh",
+    "test_function_count": 20,
+    "test_functions": [
+      "test_shared_host_releases_context_and_dynamic_payload_once",
+      "test_options_and_exact_parser_quirks",
+      "test_command_construction_and_borrows",
+      "test_windows_encoding_and_tty_modes",
+      "test_environment_probe_retry_and_error_order",
+      "test_sftp_fallback_and_process_error_boundaries",
+      "test_download_fallback_only_when_executable_missing",
+      "test_biased_cancellation_and_drop_lifetimes",
+      "test_kill_reused_session_and_shared_killed_state",
+      "test_borrowed_and_owned_cow",
+      "test_optional_equality_ignores_inactive_storage",
+      "test_proxy_task_owns_process_and_channels",
+      "test_proxy_early_failure_releases_channels",
+      "test_master_windows_marker",
+      "test_environment_parse_error_precedence",
+      "test_proxy_native_failure_releases_transferred_owners",
+      "test_unlinked_rpc_error_releases_consumed_owners",
+      "test_rpc_failure_preserves_distinct_process_and_channel_contexts",
+      "test_complete_reused_session_constructor",
+      "test_complete_windows_constructor_and_teardown"
+    ],
+    "status": "passed",
+    "log": "build/ssh/behavior_runner.log",
+    "native_resource_checks": [
+      "A shared Host with three owners closes its native context once and destroys its boxed adapter payload once.",
+      "Temp-directory, askpass, password-proxy, master-slot and RPC-task cleanup is checked with explicit native release counters.",
+      "An early proxy error closes consumed channels; an RPC startup error releases its child and channels exactly once.",
+      "The missing-RPC path releases process 51 through Host/context 101 and all three channels through Host/context 202.",
+      "Successful RPC adoption transfers native child/channel tokens to the task; task destruction releases the adopted resources.",
+      "A reused ControlMaster sets the killed flag without killing an unowned external child.",
+      "Windows proxy and process handles are released before their temporary directory."
+    ]
+  },
+  "address_sanitizer": {
+    "command": "bash scripts/sanitize_ranks_89_97.sh remotessh",
+    "status": "passed",
+    "test_function_count": 20,
+    "detect_leaks": false,
+    "asan_options": "detect_leaks=0:halt_on_error=1",
+    "scope": "The same twenty behavior functions, including native ownership counters, run with AddressSanitizer to detect invalid memory accesses, use-after-free and double-free. This does not claim general allocation leak freedom.",
+    "compiler_flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-path",
+      "$REPO|@vlib|@vmodules",
+      "-cflags",
+      "-pipe -fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "log": "build/ssh/asan_current.log"
+  },
+  "ownership_fixtures": {
+    "command": "python3 scripts/check_ssh_ownership.py",
+    "rejected": 7,
+    "negative_fixtures": [
+      "remotessh/ownership_fixtures/options_move.v.txt",
+      "remotessh/ownership_fixtures/command_move.v.txt",
+      "remotessh/ownership_fixtures/host_move.v.txt",
+      "remotessh/ownership_fixtures/channels_move.v.txt",
+      "remotessh/ownership_fixtures/live_cow_borrow.v.txt",
+      "remotessh/ownership_fixtures/return_cow_borrow.v.txt",
+      "remotessh/ownership_fixtures/return_process_borrow.v.txt"
+    ],
+    "checks": "Every rejection must occur at the intentionally invalid operation and match its specific move/borrow/escape diagnostic.",
+    "positive_control": {
+      "compiled": true,
+      "executed": true,
+      "exit_code": 0,
+      "output": "SSH ownership positive control passed"
+    },
+    "status": "passed",
+    "details": "ssh_ownership_validation.json",
+    "log": "build/ssh/ownership.log"
+  },
+  "compiler_source_adaptations": {
+    "forwarding_method_helpers": 40,
+    "methods": "Borrowed, mutable and consuming public method signatures immediately forward into free functions so the unmodified compiler emits implicit ownership cleanup.",
+    "branch_result": "An explicit by-value move_socket helper transfers the constructor branch result, avoiding premature destruction of its terminal local owner.",
+    "hostname_view": "to_cow returns a direct named-lifetime SshConnectionHost reference, enforcing both live-owner move rejection and local-reference escape rejection; canonical IP text permits allocation at into_owned.",
+    "details": "ssh_adapters.md"
+  },
+  "live_ssh_tested": false,
+  "limitations": [
+    "Native process/pipe I/O, executor scheduling, askpass, filesystem/delegate services and sibling shell/path/protocol helpers remain typed integration contracts with explicit missing-service placeholders.",
+    "Derived serialization, deserialization, debug formatting and hashing use typed contracts for the corresponding unported runtimes.",
+    "Deterministic adapters validate translated control flow and native ownership; no live SSH, SCP, SFTP, remote host or network side effect was exercised.",
+    "AddressSanitizer leak detection is disabled because general V standard-library allocation leak freedom under -gc none is outside this check; selected native resources are checked explicitly by release counters.",
+    "This module-level build is not a claim that the complete Zed editor or native SSH transport is integrated."
+  ],
+  "module_source_sha256": {
+    "remotessh/commands.v": "98338c55df9f26ce940baefeb39ce85e0590d68ff61bf0de621cce038fe5fe41",
+    "remotessh/connection.v": "6681003708a665dac06e54677325524a16593f07cc7ac7494ec09005db25a8d4",
+    "remotessh/derives.v": "9af27febd36918baf9957ced9d61152ffa5a058ab481fb6b8eb00e7ab11b7d5e",
+    "remotessh/environment.v": "4d1269365814126fc09d141acb0578fa6a77ae862345cdeea29b7c427f20fc90",
+    "remotessh/install.v": "884acff8e514c684077e036bf517ef4d34fc1285c1de7dd0ce7c17339ac236d3",
+    "remotessh/options.v": "9b8d6727018341b947acc3047a33687a438788f07bf3a1b65787e9ade2a6c6cc",
+    "remotessh/placeholders.v": "ec5de19a31e1dbdf2c18366e1f29fcabfc77ce56320ef33edc2dc776d924a51d",
+    "remotessh/process.v": "b1dab7067f5edee5a37c530d42b1c85ab8f1e0ec6365c5e076c6ca732b177a7a",
+    "remotessh/source_comments.v": "3b82bbee2107e626cb45d0c9cc53d4ad8a7c58e042b71653c9d28c5d4e59695f",
+    "remotessh/ssh_test.v": "74923efff7ba131a4c1963275a47c6e375ef630e12f6e3b1325dd551f925ebf0",
+    "remotessh/types.v": "e3ef242ba42981e542b43eb88919c904002ef6316f42209e4b0b298f76763d6e"
+  }
+}

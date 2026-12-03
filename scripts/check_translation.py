@@ -586,5 +586,7 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('visualtestrunner','visual_test_runner','visual_test_runner.rs',352,3601,minimum_macros=101),
         check('wgpurenderer','wgpu_renderer_translation_map.json','wgpu_renderer_source_inventory.json',expected_production_count=61),
         check_ranked_comments_and_macros('wgpurenderer','wgpu_renderer','wgpu_renderer.rs',141,2573,minimum_macros=62),
+        check('remotessh','ssh_translation_map.json','ssh_source_inventory.json',expected_production_count=75),
+        check_ranked_comments_and_macros('remotessh','ssh','ssh.rs',108,2332,minimum_macros=115),
     ]
     sys.exit(0 if all(results) else 1)

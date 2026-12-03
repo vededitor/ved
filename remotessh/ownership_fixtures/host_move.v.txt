@@ -1,0 +1,8 @@
+module main
+import remotessh
+fn consume(host remotessh.Host) { println(host.strong_count()) }
+fn main() {
+ host := remotessh.new_host(0,remotessh.UnlinkedApi{})
+ consume(host)
+ println(host.strong_count()) // expected ownership error
+}

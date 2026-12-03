@@ -1,0 +1,9 @@
+module main
+import remotessh
+fn invalid() &remotessh.MasterProcess {
+ host := remotessh.new_host(0,remotessh.UnlinkedApi{})
+ script,socket := 'askpass','socket'
+ process := remotessh.new_master_posix(&host,&script,[],&socket,[]) or {panic(err)}
+ return process.as_ref() // expected ownership error
+}
+fn main() {println(invalid().id)}

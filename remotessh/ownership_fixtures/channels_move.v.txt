@@ -1,0 +1,8 @@
+module main
+import remotessh
+fn consume(channels remotessh.RpcChannels) {println(channels.incoming)}
+fn main() {
+ channels := remotessh.new_rpc_channels(remotessh.new_host(0,remotessh.UnlinkedApi{}),0,0,0)
+ consume(channels)
+ println(channels.incoming) // expected ownership error
+}

@@ -1,0 +1,7 @@
+module main
+import remotessh
+fn invalid['a]() &'a remotessh.SshConnectionHost {
+ host := remotessh.SshConnectionHost{value:'owned'.to_owned()}
+ return host.to_cow() // expected ownership error
+}
+fn main() {view := invalid();println(view.into_owned())}

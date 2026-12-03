@@ -1,0 +1,9 @@
+module main
+import remotessh
+fn consume(host remotessh.SshConnectionHost) {println(host.value)}
+fn main() {
+ host := remotessh.SshConnectionHost{value:'owned'.to_owned()}
+ view := host.to_cow()
+ consume(host) // expected ownership error
+ println(view.into_owned())
+}

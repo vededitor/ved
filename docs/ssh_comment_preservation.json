@@ -1,0 +1,1193 @@
+{
+  "source": "crates/remote/src/transport/ssh.rs",
+  "comments": [
+    {
+      "source_line": 42,
+      "text": "/// How long to wait for SSH to connect when no askpass prompt has opened.",
+      "marker": "ssh.rs:L42:C001",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "How long to wait for SSH to connect when no askpass prompt has opened.",
+      "implementation_symbols": [
+        "wait_connection_race"
+      ]
+    },
+    {
+      "source_line": 48,
+      "text": "/// Whether `kill()` has been called. Separate from `master_process` because",
+      "marker": "ssh.rs:L48:C002",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "Whether `kill()` has been called. Separate from the master-process slot because",
+      "implementation_symbols": [
+        "ssh_remote_connection_kill"
+      ]
+    },
+    {
+      "source_line": 49,
+      "text": "/// reused ControlMaster sessions start with `master_process` as `None`.",
+      "marker": "ssh.rs:L49:C003",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "reused ControlMaster sessions start with the master-process slot as an empty optional value.",
+      "implementation_symbols": [
+        "ssh_remote_connection_kill"
+      ]
+    },
+    {
+      "source_line": 123,
+      "text": "// Quote paths for sftp batch parsing and double backslashes for POSIX glob();",
+      "marker": "ssh.rs:L123:C004",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "Quote paths for sftp batch parsing and double backslashes for POSIX glob();",
+      "implementation_symbols": [
+        "escape_sftp_path"
+      ]
+    },
+    {
+      "source_line": 124,
+      "text": "// Win32-OpenSSH accepts the same encoding.",
+      "marker": "ssh.rs:L124:C005",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "Win32-OpenSSH accepts the same encoding.",
+      "implementation_symbols": [
+        "escape_sftp_path"
+      ]
+    },
+    {
+      "source_line": 178,
+      "text": "/// Extra environment variables needed for the ssh process",
+      "marker": "ssh.rs:L178:C006",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "Extra environment variables needed for the ssh process",
+      "implementation_symbols": [
+        "new_socket_windows"
+      ]
+    },
+    {
+      "source_line": 202,
+      "text": "// Remove extra whitespaces",
+      "marker": "ssh.rs:L202:C007",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/environment.v",
+      "translated_comment": "Remove extra whitespaces",
+      "implementation_symbols": [
+        "posix_script"
+      ]
+    },
+    {
+      "source_line": 235,
+      "text": "// Remove extra whitespaces",
+      "marker": "ssh.rs:L235:C008",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/environment.v",
+      "translated_comment": "Remove extra whitespaces",
+      "implementation_symbols": [
+        "windows_script"
+      ]
+    },
+    {
+      "source_line": 363,
+      "text": "// On Windows, `ControlMaster` and `ControlPath` are not supported:",
+      "marker": "ssh.rs:L363:C009",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "On Windows, `ControlMaster` and `ControlPath` are not supported:",
+      "implementation_symbols": [
+        "new_master_windows"
+      ]
+    },
+    {
+      "source_line": 364,
+      "text": "// https://github.com/PowerShell/Win32-OpenSSH/issues/405",
+      "marker": "ssh.rs:L364:C010",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "https://github.com/PowerShell/Win32-OpenSSH/issues/405",
+      "implementation_symbols": [
+        "new_master_windows"
+      ]
+    },
+    {
+      "source_line": 365,
+      "text": "// https://github.com/PowerShell/Win32-OpenSSH/wiki/Project-Scope",
+      "marker": "ssh.rs:L365:C011",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "https://github.com/PowerShell/Win32-OpenSSH/wiki/Project-Scope",
+      "implementation_symbols": [
+        "new_master_windows"
+      ]
+    },
+    {
+      "source_line": 366,
+      "text": "//",
+      "marker": "ssh.rs:L366:C012",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "Continue the explanation below.",
+      "implementation_symbols": [
+        "new_master_windows"
+      ]
+    },
+    {
+      "source_line": 367,
+      "text": "// Using an ugly workaround to detect connection establishment",
+      "marker": "ssh.rs:L367:C013",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "Using an ugly workaround to detect connection establishment",
+      "implementation_symbols": [
+        "new_master_windows"
+      ]
+    },
+    {
+      "source_line": 368,
+      "text": "// -N doesn't work with JumpHosts as windows openssh never closes stdin in that case",
+      "marker": "ssh.rs:L368:C014",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "-N doesn't work with JumpHosts as windows openssh never closes stdin in that case",
+      "implementation_symbols": [
+        "new_master_windows"
+      ]
+    },
+    {
+      "source_line": 587,
+      "text": "// We will try SFTP first, and if that fails, we will fall back to SCP.",
+      "marker": "ssh.rs:L587:C015",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "We will try SFTP first, and if that fails, we will fall back to SCP.",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_directory"
+      ]
+    },
+    {
+      "source_line": 588,
+      "text": "// If SCP fails also, we give up and return an error.",
+      "marker": "ssh.rs:L588:C016",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "If SCP fails also, we give up and return an error.",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_directory"
+      ]
+    },
+    {
+      "source_line": 589,
+      "text": "// The reason we allow a fallback from SFTP to SCP is that if the user has to specify a password,",
+      "marker": "ssh.rs:L589:C017",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "The reason we allow a fallback from SFTP to SCP is that if the user has to specify a password,",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_directory"
+      ]
+    },
+    {
+      "source_line": 590,
+      "text": "// depending on the implementation of SSH stack, SFTP may disable interactive password prompts in batch mode.",
+      "marker": "ssh.rs:L590:C018",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "depending on the implementation of SSH stack, SFTP may disable interactive password prompts in batch mode.",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_directory"
+      ]
+    },
+    {
+      "source_line": 591,
+      "text": "// This is for example the case on Windows as evidenced by this implementation snippet:",
+      "marker": "ssh.rs:L591:C019",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "This is for example the case on Windows as evidenced by this implementation snippet:",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_directory"
+      ]
+    },
+    {
+      "source_line": 592,
+      "text": "// https://github.com/PowerShell/openssh-portable/blob/b8c08ef9da9450a94a9c5ef717d96a7bd83f3332/sshconnect2.c#L417",
+      "marker": "ssh.rs:L592:C020",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "https://github.com/PowerShell/openssh-portable/blob/b8c08ef9da9450a94a9c5ef717d96a7bd83f3332/sshconnect2.c#L417",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_directory"
+      ]
+    },
+    {
+      "source_line": 649,
+      "text": "// TODO: Set the `VARS` environment variables, we do not have `env` on windows",
+      "marker": "ssh.rs:L649:C021",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/connection.v",
+      "translated_comment": "TODO: Set the `VARS` environment variables, we do not have `env` on windows",
+      "implementation_symbols": [
+        "ssh_remote_connection_start_proxy"
+      ]
+    },
+    {
+      "source_line": 650,
+      "text": "// so this needs a different approach",
+      "marker": "ssh.rs:L650:C022",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/connection.v",
+      "translated_comment": "so this needs a different approach",
+      "implementation_symbols": [
+        "ssh_remote_connection_start_proxy"
+      ]
+    },
+    {
+      "source_line": 685,
+      "text": "// IMPORTANT: we kill this process when we drop the task that uses it.",
+      "marker": "ssh.rs:L685:C023",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/connection.v",
+      "translated_comment": "IMPORTANT: we kill this process when we drop the task that uses it.",
+      "implementation_symbols": [
+        "ssh_remote_connection_start_proxy"
+      ]
+    },
+    {
+      "source_line": 723,
+      "text": "/// Check if the user already has an active SSH ControlMaster session for the",
+      "marker": "ssh.rs:L723:C024",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "Check if the user already has an active SSH ControlMaster session for the",
+      "implementation_symbols": [
+        "find_existing_control_master"
+      ]
+    },
+    {
+      "source_line": 724,
+      "text": "/// given destination. See: https://github.com/zed-industries/zed/issues/45271",
+      "marker": "ssh.rs:L724:C025",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "given destination. See: https://github.com/zed-industries/zed/issues/45271",
+      "implementation_symbols": [
+        "find_existing_control_master"
+      ]
+    },
+    {
+      "source_line": 731,
+      "text": "// Use `ssh -G` to resolve the user's effective SSH config for this host.",
+      "marker": "ssh.rs:L731:C026",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "Use `ssh -G` to resolve the user's effective SSH config for this host.",
+      "implementation_symbols": [
+        "find_existing_control_master"
+      ]
+    },
+    {
+      "source_line": 732,
+      "text": "// This expands ControlPath tokens (%h, %p, %r, %C, etc.) into actual paths.",
+      "marker": "ssh.rs:L732:C027",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "This expands ControlPath tokens (%h, %p, %r, %C, etc.) into actual paths.",
+      "implementation_symbols": [
+        "find_existing_control_master"
+      ]
+    },
+    {
+      "source_line": 768,
+      "text": "// Verify the master is actually alive by sending a control command.",
+      "marker": "ssh.rs:L768:C028",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/process.v",
+      "translated_comment": "Verify the master is actually alive by sending a control command.",
+      "implementation_symbols": [
+        "find_existing_control_master"
+      ]
+    },
+    {
+      "source_line": 816,
+      "text": "// On non-Windows, check if the user already has an active ControlMaster",
+      "marker": "ssh.rs:L816:C029",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/connection.v",
+      "translated_comment": "On non-Windows, check if the user already has an active ControlMaster",
+      "implementation_symbols": [
+        "new_connection"
+      ]
+    },
+    {
+      "source_line": 817,
+      "text": "// session for this host. If so, reuse it instead of prompting for auth.",
+      "marker": "ssh.rs:L817:C030",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/connection.v",
+      "translated_comment": "session for this host. If so, reuse it instead of prompting for auth.",
+      "implementation_symbols": [
+        "new_connection"
+      ]
+    },
+    {
+      "source_line": 841,
+      "text": "// Start the master SSH process, which does not do anything except",
+      "marker": "ssh.rs:L841:C031",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/connection.v",
+      "translated_comment": "Start the master SSH process, which does not do anything except",
+      "implementation_symbols": [
+        "new_connection"
+      ]
+    },
+    {
+      "source_line": 842,
+      "text": "// for establish the connection and keep it open, allowing other ssh",
+      "marker": "ssh.rs:L842:C032",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/connection.v",
+      "translated_comment": "for establish the connection and keep it open, allowing other ssh",
+      "implementation_symbols": [
+        "new_connection"
+      ]
+    },
+    {
+      "source_line": 843,
+      "text": "// commands to reuse it via a control socket.",
+      "marker": "ssh.rs:L843:C033",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/connection.v",
+      "translated_comment": "commands to reuse it via a control socket.",
+      "implementation_symbols": [
+        "new_connection"
+      ]
+    },
+    {
+      "source_line": 1169,
+      "text": "// mkdir fails on windows if the path already exists ...",
+      "marker": "ssh.rs:L1169:C034",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "mkdir fails on windows if the path already exists ...",
+      "implementation_symbols": [
+        "ssh_remote_connection_download_binary_on_server"
+      ]
+    },
+    {
+      "source_line": 1269,
+      "text": "// mkdir fails on windows if the path already exists ...",
+      "marker": "ssh.rs:L1269:C035",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "mkdir fails on windows if the path already exists ...",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_local_server_binary"
+      ]
+    },
+    {
+      "source_line": 1386,
+      "text": "/// These arguments exist for `ssh` but don't exist / don't have the same semantic for `scp`.",
+      "marker": "ssh.rs:L1386:C036",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "These arguments exist for `ssh` but don't exist / don't have the same semantic for `scp`.",
+      "implementation_symbols": [
+        "ssh_remote_connection_build_scp_command"
+      ]
+    },
+    {
+      "source_line": 1402,
+      "text": "// scp and sftp have no option for the username, so `--` keeps a destination beginning",
+      "marker": "ssh.rs:L1402:C037",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "scp and sftp have no option for the username, so `--` keeps a destination beginning",
+      "implementation_symbols": [
+        "ssh_remote_connection_build_scp_command"
+      ]
+    },
+    {
+      "source_line": 1403,
+      "text": "// with `-` from being parsed as an option. They pass the username on to ssh via `-l`.",
+      "marker": "ssh.rs:L1403:C038",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "with `-` from being parsed as an option. They pass the username on to ssh via `-l`.",
+      "implementation_symbols": [
+        "ssh_remote_connection_build_scp_command"
+      ]
+    },
+    {
+      "source_line": 1413,
+      "text": "// these arguments exist for \"ssh\" but don't exist / don't have the same semantic for \"sftp\"",
+      "marker": "ssh.rs:L1413:C039",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "these arguments exist for \"ssh\" but don't exist / don't have the same semantic for \"sftp\"",
+      "implementation_symbols": [
+        "ssh_remote_connection_build_sftp_command"
+      ]
+    },
+    {
+      "source_line": 1440,
+      "text": "// We will try SFTP first, and if that fails, we will fall back to SCP.",
+      "marker": "ssh.rs:L1440:C040",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "We will try SFTP first, and if that fails, we will fall back to SCP.",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_file"
+      ]
+    },
+    {
+      "source_line": 1441,
+      "text": "// If SCP fails also, we give up and return an error.",
+      "marker": "ssh.rs:L1441:C041",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "If SCP fails also, we give up and return an error.",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_file"
+      ]
+    },
+    {
+      "source_line": 1442,
+      "text": "// The reason we allow a fallback from SFTP to SCP is that if the user has to specify a password,",
+      "marker": "ssh.rs:L1442:C042",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "The reason we allow a fallback from SFTP to SCP is that if the user has to specify a password,",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_file"
+      ]
+    },
+    {
+      "source_line": 1443,
+      "text": "// depending on the implementation of SSH stack, SFTP may disable interactive password prompts in batch mode.",
+      "marker": "ssh.rs:L1443:C043",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "depending on the implementation of SSH stack, SFTP may disable interactive password prompts in batch mode.",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_file"
+      ]
+    },
+    {
+      "source_line": 1444,
+      "text": "// This is for example the case on Windows as evidenced by this implementation snippet:",
+      "marker": "ssh.rs:L1444:C044",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "This is for example the case on Windows as evidenced by this implementation snippet:",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_file"
+      ]
+    },
+    {
+      "source_line": 1445,
+      "text": "// https://github.com/PowerShell/openssh-portable/blob/b8c08ef9da9450a94a9c5ef717d96a7bd83f3332/sshconnect2.c#L417",
+      "marker": "ssh.rs:L1445:C045",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/install.v",
+      "translated_comment": "https://github.com/PowerShell/openssh-portable/blob/b8c08ef9da9450a94a9c5ef717d96a7bd83f3332/sshconnect2.c#L417",
+      "implementation_symbols": [
+        "ssh_remote_connection_upload_file"
+      ]
+    },
+    {
+      "source_line": 1532,
+      "text": "// :WARNING: ssh unquotes arguments when executing on the remote :WARNING:",
+      "marker": "ssh.rs:L1532:C046",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": ":WARNING: ssh unquotes arguments when executing on the remote :WARNING:",
+      "implementation_symbols": [
+        "ssh_socket_ssh_command"
+      ]
+    },
+    {
+      "source_line": 1533,
+      "text": "// e.g. $ ssh host sh -c 'ls -l' is equivalent to $ ssh host sh -c ls -l",
+      "marker": "ssh.rs:L1533:C047",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "e.g. $ ssh host sh -c 'ls -l' is equivalent to $ ssh host sh -c ls -l",
+      "implementation_symbols": [
+        "ssh_socket_ssh_command"
+      ]
+    },
+    {
+      "source_line": 1534,
+      "text": "// and passes -l as an argument to sh, not to ls.",
+      "marker": "ssh.rs:L1534:C048",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "and passes -l as an argument to sh, not to ls.",
+      "implementation_symbols": [
+        "ssh_socket_ssh_command"
+      ]
+    },
+    {
+      "source_line": 1535,
+      "text": "// Furthermore, some setups (e.g. Coder) will change directory when SSH'ing",
+      "marker": "ssh.rs:L1535:C049",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "Furthermore, some setups (e.g. Coder) will change directory when SSH'ing",
+      "implementation_symbols": [
+        "ssh_socket_ssh_command"
+      ]
+    },
+    {
+      "source_line": 1536,
+      "text": "// into a machine. You must use `cd` to get back to $HOME.",
+      "marker": "ssh.rs:L1536:C050",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "into a machine. You must use `cd` to get back to $HOME.",
+      "implementation_symbols": [
+        "ssh_socket_ssh_command"
+      ]
+    },
+    {
+      "source_line": 1537,
+      "text": "// You need to do it like this: $ ssh host \"cd; sh -c 'ls -l /tmp'\"",
+      "marker": "ssh.rs:L1537:C051",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "You need to do it like this: $ ssh host \"cd; sh -c 'ls -l /tmp'\"",
+      "implementation_symbols": [
+        "ssh_socket_ssh_command"
+      ]
+    },
+    {
+      "source_line": 1552,
+      "text": "// We're trying to work with: sh, bash, zsh, fish, tcsh, ...?",
+      "marker": "ssh.rs:L1552:C052",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "We're trying to work with: sh, bash, zsh, fish, tcsh, ...?",
+      "implementation_symbols": [
+        "ssh_socket_ssh_command"
+      ]
+    },
+    {
+      "source_line": 1561,
+      "text": "// 'cd' prints the current directory in CMD",
+      "marker": "ssh.rs:L1561:C053",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "'cd' prints the current directory in CMD",
+      "implementation_symbols": [
+        "ssh_socket_ssh_command"
+      ]
+    },
+    {
+      "source_line": 1600,
+      "text": "// draining all arguments that are explicitly denied",
+      "marker": "ssh.rs:L1600:C054",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "draining all arguments that are explicitly denied",
+      "implementation_symbols": [
+        "ssh_socket_ssh_options"
+      ]
+    },
+    {
+      "source_line": 1622,
+      "text": "// Returns the SSH command-line options (without the destination) for building commands.",
+      "marker": "ssh.rs:L1622:C055",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "Returns the SSH command-line options (without the destination) for building commands.",
+      "implementation_symbols": [
+        "ssh_socket_ssh_command_options"
+      ]
+    },
+    {
+      "source_line": 1623,
+      "text": "// On Linux, this includes the ControlPath option to reuse the existing connection.",
+      "marker": "ssh.rs:L1623:C056",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "On Linux, this includes the ControlPath option to reuse the existing connection.",
+      "implementation_symbols": [
+        "ssh_socket_ssh_command_options"
+      ]
+    },
+    {
+      "source_line": 1624,
+      "text": "// Note: The destination must be added separately after all options to ensure proper",
+      "marker": "ssh.rs:L1624:C057",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "Note: The destination must be added separately after all options to ensure proper",
+      "implementation_symbols": [
+        "ssh_socket_ssh_command_options"
+      ]
+    },
+    {
+      "source_line": 1625,
+      "text": "// SSH command structure: ssh [options] destination [command]",
+      "marker": "ssh.rs:L1625:C058",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "SSH command structure: ssh [options] destination [command]",
+      "implementation_symbols": [
+        "ssh_socket_ssh_command_options"
+      ]
+    },
+    {
+      "source_line": 1660,
+      "text": "/// Best-effort detection of the remote OS version. Failures are logged and",
+      "marker": "ssh.rs:L1660:C059",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/environment.v",
+      "translated_comment": "Best-effort detection of the remote OS version. Failures are logged and",
+      "implementation_symbols": [
+        "ssh_socket_os_version"
+      ]
+    },
+    {
+      "source_line": 1661,
+      "text": "/// result in `None` rather than failing the connection, since this is only",
+      "marker": "ssh.rs:L1661:C060",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/environment.v",
+      "translated_comment": "result in an empty optional value rather than failing the connection, since this is only",
+      "implementation_symbols": [
+        "ssh_socket_os_version"
+      ]
+    },
+    {
+      "source_line": 1662,
+      "text": "/// used for telemetry.",
+      "marker": "ssh.rs:L1662:C061",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/environment.v",
+      "translated_comment": "used for telemetry.",
+      "implementation_symbols": [
+        "ssh_socket_os_version"
+      ]
+    },
+    {
+      "source_line": 1718,
+      "text": "/// Probes whether the remote host is running Windows.",
+      "marker": "ssh.rs:L1718:C062",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/environment.v",
+      "translated_comment": "Probes whether the remote host is running Windows.",
+      "implementation_symbols": [
+        "ssh_socket_probe_is_windows"
+      ]
+    },
+    {
+      "source_line": 1719,
+      "text": "///",
+      "marker": "ssh.rs:L1719:C063",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/environment.v",
+      "translated_comment": "Continue the explanation below.",
+      "implementation_symbols": [
+        "ssh_socket_probe_is_windows"
+      ]
+    },
+    {
+      "source_line": 1720,
+      "text": "/// This is done by attempting to run a simple Windows-specific command.",
+      "marker": "ssh.rs:L1720:C064",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/environment.v",
+      "translated_comment": "This is done by attempting to run a simple Windows-specific command.",
+      "implementation_symbols": [
+        "ssh_socket_probe_is_windows"
+      ]
+    },
+    {
+      "source_line": 1721,
+      "text": "/// If it succeeds and returns Windows-like output, we assume it's Windows.",
+      "marker": "ssh.rs:L1721:C065",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/environment.v",
+      "translated_comment": "If it succeeds and returns Windows-like output, we assume it's Windows.",
+      "implementation_symbols": [
+        "ssh_socket_probe_is_windows"
+      ]
+    },
+    {
+      "source_line": 1727,
+      "text": "// Windows 'ver' command outputs something like \"Microsoft Windows [Version 10.0.19045.5011]\"",
+      "marker": "ssh.rs:L1727:C066",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/environment.v",
+      "translated_comment": "Windows 'ver' command outputs something like \"Microsoft Windows [Version 10.0.19045.5011]\"",
+      "implementation_symbols": [
+        "ssh_socket_probe_is_windows"
+      ]
+    },
+    {
+      "source_line": 1737,
+      "text": "// The SSH shell is still unknown, encode the script to avoid quoting issues.",
+      "marker": "ssh.rs:L1737:C067",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/environment.v",
+      "translated_comment": "The SSH shell is still unknown, encode the script to avoid quoting issues.",
+      "implementation_symbols": [
+        "ssh_socket_environment_windows"
+      ]
+    },
+    {
+      "source_line": 1899,
+      "text": "// disallowed: -E, -e, -F, -f, -G, -g, -M, -N, -n, -O, -q, -S, -s, -T, -t, -V, -v, -W",
+      "marker": "ssh.rs:L1899:C068",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "The source disallowed-options comment lists -F, but its actual ALLOWED_ARGS permits -F; retain the executable allowlist, including this pinned discrepancy.",
+      "implementation_symbols": [
+        "parse_command_line"
+      ]
+    },
+    {
+      "source_line": 1909,
+      "text": "// The input may be a full command such as `ssh -p 2222 host`, possibly with",
+      "marker": "ssh.rs:L1909:C069",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "The input may be a full command such as `ssh -p 2222 host`, possibly with",
+      "implementation_symbols": [
+        "parse_command_line"
+      ]
+    },
+    {
+      "source_line": 1910,
+      "text": "// shell-quoted tokens. Strip the executable after tokenizing so that `'ssh'`",
+      "marker": "ssh.rs:L1910:C070",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "shell-quoted tokens. Strip the executable after tokenizing so that `'ssh'`",
+      "implementation_symbols": [
+        "parse_command_line"
+      ]
+    },
+    {
+      "source_line": 1911,
+      "text": "// is recognized too, while a lone `ssh` is still treated as a hostname.",
+      "marker": "ssh.rs:L1911:C071",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "is recognized too, while a lone `ssh` is still treated as a hostname.",
+      "implementation_symbols": [
+        "parse_command_line"
+      ]
+    },
+    {
+      "source_line": 1966,
+      "text": "// Destination might be: username1@username2@ip2@ip1",
+      "marker": "ssh.rs:L1966:C072",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "Destination might be: username1@username2@ip2@ip1",
+      "implementation_symbols": [
+        "parse_command_line"
+      ]
+    },
+    {
+      "source_line": 1972,
+      "text": "// Handle port parsing, accounting for IPv6 addresses",
+      "marker": "ssh.rs:L1972:C073",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "Handle port parsing, accounting for IPv6 addresses",
+      "implementation_symbols": [
+        "parse_command_line"
+      ]
+    },
+    {
+      "source_line": 1973,
+      "text": "// IPv6 addresses can be: 2001:db8::1 or [2001:db8::1]:22",
+      "marker": "ssh.rs:L1973:C074",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "IPv6 addresses can be: 2001:db8::1 or [2001:db8::1]:22",
+      "implementation_symbols": [
+        "parse_command_line"
+      ]
+    },
+    {
+      "source_line": 2013,
+      "text": "/// Arguments identifying the remote for `ssh`, which must come after all other options.",
+      "marker": "ssh.rs:L2013:C075",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "Arguments identifying the remote for `ssh`, which must come after all other options.",
+      "implementation_symbols": [
+        "ssh_connection_options_ssh_destination_args"
+      ]
+    },
+    {
+      "source_line": 2014,
+      "text": "///",
+      "marker": "ssh.rs:L2014:C076",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "Continue the explanation below.",
+      "implementation_symbols": [
+        "ssh_connection_options_ssh_destination_args"
+      ]
+    },
+    {
+      "source_line": 2015,
+      "text": "/// The username is passed via `-l` and the host after `--` so that neither is parsed as",
+      "marker": "ssh.rs:L2015:C077",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "The username is passed via `-l` and the host after `--` so that neither is parsed as",
+      "implementation_symbols": [
+        "ssh_connection_options_ssh_destination_args"
+      ]
+    },
+    {
+      "source_line": 2016,
+      "text": "/// an option when it begins with `-`.",
+      "marker": "ssh.rs:L2016:C078",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/options.v",
+      "translated_comment": "an option when it begins with `-`.",
+      "implementation_symbols": [
+        "ssh_connection_options_ssh_destination_args"
+      ]
+    },
+    {
+      "source_line": 2151,
+      "text": "// For paths starting with ~/, we need $HOME to expand, but the remainder",
+      "marker": "ssh.rs:L2151:C079",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "For paths starting with ~/, we need $HOME to expand, but the remainder",
+      "implementation_symbols": [
+        "posix_working_dir_prefix"
+      ]
+    },
+    {
+      "source_line": 2152,
+      "text": "// must be properly quoted to prevent command injection.",
+      "marker": "ssh.rs:L2152:C080",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "must be properly quoted to prevent command injection.",
+      "implementation_symbols": [
+        "posix_working_dir_prefix"
+      ]
+    },
+    {
+      "source_line": 2153,
+      "text": "// Pattern: cd \"$HOME\"/'quoted/remainder' - $HOME expands, rest is single-quoted",
+      "marker": "ssh.rs:L2153:C081",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "Pattern: cd \"$HOME\"/'quoted/remainder' - $HOME expands, rest is single-quoted",
+      "implementation_symbols": [
+        "posix_working_dir_prefix"
+      ]
+    },
+    {
+      "source_line": 2204,
+      "text": "// LogLevel=ERROR suppresses the \"Connection to ... closed.\" message while",
+      "marker": "ssh.rs:L2204:C082",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "LogLevel=ERROR suppresses the \"Connection to ... closed.\" message while",
+      "implementation_symbols": [
+        "ssh_command_template"
+      ]
+    },
+    {
+      "source_line": 2205,
+      "text": "// preserving SSH errors.",
+      "marker": "ssh.rs:L2205:C083",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "preserving SSH errors.",
+      "implementation_symbols": [
+        "ssh_command_template"
+      ]
+    },
+    {
+      "source_line": 2208,
+      "text": "// -t forces pseudo-TTY allocation (for interactive use)",
+      "marker": "ssh.rs:L2208:C084",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "-t forces pseudo-TTY allocation (for interactive use)",
+      "implementation_symbols": [
+        "ssh_command_template"
+      ]
+    },
+    {
+      "source_line": 2210,
+      "text": "// -T disables pseudo-TTY allocation (for non-interactive piped stdio)",
+      "marker": "ssh.rs:L2210:C085",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "-T disables pseudo-TTY allocation (for non-interactive piped stdio)",
+      "implementation_symbols": [
+        "ssh_command_template"
+      ]
+    },
+    {
+      "source_line": 2213,
+      "text": "// The destination must come after all options but before the command",
+      "marker": "ssh.rs:L2213:C086",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "The destination must come after all options but before the command",
+      "implementation_symbols": [
+        "ssh_command_template"
+      ]
+    },
+    {
+      "source_line": 2257,
+      "text": "// Windows OpenSSH has an 8K character limit for command lines. Sending a lot of environment variables easily puts us over the limit.",
+      "marker": "ssh.rs:L2257:C087",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "Windows OpenSSH has an 8K character limit for command lines. Sending a lot of environment variables easily puts us over the limit.",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2258,
+      "text": "// Until we have a better solution for this, we just won't set environment variables for now.",
+      "marker": "ssh.rs:L2258:C088",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "Until we have a better solution for this, we just won't set environment variables for now.",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2259,
+      "text": "// for (k, v) in input_env.iter() {",
+      "marker": "ssh.rs:L2259:C089",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "The disabled V equivalent would iterate: for key, value in input.env {",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2260,
+      "text": "//     write!(",
+      "marker": "ssh.rs:L2260:C090",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "    assignment := key + \"=\" + value",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2261,
+      "text": "//         exec,",
+      "marker": "ssh.rs:L2261:C091",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "    // Write an environment assignment to the PowerShell command.",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2262,
+      "text": "//         \"$env:{}={} {} \",",
+      "marker": "ssh.rs:L2262:C092",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "    // Prefix its variable with $env: and quote its value.",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2263,
+      "text": "//         k,",
+      "marker": "ssh.rs:L2263:C093",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "    // Keep the original environment key.",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2264,
+      "text": "//         shell_kind.try_quote(v).context(\"shell quoting\")?,",
+      "marker": "ssh.rs:L2264:C094",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "    // Use NativeApi.quote(.powershell, &value) for the value.",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2265,
+      "text": "//         shell_kind.sequential_and_commands_separator()",
+      "marker": "ssh.rs:L2265:C095",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "    // Separate assignments with sequential_and(.powershell).",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2266,
+      "text": "//     )?;",
+      "marker": "ssh.rs:L2266:C096",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "    // Propagate any quoting error before command construction.",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2267,
+      "text": "// }",
+      "marker": "ssh.rs:L2267:C097",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "} // Keep this block disabled until the Windows command-length limit is addressed.",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2282,
+      "text": "// Launch an interactive shell session",
+      "marker": "ssh.rs:L2282:C098",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "Launch an interactive shell session",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2299,
+      "text": "// LogLevel=ERROR suppresses the \"Connection to ... closed.\" message while",
+      "marker": "ssh.rs:L2299:C099",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "LogLevel=ERROR suppresses the \"Connection to ... closed.\" message while",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2300,
+      "text": "// preserving SSH errors.",
+      "marker": "ssh.rs:L2300:C100",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "preserving SSH errors.",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2303,
+      "text": "// -t forces pseudo-TTY allocation (for interactive use)",
+      "marker": "ssh.rs:L2303:C101",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "-t forces pseudo-TTY allocation (for interactive use)",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2305,
+      "text": "// -T disables pseudo-TTY allocation (for non-interactive piped stdio)",
+      "marker": "ssh.rs:L2305:C102",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "-T disables pseudo-TTY allocation (for non-interactive piped stdio)",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2309,
+      "text": "// The destination must come after all options but before the command",
+      "marker": "ssh.rs:L2309:C103",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "The destination must come after all options but before the command",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2312,
+      "text": "// Windows OpenSSH server incorrectly escapes the command string when the PTY is used.",
+      "marker": "ssh.rs:L2312:C104",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "Windows OpenSSH server incorrectly escapes the command string when the PTY is used.",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2313,
+      "text": "// The simplest way to work around this is to use a base64 encoded command, which doesn't require escaping.",
+      "marker": "ssh.rs:L2313:C105",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "The simplest way to work around this is to use a base64 encoded command, which doesn't require escaping.",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2318,
+      "text": "// Windows OpenSSH server automatically quotes the command for `ssh -T` (non-PTY),",
+      "marker": "ssh.rs:L2318:C106",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "Windows OpenSSH server automatically quotes the command for `ssh -T` (non-PTY),",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2319,
+      "text": "// but leaves it unquoted for `ssh -t` (PTY).",
+      "marker": "ssh.rs:L2319:C107",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "but leaves it unquoted for `ssh -t` (PTY).",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    },
+    {
+      "source_line": 2320,
+      "text": "// Related issue: https://github.com/PowerShell/Win32-OpenSSH/issues/2478",
+      "marker": "ssh.rs:L2320:C108",
+      "v_file": "remotessh/source_comments.v",
+      "translated_v_file": "remotessh/commands.v",
+      "translated_comment": "Related issue: https://github.com/PowerShell/Win32-OpenSSH/issues/2478",
+      "implementation_symbols": [
+        "build_command_windows"
+      ]
+    }
+  ]
+}

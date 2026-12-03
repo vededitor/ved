@@ -1,0 +1,8 @@
+module main
+import remotessh
+fn main() {
+ options := remotessh.SshConnectionOptions{host:remotessh.SshConnectionHost{value:'owned'.to_owned()}}
+ socket := remotessh.new_socket_posix(options, '/control'.to_owned())
+ println(options.host.value) // expected ownership error
+ println(socket.socket_path)
+}

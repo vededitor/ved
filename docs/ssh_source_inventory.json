@@ -1,0 +1,1156 @@
+{
+  "file": "crates/remote/src/transport/ssh.rs",
+  "production_last_line": 3400,
+  "functions": [
+    {
+      "rust_owner": "impl SshConnectionHost",
+      "rust_name": "to_bracketed_string",
+      "source_line": 69,
+      "end_line": 75,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshConnectionHost",
+      "rust_name": "to_string",
+      "source_line": 77,
+      "end_line": 79,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshConnectionHost",
+      "rust_name": "to_cow",
+      "source_line": 81,
+      "end_line": 86,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<&str> for SshConnectionHost",
+      "rust_name": "from",
+      "source_line": 90,
+      "end_line": 96,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<String> for SshConnectionHost",
+      "rust_name": "from",
+      "source_line": 100,
+      "end_line": 106,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for SshConnectionHost",
+      "rust_name": "default",
+      "source_line": 110,
+      "end_line": 112,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "bracket_ipv6",
+      "source_line": 115,
+      "end_line": 121,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "escape_sftp_path",
+      "source_line": 123,
+      "end_line": 136,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sftp_put_command",
+      "source_line": 138,
+      "end_line": 142,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<settings_content::SshConnection> for SshConnectionOptions",
+      "rust_name": "from",
+      "source_line": 159,
+      "end_line": 171,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteEnvironment",
+      "rust_name": "posix_script",
+      "source_line": 191,
+      "end_line": 207,
+      "test_only": false,
+      "body_comments": [
+        "// Remove extra whitespaces"
+      ]
+    },
+    {
+      "rust_owner": "impl RemoteEnvironment",
+      "rust_name": "windows_script",
+      "source_line": 209,
+      "end_line": 240,
+      "test_only": false,
+      "body_comments": [
+        "// Remove extra whitespaces"
+      ]
+    },
+    {
+      "rust_owner": "impl RemoteEnvironment",
+      "rust_name": "parse_posix",
+      "source_line": 242,
+      "end_line": 263,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteEnvironment",
+      "rust_name": "parse_windows",
+      "source_line": 265,
+      "end_line": 300,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MasterProcess",
+      "rust_name": "new",
+      "source_line": 309,
+      "end_line": 340,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MasterProcess",
+      "rust_name": "wait_connected",
+      "source_line": 342,
+      "end_line": 350,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MasterProcess",
+      "rust_name": "new",
+      "source_line": 357,
+      "end_line": 388,
+      "test_only": false,
+      "body_comments": [
+        "// On Windows, `ControlMaster` and `ControlPath` are not supported:",
+        "// https://github.com/PowerShell/Win32-OpenSSH/issues/405",
+        "// https://github.com/PowerShell/Win32-OpenSSH/wiki/Project-Scope",
+        "//",
+        "// Using an ugly workaround to detect connection establishment",
+        "// -N doesn't work with JumpHosts as windows openssh never closes stdin in that case"
+      ]
+    },
+    {
+      "rust_owner": "impl MasterProcess",
+      "rust_name": "wait_connected",
+      "source_line": 390,
+      "end_line": 411,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AsRef<Child> for MasterProcess",
+      "rust_name": "as_ref",
+      "source_line": 415,
+      "end_line": 417,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AsMut<Child> for MasterProcess",
+      "rust_name": "as_mut",
+      "source_line": 421,
+      "end_line": 423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "kill",
+      "source_line": 428,
+      "end_line": 437,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "has_been_killed",
+      "source_line": 439,
+      "end_line": 441,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "connection_options",
+      "source_line": 443,
+      "end_line": 445,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "shell",
+      "source_line": 447,
+      "end_line": 449,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "default_system_shell",
+      "source_line": 451,
+      "end_line": 453,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "build_command",
+      "source_line": 455,
+      "end_line": 504,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "build_stdio_command",
+      "source_line": 506,
+      "end_line": 545,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "build_forward_ports_command",
+      "source_line": 547,
+      "end_line": 569,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "upload_directory",
+      "source_line": 571,
+      "end_line": 629,
+      "test_only": false,
+      "body_comments": [
+        "// We will try SFTP first, and if that fails, we will fall back to SCP.",
+        "// If SCP fails also, we give up and return an error.",
+        "// The reason we allow a fallback from SFTP to SCP is that if the user has to specify a password,",
+        "// depending on the implementation of SSH stack, SFTP may disable interactive password prompts in batch mode.",
+        "// This is for example the case on Windows as evidenced by this implementation snippet:",
+        "// https://github.com/PowerShell/openssh-portable/blob/b8c08ef9da9450a94a9c5ef717d96a7bd83f3332/sshconnect2.c#L417"
+      ]
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "start_proxy",
+      "source_line": 631,
+      "end_line": 704,
+      "test_only": false,
+      "body_comments": [
+        "// TODO: Set the `VARS` environment variables, we do not have `env` on windows",
+        "// so this needs a different approach",
+        "// IMPORTANT: we kill this process when we drop the task that uses it."
+      ]
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "path_style",
+      "source_line": 706,
+      "end_line": 708,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "remote_platform",
+      "source_line": 710,
+      "end_line": 712,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "remote_os_version",
+      "source_line": 714,
+      "end_line": 716,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteConnection for SshRemoteConnection",
+      "rust_name": "has_wsl_interop",
+      "source_line": 718,
+      "end_line": 720,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_existing_control_master",
+      "source_line": 726,
+      "end_line": 801,
+      "test_only": false,
+      "body_comments": [
+        "// Use `ssh -G` to resolve the user's effective SSH config for this host.",
+        "// This expands ControlPath tokens (%h, %p, %r, %C, etc.) into actual paths.",
+        "// Verify the master is actually alive by sending a control command."
+      ]
+    },
+    {
+      "rust_owner": "impl SshRemoteConnection",
+      "rust_name": "new",
+      "source_line": 804,
+      "end_line": 1016,
+      "test_only": false,
+      "body_comments": [
+        "// On non-Windows, check if the user already has an active ControlMaster",
+        "// session for this host. If so, reuse it instead of prompting for auth.",
+        "// Start the master SSH process, which does not do anything except",
+        "// for establish the connection and keep it open, allowing other ssh",
+        "// commands to reuse it via a control socket."
+      ]
+    },
+    {
+      "rust_owner": "impl SshRemoteConnection",
+      "rust_name": "ensure_server_binary",
+      "source_line": 1018,
+      "end_line": 1149,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshRemoteConnection",
+      "rust_name": "download_binary_on_server",
+      "source_line": 1151,
+      "end_line": 1249,
+      "test_only": false,
+      "body_comments": [
+        "// mkdir fails on windows if the path already exists ..."
+      ]
+    },
+    {
+      "rust_owner": "impl SshRemoteConnection",
+      "rust_name": "upload_local_server_binary",
+      "source_line": 1251,
+      "end_line": 1291,
+      "test_only": false,
+      "body_comments": [
+        "// mkdir fails on windows if the path already exists ..."
+      ]
+    },
+    {
+      "rust_owner": "impl SshRemoteConnection",
+      "rust_name": "extract_server_binary",
+      "source_line": 1293,
+      "end_line": 1307,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshRemoteConnection",
+      "rust_name": "extract_server_binary_posix",
+      "source_line": 1309,
+      "end_line": 1342,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshRemoteConnection",
+      "rust_name": "extract_server_binary_windows",
+      "source_line": 1344,
+      "end_line": 1378,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshRemoteConnection",
+      "rust_name": "build_scp_command",
+      "source_line": 1380,
+      "end_line": 1410,
+      "test_only": false,
+      "body_comments": [
+        "/// These arguments exist for `ssh` but don't exist / don't have the same semantic for `scp`.",
+        "// scp and sftp have no option for the username, so `--` keeps a destination beginning",
+        "// with `-` from being parsed as an option. They pass the username on to ssh via `-l`."
+      ]
+    },
+    {
+      "rust_owner": "impl SshRemoteConnection",
+      "rust_name": "build_sftp_command",
+      "source_line": 1412,
+      "end_line": 1432,
+      "test_only": false,
+      "body_comments": [
+        "// these arguments exist for \"ssh\" but don't exist / don't have the same semantic for \"sftp\""
+      ]
+    },
+    {
+      "rust_owner": "impl SshRemoteConnection",
+      "rust_name": "upload_file",
+      "source_line": 1434,
+      "end_line": 1487,
+      "test_only": false,
+      "body_comments": [
+        "// We will try SFTP first, and if that fails, we will fall back to SCP.",
+        "// If SCP fails also, we give up and return an error.",
+        "// The reason we allow a fallback from SFTP to SCP is that if the user has to specify a password,",
+        "// depending on the implementation of SSH stack, SFTP may disable interactive password prompts in batch mode.",
+        "// This is for example the case on Windows as evidenced by this implementation snippet:",
+        "// https://github.com/PowerShell/openssh-portable/blob/b8c08ef9da9450a94a9c5ef717d96a7bd83f3332/sshconnect2.c#L417"
+      ]
+    },
+    {
+      "rust_owner": "impl SshRemoteConnection",
+      "rust_name": "is_sftp_available",
+      "source_line": 1489,
+      "end_line": 1491,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "new",
+      "source_line": 1496,
+      "end_line": 1502,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "new",
+      "source_line": 1505,
+      "end_line": 1530,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "ssh_command",
+      "source_line": 1532,
+      "end_line": 1575,
+      "test_only": false,
+      "body_comments": [
+        "// We're trying to work with: sh, bash, zsh, fish, tcsh, ...?",
+        "// 'cd' prints the current directory in CMD"
+      ]
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "run_command",
+      "source_line": 1577,
+      "end_line": 1586,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "ssh_options",
+      "source_line": 1588,
+      "end_line": 1620,
+      "test_only": false,
+      "body_comments": [
+        "// draining all arguments that are explicitly denied"
+      ]
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "ssh_command_options",
+      "source_line": 1622,
+      "end_line": 1640,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "environment_posix_command",
+      "source_line": 1642,
+      "end_line": 1644,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "environment_posix_argument_command",
+      "source_line": 1646,
+      "end_line": 1648,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "environment_posix",
+      "source_line": 1650,
+      "end_line": 1658,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "os_version",
+      "source_line": 1660,
+      "end_line": 1672,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "home_dir",
+      "source_line": 1674,
+      "end_line": 1691,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "platform_windows",
+      "source_line": 1693,
+      "end_line": 1716,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "probe_is_windows",
+      "source_line": 1718,
+      "end_line": 1731,
+      "test_only": false,
+      "body_comments": [
+        "// Windows 'ver' command outputs something like \"Microsoft Windows [Version 10.0.19045.5011]\""
+      ]
+    },
+    {
+      "rust_owner": "impl SshSocket",
+      "rust_name": "environment_windows",
+      "source_line": 1733,
+      "end_line": 1765,
+      "test_only": false,
+      "body_comments": [
+        "// The SSH shell is still unknown, encode the script to avoid quoting issues."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "command_output",
+      "source_line": 1768,
+      "end_line": 1793,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "probe_environment_posix",
+      "source_line": 1795,
+      "end_line": 1815,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_port_number",
+      "source_line": 1817,
+      "end_line": 1821,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "split_port_forward_tokens",
+      "source_line": 1823,
+      "end_line": 1855,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_port_forward_spec",
+      "source_line": 1857,
+      "end_line": 1889,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshConnectionOptions",
+      "rust_name": "parse_command_line",
+      "source_line": 1892,
+      "end_line": 2011,
+      "test_only": false,
+      "body_comments": [
+        "// disallowed: -E, -e, -F, -f, -G, -g, -M, -N, -n, -O, -q, -S, -s, -T, -t, -V, -v, -W",
+        "// The input may be a full command such as `ssh -p 2222 host`, possibly with",
+        "// shell-quoted tokens. Strip the executable after tokenizing so that `'ssh'`",
+        "// is recognized too, while a lone `ssh` is still treated as a hostname.",
+        "// Destination might be: username1@username2@ip2@ip1",
+        "// Handle port parsing, accounting for IPv6 addresses",
+        "// IPv6 addresses can be: 2001:db8::1 or [2001:db8::1]:22"
+      ]
+    },
+    {
+      "rust_owner": "impl SshConnectionOptions",
+      "rust_name": "ssh_destination_args",
+      "source_line": 2013,
+      "end_line": 2026,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshConnectionOptions",
+      "rust_name": "additional_args_for_scp",
+      "source_line": 2028,
+      "end_line": 2030,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshConnectionOptions",
+      "rust_name": "additional_args",
+      "source_line": 2032,
+      "end_line": 2066,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshConnectionOptions",
+      "rust_name": "scp_destination",
+      "source_line": 2068,
+      "end_line": 2074,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshConnectionOptions",
+      "rust_name": "connection_string",
+      "source_line": 2076,
+      "end_line": 2088,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_command_posix",
+      "source_line": 2091,
+      "end_line": 2140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "posix_working_dir_prefix",
+      "source_line": 2142,
+      "end_line": 2181,
+      "test_only": false,
+      "body_comments": [
+        "// For paths starting with ~/, we need $HOME to expand, but the remainder",
+        "// must be properly quoted to prevent command injection.",
+        "// Pattern: cd \"$HOME\"/'quoted/remainder' - $HOME expands, rest is single-quoted"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "ssh_command_template",
+      "source_line": 2183,
+      "end_line": 2222,
+      "test_only": false,
+      "body_comments": [
+        "// LogLevel=ERROR suppresses the \"Connection to ... closed.\" message while",
+        "// preserving SSH errors.",
+        "// -t forces pseudo-TTY allocation (for interactive use)",
+        "// -T disables pseudo-TTY allocation (for non-interactive piped stdio)",
+        "// The destination must come after all options but before the command"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_command_windows",
+      "source_line": 2224,
+      "end_line": 2331,
+      "test_only": false,
+      "body_comments": [
+        "// Windows OpenSSH has an 8K character limit for command lines. Sending a lot of environment variables easily puts us over the limit.",
+        "// Until we have a better solution for this, we just won't set environment variables for now.",
+        "// for (k, v) in input_env.iter() {",
+        "//     write!(",
+        "//         exec,",
+        "//         \"$env:{}={} {} \",",
+        "//         k,",
+        "//         shell_kind.try_quote(v).context(\"shell quoting\")?,",
+        "//         shell_kind.sequential_and_commands_separator()",
+        "//     )?;",
+        "// }",
+        "// Launch an interactive shell session",
+        "// LogLevel=ERROR suppresses the \"Connection to ... closed.\" message while",
+        "// preserving SSH errors.",
+        "// -t forces pseudo-TTY allocation (for interactive use)",
+        "// -T disables pseudo-TTY allocation (for non-interactive piped stdio)",
+        "// The destination must come after all options but before the command",
+        "// Windows OpenSSH server incorrectly escapes the command string when the PTY is used.",
+        "// The simplest way to work around this is to use a base64 encoded command, which doesn't require escaping.",
+        "// Windows OpenSSH server automatically quotes the command for `ssh -T` (non-PTY),",
+        "// but leaves it unquoted for `ssh -t` (PTY).",
+        "// Related issue: https://github.com/PowerShell/Win32-OpenSSH/issues/2478"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// How long to wait for SSH to connect when no askpass prompt has opened.",
+      "line": 42
+    },
+    {
+      "text": "/// Whether `kill()` has been called. Separate from `master_process` because",
+      "line": 48
+    },
+    {
+      "text": "/// reused ControlMaster sessions start with `master_process` as `None`.",
+      "line": 49
+    },
+    {
+      "text": "// Quote paths for sftp batch parsing and double backslashes for POSIX glob();",
+      "line": 123
+    },
+    {
+      "text": "// Win32-OpenSSH accepts the same encoding.",
+      "line": 124
+    },
+    {
+      "text": "/// Extra environment variables needed for the ssh process",
+      "line": 178
+    },
+    {
+      "text": "// Remove extra whitespaces",
+      "line": 202
+    },
+    {
+      "text": "// Remove extra whitespaces",
+      "line": 235
+    },
+    {
+      "text": "// On Windows, `ControlMaster` and `ControlPath` are not supported:",
+      "line": 363
+    },
+    {
+      "text": "// https://github.com/PowerShell/Win32-OpenSSH/issues/405",
+      "line": 364
+    },
+    {
+      "text": "// https://github.com/PowerShell/Win32-OpenSSH/wiki/Project-Scope",
+      "line": 365
+    },
+    {
+      "text": "//",
+      "line": 366
+    },
+    {
+      "text": "// Using an ugly workaround to detect connection establishment",
+      "line": 367
+    },
+    {
+      "text": "// -N doesn't work with JumpHosts as windows openssh never closes stdin in that case",
+      "line": 368
+    },
+    {
+      "text": "// We will try SFTP first, and if that fails, we will fall back to SCP.",
+      "line": 587
+    },
+    {
+      "text": "// If SCP fails also, we give up and return an error.",
+      "line": 588
+    },
+    {
+      "text": "// The reason we allow a fallback from SFTP to SCP is that if the user has to specify a password,",
+      "line": 589
+    },
+    {
+      "text": "// depending on the implementation of SSH stack, SFTP may disable interactive password prompts in batch mode.",
+      "line": 590
+    },
+    {
+      "text": "// This is for example the case on Windows as evidenced by this implementation snippet:",
+      "line": 591
+    },
+    {
+      "text": "// https://github.com/PowerShell/openssh-portable/blob/b8c08ef9da9450a94a9c5ef717d96a7bd83f3332/sshconnect2.c#L417",
+      "line": 592
+    },
+    {
+      "text": "// TODO: Set the `VARS` environment variables, we do not have `env` on windows",
+      "line": 649
+    },
+    {
+      "text": "// so this needs a different approach",
+      "line": 650
+    },
+    {
+      "text": "// IMPORTANT: we kill this process when we drop the task that uses it.",
+      "line": 685
+    },
+    {
+      "text": "/// Check if the user already has an active SSH ControlMaster session for the",
+      "line": 723
+    },
+    {
+      "text": "/// given destination. See: https://github.com/zed-industries/zed/issues/45271",
+      "line": 724
+    },
+    {
+      "text": "// Use `ssh -G` to resolve the user's effective SSH config for this host.",
+      "line": 731
+    },
+    {
+      "text": "// This expands ControlPath tokens (%h, %p, %r, %C, etc.) into actual paths.",
+      "line": 732
+    },
+    {
+      "text": "// Verify the master is actually alive by sending a control command.",
+      "line": 768
+    },
+    {
+      "text": "// On non-Windows, check if the user already has an active ControlMaster",
+      "line": 816
+    },
+    {
+      "text": "// session for this host. If so, reuse it instead of prompting for auth.",
+      "line": 817
+    },
+    {
+      "text": "// Start the master SSH process, which does not do anything except",
+      "line": 841
+    },
+    {
+      "text": "// for establish the connection and keep it open, allowing other ssh",
+      "line": 842
+    },
+    {
+      "text": "// commands to reuse it via a control socket.",
+      "line": 843
+    },
+    {
+      "text": "// mkdir fails on windows if the path already exists ...",
+      "line": 1169
+    },
+    {
+      "text": "// mkdir fails on windows if the path already exists ...",
+      "line": 1269
+    },
+    {
+      "text": "/// These arguments exist for `ssh` but don't exist / don't have the same semantic for `scp`.",
+      "line": 1386
+    },
+    {
+      "text": "// scp and sftp have no option for the username, so `--` keeps a destination beginning",
+      "line": 1402
+    },
+    {
+      "text": "// with `-` from being parsed as an option. They pass the username on to ssh via `-l`.",
+      "line": 1403
+    },
+    {
+      "text": "// these arguments exist for \"ssh\" but don't exist / don't have the same semantic for \"sftp\"",
+      "line": 1413
+    },
+    {
+      "text": "// We will try SFTP first, and if that fails, we will fall back to SCP.",
+      "line": 1440
+    },
+    {
+      "text": "// If SCP fails also, we give up and return an error.",
+      "line": 1441
+    },
+    {
+      "text": "// The reason we allow a fallback from SFTP to SCP is that if the user has to specify a password,",
+      "line": 1442
+    },
+    {
+      "text": "// depending on the implementation of SSH stack, SFTP may disable interactive password prompts in batch mode.",
+      "line": 1443
+    },
+    {
+      "text": "// This is for example the case on Windows as evidenced by this implementation snippet:",
+      "line": 1444
+    },
+    {
+      "text": "// https://github.com/PowerShell/openssh-portable/blob/b8c08ef9da9450a94a9c5ef717d96a7bd83f3332/sshconnect2.c#L417",
+      "line": 1445
+    },
+    {
+      "text": "// :WARNING: ssh unquotes arguments when executing on the remote :WARNING:",
+      "line": 1532
+    },
+    {
+      "text": "// e.g. $ ssh host sh -c 'ls -l' is equivalent to $ ssh host sh -c ls -l",
+      "line": 1533
+    },
+    {
+      "text": "// and passes -l as an argument to sh, not to ls.",
+      "line": 1534
+    },
+    {
+      "text": "// Furthermore, some setups (e.g. Coder) will change directory when SSH'ing",
+      "line": 1535
+    },
+    {
+      "text": "// into a machine. You must use `cd` to get back to $HOME.",
+      "line": 1536
+    },
+    {
+      "text": "// You need to do it like this: $ ssh host \"cd; sh -c 'ls -l /tmp'\"",
+      "line": 1537
+    },
+    {
+      "text": "// We're trying to work with: sh, bash, zsh, fish, tcsh, ...?",
+      "line": 1552
+    },
+    {
+      "text": "// 'cd' prints the current directory in CMD",
+      "line": 1561
+    },
+    {
+      "text": "// draining all arguments that are explicitly denied",
+      "line": 1600
+    },
+    {
+      "text": "// Returns the SSH command-line options (without the destination) for building commands.",
+      "line": 1622
+    },
+    {
+      "text": "// On Linux, this includes the ControlPath option to reuse the existing connection.",
+      "line": 1623
+    },
+    {
+      "text": "// Note: The destination must be added separately after all options to ensure proper",
+      "line": 1624
+    },
+    {
+      "text": "// SSH command structure: ssh [options] destination [command]",
+      "line": 1625
+    },
+    {
+      "text": "/// Best-effort detection of the remote OS version. Failures are logged and",
+      "line": 1660
+    },
+    {
+      "text": "/// result in `None` rather than failing the connection, since this is only",
+      "line": 1661
+    },
+    {
+      "text": "/// used for telemetry.",
+      "line": 1662
+    },
+    {
+      "text": "/// Probes whether the remote host is running Windows.",
+      "line": 1718
+    },
+    {
+      "text": "///",
+      "line": 1719
+    },
+    {
+      "text": "/// This is done by attempting to run a simple Windows-specific command.",
+      "line": 1720
+    },
+    {
+      "text": "/// If it succeeds and returns Windows-like output, we assume it's Windows.",
+      "line": 1721
+    },
+    {
+      "text": "// Windows 'ver' command outputs something like \"Microsoft Windows [Version 10.0.19045.5011]\"",
+      "line": 1727
+    },
+    {
+      "text": "// The SSH shell is still unknown, encode the script to avoid quoting issues.",
+      "line": 1737
+    },
+    {
+      "text": "// disallowed: -E, -e, -F, -f, -G, -g, -M, -N, -n, -O, -q, -S, -s, -T, -t, -V, -v, -W",
+      "line": 1899
+    },
+    {
+      "text": "// The input may be a full command such as `ssh -p 2222 host`, possibly with",
+      "line": 1909
+    },
+    {
+      "text": "// shell-quoted tokens. Strip the executable after tokenizing so that `'ssh'`",
+      "line": 1910
+    },
+    {
+      "text": "// is recognized too, while a lone `ssh` is still treated as a hostname.",
+      "line": 1911
+    },
+    {
+      "text": "// Destination might be: username1@username2@ip2@ip1",
+      "line": 1966
+    },
+    {
+      "text": "// Handle port parsing, accounting for IPv6 addresses",
+      "line": 1972
+    },
+    {
+      "text": "// IPv6 addresses can be: 2001:db8::1 or [2001:db8::1]:22",
+      "line": 1973
+    },
+    {
+      "text": "/// Arguments identifying the remote for `ssh`, which must come after all other options.",
+      "line": 2013
+    },
+    {
+      "text": "///",
+      "line": 2014
+    },
+    {
+      "text": "/// The username is passed via `-l` and the host after `--` so that neither is parsed as",
+      "line": 2015
+    },
+    {
+      "text": "/// an option when it begins with `-`.",
+      "line": 2016
+    },
+    {
+      "text": "// For paths starting with ~/, we need $HOME to expand, but the remainder",
+      "line": 2151
+    },
+    {
+      "text": "// must be properly quoted to prevent command injection.",
+      "line": 2152
+    },
+    {
+      "text": "// Pattern: cd \"$HOME\"/'quoted/remainder' - $HOME expands, rest is single-quoted",
+      "line": 2153
+    },
+    {
+      "text": "// LogLevel=ERROR suppresses the \"Connection to ... closed.\" message while",
+      "line": 2204
+    },
+    {
+      "text": "// preserving SSH errors.",
+      "line": 2205
+    },
+    {
+      "text": "// -t forces pseudo-TTY allocation (for interactive use)",
+      "line": 2208
+    },
+    {
+      "text": "// -T disables pseudo-TTY allocation (for non-interactive piped stdio)",
+      "line": 2210
+    },
+    {
+      "text": "// The destination must come after all options but before the command",
+      "line": 2213
+    },
+    {
+      "text": "// Windows OpenSSH has an 8K character limit for command lines. Sending a lot of environment variables easily puts us over the limit.",
+      "line": 2257
+    },
+    {
+      "text": "// Until we have a better solution for this, we just won't set environment variables for now.",
+      "line": 2258
+    },
+    {
+      "text": "// for (k, v) in input_env.iter() {",
+      "line": 2259
+    },
+    {
+      "text": "//     write!(",
+      "line": 2260
+    },
+    {
+      "text": "//         exec,",
+      "line": 2261
+    },
+    {
+      "text": "//         \"$env:{}={} {} \",",
+      "line": 2262
+    },
+    {
+      "text": "//         k,",
+      "line": 2263
+    },
+    {
+      "text": "//         shell_kind.try_quote(v).context(\"shell quoting\")?,",
+      "line": 2264
+    },
+    {
+      "text": "//         shell_kind.sequential_and_commands_separator()",
+      "line": 2265
+    },
+    {
+      "text": "//     )?;",
+      "line": 2266
+    },
+    {
+      "text": "// }",
+      "line": 2267
+    },
+    {
+      "text": "// Launch an interactive shell session",
+      "line": 2282
+    },
+    {
+      "text": "// LogLevel=ERROR suppresses the \"Connection to ... closed.\" message while",
+      "line": 2299
+    },
+    {
+      "text": "// preserving SSH errors.",
+      "line": 2300
+    },
+    {
+      "text": "// -t forces pseudo-TTY allocation (for interactive use)",
+      "line": 2303
+    },
+    {
+      "text": "// -T disables pseudo-TTY allocation (for non-interactive piped stdio)",
+      "line": 2305
+    },
+    {
+      "text": "// The destination must come after all options but before the command",
+      "line": 2309
+    },
+    {
+      "text": "// Windows OpenSSH server incorrectly escapes the command string when the PTY is used.",
+      "line": 2312
+    },
+    {
+      "text": "// The simplest way to work around this is to use a base64 encoded command, which doesn't require escaping.",
+      "line": 2313
+    },
+    {
+      "text": "// Windows OpenSSH server automatically quotes the command for `ssh -T` (non-PTY),",
+      "line": 2318
+    },
+    {
+      "text": "// but leaves it unquoted for `ssh -t` (PTY).",
+      "line": 2319
+    },
+    {
+      "text": "// Related issue: https://github.com/PowerShell/Win32-OpenSSH/issues/2478",
+      "line": 2320
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 2332
+    }
+  ],
+  "production_lines": 2332,
+  "production_bytes": 79503,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 2333,
+      "end_line": 3400
+    }
+  ]
+}

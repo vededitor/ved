@@ -1,0 +1,9 @@
+module main
+import remotessh
+fn main() {
+ connection := remotessh.new_connection(remotessh.new_host(0,remotessh.UnlinkedApi{}),remotessh.default_options(),remotessh.KnownOs{},false,remotessh.Release{}) or {panic(err)}
+ command := remotessh.RemoteCommand{program:'echo'.to_owned(),args:['owned'.to_owned()]}
+ result := connection.build_stdio_command(command) or {panic(err)}
+ println(command.program) // expected ownership error
+ println(result.input.len)
+}

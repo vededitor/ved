@@ -1,0 +1,72 @@
+{
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-path",
+    "/workspace/scratch/33e751a46b05/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "remotessh/ownership_fixtures/options_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "8ec1869cce17dbefaab16cf3712e0cc7a550326bf97426ebcd4634a0d60cfed5"
+    },
+    {
+      "fixture": "remotessh/ownership_fixtures/command_move.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "ff33e311825171fa47507e7d17ee18701540fcd646d92155505837d601f0ee9a"
+    },
+    {
+      "fixture": "remotessh/ownership_fixtures/host_move.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "46d4270cc46e76208acfbd98333ccbaed1b0fe53d94e3fe19aaf64cc685b1839"
+    },
+    {
+      "fixture": "remotessh/ownership_fixtures/channels_move.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "9479684e8c0208799ab711c3544e601e888dea61b9013b737a7368c540797648"
+    },
+    {
+      "fixture": "remotessh/ownership_fixtures/live_cow_borrow.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "rejected": true,
+      "source_sha256": "b9ffc3ef6dd557ef3bc53164a1760bfb38a61256f29e64b1ff77a190b41c5d4b"
+    },
+    {
+      "fixture": "remotessh/ownership_fixtures/return_cow_borrow.v.txt",
+      "expected_line": 5,
+      "expected_diagnostic": "cannot return a reference to local storage",
+      "rejected": true,
+      "source_sha256": "db8ba2c952196639ccbde598cee7d0ddcdb6f3fc8ff9f431a451e194164787ba"
+    },
+    {
+      "fixture": "remotessh/ownership_fixtures/return_process_borrow.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "cannot return a reference to local storage",
+      "rejected": true,
+      "source_sha256": "27c438cdfae331d8b2a6d5decd573eeb4ded9a16179b76bc0a655272bc7a243d"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "SSH ownership positive control passed"
+  }
+}

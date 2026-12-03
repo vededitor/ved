@@ -1,0 +1,15 @@
+module main
+import remotessh
+fn main() {
+ host := remotessh.new_host(0,remotessh.UnlinkedApi{})
+ second := host.clone()
+ assert host.strong_count()==2 && second.strong_count()==2
+ options := remotessh.SshConnectionOptions{host:remotessh.SshConnectionHost{value:'owned'.to_owned()},args:remotessh.Texts{present:true,values:['-C'.to_owned()]}}
+ retained := options.clone()
+ socket := remotessh.new_socket_posix(options,'/control'.to_owned())
+ assert retained.host.value == socket.connection_options.host.value
+ view := retained.host.to_cow()
+ independent := view.into_owned()
+ assert independent=='owned' && retained.host.value=='owned'
+ println('SSH ownership positive control passed')
+}
