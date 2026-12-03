@@ -7,6 +7,9 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 python3 - <<'PY'
 import hashlib,json,os,re,shutil,subprocess
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path.cwd() / 'scripts'))
+from v_toolchain import compiler_identity
 root=Path.cwd();build=root/'build/randomized_element_tree/ownership';compiler=os.environ['V_COMPILER']
 flags=['-ownership','-enable-globals','-nocache','-no-parallel','-path',str(root)+'|@vlib|@vmodules']
 cases={
@@ -35,7 +38,7 @@ command=[compiler,*flags,'-o',str(binary),str(target)]
 run=subprocess.run(command,capture_output=True,text=True);(build/'positive_build.log').write_text(run.stdout+run.stderr);assert run.returncode==0,run.stdout+run.stderr
 run=subprocess.run([str(binary)],capture_output=True,text=True);output=run.stdout+run.stderr;(build/'positive.log').write_text(output)
 assert run.returncode==0 and not re.search(r'double .*free|AddressSanitizer|runtime error:',output),output
-report={'compiler_source_commit':'bcc7f9b287e07a8f2dbaaeed4b01c659445840a4','compiler_sha256':hashlib.sha256(Path(compiler).read_bytes()).hexdigest() if Path(compiler).exists() else None,'flags':flags,'negative_fixtures':results,'positive_control':{'fixture':str(source.relative_to(root)),'binary':str(binary.relative_to(root)),'compiled':True,'executed':True,'exit_code':run.returncode,'output':output.strip(),'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest()},'scope':'Real ownership-mode rejection at the intended file and line, plus successful cloning/borrowing/builders/Arc-Weak release.'}
+report={**compiler_identity(compiler),'flags':flags,'negative_fixtures':results,'positive_control':{'fixture':str(source.relative_to(root)),'binary':str(binary.relative_to(root)),'compiled':True,'executed':True,'exit_code':run.returncode,'output':output.strip(),'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest()},'scope':'Real ownership-mode rejection at the intended file and line, plus successful cloning/borrowing/builders/Arc-Weak release.'}
 (root/'docs/randomized_element_tree_ownership_validation.json').write_text(json.dumps(report,indent=2)+'\n')
 print(output,end='')
 PY

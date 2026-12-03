@@ -16,6 +16,15 @@ import tempfile
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "tests" / "ownership"
 FLAGS = ["-ownership", "-enable-globals", "-nocache", "-no-parallel", "-check"]
+# These suites share the fixture directory but own their expected diagnostics,
+# source-line checks and positive controls in specialized runners. Their fixtures
+# deliberately do not use this runner's first-line `// expect:` format.
+DELEGATED_FIXTURE_RUNNERS = {
+    "collabrpc_": "scripts/check_collabrpc_ownership.py",
+    "gpuiapp_callback_": "scripts/check_gpuiapp_callback_ownership.py",
+    "gpuiapp_": "scripts/check_gpuiapp_ownership.py",
+    "gpuiplatform_": "scripts/check_gpuiplatform_ownership.py",
+}
 
 
 def main() -> int:
@@ -24,7 +33,17 @@ def main() -> int:
     temporary.mkdir(parents=True, exist_ok=True)
     environment = os.environ.copy()
     environment.setdefault("TMPDIR", str(temporary))
-    cases = sorted(FIXTURES.glob("*.v.txt"))
+    cases = []
+    delegated = {}
+    for fixture in sorted(FIXTURES.glob("*.v.txt")):
+        runner = next((runner for prefix, runner in DELEGATED_FIXTURE_RUNNERS.items()
+                       if fixture.name.startswith(prefix)), None)
+        if runner is not None:
+            delegated[runner] = delegated.get(runner, 0) + 1
+        else:
+            cases.append(fixture)
+    for runner, count in delegated.items():
+        print(f"{count} fixtures are checked separately by {runner}")
     if not cases:
         print("No ownership fixtures found", file=sys.stderr)
         return 1

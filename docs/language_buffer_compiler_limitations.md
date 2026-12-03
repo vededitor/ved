@@ -1,5 +1,9 @@
 # Language buffer: pinned compiler limits
 
+> Historical record: compiler versions, syntax, workarounds and results below
+> describe the original validation. Current builds use the latest upstream V
+> and apostrophe lifetimes; see the [compiler setup instructions](../README.md#compiler-bootstrap).
+
 This port uses compiler SHA-256
 `014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7`,
 based on V `947109a` with the repository's recorded patches. No compiler changes

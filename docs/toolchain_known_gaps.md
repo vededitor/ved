@@ -7,14 +7,16 @@ possible V program safe.
 
 ## Optional borrowed pointer copied through a loop element
 
-The compiler currently accepts a dangling reference when a local string is
-borrowed into an optional pointer field, the containing struct is placed in an
-array, and a `for-in` binding copies that struct before the pointer is returned.
-The probe is checked only. The invalid program is never executed.
+The historical compiler recorded below accepted a dangling reference when a local
+string was borrowed into an optional pointer field, the containing struct was
+placed in an array, and a `for-in` binding copied that struct before returning
+the pointer.
+The probe uses current lifetime syntax so it can be rerun against the latest V.
+It is checked only; the invalid program is never executed.
 
 ```v
 module main
-struct PointerEntry[^a] { value ?&^a string }
+struct PointerEntry['a] { value ?&'a string }
 fn leak() ?&string {
     text := 'local'.to_owned()
     entries := [PointerEntry{value: &text}]
@@ -37,7 +39,7 @@ from caller-owned data continue to be accepted.
 Reproduce separately from the required regression gates:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership_serial \
+V_COMPILER=/absolute/path/to/latest/v \
     python3 scripts/probe_toolchain_known_gaps.py
 ```
 

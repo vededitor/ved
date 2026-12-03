@@ -6,6 +6,9 @@ mkdir -p build/vim_object/ownership build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 python3 - <<'PY'
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path.cwd() / 'scripts'))
+from v_toolchain import compiler_identity
 import hashlib,json,os,re,shutil,subprocess
 root=Path.cwd(); build=root/'build/vim_object/ownership'; compiler=shutil.which(os.environ['V_COMPILER'])
 assert compiler, 'V compiler not found: '+os.environ['V_COMPILER']
@@ -28,7 +31,7 @@ run=subprocess.run([compiler,*flags,'-o',str(binary),str(target)],capture_output
 run=subprocess.run([str(binary)],capture_output=True,text=True);output=run.stdout+run.stderr;(build/'positive.log').write_text(output)
 assert run.returncode==0,output
 assert not re.search(r'double .*free|ERROR: AddressSanitizer|AddressSanitizer:DEADLYSIGNAL|runtime error:',output),output
-report={'compiler_source_commit':'bcc7f9b287e07a8f2dbaaeed4b01c659445840a4','compiler_sha256':hashlib.sha256(Path(compiler).read_bytes()).hexdigest(),'flags':flags,'negative_fixtures':results,'positive_control':{'fixture':str(source.relative_to(root)),'compiled':True,'executed':True,'exit_code':run.returncode,'output':output.strip(),'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest()}}
+report={**compiler_identity(compiler),'flags':flags,'negative_fixtures':results,'positive_control':{'fixture':str(source.relative_to(root)),'compiled':True,'executed':True,'exit_code':run.returncode,'output':output.strip(),'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest()}}
 (root/'docs/vim_object_ownership_validation.json').write_text(json.dumps(report,indent=2)+'\n')
 print(output,end='')
 PY

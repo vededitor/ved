@@ -11,7 +11,7 @@ fn release(_ editorsplit.NativeKind, _ u64) {}
 
 fn (mut editor RawEditor) drop() { editor.handle.drop() }
 
-fn (editor &^a RawEditor) raw_handle[^a]() &^a editorsplit.NativeHandle {
+fn (editor &'a RawEditor) raw_handle['a]() &'a editorsplit.NativeHandle {
 	return &editor.handle
 }
 

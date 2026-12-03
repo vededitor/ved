@@ -37,7 +37,7 @@ pub fn (s &Sidebar) downgrade() arc.Weak[SidebarLifetime] {
 
 // This is a borrow of the shared Rust Arc<ThreadEntry> translation. To retain
 // a row independently, clone entry.thread_row; to edit it, clone the payload.
-pub fn (entry &^a ListEntry) thread[^a]() &^a ThreadEntry {
+pub fn (entry &'a ListEntry) thread['a]() &'a ThreadEntry {
 	assert entry.kind == .thread_row
 	return entry.thread_row.get()
 }
@@ -93,7 +93,7 @@ pub:
 	value arc.Arc[ThreadEntry]
 }
 
-pub fn (entry &^a SharedThreadEntry) get[^a]() &^a ThreadEntry {
+pub fn (entry &'a SharedThreadEntry) get['a]() &'a ThreadEntry {
 	return entry.value.get()
 }
 

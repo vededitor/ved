@@ -16,7 +16,7 @@ pub fn (builder HighlightedTextBuilder) build() HighlightedText{return Highlight
 pub fn (mut builder HighlightedTextBuilder) push_styled(value &string,style Style){start:=builder.text.len;builder.text+=*value;if builder.text.len>start{builder.highlights<<StyledRange{range:OffsetRange{start,builder.text.len},style:style}}}
 pub fn (mut builder HighlightedTextBuilder) push_plain(value &string){builder.text+=*value}
 fn overlay_style(base Style, over Style) Style { return Style{foreground: if over.foreground != none { over.foreground } else { base.foreground }, background: if over.background != none { over.background } else { base.background }, bold: if over.bold != none { over.bold } else { base.bold }, italic: if over.italic != none { over.italic } else { base.italic }, underline: if over.underline != none { over.underline } else { base.underline }} }
-fn highlighted_chunks[^a](range OffsetRange,text &^a TextSnapshot,syntax &SyntaxSnapshot) InternalBufferChunks[^a]{return new_buffer_chunks(text,range,capture_highlights(text,syntax,range),true,false,none)}
+fn highlighted_chunks['a](range OffsetRange,text &'a TextSnapshot,syntax &SyntaxSnapshot) InternalBufferChunks['a]{return new_buffer_chunks(text,range,capture_highlights(text,syntax,range),true,false,none)}
 pub fn (mut builder HighlightedTextBuilder) add_text_from_buffer_range(range OffsetRange,text &TextSnapshot,syntax &SyntaxSnapshot,override ?Style,theme &Theme){
 	mut chunks:=highlighted_chunks(range,text,syntax)
 	for{chunk:=chunks.next() or{break};start:=builder.text.len;builder.text+=*chunk.text;mut style:=?Style(none)
@@ -61,8 +61,8 @@ pub fn (preview &EditPreview) build_result_buffer(id u64,mut cx Context) !Buffer
 	if preview.syntax_snapshot.layers.len>0{buffer.set_language_async(preview.syntax_snapshot.layers[0].language.clone(),mut cx)}
 	return buffer
 }
-pub fn (preview &^a EditPreview) result_text_snapshot[^a]() &^a TextSnapshot{return &preview.applied_edits_snapshot}
-pub fn (preview &^a EditPreview) result_syntax_snapshot[^a]() &^a SyntaxSnapshot{return &preview.syntax_snapshot}
+pub fn (preview &'a EditPreview) result_text_snapshot['a]() &'a TextSnapshot{return &preview.applied_edits_snapshot}
+pub fn (preview &'a EditPreview) result_syntax_snapshot['a]() &'a SyntaxSnapshot{return &preview.syntax_snapshot}
 pub fn (preview &EditPreview) anchor_to_offset_in_result(anchor Anchor) int{return Anchor{...anchor,bias:.right}.to_offset(&preview.applied_edits_snapshot)}
 
 pub struct PreviewWork {
@@ -111,8 +111,8 @@ pub fn (mut buffer Buffer) fast_forward(edited EditedBufferSnapshot,mut cx Conte
 		if did_edit{cx.emit(BufferEvent{kind:.edited,source:.user})}
 	}else{buffer.did_edit(&base,false,.user,mut cx)}
 }
-pub fn (edited &^a EditedBufferSnapshot) snapshot[^a]() &^a BufferSnapshot{return &edited.snapshot_value}
-pub fn (edited &^a EditedBufferSnapshot) base_version[^a]() &^a Version{return &edited.text.base_version}
+pub fn (edited &'a EditedBufferSnapshot) snapshot['a]() &'a BufferSnapshot{return &edited.snapshot_value}
+pub fn (edited &'a EditedBufferSnapshot) base_version['a]() &'a Version{return &edited.text.base_version}
 
 fn (work &PreviewWork) language_owner() ?Language {if value:=work.language{return value.clone()};return none}
 fn (work &PreviewWork) registry_owner() ?LanguageRegistry {if value:=work.registry{return value.clone()};return none}

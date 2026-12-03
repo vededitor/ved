@@ -167,7 +167,7 @@ pub fn (mut block_map BlockMap) retain_blocks_raw(predicate fn (&CustomBlock) bo
 }
 
 // Warning: this borrowed view does not synchronize the block block_map.
-pub fn (block_map &^a BlockMap) blocks_raw[^a]() &^a []arc.Arc[CustomBlock] {
+pub fn (block_map &'a BlockMap) blocks_raw['a]() &'a []arc.Arc[CustomBlock] {
 	return &block_map.custom_blocks
 }
 
@@ -187,7 +187,7 @@ pub fn (mut block_map BlockMap) replace_blocks(renderers RenderReplacements) {
 	replacements.values.clear()
 }
 
-fn (mut block_map BlockMap) sync[^a](snapshot &WrapSnapshot, incoming []RowEdit, companion ?CompanionView[^a]) {
+fn (mut block_map BlockMap) sync['a](snapshot &WrapSnapshot, incoming []RowEdit, companion ?CompanionView['a]) {
 	mut edits := compose_row_edits(&block_map.deferred_edits, &incoming)
 	block_map.deferred_edits = []RowEdit{}
 	max_point := snapshot.max_point()

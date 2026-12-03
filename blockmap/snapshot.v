@@ -3,9 +3,9 @@ module blockmap
 
 import multibuffer
 
-pub fn (snapshot &^a BlockSnapshot) wrap[^a]() &^a WrapSnapshot { return &snapshot.wrap_snapshot }
+pub fn (snapshot &'a BlockSnapshot) wrap['a]() &'a WrapSnapshot { return &snapshot.wrap_snapshot }
 
-pub fn (reader &^a BlockMapReader[^b]) read_snapshot[^a, ^b]() &^a BlockSnapshot {
+pub fn (reader &'a BlockMapReader['b]) read_snapshot['a, 'b]() &'a BlockSnapshot {
 	return &reader.snapshot
 }
 
@@ -114,18 +114,18 @@ pub fn (snapshot &BlockSnapshot) clip_point(point BlockPoint, bias multibuffer.B
 	return snapshot.max_point()
 }
 
-pub fn (snapshot &^a BlockSnapshot) block_point_cursor[^a]() BlockPointCursor[^a] {
-	return BlockPointCursor[^a]{ snapshot: snapshot }
+pub fn (snapshot &'a BlockSnapshot) block_point_cursor['a]() BlockPointCursor['a] {
+	return BlockPointCursor['a]{ snapshot: snapshot }
 }
 
-pub fn (mut cursor BlockPointCursor[^a]) reset[^a]() {
+pub fn (mut cursor BlockPointCursor['a]) reset['a]() {
 	cursor.index = 0
 	cursor.input_start = 0
 	cursor.output_start = 0
 	cursor.did_seek = false
 }
 
-pub fn (mut cursor BlockPointCursor[^a]) map[^a](point WrapPoint) BlockPoint {
+pub fn (mut cursor BlockPointCursor['a]) map['a](point WrapPoint) BlockPoint {
 	// The caller promises nondecreasing wrap points between resets.
 	for cursor.index < cursor.snapshot.transforms.len {
 		transform := &cursor.snapshot.transforms[cursor.index]
@@ -175,7 +175,7 @@ pub fn (snapshot &BlockSnapshot) replacement_block_input_range(row int) ?RowRang
 	return none
 }
 
-pub fn (reader &BlockMapReader[^a]) row_for_block[^a](id u64) ?int {
+pub fn (reader &BlockMapReader['a]) row_for_block['a](id u64) ?int {
 	return reader.snapshot.row_for_block(id)
 }
 
@@ -195,33 +195,33 @@ pub fn (snapshot &BlockSnapshot) row_for_block(id u64) ?int {
 	return none
 }
 
-pub fn (snapshot &^a BlockSnapshot) blocks_in_range[^a](range RowRange) []LocatedBlock[^a] {
+pub fn (snapshot &'a BlockSnapshot) blocks_in_range['a](range RowRange) []LocatedBlock['a] {
 	mut cursor := locate(&snapshot.transforms, range.start, false, .left)
 	for cursor.index < snapshot.transforms.len && cursor.output < range.start && cursor.output_end <= range.start {
 		cursor = location_at(&snapshot.transforms, cursor.index + 1)
 	}
-	mut result := []LocatedBlock[^a]{}
+	mut result := []LocatedBlock['a]{}
 	for cursor.index < snapshot.transforms.len {
 		if cursor.output > range.end { break }
 		if block := snapshot.transforms[cursor.index].block {
 			if cursor.output == range.end && block.height() > 0 { break }
-			result << LocatedBlock[^a]{ row: cursor.output, transform: &snapshot.transforms[cursor.index] }
+			result << LocatedBlock['a]{ row: cursor.output, transform: &snapshot.transforms[cursor.index] }
 		}
 		cursor = location_at(&snapshot.transforms, cursor.index + 1)
 	}
 	return result
 }
 
-pub fn (located &LocatedBlock[^a]) block[^a]() Block {
+pub fn (located &LocatedBlock['a]) block['a]() Block {
 	return (located.transform.block or { panic('missing located block') }).clone()
 }
 
-pub fn (snapshot &^a BlockSnapshot) sticky_header_excerpt[^a](position f64) ?StickyHeaderExcerpt[^a] {
+pub fn (snapshot &'a BlockSnapshot) sticky_header_excerpt['a](position f64) ?StickyHeaderExcerpt['a] {
 	mut cursor := locate(&snapshot.transforms, max(0, int(position)), false, .right)
 	for cursor.index >= 0 && cursor.index < snapshot.transforms.len {
 		if block := snapshot.transforms[cursor.index].block {
 			if block.kind in [.excerpt_boundary, .buffer_header] {
-				return StickyHeaderExcerpt[^a]{ transform: &snapshot.transforms[cursor.index] }
+				return StickyHeaderExcerpt['a]{ transform: &snapshot.transforms[cursor.index] }
 			}
 			if block.is_buffer_header() { return none }
 		}
@@ -230,7 +230,7 @@ pub fn (snapshot &^a BlockSnapshot) sticky_header_excerpt[^a](position f64) ?Sti
 	return none
 }
 
-pub fn (header &StickyHeaderExcerpt[^a]) excerpt[^a]() multibuffer.ExcerptBoundaryInfo {
+pub fn (header &StickyHeaderExcerpt['a]) excerpt['a]() multibuffer.ExcerptBoundaryInfo {
 	return (header.transform.block or { panic('missing sticky header') }).excerpt
 }
 
@@ -268,11 +268,11 @@ pub fn (snapshot &BlockSnapshot) block_for_id(id BlockId) ?Block {
 	return none
 }
 
-pub fn (snapshot &^a BlockSnapshot) row_infos[^a](start_row int) BlockRows[^a] {
-	return BlockRows[^a]{ snapshot: snapshot, output_row: start_row }
+pub fn (snapshot &'a BlockSnapshot) row_infos['a](start_row int) BlockRows['a] {
+	return BlockRows['a]{ snapshot: snapshot, output_row: start_row }
 }
 
-pub fn (mut rows BlockRows[^a]) next[^a]() ?multibuffer.RowInfo {
+pub fn (mut rows BlockRows['a]) next['a]() ?multibuffer.RowInfo {
 	location := locate(&rows.snapshot.transforms, rows.output_row, false, .right)
 	if location.index == rows.snapshot.transforms.len { return none }
 	row := rows.output_row

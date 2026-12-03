@@ -3,7 +3,7 @@ module languagebuffer
 
 import sync.arc
 
-pub fn (snapshot &^a BufferSnapshot) deref[^a]() &^a TextSnapshot{return &snapshot.text}
+pub fn (snapshot &'a BufferSnapshot) deref['a]() &'a TextSnapshot{return &snapshot.text}
 pub fn (snapshot &BufferSnapshot) indent_size_for_line(row u32) IndentSize{return indent_size_for_line(&snapshot.text,row)}
 pub fn (snapshot &BufferSnapshot) logical_indent_size_for_line(row u32) IndentSize{return snapshot.block_comment_closing_indent(Point{row:row,column:snapshot.text.line_len(row)}) or{snapshot.indent_size_for_line(row)}}
 pub fn (snapshot &BufferSnapshot) language_indent_size_at(offset int) IndentSize {settings:=snapshot.settings_at(offset);return if settings.get().hard_tabs{IndentSize.tab()}else{IndentSize.spaces(settings.get().tab_size)}}
@@ -32,13 +32,13 @@ pub struct SyntaxLayerView implements Owned {
 fn (view &SyntaxLayerView) get() &SyntaxLayer{return &view.layer_value}
 fn (syntax &SyntaxSnapshot) resource_owners() []SharedResource{if owner:=syntax.resource{return [owner.clone()]};return []SharedResource{}}
 fn retained_layer_view(snapshot &BufferSnapshot,index int) SyntaxLayerView{return SyntaxLayerView{layer_value:snapshot.syntax.layers[index].clone(),resources:snapshot.syntax.resource_owners()}}
-pub struct SyntaxLayers[^a] {
-	snapshot &^a BufferSnapshot
+pub struct SyntaxLayers['a] {
+	snapshot &'a BufferSnapshot
 	indices []int
 mut:
 	index int
 }
-pub fn (mut layers SyntaxLayers[^a]) next[^a]() ?SyntaxLayerView{if layers.index>=layers.indices.len{return none};index:=layers.indices[layers.index];layers.index++;return retained_layer_view(layers.snapshot,index)}
+pub fn (mut layers SyntaxLayers['a]) next['a]() ?SyntaxLayerView{if layers.index>=layers.indices.len{return none};index:=layers.indices[layers.index];layers.index++;return retained_layer_view(layers.snapshot,index)}
 pub struct SyntaxNodeView implements Owned {
  node_value SyntaxNode
  resources []SharedResource
@@ -56,8 +56,8 @@ pub fn (snapshot &BufferSnapshot) layer_indices(range OffsetRange,include_hidden
 	}
 	return indices
 }
-pub fn (snapshot &^a BufferSnapshot) syntax_layers[^a]() SyntaxLayers[^a]{return snapshot.syntax_layers_for_range(OffsetRange{0,snapshot.text.len()},true)}
-pub fn (snapshot &^a BufferSnapshot) syntax_layers_for_range[^a](range OffsetRange,hidden bool) SyntaxLayers[^a]{return SyntaxLayers[^a]{snapshot:snapshot,indices:snapshot.layer_indices(range,hidden)}}
+pub fn (snapshot &'a BufferSnapshot) syntax_layers['a]() SyntaxLayers['a]{return snapshot.syntax_layers_for_range(OffsetRange{0,snapshot.text.len()},true)}
+pub fn (snapshot &'a BufferSnapshot) syntax_layers_for_range['a](range OffsetRange,hidden bool) SyntaxLayers['a]{return SyntaxLayers['a]{snapshot:snapshot,indices:snapshot.layer_indices(range,hidden)}}
 pub fn (snapshot &BufferSnapshot) syntax_layer_at(offset int) ?SyntaxLayerView{
 	mut result:=-1
 	for i in snapshot.layer_indices(OffsetRange{offset,offset},false){

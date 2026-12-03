@@ -55,9 +55,9 @@ pub:
 
 // Command contents borrow model_output: scalar ranges never manufacture a
 // second owner of the same string. The lifetime travels with the parsed list.
-pub struct ParsedCommands[^a] {
+pub struct ParsedCommands['a] {
 pub:
-	source   &^a string
+	source   &'a string
 	commands []EditCommand
 }
 
@@ -72,7 +72,7 @@ pub fn parse_line_ref(text &string) ?LineRef {
 	return LineRef{index, u8(checksum)}
 }
 
-pub fn parse_edit_commands[^a](output &^a string) ParsedCommands[^a] {
+pub fn parse_edit_commands['a](output &'a string) ParsedCommands['a] {
 	mut commands := []EditCommand{}
 	mut offset := 0
 	for offset < output.len {
@@ -117,7 +117,7 @@ pub fn parse_edit_commands[^a](output &^a string) ParsedCommands[^a] {
 		}
 		offset = scan
 	}
-	return ParsedCommands[^a]{ source: output, commands: commands }
+	return ParsedCommands['a]{ source: output, commands: commands }
 }
 
 // Remove {line_num}:{hash}| prefixes, preserving trailing newline behavior.

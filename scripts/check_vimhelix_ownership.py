@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Verify real Helix consuming APIs and direct native lease borrows."""
 from pathlib import Path
-import hashlib
 import json
 import os
 import re
-import shutil
 import subprocess
+from v_toolchain import compiler_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build/vimhelix_ownership'
@@ -118,11 +117,8 @@ results.append({'case': 'borrow_clone_positive', 'compiled': compiled.returncode
                 'executed': executed is not None and executed.returncode == 0, 'passed': passed,
                 'assertions': ['direct shared-owner borrow', 'independent motion clone', 'Arc counts 2 to 1', 'exactly one native final release']})
 print('borrow_clone_positive: ' + ('passed' if passed else 'FAILED\n' + compiled.stdout + compiled.stderr + runtime_output), flush=True)
-compiler = Path(shutil.which(COMPILER) or COMPILER).resolve()
-binary_hash = hashlib.sha256(compiler.read_bytes()).hexdigest()
-toolchain = json.loads((ROOT / 'docs/ranks_50_52_54_toolchain.json').read_text())
-assert binary_hash == toolchain['ownership_compiler_binary_sha256']
-record = {'compiler_commit': toolchain['commit'], 'compiler_sha256': binary_hash, 'flags': FLAGS,
+identity = compiler_identity(COMPILER)
+record = {**identity, 'flags': FLAGS,
           'negative_checks': len(CASES), 'positive_checks': 1, 'cases': results}
 (BUILD / 'results.json').write_text(json.dumps(record, indent=2) + '\n')
 if not all(r['passed'] for r in results): raise SystemExit(1)

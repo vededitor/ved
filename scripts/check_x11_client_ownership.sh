@@ -6,6 +6,9 @@ mkdir -p build/x11_client/ownership build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 python3 - <<'PYCODE'
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path.cwd() / 'scripts'))
+from v_toolchain import compiler_identity
 import hashlib,json,os,re,shutil,subprocess
 root=Path.cwd();build=root/'build/x11_client/ownership';compiler=os.environ['V_COMPILER']
 flags=['-ownership','-enable-globals','-nocache','-no-parallel','-path',f'{root}|@vlib|@vmodules']
@@ -85,9 +88,7 @@ runtime='' if executed is None else executed.stdout+executed.stderr
 passed=compiled.returncode==0 and executed is not None and executed.returncode==0 and not re.search(r'double .*free|AddressSanitizer|runtime error:',runtime)
 results.append({'case':'borrow_clone_positive','compiled':compiled.returncode==0,'executed':executed is not None and executed.returncode==0,'passed':passed,'native_acquisitions':2,'native_final_releases':2,'assertions':['whole-owner borrow','explicit clone and consume','source owner retained','client shared state final release','returned child outlives parent scope','native release context retained','expired weak upgrade rejected']})
 print('borrow_clone_positive: '+('passed' if passed else 'FAILED\n'+compiled.stdout+compiled.stderr+runtime),flush=True)
-compiler_path=Path(shutil.which(compiler) or compiler).resolve();digest=hashlib.sha256(compiler_path.read_bytes()).hexdigest()
-assert digest=='9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736'
-record={'compiler_commit':'bcc7f9b287e07a8f2dbaaeed4b01c659445840a4','compiler_sha256':digest,'flags':flags[:4],'negative_checks':len(cases),'positive_checks':1,'cases':results}
+record={**compiler_identity(compiler),'flags':flags[:4],'negative_checks':len(cases),'positive_checks':1,'cases':results}
 (build/'results.json').write_text(json.dumps(record,indent=2)+'\n')
 if not all(x['passed'] for x in results):raise SystemExit(1)
 (root/'docs/x11_client_ownership_validation.json').write_text(json.dumps(record,indent=2)+'\n')

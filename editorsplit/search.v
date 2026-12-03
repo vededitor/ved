@@ -6,7 +6,7 @@ import sync.arc
 
 pub fn (editor &SplittableEditor) search_token() SearchToken { return SearchToken{value: u64(editor.focused_side())} }
 
-pub fn (editor &^a SplittableEditor) editor_for_token[^a](token SearchToken) EditorRef[^a] {
+pub fn (editor &'a SplittableEditor) editor_for_token['a](token SearchToken) EditorRef['a] {
 	if token.value == u64(SplitSide.left) { return editor.lhs_editor() }
 	return editor.rhs_editor()
 }

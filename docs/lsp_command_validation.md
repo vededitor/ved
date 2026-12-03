@@ -1,5 +1,9 @@
 # Rank 40 validation
 
+> Historical record: compiler versions, syntax, workarounds and results below
+> describe the original validation. Current builds use the latest upstream V
+> and apostrophe lifetimes; see the [compiler setup instructions](../README.md#compiler-bootstrap).
+
 The rank-40 translation passes its module, behavior, ownership, and memory-safety
 gates using the pinned ownership compiler. The machine-readable record in
 `lsp_command_validation.json` contains the exact commands, return codes, log

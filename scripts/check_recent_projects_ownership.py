@@ -2,6 +2,7 @@
 """Compile/run rank-78 behavior and ownership checks with unmodified V."""
 from pathlib import Path
 import hashlib,json,os,re,subprocess
+from v_toolchain import compiler_identity
 ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/'build/recent_projects/ownership';BUILD.mkdir(parents=True,exist_ok=True)
 (ROOT/'build/tmp').mkdir(parents=True,exist_ok=True)
@@ -36,7 +37,7 @@ source=ROOT/'recentprojects/behavior_test.v'
 p,out=run([COMPILER,*FLAGS,str(source)],'behavior')
 assert p.returncode==0,out
 count=len(re.findall(r'^fn test_\w+\(',source.read_text(),re.M))
-report={'compiler_source_commit':'4309b14acf57bfd2acbff8e1329acf11a3ee33f0','flags':FLAGS,'negative_fixtures':records,'positive_control':positive_report,
+report={**compiler_identity(COMPILER),'flags':FLAGS,'negative_fixtures':records,'positive_control':positive_report,
  'behavior':{'source':str(source.relative_to(ROOT)),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'compiled':True,'executed':True,'test_functions':count,'exit_code':p.returncode,'output':out.strip()}}
 (ROOT/'docs/recent_projects_ownership_validation.json').write_text(json.dumps(report,indent=2)+'\n')
 print(f'recentprojects: {count} behavior tests compiled and executed',flush=True)

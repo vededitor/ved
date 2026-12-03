@@ -1,0 +1,49 @@
+name: Latest V
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+    steps:
+      - name: Check out the submitted commit
+        uses: actions/checkout@v4
+      - name: Build the latest upstream V compiler
+        run: bash scripts/update_v.sh
+      - name: Audit source inventories and comments
+        run: python3 scripts/check_translation.py
+      - name: Check every module migrated to current lifetime syntax
+        run: |
+          for module in projectpanel sidebar multibuffer bedrock zetaprompt blockmap languagebuffer lspcommand editorsplit; do
+            "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared "$module"
+          done
+      - name: Run native regressions for every migrated module
+        run: |
+          for module in projectpanel sidebar multibuffer bedrock zetaprompt blockmap languagebuffer lspcommand editorsplit; do
+            bash "scripts/test_${module}.sh"
+          done
+      - name: Verify public ownership boundaries
+        run: python3 scripts/check_ownership.py
+
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+    steps:
+      - name: Check out the submitted commit
+        uses: actions/checkout@v4
+      - name: Build the latest upstream V compiler
+        run: bash scripts/update_v.sh
+      - name: Check the combined application with ownership enabled
+        run: '"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check .'

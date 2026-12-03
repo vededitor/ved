@@ -7,6 +7,9 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 python3 - <<'PY'
 import hashlib,json,os,re,subprocess,shutil
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path.cwd() / 'scripts'))
+from v_toolchain import compiler_identity
 root=Path.cwd();build=root/'build/pythonlang/ownership';compiler=shutil.which(os.environ['V_COMPILER']) or os.environ['V_COMPILER']
 flags=['-ownership','-enable-globals','-nocache','-no-parallel','-path',str(root)+'|@vlib|@vmodules']
 cases={'guard_move':r'use of moved value','native_move':r'use of moved value','adapter_move':r'use of moved value','toolchain_move':r'use of moved value','native_borrow':r'cannot move .*borrowed','environment_move':r'use of moved value','environment_reassign':r'cannot assign .*borrowed'}
@@ -26,7 +29,7 @@ source=root/'pythonlang/ownership_fixtures/positive.v.txt';target=build/'positiv
 run=subprocess.run([compiler,*flags,'-o',str(binary),str(target)],capture_output=True,text=True);(build/'positive_build.log').write_text(run.stdout+run.stderr);assert run.returncode==0,run.stdout+run.stderr
 run=subprocess.run([str(binary)],capture_output=True,text=True);output=run.stdout+run.stderr;(build/'positive.log').write_text(output)
 assert run.returncode==0 and not re.search(r'double .*free|AddressSanitizer|runtime error:',output),output
-report={'compiler_source_commit':'bcc7f9b287e07a8f2dbaaeed4b01c659445840a4','compiler_sha256':hashlib.sha256(Path(compiler).read_bytes()).hexdigest(),'flags':flags,'negative_fixtures':results,'positive_control':{'fixture':str(source.relative_to(root)),'compiled':True,'executed':True,'exit_code':run.returncode,'output':output.strip(),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'log_sha256':hashlib.sha256(output.encode()).hexdigest(),'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest()},'scope':'Actual ownership mode move and borrow rejection, with diagnostic matched to exact intended source line and no unrelated errors. Positive clone/borrow/Arc lifetime control.'}
+report={**compiler_identity(compiler),'flags':flags,'negative_fixtures':results,'positive_control':{'fixture':str(source.relative_to(root)),'compiled':True,'executed':True,'exit_code':run.returncode,'output':output.strip(),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'log_sha256':hashlib.sha256(output.encode()).hexdigest(),'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest()},'scope':'Actual ownership mode move and borrow rejection, with diagnostic matched to exact intended source line and no unrelated errors. Positive clone/borrow/Arc lifetime control.'}
 (root/'docs/python_ownership_validation.json').write_text(json.dumps(report,indent=2)+'\n')
 print(output,end='')
 PY

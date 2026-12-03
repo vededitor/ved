@@ -35,7 +35,7 @@ The ownership translation is concrete:
 | `Arc<[SelectedEntry]>` shared by rendered rows | `SharedSelections` contains `arc.Arc[[]SelectedEntry]`; all rows clone the same Arc and drag results receive an independent array |
 | Shared native project, filesystem, editor, focus, scroll and undo ownership | The Arc-owned `PanelLifetime` retains their native resources and releases them in its V `drop()` |
 | Subscriptions, pending requests and longer asynchronous capture scopes | The lifetime owns their teardown records; its destructor unsubscribes, cancels requests and releases captures |
-| `&State` | `read_state[^a]() &^a State` borrows the canonical state; `state_snapshot()` returns an independent owned copy |
+| `&State` | `read_state['a]() &'a State` borrows the canonical state; `state_snapshot()` returns an independent owned copy |
 
 Use the snapshot getters when a value must survive a panel mutation. `edit_snapshot`, `context_menu_snapshot`, `clipboard_snapshot`, `pending_visibility_snapshot`, `ancestors_snapshot` and `state_snapshot` borrow their receiver and clone only the returned data. Reading an owned optional through a mutable receiver can transfer its payload in the pinned compiler, so the lifetime accessors also perform optional inspection through immutable receiver methods.
 

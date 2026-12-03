@@ -27,8 +27,8 @@ pub fn new_server(data ServerData) !ServerHandle {
 pub fn (mut server ServerHandle) drop() { server.owner.drop() }
 pub fn (server &ServerHandle) clone() ServerHandle { return ServerHandle{owner: server.owner.clone()} }
 pub fn (server &ServerHandle) id() u64 { return server.owner.get().data.id }
-fn (server &^a ServerHandle) capabilities[^a]() &^a Capabilities { return &server.owner.get().data.capabilities }
-fn (server &^a ServerHandle) adapter_name[^a]() &^a string { return &server.owner.get().data.adapter_name }
+fn (server &'a ServerHandle) capabilities['a]() &'a Capabilities { return &server.owner.get().data.capabilities }
+fn (server &'a ServerHandle) adapter_name['a]() &'a string { return &server.owner.get().data.adapter_name }
 // Copies can outlive the server; internal algorithms borrow these payloads.
 pub fn (server &ServerHandle) capabilities_owned() Capabilities { return server.capabilities().clone() }
 pub fn (server &ServerHandle) adapter_name_owned() string { return server.adapter_name().clone() }
@@ -84,7 +84,7 @@ pub fn new_host(adapters HostAdapters) Host { return Host{owner: arc.new(adapter
 @[markused]
 pub fn (mut host Host) drop() { host.owner.drop() }
 pub fn (host &Host) clone() Host { return Host{owner: host.owner.clone()} }
-fn (host &^a Host) adapters[^a]() &^a HostAdapters { return host.owner.get() }
+fn (host &'a Host) adapters['a]() &'a HostAdapters { return host.owner.get() }
 pub fn (host &Host) is_local() bool { return host.adapters().local }
 pub fn (host &Host) log(message string) { adapter := host.adapters(); adapter.log(adapter.id, &message) }
 pub fn (host &Host) wait_version(buffer &BufferHandle, version &Version) !BufferHandle {
@@ -127,7 +127,7 @@ pub struct Execution implements Owned {
 	host Host
 }
 pub fn new_execution(command Command, buffer BufferHandle, server ServerHandle, host Host) Execution { return Execution{command: command, buffer: buffer, server: server, host: host} }
-pub fn (execution &^a Execution) buffer_view[^a]() BufferView[^a] { return execution.buffer.view() }
+pub fn (execution &'a Execution) buffer_view['a]() BufferView['a] { return execution.buffer.view() }
 pub fn (execution Execution) finish(message LspResponse) !Response {
     captured := execution
     defer { drop_owned(captured) }
@@ -141,7 +141,7 @@ pub struct ProtoExecution implements Owned {
 	host Host
 }
 pub fn new_proto_execution(command Command, buffer BufferHandle, host Host) ProtoExecution { return ProtoExecution{command: command, buffer: buffer, host: host} }
-pub fn (execution &^a ProtoExecution) buffer_view[^a]() BufferView[^a] { return execution.buffer.view() }
+pub fn (execution &'a ProtoExecution) buffer_view['a]() BufferView['a] { return execution.buffer.view() }
 pub fn (execution ProtoExecution) finish(message ProtoResponse) !Response {
     captured := execution
     defer { drop_owned(captured) }
@@ -155,7 +155,7 @@ pub struct RequestExecution implements Owned {
 	host Host
 }
 pub fn new_request_execution(message ProtoRequest, buffer BufferHandle, host Host) RequestExecution { return RequestExecution{message: message, buffer: buffer, host: host} }
-pub fn (execution &^a RequestExecution) buffer_view[^a]() BufferView[^a] { return execution.buffer.view() }
+pub fn (execution &'a RequestExecution) buffer_view['a]() BufferView['a] { return execution.buffer.view() }
 pub fn (execution RequestExecution) finish() !Command {
     captured := execution
     defer { drop_owned(captured) }

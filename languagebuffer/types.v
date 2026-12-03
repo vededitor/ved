@@ -100,7 +100,7 @@ pub struct SharedText implements IClone {
 	owner arc.Arc[string]
 }
 pub fn shared_text(value string) SharedText { return SharedText{owner:arc.new(value)} }
-pub fn (value &^a SharedText) get[^a]() &^a string { return value.owner.get() }
+pub fn (value &'a SharedText) get['a]() &'a string { return value.owner.get() }
 
 pub struct FileData implements IClone {
 pub:
@@ -122,7 +122,7 @@ pub struct FileHandle implements IClone {
 	owner arc.Arc[FileData]
 }
 pub fn file_handle(data FileData) FileHandle { return FileHandle{owner:arc.new(data)} }
-pub fn (file &^a FileHandle) get[^a]() &^a FileData { return file.owner.get() }
+pub fn (file &'a FileHandle) get['a]() &'a FileData { return file.owner.get() }
 
 pub struct LanguageSettings implements IClone {
 pub:
@@ -209,7 +209,7 @@ pub struct Language implements IClone {
 	owner arc.Arc[LanguageData]
 }
 pub fn language(data LanguageData) Language { return Language{owner:arc.new(data)} }
-pub fn (value &^a Language) get[^a]() &^a LanguageData { return value.owner.get() }
+pub fn (value &'a Language) get['a]() &'a LanguageData { return value.owner.get() }
 pub fn same_language(a &Language, b &Language) bool { return arc.ptr_eq(&a.owner,&b.owner) }
 pub struct LanguageScope implements IClone {
 pub:
@@ -555,9 +555,9 @@ pub:
 	tree_sitter bool
 	diagnostics bool
 }
-pub struct WordsQuery[^a] {
+pub struct WordsQuery['a] {
 pub:
-	fuzzy_contents ?&^a string
+	fuzzy_contents ?&'a string
 	skip_digits bool
 	range OffsetRange
 }

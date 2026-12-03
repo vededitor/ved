@@ -8,13 +8,14 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+from v_toolchain import compiler_identity
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / 'build'
 TMP = BUILD / 'tmp'
 TMP.mkdir(parents=True, exist_ok=True)
-COMPILER = Path(os.environ['V_COMPILER']).resolve()
-EXPECTED_COMPILER = '014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7'
+IDENTITY = compiler_identity(os.environ.get('V_COMPILER', 'v'))
+COMPILER = Path(IDENTITY['compiler'])
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel']
 ENV = dict(os.environ, V_COMPILER=str(COMPILER), TMPDIR=str(TMP))
 
@@ -27,13 +28,11 @@ def sources():
     paths = sorted((ROOT / 'lspcommand').glob('*.v'))
     paths += [ROOT / 'scripts' / name for name in (
         'audit_lspcommand.py', 'test_lspcommand.sh', 'test_lspcommand_asan.sh',
-        'check_lspcommand_ownership.py', 'validate_lspcommand.py')]
+        'check_lspcommand_ownership.py', 'validate_lspcommand.py', 'v_toolchain.py')]
     return {str(path.relative_to(ROOT)): digest(path) for path in paths}
 
 
 compiler_hash = digest(COMPILER)
-if compiler_hash != EXPECTED_COMPILER:
-    raise SystemExit('Refusing a compiler that differs from the documented ownership pin')
 before = sources()
 version = subprocess.run([str(COMPILER), 'version'], cwd=ROOT, env=ENV,
                          text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -82,6 +81,7 @@ record = {
     'upstream_sha256': '2bae1786ee4feb5bc8535f755fb44e2aa3babccd8928fa307c0303095224a9b9',
     'compiler': str(COMPILER),
     'compiler_version': version.stdout.strip(),
+    'compiler_commit': IDENTITY['compiler_commit'],
     'compiler_sha256': compiler_hash,
     'required_flags': FLAGS,
     'temporary_directory': 'build/tmp',

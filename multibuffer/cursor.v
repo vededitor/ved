@@ -124,19 +124,19 @@ fn (snapshot &MultiBufferSnapshot) excerpt_seek(position DimensionValue, bias Bi
 	return snapshot.excerpts.len
 }
 
-pub fn (snapshot &^a MultiBufferSnapshot) cursor[^a]() MultiBufferCursor[^a] {
-	return MultiBufferCursor[^a]{ snapshot: snapshot, excerpt_index: -1, transform_index: -1 }
+pub fn (snapshot &'a MultiBufferSnapshot) cursor['a]() MultiBufferCursor['a] {
+	return MultiBufferCursor['a]{ snapshot: snapshot, excerpt_index: -1, transform_index: -1 }
 }
 
-pub fn (mut cursor MultiBufferCursor[^a]) seek[^a](position int) {
+pub fn (mut cursor MultiBufferCursor['a]) seek['a](position int) {
 	cursor.seek_dimension(DimensionValue{ offset: position })
 }
 
-pub fn (mut cursor MultiBufferCursor[^a]) seek_point[^a](point Point) {
+pub fn (mut cursor MultiBufferCursor['a]) seek_point['a](point Point) {
 	cursor.seek_dimension(DimensionValue{ kind: .point, point: point })
 }
 
-pub fn (mut cursor MultiBufferCursor[^a]) seek_dimension[^a](position DimensionValue) {
+pub fn (mut cursor MultiBufferCursor['a]) seek_dimension['a](position DimensionValue) {
 	cursor.cached_region = none
 	cursor.transform_index = cursor.snapshot.transform_seek(position, .right, false)
 	mut transform_start := cursor.snapshot.transform_prefix(cursor.transform_index)
@@ -154,19 +154,19 @@ pub fn (mut cursor MultiBufferCursor[^a]) seek_dimension[^a](position DimensionV
 	}
 }
 
-pub fn (mut cursor MultiBufferCursor[^a]) seek_forward[^a](position int) { cursor.seek(position) }
+pub fn (mut cursor MultiBufferCursor['a]) seek_forward['a](position int) { cursor.seek(position) }
 
-pub fn (mut cursor MultiBufferCursor[^a]) next_excerpt[^a]() {
+pub fn (mut cursor MultiBufferCursor['a]) next_excerpt['a]() {
 	cursor.excerpt_index++
 	cursor.seek_to_start_of_current_excerpt()
 }
 
-pub fn (mut cursor MultiBufferCursor[^a]) prev_excerpt[^a]() {
+pub fn (mut cursor MultiBufferCursor['a]) prev_excerpt['a]() {
 	cursor.excerpt_index--
 	cursor.seek_to_start_of_current_excerpt()
 }
 
-pub fn (mut cursor MultiBufferCursor[^a]) seek_to_start_of_current_excerpt[^a]() {
+pub fn (mut cursor MultiBufferCursor['a]) seek_to_start_of_current_excerpt['a]() {
 	cursor.cached_region = none
 	position := cursor.snapshot.excerpt_prefix(cursor.excerpt_index).len
 	cursor.transform_index = cursor.snapshot.transform_seek(DimensionValue{ offset: position }, .left, true)
@@ -175,13 +175,13 @@ pub fn (mut cursor MultiBufferCursor[^a]) seek_to_start_of_current_excerpt[^a]()
 	}
 }
 
-pub fn (mut cursor MultiBufferCursor[^a]) next_excerpt_forwards[^a]() { cursor.next_excerpt() }
+pub fn (mut cursor MultiBufferCursor['a]) next_excerpt_forwards['a]() { cursor.next_excerpt() }
 
-pub fn (mut cursor MultiBufferCursor[^a]) seek_to_start_of_current_excerpt_forward[^a]() {
+pub fn (mut cursor MultiBufferCursor['a]) seek_to_start_of_current_excerpt_forward['a]() {
 	cursor.seek_to_start_of_current_excerpt()
 }
 
-pub fn (mut cursor MultiBufferCursor[^a]) next[^a]() {
+pub fn (mut cursor MultiBufferCursor['a]) next['a]() {
 	cursor.cached_region = none
 	tend := cursor.snapshot.transform_prefix(cursor.transform_index + 1).input.len
 	eend := cursor.snapshot.excerpt_prefix(cursor.excerpt_index + 1).len
@@ -202,7 +202,7 @@ pub fn (mut cursor MultiBufferCursor[^a]) next[^a]() {
 	}
 }
 
-pub fn (mut cursor MultiBufferCursor[^a]) prev[^a]() {
+pub fn (mut cursor MultiBufferCursor['a]) prev['a]() {
 	cursor.cached_region = none
 	tstart := cursor.snapshot.transform_prefix(cursor.transform_index).input.len
 	estart := cursor.snapshot.excerpt_prefix(cursor.excerpt_index).len
@@ -218,9 +218,9 @@ pub fn (mut cursor MultiBufferCursor[^a]) prev[^a]() {
 	}
 }
 
-pub fn (cursor &MultiBufferCursor[^a]) region[^a]() ?MultiBufferRegion { return cursor.build_region() }
+pub fn (cursor &MultiBufferCursor['a]) region['a]() ?MultiBufferRegion { return cursor.build_region() }
 
-pub fn (cursor &MultiBufferCursor[^a]) is_at_start_of_excerpt[^a]() bool {
+pub fn (cursor &MultiBufferCursor['a]) is_at_start_of_excerpt['a]() bool {
 	tstart := cursor.snapshot.transform_prefix(cursor.transform_index).input.len
 	estart := cursor.snapshot.excerpt_prefix(cursor.excerpt_index).len
 	if tstart > estart { return false }
@@ -228,7 +228,7 @@ pub fn (cursor &MultiBufferCursor[^a]) is_at_start_of_excerpt[^a]() bool {
 	return cursor.transform_index <= 0 || cursor.snapshot.diff_transforms[cursor.transform_index - 1].kind == .buffer_content
 }
 
-pub fn (cursor &MultiBufferCursor[^a]) is_at_end_of_excerpt[^a]() bool {
+pub fn (cursor &MultiBufferCursor['a]) is_at_end_of_excerpt['a]() bool {
 	tend := cursor.snapshot.transform_prefix(cursor.transform_index + 1).input.len
 	eend := cursor.snapshot.excerpt_prefix(cursor.excerpt_index + 1).len
 	if tend < eend { return false }
@@ -244,13 +244,13 @@ pub fn (cursor &MultiBufferCursor[^a]) is_at_end_of_excerpt[^a]() bool {
 	return false
 }
 
-pub fn (cursor &MultiBufferCursor[^a]) main_buffer_position[^a]() ?int {
+pub fn (cursor &MultiBufferCursor['a]) main_buffer_position['a]() ?int {
 	excerpt := cursor.excerpt()?
 	buffer := excerpt.buffer_snapshot(cursor.snapshot)
 	return excerpt.range.context.start.to_offset(buffer) + cursor.snapshot.transform_prefix(cursor.transform_index + 1).input.len - cursor.snapshot.excerpt_prefix(cursor.excerpt_index).len
 }
 
-pub fn (cursor &MultiBufferCursor[^a]) buffer_position_at[^a](position int) ?int {
+pub fn (cursor &MultiBufferCursor['a]) buffer_position_at['a](position int) ?int {
 	excerpt := cursor.excerpt()?
 	buffer := excerpt.buffer_snapshot(cursor.snapshot)
 	start := cursor.snapshot.transform_prefix(cursor.transform_index)
@@ -261,7 +261,7 @@ pub fn (cursor &MultiBufferCursor[^a]) buffer_position_at[^a](position int) ?int
 	return excerpt.range.context.start.to_offset(buffer) + offset - cursor.snapshot.excerpt_prefix(cursor.excerpt_index).len
 }
 
-pub fn (cursor &MultiBufferCursor[^a]) build_region[^a]() ?MultiBufferRegion {
+pub fn (cursor &MultiBufferCursor['a]) build_region['a]() ?MultiBufferRegion {
 	excerpt := cursor.excerpt()?
 	if cursor.transform_index < 0 || cursor.transform_index >= cursor.snapshot.diff_transforms.len {
 		return none
@@ -302,7 +302,7 @@ pub fn (cursor &MultiBufferCursor[^a]) build_region[^a]() ?MultiBufferRegion {
 	return MultiBufferRegion{ buffer_id: buffer.id, excerpt_index: cursor.excerpt_index, transform_index: cursor.transform_index, is_main_buffer: true, diff_hunk_status: status, buffer_range: OffsetRange{ start: buffer_start, end: buffer_end }, range: OffsetRange{ start: output_start, end: output_end }, has_trailing_newline: trailing }
 }
 
-pub fn (cursor &MultiBufferCursor[^a]) fetch_excerpt_with_range[^a]() ?ExcerptWithRange {
+pub fn (cursor &MultiBufferCursor['a]) fetch_excerpt_with_range['a]() ?ExcerptWithRange {
 	region := cursor.region()?
 	return ExcerptWithRange{ excerpt_index: region.excerpt_index, range: region.range }
 }
@@ -313,7 +313,7 @@ pub:
 	range         OffsetRange
 }
 
-pub fn (cursor &MultiBufferCursor[^a]) excerpt[^a]() ?&^a Excerpt {
+pub fn (cursor &MultiBufferCursor['a]) excerpt['a]() ?&'a Excerpt {
 	if cursor.excerpt_index < 0 || cursor.excerpt_index >= cursor.snapshot.excerpts.len {
 		return none
 	}

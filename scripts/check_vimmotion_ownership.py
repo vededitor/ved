@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Require ownership diagnostics at the public motion/snapshot API boundary."""
 from pathlib import Path
-import hashlib
 import json
 import os
 import re
-import shutil
 import subprocess
+from v_toolchain import compiler_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build' / 'vimmotion_ownership'
@@ -89,9 +88,8 @@ for name, (source, expected, line) in CASES.items():
                     'diagnostics': [{'file': Path(a).name, 'line': int(b), 'message': c} for a, b, c in diagnostics]})
     print(name + ': ' + ('passed' if passed else 'FAILED\n' + result.stdout), flush=True)
 
-compiler = Path(shutil.which(COMPILER) or COMPILER).resolve()
-record = {'compiler_commit': 'bcc7f9b287e07a8f2dbaaeed4b01c659445840a4',
-          'compiler_sha256': hashlib.sha256(compiler.read_bytes()).hexdigest(),
+identity = compiler_identity(COMPILER)
+record = {**identity,
           'flags': FLAGS[:5], 'cases': results}
 (BUILD / 'results.json').write_text(json.dumps(record, indent=2) + '\n')
 if not all(result['passed'] for result in results): raise SystemExit(1)

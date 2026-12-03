@@ -43,9 +43,10 @@ invalid optional JSON continue to do so.
 
 ## Ownership and async continuations
 
-The implementation requires the repository's pinned V ownership compiler. It uses
-the `^a` lifetime spelling supported by that pin. It does not disable ownership
-checking or replace native ownership with integer counters.
+The implementation uses the latest upstream V compiler with `-ownership` and
+the `'a` lifetime spelling. Follow the
+[compiler setup instructions](../README.md#compiler-bootstrap) before building.
+Ownership checks and native resource ownership remain enabled.
 
 | Rust ownership | V representation |
 | --- | --- |
@@ -58,9 +59,9 @@ checking or replace native ownership with integer counters.
 | Optional definition origin | `OptionalLocation`, owning a private zero-or-one array of locations; `to_owned()` clones its buffer owner explicitly. |
 | Optional incoming/outgoing command item | `OptionalCallHierarchyItem`, owning a private zero-or-one array; serializers borrow the item, and `copy_value()` explicitly retains an independent item and buffer owner. |
 | `Arc<CompletionListItemDefaults>` shared across completions | `SharedCompletionDefaults`, containing one shared allocation cloned for each completion. |
-| Borrowed capability slice | Presence-tagged `SupportedActionKinds[^a]`, borrowing its `Capabilities` owner and preserving static-before-dynamic precedence. |
-| Borrowed completion defaults | `CompletionDefaultsView[^a]`, retaining an explicit borrowed owner and providing an explicit `to_owned()` copy. |
-| Buffer/snapshot borrow | Public `BufferView[^a]`, directly borrowing its `BufferHandle` owner; the raw named-lifetime snapshot getter is module-private. |
+| Borrowed capability slice | Presence-tagged `SupportedActionKinds['a]`, borrowing its `Capabilities` owner and preserving static-before-dynamic precedence. |
+| Borrowed completion defaults | `CompletionDefaultsView['a]`, retaining an explicit borrowed owner and providing an explicit `to_owned()` copy. |
+| Buffer/snapshot borrow | Public `BufferView['a]`, directly borrowing its `BufferHandle` owner; the raw named-lifetime snapshot getter is module-private. |
 | `async move` LSP response closure | Consuming `Execution`, retaining command, buffer, server and host owners. |
 | Remote response continuation | Consuming `ProtoExecution`, retaining command, buffer and host owners. |
 | Incoming request awaiting version readiness | Consuming `RequestExecution`, retaining the wire request, buffer and host owners. |

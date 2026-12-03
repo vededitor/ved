@@ -131,7 +131,7 @@ pub fn (panel &ProjectPanel) downgrade() WeakPanel {
 
 // Rust's &State is a borrowed V view. Call state_snapshot() when independent
 // storage is needed instead of extending this borrow across a panel mutation.
-pub fn (panel &^a ProjectPanel) read_state[^a]() &^a State {
+pub fn (panel &'a ProjectPanel) read_state['a]() &'a State {
 	return &panel.state
 }
 

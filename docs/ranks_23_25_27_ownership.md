@@ -1,5 +1,9 @@
 # V ownership for Project Panel, Sidebar and MultiBuffer
 
+> Historical record: compiler versions, syntax, workarounds and results below
+> describe the original validation. Current builds use the latest upstream V
+> and apostrophe lifetimes; see the [compiler setup instructions](../README.md#compiler-bootstrap).
+
 This follow-up corrects the ownership translation introduced by
 `c57335a484a6c0fff319f8c949aab73ea2cfa1dc`. The source ranks identify
 `project_panel.rs` (23), `sidebar.rs` (25), and `multi_buffer.rs` (27).

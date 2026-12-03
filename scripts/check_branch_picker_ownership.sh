@@ -6,6 +6,9 @@ mkdir -p build/branch_picker/ownership build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 python3 - <<'PY'
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path.cwd() / 'scripts'))
+from v_toolchain import compiler_identity
 import hashlib,json,os,re,subprocess
 root=Path.cwd()
 build=root/'build/branch_picker/ownership'
@@ -36,7 +39,7 @@ assert run.returncode==0,run.stdout+run.stderr
 run=subprocess.run([str(binary)],capture_output=True,text=True)
 output=run.stdout+run.stderr;(build/'positive.log').write_text(output)
 assert run.returncode==0 and not re.search(r'double .*free|AddressSanitizer|runtime error:',output),output
-report={'compiler_source_commit':'1c628f974fe710dfee5afe7712f96834e50b2dfe','flags':flags,'negative_fixtures':records,'positive_control':{'compiled':True,'executed':True,'exit_code':run.returncode,'output':output.strip()}}
+report={**compiler_identity(compiler),'flags':flags,'negative_fixtures':records,'positive_control':{'compiled':True,'executed':True,'exit_code':run.returncode,'output':output.strip()}}
 (root/'docs/branch_picker_ownership_validation.json').write_text(json.dumps(report,indent=2)+'\n')
 print(output,end='')
 PY

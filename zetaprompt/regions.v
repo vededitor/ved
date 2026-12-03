@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module zetaprompt
 
-pub fn zeta3_current_file_excerpt[^a](input &^a Zeta3PromptInput) ?CurrentExcerpt[^a] {
+pub fn zeta3_current_file_excerpt['a](input &'a Zeta3PromptInput) ?CurrentExcerpt['a] {
 	for fi in 0 .. input.editable_context.len {
 		file := &input.editable_context[fi]
 		if !path_eq(&file.path, &input.cursor_path) { continue }
@@ -9,7 +9,7 @@ pub fn zeta3_current_file_excerpt[^a](input &^a Zeta3PromptInput) ?CurrentExcerp
 			excerpt := &file.excerpts[ei]
 			if excerpt.context_source != .current_file { continue }
 			if offset := offset_for_position_in_excerpt(excerpt, input.cursor_position) {
-				return CurrentExcerpt[^a]{ excerpt: excerpt, cursor_offset: offset }
+				return CurrentExcerpt['a]{ excerpt: excerpt, cursor_offset: offset }
 			}
 		}
 	}
@@ -53,13 +53,13 @@ pub fn zeta3_related_files(input &Zeta3PromptInput, current &RelatedExcerpt) []R
 	return result
 }
 
-pub fn resolve_zeta3_cursor_region[^a](text &^a string, cursor int, syntax &[]ByteRange, format ZetaFormat, adapters &Adapters) !ResolvedRegion[^a] {
+pub fn resolve_zeta3_cursor_region['a](text &'a string, cursor int, syntax &[]ByteRange, format ZetaFormat, adapters &Adapters) !ResolvedRegion['a] {
 	editable_tokens, context_tokens := token_limits_for_format(format)
 	ranges := adapters.compute_ranges(text, cursor, syntax, editable_tokens, context_tokens)!
 	return adjust_cursor_region(text, cursor, ranges.editable, ranges.context)
 }
 
-pub fn resolve_cursor_region[^a](input &^a Zeta2PromptInput, format ZetaFormat, adapters &Adapters) !ResolvedRegion[^a] {
+pub fn resolve_cursor_region['a](input &'a Zeta2PromptInput, format ZetaFormat, adapters &Adapters) !ResolvedRegion['a] {
 	text := input.cursor_excerpt.get()
 	mut editable := ByteRange{}
 	mut context := ByteRange{}
@@ -78,10 +78,10 @@ pub fn resolve_cursor_region[^a](input &^a Zeta2PromptInput, format ZetaFormat, 
 	return adjust_cursor_region(text, input.cursor_offset_in_excerpt, editable, context)
 }
 
-pub fn adjust_cursor_region[^a](text &^a string, cursor int, editable ByteRange, context ByteRange) ResolvedRegion[^a] {
+pub fn adjust_cursor_region['a](text &'a string, cursor int, editable ByteRange, context ByteRange) ResolvedRegion['a] {
 	assert context.start >= 0 && context.start <= editable.start && editable.end <= context.end && context.end <= text.len
 	assert editable.start <= cursor && cursor <= editable.end
-	return ResolvedRegion[^a]{
+	return ResolvedRegion['a]{
 		context:        &text[context.start..context.end]
 		editable_range: ByteRange{editable.start - context.start, editable.end - context.start}
 		context_range:  context

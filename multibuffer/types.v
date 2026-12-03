@@ -432,51 +432,51 @@ pub:
 	has_trailing_newline bool
 }
 
-pub struct MultiBufferCursor[^a] {
-	snapshot &^a MultiBufferSnapshot
+pub struct MultiBufferCursor['a] {
+	snapshot &'a MultiBufferSnapshot
 pub mut:
 	excerpt_index   int
 	transform_index int
 	cached_region   ?MultiBufferRegion
 }
 
-pub struct MultiBufferRows[^a] {
-	snapshot &^a MultiBufferSnapshot
+pub struct MultiBufferRows['a] {
+	snapshot &'a MultiBufferSnapshot
 mut:
 	point        Point
 	is_empty     bool
 	is_singleton bool
-	cursor       MultiBufferCursor[^a]
+	cursor       MultiBufferCursor['a]
 }
 
-pub struct MultiBufferChunks[^a] {
-	snapshot &^a MultiBufferSnapshot
+pub struct MultiBufferChunks['a] {
+	snapshot &'a MultiBufferSnapshot
 mut:
 	range                OffsetRange
 	excerpt_offset_range OffsetRange
-	cursor               MultiBufferCursor[^a]
+	cursor               MultiBufferCursor['a]
 	language_aware       LanguageAwareStyling
 }
 
-pub struct ReversedMultiBufferChunks[^a] {
-	snapshot &^a MultiBufferSnapshot
+pub struct ReversedMultiBufferChunks['a] {
+	snapshot &'a MultiBufferSnapshot
 mut:
-	cursor MultiBufferCursor[^a]
+	cursor MultiBufferCursor['a]
 	start  int
 	offset int
 }
 
-pub struct MultiBufferBytes[^a] {
+pub struct MultiBufferBytes['a] {
 mut:
 	range  OffsetRange
-	chunks MultiBufferChunks[^a]
+	chunks MultiBufferChunks['a]
 	chunk  []u8
 }
 
-pub struct ReversedMultiBufferBytes[^a] {
+pub struct ReversedMultiBufferBytes['a] {
 mut:
 	range  OffsetRange
-	chunks ReversedMultiBufferChunks[^a]
+	chunks ReversedMultiBufferChunks['a]
 	chunk  []u8
 }
 

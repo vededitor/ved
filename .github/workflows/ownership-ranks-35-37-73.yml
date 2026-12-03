@@ -11,10 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      V_REVISION: 1c628f974fe710dfee5afe7712f96834e50b2dfe
-      VC_REVISION: 3f67d2da1a2a220fc0a9ca0ec5ca735230f460cc
-      TCC_REVISION: 60d606e37e6afe1ac5801fd88c55036a56b7caae
-      V_COMPILER: ${{ github.workspace }}/.toolchain/v/v_ownership
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
     steps:
       - name: Check out the submitted commit
         shell: bash
@@ -24,42 +21,8 @@ jobs:
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
           git fetch --depth 1 origin "${GITHUB_SHA}"
           git checkout --detach FETCH_HEAD
-      - name: Restore the pinned ownership compiler
-        id: compiler-cache
-        uses: actions/cache@v4
-        with:
-          path: .toolchain/v
-          key: v-ownership-${{ runner.os }}-${{ runner.arch }}-1c628f9-3f67d2d-60d606e-1
-      - name: Build the pinned compiler
-        if: steps.compiler-cache.outputs.cache-hit != 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          fetch_revision() {
-            local directory="$1" repository="$2" revision="$3"
-            mkdir -p "$directory"
-            git -C "$directory" init
-            git -C "$directory" remote add origin "$repository"
-            git -C "$directory" fetch --depth 1 origin "$revision"
-            git -C "$directory" checkout --detach FETCH_HEAD
-          }
-          fetch_revision .toolchain/v https://github.com/vlang/v.git "$V_REVISION"
-          fetch_revision .toolchain/v/vc https://github.com/vlang/vc.git "$VC_REVISION"
-          fetch_revision .toolchain/v/thirdparty/tcc https://github.com/vlang/tccbin.git "$TCC_REVISION"
-          mkdir -p .toolchain/v/tmp
-          export TMPDIR="$PWD/.toolchain/v/tmp"
-          make -C .toolchain/v local=1 -j2
-          .toolchain/v/v -no-parallel -gc none -cc tcc -d ownership \
-            -o .toolchain/v/v_ownership .toolchain/v/cmd/v
-      - name: Verify the toolchain identity
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git -C .toolchain/v rev-parse HEAD)" = "$V_REVISION"
-          test "$(git -C .toolchain/v/vc rev-parse HEAD)" = "$VC_REVISION"
-          test "$(git -C .toolchain/v/thirdparty/tcc rev-parse HEAD)" = "$TCC_REVISION"
-          git -C .toolchain/v diff --exit-code
-          .toolchain/v/v_ownership -version
+      - name: Build the latest upstream V compiler
+        run: bash scripts/update_v.sh
       - name: Audit the pinned Rust sources and translations
         shell: bash
         run: |

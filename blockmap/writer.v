@@ -4,21 +4,21 @@ module blockmap
 import multibuffer
 import sync.arc
 
-pub struct CompanionViewMut[^a] implements IClone {
+pub struct CompanionViewMut['a] implements IClone {
 pub:
 	display_map_id           u64
 	companion_display_map_id u64
-	companion_wrap_snapshot  &^a WrapSnapshot
-	companion_wrap_edits     &^a []RowEdit
+	companion_wrap_snapshot  &'a WrapSnapshot
+	companion_wrap_edits     &'a []RowEdit
 	companion_multibuffer    multibuffer.MultiBufferSnapshot
 pub mut:
-	companion_block_map &^a BlockMap
-	companion           &^a Companion
+	companion_block_map &'a BlockMap
+	companion           &'a Companion
 }
 
-pub fn companion_view_mut[^a](display_map_id u64, companion_display_map_id u64, snapshot &^a WrapSnapshot, edits &^a []RowEdit,
-	buffer &^a multibuffer.MultiBufferSnapshot, mut companion ^a Companion, mut block_map ^a BlockMap) CompanionViewMut[^a] {
-	return CompanionViewMut[^a]{
+pub fn companion_view_mut['a](display_map_id u64, companion_display_map_id u64, snapshot &'a WrapSnapshot, edits &'a []RowEdit,
+	buffer &'a multibuffer.MultiBufferSnapshot, mut companion 'a Companion, mut block_map 'a BlockMap) CompanionViewMut['a] {
+	return CompanionViewMut['a]{
 		display_map_id:           display_map_id
 		companion_display_map_id: companion_display_map_id
 		companion_wrap_snapshot:  snapshot
@@ -29,34 +29,34 @@ pub fn companion_view_mut[^a](display_map_id u64, companion_display_map_id u64, 
 	}
 }
 
-pub fn (view &CompanionViewMut[^a]) as_ref[^a]() CompanionView[^a] {
+pub fn (view &CompanionViewMut['a]) as_ref['a]() CompanionView['a] {
 	return companion_view(view.display_map_id, view.companion_wrap_snapshot, view.companion_wrap_edits, view.companion)
 }
 
-pub fn (view CompanionViewMut[^a]) into_view[^a]() CompanionView[^a] { return view.as_ref() }
+pub fn (view CompanionViewMut['a]) into_view['a]() CompanionView['a] { return view.as_ref() }
 
-pub struct BlockMapWriter[^a] {
+pub struct BlockMapWriter['a] {
 mut:
-	block_map    &^a BlockMap
-	companion    ?CompanionViewMut[^a]
-	inverse_view ?CompanionView[^a]
+	block_map    &'a BlockMap
+	companion    ?CompanionViewMut['a]
+	inverse_view ?CompanionView['a]
 }
 
-pub fn (mut block_map ^a BlockMap) read[^a](snapshot WrapSnapshot, edits []RowEdit, companion ?CompanionView[^a]) BlockMapReader[^a] {
+pub fn (mut block_map 'a BlockMap) read['a](snapshot WrapSnapshot, edits []RowEdit, companion ?CompanionView['a]) BlockMapReader['a] {
 	block_map.sync(&snapshot, edits, companion)
 	block_map.wrap_snapshot = snapshot
-	return BlockMapReader[^a]{ blocks: &block_map.custom_blocks, snapshot: block_map.snapshot() }
+	return BlockMapReader['a]{ blocks: &block_map.custom_blocks, snapshot: block_map.snapshot() }
 }
 
-pub fn (mut block_map ^a BlockMap) write[^a](snapshot WrapSnapshot, edits []RowEdit, companion ?CompanionViewMut[^a]) BlockMapWriter[^a] {
+pub fn (mut block_map 'a BlockMap) write['a](snapshot WrapSnapshot, edits []RowEdit, companion ?CompanionViewMut['a]) BlockMapWriter['a] {
 	view := optional_companion_view(&companion)
 	block_map.sync(&snapshot, edits.clone(), view)
 	block_map.wrap_snapshot = snapshot.clone()
 	if mut other := companion {
 		sync_inverse_companion(mut other, &snapshot, &edits)
-		return BlockMapWriter[^a]{ block_map: block_map, companion: other }
+		return BlockMapWriter['a]{ block_map: block_map, companion: other }
 	}
-	return BlockMapWriter[^a]{ block_map: block_map }
+	return BlockMapWriter['a]{ block_map: block_map }
 }
 
 fn block_edit_range(snapshot &WrapSnapshot, placement &BlockPlacement[multibuffer.Anchor]) RowRange {
@@ -67,7 +67,7 @@ fn block_edit_range(snapshot &WrapSnapshot, placement &BlockPlacement[multibuffe
 	return RowRange{ start: snapshot.prev_row_boundary(WrapPoint{ row: a }), end: snapshot.next_row_boundary(WrapPoint{ row: b }) or { snapshot.max_point().row + 1 } }
 }
 
-pub fn (mut writer BlockMapWriter[^a]) insert[^a](properties []BlockProperties) []u64 {
+pub fn (mut writer BlockMapWriter['a]) insert['a](properties []BlockProperties) []u64 {
 	wrap := writer.block_map.wrap_snapshot.clone()
 	mut ids := []u64{}
 	mut edits := []RowEdit{}
@@ -107,7 +107,7 @@ pub fn (mut writer BlockMapWriter[^a]) insert[^a](properties []BlockProperties) 
 	return ids
 }
 
-pub fn (mut writer BlockMapWriter[^a]) resize[^a](heights map[u64]int) {
+pub fn (mut writer BlockMapWriter['a]) resize['a](heights map[u64]int) {
 	wrap := writer.block_map.wrap_snapshot.clone()
 	mut edits := []RowEdit{}
 	mut previous_end := ?int(none)
@@ -148,14 +148,14 @@ pub fn (mut writer BlockMapWriter[^a]) resize[^a](heights map[u64]int) {
 	if mut view := writer.companion_copy() {
 		empty := []RowEdit{}
 		writer.block_map.sync(&wrap, edits, companion_view(view.display_map_id, view.companion_wrap_snapshot, &empty, view.companion))
-		mut inverse := BlockMapWriter[^a]{ block_map: view.companion_block_map, inverse_view: companion_view(view.companion_display_map_id, &wrap, &empty, view.companion) }
+		mut inverse := BlockMapWriter['a]{ block_map: view.companion_block_map, inverse_view: companion_view(view.companion_display_map_id, &wrap, &empty, view.companion) }
 		inverse.resize(other_heights)
 	} else {
 		writer.block_map.sync(&wrap, edits, writer.inverse_view)
 	}
 }
 
-pub fn (mut writer BlockMapWriter[^a]) remove[^a](ids []u64) {
+pub fn (mut writer BlockMapWriter['a]) remove['a](ids []u64) {
 	wrap := writer.block_map.wrap_snapshot.clone()
 	mut edits := []RowEdit{}
 	mut previous_end := ?int(none)
@@ -197,14 +197,14 @@ pub fn (mut writer BlockMapWriter[^a]) remove[^a](ids []u64) {
 		empty := []RowEdit{}
 		writer.block_map.sync(&wrap, edits, companion_view(view.display_map_id, view.companion_wrap_snapshot, &empty, view.companion))
 		for id in ids { view.companion.balancing_blocks.delete('${view.display_map_id}:${id}') }
-		mut inverse := BlockMapWriter[^a]{ block_map: view.companion_block_map, inverse_view: companion_view(view.companion_display_map_id, &wrap, &empty, view.companion) }
+		mut inverse := BlockMapWriter['a]{ block_map: view.companion_block_map, inverse_view: companion_view(view.companion_display_map_id, &wrap, &empty, view.companion) }
 		inverse.remove(other_ids)
 	} else {
 		writer.block_map.sync(&wrap, edits, writer.inverse_view)
 	}
 }
 
-pub fn (writer &^a BlockMapWriter[^b]) blocks_intersecting_buffer_range[^a, ^b](range multibuffer.OffsetRange, inclusive bool) &^a []arc.Arc[CustomBlock] {
+pub fn (writer &'a BlockMapWriter['b]) blocks_intersecting_buffer_range['a, 'b](range multibuffer.OffsetRange, inclusive bool) &'a []arc.Arc[CustomBlock] {
 	if range.start == range.end && !inclusive { return &writer.block_map.custom_blocks[..0] }
 	buffer := &writer.block_map.wrap_snapshot.buffer
 	mut low := 0
@@ -231,7 +231,7 @@ pub fn (writer &^a BlockMapWriter[^b]) blocks_intersecting_buffer_range[^a, ^b](
 	return &writer.block_map.custom_blocks[start..low]
 }
 
-pub fn (mut writer BlockMapWriter[^a]) remove_intersecting_replace_blocks[^a](ranges []multibuffer.OffsetRange, inclusive bool) {
+pub fn (mut writer BlockMapWriter['a]) remove_intersecting_replace_blocks['a](ranges []multibuffer.OffsetRange, inclusive bool) {
 	mut ids := []u64{}
 	for range in ranges {
 		for owner in writer.blocks_intersecting_buffer_range(range, inclusive) {
@@ -242,19 +242,19 @@ pub fn (mut writer BlockMapWriter[^a]) remove_intersecting_replace_blocks[^a](ra
 	writer.remove(ids)
 }
 
-pub fn (mut writer BlockMapWriter[^a]) disable_header_for_buffer[^a](id u64) {
+pub fn (mut writer BlockMapWriter['a]) disable_header_for_buffer['a](id u64) {
 	writer.block_map.buffers_with_disabled_headers[id] = true
 }
 
-pub fn (mut writer BlockMapWriter[^a]) fold_buffers[^a](ids []u64, buffer &multibuffer.MultiBufferSnapshot) {
+pub fn (mut writer BlockMapWriter['a]) fold_buffers['a](ids []u64, buffer &multibuffer.MultiBufferSnapshot) {
 	writer.fold_or_unfold_buffers(true, ids, buffer)
 }
 
-pub fn (mut writer BlockMapWriter[^a]) unfold_buffers[^a](ids []u64, buffer &multibuffer.MultiBufferSnapshot) {
+pub fn (mut writer BlockMapWriter['a]) unfold_buffers['a](ids []u64, buffer &multibuffer.MultiBufferSnapshot) {
 	writer.fold_or_unfold_buffers(false, ids, buffer)
 }
 
-pub fn (mut writer BlockMapWriter[^a]) fold_or_unfold_buffers[^a](fold bool, ids []u64, buffer &multibuffer.MultiBufferSnapshot) {
+pub fn (mut writer BlockMapWriter['a]) fold_or_unfold_buffers['a](fold bool, ids []u64, buffer &multibuffer.MultiBufferSnapshot) {
 	mut ranges := []multibuffer.PointRange{}
 	mut other_ids := []u64{}
 	for id in ids {
@@ -284,31 +284,31 @@ pub fn (mut writer BlockMapWriter[^a]) fold_or_unfold_buffers[^a](fold bool, ids
 	if mut view := writer.companion_copy() {
 		empty := []RowEdit{}
 		writer.block_map.sync(&wrap, edits, companion_view(view.display_map_id, view.companion_wrap_snapshot, &empty, view.companion))
-		mut inverse := BlockMapWriter[^a]{ block_map: view.companion_block_map, inverse_view: companion_view(view.companion_display_map_id, &wrap, &empty, view.companion) }
+		mut inverse := BlockMapWriter['a]{ block_map: view.companion_block_map, inverse_view: companion_view(view.companion_display_map_id, &wrap, &empty, view.companion) }
 		inverse.fold_or_unfold_buffers(fold, other_ids, &view.companion_multibuffer)
 	} else {
 		writer.block_map.sync(&wrap, edits, writer.inverse_view)
 	}
 }
 
-fn optional_companion_view[^a](value ?&CompanionViewMut[^a]) ?CompanionView[^a] {
+fn optional_companion_view['a](value ?&CompanionViewMut['a]) ?CompanionView['a] {
 	if view := value { return view.as_ref() }
 	return none
 }
 
-fn (writer &BlockMapWriter[^a]) companion_copy[^a]() ?CompanionViewMut[^a] {
+fn (writer &BlockMapWriter['a]) companion_copy['a]() ?CompanionViewMut['a] {
 	if view := writer.companion { return view.clone() }
 	return none
 }
 
-fn sync_inverse_companion[^a](mut view CompanionViewMut[^a], snapshot &WrapSnapshot, edits &[]RowEdit) {
+fn sync_inverse_companion['a](mut view CompanionViewMut['a], snapshot &WrapSnapshot, edits &[]RowEdit) {
 	inverse := companion_view(view.companion_display_map_id, snapshot, edits, view.companion)
 	view.companion_block_map.sync(view.companion_wrap_snapshot, (*view.companion_wrap_edits).clone(), inverse)
 	view.companion_block_map.wrap_snapshot = view.companion_wrap_snapshot.clone()
 }
 
-fn insert_inverse_companion[^a](mut view CompanionViewMut[^a], snapshot &WrapSnapshot, blocks []BlockProperties) []u64 {
+fn insert_inverse_companion['a](mut view CompanionViewMut['a], snapshot &WrapSnapshot, blocks []BlockProperties) []u64 {
 	empty := []RowEdit{}
-	mut inverse := BlockMapWriter[^a]{ block_map: view.companion_block_map, inverse_view: companion_view(view.companion_display_map_id, snapshot, &empty, view.companion) }
+	mut inverse := BlockMapWriter['a]{ block_map: view.companion_block_map, inverse_view: companion_view(view.companion_display_map_id, snapshot, &empty, view.companion) }
 	return inverse.insert(blocks)
 }

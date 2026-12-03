@@ -1,5 +1,9 @@
 # Editor split validation
 
+> Historical record: compiler versions, syntax, workarounds and results below
+> describe the original validation. Current builds use the latest upstream V
+> and apostrophe lifetimes; see the [compiler setup instructions](../README.md#compiler-bootstrap).
+
 Rank 42 was translated and validated with V ownership mode using the canonical
 `v_ownership_serial` compiler, reported as `V 0.5.2 947109a`. Its SHA-256 is
 `014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7`.

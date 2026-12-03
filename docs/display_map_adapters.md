@@ -91,11 +91,10 @@ aliases produced by the compiler's borrowed optional-owner extraction shape.
 
 ## Missing sibling modules and host callbacks
 
-The current repository's older `blockmap`/`multibuffer` translations use the
-previous `^a` lifetime syntax and their own toolchain pin. This module therefore
-uses typed dependency snapshots and adapters instead of silently importing them
-with incompatible ownership rules. The native host can bridge those modules,
-new V implementations, or the remaining Rust services.
+The `blockmap`/`multibuffer` translations now share the latest upstream V
+compiler and apostrophe lifetime syntax. This module retains its typed dependency
+snapshots and adapters as explicit integration boundaries. The native host can
+bridge those modules, new V implementations, or the remaining Rust services.
 
 All missing callbacks fail explicitly with an error or panic at the unavailable
 boundary. They do not report successful rendering, folding or mutation. A host
@@ -142,8 +141,9 @@ background before diagnostic overlays are applied.
 
 ## Validation
 
-The unmodified ownership compiler matches the repository's existing
-`bcc7f9b287e07a8f2dbaaeed4b01c659445840a4` toolchain record.
+Use the latest upstream V ownership compiler from the
+[compiler setup instructions](../README.md#compiler-bootstrap). Earlier compiler
+hashes and test results remain historical validation records.
 
 ```sh
 V_COMPILER=/absolute/path/to/v_ownership ./scripts/test_displaymap.sh

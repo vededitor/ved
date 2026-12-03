@@ -25,8 +25,8 @@ pub fn new_buffer(snapshot Snapshot, native_id u64, release fn (u64)) !BufferHan
 @[markused]
 pub fn (mut buffer BufferHandle) drop() { buffer.owner.drop() }
 pub fn (buffer &BufferHandle) clone() BufferHandle { return BufferHandle{owner: buffer.owner.clone()} }
-fn (buffer &^a BufferHandle) snapshot[^a]() &^a Snapshot { return &buffer.owner.get().snapshot }
-pub fn (buffer &^a BufferHandle) view[^a]() BufferView[^a] { return BufferView[^a]{owner: buffer, snapshot: buffer.snapshot()} }
+fn (buffer &'a BufferHandle) snapshot['a]() &'a Snapshot { return &buffer.owner.get().snapshot }
+pub fn (buffer &'a BufferHandle) view['a]() BufferView['a] { return BufferView['a]{owner: buffer, snapshot: buffer.snapshot()} }
 pub fn (buffer &BufferHandle) id() u64 { return buffer.snapshot().id }
 
 pub fn (a Point) less(b Point) bool { return a.row < b.row || (a.row == b.row && a.column < b.column) }
@@ -178,4 +178,4 @@ fn collapse_newlines(text &string) string {
 pub fn (mut defaults SharedCompletionDefaults) drop() { defaults.owner.drop() }
 pub fn (defaults &SharedCompletionDefaults) clone() SharedCompletionDefaults { return SharedCompletionDefaults{owner: defaults.owner.clone()} }
 pub fn shared_completion_defaults(value CompletionDefaults) SharedCompletionDefaults { return SharedCompletionDefaults{owner: arc.new(value)} }
-fn (defaults &^a SharedCompletionDefaults) get[^a]() &^a CompletionDefaults { return defaults.owner.get() }
+fn (defaults &'a SharedCompletionDefaults) get['a]() &'a CompletionDefaults { return defaults.owner.get() }

@@ -12,7 +12,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "build" / "toolchain_known_gaps"
 SOURCE = """module main
-struct PointerEntry[^a] { value ?&^a string }
+struct PointerEntry['a] { value ?&'a string }
 fn leak() ?&string {
     text := 'local'.to_owned()
     entries := [PointerEntry{value: &text}]

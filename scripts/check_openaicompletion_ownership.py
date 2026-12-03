@@ -2,11 +2,10 @@
 """Check concrete consuming APIs, direct Arc-owner borrows and clone retention."""
 from pathlib import Path
 import json
-import hashlib
 import re
-import shutil
 import os
 import subprocess
+from v_toolchain import compiler_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build' / 'openaicompletion_ownership'
@@ -94,13 +93,9 @@ for name, (source, expected) in CASES.items():
     results.append({'case': name, 'exit_code': run.returncode, 'expected_diagnostic': expected,
                     'expected_line': EXPECTED_LINES[name], 'passed': True, 'diagnostics': diagnostics})
     print(f'openaicompletion ownership: {name}: rejected as expected')
-compiler_path = Path(shutil.which(COMPILER) or COMPILER).resolve()
-binary_hash = hashlib.sha256(compiler_path.read_bytes()).hexdigest()
-toolchain = json.loads((ROOT / 'docs/ranks_44_46_48_toolchain.json').read_text())
-assert binary_hash == toolchain['ownership_compiler_binary_sha256'], 'Compiler differs from the validated ownership toolchain'
+identity = compiler_identity(COMPILER)
 record = {'module': 'openaicompletion', 'mode': '-ownership',
-          'compiler_commit': toolchain['commit'],
-          'compiler_sha256': binary_hash,
+          **identity,
           'flags': FLAGS,
           'positive': {'fixture': positive_path.name, 'compiled': True, 'executed': True,
                        'assertions': ['borrowed read remains valid', 'clone retains allocation',

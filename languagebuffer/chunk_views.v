@@ -4,10 +4,10 @@ module languagebuffer
 // The public cursor carries a direct loan of the snapshot. The source's private
 // iterator keeps its stack/cache state separately; neither layer replaces the
 // owning snapshot with an ID or an untracked pointer.
-pub struct BufferChunks[^a] {
-	owner &^a BufferSnapshot
+pub struct BufferChunks['a] {
+	owner &'a BufferSnapshot
 mut:
-	iterator InternalBufferChunks[^a]
+	iterator InternalBufferChunks['a]
 }
 
 // A yielded chunk retains the same Arc string as its snapshot. The byte range
@@ -41,11 +41,11 @@ pub:
 	underline bool
 }
 
-pub fn (snapshot &^a BufferSnapshot) chunks[^a](range OffsetRange, styling LanguageAwareStyling) BufferChunks[^a] {
-	return BufferChunks[^a]{owner:snapshot,iterator:snapshot.raw_chunks(range,styling)}
+pub fn (snapshot &'a BufferSnapshot) chunks['a](range OffsetRange, styling LanguageAwareStyling) BufferChunks['a] {
+	return BufferChunks['a]{owner:snapshot,iterator:snapshot.raw_chunks(range,styling)}
 }
 
-pub fn (mut chunks BufferChunks[^a]) seek[^a](range OffsetRange) {
+pub fn (mut chunks BufferChunks['a]) seek['a](range OffsetRange) {
 	chunks.iterator.seek(range)
 }
 
@@ -57,7 +57,7 @@ pub fn (chunks &BufferChunks) offset() int {
 	return chunks.iterator.offset()
 }
 
-pub fn (mut chunks BufferChunks[^a]) next[^a]() ?Chunk {
+pub fn (mut chunks BufferChunks['a]) next['a]() ?Chunk {
 	start:=chunks.iterator.offset()
 	chunk:=chunks.iterator.next() or {return none}
 	return Chunk{text:SharedTextRange{text:chunks.owner.text.content.clone(),range:OffsetRange{start,start+chunk.text.len}},

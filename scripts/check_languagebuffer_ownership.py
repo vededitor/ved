@@ -154,8 +154,8 @@ for name, (body, expected) in CASES.items():
                         exit_code=proc.returncode, passed=passed, actual_diagnostics=[dict(file=file,line=int(line),message=message) for file,line,message in diagnostics]))
     print(f'{name}: ' + ('rejected at the intended API use' if passed else 'FAILED\n' + proc.stdout))
 
-positive = PRELUDE + '''fn forward_bytes[^a](text &^a lb.TextSnapshot) lb.TextView[^a] { return text.borrow_bytes() }
-fn forward_cursor[^a](snapshot &^a lb.BufferSnapshot) lb.BufferChunks[^a] {
+positive = PRELUDE + '''fn forward_bytes['a](text &'a lb.TextSnapshot) lb.TextView['a] { return text.borrow_bytes() }
+fn forward_cursor['a](snapshot &'a lb.BufferSnapshot) lb.BufferChunks['a] {
  return snapshot.chunks(lb.OffsetRange{0,5},lb.LanguageAwareStyling{})
 }
 fn main() {

@@ -1,5 +1,9 @@
 # Ranks 38, 40 and 42: translation and validation
 
+> Historical record: compiler versions, syntax, workarounds and results below
+> describe the original validation. Current builds use the latest upstream V
+> and apostrophe lifetimes; see the [compiler setup instructions](../README.md#compiler-bootstrap).
+
 The three sources were translated in parallel from Zed commit
 `1ee5d079e0c70319134f3579db345be210b808bb`, the revision recorded in
 [`top50.txt`](<../top 200.txt>). This batch adds `languagebuffer`, `lspcommand` and

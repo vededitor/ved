@@ -7,7 +7,7 @@ pub fn estimate_tokens(bytes int) int { return bytes / 3 }
 pub fn apply_prompt_budget_margin(max_tokens int) int { return int(f64(max_tokens) * 0.9) }
 
 // Ensure text fits the token budget; trim only at line boundaries.
-pub fn clamp_text_to_token_count[^a](text &^a string, max_tokens int) &^a string {
+pub fn clamp_text_to_token_count['a](text &'a string, max_tokens int) &'a string {
 	if estimate_tokens(text.len) <= max_tokens { return text }
 	mut end := 0
 	for range in inclusive_line_ranges(text) {

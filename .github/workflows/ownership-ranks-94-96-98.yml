@@ -25,8 +25,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      V_REVISION: 79cad14ce7e4a03655a83452f41f3b1eb48254f6
-      V_COMPILER: ${{ github.workspace }}/.toolchain/v/v_ownership
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
     steps:
       - name: Check out the exact submitted commit
         shell: bash
@@ -36,36 +35,13 @@ jobs:
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
           git fetch --depth 1 origin "${GITHUB_SHA}"
           git checkout --detach FETCH_HEAD
-      - name: Restore the pinned ownership compiler
-        id: v-cache
-        uses: actions/cache@v4
-        with:
-          path: .toolchain/v
-          key: v-ownership-${{ runner.os }}-${{ runner.arch }}-79cad14ce7e4a03655a83452f41f3b1eb48254f6-1
-      - name: Build the pinned V compiler
-        if: steps.v-cache.outputs.cache-hit != 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p .toolchain/v
-          git -C .toolchain/v init
-          git -C .toolchain/v remote add origin https://github.com/vlang/v.git
-          git -C .toolchain/v fetch --depth 1 origin "${V_REVISION}"
-          git -C .toolchain/v checkout --detach FETCH_HEAD
-          make -C .toolchain/v -j2
-          .toolchain/v/v -no-parallel -gc none -d ownership -o .toolchain/v/v_ownership .toolchain/v/vlib/v/v.v
-      - name: Clear bootstrap native objects before shared builds
-        shell: bash
-        run: |
-          # Adjacent bootstrap objects bypass the driver's PIC-aware cache.
-          # Let each build regenerate its helpers with the correct flags.
-          find .toolchain/v/vlib -type f -name '*.o' -delete
+      - name: Build the latest upstream V compiler
+        run: bash scripts/update_v.sh
       - name: Verify ownership mode
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C .toolchain/v rev-parse HEAD)" = "${V_REVISION}"
-          .toolchain/v/v -version
+          "${V_COMPILER}" -version
           mkdir -p build
           cat > build/ownership_probe.v <<'V'
           fn main() {

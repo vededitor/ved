@@ -173,10 +173,10 @@ struct BufferData {
 pub struct BufferHandle implements Owned, IClone, Drop {
 	owner arc.Arc[BufferData]
 }
-pub struct BufferView[^a] {
-	owner &^a BufferHandle
+pub struct BufferView['a] {
+	owner &'a BufferHandle
 pub:
-	snapshot &^a Snapshot
+	snapshot &'a Snapshot
 }
 
 pub struct LspLocation implements IClone {

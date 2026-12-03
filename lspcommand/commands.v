@@ -121,12 +121,12 @@ pub fn (command &Command) check_capabilities(capabilities &Capabilities) bool {
 }
 // The view borrows the capabilities owner, matching Rust's borrowed kind slice.
 // An explicit presence tag keeps the owner loan visible to the pinned checker.
-pub struct SupportedActionKinds[^a] {
-    capabilities &^a Capabilities
+pub struct SupportedActionKinds['a] {
+    capabilities &'a Capabilities
     use_static bool
     present bool
 }
-pub fn supported_code_action_kinds[^a](capabilities &^a Capabilities) SupportedActionKinds[^a] {
+pub fn supported_code_action_kinds['a](capabilities &'a Capabilities) SupportedActionKinds['a] {
     if provider := capabilities.providers[.code_actions] {
         if provider.kind == .options && provider.action_kinds != none { return SupportedActionKinds{capabilities: capabilities, use_static: true, present: true} }
     }

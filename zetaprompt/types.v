@@ -55,7 +55,7 @@ pub:
 
 pub fn shared_text(text string) SharedText { return SharedText{ value: arc.new(text) } }
 
-pub fn (text &^a SharedText) get[^a]() &^a string { return text.value.get() }
+pub fn (text &'a SharedText) get['a]() &'a string { return text.value.get() }
 
 // External excerpt_ranges.rs DTO. Range computation remains an explicit host
 // dependency; the selected precomputed ranges are consumed by this module.
@@ -224,17 +224,17 @@ pub:
 }
 
 // A borrowed slice header retains the source lifetime, matching Rust &str.
-pub struct ResolvedRegion[^a] {
+pub struct ResolvedRegion['a] {
 pub:
-	context        &^a string
+	context        &'a string
 	editable_range ByteRange
 	context_range  ByteRange
 	cursor_offset  int
 }
 
-pub struct CurrentExcerpt[^a] {
+pub struct CurrentExcerpt['a] {
 pub:
-	excerpt       &^a RelatedExcerpt
+	excerpt       &'a RelatedExcerpt
 	cursor_offset int
 }
 
@@ -317,7 +317,7 @@ fn rune_byte_length(character rune) int {
 	}
 }
 
-fn trim_rust_whitespace[^a](text &^a string, left_only bool) &^a string {
+fn trim_rust_whitespace['a](text &'a string, left_only bool) &'a string {
 	mut first := -1
 	mut end := 0
 	mut position := 0

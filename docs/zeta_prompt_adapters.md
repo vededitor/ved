@@ -52,7 +52,7 @@ in `source_comments.v`, with adapted explanations beside the V logic.
 | `Arc<Path>`, `Arc<str>` | `SharedText` containing `sync.arc.Arc[string]` |
 | `Vec<Arc<Event>>` | An owning `[]arc.Arc[Event]` |
 | Independent `String`, `Vec<T>` values | Owning V strings and arrays with normal move checking |
-| `&str`, borrowed excerpt, borrowed command content | `&^a string`, `CurrentExcerpt[^a]`, `ResolvedRegion[^a]`, and `ParsedCommands[^a]` |
+| `&str`, borrowed excerpt, borrowed command content | `&'a string`, `CurrentExcerpt['a]`, `ResolvedRegion['a]`, and `ParsedCommands['a]` |
 | `&mut String` | `mut TextBuffer` with one owning string field |
 | `Range<usize>`, `Range<u32>` | Copyable half-open `ByteRange` and `RowRange` values |
 | `Option<String>` plus a dependency error | `!OptionalText`, whose `value ?string` preserves absence separately from failure |

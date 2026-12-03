@@ -47,29 +47,29 @@ mut:
 
 // The named-lifetime view keeps the owning editor in the borrow graph. It
 // exposes native operations without returning an untracked raw field pointer.
-pub struct EditorRef[^a] {
-	owner &^a SplittableEditor
+pub struct EditorRef['a] {
+	owner &'a SplittableEditor
 	side SplitSide
 	present bool = true
 }
 
-fn (view &EditorRef[^a]) native[^a]() &^a NativeHandle {
+fn (view &EditorRef['a]) native['a]() &'a NativeHandle {
 	assert view.present, 'no editor exists for this borrowed view'
 	if view.side == .left { return &view.owner.lhs[0].editor }
 	return &view.owner.rhs
 }
 
-pub fn (view &EditorRef[^a]) is_some[^a]() bool { return view.present }
-pub fn (view &EditorRef[^a]) id[^a]() u64 { return view.native().id }
-pub fn (view &EditorRef[^a]) strong_count[^a]() u64 { return view.native().strong_count() }
-pub fn (view &EditorRef[^a]) retain[^a]() NativeHandle { return view.native().clone() }
-pub fn (view &EditorRef[^a]) downgrade[^a]() WeakHandle { return view.native().downgrade() }
-pub fn (view &EditorRef[^a]) invoke[^a](host &Host, request HostCall) !HostReply { return host.invoke_editor(view.native(), request) }
+pub fn (view &EditorRef['a]) is_some['a]() bool { return view.present }
+pub fn (view &EditorRef['a]) id['a]() u64 { return view.native().id }
+pub fn (view &EditorRef['a]) strong_count['a]() u64 { return view.native().strong_count() }
+pub fn (view &EditorRef['a]) retain['a]() NativeHandle { return view.native().clone() }
+pub fn (view &EditorRef['a]) downgrade['a]() WeakHandle { return view.native().downgrade() }
+pub fn (view &EditorRef['a]) invoke['a](host &Host, request HostCall) !HostReply { return host.invoke_editor(view.native(), request) }
 
-pub fn (editor &^a SplittableEditor) rhs_editor[^a]() EditorRef[^a] { return EditorRef[^a]{owner: editor, side: .right} }
+pub fn (editor &'a SplittableEditor) rhs_editor['a]() EditorRef['a] { return EditorRef['a]{owner: editor, side: .right} }
 
-pub fn (editor &^a SplittableEditor) lhs_editor[^a]() EditorRef[^a] {
-	return EditorRef[^a]{owner: editor, side: .left, present: editor.lhs.len > 0}
+pub fn (editor &'a SplittableEditor) lhs_editor['a]() EditorRef['a] {
+	return EditorRef['a]{owner: editor, side: .left, present: editor.lhs.len > 0}
 }
 
 pub fn (editor &SplittableEditor) update_editors(update fn (&NativeHandle, &Host) !) ! {
@@ -90,8 +90,8 @@ pub fn (editor &SplittableEditor) focused_side() SplitSide {
 	return if editor.lhs.len > 0 && editor.lhs[0].was_last_focused { .left } else { .right }
 }
 
-pub fn (editor &^a SplittableEditor) focused_editor[^a]() EditorRef[^a] {
-	return EditorRef[^a]{owner: editor, side: editor.focused_side()}
+pub fn (editor &'a SplittableEditor) focused_editor['a]() EditorRef['a] {
+	return EditorRef['a]{owner: editor, side: editor.focused_side()}
 }
 
 fn (editor &SplittableEditor) focused_handle() &NativeHandle {

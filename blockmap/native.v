@@ -61,7 +61,7 @@ fn missing_styled_chunks(_ &WrapSnapshot, _ RowRange, _ multibuffer.LanguageAwar
 	panic('blockmap: missing styled wrap-chunk adapter')
 }
 
-pub fn (snapshot &^a WrapSnapshot) buffer_snapshot[^a]() &^a multibuffer.MultiBufferSnapshot {
+pub fn (snapshot &'a WrapSnapshot) buffer_snapshot['a]() &'a multibuffer.MultiBufferSnapshot {
 	return &snapshot.buffer
 }
 
@@ -169,16 +169,16 @@ fn missing_counterpart_buffer(_ u64, _ u64, _ u64, _ &multibuffer.MultiBufferSna
 	panic('blockmap: missing companion diff buffer adapter')
 }
 
-pub struct CompanionView[^a] {
+pub struct CompanionView['a] {
 pub:
 	display_map_id          u64
-	companion_wrap_snapshot &^a WrapSnapshot
-	companion_wrap_edits    &^a []RowEdit
-	companion               &^a Companion
+	companion_wrap_snapshot &'a WrapSnapshot
+	companion_wrap_edits    &'a []RowEdit
+	companion               &'a Companion
 }
 
-pub fn companion_view[^a](display_map_id u64, snapshot &^a WrapSnapshot, edits &^a []RowEdit, companion &^a Companion) CompanionView[^a] {
-	return CompanionView[^a]{ display_map_id: display_map_id, companion_wrap_snapshot: snapshot, companion_wrap_edits: edits, companion: companion }
+pub fn companion_view['a](display_map_id u64, snapshot &'a WrapSnapshot, edits &'a []RowEdit, companion &'a Companion) CompanionView['a] {
+	return CompanionView['a]{ display_map_id: display_map_id, companion_wrap_snapshot: snapshot, companion_wrap_edits: edits, companion: companion }
 }
 
 fn point_cmp(a multibuffer.Point, b multibuffer.Point) int {
@@ -236,7 +236,7 @@ pub fn (block &CustomBlock) properties() BlockProperties {
 	}
 }
 
-pub fn (block &CustomBlock) render[^a, ^b](mut context BlockContext[^a, ^b]) !Element {
+pub fn (block &CustomBlock) render['a, 'b](mut context BlockContext['a, 'b]) !Element {
 	slot := block.renderer.get()
 	rlock slot.state {
 		resource := slot.state.renderer.resource.get()

@@ -8,14 +8,15 @@ import os
 import re
 import shutil
 import subprocess
+from v_toolchain import compiler_identity
 
 ROOT = Path(__file__).resolve().parent.parent
 COMPILER_REQUEST = os.environ.get('V_COMPILER', 'v')
 COMPILER_FOUND = shutil.which(COMPILER_REQUEST)
 if COMPILER_FOUND is None:
-    raise SystemExit('V compiler not found; set V_COMPILER to the pinned ownership compiler.')
+    raise SystemExit('V compiler not found; set V_COMPILER to the latest upstream V compiler.')
 COMPILER = Path(COMPILER_FOUND).resolve()
-PIN = '014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7'
+IDENTITY = compiler_identity(COMPILER)
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel']
 ENV = dict(os.environ, V_COMPILER=str(COMPILER), TMPDIR=str(ROOT / 'build/tmp'))
 (ROOT / 'build/tmp').mkdir(parents=True, exist_ok=True)
@@ -26,8 +27,6 @@ def digest(path):
 def hashes():
     return {str(p.relative_to(ROOT)):digest(p) for p in sorted((ROOT/'languagebuffer').glob('*.v'))}
 
-if digest(COMPILER) != PIN:
-    raise SystemExit('Compiler differs from the pinned validation binary.')
 before = hashes()
 started = datetime.now(timezone.utc).isoformat()
 (ROOT/'build/languagebuffer_final_source_hashes.json').write_text(json.dumps(before, indent=2)+'\n')
@@ -63,9 +62,9 @@ gates['asan'].update(test_functions=count, additional_flags=['-gc','none','-cc',
 gates['public_ownership'].update(rejected_invalid_cases=negative,accepted_valid_cases=positive,record='docs/language_buffer_ownership_validation.json',fixture_filename_and_line_required=True,unrelated_error_diagnostics_allowed=False)
 artifact = ROOT/'build/liblanguagebuffer.so'
 gates['shared_library'].update(artifact='build/liblanguagebuffer.so',artifact_bytes=artifact.stat().st_size,artifact_sha256=digest(artifact))
-script_paths = ['scripts/test_languagebuffer.sh','scripts/test_languagebuffer_asan.sh','scripts/check_languagebuffer_ownership.py','scripts/validate_languagebuffer.py']
+script_paths = ['scripts/test_languagebuffer.sh','scripts/test_languagebuffer_asan.sh','scripts/check_languagebuffer_ownership.py','scripts/validate_languagebuffer.py','scripts/v_toolchain.py']
 record = dict(rank=38,module='languagebuffer',started_at_utc=started,validated_at_utc=datetime.now(timezone.utc).isoformat(),upstream=json.loads((ROOT/'docs/language_buffer_upstream.json').read_text()),
-    compiler=dict(binary=COMPILER.name,version='V 0.5.2 947109a',upstream_commit='947109a59b33200ab5e6e1c9f9a9eebba63628be',binary_sha256=PIN,patch_record='docs/toolchain.json',ownership_documentation='https://github.com/vlang/v/blob/947109a59b33200ab5e6e1c9f9a9eebba63628be/doc/ownership.md',flags=FLAGS,tmpdir='build/tmp'),
+    compiler=dict(binary=COMPILER.name,version=IDENTITY['compiler_version'],upstream_commit=IDENTITY['compiler_commit'],binary_sha256=IDENTITY['compiler_sha256'],ownership_documentation='https://github.com/vlang/v/blob/master/doc/ownership.md',flags=FLAGS,tmpdir='build/tmp'),
     source_files_sha256=after,source_hashes_unchanged_during_all_final_gates=True,validation_scripts_sha256={p:digest(ROOT/p) for p in script_paths},gates=gates,test_functions=tests,test_function_count=count,
     test_log_sha256={str(p.relative_to(ROOT)):digest(p) for p in sorted((ROOT/'build').glob('languagebuffer_*test*.log'))},
     ownership_lowering=dict(borrowed=['TextView','BufferChunks','Diagnostics','BufferDiagnostics','DiagnosticGroups','SelectionViews','SyntaxLayers'],retained_shared_owners=['Chunk/SharedTextRange: existing text Arc','SelectionView: existing selection-array Arc','SyntaxLayerView/SyntaxNodeView: native tree resource Arc'],copied_payloads=['DiagnosticRef/BufferDiagnosticRef: selected diagnostic','DiagnosticGroupView: group entries','SyntaxLayerView/SyntaxNodeView: selected layer/node DTO']),
@@ -74,7 +73,7 @@ record = dict(rank=38,module='languagebuffer',started_at_utc=started,validated_a
 report = f'''# Language buffer validation
 
 All final gates ran against unchanged module and test bytes with compiler SHA-256
-`{PIN}`. Exact source, script and log hashes are in
+`{IDENTITY['compiler_sha256']}`. Exact source, script and log hashes are in
 `language_buffer_validation.json`.
 
 | Gate | Result |

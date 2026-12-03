@@ -3,7 +3,7 @@ module blockmap
 
 import multibuffer
 
-pub fn (snapshot &^a BlockSnapshot) chunks[^a](rows RowRange, language_aware multibuffer.LanguageAwareStyling, masked bool, highlights &^a Highlights) BlockChunks[^a] {
+pub fn (snapshot &'a BlockSnapshot) chunks['a](rows RowRange, language_aware multibuffer.LanguageAwareStyling, masked bool, highlights &'a Highlights) BlockChunks['a] {
 	location := locate(&snapshot.transforms, rows.start, false, .right)
 	mut input_start := location.input
 	mut input_end := location.input
@@ -11,7 +11,7 @@ pub fn (snapshot &^a BlockSnapshot) chunks[^a](rows RowRange, language_aware mul
 		input_start += rows.start - location.output
 		input_end += min(rows.end - location.output, snapshot.transforms[location.index].summary_data.input_rows)
 	}
-	return BlockChunks[^a]{
+	return BlockChunks['a]{
 		snapshot:       snapshot
 		index:          location.index
 		input_start:    location.input
@@ -26,7 +26,7 @@ pub fn (snapshot &^a BlockSnapshot) chunks[^a](rows RowRange, language_aware mul
 }
 
 // Go to the next transform, skipping zero-height blocks.
-fn (mut chunks BlockChunks[^a]) advance[^a]() {
+fn (mut chunks BlockChunks['a]) advance['a]() {
 	chunks.input_chunk = multibuffer.Chunk{}
 	chunks.index++
 	for chunks.index < chunks.snapshot.transforms.len {
@@ -59,7 +59,7 @@ fn shift_mask(mask &[]bool, offset int) []bool {
 	return (*mask)[offset..].clone()
 }
 
-pub fn (mut chunks BlockChunks[^a]) next[^a]() ?multibuffer.Chunk {
+pub fn (mut chunks BlockChunks['a]) next['a]() ?multibuffer.Chunk {
 	if chunks.output_row >= chunks.max_output_row { return none }
 	if chunks.line_count_overflow > 0 {
 		lines := min(chunks.line_count_overflow, 128)

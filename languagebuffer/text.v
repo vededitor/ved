@@ -11,11 +11,11 @@ pub fn (state DiskState) is_deleted() bool { return state.kind == .deleted || (s
 pub fn (file &FileHandle) as_local() ?FileHandle { if file.get().local { return file.clone() }; return none }
 pub fn (file &FileHandle) is_local() bool { return file.get().local }
 pub fn (file &FileHandle) disk_state() DiskState { return file.get().state }
-pub fn (file &^a FileHandle) path[^a]() &^a string { return &file.get().path }
+pub fn (file &'a FileHandle) path['a]() &'a string { return &file.get().path }
 pub fn (file &FileHandle) full_path() string { return file.get().full_path_value.clone() }
 pub fn (file &FileHandle) file_system_abs_path() ?string { if path := file.get().absolute_path { return path.clone() }; return none }
 pub fn (file &FileHandle) path_style() bool { return file.get().windows_paths }
-pub fn (file &^a FileHandle) file_name[^a]() &^a string { return &file.get().name }
+pub fn (file &'a FileHandle) file_name['a]() &'a string { return &file.get().name }
 pub fn (file &FileHandle) worktree_id() u64 { return file.get().worktree }
 pub fn (file &FileHandle) to_proto() []u8 { return file.get().proto_value.clone() }
 pub fn (file &FileHandle) is_private() bool { return file.get().private }
@@ -48,7 +48,7 @@ pub fn (range OffsetRange) contains_inclusive(other OffsetRange) bool { return r
 pub fn (range OffsetRange) overlaps(other OffsetRange) bool { return range.start < other.end && other.start < range.end }
 pub fn (range PointRange) contains(point Point) bool { return range.start.cmp(point)<=0 && range.end.cmp(point)>0 }
 
-fn (text &^a TextSnapshot) bytes[^a]() &^a string { return text.content.get() }
+fn (text &'a TextSnapshot) bytes['a]() &'a string { return text.content.get() }
 pub fn (text &TextSnapshot) len() int { return text.bytes().len }
 pub fn (text &TextSnapshot) clip_offset(offset int, bias Bias) int {
 	mut at:=max(0,min(offset,text.len()))
@@ -70,7 +70,7 @@ pub fn (text &TextSnapshot) offset(point Point) int {
 }
 pub fn (text &TextSnapshot) max_point() Point { return text.point(text.len()) }
 pub fn (text &TextSnapshot) line_len(row u32) u32 { start:=text.offset(Point{row:row}); mut end:=start;for end<text.len()&&(*text.bytes())[end]!=`\n` {end++};return u32(end-start) }
-fn (text &^a TextSnapshot) view[^a](range OffsetRange) &^a string { start:=text.clip_offset(range.start,.left);end:=text.clip_offset(max(start,range.end),.right);return &(*text.bytes())[start..end] }
+fn (text &'a TextSnapshot) view['a](range OffsetRange) &'a string { start:=text.clip_offset(range.start,.left);end:=text.clip_offset(max(start,range.end),.right);return &(*text.bytes())[start..end] }
 pub fn (text &TextSnapshot) line(row u32) string { start:=text.offset(Point{row:row});return (*text.bytes())[start..start+int(text.line_len(row))].clone() }
 pub fn (text &TextSnapshot) is_line_blank(row u32) bool { line:=text.line(row);for c in line.runes(){if !rust_is_whitespace(c){return false}};return true }
 pub fn (text &TextSnapshot) anchor_before(offset int) Anchor { return text.make_anchor(text,offset,.left) }
@@ -101,13 +101,13 @@ fn (scope &LanguageScope) override_index() int {
 	if id:=scope.override_id { for i in 0..scope.language.get().overrides.len { if scope.language.get().overrides[i].id==id {return i} } }
 	return -1
 }
-pub fn (scope &^a LanguageScope) word_characters[^a]() &^a []rune {
+pub fn (scope &'a LanguageScope) word_characters['a]() &'a []rune {
 	index:=scope.override_index();if index>=0 { return &scope.language.get().overrides[index].word_characters };return &scope.language.get().word_characters
 }
-pub fn (scope &^a LanguageScope) completion_query_characters[^a]() &^a []rune {
+pub fn (scope &'a LanguageScope) completion_query_characters['a]() &'a []rune {
 	index:=scope.override_index();if index>=0 { return &scope.language.get().overrides[index].completion_word_characters };return &scope.language.get().completion_word_characters
 }
-pub fn (scope &^a LanguageScope) linked_edit_characters[^a]() &^a []rune {
+pub fn (scope &'a LanguageScope) linked_edit_characters['a]() &'a []rune {
 	index:=scope.override_index();if index>=0 { return &scope.language.get().overrides[index].linked_word_characters };return &scope.language.get().linked_word_characters
 }
 pub fn (scope &LanguageScope) override_name() ?string {index:=scope.override_index();if index>=0{return scope.language.get().overrides[index].name.clone()};return none}

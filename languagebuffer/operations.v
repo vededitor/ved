@@ -54,7 +54,7 @@ pub fn (mut buffer Buffer) set_completion_triggers(server u64,triggers []string,
 	buffer.completion_triggers_value=union_triggers(&buffer.completion_triggers_per_server)
 	buffer.send_operation(Operation{kind:.completion_triggers,server_id:server,triggers:unique,timestamp:buffer.completion_triggers_timestamp},true,mut cx);cx.notify()
 }
-pub fn (buffer &^a Buffer) completion_triggers[^a]() &^a []string{return &buffer.completion_triggers_value}
+pub fn (buffer &'a Buffer) completion_triggers['a]() &'a []string{return &buffer.completion_triggers_value}
 pub fn (buffer &Buffer) has_deferred_ops() bool{return buffer.deferred_ops.len>0||buffer.text.has_deferred}
 fn (buffer &Buffer) can_apply_op(operation &Operation) bool{
 	match operation.kind {

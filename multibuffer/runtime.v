@@ -173,12 +173,12 @@ pub:
 }
 
 // Membership-checked references borrow map entries without cloning native owners.
-fn borrow_buffer_state[^a](states &^a map[u64]BufferState, id u64) ?&^a BufferState {
+fn borrow_buffer_state['a](states &'a map[u64]BufferState, id u64) ?&'a BufferState {
 	if id !in states { return none }
 	return unsafe { &states[id] }
 }
 
-fn borrow_diff_state[^a](states &^a map[u64]DiffState, id u64) ?&^a DiffState {
+fn borrow_diff_state['a](states &'a map[u64]DiffState, id u64) ?&'a DiffState {
 	if id !in states { return none }
 	return unsafe { &states[id] }
 }
@@ -289,12 +289,12 @@ pub fn (mut cx Runtime) prune_expired() {
 	}
 }
 
-pub fn (cx &^a Runtime) buffer_snapshot[^a](id u64) ?&^a BufferSnapshot {
+pub fn (cx &'a Runtime) buffer_snapshot['a](id u64) ?&'a BufferSnapshot {
 	if id !in cx.buffer_snapshots { return none }
 	return unsafe { &cx.buffer_snapshots[id] }
 }
 
-pub fn (cx &^a Runtime) diff_snapshot[^a](id u64) ?&^a BufferDiffSnapshot {
+pub fn (cx &'a Runtime) diff_snapshot['a](id u64) ?&'a BufferDiffSnapshot {
 	if id !in cx.diff_snapshots { return none }
 	return unsafe { &cx.diff_snapshots[id] }
 }
@@ -491,7 +491,7 @@ pub fn (mut buffer MultiBuffer) snapshot(mut cx Runtime) MultiBufferSnapshot {
 	return buffer.snapshot_state.clone()
 }
 
-pub fn (buffer &^a MultiBuffer) read[^a]() &^a MultiBufferSnapshot { return &buffer.snapshot_state }
+pub fn (buffer &'a MultiBuffer) read['a]() &'a MultiBufferSnapshot { return &buffer.snapshot_state }
 
 pub fn (mut buffer MultiBuffer) read_synced(mut cx Runtime) &MultiBufferSnapshot {
 	buffer.sync(mut cx)

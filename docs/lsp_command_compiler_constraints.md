@@ -1,5 +1,9 @@
 # Rank 40: constraints of the pinned ownership compiler
 
+> Historical record: compiler versions, syntax, workarounds and results below
+> describe the original validation. Current builds use the latest upstream V
+> and apostrophe lifetimes; see the [compiler setup instructions](../README.md#compiler-bootstrap).
+
 The final validation record identifies the exact compiler binary, source bytes,
 commands, and results. These notes explain representation choices made while
 testing with that binary. They do not claim compatibility with an arbitrary V

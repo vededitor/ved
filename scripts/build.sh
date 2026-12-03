@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-V_COMPILER="${V_COMPILER:-v}"
+# Refresh the managed compiler for every default build. An explicit V_COMPILER
+# must already be updated to the latest upstream V (see README.md).
+if [[ -z "${V_COMPILER:-}" ]]; then
+    bash scripts/update_v.sh
+    V_COMPILER="$PWD/build/toolchain/v/v"
+fi
+"$V_COMPILER" -version
 # Thirty-five translated source files share thirty-four modules; ThreadView is in conversation.
 # This script compiles production code only and does not invoke test runners.
 mkdir -p build/tmp

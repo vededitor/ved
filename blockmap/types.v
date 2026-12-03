@@ -19,22 +19,22 @@ pub:
 	last  T
 }
 
-pub struct BlockPlacementRef[T, ^a] {
+pub struct BlockPlacementRef[T, 'a] {
 pub:
 	kind  PlacementKind
-	first &^a T
-	last  &^a T
+	first &'a T
+	last  &'a T
 }
 
-pub fn (placement &^a BlockPlacement[T]) start[^a]() &^a T { return &placement.first }
+pub fn (placement &'a BlockPlacement[T]) start['a]() &'a T { return &placement.first }
 
-pub fn (placement &^a BlockPlacement[T]) end[^a]() &^a T {
+pub fn (placement &'a BlockPlacement[T]) end['a]() &'a T {
 	if placement.kind == .replace { return &placement.last }
 	return &placement.first
 }
 
-pub fn (placement &^a BlockPlacement[T]) as_ref[^a]() BlockPlacementRef[T, ^a] {
-	return BlockPlacementRef[T, ^a]{ kind: placement.kind, first: placement.start(), last: placement.end() }
+pub fn (placement &'a BlockPlacement[T]) as_ref['a]() BlockPlacementRef[T, 'a] {
+	return BlockPlacementRef[T, 'a]{ kind: placement.kind, first: placement.start(), last: placement.end() }
 }
 
 pub fn (placement BlockPlacement[T]) map[R](f fn (T) R) BlockPlacement[R] {
@@ -224,24 +224,24 @@ pub:
 	id   string
 }
 
-pub struct BlockContext[^a, ^b] {
+pub struct BlockContext['a, 'b] {
 pub mut:
-	window &^a Window
-	app    &^b App
+	window &'a Window
+	app    &'b App
 pub:
 	anchor_x             f32
 	max_width            f32
-	margins              &^b EditorMargins
+	margins              &'b EditorMargins
 	em_width             f32
 	line_height          f32
 	block_id             BlockId
 	height               int
 	selected             bool
-	editor_style         &^b EditorStyle
+	editor_style         &'b EditorStyle
 	indent_guide_padding f32
 }
 
-pub fn (context &BlockContext[^a, ^b]) app_ref[^a, ^b]() &^b App { return context.app }
+pub fn (context &BlockContext['a, 'b]) app_ref['a, 'b]() &'b App { return context.app }
 
 // Rust Arc<Mutex<RenderBlock>> is a shared, locked slot containing an owning Arc.
 // Replacing a renderer is visible to older CustomBlock/snapshot Arc owners.
@@ -481,15 +481,15 @@ mut:
 	deferred_edits                []RowEdit
 }
 
-pub struct BlockMapReader[^a] {
+pub struct BlockMapReader['a] {
 pub:
-	blocks &^a []arc.Arc[CustomBlock]
+	blocks &'a []arc.Arc[CustomBlock]
 pub mut:
 	snapshot BlockSnapshot
 }
 
-pub struct BlockPointCursor[^a] {
-	snapshot &^a BlockSnapshot
+pub struct BlockPointCursor['a] {
+	snapshot &'a BlockSnapshot
 mut:
 	index        int
 	input_start  int
@@ -497,24 +497,24 @@ mut:
 	did_seek     bool
 }
 
-pub struct LocatedBlock[^a] {
+pub struct LocatedBlock['a] {
 pub:
 	row       int
-	transform &^a Transform
+	transform &'a Transform
 }
 
-pub struct StickyHeaderExcerpt[^a] {
-	transform &^a Transform
+pub struct StickyHeaderExcerpt['a] {
+	transform &'a Transform
 }
 
-pub struct BlockRows[^a] {
-	snapshot &^a BlockSnapshot
+pub struct BlockRows['a] {
+	snapshot &'a BlockSnapshot
 mut:
 	output_row int
 }
 
-pub struct BlockChunks[^a] {
-	snapshot &^a BlockSnapshot
+pub struct BlockChunks['a] {
+	snapshot &'a BlockSnapshot
 mut:
 	index               int
 	input_start         int
@@ -527,7 +527,7 @@ mut:
 	input_chunk         multibuffer.Chunk
 	masked              bool
 	language_aware      multibuffer.LanguageAwareStyling
-	highlights          &^a Highlights
+	highlights          &'a Highlights
 }
 
 // Read an optional payload through an immutable receiver. The returned value

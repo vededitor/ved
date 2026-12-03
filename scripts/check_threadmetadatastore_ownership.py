@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Positive resource lifetimes and exact-location consuming/borrow diagnostics."""
 from pathlib import Path
-import hashlib
 import json
 import os
 import re
-import shutil
 import subprocess
+from v_toolchain import compiler_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/threadmetadatastore_ownership'
@@ -107,13 +106,10 @@ for name, (source, line, expected) in CASES.items():
                     'expected_diagnostic': expected, 'exit_code': run.returncode,
                     'passed': True, 'diagnostics': diagnostics})
     print(f'threadmetadatastore ownership: {name} rejected at {path.name}:{line}')
-toolchain = json.loads((ROOT / 'docs/ranks_44_46_48_toolchain.json').read_text())
-compiler_path = Path(shutil.which(COMPILER) or COMPILER).resolve()
-binary_hash = hashlib.sha256(compiler_path.read_bytes()).hexdigest()
-assert binary_hash == toolchain['ownership_compiler_binary_sha256']
+identity = compiler_identity(COMPILER)
 (ROOT / 'docs/thread_metadata_store_ownership_validation.json').write_text(json.dumps({
     'module': 'threadmetadatastore', 'mode': '-ownership', 'flags': FLAGS,
-    'compiler_commit': toolchain['commit'], 'compiler_sha256': binary_hash,
+    **identity,
     'positive': {'fixture': positive.name, 'compiled': True, 'executed': True,
                 'assertions': ['direct borrowed read', 'clone retains allocation', 'consumed clone releases one owner',
                                'pending database task retains connection', 'last owner releases native resource exactly once',

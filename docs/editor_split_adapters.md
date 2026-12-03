@@ -58,7 +58,7 @@ The only local `unsafe` blocks free private owned array buffers after element
 destruction; guards prevent duplicate teardown. No reference fabrication or
 ownership-check suppression is used.
 
-Public editor accessors return `EditorRef[^a]`, an explicit named-lifetime view
+Public editor accessors return `EditorRef['a]`, an explicit named-lifetime view
 containing a borrow of the owning `SplittableEditor`. `id` and `strong_count`
 inspect it, `retain` explicitly creates an owning native handle, `downgrade`
 creates a weak handle, and `invoke` scopes native access to the borrowed view.

@@ -270,16 +270,58 @@ Run `python3 scripts/check_translation.py` to verify all 103 complete function i
 
 ## Build
 
+### Use the latest V
+
+Always use the latest unmodified compiler from the default branch of
+[vlang/v](https://github.com/vlang/v). This repository follows current V syntax,
+including apostrophe lifetimes: `'a`, `&'a T`, and `Type['a]`.
+
+Refresh the repository-managed compiler before building or testing:
+
+```sh
+bash scripts/update_v.sh
+export V_COMPILER="$PWD/build/toolchain/v/v"
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check .
+```
+
+The update script fetches the current upstream default branch on every run,
+builds V with its current bootstrap dependencies, and prints the exact source
+revision and compiler version. It stores the checkout under ignored build output.
+The ordinary V executable loads its ownership-enabled compiler when passed
+`-ownership`; a separately patched or pinned compiler is unnecessary.
+
+If V is already installed elsewhere, run `v up` and set `V_COMPILER` to that
+freshly updated executable. With no `V_COMPILER` override, `scripts/build.sh`
+refreshes the managed compiler automatically. Focused scripts use the explicit
+compiler selected above; update it before each new validation session.
+
+[Latest V CI](.github/workflows/latest-v.yml) checks the combined application,
+all nine modules migrated to current lifetimes and their native regressions, and public ownership boundaries
+on pushes to `main` and pull requests. The focused ownership workflows also
+fetch the latest compiler on every run. None restore a compiler pinned to an old
+revision.
+
+The [latest-V migration validation](docs/latest_v_validation.md) records 277
+passing native tests and all nine successful module checks. It also records two
+borrow-escape probes accepted by that upstream compiler and the local memory
+limit encountered by the combined application check. The strict ownership probes
+remain enabled in CI.
+
+The module sections below preserve previous validation results and their exact
+compiler records. Compiler hashes, patches and toolchain manifests in those
+records describe historical runs; they do not select the compiler for current
+builds. Rust source revisions remain pinned for translation provenance.
+
 Ranks 89 and 97 completed the first **100 sources**. Their [combined validation record](docs/ranks_89_97_validation.json) records the separate main commits, exact source/toolchain hashes, **29 behavior checks**, **11 ownership rejection fixtures**, two positive controls and native sanitizer results. Only those two ranks were untranslated when that batch began; the ranking has since been expanded to 200 entries.
 
 ### Rank 89: SSH transport
 
 The `remotessh` module translates **75 production function bodies and 108 comments** from [`crates/remote/src/transport/ssh.rs`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/remote/src/transport/ssh.rs). Its source audit also maps **115 macros, 17 closures, two derives and three separate async blocks**. Host parsing, SSH/SCP/SFTP command construction, platform probes, ControlMaster reuse, authentication/cancellation, server download and installation, proxy startup and task lifetime execute in V. Missing process, filesystem, password, executor and RPC services have typed placeholders with explicit errors.
 
-The port uses the same unmodified V `58cece9` ownership compiler as rank 97. Options, commands, processes and channels have explicit move ownership; receiver and string loans use `&` and `mut`; independent values clone explicitly; shared contexts use `sync.arc.Arc`. `to_cow()` returns a direct named-lifetime host reference so the compiler rejects both moving a host with a live view and returning a view of a local host. The [adapter guide](docs/ssh_adapters.md) explains the canonical IP text representation, transfer contracts and source adaptations for compiler cleanup limitations.
+The original validation used the same unmodified V `58cece9` ownership compiler as rank 97. Options, commands, processes and channels have explicit move ownership; receiver and string loans use `&` and `mut`; independent values clone explicitly; shared contexts use `sync.arc.Arc`. `to_cow()` returns a direct named-lifetime host reference so the compiler rejects both moving a host with a live view and returning a view of a local host. The [adapter guide](docs/ssh_adapters.md) explains the canonical IP text representation, transfer contracts and source adaptations for compiler cleanup limitations.
 
 ```sh
-export V_COMPILER=/path/to/v/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 mkdir -p build/tmp
 export TMPDIR="$PWD/build/tmp"
 python3 scripts/audit_ranks_89_97.py /path/to/pinned/zed --module remotessh
@@ -295,10 +337,10 @@ The full build checks every production declaration with `-ownership -W -gc none 
 
 The `wgpurenderer` module translates **61 production function bodies and 141 comments** from [`crates/gpui_wgpu/src/wgpu_renderer.rs`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui_wgpu/src/wgpu_renderer.rs), including the headless renderer enabled by `bench-support`. Its source audit also maps **62 macros, 41 closures and four derives**. Surface selection and recovery, pipeline descriptors, both instance transports, atlas generations, render ordering and image readback execute in V. Missing GPU, native-window, atlas and primitive services have typed placeholders. The four WGSL assets retain their exact pinned source bytes.
 
-Use unmodified V [`58cece9`](https://github.com/vlang/v/commit/58cece9a8099580f3df35101b5d5208a4a884497) with `-ownership`. The [toolchain manifest](docs/ranks_89_97_toolchain.json) records the compiler and bootstrap sources. Thirty public methods forward to private free-function bodies to preserve automatic cleanup on this compiler; the [cleanup explanation](docs/ranks_89_97_ownership_cleanup.md) includes a minimal reproducer. Scalar Rust owners use `Owned`, shared native resources use `sync.arc.Arc`, and dependencies keep buffers, textures and devices alive until their last owner is released.
+The original validation used unmodified V [`58cece9`](https://github.com/vlang/v/commit/58cece9a8099580f3df35101b5d5208a4a884497) with `-ownership`. The [toolchain manifest](docs/ranks_89_97_toolchain.json) records the compiler and bootstrap sources. Thirty public methods forward to private free-function bodies to preserve automatic cleanup on this compiler; the [cleanup explanation](docs/ranks_89_97_ownership_cleanup.md) includes a minimal reproducer. Scalar Rust owners use `Owned`, shared native resources use `sync.arc.Arc`, and dependencies keep buffers, textures and devices alive until their last owner is released.
 
 ```sh
-export V_COMPILER=/path/to/v/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 mkdir -p build/tmp
 export TMPDIR="$PWD/build/tmp"
 python3 scripts/audit_ranks_89_97.py /path/to/pinned/zed --module wgpurenderer
@@ -314,10 +356,10 @@ The full build checks every production declaration with `-ownership -W -gc none 
 
 The `completionprovider`, `geometry` and `visualtestrunner` modules translate **368 production function bodies, eight interface declarations and 1,994 comments** from the pinned Zed revision. That batch brought the repository to **98 source inventories in 97 modules**. Ranks **89** and **97** are now included above, bringing coverage to all of the first 100 entries. See the [batch validation record](docs/ranks_81_83_85_validation.json) for the incremental main commits and observed checks.
 
-Use unmodified V [`746c313`](https://github.com/vlang/v/commit/746c313888017163e002437f9982744d1e89bb7e). The [toolchain manifest](docs/ranks_81_83_85_toolchain.json) pins the compiler, bootstrap sources and ownership documentation, with a reproducible build recipe for `v_ownership`. All production declarations compile with `-ownership -W -gc none -no-skip-unused`; the combined example imports and exercises all three ports.
+The original validation used unmodified V [`746c313`](https://github.com/vlang/v/commit/746c313888017163e002437f9982744d1e89bb7e). The [toolchain manifest](docs/ranks_81_83_85_toolchain.json) pins the compiler, bootstrap sources and ownership documentation, with a reproducible build recipe for `v_ownership`. All production declarations compile with `-ownership -W -gc none -no-skip-unused`; the combined example imports and exercises all three ports.
 
 ```sh
-export V_COMPILER=/path/to/v/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 mkdir -p build/tmp
 export TMPDIR="$PWD/build/tmp"
 python3 scripts/audit_ranks_81_83_85.py /path/to/pinned/zed
@@ -343,10 +385,10 @@ Missing editor, project, GPUI, fuzzy-match, image-codec and native rendering ser
 
 The `editoritems`, `recentprojects` and `editorinput` modules translate **199 production function bodies and 221 comments** from the pinned source revision. The [batch validation record](docs/ranks_75_78_79_validation.json) records the three incremental main commits, source audits, behavior results and compiler checks. That batch brought the repository to 95 translated source inventories in 94 modules.
 
-Use unmodified V [`4309b14`](https://github.com/vlang/v/commit/4309b14acf57bfd2acbff8e1329acf11a3ee33f0). The [toolchain manifest](docs/ranks_75_78_79_toolchain.json) pins V, its bootstrap sources and the ownership documentation, and includes the command for building the ownership-enabled compiler. Every production declaration is compiled with `-ownership -W -gc none -no-skip-unused`; the combined example imports and executes decisions from all three modules.
+The original validation used unmodified V [`4309b14`](https://github.com/vlang/v/commit/4309b14acf57bfd2acbff8e1329acf11a3ee33f0). The [toolchain manifest](docs/ranks_75_78_79_toolchain.json) pins V, its bootstrap sources and the ownership documentation, and includes the command for building the ownership-enabled compiler. Every production declaration is compiled with `-ownership -W -gc none -no-skip-unused`; the combined example imports and executes decisions from all three modules.
 
 ```sh
-export V_COMPILER=/path/to/v/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 python3 scripts/audit_ranks_75_78_79.py /path/to/pinned/zed
 bash scripts/build_ranks_75_78_79.sh
 python3 scripts/check_editor_items_ownership.py
@@ -363,7 +405,7 @@ Native GPUI, project, database, filesystem, CRDT and executor services remain ty
 
 ### Ranks 77, 87 and 99
 
-Use unmodified V [`1c628f9`](https://github.com/vlang/v/commit/1c628f974fe710dfee5afe7712f96834e50b2dfe) with `-ownership` and `-gc none`; the [toolchain manifest](docs/ranks_77_87_99_toolchain.json) pins its compiler, bootstrap and ownership documentation. Each module's standalone script compiles every production declaration with `-no-skip-unused -shared` before running behavior checks. Separate ownership scripts require every negative diagnostic to match the intended source line and also execute valid controls.
+The original validation used unmodified V [`1c628f9`](https://github.com/vlang/v/commit/1c628f974fe710dfee5afe7712f96834e50b2dfe) with `-ownership` and `-gc none`; the [toolchain manifest](docs/ranks_77_87_99_toolchain.json) pins its compiler, bootstrap and ownership documentation. Each module's standalone script compiles every production declaration with `-no-skip-unused -shared` before running behavior checks. Separate ownership scripts require every negative diagnostic to match the intended source line and also execute valid controls.
 
 ```sh
 export V_COMPILER=/absolute/path/to/v/v
@@ -390,10 +432,10 @@ The sanitizer suite checks invalid accesses and frees with leak detection disabl
 
 ### Ranks 35, 37 and 73
 
-These three ports use the unmodified V compiler pinned to **`1c628f974fe710dfee5afe7712f96834e50b2dfe`** and its documented `-ownership` mode. Build an ownership-enabled compiler once with `v -no-parallel -gc none -cc tcc -d ownership -o v_ownership cmd/v` from that V checkout, then run:
+The original validation used unmodified V **`1c628f974fe710dfee5afe7712f96834e50b2dfe`** with `-ownership`. For current builds, select the latest V compiler as described above, then run:
 
 ```sh
-export V_COMPILER=/path/to/v/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 python3 scripts/audit_ranks_35_37_73.py /path/to/zed
 bash scripts/build_ranks_35_37_73.sh
 python3 scripts/check_terminal_core_ownership.py
@@ -402,20 +444,20 @@ python3 scripts/check_text_buffer_ownership.py
 python3 scripts/check_translation.py
 ```
 
-The build compiles every declaration in `terminalcore`, `gpuidiv` and `textbuffer` with `-ownership -W -gc none -no-skip-unused`. Warnings are errors in the supported build because the pinned compiler otherwise diagnoses unchecked static-trampoline registration only as a warning. The checks execute behavior fixtures and require negative ownership fixtures to fail at their intended source lines. Source audits independently verify the pinned Rust and Cargo hashes, **639 function bodies, seven interface declarations, 1,038 comments, 112 macro sites, 265 closures, 69 derive attributes and nine separate async blocks**. These coverage counts do not establish full behavioral equivalence by themselves.
+The build compiles every declaration in `terminalcore`, `gpuidiv` and `textbuffer` with `-ownership -W -gc none -no-skip-unused`. Warnings are errors in the supported build because the originally validated compiler diagnosed unchecked static-trampoline registration only as a warning. The checks execute behavior fixtures and require negative ownership fixtures to fail at their intended source lines. Source audits independently verify the pinned Rust and Cargo hashes, **639 function bodies, seven interface declarations, 1,038 comments, 112 macro sites, 265 closures, 69 derive attributes and nine separate async blocks**. These coverage counts do not establish full behavioral equivalence by themselves.
 
-Ownership is explicit in consuming builders, cloned Arc/Weak resources, retained asynchronous state and destructor paths. Borrow-return and closure-capture cases that the pinned checker accepts incorrectly are documented; the public adapters use owned snapshots and explicit static callback registrations to avoid relying on those gaps. Missing native dependencies are typed integration boundaries. The text port's Rope/SumTree substitutes preserve ordered content operations using UTF-8 strings and arrays, with different allocation sharing and complexity. See the per-module adapter guides, [toolchain record](docs/ranks_35_37_73_toolchain.json), [validation record](docs/ranks_35_37_73_validation.json), and [CI workflow](.github/workflows/ownership-ranks-35-37-73.yml).
+Ownership is explicit in consuming builders, cloned Arc/Weak resources, retained asynchronous state and destructor paths. Borrow-return and closure-capture cases accepted incorrectly by that checker are documented; the public adapters use owned snapshots and explicit static callback registrations to avoid relying on those gaps. Missing native dependencies are typed integration boundaries. The text port's Rope/SumTree substitutes preserve ordered content operations using UTF-8 strings and arrays, with different allocation sharing and complexity. See the per-module adapter guides, [toolchain record](docs/ranks_35_37_73_toolchain.json), [validation record](docs/ranks_35_37_73_validation.json), and [CI workflow](.github/workflows/ownership-ranks-35-37-73.yml).
 
 Remaining allocation limits under `-gc none` are internal `shared` lock wrappers and empty map headers created by reset-based destructor cleanup. Stored payloads and native resources have explicit release; complete allocator-level reclamation is not claimed for this backend.
 
 ### Ranks 39, 41 and 43
 
-Use the unmodified ownership compiler recorded in [the toolchain manifest](docs/ranks_39_41_43_toolchain.json), pinned to V [`1d0a334`](https://github.com/vlang/v/commit/1d0a3348e75283bc7075de89fc8ea617294266e8). Owning values move, synchronous access borrows, shared state uses Arc/Weak identity, and native resources and tasks have explicit destruction. No ownership checker bypasses or compiler patches are used.
+The original validation used the unmodified ownership compiler recorded in [the toolchain manifest](docs/ranks_39_41_43_toolchain.json), pinned to V [`1d0a334`](https://github.com/vlang/v/commit/1d0a3348e75283bc7075de89fc8ea617294266e8). Owning values move, synchronous access borrows, shared state uses Arc/Weak identity, and native resources and tasks have explicit destruction. No ownership checker bypasses or compiler patches are used.
 
-The pinned checker does not reliably track some returned field references. These ports use independent owning catalog/path snapshots and a scalar Copy anchor for those APIs. The adapter guides document the measured compiler limitations and cleanup adaptations; accepted compiler-gap probes are recorded separately from the expected ownership rejections.
+The recorded checker did not reliably track some returned field references. These ports use independent owning catalog/path snapshots and a scalar Copy anchor for those APIs. The adapter guides document the measured compiler limitations and cleanup adaptations; accepted compiler-gap probes are recorded separately from the expected ownership rejections.
 
 ```sh
-export V_COMPILER=/absolute/path/to/v/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 bash scripts/build_ranks_39_41_43.sh
 python3 scripts/audit_ranks_39_41_43.py /path/to/pinned/zed
 python3 scripts/check_translation.py
@@ -424,20 +466,20 @@ python3 scripts/check_worktree_picker_ownership.py
 python3 scripts/check_hover_links_ownership.py
 ```
 
-The build includes every production declaration using `-ownership -gc none -no-skip-unused -shared`. The source audit checks pinned file hashes, production boundaries, functions, original and adapted comments, macros, closures, derives and async blocks. The separate ownership suites execute behavior/resource-lifetime checks and require invalid move or borrow fixtures to fail at their intended diagnostics. [Validation results](docs/ranks_39_41_43_validation.json) record these checks; [CI](.github/workflows/ownership-ranks-39-41-43.yml) repeats them with pinned source and compiler revisions.
+The build includes every production declaration using `-ownership -gc none -no-skip-unused -shared`. The source audit checks pinned file hashes, production boundaries, functions, original and adapted comments, macros, closures, derives and async blocks. The separate ownership suites execute behavior/resource-lifetime checks and require invalid move or borrow fixtures to fail at their intended diagnostics. [Validation results](docs/ranks_39_41_43_validation.json) record these checks; [CI](.github/workflows/ownership-ranks-39-41-43.yml) repeats them with the pinned Rust source and latest V compiler.
 
 These modules compile independently with placeholders for missing sibling and native APIs. Their examples provide deterministic adapters. Connecting a native Zed application still requires implementing the documented host and foreground-executor contracts.
 
 ### Ranks 69, 71 and 100
 
-These translations use the unmodified V ownership compiler at
+The original validation used the unmodified V ownership compiler at
 [`1d0a334`](https://github.com/vlang/v/commit/1d0a3348e75283bc7075de89fc8ea617294266e8),
 following its [ownership documentation](https://github.com/vlang/v/blob/1d0a3348e75283bc7075de89fc8ea617294266e8/doc/ownership.md).
 The [toolchain record](docs/ranks_69_71_100_toolchain.json) identifies the exact source and bootstrap revisions.
 The build checks all production declarations with `-ownership -gc none -no-skip-unused`, then compiles and runs a combined example.
 
 ```sh
-export V_COMPILER=/absolute/path/to/v/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 bash scripts/build_ranks_69_71_100.sh
 python3 scripts/audit_ranks_69_71_100.py /path/to/pinned/zed
 python3 scripts/check_translation.py
@@ -456,7 +498,7 @@ The foreground journal retains bounded event collection, poll summaries, explici
 
 These three files were the next untranslated entries in the ranking at the
 start of this batch. Ranks **69, 71 and 100** were explicitly skipped by this
-batch; their independently added upstream ports are preserved. The translations use the unmodified V compiler at
+batch; their independently added upstream ports are preserved. The original translations were validated with the unmodified V compiler at
 [`1d0a334`](https://github.com/vlang/v/commit/1d0a3348e75283bc7075de89fc8ea617294266e8)
 and its [ownership rules](https://github.com/vlang/v/blob/1d0a3348e75283bc7075de89fc8ea617294266e8/doc/ownership.md).
 The [toolchain record](docs/ranks_29_31_33_toolchain.json) pins the compiler,
@@ -464,7 +506,7 @@ bootstrap sources and flags. All production declarations, including those unused
 by examples, are built with `-ownership -gc none -no-skip-unused -shared`.
 
 ```sh
-export V_COMPILER=/absolute/path/to/v/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 bash scripts/build_ranks_29_31_33.sh
 python3 scripts/audit_ranks_29_31_33.py /path/to/pinned/zed
 python3 scripts/check_translation.py
@@ -498,7 +540,7 @@ idempotent cleanup where automatic cleanup was observed to be missing.
 
 ### Ranks 91, 93 and 95
 
-These translations use the unmodified V ownership compiler at
+The original validation used the unmodified V ownership compiler at
 [`951e940`](https://github.com/vlang/v/commit/951e94037d43e542dceacd81c915e51c9a70d8c9),
 following its [ownership documentation](https://github.com/vlang/v/blob/951e94037d43e542dceacd81c915e51c9a70d8c9/doc/ownership.md).
 The [compiler record](docs/ranks_91_93_95_toolchain.json) records exact bootstrap
@@ -506,7 +548,7 @@ revisions and the direct ownership binary. All production declarations, includin
 those unused by the example, compile with `-ownership -gc none -no-skip-unused`.
 
 ```sh
-export V_COMPILER=/absolute/path/to/v/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 bash scripts/build_ranks_91_93_95.sh
 python3 scripts/audit_ranks_91_93_95.py /path/to/pinned/zed
 python3 scripts/check_translation.py
@@ -538,12 +580,12 @@ contact the cloud or instantiate a native editor.
 
 ### Ranks 94, 96 and 98
 
-These ports use V's actual `-ownership` mode. The source reference is
+These ports use V's actual `-ownership` mode. The original validation's source reference was
 [`doc/ownership.md`](https://github.com/vlang/v/blob/79cad14ce7e4a03655a83452f41f3b1eb48254f6/doc/ownership.md)
 at V commit `79cad14ce7e4a03655a83452f41f3b1eb48254f6`.
 
 ```sh
-export V_COMPILER=/absolute/path/to/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 bash scripts/build_ranks_94_96_98.sh
 python3 scripts/audit_ranks_94_96_98.py /path/to/pinned/zed
 bash scripts/test_open_listener.sh
@@ -570,13 +612,13 @@ callback polling preserves pending, completed and failed states.
 
 ### Ranks 63, 65 and 67
 
-These modules use the unmodified ownership compiler from V commit
+The original validation used the unmodified ownership compiler from V commit
 [`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4)
 and its pinned [`-ownership` rules](https://github.com/vlang/v/blob/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4/doc/ownership.md).
 Compile every production body, run the combined example, and audit the exact sources:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_63_65_67.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/build_ranks_63_65_67.sh
 python3 scripts/check_translation.py
 python3 scripts/audit_ranks_63_65_67.py /path/to/pinned/zed
 ```
@@ -588,7 +630,7 @@ The source inventories and comment ledgers check coverage; focused regressions
 exercise translated behavior and ownership lifetime rules.
 
 ```sh
-export V_COMPILER=/absolute/path/to/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 ./scripts/test_terminal_tool.sh
 ./scripts/test_pythonlang.sh
 ./scripts/test_vim_object.sh
@@ -606,13 +648,13 @@ how the V ownership boundaries represent the original Rust values.
 
 ### Ranks 88, 90 and 92
 
-These modules use the unmodified ownership compiler from V commit
+The original validation used the unmodified ownership compiler from V commit
 [`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4)
 and its pinned [`-ownership` rules](https://github.com/vlang/v/blob/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4/doc/ownership.md).
 Compile every production body, run the combined example, and audit the exact sources:
 
 ```sh
-VFLAGS='-cc tcc' V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_88_90_92.sh
+VFLAGS='-cc tcc' V_COMPILER=/absolute/path/to/latest/v ./scripts/build_ranks_88_90_92.sh
 python3 scripts/check_translation.py
 python3 scripts/audit_ranks_88_90_92.py /path/to/pinned/zed
 ```
@@ -632,7 +674,7 @@ operation, console-task errors after session release, and unit-returning breakpo
 removal. Semantic-token modifier names are borrowed as `&string`.
 
 ```sh
-export V_COMPILER=/absolute/path/to/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 ./scripts/test_debugger_session.sh
 ./scripts/test_editor_git.sh
 ./scripts/test_semantic_tokens.sh
@@ -659,13 +701,13 @@ uses `-pipe` to avoid intermediate assembly files on storage-constrained systems
 
 ### Ranks 82, 84 and 86
 
-These modules use the unmodified ownership compiler from V commit
+The original validation used the unmodified ownership compiler from V commit
 [`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4)
 and its pinned [`-ownership` rules](https://github.com/vlang/v/blob/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4/doc/ownership.md).
 Compile every production body, run the combined example, and audit the exact sources:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_82_84_86.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/build_ranks_82_84_86.sh
 python3 scripts/check_translation.py
 python3 scripts/audit_ranks_82_84_86.py /path/to/pinned/zed
 ```
@@ -678,7 +720,7 @@ and focused regressions assess behavior. One explicitly test-only helper and the
 three files' inline test modules are excluded.
 
 ```sh
-export V_COMPILER=/absolute/path/to/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 ./scripts/test_x11_client.sh
 ./scripts/test_edit_file_tool.sh
 ./scripts/test_terminal_element.sh
@@ -706,7 +748,7 @@ the documented native adapters.
 
 ### Ranks 57, 59 and 61
 
-These modules use the unmodified ownership compiler from V commit
+The original validation used the unmodified ownership compiler from V commit
 [`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4)
 and its pinned [`-ownership` rules](https://github.com/vlang/v/blob/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4/doc/ownership.md).
 Check all production declarations, compile the native modules, run the combined example, and audit the exact sources:
@@ -739,13 +781,13 @@ hashes, build results and ownership checks.
 
 ### Ranks 74, 76 and 80
 
-These modules use the unmodified ownership compiler from V commit
+The original validation used the unmodified ownership compiler from V commit
 [`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4)
 and its pinned [`-ownership` rules](https://github.com/vlang/v/blob/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4/doc/ownership.md).
 Compile every production body, run the combined example, and audit the exact sources:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_74_76_80.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/build_ranks_74_76_80.sh
 python3 scripts/check_translation.py
 python3 scripts/audit_ranks_74_76_80.py /path/to/pinned/zed
 ```
@@ -758,7 +800,7 @@ files' inline test modules are excluded. The GPUI benchmark-support algorithms
 remain part of the production translation.
 
 ```sh
-export V_COMPILER=/absolute/path/to/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 ./scripts/test_terminal_panel.sh
 ./scripts/test_randomized_element_tree.sh
 ./scripts/test_remote_servers.sh
@@ -785,13 +827,13 @@ documented in the validation record.
 
 ### Ranks 68, 70 and 72
 
-These modules use the unmodified ownership compiler from V commit
+The original validation used the unmodified ownership compiler from V commit
 [`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4).
 Compile every production body with `-ownership -no-skip-unused -shared`, then run
 the combined example and exact-source audit:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_68_70_72.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/build_ranks_68_70_72.sh
 python3 scripts/check_translation.py
 python3 scripts/audit_ranks_68_70_72.py /path/to/pinned/zed
 ```
@@ -803,7 +845,7 @@ are excluded from the implementation inventory; focused V regression suites
 exercise the translated algorithms, continuations and owner lifetimes.
 
 ```sh
-export V_COMPILER=/absolute/path/to/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 ./scripts/test_util_paths.sh
 ./scripts/test_vim_command.sh
 ./scripts/test_wayland_client.sh
@@ -821,13 +863,13 @@ boundaries; compiler limitation guides record measured ownership lowerings.
 
 ### Ranks 62, 64 and 66
 
-These modules use the unmodified ownership compiler from V commit
+The original validation used the unmodified ownership compiler from V commit
 [`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4).
 Build every production body with `-ownership -no-skip-unused -shared`, then run
 the combined example:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_62_64_66.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/build_ranks_62_64_66.sh
 python3 scripts/check_translation.py
 python3 scripts/audit_ranks_62_64_66.py /path/to/pinned/zed
 ```
@@ -837,7 +879,7 @@ The exact-source audit covers **292 function bodies, 42 interface declarations,
 guides include behavior and ownership checks. To run the shared sanitizer gate:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership ./scripts/sanitize_ranks_62_64_66.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/sanitize_ranks_62_64_66.sh
 ```
 
 The [batch validation record](docs/ranks_62_64_66_validation.json) identifies the
@@ -848,12 +890,12 @@ compiler lowerings are documented in each module's adapter and limitation guides
 
 ### Ranks 51, 53 and 55
 
-These modules use the ownership-enabled V compiler recorded in
+The original validation used the ownership-enabled V compiler recorded in
 [the toolchain record](docs/ranks_51_53_55_toolchain.json). Compile every production
 body and run the combined example with:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_51_53_55.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/build_ranks_51_53_55.sh
 python3 scripts/check_translation.py
 python3 scripts/audit_ranks_51_53_55.py /path/to/pinned/zed
 ```
@@ -865,7 +907,7 @@ order and lazy-query definitions. One collaboration-panel test-support helper
 and the keymap-editor/migrator inline test modules are excluded.
 
 ```sh
-export V_COMPILER=/absolute/path/to/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 for module in keymapeditor migrator collabpanel; do
   ./scripts/test_${module}.sh
   python3 scripts/check_${module}_ownership.py
@@ -877,7 +919,7 @@ The [ownership guide](docs/ranks_51_53_55_ownership.md) describes the translated
 lifetimes and adapter contracts; the [validation record](docs/ranks_51_53_55_validation.json)
 records native builds, focused behavior checks, rejected ownership misuse and
 sanitizer results. Native services and dated migration implementations remain
-explicit host dependencies. Earlier modules retain their recorded toolchains.
+explicit host dependencies. The recorded toolchains preserve earlier validation history.
 
 The recorded batch passes **38 behavior scenarios**, **23 ownership rejection
 fixtures plus three valid controls**, and AddressSanitizer for all three suites.
@@ -885,13 +927,13 @@ Native handle accounting balances **802 acquisitions and 802 final releases**.
 
 ### Ranks 45, 47 and 49
 
-These three modules use the ownership-enabled V compiler recorded in
+The original validation used the ownership-enabled V compiler recorded in
 [the toolchain record](docs/ranks_45_47_49_toolchain.json), the same compiler
 artifact as ranks 44/46/48 and 50/52/54. They use the current `'a` lifetime
 syntax. Build every production declaration and the combined example with:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_45_47_49.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/build_ranks_45_47_49.sh
 python3 scripts/check_translation.py
 python3 scripts/audit_ranks_45_47_49.py /path/to/pinned/zed
 ```
@@ -903,7 +945,7 @@ SQLite behavior, including replacement, workspace isolation and cleanup.
 The focused behavior and ownership runners use the same compiler:
 
 ```sh
-export V_COMPILER=/absolute/path/to/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 for module in displaymap markdownpreview hoverpopover; do
   ./scripts/test_${module}.sh
   python3 scripts/check_${module}_ownership.py
@@ -917,18 +959,17 @@ The sanitizer run uses `-gc none` and AddressSanitizer to check invalid accesses
 and frees. Leak detection is disabled; the regression suites separately account
 for every native resource's final release.
 Missing native or sibling functionality is isolated in each module's typed
-adapter contracts. Earlier modules retain their separately recorded toolchains;
-this batch does not migrate their legacy lifetime syntax.
+adapter contracts. The earlier toolchains remain recorded as validation history; all modules now use the current lifetime syntax.
 
 ### Ranks 56, 58 and 60
 
-These modules use the unmodified ownership compiler from V commit
+The original validation used the unmodified ownership compiler from V commit
 [`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4).
 Build every production body with `-ownership -no-skip-unused -shared`, then run
 the combined example:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_56_58_60.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/build_ranks_56_58_60.sh
 python3 scripts/check_translation.py
 python3 scripts/audit_ranks_56_58_60.py /path/to/pinned/zed
 ```
@@ -939,7 +980,7 @@ behavior and ownership checks exercise translated algorithms and resource
 lifetimes:
 
 ```sh
-export V_COMPILER=/absolute/path/to/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 export V_FORMATTER=/absolute/path/to/v
 for module in bufferdiff contextmenu gpuilist; do
   ./scripts/test_${module}.sh
@@ -962,14 +1003,14 @@ explain the supported source forms used by this compiler.
 
 ### Ranks 50, 52 and 54
 
-These three modules use unmodified V commit
+The original validation used unmodified V commit
 [`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4)
 and the same validated ownership compiler as ranks 44/46/48. Build all three
 complete modules with `-no-skip-unused -shared` and run their combined production
 example with:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_50_52_54.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/build_ranks_50_52_54.sh
 python3 scripts/check_translation.py
 python3 scripts/audit_ranks_50_52_54.py /path/to/pinned/zed
 ```
@@ -983,7 +1024,7 @@ SQLite, including historical thread-ID/link migration and draft/orphan cleanup.
 Run the focused behavior and ownership checks with the same compiler:
 
 ```sh
-export V_COMPILER=/absolute/path/to/v_ownership
+export V_COMPILER=/absolute/path/to/latest/v
 for module in vimhelix macoswindow threadmetadatastore; do
   ./scripts/test_${module}.sh
   python3 scripts/check_${module}_ownership.py
@@ -996,20 +1037,19 @@ coverage, native compilation, behavior, ownership and sanitizer results. The
 compiler and flags. The [ownership guide for the compiler](docs/ranks_44_46_48_ownership.md)
 and each module's adapter guide explain the supported source lowerings and host
 boundaries. Focused memory checks can be repeated with
-`V_COMPILER=/absolute/path/to/v_ownership ./scripts/sanitize_ranks_50_52_54.sh`.
+`V_COMPILER=/absolute/path/to/latest/v ./scripts/sanitize_ranks_50_52_54.sh`.
 
 ### Ranks 44, 46 and 48
 
-These three modules use unmodified V commit
+The original validation used unmodified V commit
 [`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4)
 and its current [`-ownership` rules](https://github.com/vlang/v/blob/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4/doc/ownership.md).
-Borrowed lifetimes use the current `'a` spelling. The ownership compiler can be
-built from that V checkout with
-`./v -no-parallel -nocache -gc none -cc tcc -d ownership -o v_ownership vlib/v/v.v`.
+Borrowed lifetimes use the current `'a` spelling. Use the latest V compiler
+prepared by `scripts/update_v.sh` for current builds.
 Compile their standalone libraries and run the combined production example with:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_44_46_48.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/build_ranks_44_46_48.sh
 python3 scripts/check_translation.py
 python3 scripts/audit_ranks_44_46_48.py /path/to/pinned/zed
 ```
@@ -1024,30 +1064,28 @@ functions where current V method metadata does not preserve cleanup.
 
 ### Earlier modules
 
-The existing full-repository build uses the older compiler revision in
-[docs/toolchain.json](docs/toolchain.json). Its validation history follows.
-
-Named lifetimes in this checkout use the `^a` spelling supported by that pinned
-compiler. Upstream V changed this spelling to `'a` in
-[`b3a25fb`](https://github.com/vlang/v/commit/b3a25fb854304f4b73dc17efa0d84784237cb45d).
-Use the recorded compiler and its
-[ownership documentation](https://github.com/vlang/v/blob/947109a59b33200ab5e6e1c9f9a9eebba63628be/doc/ownership.md)
-for these sources; the ranks 38/40/42 batch does not migrate the existing modules
-to the newer parser syntax.
+The earlier compiler and validation history are preserved in
+[docs/toolchain.json](docs/toolchain.json). These modules now use the same latest
+upstream V and apostrophe lifetime syntax as the rest of the repository. The
+historical compiler patches are not part of the current build.
 
 Bedrock, Zeta Prompt and BlockMap each passed native compilation, shared-library compilation and their regression and ownership checks. The previous 31-module native build hit this workspace's memory limit: the validated preallocated compiler exited **137** at **5,039,364 KiB** peak RSS. That result belongs to ranks 32, 34 and 36. The ranks 38/40/42 batch brought the repository to 34 modules, and ranks 44/46/48 brought it to 37. Ranks 50/52/54 bring it to 40; each batch has a separate focused build. The new batch does not claim a successful full-repository native build.
 
 ```sh
 ./scripts/build.sh
 # Or select the compiler explicitly:
-V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/build.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/build.sh
 # Run only after the combined build succeeds:
 ./build/zed_acp_thread
 ```
 
 The legacy script checks the earlier thirty-four whole modules and builds a shared library for each module, including `liblanguagebuffer.so`, `liblspcommand.so`, and `libeditorsplit.so`, then attempts a combined example with **`-ownership -enable-globals`**. The executable and ownership-sensitive constructors reject compilation without ownership checking. Globals retain atomic identity/version counters, the process-wide quit guard, and the native terminal final-release queue. The example uses production operations only; the earlier project-search self-test invocation has been replaced with glob splitting and Unicode smart-case output.
 
-The imported modules use `-nocache`, and the larger module builds use `-no-parallel`, as recorded in the build script. The current compiler bootstrap below applies the [build-stability patch](scripts/toolchain/v-947109a-build-stability.patch) and [borrowed-field ownership patch](scripts/toolchain/v-947109a-borrowed-fields.patch). The first preserves map metadata and joins generic-instance checks before transformation; the second retains loans and return provenance through aggregate fields. All ownership and generic-instance checks remain enabled. Historical patches in the toolchain record belong to the earlier compiler pin and must not be applied to this revision.
+The imported modules use `-nocache`, and the larger module builds use
+`-no-parallel`, as recorded in the build script. Ownership and generic-instance
+checks remain enabled. Use the latest unmodified V compiler described above;
+patches under `scripts/toolchain/` apply only to the historical revisions named
+in their filenames.
 
 ### Project Panel, Sidebar and MultiBuffer regression suites
 
@@ -1061,7 +1099,7 @@ These runners compile regression executables directly with `-ownership -enable-g
 
 The ownership follow-up for ranks 23, 25 and 27 uses V's `sync.arc.Arc` and
 `sync.arc.Weak` for shared resources and weak captures, `Drop` for scope cleanup,
-and `&^a` / `[^a]` for borrowed state and iterators. Sidebar thread rows and
+and `&'a` / `['a]` for borrowed state and iterators. Sidebar thread rows and
 Project Panel selection captures share immutable allocations. MultiBuffer
 strong handles move by value and must be cloned explicitly to retain another
 owner. Native IDs remain routing labels; they do not replace V ownership.
@@ -1072,8 +1110,8 @@ The compiler rejection checks verify that invalid moves and escaping borrows
 are rejected at the public API boundary:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership_serial python3 scripts/check_ownership.py
-V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/test_ownership_asan.sh
+V_COMPILER=/absolute/path/to/latest/v python3 scripts/check_ownership.py
+V_COMPILER=/absolute/path/to/latest/v ./scripts/test_ownership_asan.sh
 ```
 
 The sanitizer runner compiles all three modules' regression suites with
@@ -1139,39 +1177,34 @@ The runner compiles and runs each test file with `-ownership -enable-globals -no
 
 ### Compiler bootstrap
 
-To bootstrap the pinned compiler:
+The shared bootstrap used locally and in CI always fetches the latest upstream V:
+
+```sh
+bash scripts/update_v.sh
+export V_COMPILER="$PWD/build/toolchain/v/v"
+"$V_COMPILER" -version
+```
+
+For a separately managed installation, use the standard upstream setup and
+update commands:
 
 ```sh
 git clone --depth 1 https://github.com/vlang/v.git /your/path/v
 cd /your/path/v
-git fetch --depth 1 origin 947109a59b33200ab5e6e1c9f9a9eebba63628be
-git checkout --detach FETCH_HEAD
-mkdir -p build-tmp
-export TMPDIR="$PWD/build-tmp"
-make latest_vc latest_tcc
-git -C vc fetch --depth 1 origin 75f717d77d72af41f4dc7f9c19ced00bb7c3a345
-git -C vc checkout --detach FETCH_HEAD
-git -C thirdparty/tcc fetch --depth 1 origin 60d606e37e6afe1ac5801fd88c55036a56b7caae
-git -C thirdparty/tcc checkout --detach FETCH_HEAD
-sh cmd/tools/vc_compat.sh vc/v.c cc -DCUSTOM_DEFINE_v1_fallback -std=c99 -w -o v1 -- -lm -lpthread
-./v1 -no-parallel -nocache -o v2 -gc none cmd/v
-./v2 -no-parallel -nocache -o v -gc none cmd/v
-git apply /absolute/path/to/zed.v/scripts/toolchain/v-947109a-build-stability.patch
-git apply /absolute/path/to/zed.v/scripts/toolchain/v-947109a-borrowed-fields.patch
-./v -d ownership -gc none -prealloc -nocache -no-parallel -o v_ownership_serial cmd/v
+make
+./v up
 ```
 
-Then set `V_COMPILER=/your/path/v/v_ownership_serial` when running `scripts/build.sh`. The validated compiler binary has SHA-256 `014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7`. All build commands retain `-ownership`; the combined build remains subject to the memory limit reported above. The recorded patch rebases the repository's two build-stability fixes onto this compiler revision: replacement map metadata is freshly allocated before rehashing, and `-no-parallel` completes the same generic-instance checks before transformation. All ownership, borrow, generic and library-instance checks remain enabled. Bootstrap dependency revisions are recorded in [docs/toolchain.json](docs/toolchain.json).
+Then set `V_COMPILER=/your/path/v/v` when running this repository's scripts.
+Keep `-ownership` enabled. Compiler and bootstrap revisions in
+[docs/toolchain.json](docs/toolchain.json), the earlier batch manifests and
+`scripts/toolchain/` are historical reproduction metadata; do not apply their
+patches to the current compiler.
 
-This compiler includes the upstream `Drop`-receiver lifetime check: a reference
-returned through an owner such as `Arc.get()` cannot escape the owner's scope.
-Run `python3 scripts/check_ownership.py` with the ownership compiler to verify
-the existing public-API rejection cases, and
-`python3 scripts/check_toolchain_borrowed_fields.py` to verify the supplemental
-borrowed-field patch against invalid escapes and valid caller-owned views. The former compiler pin and its three
-patches remain recorded as historical metadata for reproducing earlier results.
-
-The production bootstrap stages above omit the Makefile's test-bearing cache target. The restoration record for ranks 26, 28 and 30 is [recorded separately](docs/ranks_26_28_30_compiler_bootstrap.json).
+Run `python3 scripts/check_ownership.py` for the existing public-API rejection
+cases and `python3 scripts/check_toolchain_borrowed_fields.py` for borrowed-field
+escape and caller-owned-view probes. Record the actual current compiler version
+alongside new validation results.
 
 ## Language buffers, LSP commands and split editors
 
@@ -1185,7 +1218,7 @@ The [focused example](examples/ranks_38_40_42/main.v) combines all three modules
 with their existing dependencies. After the compiler bootstrap above, run:
 
 ```sh
-export V_COMPILER=/absolute/path/to/v_ownership_serial
+export V_COMPILER=/absolute/path/to/latest/v
 ./scripts/build_ranks_38_40_42.sh
 python3 scripts/check_translation.py
 ./scripts/test_languagebuffer.sh
@@ -1226,20 +1259,20 @@ of their translated logic. It built and ran successfully with the validated
 uses `-ownership -enable-globals -nocache -no-parallel`:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/build_ranks_32_34_36.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/build_ranks_32_34_36.sh
 ```
 
 This successful three-module example is separate from the full 31-module build
 whose memory limit is documented in [Build](#build).
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/test_bedrock.sh
-V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/test_zetaprompt.sh
-V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/test_blockmap.sh
-V_COMPILER=/absolute/path/to/v_ownership_serial python3 scripts/check_bedrock_ownership.py
-V_COMPILER=/absolute/path/to/v_ownership_serial python3 scripts/check_zetaprompt_ownership.py
-V_COMPILER=/absolute/path/to/v_ownership_serial python3 scripts/check_blockmap_ownership.py
-V_COMPILER=/absolute/path/to/v_ownership_serial python3 scripts/check_toolchain_borrowed_fields.py
+V_COMPILER=/absolute/path/to/latest/v ./scripts/test_bedrock.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/test_zetaprompt.sh
+V_COMPILER=/absolute/path/to/latest/v ./scripts/test_blockmap.sh
+V_COMPILER=/absolute/path/to/latest/v python3 scripts/check_bedrock_ownership.py
+V_COMPILER=/absolute/path/to/latest/v python3 scripts/check_zetaprompt_ownership.py
+V_COMPILER=/absolute/path/to/latest/v python3 scripts/check_blockmap_ownership.py
+V_COMPILER=/absolute/path/to/latest/v python3 scripts/check_toolchain_borrowed_fields.py
 ```
 
 The runners exercise translated production behavior and ownership boundaries.
@@ -1283,7 +1316,7 @@ python3 scripts/record_git_graph_translation.py /path/to/zed/crates/git_ui/src/g
 | `handlers*.v`, `permission_handlers.v`, `terminal_handlers.v` | Foreground client dispatch, permissions, elicitations, file access, subagent updates, terminal state and resource disposal |
 | `source_comments.v` | All 55 indexed production source comments |
 
-Regenerate the records with `python3 scripts/record_acpv1_translation.py /path/to/zed/crates/agent_servers/src/acp/v1.rs`. Run the focused native regression executables with `V_COMPILER=/absolute/path/to/v_ownership ./scripts/test_acpv1.sh`. Every test is compiled directly with `-ownership -enable-globals -nocache -no-parallel`.
+Regenerate the records with `python3 scripts/record_acpv1_translation.py /path/to/zed/crates/agent_servers/src/acp/v1.rs`. Run the focused native regression executables with `V_COMPILER=/absolute/path/to/latest/v ./scripts/test_acpv1.sh`. Every test is compiled directly with `-ownership -enable-globals -nocache -no-parallel`.
 
 ## Zed application code layout
 

@@ -19,7 +19,7 @@ pub fn new_tree_sitter_data(snapshot &TextSnapshot,adapters &SnapshotAdapters) T
 	return TreeSitterData{version_value:snapshot.version.clone(),chunks:chunks.chunks,max_bytes_per_chunk:4*chunks.max_bytes_to_query,cache:cache}
 }
 pub fn (mut data TreeSitterData) clear(snapshot &TextSnapshot,adapters &SnapshotAdapters) {data=new_tree_sitter_data(snapshot,adapters)}
-pub fn (data &^a TreeSitterData) version[^a]() &^a Version {return &data.version_value}
+pub fn (data &'a TreeSitterData) version['a]() &'a Version {return &data.version_value}
 fn (mut buffer Buffer) invalidate_tree_sitter_data() {
 	// Replacing the Arc also preserves every older snapshot's immutable cache.
 	buffer.tree_sitter_data=arc.new(new_tree_sitter_data(&buffer.text.snapshot,&buffer.adapters))
@@ -134,13 +134,13 @@ pub fn (mut buffer Buffer) on_base_buffer_event(event &BufferEvent,mut cx Contex
 	buffer.apply_ops([operation.clone()],mut cx)
 	if timestamp:=undo{buffer.undo_operations([UndoCount{timestamp:timestamp,count:u32(0xffffffff)}],mut cx)}
 }
-pub fn (buffer &^a Buffer) as_text_snapshot[^a]() &^a TextSnapshot {return &buffer.text.snapshot}
+pub fn (buffer &'a Buffer) as_text_snapshot['a]() &'a TextSnapshot {return &buffer.text.snapshot}
 pub fn (buffer &Buffer) text_snapshot() TextSnapshot {return buffer.text.snapshot.clone()}
-pub fn (buffer &^a Buffer) deref[^a]() &^a TextState {return &buffer.text}
+pub fn (buffer &'a Buffer) deref['a]() &'a TextState {return &buffer.text}
 pub fn (buffer &Buffer) file() ?FileHandle {if value:=buffer.file_value{return value.clone()};return none}
-pub fn (buffer &^a Buffer) saved_version[^a]() &^a Version {return &buffer.saved_version_value}
+pub fn (buffer &'a Buffer) saved_version['a]() &'a Version {return &buffer.saved_version_value}
 pub fn (buffer &Buffer) saved_mtime() ?i64 {return buffer.saved_mtime_value}
-pub fn (buffer &^a Buffer) encoding[^a]() &^a string {return &buffer.encoding_value}
+pub fn (buffer &'a Buffer) encoding['a]() &'a string {return &buffer.encoding_value}
 pub fn (mut buffer Buffer) set_encoding(encoding string){buffer.encoding_value=encoding}
 pub fn (buffer &Buffer) has_bom() bool{return buffer.bom}
 pub fn (mut buffer Buffer) set_has_bom(value bool){buffer.bom=value}

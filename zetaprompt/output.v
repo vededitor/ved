@@ -106,7 +106,7 @@ pub fn parsed_output_from_editable_region(range ByteRange, new_text string) Pars
 	return ParsedOutput{ new_editable_region: text, range_in_excerpt: range, cursor_offset_in_new_editable_region: cursor }
 }
 
-fn strip_output_end_marker[^a](output &^a string, format ZetaFormat) &^a string {
+fn strip_output_end_marker['a](output &'a string, format ZetaFormat) &'a string {
 	if marker := output_end_marker_for_format(format) {
 		if output.ends_with(marker) { return &output[..output.len - marker.len] }
 	}

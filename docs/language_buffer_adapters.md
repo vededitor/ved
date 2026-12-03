@@ -42,11 +42,12 @@ services.
 
 ## Ownership lowering
 
-Build with `-ownership`. The checked toolchain is the repository's patched V
-`947109a59b33200ab5e6e1c9f9a9eebba63628be`, using the pinned `^a` lifetime
-syntax. Its binary and patch provenance are recorded in `docs/toolchain.json`
-and `language_buffer_validation.json`. Later V revisions changed lifetime
-spelling; this port does not silently switch compiler revisions during a gate.
+Build with `-ownership` using the latest upstream V compiler. Explicit lifetimes
+use `'a`, including `&'a T` references and `View['a]` types. Follow the
+[compiler setup instructions](../README.md#compiler-bootstrap) before building.
+The compiler hashes and patches in earlier validation records describe the
+original port; current validation records the selected executable's own version
+and hash.
 
 Rust owning collections become owning V strings, arrays, maps and structs.
 Snapshots copy mutable collections and retain immutable shared resources.
@@ -81,9 +82,9 @@ next call. The public API uses the following explicit lowering:
 
 | API value | Ownership retained | Lifetime after the original snapshot drops |
 | --- | --- | --- |
-| `TextView[^a]` from `borrow_bytes` / `borrow_range` | Direct `&^a TextSnapshot` loan | Cannot escape the owner; moving or assigning it while the view is live is rejected. |
-| `BufferChunks[^a]`, `Diagnostics[^a]`, `DiagnosticGroups[^a]`, `SelectionViews[^a]`, `SyntaxLayers[^a]` | Direct snapshot loan plus owned iterator state | Cursor remains scoped to the original snapshot. |
-| `BufferDiagnostics[^a]` | Direct buffer loan plus owned indices | Cursor remains scoped to the original buffer. |
+| `TextView['a]` from `borrow_bytes` / `borrow_range` | Direct `&'a TextSnapshot` loan | Cannot escape the owner; moving or assigning it while the view is live is rejected. |
+| `BufferChunks['a]`, `Diagnostics['a]`, `DiagnosticGroups['a]`, `SelectionViews['a]`, `SyntaxLayers['a]` | Direct snapshot loan plus owned iterator state | Cursor remains scoped to the original snapshot. |
+| `BufferDiagnostics['a]` | Direct buffer loan plus owned indices | Cursor remains scoped to the original buffer. |
 | `Chunk` / `SharedTextRange` | Clone of the same text `Arc` plus a byte range | The bytes remain available without copying the text. |
 | `DiagnosticRef`, `BufferDiagnosticRef` | Owned copy of the selected diagnostic payload | The copied range/message remains valid independently. |
 | `DiagnosticGroupView` | Owned copies of the selected group's entries | The group remains valid independently. |

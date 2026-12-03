@@ -8,9 +8,9 @@ pub mut:
 }
 fn (mut bits Bitmap128) insert(index int){if index<64{bits.low|=u64(1)<<u32(index)}else{bits.high|=u64(1)<<u32(index-64)}}
 pub fn (bits Bitmap128) has(index int) bool {if index<0||index>=128{return false};return if index<64{bits.low&(u64(1)<<u32(index))!=0}else{bits.high&(u64(1)<<u32(index-64))!=0}}
-struct InternalChunk[^a] {
+struct InternalChunk['a] {
 pub:
-	text &^a string
+	text &'a string
 	syntax_highlight_id ?u32
 	highlight_style ?Style
 	diagnostic_severity ?DiagnosticSeverity
@@ -38,9 +38,9 @@ struct HighlightStackEntry {
 	end int
 	highlight u32
 }
-struct InternalBufferChunks[^a] {
-	text &^a TextSnapshot
-	snapshot ?&^a BufferSnapshot
+struct InternalBufferChunks['a] {
+	text &'a TextSnapshot
+	snapshot ?&'a BufferSnapshot
 mut:
 	current_range OffsetRange
 	query_range OffsetRange
@@ -101,28 +101,28 @@ pub fn (snapshot &BufferSnapshot) cached_highlight_runs(range OffsetRange) ?[]Hi
 	}
 	return result
 }
-fn (snapshot &^a BufferSnapshot) raw_chunks[^a](range OffsetRange,styling LanguageAwareStyling) InternalBufferChunks[^a]{
+fn (snapshot &'a BufferSnapshot) raw_chunks['a](range OffsetRange,styling LanguageAwareStyling) InternalBufferChunks['a]{
 	if styling.tree_sitter{if runs:=snapshot.cached_highlight_runs(range){return chunks_with_cached_highlights(&snapshot.text,range,runs,styling.diagnostics,snapshot)}}
 	captures:=if styling.tree_sitter{snapshot.get_highlights(range)}else{[]CaptureHighlight{}}
 	return new_buffer_chunks(&snapshot.text,range,captures,styling.tree_sitter,styling.diagnostics,snapshot)
 }
-fn new_buffer_chunks[^a](text &^a TextSnapshot,range OffsetRange,captures []CaptureHighlight,language_aware bool,diagnostics bool,snapshot ?&^a BufferSnapshot) InternalBufferChunks[^a]{
- mut chunks:=InternalBufferChunks[^a]{text:text,snapshot:snapshot,current_range:range,query_range:range,captures:captures,language_aware:language_aware,diagnostics:diagnostics}
+fn new_buffer_chunks['a](text &'a TextSnapshot,range OffsetRange,captures []CaptureHighlight,language_aware bool,diagnostics bool,snapshot ?&'a BufferSnapshot) InternalBufferChunks['a]{
+ mut chunks:=InternalBufferChunks['a]{text:text,snapshot:snapshot,current_range:range,query_range:range,captures:captures,language_aware:language_aware,diagnostics:diagnostics}
  chunks.initialize_diagnostic_endpoints()
  return chunks
 }
-fn chunks_with_cached_highlights[^a](text &^a TextSnapshot,range OffsetRange,runs []HighlightRun,diagnostics bool,snapshot &^a BufferSnapshot) InternalBufferChunks[^a]{
- mut chunks:=InternalBufferChunks[^a]{text:text,snapshot:snapshot,current_range:range,query_range:range,runs:runs,cached:true,language_aware:true,diagnostics:diagnostics}
+fn chunks_with_cached_highlights['a](text &'a TextSnapshot,range OffsetRange,runs []HighlightRun,diagnostics bool,snapshot &'a BufferSnapshot) InternalBufferChunks['a]{
+ mut chunks:=InternalBufferChunks['a]{text:text,snapshot:snapshot,current_range:range,query_range:range,runs:runs,cached:true,language_aware:true,diagnostics:diagnostics}
  chunks.initialize_diagnostic_endpoints()
  return chunks
 }
-fn init_buffer_chunks[^a](text &^a TextSnapshot,range OffsetRange,captures []CaptureHighlight,runs []HighlightRun,cached bool,language_aware bool,diagnostics bool,snapshot ?&^a BufferSnapshot) InternalBufferChunks[^a]{
-	mut chunks:=InternalBufferChunks[^a]{text:text,snapshot:snapshot,current_range:range,query_range:range,captures:captures,runs:runs,cached:cached,language_aware:language_aware,diagnostics:diagnostics}
+fn init_buffer_chunks['a](text &'a TextSnapshot,range OffsetRange,captures []CaptureHighlight,runs []HighlightRun,cached bool,language_aware bool,diagnostics bool,snapshot ?&'a BufferSnapshot) InternalBufferChunks['a]{
+	mut chunks:=InternalBufferChunks['a]{text:text,snapshot:snapshot,current_range:range,query_range:range,captures:captures,runs:runs,cached:cached,language_aware:language_aware,diagnostics:diagnostics}
 	chunks.initialize_diagnostic_endpoints();return chunks
 }
-pub fn (chunks &InternalBufferChunks[^a]) offset[^a]() int{return chunks.current_range.start}
-pub fn (chunks &InternalBufferChunks[^a]) range[^a]() OffsetRange{return chunks.current_range}
-pub fn (mut chunks InternalBufferChunks[^a]) seek[^a](range OffsetRange){
+pub fn (chunks &InternalBufferChunks['a]) offset['a]() int{return chunks.current_range.start}
+pub fn (chunks &InternalBufferChunks['a]) range['a]() OffsetRange{return chunks.current_range}
+pub fn (mut chunks InternalBufferChunks['a]) seek['a](range OffsetRange){
 	old:=chunks.query_range;chunks.current_range=range
 	if chunks.cached{
 		if old.contains_inclusive(range){chunks.run_index=0;for chunks.run_index<chunks.runs.len&&chunks.runs[chunks.run_index].range.end<=range.start{chunks.run_index++}}
@@ -135,20 +135,20 @@ pub fn (mut chunks InternalBufferChunks[^a]) seek[^a](range OffsetRange){
 	}
 	chunks.query_range=range;chunks.initialize_diagnostic_endpoints()
 }
-fn (mut chunks InternalBufferChunks[^a]) initialize_diagnostic_endpoints[^a](){
+fn (mut chunks InternalBufferChunks['a]) initialize_diagnostic_endpoints['a](){
 	chunks.endpoints.clear();chunks.endpoint_index=0;chunks.error_depth=0;chunks.warning_depth=0;chunks.information_depth=0;chunks.hint_depth=0;chunks.unnecessary_depth=0
 	if !chunks.diagnostics{return}
 	if snapshot:=chunks.snapshot{mut entries:=snapshot.diagnostics_in_range(chunks.current_range,false);for{entry:=entries.next() or{break};diagnostic:=&entry.get().diagnostic;chunks.endpoints<<DiagnosticEndpoint{offset:entry.range.start,is_start:true,underline:diagnostic.underline,severity:diagnostic.severity,unnecessary:diagnostic.is_unnecessary};chunks.endpoints<<DiagnosticEndpoint{offset:entry.range.end,is_start:false,underline:diagnostic.underline,severity:diagnostic.severity,unnecessary:diagnostic.is_unnecessary}}}
 	chunks.endpoints.sort_with_compare(fn(a &DiagnosticEndpoint,b &DiagnosticEndpoint)int{if a.offset!=b.offset{return a.offset-b.offset};return if a.is_start==b.is_start{0}else if a.is_start{-1}else{1}})
 }
-fn (mut chunks InternalBufferChunks[^a]) update_diagnostic_depths[^a](endpoint DiagnosticEndpoint){
+fn (mut chunks InternalBufferChunks['a]) update_diagnostic_depths['a](endpoint DiagnosticEndpoint){
 	delta:=if endpoint.is_start{1}else{-1}
 	match endpoint.severity{.error{chunks.error_depth+=delta}.warning{chunks.warning_depth+=delta}.information{chunks.information_depth+=delta}.hint{chunks.hint_depth+=delta}.unknown{}}
 	if endpoint.unnecessary{chunks.unnecessary_depth+=delta}
 }
-fn (chunks &InternalBufferChunks[^a]) current_diagnostic_severity[^a]() ?DiagnosticSeverity{if chunks.error_depth>0{return .error};if chunks.warning_depth>0{return .warning};if chunks.information_depth>0{return .information};if chunks.hint_depth>0{return .hint};return none}
-fn (chunks &InternalBufferChunks[^a]) current_code_is_unnecessary[^a]() bool{return chunks.unnecessary_depth>0}
-pub fn (mut chunks InternalBufferChunks[^a]) next[^a]() ?InternalChunk[^a]{
+fn (chunks &InternalBufferChunks['a]) current_diagnostic_severity['a]() ?DiagnosticSeverity{if chunks.error_depth>0{return .error};if chunks.warning_depth>0{return .warning};if chunks.information_depth>0{return .information};if chunks.hint_depth>0{return .hint};return none}
+fn (chunks &InternalBufferChunks['a]) current_code_is_unnecessary['a]() bool{return chunks.unnecessary_depth>0}
+pub fn (mut chunks InternalBufferChunks['a]) next['a]() ?InternalChunk['a]{
 	start:=chunks.current_range.start
 	if start>=chunks.current_range.end||start>=chunks.text.len(){return none}
 	mut next_capture:=2147483647
@@ -181,5 +181,5 @@ pub fn (mut chunks InternalBufferChunks[^a]) next[^a]() ?InternalChunk[^a]{
 	mut chars:=Bitmap128{};mut tabs:=Bitmap128{};mut newlines:=Bitmap128{}
 	for i in start..end{byte:=(*chunks.text.bytes())[i];if byte&0xc0!=0x80{chars.insert(i-start)};if byte==`\t`{tabs.insert(i-start)};if byte==`\n`{newlines.insert(i-start)}}
 	chunks.current_range.start=end
-	return InternalChunk[^a]{text:chunks.text.view(OffsetRange{start,end}),syntax_highlight_id:highlight,diagnostic_severity:chunks.current_diagnostic_severity(),underline:chunks.underline,is_unnecessary:chunks.current_code_is_unnecessary(),chars:chars,tabs:tabs,newlines:newlines}
+	return InternalChunk['a]{text:chunks.text.view(OffsetRange{start,end}),syntax_highlight_id:highlight,diagnostic_severity:chunks.current_diagnostic_severity(),underline:chunks.underline,is_unnecessary:chunks.current_code_is_unnecessary(),chars:chars,tabs:tabs,newlines:newlines}
 }

@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
 """Exact-line ownership diagnostics and native Arc/Weak release control."""
 from pathlib import Path
-import hashlib
 import json
 import os
 import re
-import shutil
 import subprocess
+from v_toolchain import compiler_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/bufferdiff_ownership'
 OUT.mkdir(parents=True, exist_ok=True)
 COMPILER = os.environ.get('V_COMPILER', 'v')
 FLAGS = ['-ownership', '-enable-globals', '-nocache', '-no-parallel']
-PIN = 'bcc7f9b287e07a8f2dbaaeed4b01c659445840a4'
-BINARY = '9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736'
 CASES = {
     'snapshot_move': ('''module main
 import bufferdiff as diff
@@ -122,12 +119,10 @@ for name, (source, expected) in CASES.items():
                     'expected_diagnostic': expected, 'exit_code': run.returncode,
                     'passed': True, 'diagnostics': diagnostics})
     print(f'bufferdiff ownership: {name} rejected at {path.name}:{line}')
-compiler_path = Path(shutil.which(COMPILER) or COMPILER).resolve()
-binary_hash = hashlib.sha256(compiler_path.read_bytes()).hexdigest()
-assert binary_hash == BINARY
+identity = compiler_identity(COMPILER)
 (ROOT / 'docs/buffer_diff_ownership_validation.json').write_text(json.dumps({
     'module': 'bufferdiff', 'mode': '-ownership', 'flags': FLAGS,
-    'compiler_commit': PIN, 'compiler_sha256': binary_hash,
+    **identity,
     'positive': {'fixture': positive.name, 'compiled': True, 'executed': True,
                 'assertions': ['direct borrowed read', 'Arc clone retains allocation', 'consumed clone releases exactly one owner',
                                'BufferDiff consumes a base entity', 'getter returns a retained owning native lease',

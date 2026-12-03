@@ -61,9 +61,9 @@ inactive weak records and runs before allocating another runtime ID. Weak
 records never postpone native destruction. A cloned `MultiBuffer` owns separate
 subscriptions and change-record targets.
 
-`MultiBuffer.read[^a]()` returns `&^a MultiBufferSnapshot`, tied to its receiver.
+`MultiBuffer.read['a]()` returns `&'a MultiBufferSnapshot`, tied to its receiver.
 The cursor, rows, chunks, forward/reverse byte readers, indentation iterator,
-indent continuation, and buffer metadata views carry `[^a]` and `&^a` fields.
+indent continuation, and buffer metadata views carry `['a]` and `&'a` fields.
 These are borrowed views, so their snapshot must remain alive and unchanged.
 `read_synced()` processes pending native changes before borrowing;
 `snapshot()` returns an independent owned clone after sync. The guarded

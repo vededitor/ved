@@ -6,6 +6,7 @@ import json
 import os
 import re
 import subprocess
+from v_toolchain import compiler_identity
 
 ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/'build/editor_items/ownership'
@@ -45,7 +46,7 @@ def check():
     behavior_result=run([str(behavior)],'behavior_run')
     assert behavior_result.returncode==0,behavior_result.stdout+behavior_result.stderr
     tests=re.findall(r'^fn (test_\w+)\(', (ROOT/'editoritems/behavior_test.v').read_text(),re.M)
-    report={'compiler_source_commit':'4309b14acf57bfd2acbff8e1329acf11a3ee33f0','compiler_version':run([COMPILER,'-version'],'compiler_version').stdout.strip(),
+    report={**compiler_identity(COMPILER),
         'flags':FLAGS,'negative_fixtures':negative,'positive_control':{'compiled':True,'executed':True,'exit_code':positive.returncode,'output':positive.stdout.strip()},
         'behavior':{'test_file':'editoritems/behavior_test.v','cases':tests,'compiled':True,'executed':True,'exit_code':behavior_result.returncode}}
     (ROOT/'docs/editor_items_ownership_validation.json').write_text(json.dumps(report,indent=2)+'\n')

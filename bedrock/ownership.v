@@ -84,7 +84,7 @@ pub fn (handle &StateHandle) snapshot() StateSnapshot {
 
 // Explicit lifetime view of an independently-owned snapshot. It cannot escape
 // the snapshot owner; use snapshot.clone() for a retained independent copy.
-pub fn (snapshot &^a StateSnapshot) settings_view[^a]() &^a Settings { return &snapshot.settings }
+pub fn (snapshot &'a StateSnapshot) settings_view['a]() &'a Settings { return &snapshot.settings }
 
 struct TaskControl {
 	finished  arc.Atomic[bool]

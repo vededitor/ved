@@ -6,6 +6,7 @@ import json
 import os
 import re
 import subprocess
+from v_toolchain import compiler_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT/'build/editor_input/ownership'
@@ -74,7 +75,7 @@ probe = {'fixture':str(probe_source.relative_to(ROOT)), 'accepted':probe_result.
          'source_sha256':hashlib.sha256(probe_source.read_bytes()).hexdigest(),
          'mitigation':'Public Text.copy_string returns an owned snapshot; no payload borrow is exposed.'}
 print('Returned Arc payload borrow probe: '+('accepted; avoided by delivered API' if probe['accepted'] else 'rejected by this compiler'), flush=True)
-report = {'compiler_source_commit':'4309b14acf57bfd2acbff8e1329acf11a3ee33f0',
+report = {**compiler_identity(V),
           'flags':FLAGS, 'all_declarations':{'compiled':True,'no_skip_unused':True,'warnings_as_errors':True},
           'behavior':{'groups':test_count,'exit_code':0,'source_sha256':hashlib.sha256(test_source.read_bytes()).hexdigest()},
           'negative_fixtures':records, 'compiler_probes':[probe],
