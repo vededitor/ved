@@ -108,7 +108,14 @@
     "executed": true,
     "exit_code": 0,
     "output": "hoverlinks: all behavior, detachment and resource lifetime checks passed",
-    "binary_sha256": "7f95ca50462f3cb2266761a3b953369586d712cb915a29e448b7c5ab13b1add5"
+    "binary_sha256": "c6b038d78eaf525c978ab59fde729671234f6d5fdfe98f149a1293dadc979ae0"
+  },
+  "foreach_resource_regression": {
+    "fixture": "examples/hover_links/resource_lifetimes.v",
+    "source_sha256": "ec84190624bf10d0512d14f32065c969f496482a62f02dfa04b7b20d23b2ffb8",
+    "status": "passed_exact_native_release_counts_and_weak_expiry",
+    "baseline": "The native target release count was 0 instead of 1 with the published owning foreach loops.",
+    "mitigation": "Indexed borrows for inspection, ordered consuming definition iteration, checked optional smart-casts, and explicit release of consumed picker links."
   },
   "behavioral_coverage": [
     "inclusive text and half-open inlay range containment",
@@ -126,7 +133,8 @@
     "detached work survives editor destruction",
     "picker action dispatch/fallback",
     "split navigation",
-    "same-file exclusion and references fallback"
+    "same-file exclusion and references fallback",
+    "exact target-buffer release through direct reveal, hover, click, picker, action and cached-link loops"
   ],
   "limitations": "Native CRDT/GPUI/linkify/URI/project/executor primitives use deterministic test doubles. These checks verify the translated source algorithms and ownership contracts, not live Zed integration."
 }

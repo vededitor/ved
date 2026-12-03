@@ -15,8 +15,8 @@ fn exclude_current_targets(links &[]HoverLink, buffer &Entity, anchor Anchor, ho
 	mut retained := []HoverLink{}
 	for link in links {
 		if link.kind == .text {
-			if location := link.text {
-				if !exclude_link_to_position(buffer, anchor, &location, host) { continue }
+			if link.text != none {
+				if !exclude_link_to_position(buffer, anchor, link.text, host) { continue }
 			}
 		} else if link.kind == .file && link.file.resolved_path.kind == .project_path {
 			// A file link back to the current buffer is not navigation. Treating it
@@ -129,9 +129,14 @@ pub fn (mut executor ForegroundExecutor) poll_clicks(mut editors []Editor) {
 		}
 		if editors[index].facts().lsp_data_enabled {
 			if !result.failed {
-				for link in result.links {
+				// Rust consumes the returned definitions. Move each location once;
+				// an owning foreach binding would insert an extra Arc clone in V.
+				owned_definitions := result.links
+				mut definitions := owned_definitions
+				for definitions.len > 0 {
+					link := definitions.pop_left()
 					if exclude_link_to_position(&task.buffer, task.anchor, &link, &executor.host) {
-						task.links << HoverLink{ kind: .text, text: link.clone() }
+						task.links << HoverLink{ kind: .text, text: link }
 					}
 				}
 			}
@@ -158,7 +163,10 @@ pub fn (mut editor Editor) open_definition_locations(action &OpenDefinitionLocat
 	snapshot := editor.snapshot()
 	if !c.api.can_resolve(c.id, &snapshot, data.position) { return }
 	mut links := []HoverLink{}
-	for target in data.locations {
+	// The action retains its locations, so borrow each one and make exactly
+	// the explicit shared-owner clone requested by Rust's iter().cloned().
+	for i in 0 .. data.locations.len {
+		target := &data.locations[i]
 		links << HoverLink{ kind: .text, text: LocationLink{ target: target.clone() } }
 	}
 	mut origin := ?NavigationEntry(none)
@@ -170,8 +178,8 @@ pub fn (mut editor Editor) reveal_clicked_links(kind GotoDefinitionKind, links [
 	facts := editor.facts()
 	c := editor.host.core.get()
 	mut all_text := true
-	for link in links {
-		if link.kind != .text {
+	for i in 0 .. links.len {
+		if links[i].kind != .text {
 			all_text = false
 			break
 		}
@@ -180,9 +188,14 @@ pub fn (mut editor Editor) reveal_clicked_links(kind GotoDefinitionKind, links [
 	if _ := c.api.workspace(c.id, &editor.entity) { has_workspace = true }
 	if !split && facts.lsp_data_enabled && has_workspace && facts.results_in_picker && all_text {
 		mut locations := []Location{}
-		for link in links {
-			if text := link.text { locations << text.target.clone() }
+		for i in 0 .. links.len {
+			link := &links[i]
+			if link.text != none { locations << link.text.target.clone() }
 		}
+		// Transfer target ownership to the picker and release the source links,
+		// including origin locations, before scheduling the deferred action.
+		mut consumed_links := links
+		consumed_links.clear()
 		action := new_definition_action(DefinitionLocations{
 			editor:    editor.entity.downgrade()
 			position:  position

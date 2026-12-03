@@ -172,10 +172,12 @@ fn (mut task HoverTask) poll(editor &Editor) bool {
 			links = result.links
 		}
 		snapshot := editor.snapshot()
-		for link in links {
+		document_links := links
+		for i in 0 .. document_links.len {
+			link := &document_links[i]
 			if range := editor.host.map_range(&snapshot, link.range) {
 				task.detected_range = range
-				if target := link.target { task.detected_target = target.clone() }
+				if link.target != none { task.detected_target = link.target.clone() }
 				task.detected_server_id = link.server_id
 				break
 			}
@@ -201,17 +203,7 @@ fn (mut task HoverTask) poll(editor &Editor) bool {
 		task.native[0].finish()
 		task.native.clear()
 		if !result.failed {
-			if task.symbol_range == none {
-				snapshot := editor.snapshot()
-				for link in result.links {
-					if origin := link.origin {
-						if range := editor.host.map_range(&snapshot, origin.range) {
-							task.symbol_range = RangeInEditor{ kind: .text, text: range }
-							break
-						}
-					}
-				}
-			}
+			snapshots := if task.symbol_range == none { [editor.snapshot()] } else { []Snapshot{} }
 			// hover_links.rs adapted L611-L613
 			// Always also collect LSP definitions so that cmd-click
 			// reveals every applicable target (e.g. a position that
@@ -219,7 +211,19 @@ fn (mut task HoverTask) poll(editor &Editor) bool {
 			// end hover_links.rs adapted
 			// Definitions are also collected when a document/URL/file link won.
 			// Cmd-click must reveal every applicable target at the same position.
-			for link in result.links { task.links << HoverLink{ kind: .text, text: link.clone() } }
+			// Consume the source vector in order instead of creating temporary
+			// foreach owners for its Arc-bearing location records.
+			owned_definitions := result.links
+			mut definitions := owned_definitions
+			for definitions.len > 0 {
+				link := definitions.pop_left()
+				if task.symbol_range == none && snapshots.len > 0 && link.origin != none {
+					if range := editor.host.map_range(&snapshots[0], link.origin.range) {
+						task.symbol_range = RangeInEditor{ kind: .text, text: range }
+					}
+				}
+				task.links << HoverLink{ kind: .text, text: link }
+			}
 		}
 		task.stage = .complete
 	}

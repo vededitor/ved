@@ -88,12 +88,19 @@ report = {
                          'mitigation': 'TriggerPoint.anchor returns a scalar Copy Anchor instead of a reference to a field. The Rust selected-file caller only reads it.'},
     'positive_control': {'compiled': True, 'executed': True, 'exit_code': executed.returncode,
                          'output': output.strip(), 'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest()},
+    'foreach_resource_regression': {
+        'fixture': 'examples/hover_links/resource_lifetimes.v',
+        'source_sha256': hashlib.sha256((ROOT / 'examples/hover_links/resource_lifetimes.v').read_bytes()).hexdigest(),
+        'status': 'passed_exact_native_release_counts_and_weak_expiry',
+        'baseline': 'The native target release count was 0 instead of 1 with the published owning foreach loops.',
+        'mitigation': 'Indexed borrows for inspection, ordered consuming definition iteration, checked optional smart-casts, and explicit release of consumed picker links.'},
     'behavioral_coverage': ['inclusive text and half-open inlay range containment', 'Arc action identity and weak expiration',
         'document URI routing', 'candidate punctuation/Markdown ordering', 'UTF-8 and escaped-whitespace byte ranges',
         'URL endpoint, trim and size limits', 'lazy raw-first file resolution and language suffix order',
         'one-based file positions', 'document-link precedence plus definitions', 'word-range and no-result caching',
         'hover task cancellation', 'popover/context-menu scroll precedence', 'detached work survives editor destruction',
-        'picker action dispatch/fallback', 'split navigation', 'same-file exclusion and references fallback'],
+        'picker action dispatch/fallback', 'split navigation', 'same-file exclusion and references fallback',
+        'exact target-buffer release through direct reveal, hover, click, picker, action and cached-link loops'],
     'limitations': 'Native CRDT/GPUI/linkify/URI/project/executor primitives use deterministic test doubles. These checks verify the translated source algorithms and ownership contracts, not live Zed integration.'
 }
 (ROOT / 'docs/hover_links_ownership_validation.json').write_text(json.dumps(report, indent=2) + '\n')

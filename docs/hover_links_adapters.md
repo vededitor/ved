@@ -100,6 +100,22 @@ upgrade sites bind the strong owner and drop it explicitly after each update.
 The runtime checks verify that repeated live-editor polling does not retain an
 editor after its last real owner is dropped.
 
+The pinned compiler also inserts implicit `IClone` copies for owning-array
+`foreach` bindings and can omit their cleanup. Location inspection therefore
+uses indexed borrows, and definition collection consumes the returned locations
+in their original order. Optional fields are inspected through checked
+smart-casts, so a borrowed payload cannot become a temporary owner. Picker
+construction retains the target locations and releases the consumed source
+links before deferring the action. The resource regression observes exactly one
+native target-buffer release through direct navigation, hover collection, click
+refresh, picker dispatch, borrowed action locations and cached-link filtering;
+it also checks weak-reference expiry. These changes preserve shared allocation
+identity without changing the compiler or disabling ownership checks.
+
+Native navigation and action callbacks receive owning arguments. They must
+consume those arguments or retain them for asynchronous work; the synchronous
+test adapters explicitly release them once their work is complete.
+
 ## Reproduction
 
 Set `V_COMPILER` to an unmodified ownership-enabled compiler, then run:

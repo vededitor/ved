@@ -4,48 +4,49 @@ module main
 import hoverlinks as hl
 
 __global (
-	text_data                 string
-	suffixes                  []string
-	existing_path             string
-	last_path                 string
-	resolved_paths            []string
-	parse_calls               int
-	url_calls                 int
-	doc_calls                 int
-	definition_calls          int
-	highlight_calls           int
-	clear_calls               int
-	selection_begins          int
-	selection_ends            int
-	navigation_calls          int
-	navigation_link_count     int
-	navigation_split          bool
-	reference_calls           int
-	propagations              int
-	dispatched                int
-	released_tasks            int
-	cancelled_tasks           int
-	released_entities         int
-	last_goto_row             u32
-	last_goto_column          u32
-	last_scrolled             u64
-	last_kind                 hl.GotoDefinitionKind
-	last_highlight            hl.RangeInEditor
-	facts_data                hl.EditorFacts
-	provider_enabled          bool
-	workspace_id              u64
-	doc_enabled               bool
-	doc_ready                 bool
-	doc_target                string
-	doc_has_range             bool
-	definitions_ready         bool
-	definitions_have_target   bool
-	definitions_have_origin   bool
-	definitions_target_buffer u64
-	navigation_ready          bool
-	navigation_succeeded      bool
-	action_available          bool
-	popover_enabled           bool
+	text_data                  string
+	suffixes                   []string
+	existing_path              string
+	last_path                  string
+	resolved_paths             []string
+	parse_calls                int
+	url_calls                  int
+	doc_calls                  int
+	definition_calls           int
+	highlight_calls            int
+	clear_calls                int
+	selection_begins           int
+	selection_ends             int
+	navigation_calls           int
+	navigation_link_count      int
+	navigation_split           bool
+	reference_calls            int
+	propagations               int
+	dispatched                 int
+	released_tasks             int
+	cancelled_tasks            int
+	released_entities          int
+	definition_target_releases int
+	last_goto_row              u32
+	last_goto_column           u32
+	last_scrolled              u64
+	last_kind                  hl.GotoDefinitionKind
+	last_highlight             hl.RangeInEditor
+	facts_data                 hl.EditorFacts
+	provider_enabled           bool
+	workspace_id               u64
+	doc_enabled                bool
+	doc_ready                  bool
+	doc_target                 string
+	doc_has_range              bool
+	definitions_ready          bool
+	definitions_have_target    bool
+	definitions_have_origin    bool
+	definitions_target_buffer  u64
+	navigation_ready           bool
+	navigation_succeeded       bool
+	action_available           bool
+	popover_enabled            bool
 )
 
 fn reset() {
@@ -71,6 +72,7 @@ fn reset() {
 	released_tasks = 0
 	cancelled_tasks = 0
 	released_entities = 0
+	definition_target_releases = 0
 	last_scrolled = 0
 	facts_data = hl.EditorFacts{ cursor_visible: true, lsp_data_enabled: true, selection_head: anchor(3) }
 	provider_enabled = false
@@ -336,6 +338,10 @@ fn navigate(_ u64, _ &hl.Entity, _ hl.GotoDefinitionKind, links []hl.HoverLink, 
 	navigation_calls++
 	navigation_link_count = links.len
 	navigation_split = split
+	// The native adapter owns the transferred links. This synchronous test
+	// adapter completes their use immediately, before returning its ready task.
+	mut consumed_links := links
+	consumed_links.clear()
 	return hl.NativeTask{ id: 500 }
 }
 
@@ -352,7 +358,11 @@ fn focus_handle(_ u64, _ &hl.Entity) hl.Entity {
 	return h.adopt_entity(2001)
 }
 
-fn dispatch_action(_ u64, _ &hl.Entity, _ hl.OpenDefinitionLocations) { dispatched++ }
+fn dispatch_action(_ u64, _ &hl.Entity, action hl.OpenDefinitionLocations) {
+	dispatched++
+	mut consumed_action := action
+	consumed_action.drop()
+}
 
 fn propagate(_ u64, _ &hl.Entity) { propagations++ }
 
@@ -384,7 +394,10 @@ fn release_task(_ u64, _ u64, cancel bool) {
 	if cancel { cancelled_tasks++ } else { released_tasks++ }
 }
 
-fn release_entity(_ u64, _ u64) { released_entities++ }
+fn release_entity(_ u64, id u64) {
+	released_entities++
+	if id == 9 { definition_target_releases++ }
+}
 
 fn test_ranges_and_actions() {
 	reset()
@@ -607,6 +620,7 @@ fn main() {
 	test_hover_priority_cache_and_cancellation()
 	test_click_refresh_picker_and_detachment()
 	test_shared_lifetime()
+	test_foreach_resource_lifetimes()
 	println('hoverlinks: all behavior, detachment and resource lifetime checks passed')
 }
 
