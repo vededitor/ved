@@ -129,6 +129,7 @@ def record(path):
         line=masked[:m.start()].count('\n')+1
         macros.append({'source_line':line,'rust_name':m[1]+'!',**mapped(line)})
     ownership=('Move captures become owned MatchJob snapshots, Task tickets or render plans. '
+        'Task repository captures exist only for create/change/delete branch; create-remote and loader tasks own the returned receiver without retaining the initiating entity. DetachedTaskCaptures transfers the Host and the actual capture set; failed detachment preserves the original task. '
         'Repository/focus/selection-callback captures use explicit Arc-backed Entity clones; '
         'workspace and tooltip references use generation-safe native WeakEntity leases. '
         'Scoped predicate and layout reads borrow; retained UI bindings own their lease arrays. '
@@ -145,10 +146,10 @@ def record(path):
             'adaptation':'Scalar enums retain value copying, equality and enum formatting; owned Branch/Entry/Text/context snapshots implement IClone; Entry has structural equality including its branch and highlighted positions. PickerState uses a tag with a separately owned URL and is inspected without consuming the delegate. Retained native captures clone Arc identity rather than underlying UI state.'})
     write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':'branchpicker','functions':functions,'macros':macros,'closures':closures,'async_blocks':asyncs,'derives':derives,
         'ownership_adaptations':{'mode':'Unmodified V -ownership; no unsafe blocks or ownership-checker bypasses.',
-            'owners':'BranchList, MatchJob, MatchResult, Task and Subscription are unique owners. Arrays, maps and strings retain inferred owned destruction.',
+            'owners':'BranchList, MatchJob, MatchResult, Task, DetachedTaskCaptures and Subscription are unique owners. Arrays, maps and strings retain inferred owned destruction.',
             'shared':'Entity and Host clones share real sync.arc allocations. Selection callbacks retain their original capture token; WeakEntity uses native identity plus generation.',
             'borrows':'Accessors and predicates borrow receivers through &. Entry.as_branch returns an independent owning Branch snapshot because the pinned compiler accepted an optional receiver-linked reference escaping local storage; the removed borrowing API and accepted probe are documented. Async/render boundaries also use owning snapshots.',
-            'async':'MatchJob captures snapshot/filter/selection before matching. finish_update reads the current state and restore selection. Default loaders start independently. Unique Task drop cancels unfinished work; detach transfers native ownership exactly once. The native await bridge runs serialized without mutable reentry.',
+            'async':'MatchJob captures snapshot/filter/selection before matching. finish_update reads the current state and restore selection. Default loaders start independently. Task retains a repository Entity only for create/change/delete branch; create-remote/default-branch/remote-URL tasks own only their receivers. DetachedTaskCaptures transfers the Host plus actual per-operation Entity captures; failure leaves the original Task cancellable. Unique Task drop cancels unfinished work; detach transfers native ownership exactly once. The native await bridge runs serialized without mutable reentry.',
             'render':'UiNode owns exact layout choices and action bindings, including cloned focus/picker leases. The host provides GPUI layout/render primitives and dispatches bindings into the V methods.'}})
     cargo=path.parents[1]/'Cargo.toml'
     cargo_raw=cargo.read_bytes()

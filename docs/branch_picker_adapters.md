@@ -64,18 +64,36 @@ and uses a generation-safe weak target ID. Dropping a subscription unregisters i
 
 ## Async boundaries
 
-`start_operation` starts real native work and returns a unique receiver ticket.
-Its request preserves operation kind, remote/force flags, name/URL and optional
-base. Native work must independently retain its repository and request data. V
-also holds a repository Arc while it owns the ticket. Thus native detachment
-remains safe after V releases its own lease.
+`start_operation` borrows the live repository while starting real native work and
+returns a unique receiver ticket. Its request preserves operation kind,
+remote/force flags, name/URL and optional base. The receiver owns its request data
+and the dependencies required by that external operation; the adapter must not
+add an unconditional GPUI repository retain. The selected Rust file has two
+different capture lifetimes, preserved explicitly in V:
+
+| Operation | Selected-file repository capture |
+|---|---|
+| Create branch, change branch, delete branch | An Entity Arc remains owned by the task through its await or cancellation. |
+| Create remote, load default branch, load remote URLs | Only the returned receiver is retained. The initiating Entity is borrowed while starting the request. |
+
+An independently owned receiver may therefore outlive the initiating repository
+entity when the underlying external operation does not itself need that entity.
+The list and deletion continuation retain their own repository owners separately,
+just as the Rust delegate and deletion future do.
 
 `await_operation` resolves the actual receiver. Its outer `!` is an entity/update/
 receiver failure; `OperationReply.error_text` is the inner Git failure. Only the
 latter participates in force-delete retry. Drop cancels unjoined work and releases
-the ticket once; completed work is released without cancellation. `detach_task`
-consumes the native ticket, handles the provided error-title/detail policy, and
-owns eventual cleanup. It must retain what it needs before returning.
+the ticket once; completed work is released without cancellation. Completion also
+releases the task's selected-file repository captures. `detach_task` receives an
+owning `DetachedTaskCaptures` containing the Host and the exact zero-or-one Entity
+capture set. On success it consumes the native ticket, handles the provided
+error-title/detail policy, and owns eventual ticket/capture cleanup. The retained
+Host keeps its callback context alive until detached work finishes, even for
+receiver-only tasks. The attempted transfer receives cloned shared captures;
+failure must dispose that attempted transfer without consuming the ticket, so
+the original Task remains owned and cancellable. No borrowed V references may
+be retained by the detached executor.
 
 V exposes mutable one-shot `wait`/`detach` methods rather than Rust's consuming task
 methods. Both reject an already completed/detached state before a native call.

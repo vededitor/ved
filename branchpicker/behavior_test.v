@@ -14,6 +14,8 @@ mut:
 	generation            map[string]int
 	weak                  map[u64]WeakRecord
 	tasks                 map[u64]Operation
+	defer_detached        bool
+	fail_detach           bool
 	next_id               u64 = 5000
 	branches              []Branch
 	active                []Branch
@@ -42,7 +44,10 @@ mut:
 	hover                 HoverState
 }
 
-__global fixture TestFixture
+__global (
+	fixture                TestFixture
+	detached_task_captures = map[u64]DetachedTaskCaptures{}
+)
 
 fn fixture_retain(_ u64, kind EntityKind, id u64) ! {
 	key := '${kind}:${id}'
@@ -114,14 +119,18 @@ fn fixture_start(_ u64, operation &Operation) !u64 {
 	ticket := if fixture.zero_ticket { u64(0) } else { fixture.next_id }
 	fixture.zero_ticket = false
 	fixture.tasks[ticket] = operation.clone()
-	// The native scheduler owns a repository reference independently of the V ticket.
-	fixture_retain(0, .repository, operation.repository)!
+	// Entity.update borrows a live repository while starting the native request.
+	// The returned test receiver owns its operation data, not the GPUI entity.
+	assert fixture.refs['repository:${operation.repository}'] > 0
 	return ticket
 }
 
 fn fixture_await(_ u64, ticket u64) !OperationReply {
 	if ticket !in fixture.tasks { return error('missing test task') }
 	operation := fixture.tasks[ticket].clone()
+	if operation.kind in [.create_branch, .change_branch, .delete_branch] {
+		assert fixture.refs['repository:${operation.repository}'] > 0
+	}
 	fixture.tasks_waited++
 	match operation.kind {
 		.default_branch { return OperationReply{ default_branch: some_text('main') } }
@@ -147,17 +156,27 @@ fn fixture_cancel(_ u64, _ u64) { fixture.tasks_cancelled++ }
 
 fn fixture_release_task(_ u64, ticket u64) {
 	if ticket !in fixture.tasks { panic('task released twice') }
-	operation := fixture.tasks[ticket].clone()
-	fixture_release(0, .repository, operation.repository)
 	fixture.tasks.delete(ticket)
 	fixture.tasks_released++
 }
 
-fn fixture_detach(_ u64, ticket u64, title &string, _ bool) ! {
-	assert title.len > 0
-	fixture.tasks_detached++
-	// This deterministic executor completes detached work now and releases its lease.
+fn fixture_finish_detached(ticket u64) {
+	assert ticket in detached_task_captures
 	fixture_release_task(0, ticket)
+	detached_task_captures.delete(ticket)
+}
+
+fn fixture_detach(_ u64, ticket u64, captures DetachedTaskCaptures, title &string, _ bool) ! {
+	assert title.len > 0
+	if fixture.fail_detach {
+		mut rejected := captures
+		defer { rejected.drop() }
+		return error('detached executor unavailable')
+	}
+	fixture.tasks_detached++
+	detached_task_captures[ticket] = captures
+	// Most fixtures finish immediately; the lifetime fixture delays completion.
+	if !fixture.defer_detached { fixture_finish_detached(ticket) }
 }
 
 fn fixture_prompt(_ u64, message &string, buttons &[]string) !int {
@@ -397,6 +416,71 @@ fn test_one_shot_tasks_and_cancellation() {
 	assert fixture.tasks_started == 4 && fixture.tasks_released == 4 && fixture.tasks_cancelled == 2
 	assert fixture.retains == fixture.releases && fixture.host_releases == 1
 	println('branchpicker: repeated join/detach rejected, unjoined work cancelled, detached task transferred exactly once passed')
+}
+
+fn task_after_repository_scope(kind OperationKind, id u64) Task {
+	mut host := new_host(1, fixture_api())
+	defer { host.drop() }
+	mut repository := retain_entity(&host, .repository, id) or { panic(err) }
+	defer { repository.drop() }
+	return start_task(&host, &repository, Operation{ kind: kind, repository: id }) or { panic(err) }
+}
+
+fn test_task_repository_capture_boundaries() {
+	assert detached_task_captures.len == 0
+	fixture = TestFixture{}
+	mut id := u64(100)
+	for kind in [OperationKind.default_branch, .remote_urls, .create_remote] {
+		id++
+		mut task := task_after_repository_scope(kind, id)
+		assert fixture.refs['repository:${id}'] == 0
+		assert task.repository_captures.len == 0
+		task.wait() or { panic(err) }
+		task.drop()
+	}
+	for kind in [OperationKind.create_branch, .change_branch, .delete_branch] {
+		id++
+		mut task := task_after_repository_scope(kind, id)
+		assert fixture.refs['repository:${id}'] == 1
+		assert task.repository_captures.len == 1
+		task.wait() or { panic(err) }
+		assert fixture.refs['repository:${id}'] == 0
+		task.drop()
+	}
+	fixture.defer_detached = true
+	for kind in [OperationKind.create_remote, .create_branch] {
+		id++
+		mut task := task_after_repository_scope(kind, id)
+		ticket := task.ticket
+		host_releases := fixture.host_releases
+		expected_captures := if kind == .create_branch { 1 } else { 0 }
+		title := 'retained source captures'
+		task.detach(&title, false) or { panic(err) }
+		task.drop()
+		assert fixture.refs['repository:${id}'] == expected_captures
+		assert detached_task_captures[ticket].repositories.len == expected_captures
+		assert fixture.host_releases == host_releases
+		fixture_finish_detached(ticket)
+		assert fixture.refs['repository:${id}'] == 0
+		assert fixture.host_releases == host_releases + 1
+	}
+	fixture.fail_detach = true
+	id++
+	mut task := task_after_repository_scope(.create_branch, id)
+	title := 'failed transfer preserves task'
+	mut rejected := false
+	task.detach(&title, false) or {
+		assert err.msg() == 'detached executor unavailable'
+		rejected = true
+	}
+	assert rejected && !task.detached && fixture.refs['repository:${id}'] == 1
+	assert detached_task_captures.len == 0
+	task.drop()
+	assert fixture.refs['repository:${id}'] == 0
+	assert fixture.tasks_started == 9 && fixture.tasks_released == 9
+	assert fixture.tasks_waited == 6 && fixture.tasks_cancelled == 1
+	assert fixture.retains == fixture.releases && fixture.host_releases == 9
+	println('branchpicker: receiver-only tasks release initiating repositories, source captures and hosts survive detachment, failed transfer cancels safely passed')
 }
 
 fn run_confirm_and_render() {

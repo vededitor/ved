@@ -10,13 +10,13 @@
     "ownership": true,
     "gc": "none",
     "no_skip_unused": true,
-    "shared_library_sha256": "915c761ed56189211ef19b5eb68abddba43040010f3dc3ce7bb50384ea06a639",
+    "shared_library_sha256": "99f3ee3f2fc97d84d8f06f2599ae119403ed0b7f1f2a10ef19627a8640604a80",
     "exit_code": 0
   },
   "behavior": {
-    "suites": 6,
+    "suites": 7,
     "exit_code": 0,
-    "log_sha256": "1df53d7404aac818609d11de5f98d32121d08adf9c162dfacd6fe206e25e4e8f",
+    "log_sha256": "aabbec9d7e09b055fb2077f4ec12f77a03dfa846d4bcb0af38acac069a658f65",
     "checks": [
       "stable ordering and tracked upstreams",
       "filtering and owning snapshots",
@@ -24,8 +24,10 @@
       "delete retry/cancel and exact native resource balance",
       "one-shot tasks, cancellation, detachment and zero ticket",
       "render retirement and timestamp fallback",
-      "generation-safe weak identity"
-    ]
+      "generation-safe weak identity",
+      "per-operation repository captures, receiver-only lifetime, detached Host transfer and failed detach cleanup"
+    ],
+    "fixture_sha256": "e638c431cf5a38b610a6679ca30d2bf2944836a63f3487c77d45f5ecfd83b248"
   },
   "ownership": {
     "command": "bash scripts/check_branch_picker_ownership.sh",
@@ -37,8 +39,8 @@
     "command": "bash scripts/sanitize_ranks_77_87_99.sh branchpicker",
     "exit_code": 0,
     "options": "detect_leaks=0:halt_on_error=1",
-    "log_sha256": "1df53d7404aac818609d11de5f98d32121d08adf9c162dfacd6fe206e25e4e8f",
-    "scope": "Invalid accesses and frees in all six behavior suites; native-reference balance is asserted separately. This is not a leak-freedom claim."
+    "log_sha256": "aabbec9d7e09b055fb2077f4ec12f77a03dfa846d4bcb0af38acac069a658f65",
+    "scope": "Invalid accesses and frees in all seven behavior suites; native-reference balance is asserted separately. This is not a leak-freedom claim."
   },
   "source_audit": {
     "command": "python3 scripts/audit_ranks_77_87_99.py /path/to/pinned/zed --module branchpicker",
@@ -58,7 +60,7 @@
   },
   "production_source_sha256": {
     "branchpicker/actions.v": "9d7a88e6fd14d7d332bcca979bf0db3d9574dfdcd8a4d7c78d6ecfb54cf5c949",
-    "branchpicker/native.v": "98e9790b3a6a0d6eab88976c5c1de88a2064c8e0e934fb0829b2a35c2b116644",
+    "branchpicker/native.v": "845c320a9d94f508ebc9036c0a6451a39e6fdfc86cad5c61bd4241152208f93c",
     "branchpicker/picker.v": "1f882f899c2390cd2b52f04d6ef61f4eb62243d5e6c12cc2783bee8a4c67a3af",
     "branchpicker/render.v": "312a37338cae5079fc9db8d9c620b57a7d6c950b17a33a2e39e59aa6a57cd85f",
     "branchpicker/source_comments.v": "30710e2e26c9978488f68e86d55557820b694a36c9db444349d2e12eb27a95eb",

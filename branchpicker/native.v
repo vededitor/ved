@@ -124,17 +124,17 @@ pub:
 	repository_snapshot         fn (u64, u64) !RepositorySnapshot         = missing_snapshot
 	create_picker               fn (u64, u64, f32, bool) !PickerIdentity  = missing_picker
 	subscribe                   fn (u64, u64, u64, SubscriptionKind) !u64 = missing_subscribe
-	release_subscription        fn (u64, u64)                                      = missing_release
-	notify                      fn (u64, u64, &Notice) !                           = missing_notice
-	global_filter               fn (u64) !BranchFilter                             = missing_global_filter
-	set_global_filter           fn (u64, BranchFilter) !                           = missing_set_filter
-	start_operation             fn (u64, &Operation) !u64                          = missing_start
-	await_operation             fn (u64, u64) !OperationReply                      = missing_await
-	cancel_task                 fn (u64, u64)                                      = missing_release
-	release_task                fn (u64, u64)                                      = missing_release
-	detach_task                 fn (u64, u64, &string, bool) !                     = missing_detach
-	prompt                      fn (u64, &string, &[]string) !int                  = missing_prompt
-	select_branch               fn (u64, u64, Branch) !                            = missing_select
+	release_subscription        fn (u64, u64)                                        = missing_release
+	notify                      fn (u64, u64, &Notice) !                             = missing_notice
+	global_filter               fn (u64) !BranchFilter                               = missing_global_filter
+	set_global_filter           fn (u64, BranchFilter) !                             = missing_set_filter
+	start_operation             fn (u64, &Operation) !u64                            = missing_start
+	await_operation             fn (u64, u64) !OperationReply                        = missing_await
+	cancel_task                 fn (u64, u64)                                        = missing_release
+	release_task                fn (u64, u64)                                        = missing_release
+	detach_task                 fn (u64, u64, DetachedTaskCaptures, &string, bool) ! = missing_detach
+	prompt                      fn (u64, &string, &[]string) !int                    = missing_prompt
+	select_branch               fn (u64, u64, Branch) ! = missing_select
 	fuzzy_match                 fn (u64, &[]Candidate, &string, int) ![]FuzzyMatch = missing_fuzzy
 	normalize_branch_name       fn (u64, &string) !string           = missing_normalize
 	valid_url                   fn (u64, &string) !bool             = missing_url
@@ -270,24 +270,42 @@ pub fn (mut subscription Subscription) drop() {
 	subscription.host.drop()
 }
 
-// A native task is uniquely owned and holds the repository alive until joined,
-// cancelled, or transferred to the native detached-task executor.
+// The detached executor owns its host and exactly the entity captures retained
+// by the Rust future. Receiver-only requests do not retain the initiating entity.
+pub struct DetachedTaskCaptures implements Owned, Drop {
+	host Host
+pub mut:
+	repositories []Entity
+}
+
+@[markused]
+pub fn (mut captures DetachedTaskCaptures) drop() {
+	captures.repositories = []Entity{}
+	captures.host.drop()
+}
+
+// Rust create/change/delete futures own a repository capture. Remote creation
+// and initial loaders instead own only the receiver returned by Entity.update.
 pub struct Task implements Owned, Drop {
-	host       Host
-	repository Entity
+	host Host
 pub:
 	kind   OperationKind
 	ticket u64
 mut:
-	complete bool
-	detached bool
-	released bool
+	repository_captures []Entity
+	complete            bool
+	detached            bool
+	released            bool
 }
 
 fn start_task(host &Host, repository &Entity, operation Operation) !Task {
 	core := host.core.get()
 	ticket := core.api.start_operation(core.id, &operation)!
-	return Task{ host: host.clone(), repository: repository.clone(), kind: operation.kind, ticket: ticket }
+	mut captures := []Entity{}
+	if operation.kind in [.create_branch, .change_branch, .delete_branch] {
+		captures << repository.clone()
+	}
+	return Task{ host: host.clone(), repository_captures: captures, kind: operation.kind, ticket: ticket }
 }
 
 pub fn (mut task Task) wait() !OperationReply {
@@ -297,9 +315,11 @@ pub fn (mut task Task) wait() !OperationReply {
 	core := task.host.core.get()
 	reply := core.api.await_operation(core.id, task.ticket) or {
 		task.complete = true
+		task.repository_captures = []Entity{}
 		return err
 	}
 	task.complete = true
+	task.repository_captures = []Entity{}
 	return reply
 }
 
@@ -308,10 +328,12 @@ pub fn (mut task Task) detach(error_title &string, show_details bool) ! {
 		return error('branch-picker task has already been consumed')
 	}
 	core := task.host.core.get()
-	// detach_task must retain its own native repository and request data before
-	// this V task releases its strong lease; the receiver is consumed exactly once.
-	core.api.detach_task(core.id, task.ticket, error_title, show_details)!
+	// The attempted transfer owns cloned captures and the host. Until success,
+	// the original task keeps its captures and remains cancellable on failure.
+	captures := DetachedTaskCaptures{ host: task.host.clone(), repositories: task.repository_captures.clone() }
+	core.api.detach_task(core.id, task.ticket, captures, error_title, show_details)!
 	task.detached = true
+	task.repository_captures = []Entity{}
 }
 
 @[markused]
@@ -323,7 +345,7 @@ pub fn (mut task Task) drop() {
 		core.api.release_task(core.id, task.ticket)
 	}
 	task.released = true
-	task.repository.drop()
+	task.repository_captures = []Entity{}
 	task.host.drop()
 }
 
@@ -395,7 +417,9 @@ fn missing_await(_ u64, _ u64) !OperationReply {
 	return error('missing asynchronous receiver adapter')
 }
 
-fn missing_detach(_ u64, _ u64, _ &string, _ bool) ! {
+fn missing_detach(_ u64, _ u64, captures DetachedTaskCaptures, _ &string, _ bool) ! {
+	mut owned := captures
+	defer { owned.drop() }
 	return error('missing GPUI detached-task adapter')
 }
 
