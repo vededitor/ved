@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-03",
+  "repository": "https://github.com/vlang/zed.v",
+  "branch": "main",
+  "selection_base_commit": "e14f6f445ab8606518dcc52566d3d551434cb69f",
+  "upstream_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "selection": {
+    "rank_file": "top50.txt",
+    "ranked_entries": 100,
+    "chosen_ranks": [
+      35,
+      37,
+      73
+    ],
+    "reason": "The first three ranked production sources without existing translations at selection time."
+  },
+  "ports": [
+    {
+      "rank": 35,
+      "module": "terminalcore",
+      "source": "crates/terminal/src/terminal.rs",
+      "source_sha256": "fe9a378dc60a5d5fdc060ae8aa427c9d9b8fca39ca98e926c207a01ff03eae96",
+      "license": "GPL-3.0-or-later",
+      "production_function_bodies": 161,
+      "interface_declarations": 0,
+      "excluded_test_helpers": 3,
+      "comments": 255,
+      "production_sections": [
+        [
+          1,
+          554
+        ],
+        [
+          609,
+          3673
+        ]
+      ],
+      "v_sources_sha256": "15b5ee60826b37ca8b404be9a3551f07348fa710a2f7760e559cace49dfc6deb",
+      "validation_record": "docs/terminal_core_ownership_validation.json",
+      "validation_record_sha256": "bf27e77d0f50cf822d57eb9bc834bb2b9929d673f11ff0f7a30ca0409407535d",
+      "native_library_sha256": "b8d8a5e15de2262f30471f1b0cd1adb3718e5df2bcfad04129d2e91b53a400fd",
+      "behavior_binary_sha256": "d4aaf638d2eca46167f73699b66faaee1aa7ab5eca1efa6e81d04f40919e23df",
+      "verified_move_borrow_rejections": 5,
+      "accepted_compiler_gap_probes": 2,
+      "behavior_result": "terminalcore: ANSI, Unicode commands, bounds, handshakes, CWD history, exits, resource release, gestures and subprocess checks passed"
+    },
+    {
+      "rank": 37,
+      "module": "gpuidiv",
+      "source": "crates/gpui/src/elements/div.rs",
+      "source_sha256": "3b3c61655357fe87015b447dc3ec02a37e9941296203aeef20bdf7009d340100",
+      "license": "Apache-2.0",
+      "production_function_bodies": 210,
+      "interface_declarations": 1,
+      "excluded_test_helpers": 0,
+      "comments": 688,
+      "production_sections": [
+        [
+          1,
+          4538
+        ]
+      ],
+      "v_sources_sha256": "d05f0914952a77210d994275f53605a24d33248e9ab02decb49310628802321f",
+      "validation_record": "docs/gpui_div_ownership_validation.json",
+      "validation_record_sha256": "bd3873294737ca92102c50054c5bf2d74ccfbc9ae76b845c6fbbd1245bd47979",
+      "native_library_sha256": "be8cfec7fa25de83797e345c0e7eb1f4b97800410f3eda8e7b03166bca4aaeb6",
+      "behavior_binary_sha256": "86d8516ed1bb0ced9b0566e89dedfce33cd0a165eb8fc12203615c9634ab9d7a",
+      "verified_move_borrow_rejections": 4,
+      "accepted_compiler_gap_probes": 0,
+      "behavior_result": "gpuidiv: ownership, first-frame scrolling, percentage padding and rounding passed\ngpuidiv: public read snapshots survive their source builder passed\ngpuidiv: consuming builders, layout ordering, ARIA, clicks, focus ABA and hover passed\ngpuidiv: drag threshold, retained payloads, drop transfer and scroll-axis locking passed\ngpuidiv: delayed tooltip show/hide, cancellation, hoverable reentry and long press passed\ngpuidiv: weak timer owner destruction cancels deferred callbacks passed\ngpuidiv: all behavioral and ownership checks passed"
+    },
+    {
+      "rank": 73,
+      "module": "textbuffer",
+      "source": "crates/text/src/text.rs",
+      "source_sha256": "638b1357f31b77c2fb9d7acf4d1e4dcbfb19fecc81b261702a4e3badae0bb91a",
+      "license": "GPL-3.0-or-later",
+      "production_function_bodies": 268,
+      "interface_declarations": 6,
+      "excluded_test_helpers": 7,
+      "comments": 95,
+      "production_sections": [
+        [
+          1,
+          3885
+        ]
+      ],
+      "v_sources_sha256": "180e40e3a134827380ce73b6a7ebc6ce1980857a63ba47e06d55a7f94c7818ea",
+      "validation_record": "docs/text_buffer_ownership_validation.json",
+      "validation_record_sha256": "c2b41fe539fa6b5d6a86501117358de663a5963426f355fe9068d295c8328ee7",
+      "native_library_sha256": "96eb13156d96717c19d17d097e91eef517fe0ae5430996d6d650847b946da060",
+      "behavior_binary_sha256": "d96be9357d2567ef7f7fc3541ba4812cb747004b31d52925019d2462c7ea53ee",
+      "verified_move_borrow_rejections": 7,
+      "accepted_compiler_gap_probes": 2,
+      "behavior_result": "textbuffer: CRDT convergence, deferred operations, undo, anchors, history, Unicode and ownership checks passed"
+    }
+  ],
+  "source_coverage_totals": {
+    "async_blocks": 9,
+    "closures": 265,
+    "comments": 1038,
+    "derives": 69,
+    "excluded_helpers": 10,
+    "interface_declarations": 7,
+    "macros": 112,
+    "production_bodies": 639
+  },
+  "repository_inventory": {
+    "source_files": 90,
+    "modules": 89,
+    "includes_concurrent_main_work": true
+  },
+  "verification": {
+    "pinned_source_function_comment_capture_audit": "passed",
+    "repository_translation_inventory": "passed",
+    "native_whole_module_builds": 3,
+    "executed_behavior_programs": 3,
+    "verified_move_borrow_rejections": 16,
+    "separate_strict_unsafe_registration_boundaries": 2,
+    "accepted_compiler_gap_probes_not_executed": 4,
+    "v_format_verification": "passed",
+    "shared_python_shell_yaml_json_syntax": "passed",
+    "compiler_source_modified": false,
+    "toolchain_record": "docs/ranks_35_37_73_toolchain.json",
+    "commands": [
+      "python3 scripts/audit_ranks_35_37_73.py /path/to/pinned/zed",
+      "python3 scripts/check_translation.py",
+      "V_COMPILER=/path/to/v/v_ownership python3 scripts/check_terminal_core_ownership.py",
+      "V_COMPILER=/path/to/v/v_ownership python3 scripts/check_gpui_div_ownership.py",
+      "V_COMPILER=/path/to/v/v_ownership python3 scripts/check_text_buffer_ownership.py"
+    ]
+  },
+  "ownership_adaptations": [
+    "Owning parameters and builders consume values; synchronous read helpers borrow.",
+    "Shared resources use sync.arc strong/weak owners; retained continuations own their captures.",
+    "Public field accessors and text iterators use owning snapshots where returned loans are not enforced.",
+    "Native callback registration has a private wrapper and explicit unsafe constructor; -W enforces its diagnostic.",
+    "Custom destructors and affected nested/option-bound owners receive explicit checked cleanup."
+  ],
+  "scope_and_limits": [
+    "All selected-file production functions/comments are mapped; inline tests and test-support helpers follow top50.txt exclusions.",
+    "Source coverage is not a proof of behavioral equivalence. The complete Zed editor/native GUI was not built.",
+    "Alacritty, real PTY/process IO, GPUI/Taffy/AccessKit and other missing modules remain typed dependency adapters.",
+    "Text Rope/SumTree adapters use UTF-8 strings and ordered arrays; asymptotic costs and allocation sharing differ.",
+    "Under -gc none, internal shared wrappers and empty map headers created by reset-based cleanup remain allocated. Payload/native-owner cleanup is verified; complete allocator-level reclamation is not claimed."
+  ],
+  "publication": {
+    "method": "GitHub Git data API with fast-forward updates and expected-head checks; remote trees matched the staged local trees.",
+    "published_commits_before_integration": [
+      "590daddf62ea183332ea82137c9b9699f4e45632 Translate rank 37 GPUI Div with V ownership",
+      "f5e4dea1c646b236e04d14288387f0056133886a Release retained text buffer owners and enforce strict ownership checks",
+      "a29b6139e1e11eb8587cf86efbec09861f8636b6 Translate rank 77 branch picker with V ownership",
+      "054ee5d8554317ae669eb901387d77edfb9b5317 Translate rank 35 terminal core with V ownership",
+      "3e5c2a67890496bb70c51a3d090e929a2d7a4ccb Translate rank 73 text buffer with V ownership"
+    ],
+    "preserved_concurrent_commit": "a29b6139e1e11eb8587cf86efbec09861f8636b6",
+    "integration_note": "This record, shared inventory/build scripts and CI are published in the following integration commit."
+  }
+}

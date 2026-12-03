@@ -1,0 +1,73 @@
+{
+  "compiler_repository": "https://github.com/vlang/v",
+  "compiler_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "compiler_version": "V 0.5.2 1c628f9",
+  "compiler_source_modified": false,
+  "ownership_reference": "https://github.com/vlang/v/blob/1c628f974fe710dfee5afe7712f96834e50b2dfe/doc/ownership.md",
+  "ownership_reference_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190",
+  "bootstrap_vc_commit": "3f67d2da1a2a220fc0a9ca0ec5ca735230f460cc",
+  "bootstrap_tcc_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+  "regular_compiler_binary_sha256": "f75c6e76ca1bb10bfc829a5255ca7ea487c8765531226c23dae8cb1f07b45f74",
+  "ownership_compiler_binary_sha256": "89d0fae46b5cd19bb8727dc7ae83c5474440fd5e0e5174827438f3a7bf95af2d",
+  "c_compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "program_flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "whole_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "compiler_controls": {
+    "borrow_then_consume": {
+      "compiled": true,
+      "executed": true,
+      "exit_code": 0
+    },
+    "use_after_move": {
+      "rejected": true,
+      "exit_code": 1,
+      "diagnostic": "use of moved value: `value`; value moved into function `take`"
+    }
+  },
+  "bootstrap_commands": [
+    "mkdir -p tmp",
+    "TMPDIR=$PWD/tmp make -j2",
+    "TMPDIR=$PWD/tmp ./v -no-parallel -gc none -cc tcc -d ownership -o v_ownership cmd/v"
+  ],
+  "notes": [
+    "The current V master revision was fetched and built successfully with the repository's make bootstrap.",
+    "The ownership-enabled compiler was built from the same unmodified source revision.",
+    "Validation uses the direct v_ownership binary with -ownership to avoid rebuilding that binary for each -nocache invocation.",
+    "Program builds use GCC and -gc none; scope destruction must therefore come from ownership cleanup rather than garbage collection.",
+    "Build artifacts and temporary files stay outside the committed source. No ownership checker bypasses or compiler source patches are used.",
+    "Supported port builds use -W because this compiler otherwise diagnoses unsafe registration outside an unsafe block only as a warning. Actual move/borrow rejections and callback/compiler gaps are recorded separately."
+  ],
+  "compiler_controls_flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "known_compiler_limitations": [
+    "Some returned-field, returned-local and iterator references are accepted across invalid owner lifetimes; public getters/iterators use owning values instead.",
+    "Bare function values may retain escaping borrowed captures; static native trampoline registration is explicit and the supported build uses -W.",
+    "Custom Drop suppresses recursive field cleanup, and some option-bound/nested owning locals omit generated cleanup; ports use explicit drop_owned boundaries and custom-field destruction.",
+    "Generated destruction skips internal shared lock-wrapper allocations under -gc none, and reset-based custom destructors leave newly initialized empty map headers. Payload and native-owner cleanup is explicit; complete allocator-level reclamation is not claimed."
+  ]
+}

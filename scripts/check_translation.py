@@ -560,5 +560,13 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('worktreepicker','worktree_picker','worktree_picker.rs',8,2820),
         check('hoverlinks','hover_links_translation_map.json','hover_links_source_inventory.json',expected_production_count=21),
         check_ranked_comments_and_macros('hoverlinks','hover_links','hover_links.rs',84,1199),
+        check('terminalcore','terminal_core_translation_map.json','terminal_core_source_inventory.json',expected_production_count=161),
+        check_ranked_comments_and_macros('terminalcore','terminal_core','terminal.rs',255,3673,production_sections=[{'start_line':1,'end_line':554},{'start_line':609,'end_line':3673}]),
+        check('gpuidiv','gpui_div_translation_map.json','gpui_div_source_inventory.json',expected_production_count=211),
+        check_ranked_comments_and_macros('gpuidiv','gpui_div','div.rs',688,4538),
+        check('textbuffer','text_buffer_translation_map.json','text_buffer_source_inventory.json',expected_production_count=274),
+        check_ranked_comments_and_macros('textbuffer','text_buffer','text.rs',95,3885),
+        check('branchpicker','branch_picker_translation_map.json','branch_picker_source_inventory.json',expected_production_count=67),
+        check_ranked_comments_and_macros('branchpicker','branch_picker','branch_picker.rs',31,2187,minimum_macros=29),
     ]
     sys.exit(0 if all(results) else 1)
