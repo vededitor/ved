@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: Apache-2.0
+module main
+
+import geometry
+import os
+
+fn main() {
+    if os.args.len > 1 {
+        match os.args[1] {
+            'add' { println(geometry.DevicePixels{2147483647} + geometry.DevicePixels{1}) }
+            'subtract' { println(geometry.DevicePixels{i32(-2147483648)} - geometry.DevicePixels{1}) }
+            'bytes' { println(geometry.DevicePixels{-1}.to_bytes(2)) }
+            'divide_zero' { println(geometry.DevicePixels{1}.div_scalar(i32(0))) }
+            'divide_overflow' { println(geometry.DevicePixels{i32(-2147483648)}.div_scalar(i32(-1))) }
+            else { panic('unknown arithmetic fixture') }
+        }
+        return
+    }
+    assert geometry.DevicePixels{2147483646} + geometry.DevicePixels{1} == geometry.DevicePixels{2147483647}
+    assert geometry.DevicePixels{-2147483647} - geometry.DevicePixels{1} == geometry.DevicePixels{i32(-2147483648)}
+    assert geometry.DevicePixels{-1}.to_bytes(1) == u32(0xffffffff)
+    assert geometry.DevicePixels{-7}.div_scalar(i32(2)) == geometry.DevicePixels{-3}
+    $if prod {
+        assert geometry.DevicePixels{2147483647} + geometry.DevicePixels{1} == geometry.DevicePixels{i32(-2147483648)}
+        assert geometry.DevicePixels{i32(-2147483648)} - geometry.DevicePixels{1} == geometry.DevicePixels{2147483647}
+        assert geometry.DevicePixels{-1}.to_bytes(2) == u32(0xfffffffe)
+    }
+}

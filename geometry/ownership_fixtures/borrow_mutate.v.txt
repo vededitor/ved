@@ -1,0 +1,9 @@
+module main
+import geometry
+fn change(mut value geometry.Point[string]) { value.x = 'changed'.to_owned() }
+fn main() {
+    mut value := geometry.point('left'.to_owned(), 'right'.to_owned())
+    borrowed := &value.x
+    change(mut value) // expected ownership error
+    println(*borrowed)
+}

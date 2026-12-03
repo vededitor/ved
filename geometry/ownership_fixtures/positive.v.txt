@@ -1,0 +1,13 @@
+module main
+import geometry
+fn main() {
+    value := geometry.point('left'.to_owned(), 'right'.to_owned())
+    cloned := value.clone()
+    borrowed := &value.x
+    assert *borrowed == 'left' && cloned.y == 'right'
+    lengths := value.map[int](fn (text string) int { return text.len })
+    assert lengths.x == 4 && value.y == 'right'
+    scalar := geometry.bounds(geometry.point(geometry.px(0), geometry.px(0)), geometry.size(geometry.px(2), geometry.px(3)))
+    same := scalar
+    assert scalar.size == same.size
+}

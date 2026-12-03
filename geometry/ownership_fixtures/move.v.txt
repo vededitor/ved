@@ -1,0 +1,8 @@
+module main
+import geometry
+fn consume(value geometry.Point[string]) int { return value.x.len + value.y.len }
+fn main() {
+    value := geometry.point('left'.to_owned(), 'right'.to_owned())
+    assert consume(value) == 9
+    println(value.x) // expected ownership error
+}

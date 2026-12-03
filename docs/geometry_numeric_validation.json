@@ -1,0 +1,92 @@
+{
+  "fixture": "geometry/numeric_fixtures/arithmetic.v.txt",
+  "source_sha256": "c0edad6c166e828532078ccdc870879b482173288013f6d88f35c91f4e8d30ed",
+  "modes": [
+    {
+      "mode": "debug",
+      "flags": [
+        "-ownership",
+        "-W",
+        "-gc",
+        "none",
+        "-cc",
+        "gcc",
+        "-enable-globals",
+        "-nocache",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/120c1a562c5e/zed.v|@vlib|@vmodules"
+      ],
+      "positive_boundary_values_passed": true,
+      "wrapping_add_sub_byte_count_passed": false,
+      "rejected_operations": [
+        {
+          "operation": "add",
+          "diagnostic": "attempt to add with overflow",
+          "exit_code": 1,
+          "verified": true
+        },
+        {
+          "operation": "subtract",
+          "diagnostic": "attempt to subtract with overflow",
+          "exit_code": 1,
+          "verified": true
+        },
+        {
+          "operation": "bytes",
+          "diagnostic": "attempt to multiply with overflow",
+          "exit_code": 1,
+          "verified": true
+        },
+        {
+          "operation": "divide_zero",
+          "diagnostic": "attempt to divide by zero",
+          "exit_code": 1,
+          "verified": true
+        },
+        {
+          "operation": "divide_overflow",
+          "diagnostic": "attempt to divide with overflow",
+          "exit_code": 1,
+          "verified": true
+        }
+      ],
+      "binary_sha256": "024ddf0fe0995ba3c00acb9aebed6bb445af71fc261b77f03108ce30d1f0ebc1"
+    },
+    {
+      "mode": "prod",
+      "flags": [
+        "-ownership",
+        "-W",
+        "-gc",
+        "none",
+        "-cc",
+        "gcc",
+        "-enable-globals",
+        "-nocache",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/120c1a562c5e/zed.v|@vlib|@vmodules",
+        "-prod"
+      ],
+      "positive_boundary_values_passed": true,
+      "wrapping_add_sub_byte_count_passed": true,
+      "rejected_operations": [
+        {
+          "operation": "divide_zero",
+          "diagnostic": "attempt to divide by zero",
+          "exit_code": 1,
+          "verified": true
+        },
+        {
+          "operation": "divide_overflow",
+          "diagnostic": "attempt to divide with overflow",
+          "exit_code": 1,
+          "verified": true
+        }
+      ],
+      "binary_sha256": "8810324c0004ccd0d4214a1966c78538de7c3879a76b36b609fd08c571f33c7d"
+    }
+  ],
+  "compiler_binary_sha256": "db35521d40cc02a9d405dd71c296d8429b51653523723b0cf85e8e50a274c8df"
+}

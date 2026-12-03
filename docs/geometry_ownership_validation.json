@@ -1,0 +1,51 @@
+{
+  "compiler_source_commit": "746c313888017163e002437f9982744d1e89bb7e",
+  "compiler_binary_sha256": "db35521d40cc02a9d405dd71c296d8429b51653523723b0cf85e8e50a274c8df",
+  "flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/120c1a562c5e/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "geometry/ownership_fixtures/move.v.txt",
+      "line": 7,
+      "expected": "use of moved value: `value\\.x`",
+      "verified": true,
+      "exit_code": 1,
+      "source_sha256": "3f480ca35808766a3860857e2b02222f2b4afabe52c1d143190714d9efb7125a"
+    },
+    {
+      "fixture": "geometry/ownership_fixtures/borrow_move.v.txt",
+      "line": 7,
+      "expected": "cannot move `value(?:\\.x)?` because .*borrowed",
+      "verified": true,
+      "exit_code": 1,
+      "source_sha256": "025ee2c09a756165556ee63313f73353513d9fea73fdf255d0af568d21f3f7bb"
+    },
+    {
+      "fixture": "geometry/ownership_fixtures/borrow_mutate.v.txt",
+      "line": 7,
+      "expected": "cannot borrow `value` as mutable because `value\\.x` is borrowed as immutable",
+      "verified": true,
+      "exit_code": 1,
+      "source_sha256": "5fd483caefa10ce8079c3d43688388de07cbf9c1f7482379f466fe636d777564"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "",
+    "binary_sha256": "80c6440c7923622eeca1056ab53e364d9c814c641838e355f870384a849335cd",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

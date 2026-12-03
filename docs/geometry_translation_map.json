@@ -1,0 +1,4643 @@
+{
+  "source": "crates/gpui/src/geometry.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "geometry",
+  "functions": [
+    {
+      "rust_owner": "impl Axis",
+      "rust_name": "invert",
+      "source_line": 34,
+      "end_line": 40,
+      "status": "translated",
+      "v_symbols": [
+        "Axis.invert"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Along",
+      "rust_name": "along",
+      "source_line": 48,
+      "end_line": 49,
+      "status": "translated",
+      "v_symbols": [
+        "along"
+      ],
+      "v_files": [
+        "geometry/types.v"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Along",
+      "rust_name": "apply_along",
+      "source_line": 51,
+      "end_line": 52,
+      "status": "translated",
+      "v_symbols": [
+        "apply_along"
+      ],
+      "v_files": [
+        "geometry/types.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "point",
+      "source_line": 93,
+      "end_line": 114,
+      "status": "translated",
+      "v_symbols": [
+        "point"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq> Point<T>",
+      "rust_name": "new",
+      "source_line": 117,
+      "end_line": 134,
+      "status": "translated",
+      "v_symbols": [
+        "point_new"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq> Point<T>",
+      "rust_name": "map",
+      "source_line": 155,
+      "end_line": 160,
+      "status": "translated",
+      "v_symbols": [
+        "Point.map"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq> Along for Point<T>",
+      "rust_name": "along",
+      "source_line": 166,
+      "end_line": 171,
+      "status": "translated",
+      "v_symbols": [
+        "Point.along"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq> Along for Point<T>",
+      "rust_name": "apply_along",
+      "source_line": 173,
+      "end_line": 184,
+      "status": "translated",
+      "v_symbols": [
+        "Point.apply_along"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Point<Pixels>",
+      "rust_name": "scale",
+      "source_line": 188,
+      "end_line": 208,
+      "status": "translated",
+      "v_symbols": [
+        "Point.scale"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Point<Pixels>",
+      "rust_name": "magnitude",
+      "source_line": 210,
+      "end_line": 221,
+      "status": "translated",
+      "v_symbols": [
+        "Point.magnitude"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Point<T>\nwhere\n    T: Sub<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "relative_to",
+      "source_line": 228,
+      "end_line": 234,
+      "status": "translated",
+      "v_symbols": [
+        "Point.relative_to"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T, Rhs> Mul<Rhs> for Point<T>\nwhere\n    T: Mul<Rhs, Output = T> + Clone + Debug + Default + PartialEq,\n    Rhs: Clone + Debug,",
+      "rust_name": "mul",
+      "source_line": 244,
+      "end_line": 249,
+      "status": "translated",
+      "v_symbols": [
+        "Point.mul"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T, S> MulAssign<S> for Point<T>\nwhere\n    T: Mul<S, Output = T> + Clone + Debug + Default + PartialEq,\n    S: Clone,",
+      "rust_name": "mul_assign",
+      "source_line": 257,
+      "end_line": 260,
+      "status": "translated",
+      "v_symbols": [
+        "Point.mul_assign"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T, S> Div<S> for Point<T>\nwhere\n    T: Div<S, Output = T> + Clone + Debug + Default + PartialEq,\n    S: Clone,",
+      "rust_name": "div",
+      "source_line": 270,
+      "end_line": 275,
+      "status": "translated",
+      "v_symbols": [
+        "Point.div"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Point<T>\nwhere\n    T: PartialOrd + Clone + Debug + Default + PartialEq,",
+      "rust_name": "max",
+      "source_line": 282,
+      "end_line": 310,
+      "status": "translated",
+      "v_symbols": [
+        "Point.max"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Point<T>\nwhere\n    T: PartialOrd + Clone + Debug + Default + PartialEq,",
+      "rust_name": "min",
+      "source_line": 312,
+      "end_line": 340,
+      "status": "translated",
+      "v_symbols": [
+        "Point.min"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Point<T>\nwhere\n    T: PartialOrd + Clone + Debug + Default + PartialEq,",
+      "rust_name": "clamp",
+      "source_line": 342,
+      "end_line": 370,
+      "status": "translated",
+      "v_symbols": [
+        "Point.clamp"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq> Clone for Point<T>",
+      "rust_name": "clone",
+      "source_line": 374,
+      "end_line": 379,
+      "status": "translated",
+      "v_symbols": [
+        "Point.clone"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq + Display> Display for Point<T>",
+      "rust_name": "fmt",
+      "source_line": 383,
+      "end_line": 385,
+      "status": "translated",
+      "v_symbols": [
+        "Point.str"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq> Size<T>",
+      "rust_name": "new",
+      "source_line": 405,
+      "end_line": 408,
+      "status": "translated",
+      "v_symbols": [
+        "size_new"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "size",
+      "source_line": 411,
+      "end_line": 431,
+      "status": "translated",
+      "v_symbols": [
+        "size"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Size<T>\nwhere\n    T: Clone + Debug + Default + PartialEq,",
+      "rust_name": "map",
+      "source_line": 437,
+      "end_line": 463,
+      "status": "translated",
+      "v_symbols": [
+        "Size.map"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Size<T>\nwhere\n    T: Clone + Debug + Default + PartialEq + Half,",
+      "rust_name": "center",
+      "source_line": 470,
+      "end_line": 476,
+      "status": "translated",
+      "v_symbols": [
+        "Size.center"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Size<Pixels>",
+      "rust_name": "scale",
+      "source_line": 480,
+      "end_line": 503,
+      "status": "translated",
+      "v_symbols": [
+        "Size.scale"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Along for Size<T>\nwhere\n    T: Clone + Debug + Default + PartialEq,",
+      "rust_name": "along",
+      "source_line": 512,
+      "end_line": 517,
+      "status": "translated",
+      "v_symbols": [
+        "Size.along"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Along for Size<T>\nwhere\n    T: Clone + Debug + Default + PartialEq,",
+      "rust_name": "apply_along",
+      "source_line": 519,
+      "end_line": 531,
+      "status": "translated",
+      "v_symbols": [
+        "Size.apply_along"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Size<T>\nwhere\n    T: PartialOrd + Clone + Debug + Default + PartialEq,",
+      "rust_name": "max",
+      "source_line": 538,
+      "end_line": 566,
+      "status": "translated",
+      "v_symbols": [
+        "Size.max"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Size<T>\nwhere\n    T: PartialOrd + Clone + Debug + Default + PartialEq,",
+      "rust_name": "min",
+      "source_line": 568,
+      "end_line": 596,
+      "status": "translated",
+      "v_symbols": [
+        "Size.min"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T, Rhs> Mul<Rhs> for Size<T>\nwhere\n    T: Mul<Rhs, Output = Rhs> + Clone + Debug + Default + PartialEq,\n    Rhs: Clone + Debug + Default + PartialEq,",
+      "rust_name": "mul",
+      "source_line": 606,
+      "end_line": 611,
+      "status": "translated",
+      "v_symbols": [
+        "Size.mul"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T, S> MulAssign<S> for Size<T>\nwhere\n    T: Mul<S, Output = T> + Clone + Debug + Default + PartialEq,\n    S: Clone,",
+      "rust_name": "mul_assign",
+      "source_line": 619,
+      "end_line": 622,
+      "status": "translated",
+      "v_symbols": [
+        "Size.mul_assign"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Debug for Size<T>\nwhere\n    T: Clone + Debug + Default + PartialEq,",
+      "rust_name": "fmt",
+      "source_line": 631,
+      "end_line": 633,
+      "status": "translated",
+      "v_symbols": [
+        "Size.debug"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq + Display> Display for Size<T>",
+      "rust_name": "fmt",
+      "source_line": 637,
+      "end_line": 639,
+      "status": "translated",
+      "v_symbols": [
+        "Size.str"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq> From<Point<T>> for Size<T>",
+      "rust_name": "from",
+      "source_line": 643,
+      "end_line": 648,
+      "status": "translated",
+      "v_symbols": [
+        "size_from_point"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Size<Pixels>> for Size<DefiniteLength>",
+      "rust_name": "from",
+      "source_line": 652,
+      "end_line": 657,
+      "status": "translated",
+      "v_symbols": [
+        "size_to_definite"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Size<Pixels>> for Size<AbsoluteLength>",
+      "rust_name": "from",
+      "source_line": 661,
+      "end_line": 666,
+      "status": "translated",
+      "v_symbols": [
+        "size_to_absolute"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Size<Length>",
+      "rust_name": "full",
+      "source_line": 670,
+      "end_line": 683,
+      "status": "translated",
+      "v_symbols": [
+        "size_full"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Size<Length>",
+      "rust_name": "auto",
+      "source_line": 687,
+      "end_line": 701,
+      "status": "translated",
+      "v_symbols": [
+        "size_auto"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "bounds",
+      "source_line": 731,
+      "end_line": 737,
+      "status": "translated",
+      "v_symbols": [
+        "bounds"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Bounds<Pixels>",
+      "rust_name": "centered",
+      "source_line": 740,
+      "end_line": 755,
+      "status": "translated",
+      "v_symbols": [
+        "bounds_centered"
+      ],
+      "v_files": [
+        "geometry/adapters.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Bounds<Pixels>",
+      "rust_name": "maximized",
+      "source_line": 757,
+      "end_line": 769,
+      "status": "translated",
+      "v_symbols": [
+        "bounds_maximized"
+      ],
+      "v_files": [
+        "geometry/adapters.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Clone + Debug + Default + PartialEq,",
+      "rust_name": "new",
+      "source_line": 776,
+      "end_line": 788,
+      "status": "translated",
+      "v_symbols": [
+        "bounds_new"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Sub<Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "from_corners",
+      "source_line": 795,
+      "end_line": 832,
+      "status": "translated",
+      "v_symbols": [
+        "bounds_from_corners"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Sub<Output = T> + Half + Clone + Debug + Default + PartialEq,",
+      "rust_name": "from_anchor_and_size",
+      "source_line": 839,
+      "end_line": 875,
+      "status": "translated",
+      "v_symbols": [
+        "bounds_from_anchor_and_size"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Sub<T, Output = T> + Half + Clone + Debug + Default + PartialEq,",
+      "rust_name": "centered_at",
+      "source_line": 882,
+      "end_line": 889,
+      "status": "translated",
+      "v_symbols": [
+        "bounds_centered_at"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Half + Clone + Debug + Default + PartialEq,",
+      "rust_name": "top_center",
+      "source_line": 896,
+      "end_line": 902,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.top_center"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Half + Clone + Debug + Default + PartialEq,",
+      "rust_name": "bottom_center",
+      "source_line": 904,
+      "end_line": 910,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.bottom_center"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Half + Clone + Debug + Default + PartialEq,",
+      "rust_name": "left_center",
+      "source_line": 912,
+      "end_line": 918,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.left_center"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Half + Clone + Debug + Default + PartialEq,",
+      "rust_name": "right_center",
+      "source_line": 920,
+      "end_line": 926,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.right_center"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: PartialOrd + Add<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "intersects",
+      "source_line": 933,
+      "end_line": 974,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.intersects"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Half + Clone + Debug + Default + PartialEq,",
+      "rust_name": "center",
+      "source_line": 981,
+      "end_line": 1007,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.center"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "half_perimeter",
+      "source_line": 1014,
+      "end_line": 1034,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.half_perimeter"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Sub<Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "dilate",
+      "source_line": 1068,
+      "end_line": 1074,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.dilate"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Sub<Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "extend",
+      "source_line": 1078,
+      "end_line": 1087,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.extend"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T>\n        + Sub<T, Output = T>\n        + Neg<Output = T>\n        + Clone\n        + Debug\n        + Default\n        + PartialEq,",
+      "rust_name": "inset",
+      "source_line": 1100,
+      "end_line": 1105,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.inset"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: PartialOrd + Add<T, Output = T> + Sub<Output = T> + Clone + Debug + Default + PartialEq>\n    Bounds<T>",
+      "rust_name": "intersect",
+      "source_line": 1111,
+      "end_line": 1151,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.intersect"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: PartialOrd + Add<T, Output = T> + Sub<Output = T> + Clone + Debug + Default + PartialEq>\n    Bounds<T>",
+      "rust_name": "union",
+      "source_line": 1153,
+      "end_line": 1190,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.union"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: PartialOrd + Add<T, Output = T> + Sub<Output = T> + Clone + Debug + Default + PartialEq>\n    Bounds<T>",
+      "rust_name": "join",
+      "source_line": 1192,
+      "end_line": 1221,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.join"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Sub<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "space_within",
+      "source_line": 1228,
+      "end_line": 1236,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.space_within"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T, Rhs> Mul<Rhs> for Bounds<T>\nwhere\n    T: Mul<Rhs, Output = Rhs> + Clone + Debug + Default + PartialEq,\n    Point<T>: Mul<Rhs, Output = Point<Rhs>>,\n    Rhs: Clone + Debug + Default + PartialEq,",
+      "rust_name": "mul",
+      "source_line": 1247,
+      "end_line": 1252,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.mul"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T, S> MulAssign<S> for Bounds<T>\nwhere\n    T: Mul<S, Output = T> + Clone + Debug + Default + PartialEq,\n    S: Clone,",
+      "rust_name": "mul_assign",
+      "source_line": 1260,
+      "end_line": 1263,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.mul_assign"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T, S> Div<S> for Bounds<T>\nwhere\n    Size<T>: Div<S, Output = Size<T>>,\n    T: Div<S, Output = T> + Clone + Debug + Default + PartialEq,\n    S: Clone,",
+      "rust_name": "div",
+      "source_line": 1274,
+      "end_line": 1279,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.div"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Add<Point<T>> for Bounds<T>\nwhere\n    T: Add<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "add",
+      "source_line": 1288,
+      "end_line": 1293,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.add"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Sub<Point<T>> for Bounds<T>\nwhere\n    T: Sub<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "sub",
+      "source_line": 1302,
+      "end_line": 1307,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.sub"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq> From<Size<T>> for Point<T>",
+      "rust_name": "from",
+      "source_line": 1311,
+      "end_line": 1316,
+      "status": "translated",
+      "v_symbols": [
+        "point_from_size"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "top",
+      "source_line": 1323,
+      "end_line": 1330,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.top"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "bottom",
+      "source_line": 1332,
+      "end_line": 1339,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.bottom"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "left",
+      "source_line": 1341,
+      "end_line": 1348,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.left"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "right",
+      "source_line": 1350,
+      "end_line": 1357,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.right"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "top_right",
+      "source_line": 1359,
+      "end_line": 1381,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.top_right"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "bottom_right",
+      "source_line": 1383,
+      "end_line": 1405,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.bottom_right"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "bottom_left",
+      "source_line": 1407,
+      "end_line": 1429,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.bottom_left"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Half + Clone + Debug + Default + PartialEq,",
+      "rust_name": "corner",
+      "source_line": 1436,
+      "end_line": 1464,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.corner"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + PartialOrd + Clone + Debug + Default + PartialEq,",
+      "rust_name": "contains",
+      "source_line": 1471,
+      "end_line": 1505,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.contains"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + PartialOrd + Clone + Debug + Default + PartialEq,",
+      "rust_name": "is_contained_within",
+      "source_line": 1507,
+      "end_line": 1543,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.is_contained_within"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + PartialOrd + Clone + Debug + Default + PartialEq,",
+      "rust_name": "map",
+      "source_line": 1545,
+      "end_line": 1582,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.map"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + PartialOrd + Clone + Debug + Default + PartialEq,",
+      "rust_name": "map_origin",
+      "source_line": 1584,
+      "end_line": 1606,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.map_origin"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + PartialOrd + Clone + Debug + Default + PartialEq,",
+      "rust_name": "map_size",
+      "source_line": 1608,
+      "end_line": 1630,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.map_size"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Bounds<T>\nwhere\n    T: Add<T, Output = T> + Sub<T, Output = T> + PartialOrd + Clone + Debug + Default + PartialEq,",
+      "rust_name": "localize",
+      "source_line": 1637,
+      "end_line": 1641,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.localize"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: PartialOrd + Clone + Debug + Default + PartialEq> Bounds<T>",
+      "rust_name": "is_empty",
+      "source_line": 1656,
+      "end_line": 1658,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.is_empty"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq + Display + Add<T, Output = T>> Display for Bounds<T>",
+      "rust_name": "fmt",
+      "source_line": 1662,
+      "end_line": 1670,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.str"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Size<DevicePixels>",
+      "rust_name": "to_pixels",
+      "source_line": 1674,
+      "end_line": 1680,
+      "status": "translated",
+      "v_symbols": [
+        "Size.to_pixels"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Size<Pixels>",
+      "rust_name": "to_device_pixels",
+      "source_line": 1684,
+      "end_line": 1690,
+      "status": "translated",
+      "v_symbols": [
+        "Size.to_device_pixels"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Bounds<Pixels>",
+      "rust_name": "scale",
+      "source_line": 1694,
+      "end_line": 1735,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.scale"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Bounds<Pixels>",
+      "rust_name": "to_device_pixels",
+      "source_line": 1737,
+      "end_line": 1746,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.to_device_pixels"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Bounds<DevicePixels>",
+      "rust_name": "to_pixels",
+      "source_line": 1750,
+      "end_line": 1759,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.to_pixels"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Add for Edges<T>\nwhere\n    T: Add<Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "add",
+      "source_line": 1802,
+      "end_line": 1809,
+      "status": "translated",
+      "v_symbols": [
+        "Edges.add"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Mul for Edges<T>\nwhere\n    T: Mul<Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "mul",
+      "source_line": 1818,
+      "end_line": 1825,
+      "status": "translated",
+      "v_symbols": [
+        "Edges.mul"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T, S> MulAssign<S> for Edges<T>\nwhere\n    T: Mul<S, Output = T> + Clone + Debug + Default + PartialEq,\n    S: Clone,",
+      "rust_name": "mul_assign",
+      "source_line": 1833,
+      "end_line": 1838,
+      "status": "translated",
+      "v_symbols": [
+        "Edges.mul_assign"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq> Edges<T>",
+      "rust_name": "all",
+      "source_line": 1844,
+      "end_line": 1875,
+      "status": "translated",
+      "v_symbols": [
+        "edges_all"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq> Edges<T>",
+      "rust_name": "map",
+      "source_line": 1877,
+      "end_line": 1909,
+      "status": "translated",
+      "v_symbols": [
+        "Edges.map"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq> Edges<T>",
+      "rust_name": "any",
+      "source_line": 1911,
+      "end_line": 1943,
+      "status": "translated",
+      "v_symbols": [
+        "Edges.any"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Edges<Length>",
+      "rust_name": "auto",
+      "source_line": 1947,
+      "end_line": 1972,
+      "status": "translated",
+      "v_symbols": [
+        "edges_auto"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Edges<Length>",
+      "rust_name": "zero",
+      "source_line": 1974,
+      "end_line": 2000,
+      "status": "translated",
+      "v_symbols": [
+        "edges_zero_length"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Edges<DefiniteLength>",
+      "rust_name": "zero",
+      "source_line": 2004,
+      "end_line": 2030,
+      "status": "translated",
+      "v_symbols": [
+        "edges_zero_definite"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Edges<DefiniteLength>",
+      "rust_name": "to_pixels",
+      "source_line": 2032,
+      "end_line": 2075,
+      "status": "translated",
+      "v_symbols": [
+        "edges_definite_to_pixels"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Edges<AbsoluteLength>",
+      "rust_name": "zero",
+      "source_line": 2079,
+      "end_line": 2105,
+      "status": "translated",
+      "v_symbols": [
+        "edges_zero_absolute"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Edges<AbsoluteLength>",
+      "rust_name": "to_pixels",
+      "source_line": 2107,
+      "end_line": 2145,
+      "status": "translated",
+      "v_symbols": [
+        "edges_absolute_to_pixels"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Edges<Pixels>",
+      "rust_name": "scale",
+      "source_line": 2149,
+      "end_line": 2184,
+      "status": "translated",
+      "v_symbols": [
+        "Edges.scale"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Edges<Pixels>",
+      "rust_name": "max",
+      "source_line": 2186,
+      "end_line": 2193,
+      "status": "translated",
+      "v_symbols": [
+        "Edges.max"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Along for Edges<T>\nwhere\n    T: Clone + Debug + Default + PartialEq + Add<Output = T>,",
+      "rust_name": "along",
+      "source_line": 2202,
+      "end_line": 2207,
+      "status": "translated",
+      "v_symbols": [
+        "Edges.along"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Along for Edges<T>\nwhere\n    T: Clone + Debug + Default + PartialEq + Add<Output = T>,",
+      "rust_name": "apply_along",
+      "source_line": 2209,
+      "end_line": 2224,
+      "status": "translated",
+      "v_symbols": [
+        "Edges.apply_along"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<f32> for Edges<Pixels>",
+      "rust_name": "from",
+      "source_line": 2228,
+      "end_line": 2231,
+      "status": "translated",
+      "v_symbols": [
+        "edges_from_f32"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Pixels> for Edges<Pixels>",
+      "rust_name": "from",
+      "source_line": 2235,
+      "end_line": 2242,
+      "status": "translated",
+      "v_symbols": [
+        "edges_from_pixels"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Anchor",
+      "rust_name": "opposite",
+      "source_line": 2276,
+      "end_line": 2287,
+      "status": "translated",
+      "v_symbols": [
+        "Anchor.opposite"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Anchor",
+      "rust_name": "other_side_along",
+      "source_line": 2299,
+      "end_line": 2322,
+      "status": "translated",
+      "v_symbols": [
+        "Anchor.other_side_along"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Anchor",
+      "rust_name": "is_center",
+      "source_line": 2326,
+      "end_line": 2331,
+      "status": "translated",
+      "v_symbols": [
+        "Anchor.is_center"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Anchor",
+      "rust_name": "is_bottom",
+      "source_line": 2335,
+      "end_line": 2340,
+      "status": "translated",
+      "v_symbols": [
+        "Anchor.is_bottom"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Corners<T>\nwhere\n    T: Add<T, Output = T> + Half + Clone + Debug + Default + PartialEq,",
+      "rust_name": "all",
+      "source_line": 2364,
+      "end_line": 2395,
+      "status": "translated",
+      "v_symbols": [
+        "corners_all"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Corners<T>\nwhere\n    T: Add<T, Output = T> + Half + Clone + Debug + Default + PartialEq,",
+      "rust_name": "corner",
+      "source_line": 2441,
+      "end_line": 2452,
+      "status": "translated",
+      "v_symbols": [
+        "Corners.corner"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Corners<AbsoluteLength>",
+      "rust_name": "to_pixels",
+      "source_line": 2456,
+      "end_line": 2491,
+      "status": "translated",
+      "v_symbols": [
+        "Corners.to_pixels"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Corners<Pixels>",
+      "rust_name": "scale",
+      "source_line": 2524,
+      "end_line": 2531,
+      "status": "translated",
+      "v_symbols": [
+        "Corners.scale"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Corners<Pixels>",
+      "rust_name": "max",
+      "source_line": 2539,
+      "end_line": 2544,
+      "status": "translated",
+      "v_symbols": [
+        "Corners.max"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Div<f32, Output = T> + Ord + Clone + Debug + Default + PartialEq> Corners<T>",
+      "rust_name": "clamp_radii_for_quad_size",
+      "source_line": 2558,
+      "end_line": 2566,
+      "status": "translated",
+      "v_symbols": [
+        "Corners.clamp_radii_for_quad_size"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: Clone + Debug + Default + PartialEq> Corners<T>",
+      "rust_name": "map",
+      "source_line": 2603,
+      "end_line": 2613,
+      "status": "translated",
+      "v_symbols": [
+        "Corners.map"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> Mul for Corners<T>\nwhere\n    T: Mul<Output = T> + Clone + Debug + Default + PartialEq,",
+      "rust_name": "mul",
+      "source_line": 2622,
+      "end_line": 2629,
+      "status": "translated",
+      "v_symbols": [
+        "Corners.mul"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T, S> MulAssign<S> for Corners<T>\nwhere\n    T: Mul<S, Output = T> + Clone + Debug + Default + PartialEq,\n    S: Clone,",
+      "rust_name": "mul_assign",
+      "source_line": 2637,
+      "end_line": 2642,
+      "status": "translated",
+      "v_symbols": [
+        "Corners.mul_assign"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<f32> for Corners<Pixels>",
+      "rust_name": "from",
+      "source_line": 2648,
+      "end_line": 2655,
+      "status": "translated",
+      "v_symbols": [
+        "corners_from_f32"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Pixels> for Corners<Pixels>",
+      "rust_name": "from",
+      "source_line": 2659,
+      "end_line": 2666,
+      "status": "translated",
+      "v_symbols": [
+        "corners_from_pixels"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "radians",
+      "source_line": 2689,
+      "end_line": 2692,
+      "status": "translated",
+      "v_symbols": [
+        "radians"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "percentage",
+      "source_line": 2714,
+      "end_line": 2721,
+      "status": "translated",
+      "v_symbols": [
+        "percentage"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Percentage> for Radians",
+      "rust_name": "from",
+      "source_line": 2724,
+      "end_line": 2726,
+      "status": "translated",
+      "v_symbols": [
+        "radians_from_percentage"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Div for Pixels",
+      "rust_name": "div",
+      "source_line": 2773,
+      "end_line": 2775,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.ratio"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::ops::DivAssign for Pixels",
+      "rust_name": "div_assign",
+      "source_line": 2779,
+      "end_line": 2781,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.div_assign"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::ops::RemAssign for Pixels",
+      "rust_name": "rem_assign",
+      "source_line": 2785,
+      "end_line": 2787,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.rem_assign"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::ops::Rem for Pixels",
+      "rust_name": "rem",
+      "source_line": 2793,
+      "end_line": 2795,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.rem"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Mul<f32> for Pixels",
+      "rust_name": "mul",
+      "source_line": 2801,
+      "end_line": 2803,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.mul_scalar"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Mul<Pixels> for f32",
+      "rust_name": "mul",
+      "source_line": 2809,
+      "end_line": 2811,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.mul_scalar"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Mul<usize> for Pixels",
+      "rust_name": "mul",
+      "source_line": 2817,
+      "end_line": 2819,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.mul_scalar"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Mul<Pixels> for usize",
+      "rust_name": "mul",
+      "source_line": 2825,
+      "end_line": 2827,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.mul_scalar"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl MulAssign<f32> for Pixels",
+      "rust_name": "mul_assign",
+      "source_line": 2831,
+      "end_line": 2833,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.mul_assign"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Display for Pixels",
+      "rust_name": "fmt",
+      "source_line": 2837,
+      "end_line": 2839,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.str"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Debug for Pixels",
+      "rust_name": "fmt",
+      "source_line": 2843,
+      "end_line": 2845,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.debug"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::iter::Sum for Pixels",
+      "rust_name": "sum",
+      "source_line": 2849,
+      "end_line": 2851,
+      "status": "translated",
+      "v_symbols": [
+        "pixels_sum"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> std::iter::Sum<&'a Pixels> for Pixels",
+      "rust_name": "sum",
+      "source_line": 2855,
+      "end_line": 2857,
+      "status": "translated",
+      "v_symbols": [
+        "pixels_sum_ref"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TryFrom<&'_ str> for Pixels",
+      "rust_name": "try_from",
+      "source_line": 2863,
+      "end_line": 2869,
+      "status": "translated",
+      "v_symbols": [
+        "parse_pixels"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Pixels",
+      "rust_name": "as_f32",
+      "source_line": 2880,
+      "end_line": 2883,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.as_f32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Pixels",
+      "rust_name": "to_i32",
+      "source_line": 2885,
+      "end_line": 2889,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.to_i32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Pixels",
+      "rust_name": "floor",
+      "source_line": 2891,
+      "end_line": 2898,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.floor"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Pixels",
+      "rust_name": "round",
+      "source_line": 2900,
+      "end_line": 2907,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.round"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Pixels",
+      "rust_name": "ceil",
+      "source_line": 2909,
+      "end_line": 2916,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.ceil"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Pixels",
+      "rust_name": "scale",
+      "source_line": 2927,
+      "end_line": 2929,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.scale"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Pixels",
+      "rust_name": "pow",
+      "source_line": 2931,
+      "end_line": 2942,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.pow"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Pixels",
+      "rust_name": "abs",
+      "source_line": 2944,
+      "end_line": 2951,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.abs"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Pixels",
+      "rust_name": "signum",
+      "source_line": 2953,
+      "end_line": 2962,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.signum"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Pixels",
+      "rust_name": "to_f64",
+      "source_line": 2964,
+      "end_line": 2971,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.to_f64"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl PartialOrd for Pixels",
+      "rust_name": "partial_cmp",
+      "source_line": 2977,
+      "end_line": 2979,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.partial_cmp"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Ord for Pixels",
+      "rust_name": "cmp",
+      "source_line": 2983,
+      "end_line": 2987,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.cmp"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::hash::Hash for Pixels",
+      "rust_name": "hash",
+      "source_line": 2991,
+      "end_line": 2993,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.hash"
+      ],
+      "v_files": [
+        "geometry/derives.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<f64> for Pixels",
+      "rust_name": "from",
+      "source_line": 2997,
+      "end_line": 2999,
+      "status": "translated",
+      "v_symbols": [
+        "pixels_from_f64"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<f32> for Pixels",
+      "rust_name": "from",
+      "source_line": 3003,
+      "end_line": 3005,
+      "status": "translated",
+      "v_symbols": [
+        "px"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Pixels> for f32",
+      "rust_name": "from",
+      "source_line": 3009,
+      "end_line": 3011,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.as_f32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<&Pixels> for f32",
+      "rust_name": "from",
+      "source_line": 3015,
+      "end_line": 3017,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.as_f32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Pixels> for f64",
+      "rust_name": "from",
+      "source_line": 3021,
+      "end_line": 3023,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.to_f64"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Pixels> for u32",
+      "rust_name": "from",
+      "source_line": 3027,
+      "end_line": 3029,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.to_u32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<&Pixels> for u32",
+      "rust_name": "from",
+      "source_line": 3033,
+      "end_line": 3035,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.to_u32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<u32> for Pixels",
+      "rust_name": "from",
+      "source_line": 3039,
+      "end_line": 3041,
+      "status": "translated",
+      "v_symbols": [
+        "pixels_from_u32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Pixels> for usize",
+      "rust_name": "from",
+      "source_line": 3045,
+      "end_line": 3047,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.to_usize"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<usize> for Pixels",
+      "rust_name": "from",
+      "source_line": 3051,
+      "end_line": 3053,
+      "status": "translated",
+      "v_symbols": [
+        "pixels_from_usize"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DevicePixels",
+      "rust_name": "to_bytes",
+      "source_line": 3084,
+      "end_line": 3108,
+      "status": "translated",
+      "v_symbols": [
+        "DevicePixels.to_bytes"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl fmt::Debug for DevicePixels",
+      "rust_name": "fmt",
+      "source_line": 3112,
+      "end_line": 3114,
+      "status": "translated",
+      "v_symbols": [
+        "DevicePixels.debug"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<DevicePixels> for i32",
+      "rust_name": "from",
+      "source_line": 3118,
+      "end_line": 3120,
+      "status": "translated",
+      "v_symbols": [
+        "DevicePixels.to_i32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<i32> for DevicePixels",
+      "rust_name": "from",
+      "source_line": 3124,
+      "end_line": 3126,
+      "status": "translated",
+      "v_symbols": [
+        "device_pixels_from_i32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<u32> for DevicePixels",
+      "rust_name": "from",
+      "source_line": 3130,
+      "end_line": 3132,
+      "status": "translated",
+      "v_symbols": [
+        "device_pixels_from_u32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<DevicePixels> for u32",
+      "rust_name": "from",
+      "source_line": 3136,
+      "end_line": 3138,
+      "status": "translated",
+      "v_symbols": [
+        "DevicePixels.to_u32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<DevicePixels> for u64",
+      "rust_name": "from",
+      "source_line": 3142,
+      "end_line": 3144,
+      "status": "translated",
+      "v_symbols": [
+        "DevicePixels.to_u64"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<u64> for DevicePixels",
+      "rust_name": "from",
+      "source_line": 3148,
+      "end_line": 3150,
+      "status": "translated",
+      "v_symbols": [
+        "device_pixels_from_u64"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<DevicePixels> for usize",
+      "rust_name": "from",
+      "source_line": 3154,
+      "end_line": 3156,
+      "status": "translated",
+      "v_symbols": [
+        "DevicePixels.to_usize"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<usize> for DevicePixels",
+      "rust_name": "from",
+      "source_line": 3160,
+      "end_line": 3162,
+      "status": "translated",
+      "v_symbols": [
+        "device_pixels_from_usize"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ScaledPixels",
+      "rust_name": "as_f32",
+      "source_line": 3177,
+      "end_line": 3180,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.as_f32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ScaledPixels",
+      "rust_name": "floor",
+      "source_line": 3182,
+      "end_line": 3189,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.floor"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ScaledPixels",
+      "rust_name": "round",
+      "source_line": 3191,
+      "end_line": 3198,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.round"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ScaledPixels",
+      "rust_name": "ceil",
+      "source_line": 3200,
+      "end_line": 3207,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.ceil"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl PartialOrd for ScaledPixels",
+      "rust_name": "partial_cmp",
+      "source_line": 3213,
+      "end_line": 3215,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.partial_cmp"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Ord for ScaledPixels",
+      "rust_name": "cmp",
+      "source_line": 3219,
+      "end_line": 3221,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.cmp"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Debug for ScaledPixels",
+      "rust_name": "fmt",
+      "source_line": 3225,
+      "end_line": 3227,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.debug"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<ScaledPixels> for DevicePixels",
+      "rust_name": "from",
+      "source_line": 3231,
+      "end_line": 3233,
+      "status": "translated",
+      "v_symbols": [
+        "device_pixels_from_scaled"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<DevicePixels> for ScaledPixels",
+      "rust_name": "from",
+      "source_line": 3237,
+      "end_line": 3239,
+      "status": "translated",
+      "v_symbols": [
+        "scaled_pixels_from_device"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<ScaledPixels> for f64",
+      "rust_name": "from",
+      "source_line": 3243,
+      "end_line": 3245,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.to_f64"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<ScaledPixels> for u32",
+      "rust_name": "from",
+      "source_line": 3249,
+      "end_line": 3251,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.to_u32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<f32> for ScaledPixels",
+      "rust_name": "from",
+      "source_line": 3255,
+      "end_line": 3257,
+      "status": "translated",
+      "v_symbols": [
+        "scaled_pixels_from_f32"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Div for ScaledPixels",
+      "rust_name": "div",
+      "source_line": 3263,
+      "end_line": 3265,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.ratio"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::ops::DivAssign for ScaledPixels",
+      "rust_name": "div_assign",
+      "source_line": 3269,
+      "end_line": 3271,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.div_assign"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::ops::RemAssign for ScaledPixels",
+      "rust_name": "rem_assign",
+      "source_line": 3275,
+      "end_line": 3277,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.rem_assign"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::ops::Rem for ScaledPixels",
+      "rust_name": "rem",
+      "source_line": 3283,
+      "end_line": 3285,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.rem"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Mul<f32> for ScaledPixels",
+      "rust_name": "mul",
+      "source_line": 3291,
+      "end_line": 3293,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.mul_scalar"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Mul<ScaledPixels> for f32",
+      "rust_name": "mul",
+      "source_line": 3299,
+      "end_line": 3301,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.mul_scalar"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Mul<usize> for ScaledPixels",
+      "rust_name": "mul",
+      "source_line": 3307,
+      "end_line": 3309,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.mul_scalar"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Mul<ScaledPixels> for usize",
+      "rust_name": "mul",
+      "source_line": 3315,
+      "end_line": 3317,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.mul_scalar"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl MulAssign<f32> for ScaledPixels",
+      "rust_name": "mul_assign",
+      "source_line": 3321,
+      "end_line": 3323,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.mul_assign"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::iter::Sum for ScaledPixels",
+      "rust_name": "sum",
+      "source_line": 3327,
+      "end_line": 3329,
+      "status": "translated",
+      "v_symbols": [
+        "scaled_pixels_sum"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> std::iter::Sum<&'a ScaledPixels> for ScaledPixels",
+      "rust_name": "sum",
+      "source_line": 3333,
+      "end_line": 3335,
+      "status": "translated",
+      "v_symbols": [
+        "scaled_pixels_sum_ref"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Rems",
+      "rust_name": "to_pixels",
+      "source_line": 3354,
+      "end_line": 3357,
+      "status": "translated",
+      "v_symbols": [
+        "Rems.to_pixels"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Rems",
+      "rust_name": "from_pixels",
+      "source_line": 3358,
+      "end_line": 3361,
+      "status": "translated",
+      "v_symbols": [
+        "rems_from_pixels"
+      ],
+      "v_files": [
+        "geometry/adapters.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Mul<Pixels> for Rems",
+      "rust_name": "mul",
+      "source_line": 3367,
+      "end_line": 3369,
+      "status": "translated",
+      "v_symbols": [
+        "Rems.mul_pixels"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AddAssign<Rems> for Rems",
+      "rust_name": "add_assign",
+      "source_line": 3373,
+      "end_line": 3375,
+      "status": "translated",
+      "v_symbols": [
+        "Rems.add_assign"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Display for Rems",
+      "rust_name": "fmt",
+      "source_line": 3379,
+      "end_line": 3381,
+      "status": "translated",
+      "v_symbols": [
+        "Rems.str"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Debug for Rems",
+      "rust_name": "fmt",
+      "source_line": 3385,
+      "end_line": 3387,
+      "status": "translated",
+      "v_symbols": [
+        "Rems.debug"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TryFrom<&'_ str> for Rems",
+      "rust_name": "try_from",
+      "source_line": 3393,
+      "end_line": 3399,
+      "status": "translated",
+      "v_symbols": [
+        "parse_rems"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AbsoluteLength",
+      "rust_name": "is_zero",
+      "source_line": 3417,
+      "end_line": 3423,
+      "status": "translated",
+      "v_symbols": [
+        "AbsoluteLength.is_zero"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Pixels> for AbsoluteLength",
+      "rust_name": "from",
+      "source_line": 3427,
+      "end_line": 3429,
+      "status": "translated",
+      "v_symbols": [
+        "absolute_pixels"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Rems> for AbsoluteLength",
+      "rust_name": "from",
+      "source_line": 3433,
+      "end_line": 3435,
+      "status": "translated",
+      "v_symbols": [
+        "absolute_rems"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AbsoluteLength",
+      "rust_name": "to_pixels",
+      "source_line": 3439,
+      "end_line": 3465,
+      "status": "translated",
+      "v_symbols": [
+        "AbsoluteLength.to_pixels"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AbsoluteLength",
+      "rust_name": "to_rems",
+      "source_line": 3467,
+      "end_line": 3481,
+      "status": "translated",
+      "v_symbols": [
+        "AbsoluteLength.to_rems"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Default for AbsoluteLength",
+      "rust_name": "default",
+      "source_line": 3485,
+      "end_line": 3487,
+      "status": "translated",
+      "v_symbols": [
+        "absolute_default"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Display for AbsoluteLength",
+      "rust_name": "fmt",
+      "source_line": 3491,
+      "end_line": 3496,
+      "status": "translated",
+      "v_symbols": [
+        "AbsoluteLength.str"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Debug for AbsoluteLength",
+      "rust_name": "fmt",
+      "source_line": 3500,
+      "end_line": 3502,
+      "status": "translated",
+      "v_symbols": [
+        "AbsoluteLength.debug"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TryFrom<&'_ str> for AbsoluteLength",
+      "rust_name": "try_from",
+      "source_line": 3510,
+      "end_line": 3520,
+      "status": "translated",
+      "v_symbols": [
+        "parse_absolute_length"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl JsonSchema for AbsoluteLength",
+      "rust_name": "schema_name",
+      "source_line": 3524,
+      "end_line": 3526,
+      "status": "translated",
+      "v_symbols": [
+        "absolute_schema_name"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl JsonSchema for AbsoluteLength",
+      "rust_name": "json_schema",
+      "source_line": 3528,
+      "end_line": 3533,
+      "status": "translated",
+      "v_symbols": [
+        "absolute_json_schema"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'de> Deserialize<'de> for AbsoluteLength",
+      "rust_name": "deserialize",
+      "source_line": 3537,
+      "end_line": 3553,
+      "status": "translated",
+      "v_symbols": [
+        "absolute_deserialize"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'de> Deserialize<'de> for AbsoluteLength",
+      "rust_name": "expecting",
+      "source_line": 3543,
+      "end_line": 3545,
+      "status": "translated",
+      "v_symbols": [
+        "absolute_expecting"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'de> Deserialize<'de> for AbsoluteLength",
+      "rust_name": "visit_str",
+      "source_line": 3547,
+      "end_line": 3549,
+      "status": "translated",
+      "v_symbols": [
+        "absolute_visit_str"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Serialize for AbsoluteLength",
+      "rust_name": "serialize",
+      "source_line": 3557,
+      "end_line": 3562,
+      "status": "translated",
+      "v_symbols": [
+        "AbsoluteLength.serialize"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DefiniteLength",
+      "rust_name": "to_pixels",
+      "source_line": 3579,
+      "end_line": 3615,
+      "status": "translated",
+      "v_symbols": [
+        "DefiniteLength.to_pixels"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Debug for DefiniteLength",
+      "rust_name": "fmt",
+      "source_line": 3619,
+      "end_line": 3621,
+      "status": "translated",
+      "v_symbols": [
+        "DefiniteLength.debug"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Display for DefiniteLength",
+      "rust_name": "fmt",
+      "source_line": 3625,
+      "end_line": 3630,
+      "status": "translated",
+      "v_symbols": [
+        "DefiniteLength.str"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TryFrom<&'_ str> for DefiniteLength",
+      "rust_name": "try_from",
+      "source_line": 3638,
+      "end_line": 3651,
+      "status": "translated",
+      "v_symbols": [
+        "parse_definite_length"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl JsonSchema for DefiniteLength",
+      "rust_name": "schema_name",
+      "source_line": 3655,
+      "end_line": 3657,
+      "status": "translated",
+      "v_symbols": [
+        "definite_schema_name"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl JsonSchema for DefiniteLength",
+      "rust_name": "json_schema",
+      "source_line": 3659,
+      "end_line": 3664,
+      "status": "translated",
+      "v_symbols": [
+        "definite_json_schema"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'de> Deserialize<'de> for DefiniteLength",
+      "rust_name": "deserialize",
+      "source_line": 3668,
+      "end_line": 3684,
+      "status": "translated",
+      "v_symbols": [
+        "definite_deserialize"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'de> Deserialize<'de> for DefiniteLength",
+      "rust_name": "expecting",
+      "source_line": 3674,
+      "end_line": 3676,
+      "status": "translated",
+      "v_symbols": [
+        "definite_expecting"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'de> Deserialize<'de> for DefiniteLength",
+      "rust_name": "visit_str",
+      "source_line": 3678,
+      "end_line": 3680,
+      "status": "translated",
+      "v_symbols": [
+        "definite_visit_str"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Serialize for DefiniteLength",
+      "rust_name": "serialize",
+      "source_line": 3688,
+      "end_line": 3693,
+      "status": "translated",
+      "v_symbols": [
+        "DefiniteLength.serialize"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Pixels> for DefiniteLength",
+      "rust_name": "from",
+      "source_line": 3697,
+      "end_line": 3699,
+      "status": "translated",
+      "v_symbols": [
+        "definite_pixels"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Rems> for DefiniteLength",
+      "rust_name": "from",
+      "source_line": 3703,
+      "end_line": 3705,
+      "status": "translated",
+      "v_symbols": [
+        "definite_rems"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<AbsoluteLength> for DefiniteLength",
+      "rust_name": "from",
+      "source_line": 3709,
+      "end_line": 3711,
+      "status": "translated",
+      "v_symbols": [
+        "definite_absolute"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Default for DefiniteLength",
+      "rust_name": "default",
+      "source_line": 3715,
+      "end_line": 3717,
+      "status": "translated",
+      "v_symbols": [
+        "definite_default"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Debug for Length",
+      "rust_name": "fmt",
+      "source_line": 3730,
+      "end_line": 3732,
+      "status": "translated",
+      "v_symbols": [
+        "Length.debug"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Display for Length",
+      "rust_name": "fmt",
+      "source_line": 3736,
+      "end_line": 3741,
+      "status": "translated",
+      "v_symbols": [
+        "Length.str"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TryFrom<&'_ str> for Length",
+      "rust_name": "try_from",
+      "source_line": 3749,
+      "end_line": 3759,
+      "status": "translated",
+      "v_symbols": [
+        "parse_length"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl JsonSchema for Length",
+      "rust_name": "schema_name",
+      "source_line": 3763,
+      "end_line": 3765,
+      "status": "translated",
+      "v_symbols": [
+        "length_schema_name"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl JsonSchema for Length",
+      "rust_name": "json_schema",
+      "source_line": 3767,
+      "end_line": 3772,
+      "status": "translated",
+      "v_symbols": [
+        "length_json_schema"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'de> Deserialize<'de> for Length",
+      "rust_name": "deserialize",
+      "source_line": 3776,
+      "end_line": 3792,
+      "status": "translated",
+      "v_symbols": [
+        "length_deserialize"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'de> Deserialize<'de> for Length",
+      "rust_name": "expecting",
+      "source_line": 3782,
+      "end_line": 3784,
+      "status": "translated",
+      "v_symbols": [
+        "length_expecting"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'de> Deserialize<'de> for Length",
+      "rust_name": "visit_str",
+      "source_line": 3786,
+      "end_line": 3788,
+      "status": "translated",
+      "v_symbols": [
+        "length_visit_str"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Serialize for Length",
+      "rust_name": "serialize",
+      "source_line": 3796,
+      "end_line": 3801,
+      "status": "translated",
+      "v_symbols": [
+        "Length.serialize"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "relative",
+      "source_line": 3804,
+      "end_line": 3818,
+      "status": "translated",
+      "v_symbols": [
+        "relative"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "phi",
+      "source_line": 3820,
+      "end_line": 3823,
+      "status": "translated",
+      "v_symbols": [
+        "phi"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "rems",
+      "source_line": 3825,
+      "end_line": 3836,
+      "status": "translated",
+      "v_symbols": [
+        "rems"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "px",
+      "source_line": 3838,
+      "end_line": 3849,
+      "status": "translated",
+      "v_symbols": [
+        "px"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "auto",
+      "source_line": 3851,
+      "end_line": 3864,
+      "status": "translated",
+      "v_symbols": [
+        "auto"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Pixels> for Length",
+      "rust_name": "from",
+      "source_line": 3867,
+      "end_line": 3869,
+      "status": "translated",
+      "v_symbols": [
+        "length_pixels"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<Rems> for Length",
+      "rust_name": "from",
+      "source_line": 3873,
+      "end_line": 3875,
+      "status": "translated",
+      "v_symbols": [
+        "length_rems"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<DefiniteLength> for Length",
+      "rust_name": "from",
+      "source_line": 3879,
+      "end_line": 3881,
+      "status": "translated",
+      "v_symbols": [
+        "length_definite"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<AbsoluteLength> for Length",
+      "rust_name": "from",
+      "source_line": 3885,
+      "end_line": 3887,
+      "status": "translated",
+      "v_symbols": [
+        "length_absolute"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Default for Length",
+      "rust_name": "default",
+      "source_line": 3891,
+      "end_line": 3893,
+      "status": "translated",
+      "v_symbols": [
+        "length_default"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<()> for Length",
+      "rust_name": "from",
+      "source_line": 3897,
+      "end_line": 3899,
+      "status": "translated",
+      "v_symbols": [
+        "length_from_unit"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<GridPlacement> for taffy::GridPlacement",
+      "rust_name": "from",
+      "source_line": 3924,
+      "end_line": 3930,
+      "status": "translated",
+      "v_symbols": [
+        "GridPlacement.to_taffy"
+      ],
+      "v_files": [
+        "geometry/adapters.v"
+      ]
+    },
+    {
+      "rust_owner": "pub trait Half",
+      "rust_name": "half",
+      "source_line": 3939,
+      "end_line": 3944,
+      "status": "translated",
+      "v_symbols": [
+        "half"
+      ],
+      "v_files": [
+        "geometry/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Half for i32",
+      "rust_name": "half",
+      "source_line": 3948,
+      "end_line": 3950,
+      "status": "translated",
+      "v_symbols": [
+        "half"
+      ],
+      "v_files": [
+        "geometry/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Half for f32",
+      "rust_name": "half",
+      "source_line": 3954,
+      "end_line": 3956,
+      "status": "translated",
+      "v_symbols": [
+        "half"
+      ],
+      "v_files": [
+        "geometry/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Half for DevicePixels",
+      "rust_name": "half",
+      "source_line": 3960,
+      "end_line": 3962,
+      "status": "translated",
+      "v_symbols": [
+        "DevicePixels.half"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Half for ScaledPixels",
+      "rust_name": "half",
+      "source_line": 3966,
+      "end_line": 3968,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.half"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Half for Pixels",
+      "rust_name": "half",
+      "source_line": 3972,
+      "end_line": 3974,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.half"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Half for Rems",
+      "rust_name": "half",
+      "source_line": 3978,
+      "end_line": 3980,
+      "status": "translated",
+      "v_symbols": [
+        "Rems.half"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "pub trait IsZero",
+      "rust_name": "is_zero",
+      "source_line": 3990,
+      "end_line": 3995,
+      "status": "translated",
+      "v_symbols": [
+        "is_zero"
+      ],
+      "v_files": [
+        "geometry/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl IsZero for DevicePixels",
+      "rust_name": "is_zero",
+      "source_line": 3999,
+      "end_line": 4001,
+      "status": "translated",
+      "v_symbols": [
+        "DevicePixels.is_zero"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl IsZero for ScaledPixels",
+      "rust_name": "is_zero",
+      "source_line": 4005,
+      "end_line": 4007,
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.is_zero"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl IsZero for Pixels",
+      "rust_name": "is_zero",
+      "source_line": 4011,
+      "end_line": 4013,
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.is_zero"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl IsZero for Rems",
+      "rust_name": "is_zero",
+      "source_line": 4017,
+      "end_line": 4019,
+      "status": "translated",
+      "v_symbols": [
+        "Rems.is_zero"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "rust_owner": "impl IsZero for AbsoluteLength",
+      "rust_name": "is_zero",
+      "source_line": 4023,
+      "end_line": 4028,
+      "status": "translated",
+      "v_symbols": [
+        "AbsoluteLength.is_zero"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl IsZero for DefiniteLength",
+      "rust_name": "is_zero",
+      "source_line": 4032,
+      "end_line": 4037,
+      "status": "translated",
+      "v_symbols": [
+        "DefiniteLength.is_zero"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl IsZero for Length",
+      "rust_name": "is_zero",
+      "source_line": 4041,
+      "end_line": 4046,
+      "status": "translated",
+      "v_symbols": [
+        "Length.is_zero"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: IsZero + Clone + Debug + Default + PartialEq> IsZero for Point<T>",
+      "rust_name": "is_zero",
+      "source_line": 4050,
+      "end_line": 4052,
+      "status": "translated",
+      "v_symbols": [
+        "Point.is_zero"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> IsZero for Size<T>\nwhere\n    T: IsZero + Clone + Debug + Default + PartialEq,",
+      "rust_name": "is_zero",
+      "source_line": 4059,
+      "end_line": 4061,
+      "status": "translated",
+      "v_symbols": [
+        "Size.is_zero"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: IsZero + Clone + Debug + Default + PartialEq> IsZero for Bounds<T>",
+      "rust_name": "is_zero",
+      "source_line": 4065,
+      "end_line": 4067,
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.is_zero"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> IsZero for Corners<T>\nwhere\n    T: IsZero + Clone + Debug + Default + PartialEq,",
+      "rust_name": "is_zero",
+      "source_line": 4074,
+      "end_line": 4079,
+      "status": "translated",
+      "v_symbols": [
+        "Corners.is_zero"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 384,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "Point.str"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "source_line": 632,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "Size.debug"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "source_line": 638,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "Size.str"
+      ],
+      "v_files": [
+        "geometry/point_size.v"
+      ]
+    },
+    {
+      "source_line": 1663,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.str"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "source_line": 2327,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "Anchor.is_center"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "source_line": 2336,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "Anchor.is_bottom"
+      ],
+      "v_files": [
+        "geometry/edges_corners.v"
+      ]
+    },
+    {
+      "source_line": 2716,
+      "rust_name": "debug_assert!",
+      "status": "translated",
+      "v_symbols": [
+        "percentage"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "source_line": 2838,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.str"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "source_line": 3113,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "DevicePixels.debug"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "source_line": 3226,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.debug"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "source_line": 3380,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "Rems.str"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "source_line": 3493,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "AbsoluteLength.str"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3494,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "AbsoluteLength.str"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3516,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_absolute_length"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3529,
+      "rust_name": "json_schema!",
+      "status": "translated",
+      "v_symbols": [
+        "absolute_json_schema"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3544,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "absolute_expecting"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3561,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "AbsoluteLength.serialize"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3627,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "DefiniteLength.str"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3628,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "DefiniteLength.str"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3641,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_definite_length"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3647,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_definite_length"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3660,
+      "rust_name": "json_schema!",
+      "status": "translated",
+      "v_symbols": [
+        "definite_json_schema"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3675,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "definite_expecting"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3692,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "DefiniteLength.serialize"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3738,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "Length.str"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3739,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "Length.str"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3755,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_length"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3768,
+      "rust_name": "json_schema!",
+      "status": "translated",
+      "v_symbols": [
+        "length_json_schema"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3783,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "length_expecting"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    },
+    {
+      "source_line": 3800,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "Length.serialize"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 743,
+      "source_parameters": "|id|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "bounds_centered"
+      ],
+      "v_files": [
+        "geometry/adapters.v"
+      ]
+    },
+    {
+      "source_line": 744,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "bounds_centered"
+      ],
+      "v_files": [
+        "geometry/adapters.v"
+      ]
+    },
+    {
+      "source_line": 747,
+      "source_parameters": "|display|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "bounds_centered"
+      ],
+      "v_files": [
+        "geometry/adapters.v"
+      ]
+    },
+    {
+      "source_line": 751,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "bounds_centered"
+      ],
+      "v_files": [
+        "geometry/adapters.v"
+      ]
+    },
+    {
+      "source_line": 760,
+      "source_parameters": "|id|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "bounds_maximized"
+      ],
+      "v_files": [
+        "geometry/adapters.v"
+      ]
+    },
+    {
+      "source_line": 761,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "bounds_maximized"
+      ],
+      "v_files": [
+        "geometry/adapters.v"
+      ]
+    },
+    {
+      "source_line": 764,
+      "source_parameters": "|display|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "bounds_maximized"
+      ],
+      "v_files": [
+        "geometry/adapters.v"
+      ]
+    },
+    {
+      "source_line": 765,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "bounds_maximized"
+      ],
+      "v_files": [
+        "geometry/adapters.v"
+      ]
+    },
+    {
+      "source_line": 1640,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "Bounds.localize"
+      ],
+      "v_files": [
+        "geometry/bounds.v"
+      ]
+    },
+    {
+      "source_line": 2850,
+      "source_parameters": "|a, b|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "pixels_sum"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "source_line": 2856,
+      "source_parameters": "|a, b|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "pixels_sum_ref"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "source_line": 2867,
+      "source_parameters": "|number|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "parse_pixels"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "source_line": 2986,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "Pixels.cmp"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "source_line": 3328,
+      "source_parameters": "|a, b|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "scaled_pixels_sum"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "source_line": 3334,
+      "source_parameters": "|a, b|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "scaled_pixels_sum_ref"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "source_line": 3397,
+      "source_parameters": "|number|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "parse_rems"
+      ],
+      "v_files": [
+        "geometry/units.v"
+      ]
+    },
+    {
+      "source_line": 3640,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed callback or local match/branch. Point and Size map clone owned T into by-value callbacks; Edges and Corners map borrow &T. No callback or borrow escapes.",
+      "v_symbols": [
+        "parse_definite_length"
+      ],
+      "v_files": [
+        "geometry/lengths.v"
+      ]
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 25,
+      "rust_type": "Axis",
+      "rust_traits": [
+        "Copy",
+        "Clone",
+        "PartialEq",
+        "Eq",
+        "Serialize",
+        "Deserialize",
+        "Debug"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [
+        "Axis.serialize",
+        "axis_deserialize"
+      ],
+      "v_files": [
+        "geometry/derives.v",
+        "geometry/types.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 67,
+      "rust_type": "Point",
+      "rust_traits": [
+        "Refineable",
+        "Default",
+        "Add",
+        "AddAssign",
+        "Sub",
+        "SubAssign",
+        "Copy",
+        "Debug",
+        "PartialEq",
+        "Eq",
+        "Serialize",
+        "Deserialize",
+        "JsonSchema",
+        "Hash",
+        "Neg"
+      ],
+      "refinement_traits": [
+        "Debug",
+        "PartialEq",
+        "Serialize",
+        "Deserialize",
+        "JsonSchema"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "Point.add_assign",
+        "Point.debug",
+        "Point.equal",
+        "Point.hash",
+        "Point.is_superset_of",
+        "Point.neg",
+        "Point.refine",
+        "Point.refined",
+        "Point.serialize",
+        "Point.sub_assign",
+        "Point.subtract",
+        "PointRefinement.clone",
+        "PointRefinement.is_empty",
+        "PointRefinement.is_some",
+        "PointRefinement.serialize",
+        "point_default",
+        "point_deserialize",
+        "point_deserialize_with",
+        "point_from_refinement",
+        "point_json_schema",
+        "point_refinement_deserialize",
+        "point_refinement_deserialize_with",
+        "point_refinement_json_schema"
+      ],
+      "v_files": [
+        "geometry/derives.v",
+        "geometry/point_size.v",
+        "geometry/serde.v",
+        "geometry/types.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 392,
+      "rust_type": "Size",
+      "rust_traits": [
+        "Add",
+        "Clone",
+        "Copy",
+        "Default",
+        "Deserialize",
+        "Div",
+        "Hash",
+        "Neg",
+        "PartialEq",
+        "Refineable",
+        "Serialize",
+        "Sub"
+      ],
+      "refinement_traits": [
+        "Debug",
+        "PartialEq",
+        "Serialize",
+        "Deserialize",
+        "JsonSchema"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "Size.clone",
+        "Size.equal",
+        "Size.hash",
+        "Size.is_superset_of",
+        "Size.neg",
+        "Size.refine",
+        "Size.refined",
+        "Size.serialize",
+        "Size.subtract",
+        "SizeRefinement.clone",
+        "SizeRefinement.is_empty",
+        "SizeRefinement.is_some",
+        "SizeRefinement.serialize",
+        "size_default",
+        "size_deserialize",
+        "size_deserialize_with",
+        "size_from_refinement",
+        "size_refinement_deserialize",
+        "size_refinement_deserialize_with",
+        "size_refinement_json_schema"
+      ],
+      "v_files": [
+        "geometry/derives.v",
+        "geometry/point_size.v",
+        "geometry/serde.v",
+        "geometry/types.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 721,
+      "rust_type": "Bounds",
+      "rust_traits": [
+        "Refineable",
+        "Copy",
+        "Clone",
+        "Default",
+        "Debug",
+        "Eq",
+        "PartialEq",
+        "Serialize",
+        "Deserialize",
+        "Hash"
+      ],
+      "refinement_traits": [
+        "Debug"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "Bounds.clone",
+        "Bounds.debug",
+        "Bounds.equal",
+        "Bounds.hash",
+        "Bounds.is_superset_of",
+        "Bounds.refine",
+        "Bounds.refined",
+        "Bounds.serialize",
+        "Bounds.subtract",
+        "BoundsRefinement.clone",
+        "BoundsRefinement.is_empty",
+        "BoundsRefinement.is_some",
+        "bounds_default",
+        "bounds_deserialize",
+        "bounds_deserialize_with",
+        "bounds_from_refinement"
+      ],
+      "v_files": [
+        "geometry/bounds.v",
+        "geometry/derives.v",
+        "geometry/serde.v",
+        "geometry/types.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 1782,
+      "rust_type": "Edges",
+      "rust_traits": [
+        "Refineable",
+        "Clone",
+        "Default",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ],
+      "refinement_traits": [
+        "Debug",
+        "PartialEq",
+        "Serialize",
+        "Deserialize",
+        "JsonSchema"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "Edges.clone",
+        "Edges.debug",
+        "Edges.equal",
+        "Edges.is_superset_of",
+        "Edges.refine",
+        "Edges.refined",
+        "Edges.subtract",
+        "EdgesRefinement.clone",
+        "EdgesRefinement.is_empty",
+        "EdgesRefinement.is_some",
+        "EdgesRefinement.serialize",
+        "edges_default",
+        "edges_from_refinement",
+        "edges_refinement_deserialize",
+        "edges_refinement_deserialize_with",
+        "edges_refinement_json_schema"
+      ],
+      "v_files": [
+        "geometry/derives.v",
+        "geometry/edges_corners.v",
+        "geometry/serde.v",
+        "geometry/types.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 2246,
+      "rust_type": "Anchor",
+      "rust_traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "PartialEq",
+        "Eq"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "geometry/types.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 2346,
+      "rust_type": "Corners",
+      "rust_traits": [
+        "Refineable",
+        "Clone",
+        "Default",
+        "Debug",
+        "Eq",
+        "PartialEq"
+      ],
+      "refinement_traits": [
+        "Debug",
+        "PartialEq",
+        "Serialize",
+        "Deserialize",
+        "JsonSchema"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "Corners.clone",
+        "Corners.debug",
+        "Corners.equal",
+        "Corners.is_superset_of",
+        "Corners.refine",
+        "Corners.refined",
+        "Corners.subtract",
+        "CornersRefinement.clone",
+        "CornersRefinement.is_empty",
+        "CornersRefinement.is_some",
+        "CornersRefinement.serialize",
+        "corners_default",
+        "corners_from_refinement",
+        "corners_refinement_deserialize",
+        "corners_refinement_deserialize_with",
+        "corners_refinement_json_schema"
+      ],
+      "v_files": [
+        "geometry/derives.v",
+        "geometry/edges_corners.v",
+        "geometry/serde.v",
+        "geometry/types.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 2670,
+      "rust_type": "Radians",
+      "rust_traits": [
+        "Clone",
+        "Copy",
+        "Default",
+        "Add",
+        "AddAssign",
+        "Sub",
+        "SubAssign",
+        "Neg",
+        "Div",
+        "DivAssign",
+        "PartialEq",
+        "Serialize",
+        "Deserialize",
+        "Debug"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [
+        "Radians.add_assign",
+        "Radians.clone",
+        "Radians.neg",
+        "Radians.sub_assign",
+        "Radians.to_json",
+        "radians_deserialize"
+      ],
+      "v_files": [
+        "geometry/derives.v",
+        "geometry/serde.v",
+        "geometry/types.v",
+        "geometry/units.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 2695,
+      "rust_type": "Percentage",
+      "rust_traits": [
+        "Clone",
+        "Copy",
+        "Default",
+        "Add",
+        "AddAssign",
+        "Sub",
+        "SubAssign",
+        "Neg",
+        "Div",
+        "DivAssign",
+        "PartialEq",
+        "Serialize",
+        "Deserialize",
+        "Debug"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [
+        "Percentage.add_assign",
+        "Percentage.clone",
+        "Percentage.neg",
+        "Percentage.sub_assign",
+        "Percentage.to_json",
+        "percentage_deserialize"
+      ],
+      "v_files": [
+        "geometry/derives.v",
+        "geometry/serde.v",
+        "geometry/types.v",
+        "geometry/units.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 2751,
+      "rust_type": "Pixels",
+      "rust_traits": [
+        "Clone",
+        "Copy",
+        "Default",
+        "Add",
+        "AddAssign",
+        "Sub",
+        "SubAssign",
+        "Neg",
+        "Div",
+        "DivAssign",
+        "PartialEq",
+        "Serialize",
+        "Deserialize",
+        "JsonSchema"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [
+        "Pixels.add_assign",
+        "Pixels.clone",
+        "Pixels.div_assign_scalar",
+        "Pixels.neg",
+        "Pixels.sub_assign",
+        "Pixels.to_json",
+        "pixels_deserialize",
+        "pixels_json_schema"
+      ],
+      "v_files": [
+        "geometry/derives.v",
+        "geometry/serde.v",
+        "geometry/types.v",
+        "geometry/units.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 3063,
+      "rust_type": "DevicePixels",
+      "rust_traits": [
+        "Add",
+        "AddAssign",
+        "Clone",
+        "Copy",
+        "Default",
+        "Div",
+        "Eq",
+        "Hash",
+        "Ord",
+        "PartialEq",
+        "PartialOrd",
+        "Sub",
+        "SubAssign",
+        "Serialize",
+        "Deserialize"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [
+        "DevicePixels.add_assign",
+        "DevicePixels.clone",
+        "DevicePixels.hash",
+        "DevicePixels.sub_assign",
+        "DevicePixels.to_json",
+        "device_pixels_deserialize"
+      ],
+      "v_files": [
+        "geometry/derives.v",
+        "geometry/serde.v",
+        "geometry/types.v",
+        "geometry/units.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 3172,
+      "rust_type": "ScaledPixels",
+      "rust_traits": [
+        "Clone",
+        "Copy",
+        "Default",
+        "Add",
+        "AddAssign",
+        "Sub",
+        "SubAssign",
+        "Neg",
+        "Div",
+        "DivAssign",
+        "PartialEq"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [
+        "ScaledPixels.add_assign",
+        "ScaledPixels.clone",
+        "ScaledPixels.div_assign_scalar",
+        "ScaledPixels.neg",
+        "ScaledPixels.sub_assign"
+      ],
+      "v_files": [
+        "geometry/types.v",
+        "geometry/units.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 3348,
+      "rust_type": "Rems",
+      "rust_traits": [
+        "Clone",
+        "Copy",
+        "Default",
+        "Add",
+        "Sub",
+        "Mul",
+        "Div",
+        "Neg",
+        "PartialEq"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [
+        "Rems.clone",
+        "Rems.neg"
+      ],
+      "v_files": [
+        "geometry/types.v",
+        "geometry/units.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 3408,
+      "rust_type": "AbsoluteLength",
+      "rust_traits": [
+        "Clone",
+        "Copy",
+        "Neg",
+        "PartialEq"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [
+        "AbsoluteLength.clone",
+        "AbsoluteLength.neg"
+      ],
+      "v_files": [
+        "geometry/lengths.v",
+        "geometry/types.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 3570,
+      "rust_type": "DefiniteLength",
+      "rust_traits": [
+        "Clone",
+        "Copy",
+        "Neg",
+        "PartialEq"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [
+        "DefiniteLength.clone",
+        "DefiniteLength.neg"
+      ],
+      "v_files": [
+        "geometry/lengths.v",
+        "geometry/types.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 3721,
+      "rust_type": "Length",
+      "rust_traits": [
+        "Clone",
+        "Copy",
+        "PartialEq"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [
+        "Length.clone"
+      ],
+      "v_files": [
+        "geometry/lengths.v",
+        "geometry/types.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 3903,
+      "rust_type": "GridLocation",
+      "rust_traits": [
+        "Clone",
+        "PartialEq",
+        "Debug",
+        "Serialize",
+        "Deserialize",
+        "JsonSchema",
+        "Default"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [
+        "GridLocation.clone",
+        "GridLocation.equal",
+        "GridLocation.serialize",
+        "grid_location_deserialize",
+        "grid_location_json_schema"
+      ],
+      "v_files": [
+        "geometry/derives.v",
+        "geometry/types.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    },
+    {
+      "source_line": 3912,
+      "rust_type": "GridPlacement",
+      "rust_traits": [
+        "Clone",
+        "Copy",
+        "PartialEq",
+        "Debug",
+        "Serialize",
+        "Deserialize",
+        "JsonSchema",
+        "Default"
+      ],
+      "refinement_traits": [],
+      "status": "translated",
+      "v_symbols": [
+        "GridPlacement.clone",
+        "GridPlacement.equal",
+        "GridPlacement.serialize",
+        "grid_placement_deserialize",
+        "grid_placement_json_schema"
+      ],
+      "v_files": [
+        "geometry/derives.v",
+        "geometry/types.v"
+      ],
+      "adaptation": "Default and equality/Copy follow V field semantics; arithmetic derives use same-unit operators and explicit scalar methods. Refineable expands to optional-field merge/superset/subtract/empty operations. JSON encoding has transparent numeric wrappers and Rust variant names. Generic Hash and schema generation take explicit typed sibling contracts. Debug preserves structure and unit labels; incidental Rust formatter punctuation is represented in V notation."
+    }
+  ],
+  "async_blocks": [],
+  "ownership_adaptations": {
+    "mode": "Unmodified V -ownership. Generic coordinates infer ownership; clone_value explicitly clones borrowed owning coordinates. Scalar units and tags remain Copy.",
+    "borrows": "Rust &self and shared parameters map to V &Type; mutating receivers use mut. Return values own their storage; by-value arithmetic and refined operations transfer fields.",
+    "native_float": "A unique FloatLocale Drop owner releases the libc C locale. strtof_l/_strtof_l parses directly to f32; rounding mode is saved, selected as nearest and restored. No native pointer escapes.",
+    "operators": "V requires homogeneous operands/results for overloads, so Rust heterogeneous Mul/Div/From implementations are named methods/functions. Generic unit type parameters are retained.",
+    "external": "DisplaySource, RemSizeSource, GridPlacementFactory, SchemaProvider and HashSink replace sibling/native APIs with typed contracts. Missing providers fail explicitly."
+  }
+}
