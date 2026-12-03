@@ -1,0 +1,114 @@
+{
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "compiler_binary_sha256": "89d0fae46b5cd19bb8727dc7ae83c5474440fd5e0e5174827438f3a7bf95af2d",
+  "flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-keepc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/60db06178605/zed.v|@vlib|@vmodules"
+  ],
+  "whole_module": {
+    "compiled": true,
+    "all_declarations": true,
+    "flags": [
+      "-no-skip-unused",
+      "-shared"
+    ]
+  },
+  "verified_ownership_rejections": [
+    {
+      "fixture": "gpuidiv/ownership_fixtures/builder_move.v.txt",
+      "line": 6,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "a78ebc9495e757cc43354fb0ace02b9405d5fee92b5066fe80b5a602251a54d2"
+    },
+    {
+      "fixture": "gpuidiv/ownership_fixtures/scroll_move.v.txt",
+      "line": 7,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "7021c7f16965029651921ed2b0b5f698d6000d5608f0999408e372dea69a43c9"
+    },
+    {
+      "fixture": "gpuidiv/ownership_fixtures/resource_move.v.txt",
+      "line": 7,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "be71099ed8583b20ce473c5ca8c6953f860dfc6e46303868404b5a5147050712"
+    },
+    {
+      "fixture": "gpuidiv/ownership_fixtures/live_borrow.v.txt",
+      "line": 7,
+      "expected_diagnostic": "cannot move",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "c40a276d61621b153a34ca60c201e2806543f3593144708925ba2effe0181953"
+    }
+  ],
+  "generated_cleanup_validation": {
+    "native_resource_release_text_and_bytes": true,
+    "state_array_storage_frees": 3,
+    "tooltip_array_storage_frees": 3,
+    "tooltip_weak_elements_destroyed": true,
+    "scroll_array_storage_destroyed": true,
+    "instantiated_stateful_builders": 88,
+    "generated_c_sha256": "8cec35c8f471f3d1c29dcf03869c811969e02d57c7933a16d9378e5ce351693b"
+  },
+  "unsafe_static_boundary": {
+    "fixture": "gpuidiv/ownership_fixtures/unsafe_release.v.txt",
+    "line": 8,
+    "default": {
+      "exit_code": 0,
+      "status": "warning_only_without_W"
+    },
+    "supported_flags": {
+      "exit_code": 1,
+      "status": "rejected_with_W"
+    },
+    "source_sha256": "c7a63f004508274362a4c959c759069552976431e99c6a8eaa0834a96cb4968e"
+  },
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "gpuidiv: ownership, first-frame scrolling, percentage padding and rounding passed\ngpuidiv: public read snapshots survive their source builder passed\ngpuidiv: consuming builders, layout ordering, ARIA, clicks, focus ABA and hover passed\ngpuidiv: drag threshold, retained payloads, drop transfer and scroll-axis locking passed\ngpuidiv: delayed tooltip show/hide, cancellation, hoverable reentry and long press passed\ngpuidiv: weak timer owner destruction cancels deferred callbacks passed\ngpuidiv: all behavioral and ownership checks passed",
+    "binary_sha256": "86d8516ed1bb0ced9b0566e89dedfce33cd0a165eb8fc12203615c9634ab9d7a"
+  },
+  "coverage": [
+    "Owning resources release once; explicit clones share storage and scroll state",
+    "Owned style/interactivity snapshots survive destruction of their source builder",
+    "First-frame scroll requests, oversized children, active-item retention, bottom/top scrolling",
+    "Non-square percentage padding, snapped fractional rem padding, two-decimal maximum",
+    "All 88 Stateful[Div] builders instantiated for native compilation; consuming builders, prepaint order and invalid-index skipping",
+    "ARIA properties/actions and tab-group placement of the container focus handle",
+    "Capture clearing of pending clicks, primary/auxiliary clicks, outside-prompt gating",
+    "Action capture/bubble listener ordering and default bubble stop-propagation",
+    "Keyboard enter/space clicks, focus-generation ABA rejection, interrupted-key cancellation",
+    "Hover transitions and MouseExit; file-drag exits ignore keyboard modality",
+    "Strict drag threshold, captured value lifetime, external payload at most once and drop transfer",
+    "Precise scroll gesture axis locking",
+    "Delayed tooltip show, hoverable hide delay, reentry cancellation and long-press pinning",
+    "Destroyed weak timer owners do not run retained callbacks"
+  ],
+  "compiler_limitations": [
+    "Explicit drop_owned guards cover observed missing implicit cleanup of nested owning locals.",
+    "Public style/interactivity reads return owned snapshots because returned-reference loans are not reliably checked.",
+    "The pinned V runtime does not reclaim internal shared-field wrapper allocations; payload owners and array storage are explicitly destroyed.",
+    "Unsafe static-trampoline registration is warning-only without -W; supported commands enforce -W."
+  ],
+  "limitations": "This validates the selected-file control flow and ownership boundaries. Native GPUI/Taffy layout, rendering, AccessKit conversion, arbitrary view/drag payloads, and image caches use injected typed adapters. The element arena uses an owning heap fallback. It is not a running Zed GUI."
+}

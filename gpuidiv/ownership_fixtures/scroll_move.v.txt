@@ -1,0 +1,8 @@
+module main
+import gpuidiv
+fn consume(handle gpuidiv.ScrollHandle) { println(handle.offset()) }
+fn main() {
+	handle := gpuidiv.ScrollHandle.new()
+	consume(handle)
+	println(handle.offset()) // expected ownership error
+}

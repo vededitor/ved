@@ -1,0 +1,11 @@
+module main
+
+import gpuidiv
+
+fn release(_ u64) {}
+
+fn main() {
+	hook := gpuidiv.static_release(release) // expected unsafe-boundary diagnostic
+	owner := gpuidiv.resource(1, '', []u8{}, hook)
+	println(owner.id())
+}

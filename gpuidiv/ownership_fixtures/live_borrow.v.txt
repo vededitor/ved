@@ -1,0 +1,9 @@
+module main
+import gpuidiv
+fn consume(value gpuidiv.Div) { println(value.element_id()) }
+fn main() {
+	element := gpuidiv.div()
+	borrowed := &element
+	consume(element) // expected ownership error
+	println(borrowed.element_id())
+}

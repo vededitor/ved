@@ -1,0 +1,8 @@
+module main
+import gpuidiv
+fn main() {
+	element := gpuidiv.div()
+	grouped := element.group('group')
+	println(element.element_id()) // expected ownership error
+	println(grouped.element_id())
+}

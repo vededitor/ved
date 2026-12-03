@@ -1,0 +1,8 @@
+module main
+import gpuidiv
+fn consume(value gpuidiv.Resource) { println(value.id()) }
+fn main() {
+	value := gpuidiv.resource(1, 'capture', []u8{}, gpuidiv.StaticRelease{})
+	consume(value)
+	println(value.id()) // expected ownership error
+}
