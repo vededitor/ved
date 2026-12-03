@@ -1,0 +1,7 @@
+import completionprovider as cp
+fn main() {
+ host:=cp.new_host(1,cp.NativeApi{})
+ deferred:=cp.Deferred{}
+ deferred.run(&host) or { panic(err) }
+ deferred.run(&host) or { panic(err) } // expected ownership error
+}

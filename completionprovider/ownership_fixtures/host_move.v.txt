@@ -1,0 +1,7 @@
+import completionprovider as cp
+fn consume(value cp.Host) { println(value.strong_count()) }
+fn main() {
+ host:=cp.new_host(1,cp.NativeApi{})
+ consume(host)
+ println(host.strong_count()) // expected ownership error
+}

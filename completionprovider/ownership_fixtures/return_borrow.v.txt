@@ -1,0 +1,7 @@
+import completionprovider as cp
+import sync.arc
+fn leak() &cp.AvailableSkill {
+ owner:=arc.new(cp.AvailableSkill{name:'owned'.to_owned()})
+ return owner.get() // expected ownership error
+}
+fn main() { println(leak().name) }

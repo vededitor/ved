@@ -1,0 +1,16 @@
+import completionprovider as cp
+fn main() {
+ host:=cp.new_host(1,cp.NativeApi{})
+ other:=host.clone()
+ assert host.strong_count()==2
+ assert other.strong_count()==2
+ input:='hello @file src/main.v'.to_owned()
+ modes:=[cp.PromptContextType.file]
+ parsed:=cp.parse_mention(&input,0,&modes) or { panic('parse failed') }
+ assert parsed.argument.value=='src/main.v'
+ assert input=='hello @file src/main.v'
+ skill:=cp.AvailableSkill{name:'owned'.to_owned()}
+ duplicate:=skill.clone()
+ assert duplicate.name==skill.name
+ println('completionprovider ownership positive control passed')
+}

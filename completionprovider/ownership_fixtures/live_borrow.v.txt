@@ -1,0 +1,8 @@
+import completionprovider as cp
+fn consume(value cp.AvailableSkill) { println(value.name) }
+fn main() {
+ skill:=cp.AvailableSkill{name:'owned'.to_owned()}
+ borrowed:=&skill
+ consume(skill) // expected ownership error
+ println(borrowed.name)
+}

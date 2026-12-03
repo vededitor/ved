@@ -1,0 +1,7 @@
+import completionprovider as cp
+fn consume(task cp.CompletionTask) {}
+fn main() {
+ task:=cp.CompletionTask{}
+ consume(task)
+ consume(task) // expected ownership error
+}

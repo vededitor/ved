@@ -1,0 +1,7 @@
+import completionprovider as cp
+fn consume(value cp.PromptCompletionProvider) { println(value.filter_completions()) }
+fn main() {
+ provider:=cp.new_provider(cp.new_host(1,cp.NativeApi{}),cp.new_delegate(1,cp.DelegateApi{}),cp.WeakHandle{},cp.Handle{},cp.WeakHandle{})
+ consume(provider)
+ println(provider.filter_completions()) // expected ownership error
+}

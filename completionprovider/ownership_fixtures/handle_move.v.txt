@@ -1,0 +1,8 @@
+import completionprovider as cp
+fn consume(value cp.Handle) { println(value.id()) }
+fn main() {
+ host:=cp.new_host(1,cp.NativeApi{})
+ handle:=cp.adopt(host,.editor,1)
+ consume(handle)
+ println(handle.id()) // expected ownership error
+}

@@ -1,0 +1,79 @@
+{
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-path",
+    "/workspace/scratch/120c1a562c5e/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "completionprovider/ownership_fixtures/deferred_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "7d8071d478c611161954b735075cf58c7ca9ce293bde619deb8611735d2ecc62"
+    },
+    {
+      "fixture": "completionprovider/ownership_fixtures/host_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "583a51c3e858982cfb606d1faee7a397cd188acccdc08579848db15720322cbe"
+    },
+    {
+      "fixture": "completionprovider/ownership_fixtures/handle_move.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "6e1d8d9d5c29d709b14ea7c543c86ca8f228a5b7400b9aa318266673a2e85baa"
+    },
+    {
+      "fixture": "completionprovider/ownership_fixtures/provider_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "a900f5d71e7817a720720aa674ffba1cb7ede3acd3c7a29c9880d7e2e440321c"
+    },
+    {
+      "fixture": "completionprovider/ownership_fixtures/task_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "1c118cac00ac388fdc53ccd1f4d94448b7c03f32e1971f93675720747fcf8d2f"
+    },
+    {
+      "fixture": "completionprovider/ownership_fixtures/completion_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "bcc4366c0573f466b968834190fac610e06fc618c59df402e516660d79b961d8"
+    },
+    {
+      "fixture": "completionprovider/ownership_fixtures/live_borrow.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "rejected": true,
+      "source_sha256": "3c0ba6b61f869e20676a7f332701c45e8d439d5a146396e468d96554d6f3518f"
+    },
+    {
+      "fixture": "completionprovider/ownership_fixtures/return_borrow.v.txt",
+      "expected_line": 5,
+      "expected_diagnostic": "cannot return a reference to local storage",
+      "rejected": true,
+      "source_sha256": "418974a91a6f5aa8d2d524dd2794e99ab73b13f55c48b06f6452d24a5b2bf3df"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "completionprovider ownership positive control passed"
+  }
+}

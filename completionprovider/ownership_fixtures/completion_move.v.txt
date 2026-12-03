@@ -1,0 +1,7 @@
+import completionprovider as cp
+fn consume(value cp.Completion) { println(value.new_text) }
+fn main() {
+ value:=cp.Completion{new_text:'@file '.to_owned()}
+ consume(value)
+ consume(value) // expected ownership error
+}

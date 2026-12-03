@@ -1,0 +1,962 @@
+{
+  "source": "crates/agent_ui/src/completion_provider.rs",
+  "comments": [
+    {
+      "source_line": 193,
+      "text": "/// A slash command that runs a local UI action against the conversation",
+      "marker": "completion_provider.rs:L193:C001",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "A slash command that runs a local UI action against the conversation",
+      "implementation_symbols": [
+        "PromptLocalCommand.keyword"
+      ]
+    },
+    {
+      "source_line": 194,
+      "text": "/// (sending feedback) instead of being sent to the agent as part of a prompt.",
+      "marker": "completion_provider.rs:L194:C002",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "(sending feedback) instead of being sent to the agent as part of a prompt.",
+      "implementation_symbols": [
+        "PromptLocalCommand.keyword"
+      ]
+    },
+    {
+      "source_line": 195,
+      "text": "/// Each variant maps to a method on `ThreadView`; the completion provider only",
+      "marker": "completion_provider.rs:L195:C003",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "Each variant maps to a method on `ThreadView`; the completion provider only",
+      "implementation_symbols": [
+        "PromptLocalCommand.keyword"
+      ]
+    },
+    {
+      "source_line": 196,
+      "text": "/// surfaces them and emits an event, while `ThreadView` performs the actual",
+      "marker": "completion_provider.rs:L196:C004",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "surfaces them and emits an event, while `ThreadView` performs the actual",
+      "implementation_symbols": [
+        "PromptLocalCommand.keyword"
+      ]
+    },
+    {
+      "source_line": 197,
+      "text": "/// work (see `handle_message_editor_event`).",
+      "marker": "completion_provider.rs:L197:C005",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "work (see `handle_message_editor_event`).",
+      "implementation_symbols": [
+        "PromptLocalCommand.keyword"
+      ]
+    },
+    {
+      "source_line": 345,
+      "text": "/// Scope prefix for this skill: empty for global skills, or the",
+      "marker": "completion_provider.rs:L345:C006",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/completions.v",
+      "translated_comment": "Scope prefix for this skill: empty for global skills, or the",
+      "implementation_symbols": [
+        "PromptCompletionProvider.completion_for_skill"
+      ]
+    },
+    {
+      "source_line": 346,
+      "text": "/// worktree root name for project-local skills.",
+      "marker": "completion_provider.rs:L346:C007",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/completions.v",
+      "translated_comment": "worktree root name for project-local skills.",
+      "implementation_symbols": [
+        "PromptCompletionProvider.completion_for_skill"
+      ]
+    },
+    {
+      "source_line": 382,
+      "text": "/// Source category used to group the command in the slash popup. `None`",
+      "marker": "completion_provider.rs:L382:C008",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "Source category used to group the command in the slash popup. the ACP category",
+      "implementation_symbols": [
+        "AvailableCommand.category_order"
+      ]
+    },
+    {
+      "source_line": 383,
+      "text": "/// means the command came from an external ACP agent.",
+      "marker": "completion_provider.rs:L383:C009",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "means the command came from an external ACP agent.",
+      "implementation_symbols": [
+        "AvailableCommand.category_order"
+      ]
+    },
+    {
+      "source_line": 396,
+      "text": "/// Completion group key and header label for this command's category.",
+      "marker": "completion_provider.rs:L396:C010",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "Completion group key and header label for this command's category.",
+      "implementation_symbols": [
+        "AvailableCommand.group"
+      ]
+    },
+    {
+      "source_line": 427,
+      "text": "/// Stable group identity for a slash completion: skills are one group, commands",
+      "marker": "completion_provider.rs:L427:C011",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "Stable group identity for a slash completion: skills are one group, commands",
+      "implementation_symbols": [
+        "slash_completion_group_key"
+      ]
+    },
+    {
+      "source_line": 428,
+      "text": "/// are grouped by category. This identifies which section header an entry sits",
+      "marker": "completion_provider.rs:L428:C012",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "are grouped by category. This identifies which section header an entry sits",
+      "implementation_symbols": [
+        "slash_completion_group_key"
+      ]
+    },
+    {
+      "source_line": 429,
+      "text": "/// under; the order the groups appear in is decided by relevance (see",
+      "marker": "completion_provider.rs:L429:C013",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "under; the order the groups appear in is decided by relevance (see",
+      "implementation_symbols": [
+        "slash_completion_group_key"
+      ]
+    },
+    {
+      "source_line": 430,
+      "text": "/// [`group_by_relevance`]).",
+      "marker": "completion_provider.rs:L430:C014",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "`group_by_relevance`).",
+      "implementation_symbols": [
+        "slash_completion_group_key"
+      ]
+    },
+    {
+      "source_line": 439,
+      "text": "/// Reorders `items` (which must already be in relevance/score order, best",
+      "marker": "completion_provider.rs:L439:C015",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "Return an owned reordered list of items (already relevance-ranked, best",
+      "implementation_symbols": [
+        "group_by_relevance"
+      ]
+    },
+    {
+      "source_line": 440,
+      "text": "/// first) so that each group's entries stay contiguous while the groups",
+      "marker": "completion_provider.rs:L440:C016",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "first) so that each group's entries stay contiguous while the groups",
+      "implementation_symbols": [
+        "group_by_relevance"
+      ]
+    },
+    {
+      "source_line": 441,
+      "text": "/// themselves are ordered by their best-ranked member. The sort is stable, so",
+      "marker": "completion_provider.rs:L441:C017",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "themselves are ordered by their best-ranked member. The sort is stable, so",
+      "implementation_symbols": [
+        "group_by_relevance"
+      ]
+    },
+    {
+      "source_line": 442,
+      "text": "/// within a group the original order is preserved.",
+      "marker": "completion_provider.rs:L442:C018",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "within a group the original order is preserved.",
+      "implementation_symbols": [
+        "group_by_relevance"
+      ]
+    },
+    {
+      "source_line": 471,
+      "text": "/// Called once each time the user opens slash-command autocomplete",
+      "marker": "completion_provider.rs:L471:C019",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/ownership.v",
+      "translated_comment": "Called once each time the user opens slash-command autocomplete",
+      "implementation_symbols": [
+        "Delegate.slash_autocomplete_invoked"
+      ]
+    },
+    {
+      "source_line": 472,
+      "text": "/// in the editor this delegate serves. Implementations may use it",
+      "marker": "completion_provider.rs:L472:C020",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/ownership.v",
+      "translated_comment": "in the editor this delegate serves. Implementations may use it",
+      "implementation_symbols": [
+        "Delegate.slash_autocomplete_invoked"
+      ]
+    },
+    {
+      "source_line": 473,
+      "text": "/// to lazily kick off work that produces commands (for example,",
+      "marker": "completion_provider.rs:L473:C021",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/ownership.v",
+      "translated_comment": "to lazily kick off work that produces commands (for example,",
+      "implementation_symbols": [
+        "Delegate.slash_autocomplete_invoked"
+      ]
+    },
+    {
+      "source_line": 474,
+      "text": "/// scanning the global skills directory). The default is a no-op.",
+      "marker": "completion_provider.rs:L474:C022",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/ownership.v",
+      "translated_comment": "scanning the global skills directory). The default is a no-op.",
+      "implementation_symbols": [
+        "Delegate.slash_autocomplete_invoked"
+      ]
+    },
+    {
+      "source_line": 520,
+      "text": "// This ensures that when a user accepts this completion, the",
+      "marker": "completion_provider.rs:L520:C023",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/completions.v",
+      "translated_comment": "This ensures that when a user accepts this completion, the",
+      "implementation_symbols": [
+        "PromptCompletionProvider.completion_for_entry"
+      ]
+    },
+    {
+      "source_line": 521,
+      "text": "// completion menu will still be shown after \"@category \" is",
+      "marker": "completion_provider.rs:L521:C024",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/completions.v",
+      "translated_comment": "completion menu will still be shown after \"@category \" is",
+      "implementation_symbols": [
+        "PromptCompletionProvider.completion_for_entry"
+      ]
+    },
+    {
+      "source_line": 522,
+      "text": "// inserted",
+      "marker": "completion_provider.rs:L522:C025",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/completions.v",
+      "translated_comment": "inserted",
+      "implementation_symbols": [
+        "PromptCompletionProvider.completion_for_entry"
+      ]
+    },
+    {
+      "source_line": 861,
+      "text": "// This ensures that when a user accepts this completion, the",
+      "marker": "completion_provider.rs:L861:C026",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/completions.v",
+      "translated_comment": "Selection entries use the supplied deferred action callback; mode entries",
+      "implementation_symbols": [
+        "PromptCompletionProvider.completion_for_action"
+      ]
+    },
+    {
+      "source_line": 862,
+      "text": "// completion menu will still be shown after \"@category \" is",
+      "marker": "completion_provider.rs:L862:C027",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/completions.v",
+      "translated_comment": "keep the completion menu visible after inserting @category. The original",
+      "implementation_symbols": [
+        "PromptCompletionProvider.completion_for_action"
+      ]
+    },
+    {
+      "source_line": 863,
+      "text": "// inserted",
+      "marker": "completion_provider.rs:L863:C028",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/completions.v",
+      "translated_comment": "on_action callback itself returns false after queuing the selection work.",
+      "implementation_symbols": [
+        "PromptCompletionProvider.completion_for_action"
+      ]
+    },
+    {
+      "source_line": 1016,
+      "text": "// Notify the delegate that slash autocomplete is being",
+      "marker": "completion_provider.rs:L1016:C029",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/search.v",
+      "translated_comment": "Notify the delegate that slash autocomplete is being",
+      "implementation_symbols": [
+        "PromptCompletionProvider.search_slash_commands"
+      ]
+    },
+    {
+      "source_line": 1017,
+      "text": "// invoked, so it can lazily kick off any work that produces",
+      "marker": "completion_provider.rs:L1017:C030",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/search.v",
+      "translated_comment": "invoked, so it can lazily kick off any work that produces",
+      "implementation_symbols": [
+        "PromptCompletionProvider.search_slash_commands"
+      ]
+    },
+    {
+      "source_line": 1018,
+      "text": "// additional commands or skills. Whatever it produces won't be",
+      "marker": "completion_provider.rs:L1018:C031",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/search.v",
+      "translated_comment": "additional commands or skills. Whatever it produces won't be",
+      "implementation_symbols": [
+        "PromptCompletionProvider.search_slash_commands"
+      ]
+    },
+    {
+      "source_line": 1019,
+      "text": "// visible in the current autocomplete pass (we read available",
+      "marker": "completion_provider.rs:L1019:C032",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/search.v",
+      "translated_comment": "visible in the current autocomplete pass (we read available",
+      "implementation_symbols": [
+        "PromptCompletionProvider.search_slash_commands"
+      ]
+    },
+    {
+      "source_line": 1020,
+      "text": "// items synchronously below), but will appear on the next",
+      "marker": "completion_provider.rs:L1020:C033",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/search.v",
+      "translated_comment": "items synchronously below), but will appear on the next",
+      "implementation_symbols": [
+        "PromptCompletionProvider.search_slash_commands"
+      ]
+    },
+    {
+      "source_line": 1021,
+      "text": "// invocation.",
+      "marker": "completion_provider.rs:L1021:C034",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/search.v",
+      "translated_comment": "invocation.",
+      "implementation_symbols": [
+        "PromptCompletionProvider.search_slash_commands"
+      ]
+    },
+    {
+      "source_line": 1450,
+      "text": "// Keep the category section headers visible while the user is",
+      "marker": "completion_provider.rs:L1450:C035",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "Keep the category section headers visible while the user is",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1451,
+      "text": "// still narrowing the command name (`/c`); only drop them once",
+      "marker": "completion_provider.rs:L1451:C036",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "still narrowing the command name (`/c`); only drop them once",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1452,
+      "text": "// they've moved on to typing the command's argument, where",
+      "marker": "completion_provider.rs:L1452:C037",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "they've moved on to typing the command's argument, where",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1453,
+      "text": "// grouping no longer applies.",
+      "marker": "completion_provider.rs:L1453:C038",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "grouping no longer applies.",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1514,
+      "text": "// `slash_candidates` arrives in fuzzy-match order (best",
+      "marker": "completion_provider.rs:L1514:C039",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "the slash candidates arrives in fuzzy-match order (best",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1515,
+      "text": "// first). Keep each group's items contiguous so section",
+      "marker": "completion_provider.rs:L1515:C040",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "first). Keep each group's items contiguous so section",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1516,
+      "text": "// headers render once, but order the groups by their",
+      "marker": "completion_provider.rs:L1516:C041",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "headers render once, but order the groups by their",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1517,
+      "text": "// best-scoring member. That way an exact/prefix match (e.g.",
+      "marker": "completion_provider.rs:L1517:C042",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "best-scoring member. That way an exact/prefix match (e.g.",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1518,
+      "text": "// `/compa` -> `compact`) floats its whole section to the top",
+      "marker": "completion_provider.rs:L1518:C043",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "`/compa` -> `compact`) floats its whole section to the top",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1519,
+      "text": "// and becomes the default selection, instead of being",
+      "marker": "completion_provider.rs:L1519:C044",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "and becomes the default selection, instead of being",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1520,
+      "text": "// buried under a less relevant skill. Within a group, the",
+      "marker": "completion_provider.rs:L1520:C045",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "buried under a less relevant skill. Within a group, the",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1521,
+      "text": "// fuzzy-match order is preserved (the sort is stable).",
+      "marker": "completion_provider.rs:L1521:C046",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "fuzzy-match order is preserved (the sort is stable).",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1622,
+      "text": "// Local commands aren't part of the prompt;",
+      "marker": "completion_provider.rs:L1622:C047",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "Local commands aren't part of the prompt;",
+      "implementation_symbols": [
+        "CompletionTask.slash_completion"
+      ]
+    },
+    {
+      "source_line": 1623,
+      "text": "// confirming one clears the typed text",
+      "marker": "completion_provider.rs:L1623:C048",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "confirming one clears the typed text",
+      "implementation_symbols": [
+        "CompletionTask.slash_completion"
+      ]
+    },
+    {
+      "source_line": 1624,
+      "text": "// rather than leaving `/keyword` behind.",
+      "marker": "completion_provider.rs:L1624:C049",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "rather than leaving `/keyword` behind.",
+      "implementation_symbols": [
+        "CompletionTask.slash_completion"
+      ]
+    },
+    {
+      "source_line": 1698,
+      "text": "// Calculate maximum characters available for the full label (file_name + space + directory)",
+      "marker": "completion_provider.rs:L1698:C050",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "Calculate maximum characters available for the full label (file_name + space + directory)",
+      "implementation_symbols": [
+        "label_max_chars"
+      ]
+    },
+    {
+      "source_line": 1699,
+      "text": "// based on maximum menu width after accounting for padding, spacing, and icon width",
+      "marker": "completion_provider.rs:L1699:C051",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "based on maximum menu width after accounting for padding, spacing, and icon width",
+      "implementation_symbols": [
+        "label_max_chars"
+      ]
+    },
+    {
+      "source_line": 1701,
+      "text": "// Base06 left padding + Base06 gap + Base06 right padding + icon width",
+      "marker": "completion_provider.rs:L1701:C052",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "Base06 left padding + Base06 gap + Base06 right padding + icon width",
+      "implementation_symbols": [
+        "label_max_chars"
+      ]
+    },
+    {
+      "source_line": 1709,
+      "text": "// Fallback em_width of 10px matches file_finder.rs fallback for TextSize::Small",
+      "marker": "completion_provider.rs:L1709:C053",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "Fallback em_width of 10px matches file_finder.rs fallback for TextSize::Small",
+      "implementation_symbols": [
+        "label_max_chars"
+      ]
+    },
+    {
+      "source_line": 1715,
+      "text": "// Calculate available pixels for text (file_name + directory)",
+      "marker": "completion_provider.rs:L1715:C054",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "Calculate available pixels for text (file_name + directory)",
+      "implementation_symbols": [
+        "label_max_chars"
+      ]
+    },
+    {
+      "source_line": 1716,
+      "text": "// Using max width since dynamic_width allows the menu to expand up to this",
+      "marker": "completion_provider.rs:L1716:C055",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "Using max width since dynamic_width allows the menu to expand up to this",
+      "implementation_symbols": [
+        "label_max_chars"
+      ]
+    },
+    {
+      "source_line": 1719,
+      "text": "// Convert to character count (total available for file_name + directory)",
+      "marker": "completion_provider.rs:L1719:C056",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "Convert to character count (total available for file_name + directory)",
+      "implementation_symbols": [
+        "label_max_chars"
+      ]
+    },
+    {
+      "source_line": 1767,
+      "text": "// If path is empty, this means we're matching with the root directory itself",
+      "marker": "completion_provider.rs:L1767:C057",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "If path is empty, this means we're matching with the root directory itself",
+      "implementation_symbols": [
+        "CompletionTask.match_completion"
+      ]
+    },
+    {
+      "source_line": 1768,
+      "text": "// so we use the path_prefix as the name",
+      "marker": "completion_provider.rs:L1768:C058",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "so we use the path_prefix as the name",
+      "implementation_symbols": [
+        "CompletionTask.match_completion"
+      ]
+    },
+    {
+      "source_line": 1883,
+      "text": "// Since this does its own filtering (see `filter_completions()` returns false),",
+      "marker": "completion_provider.rs:L1883:C059",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "Since this does its own filtering (see `filter_completions()` returns false),",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1884,
+      "text": "// there is no benefit to computing whether this set of completions is incomplete.",
+      "marker": "completion_provider.rs:L1884:C060",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "there is no benefit to computing whether this set of completions is incomplete.",
+      "implementation_symbols": [
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 1908,
+      "text": "// Right now we don't support completing arguments of slash commands",
+      "marker": "completion_provider.rs:L1908:C061",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/provider.v",
+      "translated_comment": "Right now we don't support completing arguments of slash commands",
+      "implementation_symbols": [
+        "PromptCompletionProvider.is_completion_trigger"
+      ]
+    },
+    {
+      "source_line": 2083,
+      "text": "// Find the rightmost '@' that has a boundary before it and no whitespace immediately after.",
+      "marker": "completion_provider.rs:L2083:C062",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "Find the rightmost '@' that has a boundary before it and no whitespace immediately after.",
+      "implementation_symbols": [
+        "parse_mention"
+      ]
+    },
+    {
+      "source_line": 2084,
+      "text": "// A boundary is the start of the line, whitespace, or an opening bracket.",
+      "marker": "completion_provider.rs:L2084:C063",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "A boundary is the start of the line, whitespace, or an opening bracket.",
+      "implementation_symbols": [
+        "parse_mention"
+      ]
+    },
+    {
+      "source_line": 2087,
+      "text": "// No whitespace immediately after '@'.",
+      "marker": "completion_provider.rs:L2087:C064",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "No whitespace immediately after '@'.",
+      "implementation_symbols": [
+        "parse_mention"
+      ]
+    },
+    {
+      "source_line": 2120,
+      "text": "// Safe since we check no leading whitespace above",
+      "marker": "completion_provider.rs:L2120:C065",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "Safe since we check no leading whitespace above",
+      "implementation_symbols": [
+        "parse_mention"
+      ]
+    },
+    {
+      "source_line": 2133,
+      "text": "// If mode wasn't recognized but we have an argument, don't suggest completions",
+      "marker": "completion_provider.rs:L2133:C066",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "If mode wasn't recognized but we have an argument, don't suggest completions",
+      "implementation_symbols": [
+        "parse_mention"
+      ]
+    },
+    {
+      "source_line": 2134,
+      "text": "// (e.g. '@something word')",
+      "marker": "completion_provider.rs:L2134:C067",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "(e.g. '@something word')",
+      "implementation_symbols": [
+        "parse_mention"
+      ]
+    },
+    {
+      "source_line": 2144,
+      "text": "// Rest of line is entirely whitespace",
+      "marker": "completion_provider.rs:L2144:C068",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/parser.v",
+      "translated_comment": "Rest of line is entirely whitespace",
+      "implementation_symbols": [
+        "parse_mention"
+      ]
+    },
+    {
+      "source_line": 2373,
+      "text": "// Try to support rust-analyzer's path based symbols feature which",
+      "marker": "completion_provider.rs:L2373:C069",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/search.v",
+      "translated_comment": "Try to support rust-analyzer's path based symbols feature which",
+      "implementation_symbols": [
+        "SearchTask.poll_symbols_search"
+      ]
+    },
+    {
+      "source_line": 2374,
+      "text": "// allows to search by rust path syntax, in that case we only want to",
+      "marker": "completion_provider.rs:L2374:C070",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/search.v",
+      "translated_comment": "allows to search by rust path syntax, in that case we only want to",
+      "implementation_symbols": [
+        "SearchTask.poll_symbols_search"
+      ]
+    },
+    {
+      "source_line": 2375,
+      "text": "// filter names by the last segment",
+      "marker": "completion_provider.rs:L2375:C071",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/search.v",
+      "translated_comment": "filter names by the last segment",
+      "implementation_symbols": [
+        "SearchTask.poll_symbols_search"
+      ]
+    },
+    {
+      "source_line": 2376,
+      "text": "// Ideally this was a first class LSP feature (rich queries)",
+      "marker": "completion_provider.rs:L2376:C072",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/search.v",
+      "translated_comment": "Ideally this was a first class LSP feature (rich queries)",
+      "implementation_symbols": [
+        "SearchTask.poll_symbols_search"
+      ]
+    },
+    {
+      "source_line": 2381,
+      "text": "// Note if you make changes to this filtering below, also change `project_symbols::ProjectSymbolsDelegate::filter`",
+      "marker": "completion_provider.rs:L2381:C073",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/search.v",
+      "translated_comment": "Note if you make changes to this filtering below, also change `project_symbols::ProjectSymbolsDelegate::filter`",
+      "implementation_symbols": [
+        "SearchTask.poll_symbols_search"
+      ]
+    },
+    {
+      "source_line": 2541,
+      "text": "// If path is empty, this means we're matching with the root directory itself",
+      "marker": "completion_provider.rs:L2541:C074",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "If path is empty, this means we're matching with the root directory itself",
+      "implementation_symbols": [
+        "extract_file_name_and_directory"
+      ]
+    },
+    {
+      "source_line": 2542,
+      "text": "// so we use the path_prefix as the name",
+      "marker": "completion_provider.rs:L2542:C075",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "so we use the path_prefix as the name",
+      "implementation_symbols": [
+        "extract_file_name_and_directory"
+      ]
+    },
+    {
+      "source_line": 2564,
+      "text": "/// Build the autocomplete-popup label for a slash menu item, appending",
+      "marker": "completion_provider.rs:L2564:C076",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "Build the autocomplete-popup label for a slash menu item, appending",
+      "implementation_symbols": [
+        "build_slash_item_label"
+      ]
+    },
+    {
+      "source_line": 2565,
+      "text": "/// the item origin after the name when one is present and non-empty.",
+      "marker": "completion_provider.rs:L2565:C077",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "the item origin after the name when one is present and non-empty.",
+      "implementation_symbols": [
+        "build_slash_item_label"
+      ]
+    },
+    {
+      "source_line": 2566,
+      "text": "/// The suffix is styled with the muted `variable` highlight and excluded",
+      "marker": "completion_provider.rs:L2566:C078",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "The suffix is styled with the muted `variable` highlight and excluded",
+      "implementation_symbols": [
+        "build_slash_item_label"
+      ]
+    },
+    {
+      "source_line": 2567,
+      "text": "/// from the fuzzy filter range so typing the source doesn't match the entry.",
+      "marker": "completion_provider.rs:L2567:C079",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "from the fuzzy filter range so typing the source doesn't match the entry.",
+      "implementation_symbols": [
+        "build_slash_item_label"
+      ]
+    },
+    {
+      "source_line": 2581,
+      "text": "// The filter range defaults to the entire label after `build()`,",
+      "marker": "completion_provider.rs:L2581:C080",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "The filter range defaults to the entire label after `build()`,",
+      "implementation_symbols": [
+        "build_slash_item_label"
+      ]
+    },
+    {
+      "source_line": 2582,
+      "text": "// which would let the source text participate in fuzzy filtering.",
+      "marker": "completion_provider.rs:L2582:C081",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "which would let the source text participate in fuzzy filtering.",
+      "implementation_symbols": [
+        "build_slash_item_label"
+      ]
+    },
+    {
+      "source_line": 2583,
+      "text": "// Slash commands are matched up-front in `search_slash_commands`",
+      "marker": "completion_provider.rs:L2583:C082",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "Slash commands are matched up-front in `search_slash_commands`",
+      "implementation_symbols": [
+        "build_slash_item_label"
+      ]
+    },
+    {
+      "source_line": 2584,
+      "text": "// against the command name, and the editor doesn't re-filter",
+      "marker": "completion_provider.rs:L2584:C083",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "against the command name, and the editor doesn't re-filter",
+      "implementation_symbols": [
+        "build_slash_item_label"
+      ]
+    },
+    {
+      "source_line": 2585,
+      "text": "// (`filter_completions()` is false), so this is mostly defensive",
+      "marker": "completion_provider.rs:L2585:C084",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "(`filter_completions()` is false), so this is mostly defensive",
+      "implementation_symbols": [
+        "build_slash_item_label"
+      ]
+    },
+    {
+      "source_line": 2586,
+      "text": "// — but it keeps the displayed filter consistent with what we",
+      "marker": "completion_provider.rs:L2586:C085",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "— but it keeps the displayed filter consistent with what we",
+      "implementation_symbols": [
+        "build_slash_item_label"
+      ]
+    },
+    {
+      "source_line": 2587,
+      "text": "// actually matched against.",
+      "marker": "completion_provider.rs:L2587:C086",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "actually matched against.",
+      "implementation_symbols": [
+        "build_slash_item_label"
+      ]
+    },
+    {
+      "source_line": 2611,
+      "text": "// Account for: file_name + space (ellipsis is handled by truncate_and_remove_front)",
+      "marker": "completion_provider.rs:L2611:C087",
+      "v_file": "completionprovider/source_comments.v",
+      "translated_v_file": "completionprovider/labels.v",
+      "translated_comment": "Account for: file_name + space (ellipsis is handled by truncate_front)",
+      "implementation_symbols": [
+        "build_code_label_for_path"
+      ]
+    }
+  ]
+}
