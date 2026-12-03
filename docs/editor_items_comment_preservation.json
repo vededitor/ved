@@ -1,0 +1,687 @@
+{
+  "source": "crates/editor/src/items.rs",
+  "comments": [
+    {
+      "source_line": 394,
+      "text": "// Open all of the buffers of which excerpts were added to the editor.",
+      "marker": "items.rs:L394:C001",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/follow.v",
+      "translated_comment": "// Open all of the buffers of which excerpts were added to the editor.",
+      "implementation_symbols": [
+        "update_editor_from_message"
+      ]
+    },
+    {
+      "source_line": 415,
+      "text": "// Update the editor's excerpts.",
+      "marker": "items.rs:L415:C002",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/follow.v",
+      "translated_comment": "// Update the editor's excerpts before taking the snapshot used below.",
+      "implementation_symbols": [
+        "update_editor_from_message"
+      ]
+    },
+    {
+      "source_line": 439,
+      "text": "// Deserialize the editor state.",
+      "marker": "items.rs:L439:C003",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/follow.v",
+      "translated_comment": "// Deserialize the editor state, omitting malformed/unresolvable anchors.",
+      "implementation_symbols": [
+        "update_editor_from_message"
+      ]
+    },
+    {
+      "source_line": 452,
+      "text": "// Wait until the buffer has received all of the operations referenced by",
+      "marker": "items.rs:L452:C004",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/follow.v",
+      "translated_comment": "// Wait until all referenced buffer operations have arrived before changing\n\t// the editor's selection or scroll state.",
+      "implementation_symbols": [
+        "update_editor_from_message"
+      ]
+    },
+    {
+      "source_line": 453,
+      "text": "// the editor's new state.",
+      "marker": "items.rs:L453:C005",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/follow.v",
+      "translated_comment": "// Wait until all referenced buffer operations have arrived before changing\n\t// the editor's selection or scroll state.",
+      "implementation_symbols": [
+        "update_editor_from_message"
+      ]
+    },
+    {
+      "source_line": 468,
+      "text": "// Update the editor's state.",
+      "marker": "items.rs:L468:C006",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/follow.v",
+      "translated_comment": "// Update the editor's state. A selection takes precedence over scroll.",
+      "implementation_symbols": [
+        "update_editor_from_message"
+      ]
+    },
+    {
+      "source_line": 580,
+      "text": "// Without this wait, resolving these anchors later can race ahead of the",
+      "marker": "items.rs:L580:C007",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/follow.v",
+      "translated_comment": "// Without this wait, anchor resolution can race ahead of the leader's\n\t// pending operations and trip panic_bad_anchor on a stale snapshot.",
+      "implementation_symbols": [
+        "deserialize_path_excerpts_and_wait_for_anchors"
+      ]
+    },
+    {
+      "source_line": 581,
+      "text": "// leader's pending buffer ops and trip `panic_bad_anchor` on a stale",
+      "marker": "items.rs:L581:C008",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/follow.v",
+      "translated_comment": "// Without this wait, anchor resolution can race ahead of the leader's\n\t// pending operations and trip panic_bad_anchor on a stale snapshot.",
+      "implementation_symbols": [
+        "deserialize_path_excerpts_and_wait_for_anchors"
+      ]
+    },
+    {
+      "source_line": 582,
+      "text": "// snapshot.",
+      "marker": "items.rs:L582:C009",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/follow.v",
+      "translated_comment": "// Without this wait, anchor resolution can race ahead of the leader's\n\t// pending operations and trip panic_bad_anchor on a stale snapshot.",
+      "implementation_symbols": [
+        "deserialize_path_excerpts_and_wait_for_anchors"
+      ]
+    },
+    {
+      "source_line": 737,
+      "text": "// Use the same logic as the displayed title for consistency",
+      "marker": "items.rs:L737:C010",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/item.v",
+      "translated_comment": "// Use the same logic as the displayed title for consistency.",
+      "implementation_symbols": [
+        "Editor.tab_content_text"
+      ]
+    },
+    {
+      "source_line": 807,
+      "text": "// Whether the file was saved in the past but is now deleted.",
+      "marker": "items.rs:L807:C011",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/item.v",
+      "translated_comment": "// Whether the file was saved in the past but is now deleted.",
+      "implementation_symbols": [
+        "Editor.tab_content"
+      ]
+    },
+    {
+      "source_line": 957,
+      "text": "// Add meta data tracking # of auto saves",
+      "marker": "items.rs:L957:C012",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/item.v",
+      "translated_comment": "// Add metadata tracking the number of automatic saves.",
+      "implementation_symbols": [
+        "Editor.save"
+      ]
+    },
+    {
+      "source_line": 975,
+      "text": "// Skip untitled buffers: a multi-buffer (e.g. project search results) can",
+      "marker": "items.rs:L975:C013",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/item.v",
+      "translated_comment": "// Untitled excerpts can only be persisted by save_as. Skipping them\n\t\t\t// prevents one untitled result from aborting a whole multibuffer save.",
+      "implementation_symbols": [
+        "Editor.save"
+      ]
+    },
+    {
+      "source_line": 976,
+      "text": "// excerpt a buffer with no file on disk, which can only be persisted via",
+      "marker": "items.rs:L976:C014",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/item.v",
+      "translated_comment": "// Untitled excerpts can only be persisted by save_as. Skipping them\n\t\t\t// prevents one untitled result from aborting a whole multibuffer save.",
+      "implementation_symbols": [
+        "Editor.save"
+      ]
+    },
+    {
+      "source_line": 977,
+      "text": "// `save_as`. Trying to save it here errors and aborts the whole save.",
+      "marker": "items.rs:L977:C015",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/item.v",
+      "translated_comment": "// Untitled excerpts can only be persisted by save_as. Skipping them\n\t\t\t// prevents one untitled result from aborting a whole multibuffer save.",
+      "implementation_symbols": [
+        "Editor.save"
+      ]
+    },
+    {
+      "source_line": 1091,
+      "text": "// In a non-singleton case, the breadcrumbs are actually shown on sticky file headers of the multibuffer.",
+      "marker": "items.rs:L1091:C016",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/item.v",
+      "translated_comment": "// Non-singleton breadcrumbs are displayed on sticky file headers instead.",
+      "implementation_symbols": [
+        "Editor.breadcrumbs"
+      ]
+    },
+    {
+      "source_line": 1137,
+      "text": "// Load persisted folds if this editor doesn't already have folds.",
+      "marker": "items.rs:L1137:C017",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/item.v",
+      "translated_comment": "// Load persisted folds only when the editor has none. This also handles\n\t// manually opened files, outside the workspace restoration flow.",
+      "implementation_symbols": [
+        "Editor.added_to_workspace"
+      ]
+    },
+    {
+      "source_line": 1138,
+      "text": "// This handles manually-opened files (not workspace restoration).",
+      "marker": "items.rs:L1138:C018",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/item.v",
+      "translated_comment": "// Load persisted folds only when the editor has none. This also handles\n\t// manually opened files, outside the workspace restoration flow.",
+      "implementation_symbols": [
+        "Editor.added_to_workspace"
+      ]
+    },
+    {
+      "source_line": 1328,
+      "text": "// We don't fail here, because we'd rather not set the language if the name changed",
+      "marker": "items.rs:L1328:C019",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// A renamed language must not prevent the buffer from being restored.",
+      "implementation_symbols": [
+        "RestoreTask.run"
+      ]
+    },
+    {
+      "source_line": 1329,
+      "text": "// than fail to restore the buffer.",
+      "marker": "items.rs:L1329:C020",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// A renamed language must not prevent the buffer from being restored.",
+      "implementation_symbols": [
+        "RestoreTask.run"
+      ]
+    },
+    {
+      "source_line": 1338,
+      "text": "// First create the empty buffer",
+      "marker": "items.rs:L1338:C021",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// First create an empty buffer; inserting text afterwards sets dirty.",
+      "implementation_symbols": [
+        "RestoreTask.run"
+      ]
+    },
+    {
+      "source_line": 1344,
+      "text": "// Then set the text so that the dirty bit is set correctly",
+      "marker": "items.rs:L1344:C022",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// Then set text and forget the insertion transaction so restored content\n\t\t// does not become an undoable edit at the beginning of the new session.",
+      "implementation_symbols": [
+        "RestoreTask.run"
+      ]
+    },
+    {
+      "source_line": 1404,
+      "text": "// File is not in any worktree (e.g., opened as a standalone file).",
+      "marker": "items.rs:L1404:C023",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// A standalone file has no worktree. Open its buffer directly; the\n\t\t\t// deserialize_to caller must add the item to the correct pane.",
+      "implementation_symbols": [
+        "RestoreTask.run"
+      ]
+    },
+    {
+      "source_line": 1405,
+      "text": "// Open the buffer directly via the project rather than through",
+      "marker": "items.rs:L1405:C024",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// A standalone file has no worktree. Open its buffer directly; the\n\t\t\t// deserialize_to caller must add the item to the correct pane.",
+      "implementation_symbols": [
+        "RestoreTask.run"
+      ]
+    },
+    {
+      "source_line": 1406,
+      "text": "// workspace.open_abs_path(), which has the side effect of adding",
+      "marker": "items.rs:L1406:C025",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// A standalone file has no worktree. Open its buffer directly; the\n\t\t\t// deserialize_to caller must add the item to the correct pane.",
+      "implementation_symbols": [
+        "RestoreTask.run"
+      ]
+    },
+    {
+      "source_line": 1407,
+      "text": "// the item to a pane. The caller (deserialize_to) will add the",
+      "marker": "items.rs:L1407:C026",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// A standalone file has no worktree. Open its buffer directly; the\n\t\t\t// deserialize_to caller must add the item to the correct pane.",
+      "implementation_symbols": [
+        "RestoreTask.run"
+      ]
+    },
+    {
+      "source_line": 1408,
+      "text": "// returned item to the correct pane.",
+      "marker": "items.rs:L1408:C027",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// A standalone file has no worktree. Open its buffer directly; the\n\t\t\t// deserialize_to caller must add the item to the correct pane.",
+      "implementation_symbols": [
+        "RestoreTask.run"
+      ]
+    },
+    {
+      "source_line": 1474,
+      "text": "// Always serialize dirty buffers, including for worktree-less windows.",
+      "marker": "items.rs:L1474:C028",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// All includes dirty buffers even in worktree-less windows: hot exit also\n\t// works for an empty window and for individually opened files.",
+      "implementation_symbols": [
+        "Editor.serialize"
+      ]
+    },
+    {
+      "source_line": 1475,
+      "text": "// This enables hot-exit functionality for empty windows and single files.",
+      "marker": "items.rs:L1475:C029",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// All includes dirty buffers even in worktree-less windows: hot exit also\n\t// works for an empty window and for individually opened files.",
+      "implementation_symbols": [
+        "Editor.serialize"
+      ]
+    },
+    {
+      "source_line": 1636,
+      "text": "/// Panes keep increasing `detail` until tabs for files with the same name look different.",
+      "marker": "items.rs:L1636:C030",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/item.v",
+      "translated_comment": "// Panes increase detail until tabs with the same filename become distinct.",
+      "implementation_symbols": [
+        "Editor.tab_description"
+      ]
+    },
+    {
+      "source_line": 1686,
+      "text": "// Replace-all commonly expands several hits against the same line.",
+      "marker": "items.rs:L1686:C031",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/search.v",
+      "translated_comment": "// Replace-all commonly expands several hits against the same line.",
+      "implementation_symbols": [
+        "SearchHitContext.for_hit"
+      ]
+    },
+    {
+      "source_line": 1952,
+      "text": "// A regex might have replacement variables so we cannot apply",
+      "marker": "items.rs:L1952:C032",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/search.v",
+      "translated_comment": "// Regex variables need the context of each hit; one replacement cannot be\n\t// reused across all matches. The same-line cache avoids repeated expansion.",
+      "implementation_symbols": [
+        "Editor.replace_all"
+      ]
+    },
+    {
+      "source_line": 1953,
+      "text": "// the same replacement to all matches",
+      "marker": "items.rs:L1953:C033",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/search.v",
+      "translated_comment": "// Regex variables need the context of each hit; one replacement cannot be\n\t// reused across all matches. The same-line cache avoids repeated expansion.",
+      "implementation_symbols": [
+        "Editor.replace_all"
+      ]
+    },
+    {
+      "source_line": 1975,
+      "text": "/// Takes the current cursor position and finds the next match in the",
+      "marker": "items.rs:L1975:C034",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/search.v",
+      "translated_comment": "// Start at the cursor, advance count times in the requested direction and wrap.",
+      "implementation_symbols": [
+        "Editor.match_index_for_direction"
+      ]
+    },
+    {
+      "source_line": 1976,
+      "text": "/// provided `direction`, the provide `count` number of times, wrapping",
+      "marker": "items.rs:L1976:C035",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/search.v",
+      "translated_comment": "// Start at the cursor, advance count times in the requested direction and wrap.",
+      "implementation_symbols": [
+        "Editor.match_index_for_direction"
+      ]
+    },
+    {
+      "source_line": 1977,
+      "text": "/// around if necessary.",
+      "marker": "items.rs:L1977:C036",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/search.v",
+      "translated_comment": "// Start at the cursor, advance count times in the requested direction and wrap.",
+      "implementation_symbols": [
+        "Editor.match_index_for_direction"
+      ]
+    },
+    {
+      "source_line": 2010,
+      "text": "// We'll use `count - 1` because the first jump to the next or previous",
+      "marker": "items.rs:L2010:C037",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/search.v",
+      "translated_comment": "// The first cursor-relative jump above already accounts for one step.",
+      "implementation_symbols": [
+        "Editor.match_index_for_direction"
+      ]
+    },
+    {
+      "source_line": 2011,
+      "text": "// match already happens in the scenario above, when we find the next or",
+      "marker": "items.rs:L2011:C038",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/search.v",
+      "translated_comment": "// The first cursor-relative jump above already accounts for one step.",
+      "implementation_symbols": [
+        "Editor.match_index_for_direction"
+      ]
+    },
+    {
+      "source_line": 2012,
+      "text": "// previous match starting from the cursor position.",
+      "marker": "items.rs:L2012:C039",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/search.v",
+      "translated_comment": "// The first cursor-relative jump above already accounts for one step.",
+      "implementation_symbols": [
+        "Editor.match_index_for_direction"
+      ]
+    },
+    {
+      "source_line": 2021,
+      "text": "// We need a `matches.len() - 1` here in case `next_idx` has now been",
+      "marker": "items.rs:L2021:C040",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/search.v",
+      "translated_comment": "// Preserve the source's len - 1 adjustment, including its boundary\n\t\t// behavior; this translation does not silently change Rust navigation.",
+      "implementation_symbols": [
+        "Editor.match_index_for_direction"
+      ]
+    },
+    {
+      "source_line": 2022,
+      "text": "// set to `0`, otherwise we'd end up returning `matches.len()`, which",
+      "marker": "items.rs:L2022:C041",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/search.v",
+      "translated_comment": "// Preserve the source's len - 1 adjustment, including its boundary\n\t\t// behavior; this translation does not silently change Rust navigation.",
+      "implementation_symbols": [
+        "Editor.match_index_for_direction"
+      ]
+    },
+    {
+      "source_line": 2023,
+      "text": "// would be out of bounds.",
+      "marker": "items.rs:L2023:C042",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/search.v",
+      "translated_comment": "// Preserve the source's len - 1 adjustment, including its boundary\n\t\t// behavior; this translation does not silently change Rust navigation.",
+      "implementation_symbols": [
+        "Editor.match_index_for_direction"
+      ]
+    },
+    {
+      "source_line": 2191,
+      "text": "/// Opens a path-like target (e.g. `items.rs:100:5`) in the workspace, moving the cursor",
+      "marker": "items.rs:L2191:C043",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/open.v",
+      "translated_comment": "// Open a path-like target and apply an optional one-based row/column. Directory\n// targets activate the project panel. A missing or unsupported target is false.",
+      "implementation_symbols": [
+        "open_resolved_target"
+      ]
+    },
+    {
+      "source_line": 2192,
+      "text": "/// to the one-based row/column if present. Returns whether the target was opened.",
+      "marker": "items.rs:L2192:C044",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/open.v",
+      "translated_comment": "// Open a path-like target and apply an optional one-based row/column. Directory\n// targets activate the project panel. A missing or unsupported target is false.",
+      "implementation_symbols": [
+        "open_resolved_target"
+      ]
+    },
+    {
+      "source_line": 2326,
+      "text": "// Ensure we always render at least the filename.",
+      "marker": "items.rs:L2326:C045",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/helpers.v",
+      "translated_comment": "// Ensure we always render at least the filename.",
+      "implementation_symbols": [
+        "path_for_file"
+      ]
+    },
+    {
+      "source_line": 2339,
+      "text": "// The full_path method allocates, so avoid calling it if height is zero.",
+      "marker": "items.rs:L2339:C046",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/helpers.v",
+      "translated_comment": "// The full_path method allocates, so avoid calling it if height is zero.",
+      "implementation_symbols": [
+        "path_for_file"
+      ]
+    },
+    {
+      "source_line": 2357,
+      "text": "/// Restores serialized buffer contents by overwriting the buffer with saved text.",
+      "marker": "items.rs:L2357:C047",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// Restoring by overwriting disk-loaded text is deliberately simple. It keeps\n// git diff bases and other load metadata without persisting them separately.",
+      "implementation_symbols": [
+        "restore_serialized_buffer_contents"
+      ]
+    },
+    {
+      "source_line": 2358,
+      "text": "/// This is somewhat wasteful since we load the whole buffer from disk then overwrite it,",
+      "marker": "items.rs:L2358:C048",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// Restoring by overwriting disk-loaded text is deliberately simple. It keeps\n// git diff bases and other load metadata without persisting them separately.",
+      "implementation_symbols": [
+        "restore_serialized_buffer_contents"
+      ]
+    },
+    {
+      "source_line": 2359,
+      "text": "/// but keeps implementation simple as we don't need to persist all metadata from loading",
+      "marker": "items.rs:L2359:C049",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// Restoring by overwriting disk-loaded text is deliberately simple. It keeps\n// git diff bases and other load metadata without persisting them separately.",
+      "implementation_symbols": [
+        "restore_serialized_buffer_contents"
+      ]
+    },
+    {
+      "source_line": 2360,
+      "text": "/// (git diff base, etc.).",
+      "marker": "items.rs:L2360:C050",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// Restoring by overwriting disk-loaded text is deliberately simple. It keeps\n// git diff bases and other load metadata without persisting them separately.",
+      "implementation_symbols": [
+        "restore_serialized_buffer_contents"
+      ]
+    },
+    {
+      "source_line": 2367,
+      "text": "// If we did restore an mtime, store it on the buffer so that",
+      "marker": "items.rs:L2367:C051",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// The restored mtime lets the next edit detect dirty/conflicted disk state.",
+      "implementation_symbols": [
+        "restore_serialized_buffer_contents"
+      ]
+    },
+    {
+      "source_line": 2368,
+      "text": "// the next edit will mark the buffer as dirty/conflicted.",
+      "marker": "items.rs:L2368:C052",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/persistence.v",
+      "translated_comment": "// The restored mtime lets the next edit detect dirty/conflicted disk state.",
+      "implementation_symbols": [
+        "restore_serialized_buffer_contents"
+      ]
+    },
+    {
+      "source_line": 2434,
+      "text": "/// Decides what to format based on the `format_on_save` settings of the saved buffers.",
+      "marker": "items.rs:L2434:C053",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/helpers.v",
+      "translated_comment": "// Modifications modes format only unstaged lines. Missing diffs either skip or\n// fall back to all buffers; a present empty diff never triggers a fallback.",
+      "implementation_symbols": [
+        "compute_format_target"
+      ]
+    },
+    {
+      "source_line": 2435,
+      "text": "///",
+      "marker": "items.rs:L2435:C054",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/helpers.v",
+      "translated_comment": "// Modifications modes format only unstaged lines. Missing diffs either skip or\n// fall back to all buffers; a present empty diff never triggers a fallback.",
+      "implementation_symbols": [
+        "compute_format_target"
+      ]
+    },
+    {
+      "source_line": 2436,
+      "text": "/// In the modifications modes, only lines with unstaged changes are formatted.",
+      "marker": "items.rs:L2436:C055",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/helpers.v",
+      "translated_comment": "// Modifications modes format only unstaged lines. Missing diffs either skip or\n// fall back to all buffers; a present empty diff never triggers a fallback.",
+      "implementation_symbols": [
+        "compute_format_target"
+      ]
+    },
+    {
+      "source_line": 2437,
+      "text": "/// When no git diff is available for a buffer, `modifications` skips formatting while `modifications_if_available`",
+      "marker": "items.rs:L2437:C056",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/helpers.v",
+      "translated_comment": "// Modifications modes format only unstaged lines. Missing diffs either skip or\n// fall back to all buffers; a present empty diff never triggers a fallback.",
+      "implementation_symbols": [
+        "compute_format_target"
+      ]
+    },
+    {
+      "source_line": 2438,
+      "text": "/// falls back to formatting entire buffers.",
+      "marker": "items.rs:L2438:C057",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/helpers.v",
+      "translated_comment": "// Modifications modes format only unstaged lines. Missing diffs either skip or\n// fall back to all buffers; a present empty diff never triggers a fallback.",
+      "implementation_symbols": [
+        "compute_format_target"
+      ]
+    },
+    {
+      "source_line": 2439,
+      "text": "/// When a diff is available but empty, nothing is formatted in either mode.",
+      "marker": "items.rs:L2439:C058",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/helpers.v",
+      "translated_comment": "// Modifications modes format only unstaged lines. Missing diffs either skip or\n// fall back to all buffers; a present empty diff never triggers a fallback.",
+      "implementation_symbols": [
+        "compute_format_target"
+      ]
+    },
+    {
+      "source_line": 2502,
+      "text": "/// Computes the buffer ranges that have unstaged changes, expanded to full lines and",
+      "marker": "items.rs:L2502:C059",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/helpers.v",
+      "translated_comment": "// Expand unstaged changes to full lines, then merge adjacent hunks. An empty\n// result means no formatable modifications. The host creates CRDT text anchors.",
+      "implementation_symbols": [
+        "compute_modified_ranges"
+      ]
+    },
+    {
+      "source_line": 2503,
+      "text": "/// with adjacent hunks merged, for use with format-on-save. An empty result means the",
+      "marker": "items.rs:L2503:C060",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/helpers.v",
+      "translated_comment": "// Expand unstaged changes to full lines, then merge adjacent hunks. An empty\n// result means no formatable modifications. The host creates CRDT text anchors.",
+      "implementation_symbols": [
+        "compute_modified_ranges"
+      ]
+    },
+    {
+      "source_line": 2504,
+      "text": "/// buffer has no formatable modifications.",
+      "marker": "items.rs:L2504:C061",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/helpers.v",
+      "translated_comment": "// Expand unstaged changes to full lines, then merge adjacent hunks. An empty\n// result means no formatable modifications. The host creates CRDT text anchors.",
+      "implementation_symbols": [
+        "compute_modified_ranges"
+      ]
+    },
+    {
+      "source_line": 2513,
+      "text": "// Deletion-only hunks produce no buffer content to format.",
+      "marker": "items.rs:L2513:C062",
+      "v_file": "editoritems/source_comments.v",
+      "translated_v_file": "editoritems/helpers.v",
+      "translated_comment": "// Deletion-only hunks produce no buffer content to format.",
+      "implementation_symbols": [
+        "compute_modified_ranges"
+      ]
+    }
+  ]
+}

@@ -576,5 +576,7 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('recentprojects','recent_projects','recent_projects.rs',43,2424,minimum_macros=18),
         check('editorinput','editor_input_translation_map.json','editor_input_source_inventory.json',expected_production_count=52),
         check_ranked_comments_and_macros('editorinput','editor_input','input.rs',116,3134,minimum_macros=11),
+        check('editoritems','editor_items_translation_map.json','editor_items_source_inventory.json',expected_production_count=98),
+        check_ranked_comments_and_macros('editoritems','editor_items','items.rs',62,2604,minimum_macros=19),
     ]
     sys.exit(0 if all(results) else 1)

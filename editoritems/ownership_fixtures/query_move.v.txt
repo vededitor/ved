@@ -1,0 +1,8 @@
+module main
+import editoritems
+fn take(query editoritems.SharedQuery) string { return query.copy_query().text }
+fn main() {
+	query := editoritems.new_query(editoritems.SearchQuery{text: 'owned'.to_owned()})
+	assert take(query) == 'owned'
+	println(query.copy_query().text) // expected ownership error
+}

@@ -1,0 +1,89 @@
+{
+  "compiler_source_commit": "4309b14acf57bfd2acbff8e1329acf11a3ee33f0",
+  "compiler_version": "V 0.5.2 4309b14",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-path",
+    "/workspace/scratch/a7d4f8d0870c/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "editoritems/ownership_fixtures/snapshot_move.v.txt",
+      "source_sha256": "29232bd9abade0956fef090004ca1bd29415354a810ca97ea8831ece979c62ee",
+      "line": 7,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/editor_items/ownership/snapshot_move.v:7:10: error: use of moved value: `value.text`; move occurs because `value.text` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+      ],
+      "exit_code": 1
+    },
+    {
+      "fixture": "editoritems/ownership_fixtures/future_move.v.txt",
+      "source_sha256": "bc82784795aa493170faf88028b519f3823293f388f8346300d23a60ba62ea78",
+      "line": 6,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/editor_items/ownership/future_move.v:6:2: error: use of moved value: `task`; move occurs because `task` has type `editoritems.SaveTask`, which does not implement `Copy`; value moved into function `editoritems.SaveTask.run`; consider cloning the value"
+      ],
+      "exit_code": 1
+    },
+    {
+      "fixture": "editoritems/ownership_fixtures/live_borrow.v.txt",
+      "source_sha256": "80f95cf7bbdaed745690eb433c2337ca2580cfbaa97ad75cf2d94dfc6a740c25",
+      "line": 7,
+      "expected": "cannot move .*borrowed",
+      "diagnostics": [
+        "build/editor_items/ownership/live_borrow.v:7:14: error: cannot move `value.text` because `value` is borrowed by `view`",
+        "build/editor_items/ownership/live_borrow.v:7:14: error: cannot move `value` because it is borrowed by `view`"
+      ],
+      "exit_code": 1
+    },
+    {
+      "fixture": "editoritems/ownership_fixtures/query_move.v.txt",
+      "source_sha256": "e914757718dd31275d7e6f4c2cf542dec0360265abae331123d9a4bf6a18bdc3",
+      "line": 7,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/editor_items/ownership/query_move.v:7:10: error: use of moved value: `query`; move occurs because `query` has type `editoritems.SharedQuery`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "editoritems: independent copies, scoped Arc borrows and unique future transfer passed"
+  },
+  "behavior": {
+    "test_file": "editoritems/behavior_test.v",
+    "cases": [
+      "test_chunks_preserve_utf8_lines_and_query_modes",
+      "test_modified_ranges_skip_deletions_expand_and_merge",
+      "test_format_targets_distinguish_absent_and_empty_diffs",
+      "test_match_indices_include_endpoints_and_clamp",
+      "test_follow_protocol_fallbacks_and_event_routes",
+      "test_search_starts_all_chunks_and_collects_receiver_order",
+      "test_arc_weak_and_task_resource_lifetimes",
+      "test_read_only_save_does_not_acquire_weak_or_start_native_work",
+      "test_open_target_releases_workspace_before_wait_and_logs_navigation_failure",
+      "test_search_highlight_presence_and_previous_range_take",
+      "test_paths_tabs_and_restored_mtime_order",
+      "test_abandoned_composite_futures_release_captures_at_scope_exit",
+      "test_newest_selection_pending_precedence_and_unicode_query_kind",
+      "test_excerpt_waits_match_remote_buffer_ids_not_native_entities",
+      "test_completed_futures_release_captures_and_shared_replacements",
+      "test_restore_preparation_failure_releases_new_native_buffer"
+    ],
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0
+  }
+}

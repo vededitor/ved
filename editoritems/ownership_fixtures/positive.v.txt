@@ -1,0 +1,20 @@
+module main
+import editoritems
+fn take(value editoritems.Snapshot) int { return value.text.len }
+fn snapshot_from_local() editoritems.SearchQuery {
+	query := editoritems.new_query(editoritems.SearchQuery{text: 'survives'.to_owned()})
+	return query.copy_query()
+}
+fn main() {
+	value := editoritems.Snapshot{text: 'owned'.to_owned()}
+	copy := value.clone()
+	assert take(copy) == 5 && value.text == 'owned'
+	query := editoritems.new_query(editoritems.SearchQuery{text: 'shared'.to_owned()})
+	other := query.clone()
+	assert query.copy_query().text == 'shared' && other.copy_query().text == 'shared'
+	independent := snapshot_from_local()
+	assert independent.text == 'survives'
+	ready := editoritems.SaveTask{}
+	ready.run() or { panic(err) }
+	println('editoritems: independent copies, scoped Arc borrows and unique future transfer passed')
+}

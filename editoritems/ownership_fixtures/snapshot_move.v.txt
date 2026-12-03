@@ -1,0 +1,8 @@
+module main
+import editoritems
+fn take(value editoritems.Snapshot) int { return value.buffers.len }
+fn main() {
+	value := editoritems.Snapshot{text: 'owned'.to_owned()}
+	assert take(value) == 0
+	println(value.text) // expected ownership error
+}

@@ -1,0 +1,9 @@
+module main
+import editoritems
+fn take(value editoritems.Snapshot) int { return value.text.len }
+fn main() {
+	value := editoritems.Snapshot{text: 'owned'.to_owned()}
+	view := &value
+	assert take(value) == 5 // expected ownership error
+	println(view.text)
+}
