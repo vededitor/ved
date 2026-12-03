@@ -248,6 +248,8 @@ Run `python3 scripts/check_translation.py` to verify all one hundred complete fu
 
 ## Build
 
+The latest two ports complete the current **100-entry** source list. Their [combined validation record](docs/ranks_89_97_validation.json) records the separate main commits, exact source/toolchain hashes, **29 behavior checks**, **11 ownership rejection fixtures**, two positive controls and native sanitizer results. Only ranks 89 and 97 were untranslated when this batch began; `top50.txt` is unchanged.
+
 ### Rank 89: SSH transport
 
 The `remotessh` module translates **75 production function bodies and 108 comments** from [`crates/remote/src/transport/ssh.rs`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/remote/src/transport/ssh.rs). Its source audit also maps **115 macros, 17 closures, two derives and three separate async blocks**. Host parsing, SSH/SCP/SFTP command construction, platform probes, ControlMaster reuse, authentication/cancellation, server download and installation, proxy startup and task lifetime execute in V. Missing process, filesystem, password, executor and RPC services have typed placeholders with explicit errors.
