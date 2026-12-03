@@ -1,0 +1,16 @@
+module main
+import filefinder
+fn inspect(q &filefinder.FileSearchQuery) int {return q.path_query().len}
+fn main() {
+ host:=filefinder.new_host(filefinder.MissingNativeApi{})
+ other:=host.clone()
+ assert host.strong_count()==2
+ assert other.strong_count()==2
+ q:=filefinder.FileSearchQuery{raw_query:'owned'.to_owned(),path_end:5,path_position:'owned'.to_owned()}
+ copy:=q.clone()
+ assert inspect(&q)==5&&inspect(&copy)==5
+ path:='/a/b/c/d/file'.to_owned()
+ slice:=filefinder.new_path_component_slice(&path)
+ assert slice.elision_range(10,&[]int{})!=none
+ println('filefinder ownership control passed')
+}

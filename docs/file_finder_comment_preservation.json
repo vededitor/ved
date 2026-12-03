@@ -1,0 +1,918 @@
+{
+  "source": "crates/file_finder/src/file_finder.rs",
+  "comments": [
+    {
+      "source_line": 58,
+      "text": "/// Selects the previous item in the file finder.",
+      "marker": "file_finder.rs:L58:C001",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/finder.v",
+      "translated_comment": "Selects the previous item in the file finder.",
+      "implementation_symbols": [
+        "file_finder_file_finder_handle_select_prev"
+      ]
+    },
+    {
+      "source_line": 60,
+      "text": "/// Opens the selected file in the editor without dismissing the file finder,",
+      "marker": "file_finder.rs:L60:C002",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/finder.v",
+      "translated_comment": "Opens the selected file in the editor without dismissing the file finder,",
+      "implementation_symbols": [
+        "file_finder_file_finder_open_without_dismiss"
+      ]
+    },
+    {
+      "source_line": 61,
+      "text": "/// so additional files can be opened in sequence.",
+      "marker": "file_finder.rs:L61:C003",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/finder.v",
+      "translated_comment": "so additional files can be opened in sequence.",
+      "implementation_symbols": [
+        "file_finder_file_finder_open_without_dismiss"
+      ]
+    },
+    {
+      "source_line": 167,
+      "text": "/// The query to pre-fill the finder with from the user's latest selection,",
+      "marker": "file_finder.rs:L167:C004",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/finder.v",
+      "translated_comment": "The query to pre-fill the finder with from the user's latest selection,",
+      "implementation_symbols": [
+        "seed_query"
+      ]
+    },
+    {
+      "source_line": 168,
+      "text": "/// when `prefill_query_from_selection` is enabled. The focused pane's item",
+      "marker": "file_finder.rs:L168:C005",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/finder.v",
+      "translated_comment": "when `prefill_query_from_selection` is enabled. The focused pane's item",
+      "implementation_symbols": [
+        "seed_query"
+      ]
+    },
+    {
+      "source_line": 169,
+      "text": "/// (e.g. a terminal in a dock) is consulted before the active center pane's",
+      "marker": "file_finder.rs:L169:C006",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/finder.v",
+      "translated_comment": "(e.g. a terminal in a dock) is consulted before the active center pane's",
+      "implementation_symbols": [
+        "seed_query"
+      ]
+    },
+    {
+      "source_line": 170,
+      "text": "/// item, so the selection next to the focus wins.",
+      "marker": "file_finder.rs:L170:C007",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/finder.v",
+      "translated_comment": "item, so the selection next to the focus wins.",
+      "implementation_symbols": [
+        "seed_query"
+      ]
+    },
+    {
+      "source_line": 368,
+      "text": "/// Flattens a selection into a single-line file query, capped to a sane length,",
+      "marker": "file_finder.rs:L368:C008",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/query.v",
+      "translated_comment": "Flattens a selection into a single-line file query, capped to a sane length,",
+      "implementation_symbols": [
+        "sanitize_file_query"
+      ]
+    },
+    {
+      "source_line": 369,
+      "text": "/// since the selection seeds a file-name lookup.",
+      "marker": "file_finder.rs:L369:C009",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/query.v",
+      "translated_comment": "since the selection seeds a file-name lookup.",
+      "implementation_symbols": [
+        "sanitize_file_query"
+      ]
+    },
+    {
+      "source_line": 427,
+      "text": "/// Use a custom ordering for file finder: the regular one",
+      "marker": "file_finder.rs:L427:C010",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/query.v",
+      "translated_comment": "Use a custom ordering for file finder: the regular one",
+      "implementation_symbols": [
+        "project_panel_cmp"
+      ]
+    },
+    {
+      "source_line": 428,
+      "text": "/// defines max element with the highest score and the latest alphanumerical path (in case of a tie on other params), e.g:",
+      "marker": "file_finder.rs:L428:C011",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/query.v",
+      "translated_comment": "defines max element with the highest score and the latest alphanumerical path (in case of a tie on other params), e.g:",
+      "implementation_symbols": [
+        "project_panel_cmp"
+      ]
+    },
+    {
+      "source_line": 429,
+      "text": "/// `[{score: 0.5, path = \"c/d\" }, { score: 0.5, path = \"/a/b\" }]`",
+      "marker": "file_finder.rs:L429:C012",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/query.v",
+      "translated_comment": "V order example: [PathMatch{score: 0.5, path: 'c/d'}, PathMatch{score: 0.5, path: '/a/b'}].",
+      "implementation_symbols": [
+        "project_panel_cmp"
+      ]
+    },
+    {
+      "source_line": 430,
+      "text": "///",
+      "marker": "file_finder.rs:L430:C013",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/query.v",
+      "translated_comment": "Continue the explanation below.",
+      "implementation_symbols": [
+        "project_panel_cmp"
+      ]
+    },
+    {
+      "source_line": 431,
+      "text": "/// In the file finder, we would prefer to have the max element with the highest score and the earliest alphanumerical path, e.g:",
+      "marker": "file_finder.rs:L431:C014",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/query.v",
+      "translated_comment": "In the file finder, we would prefer to have the max element with the highest score and the earliest alphanumerical path, e.g:",
+      "implementation_symbols": [
+        "project_panel_cmp"
+      ]
+    },
+    {
+      "source_line": 432,
+      "text": "/// `[{ score: 0.5, path = \"/a/b\" }, {score: 0.5, path = \"c/d\" }]`",
+      "marker": "file_finder.rs:L432:C015",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/query.v",
+      "translated_comment": "Preferred V order: [PathMatch{score: 0.5, path: '/a/b'}, PathMatch{score: 0.5, path: 'c/d'}].",
+      "implementation_symbols": [
+        "project_panel_cmp"
+      ]
+    },
+    {
+      "source_line": 433,
+      "text": "/// as the files are shown in the project panel lists.",
+      "marker": "file_finder.rs:L433:C016",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/query.v",
+      "translated_comment": "as the files are shown in the project panel lists.",
+      "implementation_symbols": [
+        "project_panel_cmp"
+      ]
+    },
+    {
+      "source_line": 548,
+      "text": "/// Wrapper with Eq comparing the worktree-qualified path of file matches",
+      "marker": "file_finder.rs:L548:C017",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/types.v",
+      "translated_comment": "Wrapper with Eq comparing the worktree-qualified path of file matches",
+      "implementation_symbols": [
+        "new_selected_match"
+      ]
+    },
+    {
+      "source_line": 607,
+      "text": "// Slow case: linear search by path. Should not happen actually,",
+      "marker": "file_finder.rs:L607:C018",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "Slow case: linear search by path. Should not happen actually,",
+      "implementation_symbols": [
+        "file_finder_matches_position"
+      ]
+    },
+    {
+      "source_line": 608,
+      "text": "// since we call `position` only if matches set changed, but the query has not changed.",
+      "marker": "file_finder.rs:L608:C019",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "since we call `position` only if matches set changed, but the query has not changed.",
+      "implementation_symbols": [
+        "file_finder_matches_position"
+      ]
+    },
+    {
+      "source_line": 609,
+      "text": "// And History entries do not have panel_match if query is empty, so there's no",
+      "marker": "file_finder.rs:L609:C020",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "And History entries do not have panel_match if query is empty, so there's no",
+      "implementation_symbols": [
+        "file_finder_matches_position"
+      ]
+    },
+    {
+      "source_line": 610,
+      "text": "// reason for the matches set to change.",
+      "marker": "file_finder.rs:L610:C021",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "reason for the matches set to change.",
+      "implementation_symbols": [
+        "file_finder_matches_position"
+      ]
+    },
+    {
+      "source_line": 620,
+      "text": "// `reverse()` since if cmp_matches(a, b) == Ordering::Greater, then a is better than b.",
+      "marker": "file_finder.rs:L620:C022",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "`reverse()` since if cmp_matches(a, b) == 1, then a is better than b.",
+      "implementation_symbols": [
+        "file_finder_matches_position"
+      ]
+    },
+    {
+      "source_line": 621,
+      "text": "// And we want the better entries go first.",
+      "marker": "file_finder.rs:L621:C023",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "And we want the better entries go first.",
+      "implementation_symbols": [
+        "file_finder_matches_position"
+      ]
+    },
+    {
+      "source_line": 639,
+      "text": "// assuming that if there's no query, then there's no search matches.",
+      "marker": "file_finder.rs:L639:C024",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "assuming that if there's no query, then there's no search matches.",
+      "implementation_symbols": [
+        "file_finder_matches_push_new_matches"
+      ]
+    },
+    {
+      "source_line": 670,
+      "text": "// since we take history matches instead of new search matches",
+      "marker": "file_finder.rs:L670:C025",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "since we take history matches instead of new search matches",
+      "implementation_symbols": [
+        "file_finder_matches_push_new_matches"
+      ]
+    },
+    {
+      "source_line": 671,
+      "text": "// and history matches has not changed(since the query has not changed and we do not extend old matches otherwise),",
+      "marker": "file_finder.rs:L671:C026",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "and history matches has not changed(since the query has not changed and we do not extend old matches otherwise),",
+      "implementation_symbols": [
+        "file_finder_matches_push_new_matches"
+      ]
+    },
+    {
+      "source_line": 672,
+      "text": "// old matches can't contain paths present in history_matches as well.",
+      "marker": "file_finder.rs:L672:C027",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "old matches can't contain paths present in history_matches as well.",
+      "implementation_symbols": [
+        "file_finder_matches_push_new_matches"
+      ]
+    },
+    {
+      "source_line": 678,
+      "text": "// At this point we have an unsorted set of new history matches, an unsorted set of new search matches",
+      "marker": "file_finder.rs:L678:C028",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "At this point we have an unsorted set of new history matches, an unsorted set of new search matches",
+      "implementation_symbols": [
+        "file_finder_matches_push_new_matches"
+      ]
+    },
+    {
+      "source_line": 679,
+      "text": "// and a sorted set of old search matches.",
+      "marker": "file_finder.rs:L679:C029",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "and a sorted set of old search matches.",
+      "implementation_symbols": [
+        "file_finder_matches_push_new_matches"
+      ]
+    },
+    {
+      "source_line": 680,
+      "text": "// It is possible that the new search matches' paths contain some of the old search matches' paths.",
+      "marker": "file_finder.rs:L680:C030",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "It is possible that the new search matches' paths contain some of the old search matches' paths.",
+      "implementation_symbols": [
+        "file_finder_matches_push_new_matches"
+      ]
+    },
+    {
+      "source_line": 681,
+      "text": "// History matches' paths are unique, since store in a HashMap by path.",
+      "marker": "file_finder.rs:L681:C031",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "History matches' paths are unique, since store in a V map by path.",
+      "implementation_symbols": [
+        "file_finder_matches_push_new_matches"
+      ]
+    },
+    {
+      "source_line": 682,
+      "text": "// We build a sorted Vec<Match>, eliminating duplicate search matches.",
+      "marker": "file_finder.rs:L682:C032",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "We build a sorted []Match, eliminating duplicate search matches.",
+      "implementation_symbols": [
+        "file_finder_matches_push_new_matches"
+      ]
+    },
+    {
+      "source_line": 683,
+      "text": "// Search matches with the same paths should have equal `ProjectPanelOrdMatch`, so we should",
+      "marker": "file_finder.rs:L683:C033",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "Search matches with the same paths should have equal `PathMatch`, so we should",
+      "implementation_symbols": [
+        "file_finder_matches_push_new_matches"
+      ]
+    },
+    {
+      "source_line": 684,
+      "text": "// not have any duplicates after building the final list.",
+      "marker": "file_finder.rs:L684:C034",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "not have any duplicates after building the final list.",
+      "implementation_symbols": [
+        "file_finder_matches_push_new_matches"
+      ]
+    },
+    {
+      "source_line": 698,
+      "text": "/// If a < b, then a is a worse match, aligning with the `ProjectPanelOrdMatch` ordering.",
+      "marker": "file_finder.rs:L698:C035",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "If a < b, then a is a worse match, aligning with the `PathMatch` ordering.",
+      "implementation_symbols": [
+        "cmp_matches"
+      ]
+    },
+    {
+      "source_line": 712,
+      "text": "// Handle CreateNew variant - always put it at the end",
+      "marker": "file_finder.rs:L712:C036",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "Handle CreateNew variant - always put it at the end",
+      "implementation_symbols": [
+        "cmp_matches"
+      ]
+    },
+    {
+      "source_line": 720,
+      "text": "// bubble currently opened files to the top",
+      "marker": "file_finder.rs:L720:C037",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "bubble currently opened files to the top",
+      "implementation_symbols": [
+        "cmp_matches"
+      ]
+    },
+    {
+      "source_line": 740,
+      "text": "// For file-vs-file matches, use the existing detailed comparison.",
+      "marker": "file_finder.rs:L740:C038",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "For file-vs-file matches, use the existing detailed comparison.",
+      "implementation_symbols": [
+        "cmp_matches"
+      ]
+    },
+    {
+      "source_line": 747,
+      "text": "// When at least one side is a channel, compare by raw score.",
+      "marker": "file_finder.rs:L747:C039",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "When at least one side is a channel, compare by raw score.",
+      "implementation_symbols": [
+        "cmp_matches"
+      ]
+    },
+    {
+      "source_line": 777,
+      "text": "// Only match history items names, otherwise their paths may match too many queries,",
+      "marker": "file_finder.rs:L777:C040",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "Only match history items names, otherwise their paths may match too many queries,",
+      "implementation_symbols": [
+        "matching_history_items"
+      ]
+    },
+    {
+      "source_line": 778,
+      "text": "// producing false positives. E.g. `foo` would match both `something/foo/bar.rs` and",
+      "marker": "file_finder.rs:L778:C041",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "producing false positives. E.g. `foo` would match both `something/foo/bar.rs` and",
+      "implementation_symbols": [
+        "matching_history_items"
+      ]
+    },
+    {
+      "source_line": 779,
+      "text": "// `something/foo/foo.rs` and if the former is a history item, it would be shown first",
+      "marker": "file_finder.rs:L779:C042",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "`something/foo/foo.rs` and if the former is a history item, it would be shown first",
+      "implementation_symbols": [
+        "matching_history_items"
+      ]
+    },
+    {
+      "source_line": 780,
+      "text": "// always, despite the latter being a better match.",
+      "marker": "file_finder.rs:L780:C043",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "always, despite the latter being a better match.",
+      "implementation_symbols": [
+        "matching_history_items"
+      ]
+    },
+    {
+      "source_line": 818,
+      "text": "// filter matches where at least one matched position is in filename portion, to prevent directory matches, nucleo scores them higher as history items are matched against their full path",
+      "marker": "file_finder.rs:L818:C044",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "filter matches where at least one matched position is in filename portion, to prevent directory matches, nucleo scores them higher as history items are matched against their full path",
+      "implementation_symbols": [
+        "matching_history_items"
+      ]
+    },
+    {
+      "source_line": 836,
+      "text": "// For single-file worktrees, fuzzy_nucleo moves the worktree root name",
+      "marker": "file_finder.rs:L836:C045",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "For single-file worktrees, fuzzy_nucleo moves the worktree root name",
+      "implementation_symbols": [
+        "matching_history_items"
+      ]
+    },
+    {
+      "source_line": 837,
+      "text": "// into path_match.path (root_is_file handling), so the stored key of \"\"",
+      "marker": "file_finder.rs:L837:C046",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "into path_match.path (root_is_file handling), so the stored key of \"\"",
+      "implementation_symbols": [
+        "matching_history_items"
+      ]
+    },
+    {
+      "source_line": 838,
+      "text": "// won't match. Fall back to an empty-path lookup for those entries.",
+      "marker": "file_finder.rs:L838:C047",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "won't match. Fall back to an empty-path lookup for those entries.",
+      "implementation_symbols": [
+        "matching_history_items"
+      ]
+    },
+    {
+      "source_line": 846,
+      "text": "// Key with path_match.path so the deduplication check in push_new_matches",
+      "marker": "file_finder.rs:L846:C048",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "Key with path_match.path so the deduplication check in push_new_matches",
+      "implementation_symbols": [
+        "matching_history_items"
+      ]
+    },
+    {
+      "source_line": 847,
+      "text": "// (which also uses path_match.path) correctly suppresses the search duplicate.",
+      "marker": "file_finder.rs:L847:C049",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/matches.v",
+      "translated_comment": "(which also uses path_match.path) correctly suppresses the search duplicate.",
+      "implementation_symbols": [
+        "matching_history_items"
+      ]
+    },
+    {
+      "source_line": 1403,
+      "text": "// The line/column suffix doesn't affect which files match, but it",
+      "marker": "file_finder.rs:L1403:C050",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/delegate.v",
+      "translated_comment": "The line/column suffix doesn't affect which files match, but it",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_set_search_matches"
+      ]
+    },
+    {
+      "source_line": 1404,
+      "text": "// does change the user's intent (\"go inside this file\" vs. \"pick a",
+      "marker": "file_finder.rs:L1404:C051",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/delegate.v",
+      "translated_comment": "does change the user's intent (\"go inside this file\" vs. \"pick a",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_set_search_matches"
+      ]
+    },
+    {
+      "source_line": 1405,
+      "text": "// file\"). Drop the preserved selection when it appears or changes",
+      "marker": "file_finder.rs:L1405:C052",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/delegate.v",
+      "translated_comment": "file\"). Drop the preserved selection when it appears or changes",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_set_search_matches"
+      ]
+    },
+    {
+      "source_line": 1406,
+      "text": "// so the new intent can be honored by `calculate_selected_index`.",
+      "marker": "file_finder.rs:L1406:C053",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/delegate.v",
+      "translated_comment": "so the new intent can be honored by `calculate_selected_index`.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_set_search_matches"
+      ]
+    },
+    {
+      "source_line": 1430,
+      "text": "// Add channel matches",
+      "marker": "file_finder.rs:L1430:C054",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/delegate.v",
+      "translated_comment": "Add channel matches",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_set_search_matches"
+      ]
+    },
+    {
+      "source_line": 1690,
+      "text": "// If the computed budget is zero, we certainly won't be able to achieve it,",
+      "marker": "file_finder.rs:L1690:C055",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/render.v",
+      "translated_comment": "If the computed budget is zero, we certainly won't be able to achieve it,",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_labels_for_match"
+      ]
+    },
+    {
+      "source_line": 1691,
+      "text": "// so no point trying to elide the path.",
+      "marker": "file_finder.rs:L1691:C056",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/render.v",
+      "translated_comment": "so no point trying to elide the path.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_labels_for_match"
+      ]
+    },
+    {
+      "source_line": 1870,
+      "text": "/// Skips first match (that is displayed topmost) if it's currently opened.",
+      "marker": "file_finder.rs:L1870:C057",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/delegate.v",
+      "translated_comment": "Skips first match (that is displayed topmost) if it's currently opened.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_calculate_selected_index"
+      ]
+    },
+    {
+      "source_line": 1871,
+      "text": "///",
+      "marker": "file_finder.rs:L1871:C058",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/delegate.v",
+      "translated_comment": "Continue the explanation below.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_calculate_selected_index"
+      ]
+    },
+    {
+      "source_line": 1872,
+      "text": "/// When the query carries a row (e.g. `foo.rs:42`), the user is asking to",
+      "marker": "file_finder.rs:L1872:C059",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/delegate.v",
+      "translated_comment": "When the query carries a row (e.g. `foo.rs:42`), the user is asking to",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_calculate_selected_index"
+      ]
+    },
+    {
+      "source_line": 1873,
+      "text": "/// navigate inside a specific file, so we never skip past the active match",
+      "marker": "file_finder.rs:L1873:C060",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/delegate.v",
+      "translated_comment": "navigate inside a specific file, so we never skip past the active match",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_calculate_selected_index"
+      ]
+    },
+    {
+      "source_line": 1874,
+      "text": "/// even if the setting is enabled.",
+      "marker": "file_finder.rs:L1874:C061",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/delegate.v",
+      "translated_comment": "even if the setting is enabled.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_calculate_selected_index"
+      ]
+    },
+    {
+      "source_line": 1909,
+      "text": "/// Shared file-opening logic for both `confirm` and `confirm_without_dismiss`.",
+      "marker": "file_finder.rs:L1909:C062",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "Shared file-opening logic for both `confirm` and `confirm_without_dismiss`.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_selected_file"
+      ]
+    },
+    {
+      "source_line": 1910,
+      "text": "///",
+      "marker": "file_finder.rs:L1910:C063",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "Continue the explanation below.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_selected_file"
+      ]
+    },
+    {
+      "source_line": 1911,
+      "text": "/// When `dismiss_after_open` is true this behaves like a normal confirm: the file is focused",
+      "marker": "file_finder.rs:L1911:C064",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "When `dismiss_after_open` is true this behaves like a normal confirm: the file is focused",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_selected_file"
+      ]
+    },
+    {
+      "source_line": 1912,
+      "text": "/// and the finder is dismissed.  When false the finder stays open so the user can continue",
+      "marker": "file_finder.rs:L1912:C065",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "and the finder is dismissed.  When false the finder stays open so the user can continue",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_selected_file"
+      ]
+    },
+    {
+      "source_line": 1913,
+      "text": "/// opening more files.",
+      "marker": "file_finder.rs:L1913:C066",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "opening more files.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_selected_file"
+      ]
+    },
+    {
+      "source_line": 1928,
+      "text": "/// `allow_preview` is forced off for batch opens so every file gets its",
+      "marker": "file_finder.rs:L1928:C067",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "`allow_preview` is forced off for batch opens so every file gets its",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_match"
+      ]
+    },
+    {
+      "source_line": 1929,
+      "text": "/// own tab instead of consecutive opens reusing one preview tab.",
+      "marker": "file_finder.rs:L1929:C068",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "own tab instead of consecutive opens reusing one preview tab.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_match"
+      ]
+    },
+    {
+      "source_line": 1943,
+      "text": "// Channel matches always dismiss the finder.",
+      "marker": "file_finder.rs:L1943:C069",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "Channel matches always dismiss the finder.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_match"
+      ]
+    },
+    {
+      "source_line": 1952,
+      "text": "// Focus the new item only when dismissing — this avoids stealing focus from the modal.",
+      "marker": "file_finder.rs:L1952:C070",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "Focus the new item only when dismissing — this avoids stealing focus from the modal.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_match"
+      ]
+    },
+    {
+      "source_line": 1953,
+      "text": "// Always activate (make the tab current) so every opened file is visually reflected.",
+      "marker": "file_finder.rs:L1953:C071",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "Always activate (make the tab current) so every opened file is visually reflected.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_match"
+      ]
+    },
+    {
+      "source_line": 2056,
+      "text": "/// Opens every multi-selected file as a tab in a single new split, then",
+      "marker": "file_finder.rs:L2056:C072",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "Opens every multi-selected file as a tab in a single new split, then",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_selected_in_one_split"
+      ]
+    },
+    {
+      "source_line": 2057,
+      "text": "/// dismisses the finder.",
+      "marker": "file_finder.rs:L2057:C073",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "dismisses the finder.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_selected_in_one_split"
+      ]
+    },
+    {
+      "source_line": 2103,
+      "text": "// Deferred because this runs from a `FileFinder` action handler, so",
+      "marker": "file_finder.rs:L2103:C074",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "Deferred because this runs from a `FileFinder` action handler, so",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_selected_in_one_split"
+      ]
+    },
+    {
+      "source_line": 2104,
+      "text": "// the entity is already being updated.",
+      "marker": "file_finder.rs:L2104:C075",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "the entity is already being updated.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_open_selected_in_one_split"
+      ]
+    },
+    {
+      "source_line": 2139,
+      "text": "// Clicking includes ignored files unless they're already included, in",
+      "marker": "file_finder.rs:L2139:C076",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/render.v",
+      "translated_comment": "Clicking includes ignored files unless they're already included, in",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_searchbar_trailer"
+      ]
+    },
+    {
+      "source_line": 2140,
+      "text": "// which case it excludes them again (see `handle_toggle_ignored`).",
+      "marker": "file_finder.rs:L2140:C077",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/render.v",
+      "translated_comment": "which case it excludes them again (see `handle_toggle_ignored`).",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_searchbar_trailer"
+      ]
+    },
+    {
+      "source_line": 2222,
+      "text": "// if there was no query before, and we already have some (history) matches",
+      "marker": "file_finder.rs:L2222:C078",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "if there was no query before, and we already have some (history) matches",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_update_matches"
+      ]
+    },
+    {
+      "source_line": 2223,
+      "text": "// there's no need to update anything, since nothing has changed.",
+      "marker": "file_finder.rs:L2223:C079",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "there's no need to update anything, since nothing has changed.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_update_matches"
+      ]
+    },
+    {
+      "source_line": 2224,
+      "text": "// We also want to populate matches set from history entries on the first update.",
+      "marker": "file_finder.rs:L2224:C080",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "We also want to populate matches set from history entries on the first update.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_update_matches"
+      ]
+    },
+    {
+      "source_line": 2310,
+      "text": "// Only check for relative paths if no absolute paths were",
+      "marker": "file_finder.rs:L2310:C081",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "Only check for relative paths if no absolute paths were",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_update_matches"
+      ]
+    },
+    {
+      "source_line": 2311,
+      "text": "// found.",
+      "marker": "file_finder.rs:L2311:C082",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "found.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_update_matches"
+      ]
+    },
+    {
+      "source_line": 2356,
+      "text": "// `new` rejects channels and the `create-new` placeholder.",
+      "marker": "file_finder.rs:L2356:C083",
+      "v_file": "filefinder/source_comments.v",
+      "translated_v_file": "filefinder/workflows.v",
+      "translated_comment": "`new` rejects channels and the `create-new` placeholder.",
+      "implementation_symbols": [
+        "file_finder_file_finder_delegate_toggle_item_selected"
+      ]
+    }
+  ]
+}

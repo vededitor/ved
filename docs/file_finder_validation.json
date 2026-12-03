@@ -1,0 +1,144 @@
+{
+  "module": "filefinder",
+  "source": {
+    "rank": 103,
+    "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "path": "crates/file_finder/src/file_finder.rs",
+    "git_blob": "bf936b5872248401e1dc2ff092a4bea1263a547a",
+    "sha256": "e158de8db0202a0e3f2733a02d4187094ddeeb7b40038708bcabb67d3b6c79bb"
+  },
+  "compiler": {
+    "version": "V 0.5.2 bd8add2",
+    "commit": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+    "modified": false
+  },
+  "production": {
+    "compiled": true,
+    "all_declarations": true,
+    "flags": [
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-path",
+      "$PWD|@vlib|@vmodules",
+      "-shared"
+    ],
+    "output": "build/filefinder/libfilefinder.so",
+    "diagnostics": []
+  },
+  "behavior": {
+    "compiled": true,
+    "executed": true,
+    "flags": [
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-path",
+      "$PWD|@vlib|@vmodules"
+    ],
+    "test_count": 22,
+    "tests": [
+      "test_unicode_seed_flattens_and_caps_scalar_values",
+      "test_line_range_parser_preserves_invalid_ending_semantics",
+      "test_query_suffix_and_clamped_selection",
+      "test_project_ranking_ties_and_selected_identity",
+      "test_history_match_filter_and_single_file_deduplication",
+      "test_out_of_order_search_and_row_intent",
+      "test_search_cancellation_and_exact_resolution_order",
+      "test_empty_query_and_worktree_debounce",
+      "test_history_invalidation_preserves_selection_index",
+      "test_selected_prepend_deduplicates_absolute_aliases",
+      "test_absolute_match_outside_project_and_query_position",
+      "test_open_without_dismiss_and_batch_preview_flags",
+      "test_channel_always_dismisses_and_cannot_be_checked",
+      "test_create_render_preview_and_action_menu",
+      "test_label_home_shorthand_and_elision_highlights",
+      "test_modal_width_uses_upstream_content_conversion",
+      "test_shared_context_and_native_tokens_release",
+      "test_weak_target_cannot_resurrect_dropped_entity",
+      "test_complete_delegate_workflow_releases_resources",
+      "test_relative_path_snapshots_survive_source_scope",
+      "test_indexed_match_snapshot_survives_source_scope",
+      "test_component_snapshot_survives_source_scope"
+    ],
+    "diagnostics": []
+  },
+  "ownership": {
+    "negative_fixture_count": 4,
+    "all_rejected_for_expected_reason": true,
+    "positive_control_compiled_and_executed": true,
+    "details": "file_finder_ownership_validation.json"
+  },
+  "address_sanitizer": {
+    "compiled": true,
+    "executed": true,
+    "result": "passed",
+    "cflags": "-pipe -fsanitize=address -fno-omit-frame-pointer -fno-pie",
+    "ldflags": "-fsanitize=address -no-pie",
+    "options": "detect_leaks=0:halt_on_error=1",
+    "test_count": 22,
+    "diagnostics": [],
+    "script": "scripts/sanitize_file_finder.sh"
+  },
+  "native_resource_lifetimes": {
+    "simple_owner_workflow": {
+      "context_release_count": 1,
+      "remaining_targets": 0,
+      "remaining_resolver_tickets": 0
+    },
+    "complete_delegate_workflow": {
+      "context_release_count": 1,
+      "remaining_targets": 0,
+      "remaining_resolver_tickets": 0
+    },
+    "weak_target_after_last_owner": "cannot upgrade"
+  },
+  "source_coverage": {
+    "production_functions": 86,
+    "original_comments": 83,
+    "adapted_comments": 83,
+    "macro_sites": 20,
+    "closure_sites": 138,
+    "explicit_async_blocks": 7,
+    "audit_passed": true,
+    "derive_sites": 7
+  },
+  "limits": [
+    "NativeApi placeholders require integration with GPUI/project/workspace/fuzzy_nucleo/filesystem/Unicode implementations.",
+    "Behavior tests use deterministic adapters; native UI and fuzzy matching equivalence is not claimed.",
+    "AddressSanitizer used detect_leaks=0. Native resource counters do not establish that every V string/array allocation is leak-free.",
+    "The compiler currently requires source adaptations for owned method cleanup and branch-local string cleanup; no compiler patch or ownership suppression is used.",
+    "Query prefixes, relative paths, indexed matches and component slices are owned snapshots because projected references and returned aggregate loans were not reliably enforced. Direct whole-query borrows retain compiler-checked lifetimes."
+  ],
+  "retained_views": {
+    "historical_probe_record": "file_finder_retained_borrow_probes.json",
+    "Match.relative_path": "owned string snapshot",
+    "Matches.get": "owned Match snapshot with cloned nested data",
+    "PathComponentSlice": "owned path string and component metadata",
+    "runtime_scope_exit_checks": [
+      "test_relative_path_snapshots_survive_source_scope",
+      "test_indexed_match_snapshot_survives_source_scope",
+      "test_component_snapshot_survives_source_scope"
+    ],
+    "address_sanitizer_passed": true,
+    "direct_named_lifetime_api": "FileSearchQuery.borrow_query retains checked direct owner loan"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "compiler": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+  "phase": "before replacing returned borrowed views with owned snapshots",
+  "flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-no-skip-unused",
+    "-check"
+  ],
+  "original_apis": {
+    "Match.relative_path": "pub fn (m &'a Match) relative_path['a]() ?&'a string",
+    "Matches.get": "pub fn (m &'a Matches) get['a](index int) ?&'a Match",
+    "new_path_component_slice": "pub fn new_path_component_slice['a](path &'a string) PathComponentSlice['a]"
+  },
+  "probes": [
+    {
+      "name": "relative_path_escape",
+      "status": 0,
+      "diagnostics": "",
+      "source": "module main\nimport filefinder\nfn escape() &string {\n source := filefinder.history_match(filefinder.new_found_path(filefinder.ProjectPath{worktree_id: 1, path: 'borrowed/file.rs'.to_owned()}, '/borrowed/file.rs'.to_owned()), none)\n return source.relative_path() or { panic('missing path') }\n}\nfn main() { println(*escape()) }\n"
+    },
+    {
+      "name": "relative_path_move",
+      "status": 0,
+      "diagnostics": "",
+      "source": "module main\nimport filefinder\nfn consume(source filefinder.Match) { println(source.kind) }\nfn main() {\n source := filefinder.history_match(filefinder.new_found_path(filefinder.ProjectPath{worktree_id: 1, path: 'borrowed/file.rs'.to_owned()}, '/borrowed/file.rs'.to_owned()), none)\n view := source.relative_path() or { return }\n consume(source)\n println(*view)\n}\n"
+    },
+    {
+      "name": "matches_get_escape",
+      "status": 0,
+      "diagnostics": "",
+      "source": "module main\nimport filefinder\nfn escape() &filefinder.Match {\n source := filefinder.Matches{items: [filefinder.history_match(filefinder.new_found_path(filefinder.ProjectPath{worktree_id: 1, path: 'borrowed/file.rs'.to_owned()}, '/borrowed/file.rs'.to_owned()), none)]}\n return source.get(0) or { panic('missing item') }\n}\nfn main() { println(escape().kind) }\n"
+    },
+    {
+      "name": "matches_get_move",
+      "status": 0,
+      "diagnostics": "",
+      "source": "module main\nimport filefinder\nfn consume(source filefinder.Matches) { println(source.len()) }\nfn main() {\n source := filefinder.Matches{items: [filefinder.history_match(filefinder.new_found_path(filefinder.ProjectPath{worktree_id: 1, path: 'borrowed/file.rs'.to_owned()}, '/borrowed/file.rs'.to_owned()), none)]}\n view := source.get(0) or { return }\n consume(source)\n println(view.kind)\n}\n"
+    },
+    {
+      "name": "components_escape",
+      "status": 1,
+      "diagnostics": "build/filefinder/retained_borrow_probes/components_escape.v:5:9: error: cannot return a reference to local storage `source`\n    3 | fn escape['a]() filefinder.PathComponentSlice['a] {\n    4 |  source := '/a/b/c/d/file.rs'.to_owned()\n    5 |  return filefinder.new_path_component_slice(&source)\n      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    6 | }\n    7 | fn main() { view := escape() println(view.elision_range(10, &[]int{})) }\n",
+      "source": "module main\nimport filefinder\nfn escape['a]() filefinder.PathComponentSlice['a] {\n source := '/a/b/c/d/file.rs'.to_owned()\n return filefinder.new_path_component_slice(&source)\n}\nfn main() { view := escape() println(view.elision_range(10, &[]int{})) }\n"
+    },
+    {
+      "name": "components_move",
+      "status": 0,
+      "diagnostics": "",
+      "source": "module main\nimport filefinder\nfn consume(source string) { println(source) }\nfn main() {\n source := '/a/b/c/d/file.rs'.to_owned()\n view := filefinder.new_path_component_slice(&source)\n consume(source)\n println(view.elision_range(10, &[]int{}))\n}\n"
+    }
+  ],
+  "decision": "All three public views now own cloned data. Relative paths and indexed matches failed both misuse probes; the component aggregate rejected direct scope escape but accepted moving its source while the aggregate remained live. These are historical compiler-gap observations, not negative fixtures that the current API is expected to reject.",
+  "validation": "Runtime tests retain each owned view after the source scope exits; the same tests run under AddressSanitizer."
+}

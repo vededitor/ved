@@ -1,0 +1,8 @@
+module main
+import filefinder
+fn main() {
+ mut q:=filefinder.FileSearchQuery{raw_query:'owned'.to_owned(),path_end:5,path_position:'owned'.to_owned()}
+ view:=q.borrow_query()
+ q=filefinder.FileSearchQuery{raw_query:'other'.to_owned(),path_end:5,path_position:'other'.to_owned()}
+ println(view)
+}

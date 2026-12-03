@@ -590,6 +590,8 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('remotessh','ssh','ssh.rs',108,2332,minimum_macros=115),
         check('inlaymap','inlay_map_translation_map.json','inlay_map_source_inventory.json',expected_production_count=57),
         check_ranked_comments_and_macros('inlaymap','inlay_map','inlay_map.rs',42,1489,minimum_macros=5),
+        check('filefinder','file_finder_translation_map.json','file_finder_source_inventory.json',expected_production_count=86),
+        check_ranked_comments_and_macros('filefinder','file_finder','file_finder.rs',83,2666,minimum_macros=20),
         check('keymapfile','keymap_file_translation_map.json','keymap_file_source_inventory.json',expected_production_count=56),
         check_ranked_comments_and_macros('keymapfile','keymap_file','keymap_file.rs',98,1578,minimum_macros=67),
         check('elicitation','elicitation_translation_map.json','elicitation_source_inventory.json',expected_production_count=48),

@@ -1,0 +1,7 @@
+module main
+import filefinder
+fn leak() &filefinder.FileSearchQuery {
+ q:=filefinder.FileSearchQuery{raw_query:'owned'.to_owned(),path_end:5,path_position:'owned'.to_owned()}
+ return q.borrow_query()
+}
+fn main() {println(leak())}

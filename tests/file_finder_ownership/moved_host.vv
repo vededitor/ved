@@ -1,0 +1,8 @@
+module main
+import filefinder
+fn consume(h filefinder.Host) {println(h.strong_count())}
+fn main() {
+ host:=filefinder.new_host(filefinder.MissingNativeApi{})
+ consume(host)
+ println(host.strong_count())
+}

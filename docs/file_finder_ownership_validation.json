@@ -1,0 +1,58 @@
+{
+  "compiler": "V 0.5.2 bd8add2",
+  "flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-path",
+    "/workspace/scratch/dabdcefc2137/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "tests/file_finder_ownership/moved_query.vv",
+      "rejected": true,
+      "expected_line": 7,
+      "diagnostics": [
+        "use of moved value"
+      ]
+    },
+    {
+      "fixture": "tests/file_finder_ownership/moved_host.vv",
+      "rejected": true,
+      "expected_line": 7,
+      "diagnostics": [
+        "use of moved value"
+      ]
+    },
+    {
+      "fixture": "tests/file_finder_ownership/escaped_query_view.vv",
+      "rejected": true,
+      "expected_line": 5,
+      "diagnostics": [
+        "cannot return a reference to local storage"
+      ]
+    },
+    {
+      "fixture": "tests/file_finder_ownership/reassign_borrowed_query.vv",
+      "rejected": true,
+      "expected_line": 6,
+      "diagnostics": [
+        "borrowed"
+      ]
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "output": "filefinder ownership control passed"
+  }
+}
