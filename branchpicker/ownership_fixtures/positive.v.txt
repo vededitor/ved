@@ -1,0 +1,20 @@
+module main
+import branchpicker
+fn consume(value branchpicker.BranchListDelegate) int { return value.match_count() }
+fn snapshot_from_local() branchpicker.Branch {
+	entry := branchpicker.Entry{branch: branchpicker.Branch{ref_name: 'refs/heads/survives'.to_owned()}}
+	return entry.as_branch() or { panic('missing branch') }
+}
+fn main() {
+	entry := branchpicker.Entry{branch: branchpicker.Branch{ref_name: 'refs/heads/topic'.to_owned()}}
+	branch := entry.as_branch() or { panic('missing branch') }
+	assert branch.name() == 'topic'
+	assert entry.name() == 'topic'
+	independent := snapshot_from_local()
+	assert independent.name() == 'survives'
+	copy := entry.clone()
+	assert copy.name() == 'topic' && entry.name() == 'topic'
+	value := branchpicker.new_delegate(.modal, branchpicker.checkout_behavior(), .all)
+	assert consume(value) == 0
+	println('branchpicker: scoped borrow, snapshot outliving source, independent clone and unique-owner transfer passed')
+}

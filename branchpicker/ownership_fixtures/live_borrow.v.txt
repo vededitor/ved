@@ -1,0 +1,9 @@
+module main
+import branchpicker
+fn consume(value branchpicker.Entry) { println(value.name()) }
+fn main() {
+	entry := branchpicker.Entry{kind: .new_branch, text: 'topic'.to_owned()}
+	borrow := &entry
+	consume(entry) // expected ownership error
+	println(borrow.name())
+}

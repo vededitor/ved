@@ -1,0 +1,8 @@
+module main
+import branchpicker
+fn consume(value branchpicker.Task) { println(value.kind) }
+fn invalid_task(value branchpicker.Task) {
+	consume(value)
+	consume(value) // expected ownership error
+}
+fn main() {}

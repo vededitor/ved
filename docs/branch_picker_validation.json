@@ -1,0 +1,68 @@
+{
+  "module": "branchpicker",
+  "rank": 77,
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "toolchain_record": "docs/ranks_77_87_99_toolchain.json",
+  "production_build": {
+    "command": "bash scripts/test_branch_picker.sh",
+    "all_declarations": true,
+    "ownership": true,
+    "gc": "none",
+    "no_skip_unused": true,
+    "shared_library_sha256": "915c761ed56189211ef19b5eb68abddba43040010f3dc3ce7bb50384ea06a639",
+    "exit_code": 0
+  },
+  "behavior": {
+    "suites": 6,
+    "exit_code": 0,
+    "log_sha256": "1df53d7404aac818609d11de5f98d32121d08adf9c162dfacd6fe206e25e4e8f",
+    "checks": [
+      "stable ordering and tracked upstreams",
+      "filtering and owning snapshots",
+      "deep Branch snapshot after Entry destruction",
+      "delete retry/cancel and exact native resource balance",
+      "one-shot tasks, cancellation, detachment and zero ticket",
+      "render retirement and timestamp fallback",
+      "generation-safe weak identity"
+    ]
+  },
+  "ownership": {
+    "command": "bash scripts/check_branch_picker_ownership.sh",
+    "negative_cases_rejected_at_intended_lines": 4,
+    "positive_control_passed": true,
+    "record": "docs/branch_picker_ownership_validation.json"
+  },
+  "address_sanitizer": {
+    "command": "bash scripts/sanitize_ranks_77_87_99.sh branchpicker",
+    "exit_code": 0,
+    "options": "detect_leaks=0:halt_on_error=1",
+    "log_sha256": "1df53d7404aac818609d11de5f98d32121d08adf9c162dfacd6fe206e25e4e8f",
+    "scope": "Invalid accesses and frees in all six behavior suites; native-reference balance is asserted separately. This is not a leak-freedom claim."
+  },
+  "source_audit": {
+    "command": "python3 scripts/audit_ranks_77_87_99.py /path/to/pinned/zed --module branchpicker",
+    "exit_code": 0,
+    "production_bodies": 67,
+    "comments": 31,
+    "macros": 29,
+    "closures": 188,
+    "derives": 5,
+    "separate_async_blocks": 2
+  },
+  "known_compiler_gap": {
+    "record": "docs/branch_picker_ownership_gap.md",
+    "accepted_probe_count": 1,
+    "counted_as_rejection": false,
+    "mitigation": "Return an independent owning Branch snapshot instead of an optional borrowed field projection."
+  },
+  "production_source_sha256": {
+    "branchpicker/actions.v": "9d7a88e6fd14d7d332bcca979bf0db3d9574dfdcd8a4d7c78d6ecfb54cf5c949",
+    "branchpicker/native.v": "98e9790b3a6a0d6eab88976c5c1de88a2064c8e0e934fb0829b2a35c2b116644",
+    "branchpicker/picker.v": "1f882f899c2390cd2b52f04d6ef61f4eb62243d5e6c12cc2783bee8a4c67a3af",
+    "branchpicker/render.v": "312a37338cae5079fc9db8d9c620b57a7d6c950b17a33a2e39e59aa6a57cd85f",
+    "branchpicker/source_comments.v": "30710e2e26c9978488f68e86d55557820b694a36c9db444349d2e12eb27a95eb",
+    "branchpicker/types.v": "7467a46ad76ad7d06252cf20cd77f182f158282f433361d4126c9904c59bd897"
+  },
+  "integration_scope": "Typed native adapters; complete GPUI/Git/fuzzy/executor integration and upstream Rust tests are outside this module validation."
+}

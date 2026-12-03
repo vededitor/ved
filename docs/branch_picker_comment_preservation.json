@@ -1,0 +1,346 @@
+{
+  "source": "crates/git_ui/src/branch_picker.rs",
+  "comments": [
+    {
+      "source_line": 35,
+      "text": "/// Deletes the selected git branch. For a remote-tracking branch, this only removes the local tracking ref.",
+      "marker": "branch_picker.rs:L35:C001",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Delete a branch; a remote branch means only its local tracking ref.",
+      "implementation_symbols": [
+        "BranchList.handle_delete"
+      ]
+    },
+    {
+      "source_line": 37,
+      "text": "/// Force deletes the selected git branch. For a remote-tracking branch, this only removes the local tracking ref.",
+      "marker": "branch_picker.rs:L37:C002",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Force-delete a branch; a remote branch still means only its local tracking ref.",
+      "implementation_symbols": [
+        "BranchList.handle_force_delete"
+      ]
+    },
+    {
+      "source_line": 39,
+      "text": "/// Show all branches.",
+      "marker": "branch_picker.rs:L39:C003",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Show all branches.",
+      "implementation_symbols": [
+        "BranchList.dispatch"
+      ]
+    },
+    {
+      "source_line": 41,
+      "text": "/// Show only local branches.",
+      "marker": "branch_picker.rs:L41:C004",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Show only local branches.",
+      "implementation_symbols": [
+        "BranchList.dispatch"
+      ]
+    },
+    {
+      "source_line": 43,
+      "text": "/// Show only remote branches.",
+      "marker": "branch_picker.rs:L43:C005",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Show only remote branches.",
+      "implementation_symbols": [
+        "BranchList.dispatch"
+      ]
+    },
+    {
+      "source_line": 45,
+      "text": "/// Cycle through branch filters.",
+      "marker": "branch_picker.rs:L45:C006",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Cycle through branch filters.",
+      "implementation_symbols": [
+        "BranchList.cycle_branch_filter"
+      ]
+    },
+    {
+      "source_line": 47,
+      "text": "/// Toggles the branch filter menu.",
+      "marker": "branch_picker.rs:L47:C007",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Toggle the branch filter menu.",
+      "implementation_symbols": [
+        "BranchList.dispatch"
+      ]
+    },
+    {
+      "source_line": 159,
+      "text": "/// A branch selector for hosts that draw their own surface and handle",
+      "marker": "branch_picker.rs:L159:C008",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/picker.v",
+      "translated_comment": "// Embedded selectors let their parent draw the surface and own dismissal.",
+      "implementation_symbols": [
+        "select_embedded"
+      ]
+    },
+    {
+      "source_line": 160,
+      "text": "/// dismissal, such as a context menu's submenu.",
+      "marker": "branch_picker.rs:L160:C009",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/picker.v",
+      "translated_comment": "// Embedded selectors let their parent draw the surface and own dismissal.",
+      "implementation_symbols": [
+        "select_embedded"
+      ]
+    },
+    {
+      "source_line": 180,
+      "text": "// A popover opened from a submenu draws beneath it, so the filter gets no",
+      "marker": "branch_picker.rs:L180:C010",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/picker.v",
+      "translated_comment": "// A submenu would obscure this popover's filter. Disable the hidden menu and\n\t// reset only this delegate to All so a saved global filter cannot trap users.",
+      "implementation_symbols": [
+        "select_embedded"
+      ]
+    },
+    {
+      "source_line": 181,
+      "text": "// menu here. Without one, a saved filter couldn't be seen or changed.",
+      "marker": "branch_picker.rs:L181:C011",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/picker.v",
+      "translated_comment": "// A submenu would obscure this popover's filter. Disable the hidden menu and\n\t// reset only this delegate to All so a saved global filter cannot trap users.",
+      "implementation_symbols": [
+        "select_embedded"
+      ]
+    },
+    {
+      "source_line": 568,
+      "text": "// The filter menu is a deferred popover, so clicks within it are outside",
+      "marker": "branch_picker.rs:L568:C012",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/picker.v",
+      "translated_comment": "// The deferred filter popover lies outside the picker bounds but belongs to\n\t// the same interaction. Clicking inside it must not cancel the branch list.",
+      "implementation_symbols": [
+        "BranchList.mouse_down_out"
+      ]
+    },
+    {
+      "source_line": 569,
+      "text": "// the branch picker's bounds even though it is part of this interaction.",
+      "marker": "branch_picker.rs:L569:C013",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/picker.v",
+      "translated_comment": "// The deferred filter popover lies outside the picker bounds but belongs to\n\t// the same interaction. Clicking inside it must not cancel the branch list.",
+      "implementation_symbols": [
+        "BranchList.mouse_down_out"
+      ]
+    },
+    {
+      "source_line": 630,
+      "text": "/// Show both local and remote branches.",
+      "marker": "branch_picker.rs:L630:C014",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Show both local and remote branches.",
+      "implementation_symbols": [
+        "BranchFilter.accepts"
+      ]
+    },
+    {
+      "source_line": 632,
+      "text": "/// Only show local branches.",
+      "marker": "branch_picker.rs:L632:C015",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Only show local branches.",
+      "implementation_symbols": [
+        "BranchFilter.accepts"
+      ]
+    },
+    {
+      "source_line": 634,
+      "text": "/// Only show remote branches.",
+      "marker": "branch_picker.rs:L634:C016",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Only show remote branches.",
+      "implementation_symbols": [
+        "BranchFilter.accepts"
+      ]
+    },
+    {
+      "source_line": 822,
+      "text": "/// When we display list of branches/remotes",
+      "marker": "branch_picker.rs:L822:C017",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Display the list of branches and remote candidates.",
+      "implementation_symbols": [
+        "BranchListDelegate.finish_update"
+      ]
+    },
+    {
+      "source_line": 824,
+      "text": "/// When we set an url to create a new remote",
+      "marker": "branch_picker.rs:L824:C018",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Enter the URL of a new remote.",
+      "implementation_symbols": [
+        "BranchListDelegate.finish_update"
+      ]
+    },
+    {
+      "source_line": 826,
+      "text": "/// When we confirm the new remote url (after NewRemote)",
+      "marker": "branch_picker.rs:L826:C019",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// The URL has been accepted; enter its remote name next.",
+      "implementation_symbols": [
+        "BranchList.confirm"
+      ]
+    },
+    {
+      "source_line": 828,
+      "text": "/// When we set a new branch to create",
+      "marker": "branch_picker.rs:L828:C020",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Enter a new branch name.",
+      "implementation_symbols": [
+        "BranchListDelegate.finish_update"
+      ]
+    },
+    {
+      "source_line": 862,
+      "text": "// Git only reports these cases via localized stderr, so this best-effort check",
+      "marker": "branch_picker.rs:L862:C021",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Git exposes these failures as localized stderr. This deliberately best-effort\n// English check falls back to the unmodified error toast for other locales.",
+      "implementation_symbols": [
+        "force_delete_prompt_for_branch_delete_error"
+      ]
+    },
+    {
+      "source_line": 863,
+      "text": "// may miss some locales and fall back to the raw error toast.",
+      "marker": "branch_picker.rs:L863:C022",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Git exposes these failures as localized stderr. This deliberately best-effort\n// English check falls back to the unmodified error toast for other locales.",
+      "implementation_symbols": [
+        "force_delete_prompt_for_branch_delete_error"
+      ]
+    },
+    {
+      "source_line": 904,
+      "text": "// Git always force-deletes remote-tracking refs (`git branch -dr` skips the",
+      "marker": "branch_picker.rs:L904:C023",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/render.v",
+      "translated_comment": "// `git branch -dr` always skips the merged check; remote-tracking refs have\n\t// no distinct force-delete affordance and do not delete the remote branch.",
+      "implementation_symbols": [
+        "DeleteBranchTooltip.render"
+      ]
+    },
+    {
+      "source_line": 905,
+      "text": "// merged check), so there is no separate force delete to offer for them.",
+      "marker": "branch_picker.rs:L905:C024",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/render.v",
+      "translated_comment": "// `git branch -dr` always skips the merged check; remote-tracking refs have\n\t// no distinct force-delete affordance and do not delete the remote branch.",
+      "implementation_symbols": [
+        "DeleteBranchTooltip.render"
+      ]
+    },
+    {
+      "source_line": 985,
+      "text": "// Tracked remote branches are:",
+      "marker": "branch_picker.rs:L985:C025",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Collapse tracked remote refs for checkout to avoid detached HEAD. Keep them for\n// diff-base selection because a local branch and its upstream can point at different commits.",
+      "implementation_symbols": [
+        "process_branches"
+      ]
+    },
+    {
+      "source_line": 986,
+      "text": "// - collapsed when checking out to avoid detaching HEAD.",
+      "marker": "branch_picker.rs:L986:C026",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Collapse tracked remote refs for checkout to avoid detached HEAD. Keep them for\n// diff-base selection because a local branch and its upstream can point at different commits.",
+      "implementation_symbols": [
+        "process_branches"
+      ]
+    },
+    {
+      "source_line": 987,
+      "text": "// - kept when selecting a diff base because they may point to a different commit.",
+      "marker": "branch_picker.rs:L987:C027",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/types.v",
+      "translated_comment": "// Collapse tracked remote refs for checkout to avoid detached HEAD. Keep them for\n// diff-base selection because a local branch and its upstream can point at different commits.",
+      "implementation_symbols": [
+        "process_branches"
+      ]
+    },
+    {
+      "source_line": 1541,
+      "text": "// Only transition to NewBranch/NewRemote states when we only show their list item",
+      "marker": "branch_picker.rs:L1541:C028",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/picker.v",
+      "translated_comment": "// Only a creation-only list changes state; matching existing branches keep\n\t\t// List state so the usual footer buttons remain visible.",
+      "implementation_symbols": [
+        "BranchListDelegate.finish_update"
+      ]
+    },
+    {
+      "source_line": 1542,
+      "text": "// Otherwise, stay in List state so footer buttons remain visible",
+      "marker": "branch_picker.rs:L1542:C029",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/picker.v",
+      "translated_comment": "// Only a creation-only list changes state; matching existing branches keep\n\t\t// List state so the usual footer buttons remain visible.",
+      "implementation_symbols": [
+        "BranchListDelegate.finish_update"
+      ]
+    },
+    {
+      "source_line": 1639,
+      "text": "// returning early to prevent dismissing the modal, so a user can enter",
+      "marker": "branch_picker.rs:L1639:C030",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/actions.v",
+      "translated_comment": "// Keep the modal and its focus so the user can name the remote first.",
+      "implementation_symbols": [
+        "BranchList.confirm"
+      ]
+    },
+    {
+      "source_line": 1640,
+      "text": "// a remote name first.",
+      "marker": "branch_picker.rs:L1640:C031",
+      "v_file": "branchpicker/source_comments.v",
+      "translated_v_file": "branchpicker/actions.v",
+      "translated_comment": "// Keep the modal and its focus so the user can name the remote first.",
+      "implementation_symbols": [
+        "BranchList.confirm"
+      ]
+    }
+  ]
+}

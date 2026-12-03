@@ -1,0 +1,9 @@
+module main
+import branchpicker
+fn consume(branch branchpicker.Branch) { println(branch.name()) }
+fn main() {
+	entry := branchpicker.Entry{branch: branchpicker.Branch{ref_name: 'refs/heads/topic'.to_owned()}}
+	branch := entry.as_branch() or { panic('missing branch') }
+	consume(branch)
+	consume(branch) // expected ownership error
+}

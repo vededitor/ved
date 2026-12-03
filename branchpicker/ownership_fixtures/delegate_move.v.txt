@@ -1,0 +1,8 @@
+module main
+import branchpicker
+fn consume(value branchpicker.BranchListDelegate) { println(value.match_count()) }
+fn main() {
+	value := branchpicker.new_delegate(.modal, branchpicker.checkout_behavior(), .all)
+	consume(value)
+	consume(value) // expected ownership error
+}

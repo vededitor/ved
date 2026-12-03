@@ -1,0 +1,716 @@
+{
+  "file": "crates/git_ui/src/branch_picker.rs",
+  "production_last_line": 3506,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "checkout_branch",
+      "source_line": 52,
+      "end_line": 59,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "switch",
+      "source_line": 61,
+      "end_line": 68,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open",
+      "source_line": 70,
+      "end_line": 89,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "popover",
+      "source_line": 91,
+      "end_line": 109,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "select_popover",
+      "source_line": 111,
+      "end_line": 134,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "select_modal",
+      "source_line": 136,
+      "end_line": 157,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "select_embedded",
+      "source_line": 159,
+      "end_line": 188,
+      "test_only": false,
+      "body_comments": [
+        "// A popover opened from a submenu draws beneath it, so the filter gets no",
+        "// menu here. Without one, a saved filter couldn't be seen or changed."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_embedded",
+      "source_line": 192,
+      "end_line": 201,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchList",
+      "rust_name": "new",
+      "source_line": 219,
+      "end_line": 235,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchList",
+      "rust_name": "new_inner",
+      "source_line": 237,
+      "end_line": 256,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchList",
+      "rust_name": "new_select",
+      "source_line": 258,
+      "end_line": 289,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchList",
+      "rust_name": "new_inner_with_behavior",
+      "source_line": 291,
+      "end_line": 415,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchList",
+      "rust_name": "new_embedded",
+      "source_line": 417,
+      "end_line": 442,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchList",
+      "rust_name": "handle_modifiers_changed",
+      "source_line": 444,
+      "end_line": 454,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchList",
+      "rust_name": "handle_delete",
+      "source_line": 456,
+      "end_line": 470,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchList",
+      "rust_name": "handle_force_delete",
+      "source_line": 472,
+      "end_line": 486,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchList",
+      "rust_name": "set_branch_filter",
+      "source_line": 488,
+      "end_line": 503,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchList",
+      "rust_name": "branch_filter_menu_open",
+      "source_line": 505,
+      "end_line": 511,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchList",
+      "rust_name": "cycle_branch_filter",
+      "source_line": 513,
+      "end_line": 516,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Focusable for BranchList",
+      "rust_name": "focus_handle",
+      "source_line": 522,
+      "end_line": 524,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for BranchList",
+      "rust_name": "render",
+      "source_line": 528,
+      "end_line": 579,
+      "test_only": false,
+      "body_comments": [
+        "// The filter menu is a deferred popover, so clicks within it are outside",
+        "// the branch picker's bounds even though it is part of this interaction."
+      ]
+    },
+    {
+      "rust_owner": "impl Entry",
+      "rust_name": "as_branch",
+      "source_line": 601,
+      "end_line": 606,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Entry",
+      "rust_name": "name",
+      "source_line": 608,
+      "end_line": 615,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Entry",
+      "rust_name": "is_new_url",
+      "source_line": 618,
+      "end_line": 620,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Entry",
+      "rust_name": "is_new_branch",
+      "source_line": 623,
+      "end_line": 625,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchFilter",
+      "rust_name": "next",
+      "source_line": 639,
+      "end_line": 645,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchFilter",
+      "rust_name": "label",
+      "source_line": 647,
+      "end_line": 653,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "branch_filter_menu",
+      "source_line": 660,
+      "end_line": 691,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchSelectionBehavior",
+      "rust_name": "selected_branch",
+      "source_line": 725,
+      "end_line": 732,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchSelectionBehavior",
+      "rust_name": "is_select_only",
+      "source_line": 734,
+      "end_line": 736,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchSelectionContext",
+      "rust_name": "new",
+      "source_line": 748,
+      "end_line": 776,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchSelectionContext",
+      "rust_name": "priority",
+      "source_line": 778,
+      "end_line": 792,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchSelectionContext",
+      "rust_name": "is_active_branch",
+      "source_line": 794,
+      "end_line": 798,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchSelectionContext",
+      "rust_name": "is_active_upstream",
+      "source_line": 800,
+      "end_line": 804,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchSelectionContext",
+      "rust_name": "is_on_active_branch_remote",
+      "source_line": 806,
+      "end_line": 817,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "delete_branch_command",
+      "source_line": 832,
+      "end_line": 837,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchDeleteForceDeletePrompt",
+      "rust_name": "matches",
+      "source_line": 845,
+      "end_line": 849,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "unmerged_branch_force_delete_prompt",
+      "source_line": 858,
+      "end_line": 860,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "force_delete_prompt_for_branch_delete_error",
+      "source_line": 862,
+      "end_line": 873,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DeleteBranchTooltip",
+      "rust_name": "new",
+      "source_line": 884,
+      "end_line": 899,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for DeleteBranchTooltip",
+      "rust_name": "render",
+      "source_line": 903,
+      "end_line": 943,
+      "test_only": false,
+      "body_comments": [
+        "// Git always force-deletes remote-tracking refs (`git branch -dr` skips the",
+        "// merged check), so there is no separate force delete to offer for them."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "branch_matches_ref",
+      "source_line": 946,
+      "end_line": 948,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "branch_remote_name",
+      "source_line": 950,
+      "end_line": 957,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sort_branch_entries",
+      "source_line": 959,
+      "end_line": 983,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "process_branches",
+      "source_line": 985,
+      "end_line": 1021,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchListDelegate",
+      "rust_name": "new",
+      "source_line": 1024,
+      "end_line": 1063,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchListDelegate",
+      "rust_name": "is_select_only",
+      "source_line": 1065,
+      "end_line": 1067,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchListDelegate",
+      "rust_name": "branch_filter_trigger",
+      "source_line": 1069,
+      "end_line": 1076,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchListDelegate",
+      "rust_name": "branch_filter_tooltip",
+      "source_line": 1078,
+      "end_line": 1088,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchListDelegate",
+      "rust_name": "is_force_delete_hovering_index",
+      "source_line": 1090,
+      "end_line": 1092,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchListDelegate",
+      "rust_name": "create_branch",
+      "source_line": 1094,
+      "end_line": 1118,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchListDelegate",
+      "rust_name": "create_remote",
+      "source_line": 1120,
+      "end_line": 1138,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BranchListDelegate",
+      "rust_name": "delete_at",
+      "source_line": 1140,
+      "end_line": 1257,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remote_provider_icons",
+      "source_line": 1260,
+      "end_line": 1278,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "name",
+      "source_line": 1283,
+      "end_line": 1285,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "placeholder_text",
+      "source_line": 1287,
+      "end_line": 1296,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "no_matches_text",
+      "source_line": 1298,
+      "end_line": 1305,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "render_editor",
+      "source_line": 1307,
+      "end_line": 1387,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "editor_position",
+      "source_line": 1389,
+      "end_line": 1398,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "render_header",
+      "source_line": 1400,
+      "end_line": 1421,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "has_another_open_menu",
+      "source_line": 1423,
+      "end_line": 1426,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "match_count",
+      "source_line": 1428,
+      "end_line": 1430,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "selected_index",
+      "source_line": 1432,
+      "end_line": 1434,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "set_selected_index",
+      "source_line": 1436,
+      "end_line": 1443,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "update_matches",
+      "source_line": 1445,
+      "end_line": 1579,
+      "test_only": false,
+      "body_comments": [
+        "// Only transition to NewBranch/NewRemote states when we only show their list item",
+        "// Otherwise, stay in List state so footer buttons remain visible"
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "confirm",
+      "source_line": 1581,
+      "end_line": 1657,
+      "test_only": false,
+      "body_comments": [
+        "// returning early to prevent dismissing the modal, so a user can enter",
+        "// a remote name first."
+      ]
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "dismissed",
+      "source_line": 1659,
+      "end_line": 1662,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "render_match",
+      "source_line": 1664,
+      "end_line": 2019,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PickerDelegate for BranchListDelegate",
+      "rust_name": "render_footer",
+      "source_line": 2021,
+      "end_line": 2185,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Deletes the selected git branch. For a remote-tracking branch, this only removes the local tracking ref.",
+      "line": 35
+    },
+    {
+      "text": "/// Force deletes the selected git branch. For a remote-tracking branch, this only removes the local tracking ref.",
+      "line": 37
+    },
+    {
+      "text": "/// Show all branches.",
+      "line": 39
+    },
+    {
+      "text": "/// Show only local branches.",
+      "line": 41
+    },
+    {
+      "text": "/// Show only remote branches.",
+      "line": 43
+    },
+    {
+      "text": "/// Cycle through branch filters.",
+      "line": 45
+    },
+    {
+      "text": "/// Toggles the branch filter menu.",
+      "line": 47
+    },
+    {
+      "text": "/// A branch selector for hosts that draw their own surface and handle",
+      "line": 159
+    },
+    {
+      "text": "/// dismissal, such as a context menu's submenu.",
+      "line": 160
+    },
+    {
+      "text": "// A popover opened from a submenu draws beneath it, so the filter gets no",
+      "line": 180
+    },
+    {
+      "text": "// menu here. Without one, a saved filter couldn't be seen or changed.",
+      "line": 181
+    },
+    {
+      "text": "// The filter menu is a deferred popover, so clicks within it are outside",
+      "line": 568
+    },
+    {
+      "text": "// the branch picker's bounds even though it is part of this interaction.",
+      "line": 569
+    },
+    {
+      "text": "/// Show both local and remote branches.",
+      "line": 630
+    },
+    {
+      "text": "/// Only show local branches.",
+      "line": 632
+    },
+    {
+      "text": "/// Only show remote branches.",
+      "line": 634
+    },
+    {
+      "text": "/// When we display list of branches/remotes",
+      "line": 822
+    },
+    {
+      "text": "/// When we set an url to create a new remote",
+      "line": 824
+    },
+    {
+      "text": "/// When we confirm the new remote url (after NewRemote)",
+      "line": 826
+    },
+    {
+      "text": "/// When we set a new branch to create",
+      "line": 828
+    },
+    {
+      "text": "// Git only reports these cases via localized stderr, so this best-effort check",
+      "line": 862
+    },
+    {
+      "text": "// may miss some locales and fall back to the raw error toast.",
+      "line": 863
+    },
+    {
+      "text": "// Git always force-deletes remote-tracking refs (`git branch -dr` skips the",
+      "line": 904
+    },
+    {
+      "text": "// merged check), so there is no separate force delete to offer for them.",
+      "line": 905
+    },
+    {
+      "text": "// Tracked remote branches are:",
+      "line": 985
+    },
+    {
+      "text": "// - collapsed when checking out to avoid detaching HEAD.",
+      "line": 986
+    },
+    {
+      "text": "// - kept when selecting a diff base because they may point to a different commit.",
+      "line": 987
+    },
+    {
+      "text": "// Only transition to NewBranch/NewRemote states when we only show their list item",
+      "line": 1541
+    },
+    {
+      "text": "// Otherwise, stay in List state so footer buttons remain visible",
+      "line": 1542
+    },
+    {
+      "text": "// returning early to prevent dismissing the modal, so a user can enter",
+      "line": 1639
+    },
+    {
+      "text": "// a remote name first.",
+      "line": 1640
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 2187
+    }
+  ],
+  "production_lines": 2187,
+  "production_bytes": 79861,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 2188,
+      "end_line": 3506
+    }
+  ]
+}

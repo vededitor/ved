@@ -1,0 +1,49 @@
+{
+  "v_repository": "https://github.com/vlang/v",
+  "v_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "v_version": "V 0.5.2 1c628f9",
+  "tracked_compiler_changes": "",
+  "compiler_patches": [],
+  "v_binary_sha256": "7a36fed4de8a433232a5127b7375ed4fd90c6f6fb1f4797c34c1d7dff35f07c0",
+  "bootstrap_repository": "https://github.com/vlang/vc",
+  "bootstrap_commit": "3f67d2da1a2a220fc0a9ca0ec5ca735230f460cc",
+  "ownership_document_url": "https://github.com/vlang/v/blob/1c628f974fe710dfee5afe7712f96834e50b2dfe/doc/ownership.md",
+  "ownership_document_git_blob": "42cf38146d33891b9186f8207150b1a1f8a9ec37",
+  "ownership_document_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190",
+  "c_compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "build_recipe": [
+    "git clone https://github.com/vlang/v.git",
+    "cd v && git checkout 1c628f974fe710dfee5afe7712f96834e50b2dfe",
+    "git clone https://github.com/vlang/vc.git vc",
+    "git -C vc checkout 3f67d2da1a2a220fc0a9ca0ec5ca735230f460cc",
+    "git clone --branch thirdparty-linux-amd64 https://github.com/vlang/tccbin.git thirdparty/tcc",
+    "git -C thirdparty/tcc checkout 60d606e37e6afe1ac5801fd88c55036a56b7caae",
+    "mkdir -p /path/to/writable/tmp",
+    "TMPDIR=/path/to/writable/tmp make local=1"
+  ],
+  "production_flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "ownership_checking": "unmodified compiler; unique owners move, scoped references borrow, Arc clones retain actual shared allocations, native weak tokens preserve generation identity",
+  "scope": "Three independently compiled modules, not a full-editor integration build",
+  "tccbin_repository": "https://github.com/vlang/tccbin",
+  "tccbin_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+  "observed_build_command": "TMPDIR=/path/to/writable/tmp make",
+  "ownership_compiler_adaptations": [
+    "Custom Drop implementations dispose every owning field because the compiler does not recurse after invoking custom Drop.",
+    "Resources acquired through result/option paths use explicit idempotent scoped cleanup where required by observed native-reference balance checks.",
+    "Stored stateful callbacks use concrete owned payload objects; NativeApi callbacks are capture-free function pointers with state owned by their host context.",
+    "Captured render plans are consumed after their final read; unique owners are not given Clone implementations merely to satisfy the checker.",
+    "Public field-reference returns that the checker does not constrain are replaced with owning snapshots or scoped APIs; accepted compiler-gap probes are documented separately from expected rejections."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-path",
+    "/workspace/scratch/56603b98d3a3/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "branchpicker/ownership_fixtures/delegate_move.v.txt",
+      "line": 7,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/branch_picker/ownership/delegate_move.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `branchpicker.BranchListDelegate`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "exit_code": 1,
+      "source_sha256": "2ff79fdc32c0d3c58bf0315a4455c0afe3864e5b940fbbf85c242d3817a56702"
+    },
+    {
+      "fixture": "branchpicker/ownership_fixtures/task_move.v.txt",
+      "line": 6,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/branch_picker/ownership/task_move.v:6:10: error: use of moved value: `value`; move occurs because `value` has type `branchpicker.Task`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "exit_code": 1,
+      "source_sha256": "f1b3e5960ec30da51fb5e279008d3484849d380eb9a6da85780f5cbd3c7827c8"
+    },
+    {
+      "fixture": "branchpicker/ownership_fixtures/live_borrow.v.txt",
+      "line": 7,
+      "expected": "cannot move .*borrowed",
+      "diagnostics": [
+        "build/branch_picker/ownership/live_borrow.v:7:10: error: cannot move `entry.text` because `entry` is borrowed by `borrow`",
+        "build/branch_picker/ownership/live_borrow.v:7:10: error: cannot move `entry` because it is borrowed by `borrow`"
+      ],
+      "exit_code": 1,
+      "source_sha256": "f7937b85727ad345d2cd72a21d441ab56754e1cfef0fe7769069269d941ae6fc"
+    },
+    {
+      "fixture": "branchpicker/ownership_fixtures/snapshot_move.v.txt",
+      "line": 8,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/branch_picker/ownership/snapshot_move.v:8:10: error: use of moved value: `branch`; move occurs because `branch` has type `branchpicker.Branch`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "exit_code": 1,
+      "source_sha256": "497b7f928d9adb951d597bb481c0e32324b1379275b5b7366bfc31f32925a87b"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "branchpicker: scoped borrow, snapshot outliving source, independent clone and unique-owner transfer passed"
+  }
+}
