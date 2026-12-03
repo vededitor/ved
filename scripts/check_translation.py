@@ -554,5 +554,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('projectcore','project_core','project.rs',244,7483),
         check('gitrepository','git_repository_translation_map.json','git_repository_source_inventory.json',expected_production_count=214),
         check_ranked_comments_and_macros('gitrepository','git_repository','repository.rs',222,4275),
+        check('messageeditor','message_editor_translation_map.json','message_editor_source_inventory.json',expected_production_count=85),
+        check_ranked_comments_and_macros('messageeditor','message_editor','message_editor.rs',74,2344),
+        check('worktreepicker','worktree_picker_translation_map.json','worktree_picker_source_inventory.json',expected_production_count=67),
+        check_ranked_comments_and_macros('worktreepicker','worktree_picker','worktree_picker.rs',8,2820),
+        check('hoverlinks','hover_links_translation_map.json','hover_links_source_inventory.json',expected_production_count=21),
+        check_ranked_comments_and_macros('hoverlinks','hover_links','hover_links.rs',84,1199),
     ]
     sys.exit(0 if all(results) else 1)

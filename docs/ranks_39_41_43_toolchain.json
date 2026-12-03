@@ -1,0 +1,42 @@
+{
+  "compiler_repository": "https://github.com/vlang/v",
+  "compiler_commit": "1d0a3348e75283bc7075de89fc8ea617294266e8",
+  "compiler_version": "V 0.5.2 1d0a334",
+  "compiler_source_modified": false,
+  "ownership_reference": "https://github.com/vlang/v/blob/1d0a3348e75283bc7075de89fc8ea617294266e8/doc/ownership.md",
+  "ownership_reference_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190",
+  "bootstrap_vc_commit": "9e422f4bf40ac9a773f43c372117b90f5ff523be",
+  "bootstrap_tcc_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+  "compiler_binary_sha256": "16a96036a56c366a12f31671150cad72e8a12321cf7b4b0be1af223f3be5b13b",
+  "c_compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "program_flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "whole_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "bootstrap_commands": [
+    "mkdir -p tmp",
+    "TMPDIR=$PWD/tmp make local=1 -j2",
+    "cc -c vlib/sync/stdatomic/atomic_fence_amd64.S -o tmp/atomic_fence.o",
+    "TMPDIR=$PWD/tmp sh cmd/tools/vc_compat.sh vc/v.c thirdparty/tcc/tcc.exe -DCUSTOM_DEFINE_v1_fallback -std=c99 -w -o v_bootstrap -- tmp/atomic_fence.o -lm -lpthread",
+    "TMPDIR=$PWD/tmp ./v_bootstrap -no-parallel -gc none -cc tcc -o v_regular cmd/v",
+    "TMPDIR=$PWD/tmp ./v_regular -no-parallel -gc none -cc tcc -d ownership -o v_ownership cmd/v"
+  ],
+  "notes": [
+    "The latest master bootstrap was attempted first; GCC was killed and TCC alone lacked the native atomic fence object. No source modifications were made.",
+    "The pinned repository toolchain then built successfully with make. An independent TCC bootstrap linked the existing, unmodified atomic_fence_amd64.S and supplied v_regular for the ownership build.",
+    "Program validation uses the direct ownership binary to avoid repeated ownership-compiler rebuilds with -nocache.",
+    "TMPDIR is inside the workspace. No ownership checker bypasses or compiler source patches are used."
+  ]
+}

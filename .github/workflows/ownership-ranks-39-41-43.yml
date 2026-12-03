@@ -1,0 +1,98 @@
+name: Ownership ports 39, 41 and 43
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ownership-ranks-39-41-43.yml'
+      - 'messageeditor/**'
+      - 'worktreepicker/**'
+      - 'hoverlinks/**'
+      - 'examples/message_editor/**'
+      - 'examples/worktree_picker/**'
+      - 'examples/hover_links/**'
+      - 'scripts/**'
+      - 'docs/message_editor_*.json'
+      - 'docs/worktree_picker_*.json'
+      - 'docs/hover_links_*.json'
+      - 'v.mod'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V_REVISION: 1d0a3348e75283bc7075de89fc8ea617294266e8
+      VC_REVISION: 9e422f4bf40ac9a773f43c372117b90f5ff523be
+      TCC_REVISION: 60d606e37e6afe1ac5801fd88c55036a56b7caae
+      V_COMPILER: ${{ github.workspace }}/.toolchain/v/v_ownership
+    steps:
+      - name: Check out the submitted commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth 1 origin "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+      - name: Restore the pinned ownership compiler
+        id: compiler-cache
+        uses: actions/cache@v4
+        with:
+          path: .toolchain/v
+          key: v-ownership-${{ runner.os }}-${{ runner.arch }}-1d0a334-9e422f4-60d606e-1
+      - name: Build the pinned V compiler and bootstrap sources
+        if: steps.compiler-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          fetch_revision() {
+            local directory="$1" repository="$2" revision="$3"
+            mkdir -p "$directory"
+            git -C "$directory" init
+            git -C "$directory" remote add origin "$repository"
+            git -C "$directory" fetch --depth 1 origin "$revision"
+            git -C "$directory" checkout --detach FETCH_HEAD
+          }
+          fetch_revision .toolchain/v https://github.com/vlang/v.git "$V_REVISION"
+          fetch_revision .toolchain/v/vc https://github.com/vlang/vc.git "$VC_REVISION"
+          fetch_revision .toolchain/v/thirdparty/tcc https://github.com/vlang/tccbin.git "$TCC_REVISION"
+          make -C .toolchain/v local=1 -j2
+          .toolchain/v/v -no-parallel -gc none -d ownership -o .toolchain/v/v_ownership .toolchain/v/cmd/v
+      - name: Verify pinned toolchain identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C .toolchain/v rev-parse HEAD)" = "$V_REVISION"
+          test "$(git -C .toolchain/v/vc rev-parse HEAD)" = "$VC_REVISION"
+          test "$(git -C .toolchain/v/thirdparty/tcc rev-parse HEAD)" = "$TCC_REVISION"
+          .toolchain/v/v -version
+      - name: Fetch and audit the exact Rust sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_root=https://raw.githubusercontent.com/zed-industries/zed/1ee5d079e0c70319134f3579db345be210b808bb
+          for path in \
+            crates/agent_ui/src/message_editor.rs \
+            crates/git_ui_core/src/worktree_picker.rs \
+            crates/editor/src/hover_links.rs \
+            crates/agent_ui/Cargo.toml \
+            crates/git_ui_core/Cargo.toml \
+            crates/editor/Cargo.toml; do
+            mkdir -p "build/upstream/$(dirname "$path")"
+            curl -fsSL "$source_root/$path" -o "build/upstream/$path"
+          done
+          python3 scripts/audit_ranks_39_41_43.py build/upstream
+          python3 scripts/check_translation.py
+      - name: Compile every translated declaration
+        run: bash scripts/build_ranks_39_41_43.sh
+      - name: Verify message-editor behavior and ownership
+        run: python3 scripts/check_message_editor_ownership.py
+      - name: Verify worktree-picker behavior and ownership
+        run: python3 scripts/check_worktree_picker_ownership.py
+      - name: Verify hover-link behavior and ownership
+        run: python3 scripts/check_hover_links_ownership.py

@@ -1,0 +1,172 @@
+{
+  "validation_date": "2026-12-03",
+  "validation_timezone": "Europe/Moscow",
+  "selection_base_commit": "1f94665a99aa8f71b144d8b4443f9ad7283392ad",
+  "validated_code_commit": "2b62349078b3bbc4f66a6396c699ee34ed07d676",
+  "selected_ranks": [
+    39,
+    41,
+    43
+  ],
+  "selection_note": "All three selected modules were absent at selection. The ranking file is unchanged.",
+  "upstream_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_record": "ranks_39_41_43_toolchain.json",
+  "compiler_source_unmodified": true,
+  "ownership_checks_disabled": false,
+  "coverage": {
+    "async_blocks": 7,
+    "closures": 365,
+    "comments": 166,
+    "derives": 13,
+    "excluded_helpers": 2,
+    "interface_declarations": 0,
+    "macros": 75,
+    "production_bodies": 173
+  },
+  "modules": [
+    {
+      "rank": 39,
+      "source": "crates/agent_ui/src/message_editor.rs",
+      "module": "messageeditor",
+      "production_bodies": 85,
+      "comments": 74,
+      "excluded_test_helpers": 2,
+      "production_last_line": 2344,
+      "source_tree_sha": "154320038802816e9edb8e617325791f17df69f3",
+      "example_tree_sha": "cc29930674841a4cd03755acf14605c711e916f0",
+      "whole_module_library_sha256": "b25e2cb80696a99f8839daf2ecba61fa8c819288f045d52acf099dd47e6ab308"
+    },
+    {
+      "rank": 41,
+      "source": "crates/git_ui_core/src/worktree_picker.rs",
+      "module": "worktreepicker",
+      "production_bodies": 67,
+      "comments": 8,
+      "excluded_test_helpers": 0,
+      "production_last_line": 2820,
+      "source_tree_sha": "d372f6b59834cd4087b8ebca15104a0438c1ac16",
+      "example_tree_sha": "8b398e99f035283b9bd2fd630fd4482835e9c087",
+      "whole_module_library_sha256": "2d152fa0edb82d19ce8d0f5f3d6a169e4fc3a69e37055c36ef3ad2c1ea17a4f4"
+    },
+    {
+      "rank": 43,
+      "source": "crates/editor/src/hover_links.rs",
+      "module": "hoverlinks",
+      "production_bodies": 21,
+      "comments": 84,
+      "excluded_test_helpers": 0,
+      "production_last_line": 1199,
+      "source_tree_sha": "45f00ee95df14988140d0380bee3b09c17336595",
+      "example_tree_sha": "e48ccf23393b915f1d440ddcdd87850e2863a622",
+      "whole_module_library_sha256": "4dca612ff070ebe9d3629a90151bb13a58e90dc506a6370ea9243c5743b3f07b"
+    }
+  ],
+  "checks": [
+    {
+      "name": "all_declarations_and_helpers",
+      "commands": [
+        "V_COMPILER=/path/to/v_ownership bash scripts/build_ranks_39_41_43.sh messageeditor worktreepicker",
+        "V_COMPILER=/path/to/v_ownership bash scripts/build_ranks_39_41_43.sh hoverlinks"
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "combined_log_sha256": "6d7bd43aa2779cc0c583594fdd92ba8508e498697ce934e0ba474312bd7fb685"
+    },
+    {
+      "name": "exact_source_audit",
+      "command": "python3 scripts/audit_ranks_39_41_43.py /path/to/pinned/zed",
+      "exit_code": 0,
+      "log_sha256": "bafbe1c2ef7773bf5576d2b7a1113ea4783104660ef2569522cf9651fc3c4e4a"
+    },
+    {
+      "name": "repository_inventory",
+      "command": "python3 scripts/check_translation.py",
+      "exit_code": 0,
+      "log_sha256": "76867cfbdafcd98cdaa4f23459f01e3f3f5480aa654692c9a65d693ebe827a7e"
+    },
+    {
+      "name": "message_editor_behavior_and_ownership",
+      "command": "V_COMPILER=/path/to/v_ownership python3 scripts/check_message_editor_ownership.py",
+      "exit_code": 0,
+      "evidence": "message_editor_ownership_validation.json",
+      "evidence_sha256": "db739d4c1a94586ce99ba11bdc5f0f069c27c09c2e383f8344401e49c1799638"
+    },
+    {
+      "name": "worktree_picker_behavior_and_ownership",
+      "command": "V_COMPILER=/path/to/v_ownership python3 scripts/check_worktree_picker_ownership.py",
+      "exit_code": 0,
+      "evidence": "worktree_picker_ownership_validation.json",
+      "evidence_sha256": "bbd5386ff3d24463e529da32ef0468d1897c64524eb8ee993a46c10536d5ff2a"
+    },
+    {
+      "name": "hover_links_behavior_and_ownership",
+      "command": "V_COMPILER=/path/to/v_ownership python3 scripts/check_hover_links_ownership.py",
+      "exit_code": 0,
+      "evidence": "hover_links_ownership_validation.json",
+      "evidence_sha256": "6ad4590749ed58e8e18a57c7e7f64ef0e740bb6cb01431f86f736f2a986ad438"
+    }
+  ],
+  "intended_ownership_rejections": {
+    "message_editor": 6,
+    "worktree_picker": 5,
+    "hover_links": 9
+  },
+  "total_intended_ownership_rejections": 20,
+  "behavior_records": {
+    "message_editor": {
+      "path": "message_editor_ownership_validation.json",
+      "sha256": "db739d4c1a94586ce99ba11bdc5f0f069c27c09c2e383f8344401e49c1799638"
+    },
+    "worktree_picker": {
+      "path": "worktree_picker_ownership_validation.json",
+      "sha256": "bbd5386ff3d24463e529da32ef0468d1897c64524eb8ee993a46c10536d5ff2a"
+    },
+    "hover_links": {
+      "path": "hover_links_ownership_validation.json",
+      "sha256": "6ad4590749ed58e8e18a57c7e7f64ef0e740bb6cb01431f86f736f2a986ad438"
+    }
+  },
+  "review_regressions": [
+    "Message input uses the newest cursor even when it is not the final selection in the array.",
+    "Clipboard selection precedence stops at the first successfully decoded metadata list, including an empty list.",
+    "Local worktree opening retains an independent weak MultiWorkspace target and can finish after source-workspace destruction.",
+    "Branch discovery launches the next wave in the same poll that completes the initial 16 lookups; source discovery times out after 500 ms and merges late completion.",
+    "Native requests release every owned field on both success and error; intentionally deferred callbacks retain only their own explicit clones.",
+    "Message task, image, language, tracked-buffer, readiness-sender and subscription leases have explicit release-count and weak-expiry checks.",
+    "Hover target buffers release exactly once through direct navigation, collection, click refresh, picker dispatch, borrowed action locations and cached-link filtering.",
+    "Detached operations survive the creating editor or picker while weak updates to destroyed targets are discarded."
+  ],
+  "measured_compiler_adaptations": [
+    {
+      "area": "Returned field references",
+      "mitigation": "Independent owning command/skill catalogs and PathAnchor/WorktreeRows snapshots replace borrowed views the pinned checker accepted across invalidating operations. TriggerPoint.anchor returns a scalar Copy Anchor. Accepted removed-design probes are recorded separately and do not count as passing ownership rejections."
+    },
+    {
+      "area": "Temporary and request cleanup",
+      "mitigation": "Explicit idempotent Drop, deferred consuming drop_owned, and native release counters address generated-C omissions for returning weak-upgrade helpers and an owned NativeRequest passed through an indirect callback."
+    },
+    {
+      "area": "Native handle iteration",
+      "mitigation": "Indexed borrows, ordered consuming iteration and explicit sender release replace foreach copies whose generated C omitted cleanup. Borrowed optional payloads are inspected without introducing owning shallow aliases."
+    },
+    {
+      "area": "Aggregate transfers and parser temporaries",
+      "mitigation": "Destructive handle extraction transfers constructor subscription ownership without aliasing a freed source array. Small HEAD/error-formatting helpers avoid duplicated cleanup in measured nested return branches. Detached-work teardown explicitly consumes the removed view."
+    }
+  ],
+  "limits": [
+    "The production functions and comments are translated. Trailing inline test modules and the two inventoried rank-39 test-only helpers are outside the top50.txt production scope.",
+    "Missing sibling/native services are typed adapters with explicit operational failures. The modules compile independently; a running native Zed application still needs those integrations.",
+    "The exact-source audit proves source identity and mapping coverage. Deterministic behavior and resource fixtures establish the exercised cases, not formal equivalence or complete compiler memory safety.",
+    "This record describes executed local validation. Hosted CI is defined separately and is not claimed to have completed here."
+  ],
+  "integrated_repository": {
+    "source_files": 86,
+    "modules": 85,
+    "ranking_file_unchanged": true,
+    "final_inventory_passed": true,
+    "final_exact_source_audit_passed": true
+  }
+}
