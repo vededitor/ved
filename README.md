@@ -242,6 +242,28 @@ Run `python3 scripts/check_translation.py` to verify all ninety-two complete fun
 
 ## Build
 
+### Ranks 75, 78 and 79
+
+The `editoritems`, `recentprojects` and `editorinput` modules translate **199 production function bodies and 221 comments** from the pinned source revision. The [batch validation record](docs/ranks_75_78_79_validation.json) records the three incremental main commits, source audits, behavior results and compiler checks. The repository now contains 95 translated source inventories in 94 modules.
+
+Use unmodified V [`4309b14`](https://github.com/vlang/v/commit/4309b14acf57bfd2acbff8e1329acf11a3ee33f0). The [toolchain manifest](docs/ranks_75_78_79_toolchain.json) pins V, its bootstrap sources and the ownership documentation, and includes the command for building the ownership-enabled compiler. Every production declaration is compiled with `-ownership -W -gc none -no-skip-unused`; the combined example imports and executes decisions from all three modules.
+
+```sh
+export V_COMPILER=/path/to/v/v_ownership
+python3 scripts/audit_ranks_75_78_79.py /path/to/pinned/zed
+bash scripts/build_ranks_75_78_79.sh
+python3 scripts/check_editor_items_ownership.py
+python3 scripts/check_recent_projects_ownership.py
+python3 scripts/check_editor_input_ownership.py
+python3 scripts/check_translation.py
+```
+
+The build script accepts individual module names for incremental verification. With no arguments it builds all three shared libraries and runs `examples/ranks_75_78_79`. The ownership scripts check **49 behavioral groups**, require **13 negative fixtures** to fail at their intended ownership violations, and execute three valid ownership controls. Tests include task completion and abandonment, native resource release, deferred workspace selection, search ordering, restoration failures, repeated linked editing and IME updates.
+
+Actual `sync.arc` allocations retain shared text, queries, host contexts and native entity leases. Unique continuations own their captures, and native weak leases must preserve generation identity. The current compiler accepts a method-returned-borrow pattern that should constrain a later owner move, so public shared text/query getters return independently owned snapshots. These accepted probes are documented separately in the [editor-item](docs/editor_items_compiler_limitations.md) and [editor-input](docs/editor_input_compiler_limitations.md) notes; they are not counted as successful negative checks.
+
+Native GPUI, project, database, filesystem, CRDT and executor services remain typed external contracts whose missing defaults fail explicitly. The [editor-item](docs/editor_items_adapters.md), [recent-project](docs/recent_projects_adapters.md) and [editor-input](docs/editor_input_adapters.md) guides describe the required host behavior. This batch verifies the translated production modules and their contracts; it does not establish a complete graphical-editor integration. Inline Rust tests and two test-only helpers remain excluded under the existing ranking policy.
+
 ### Ranks 77, 87 and 99
 
 Use unmodified V [`1c628f9`](https://github.com/vlang/v/commit/1c628f974fe710dfee5afe7712f96834e50b2dfe) with `-ownership` and `-gc none`; the [toolchain manifest](docs/ranks_77_87_99_toolchain.json) pins its compiler, bootstrap and ownership documentation. Each module's standalone script compiles every production declaration with `-no-skip-unused -shared` before running behavior checks. Separate ownership scripts require every negative diagnostic to match the intended source line and also execute valid controls.

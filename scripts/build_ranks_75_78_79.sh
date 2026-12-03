@@ -20,3 +20,10 @@ for module in "${modules[@]}"; do
     -nocache -no-parallel -path "$PWD|@vlib|@vmodules" -no-skip-unused \
     -shared -o "build/ranks_75_78_79/lib${module}.so" "$module"
 done
+
+if [[ $# -eq 0 ]]; then
+  "$V_COMPILER" -ownership -W -gc none -cc gcc -cflags -pipe -enable-globals \
+    -nocache -no-parallel -path "$PWD|@vlib|@vmodules" -no-skip-unused \
+    -o build/ranks_75_78_79/example examples/ranks_75_78_79
+  build/ranks_75_78_79/example
+fi

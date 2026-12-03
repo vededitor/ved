@@ -1,0 +1,176 @@
+{
+  "status": "passed",
+  "validation_date": "2026-12-03",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "selection": {
+    "initial_target_commit": "9db02112c7ba88be280ca76a5ed6f4058f819e38",
+    "ranks": [
+      75,
+      78,
+      79
+    ],
+    "all_three_modules_and_maps_absent_at_initial_commit": true,
+    "parallel_translation_agents": 3
+  },
+  "toolchain_record": "docs/ranks_75_78_79_toolchain.json",
+  "toolchain_record_sha256": "f166cdf7ae48ca16cc8cf0d9945371e75b6e7be89f57b1ae4cdd7d5751c734f9",
+  "compiler_source_commit": "4309b14acf57bfd2acbff8e1329acf11a3ee33f0",
+  "compiler_changes": [],
+  "modules": [
+    {
+      "rank": 75,
+      "module": "editoritems",
+      "rust_source": "crates/editor/src/items.rs",
+      "validation_record": "docs/editor_items_ownership_validation.json",
+      "validation_record_sha256": "d92a47bf20b1ac1128b2a3f7cef6a7827a5b2423105986c8d3ca14ab5cc01cca",
+      "production_bodies": 98,
+      "comments": 62,
+      "macros": 19,
+      "closures": 160,
+      "derives": 3,
+      "separate_async_blocks": 3,
+      "excluded_test_helpers": 0,
+      "behavior_suites": 16,
+      "behavior_test_sha256": "3a73f52992bfdb291f66d97876013fd2e87549a03b2eaada07c4de8101a8a6e5",
+      "ownership_negative_fixtures": 4,
+      "positive_control_passed": true
+    },
+    {
+      "rank": 78,
+      "module": "recentprojects",
+      "rust_source": "crates/recent_projects/src/recent_projects.rs",
+      "validation_record": "docs/recent_projects_ownership_validation.json",
+      "validation_record_sha256": "07ce03fa5e35e5ca2fc3851419cc75663627187aca4da48b444eaba95778ba77",
+      "production_bodies": 49,
+      "comments": 43,
+      "macros": 18,
+      "closures": 180,
+      "derives": 3,
+      "separate_async_blocks": 0,
+      "excluded_test_helpers": 0,
+      "behavior_suites": 13,
+      "behavior_test_sha256": "6264f458f7439ca92491a1ea8fec89a7516ec9df2090fa79d057491243725123",
+      "ownership_negative_fixtures": 5,
+      "positive_control_passed": true
+    },
+    {
+      "rank": 79,
+      "module": "editorinput",
+      "rust_source": "crates/editor/src/input.rs",
+      "validation_record": "docs/editor_input_ownership_validation.json",
+      "validation_record_sha256": "3c00bfd28b37ed36803ed6fe11ecce5f5b6aa382d9ca778ede9ca69c27140b43",
+      "production_bodies": 52,
+      "comments": 116,
+      "macros": 11,
+      "closures": 165,
+      "derives": 1,
+      "separate_async_blocks": 0,
+      "excluded_test_helpers": 2,
+      "behavior_suites": 20,
+      "behavior_test_sha256": "1e0cf065a6654bfd5b1d5dd39dec12fa63ff58cf114c5f2859e58c3e47879680",
+      "ownership_negative_fixtures": 4,
+      "positive_control_passed": true
+    }
+  ],
+  "totals": {
+    "production_bodies": 199,
+    "comments": 221,
+    "macros": 48,
+    "closures": 505,
+    "derives": 7,
+    "separate_async_blocks": 3,
+    "excluded_test_helpers": 2,
+    "behavior_suites": 49,
+    "ownership_negative_fixtures": 13
+  },
+  "verification_steps": [
+    {
+      "name": "audit",
+      "command": "python3 scripts/audit_ranks_75_78_79.py ../zed-upstream",
+      "exit_code": 0,
+      "log": "build/ranks_75_78_79/final_audit.log",
+      "log_sha256": "631354da80bf4c84790d4c7223f1379bfabc733f56b39cbcf74da967313faa48"
+    },
+    {
+      "name": "catalogue",
+      "command": "python3 scripts/check_translation.py",
+      "exit_code": 0,
+      "log": "build/ranks_75_78_79/final_catalogue.log",
+      "log_sha256": "6416cf1488e5edd22f41aff2716833da4cc9f2a9167222386ccb177f6b8f0f3a"
+    },
+    {
+      "name": "build",
+      "command": "bash scripts/build_ranks_75_78_79.sh",
+      "exit_code": 0,
+      "log": "build/ranks_75_78_79/final_build.log",
+      "log_sha256": "8f2eb89d316302a643b23bdfdad7c5df32c8f5a9477e14f3fe34b727a83351ba"
+    },
+    {
+      "name": "editorinput_ownership",
+      "command": "python3 scripts/check_editor_input_ownership.py",
+      "exit_code": 0,
+      "log": "build/ranks_75_78_79/editorinput_ownership.log",
+      "log_sha256": "75efcd859136b66b0952332e266ff5f47a8b8ab4f4a93d2f028630b7b1fd5413"
+    },
+    {
+      "name": "editoritems_ownership",
+      "command": "python3 scripts/check_editor_items_ownership.py",
+      "exit_code": 0,
+      "log": "build/ranks_75_78_79/editoritems_ownership.log",
+      "log_sha256": "83c7ccccd4bac117fd70a36c973903e9c2d891902656aebb5f0f20f0b89e3837"
+    }
+  ],
+  "production_compilation": {
+    "passed": true,
+    "all_declarations": true,
+    "warnings_as_errors": true,
+    "flags": [
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "command": "bash scripts/build_ranks_75_78_79.sh"
+  },
+  "combined_example": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "source": "examples/ranks_75_78_79/main.v",
+    "source_sha256": "e09f5850ba0cabc6004ab7d0a64093f4b263d262776e90c83bdc30eb4211a7ca",
+    "binary_sha256": "4f31901f0a1b96913d90e3f7d2274c604ca2a4e92c2277848df74cfb64e46d90",
+    "output": [
+      "Editor items: active and conflicting tab label decisions passed",
+      "Recent projects: borrowed path and filename highlights passed",
+      "Editor input: UTF-8 to UTF-16 position conversion passed"
+    ]
+  },
+  "repository_catalogue": {
+    "source_inventories": 95,
+    "distinct_modules": 94,
+    "package_version": "0.107.0",
+    "scope": "Repository-wide source coverage check; other modules were not rebuilt in this batch."
+  },
+  "ownership_notes": [
+    "Unique owners move; ordinary reference and mutable receivers borrow; shared captures use actual sync.arc allocations.",
+    "Owned continuations retain their native entities and cancel/release tasks on abandonment. Completed custom-Drop continuations explicitly dispose every owned field.",
+    "Native weak leases must preserve generation identity. Retained callback/render payloads carry their owning data instead of using unowned numeric callback identities.",
+    "The pinned compiler accepts a returned-borrow-then-owner-move pattern. Public shared text/query getters return owning snapshots; actual internal Arc sharing is retained. Accepted compiler probes are recorded separately from successful ownership rejections.",
+    "No compiler patches, unsafe ownership bypasses, or successful-operation placeholder defaults were introduced."
+  ],
+  "published_translation_commits": {
+    "recent_projects": "b8af03f492023928889ecba705c80fffb89f41c6",
+    "editor_items": "f8f241ae2a70f31c94c8090137334f12057ecf8e",
+    "editor_input": "35ef6f524694a7342514799ceb39a4e33660f7d8"
+  },
+  "scope": "Three production-source ports with typed external placeholders, independent full-declaration builds and a combined import example. Inline Rust test modules and two test-only helpers are excluded under the existing ranking policy. The native GUI, DB, filesystem, CRDT and executor contracts still need host implementations; this is not a full graphical-editor integration or a proof of complete behavioral equivalence."
+}
