@@ -139,7 +139,7 @@ def record(path):
         'trait_declaration_count': 26, 'source_comment_count': 349,
         'excluded_test_helpers': excluded,
         'excluded_inline_test_items': ['GutterButtonTooltip.on_render', 'GutterButtonTooltip.render test-only recording branch', 'test modules/imports'],
-        'ranking_file': 'top50.txt',
+        'ranking_file': 'top 200.txt',
     })
     missing = [(entry['source_line'], symbol) for entry in mapping for symbol in entry['v_symbols'] if symbol not in found]
     if missing:

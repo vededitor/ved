@@ -208,7 +208,7 @@ def record(path):
         'production_bytes': sum(len(b''.join(lines[a-1:b])) for a, b in ranges),
         'production_function_count': 421, 'production_function_bodies': 413, 'trait_declaration_count': 8,
         'excluded_test_helper_count': 11, 'comment_count': 187,
-        'ranking_file': 'top50.txt', 'retrieval': 'GitHub connector fetch_file at pinned commit; no default-branch source used',
+        'ranking_file': 'top 200.txt', 'retrieval': 'GitHub connector fetch_file at pinned commit; no default-branch source used',
     })
     print('Recorded 413 production bodies, 8 trait contracts, 11 excluded test helpers, and all 187 comments.')
 

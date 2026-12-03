@@ -6,7 +6,7 @@ The exact source has 232,250 bytes and 6,282 lines, with SHA-256
 `f3d88d5502e370bbfaeeab95a65ceb17b9938600f226f365640fd3dc5e40c854`.
 The inventory maps all 251 production function bodies and 12 trait method
 declarations. Seventeen test/support helpers and the trailing inline test
-module are excluded according to `top50.txt`; the exact prefix comment ledger
+module are excluded according to `top 200.txt`; the exact prefix comment ledger
 retains all 535 comments, including comments inside excluded helpers.
 
 The provenance, per-function locations and exact comment text are in

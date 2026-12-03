@@ -4,7 +4,7 @@ Rank 46 translates all 72 production functions in
 `crates/vim/src/motion.rs` at Zed commit
 `1ee5d079e0c70319134f3579db345be210b808bb`. The 3,398-line production
 prefix is 114,931 bytes. The 2,291-line inline `mod test` is excluded,
-as required by `top50.txt`. All 149 production comments remain verbatim
+as required by `top 200.txt`. All 149 production comments remain verbatim
 in the indexed V ledger; adapted explanations also accompany the code.
 The translation map covers eight macro invocations and all 55 action
 registration closures, including deprecated Backspace/Space aliases.

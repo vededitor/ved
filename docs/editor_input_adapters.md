@@ -1,6 +1,6 @@
 # Editor input: source, ownership and adapter contracts
 
-This module translates rank 79, [`crates/editor/src/input.rs`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/input.rs), at the revision pinned by `top50.txt`. All 52 production function bodies are mapped, including the two local comment-range helpers. The two test-support helpers are excluded under the existing repository policy. The 116 source comments are preserved exactly in `source_comments.v` and accompanied by adapted comments in the implementation files. The inventory also records 11 production macro sites, 165 closures and one derive.
+This module translates rank 79, [`crates/editor/src/input.rs`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/input.rs), at the revision pinned by `top 200.txt`. All 52 production function bodies are mapped, including the two local comment-range helpers. The two test-support helpers are excluded under the existing repository policy. The 116 source comments are preserved exactly in `source_comments.v` and accompanied by adapted comments in the implementation files. The inventory also records 11 production macro sites, 165 closures and one derive.
 
 ## Implemented decisions
 

@@ -5,7 +5,7 @@
 at Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`. The scope is
 lines 1–1914: **71 production functions and 24 comment entries**, including
 registration, rendering callbacks and asynchronous continuations. The inline
-Rust test module is excluded under the repository's existing `top50.txt` rule.
+Rust test module is excluded under the repository's existing `top 200.txt` rule.
 The pinned search crate declares GPL-3.0-or-later. The complete source hash,
 license evidence and scope are recorded in [the provenance file](buffer_search_upstream.json).
 

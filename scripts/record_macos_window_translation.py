@@ -103,7 +103,7 @@ def record(path):
     write('macos_window_source_inventory.json', inv)
     write('macos_window_upstream.json', {
         'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT, 'path': SOURCE,
-        'rank': 52, 'rank_file': 'top50.txt', 'url': f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}',
+        'rank': 52, 'rank_file': 'top 200.txt', 'url': f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}',
         'blob_sha': hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest(),
         'sha256': SHA256, 'bytes': len(raw), 'lines': len(raw.splitlines()),
         'production_sections': inv['production_sections'], 'production_lines': inv['production_lines'],

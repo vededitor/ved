@@ -1,6 +1,6 @@
 # Rank 21: Project search adapter contracts
 
-`projectsearch` translates the production portion of Zed's [`crates/search/src/project_search.rs`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/search/src/project_search.rs), pinned to commit `1ee5d079e0c70319134f3579db345be210b808bb`. The exact source is 370,962 bytes and 9,727 lines. The translated scope is lines 1–3547: **127 production functions**, the action declarations, retained callbacks, rendering branches, and **63 comments**. Two test-support functions and the inline Rust test module are excluded under `top50.txt`'s scope.
+`projectsearch` translates the production portion of Zed's [`crates/search/src/project_search.rs`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/search/src/project_search.rs), pinned to commit `1ee5d079e0c70319134f3579db345be210b808bb`. The exact source is 370,962 bytes and 9,727 lines. The translated scope is lines 1–3547: **127 production functions**, the action declarations, retained callbacks, rendering branches, and **63 comments**. Two test-support functions and the inline Rust test module are excluded under `top 200.txt`'s scope.
 
 The module compiles independently with `-ownership`. Its default native adapters explicitly fail or remain pending. A project search is never reported as successfully empty merely because the native search engine, editor, regex compiler, or excerpt service is absent.
 

@@ -92,7 +92,7 @@ def record(path):
         'production_function_count': 80, 'distinct_production_function_names': 78,
         'platform_specific_duplicate_entries': ['should_update_remote_user_uid', 'update_remote_user_uid'],
         'source_comment_count': 158, 'excluded_test_modules': [[3439, 9865]],
-        'ranking_file': 'top50.txt',
+        'ranking_file': 'top 200.txt',
     })
     found = declarations('devcontainer')
     by_line = {}

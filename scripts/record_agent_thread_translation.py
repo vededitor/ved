@@ -127,7 +127,7 @@ def record(path):
         'production_entry_count': 291, 'source_comment_count': 569,
         'excluded_test_modules': [[7346, 10577]],
         'excluded_test_helpers': [{key: entry[key] for key in ('source_line','end_line','rust_owner','rust_name')} for entry in inv['functions'] if entry.get('test_only')],
-        'ranking_file': 'top50.txt', 'license': 'GPL-3.0-or-later',
+        'ranking_file': 'top 200.txt', 'license': 'GPL-3.0-or-later',
         'prompt_dependencies': ['crates/agent_settings/src/prompts/summarize_thread_prompt.txt', 'crates/agent_settings/src/prompts/summarize_thread_detailed_prompt.txt', 'crates/agent_settings/src/prompts/compaction_prompt.txt'],
         'supplemental_type_references': ['crates/language_model_core/src/request.rs', 'crates/language_model_core/src/language_model_core.rs', 'crates/language_model_core/src/provider.rs'],
     })

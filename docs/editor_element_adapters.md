@@ -8,7 +8,7 @@ native GUI, text-system, task and sibling-module operations described here.
 
 ## Source and translation scope
 
-The source is the seventh entry in `top50.txt`. The exact provenance is recorded
+The source is the seventh entry in `top 200.txt`. The exact provenance is recorded
 in [editor_element_upstream.json](editor_element_upstream.json).
 
 | Item | Pinned value |

@@ -116,7 +116,7 @@ def record(path):
     ]
     write('gpui_list_upstream.json', {
         'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT, 'path': SOURCE,
-        'rank': 60, 'rank_file': 'top50.txt', 'url': f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}',
+        'rank': 60, 'rank_file': 'top 200.txt', 'url': f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}',
         'blob_sha': hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest(),
         'sha256': SHA256, 'bytes': len(raw), 'lines': len(raw.splitlines()),
         'production_sections': inv['production_sections'], 'production_lines': inv['production_lines'], 'production_bytes': inv['production_bytes'],

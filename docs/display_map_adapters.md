@@ -4,7 +4,7 @@ This module translates `crates/editor/src/display_map.rs` from Zed revision
 `1ee5d079e0c70319134f3579db345be210b808bb`. The production scope contains
 146 function bodies, one `ToDisplayPoint` trait declaration and 159 comments
 through line 2772. Four test/test-support helper functions and the trailing
-Rust test module are excluded under `top50.txt`'s established scope. The exact
+Rust test module are excluded under `top 200.txt`'s established scope. The exact
 source comments are retained in `displaymap/source_comments.v`; adapted V
 comments explain ordering and ownership alongside executable algorithms.
 

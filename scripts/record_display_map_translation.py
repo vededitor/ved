@@ -27,7 +27,7 @@ def record(path):
     assert inv['production_sections'] == [{'start_line':1,'end_line':2772}]
     write('display_map_source_inventory.json', inv)
     write('display_map_upstream.json', {
-        'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'rank':45,'rank_file':'top50.txt',
+        'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'rank':45,'rank_file':'top 200.txt',
         'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}',
         'blob_sha':hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),
         'sha256':SHA256,'bytes':len(raw),'lines':len(raw.splitlines()),

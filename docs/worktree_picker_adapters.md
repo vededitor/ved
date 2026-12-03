@@ -5,7 +5,7 @@ This module translates all 67 production function bodies in rank 41,
 `1ee5d079e0c70319134f3579db345be210b808bb`. The production section ends at
 line 2820. Its eight comments are preserved in `source_comments.v` and adapted
 beside the corresponding V decisions. The trailing upstream test module is
-excluded under `top50.txt`; the behavior example is a new integration harness.
+excluded under `top 200.txt`; the behavior example is a new integration harness.
 
 ## Owning values and borrowed calls
 

@@ -2,7 +2,7 @@
 
 ## Source and scope
 
-`gitstore` translates rank 9 in `top50.txt`: Zed's
+`gitstore` translates rank 9 in `top 200.txt`: Zed's
 [`crates/project/src/git_store.rs`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/git_store.rs).
 The pinned file contains 548,039 bytes and 14,193 lines. Its inline test module
 occupies lines 11,862–13,863; production code resumes afterward. All 386

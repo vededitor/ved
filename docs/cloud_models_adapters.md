@@ -2,7 +2,7 @@
 
 `cloudmodels` translates the production portion of `crates/language_models_cloud/src/language_models_cloud.rs` at [Zed commit 1ee5d079e0c70319134f3579db345be210b808bb](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/language_models_cloud/src/language_models_cloud.rs). The source and this modified translation are GPL-3.0-or-later.
 
-Production comprises lines 1–1399: **35 function bodies, four trait declarations, 51 original comment entries, 15 macro sites, 49 closures, five derive sites and 28 separate async blocks**. The trailing Rust test module is excluded according to `top50.txt`. Every production declaration maps to real V logic or one of the four typed token-provider trait methods. Original comments are retained exactly in `source_comments.v`; all 51 also map to adapted comments beside their corresponding V functions, fields or types.
+Production comprises lines 1–1399: **35 function bodies, four trait declarations, 51 original comment entries, 15 macro sites, 49 closures, five derive sites and 28 separate async blocks**. The trailing Rust test module is excluded according to `top 200.txt`. Every production declaration maps to real V logic or one of the four typed token-provider trait methods. Original comments are retained exactly in `source_comments.v`; all 51 also map to adapted comments beside their corresponding V functions, fields or types.
 
 ## Behavior implemented in V
 

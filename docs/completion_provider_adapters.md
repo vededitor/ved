@@ -1,6 +1,6 @@
 # Prompt completion provider: ownership and integration
 
-This is the production translation of rank 81 in `top50.txt`,
+This is the production translation of rank 81 in `top 200.txt`,
 `crates/agent_ui/src/completion_provider.rs` at Zed revision
 `1ee5d079e0c70319134f3579db345be210b808bb`. The production prefix ends at
 line 2843; the inline test module is excluded under the ranking policy.

@@ -1,6 +1,6 @@
 # Rank 17 agent thread: ownership and adapter contracts
 
-`agentthread` translates the production section of `crates/agent/src/thread.rs` at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`. The [function map](agent_thread_translation_map.json) covers 271 function bodies and 20 interface declarations. The [comment ledger](agent_thread_comment_preservation.json) preserves all 569 source comments. Eighteen test/test-support helpers and the final inline Rust test module are excluded under `top50.txt`'s scope policy.
+`agentthread` translates the production section of `crates/agent/src/thread.rs` at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`. The [function map](agent_thread_translation_map.json) covers 271 function bodies and 20 interface declarations. The [comment ledger](agent_thread_comment_preservation.json) preserves all 569 source comments. Eighteen test/test-support helpers and the final inline Rust test module are excluded under `top 200.txt`'s scope policy.
 
 The module compiles with `-ownership -enable-globals -nocache -no-parallel`. Missing native services have typed boundaries. Creating or draining a request does not complete that request.
 

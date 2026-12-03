@@ -106,7 +106,7 @@ def audit(source_root):
               'macros': 0, 'closures': 0, 'derives': 0, 'async_blocks': 0}
     for port in PORTS:
         rank, module, stem = port['rank'], port['module'], port['stem']
-        ranking = next(line.split() for line in (ROOT / 'top50.txt').read_text().splitlines()
+        ranking = next(line.split() for line in (ROOT / 'top 200.txt').read_text().splitlines()
                        if line.split() and line.split()[0] == str(rank))
         assert ranking == [str(rank), str(port['bytes']), str(port['lines']), port['path']]
         raw = (source_root / port['path']).read_bytes()

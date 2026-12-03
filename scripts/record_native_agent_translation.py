@@ -73,7 +73,7 @@ def common_records(path):
         'excluded_test_modules': [[9, 10], [4442, 10956]],
         'excluded_test_helpers': [{'rust_name': 'maximum_retry_delay_with_jitter', 'range': [87, 90]}],
         'production_suffix_functions': ['mcp_message_content_to_acp_content_block', 'mcp_annotations_to_acp'],
-        'ranking_file': 'top50.txt',
+        'ranking_file': 'top 200.txt',
     })
     return inv
 

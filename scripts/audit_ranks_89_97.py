@@ -33,7 +33,7 @@ def record(stem, suffix):
 
 
 def audit(source_root, selected=None):
-    top = (ROOT / 'top50.txt').read_text()
+    top = (ROOT / 'top 200.txt').read_text()
     totals = {'production_bodies': 0, 'comments': 0}
     # Each port is pushed separately. Default to the modules included in this
     # commit; a present module must still have every inventory and mapping.
@@ -45,7 +45,7 @@ def audit(source_root, selected=None):
             continue
         ranked = re.search(
             rf'^\s*{rank}\s+(\d+)\s+(\d+)\s+{re.escape(relative)}$', top, re.M)
-        assert ranked, (module, 'missing from top50.txt')
+        assert ranked, (module, 'missing from top 200.txt')
         path = source_root / relative
         if not path.exists():
             path = source_root / Path(relative).name

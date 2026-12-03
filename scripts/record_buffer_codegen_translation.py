@@ -133,7 +133,7 @@ def record(path):
     for function in inv['functions']:
         item = {key: function[key] for key in ('source_line', 'end_line', 'rust_owner', 'rust_name')}
         if function['test_only']:
-            item.update(status='excluded_test', v_symbols=[], v_files=[], reason='test/test-support helper excluded by top50.txt scope policy')
+            item.update(status='excluded_test', v_symbols=[], v_files=[], reason='test/test-support helper excluded by top 200.txt scope policy')
         else:
             item.update(status='translated', **targets(FUNCTIONS[function['source_line']]))
         functions.append(item)

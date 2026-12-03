@@ -32,7 +32,7 @@ def record(path):
     write('acpv2_source_inventory.json', inv)
     write('acpv2_upstream.json', {
         'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT,
-        'path': SOURCE, 'rank': 22, 'rank_file': 'top50.txt',
+        'path': SOURCE, 'rank': 22, 'rank_file': 'top 200.txt',
         'blob_sha': hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest(),
         'sha256': SHA256, 'bytes': len(raw), 'lines': len(raw.splitlines()),
         'production_sections': inv['production_sections'],

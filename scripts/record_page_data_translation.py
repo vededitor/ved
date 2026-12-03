@@ -91,7 +91,7 @@ def record(source):
         'excluded_test_module_ranges': [[11848, 11892]],
         'production_function_count': len(inv['functions']),
         'source_prefix_comment_count': len(inv['comments']),
-        'ranking_file': 'top50.txt',
+        'ranking_file': 'top 200.txt',
     })
     print('Recorded 124 named functions, concat_sections macro, six default constants, and all 24 production-prefix comments.')
 

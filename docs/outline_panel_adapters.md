@@ -4,7 +4,7 @@
 [`crates/outline_panel/src/outline_panel.rs`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/outline_panel/src/outline_panel.rs).
 The [function map](outline_panel_translation_map.json) records all 143 original
 function entries and the 18-action macro. The source's trailing inline tests
-are excluded according to `top50.txt`. The 31 original production comments are
+are excluded according to `top 200.txt`. The 31 original production comments are
 preserved exactly in `source_comments.v`; comments beside the implementation
 explain V control flow, ownership and external contracts.
 

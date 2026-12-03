@@ -52,7 +52,7 @@ def record(path):
         item['url'] = f"https://github.com/zed-industries/zed/blob/{COMMIT}/{item['path']}"
     write('collab_panel_upstream.json', {
         'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT, 'path': SOURCE,
-        'rank': 55, 'rank_file': 'top50.txt',
+        'rank': 55, 'rank_file': 'top 200.txt',
         'url': f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}',
         'blob_sha': BLOB, 'sha256': SHA256, 'bytes': len(raw), 'lines': len(raw.splitlines()),
         'production_sections': inv['production_sections'], 'production_lines': inv['production_lines'],
@@ -110,7 +110,7 @@ def record(path):
     for source in inv['functions']:
         entry = {key: source[key] for key in ['source_line', 'end_line', 'rust_owner', 'rust_name']}
         if source['test_only']:
-            entry.update(status='excluded_test', reason='Test-support helper excluded by top50.txt.', v_symbols=[], v_files=[])
+            entry.update(status='excluded_test', reason='Test-support helper excluded by top 200.txt.', v_symbols=[], v_files=[])
         else:
             symbols = special.get((source['rust_owner'], source['rust_name']), [source['rust_name']])
             for symbol in symbols:

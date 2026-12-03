@@ -1,6 +1,6 @@
 # Sidebar translation and host integration
 
-This module translates `crates/sidebar/src/sidebar.rs`, rank 25 in `top50.txt`, at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`. The pinned file has 340,717 bytes and 8,692 lines. All 204 production function entries, their source-local closures, and both `gpui::actions!` invocations are translated. The two `#[cfg(test)]` helpers on `ListEntry` are excluded. `sidebar_tests` is an external test module; it does not truncate the production scope. The final workspace-debug functions remain part of the translation.
+This module translates `crates/sidebar/src/sidebar.rs`, rank 25 in `top 200.txt`, at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`. The pinned file has 340,717 bytes and 8,692 lines. All 204 production function entries, their source-local closures, and both `gpui::actions!` invocations are translated. The two `#[cfg(test)]` helpers on `ListEntry` are excluded. `sidebar_tests` is an external test module; it does not truncate the production scope. The final workspace-debug functions remain part of the translation.
 
 The module compiles with V ownership checking. It exposes the native and sibling-crate boundaries as typed snapshots, effects, adapters, and pending continuations. Those boundaries require an application host to execute GPUI, database, filesystem, model, Git, and workspace operations. Creating this module does not open a native window, connect a remote host, generate a title, or remove a worktree.
 

@@ -69,7 +69,7 @@ def record(path):
         entry = {key: f[key] for key in ('rust_owner', 'rust_name', 'source_line', 'end_line')}
         if f['test_only']:
             entry.update(status='excluded_test', v_symbols=[], v_files=[],
-                         reason='Explicit #[cfg(test)] helper, excluded by top50.txt scope.')
+                         reason='Explicit #[cfg(test)] helper, excluded by top 200.txt scope.')
         else:
             entry.update(status='translated', **target(FUNCTIONS[f['source_line']]))
         functions.append(entry)

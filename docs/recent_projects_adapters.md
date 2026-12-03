@@ -3,7 +3,7 @@
 This module translates the production portion of
 `crates/recent_projects/src/recent_projects.rs` at Zed commit
 `1ee5d079e0c70319134f3579db345be210b808bb`. Production ends at line 2424;
-the following inline test module is excluded under `top50.txt`'s policy.
+the following inline test module is excluded under `top 200.txt`'s policy.
 The source contains **49 functions, 43 comments, 18 macros, 180 closures and
 three derives**. Rust async closures are counted among those closures; there
 are no separate `async { ... }` blocks in this file.

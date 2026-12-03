@@ -1,5 +1,7 @@
 # Validation
 
+These records describe their original batches. The current ranking is [top 200.txt](<../top 200.txt>); references below to `top50.txt` and its former 100-entry size are historical. See the [current README](../README.md) for translation progress.
+
 ## Fourteenth source: native agent
 
 The rank-14 translation adds `nativeagent`, covering **143 production function bodies**, **two trait declarations**, and all **342 production comments**. Both production sections around the inline test module are included. One test-only helper and the test modules are excluded. The whole-module native shared library and the combined twelve-module executable compile with `-ownership`; the combined example runs with exit status **0**. All thirteen source inventories and their applicable comment checks pass. **No tests were written, ported, or run for rank 14.**
@@ -248,7 +250,7 @@ The checker requires every source-inventory function to appear exactly once in i
 - [Workspace translation map](workspace_translation_map.json): 393 production function bodies and 30 interface declarations; [comment record](workspace_comment_preservation.json): all 544 production-prefix comment entries retained. Five test-only helpers are excluded.
 - [LSP store translation map](lsp_store_translation_map.json): 383 production function bodies; [comment record](lsp_store_comment_preservation.json): all 421 production-prefix comment entries retained. Eight test/test-support helpers are excluded.
 - [Git panel translation map](gitpanel_translation_map.json): 329 production function entries; [comment record](gitpanel_comment_preservation.json): all 280 production-prefix comments retained. Four test-only helpers are excluded. The two conditional `potential_co_authors` definitions share one feature-aware V implementation.
-- [Source ranking](../top50.txt): the existing list remains extended to 100 eligible Rust files, sorted by byte size, with a reproducible `--limit 100` generator. The fourth-ranked source is `crates/project/src/lsp_store.rs`; the fifth is `crates/git_ui/src/git_panel.rs`. The 100-entry expansion is preserved from the concurrent repository changes.
+- [Source ranking](<../top 200.txt>): the existing list remains extended to 100 eligible Rust files, sorted by byte size, with a reproducible `--limit 100` generator. The fourth-ranked source is `crates/project/src/lsp_store.rs`; the fifth is `crates/git_ui/src/git_panel.rs`. The 100-entry expansion is preserved from the concurrent repository changes.
 
 All five translations use the depth-one upstream checkout at `1ee5d079e0c70319134f3579db345be210b808bb`. Dedicated test files and fixtures were excluded from ranking. Inline test modules count toward physical file size but are excluded from translation. All twenty-four test/test-support helpers across the five production prefixes are omitted. No upstream test suite was ported or run. The fourth LSP port and the current integration added and ran no tests; the separate fifth-port regression records are identified below.
 

@@ -1,6 +1,6 @@
 # AgentPanel integration contracts
 
-This module translates `crates/agent_ui/src/agent_panel.rs` at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`, the eighth entry in `top50.txt`. The complete source is 582,478 bytes and 15,254 lines. Its 7,113-line prefix contains 238 production function entries and 14 test-only entries. The production functions and their callback bodies are implemented in V. The test-only functions and trailing test module are excluded.
+This module translates `crates/agent_ui/src/agent_panel.rs` at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`, the eighth entry in `top 200.txt`. The complete source is 582,478 bytes and 15,254 lines. Its 7,113-line prefix contains 238 production function entries and 14 test-only entries. The production functions and their callback bodies are implemented in V. The test-only functions and trailing test module are excluded.
 
 `docs/agent_panel_translation_map.json` maps every inventory entry to V declarations. `docs/agent_panel_comment_preservation.json` indexes all 233 source-prefix comments, including comments associated with omitted test helpers. The comments retain their exact source text in four V ledgers. These inventories check coverage and preservation; they do not establish behavioral equivalence.
 

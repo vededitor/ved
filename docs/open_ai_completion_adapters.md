@@ -3,7 +3,7 @@
 `openaicompletion` translates the 37 production functions and their closures in
 `crates/open_ai/src/completion.rs` at Zed commit
 `1ee5d079e0c70319134f3579db345be210b808bb`. Production occupies lines 1–1547;
-the inline test module at lines 1548–4995 is excluded under `top50.txt`'s scope.
+the inline test module at lines 1548–4995 is excluded under `top 200.txt`'s scope.
 The complete source is 181,931 bytes. Its 29 production comment entries are
 preserved verbatim in `source_comments.v`, with adapted comments alongside code.
 

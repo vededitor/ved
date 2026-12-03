@@ -95,7 +95,7 @@ def main():
     for item in inv['functions']:
         result = {key: item[key] for key in ('rust_owner', 'rust_name', 'source_line', 'end_line')}
         if item['test_only']:
-            result.update(status='excluded_test', v_symbols=[], v_locations=[], notes='Rust inline/test-support helper excluded under the top50.txt production-source scope.')
+            result.update(status='excluded_test', v_symbols=[], v_locations=[], notes='Rust inline/test-support helper excluded under the top 200.txt production-source scope.')
         else:
             original_symbol = rust_symbol(item['rust_owner'], item['rust_name'])
             symbols = [EXCEPTIONS.get(original_symbol, original_symbol)] + CONTINUATIONS.get(original_symbol, []) + ITERATOR_IMPLEMENTATIONS.get(original_symbol, [])

@@ -4,7 +4,7 @@ The `textbuffer` module translates `crates/text/src/text.rs` from pinned Zed com
 `1ee5d079e0c70319134f3579db345be210b808bb`. Its source inventory contains **268
 production function bodies, six interface declarations, seven excluded test
 helpers, and 95 comments**. The separate upstream `mod tests` file is outside the
-selected source. The in-file test-support methods are excluded under `top50.txt`'s
+selected source. The in-file test-support methods are excluded under `top 200.txt`'s
 scope; the debug annotation implementation remains available.
 
 ## Implemented behavior

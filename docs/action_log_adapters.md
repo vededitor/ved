@@ -1,7 +1,7 @@
 # Action log adapter and ownership contracts
 
 This module translates the production scope of `crates/action_log/src/action_log.rs`
-(rank 71 in `top50.txt`) at Zed revision
+(rank 71 in `top 200.txt`) at Zed revision
 `1ee5d079e0c70319134f3579db345be210b808bb`. It implements all 43 production
 functions. The inline test module and the test-support-only `TrackedBuffer::diff`
 accessor are excluded by the ranking file's scope rule.

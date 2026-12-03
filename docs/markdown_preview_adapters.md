@@ -3,7 +3,7 @@
 `markdownpreview` translates the production scope of
 [`crates/markdown_preview/src/markdown_preview_view.rs`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/markdown_preview/src/markdown_preview_view.rs):
 **97 production function bodies, 38 comments and 17 macro invocations through
-line 2357**. The inline Rust test module is excluded under `top50.txt`'s scope.
+line 2357**. The inline Rust test module is excluded under `top 200.txt`'s scope.
 The exact source bytes, hash, boundaries and license are recorded in
 `markdown_preview_upstream.json`. The function map includes the helpers that
 implement event callbacks and continuations. All original comments have indexed

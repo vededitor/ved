@@ -114,7 +114,7 @@ def record(path):
         'production_section_bytes': inv['production_bytes'], 'production_function_count': 58,
         'external_declaration_count': 1, 'external_declarations': [{'name': 'puts', 'source_line': 210}],
         'source_comment_count': 89, 'action_macro_count': 3, 'action_declaration_count': 17,
-        'debug_only_action_count': 1, 'excluded_test_modules': [[2885, 10686]], 'ranking_file': 'top50.txt',
+        'debug_only_action_count': 1, 'excluded_test_modules': [[2885, 10686]], 'ranking_file': 'top 200.txt',
         'worktree_task_literal': {'source_line': literal_line, 'utf8_bytes': len(literal.encode()),
                                   'sha256': hashlib.sha256(literal.encode()).hexdigest(),
                                   'v_file': 'zedapp/files_example.v'},

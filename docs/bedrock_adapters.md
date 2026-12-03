@@ -1,6 +1,6 @@
 # Bedrock provider translation and native adapter contracts
 
-This module translates rank 32, `crates/language_models/src/provider/bedrock.rs`, at Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`. Its 101 production functions occupy lines 1–3620. The trailing Rust test module is excluded under `top50.txt`'s scope rule. `bedrock_translation_map.json` maps every production function to executable V declarations. `bedrock_comment_preservation.json` and `bedrock/source_comments.v` retain all 190 production comments exactly; ownership and continuation notes accompany the corresponding V logic.
+This module translates rank 32, `crates/language_models/src/provider/bedrock.rs`, at Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`. Its 101 production functions occupy lines 1–3620. The trailing Rust test module is excluded under `top 200.txt`'s scope rule. `bedrock_translation_map.json` maps every production function to executable V declarations. `bedrock_comment_preservation.json` and `bedrock/source_comments.v` retain all 190 production comments exactly; ownership and continuation notes accompany the corresponding V logic.
 
 ## Code organization
 

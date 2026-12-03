@@ -1,6 +1,6 @@
 # Rank 63: terminal tool adapters and ownership
 
-`terminaltool` translates production lines 1–1108 of `crates/agent/src/tools/terminal_tool.rs` at Zed `1ee5d079e0c70319134f3579db345be210b808bb`: all 23 function bodies, 206 comments, 32 macros, 32 closures, four derives and two background async blocks. The trailing Rust test module is excluded under `top50.txt`'s scope policy. Exact source comments and declarations are indexed in the companion JSON inventories and `source_comments.v`. This derivative is GPL-3.0-or-later.
+`terminaltool` translates production lines 1–1108 of `crates/agent/src/tools/terminal_tool.rs` at Zed `1ee5d079e0c70319134f3579db345be210b808bb`: all 23 function bodies, 206 comments, 32 macros, 32 closures, four derives and two background async blocks. The trailing Rust test module is excluded under `top 200.txt`'s scope policy. Exact source comments and declarations are indexed in the companion JSON inventories and `source_comments.v`. This derivative is GPL-3.0-or-later.
 
 ## Executable local behavior
 

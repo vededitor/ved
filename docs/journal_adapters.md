@@ -4,7 +4,7 @@
 `1ee5d079e0c70319134f3579db345be210b808bb`. The production prefix ends at line
 1513. All 90 production bodies and three native declarations have explicit V
 destinations. Five `cfg(test)` helpers and the trailing tests are excluded under
-`top50.txt`'s scope rule. All 281 prefix comments remain in the original ledger
+`top 200.txt`'s scope rule. All 281 prefix comments remain in the original ledger
 and have adapted explanations beside V declarations; test-only notes are labelled.
 
 ## Foreground context

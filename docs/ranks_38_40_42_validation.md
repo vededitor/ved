@@ -2,7 +2,7 @@
 
 The three sources were translated in parallel from Zed commit
 `1ee5d079e0c70319134f3579db345be210b808bb`, the revision recorded in
-[`top50.txt`](../top50.txt). This batch adds `languagebuffer`, `lspcommand` and
+[`top50.txt`](<../top 200.txt>). This batch adds `languagebuffer`, `lspcommand` and
 `editorsplit`, bringing the repository to 35 ranked source files in 34 V modules.
 
 A subsequent parallel review of commit `51ad14c` corrected the split toolbar's

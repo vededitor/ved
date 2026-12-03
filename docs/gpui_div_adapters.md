@@ -4,7 +4,7 @@ Source: `crates/gpui/src/elements/div.rs` at
 `1ee5d079e0c70319134f3579db345be210b808bb` (rank 37). The 4,538
 production lines contain 210 function bodies and one trait declaration. The
 1,327-line inline test module is outside the translation scope specified in
-`top50.txt`. The port and its preserved comments retain the upstream
+`top 200.txt`. The port and its preserved comments retain the upstream
 Apache-2.0 license.
 
 ## Executed logic

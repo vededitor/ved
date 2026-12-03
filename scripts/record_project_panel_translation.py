@@ -44,7 +44,7 @@ def record(path):
     write('source_inventory', inv)
     write('upstream', {
         'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT, 'path': SOURCE,
-        'rank': 23, 'rank_file': 'top50.txt',
+        'rank': 23, 'rank_file': 'top 200.txt',
         'blob_sha': hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest(),
         'sha256': SHA256, 'bytes': len(raw), 'lines': len(raw.splitlines()),
         'production_sections': inv['production_sections'], 'production_lines': inv['production_lines'],

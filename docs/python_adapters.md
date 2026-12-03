@@ -1,6 +1,6 @@
 # Python language support (rank 65)
 
-`pythonlang` translates production lines 1–3023 of `crates/languages/src/python.rs` at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`: 108 function bodies, 77 comments, 137 macro sites, 110 closures, two derives and 13 separate async blocks. The trailing Rust tests are excluded according to `top50.txt`. All production comments are retained in `source_comments.v`; explanations also accompany the corresponding V logic.
+`pythonlang` translates production lines 1–3023 of `crates/languages/src/python.rs` at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`: 108 function bodies, 77 comments, 137 macro sites, 110 closures, two derives and 13 separate async blocks. The trailing Rust tests are excluded according to `top 200.txt`. All production comments are retained in `source_comments.v`; explanations also accompany the corresponding V logic.
 
 The module implements completion sorting/labels, Python server configurations, Ruff schema conversion, manifest selection, task contexts/templates, environment ranking/conversion/activation, environment overrides/cache, and installation orchestration for Ty, Pyright, PyLSP, BasedPyright, Ruff and Pyrefly. Identical adapter methods share implementations selected by `ServerKind`; every original method is mapped in `python_translation_map.json`.
 

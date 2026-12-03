@@ -2,7 +2,7 @@
 
 This module translates the production prefix of `crates/git_ui/src/git_panel.rs`
 at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`, the fifth entry in
-`top50.txt`. The source has 329 production function entries, including two
+`top 200.txt`. The source has 329 production function entries, including two
 conditional implementations of `potential_co_authors`; the V method selects
 the corresponding behavior through `PanelContext.call_enabled`. The four
 test-only helpers and the inline test module are excluded, following the

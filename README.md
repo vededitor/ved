@@ -2,7 +2,7 @@
 
 Ownership-checked V translations of the production code in **one hundred Zed Rust source files: ranks 1–100 by on-disk byte size**. The one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
-[top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
+[top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The first **100 of 200 files are translated (50% of the list)**. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
 
 ## Source and scope
 
@@ -241,14 +241,14 @@ Ranks 39, 41 and 43 add three previously untranslated sources at the same pinned
 
 `hoverlinks` translates hover caching and request precedence, definition actions, click and navigation continuations, URL and filename scanning, punctuation candidates, lazy file resolution and row/column routing. Definition actions preserve Arc pointer identity; detached operations belong to an owning foreground executor and retain weak editor targets. Native CRDT, linkify, URI, LSP, project and GPUI primitives have explicit typed placeholders. See [provenance](docs/hover_links_upstream.json), [function map](docs/hover_links_translation_map.json) and [adapter guide](docs/hover_links_adapters.md).
 
-All **173 production function bodies and 166 comments** are mapped to V. The production sections end at lines **2,344**, **2,820** and **1,199** respectively. The trailing inline test modules and two rank-39 test-only helpers are excluded under `top50.txt`'s scope policy. Original comments remain in indexed V ledgers, with adapted explanations beside the translated logic.
+All **173 production function bodies and 166 comments** are mapped to V. The production sections end at lines **2,344**, **2,820** and **1,199** respectively. The trailing inline test modules and two rank-39 test-only helpers are excluded under `top 200.txt`'s scope policy. Original comments remain in indexed V ledgers, with adapted explanations beside the translated logic.
 
 Run `python3 scripts/check_translation.py` to verify all one hundred complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. The opt-in qualified-function inventory also covers native unsafe/ABI callbacks without changing earlier source inventories. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 
 ## Build
 
-The latest two ports complete the current **100-entry** source list. Their [combined validation record](docs/ranks_89_97_validation.json) records the separate main commits, exact source/toolchain hashes, **29 behavior checks**, **11 ownership rejection fixtures**, two positive controls and native sanitizer results. Only ranks 89 and 97 were untranslated when this batch began; `top50.txt` is unchanged.
+Ranks 89 and 97 completed the first **100 sources**. Their [combined validation record](docs/ranks_89_97_validation.json) records the separate main commits, exact source/toolchain hashes, **29 behavior checks**, **11 ownership rejection fixtures**, two positive controls and native sanitizer results. Only those two ranks were untranslated when that batch began; the ranking has since been expanded to 200 entries.
 
 ### Rank 89: SSH transport
 
@@ -290,7 +290,7 @@ The full build checks every production declaration with `-ownership -W -gc none 
 
 ### Ranks 81, 83 and 85
 
-The `completionprovider`, `geometry` and `visualtestrunner` modules translate **368 production function bodies, eight interface declarations and 1,994 comments** from the pinned Zed revision. That batch brought the repository to **98 source inventories in 97 modules**. Ranks **89** and **97** are now included above, bringing coverage to every entry in the current list. See the [batch validation record](docs/ranks_81_83_85_validation.json) for the incremental main commits and observed checks.
+The `completionprovider`, `geometry` and `visualtestrunner` modules translate **368 production function bodies, eight interface declarations and 1,994 comments** from the pinned Zed revision. That batch brought the repository to **98 source inventories in 97 modules**. Ranks **89** and **97** are now included above, bringing coverage to all of the first 100 entries. See the [batch validation record](docs/ranks_81_83_85_validation.json) for the incremental main commits and observed checks.
 
 Use unmodified V [`746c313`](https://github.com/vlang/v/commit/746c313888017163e002437f9982744d1e89bb7e). The [toolchain manifest](docs/ranks_81_83_85_toolchain.json) pins the compiler, bootstrap sources and ownership documentation, with a reproducible build recipe for `v_ownership`. All production declarations compile with `-ownership -W -gc none -no-skip-unused`; the combined example imports and exercises all three ports.
 
@@ -432,7 +432,7 @@ The foreground journal retains bounded event collection, poll summaries, explici
 
 ### Ranks 29, 31 and 33
 
-These three files were the next untranslated entries in `top50.txt` at the
+These three files were the next untranslated entries in the ranking at the
 start of this batch. Ranks **69, 71 and 100** were explicitly skipped by this
 batch; their independently added upstream ports are preserved. The translations use the unmodified V compiler at
 [`1d0a334`](https://github.com/vlang/v/commit/1d0a3348e75283bc7075de89fc8ea617294266e8)
@@ -534,7 +534,7 @@ python3 scripts/check_oauth_ownership.py
 
 The exact-source audit verifies **74 production bodies, two interface declarations,
 272 comments, 88 macro invocations, 95 closures, 19 derive sites and three separate
-async blocks**. Each inline Rust test module is excluded, following `top50.txt`.
+async blocks**. Each inline Rust test module is excluded, following `top 200.txt`.
 New V regressions check translated behavior and native-resource ownership; negative
 fixtures must fail with the intended ownership diagnostic. The [batch validation
 record](docs/ranks_94_96_98_validation.json) identifies the actual checked source
@@ -561,7 +561,7 @@ python3 scripts/audit_ranks_63_65_67.py /path/to/pinned/zed
 
 The exact-source audit covers **175 function bodies, 383 comments and 188 macro
 invocations**, plus **218 closure sites, 17 derive sites and 15 separate async
-blocks**. Inline test modules are excluded under `top50.txt`'s scope policy.
+blocks**. Inline test modules are excluded under `top 200.txt`'s scope policy.
 The source inventories and comment ledgers check coverage; focused regressions
 exercise translated behavior and ownership lifetime rules.
 

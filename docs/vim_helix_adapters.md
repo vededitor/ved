@@ -5,7 +5,7 @@ Rank 50 translates all **50 production function bodies** in
 at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`. The complete file
 contains 176,341 bytes and 4,959 lines. Production occupies lines 1–1,936,
 74,421 bytes; the inline test module at lines 1,937–4,959 is excluded under
-the existing `top50.txt` rule. All **117 production comments** are retained
+the existing `top 200.txt` rule. All **117 production comments** are retained
 verbatim in `vimhelix/source_comments.v`, with adapted explanations alongside
 the V implementation. The map also records four macros, 22 action registrations
 and their five explicit registration closures.

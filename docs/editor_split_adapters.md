@@ -6,7 +6,7 @@ Rank 42 translates `crates/editor/src/split.rs` at Zed commit
 `c46c22390bc47c1975ef309ccb0eba9bab777e1a85168b152abc2db8cd46db9f`.
 The production prefix ends at line 2350. All 79 production function bodies
 are mapped to V. Eight diagnostic functions in the `#[cfg(test)]` implementation
-and the trailing Rust test module are excluded under `top50.txt`'s scope.
+and the trailing Rust test module are excluded under `top 200.txt`'s scope.
 The exact ledger retains all 40 prefix comments: 16 production comments and
 24 comments inside excluded diagnostic helpers.
 

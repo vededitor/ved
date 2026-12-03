@@ -1,6 +1,6 @@
 # Buffer code generation: ownership and integration
 
-This module translates the production code of rank 100 in `top50.txt`,
+This module translates the production code of rank 100 in `top 200.txt`,
 `crates/agent_ui/src/buffer_codegen.rs` at Zed commit
 `1ee5d079e0c70319134f3579db345be210b808bb`. The production section is lines
 1–1640. All 43 production functions and 26 comments are mapped; the two

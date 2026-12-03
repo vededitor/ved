@@ -3,7 +3,7 @@
 `hoverlinks` translates all 21 production function bodies in
 `crates/editor/src/hover_links.rs` at Zed commit
 `1ee5d079e0c70319134f3579db345be210b808bb`. Production occupies lines 1–1199;
-the trailing inline test module is excluded by `top50.txt`'s policy.
+the trailing inline test module is excluded by `top 200.txt`'s policy.
 The 84 production comments are preserved in an indexed V ledger, and adapted
 explanations sit beside their corresponding V decisions. The source map also
 records 15 macro sites, 51 closures, seven derives and one separate async block.

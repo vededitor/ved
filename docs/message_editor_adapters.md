@@ -4,7 +4,7 @@ The `messageeditor` module translates the production sections of Zed's
 `crates/agent_ui/src/message_editor.rs` at
 `1ee5d079e0c70319134f3579db345be210b808bb`. The file has 85 production
 functions, two excluded test-only helpers, and 74 production comment entries.
-The trailing inline tests are excluded under `top50.txt`'s scope policy.
+The trailing inline tests are excluded under `top 200.txt`'s scope policy.
 The function map also records all 24 macro sites, 117 closures, two separate
 async blocks and three derives. Original comments are indexed in
 `source_comments.v`; adapted explanations accompany the implementing logic.
