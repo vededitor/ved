@@ -1,0 +1,933 @@
+{
+  "file": "crates/settings/src/keymap_file.rs",
+  "production_last_line": 2805,
+  "functions": [
+    {
+      "rust_owner": "pub trait KeyBindingValidator: Send + Sync",
+      "rust_name": "action_type_id",
+      "source_line": 29,
+      "end_line": 29,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait KeyBindingValidator: Send + Sync",
+      "rust_name": "validate",
+      "source_line": 30,
+      "end_line": 30,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl KeymapSection",
+      "rust_name": "bindings",
+      "source_line": 101,
+      "end_line": 103,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for KeymapAction",
+      "rust_name": "fmt",
+      "source_line": 117,
+      "end_line": 126,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JsonSchema for KeymapAction",
+      "rust_name": "schema_name",
+      "source_line": 130,
+      "end_line": 134,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JsonSchema for KeymapAction",
+      "rust_name": "json_schema",
+      "source_line": 136,
+      "end_line": 140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JsonSchema for UnbindTargetAction",
+      "rust_name": "schema_name",
+      "source_line": 148,
+      "end_line": 150,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JsonSchema for UnbindTargetAction",
+      "rust_name": "json_schema",
+      "source_line": 152,
+      "end_line": 154,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "parse",
+      "source_line": 173,
+      "end_line": 178,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "load_asset",
+      "source_line": 180,
+      "end_line": 202,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "load_asset_allow_partial_failure",
+      "source_line": 204,
+      "end_line": 222,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "load_asset_cached",
+      "source_line": 225,
+      "end_line": 243,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "load_panic_on_failure",
+      "source_line": 246,
+      "end_line": 256,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "load",
+      "source_line": 258,
+      "end_line": 266,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "load_keymap",
+      "source_line": 268,
+      "end_line": 402,
+      "test_only": false,
+      "body_comments": [
+        "// Accumulate errors in order to support partial load of user keymap in the presence of",
+        "// errors in context and binding parsing.",
+        "// Leading space is to separate from the message indicating which section",
+        "// the error occurred in."
+      ]
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "load_keybinding",
+      "source_line": 404,
+      "end_line": 412,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "load_keybinding_action_value",
+      "source_line": 414,
+      "end_line": 449,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "load_unbinding",
+      "source_line": 451,
+      "end_line": 492,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "parse_action_value",
+      "source_line": 494,
+      "end_line": 524,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "build_keymap_action",
+      "source_line": 526,
+      "end_line": 531,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "build_keymap_action_value",
+      "source_line": 533,
+      "end_line": 586,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "action_schema_generator",
+      "source_line": 588,
+      "end_line": 594,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "generate_json_schema_for_registered_actions",
+      "source_line": 596,
+      "end_line": 614,
+      "test_only": false,
+      "body_comments": [
+        "// instead of using DefaultDenyUnknownFields, actions typically use",
+        "// `#[serde(deny_unknown_fields)]` so that these cases are reported as parse failures. This",
+        "// is because the rest of the keymap will still load in these cases, whereas other settings",
+        "// files would not."
+      ]
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "generate_json_schema_from_inventory",
+      "source_line": 616,
+      "end_line": 649,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "get_action_schema_by_name",
+      "source_line": 651,
+      "end_line": 666,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "generate_json_schema",
+      "source_line": 668,
+      "end_line": 865,
+      "test_only": false,
+      "body_comments": [
+        "// deprecationMessage is not part of the JSON Schema spec, but",
+        "// json-language-server recognizes it.",
+        "// This is a workaround for a json-language-server issue where it matches the first",
+        "// alternative that matches the value's shape and uses that for documentation.",
+        "//",
+        "// In the case of the array validations, it would even provide an error saying that the name",
+        "// must match the name of the first alternative.",
+        "// Add an alternative for plain action names.",
+        "// Add an alternative for actions with data specified as a [name, data] array.",
+        "//",
+        "// When a struct with no deserializable fields is added by deriving `Action`, an empty",
+        "// object schema is produced. The action should be invoked without data in this case."
+      ]
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "add_deprecation",
+      "source_line": 675,
+      "end_line": 682,
+      "test_only": false,
+      "body_comments": [
+        "// deprecationMessage is not part of the JSON Schema spec, but",
+        "// json-language-server recognizes it."
+      ]
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "add_deprecation_preferred_name",
+      "source_line": 684,
+      "end_line": 686,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "add_description",
+      "source_line": 688,
+      "end_line": 693,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "sections",
+      "source_line": 867,
+      "end_line": 869,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "load_keymap_file",
+      "source_line": 871,
+      "end_line": 883,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "update_keybinding",
+      "source_line": 885,
+      "end_line": 1288,
+      "test_only": false,
+      "body_comments": [
+        "// When replacing or removing a non-user binding, we may need to write an unbind entry",
+        "// to suppress the original default binding.",
+        "// if trying to replace a keybinding that is not user-defined, treat it as an add operation",
+        "// if trying to remove a keybinding that is not user-defined, treat it as creating an",
+        "// unbind entry for the removed action",
+        "// Sanity check that keymap contents are valid, even though we only use it for Replace.",
+        "// We don't want to modify the file if it's invalid.",
+        "// if we are only changing the keybinding (common case)",
+        "// not the context, etc. Then just update the binding in place",
+        "// if we are replacing the only binding in the section,",
+        "// just update the section in place, updating the context",
+        "// and the binding",
+        "// if we are replacing one of multiple bindings in a section",
+        "// with a context change, remove the existing binding from the",
+        "// section, then treat this operation as an add operation of the",
+        "// new binding with the updated context.",
+        "/// Compares a keymap file entry's action value against the target action",
+        "/// value. The target is built from a loaded binding's canonical action",
+        "/// name, while the file entry may still use a deprecated alias."
+      ]
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "find_binding",
+      "source_line": 1126,
+      "end_line": 1172,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "find_binding_in_entries",
+      "source_line": 1174,
+      "end_line": 1223,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "action_value_matches_target",
+      "source_line": 1225,
+      "end_line": 1257,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "key_path",
+      "source_line": 1266,
+      "end_line": 1271,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "is_only_entry_in_section",
+      "source_line": 1281,
+      "end_line": 1286,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindUpdateOperation<'_>",
+      "rust_name": "generate_telemetry",
+      "source_line": 1311,
+      "end_line": 1349,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> KeybindUpdateOperation<'a>",
+      "rust_name": "add",
+      "source_line": 1353,
+      "end_line": 1355,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> KeybindUpdateTarget<'a>",
+      "rust_name": "action_value",
+      "source_line": 1367,
+      "end_line": 1381,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> KeybindUpdateTarget<'a>",
+      "rust_name": "keystrokes_unparsed",
+      "source_line": 1383,
+      "end_line": 1394,
+      "test_only": false,
+      "body_comments": [
+        "// The reason use `keystroke.unparse(os)` instead of `keystroke.inner.unparse(os)`",
+        "// here is that, we want the user to use `ctrl-shift-4` instead of `ctrl-$`",
+        "// by default on Windows."
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> KeybindUpdateTarget<'a>",
+      "rust_name": "telemetry_string",
+      "source_line": 1396,
+      "end_line": 1404,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindSource",
+      "rust_name": "name",
+      "source_line": 1423,
+      "end_line": 1431,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindSource",
+      "rust_name": "meta",
+      "source_line": 1433,
+      "end_line": 1441,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindSource",
+      "rust_name": "from_meta",
+      "source_line": 1443,
+      "end_line": 1451,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<KeyBindingMetaIndex> for KeybindSource",
+      "rust_name": "from",
+      "source_line": 1455,
+      "end_line": 1457,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<KeybindSource> for KeyBindingMetaIndex",
+      "rust_name": "from",
+      "source_line": 1461,
+      "end_line": 1463,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionSequence",
+      "rust_name": "build_sequence",
+      "source_line": 1476,
+      "end_line": 1503,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionSequence",
+      "rust_name": "expected_array_error",
+      "source_line": 1505,
+      "end_line": 1510,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Action for ActionSequence",
+      "rust_name": "name",
+      "source_line": 1514,
+      "end_line": 1516,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Action for ActionSequence",
+      "rust_name": "name_for_type",
+      "source_line": 1518,
+      "end_line": 1523,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Action for ActionSequence",
+      "rust_name": "partial_eq",
+      "source_line": 1525,
+      "end_line": 1537,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Action for ActionSequence",
+      "rust_name": "boxed_clone",
+      "source_line": 1539,
+      "end_line": 1546,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Action for ActionSequence",
+      "rust_name": "build",
+      "source_line": 1548,
+      "end_line": 1553,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Action for ActionSequence",
+      "rust_name": "action_json_schema",
+      "source_line": 1555,
+      "end_line": 1561,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Action for ActionSequence",
+      "rust_name": "deprecated_aliases",
+      "source_line": 1563,
+      "end_line": 1565,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Action for ActionSequence",
+      "rust_name": "deprecation_message",
+      "source_line": 1567,
+      "end_line": 1569,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Action for ActionSequence",
+      "rust_name": "documentation",
+      "source_line": 1571,
+      "end_line": 1576,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "// Note that the doc comments on these are shown by json-language-server when editing the keymap, so",
+      "line": 47
+    },
+    {
+      "text": "// they should be considered user-facing documentation. Documentation is not handled well with",
+      "line": 48
+    },
+    {
+      "text": "// schemars-0.8 - when there are newlines, it is rendered as plaintext (see",
+      "line": 49
+    },
+    {
+      "text": "// https://github.com/GREsau/schemars/issues/38#issuecomment-2282883519). So for now these docs",
+      "line": 50
+    },
+    {
+      "text": "// avoid newlines.",
+      "line": 51
+    },
+    {
+      "text": "//",
+      "line": 52
+    },
+    {
+      "text": "// TODO: Update to schemars-1.0 once it's released, and add more docs as newlines would be",
+      "line": 53
+    },
+    {
+      "text": "// supported. Tracking issue is https://github.com/GREsau/schemars/issues/112.",
+      "line": 54
+    },
+    {
+      "text": "/// Keymap configuration consisting of sections. Each section may have a context predicate which",
+      "line": 56
+    },
+    {
+      "text": "/// determines whether its bindings are used.",
+      "line": 57
+    },
+    {
+      "text": "/// Keymap section which binds keystrokes to actions.",
+      "line": 62
+    },
+    {
+      "text": "/// Determines when these bindings are active. When just a name is provided, like `Editor` or",
+      "line": 65
+    },
+    {
+      "text": "/// `Workspace`, the bindings will be active in that context. Boolean expressions like `X && Y`,",
+      "line": 66
+    },
+    {
+      "text": "/// `X || Y`, `!X` are also supported. Some more complex logic including checking OS and the",
+      "line": 67
+    },
+    {
+      "text": "/// current file extension are also supported - see [the",
+      "line": 68
+    },
+    {
+      "text": "/// documentation](https://zed.dev/docs/key-bindings#contexts) for more details.",
+      "line": 69
+    },
+    {
+      "text": "/// This option enables specifying keys based on their position on a QWERTY keyboard, by using",
+      "line": 72
+    },
+    {
+      "text": "/// position-equivalent mappings for some non-QWERTY keyboards. This is currently only supported",
+      "line": 73
+    },
+    {
+      "text": "/// on macOS. See the documentation for more details.",
+      "line": 74
+    },
+    {
+      "text": "/// This keymap section's unbindings, as a JSON object mapping keystrokes to actions. These are",
+      "line": 77
+    },
+    {
+      "text": "/// parsed before `bindings`, so bindings later in the same section can still take precedence.",
+      "line": 78
+    },
+    {
+      "text": "/// This keymap section's bindings, as a JSON object mapping keystrokes to actions. The",
+      "line": 81
+    },
+    {
+      "text": "/// keystrokes key is a string representing a sequence of keystrokes to type, where the",
+      "line": 82
+    },
+    {
+      "text": "/// keystrokes are separated by whitespace. Each keystroke is a sequence of modifiers (`ctrl`,",
+      "line": 83
+    },
+    {
+      "text": "/// `alt`, `shift`, `fn`, `cmd`, `super`, or `win`) followed by a key, separated by `-`. The",
+      "line": 84
+    },
+    {
+      "text": "/// order of bindings does matter. When the same keystrokes are bound at the same context depth,",
+      "line": 85
+    },
+    {
+      "text": "/// the binding that occurs later in the file is preferred. For displaying keystrokes in the UI,",
+      "line": 86
+    },
+    {
+      "text": "/// the later binding for the same action is preferred.",
+      "line": 87
+    },
+    {
+      "text": "// This struct intentionally uses permissive types for its fields, rather than validating during",
+      "line": 92
+    },
+    {
+      "text": "// deserialization. The purpose of this is to allow loading the portion of the keymap that doesn't",
+      "line": 93
+    },
+    {
+      "text": "// have errors. The downside of this is that the errors are not reported with line+column info.",
+      "line": 94
+    },
+    {
+      "text": "// Unfortunately the implementations of the `Spanned` types for preserving this information are",
+      "line": 95
+    },
+    {
+      "text": "// highly inconvenient (`serde_spanned`) and in some cases don't work at all here",
+      "line": 96
+    },
+    {
+      "text": "// (`json_spanned_>value`). Serde should really have builtin support for this.",
+      "line": 97
+    },
+    {
+      "text": "/// Keymap action as a JSON value, since it can either be null for no action, or the name of the",
+      "line": 106
+    },
+    {
+      "text": "/// action, or an array of the name of the action and the action input.",
+      "line": 107
+    },
+    {
+      "text": "///",
+      "line": 108
+    },
+    {
+      "text": "/// Unlike the other json types involved in keymaps (including actions), this doc-comment will not",
+      "line": 109
+    },
+    {
+      "text": "/// be included in the generated JSON schema, as it manually defines its `JsonSchema` impl. The",
+      "line": 110
+    },
+    {
+      "text": "/// actual schema used for it is automatically generated in `KeymapFile::generate_json_schema`.",
+      "line": 111
+    },
+    {
+      "text": "/// This is used when generating the JSON schema for the `KeymapAction` type, so that it can",
+      "line": 130
+    },
+    {
+      "text": "/// reference the keymap action schema.",
+      "line": 131
+    },
+    {
+      "text": "/// This schema will be replaced with the full action schema in",
+      "line": 136
+    },
+    {
+      "text": "/// `KeymapFile::generate_json_schema`.",
+      "line": 137
+    },
+    {
+      "text": "// Accumulate errors in order to support partial load of user keymap in the presence of",
+      "line": 269
+    },
+    {
+      "text": "// errors in context and binding parsing.",
+      "line": 270
+    },
+    {
+      "text": "// Leading space is to separate from the message indicating which section",
+      "line": 288
+    },
+    {
+      "text": "// the error occurred in.",
+      "line": 289
+    },
+    {
+      "text": "/// Creates a JSON schema generator, suitable for generating json schemas",
+      "line": 588
+    },
+    {
+      "text": "/// for actions",
+      "line": 589
+    },
+    {
+      "text": "// instead of using DefaultDenyUnknownFields, actions typically use",
+      "line": 597
+    },
+    {
+      "text": "// `#[serde(deny_unknown_fields)]` so that these cases are reported as parse failures. This",
+      "line": 598
+    },
+    {
+      "text": "// is because the rest of the keymap will still load in these cases, whereas other settings",
+      "line": 599
+    },
+    {
+      "text": "// files would not.",
+      "line": 600
+    },
+    {
+      "text": "// deprecationMessage is not part of the JSON Schema spec, but",
+      "line": 677
+    },
+    {
+      "text": "// json-language-server recognizes it.",
+      "line": 678
+    },
+    {
+      "text": "// This is a workaround for a json-language-server issue where it matches the first",
+      "line": 699
+    },
+    {
+      "text": "// alternative that matches the value's shape and uses that for documentation.",
+      "line": 700
+    },
+    {
+      "text": "//",
+      "line": 701
+    },
+    {
+      "text": "// In the case of the array validations, it would even provide an error saying that the name",
+      "line": 702
+    },
+    {
+      "text": "// must match the name of the first alternative.",
+      "line": 703
+    },
+    {
+      "text": "// Add an alternative for plain action names.",
+      "line": 746
+    },
+    {
+      "text": "// Add an alternative for actions with data specified as a [name, data] array.",
+      "line": 764
+    },
+    {
+      "text": "//",
+      "line": 765
+    },
+    {
+      "text": "// When a struct with no deserializable fields is added by deriving `Action`, an empty",
+      "line": 766
+    },
+    {
+      "text": "// object schema is produced. The action should be invoked without data in this case.",
+      "line": 767
+    },
+    {
+      "text": "// When replacing or removing a non-user binding, we may need to write an unbind entry",
+      "line": 893
+    },
+    {
+      "text": "// to suppress the original default binding.",
+      "line": 894
+    },
+    {
+      "text": "// if trying to replace a keybinding that is not user-defined, treat it as an add operation",
+      "line": 898
+    },
+    {
+      "text": "// if trying to remove a keybinding that is not user-defined, treat it as creating an",
+      "line": 912
+    },
+    {
+      "text": "// unbind entry for the removed action",
+      "line": 913
+    },
+    {
+      "text": "// Sanity check that keymap contents are valid, even though we only use it for Replace.",
+      "line": 923
+    },
+    {
+      "text": "// We don't want to modify the file if it's invalid.",
+      "line": 924
+    },
+    {
+      "text": "// if we are only changing the keybinding (common case)",
+      "line": 986
+    },
+    {
+      "text": "// not the context, etc. Then just update the binding in place",
+      "line": 987
+    },
+    {
+      "text": "// if we are replacing the only binding in the section,",
+      "line": 1004
+    },
+    {
+      "text": "// just update the section in place, updating the context",
+      "line": 1005
+    },
+    {
+      "text": "// and the binding",
+      "line": 1006
+    },
+    {
+      "text": "// if we are replacing one of multiple bindings in a section",
+      "line": 1032
+    },
+    {
+      "text": "// with a context change, remove the existing binding from the",
+      "line": 1033
+    },
+    {
+      "text": "// section, then treat this operation as an add operation of the",
+      "line": 1034
+    },
+    {
+      "text": "// new binding with the updated context.",
+      "line": 1035
+    },
+    {
+      "text": "/// Compares a keymap file entry's action value against the target action",
+      "line": 1225
+    },
+    {
+      "text": "/// value. The target is built from a loaded binding's canonical action",
+      "line": 1226
+    },
+    {
+      "text": "/// name, while the file entry may still use a deprecated alias.",
+      "line": 1227
+    },
+    {
+      "text": "/// Describes the keybind to create",
+      "line": 1294
+    },
+    {
+      "text": "/// Describes the keybind to remove",
+      "line": 1296
+    },
+    {
+      "text": "// The keybind that is created",
+      "line": 1315
+    },
+    {
+      "text": "// The keybinding that was removed",
+      "line": 1317
+    },
+    {
+      "text": "// The source of the keybinding",
+      "line": 1319
+    },
+    {
+      "text": "// The reason use `keystroke.unparse(os)` instead of `keystroke.inner.unparse(os)`",
+      "line": 1386
+    },
+    {
+      "text": "// here is that, we want the user to use `ctrl-shift-4` instead of `ctrl-$`",
+      "line": 1387
+    },
+    {
+      "text": "// by default on Windows.",
+      "line": 1388
+    },
+    {
+      "text": "/// Runs a sequence of actions. Does not wait for asynchronous actions to complete before running",
+      "line": 1466
+    },
+    {
+      "text": "/// the next action. Currently only works in workspace windows.",
+      "line": 1467
+    },
+    {
+      "text": "///",
+      "line": 1468
+    },
+    {
+      "text": "/// This action is special-cased in keymap parsing to allow it to access `App` while parsing, so",
+      "line": 1469
+    },
+    {
+      "text": "/// that it can parse its input actions.",
+      "line": 1470
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1578
+    }
+  ],
+  "production_lines": 1578,
+  "production_bytes": 61360,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1579,
+      "end_line": 2805
+    }
+  ]
+}

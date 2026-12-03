@@ -588,5 +588,7 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('wgpurenderer','wgpu_renderer','wgpu_renderer.rs',141,2573,minimum_macros=62),
         check('remotessh','ssh_translation_map.json','ssh_source_inventory.json',expected_production_count=75),
         check_ranked_comments_and_macros('remotessh','ssh','ssh.rs',108,2332,minimum_macros=115),
+        check('keymapfile','keymap_file_translation_map.json','keymap_file_source_inventory.json',expected_production_count=56),
+        check_ranked_comments_and_macros('keymapfile','keymap_file','keymap_file.rs',98,1578,minimum_macros=67),
     ]
     sys.exit(0 if all(results) else 1)

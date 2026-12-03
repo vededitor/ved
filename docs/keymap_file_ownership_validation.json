@@ -1,0 +1,51 @@
+{
+  "compiler": "/workspace/scratch/dabdcefc2137/v/v",
+  "flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/dabdcefc2137/zed.v|@vlib|@vmodules"
+  ],
+  "fixtures": [
+    {
+      "fixture": "use_after_move",
+      "rejected": true,
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "source_sha256": "33bffb0c446ddb84a93aa6778d2afdd50115b06e53224bf3b8af674557d4febd"
+    },
+    {
+      "fixture": "move_borrowed_keymap",
+      "rejected": true,
+      "expected_line": 7,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "source_sha256": "296329ef4c48229372b5cb1fc3b7ac24d119bcd25abe7cef211e853f72b6841b"
+    },
+    {
+      "fixture": "escape_sections",
+      "rejected": true,
+      "expected_line": 5,
+      "expected_diagnostic": "cannot return a reference to local storage",
+      "source_sha256": "6f0a13f397f3efc6840c53193afbe46c5e08390a3a37abd79be810f95b92a53e"
+    },
+    {
+      "fixture": "move_update_target_name",
+      "rejected": true,
+      "expected_line": 9,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "source_sha256": "40c99694b84b44ebda8b0f2a82186b5a01637312a80756c47f819a2dbbc7a1f7"
+    },
+    {
+      "fixture": "positive_clone_borrow",
+      "compiled": true,
+      "executed": true
+    }
+  ]
+}

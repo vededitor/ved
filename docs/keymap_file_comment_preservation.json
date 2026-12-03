@@ -1,0 +1,1083 @@
+{
+  "source": "crates/settings/src/keymap_file.rs",
+  "comments": [
+    {
+      "source_line": 47,
+      "text": "// Note that the doc comments on these are shown by json-language-server when editing the keymap, so",
+      "marker": "keymap_file.rs:L47:C001",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "Note that the doc comments on these are shown by json-language-server when editing the keymap, so",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 48,
+      "text": "// they should be considered user-facing documentation. Documentation is not handled well with",
+      "marker": "keymap_file.rs:L48:C002",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "they should be considered user-facing documentation. Documentation is not handled well with",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 49,
+      "text": "// schemars-0.8 - when there are newlines, it is rendered as plaintext (see",
+      "marker": "keymap_file.rs:L49:C003",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "The source schemars-0.8 generator rendered newlines as plain text; keep schema descriptions as a single string (see",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 50,
+      "text": "// https://github.com/GREsau/schemars/issues/38#issuecomment-2282883519). So for now these docs",
+      "marker": "keymap_file.rs:L50:C004",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "https://github.com/GREsau/schemars/issues/38#issuecomment-2282883519). So for now these docs",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 51,
+      "text": "// avoid newlines.",
+      "marker": "keymap_file.rs:L51:C005",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "avoid newlines.",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 52,
+      "text": "//",
+      "marker": "keymap_file.rs:L52:C006",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 53,
+      "text": "// TODO: Update to schemars-1.0 once it's released, and add more docs as newlines would be",
+      "marker": "keymap_file.rs:L53:C007",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "Source TODO retained: once the native schemars generator supports newlines, richer descriptions can be supplied;",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 54,
+      "text": "// supported. Tracking issue is https://github.com/GREsau/schemars/issues/112.",
+      "marker": "keymap_file.rs:L54:C008",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "the source tracking issue is https://github.com/GREsau/schemars/issues/112.",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 56,
+      "text": "/// Keymap configuration consisting of sections. Each section may have a context predicate which",
+      "marker": "keymap_file.rs:L56:C009",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "Keymap configuration consisting of sections. Each section may have a context predicate which",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 57,
+      "text": "/// determines whether its bindings are used.",
+      "marker": "keymap_file.rs:L57:C010",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "determines whether its bindings are used.",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 62,
+      "text": "/// Keymap section which binds keystrokes to actions.",
+      "marker": "keymap_file.rs:L62:C011",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "Keymap section which binds keystrokes to actions.",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 65,
+      "text": "/// Determines when these bindings are active. When just a name is provided, like `Editor` or",
+      "marker": "keymap_file.rs:L65:C012",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "Determines when these bindings are active. When just a name is provided, like `Editor` or",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 66,
+      "text": "/// `Workspace`, the bindings will be active in that context. Boolean expressions like `X && Y`,",
+      "marker": "keymap_file.rs:L66:C013",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "`Workspace`, the bindings will be active in that context. Boolean expressions like `X && Y`,",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 67,
+      "text": "/// `X || Y`, `!X` are also supported. Some more complex logic including checking OS and the",
+      "marker": "keymap_file.rs:L67:C014",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "`X || Y`, `!X` are also supported. Some more complex logic including checking OS and the",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 68,
+      "text": "/// current file extension are also supported - see [the",
+      "marker": "keymap_file.rs:L68:C015",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "current file extension are also supported - see [the",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 69,
+      "text": "/// documentation](https://zed.dev/docs/key-bindings#contexts) for more details.",
+      "marker": "keymap_file.rs:L69:C016",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "documentation](https://zed.dev/docs/key-bindings#contexts) for more details.",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 72,
+      "text": "/// This option enables specifying keys based on their position on a QWERTY keyboard, by using",
+      "marker": "keymap_file.rs:L72:C017",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "This option enables specifying keys based on their position on a QWERTY keyboard, by using",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 73,
+      "text": "/// position-equivalent mappings for some non-QWERTY keyboards. This is currently only supported",
+      "marker": "keymap_file.rs:L73:C018",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "position-equivalent mappings for some non-QWERTY keyboards. This is currently only supported",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 74,
+      "text": "/// on macOS. See the documentation for more details.",
+      "marker": "keymap_file.rs:L74:C019",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "on macOS. See the documentation for more details.",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 77,
+      "text": "/// This keymap section's unbindings, as a JSON object mapping keystrokes to actions. These are",
+      "marker": "keymap_file.rs:L77:C020",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "This keymap section's unbindings, as a JSON object mapping keystrokes to actions. These are",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 78,
+      "text": "/// parsed before `bindings`, so bindings later in the same section can still take precedence.",
+      "marker": "keymap_file.rs:L78:C021",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "parsed before `bindings`, so bindings later in the same section can still take precedence.",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 81,
+      "text": "/// This keymap section's bindings, as a JSON object mapping keystrokes to actions. The",
+      "marker": "keymap_file.rs:L81:C022",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "This keymap section's bindings, as a JSON object mapping keystrokes to actions. The",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 82,
+      "text": "/// keystrokes key is a string representing a sequence of keystrokes to type, where the",
+      "marker": "keymap_file.rs:L82:C023",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "keystrokes key is a string representing a sequence of keystrokes to type, where the",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 83,
+      "text": "/// keystrokes are separated by whitespace. Each keystroke is a sequence of modifiers (`ctrl`,",
+      "marker": "keymap_file.rs:L83:C024",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "keystrokes are separated by whitespace. Each keystroke is a sequence of modifiers (`ctrl`,",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 84,
+      "text": "/// `alt`, `shift`, `fn`, `cmd`, `super`, or `win`) followed by a key, separated by `-`. The",
+      "marker": "keymap_file.rs:L84:C025",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "`alt`, `shift`, `fn`, `cmd`, `super`, or `win`) followed by a key, separated by `-`. The",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 85,
+      "text": "/// order of bindings does matter. When the same keystrokes are bound at the same context depth,",
+      "marker": "keymap_file.rs:L85:C026",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "order of bindings does matter. When the same keystrokes are bound at the same context depth,",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 86,
+      "text": "/// the binding that occurs later in the file is preferred. For displaying keystrokes in the UI,",
+      "marker": "keymap_file.rs:L86:C027",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "the binding that occurs later in the file is preferred. For displaying keystrokes in the UI,",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 87,
+      "text": "/// the later binding for the same action is preferred.",
+      "marker": "keymap_file.rs:L87:C028",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "the later binding for the same action is preferred.",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 92,
+      "text": "// This struct intentionally uses permissive types for its fields, rather than validating during",
+      "marker": "keymap_file.rs:L92:C029",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "This struct intentionally uses permissive types for its fields, rather than validating during",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 93,
+      "text": "// deserialization. The purpose of this is to allow loading the portion of the keymap that doesn't",
+      "marker": "keymap_file.rs:L93:C030",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "deserialization. The purpose of this is to allow loading the portion of the keymap that doesn't",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 94,
+      "text": "// have errors. The downside of this is that the errors are not reported with line+column info.",
+      "marker": "keymap_file.rs:L94:C031",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "have errors. The downside of this is that the errors are not reported with line+column info.",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 95,
+      "text": "// Unfortunately the implementations of the `Spanned` types for preserving this information are",
+      "marker": "keymap_file.rs:L95:C032",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "Unfortunately the implementations of the source span wrappers for preserving this information are",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 96,
+      "text": "// highly inconvenient (`serde_spanned`) and in some cases don't work at all here",
+      "marker": "keymap_file.rs:L96:C033",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "highly inconvenient (the Rust serde_spanned adapter) and in some cases don't work at all here",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 97,
+      "text": "// (`json_spanned_>value`). Serde should really have builtin support for this.",
+      "marker": "keymap_file.rs:L97:C034",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "(the Rust JSON span adapter). The V diagnostic contract likewise keeps validation separate from span-aware decoding.",
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 106,
+      "text": "/// Keymap action as a JSON value, since it can either be null for no action, or the name of the",
+      "marker": "keymap_file.rs:L106:C035",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "Keymap action as a JSON value, since it can either be null for no action, or the name of the",
+      "implementation_symbols": [
+        "KeymapAction.str"
+      ]
+    },
+    {
+      "source_line": 107,
+      "text": "/// action, or an array of the name of the action and the action input.",
+      "marker": "keymap_file.rs:L107:C036",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "action, or an array of the name of the action and the action input.",
+      "implementation_symbols": [
+        "KeymapAction.str"
+      ]
+    },
+    {
+      "source_line": 108,
+      "text": "///",
+      "marker": "keymap_file.rs:L108:C037",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "KeymapAction.str"
+      ]
+    },
+    {
+      "source_line": 109,
+      "text": "/// Unlike the other json types involved in keymaps (including actions), this doc-comment will not",
+      "marker": "keymap_file.rs:L109:C038",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "Unlike the other json types involved in keymaps (including actions), this doc-comment will not",
+      "implementation_symbols": [
+        "KeymapAction.str"
+      ]
+    },
+    {
+      "source_line": 110,
+      "text": "/// be included in the generated JSON schema, as it manually defines its `JsonSchema` impl. The",
+      "marker": "keymap_file.rs:L110:C039",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "be included in the generated JSON schema, as it manually defines its V schema builder. The",
+      "implementation_symbols": [
+        "KeymapAction.str"
+      ]
+    },
+    {
+      "source_line": 111,
+      "text": "/// actual schema used for it is automatically generated in `KeymapFile::generate_json_schema`.",
+      "marker": "keymap_file.rs:L111:C040",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "actual schema used for it is automatically generated in `generate_json_schema`.",
+      "implementation_symbols": [
+        "KeymapAction.str"
+      ]
+    },
+    {
+      "source_line": 130,
+      "text": "/// This is used when generating the JSON schema for the `KeymapAction` type, so that it can",
+      "marker": "keymap_file.rs:L130:C041",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "This is used when generating the JSON schema for the `KeymapAction` type, so that it can",
+      "implementation_symbols": [
+        "keymap_action_schema_name"
+      ]
+    },
+    {
+      "source_line": 131,
+      "text": "/// reference the keymap action schema.",
+      "marker": "keymap_file.rs:L131:C042",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "reference the keymap action schema.",
+      "implementation_symbols": [
+        "keymap_action_schema_name"
+      ]
+    },
+    {
+      "source_line": 136,
+      "text": "/// This schema will be replaced with the full action schema in",
+      "marker": "keymap_file.rs:L136:C043",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "This schema will be replaced with the full action schema in",
+      "implementation_symbols": [
+        "keymap_action_json_schema"
+      ]
+    },
+    {
+      "source_line": 137,
+      "text": "/// `KeymapFile::generate_json_schema`.",
+      "marker": "keymap_file.rs:L137:C044",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "`generate_json_schema`.",
+      "implementation_symbols": [
+        "keymap_action_json_schema"
+      ]
+    },
+    {
+      "source_line": 269,
+      "text": "// Accumulate errors in order to support partial load of user keymap in the presence of",
+      "marker": "keymap_file.rs:L269:C045",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "Accumulate errors in order to support partial load of user keymap in the presence of",
+      "implementation_symbols": [
+        "KeymapFile.load_keymap"
+      ]
+    },
+    {
+      "source_line": 270,
+      "text": "// errors in context and binding parsing.",
+      "marker": "keymap_file.rs:L270:C046",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "errors in context and binding parsing.",
+      "implementation_symbols": [
+        "KeymapFile.load_keymap"
+      ]
+    },
+    {
+      "source_line": 288,
+      "text": "// Leading space is to separate from the message indicating which section",
+      "marker": "keymap_file.rs:L288:C047",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "Leading space is to separate from the message indicating which section",
+      "implementation_symbols": [
+        "KeymapFile.load_keymap"
+      ]
+    },
+    {
+      "source_line": 289,
+      "text": "// the error occurred in.",
+      "marker": "keymap_file.rs:L289:C048",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/load.v",
+      "translated_comment": "the error occurred in.",
+      "implementation_symbols": [
+        "KeymapFile.load_keymap"
+      ]
+    },
+    {
+      "source_line": 588,
+      "text": "/// Creates a JSON schema generator, suitable for generating json schemas",
+      "marker": "keymap_file.rs:L588:C049",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "Creates a JSON schema generator, suitable for generating json schemas",
+      "implementation_symbols": [
+        "action_schema_generator"
+      ]
+    },
+    {
+      "source_line": 589,
+      "text": "/// for actions",
+      "marker": "keymap_file.rs:L589:C050",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "for actions",
+      "implementation_symbols": [
+        "action_schema_generator"
+      ]
+    },
+    {
+      "source_line": 597,
+      "text": "// instead of using DefaultDenyUnknownFields, actions typically use",
+      "marker": "keymap_file.rs:L597:C051",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "instead of using DefaultDenyUnknownFields, actions typically use",
+      "implementation_symbols": [
+        "generate_json_schema_for_registered_actions"
+      ]
+    },
+    {
+      "source_line": 598,
+      "text": "// `#[serde(deny_unknown_fields)]` so that these cases are reported as parse failures. This",
+      "marker": "keymap_file.rs:L598:C052",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "the native action schema validation hook so that these cases are reported as parse failures. This",
+      "implementation_symbols": [
+        "generate_json_schema_for_registered_actions"
+      ]
+    },
+    {
+      "source_line": 599,
+      "text": "// is because the rest of the keymap will still load in these cases, whereas other settings",
+      "marker": "keymap_file.rs:L599:C053",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "is because the rest of the keymap will still load in these cases, whereas other settings",
+      "implementation_symbols": [
+        "generate_json_schema_for_registered_actions"
+      ]
+    },
+    {
+      "source_line": 600,
+      "text": "// files would not.",
+      "marker": "keymap_file.rs:L600:C054",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "files would not.",
+      "implementation_symbols": [
+        "generate_json_schema_for_registered_actions"
+      ]
+    },
+    {
+      "source_line": 677,
+      "text": "// deprecationMessage is not part of the JSON Schema spec, but",
+      "marker": "keymap_file.rs:L677:C055",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "deprecationMessage is not part of the JSON Schema spec, but",
+      "implementation_symbols": [
+        "add_deprecation"
+      ]
+    },
+    {
+      "source_line": 678,
+      "text": "// json-language-server recognizes it.",
+      "marker": "keymap_file.rs:L678:C056",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "json-language-server recognizes it.",
+      "implementation_symbols": [
+        "add_deprecation"
+      ]
+    },
+    {
+      "source_line": 699,
+      "text": "// This is a workaround for a json-language-server issue where it matches the first",
+      "marker": "keymap_file.rs:L699:C057",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "This is a workaround for a json-language-server issue where it matches the first",
+      "implementation_symbols": [
+        "generate_json_schema"
+      ]
+    },
+    {
+      "source_line": 700,
+      "text": "// alternative that matches the value's shape and uses that for documentation.",
+      "marker": "keymap_file.rs:L700:C058",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "alternative that matches the value's shape and uses that for documentation.",
+      "implementation_symbols": [
+        "generate_json_schema"
+      ]
+    },
+    {
+      "source_line": 701,
+      "text": "//",
+      "marker": "keymap_file.rs:L701:C059",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "generate_json_schema"
+      ]
+    },
+    {
+      "source_line": 702,
+      "text": "// In the case of the array validations, it would even provide an error saying that the name",
+      "marker": "keymap_file.rs:L702:C060",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "In the case of the array validations, it would even provide an error saying that the name",
+      "implementation_symbols": [
+        "generate_json_schema"
+      ]
+    },
+    {
+      "source_line": 703,
+      "text": "// must match the name of the first alternative.",
+      "marker": "keymap_file.rs:L703:C061",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "must match the name of the first alternative.",
+      "implementation_symbols": [
+        "generate_json_schema"
+      ]
+    },
+    {
+      "source_line": 746,
+      "text": "// Add an alternative for plain action names.",
+      "marker": "keymap_file.rs:L746:C062",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "Add an alternative for plain action names.",
+      "implementation_symbols": [
+        "generate_json_schema"
+      ]
+    },
+    {
+      "source_line": 764,
+      "text": "// Add an alternative for actions with data specified as a [name, data] array.",
+      "marker": "keymap_file.rs:L764:C063",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "Add an alternative for actions with data specified as a [name, data] array.",
+      "implementation_symbols": [
+        "generate_json_schema"
+      ]
+    },
+    {
+      "source_line": 765,
+      "text": "//",
+      "marker": "keymap_file.rs:L765:C064",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "generate_json_schema"
+      ]
+    },
+    {
+      "source_line": 766,
+      "text": "// When a struct with no deserializable fields is added by deriving `Action`, an empty",
+      "marker": "keymap_file.rs:L766:C065",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "When a struct with no deserializable fields is added by the native action registration schema, an empty",
+      "implementation_symbols": [
+        "generate_json_schema"
+      ]
+    },
+    {
+      "source_line": 767,
+      "text": "// object schema is produced. The action should be invoked without data in this case.",
+      "marker": "keymap_file.rs:L767:C066",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/schema.v",
+      "translated_comment": "object schema is produced. The action should be invoked without data in this case.",
+      "implementation_symbols": [
+        "generate_json_schema"
+      ]
+    },
+    {
+      "source_line": 893,
+      "text": "// When replacing or removing a non-user binding, we may need to write an unbind entry",
+      "marker": "keymap_file.rs:L893:C067",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "When replacing or removing a non-user binding, we may need to write an unbind entry",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 894,
+      "text": "// to suppress the original default binding.",
+      "marker": "keymap_file.rs:L894:C068",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "to suppress the original default binding.",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 898,
+      "text": "// if trying to replace a keybinding that is not user-defined, treat it as an add operation",
+      "marker": "keymap_file.rs:L898:C069",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "if trying to replace a keybinding that is not user-defined, treat it as an add operation",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 912,
+      "text": "// if trying to remove a keybinding that is not user-defined, treat it as creating an",
+      "marker": "keymap_file.rs:L912:C070",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "if trying to remove a keybinding that is not user-defined, treat it as creating an",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 913,
+      "text": "// unbind entry for the removed action",
+      "marker": "keymap_file.rs:L913:C071",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "unbind entry for the removed action",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 923,
+      "text": "// Sanity check that keymap contents are valid, even though we only use it for Replace.",
+      "marker": "keymap_file.rs:L923:C072",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "Sanity check that keymap contents are valid, even though we only use it for Replace.",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 924,
+      "text": "// We don't want to modify the file if it's invalid.",
+      "marker": "keymap_file.rs:L924:C073",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "We don't want to modify the file if it's invalid.",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 986,
+      "text": "// if we are only changing the keybinding (common case)",
+      "marker": "keymap_file.rs:L986:C074",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "if we are only changing the keybinding (common case)",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 987,
+      "text": "// not the context, etc. Then just update the binding in place",
+      "marker": "keymap_file.rs:L987:C075",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "not the context, etc. Then just update the binding in place",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 1004,
+      "text": "// if we are replacing the only binding in the section,",
+      "marker": "keymap_file.rs:L1004:C076",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "if we are replacing the only binding in the section,",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 1005,
+      "text": "// just update the section in place, updating the context",
+      "marker": "keymap_file.rs:L1005:C077",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "just update the section in place, updating the context",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 1006,
+      "text": "// and the binding",
+      "marker": "keymap_file.rs:L1006:C078",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "and the binding",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 1032,
+      "text": "// if we are replacing one of multiple bindings in a section",
+      "marker": "keymap_file.rs:L1032:C079",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "if we are replacing one of multiple bindings in a section",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 1033,
+      "text": "// with a context change, remove the existing binding from the",
+      "marker": "keymap_file.rs:L1033:C080",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "with a context change, remove the existing binding from the",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 1034,
+      "text": "// section, then treat this operation as an add operation of the",
+      "marker": "keymap_file.rs:L1034:C081",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "section, then treat this operation as an add operation of the",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 1035,
+      "text": "// new binding with the updated context.",
+      "marker": "keymap_file.rs:L1035:C082",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "new binding with the updated context.",
+      "implementation_symbols": [
+        "update_keybinding"
+      ]
+    },
+    {
+      "source_line": 1225,
+      "text": "/// Compares a keymap file entry's action value against the target action",
+      "marker": "keymap_file.rs:L1225:C083",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "Compares a keymap file entry's action value against the target action",
+      "implementation_symbols": [
+        "action_value_matches_target"
+      ]
+    },
+    {
+      "source_line": 1226,
+      "text": "/// value. The target is built from a loaded binding's canonical action",
+      "marker": "keymap_file.rs:L1226:C084",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "value. The target is built from a loaded binding's canonical action",
+      "implementation_symbols": [
+        "action_value_matches_target"
+      ]
+    },
+    {
+      "source_line": 1227,
+      "text": "/// name, while the file entry may still use a deprecated alias.",
+      "marker": "keymap_file.rs:L1227:C085",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "name, while the file entry may still use a deprecated alias.",
+      "implementation_symbols": [
+        "action_value_matches_target"
+      ]
+    },
+    {
+      "source_line": 1294,
+      "text": "/// Describes the keybind to create",
+      "marker": "keymap_file.rs:L1294:C086",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "Describes the keybind to create",
+      "implementation_symbols": [
+        "replace_operation"
+      ]
+    },
+    {
+      "source_line": 1296,
+      "text": "/// Describes the keybind to remove",
+      "marker": "keymap_file.rs:L1296:C087",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "Describes the keybind to remove",
+      "implementation_symbols": [
+        "replace_operation"
+      ]
+    },
+    {
+      "source_line": 1315,
+      "text": "// The keybind that is created",
+      "marker": "keymap_file.rs:L1315:C088",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "The keybind that is created",
+      "implementation_symbols": [
+        "KeybindUpdateOperation.generate_telemetry"
+      ]
+    },
+    {
+      "source_line": 1317,
+      "text": "// The keybinding that was removed",
+      "marker": "keymap_file.rs:L1317:C089",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "The keybinding that was removed",
+      "implementation_symbols": [
+        "KeybindUpdateOperation.generate_telemetry"
+      ]
+    },
+    {
+      "source_line": 1319,
+      "text": "// The source of the keybinding",
+      "marker": "keymap_file.rs:L1319:C090",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "The source of the keybinding",
+      "implementation_symbols": [
+        "KeybindUpdateOperation.generate_telemetry"
+      ]
+    },
+    {
+      "source_line": 1386,
+      "text": "// The reason use `keystroke.unparse(os)` instead of `keystroke.inner.unparse(os)`",
+      "marker": "keymap_file.rs:L1386:C091",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "The reason use `Host.unparse_keystroke(&stroke, os)` instead of an inner-only keystroke formatter",
+      "implementation_symbols": [
+        "KeybindUpdateTarget.keystrokes_unparsed"
+      ]
+    },
+    {
+      "source_line": 1387,
+      "text": "// here is that, we want the user to use `ctrl-shift-4` instead of `ctrl-$`",
+      "marker": "keymap_file.rs:L1387:C092",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "here is that, we want the user to use `ctrl-shift-4` instead of `ctrl-$`",
+      "implementation_symbols": [
+        "KeybindUpdateTarget.keystrokes_unparsed"
+      ]
+    },
+    {
+      "source_line": 1388,
+      "text": "// by default on Windows.",
+      "marker": "keymap_file.rs:L1388:C093",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/update.v",
+      "translated_comment": "by default on Windows.",
+      "implementation_symbols": [
+        "KeybindUpdateTarget.keystrokes_unparsed"
+      ]
+    },
+    {
+      "source_line": 1466,
+      "text": "/// Runs a sequence of actions. Does not wait for asynchronous actions to complete before running",
+      "marker": "keymap_file.rs:L1466:C094",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/sequence.v",
+      "translated_comment": "Runs a sequence of actions. Does not wait for asynchronous actions to complete before running",
+      "implementation_symbols": [
+        "build_sequence"
+      ]
+    },
+    {
+      "source_line": 1467,
+      "text": "/// the next action. Currently only works in workspace windows.",
+      "marker": "keymap_file.rs:L1467:C095",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/sequence.v",
+      "translated_comment": "the next action. Currently only works in workspace windows.",
+      "implementation_symbols": [
+        "build_sequence"
+      ]
+    },
+    {
+      "source_line": 1468,
+      "text": "///",
+      "marker": "keymap_file.rs:L1468:C096",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/sequence.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "build_sequence"
+      ]
+    },
+    {
+      "source_line": 1469,
+      "text": "/// This action is special-cased in keymap parsing to allow it to access `App` while parsing, so",
+      "marker": "keymap_file.rs:L1469:C097",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/sequence.v",
+      "translated_comment": "This action is special-cased in keymap parsing to allow it to access the borrowed `Host` while parsing, so",
+      "implementation_symbols": [
+        "build_sequence"
+      ]
+    },
+    {
+      "source_line": 1470,
+      "text": "/// that it can parse its input actions.",
+      "marker": "keymap_file.rs:L1470:C098",
+      "v_file": "keymapfile/source_comments.v",
+      "translated_v_file": "keymapfile/sequence.v",
+      "translated_comment": "that it can parse its input actions.",
+      "implementation_symbols": [
+        "build_sequence"
+      ]
+    }
+  ]
+}
