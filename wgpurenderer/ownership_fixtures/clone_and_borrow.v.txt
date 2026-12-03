@@ -1,0 +1,12 @@
+module main
+import wgpurenderer
+struct Native { wgpurenderer.MissingNativeApi }
+fn (_ &Native) release_resource(_ wgpurenderer.ResourceKind, _ u64) {}
+fn read(resource &wgpurenderer.Resource) u64 { return resource.id() }
+fn main() {
+ host := wgpurenderer.new_host(Native{})
+ resource := wgpurenderer.adopt_resource(host, .buffer, 1)
+ other := resource.clone()
+ assert resource.strong_count() == 2
+ assert read(&resource) == 1 && read(&other) == 1
+}

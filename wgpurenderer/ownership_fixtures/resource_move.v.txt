@@ -1,0 +1,9 @@
+module main
+import wgpurenderer
+fn consume(value wgpurenderer.Resource) { println(value.id()) }
+fn main() {
+ host := wgpurenderer.new_host(wgpurenderer.MissingNativeApi{})
+ resource := wgpurenderer.adopt_resource(host, .buffer, 1)
+ consume(resource)
+ println(resource.id())
+}

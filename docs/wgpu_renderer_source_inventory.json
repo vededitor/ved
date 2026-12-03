@@ -1,0 +1,1157 @@
+{
+  "file": "crates/gpui_wgpu/src/wgpu_renderer.rs",
+  "production_last_line": 2900,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "least_common_multiple",
+      "source_line": 50,
+      "end_line": 59,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<Bounds<ScaledPixels>> for PodBounds",
+      "rust_name": "from",
+      "source_line": 88,
+      "end_line": 93,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "core",
+      "source_line": 275,
+      "end_line": 280,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "core_mut",
+      "source_line": 282,
+      "end_line": 287,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "new",
+      "source_line": 299,
+      "end_line": 362,
+      "test_only": false,
+      "body_comments": [
+        "// Fall back to the display handle already provided via InstanceDescriptor::display.",
+        "// Use the existing context's instance if available, otherwise create a new one.",
+        "// The surface must be created with the same instance that will be used for",
+        "// adapter selection, otherwise wgpu will panic.",
+        "// Safety: The caller guarantees that the window handle is valid for the",
+        "// lifetime of this renderer. In practice, the RawWindow struct is created",
+        "// from the native window handles and the surface is dropped before the window."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "new_from_canvas",
+      "source_line": 365,
+      "end_line": 375,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "new_from_surface",
+      "source_line": 379,
+      "end_line": 386,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "surface_configuration",
+      "source_line": 388,
+      "end_line": 486,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "new_internal",
+      "source_line": 488,
+      "end_line": 526,
+      "test_only": false,
+      "body_comments": [
+        "// Adapter selection configures the surface with this same configuration when it",
+        "// creates the context, so only configure it here when that did not happen."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "create_bind_group_layouts",
+      "source_line": 530,
+      "end_line": 686,
+      "test_only": false,
+      "body_comments": [
+        "// Path tiles read their curves and paints too. The texture transport",
+        "// reads all three from the one instance texture."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "create_instance_texture",
+      "source_line": 688,
+      "end_line": 724,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "create_pipelines",
+      "source_line": 726,
+      "end_line": 997,
+      "test_only": false,
+      "body_comments": [
+        "// Diagnostic guard: verify the device actually has",
+        "// DUAL_SOURCE_BLENDING. We have a crash report (ZED-5G1) where a",
+        "// feature mismatch caused a wgpu-hal abort, but we haven't",
+        "// identified the code path that produces the mismatch. This",
+        "// guard prevents the crash and logs more evidence.",
+        "// Remove this check once:",
+        "// a) We find and fix the root cause, or",
+        "// b) There are no reports of this warning appearing for some time."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "update_drawable_size",
+      "source_line": 1001,
+      "end_line": 1026,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "set_subpixel_layout",
+      "source_line": 1028,
+      "end_line": 1033,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "update_transparency",
+      "source_line": 1035,
+      "end_line": 1055,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "viewport_size",
+      "source_line": 1058,
+      "end_line": 1063,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "sprite_atlas",
+      "source_line": 1065,
+      "end_line": 1067,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "supports_dual_source_blending",
+      "source_line": 1069,
+      "end_line": 1071,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "gpu_specs",
+      "source_line": 1073,
+      "end_line": 1083,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "max_texture_size",
+      "source_line": 1085,
+      "end_line": 1087,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "draw",
+      "source_line": 1089,
+      "end_line": 1169,
+      "test_only": false,
+      "body_comments": [
+        "// Bail out early if the surface has been unconfigured (e.g. during",
+        "// Android background/rotation transitions).  Attempting to acquire",
+        "// a texture from an unconfigured surface can block indefinitely on",
+        "// some drivers (Adreno).",
+        "// TBD. Does retrying more actually help?",
+        "// Textures must be destroyed before the surface can be reconfigured.",
+        "// The acquired texture is the authority on frame dimensions; the surface",
+        "// configuration is only a request."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "new",
+      "source_line": 1173,
+      "end_line": 1304,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "resources",
+      "source_line": 1306,
+      "end_line": 1308,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "rebuild_pipelines",
+      "source_line": 1310,
+      "end_line": 1323,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "resources_mut",
+      "source_line": 1325,
+      "end_line": 1327,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "render_frame",
+      "source_line": 1329,
+      "end_line": 1367,
+      "test_only": false,
+      "body_comments": [
+        "// Queue writes are staged before encoding; flush them even if the frame fails."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "record_frame",
+      "source_line": 1369,
+      "end_line": 1559,
+      "test_only": false,
+      "body_comments": [
+        "// Quads are written first, so their instance indices are their",
+        "// indices in `scene.quads` on both transports, which the quad depths",
+        "// rely on.",
+        "// Quad shaders assign each quad its own depth.",
+        "// In every other batch type, the depth is fixed to the position of the quad cursor.",
+        "// Surfaces are macOS-only for video playback and are not",
+        "// implemented by the WGPU renderer.",
+        "// Native views are only composited by the Metal renderer."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "ensure_depth_texture",
+      "source_line": 1561,
+      "end_line": 1594,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "write_instances",
+      "source_line": 1596,
+      "end_line": 1634,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "create_texture_bind_group",
+      "source_line": 1636,
+      "end_line": 1658,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "prepare_texture_bind_groups",
+      "source_line": 1660,
+      "end_line": 1704,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "draw_instances",
+      "source_line": 1706,
+      "end_line": 1722,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "draw_sprites",
+      "source_line": 1724,
+      "end_line": 1750,
+      "test_only": false,
+      "body_comments": [
+        "// The atlas has released this texture; the batch belongs to a stale",
+        "// paint that will be replaced once its view re-renders."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "instance_bytes",
+      "source_line": 1752,
+      "end_line": 1759,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "instance_allocation_layout",
+      "source_line": 1761,
+      "end_line": 1780,
+      "test_only": false,
+      "body_comments": [
+        "// wgpu rejects zero-sized bindings, so empty primitive arrays still",
+        "// reserve the 16-byte minimum.",
+        "// The texture transport has no binding offset: the shader indexes",
+        "// the instance texture absolutely, so each allocation must start on",
+        "// a whole instance (a stride multiple) and a whole texel, and must",
+        "// end on a texel boundary so the zero padding of its final partial",
+        "// texel cannot overlap the next allocation."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "instance_allocation_bound",
+      "source_line": 1782,
+      "end_line": 1788,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "reserve_instance_data",
+      "source_line": 1790,
+      "end_line": 1798,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "write_instance_data",
+      "source_line": 1800,
+      "end_line": 1836,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "instance_binding_resource",
+      "source_line": 1838,
+      "end_line": 1850,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "write_instance_binding",
+      "source_line": 1852,
+      "end_line": 1874,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "write_path_tiles",
+      "source_line": 1876,
+      "end_line": 1941,
+      "test_only": false,
+      "body_comments": [
+        "// All three arrays are bound together, so they must not be split by a",
+        "// grow partway through."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "write_instance_texture",
+      "source_line": 1943,
+      "end_line": 2026,
+      "test_only": false,
+      "body_comments": [
+        "// The capacity check in write_instance_binding should make this",
+        "// unreachable. Truncating silently would leave stale bytes in the",
+        "// texture and draw garbage for the remaining instances."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRendererCore",
+      "rust_name": "grow_instance_data",
+      "source_line": 2028,
+      "end_line": 2068,
+      "test_only": false,
+      "body_comments": [
+        "// Bind groups created earlier in the frame keep the previous buffer or",
+        "// texture alive, so allocations written before the grow remain valid;",
+        "// only subsequent writes land in the new allocation."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "unconfigure_surface",
+      "source_line": 2072,
+      "end_line": 2087,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "replace_surface",
+      "source_line": 2098,
+      "end_line": 2147,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "destroy",
+      "source_line": 2149,
+      "end_line": 2153,
+      "test_only": false,
+      "body_comments": [
+        "// Release surface-bound GPU resources eagerly so the underlying native",
+        "// window can be destroyed before the renderer itself is dropped."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "device_lost",
+      "source_line": 2155,
+      "end_line": 2158,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "needs_redraw",
+      "source_line": 2160,
+      "end_line": 2164,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuRenderer",
+      "rust_name": "recover",
+      "source_line": 2174,
+      "end_line": 2249,
+      "test_only": false,
+      "body_comments": [
+        "// Check if another window already recovered the context",
+        "// Drop old resources to release Arc<Device>/Arc<Queue> and GPU resources",
+        "// Wait briefly for the GPU driver to stabilize, then try to",
+        "// recreate the context without software renderers. If this fails",
+        "// the caller should request another frame and retry — the real GPU",
+        "// may need more time to come back (e.g. after suspend/resume)."
+      ]
+    },
+    {
+      "rust_owner": "impl HeadlessRenderTarget",
+      "rust_name": "size",
+      "source_line": 2266,
+      "end_line": 2271,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuHeadlessRenderer",
+      "rust_name": "new",
+      "source_line": 2290,
+      "end_line": 2309,
+      "test_only": false,
+      "body_comments": [
+        "// The device may be shared with earlier renderers; observe only errors raised from",
+        "// here on, including any while this renderer builds its pipelines."
+      ]
+    },
+    {
+      "rust_owner": "impl WgpuHeadlessRenderer",
+      "rust_name": "ensure_render_target",
+      "source_line": 2311,
+      "end_line": 2351,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuHeadlessRenderer",
+      "rust_name": "check_gpu_errors",
+      "source_line": 2353,
+      "end_line": 2366,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuHeadlessRenderer",
+      "rust_name": "render",
+      "source_line": 2368,
+      "end_line": 2380,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WgpuHeadlessRenderer",
+      "rust_name": "read_image",
+      "source_line": 2382,
+      "end_line": 2491,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl gpui::PlatformHeadlessRenderer for WgpuHeadlessRenderer",
+      "rust_name": "render_scene_to_image",
+      "source_line": 2499,
+      "end_line": 2506,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl gpui::PlatformHeadlessRenderer for WgpuHeadlessRenderer",
+      "rust_name": "render_scene",
+      "source_line": 2508,
+      "end_line": 2510,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl gpui::PlatformHeadlessRenderer for WgpuHeadlessRenderer",
+      "rust_name": "sprite_atlas",
+      "source_line": 2512,
+      "end_line": 2514,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "instance_range",
+      "source_line": 2517,
+      "end_line": 2519,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_surface",
+      "source_line": 2522,
+      "end_line": 2535,
+      "test_only": false,
+      "body_comments": [
+        "// Fall back to the display handle already provided via InstanceDescriptor::display."
+      ]
+    },
+    {
+      "rust_owner": "impl RenderingParameters",
+      "rust_name": "new",
+      "source_line": 2544,
+      "end_line": 2571,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Shader variant for backends with storage buffer support.",
+      "line": 23
+    },
+    {
+      "text": "/// Shader variant for adapters without storage buffers (WebGL2 and some OpenGL ES drivers).",
+      "line": 29
+    },
+    {
+      "text": "/// Subpixel text rendering requires dual-source blending, so it gets its own variants.",
+      "line": 35
+    },
+    {
+      "text": "/// Preferred presentation mode. When `Some`, the renderer will use this",
+      "line": 116
+    },
+    {
+      "text": "/// mode if supported by the surface, falling back to `Fifo`.",
+      "line": 117
+    },
+    {
+      "text": "/// When `None`, defaults to `Fifo` (VSync).",
+      "line": 118
+    },
+    {
+      "text": "///",
+      "line": 119
+    },
+    {
+      "text": "/// Mobile platforms may prefer `Mailbox` (triple-buffering) to avoid",
+      "line": 120
+    },
+    {
+      "text": "/// blocking in `get_current_texture()` during lifecycle transitions.",
+      "line": 121
+    },
+    {
+      "text": "/// One frame allocation of instance data, ready to bind.",
+      "line": 139
+    },
+    {
+      "text": "/// Index of the allocation's first instance within the bound data. Always",
+      "line": 142
+    },
+    {
+      "text": "/// zero on the storage-buffer path, where the binding offset already",
+      "line": 143
+    },
+    {
+      "text": "/// positions the array; on the texture path the shader indexes the",
+      "line": 144
+    },
+    {
+      "text": "/// shared instance texture absolutely, so draws must offset their",
+      "line": 145
+    },
+    {
+      "text": "/// instance (or vertex) ranges by this value.",
+      "line": 146
+    },
+    {
+      "text": "/// Where one array of instance data was written this frame.",
+      "line": 156
+    },
+    {
+      "text": "/// Shared GPU context reference, used to coordinate device recovery across multiple windows.",
+      "line": 181
+    },
+    {
+      "text": "// Used when storage buffers are unavailable. A uint texture keeps the records available to",
+      "line": 186
+    },
+    {
+      "text": "// both shader stages while preserving integer and floating-point bit patterns exactly.",
+      "line": 187
+    },
+    {
+      "text": "/// GPU resources that must be dropped together during device recovery.",
+      "line": 196
+    },
+    {
+      "text": "/// Read by the headless renderer to create its render target.",
+      "line": 228
+    },
+    {
+      "text": "/// GPU resources of a windowed renderer. A surface is only ever configured against the",
+      "line": 237
+    },
+    {
+      "text": "/// device that owns `core`, so it cannot outlive it: there is no surface-only state.",
+      "line": 238
+    },
+    {
+      "text": "/// Frames can be drawn.",
+      "line": 240
+    },
+    {
+      "text": "/// The native surface is gone (Android `TerminateWindow`, browser context loss) but",
+      "line": 245
+    },
+    {
+      "text": "/// the device, pipelines, and atlas remain so `replace_surface` can resume without",
+      "line": 246
+    },
+    {
+      "text": "/// re-uploading cached textures.",
+      "line": 247
+    },
+    {
+      "text": "/// Released by `destroy`, or dropped for a device recovery that has not succeeded yet.",
+      "line": 249
+    },
+    {
+      "text": "/// Shared GPU context for device recovery coordination (unused on WASM).",
+      "line": 254
+    },
+    {
+      "text": "/// Compositor GPU hint for adapter selection (unused on WASM).",
+      "line": 257
+    },
+    {
+      "text": "/// Creates a new WgpuRenderer from raw window handles.",
+      "line": 289
+    },
+    {
+      "text": "///",
+      "line": 290
+    },
+    {
+      "text": "/// The `gpu_context` is a shared reference that coordinates GPU context across",
+      "line": 291
+    },
+    {
+      "text": "/// multiple windows. The first window to create a renderer will initialize the",
+      "line": 292
+    },
+    {
+      "text": "/// context; subsequent windows will share it.",
+      "line": 293
+    },
+    {
+      "text": "///",
+      "line": 294
+    },
+    {
+      "text": "/// # Safety",
+      "line": 295
+    },
+    {
+      "text": "/// The caller must ensure that the window handle remains valid for the lifetime",
+      "line": 296
+    },
+    {
+      "text": "/// of the returned renderer.",
+      "line": 297
+    },
+    {
+      "text": "// Fall back to the display handle already provided via InstanceDescriptor::display.",
+      "line": 313
+    },
+    {
+      "text": "// Use the existing context's instance if available, otherwise create a new one.",
+      "line": 318
+    },
+    {
+      "text": "// The surface must be created with the same instance that will be used for",
+      "line": 319
+    },
+    {
+      "text": "// adapter selection, otherwise wgpu will panic.",
+      "line": 320
+    },
+    {
+      "text": "// Safety: The caller guarantees that the window handle is valid for the",
+      "line": 327
+    },
+    {
+      "text": "// lifetime of this renderer. In practice, the RawWindow struct is created",
+      "line": 328
+    },
+    {
+      "text": "// from the native window handles and the surface is dropped before the window.",
+      "line": 329
+    },
+    {
+      "text": "/// Returns the surface configuration for `config`, along with the transparent and",
+      "line": 388
+    },
+    {
+      "text": "/// opaque alpha modes that the surface supports.",
+      "line": 389
+    },
+    {
+      "text": "// Adapter selection configures the surface with this same configuration when it",
+      "line": 499
+    },
+    {
+      "text": "// creates the context, so only configure it here when that did not happen.",
+      "line": 500
+    },
+    {
+      "text": "// Path tiles read their curves and paints too. The texture transport",
+      "line": 589
+    },
+    {
+      "text": "// reads all three from the one instance texture.",
+      "line": 590
+    },
+    {
+      "text": "// Diagnostic guard: verify the device actually has",
+      "line": 734
+    },
+    {
+      "text": "// DUAL_SOURCE_BLENDING. We have a crash report (ZED-5G1) where a",
+      "line": 735
+    },
+    {
+      "text": "// feature mismatch caused a wgpu-hal abort, but we haven't",
+      "line": 736
+    },
+    {
+      "text": "// identified the code path that produces the mismatch. This",
+      "line": 737
+    },
+    {
+      "text": "// guard prevents the crash and logs more evidence.",
+      "line": 738
+    },
+    {
+      "text": "// Remove this check once:",
+      "line": 739
+    },
+    {
+      "text": "// a) We find and fix the root cause, or",
+      "line": 740
+    },
+    {
+      "text": "// b) There are no reports of this warning appearing for some time.",
+      "line": 741
+    },
+    {
+      "text": "/// Records the new drawable size and reconfigures the surface when one is present.",
+      "line": 1001
+    },
+    {
+      "text": "/// The size is kept even without GPU resources so that recovery restores it.",
+      "line": 1002
+    },
+    {
+      "text": "/// Returns `None` once GPU resources have been released by `destroy` or a pending",
+      "line": 1073
+    },
+    {
+      "text": "/// device recovery.",
+      "line": 1074
+    },
+    {
+      "text": "// Bail out early if the surface has been unconfigured (e.g. during",
+      "line": 1101
+    },
+    {
+      "text": "// Android background/rotation transitions).  Attempting to acquire",
+      "line": 1102
+    },
+    {
+      "text": "// a texture from an unconfigured surface can block indefinitely on",
+      "line": 1103
+    },
+    {
+      "text": "// some drivers (Adreno).",
+      "line": 1104
+    },
+    {
+      "text": "// TBD. Does retrying more actually help?",
+      "line": 1119
+    },
+    {
+      "text": "// Textures must be destroyed before the surface can be reconfigured.",
+      "line": 1135
+    },
+    {
+      "text": "// The acquired texture is the authority on frame dimensions; the surface",
+      "line": 1153
+    },
+    {
+      "text": "// configuration is only a request.",
+      "line": 1154
+    },
+    {
+      "text": "// Queue writes are staged before encoding; flush them even if the frame fails.",
+      "line": 1364
+    },
+    {
+      "text": "// Quads are written first, so their instance indices are their",
+      "line": 1413
+    },
+    {
+      "text": "// indices in `scene.quads` on both transports, which the quad depths",
+      "line": 1414
+    },
+    {
+      "text": "// rely on.",
+      "line": 1415
+    },
+    {
+      "text": "// Quad shaders assign each quad its own depth.",
+      "line": 1461
+    },
+    {
+      "text": "// In every other batch type, the depth is fixed to the position of the quad cursor.",
+      "line": 1462
+    },
+    {
+      "text": "// Surfaces are macOS-only for video playback and are not",
+      "line": 1545
+    },
+    {
+      "text": "// implemented by the WGPU renderer.",
+      "line": 1546
+    },
+    {
+      "text": "// Native views are only composited by the Metal renderer.",
+      "line": 1548
+    },
+    {
+      "text": "// The atlas has released this texture; the batch belongs to a stale",
+      "line": 1736
+    },
+    {
+      "text": "// paint that will be replaced once its view re-renders.",
+      "line": 1737
+    },
+    {
+      "text": "/// The alignment of an allocation of `byte_len` bytes of `stride`-sized",
+      "line": 1761
+    },
+    {
+      "text": "/// records, and the bytes it takes up from that aligned offset.",
+      "line": 1762
+    },
+    {
+      "text": "// wgpu rejects zero-sized bindings, so empty primitive arrays still",
+      "line": 1764
+    },
+    {
+      "text": "// reserve the 16-byte minimum.",
+      "line": 1765
+    },
+    {
+      "text": "// The texture transport has no binding offset: the shader indexes",
+      "line": 1768
+    },
+    {
+      "text": "// the instance texture absolutely, so each allocation must start on",
+      "line": 1769
+    },
+    {
+      "text": "// a whole instance (a stride multiple) and a whole texel, and must",
+      "line": 1770
+    },
+    {
+      "text": "// end on a texel boundary so the zero padding of its final partial",
+      "line": 1771
+    },
+    {
+      "text": "// texel cannot overlap the next allocation.",
+      "line": 1772
+    },
+    {
+      "text": "/// The most space `instances` can take up, including alignment padding.",
+      "line": 1782
+    },
+    {
+      "text": "/// Grows the instance data up front if `size` more bytes won't fit, so the",
+      "line": 1790
+    },
+    {
+      "text": "/// allocations that follow land in the same buffer or texture.",
+      "line": 1791
+    },
+    {
+      "text": "// All three arrays are bound together, so they must not be split by a",
+      "line": 1888
+    },
+    {
+      "text": "// grow partway through.",
+      "line": 1889
+    },
+    {
+      "text": "// The capacity check in write_instance_binding should make this",
+      "line": 1959
+    },
+    {
+      "text": "// unreachable. Truncating silently would leave stale bytes in the",
+      "line": 1960
+    },
+    {
+      "text": "// texture and draw garbage for the remaining instances.",
+      "line": 1961
+    },
+    {
+      "text": "// Bind groups created earlier in the frame keep the previous buffer or",
+      "line": 2046
+    },
+    {
+      "text": "// texture alive, so allocations written before the grow remain valid;",
+      "line": 2047
+    },
+    {
+      "text": "// only subsequent writes land in the new allocation.",
+      "line": 2048
+    },
+    {
+      "text": "/// Mark the surface as unconfigured so rendering is skipped until a new",
+      "line": 2072
+    },
+    {
+      "text": "/// surface is provided via [`replace_surface`](Self::replace_surface).",
+      "line": 2073
+    },
+    {
+      "text": "///",
+      "line": 2074
+    },
+    {
+      "text": "/// This does **not** drop the renderer — the device, queue, atlas, and",
+      "line": 2075
+    },
+    {
+      "text": "/// pipelines stay alive.  Use this when the native window is destroyed",
+      "line": 2076
+    },
+    {
+      "text": "/// (e.g. Android `TerminateWindow`) but you intend to re-create the",
+      "line": 2077
+    },
+    {
+      "text": "/// surface later without losing cached atlas textures.",
+      "line": 2078
+    },
+    {
+      "text": "/// Replace the wgpu surface with a new one (e.g. after Android destroys",
+      "line": 2089
+    },
+    {
+      "text": "/// and recreates the native window).  Keeps the device, queue, atlas, and",
+      "line": 2090
+    },
+    {
+      "text": "/// all pipelines intact so cached `AtlasTextureId`s remain valid.",
+      "line": 2091
+    },
+    {
+      "text": "///",
+      "line": 2092
+    },
+    {
+      "text": "/// The `instance` **must** be the same [`wgpu::Instance`] that was used to",
+      "line": 2093
+    },
+    {
+      "text": "/// create the adapter and device (i.e. from the [`WgpuContext`]).  Using a",
+      "line": 2094
+    },
+    {
+      "text": "/// different instance will cause a \"Device does not exist\" panic because",
+      "line": 2095
+    },
+    {
+      "text": "/// the wgpu device is bound to its originating instance.",
+      "line": 2096
+    },
+    {
+      "text": "// Release surface-bound GPU resources eagerly so the underlying native",
+      "line": 2150
+    },
+    {
+      "text": "// window can be destroyed before the renderer itself is dropped.",
+      "line": 2151
+    },
+    {
+      "text": "/// Returns true if the GPU device was lost and recovery is needed.",
+      "line": 2155
+    },
+    {
+      "text": "/// Returns true if a redraw is needed because GPU state was cleared.",
+      "line": 2160
+    },
+    {
+      "text": "/// Calling this method clears the flag.",
+      "line": 2161
+    },
+    {
+      "text": "/// Recovers from a lost GPU device by recreating the renderer with a new context.",
+      "line": 2166
+    },
+    {
+      "text": "///",
+      "line": 2167
+    },
+    {
+      "text": "/// Call this after detecting `device_lost()` returns true.",
+      "line": 2168
+    },
+    {
+      "text": "///",
+      "line": 2169
+    },
+    {
+      "text": "/// This method coordinates recovery across multiple windows:",
+      "line": 2170
+    },
+    {
+      "text": "/// - The first window to call this will recreate the shared context",
+      "line": 2171
+    },
+    {
+      "text": "/// - Subsequent windows will adopt the already-recovered context",
+      "line": 2172
+    },
+    {
+      "text": "// Check if another window already recovered the context",
+      "line": 2180
+    },
+    {
+      "text": "// Drop old resources to release Arc<Device>/Arc<Queue> and GPU resources",
+      "line": 2202
+    },
+    {
+      "text": "// Wait briefly for the GPU driver to stabilize, then try to",
+      "line": 2206
+    },
+    {
+      "text": "// recreate the context without software renderers. If this fails",
+      "line": 2207
+    },
+    {
+      "text": "// the caller should request another frame and retry — the real GPU",
+      "line": 2208
+    },
+    {
+      "text": "// may need more time to come back (e.g. after suspend/resume).",
+      "line": 2209
+    },
+    {
+      "text": "// The device may be shared with earlier renderers; observe only errors raised from",
+      "line": 2292
+    },
+    {
+      "text": "// here on, including any while this renderer builds its pipelines.",
+      "line": 2293
+    },
+    {
+      "text": "/// Copies the current render target back to the CPU. Dimensions come from the",
+      "line": 2382
+    },
+    {
+      "text": "/// target texture itself, so the copy can never disagree with what was rendered.",
+      "line": 2383
+    },
+    {
+      "text": "// Fall back to the display handle already provided via InstanceDescriptor::display.",
+      "line": 2529
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 2573
+    }
+  ],
+  "production_lines": 2573,
+  "production_bytes": 96410,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 2574,
+      "end_line": 2900
+    }
+  ]
+}

@@ -1,0 +1,1647 @@
+{
+  "source": "crates/gpui_wgpu/src/wgpu_renderer.rs",
+  "comments": [
+    {
+      "source_line": 23,
+      "text": "/// Shader variant for backends with storage buffer support.",
+      "marker": "wgpu_renderer.rs:L23:C001",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L23: Shader variant for backends with storage buffer support.",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "shader_source"
+      ]
+    },
+    {
+      "source_line": 29,
+      "text": "/// Shader variant for adapters without storage buffers (WebGL2 and some OpenGL ES drivers).",
+      "marker": "wgpu_renderer.rs:L29:C002",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L29: Shader variant for adapters without storage buffers (WebGL2 and some OpenGL ES drivers).",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "shader_source"
+      ]
+    },
+    {
+      "source_line": 35,
+      "text": "/// Subpixel text rendering requires dual-source blending, so it gets its own variants.",
+      "marker": "wgpu_renderer.rs:L35:C003",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L35: Subpixel text rendering requires dual-source blending, so it gets its own variants.",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "shader_source"
+      ]
+    },
+    {
+      "source_line": 116,
+      "text": "/// Preferred presentation mode. When `Some`, the renderer will use this",
+      "marker": "wgpu_renderer.rs:L116:C004",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L116: Preferred presentation mode. When a present option, the renderer will use this",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "choose_surface_configuration"
+      ]
+    },
+    {
+      "source_line": 117,
+      "text": "/// mode if supported by the surface, falling back to `Fifo`.",
+      "marker": "wgpu_renderer.rs:L117:C005",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L117: mode if supported by the surface, falling back to `.fifo`.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "choose_surface_configuration"
+      ]
+    },
+    {
+      "source_line": 118,
+      "text": "/// When `None`, defaults to `Fifo` (VSync).",
+      "marker": "wgpu_renderer.rs:L118:C006",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L118: When `none`, defaults to `.fifo` (VSync).",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "choose_surface_configuration"
+      ]
+    },
+    {
+      "source_line": 119,
+      "text": "///",
+      "marker": "wgpu_renderer.rs:L119:C007",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L119:",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "choose_surface_configuration"
+      ]
+    },
+    {
+      "source_line": 120,
+      "text": "/// Mobile platforms may prefer `Mailbox` (triple-buffering) to avoid",
+      "marker": "wgpu_renderer.rs:L120:C008",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L120: Mobile platforms may prefer `.mailbox` (triple-buffering) to avoid",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "choose_surface_configuration"
+      ]
+    },
+    {
+      "source_line": 121,
+      "text": "/// blocking in `get_current_texture()` during lifecycle transitions.",
+      "marker": "wgpu_renderer.rs:L121:C009",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L121: blocking in `NativeApi.acquire_frame` during lifecycle transitions.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "choose_surface_configuration"
+      ]
+    },
+    {
+      "source_line": 139,
+      "text": "/// One frame allocation of instance data, ready to bind.",
+      "marker": "wgpu_renderer.rs:L139:C010",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L139: One frame allocation of instance data, ready to bind.",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.write_instance_binding"
+      ]
+    },
+    {
+      "source_line": 142,
+      "text": "/// Index of the allocation's first instance within the bound data. Always",
+      "marker": "wgpu_renderer.rs:L142:C011",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L142: Index of the allocation's first instance within the bound data. Always",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.write_instance_binding"
+      ]
+    },
+    {
+      "source_line": 143,
+      "text": "/// zero on the storage-buffer path, where the binding offset already",
+      "marker": "wgpu_renderer.rs:L143:C012",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L143: zero on the storage-buffer path, where the binding offset already",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.write_instance_binding"
+      ]
+    },
+    {
+      "source_line": 144,
+      "text": "/// positions the array; on the texture path the shader indexes the",
+      "marker": "wgpu_renderer.rs:L144:C013",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L144: positions the array; on the texture path the shader indexes the",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.write_instance_binding"
+      ]
+    },
+    {
+      "source_line": 145,
+      "text": "/// shared instance texture absolutely, so draws must offset their",
+      "marker": "wgpu_renderer.rs:L145:C014",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L145: shared instance texture absolutely, so draws must offset their",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.write_instance_binding"
+      ]
+    },
+    {
+      "source_line": 146,
+      "text": "/// instance (or vertex) ranges by this value.",
+      "marker": "wgpu_renderer.rs:L146:C015",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L146: instance (or vertex) ranges by this value.",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.write_instance_binding"
+      ]
+    },
+    {
+      "source_line": 156,
+      "text": "/// Where one array of instance data was written this frame.",
+      "marker": "wgpu_renderer.rs:L156:C016",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L156: Where one array of instance data was written this frame.",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.instance_allocation_layout"
+      ]
+    },
+    {
+      "source_line": 181,
+      "text": "/// Shared GPU context reference, used to coordinate device recovery across multiple windows.",
+      "marker": "wgpu_renderer.rs:L181:C017",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L181: Shared GPU context reference, used to coordinate device recovery across multiple windows.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer"
+      ]
+    },
+    {
+      "source_line": 186,
+      "text": "// Used when storage buffers are unavailable. A uint texture keeps the records available to",
+      "marker": "wgpu_renderer.rs:L186:C018",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L186: Used when storage buffers are unavailable. A uint texture keeps the records available to",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "create_instance_texture"
+      ]
+    },
+    {
+      "source_line": 187,
+      "text": "// both shader stages while preserving integer and floating-point bit patterns exactly.",
+      "marker": "wgpu_renderer.rs:L187:C019",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L187: both shader stages while preserving integer and floating-point bit patterns exactly.",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "create_instance_texture"
+      ]
+    },
+    {
+      "source_line": 196,
+      "text": "/// GPU resources that must be dropped together during device recovery.",
+      "marker": "wgpu_renderer.rs:L196:C020",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L196: GPU resources that must be dropped together during device recovery.",
+      "translated_v_file": "wgpurenderer/core.v",
+      "implementation_symbols": [
+        "new_renderer_core"
+      ]
+    },
+    {
+      "source_line": 228,
+      "text": "/// Read by the headless renderer to create its render target.",
+      "marker": "wgpu_renderer.rs:L228:C021",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L228: Read by the headless renderer to create its render target.",
+      "translated_v_file": "wgpurenderer/core.v",
+      "implementation_symbols": [
+        "new_renderer_core"
+      ]
+    },
+    {
+      "source_line": 237,
+      "text": "/// GPU resources of a windowed renderer. A surface is only ever configured against the",
+      "marker": "wgpu_renderer.rs:L237:C022",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L237: GPU resources of a windowed renderer. A surface is only ever configured against the",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer_internal",
+        "WgpuRenderer.unconfigure_surface",
+        "WgpuRenderer.destroy"
+      ]
+    },
+    {
+      "source_line": 238,
+      "text": "/// device that owns `core`, so it cannot outlive it: there is no surface-only state.",
+      "marker": "wgpu_renderer.rs:L238:C023",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L238: device that owns `core`, so it cannot outlive it: there is no surface-only state.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer_internal",
+        "WgpuRenderer.unconfigure_surface",
+        "WgpuRenderer.destroy"
+      ]
+    },
+    {
+      "source_line": 240,
+      "text": "/// Frames can be drawn.",
+      "marker": "wgpu_renderer.rs:L240:C024",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L240: Frames can be drawn.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer_internal",
+        "WgpuRenderer.unconfigure_surface",
+        "WgpuRenderer.destroy"
+      ]
+    },
+    {
+      "source_line": 245,
+      "text": "/// The native surface is gone (Android `TerminateWindow`, browser context loss) but",
+      "marker": "wgpu_renderer.rs:L245:C025",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L245: The native surface is gone (Android `TerminateWindow`, browser context loss) but",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer_internal",
+        "WgpuRenderer.unconfigure_surface",
+        "WgpuRenderer.destroy"
+      ]
+    },
+    {
+      "source_line": 246,
+      "text": "/// the device, pipelines, and atlas remain so `replace_surface` can resume without",
+      "marker": "wgpu_renderer.rs:L246:C026",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L246: the device, pipelines, and atlas remain so `WgpuRenderer.replace_surface` can resume without",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer_internal",
+        "WgpuRenderer.unconfigure_surface",
+        "WgpuRenderer.destroy"
+      ]
+    },
+    {
+      "source_line": 247,
+      "text": "/// re-uploading cached textures.",
+      "marker": "wgpu_renderer.rs:L247:C027",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L247: re-uploading cached textures.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer_internal",
+        "WgpuRenderer.unconfigure_surface",
+        "WgpuRenderer.destroy"
+      ]
+    },
+    {
+      "source_line": 249,
+      "text": "/// Released by `destroy`, or dropped for a device recovery that has not succeeded yet.",
+      "marker": "wgpu_renderer.rs:L249:C028",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L249: Released by `WgpuRenderer.destroy`, or dropped for a device recovery that has not succeeded yet.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer_internal",
+        "WgpuRenderer.unconfigure_surface",
+        "WgpuRenderer.destroy"
+      ]
+    },
+    {
+      "source_line": 254,
+      "text": "/// Shared GPU context for device recovery coordination (unused on WASM).",
+      "marker": "wgpu_renderer.rs:L254:C029",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L254: Shared GPU context for device recovery coordination (unused on WASM).",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer_internal",
+        "WgpuRenderer.unconfigure_surface",
+        "WgpuRenderer.destroy"
+      ]
+    },
+    {
+      "source_line": 257,
+      "text": "/// Compositor GPU hint for adapter selection (unused on WASM).",
+      "marker": "wgpu_renderer.rs:L257:C030",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L257: Compositor GPU hint for adapter selection (unused on WASM).",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer_internal",
+        "WgpuRenderer.unconfigure_surface",
+        "WgpuRenderer.destroy"
+      ]
+    },
+    {
+      "source_line": 289,
+      "text": "/// Creates a new WgpuRenderer from raw window handles.",
+      "marker": "wgpu_renderer.rs:L289:C031",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L289: Creates a new WgpuRenderer from raw window handles.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 290,
+      "text": "///",
+      "marker": "wgpu_renderer.rs:L290:C032",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L290:",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 291,
+      "text": "/// The `gpu_context` is a shared reference that coordinates GPU context across",
+      "marker": "wgpu_renderer.rs:L291:C033",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L291: The `gpu_context` is a shared reference that coordinates GPU context across",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 292,
+      "text": "/// multiple windows. The first window to create a renderer will initialize the",
+      "marker": "wgpu_renderer.rs:L292:C034",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L292: multiple windows. The first window to create a renderer will initialize the",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 293,
+      "text": "/// context; subsequent windows will share it.",
+      "marker": "wgpu_renderer.rs:L293:C035",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L293: context; subsequent windows will share it.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 294,
+      "text": "///",
+      "marker": "wgpu_renderer.rs:L294:C036",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L294:",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 295,
+      "text": "/// # Safety",
+      "marker": "wgpu_renderer.rs:L295:C037",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L295: # Safety",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 296,
+      "text": "/// The caller must ensure that the window handle remains valid for the lifetime",
+      "marker": "wgpu_renderer.rs:L296:C038",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L296: The caller must ensure that the window handle remains valid for the lifetime",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 297,
+      "text": "/// of the returned renderer.",
+      "marker": "wgpu_renderer.rs:L297:C039",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L297: of the returned renderer.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 313,
+      "text": "// Fall back to the display handle already provided via InstanceDescriptor::display.",
+      "marker": "wgpu_renderer.rs:L313:C040",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L313: Fall back to the display handle already provided via InstanceDescriptor::display.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 318,
+      "text": "// Use the existing context's instance if available, otherwise create a new one.",
+      "marker": "wgpu_renderer.rs:L318:C041",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L318: Use the existing context's instance if available, otherwise create a new one.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 319,
+      "text": "// The surface must be created with the same instance that will be used for",
+      "marker": "wgpu_renderer.rs:L319:C042",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L319: The surface must be created with the same instance that will be used for",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 320,
+      "text": "// adapter selection, otherwise wgpu will panic.",
+      "marker": "wgpu_renderer.rs:L320:C043",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L320: adapter selection, otherwise wgpu will panic.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 327,
+      "text": "// Safety: The caller guarantees that the window handle is valid for the",
+      "marker": "wgpu_renderer.rs:L327:C044",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L327: Safety: The caller guarantees that the window handle is valid for the",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 328,
+      "text": "// lifetime of this renderer. In practice, the RawWindow struct is created",
+      "marker": "wgpu_renderer.rs:L328:C045",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L328: lifetime of this renderer. In practice, the RawWindow struct is created",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 329,
+      "text": "// from the native window handles and the surface is dropped before the window.",
+      "marker": "wgpu_renderer.rs:L329:C046",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L329: from the native window handles and the surface is dropped before the window.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer",
+        "context_instance",
+        "context_for_surface"
+      ]
+    },
+    {
+      "source_line": 388,
+      "text": "/// Returns the surface configuration for `config`, along with the transparent and",
+      "marker": "wgpu_renderer.rs:L388:C047",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L388: Returns the surface configuration for `config`, along with the transparent and",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "surface_configuration",
+        "choose_surface_configuration",
+        "pick_alpha_mode"
+      ]
+    },
+    {
+      "source_line": 389,
+      "text": "/// opaque alpha modes that the surface supports.",
+      "marker": "wgpu_renderer.rs:L389:C048",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L389: opaque alpha modes that the surface supports.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "surface_configuration",
+        "choose_surface_configuration",
+        "pick_alpha_mode"
+      ]
+    },
+    {
+      "source_line": 499,
+      "text": "// Adapter selection configures the surface with this same configuration when it",
+      "marker": "wgpu_renderer.rs:L499:C049",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L499: Adapter selection configures the surface with this same configuration when it",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer_internal"
+      ]
+    },
+    {
+      "source_line": 500,
+      "text": "// creates the context, so only configure it here when that did not happen.",
+      "marker": "wgpu_renderer.rs:L500:C050",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L500: creates the context, so only configure it here when that did not happen.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "new_renderer_internal"
+      ]
+    },
+    {
+      "source_line": 589,
+      "text": "// Path tiles read their curves and paints too. The texture transport",
+      "marker": "wgpu_renderer.rs:L589:C051",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L589: Path tiles read their curves and paints too. The texture transport",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "create_bind_group_layouts"
+      ]
+    },
+    {
+      "source_line": 590,
+      "text": "// reads all three from the one instance texture.",
+      "marker": "wgpu_renderer.rs:L590:C052",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L590: reads all three from the one instance texture.",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "create_bind_group_layouts"
+      ]
+    },
+    {
+      "source_line": 734,
+      "text": "// Diagnostic guard: verify the device actually has",
+      "marker": "wgpu_renderer.rs:L734:C053",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L734: Diagnostic guard: verify the device actually has",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "create_pipelines",
+        "create_pipeline",
+        "shader_source"
+      ]
+    },
+    {
+      "source_line": 735,
+      "text": "// DUAL_SOURCE_BLENDING. We have a crash report (ZED-5G1) where a",
+      "marker": "wgpu_renderer.rs:L735:C054",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L735: DUAL_SOURCE_BLENDING. We have a crash report (ZED-5G1) where a",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "create_pipelines",
+        "create_pipeline",
+        "shader_source"
+      ]
+    },
+    {
+      "source_line": 736,
+      "text": "// feature mismatch caused a wgpu-hal abort, but we haven't",
+      "marker": "wgpu_renderer.rs:L736:C055",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L736: feature mismatch caused a wgpu-hal abort, but we haven't",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "create_pipelines",
+        "create_pipeline",
+        "shader_source"
+      ]
+    },
+    {
+      "source_line": 737,
+      "text": "// identified the code path that produces the mismatch. This",
+      "marker": "wgpu_renderer.rs:L737:C056",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L737: identified the code path that produces the mismatch. This",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "create_pipelines",
+        "create_pipeline",
+        "shader_source"
+      ]
+    },
+    {
+      "source_line": 738,
+      "text": "// guard prevents the crash and logs more evidence.",
+      "marker": "wgpu_renderer.rs:L738:C057",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L738: guard prevents the crash and logs more evidence.",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "create_pipelines",
+        "create_pipeline",
+        "shader_source"
+      ]
+    },
+    {
+      "source_line": 739,
+      "text": "// Remove this check once:",
+      "marker": "wgpu_renderer.rs:L739:C058",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L739: Remove this check once:",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "create_pipelines",
+        "create_pipeline",
+        "shader_source"
+      ]
+    },
+    {
+      "source_line": 740,
+      "text": "// a) We find and fix the root cause, or",
+      "marker": "wgpu_renderer.rs:L740:C059",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L740: a) We find and fix the root cause, or",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "create_pipelines",
+        "create_pipeline",
+        "shader_source"
+      ]
+    },
+    {
+      "source_line": 741,
+      "text": "// b) There are no reports of this warning appearing for some time.",
+      "marker": "wgpu_renderer.rs:L741:C060",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L741: b) There are no reports of this warning appearing for some time.",
+      "translated_v_file": "wgpurenderer/pipelines.v",
+      "implementation_symbols": [
+        "create_pipelines",
+        "create_pipeline",
+        "shader_source"
+      ]
+    },
+    {
+      "source_line": 1001,
+      "text": "/// Records the new drawable size and reconfigures the surface when one is present.",
+      "marker": "wgpu_renderer.rs:L1001:C061",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1001: Records the new drawable size and reconfigures the surface when one is present.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.update_drawable_size"
+      ]
+    },
+    {
+      "source_line": 1002,
+      "text": "/// The size is kept even without GPU resources so that recovery restores it.",
+      "marker": "wgpu_renderer.rs:L1002:C062",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1002: The size is kept even without GPU resources so that recovery restores it.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.update_drawable_size"
+      ]
+    },
+    {
+      "source_line": 1073,
+      "text": "/// Returns `None` once GPU resources have been released by `destroy` or a pending",
+      "marker": "wgpu_renderer.rs:L1073:C063",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1073: Returns `none` once GPU resources have been released by `WgpuRenderer.destroy` or a pending",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.gpu_specs"
+      ]
+    },
+    {
+      "source_line": 1074,
+      "text": "/// device recovery.",
+      "marker": "wgpu_renderer.rs:L1074:C064",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1074: device recovery.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.gpu_specs"
+      ]
+    },
+    {
+      "source_line": 1101,
+      "text": "// Bail out early if the surface has been unconfigured (e.g. during",
+      "marker": "wgpu_renderer.rs:L1101:C065",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1101: Bail out early if the surface has been unconfigured (e.g. during",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.draw"
+      ]
+    },
+    {
+      "source_line": 1102,
+      "text": "// Android background/rotation transitions).  Attempting to acquire",
+      "marker": "wgpu_renderer.rs:L1102:C066",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1102: Android background/rotation transitions).  Attempting to acquire",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.draw"
+      ]
+    },
+    {
+      "source_line": 1103,
+      "text": "// a texture from an unconfigured surface can block indefinitely on",
+      "marker": "wgpu_renderer.rs:L1103:C067",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1103: a texture from an unconfigured surface can block indefinitely on",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.draw"
+      ]
+    },
+    {
+      "source_line": 1104,
+      "text": "// some drivers (Adreno).",
+      "marker": "wgpu_renderer.rs:L1104:C068",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1104: some drivers (Adreno).",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.draw"
+      ]
+    },
+    {
+      "source_line": 1119,
+      "text": "// TBD. Does retrying more actually help?",
+      "marker": "wgpu_renderer.rs:L1119:C069",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1119: TBD. Does retrying more actually help?",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.draw"
+      ]
+    },
+    {
+      "source_line": 1135,
+      "text": "// Textures must be destroyed before the surface can be reconfigured.",
+      "marker": "wgpu_renderer.rs:L1135:C070",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1135: Textures must be destroyed before the surface can be reconfigured.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.draw"
+      ]
+    },
+    {
+      "source_line": 1153,
+      "text": "// The acquired texture is the authority on frame dimensions; the surface",
+      "marker": "wgpu_renderer.rs:L1153:C071",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1153: The acquired texture is the authority on frame dimensions; the surface",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.draw"
+      ]
+    },
+    {
+      "source_line": 1154,
+      "text": "// configuration is only a request.",
+      "marker": "wgpu_renderer.rs:L1154:C072",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1154: configuration is only a request.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.draw"
+      ]
+    },
+    {
+      "source_line": 1364,
+      "text": "// Queue writes are staged before encoding; flush them even if the frame fails.",
+      "marker": "wgpu_renderer.rs:L1364:C073",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1364: Queue writes are staged before encoding; flush them even if the frame fails.",
+      "translated_v_file": "wgpurenderer/render.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.render_frame",
+        "gamma_params_bytes"
+      ]
+    },
+    {
+      "source_line": 1413,
+      "text": "// Quads are written first, so their instance indices are their",
+      "marker": "wgpu_renderer.rs:L1413:C074",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1413: Quads are written first, so their instance indices are their",
+      "translated_v_file": "wgpurenderer/render.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.record_frame",
+        "WgpuRendererCore.record_batches",
+        "global_params_bytes"
+      ]
+    },
+    {
+      "source_line": 1414,
+      "text": "// indices in `scene.quads` on both transports, which the quad depths",
+      "marker": "wgpu_renderer.rs:L1414:C075",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1414: indices in `scene.quads` POD records on both transports, which the quad depths",
+      "translated_v_file": "wgpurenderer/render.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.record_frame",
+        "WgpuRendererCore.record_batches",
+        "global_params_bytes"
+      ]
+    },
+    {
+      "source_line": 1415,
+      "text": "// rely on.",
+      "marker": "wgpu_renderer.rs:L1415:C076",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1415: rely on.",
+      "translated_v_file": "wgpurenderer/render.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.record_frame",
+        "WgpuRendererCore.record_batches",
+        "global_params_bytes"
+      ]
+    },
+    {
+      "source_line": 1461,
+      "text": "// Quad shaders assign each quad its own depth.",
+      "marker": "wgpu_renderer.rs:L1461:C077",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1461: Quad shaders assign each quad its own depth.",
+      "translated_v_file": "wgpurenderer/render.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.record_frame",
+        "WgpuRendererCore.record_batches",
+        "global_params_bytes"
+      ]
+    },
+    {
+      "source_line": 1462,
+      "text": "// In every other batch type, the depth is fixed to the position of the quad cursor.",
+      "marker": "wgpu_renderer.rs:L1462:C078",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1462: In every other batch type, the depth is fixed to the position of the quad cursor.",
+      "translated_v_file": "wgpurenderer/render.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.record_frame",
+        "WgpuRendererCore.record_batches",
+        "global_params_bytes"
+      ]
+    },
+    {
+      "source_line": 1545,
+      "text": "// Surfaces are macOS-only for video playback and are not",
+      "marker": "wgpu_renderer.rs:L1545:C079",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1545: Surfaces are macOS-only for video playback and are not",
+      "translated_v_file": "wgpurenderer/render.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.record_frame",
+        "WgpuRendererCore.record_batches",
+        "global_params_bytes"
+      ]
+    },
+    {
+      "source_line": 1546,
+      "text": "// implemented by the WGPU renderer.",
+      "marker": "wgpu_renderer.rs:L1546:C080",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1546: implemented by the WGPU renderer.",
+      "translated_v_file": "wgpurenderer/render.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.record_frame",
+        "WgpuRendererCore.record_batches",
+        "global_params_bytes"
+      ]
+    },
+    {
+      "source_line": 1548,
+      "text": "// Native views are only composited by the Metal renderer.",
+      "marker": "wgpu_renderer.rs:L1548:C081",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1548: Native views are only composited by the Metal renderer.",
+      "translated_v_file": "wgpurenderer/render.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.record_frame",
+        "WgpuRendererCore.record_batches",
+        "global_params_bytes"
+      ]
+    },
+    {
+      "source_line": 1736,
+      "text": "// The atlas has released this texture; the batch belongs to a stale",
+      "marker": "wgpu_renderer.rs:L1736:C082",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1736: The atlas has released this texture; the batch belongs to a stale",
+      "translated_v_file": "wgpurenderer/render.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.draw_sprites"
+      ]
+    },
+    {
+      "source_line": 1737,
+      "text": "// paint that will be replaced once its view re-renders.",
+      "marker": "wgpu_renderer.rs:L1737:C083",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1737: paint that will be replaced once its view re-renders.",
+      "translated_v_file": "wgpurenderer/render.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.draw_sprites"
+      ]
+    },
+    {
+      "source_line": 1761,
+      "text": "/// The alignment of an allocation of `byte_len` bytes of `stride`-sized",
+      "marker": "wgpu_renderer.rs:L1761:C084",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1761: The alignment of an allocation of `byte_len` bytes of `stride`-sized",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.instance_allocation_layout"
+      ]
+    },
+    {
+      "source_line": 1762,
+      "text": "/// records, and the bytes it takes up from that aligned offset.",
+      "marker": "wgpu_renderer.rs:L1762:C085",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1762: records, and the bytes it takes up from that aligned offset.",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.instance_allocation_layout"
+      ]
+    },
+    {
+      "source_line": 1764,
+      "text": "// wgpu rejects zero-sized bindings, so empty primitive arrays still",
+      "marker": "wgpu_renderer.rs:L1764:C086",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1764: wgpu rejects zero-sized bindings, so empty primitive arrays still",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.instance_allocation_layout"
+      ]
+    },
+    {
+      "source_line": 1765,
+      "text": "// reserve the 16-byte minimum.",
+      "marker": "wgpu_renderer.rs:L1765:C087",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1765: reserve the 16-byte minimum.",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.instance_allocation_layout"
+      ]
+    },
+    {
+      "source_line": 1768,
+      "text": "// The texture transport has no binding offset: the shader indexes",
+      "marker": "wgpu_renderer.rs:L1768:C088",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1768: The texture transport has no binding offset: the shader indexes",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.instance_allocation_layout"
+      ]
+    },
+    {
+      "source_line": 1769,
+      "text": "// the instance texture absolutely, so each allocation must start on",
+      "marker": "wgpu_renderer.rs:L1769:C089",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1769: the instance texture absolutely, so each allocation must start on",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.instance_allocation_layout"
+      ]
+    },
+    {
+      "source_line": 1770,
+      "text": "// a whole instance (a stride multiple) and a whole texel, and must",
+      "marker": "wgpu_renderer.rs:L1770:C090",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1770: a whole instance (a stride multiple) and a whole texel, and must",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.instance_allocation_layout"
+      ]
+    },
+    {
+      "source_line": 1771,
+      "text": "// end on a texel boundary so the zero padding of its final partial",
+      "marker": "wgpu_renderer.rs:L1771:C091",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1771: end on a texel boundary so the zero padding of its final partial",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.instance_allocation_layout"
+      ]
+    },
+    {
+      "source_line": 1772,
+      "text": "// texel cannot overlap the next allocation.",
+      "marker": "wgpu_renderer.rs:L1772:C092",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1772: texel cannot overlap the next allocation.",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.instance_allocation_layout"
+      ]
+    },
+    {
+      "source_line": 1782,
+      "text": "/// The most space `instances` can take up, including alignment padding.",
+      "marker": "wgpu_renderer.rs:L1782:C093",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1782: The most space `instances` can take up, including alignment padding.",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.instance_allocation_bound"
+      ]
+    },
+    {
+      "source_line": 1790,
+      "text": "/// Grows the instance data up front if `size` more bytes won't fit, so the",
+      "marker": "wgpu_renderer.rs:L1790:C094",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1790: Grows the instance data up front if `size` more bytes won't fit, so the",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.reserve_instance_data"
+      ]
+    },
+    {
+      "source_line": 1791,
+      "text": "/// allocations that follow land in the same buffer or texture.",
+      "marker": "wgpu_renderer.rs:L1791:C095",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1791: allocations that follow land in the same buffer or texture.",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.reserve_instance_data"
+      ]
+    },
+    {
+      "source_line": 1888,
+      "text": "// All three arrays are bound together, so they must not be split by a",
+      "marker": "wgpu_renderer.rs:L1888:C096",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1888: All three arrays are bound together, so they must not be split by a",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.write_path_tiles"
+      ]
+    },
+    {
+      "source_line": 1889,
+      "text": "// grow partway through.",
+      "marker": "wgpu_renderer.rs:L1889:C097",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1889: grow partway through.",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.write_path_tiles"
+      ]
+    },
+    {
+      "source_line": 1959,
+      "text": "// The capacity check in write_instance_binding should make this",
+      "marker": "wgpu_renderer.rs:L1959:C098",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1959: The capacity check in write_instance_binding should make this",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "write_instance_texture"
+      ]
+    },
+    {
+      "source_line": 1960,
+      "text": "// unreachable. Truncating silently would leave stale bytes in the",
+      "marker": "wgpu_renderer.rs:L1960:C099",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1960: unreachable. Truncating silently would leave stale bytes in the",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "write_instance_texture"
+      ]
+    },
+    {
+      "source_line": 1961,
+      "text": "// texture and draw garbage for the remaining instances.",
+      "marker": "wgpu_renderer.rs:L1961:C100",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L1961: texture and draw garbage for the remaining instances.",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "write_instance_texture"
+      ]
+    },
+    {
+      "source_line": 2046,
+      "text": "// Bind groups created earlier in the frame keep the previous buffer or",
+      "marker": "wgpu_renderer.rs:L2046:C101",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2046: Bind groups created earlier in the frame keep the previous buffer or",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.grow_instance_data"
+      ]
+    },
+    {
+      "source_line": 2047,
+      "text": "// texture alive, so allocations written before the grow remain valid;",
+      "marker": "wgpu_renderer.rs:L2047:C102",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2047: texture alive, so allocations written before the grow remain valid;",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.grow_instance_data"
+      ]
+    },
+    {
+      "source_line": 2048,
+      "text": "// only subsequent writes land in the new allocation.",
+      "marker": "wgpu_renderer.rs:L2048:C103",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2048: only subsequent writes land in the new allocation.",
+      "translated_v_file": "wgpurenderer/instances.v",
+      "implementation_symbols": [
+        "WgpuRendererCore.grow_instance_data"
+      ]
+    },
+    {
+      "source_line": 2072,
+      "text": "/// Mark the surface as unconfigured so rendering is skipped until a new",
+      "marker": "wgpu_renderer.rs:L2072:C104",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2072: Mark the surface as unconfigured so rendering is skipped until a new",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.unconfigure_surface"
+      ]
+    },
+    {
+      "source_line": 2073,
+      "text": "/// surface is provided via [`replace_surface`](Self::replace_surface).",
+      "marker": "wgpu_renderer.rs:L2073:C105",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2073: surface is provided via `WgpuRenderer.replace_surface`.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.unconfigure_surface"
+      ]
+    },
+    {
+      "source_line": 2074,
+      "text": "///",
+      "marker": "wgpu_renderer.rs:L2074:C106",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2074:",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.unconfigure_surface"
+      ]
+    },
+    {
+      "source_line": 2075,
+      "text": "/// This does **not** drop the renderer — the device, queue, atlas, and",
+      "marker": "wgpu_renderer.rs:L2075:C107",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2075: This does **not** drop the renderer — the device, queue, atlas, and",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.unconfigure_surface"
+      ]
+    },
+    {
+      "source_line": 2076,
+      "text": "/// pipelines stay alive.  Use this when the native window is destroyed",
+      "marker": "wgpu_renderer.rs:L2076:C108",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2076: pipelines stay alive.  Use this when the native window is destroyed",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.unconfigure_surface"
+      ]
+    },
+    {
+      "source_line": 2077,
+      "text": "/// (e.g. Android `TerminateWindow`) but you intend to re-create the",
+      "marker": "wgpu_renderer.rs:L2077:C109",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2077: (e.g. Android `TerminateWindow`) but you intend to re-create the",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.unconfigure_surface"
+      ]
+    },
+    {
+      "source_line": 2078,
+      "text": "/// surface later without losing cached atlas textures.",
+      "marker": "wgpu_renderer.rs:L2078:C110",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2078: surface later without losing cached atlas textures.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.unconfigure_surface"
+      ]
+    },
+    {
+      "source_line": 2089,
+      "text": "/// Replace the wgpu surface with a new one (e.g. after Android destroys",
+      "marker": "wgpu_renderer.rs:L2089:C111",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2089: Replace the wgpu surface with a new one (e.g. after Android destroys",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.replace_surface"
+      ]
+    },
+    {
+      "source_line": 2090,
+      "text": "/// and recreates the native window).  Keeps the device, queue, atlas, and",
+      "marker": "wgpu_renderer.rs:L2090:C112",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2090: and recreates the native window).  Keeps the device, queue, atlas, and",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.replace_surface"
+      ]
+    },
+    {
+      "source_line": 2091,
+      "text": "/// all pipelines intact so cached `AtlasTextureId`s remain valid.",
+      "marker": "wgpu_renderer.rs:L2091:C113",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2091: all pipelines intact so cached `AtlasTextureId`s remain valid.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.replace_surface"
+      ]
+    },
+    {
+      "source_line": 2092,
+      "text": "///",
+      "marker": "wgpu_renderer.rs:L2092:C114",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2092:",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.replace_surface"
+      ]
+    },
+    {
+      "source_line": 2093,
+      "text": "/// The `instance` **must** be the same [`wgpu::Instance`] that was used to",
+      "marker": "wgpu_renderer.rs:L2093:C115",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2093: The `instance` **must** be the same `Resource` of kind `.instance` that was used to",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.replace_surface"
+      ]
+    },
+    {
+      "source_line": 2094,
+      "text": "/// create the adapter and device (i.e. from the [`WgpuContext`]).  Using a",
+      "marker": "wgpu_renderer.rs:L2094:C116",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2094: create the adapter and device (i.e. from the `WgpuContext`).  Using a",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.replace_surface"
+      ]
+    },
+    {
+      "source_line": 2095,
+      "text": "/// different instance will cause a \"Device does not exist\" panic because",
+      "marker": "wgpu_renderer.rs:L2095:C117",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2095: different instance will cause a \"Device does not exist\" panic because",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.replace_surface"
+      ]
+    },
+    {
+      "source_line": 2096,
+      "text": "/// the wgpu device is bound to its originating instance.",
+      "marker": "wgpu_renderer.rs:L2096:C118",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2096: the wgpu device is bound to its originating instance.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.replace_surface"
+      ]
+    },
+    {
+      "source_line": 2150,
+      "text": "// Release surface-bound GPU resources eagerly so the underlying native",
+      "marker": "wgpu_renderer.rs:L2150:C119",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2150: Release surface-bound GPU resources eagerly so the underlying native",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.destroy"
+      ]
+    },
+    {
+      "source_line": 2151,
+      "text": "// window can be destroyed before the renderer itself is dropped.",
+      "marker": "wgpu_renderer.rs:L2151:C120",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2151: window can be destroyed before the renderer itself is dropped.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.destroy"
+      ]
+    },
+    {
+      "source_line": 2155,
+      "text": "/// Returns true if the GPU device was lost and recovery is needed.",
+      "marker": "wgpu_renderer.rs:L2155:C121",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2155: Returns true if the GPU device was lost and recovery is needed.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.device_lost"
+      ]
+    },
+    {
+      "source_line": 2160,
+      "text": "/// Returns true if a redraw is needed because GPU state was cleared.",
+      "marker": "wgpu_renderer.rs:L2160:C122",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2160: Returns true if a redraw is needed because GPU state was cleared.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.needs_redraw"
+      ]
+    },
+    {
+      "source_line": 2161,
+      "text": "/// Calling this method clears the flag.",
+      "marker": "wgpu_renderer.rs:L2161:C123",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2161: Calling this method clears the flag.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.needs_redraw"
+      ]
+    },
+    {
+      "source_line": 2166,
+      "text": "/// Recovers from a lost GPU device by recreating the renderer with a new context.",
+      "marker": "wgpu_renderer.rs:L2166:C124",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2166: Recovers from a lost GPU device by recreating the renderer with a new context.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2167,
+      "text": "///",
+      "marker": "wgpu_renderer.rs:L2167:C125",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2167:",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2168,
+      "text": "/// Call this after detecting `device_lost()` returns true.",
+      "marker": "wgpu_renderer.rs:L2168:C126",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2168: Call this after detecting `device_lost()` returns true.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2169,
+      "text": "///",
+      "marker": "wgpu_renderer.rs:L2169:C127",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2169:",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2170,
+      "text": "/// This method coordinates recovery across multiple windows:",
+      "marker": "wgpu_renderer.rs:L2170:C128",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2170: This method coordinates recovery across multiple windows:",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2171,
+      "text": "/// - The first window to call this will recreate the shared context",
+      "marker": "wgpu_renderer.rs:L2171:C129",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2171: - The first window to call this will recreate the shared context",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2172,
+      "text": "/// - Subsequent windows will adopt the already-recovered context",
+      "marker": "wgpu_renderer.rs:L2172:C130",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2172: - Subsequent windows will adopt the already-recovered context",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2180,
+      "text": "// Check if another window already recovered the context",
+      "marker": "wgpu_renderer.rs:L2180:C131",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2180: Check if another window already recovered the context",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2202,
+      "text": "// Drop old resources to release Arc<Device>/Arc<Queue> and GPU resources",
+      "marker": "wgpu_renderer.rs:L2202:C132",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2202: Drop old resources to release shared device and queue Resource owners and GPU resources",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2206,
+      "text": "// Wait briefly for the GPU driver to stabilize, then try to",
+      "marker": "wgpu_renderer.rs:L2206:C133",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2206: Wait briefly for the GPU driver to stabilize, then try to",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2207,
+      "text": "// recreate the context without software renderers. If this fails",
+      "marker": "wgpu_renderer.rs:L2207:C134",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2207: recreate the context without software renderers. If this fails",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2208,
+      "text": "// the caller should request another frame and retry — the real GPU",
+      "marker": "wgpu_renderer.rs:L2208:C135",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2208: the caller should request another frame and retry — the real GPU",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2209,
+      "text": "// may need more time to come back (e.g. after suspend/resume).",
+      "marker": "wgpu_renderer.rs:L2209:C136",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2209: may need more time to come back (e.g. after suspend/resume).",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "WgpuRenderer.recover"
+      ]
+    },
+    {
+      "source_line": 2292,
+      "text": "// The device may be shared with earlier renderers; observe only errors raised from",
+      "marker": "wgpu_renderer.rs:L2292:C137",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2292: The device may be shared with earlier renderers; observe only errors raised from",
+      "translated_v_file": "wgpurenderer/headless.v",
+      "implementation_symbols": [
+        "new_headless_renderer"
+      ]
+    },
+    {
+      "source_line": 2293,
+      "text": "// here on, including any while this renderer builds its pipelines.",
+      "marker": "wgpu_renderer.rs:L2293:C138",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2293: here on, including any while this renderer builds its pipelines.",
+      "translated_v_file": "wgpurenderer/headless.v",
+      "implementation_symbols": [
+        "new_headless_renderer"
+      ]
+    },
+    {
+      "source_line": 2382,
+      "text": "/// Copies the current render target back to the CPU. Dimensions come from the",
+      "marker": "wgpu_renderer.rs:L2382:C139",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2382: Copies the current render target back to the CPU. Dimensions come from the",
+      "translated_v_file": "wgpurenderer/headless.v",
+      "implementation_symbols": [
+        "WgpuHeadlessRenderer.read_image",
+        "readback_layout",
+        "unpack_image"
+      ]
+    },
+    {
+      "source_line": 2383,
+      "text": "/// target texture itself, so the copy can never disagree with what was rendered.",
+      "marker": "wgpu_renderer.rs:L2383:C140",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2383: target texture itself, so the copy can never disagree with what was rendered.",
+      "translated_v_file": "wgpurenderer/headless.v",
+      "implementation_symbols": [
+        "WgpuHeadlessRenderer.read_image",
+        "readback_layout",
+        "unpack_image"
+      ]
+    },
+    {
+      "source_line": 2529,
+      "text": "// Fall back to the display handle already provided via InstanceDescriptor::display.",
+      "marker": "wgpu_renderer.rs:L2529:C141",
+      "v_file": "wgpurenderer/source_comments.v",
+      "translated_comment": "// Source L2529: Fall back to the display handle already provided via InstanceDescriptor::display.",
+      "translated_v_file": "wgpurenderer/surface.v",
+      "implementation_symbols": [
+        "create_surface"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "module": "wgpurenderer",
+  "upstream_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "v_commit": "58cece9a8099580f3df35101b5d5208a4a884497",
+  "compiler_modified": false,
+  "mode": "-ownership -gc none",
+  "full_declaration_build": {
+    "command": "bash scripts/build_ranks_89_97.sh wgpurenderer",
+    "no_skip_unused": true,
+    "status": "passed"
+  },
+  "source_audit": {
+    "command": "python3 scripts/audit_ranks_89_97.py /path/to/pinned/zed --module wgpurenderer",
+    "functions": 61,
+    "comments": 141,
+    "macros": 62,
+    "closures": 41,
+    "derives": 4,
+    "async_blocks": 0,
+    "status": "passed"
+  },
+  "behavior": {
+    "command": "bash scripts/test_wgpu_renderer.sh",
+    "groups": [
+      "test_surface_configuration_preferences_and_fallbacks",
+      "test_shader_variants_layouts_pipelines_and_environment",
+      "test_storage_growth_retains_old_allocation_until_binding_is_dropped",
+      "test_texture_alignment_padding_rows_and_limits",
+      "test_render_order_depth_atlas_generations_and_real_frame_dimensions",
+      "test_surface_state_drop_order_errors_and_recovery",
+      "test_headless_readback_padding_bgra_reuse_and_error_propagation",
+      "test_failed_frame_flushes_staged_queue_writes",
+      "test_final_owners_release_every_native_reference_once"
+    ],
+    "status": "passed",
+    "native_reference_checks": "Before every mock reset and after the final draw scope: every native ref count is zero; host and boxed adapter each dropped once."
+  },
+  "address_sanitizer": {
+    "command": "bash scripts/sanitize_ranks_89_97.sh wgpurenderer",
+    "status": "passed",
+    "detect_leaks": false,
+    "scope": "Same behavior groups; invalid accesses, use-after-free and double-free checks."
+  },
+  "ownership_fixtures": {
+    "command": "python3 scripts/check_wgpu_renderer_ownership.py",
+    "rejected": 4,
+    "compiled_and_executed": 1,
+    "status": "passed",
+    "details": "wgpu_renderer_ownership_validation.json"
+  },
+  "compiler_source_adaptation": {
+    "forwarding_method_helpers": 30,
+    "strategy": "Unchanged public borrowed/mut/consuming signatures forward directly to free-function implementations so unmodified V emits implicit ownership drops."
+  },
+  "live_gpu_tested": false,
+  "limitations": [
+    "Native wgpu/window/atlas/primitive sibling adapters remain explicit missing-function contracts.",
+    "Recording backend validates renderer decisions and lifetimes; no live raster output or physical GPU was exercised.",
+    "Standard-library allocations are not claimed leak-free with -gc none; native resource leaks are checked explicitly."
+  ]
+}

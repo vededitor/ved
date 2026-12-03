@@ -584,5 +584,7 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('geometry','geometry','geometry.rs',1555,4081,minimum_macros=30),
         check('visualtestrunner','visual_test_runner_translation_map.json','visual_test_runner_source_inventory.json',expected_production_count=30),
         check_ranked_comments_and_macros('visualtestrunner','visual_test_runner','visual_test_runner.rs',352,3601,minimum_macros=101),
+        check('wgpurenderer','wgpu_renderer_translation_map.json','wgpu_renderer_source_inventory.json',expected_production_count=61),
+        check_ranked_comments_and_macros('wgpurenderer','wgpu_renderer','wgpu_renderer.rs',141,2573,minimum_macros=62),
     ]
     sys.exit(0 if all(results) else 1)
