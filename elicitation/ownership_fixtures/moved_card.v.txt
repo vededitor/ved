@@ -1,0 +1,9 @@
+import elicitation
+fn main() {
+	request := elicitation.Elicitation{id: 'owned'.to_owned()}
+	card := elicitation.new_card(0, &request, 'Agent'.to_owned(), none, elicitation.noop_handlers())
+	services := elicitation.UrlServices(elicitation.MissingUrlServices{})
+	first := card.render(&services)
+	second := card.render(&services) // expected ownership error
+	println(first.children.len + second.children.len)
+}

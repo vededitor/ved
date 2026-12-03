@@ -1,0 +1,11 @@
+import elicitation
+fn consume(submission elicitation.ElicitationFormSubmission) { println(submission.fields.len) }
+fn main() {
+	schema := elicitation.ElicitationSchema{}
+	factory := elicitation.EditorFactory(elicitation.MissingEditorFactory{})
+	validator := elicitation.PatternValidator(elicitation.MissingPatternValidator{})
+	state := elicitation.new_form(&schema, &factory, &validator) or { panic(err) }
+	submission := state.snapshot()
+	consume(submission)
+	println(submission.fields) // expected ownership error
+}

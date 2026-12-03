@@ -592,5 +592,7 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('inlaymap','inlay_map','inlay_map.rs',42,1489,minimum_macros=5),
         check('keymapfile','keymap_file_translation_map.json','keymap_file_source_inventory.json',expected_production_count=56),
         check_ranked_comments_and_macros('keymapfile','keymap_file','keymap_file.rs',98,1578,minimum_macros=67),
+        check('elicitation','elicitation_translation_map.json','elicitation_source_inventory.json',expected_production_count=48),
+        check_ranked_comments_and_macros('elicitation','elicitation','elicitation.rs',4,2537,minimum_macros=48,production_sections=[{'start_line':1,'end_line':409},{'start_line':1395,'end_line':2537}]),
     ]
     sys.exit(0 if all(results) else 1)

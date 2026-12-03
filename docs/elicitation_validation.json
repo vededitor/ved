@@ -1,0 +1,134 @@
+{
+  "source": {
+    "rank": 105,
+    "repository": "https://github.com/zed-industries/zed",
+    "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "path": "crates/agent_ui/src/conversation_view/elicitation.rs",
+    "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/conversation_view/elicitation.rs",
+    "git_blob": "c28f68e8bcf499fc6c93cde3268af012aa823c5b",
+    "sha256": "6b285031f12b9e223d29b490eb095e7ad805094932f7f33e38f3aef70456c44b",
+    "bytes": 98684,
+    "lines": 2537,
+    "production_bytes": 60079,
+    "production_sections": [
+      {
+        "start_line": 1,
+        "end_line": 409
+      },
+      {
+        "start_line": 1395,
+        "end_line": 2537
+      }
+    ],
+    "production_functions": 48,
+    "interface_declarations": 0,
+    "production_comments": 4,
+    "production_macros": 48,
+    "closures": 82,
+    "derives": 6,
+    "separate_async_blocks": 0,
+    "excluded_test_helpers": 1,
+    "excluded_inline_test_modules": [
+      {
+        "start_line": 410,
+        "end_line": 1394
+      }
+    ],
+    "license": "GPL-3.0-or-later",
+    "license_source": "crates/agent_ui/Cargo.toml",
+    "license_source_blob": "e6be8b373d8a3726dc69dcedf5e25be545cc9911"
+  },
+  "compiler": {
+    "commit": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+    "version": "V 0.5.2 bd8add2",
+    "modified": false,
+    "ownership_document_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190"
+  },
+  "production_build": {
+    "passed": true,
+    "all_declarations_compiled": true,
+    "script": "scripts/test_elicitation.sh",
+    "flags": [
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-enable-globals",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-no-parallel",
+      "-nocache",
+      "-no-skip-unused",
+      "-shared"
+    ]
+  },
+  "behavior": {
+    "passed": true,
+    "groups": 7,
+    "tests": [
+      "test_defaults_order_whitespace_and_optional_values",
+      "test_submission_guard_stale_values_and_error_clearing",
+      "test_all_errors_and_numeric_boundaries",
+      "test_pattern_limits_and_error_categories",
+      "test_url_visibility_segments_and_callback_order",
+      "test_native_editors_and_handlers_outlive_borrowed_card_then_release",
+      "test_component_preview_catalogue"
+    ],
+    "script": "scripts/test_elicitation.sh"
+  },
+  "ownership": {
+    "passed": true,
+    "negative_fixtures": 5,
+    "positive_controls": 1,
+    "intended_error_lines_verified": true,
+    "record": "elicitation_ownership_validation.json"
+  },
+  "sanitizer": {
+    "passed": true,
+    "script": "scripts/sanitize_elicitation.sh",
+    "address_sanitizer": true,
+    "detect_leaks": false,
+    "cflags": "-pipe -fsanitize=address -fno-omit-frame-pointer -fno-pie",
+    "ldflags": "-fsanitize=address -no-pie",
+    "native_lifetime_checks": "Retained card after original request/form scope; final editor close, editor interface payload destruction, and eight callback payload releases."
+  },
+  "source_audit": {
+    "passed": true,
+    "production_functions": 48,
+    "excluded_test_helpers": 1,
+    "comments": 4,
+    "macros": 48,
+    "closures": 82,
+    "derives": 6,
+    "script": "scripts/record_elicitation_translation.py"
+  },
+  "ownership_adaptations": [
+    "Retained cards own cloned immutable request/form state with real shared editor and pattern owners.",
+    "Private zero/one-element owning arrays avoid optional Arc alias cleanup.",
+    "Consumed rendering and handler dispatch use owning ordinary functions.",
+    "Promoted numeric and preview owners remain in function scope to avoid duplicate branch cleanup.",
+    "The preview oneshot sender is a unique Owned value whose source receiver is already disconnected."
+  ],
+  "compiler_gap": {
+    "fixture": "docs/elicitation_compiler_gaps/return_local_descriptor.v.txt",
+    "observed": "The pinned compiler accepts the escaping aggregate loan; the shipped API does not expose that representation."
+  },
+  "remaining_boundaries": [
+    "Native GPUI editor construction, focus and element mounting",
+    "ACP protocol conversion and renderability checks",
+    "jsonschema/fancy-regex execution",
+    "URL parsing and confusable-host scanning",
+    "Component registry integration"
+  ],
+  "compiled_v_sources": {
+    "elicitation/elicitation_test.v": "712d1bd9b863ecfef49f3bd69000d5a0507137e0f070e5ca81cce7fb0390d1fa",
+    "elicitation/form.v": "26bafff9df799a5b70b8fe603a5ede88bd4594b8f0887fbca57eeab0508ecf22",
+    "elicitation/preview.v": "f0f15fd6fff40d7e683aa84f69e99d8d43ce583357d06b9098a373794bd4afa2",
+    "elicitation/render.v": "acdc74b1bf0ab0eb1bfa0963b83f943b591d4a67d73c8fe47477e781b231cd20",
+    "elicitation/source_comments.v": "27229baa3fc09f969d6f86a1cfdb8bc8e8eac719e3020a2bd8f96c2b828debf4",
+    "elicitation/types.v": "655c6a69be317d4b77a86819418047d1bee766704ab7505ed268f51c2b32c2f4",
+    "elicitation/validation.v": "cfa9dd9c3e24ad5b9bf472808d0aa6b1d53baa92567829e2bdbeb9183290f584"
+  }
+}

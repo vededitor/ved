@@ -1,0 +1,8 @@
+import elicitation
+fn consume(request elicitation.Elicitation) { println(request.id) }
+fn main() {
+	request := elicitation.Elicitation{id: 'owned'.to_owned()}
+	borrow := &request
+	consume(request) // expected ownership error
+	println(borrow.id)
+}

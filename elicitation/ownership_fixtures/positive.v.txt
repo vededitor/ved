@@ -1,0 +1,21 @@
+import elicitation
+fn main() {
+	$if !ownership ? { $compile_error('ownership flag required') }
+	request := elicitation.Elicitation{id: 'owned'.to_owned()}
+	copy := request.clone()
+	card := elicitation.new_card(0, &request, 'Agent'.to_owned(), none, elicitation.noop_handlers())
+	services := elicitation.UrlServices(elicitation.MissingUrlServices{})
+	view := card.render(&services)
+	assert view.children.len == 3
+	assert request.id == 'owned'
+	assert copy.id == 'owned'
+	schema := elicitation.ElicitationSchema{}
+	factory := elicitation.EditorFactory(elicitation.MissingEditorFactory{})
+	validator := elicitation.PatternValidator(elicitation.MissingPatternValidator{})
+	mut state := elicitation.new_form(&schema, &factory, &validator) or { panic(err) }
+	snapshot := state.begin_submission() or { panic('submission') }
+	assert state.validation_matches_current_values(&snapshot)
+	result := snapshot.validate(&schema, &validator)
+	assert result.is_ok()
+	println('elicitation ownership positive control passed')
+}

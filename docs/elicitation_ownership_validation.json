@@ -1,0 +1,56 @@
+{
+  "flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-no-parallel",
+    "-nocache",
+    "-path",
+    "/workspace/scratch/dabdcefc2137/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "elicitation/ownership_fixtures/moved_request.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "661079fffd2e726bf60860b07a8f3a5fe09de9889f840ace077bd2ed814fbf19"
+    },
+    {
+      "fixture": "elicitation/ownership_fixtures/moved_card.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "aeca785034e411dc2613228f4713f4b987216c2136affec53f57b3e5801d3aec"
+    },
+    {
+      "fixture": "elicitation/ownership_fixtures/moved_submission.v.txt",
+      "expected_line": 10,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "fe68fea9111c96beb1eb973ecbb79ac5a85aab3bf4028707087604c124b28d6a"
+    },
+    {
+      "fixture": "elicitation/ownership_fixtures/borrowed_request.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "rejected": true,
+      "source_sha256": "65fc4d4096ac53edb555bfb38cad7d3ca36091cde0b244615391fff629a0be09"
+    },
+    {
+      "fixture": "elicitation/ownership_fixtures/moved_preview_status.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "e422f9330610c53c17d0c5662035f6c8931691e787a661255b5c9d3899cb5ec7"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "output": "elicitation ownership positive control passed"
+  }
+}

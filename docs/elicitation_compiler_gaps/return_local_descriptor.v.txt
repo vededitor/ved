@@ -1,0 +1,6 @@
+import elicitation
+fn escaped() &elicitation.Elicitation {
+	request := elicitation.Elicitation{id: 'owned'.to_owned()}
+	return &request // Pinned compiler accepts this escaping loan; the module never uses it.
+}
+fn main() { request := escaped(); println(request.id) }

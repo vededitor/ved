@@ -1,0 +1,9 @@
+import elicitation
+
+fn main() {
+	status := elicitation.pending_status()
+	services := elicitation.UrlServices(elicitation.MissingUrlServices{})
+	first := elicitation.render_url_preview(1, status, &services)
+	second := elicitation.render_url_preview(2, status, &services) // expected ownership error
+	println(first.children.len + second.children.len)
+}
