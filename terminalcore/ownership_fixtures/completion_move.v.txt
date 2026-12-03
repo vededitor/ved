@@ -1,0 +1,9 @@
+module main
+import terminalcore
+fn main(){
+ sender,receiver:=terminalcore.completion_channel()
+ mode:=terminalcore.TerminalMode.interactive_with_completion(sender)
+ _ = mode
+ _ = receiver
+ sender.try_send(none) // expected ownership error
+}

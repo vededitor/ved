@@ -1,0 +1,8 @@
+module main
+// Minimal compiler observation, deliberately never executed.
+fn escaped() fn() string {
+ text:='temporary'.to_owned()
+ borrowed:=&text
+ return fn [borrowed]() string {return borrowed.clone()}
+}
+fn main(){callback:=escaped();_ = callback}

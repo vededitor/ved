@@ -1,0 +1,9 @@
+module main
+import terminalcore
+fn main(){
+ mut handler:=terminalcore.StyledAnsiTextHandler{}
+ handler.input(`x`)
+ parsed:=handler.finish()
+ _ = parsed
+ handler.input(`y`) // expected ownership error
+}

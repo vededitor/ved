@@ -1,0 +1,14 @@
+module main
+import terminalcore
+// This unsafe compiler observation is checked only, never executed.
+fn field_view(terminal &terminalcore.Terminal) &terminalcore.Content {
+ return &terminal.last_content
+}
+fn consume(_ terminalcore.Terminal) {}
+fn main(){
+ builder:=terminalcore.TerminalBuilder.new_display_only(terminalcore.missing_host(),terminalcore.BuildOptions{}) or {panic(err)}
+ terminal:=builder.subscribe()
+ view:=field_view(&terminal)
+ consume(terminal)
+ println(view.cells.len)
+}

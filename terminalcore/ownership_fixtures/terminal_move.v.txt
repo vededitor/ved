@@ -1,0 +1,9 @@
+module main
+import terminalcore
+fn consume(_ terminalcore.Terminal) {}
+fn main(){
+ builder:=terminalcore.TerminalBuilder.new_display_only(terminalcore.missing_host(),terminalcore.BuildOptions{}) or {panic(err)}
+ terminal:=builder.subscribe()
+ consume(terminal)
+ consume(terminal) // expected ownership error
+}

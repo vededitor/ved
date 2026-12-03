@@ -1,0 +1,8 @@
+module main
+import terminalcore
+fn call(_ u64,_ &terminalcore.NativeRequest)!terminalcore.NativeReply {return terminalcore.NativeReply{}}
+fn schedule(_ u64,_ terminalcore.BackgroundTask) {}
+fn release(_ u64) {}
+fn main(){
+ _ = terminalcore.static_host_callbacks(call,schedule,release) // expected ownership error
+}

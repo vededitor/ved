@@ -1,0 +1,113 @@
+{
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "compiler_binary_sha256": "89d0fae46b5cd19bb8727dc7ae83c5474440fd5e0e5174827438f3a7bf95af2d",
+  "flags": [
+    "-W",
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/60db06178605/zed.v|@vlib|@vmodules"
+  ],
+  "whole_module": {
+    "compiled": true,
+    "all_declarations": true,
+    "flags": [
+      "-no-skip-unused",
+      "-shared"
+    ]
+  },
+  "verified_ownership_rejections": [
+    {
+      "fixture": "terminalcore/ownership_fixtures/host_move.v.txt",
+      "line": 7,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "2bd2c27c01a41365de1c4e7f7342bf08cc7eeb7f3a1f47849546f90954de9692"
+    },
+    {
+      "fixture": "terminalcore/ownership_fixtures/completion_move.v.txt",
+      "line": 8,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "8a14848838a9b4d372bb04254dddc39189f5694f72464426b474488402656ff0"
+    },
+    {
+      "fixture": "terminalcore/ownership_fixtures/terminal_move.v.txt",
+      "line": 8,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "cffb617802761b3773c91d87cd1d487087cbd4dfa19964985b6112165e748949"
+    },
+    {
+      "fixture": "terminalcore/ownership_fixtures/handler_move.v.txt",
+      "line": 8,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "435366e228891eb80dd75a18c3342ff4d7be8e133f929662f79689b922ecbf6b"
+    },
+    {
+      "fixture": "terminalcore/ownership_fixtures/terminal_direct_borrow.v.txt",
+      "line": 8,
+      "expected_diagnostic": "cannot move",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "64b083192dbd3fcf0a377cbcc7c173819fe1dcf100a5bbe29bbc16111abfb9e7"
+    }
+  ],
+  "unsafe_registration_boundary": {
+    "fixture": "terminalcore/ownership_fixtures/static_registration.v.txt",
+    "line": 7,
+    "supported_flags_status": "rejected_with_W",
+    "supported_flags_exit_code": 1,
+    "default_flags_status": "accepted_with_unsafe_warning",
+    "default_flags_exit_code": 0,
+    "mitigation": "The supported builds include -W so explicit unsafe registration is required; the default compiler warning alone is not an ownership rejection."
+  },
+  "compiler_callback_probe": {
+    "fixture": "terminalcore/ownership_fixtures/callback_escape_gap.v.txt",
+    "status": "accepted_compiler_gap",
+    "exit_code": 0,
+    "executed": false,
+    "mitigation": "Production callbacks require a wrapper with private fields; only an explicitly unsafe constructor accepts static trampolines, while retained native state is owned by the Host runtime. Safe registration is negatively tested."
+  },
+  "compiler_field_reference_probe": {
+    "fixture": "terminalcore/ownership_fixtures/content_borrow_gap.v.txt",
+    "status": "accepted_compiler_gap",
+    "exit_code": 0,
+    "executed": false,
+    "mitigation": "Content, cell and task getters return independent owned snapshots; production has no public returned-field pointer factory."
+  },
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "terminalcore: ANSI, Unicode commands, bounds, handshakes, CWD history, exits, resource release, gestures and subprocess checks passed",
+    "binary_sha256": "d4aaf638d2eca46167f73699b66faaee1aa7ab5eca1efa6e81d04f40919e23df"
+  },
+  "coverage": [
+    "ANSI foreground/background byte spans and plain carriage-return overwrites",
+    "Unicode White_Space trim, ASCII-only command normalization, script/interpreter detection",
+    "floating-point row tolerance, mouse bounds clipping and ANSI palette conversion",
+    "all shell startup-marker encodings exclude their contiguous echoed marker",
+    "startup marker, keyboard cancellation, timeout/exit paths and bounded completion channel refill/last-owner close",
+    "scrollback command boundaries, cap fallback, remote CWD suppression and saturating positions",
+    "interactive spawn failure versus keyboard-initiated exit; task status, summary and hide policy",
+    "idempotent live PTY release, parser buffer release and delayed process kill retaining metadata",
+    "generation filtering on display replacement, pointer jitter, suppressed link gestures and clipboard paste",
+    "subprocess stdout/stderr independent CRLF/parser state, EOF ordering and completion forwarding",
+    "all native release counters reach zero and eight Host runtimes release after deferred jobs, including PTY construction failure"
+  ],
+  "limitations": "The deterministic native-contract fixture exercises translated behavior and ownership boundaries; Alacritty, real PTY/process IO and GPUI are external adapters. The full Zed editor is not built by this check."
+}

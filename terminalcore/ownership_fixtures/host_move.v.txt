@@ -1,0 +1,8 @@
+module main
+import terminalcore
+fn consume(_ terminalcore.Host) {}
+fn main(){
+ h:=terminalcore.missing_host()
+ consume(h)
+ consume(h) // expected ownership error
+}
