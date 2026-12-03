@@ -1,0 +1,73 @@
+{
+  "rank": 102,
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "v_source_commit": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+  "v_version": "V 0.5.2 bd8add2",
+  "compiler_patches": [],
+  "full_declaration_build": {
+    "passed": true,
+    "script": "scripts/test_inlay_map.sh",
+    "flags": [
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ]
+  },
+  "behavior": {
+    "passed": true,
+    "groups": 10,
+    "script": "scripts/test_inlay_map.sh"
+  },
+  "ownership": {
+    "passed": true,
+    "negative_fixtures": 4,
+    "positive_controls": 2,
+    "record": "inlay_map_ownership_validation.json"
+  },
+  "sanitizer": {
+    "passed": true,
+    "script": "scripts/sanitize_inlay_map.sh",
+    "address_sanitizer": true,
+    "detect_leaks": false,
+    "native_lifetime_checks": "Weak Arc probes verify last-owner release for snapshots, retained cursors and renderer captures. All owning tuple slots are bound in runtime lifetime tests."
+  },
+  "source_audit": {
+    "passed": true,
+    "production_functions": 57,
+    "excluded_test_helpers": 2,
+    "comments": 42,
+    "macros": 5,
+    "closures": 17,
+    "derives": 7,
+    "script": "scripts/record_inlay_map_translation.py"
+  },
+  "ownership_limitations": [
+    "Borrowed aggregates returned by receiver calls did not retain an enforceable owner loan on the pinned compiler; public cursor/view results retain real Arc owners or explicit owned clones instead.",
+    "The compiler does not release discarded owning tuple slots. Bind both values returned by constructors and mutations."
+  ],
+  "integration_boundaries": [
+    "Materialized MultiBuffer text, anchor mappings and row descriptors",
+    "Materialized syntax/custom/semantic highlight spans and native style identifiers",
+    "GPUI renderer via typed RenderPlan and UiHost",
+    "Linear immutable transform array substitute for SumTree"
+  ],
+  "compiled_v_sources": {
+    "inlaymap/behavior_test.v": "d7d41b09130bea3a561d8d25110083390567baeeb52562821ad0931bf412f350",
+    "inlaymap/buffer_adapter.v": "d824af91e1c2720bf6e31053a67d80e4298a422ec768613d8c47cec70365b2bd",
+    "inlaymap/chunks.v": "ac6d9ab7c5db089b536bd0fbd3cee3d2f4b40cf1cddccd341a80837f80b7087c",
+    "inlaymap/cursor.v": "c774f9c064542b12e6612b1fc6f60f4b40bb6a1bc74c1712837667bb1ec8764b",
+    "inlaymap/map.v": "468c2640f15d540501b5ee0d16284da3f4cdc0284b0ff370672464e8c0c06397",
+    "inlaymap/snapshot.v": "f5a76e0926e32d5b8f7d47754325c4c6948fad99b78b8453af71a61f3b0dac7a",
+    "inlaymap/source_comments.v": "025dc31b49816e5ccb83e171fcae999acee0b31cf9d19dde33ed7cf24b4c5677",
+    "inlaymap/types.v": "89774cbcb767255a955fd7982c13ff1a85bf4ec4282c4cbfb53fba13a192a3e1"
+  }
+}

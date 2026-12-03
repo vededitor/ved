@@ -1,0 +1,18 @@
+module main
+import inlaymap
+fn consume(snapshot inlaymap.InlaySnapshot) int { return snapshot.len().value }
+fn main() {
+	mut imap, original := inlaymap.new_inlay_map(inlaymap.buffer_snapshot(inlaymap.BufferData{text: 'abc'.to_owned()}))
+	copy := original.clone()
+	assert consume(copy) == 3
+	mut cursor := original.inlay_point_cursor()
+	assert cursor.map(inlaymap.Point{0, 2}, .left).point.column == 2
+	assert original.len().value == 3
+	updated, edits := imap.splice(&[]inlaymap.InlayId{}, [inlaymap.text_inlay(inlaymap.InlayId{.hint, 7}, inlaymap.Anchor{offset: 1}, 'hint'.to_owned())])
+	assert updated.len().value == 7 && original.len().value == 3
+	assert edits.len == 1
+	highlights := inlaymap.Highlights{}
+	mut chunks := updated.chunks(inlaymap.InlayRange{inlaymap.InlayOffset{}, updated.len()}, inlaymap.LanguageAwareStyling{}, &highlights)
+	assert (chunks.next() or { panic('missing') }).chunk.text == 'a'
+	println('ownership controls passed')
+}

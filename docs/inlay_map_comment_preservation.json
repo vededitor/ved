@@ -1,0 +1,467 @@
+{
+  "source": "crates/editor/src/display_map/inlay_map.rs",
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The inlay map. See the [`display_map`][super] docs for an overview of how the inlay map fits",
+      "marker": "inlay_map.rs:L1:C001",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "The inlay map is one layer of the editor display map; its role is described by DisplayMap.",
+      "implementation_symbols": [
+        "new_inlay_map"
+      ]
+    },
+    {
+      "source_line": 2,
+      "text": "//! into the rest of the [`DisplayMap`][super::DisplayMap]. Much of the documentation for this",
+      "marker": "inlay_map.rs:L2:C002",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "The same transform and coordinate conventions also apply to the other display layers.",
+      "implementation_symbols": [
+        "new_inlay_map"
+      ]
+    },
+    {
+      "source_line": 3,
+      "text": "//! module generalizes to other layers.",
+      "marker": "inlay_map.rs:L3:C003",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "This module documents conventions shared with those other layers.",
+      "implementation_symbols": [
+        "new_inlay_map"
+      ]
+    },
+    {
+      "source_line": 4,
+      "text": "//!",
+      "marker": "inlay_map.rs:L4:C004",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "The following paragraph describes the two owning state containers.",
+      "implementation_symbols": [
+        "new_inlay_map"
+      ]
+    },
+    {
+      "source_line": 5,
+      "text": "//! The core of this module is the [`InlayMap`] struct, which maintains a vec of [`Inlay`]s, and",
+      "marker": "inlay_map.rs:L5:C005",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "InlayMap maintains an ordered []Inlay array and its current immutable InlaySnapshot.",
+      "implementation_symbols": [
+        "new_inlay_map"
+      ]
+    },
+    {
+      "source_line": 6,
+      "text": "//! [`InlaySnapshot`], which holds a sum tree of [`Transform`]s.",
+      "marker": "inlay_map.rs:L6:C006",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "InlaySnapshot retains an Arc to an ordered TransformTree; the current SumTree adapter uses an array.",
+      "implementation_symbols": [
+        "new_inlay_map"
+      ]
+    },
+    {
+      "source_line": 32,
+      "text": "/// Decides where the [`Inlay`]s should be displayed.",
+      "marker": "inlay_map.rs:L32:C007",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "InlayMap decides where the inlays are displayed.",
+      "implementation_symbols": [
+        "new_inlay_map"
+      ]
+    },
+    {
+      "source_line": 33,
+      "text": "///",
+      "marker": "inlay_map.rs:L33:C008",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "The display-map overview supplies the broader layer composition.",
+      "implementation_symbols": [
+        "new_inlay_map"
+      ]
+    },
+    {
+      "source_line": 34,
+      "text": "/// See the [`display_map` module documentation](crate::display_map) for more information.",
+      "marker": "inlay_map.rs:L34:C009",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "See the upstream display_map documentation for that layer composition.",
+      "implementation_symbols": [
+        "new_inlay_map"
+      ]
+    },
+    {
+      "source_line": 81,
+      "text": "/// Summary of the text before inlays have been applied.",
+      "marker": "inlay_map.rs:L81:C010",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/types.v",
+      "translated_comment": "TransformSummary.input summarizes the text before inserting inlays.",
+      "implementation_symbols": [
+        "TransformSummary.has_inlays"
+      ]
+    },
+    {
+      "source_line": 83,
+      "text": "/// Summary of the text after inlays have been applied.",
+      "marker": "inlay_map.rs:L83:C011",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/types.v",
+      "translated_comment": "TransformSummary.output summarizes the text after inserting inlays.",
+      "implementation_symbols": [
+        "TransformSummary.has_inlays"
+      ]
+    },
+    {
+      "source_line": 232,
+      "text": "/// text, char bitmap, tabs bitmap",
+      "marker": "inlay_map.rs:L232:C012",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/chunks.v",
+      "translated_comment": "Each emitted Chunk carries text plus character-start, tab and newline bitmaps; the cursor stores the next slice position.",
+      "implementation_symbols": [
+        "InlayChunks.next"
+      ]
+    },
+    {
+      "source_line": 244,
+      "text": "/// Whether the inlay should be customly rendered.",
+      "marker": "inlay_map.rs:L244:C013",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/chunks.v",
+      "translated_comment": "An InlayChunk.renderer value requests custom rendering of that inlay.",
+      "implementation_symbols": [
+        "InlayChunks.next"
+      ]
+    },
+    {
+      "source_line": 287,
+      "text": "// If we're already at the transform boundary, skip to the next transform",
+      "marker": "inlay_map.rs:L287:C014",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/chunks.v",
+      "translated_comment": "When already at a transform boundary, advance to the next transform before yielding text.",
+      "implementation_symbols": [
+        "InlayChunks.next"
+      ]
+    },
+    {
+      "source_line": 294,
+      "text": "// Determine split index handling edge cases",
+      "marker": "inlay_map.rs:L294:C015",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/chunks.v",
+      "translated_comment": "Choose the isomorphic split boundary, rounding a partial UTF-8 character upward.",
+      "implementation_symbols": [
+        "InlayChunks.next"
+      ]
+    },
+    {
+      "source_line": 441,
+      "text": "// Determine split index handling edge cases",
+      "marker": "inlay_map.rs:L441:C016",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/chunks.v",
+      "translated_comment": "Choose the inlay split boundary while respecting the next highlight endpoint.",
+      "implementation_symbols": [
+        "InlayChunks.next"
+      ]
+    },
+    {
+      "source_line": 445,
+      "text": "// Need to take at least one character to make progress",
+      "marker": "inlay_map.rs:L445:C017",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/chunks.v",
+      "translated_comment": "A zero-width split still consumes one UTF-8 character so iteration makes progress.",
+      "implementation_symbols": [
+        "InlayChunks.next"
+      ]
+    },
+    {
+      "source_line": 605,
+      "text": "// Fast path: without inlays, the InlayMap is a passthrough, so rebuild a single",
+      "marker": "inlay_map.rs:L605:C018",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "With no current or previous inlays, rebuilding one isomorphic transform is the passthrough fast path.",
+      "implementation_symbols": [
+        "sync_map"
+      ]
+    },
+    {
+      "source_line": 606,
+      "text": "// isomorphic transform and forward buffer edits as inlay edits verbatim.",
+      "marker": "inlay_map.rs:L606:C019",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "Forward the unchanged buffer edit coordinates as InlayEdit values.",
+      "implementation_symbols": [
+        "sync_map"
+      ]
+    },
+    {
+      "source_line": 643,
+      "text": "// Remove all the inlays and transforms contained by the edit.",
+      "marker": "inlay_map.rs:L643:C020",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "Remove all old transforms and inlays contained in the edit.",
+      "implementation_symbols": [
+        "sync_map"
+      ]
+    },
+    {
+      "source_line": 648,
+      "text": "// Push the unchanged prefix.",
+      "marker": "inlay_map.rs:L648:C021",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "Push the unchanged prefix from the replacement buffer snapshot.",
+      "implementation_symbols": [
+        "sync_map"
+      ]
+    },
+    {
+      "source_line": 686,
+      "text": "// Apply the rest of the edit.",
+      "marker": "inlay_map.rs:L686:C022",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "Append the remaining buffer text after the edit's last inserted inlay.",
+      "implementation_symbols": [
+        "sync_map"
+      ]
+    },
+    {
+      "source_line": 698,
+      "text": "// If the next edit doesn't intersect the current isomorphic transform, then",
+      "marker": "inlay_map.rs:L698:C023",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "The current isomorphic remainder can be reused when the next edit does not intersect it.",
+      "implementation_symbols": [
+        "sync_map"
+      ]
+    },
+    {
+      "source_line": 699,
+      "text": "// we can push its remainder.",
+      "marker": "inlay_map.rs:L699:C024",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "Append that remainder and advance the old transform cursor.",
+      "implementation_symbols": [
+        "sync_map"
+      ]
+    },
+    {
+      "source_line": 749,
+      "text": "// Avoid inserting empty inlays.",
+      "marker": "inlay_map.rs:L749:C025",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/map.v",
+      "translated_comment": "Do not insert inlays whose text is empty.",
+      "implementation_symbols": [
+        "splice_map"
+      ]
+    },
+    {
+      "source_line": 982,
+      "text": "/// Converts a buffer offset range into one or more `InlayOffset` ranges that",
+      "marker": "inlay_map.rs:L982:C026",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "Map a buffer offset range into an iterator of InlayRange values.",
+      "implementation_symbols": [
+        "InlaySnapshot.buffer_offset_to_inlay_ranges"
+      ]
+    },
+    {
+      "source_line": 983,
+      "text": "/// cover only the actual buffer text, skipping any inlay hint text that falls",
+      "marker": "inlay_map.rs:L983:C027",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "Cover only actual buffer text, skipping inlay hint text.",
+      "implementation_symbols": [
+        "InlaySnapshot.buffer_offset_to_inlay_ranges"
+      ]
+    },
+    {
+      "source_line": 984,
+      "text": "/// within the range. When there are no inlays the returned vec contains a",
+      "marker": "inlay_map.rs:L984:C028",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "Without inlays, a nonempty input range yields a single range.",
+      "implementation_symbols": [
+        "InlaySnapshot.buffer_offset_to_inlay_ranges"
+      ]
+    },
+    {
+      "source_line": 985,
+      "text": "/// single element identical to the input mapped into inlay-offset space.",
+      "marker": "inlay_map.rs:L985:C029",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "That range has the same offsets in inlay coordinate space.",
+      "implementation_symbols": [
+        "InlaySnapshot.buffer_offset_to_inlay_ranges"
+      ]
+    },
+    {
+      "source_line": 1401,
+      "text": "/// Forward-only cursor that maps buffer-offset ranges to the inlay-point ranges",
+      "marker": "inlay_map.rs:L1401:C030",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "This forward-only cursor maps buffer-offset ranges to inlay-point ranges.",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.map"
+      ]
+    },
+    {
+      "source_line": 1402,
+      "text": "/// covering only actual buffer text (excluding inlay text), reusing its tree",
+      "marker": "inlay_map.rs:L1402:C031",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "The ranges cover actual buffer text and omit inserted inlay text.",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.map"
+      ]
+    },
+    {
+      "source_line": 1403,
+      "text": "/// position across calls.",
+      "marker": "inlay_map.rs:L1403:C032",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "The cursor reuses its transform position across calls.",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.map"
+      ]
+    },
+    {
+      "source_line": 1404,
+      "text": "///",
+      "marker": "inlay_map.rs:L1404:C033",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "The next paragraph states its composition and input-order contract.",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.map"
+      ]
+    },
+    {
+      "source_line": 1405,
+      "text": "/// This is the streaming equivalent of",
+      "marker": "inlay_map.rs:L1405:C034",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "This is the streaming equivalent of composing two snapshot operations:",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.map"
+      ]
+    },
+    {
+      "source_line": 1406,
+      "text": "/// [`InlaySnapshot::buffer_offset_to_inlay_ranges`] composed with",
+      "marker": "inlay_map.rs:L1406:C035",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "buffer_offset_to_inlay_ranges maps the buffer ranges,",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.map"
+      ]
+    },
+    {
+      "source_line": 1407,
+      "text": "/// [`InlaySnapshot::to_point`]. Because the cursor only seeks forward, callers",
+      "marker": "inlay_map.rs:L1407:C036",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "then to_point maps their endpoints; this cursor seeks only forward.",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.map"
+      ]
+    },
+    {
+      "source_line": 1408,
+      "text": "/// must provide ranges with non-decreasing offsets.",
+      "marker": "inlay_map.rs:L1408:C037",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "Callers must supply ranges with nondecreasing starting offsets.",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.map"
+      ]
+    },
+    {
+      "source_line": 1415,
+      "text": "/// Resets the cursor to the start so it can seek backward again.",
+      "marker": "inlay_map.rs:L1415:C038",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "Reset the cursor to the start to allow a later backward seek.",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.reset"
+      ]
+    },
+    {
+      "source_line": 1453,
+      "text": "// Leave the cursor on the transform containing `range.end`",
+      "marker": "inlay_map.rs:L1453:C039",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "Keep the cursor on the transform containing range.end.",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.map"
+      ]
+    },
+    {
+      "source_line": 1454,
+      "text": "// rather than advancing past it, so a subsequent call with a",
+      "marker": "inlay_map.rs:L1454:C040",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "Do not advance beyond it: the next call may have a larger start",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.map"
+      ]
+    },
+    {
+      "source_line": 1455,
+      "text": "// larger (but possibly same-transform) start does not seek",
+      "marker": "inlay_map.rs:L1455:C041",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "that still falls inside the same transform, and therefore must not",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.map"
+      ]
+    },
+    {
+      "source_line": 1456,
+      "text": "// backward.",
+      "marker": "inlay_map.rs:L1456:C042",
+      "v_file": "inlaymap/source_comments.v",
+      "translated_v_file": "inlaymap/snapshot.v",
+      "translated_comment": "require the forward-only cursor to seek backward.",
+      "implementation_symbols": [
+        "BufferOffsetToInlayPointCursor.map"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+module main
+import inlaymap
+fn consume(cursor inlaymap.InlayPointCursor) { println(cursor) }
+fn main() {
+	_, snapshot := inlaymap.new_inlay_map(inlaymap.buffer_snapshot(inlaymap.BufferData{text: 'abc'.to_owned()}))
+	mut cursor := snapshot.inlay_point_cursor()
+	consume(cursor)
+	println(cursor.map(inlaymap.Point{}, .left))
+}

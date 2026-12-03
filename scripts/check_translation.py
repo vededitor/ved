@@ -588,6 +588,8 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('wgpurenderer','wgpu_renderer','wgpu_renderer.rs',141,2573,minimum_macros=62),
         check('remotessh','ssh_translation_map.json','ssh_source_inventory.json',expected_production_count=75),
         check_ranked_comments_and_macros('remotessh','ssh','ssh.rs',108,2332,minimum_macros=115),
+        check('inlaymap','inlay_map_translation_map.json','inlay_map_source_inventory.json',expected_production_count=57),
+        check_ranked_comments_and_macros('inlaymap','inlay_map','inlay_map.rs',42,1489,minimum_macros=5),
         check('keymapfile','keymap_file_translation_map.json','keymap_file_source_inventory.json',expected_production_count=56),
         check_ranked_comments_and_macros('keymapfile','keymap_file','keymap_file.rs',98,1578,minimum_macros=67),
     ]

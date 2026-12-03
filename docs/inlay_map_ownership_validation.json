@@ -1,0 +1,57 @@
+{
+  "negative_fixtures": [
+    {
+      "fixture": "moved_snapshot",
+      "rejected": true,
+      "expected_diagnostic": "use of moved value: `snapshot`",
+      "line": 7
+    },
+    {
+      "fixture": "borrowed_snapshot",
+      "rejected": true,
+      "expected_diagnostic": "borrowed",
+      "line": 6
+    },
+    {
+      "fixture": "moved_buffer",
+      "rejected": true,
+      "expected_diagnostic": "use of moved value: `buffer`",
+      "line": 8
+    },
+    {
+      "fixture": "moved_cursor",
+      "rejected": true,
+      "expected_diagnostic": "use of moved value: `cursor`",
+      "line": 8
+    }
+  ],
+  "positive_controls": [
+    {
+      "fixture": "positive",
+      "compiled": true,
+      "executed": true,
+      "output": "ownership controls passed"
+    },
+    {
+      "fixture": "retained_chunks",
+      "compiled": true,
+      "executed": true,
+      "output": "abc"
+    }
+  ],
+  "compiler": "V 0.5.2 bd8add2",
+  "flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-no-parallel",
+    "-nocache",
+    "-path",
+    "/workspace/scratch/dabdcefc2137/zed.v|@vlib|@vmodules"
+  ]
+}

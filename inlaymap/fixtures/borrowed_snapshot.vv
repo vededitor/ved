@@ -1,0 +1,9 @@
+module main
+import inlaymap
+fn main() {
+	_, snapshot := inlaymap.new_inlay_map(inlaymap.buffer_snapshot(inlaymap.BufferData{text: 'abc'.to_owned()}))
+	borrowed := &snapshot
+	moved := snapshot
+	println(borrowed.len().value)
+	println(moved.len().value)
+}

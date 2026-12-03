@@ -1,0 +1,8 @@
+module main
+import inlaymap
+fn consume(snapshot inlaymap.InlaySnapshot) int { return snapshot.len().value }
+fn main() {
+	_, snapshot := inlaymap.new_inlay_map(inlaymap.buffer_snapshot(inlaymap.BufferData{text: 'abc'.to_owned()}))
+	assert consume(snapshot) == 3
+	println(snapshot.len().value)
+}
