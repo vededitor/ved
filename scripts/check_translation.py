@@ -578,5 +578,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('editorinput','editor_input','input.rs',116,3134,minimum_macros=11),
         check('editoritems','editor_items_translation_map.json','editor_items_source_inventory.json',expected_production_count=98),
         check_ranked_comments_and_macros('editoritems','editor_items','items.rs',62,2604,minimum_macros=19),
+        check('completionprovider','completion_provider_translation_map.json','completion_provider_source_inventory.json',expected_production_count=79),
+        check_ranked_comments_and_macros('completionprovider','completion_provider','completion_provider.rs',87,2843,minimum_macros=40),
+        check('geometry','geometry_translation_map.json','geometry_source_inventory.json',expected_production_count=267),
+        check_ranked_comments_and_macros('geometry','geometry','geometry.rs',1555,4081,minimum_macros=30),
+        check('visualtestrunner','visual_test_runner_translation_map.json','visual_test_runner_source_inventory.json',expected_production_count=30),
+        check_ranked_comments_and_macros('visualtestrunner','visual_test_runner','visual_test_runner.rs',352,3601,minimum_macros=101),
     ]
     sys.exit(0 if all(results) else 1)

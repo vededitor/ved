@@ -1,0 +1,467 @@
+{
+  "status": "passed",
+  "validation_date": "2026-12-03",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "selection": {
+    "initial_target_commit": "a0f9bde6168077c2bcb7da7e90e16d7aa0d2c075",
+    "ranks": [
+      81,
+      83,
+      85
+    ],
+    "all_three_modules_and_maps_absent_at_initial_commit": true,
+    "parallel_translation_agents": 3
+  },
+  "toolchain_record": "docs/ranks_81_83_85_toolchain.json",
+  "toolchain_record_sha256": "b2e096e9d3ec24c02b349e3048bc77e1a147db39a294f4c287d63665b234d34c",
+  "compiler_source_commit": "746c313888017163e002437f9982744d1e89bb7e",
+  "compiler_binary_sha256": "db35521d40cc02a9d405dd71c296d8429b51653523723b0cf85e8e50a274c8df",
+  "compiler_changes": [],
+  "modules": [
+    {
+      "rank": 81,
+      "module": "completionprovider",
+      "rust_source": "crates/agent_ui/src/completion_provider.rs",
+      "source_git_blob": "2f5ecb7d424ce18fc362e75933d0e6501e221df9",
+      "source_sha256": "a67d81fa33964dd40242f14a32575b2e8dae3d8a77eb81e047f164b72a60a622",
+      "source_bytes": 126434,
+      "source_lines": 3430,
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 2843
+        }
+      ],
+      "excluded_inline_test_modules": [
+        {
+          "start_line": 2844,
+          "end_line": 3430
+        }
+      ],
+      "production_bodies": 75,
+      "interface_declarations": 4,
+      "comments": 87,
+      "macros": 40,
+      "closures": 107,
+      "derives": 14,
+      "separate_async_blocks": 7,
+      "translation_map": "docs/completion_provider_translation_map.json",
+      "translation_map_sha256": "5c45a01f7799fb5c5bb740016c35207e851ca078eda9829bc957edd4119827e7",
+      "comment_record": "docs/completion_provider_comment_preservation.json",
+      "comment_record_sha256": "b9bbd505fe91ca7a9a75ef8e38e78eb4db07e639aeecebcd6f4041a5e225368f",
+      "ownership_validation_record": "docs/completion_provider_ownership_validation.json",
+      "ownership_validation_record_sha256": "e32022481cf691247068854c3fce92a522ec5805c3102a2ee172149546c4797b",
+      "ownership_negative_fixtures": 8,
+      "positive_ownership_control_passed": true,
+      "test_suites": [
+        {
+          "source": "completionprovider/behavior_test.v",
+          "source_sha256": "99fd7384cd7af807abb633440c6dade742591f1871b3713beaf4dadd2a8306e7",
+          "groups": 7,
+          "kind": "behavior",
+          "address_sanitizer_passed": true,
+          "sanitizer_log": "build/ranks_81_83_85/sanitizers/completionprovider_behavior_test.log",
+          "sanitizer_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 7,
+      "translated_documentation_examples": 0,
+      "production_shared_build_passed": true,
+      "shared_library": "build/ranks_81_83_85/libcompletionprovider.so",
+      "shared_library_sha256": "af5a7f7b663d45502e07920b809009ac4d93b83c47d0485294a7d345e18a4c35",
+      "published_commit": "9c50632bd74ccf684c432f574af9e93271f4e3ed"
+    },
+    {
+      "rank": 83,
+      "module": "geometry",
+      "rust_source": "crates/gpui/src/geometry.rs",
+      "source_git_blob": "1ef6d6243d6b3d38785573d0175d3d6c5d4a30b0",
+      "source_sha256": "38e761ff4bb379e3d7b79ddc2761490fa6ff11be7caccbc10893f4cacc3cf4be",
+      "source_bytes": 124501,
+      "source_lines": 4165,
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 4081
+        }
+      ],
+      "excluded_inline_test_modules": [
+        {
+          "start_line": 4082,
+          "end_line": 4165
+        }
+      ],
+      "production_bodies": 263,
+      "interface_declarations": 4,
+      "comments": 1555,
+      "macros": 30,
+      "closures": 17,
+      "derives": 18,
+      "separate_async_blocks": 0,
+      "translation_map": "docs/geometry_translation_map.json",
+      "translation_map_sha256": "dce906264b06d7062922127e0c0fe7126fd65e34bdf4a1632833aa4725081aa4",
+      "comment_record": "docs/geometry_comment_preservation.json",
+      "comment_record_sha256": "3894c75fd73308fd219309d5ab0228609c20eec919edbd2b33688377ac2a7d3c",
+      "ownership_validation_record": "docs/geometry_ownership_validation.json",
+      "ownership_validation_record_sha256": "0a2b526d5e004f85a85ba76d5f88f6d43e7030ddf8b319787536c194795716b1",
+      "ownership_negative_fixtures": 3,
+      "positive_ownership_control_passed": true,
+      "test_suites": [
+        {
+          "source": "geometry/api_examples_test.v",
+          "source_sha256": "4d31863c0985789e1855366adf9e28f6729d3797650d10820d1015aa37e759e7",
+          "groups": 56,
+          "kind": "translated_documentation_examples",
+          "address_sanitizer_passed": true,
+          "sanitizer_log": "build/ranks_81_83_85/sanitizers/geometry_api_examples_test.log",
+          "sanitizer_log_sha256": "d17863bf8517996cf4506500358639f8b3dbdf7e56d22c11d879211a80a98639"
+        },
+        {
+          "source": "geometry/behavior_test.v",
+          "source_sha256": "59d5ed133b914a6a9caa84e52c5946f8045ff26b74c72b1bc35a6c947f5638b4",
+          "groups": 8,
+          "kind": "behavior",
+          "address_sanitizer_passed": true,
+          "sanitizer_log": "build/ranks_81_83_85/sanitizers/geometry_behavior_test.log",
+          "sanitizer_log_sha256": "a6905d6ddc36bb3326edea039107af7de713f7a1770d8cde9877174b968ebdd3"
+        },
+        {
+          "source": "geometry/serde_test.v",
+          "source_sha256": "fb4e962cbc40ad275450ab42e242026a7317c334fe2cafd545534bcc0159672e",
+          "groups": 6,
+          "kind": "behavior",
+          "address_sanitizer_passed": true,
+          "sanitizer_log": "build/ranks_81_83_85/sanitizers/geometry_serde_test.log",
+          "sanitizer_log_sha256": "874bd1f0f44a0ff7588d1bc47575dd5c7327bb3458426bc14d5d8b40c2c7092d"
+        }
+      ],
+      "behavior_groups": 14,
+      "translated_documentation_examples": 56,
+      "production_shared_build_passed": true,
+      "shared_library": "build/ranks_81_83_85/libgeometry.so",
+      "shared_library_sha256": "979a922eb6cee238b75bbd429876132f0a973d294e7ccc99a3023a89165d5720",
+      "published_commit": "e1f8520fc2794aa1e68122b495c30672b7101623",
+      "numeric_validation_record": "docs/geometry_numeric_validation.json",
+      "numeric_validation_record_sha256": "2b782412912c2b207beddbbe48ae12825847c78f47cd93531cd7cd39af12b712",
+      "numeric_summary": {
+        "debug_overflow_and_division_rejections": 5,
+        "production_division_rejections": 2,
+        "production_wrapping_controls_passed": true
+      }
+    },
+    {
+      "rank": 85,
+      "module": "visualtestrunner",
+      "rust_source": "crates/zed/src/visual_test_runner.rs",
+      "source_git_blob": "2e293e9ab71ea968775657bae8ed5dee79919140",
+      "source_sha256": "9e5f586256a8971a7f6e38c5cb279925d322b27984158d0128d5e29fc5c59583",
+      "source_bytes": 120556,
+      "source_lines": 3601,
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 3601
+        }
+      ],
+      "excluded_inline_test_modules": [],
+      "production_bodies": 30,
+      "interface_declarations": 0,
+      "comments": 352,
+      "macros": 101,
+      "closures": 225,
+      "derives": 1,
+      "separate_async_blocks": 0,
+      "translation_map": "docs/visual_test_runner_translation_map.json",
+      "translation_map_sha256": "e7b797175fe108f2d551488c0290a15ee067f7d1a351398145ab5254c122db03",
+      "comment_record": "docs/visual_test_runner_comment_preservation.json",
+      "comment_record_sha256": "f9bc2f6963ec4aace0cfab0a02449fbd2498d592c523a02b816716a291347bb5",
+      "ownership_validation_record": "docs/visual_test_runner_ownership_validation.json",
+      "ownership_validation_record_sha256": "85206aae1d66394e48785da074262f0291b29d2b79c4c52d2667cd0992fa2f26",
+      "ownership_negative_fixtures": 5,
+      "positive_ownership_control_passed": true,
+      "test_suites": [
+        {
+          "source": "visualtestrunner/behavior_test.v",
+          "source_sha256": "7b10d695c8d670ae6fc9ba094663647ec0a24f02b46c415f72755e9a2cc765c6",
+          "groups": 11,
+          "kind": "behavior",
+          "address_sanitizer_passed": true,
+          "sanitizer_log": "build/ranks_81_83_85/sanitizers/visualtestrunner_behavior_test.log",
+          "sanitizer_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "behavior_groups": 11,
+      "translated_documentation_examples": 0,
+      "production_shared_build_passed": true,
+      "shared_library": "build/ranks_81_83_85/libvisualtestrunner.so",
+      "shared_library_sha256": "fc7d46ed84dfaa4b6fce1461dc2fd81463b09ab1d3429aff2366248a84508276",
+      "published_commit": "ba6e894f11804a1355898c2a5dc28183953a3baa",
+      "scenario_behavior": {
+        "scenario_groups": 12,
+        "captures_per_mode": 24,
+        "modes": [
+          "update_baselines",
+          "compare_baselines"
+        ],
+        "total_mock_captures": 48,
+        "baseline_image_loads_during_comparison": 23,
+        "capture_only_exception_preserved": true,
+        "native_macos_rendering_tested": false
+      }
+    }
+  ],
+  "totals": {
+    "production_bodies": 368,
+    "interface_declarations": 8,
+    "comments": 1994,
+    "macros": 171,
+    "closures": 349,
+    "derives": 33,
+    "separate_async_blocks": 7,
+    "behavior_groups": 32,
+    "translated_documentation_examples": 56,
+    "ownership_negative_fixtures": 16
+  },
+  "verification_steps": [
+    {
+      "name": "completionprovider_shared",
+      "command": [
+        "bash",
+        "scripts/build_ranks_81_83_85.sh",
+        "completionprovider"
+      ],
+      "exit_code": 0,
+      "evidence": "Independent parent build passed before publishing 9c50632; verified library fingerprint is recorded above."
+    },
+    {
+      "name": "completionprovider_asan",
+      "command": [
+        "bash",
+        "scripts/sanitize_ranks_81_83_85.sh",
+        "completionprovider"
+      ],
+      "exit_code": 0,
+      "log": "build/ranks_81_83_85/sanitizers/completionprovider_behavior_test.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "completionprovider_ownership",
+      "command": [
+        "python3",
+        "scripts/check_completion_provider_ownership.py"
+      ],
+      "exit_code": 0,
+      "evidence_record": "docs/completion_provider_ownership_validation.json"
+    },
+    {
+      "name": "geometry_shared",
+      "command": [
+        "bash",
+        "scripts/build_ranks_81_83_85.sh",
+        "geometry"
+      ],
+      "exit_code": 0,
+      "log": "build/ranks_81_83_85/geometry_shared.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "geometry_asan",
+      "command": [
+        "bash",
+        "scripts/sanitize_ranks_81_83_85.sh",
+        "geometry"
+      ],
+      "exit_code": 0,
+      "log": "build/ranks_81_83_85/geometry_asan.log",
+      "log_sha256": "68b3434db6842f17d710bda3da7bf0b59261f947d08ae733d0250d0ee6fb0f55"
+    },
+    {
+      "name": "geometry_source_audit",
+      "command": [
+        "python3",
+        "scripts/audit_ranks_81_83_85.py",
+        "/workspace/scratch/120c1a562c5e",
+        "--module",
+        "geometry"
+      ],
+      "exit_code": 0,
+      "log": "build/ranks_81_83_85/geometry_source_audit.log",
+      "log_sha256": "1806d2f12e1ccc43b66bafacc0d2d9cca3fee637c2e3a553549152b5435d40e3"
+    },
+    {
+      "name": "visualtestrunner_shared",
+      "command": [
+        "bash",
+        "scripts/build_ranks_81_83_85.sh",
+        "visualtestrunner"
+      ],
+      "exit_code": 0,
+      "log": "build/ranks_81_83_85/visualtestrunner_shared.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "visualtestrunner_asan",
+      "command": [
+        "bash",
+        "scripts/sanitize_ranks_81_83_85.sh",
+        "visualtestrunner"
+      ],
+      "exit_code": 0,
+      "log": "build/ranks_81_83_85/visualtestrunner_asan.log",
+      "log_sha256": "60382653f413d62be1c0d35d1ef99b189d2417674682c805162ab97642ac5a4e"
+    },
+    {
+      "name": "visualtestrunner_ownership",
+      "command": [
+        "python3",
+        "scripts/check_visual_test_runner_ownership.py"
+      ],
+      "exit_code": 0,
+      "log": "build/ranks_81_83_85/visualtestrunner_ownership.log",
+      "log_sha256": "eff38d602066d240447d2cee0a9559ff95e446f23a35362787d26236fd43c5c7"
+    },
+    {
+      "name": "visualtestrunner_source_audit",
+      "command": [
+        "python3",
+        "scripts/audit_ranks_81_83_85.py",
+        "/workspace/scratch/120c1a562c5e",
+        "--module",
+        "visualtestrunner"
+      ],
+      "exit_code": 0,
+      "log": "build/ranks_81_83_85/visualtestrunner_source_audit.log",
+      "log_sha256": "de01fdfe3f6f13c4db9257c43dcaa38fdcd18c38152e43558512ba698c77c69e"
+    },
+    {
+      "name": "final_source_audit",
+      "command": [
+        "python3",
+        "scripts/audit_ranks_81_83_85.py",
+        "/workspace/scratch/120c1a562c5e"
+      ],
+      "exit_code": 0,
+      "log": "build/ranks_81_83_85/final_source_audit.log",
+      "log_sha256": "d08accecb80d575683d615dad4f714fbe24ad7dc99f621f738a8010ff80ef8a1"
+    },
+    {
+      "name": "final_catalogue",
+      "command": [
+        "python3",
+        "scripts/check_translation.py"
+      ],
+      "exit_code": 0,
+      "log": "build/ranks_81_83_85/final_catalogue.log",
+      "log_sha256": "71b32a4ff8d15905e1472823c4a620edec774feca940ac39c8ee72e6ea36e240"
+    },
+    {
+      "name": "combined_example_build",
+      "command": [
+        "/workspace/scratch/120c1a562c5e/v/v_ownership",
+        "-ownership",
+        "-W",
+        "-gc",
+        "none",
+        "-cc",
+        "gcc",
+        "-cflags",
+        "-pipe",
+        "-enable-globals",
+        "-nocache",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/120c1a562c5e/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-o",
+        "build/ranks_81_83_85/example",
+        "examples/ranks_81_83_85"
+      ],
+      "exit_code": 0,
+      "log": "build/ranks_81_83_85/combined_example_build.log",
+      "log_sha256": "8c181db5b114ae8a04946e95ba4c8bd1a6b29823e9a48670b5a45d205192d655"
+    },
+    {
+      "name": "combined_example",
+      "command": [
+        "build/ranks_81_83_85/example"
+      ],
+      "exit_code": 0,
+      "log": "build/ranks_81_83_85/combined_example.log",
+      "log_sha256": "15986e8feaf472d3a8d1a35e8bf8ea126763dcac0ba7c1f14ac9b91995285035"
+    }
+  ],
+  "production_compilation": {
+    "passed": true,
+    "all_declarations": true,
+    "warnings_as_errors": true,
+    "flags": [
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "scope": "Every concrete production declaration is checked and linked with -no-skip-unused. Generic behavior is additionally instantiated by the behavior and documentation suites.",
+    "reproduction_command": "bash scripts/build_ranks_81_83_85.sh"
+  },
+  "combined_example": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "source": "examples/ranks_81_83_85/main.v",
+    "source_sha256": "dd6fb2bed2171207edfe1f12dd8e1e9cf4d016e1c6d6a202184fff4d55d0c50b",
+    "binary_sha256": "3273de36dbcffe11dc78e872cb7cfef1b5d8818fa7cef1763c96cbd7cfc89bf8",
+    "output": [
+      "Completion provider: borrowed mention parsing passed",
+      "Geometry: unit-preserving half-open bounds passed",
+      "Visual test runner: borrowed RGBA comparison passed"
+    ]
+  },
+  "address_sanitizer": {
+    "passed": true,
+    "test_files": 5,
+    "test_groups": 88,
+    "options": "detect_leaks=0:halt_on_error=1",
+    "leak_detection": false,
+    "scope": "Checks invalid accesses and frees. Native resource lifecycle counters also pass. This does not claim leak freedom for V standard-library allocations under -gc none."
+  },
+  "repository_catalogue": {
+    "source_inventories": 98,
+    "distinct_modules": 97,
+    "package_version": "0.108.0",
+    "remaining_untranslated_ranks": [
+      89,
+      97
+    ],
+    "remaining_paths": [
+      "crates/remote/src/transport/ssh.rs",
+      "crates/gpui_wgpu/src/wgpu_renderer.rs"
+    ],
+    "scope": "Repository-wide source coverage check; previous batches were not rebuilt with this batch compiler."
+  },
+  "published_translation_commits": {
+    "completion_provider": "9c50632bd74ccf684c432f574af9e93271f4e3ed",
+    "geometry": "e1f8520fc2794aa1e68122b495c30672b7101623",
+    "visual_test_runner": "ba6e894f11804a1355898c2a5dc28183953a3baa"
+  },
+  "concurrent_change_preserved": {
+    "commit": "4bb4638e211d2a418be6714a1cdc55d31519b4d9",
+    "scope": "CI workflow changes received on main after the geometry push; visual runner was rebased onto that commit and published with a matching-head lease."
+  },
+  "ownership_notes": [
+    "Rust shared and mutable borrows use & and mut; unique values move and independent snapshots clone explicitly.",
+    "Shared native resources use real sync.arc owners, with native generation-aware weak leases where required.",
+    "Consuming deferred/window/prompt callbacks retain owning capture payloads. Whole-owner consumption with internal borrowing avoids the pinned compiler partial-field cleanup issue without suppressing ownership checking.",
+    "Scoped parser helpers and explicit copied map snapshots avoid observed temporary-lifetime cleanup defects. The compiler was not patched.",
+    "Geometry generic owners retain coordinate-dependent ownership; scalar geometry remains copyable. Numeric parser, ordering, integer overflow and serialization cases have targeted checks."
+  ],
+  "scope": "Three production-source translations with typed placeholders for missing sibling/native dependencies. Inline Rust unit-test modules remain excluded under the existing ranking policy; all visual-runner scenarios are production behavior. Native GPUI, image codecs and macOS rendering still require their documented host adapters; these checks are not a full graphical-editor build or a proof of complete behavioral equivalence."
+}
