@@ -1,0 +1,1031 @@
+{
+  "file": "crates/editor/src/input.rs",
+  "production_last_line": 3134,
+  "functions": [
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_input_enabled",
+      "source_line": 6,
+      "end_line": 8,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_expects_character_input",
+      "source_line": 10,
+      "end_line": 12,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_autoindent",
+      "source_line": 14,
+      "end_line": 20,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_use_autoclose",
+      "source_line": 22,
+      "end_line": 24,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "replay_insert_event",
+      "source_line": 26,
+      "end_line": 70,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "handle_input",
+      "source_line": 72,
+      "end_line": 541,
+      "test_only": false,
+      "body_comments": [
+        "// note, ideally we'd clip the tail to the closest writeable region towards the head",
+        "// Determine if the inserted text matches the opening or closing",
+        "// bracket of any of this language's bracket pairs.",
+        "// `text` can be empty when a user is using IME (e.g. Chinese Wubi Simplified)",
+        "//  and they are removing the character that triggered IME popup.",
+        "// take first bracket pair matching end, but don't break in case a later bracket",
+        "// pair matches start",
+        "// If the inserted text is a suffix of an opening bracket and the",
+        "// selection is preceded by the rest of the opening bracket, then",
+        "// insert the closing bracket.",
+        "// If the selection is followed by an auto-inserted closing bracket,",
+        "// then don't insert that closing bracket again; just move the selection",
+        "// past the closing bracket.",
+        "// Otherwise, when `always_treat_brackets_as_autoclosed` is set to `true",
+        "// and the inserted text is a closing bracket and the selection is followed",
+        "// by the closing bracket then move the selection past the closing bracket.",
+        "// If an opening bracket is 1 character long and is typed while",
+        "// text is selected, then surround that text with the bracket pair.",
+        "// Remove shortcode from buffer",
+        "// Insert emoji",
+        "// If not handling any auto-close operation, then just replace the selected",
+        "// text with the given input and move the selection to the end of the",
+        "// newly inserted text.",
+        "// After edits the right bias would shift those anchor to the next visible fragment",
+        "// but we want to resolve to the previous one",
+        "// Reuse the post-edit snapshot captured in `map` above; the buffer",
+        "// is not mutated between there and here (only selections move), so a",
+        "// fresh `buffer().snapshot(cx)` would be redundant."
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "newline",
+      "source_line": 543,
+      "end_line": 794,
+      "test_only": false,
+      "body_comments": [
+        "// Extend the edit to the beginning of the line",
+        "// to clear auto-indent whitespace that would",
+        "// otherwise remain as trailing whitespace. This",
+        "// applies to blank lines and lines where only",
+        "// indentation remains before the cursor."
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "newline_above",
+      "source_line": 796,
+      "end_line": 863,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "newline_below",
+      "source_line": 865,
+      "end_line": 947,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "insert",
+      "source_line": 949,
+      "end_line": 954,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "linked_edits_for_selections",
+      "source_line": 956,
+      "end_line": 972,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "delete_selections_with_linked_edits",
+      "source_line": 974,
+      "end_line": 982,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "delete_to_previous_word_start",
+      "source_line": 984,
+      "end_line": 1015,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "delete_to_previous_subword_start",
+      "source_line": 1017,
+      "end_line": 1048,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "delete_to_next_word_end",
+      "source_line": 1050,
+      "end_line": 1080,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "delete_to_next_subword_end",
+      "source_line": 1082,
+      "end_line": 1112,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "delete_to_beginning_of_line",
+      "source_line": 1114,
+      "end_line": 1140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "delete_to_end_of_line",
+      "source_line": 1142,
+      "end_line": 1167,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "cut_to_end_of_line",
+      "source_line": 1169,
+      "end_line": 1204,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "insert_snippet_at_selections",
+      "source_line": 1206,
+      "end_line": 1214,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_block_comments",
+      "source_line": 1216,
+      "end_line": 1404,
+      "test_only": false,
+      "body_comments": [
+        "// Collect full lines spanning the selection as the search region",
+        "// Find rightmost /* at or before the selection end",
+        "// Find the first */ after that /*",
+        "// Case 1: /* ... */ surrounds the selection",
+        "// Case 2: selection contains /* ... */ (only whitespace padding)",
+        "// Also remove the space after /* and before */"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_comments",
+      "source_line": 1406,
+      "end_line": 1726,
+      "test_only": false,
+      "body_comments": [
+        "// If this line currently begins with the line comment prefix, then record",
+        "// the range containing the prefix.",
+        "// Include any whitespace that matches the comment prefix.",
+        "// If this line currently begins with the line comment prefix, then record",
+        "// the range containing the prefix.",
+        "// TODO: Handle selections that cross excerpts",
+        "// If multiple selections contain a given row, avoid processing that",
+        "// row more than once.",
+        "// If the language has line comments, toggle those.",
+        "// If ignore_indent is set, trim spaces from the right side of all full_comment_prefixes",
+        "// Blank rows are left out of the tally. They never carry a marker,",
+        "// so counting them would make a commented block that contains one",
+        "// look uncommented, and it could then never be uncommented. VS Code",
+        "// and IntelliJ exclude them here for the same reason.",
+        "// Without this, commenting a block with an empty line in between,",
+        "// and then changing the action parameter of",
+        "// ToggleComments with `comment_empty_lines: true` would add comment to the block,",
+        "// even though it should be uncommented",
+        "// Remove markers only when at least one row was counted as commented",
+        "// and none were counted as uncommented.",
+        "// Adjust selections so that they end before any comment suffixes that",
+        "// were inserted."
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "comment_prefix_range",
+      "source_line": 1429,
+      "end_line": 1469,
+      "test_only": false,
+      "body_comments": [
+        "// If this line currently begins with the line comment prefix, then record",
+        "// the range containing the prefix.",
+        "// Include any whitespace that matches the comment prefix."
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "comment_suffix_range",
+      "source_line": 1471,
+      "end_line": 1502,
+      "test_only": false,
+      "body_comments": [
+        "// If this line currently begins with the line comment prefix, then record",
+        "// the range containing the prefix."
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "unwrap_syntax_node",
+      "source_line": 1728,
+      "end_line": 1805,
+      "test_only": false,
+      "body_comments": [
+        "// subtracting the offset requires sorting"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "observe_pending_input",
+      "source_line": 1807,
+      "end_line": 1896,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "linked_editing_ranges_for",
+      "source_line": 1898,
+      "end_line": 1964,
+      "test_only": false,
+      "body_comments": [
+        "// find offset from the start of current range to current cursor position",
+        "// Current range has associated linked ranges."
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "marked_text_ranges",
+      "source_line": 1966,
+      "end_line": 1980,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "replace_selections",
+      "source_line": 1982,
+      "end_line": 2041,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_autoclose_pair",
+      "source_line": 2043,
+      "end_line": 2110,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "invalidate_autoclose_regions",
+      "source_line": 2112,
+      "end_line": 2140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_use_auto_surround",
+      "source_line": 2142,
+      "end_line": 2144,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "find_possible_emoji_shortcode_at_position",
+      "source_line": 2146,
+      "end_line": 2191,
+      "test_only": false,
+      "body_comments": [
+        "// Found a possible emoji shortcode in the middle of the buffer",
+        "// If the previous character is not a whitespace, we are in the middle of a word",
+        "// and we only want to complete the shortcode if the word is made up of other emojis",
+        "// Found a possible emoji shortcode at the beginning of the buffer"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "selections_with_autoclose_regions",
+      "source_line": 2193,
+      "end_line": 2223,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "try_insert_snippet_at_selections",
+      "source_line": 2225,
+      "end_line": 2259,
+      "test_only": false,
+      "body_comments": [
+        "// todo(andrew): open modal to select snippet"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_linked_edit_ranges_for_testing",
+      "source_line": 2264,
+      "end_line": 2292,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_auto_replace_emoji_shortcode",
+      "source_line": 2295,
+      "end_line": 2297,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_list_prefix_row",
+      "source_line": 2300,
+      "end_line": 2364,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NewlineConfig",
+      "rust_name": "has_extra_line",
+      "source_line": 2381,
+      "end_line": 2389,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NewlineConfig",
+      "rust_name": "insert_extra_newline_brackets",
+      "source_line": 2391,
+      "end_line": 2420,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NewlineConfig",
+      "rust_name": "insert_extra_newline_tree_sitter",
+      "source_line": 2422,
+      "end_line": 2464,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "comment_delimiter_for_newline",
+      "source_line": 2467,
+      "end_line": 2532,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "documentation_delimiter_for_newline",
+      "source_line": 2534,
+      "end_line": 2645,
+      "test_only": false,
+      "body_comments": [
+        "// It is safe to use a column from MultiBufferPoint in context of a single buffer ranges, because we're only ever looking at a single line at a time."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "logical_indent_for_newline",
+      "source_line": 2647,
+      "end_line": 2667,
+      "test_only": false,
+      "body_comments": [
+        "// Columns agree between the multi-buffer and the underlying buffer for a line",
+        "// an excerpt shows in full, which is the case we care about. For a partial",
+        "// first line the column comes out too small and the lookup below declines,",
+        "// leaving the indent alone."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "list_delimiter_for_newline",
+      "source_line": 2669,
+      "end_line": 2787,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EntityInputHandler for Editor",
+      "rust_name": "text_for_range",
+      "source_line": 2790,
+      "end_line": 2810,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EntityInputHandler for Editor",
+      "rust_name": "selected_text_range",
+      "source_line": 2812,
+      "end_line": 2833,
+      "test_only": false,
+      "body_comments": [
+        "// Prevent the IME menu from appearing when holding down an alphabetic key",
+        "// while input is disabled."
+      ]
+    },
+    {
+      "rust_owner": "impl EntityInputHandler for Editor",
+      "rust_name": "marked_text_range",
+      "source_line": 2835,
+      "end_line": 2842,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EntityInputHandler for Editor",
+      "rust_name": "unmark_text",
+      "source_line": 2844,
+      "end_line": 2847,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EntityInputHandler for Editor",
+      "rust_name": "replace_text_in_range",
+      "source_line": 2849,
+      "end_line": 2937,
+      "test_only": false,
+      "body_comments": [
+        "// During IME composition, macOS reports the replacement range",
+        "// relative to the first marked region (the only one visible via",
+        "// marked_text_range). The correct targets for replacement are the",
+        "// marked ranges themselves — one per cursor — so use them directly.",
+        "// An empty replacement range means \"insert at cursor\" with no text",
+        "// to replace. macOS reports the cursor position from its own",
+        "// (single-cursor) view of the buffer, which diverges from our actual",
+        "// cursor positions after multi-cursor edits have shifted offsets.",
+        "// Treating this as range_utf16=None lets each cursor insert in place.",
+        "// Outside of IME composition (e.g. Accessibility Keyboard word",
+        "// completion), the range is an absolute document offset for the",
+        "// newest cursor. Fan it out to all cursors via",
+        "// selection_replacement_ranges, which applies the delta relative",
+        "// to the newest selection to every cursor.",
+        "// Only backspace if at least one range covers actual text. When all",
+        "// ranges are empty (e.g. a trailing-space insertion from Accessibility",
+        "// Keyboard sends replacementRange=cursor..cursor), backspace would",
+        "// incorrectly delete the character just before the cursor."
+      ]
+    },
+    {
+      "rust_owner": "impl EntityInputHandler for Editor",
+      "rust_name": "replace_and_mark_text_in_range",
+      "source_line": 2939,
+      "end_line": 3077,
+      "test_only": false,
+      "body_comments": [
+        "// Disable auto-closing when composing text (i.e. typing a `\"` on a Brazilian keyboard)"
+      ]
+    },
+    {
+      "rust_owner": "impl EntityInputHandler for Editor",
+      "rust_name": "bounds_for_range",
+      "source_line": 3079,
+      "end_line": 3111,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EntityInputHandler for Editor",
+      "rust_name": "character_index_for_point",
+      "source_line": 3113,
+      "end_line": 3129,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EntityInputHandler for Editor",
+      "rust_name": "accepts_text_input",
+      "source_line": 3131,
+      "end_line": 3133,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "// note, ideally we'd clip the tail to the closest writeable region towards the head",
+      "line": 109
+    },
+    {
+      "text": "// Determine if the inserted text matches the opening or closing",
+      "line": 115
+    },
+    {
+      "text": "// bracket of any of this language's bracket pairs.",
+      "line": 116
+    },
+    {
+      "text": "// `text` can be empty when a user is using IME (e.g. Chinese Wubi Simplified)",
+      "line": 122
+    },
+    {
+      "text": "//  and they are removing the character that triggered IME popup.",
+      "line": 123
+    },
+    {
+      "text": "// take first bracket pair matching end, but don't break in case a later bracket",
+      "line": 148
+    },
+    {
+      "text": "// pair matches start",
+      "line": 149
+    },
+    {
+      "text": "// If the inserted text is a suffix of an opening bracket and the",
+      "line": 168
+    },
+    {
+      "text": "// selection is preceded by the rest of the opening bracket, then",
+      "line": 169
+    },
+    {
+      "text": "// insert the closing bracket.",
+      "line": 170
+    },
+    {
+      "text": "// If the selection is followed by an auto-inserted closing bracket,",
+      "line": 268
+    },
+    {
+      "text": "// then don't insert that closing bracket again; just move the selection",
+      "line": 269
+    },
+    {
+      "text": "// past the closing bracket.",
+      "line": 270
+    },
+    {
+      "text": "// Otherwise, when `always_treat_brackets_as_autoclosed` is set to `true",
+      "line": 289
+    },
+    {
+      "text": "// and the inserted text is a closing bracket and the selection is followed",
+      "line": 290
+    },
+    {
+      "text": "// by the closing bracket then move the selection past the closing bracket.",
+      "line": 291
+    },
+    {
+      "text": "// If an opening bracket is 1 character long and is typed while",
+      "line": 297
+    },
+    {
+      "text": "// text is selected, then surround that text with the bracket pair.",
+      "line": 298
+    },
+    {
+      "text": "// Remove shortcode from buffer",
+      "line": 338
+    },
+    {
+      "text": "// Insert emoji",
+      "line": 351
+    },
+    {
+      "text": "// If not handling any auto-close operation, then just replace the selected",
+      "line": 363
+    },
+    {
+      "text": "// text with the given input and move the selection to the end of the",
+      "line": 364
+    },
+    {
+      "text": "// newly inserted text.",
+      "line": 365
+    },
+    {
+      "text": "// After edits the right bias would shift those anchor to the next visible fragment",
+      "line": 367
+    },
+    {
+      "text": "// but we want to resolve to the previous one",
+      "line": 368
+    },
+    {
+      "text": "// Reuse the post-edit snapshot captured in `map` above; the buffer",
+      "line": 511
+    },
+    {
+      "text": "// is not mutated between there and here (only selections move), so a",
+      "line": 512
+    },
+    {
+      "text": "// fresh `buffer().snapshot(cx)` would be redundant.",
+      "line": 513
+    },
+    {
+      "text": "// Extend the edit to the beginning of the line",
+      "line": 722
+    },
+    {
+      "text": "// to clear auto-indent whitespace that would",
+      "line": 723
+    },
+    {
+      "text": "// otherwise remain as trailing whitespace. This",
+      "line": 724
+    },
+    {
+      "text": "// applies to blank lines and lines where only",
+      "line": 725
+    },
+    {
+      "text": "// indentation remains before the cursor.",
+      "line": 726
+    },
+    {
+      "text": "/// Collects linked edits for the current selections, pairing each linked",
+      "line": 956
+    },
+    {
+      "text": "/// range with `text`.",
+      "line": 957
+    },
+    {
+      "text": "/// Deletes the content covered by the current selections and applies",
+      "line": 974
+    },
+    {
+      "text": "/// linked edits.",
+      "line": 975
+    },
+    {
+      "text": "// Collect full lines spanning the selection as the search region",
+      "line": 1256
+    },
+    {
+      "text": "// Find rightmost /* at or before the selection end",
+      "line": 1276
+    },
+    {
+      "text": "// Find the first */ after that /*",
+      "line": 1283
+    },
+    {
+      "text": "// Case 1: /* ... */ surrounds the selection",
+      "line": 1291
+    },
+    {
+      "text": "// Case 2: selection contains /* ... */ (only whitespace padding)",
+      "line": 1296
+    },
+    {
+      "text": "// Also remove the space after /* and before */",
+      "line": 1327
+    },
+    {
+      "text": "// If this line currently begins with the line comment prefix, then record",
+      "line": 1449
+    },
+    {
+      "text": "// the range containing the prefix.",
+      "line": 1450
+    },
+    {
+      "text": "// Include any whitespace that matches the comment prefix.",
+      "line": 1456
+    },
+    {
+      "text": "// If this line currently begins with the line comment prefix, then record",
+      "line": 1494
+    },
+    {
+      "text": "// the range containing the prefix.",
+      "line": 1495
+    },
+    {
+      "text": "// TODO: Handle selections that cross excerpts",
+      "line": 1504
+    },
+    {
+      "text": "// If multiple selections contain a given row, avoid processing that",
+      "line": 1519
+    },
+    {
+      "text": "// row more than once.",
+      "line": 1520
+    },
+    {
+      "text": "// If the language has line comments, toggle those.",
+      "line": 1537
+    },
+    {
+      "text": "// If ignore_indent is set, trim spaces from the right side of all full_comment_prefixes",
+      "line": 1540
+    },
+    {
+      "text": "// Blank rows are left out of the tally. They never carry a marker,",
+      "line": 1582
+    },
+    {
+      "text": "// so counting them would make a commented block that contains one",
+      "line": 1583
+    },
+    {
+      "text": "// look uncommented, and it could then never be uncommented. VS Code",
+      "line": 1584
+    },
+    {
+      "text": "// and IntelliJ exclude them here for the same reason.",
+      "line": 1585
+    },
+    {
+      "text": "// Without this, commenting a block with an empty line in between,",
+      "line": 1586
+    },
+    {
+      "text": "// and then changing the action parameter of",
+      "line": 1587
+    },
+    {
+      "text": "// ToggleComments with `comment_empty_lines: true` would add comment to the block,",
+      "line": 1588
+    },
+    {
+      "text": "// even though it should be uncommented",
+      "line": 1589
+    },
+    {
+      "text": "// Remove markers only when at least one row was counted as commented",
+      "line": 1601
+    },
+    {
+      "text": "// and none were counted as uncommented.",
+      "line": 1602
+    },
+    {
+      "text": "// Adjust selections so that they end before any comment suffixes that",
+      "line": 1666
+    },
+    {
+      "text": "// were inserted.",
+      "line": 1667
+    },
+    {
+      "text": "// subtracting the offset requires sorting",
+      "line": 1743
+    },
+    {
+      "text": "// find offset from the start of current range to current cursor position",
+      "line": 1919
+    },
+    {
+      "text": "// Current range has associated linked ranges.",
+      "line": 1927
+    },
+    {
+      "text": "/// Replaces the editor's selections with the provided `text`, applying the",
+      "line": 1982
+    },
+    {
+      "text": "/// given `autoindent_mode` (`None` will skip autoindentation).",
+      "line": 1983
+    },
+    {
+      "text": "///",
+      "line": 1984
+    },
+    {
+      "text": "/// Early returns if the editor is in read-only mode, without applying any",
+      "line": 1985
+    },
+    {
+      "text": "/// edits.",
+      "line": 1986
+    },
+    {
+      "text": "/// If any empty selections is touching the start of its innermost containing autoclose",
+      "line": 2043
+    },
+    {
+      "text": "/// region, expand it to select the brackets.",
+      "line": 2044
+    },
+    {
+      "text": "/// Remove any autoclose regions that no longer contain their selection or have invalid anchors in ranges.",
+      "line": 2112
+    },
+    {
+      "text": "// Found a possible emoji shortcode in the middle of the buffer",
+      "line": 2153
+    },
+    {
+      "text": "// If the previous character is not a whitespace, we are in the middle of a word",
+      "line": 2159
+    },
+    {
+      "text": "// and we only want to complete the shortcode if the word is made up of other emojis",
+      "line": 2160
+    },
+    {
+      "text": "// Found a possible emoji shortcode at the beginning of the buffer",
+      "line": 2188
+    },
+    {
+      "text": "/// Iterate the given selections, and for each one, find the smallest surrounding",
+      "line": 2193
+    },
+    {
+      "text": "/// autoclose region. This uses the ordering of the selections and the autoclose",
+      "line": 2194
+    },
+    {
+      "text": "/// regions to avoid repeated comparisons.",
+      "line": 2195
+    },
+    {
+      "text": "// todo(andrew): open modal to select snippet",
+      "line": 2254
+    },
+    {
+      "text": "/// Insert newline with optional additional indent and optional extra blank line",
+      "line": 2368
+    },
+    {
+      "text": "/// Clear the current line",
+      "line": 2374
+    },
+    {
+      "text": "/// Unindent the current line and add continuation",
+      "line": 2376
+    },
+    {
+      "text": "// It is safe to use a column from MultiBufferPoint in context of a single buffer ranges, because we're only ever looking at a single line at a time.",
+      "line": 2560
+    },
+    {
+      "text": "/// The indentation a line inserted at `start_point` should start at, which is",
+      "line": 2647
+    },
+    {
+      "text": "/// `existing_indent` unless the cursor sits after the closing delimiter of a",
+      "line": 2648
+    },
+    {
+      "text": "/// multi-line block comment. See [`language::BufferSnapshot::block_comment_closing_indent`].",
+      "line": 2649
+    },
+    {
+      "text": "// Columns agree between the multi-buffer and the underlying buffer for a line",
+      "line": 2659
+    },
+    {
+      "text": "// an excerpt shows in full, which is the case we care about. For a partial",
+      "line": 2660
+    },
+    {
+      "text": "// first line the column comes out too small and the lookup below declines,",
+      "line": 2661
+    },
+    {
+      "text": "// leaving the indent alone.",
+      "line": 2662
+    },
+    {
+      "text": "// Prevent the IME menu from appearing when holding down an alphabetic key",
+      "line": 2818
+    },
+    {
+      "text": "// while input is disabled.",
+      "line": 2819
+    },
+    {
+      "text": "// During IME composition, macOS reports the replacement range",
+      "line": 2864
+    },
+    {
+      "text": "// relative to the first marked region (the only one visible via",
+      "line": 2865
+    },
+    {
+      "text": "// marked_text_range). The correct targets for replacement are the",
+      "line": 2866
+    },
+    {
+      "text": "// marked ranges themselves — one per cursor — so use them directly.",
+      "line": 2867
+    },
+    {
+      "text": "// An empty replacement range means \"insert at cursor\" with no text",
+      "line": 2870
+    },
+    {
+      "text": "// to replace. macOS reports the cursor position from its own",
+      "line": 2871
+    },
+    {
+      "text": "// (single-cursor) view of the buffer, which diverges from our actual",
+      "line": 2872
+    },
+    {
+      "text": "// cursor positions after multi-cursor edits have shifted offsets.",
+      "line": 2873
+    },
+    {
+      "text": "// Treating this as range_utf16=None lets each cursor insert in place.",
+      "line": 2874
+    },
+    {
+      "text": "// Outside of IME composition (e.g. Accessibility Keyboard word",
+      "line": 2877
+    },
+    {
+      "text": "// completion), the range is an absolute document offset for the",
+      "line": 2878
+    },
+    {
+      "text": "// newest cursor. Fan it out to all cursors via",
+      "line": 2879
+    },
+    {
+      "text": "// selection_replacement_ranges, which applies the delta relative",
+      "line": 2880
+    },
+    {
+      "text": "// to the newest selection to every cursor.",
+      "line": 2881
+    },
+    {
+      "text": "// Only backspace if at least one range covers actual text. When all",
+      "line": 2914
+    },
+    {
+      "text": "// ranges are empty (e.g. a trailing-space insertion from Accessibility",
+      "line": 2915
+    },
+    {
+      "text": "// Keyboard sends replacementRange=cursor..cursor), backspace would",
+      "line": 2916
+    },
+    {
+      "text": "// incorrectly delete the character just before the cursor.",
+      "line": 2917
+    },
+    {
+      "text": "// Disable auto-closing when composing text (i.e. typing a `\"` on a Brazilian keyboard)",
+      "line": 3031
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3134
+    }
+  ],
+  "production_lines": 3134,
+  "production_bytes": 127553,
+  "excluded_inline_test_modules": []
+}

@@ -1,0 +1,85 @@
+{
+  "compiler_source_commit": "4309b14acf57bfd2acbff8e1329acf11a3ee33f0",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-path",
+    "/workspace/scratch/a7d4f8d0870c/zed.v|@vlib|@vmodules"
+  ],
+  "all_declarations": {
+    "compiled": true,
+    "no_skip_unused": true,
+    "warnings_as_errors": true
+  },
+  "behavior": {
+    "groups": 20,
+    "exit_code": 0,
+    "source_sha256": "1e0cf065a6654bfd5b1d5dd39dec12fa63ff58cf114c5f2859e58c3e47879680"
+  },
+  "negative_fixtures": [
+    {
+      "fixture": "editorinput/ownership_fixtures/text_move.v.txt",
+      "line": 7,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/editor_input/ownership/text_move.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `editorinput.Text`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "exit_code": 1,
+      "source_sha256": "9b48925539026ee1b59fe579a016fce49b4ca77b8da2448ec884c241772d4edf"
+    },
+    {
+      "fixture": "editorinput/ownership_fixtures/editor_move.v.txt",
+      "line": 7,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/editor_input/ownership/editor_move.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `editorinput.Editor`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "exit_code": 1,
+      "source_sha256": "7ebcb03415b62f0f707de7d83208ea5da81161312e9ca2ed20c07d2a48e513cd"
+    },
+    {
+      "fixture": "editorinput/ownership_fixtures/task_move.v.txt",
+      "line": 8,
+      "expected": "use of moved value",
+      "diagnostics": [
+        "build/editor_input/ownership/task_move.v:8:10: error: use of moved value: `value`; move occurs because `value` has type `editorinput.FormatTask`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "exit_code": 1,
+      "source_sha256": "ef0e8eade355de3f4a9d6354510bcc7a5e8d10692ca4fdf0abcd1e6b74cbba73"
+    },
+    {
+      "fixture": "editorinput/ownership_fixtures/live_borrow.v.txt",
+      "line": 7,
+      "expected": "cannot move .*borrowed",
+      "diagnostics": [
+        "build/editor_input/ownership/live_borrow.v:7:10: error: cannot move `value.data.inner.value` because `value` is borrowed by `borrowed`",
+        "build/editor_input/ownership/live_borrow.v:7:10: error: cannot move `value` because it is borrowed by `borrowed`"
+      ],
+      "exit_code": 1,
+      "source_sha256": "a00ba8d7b24dcc3b22ac9d7ffa4ac14b9026c3c43cd7958a8d8333303ee24ebb"
+    }
+  ],
+  "compiler_probes": [
+    {
+      "fixture": "editorinput/ownership_fixtures/compiler_returned_borrow_gap.v.txt",
+      "accepted": true,
+      "exit_code": 0,
+      "executed": false,
+      "source_sha256": "02215d36358120ac169657f53629b28fe8d2ca077aebb2e7b606502861e3d59c",
+      "mitigation": "Public Text.copy_string returns an owned snapshot; no payload borrow is exposed."
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "Shared text clones retain identity; owned snapshots outlive their source owner."
+  }
+}

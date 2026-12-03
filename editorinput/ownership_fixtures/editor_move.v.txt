@@ -1,0 +1,8 @@
+module main
+import editorinput
+fn consume(value editorinput.Editor) { assert value.input_enabled }
+fn main() {
+ value := editorinput.new_editor(editorinput.Snapshot{}, []editorinput.Selection{}, editorinput.new_host(1, editorinput.NativeApi{}))
+ consume(value)
+ consume(value) // expected ownership error
+}

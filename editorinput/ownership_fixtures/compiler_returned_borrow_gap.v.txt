@@ -1,0 +1,14 @@
+// Minimal accepted compiler probe; the delivered editorinput API avoids this.
+module main
+import sync.arc
+struct BorrowOwner implements Owned, Drop { storage arc.Arc[string] }
+fn (owner &'a BorrowOwner) borrow['a]() &'a string { return owner.storage.get() }
+@[markused]
+fn (mut owner BorrowOwner) drop() { owner.storage.drop() }
+fn consume(owner BorrowOwner) { assert owner.storage.get().len > 0 }
+fn main() {
+ owner := BorrowOwner{storage: arc.new('owned'.to_owned())}
+ borrowed := owner.borrow()
+ consume(owner) // compiler currently accepts moving the source of a returned borrow
+ println(*borrowed)
+}

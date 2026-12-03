@@ -1,0 +1,1460 @@
+{
+  "source": "crates/editor/src/input.rs",
+  "comments": [
+    {
+      "source_line": 109,
+      "text": "// note, ideally we'd clip the tail to the closest writeable region towards the head",
+      "marker": "input.rs:L109:C001",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L109 — translated comment\n// note, ideally we'd clip the tail to the closest writeable region towards the head",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 115,
+      "text": "// Determine if the inserted text matches the opening or closing",
+      "marker": "input.rs:L115:C002",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L115 — translated comment\n// Determine if the inserted text matches the opening or closing",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 116,
+      "text": "// bracket of any of this language's bracket pairs.",
+      "marker": "input.rs:L116:C003",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L116 — translated comment\n// bracket of any of this language's bracket pairs.",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 122,
+      "text": "// `text` can be empty when a user is using IME (e.g. Chinese Wubi Simplified)",
+      "marker": "input.rs:L122:C004",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L122 — translated comment\n// `text` can be empty when a user is using IME (e.g. Chinese Wubi Simplified)",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 123,
+      "text": "//  and they are removing the character that triggered IME popup.",
+      "marker": "input.rs:L123:C005",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L123 — translated comment\n//  and they are removing the character that triggered IME popup.",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 148,
+      "text": "// take first bracket pair matching end, but don't break in case a later bracket",
+      "marker": "input.rs:L148:C006",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L148 — translated comment\n// take first bracket pair matching end, but don't break in case a later bracket",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 149,
+      "text": "// pair matches start",
+      "marker": "input.rs:L149:C007",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L149 — translated comment\n// pair matches start",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 168,
+      "text": "// If the inserted text is a suffix of an opening bracket and the",
+      "marker": "input.rs:L168:C008",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L168 — translated comment\n// If the inserted text is a suffix of an opening bracket and the",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 169,
+      "text": "// selection is preceded by the rest of the opening bracket, then",
+      "marker": "input.rs:L169:C009",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L169 — translated comment\n// selection is preceded by the rest of the opening bracket, then",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 170,
+      "text": "// insert the closing bracket.",
+      "marker": "input.rs:L170:C010",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L170 — translated comment\n// insert the closing bracket.",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 268,
+      "text": "// If the selection is followed by an auto-inserted closing bracket,",
+      "marker": "input.rs:L268:C011",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L268 — translated comment\n// If the selection is followed by an auto-inserted closing bracket,",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 269,
+      "text": "// then don't insert that closing bracket again; just move the selection",
+      "marker": "input.rs:L269:C012",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L269 — translated comment\n// then don't insert that closing bracket again; just move the selection",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 270,
+      "text": "// past the closing bracket.",
+      "marker": "input.rs:L270:C013",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L270 — translated comment\n// past the closing bracket.",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 289,
+      "text": "// Otherwise, when `always_treat_brackets_as_autoclosed` is set to `true",
+      "marker": "input.rs:L289:C014",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L289 — translated comment\n// Otherwise, when `always_treat_brackets_as_autoclosed` is set to `true",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 290,
+      "text": "// and the inserted text is a closing bracket and the selection is followed",
+      "marker": "input.rs:L290:C015",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L290 — translated comment\n// and the inserted text is a closing bracket and the selection is followed",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 291,
+      "text": "// by the closing bracket then move the selection past the closing bracket.",
+      "marker": "input.rs:L291:C016",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L291 — translated comment\n// by the closing bracket then move the selection past the closing bracket.",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 297,
+      "text": "// If an opening bracket is 1 character long and is typed while",
+      "marker": "input.rs:L297:C017",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L297 — translated comment\n// If an opening bracket is 1 character long and is typed while",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 298,
+      "text": "// text is selected, then surround that text with the bracket pair.",
+      "marker": "input.rs:L298:C018",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L298 — translated comment\n// text is selected, then surround that text with the bracket pair.",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 338,
+      "text": "// Remove shortcode from buffer",
+      "marker": "input.rs:L338:C019",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L338 — translated comment\n// Remove shortcode from buffer",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 351,
+      "text": "// Insert emoji",
+      "marker": "input.rs:L351:C020",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L351 — translated comment\n// Insert emoji",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 363,
+      "text": "// If not handling any auto-close operation, then just replace the selected",
+      "marker": "input.rs:L363:C021",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L363 — translated comment\n// If not handling any auto-close operation, then just replace the selected",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 364,
+      "text": "// text with the given input and move the selection to the end of the",
+      "marker": "input.rs:L364:C022",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L364 — translated comment\n// text with the given input and move the selection to the end of the",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 365,
+      "text": "// newly inserted text.",
+      "marker": "input.rs:L365:C023",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L365 — translated comment\n// newly inserted text.",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 367,
+      "text": "// After edits the right bias would shift those anchor to the next visible fragment",
+      "marker": "input.rs:L367:C024",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L367 — translated comment\n// After edits the right bias would shift those anchor to the next visible fragment",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 368,
+      "text": "// but we want to resolve to the previous one",
+      "marker": "input.rs:L368:C025",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L368 — translated comment\n// but we want to resolve to the previous one",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 511,
+      "text": "// Reuse the post-edit snapshot captured in `map` above; the buffer",
+      "marker": "input.rs:L511:C026",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L511 — translated comment\n// Reuse the post-edit snapshot captured in `snapshot` above; the buffer",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 512,
+      "text": "// is not mutated between there and here (only selections move), so a",
+      "marker": "input.rs:L512:C027",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L512 — translated comment\n// is not mutated between there and here (only selections move), so a",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 513,
+      "text": "// fresh `buffer().snapshot(cx)` would be redundant.",
+      "marker": "input.rs:L513:C028",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L513 — translated comment\n// fresh `buffer().snapshot(cx)` would be redundant.",
+      "implementation_symbols": [
+        "Editor.handle_input",
+        "Editor.closing_quote",
+        "Editor.apply",
+        "Editor.select",
+        "Editor.format"
+      ]
+    },
+    {
+      "source_line": 722,
+      "text": "// Extend the edit to the beginning of the line",
+      "marker": "input.rs:L722:C029",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L722 — translated comment\n// Extend the edit to the beginning of the line",
+      "implementation_symbols": [
+        "Editor.newline",
+        "Editor.apply",
+        "Editor.select"
+      ]
+    },
+    {
+      "source_line": 723,
+      "text": "// to clear auto-indent whitespace that would",
+      "marker": "input.rs:L723:C030",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L723 — translated comment\n// to clear auto-indent whitespace that would",
+      "implementation_symbols": [
+        "Editor.newline",
+        "Editor.apply",
+        "Editor.select"
+      ]
+    },
+    {
+      "source_line": 724,
+      "text": "// otherwise remain as trailing whitespace. This",
+      "marker": "input.rs:L724:C031",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L724 — translated comment\n// otherwise remain as trailing whitespace. This",
+      "implementation_symbols": [
+        "Editor.newline",
+        "Editor.apply",
+        "Editor.select"
+      ]
+    },
+    {
+      "source_line": 725,
+      "text": "// applies to blank lines and lines where only",
+      "marker": "input.rs:L725:C032",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L725 — translated comment\n// applies to blank lines and lines where only",
+      "implementation_symbols": [
+        "Editor.newline",
+        "Editor.apply",
+        "Editor.select"
+      ]
+    },
+    {
+      "source_line": 726,
+      "text": "// indentation remains before the cursor.",
+      "marker": "input.rs:L726:C033",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L726 — translated comment\n// indentation remains before the cursor.",
+      "implementation_symbols": [
+        "Editor.newline",
+        "Editor.apply",
+        "Editor.select"
+      ]
+    },
+    {
+      "source_line": 956,
+      "text": "/// Collects linked edits for the current selections, pairing each linked",
+      "marker": "input.rs:L956:C034",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L956 — translated comment\n// Collects linked edits for the current selections, pairing each linked",
+      "implementation_symbols": [
+        "Editor.linked_edits_for_selections"
+      ]
+    },
+    {
+      "source_line": 957,
+      "text": "/// range with `text`.",
+      "marker": "input.rs:L957:C035",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L957 — translated comment\n// range with `text`.",
+      "implementation_symbols": [
+        "Editor.linked_edits_for_selections"
+      ]
+    },
+    {
+      "source_line": 974,
+      "text": "/// Deletes the content covered by the current selections and applies",
+      "marker": "input.rs:L974:C036",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L974 — translated comment\n// Deletes the content covered by the current selections and applies",
+      "implementation_symbols": [
+        "Editor.delete_selections_with_linked_edits"
+      ]
+    },
+    {
+      "source_line": 975,
+      "text": "/// linked edits.",
+      "marker": "input.rs:L975:C037",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L975 — translated comment\n// linked edits.",
+      "implementation_symbols": [
+        "Editor.delete_selections_with_linked_edits"
+      ]
+    },
+    {
+      "source_line": 1256,
+      "text": "// Collect full lines spanning the selection as the search region",
+      "marker": "input.rs:L1256:C038",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1256 — translated comment\n// Collect full lines spanning the selection as the search region",
+      "implementation_symbols": [
+        "Editor.toggle_block_comments"
+      ]
+    },
+    {
+      "source_line": 1276,
+      "text": "// Find rightmost /* at or before the selection end",
+      "marker": "input.rs:L1276:C039",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1276 — translated comment\n// Find rightmost /* at or before the selection end",
+      "implementation_symbols": [
+        "Editor.toggle_block_comments"
+      ]
+    },
+    {
+      "source_line": 1283,
+      "text": "// Find the first */ after that /*",
+      "marker": "input.rs:L1283:C040",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1283 — translated comment\n// Find the first */ after that /*",
+      "implementation_symbols": [
+        "Editor.toggle_block_comments"
+      ]
+    },
+    {
+      "source_line": 1291,
+      "text": "// Case 1: /* ... */ surrounds the selection",
+      "marker": "input.rs:L1291:C041",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1291 — translated comment\n// Case 1: /* ... */ surrounds the selection",
+      "implementation_symbols": [
+        "Editor.toggle_block_comments"
+      ]
+    },
+    {
+      "source_line": 1296,
+      "text": "// Case 2: selection contains /* ... */ (only whitespace padding)",
+      "marker": "input.rs:L1296:C042",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1296 — translated comment\n// Case 2: selection contains /* ... */ (only whitespace padding)",
+      "implementation_symbols": [
+        "Editor.toggle_block_comments"
+      ]
+    },
+    {
+      "source_line": 1327,
+      "text": "// Also remove the space after /* and before */",
+      "marker": "input.rs:L1327:C043",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1327 — translated comment\n// Also remove the space after /* and before */",
+      "implementation_symbols": [
+        "Editor.toggle_block_comments"
+      ]
+    },
+    {
+      "source_line": 1449,
+      "text": "// If this line currently begins with the line comment prefix, then record",
+      "marker": "input.rs:L1449:C044",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1449 — translated comment\n// If this line currently begins with the line comment prefix, then record",
+      "implementation_symbols": [
+        "comment_prefix_range"
+      ]
+    },
+    {
+      "source_line": 1450,
+      "text": "// the range containing the prefix.",
+      "marker": "input.rs:L1450:C045",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1450 — translated comment\n// the range containing the prefix.",
+      "implementation_symbols": [
+        "comment_prefix_range"
+      ]
+    },
+    {
+      "source_line": 1456,
+      "text": "// Include any whitespace that matches the comment prefix.",
+      "marker": "input.rs:L1456:C046",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1456 — translated comment\n// Include any whitespace that matches the comment prefix.",
+      "implementation_symbols": [
+        "comment_prefix_range"
+      ]
+    },
+    {
+      "source_line": 1494,
+      "text": "// If this line currently begins with the line comment prefix, then record",
+      "marker": "input.rs:L1494:C047",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1494 — translated comment\n// If this line currently begins with the line comment prefix, then record",
+      "implementation_symbols": [
+        "comment_suffix_range"
+      ]
+    },
+    {
+      "source_line": 1495,
+      "text": "// the range containing the prefix.",
+      "marker": "input.rs:L1495:C048",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1495 — translated comment\n// the range containing the prefix.",
+      "implementation_symbols": [
+        "comment_suffix_range"
+      ]
+    },
+    {
+      "source_line": 1504,
+      "text": "// TODO: Handle selections that cross excerpts",
+      "marker": "input.rs:L1504:C049",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1504 — translated comment\n// TODO: Handle selections that cross excerpts",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1519,
+      "text": "// If multiple selections contain a given row, avoid processing that",
+      "marker": "input.rs:L1519:C050",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1519 — translated comment\n// If multiple selections contain a given row, avoid processing that",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1520,
+      "text": "// row more than once.",
+      "marker": "input.rs:L1520:C051",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1520 — translated comment\n// row more than once.",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1537,
+      "text": "// If the language has line comments, toggle those.",
+      "marker": "input.rs:L1537:C052",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1537 — translated comment\n// If the language has line comments, toggle those.",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1540,
+      "text": "// If ignore_indent is set, trim spaces from the right side of all full_comment_prefixes",
+      "marker": "input.rs:L1540:C053",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1540 — translated comment\n// If ignore_indent is set, trim spaces from the right side of all full_comment_prefixes",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1582,
+      "text": "// Blank rows are left out of the tally. They never carry a marker,",
+      "marker": "input.rs:L1582:C054",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1582 — translated comment\n// Blank rows are left out of the tally. They never carry a marker,",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1583,
+      "text": "// so counting them would make a commented block that contains one",
+      "marker": "input.rs:L1583:C055",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1583 — translated comment\n// so counting them would make a commented block that contains one",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1584,
+      "text": "// look uncommented, and it could then never be uncommented. VS Code",
+      "marker": "input.rs:L1584:C056",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1584 — translated comment\n// look uncommented, and it could then never be uncommented. VS Code",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1585,
+      "text": "// and IntelliJ exclude them here for the same reason.",
+      "marker": "input.rs:L1585:C057",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1585 — translated comment\n// and IntelliJ exclude them here for the same reason.",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1586,
+      "text": "// Without this, commenting a block with an empty line in between,",
+      "marker": "input.rs:L1586:C058",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1586 — translated comment\n// Without this, commenting a block with an empty line in between,",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1587,
+      "text": "// and then changing the action parameter of",
+      "marker": "input.rs:L1587:C059",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1587 — translated comment\n// and then changing the action parameter of",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1588,
+      "text": "// ToggleComments with `comment_empty_lines: true` would add comment to the block,",
+      "marker": "input.rs:L1588:C060",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1588 — translated comment\n// ToggleComments with `comment_empty_lines: true` would add comment to the block,",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1589,
+      "text": "// even though it should be uncommented",
+      "marker": "input.rs:L1589:C061",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1589 — translated comment\n// even though it should be uncommented",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1601,
+      "text": "// Remove markers only when at least one row was counted as commented",
+      "marker": "input.rs:L1601:C062",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1601 — translated comment\n// Remove markers only when at least one row was counted as commented",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1602,
+      "text": "// and none were counted as uncommented.",
+      "marker": "input.rs:L1602:C063",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1602 — translated comment\n// and none were counted as uncommented.",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1666,
+      "text": "// Adjust selections so that they end before any comment suffixes that",
+      "marker": "input.rs:L1666:C064",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1666 — translated comment\n// Adjust selections so that they end before any comment suffixes that",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1667,
+      "text": "// were inserted.",
+      "marker": "input.rs:L1667:C065",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/comments.v",
+      "translated_comment": "// input.rs:L1667 — translated comment\n// were inserted.",
+      "implementation_symbols": [
+        "Editor.toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1743,
+      "text": "// subtracting the offset requires sorting",
+      "marker": "input.rs:L1743:C066",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L1743 — translated comment\n// subtracting the offset requires sorting",
+      "implementation_symbols": [
+        "Editor.unwrap_syntax_node"
+      ]
+    },
+    {
+      "source_line": 1919,
+      "text": "// find offset from the start of current range to current cursor position",
+      "marker": "input.rs:L1919:C067",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L1919 — translated comment\n// find offset from the start of current range to current cursor position",
+      "implementation_symbols": [
+        "Editor.linked_editing_ranges_for"
+      ]
+    },
+    {
+      "source_line": 1927,
+      "text": "// Current range has associated linked ranges.",
+      "marker": "input.rs:L1927:C068",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L1927 — translated comment\n// Current range has associated linked ranges.",
+      "implementation_symbols": [
+        "Editor.linked_editing_ranges_for"
+      ]
+    },
+    {
+      "source_line": 1982,
+      "text": "/// Replaces the editor's selections with the provided `text`, applying the",
+      "marker": "input.rs:L1982:C069",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L1982 — translated comment\n// Replaces the editor's selections with the provided `text`, applying the",
+      "implementation_symbols": [
+        "Editor.replace_selections"
+      ]
+    },
+    {
+      "source_line": 1983,
+      "text": "/// given `autoindent_mode` (`None` will skip autoindentation).",
+      "marker": "input.rs:L1983:C070",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L1983 — translated comment\n// given `autoindent_mode` (`None` will skip autoindentation).",
+      "implementation_symbols": [
+        "Editor.replace_selections"
+      ]
+    },
+    {
+      "source_line": 1984,
+      "text": "///",
+      "marker": "input.rs:L1984:C071",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L1984 — translated comment\n",
+      "implementation_symbols": [
+        "Editor.replace_selections"
+      ]
+    },
+    {
+      "source_line": 1985,
+      "text": "/// Early returns if the editor is in read-only mode, without applying any",
+      "marker": "input.rs:L1985:C072",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L1985 — translated comment\n// Early returns if the editor is in read-only mode, without applying any",
+      "implementation_symbols": [
+        "Editor.replace_selections"
+      ]
+    },
+    {
+      "source_line": 1986,
+      "text": "/// edits.",
+      "marker": "input.rs:L1986:C073",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L1986 — translated comment\n// edits.",
+      "implementation_symbols": [
+        "Editor.replace_selections"
+      ]
+    },
+    {
+      "source_line": 2043,
+      "text": "/// If any empty selections is touching the start of its innermost containing autoclose",
+      "marker": "input.rs:L2043:C074",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L2043 — translated comment\n// If any empty selections is touching the start of its innermost containing autoclose",
+      "implementation_symbols": [
+        "Editor.select_autoclose_pair"
+      ]
+    },
+    {
+      "source_line": 2044,
+      "text": "/// region, expand it to select the brackets.",
+      "marker": "input.rs:L2044:C075",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L2044 — translated comment\n// region, expand it to select the brackets.",
+      "implementation_symbols": [
+        "Editor.select_autoclose_pair"
+      ]
+    },
+    {
+      "source_line": 2112,
+      "text": "/// Remove any autoclose regions that no longer contain their selection or have invalid anchors in ranges.",
+      "marker": "input.rs:L2112:C076",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L2112 — translated comment\n// Remove any autoclose regions that no longer contain their selection or have invalid anchors in ranges.",
+      "implementation_symbols": [
+        "Editor.invalidate_autoclose_regions"
+      ]
+    },
+    {
+      "source_line": 2153,
+      "text": "// Found a possible emoji shortcode in the middle of the buffer",
+      "marker": "input.rs:L2153:C077",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L2153 — translated comment\n// Found a possible emoji shortcode in the middle of the buffer",
+      "implementation_symbols": [
+        "Editor.find_possible_emoji_shortcode_at_position"
+      ]
+    },
+    {
+      "source_line": 2159,
+      "text": "// If the previous character is not a whitespace, we are in the middle of a word",
+      "marker": "input.rs:L2159:C078",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L2159 — translated comment\n// If the previous character is not a whitespace, we are in the middle of a word",
+      "implementation_symbols": [
+        "Editor.find_possible_emoji_shortcode_at_position"
+      ]
+    },
+    {
+      "source_line": 2160,
+      "text": "// and we only want to complete the shortcode if the word is made up of other emojis",
+      "marker": "input.rs:L2160:C079",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L2160 — translated comment\n// and we only want to complete the shortcode if the word is made up of other emojis",
+      "implementation_symbols": [
+        "Editor.find_possible_emoji_shortcode_at_position"
+      ]
+    },
+    {
+      "source_line": 2188,
+      "text": "// Found a possible emoji shortcode at the beginning of the buffer",
+      "marker": "input.rs:L2188:C080",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L2188 — translated comment\n// Found a possible emoji shortcode at the beginning of the buffer",
+      "implementation_symbols": [
+        "Editor.find_possible_emoji_shortcode_at_position"
+      ]
+    },
+    {
+      "source_line": 2193,
+      "text": "/// Iterate the given selections, and for each one, find the smallest surrounding",
+      "marker": "input.rs:L2193:C081",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L2193 — translated comment\n// Iterate the given selections, and for each one, find the smallest surrounding",
+      "implementation_symbols": [
+        "Editor.selections_with_autoclose_regions"
+      ]
+    },
+    {
+      "source_line": 2194,
+      "text": "/// autoclose region. This uses the ordering of the selections and the autoclose",
+      "marker": "input.rs:L2194:C082",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L2194 — translated comment\n// autoclose region. This uses the ordering of the selections and the autoclose",
+      "implementation_symbols": [
+        "Editor.selections_with_autoclose_regions"
+      ]
+    },
+    {
+      "source_line": 2195,
+      "text": "/// regions to avoid repeated comparisons.",
+      "marker": "input.rs:L2195:C083",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/input.v",
+      "translated_comment": "// input.rs:L2195 — translated comment\n// regions to avoid repeated comparisons.",
+      "implementation_symbols": [
+        "Editor.selections_with_autoclose_regions"
+      ]
+    },
+    {
+      "source_line": 2254,
+      "text": "// todo(andrew): open modal to select snippet",
+      "marker": "input.rs:L2254:C084",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/editing.v",
+      "translated_comment": "// input.rs:L2254 — translated comment\n// todo(andrew): open modal to select snippet",
+      "implementation_symbols": [
+        "Editor.try_insert_snippet_at_selections"
+      ]
+    },
+    {
+      "source_line": 2368,
+      "text": "/// Insert newline with optional additional indent and optional extra blank line",
+      "marker": "input.rs:L2368:C085",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L2368 — translated comment\n// Insert newline with optional additional indent and optional extra blank line",
+      "implementation_symbols": [
+        "NewlineConfig.has_extra_line"
+      ]
+    },
+    {
+      "source_line": 2374,
+      "text": "/// Clear the current line",
+      "marker": "input.rs:L2374:C086",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L2374 — translated comment\n// Clear the current line",
+      "implementation_symbols": [
+        "NewlineConfig.has_extra_line"
+      ]
+    },
+    {
+      "source_line": 2376,
+      "text": "/// Unindent the current line and add continuation",
+      "marker": "input.rs:L2376:C087",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L2376 — translated comment\n// Unindent the current line and add continuation",
+      "implementation_symbols": [
+        "NewlineConfig.has_extra_line"
+      ]
+    },
+    {
+      "source_line": 2560,
+      "text": "// It is safe to use a column from MultiBufferPoint in context of a single buffer ranges, because we're only ever looking at a single line at a time.",
+      "marker": "input.rs:L2560:C088",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L2560 — translated comment\n// It is safe to use a column from MultiBufferPoint in context of a single buffer ranges, because we're only ever looking at a single line at a time.",
+      "implementation_symbols": [
+        "documentation_delimiter_for_newline"
+      ]
+    },
+    {
+      "source_line": 2647,
+      "text": "/// The indentation a line inserted at `start_point` should start at, which is",
+      "marker": "input.rs:L2647:C089",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L2647 — translated comment\n// The indentation a line inserted at `start_point` should start at, which is",
+      "implementation_symbols": [
+        "logical_indent_for_newline"
+      ]
+    },
+    {
+      "source_line": 2648,
+      "text": "/// `existing_indent` unless the cursor sits after the closing delimiter of a",
+      "marker": "input.rs:L2648:C090",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L2648 — translated comment\n// `existing_indent` unless the cursor sits after the closing delimiter of a",
+      "implementation_symbols": [
+        "logical_indent_for_newline"
+      ]
+    },
+    {
+      "source_line": 2649,
+      "text": "/// multi-line block comment. See [`language::BufferSnapshot::block_comment_closing_indent`].",
+      "marker": "input.rs:L2649:C091",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L2649 — translated comment\n// multi-line block comment. See [`Snapshot.closing_indents`].",
+      "implementation_symbols": [
+        "logical_indent_for_newline"
+      ]
+    },
+    {
+      "source_line": 2659,
+      "text": "// Columns agree between the multi-buffer and the underlying buffer for a line",
+      "marker": "input.rs:L2659:C092",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L2659 — translated comment\n// Columns agree between the multi-buffer and the underlying buffer for a line",
+      "implementation_symbols": [
+        "logical_indent_for_newline"
+      ]
+    },
+    {
+      "source_line": 2660,
+      "text": "// an excerpt shows in full, which is the case we care about. For a partial",
+      "marker": "input.rs:L2660:C093",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L2660 — translated comment\n// an excerpt shows in full, which is the case we care about. For a partial",
+      "implementation_symbols": [
+        "logical_indent_for_newline"
+      ]
+    },
+    {
+      "source_line": 2661,
+      "text": "// first line the column comes out too small and the lookup below declines,",
+      "marker": "input.rs:L2661:C094",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L2661 — translated comment\n// first line the column comes out too small and the lookup below declines,",
+      "implementation_symbols": [
+        "logical_indent_for_newline"
+      ]
+    },
+    {
+      "source_line": 2662,
+      "text": "// leaving the indent alone.",
+      "marker": "input.rs:L2662:C095",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/newline.v",
+      "translated_comment": "// input.rs:L2662 — translated comment\n// leaving the indent alone.",
+      "implementation_symbols": [
+        "logical_indent_for_newline"
+      ]
+    },
+    {
+      "source_line": 2818,
+      "text": "// Prevent the IME menu from appearing when holding down an alphabetic key",
+      "marker": "input.rs:L2818:C096",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2818 — translated comment\n// Prevent the IME menu from appearing when holding down an alphabetic key",
+      "implementation_symbols": [
+        "Editor.selected_text_range"
+      ]
+    },
+    {
+      "source_line": 2819,
+      "text": "// while input is disabled.",
+      "marker": "input.rs:L2819:C097",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2819 — translated comment\n// while input is disabled.",
+      "implementation_symbols": [
+        "Editor.selected_text_range"
+      ]
+    },
+    {
+      "source_line": 2864,
+      "text": "// During IME composition, macOS reports the replacement range",
+      "marker": "input.rs:L2864:C098",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2864 — translated comment\n// During IME composition, macOS reports the replacement range",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2865,
+      "text": "// relative to the first marked region (the only one visible via",
+      "marker": "input.rs:L2865:C099",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2865 — translated comment\n// relative to the first marked region (the only one visible via",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2866,
+      "text": "// marked_text_range). The correct targets for replacement are the",
+      "marker": "input.rs:L2866:C100",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2866 — translated comment\n// marked_text_range). The correct targets for replacement are the",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2867,
+      "text": "// marked ranges themselves — one per cursor — so use them directly.",
+      "marker": "input.rs:L2867:C101",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2867 — translated comment\n// marked ranges themselves — one per cursor — so use them directly.",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2870,
+      "text": "// An empty replacement range means \"insert at cursor\" with no text",
+      "marker": "input.rs:L2870:C102",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2870 — translated comment\n// An empty replacement range means \"insert at cursor\" with no text",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2871,
+      "text": "// to replace. macOS reports the cursor position from its own",
+      "marker": "input.rs:L2871:C103",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2871 — translated comment\n// to replace. macOS reports the cursor position from its own",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2872,
+      "text": "// (single-cursor) view of the buffer, which diverges from our actual",
+      "marker": "input.rs:L2872:C104",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2872 — translated comment\n// (single-cursor) view of the buffer, which diverges from our actual",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2873,
+      "text": "// cursor positions after multi-cursor edits have shifted offsets.",
+      "marker": "input.rs:L2873:C105",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2873 — translated comment\n// cursor positions after multi-cursor edits have shifted offsets.",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2874,
+      "text": "// Treating this as range_utf16=None lets each cursor insert in place.",
+      "marker": "input.rs:L2874:C106",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2874 — translated comment\n// Treating this as range_utf16=None lets each cursor insert in place.",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2877,
+      "text": "// Outside of IME composition (e.g. Accessibility Keyboard word",
+      "marker": "input.rs:L2877:C107",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2877 — translated comment\n// Outside of IME composition (e.g. Accessibility Keyboard word",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2878,
+      "text": "// completion), the range is an absolute document offset for the",
+      "marker": "input.rs:L2878:C108",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2878 — translated comment\n// completion), the range is an absolute document offset for the",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2879,
+      "text": "// newest cursor. Fan it out to all cursors via",
+      "marker": "input.rs:L2879:C109",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2879 — translated comment\n// newest cursor. Fan it out to all cursors via",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2880,
+      "text": "// selection_replacement_ranges, which applies the delta relative",
+      "marker": "input.rs:L2880:C110",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2880 — translated comment\n// selection_replacement_ranges, which applies the delta relative",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2881,
+      "text": "// to the newest selection to every cursor.",
+      "marker": "input.rs:L2881:C111",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2881 — translated comment\n// to the newest selection to every cursor.",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2914,
+      "text": "// Only backspace if at least one range covers actual text. When all",
+      "marker": "input.rs:L2914:C112",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2914 — translated comment\n// Only backspace if at least one range covers actual text. When all",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2915,
+      "text": "// ranges are empty (e.g. a trailing-space insertion from Accessibility",
+      "marker": "input.rs:L2915:C113",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2915 — translated comment\n// ranges are empty (e.g. a trailing-space insertion from Accessibility",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2916,
+      "text": "// Keyboard sends replacementRange=cursor..cursor), backspace would",
+      "marker": "input.rs:L2916:C114",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2916 — translated comment\n// Keyboard sends replacementRange=cursor..cursor), backspace would",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 2917,
+      "text": "// incorrectly delete the character just before the cursor.",
+      "marker": "input.rs:L2917:C115",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L2917 — translated comment\n// incorrectly delete the character just before the cursor.",
+      "implementation_symbols": [
+        "Editor.replace_text_in_range",
+        "Editor.replace_text_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    },
+    {
+      "source_line": 3031,
+      "text": "// Disable auto-closing when composing text (i.e. typing a `\"` on a Brazilian keyboard)",
+      "marker": "input.rs:L3031:C116",
+      "v_file": "editorinput/source_comments.v",
+      "translated_v_file": "editorinput/ime.v",
+      "translated_comment": "// input.rs:L3031 — translated comment\n// Disable auto-closing when composing text (i.e. typing a `\"` on a Brazilian keyboard)",
+      "implementation_symbols": [
+        "Editor.replace_and_mark_text_in_range",
+        "Editor.replace_and_mark_transaction",
+        "Editor.relative_replacement",
+        "Editor.select_utf16"
+      ]
+    }
+  ]
+}

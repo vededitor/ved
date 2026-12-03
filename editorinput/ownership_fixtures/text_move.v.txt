@@ -1,0 +1,8 @@
+module main
+import editorinput
+fn consume(value editorinput.Text) { assert value.len() > 0 }
+fn main() {
+ value := editorinput.text('owned'.to_owned())
+ consume(value)
+ consume(value) // expected ownership error
+}

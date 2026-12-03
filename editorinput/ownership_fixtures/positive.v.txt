@@ -1,0 +1,20 @@
+module main
+import editorinput
+fn consume(value editorinput.Text) int { return value.len() }
+fn owned_snapshot() string {
+ value := editorinput.text('after owner drop'.to_owned())
+ return value.copy_string()
+}
+fn main() {
+ assert owned_snapshot() == 'after owner drop'
+ value := editorinput.text('owned'.to_owned())
+ other := value.clone()
+ assert value.strong_count() == 2
+ assert consume(value) == 5
+ assert other.strong_count() == 1
+ assert other.copy_string() == 'owned'
+ source := editorinput.Snapshot{text: 'a😀b'}
+ assert source.utf16_offset(5) == 3
+ assert source.text == 'a😀b'
+ println('Shared text clones retain identity; owned snapshots outlive their source owner.')
+}

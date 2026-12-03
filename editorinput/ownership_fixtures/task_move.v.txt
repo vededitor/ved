@@ -1,0 +1,9 @@
+module main
+import editorinput
+fn consume(_ editorinput.FormatTask) {}
+fn main() {
+ host := editorinput.new_host(1, editorinput.NativeApi{})
+ value := editorinput.adopt_format_task(&host, 7)
+ consume(value)
+ consume(value) // expected ownership error
+}
