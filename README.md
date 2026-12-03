@@ -4,6 +4,12 @@ Ownership-checked V translations of the production code in **one hundred Zed Rus
 
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The first **100 of 200 files are translated (50% of the list)**. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
 
+## Translation coverage
+
+At the **100-file milestone**, the selected files contain **44.01% of all ranking-eligible Rust bytes**; completing the top **200** would cover **57.87%**. These full-file shares include inline tests. Removing the inline test modules recognized by the repository scanner gives approximate production-source shares of **38.33%** and **52.04%**, respectively. Neither measure is a percentage of a fully working editor: standalone test helpers, native adapters and integration still affect the work remaining.
+
+See the [coverage measurements and definitions](docs/source_coverage.md) and [reproducible data](docs/source_coverage.json) for the pinned revision, byte/line totals and denominator choices.
+
 ## Source and scope
 
 The upstream repository was cloned with `git clone --depth 1 https://github.com/zed-industries/zed.git`. The pinned source is [`crates/acp_thread/src/acp_thread.rs` at `1ee5d079e0c70319134f3579db345be210b808bb`](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/acp_thread/src/acp_thread.rs).

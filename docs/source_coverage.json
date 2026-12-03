@@ -1,0 +1,196 @@
+{
+  "pinned_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "definitions": {
+    "bytes": "Git blob byte length, counted separately for each tracked path.",
+    "lines": "len(blob_bytes.splitlines()); includes comments and blank lines.",
+    "eligible": "Uses rank_rust_sources.excluded(): excludes dedicated test/test-support filenames, test directories, and fixtures; inline tests and other eligible tools/benchmarks remain.",
+    "ranking": "Descending full-file byte length; ascending path breaks ties.",
+    "production_scope": "Recognized inline test modules excluded in place, matching source_inventory with include_production_suffix=True and classify_nested_test_cfg=True. Exact scanner-defined counts, approximate production code."
+  },
+  "full_file": {
+    "groups": {
+      "all_tracked_rust": {
+        "files": 2073,
+        "bytes": 68135136,
+        "lines": 1887166,
+        "newlines": 1887166
+      },
+      "ranking_eligible_rust": {
+        "files": 1921,
+        "bytes": 58262645,
+        "lines": 1592589,
+        "newlines": 1592589
+      },
+      "excluded_by_ranking": {
+        "files": 152,
+        "bytes": 9872491,
+        "lines": 294577,
+        "newlines": 294577
+      },
+      "top100": {
+        "files": 100,
+        "bytes": 25641033,
+        "lines": 673692,
+        "newlines": 673692
+      },
+      "top200": {
+        "files": 200,
+        "bytes": 33718250,
+        "lines": 893450,
+        "newlines": 893450
+      },
+      "ranks101_to200": {
+        "files": 100,
+        "bytes": 8077217,
+        "lines": 219758,
+        "newlines": 219758
+      }
+    },
+    "percentages": {
+      "top100": {
+        "all_tracked_rust": {
+          "files": 4.82392667631452,
+          "bytes": 37.63261439736467,
+          "lines": 35.698608389511044
+        },
+        "ranking_eligible_rust": {
+          "files": 5.205622071837585,
+          "bytes": 44.00938714677303,
+          "lines": 42.30168612240823
+        }
+      },
+      "top200": {
+        "all_tracked_rust": {
+          "files": 9.64785335262904,
+          "bytes": 49.48731591289405,
+          "lines": 47.34347693843573
+        },
+        "ranking_eligible_rust": {
+          "files": 10.41124414367517,
+          "bytes": 57.87284459879911,
+          "lines": 56.10047538944448
+        }
+      }
+    },
+    "rank101": {
+      "rank": 101,
+      "path": "crates/lsp/src/lsp.rs",
+      "mode": "100644",
+      "sha": "248c853f6208e913949f9cd01993124aab1e9074",
+      "bytes": 103815,
+      "lines": 2725,
+      "newlines": 2725,
+      "sha256": "dbc580c225b5f31aa33a3571a65b6e041649f1bbd99f7638796e35c434168f3f",
+      "eligible": true
+    },
+    "rank200": {
+      "rank": 200,
+      "path": "crates/edit_prediction_cli/src/format_prompt.rs",
+      "mode": "100644",
+      "sha": "4a647946b07c03f91ba801f6372bb39d9ecd61b2",
+      "bytes": 65911,
+      "lines": 1676,
+      "newlines": 1676,
+      "sha256": "2bc0d3fb6bf8cb0f67f4734bf0337e1de2d994abde2aff0529667dbc729b1ea1",
+      "eligible": true
+    }
+  },
+  "inline_test_module_scope": {
+    "approximate_production_code": true,
+    "groups": {
+      "all_tracked_rust": {
+        "files": 2073,
+        "full_bytes": 68135136,
+        "full_lines": 1887166,
+        "production_bytes": 51257820,
+        "production_lines": 1430431,
+        "excluded_inline_test_bytes": 16877316,
+        "excluded_inline_test_lines": 456735,
+        "files_with_excluded_inline_tests": 755
+      },
+      "ranking_eligible_rust": {
+        "files": 1921,
+        "full_bytes": 58262645,
+        "full_lines": 1592589,
+        "production_bytes": 41459632,
+        "production_lines": 1137979,
+        "excluded_inline_test_bytes": 16803013,
+        "excluded_inline_test_lines": 454610,
+        "files_with_excluded_inline_tests": 742
+      },
+      "top100": {
+        "files": 100,
+        "full_bytes": 25641033,
+        "full_lines": 673692,
+        "production_bytes": 15891107,
+        "production_lines": 417182,
+        "excluded_inline_test_bytes": 9749926,
+        "excluded_inline_test_lines": 256510,
+        "files_with_excluded_inline_tests": 86
+      },
+      "top200": {
+        "files": 200,
+        "full_bytes": 33718250,
+        "full_lines": 893450,
+        "production_bytes": 21576013,
+        "production_lines": 571289,
+        "excluded_inline_test_bytes": 12142237,
+        "excluded_inline_test_lines": 322161,
+        "files_with_excluded_inline_tests": 164
+      },
+      "ranks101_to200": {
+        "files": 100,
+        "full_bytes": 8077217,
+        "full_lines": 219758,
+        "production_bytes": 5684906,
+        "production_lines": 154107,
+        "excluded_inline_test_bytes": 2392311,
+        "excluded_inline_test_lines": 65651,
+        "files_with_excluded_inline_tests": 78
+      }
+    },
+    "percentages": {
+      "top100": {
+        "all_tracked_rust": {
+          "production_bytes": 31.00230755034061,
+          "production_lines": 29.164776210806394
+        },
+        "ranking_eligible_rust": {
+          "production_bytes": 38.32910769685558,
+          "production_lines": 36.65990321438269
+        }
+      },
+      "top200": {
+        "all_tracked_rust": {
+          "production_bytes": 42.09311476765887,
+          "production_lines": 39.93824238988109
+        },
+        "ranking_eligible_rust": {
+          "production_bytes": 52.0410142569524,
+          "production_lines": 50.202068755223074
+        }
+      }
+    }
+  },
+  "validation": {
+    "tracked_rust_paths": 2073,
+    "unique_rust_blobs": 2066,
+    "git_blob_hashes_verified": true,
+    "git_tree_sha256": "a22306d3c5e76dab562378927a3bcbc64592c4c12826741a808e38dd698f20c4",
+    "newline_normalization_files": [],
+    "line_count_differs_from_newlines": []
+  },
+  "script_sha256": {
+    "measure_source_coverage.py": "ba4c6591d4bc868edbc72904a3ddf1ecf25efdfa537b43701e6e604d37684611",
+    "rank_rust_sources.py": "cbdd49fc06d60784f3b37faca3e14f03a828df2620fd286a0eb22fae992c1763",
+    "source_inventory.py": "6197e0c9683c6448f624bd48378a3b8b1d832e676723da8aa87f99887e872798"
+  },
+  "caveats": [
+    "Source size is not editor functionality, completed native integration, placeholder completion, or independently verified translation correctness.",
+    "Full-file shares include inline tests. All tracked Rust also includes dedicated tests, fixtures, tools, and other non-editor application code.",
+    "The recognized-module scope retains standalone test-only functions/impls, test-only items and branches, and cfg layouts the existing scanner does not recognize.",
+    "For example, the current inventory rules do not recognize a cfg(test) module when a multiline item attribute follows its cfg guard.",
+    "The inventory normalizes newlines as Path.read_text() does. When newline_normalization_files is nonempty, the scope byte differences also include that normalization.",
+    "Existing per-file translation records are not revalidated by this measurement."
+  ]
+}
