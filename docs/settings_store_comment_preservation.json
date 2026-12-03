@@ -1,0 +1,1715 @@
+{
+  "source": "crates/settings/src/settings_store.rs",
+  "comments": [
+    {
+      "source_line": 48,
+      "text": "// GPUI resolves these aliases, but they are not part of the platform font inventory.",
+      "marker": "settings_store.rs:L48:C001",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// GPUI accepts these virtual font aliases although the native platform font list\n// does not contain them; user schemas add and deduplicate them.",
+      "implementation_symbols": [
+        "json_schema"
+      ]
+    },
+    {
+      "source_line": 58,
+      "text": "/// The name of a key within the JSON file from which this setting should",
+      "marker": "settings_store.rs:L58:C002",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A registration may name a JSON key and fallback key. An empty key list selects\n// the root settings object when the concrete native settings type deserializes.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 59,
+      "text": "/// be deserialized. If this is `None`, then the setting will be deserialized",
+      "marker": "settings_store.rs:L59:C003",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A registration may name a JSON key and fallback key. An empty key list selects\n// the root settings object when the concrete native settings type deserializes.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 60,
+      "text": "/// from the root object.",
+      "marker": "settings_store.rs:L60:C004",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A registration may name a JSON key and fallback key. An empty key list selects\n// the root settings object when the concrete native settings type deserializes.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 66,
+      "text": "/// A value that can be defined as a user setting.",
+      "marker": "settings_store.rs:L66:C005",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 67,
+      "text": "///",
+      "marker": "settings_store.rs:L67:C006",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 68,
+      "text": "/// Settings can be loaded from a combination of multiple JSON files.",
+      "marker": "settings_store.rs:L68:C007",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 70,
+      "text": "/// The name of the keys in the [`SettingsContent`] that should",
+      "marker": "settings_store.rs:L70:C008",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 71,
+      "text": "/// always be written to a settings file, even if their value matches the default",
+      "marker": "settings_store.rs:L71:C009",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 72,
+      "text": "/// value.",
+      "marker": "settings_store.rs:L72:C010",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 73,
+      "text": "///",
+      "marker": "settings_store.rs:L73:C011",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 74,
+      "text": "/// This is useful for tagged [`SettingsContent`]s where the tag",
+      "marker": "settings_store.rs:L74:C012",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 75,
+      "text": "/// is a \"version\" field that should always be persisted, even if the current",
+      "marker": "settings_store.rs:L75:C013",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 76,
+      "text": "/// user settings match the current version of the settings.",
+      "marker": "settings_store.rs:L76:C014",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 79,
+      "text": "/// Read the value from default.json.",
+      "marker": "settings_store.rs:L79:C015",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 80,
+      "text": "///",
+      "marker": "settings_store.rs:L80:C016",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 81,
+      "text": "/// This function *should* panic if default values are missing,",
+      "marker": "settings_store.rs:L81:C017",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 82,
+      "text": "/// and you should add a default to default.json for documentation.",
+      "marker": "settings_store.rs:L82:C018",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// A concrete setting is loaded from merged JSON files. Its preserved_keys metadata\n// identifies keys such as version tags that must be written even when equal to a\n// default. The from_settings callback reads documented defaults and must panic if\n// a required default is absent; defaults should be added to default.json.",
+      "implementation_symbols": [
+        "SettingValue.from_settings"
+      ]
+    },
+    {
+      "source_line": 185,
+      "text": "/// Represents project settings in ssh projects as well as local projects",
+      "marker": "settings_store.rs:L185:C019",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// Project settings identify a worktree and relative directory for both local and\n// SSH projects.",
+      "implementation_symbols": [
+        "SettingsFile.compare"
+      ]
+    },
+    {
+      "source_line": 195,
+      "text": "/// Sorted in order of precedence",
+      "marker": "settings_store.rs:L195:C020",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// Order files by precedence: project paths first, then server, user, global and\n// default. Project worktrees ascend while their relative paths descend.",
+      "implementation_symbols": [
+        "SettingsFile.compare"
+      ]
+    },
+    {
+      "source_line": 285,
+      "text": "/// Parameters that are used when generating some JSON schemas at runtime.",
+      "marker": "settings_store.rs:L285:C021",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// Runtime schema parameters supply installed languages, fonts, themes, adapters\n// and action metadata through a scoped borrowed parameter.",
+      "implementation_symbols": [
+        "configure_schema_generator"
+      ]
+    },
+    {
+      "source_line": 417,
+      "text": "/// Add a new type of setting to the store.",
+      "marker": "settings_store.rs:L417:C022",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Register one concrete settings type; an existing registration is left intact.",
+      "implementation_symbols": [
+        "SettingsStore.register_setting"
+      ]
+    },
+    {
+      "source_line": 453,
+      "text": "/// Get the value of a setting.",
+      "marker": "settings_store.rs:L453:C023",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Read the applicable typed value. An unregistered type or missing default is a\n// programming error and panics. The returned Value retains its actual payload.",
+      "implementation_symbols": [
+        "SettingsStore.get"
+      ]
+    },
+    {
+      "source_line": 454,
+      "text": "///",
+      "marker": "settings_store.rs:L454:C024",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Read the applicable typed value. An unregistered type or missing default is a\n// programming error and panics. The returned Value retains its actual payload.",
+      "implementation_symbols": [
+        "SettingsStore.get"
+      ]
+    },
+    {
+      "source_line": 455,
+      "text": "/// Panics if the given setting type has not been registered, or if there is no",
+      "marker": "settings_store.rs:L455:C025",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Read the applicable typed value. An unregistered type or missing default is a\n// programming error and panics. The returned Value retains its actual payload.",
+      "implementation_symbols": [
+        "SettingsStore.get"
+      ]
+    },
+    {
+      "source_line": 456,
+      "text": "/// value for this setting.",
+      "marker": "settings_store.rs:L456:C026",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Read the applicable typed value. An unregistered type or missing default is a\n// programming error and panics. The returned Value retains its actual payload.",
+      "implementation_symbols": [
+        "SettingsStore.get"
+      ]
+    },
+    {
+      "source_line": 466,
+      "text": "/// Get the value of a setting.",
+      "marker": "settings_store.rs:L466:C027",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// The optional lookup returns none for an unregistered settings type instead of\n// panicking at the registration lookup.",
+      "implementation_symbols": [
+        "SettingsStore.try_get"
+      ]
+    },
+    {
+      "source_line": 467,
+      "text": "///",
+      "marker": "settings_store.rs:L467:C028",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// The optional lookup returns none for an unregistered settings type instead of\n// panicking at the registration lookup.",
+      "implementation_symbols": [
+        "SettingsStore.try_get"
+      ]
+    },
+    {
+      "source_line": 468,
+      "text": "/// Does not panic",
+      "marker": "settings_store.rs:L468:C029",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// The optional lookup returns none for an unregistered settings type instead of\n// panicking at the registration lookup.",
+      "implementation_symbols": [
+        "SettingsStore.try_get"
+      ]
+    },
+    {
+      "source_line": 476,
+      "text": "/// Get all values from project specific settings",
+      "marker": "settings_store.rs:L476:C030",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Return the project-specific typed values in their worktree/path order.",
+      "implementation_symbols": [
+        "SettingsStore.get_all_locals"
+      ]
+    },
+    {
+      "source_line": 494,
+      "text": "/// Override the global value for a setting.",
+      "marker": "settings_store.rs:L494:C031",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Replace this settings type's global value temporarily. Recomputing after a\n// settings-file change overwrites the override.",
+      "implementation_symbols": [
+        "SettingsStore.override_global"
+      ]
+    },
+    {
+      "source_line": 495,
+      "text": "///",
+      "marker": "settings_store.rs:L495:C032",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Replace this settings type's global value temporarily. Recomputing after a\n// settings-file change overwrites the override.",
+      "implementation_symbols": [
+        "SettingsStore.override_global"
+      ]
+    },
+    {
+      "source_line": 496,
+      "text": "/// The given value will be overwritten if the user settings file changes.",
+      "marker": "settings_store.rs:L496:C033",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Replace this settings type's global value temporarily. Recomputing after a\n// settings-file change overwrites the override.",
+      "implementation_symbols": [
+        "SettingsStore.override_global"
+      ]
+    },
+    {
+      "source_line": 504,
+      "text": "/// Get the user's settings content.",
+      "marker": "settings_store.rs:L504:C034",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Expose owned raw user content for inspection. User-facing code should prefer\n// registered typed values, corresponding to ProjectSettings.get_global in Rust.",
+      "implementation_symbols": [
+        "SettingsStore.raw_user_settings"
+      ]
+    },
+    {
+      "source_line": 505,
+      "text": "///",
+      "marker": "settings_store.rs:L505:C035",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Expose owned raw user content for inspection. User-facing code should prefer\n// registered typed values, corresponding to ProjectSettings.get_global in Rust.",
+      "implementation_symbols": [
+        "SettingsStore.raw_user_settings"
+      ]
+    },
+    {
+      "source_line": 506,
+      "text": "/// For user-facing functionality use the typed setting interface.",
+      "marker": "settings_store.rs:L506:C036",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Expose owned raw user content for inspection. User-facing code should prefer\n// registered typed values, corresponding to ProjectSettings.get_global in Rust.",
+      "implementation_symbols": [
+        "SettingsStore.raw_user_settings"
+      ]
+    },
+    {
+      "source_line": 507,
+      "text": "/// (e.g. ProjectSettings::get_global(cx))",
+      "marker": "settings_store.rs:L507:C037",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Expose owned raw user content for inspection. User-facing code should prefer\n// registered typed values, corresponding to ProjectSettings.get_global in Rust.",
+      "implementation_symbols": [
+        "SettingsStore.raw_user_settings"
+      ]
+    },
+    {
+      "source_line": 512,
+      "text": "/// Get the default settings content as a raw JSON value.",
+      "marker": "settings_store.rs:L512:C038",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Borrow the default settings content; its lifetime remains tied to the store.",
+      "implementation_symbols": [
+        "SettingsStore.raw_default_settings"
+      ]
+    },
+    {
+      "source_line": 517,
+      "text": "/// Get the configured settings profile names.",
+      "marker": "settings_store.rs:L517:C039",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Return the names of configured profiles from the current user settings.",
+      "implementation_symbols": [
+        "SettingsStore.configured_settings_profiles"
+      ]
+    },
+    {
+      "source_line": 533,
+      "text": "/// Updates the value of a setting in the user's global configuration.",
+      "marker": "settings_store.rs:L533:C040",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// The source also has a test-only update_user_settings helper, omitted by the\n// translation scope. Production user settings enter through parsed JSON text.",
+      "implementation_symbols": [
+        "SettingsStore.set_user_settings"
+      ]
+    },
+    {
+      "source_line": 534,
+      "text": "///",
+      "marker": "settings_store.rs:L534:C041",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// The source also has a test-only update_user_settings helper, omitted by the\n// translation scope. Production user settings enter through parsed JSON text.",
+      "implementation_symbols": [
+        "SettingsStore.set_user_settings"
+      ]
+    },
+    {
+      "source_line": 535,
+      "text": "/// This is only for tests. Normally, settings are only loaded from",
+      "marker": "settings_store.rs:L535:C042",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// The source also has a test-only update_user_settings helper, omitted by the\n// translation scope. Production user settings enter through parsed JSON text.",
+      "implementation_symbols": [
+        "SettingsStore.set_user_settings"
+      ]
+    },
+    {
+      "source_line": 536,
+      "text": "/// JSON files.",
+      "marker": "settings_store.rs:L536:C043",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// The source also has a test-only update_user_settings helper, omitted by the\n// translation scope. Production user settings enter through parsed JSON text.",
+      "implementation_symbols": [
+        "SettingsStore.set_user_settings"
+      ]
+    },
+    {
+      "source_line": 672,
+      "text": "// rev because these are sorted by path, so highest precedence is last",
+      "marker": "settings_store.rs:L672:C044",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// Reverse the sorted local paths to list highest precedence first. This UI list\n// intentionally ignores profiles, OS overrides, release-channel overrides, global\n// settings and extension settings, matching the source exclusions.",
+      "implementation_symbols": [
+        "SettingsStore.get_all_files"
+      ]
+    },
+    {
+      "source_line": 681,
+      "text": "// ignoring profiles",
+      "marker": "settings_store.rs:L681:C045",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// Reverse the sorted local paths to list highest precedence first. This UI list\n// intentionally ignores profiles, OS overrides, release-channel overrides, global\n// settings and extension settings, matching the source exclusions.",
+      "implementation_symbols": [
+        "SettingsStore.get_all_files"
+      ]
+    },
+    {
+      "source_line": 682,
+      "text": "// ignoring os profiles",
+      "marker": "settings_store.rs:L682:C046",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// Reverse the sorted local paths to list highest precedence first. This UI list\n// intentionally ignores profiles, OS overrides, release-channel overrides, global\n// settings and extension settings, matching the source exclusions.",
+      "implementation_symbols": [
+        "SettingsStore.get_all_files"
+      ]
+    },
+    {
+      "source_line": 683,
+      "text": "// ignoring release channel profiles",
+      "marker": "settings_store.rs:L683:C047",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// Reverse the sorted local paths to list highest precedence first. This UI list\n// intentionally ignores profiles, OS overrides, release-channel overrides, global\n// settings and extension settings, matching the source exclusions.",
+      "implementation_symbols": [
+        "SettingsStore.get_all_files"
+      ]
+    },
+    {
+      "source_line": 684,
+      "text": "// ignoring global",
+      "marker": "settings_store.rs:L684:C048",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// Reverse the sorted local paths to list highest precedence first. This UI list\n// intentionally ignores profiles, OS overrides, release-channel overrides, global\n// settings and extension settings, matching the source exclusions.",
+      "implementation_symbols": [
+        "SettingsStore.get_all_files"
+      ]
+    },
+    {
+      "source_line": 685,
+      "text": "// ignoring extension",
+      "marker": "settings_store.rs:L685:C049",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// Reverse the sorted local paths to list highest precedence first. This UI list\n// intentionally ignores profiles, OS overrides, release-channel overrides, global\n// settings and extension settings, matching the source exclusions.",
+      "implementation_symbols": [
+        "SettingsStore.get_all_files"
+      ]
+    },
+    {
+      "source_line": 726,
+      "text": "// if requesting value from a local file, don't return values from local files in different worktrees",
+      "marker": "settings_store.rs:L726:C050",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// A local-file query must skip settings from a different worktree or from a\n// directory that is not an ancestor of the queried path.",
+      "implementation_symbols": [
+        "unrelated_project"
+      ]
+    },
+    {
+      "source_line": 741,
+      "text": "/// Checks the given file, and files that the passed file overrides for the given field.",
+      "marker": "settings_store.rs:L741:C051",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// Search the requested file and lower-precedence files for the first field value.\n// If every file lacks it, return Default with an empty values array.",
+      "implementation_symbols": [
+        "SettingsStore.get_value_from_file"
+      ]
+    },
+    {
+      "source_line": 742,
+      "text": "/// Returns the first file found that contains the value.",
+      "marker": "settings_store.rs:L742:C052",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// Search the requested file and lower-precedence files for the first field value.\n// If every file lacks it, return Default with an empty values array.",
+      "implementation_symbols": [
+        "SettingsStore.get_value_from_file"
+      ]
+    },
+    {
+      "source_line": 743,
+      "text": "/// The value will only be None if no file contains the value.",
+      "marker": "settings_store.rs:L743:C053",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// Search the requested file and lower-precedence files for the first field value.\n// If every file lacks it, return Default with an empty values array.",
+      "implementation_symbols": [
+        "SettingsStore.get_value_from_file"
+      ]
+    },
+    {
+      "source_line": 744,
+      "text": "/// I.e. if no file contains the value, returns `(File::Default, None)`",
+      "marker": "settings_store.rs:L744:C054",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// Search the requested file and lower-precedence files for the first field value.\n// If every file lacks it, return Default with an empty values array.",
+      "implementation_symbols": [
+        "SettingsStore.get_value_from_file"
+      ]
+    },
+    {
+      "source_line": 753,
+      "text": "/// Same as `Self::get_value_from_file` except that it does not include the current file.",
+      "marker": "settings_store.rs:L753:C055",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// Search the value that the target file overrides by excluding that target file.",
+      "implementation_symbols": [
+        "SettingsStore.get_value_up_to_file"
+      ]
+    },
+    {
+      "source_line": 754,
+      "text": "/// Therefore it returns the value that was potentially overloaded by the target file.",
+      "marker": "settings_store.rs:L754:C056",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// Search the value that the target file overrides by excluding that target file.",
+      "implementation_symbols": [
+        "SettingsStore.get_value_up_to_file"
+      ]
+    },
+    {
+      "source_line": 769,
+      "text": "// todo(settings_ui): Add a metadata field for overriding the \"overrides\" tag, for contextually different settings",
+      "marker": "settings_store.rs:L769:C057",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// TODO(settings_ui): Add contextual override metadata for saturating booleans or\n// extended arrays whose behavior differs from replacement. TODO: cache the file\n// list when suitable invalidation exists.",
+      "implementation_symbols": [
+        "SettingsStore.get_value_from_file_inner"
+      ]
+    },
+    {
+      "source_line": 770,
+      "text": "//  e.g. disable AI isn't overridden, or a vec that gets extended instead or some such",
+      "marker": "settings_store.rs:L770:C058",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// TODO(settings_ui): Add contextual override metadata for saturating booleans or\n// extended arrays whose behavior differs from replacement. TODO: cache the file\n// list when suitable invalidation exists.",
+      "implementation_symbols": [
+        "SettingsStore.get_value_from_file_inner"
+      ]
+    },
+    {
+      "source_line": 772,
+      "text": "// todo(settings_ui) cache all files",
+      "marker": "settings_store.rs:L772:C059",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// TODO(settings_ui): Add contextual override metadata for saturating booleans or\n// extended arrays whose behavior differs from replacement. TODO: cache the file\n// list when suitable invalidation exists.",
+      "implementation_symbols": [
+        "SettingsStore.get_value_from_file_inner"
+      ]
+    },
+    {
+      "source_line": 791,
+      "text": "// if requesting value from a local file, don't return values from local files in different worktrees",
+      "marker": "settings_store.rs:L791:C060",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/query.v"
+      ],
+      "translated_v_file": "settingsstore/query.v",
+      "translated_comment": "// When walking fallback values for a local file, enforce the same worktree and\n// component-aware ancestor restriction as the override query.",
+      "implementation_symbols": [
+        "unrelated_project"
+      ]
+    },
+    {
+      "source_line": 849,
+      "text": "/// Updates the value of a setting in a JSON file, returning the new text",
+      "marker": "settings_store.rs:L849:C061",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/update.v"
+      ],
+      "translated_v_file": "settingsstore/update.v",
+      "translated_comment": "// Apply one consumed settings update to the JSON file and return its edited text.",
+      "implementation_symbols": [
+        "SettingsStore.new_text_for_update"
+      ]
+    },
+    {
+      "source_line": 850,
+      "text": "/// for that JSON file.",
+      "marker": "settings_store.rs:L850:C062",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/update.v"
+      ],
+      "translated_v_file": "settingsstore/update.v",
+      "translated_comment": "// Apply one consumed settings update to the JSON file and return its edited text.",
+      "implementation_symbols": [
+        "SettingsStore.new_text_for_update"
+      ]
+    },
+    {
+      "source_line": 881,
+      "text": "/// Updates the value of a setting in a JSON file, returning a list",
+      "marker": "settings_store.rs:L881:C063",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/update.v"
+      ],
+      "translated_v_file": "settingsstore/update.v",
+      "translated_comment": "// Apply one consumed settings update and return the ordered JSON text edits.",
+      "implementation_symbols": [
+        "SettingsStore.edits_for_update"
+      ]
+    },
+    {
+      "source_line": 882,
+      "text": "/// of edits to apply to the JSON file.",
+      "marker": "settings_store.rs:L882:C064",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/update.v"
+      ],
+      "translated_v_file": "settingsstore/update.v",
+      "translated_comment": "// Apply one consumed settings update and return the ordered JSON text edits.",
+      "implementation_symbols": [
+        "SettingsStore.edits_for_update"
+      ]
+    },
+    {
+      "source_line": 930,
+      "text": "/// Mutates the default settings in place and recomputes all setting values.",
+      "marker": "settings_store.rs:L930:C065",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Clone shared default content before mutation, then recompute every registered\n// settings value; existing retained default content remains unchanged.",
+      "implementation_symbols": [
+        "SettingsStore.update_default_settings"
+      ]
+    },
+    {
+      "source_line": 941,
+      "text": "/// Sets the default settings via a JSON string.",
+      "marker": "settings_store.rs:L941:C066",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Replace defaults from a JSON object containing a documented default for every\n// setting, and recompute only after parsing succeeds.",
+      "implementation_symbols": [
+        "SettingsStore.set_default_settings"
+      ]
+    },
+    {
+      "source_line": 942,
+      "text": "///",
+      "marker": "settings_store.rs:L942:C067",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Replace defaults from a JSON object containing a documented default for every\n// setting, and recompute only after parsing succeeds.",
+      "implementation_symbols": [
+        "SettingsStore.set_default_settings"
+      ]
+    },
+    {
+      "source_line": 943,
+      "text": "/// The string should contain a JSON object with a default value for every setting.",
+      "marker": "settings_store.rs:L943:C068",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Replace defaults from a JSON object containing a documented default for every\n// setting, and recompute only after parsing succeeds.",
+      "implementation_symbols": [
+        "SettingsStore.set_default_settings"
+      ]
+    },
+    {
+      "source_line": 954,
+      "text": "/// Parses the default settings JSON and folds any `dev`/`nightly`/`preview`/`stable`",
+      "marker": "settings_store.rs:L954:C069",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Fold the selected dev/nightly/preview/stable overrides and macOS/Linux/Windows\n// overrides into defaults up front. Defaults are the base of all later merges,\n// whereas user overrides are resolved during profile-aware recomputation.",
+      "implementation_symbols": [
+        "parse_default_settings"
+      ]
+    },
+    {
+      "source_line": 955,
+      "text": "/// release-channel overrides and `macos`/`linux`/`windows` platform overrides into",
+      "marker": "settings_store.rs:L955:C070",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Fold the selected dev/nightly/preview/stable overrides and macOS/Linux/Windows\n// overrides into defaults up front. Defaults are the base of all later merges,\n// whereas user overrides are resolved during profile-aware recomputation.",
+      "implementation_symbols": [
+        "parse_default_settings"
+      ]
+    },
+    {
+      "source_line": 956,
+      "text": "/// the returned [`SettingsContent`].",
+      "marker": "settings_store.rs:L956:C071",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Fold the selected dev/nightly/preview/stable overrides and macOS/Linux/Windows\n// overrides into defaults up front. Defaults are the base of all later merges,\n// whereas user overrides are resolved during profile-aware recomputation.",
+      "implementation_symbols": [
+        "parse_default_settings"
+      ]
+    },
+    {
+      "source_line": 957,
+      "text": "///",
+      "marker": "settings_store.rs:L957:C072",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Fold the selected dev/nightly/preview/stable overrides and macOS/Linux/Windows\n// overrides into defaults up front. Defaults are the base of all later merges,\n// whereas user overrides are resolved during profile-aware recomputation.",
+      "implementation_symbols": [
+        "parse_default_settings"
+      ]
+    },
+    {
+      "source_line": 958,
+      "text": "/// Unlike user settings, default settings are used directly as the base for all",
+      "marker": "settings_store.rs:L958:C073",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Fold the selected dev/nightly/preview/stable overrides and macOS/Linux/Windows\n// overrides into defaults up front. Defaults are the base of all later merges,\n// whereas user overrides are resolved during profile-aware recomputation.",
+      "implementation_symbols": [
+        "parse_default_settings"
+      ]
+    },
+    {
+      "source_line": 959,
+      "text": "/// merges, so overrides must be resolved up front.",
+      "marker": "settings_store.rs:L959:C074",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Fold the selected dev/nightly/preview/stable overrides and macOS/Linux/Windows\n// overrides into defaults up front. Defaults are the base of all later merges,\n// whereas user overrides are resolved during profile-aware recomputation.",
+      "implementation_symbols": [
+        "parse_default_settings"
+      ]
+    },
+    {
+      "source_line": 968,
+      "text": "/// Sets the user settings via a JSON string.",
+      "marker": "settings_store.rs:L968:C075",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Set user settings from JSON text, preserving the last valid value on a total\n// parse failure and reporting migration and parse results independently.",
+      "implementation_symbols": [
+        "SettingsStore.set_user_settings"
+      ]
+    },
+    {
+      "source_line": 995,
+      "text": "/// Sets the global settings via a JSON string.",
+      "marker": "settings_store.rs:L995:C076",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Set global settings from JSON text and suppress repeated identical inputs.",
+      "implementation_symbols": [
+        "SettingsStore.set_global_settings"
+      ]
+    },
+    {
+      "source_line": 1033,
+      "text": "// Rewrite the server settings into a content type",
+      "marker": "settings_store.rs:L1033:C077",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Wrap the optional parsed server settings as complete settings content before\n// recomputing all values.",
+      "implementation_symbols": [
+        "SettingsStore.set_server_settings"
+      ]
+    },
+    {
+      "source_line": 1040,
+      "text": "/// Sets language-specific semantic token rules.",
+      "marker": "settings_store.rs:L1040:C078",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Language modules and extensions register semantic_token_rules.json rules per\n// language. Keep them separate from global rules; only that language's buffers\n// apply them through the SemanticTokenStylizer.",
+      "implementation_symbols": [
+        "SettingsStore.set_language_semantic_token_rules"
+      ]
+    },
+    {
+      "source_line": 1041,
+      "text": "///",
+      "marker": "settings_store.rs:L1041:C079",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Language modules and extensions register semantic_token_rules.json rules per\n// language. Keep them separate from global rules; only that language's buffers\n// apply them through the SemanticTokenStylizer.",
+      "implementation_symbols": [
+        "SettingsStore.set_language_semantic_token_rules"
+      ]
+    },
+    {
+      "source_line": 1042,
+      "text": "/// These rules are registered by language modules (e.g. the Rust language module)",
+      "marker": "settings_store.rs:L1042:C080",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Language modules and extensions register semantic_token_rules.json rules per\n// language. Keep them separate from global rules; only that language's buffers\n// apply them through the SemanticTokenStylizer.",
+      "implementation_symbols": [
+        "SettingsStore.set_language_semantic_token_rules"
+      ]
+    },
+    {
+      "source_line": 1043,
+      "text": "/// or by third-party extensions (via `semantic_token_rules.json` in their language",
+      "marker": "settings_store.rs:L1043:C081",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Language modules and extensions register semantic_token_rules.json rules per\n// language. Keep them separate from global rules; only that language's buffers\n// apply them through the SemanticTokenStylizer.",
+      "implementation_symbols": [
+        "SettingsStore.set_language_semantic_token_rules"
+      ]
+    },
+    {
+      "source_line": 1044,
+      "text": "/// directories). They are stored separately from the global rules and are only",
+      "marker": "settings_store.rs:L1044:C082",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Language modules and extensions register semantic_token_rules.json rules per\n// language. Keep them separate from global rules; only that language's buffers\n// apply them through the SemanticTokenStylizer.",
+      "implementation_symbols": [
+        "SettingsStore.set_language_semantic_token_rules"
+      ]
+    },
+    {
+      "source_line": 1045,
+      "text": "/// applied to buffers of the matching language by the `SemanticTokenStylizer`.",
+      "marker": "settings_store.rs:L1045:C083",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Language modules and extensions register semantic_token_rules.json rules per\n// language. Keep them separate from global rules; only that language's buffers\n// apply them through the SemanticTokenStylizer.",
+      "implementation_symbols": [
+        "SettingsStore.set_language_semantic_token_rules"
+      ]
+    },
+    {
+      "source_line": 1054,
+      "text": "/// Removes language-specific semantic token rules for the given language.",
+      "marker": "settings_store.rs:L1054:C084",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Remove the semantic token rules registered for this language.",
+      "implementation_symbols": [
+        "SettingsStore.remove_language_semantic_token_rules"
+      ]
+    },
+    {
+      "source_line": 1059,
+      "text": "/// Returns the language-specific semantic token rules for the given language,",
+      "marker": "settings_store.rs:L1059:C085",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Return an independent copy of the language-specific rules, or none if absent.",
+      "implementation_symbols": [
+        "SettingsStore.language_semantic_token_rules"
+      ]
+    },
+    {
+      "source_line": 1060,
+      "text": "/// if any have been registered.",
+      "marker": "settings_store.rs:L1060:C086",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Return an independent copy of the language-specific rules, or none if absent.",
+      "implementation_symbols": [
+        "SettingsStore.language_semantic_token_rules"
+      ]
+    },
+    {
+      "source_line": 1065,
+      "text": "/// Add or remove a set of local settings via a JSON string.",
+      "marker": "settings_store.rs:L1065:C087",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Add, replace or remove one directory's local settings from optional JSON text.",
+      "implementation_symbols": [
+        "SettingsStore.set_local_settings"
+      ]
+    },
+    {
+      "source_line": 1185,
+      "text": "/// Add or remove a set of local settings via a JSON string.",
+      "marker": "settings_store.rs:L1185:C088",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Remove local JSON, editorconfig and typed-cache values for a whole worktree.",
+      "implementation_symbols": [
+        "SettingsStore.clear_local_settings"
+      ]
+    },
+    {
+      "source_line": 1224,
+      "text": "/// Configures common schema replacements shared between user and project",
+      "marker": "settings_store.rs:L1224:C089",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/schema.v"
+      ],
+      "translated_v_file": "settingsstore/schema.v",
+      "translated_comment": "// Configure the language-specific and LSP adapter schema replacements shared by\n// both user and project settings.",
+      "implementation_symbols": [
+        "configure_schema_generator"
+      ]
+    },
+    {
+      "source_line": 1225,
+      "text": "/// settings schemas.",
+      "marker": "settings_store.rs:L1225:C090",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/schema.v"
+      ],
+      "translated_v_file": "settingsstore/schema.v",
+      "translated_comment": "// Configure the language-specific and LSP adapter schema replacements shared by\n// both user and project settings.",
+      "implementation_symbols": [
+        "configure_schema_generator"
+      ]
+    },
+    {
+      "source_line": 1226,
+      "text": "///",
+      "marker": "settings_store.rs:L1226:C091",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/schema.v"
+      ],
+      "translated_v_file": "settingsstore/schema.v",
+      "translated_comment": "// Configure the language-specific and LSP adapter schema replacements shared by\n// both user and project settings.",
+      "implementation_symbols": [
+        "configure_schema_generator"
+      ]
+    },
+    {
+      "source_line": 1227,
+      "text": "/// This sets up language-specific settings and LSP adapter settings that",
+      "marker": "settings_store.rs:L1227:C092",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/schema.v"
+      ],
+      "translated_v_file": "settingsstore/schema.v",
+      "translated_comment": "// Configure the language-specific and LSP adapter schema replacements shared by\n// both user and project settings.",
+      "implementation_symbols": [
+        "configure_schema_generator"
+      ]
+    },
+    {
+      "source_line": 1228,
+      "text": "/// are valid in both user and project settings.",
+      "marker": "settings_store.rs:L1228:C093",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/schema.v"
+      ],
+      "translated_v_file": "settingsstore/schema.v",
+      "translated_comment": "// Configure the language-specific and LSP adapter schema replacements shared by\n// both user and project settings.",
+      "implementation_symbols": [
+        "configure_schema_generator"
+      ]
+    },
+    {
+      "source_line": 1364,
+      "text": "/// Generate JSON schema for project settings, including only settings valid",
+      "marker": "settings_store.rs:L1364:C094",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/schema.v"
+      ],
+      "translated_v_file": "settingsstore/schema.v",
+      "translated_comment": "// Generate only project-valid settings schemas; user-only font, theme and command\n// alias customizations are intentionally absent.",
+      "implementation_symbols": [
+        "project_json_schema"
+      ]
+    },
+    {
+      "source_line": 1365,
+      "text": "/// for project-level configurations.",
+      "marker": "settings_store.rs:L1365:C095",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/schema.v"
+      ],
+      "translated_v_file": "settingsstore/schema.v",
+      "translated_comment": "// Generate only project-valid settings schemas; user-only font, theme and command\n// alias customizations are intentionally absent.",
+      "implementation_symbols": [
+        "project_json_schema"
+      ]
+    },
+    {
+      "source_line": 1385,
+      "text": "// Reload the global and local values for every setting.",
+      "marker": "settings_store.rs:L1385:C096",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "// Reload global values and the affected local values for every registered type.",
+      "implementation_symbols": [
+        "SettingsStore.recompute_values"
+      ]
+    },
+    {
+      "source_line": 1410,
+      "text": "// Merge `disable_ai` from all project/local settings into the global value.",
+      "marker": "settings_store.rs:L1410:C097",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "\t// OR disable_ai across all local/project settings. Any true project value makes\n\t// the global value true so UI without a file context respects project policy.",
+      "implementation_symbols": [
+        "SettingsStore.recompute_values"
+      ]
+    },
+    {
+      "source_line": 1411,
+      "text": "// Since `SaturatingBool` uses OR logic, if any project has `disable_ai: true`,",
+      "marker": "settings_store.rs:L1411:C098",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "\t// OR disable_ai across all local/project settings. Any true project value makes\n\t// the global value true so UI without a file context respects project policy.",
+      "implementation_symbols": [
+        "SettingsStore.recompute_values"
+      ]
+    },
+    {
+      "source_line": 1412,
+      "text": "// the global value will be true. This allows project-level `disable_ai` to",
+      "marker": "settings_store.rs:L1412:C099",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "\t// OR disable_ai across all local/project settings. Any true project value makes\n\t// the global value true so UI without a file context respects project policy.",
+      "implementation_symbols": [
+        "SettingsStore.recompute_values"
+      ]
+    },
+    {
+      "source_line": 1413,
+      "text": "// affect the global setting used by UI elements without file context.",
+      "marker": "settings_store.rs:L1413:C100",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "\t// OR disable_ai across all local/project settings. Any true project value makes\n\t// the global value true so UI without a file context respects project policy.",
+      "implementation_symbols": [
+        "SettingsStore.recompute_values"
+      ]
+    },
+    {
+      "source_line": 1428,
+      "text": "// When only a local path changed, we still need to recompute the global",
+      "marker": "settings_store.rs:L1428:C101",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "\t\t// Even a local-only change must recompute global disable_ai from fresh base\n\t\t// settings and all projects. Preserve the source's incremental base selection.",
+      "implementation_symbols": [
+        "SettingsStore.recompute_values"
+      ]
+    },
+    {
+      "source_line": 1429,
+      "text": "// `disable_ai` value since it depends on all local settings.",
+      "marker": "settings_store.rs:L1429:C102",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "\t\t// Even a local-only change must recompute global disable_ai from fresh base\n\t\t// settings and all projects. Preserve the source's incremental base selection.",
+      "implementation_symbols": [
+        "SettingsStore.recompute_values"
+      ]
+    },
+    {
+      "source_line": 1431,
+      "text": "// Reset disable_ai to compute fresh from base settings",
+      "marker": "settings_store.rs:L1431:C103",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "\t\t// Even a local-only change must recompute global disable_ai from fresh base\n\t\t// settings and all projects. Preserve the source's incremental base selection.",
+      "implementation_symbols": [
+        "SettingsStore.recompute_values"
+      ]
+    },
+    {
+      "source_line": 1466,
+      "text": "// Build a stack of all of the local values for that setting.",
+      "marker": "settings_store.rs:L1466:C104",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "\t\t// Maintain the stack of merged local ancestors while traversing sorted paths.",
+      "implementation_symbols": [
+        "SettingsStore.recompute_values"
+      ]
+    },
+    {
+      "source_line": 1488,
+      "text": "// If a local settings file changed, then avoid recomputing local",
+      "marker": "settings_store.rs:L1488:C105",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "\t\t// After constructing the ancestor stack, skip typed recomputation for paths\n\t\t// outside the changed worktree and directory subtree.",
+      "implementation_symbols": [
+        "SettingsStore.recompute_values"
+      ]
+    },
+    {
+      "source_line": 1489,
+      "text": "// settings for any path outside of that directory.",
+      "marker": "settings_store.rs:L1489:C106",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/store.v"
+      ],
+      "translated_v_file": "settingsstore/store.v",
+      "translated_comment": "\t\t// After constructing the ancestor stack, skip typed recomputation for paths\n\t\t// outside the changed worktree and directory subtree.",
+      "implementation_symbols": [
+        "SettingsStore.recompute_values"
+      ]
+    },
+    {
+      "source_line": 1504,
+      "text": "/// The result of parsing settings, including any migration attempts",
+      "marker": "settings_store.rs:L1504:C107",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// Keep the parse result and attempted migration result together; parsing may\n// inspect migrated text or fall back to the original text after migration fails.",
+      "implementation_symbols": [
+        "SettingsParseResult.result"
+      ]
+    },
+    {
+      "source_line": 1507,
+      "text": "/// The result of parsing the settings file (possibly after migration)",
+      "marker": "settings_store.rs:L1507:C108",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// Keep the parse result and attempted migration result together; parsing may\n// inspect migrated text or fall back to the original text after migration fails.",
+      "implementation_symbols": [
+        "SettingsParseResult.result"
+      ]
+    },
+    {
+      "source_line": 1509,
+      "text": "/// The result of attempting to migrate the settings file",
+      "marker": "settings_store.rs:L1509:C109",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// Keep the parse result and attempted migration result together; parsing may\n// inspect migrated text or fall back to the original text after migration fails.",
+      "implementation_symbols": [
+        "SettingsParseResult.result"
+      ]
+    },
+    {
+      "source_line": 1515,
+      "text": "/// No migration was needed - settings are up to date",
+      "marker": "settings_store.rs:L1515:C110",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// Migration can be unnecessary, successful in memory with a disk update still\n// needed, or failed with an error while the original settings are parsed instead.",
+      "implementation_symbols": [
+        "SettingsParseResult.result"
+      ]
+    },
+    {
+      "source_line": 1517,
+      "text": "/// Settings were automatically migrated in memory, but the file needs to be updated",
+      "marker": "settings_store.rs:L1517:C111",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// Migration can be unnecessary, successful in memory with a disk update still\n// needed, or failed with an error while the original settings are parsed instead.",
+      "implementation_symbols": [
+        "SettingsParseResult.result"
+      ]
+    },
+    {
+      "source_line": 1519,
+      "text": "/// Migration was attempted but failed. Original settings were parsed instead.",
+      "marker": "settings_store.rs:L1519:C112",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// Migration can be unnecessary, successful in memory with a disk update still\n// needed, or failed with an error while the original settings are parsed instead.",
+      "implementation_symbols": [
+        "SettingsParseResult.result"
+      ]
+    },
+    {
+      "source_line": 1541,
+      "text": "/// Formats the ParseResult as a Result type. This is a lossy conversion",
+      "marker": "settings_store.rs:L1541:C113",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// Convert the two statuses to a lossy result: successful migration returns true,\n// no migration returns false, and a parse error takes precedence over migration.",
+      "implementation_symbols": [
+        "SettingsParseResult.result"
+      ]
+    },
+    {
+      "source_line": 1565,
+      "text": "/// Returns true if there were any errors migrating and parsing the settings content or if migration was required but there were no errors",
+      "marker": "settings_store.rs:L1565:C114",
+      "v_file": "settingsstore/source_comments.v",
+      "v_files": [
+        "settingsstore/source_comments.v",
+        "settingsstore/types.v"
+      ],
+      "translated_v_file": "settingsstore/types.v",
+      "translated_comment": "// User action is required for parse or migration errors, and also when an\n// in-memory migration succeeded and its file still needs updating.",
+      "implementation_symbols": [
+        "SettingsParseResult.requires_user_action"
+      ]
+    }
+  ]
+}

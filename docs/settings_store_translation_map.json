@@ -1,0 +1,2532 @@
+{
+  "source": "crates/settings/src/settings_store.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "settingsstore",
+  "functions": [
+    {
+      "source_line": 79,
+      "end_line": 83,
+      "rust_owner": "pub trait Settings: 'static + Send + Sync + Sized",
+      "rust_name": "from_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.from_settings"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 86,
+      "end_line": 93,
+      "rust_owner": "pub trait Settings: 'static + Send + Sync + Sized",
+      "rust_name": "register",
+      "status": "translated",
+      "v_symbols": [
+        "register"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 96,
+      "end_line": 101,
+      "rust_owner": "pub trait Settings: 'static + Send + Sync + Sized",
+      "rust_name": "get",
+      "status": "translated",
+      "v_symbols": [
+        "get"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 104,
+      "end_line": 109,
+      "rust_owner": "pub trait Settings: 'static + Send + Sync + Sized",
+      "rust_name": "get_global",
+      "status": "translated",
+      "v_symbols": [
+        "get_global"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 112,
+      "end_line": 121,
+      "rust_owner": "pub trait Settings: 'static + Send + Sync + Sized",
+      "rust_name": "try_get",
+      "status": "translated",
+      "v_symbols": [
+        "try_get_global"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 124,
+      "end_line": 129,
+      "rust_owner": "pub trait Settings: 'static + Send + Sync + Sized",
+      "rust_name": "try_read_global",
+      "status": "translated",
+      "v_symbols": [
+        "try_read_global",
+        "try_read_global_with_context"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 132,
+      "end_line": 137,
+      "rust_owner": "pub trait Settings: 'static + Send + Sync + Sized",
+      "rust_name": "override_global",
+      "status": "translated",
+      "v_symbols": [
+        "override_global"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 190,
+      "end_line": 192,
+      "rust_owner": "impl PartialOrd for SettingsFile",
+      "rust_name": "partial_cmp",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsFile.partial_compare"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 197,
+      "end_line": 217,
+      "rust_owner": "impl Ord for SettingsFile",
+      "rust_name": "cmp",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsFile.compare"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 235,
+      "end_line": 237,
+      "rust_owner": "impl LocalSettingsPath",
+      "rust_name": "is_outside_worktree",
+      "status": "translated",
+      "v_symbols": [
+        "LocalSettingsPath.is_outside_worktree"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 239,
+      "end_line": 244,
+      "rust_owner": "impl LocalSettingsPath",
+      "rust_name": "to_proto",
+      "status": "translated",
+      "v_symbols": [
+        "LocalSettingsPath.to_proto"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 246,
+      "end_line": 252,
+      "rust_owner": "impl LocalSettingsPath",
+      "rust_name": "from_proto",
+      "status": "translated",
+      "v_symbols": [
+        "local_settings_path_from_proto"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 273,
+      "end_line": 273,
+      "rust_owner": "pub trait AnySettingValue: 'static + Send + Sync",
+      "rust_name": "setting_type_name",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.setting_type_name"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 275,
+      "end_line": 275,
+      "rust_owner": "pub trait AnySettingValue: 'static + Send + Sync",
+      "rust_name": "from_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.from_settings"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 277,
+      "end_line": 277,
+      "rust_owner": "pub trait AnySettingValue: 'static + Send + Sync",
+      "rust_name": "value_for_path",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.value_for_path"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 278,
+      "end_line": 278,
+      "rust_owner": "pub trait AnySettingValue: 'static + Send + Sync",
+      "rust_name": "all_local_values",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.all_local_values"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 279,
+      "end_line": 279,
+      "rust_owner": "pub trait AnySettingValue: 'static + Send + Sync",
+      "rust_name": "set_global_value",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.set_global_value"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 280,
+      "end_line": 280,
+      "rust_owner": "pub trait AnySettingValue: 'static + Send + Sync",
+      "rust_name": "set_local_value",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.set_local_value"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 281,
+      "end_line": 281,
+      "rust_owner": "pub trait AnySettingValue: 'static + Send + Sync",
+      "rust_name": "clear_local_values",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.clear_local_values"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 282,
+      "end_line": 282,
+      "rust_owner": "pub trait AnySettingValue: 'static + Send + Sync",
+      "rust_name": "has_local_values",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.has_local_values"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 299,
+      "end_line": 301,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "new_store"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 303,
+      "end_line": 306,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "new_with_semantic_tokens",
+      "status": "translated",
+      "v_symbols": [
+        "new_with_semantic_tokens"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 308,
+      "end_line": 347,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "from_settings_content",
+      "status": "translated",
+      "v_symbols": [
+        "from_settings_content",
+        "SettingsStore.process_updates",
+        "PendingUpdate.drop"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/store.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 349,
+      "end_line": 355,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "observe_active_settings_profile_name",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.observe_active_settings_profile_name",
+        "SettingsStore.active_profile_changed"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 357,
+      "end_line": 362,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "update",
+      "status": "translated",
+      "v_symbols": [
+        "update"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 364,
+      "end_line": 415,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "watch_settings_files",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.watch_settings_files",
+        "SettingsStore.poll_settings_files"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 417,
+      "end_line": 429,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "register_setting",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.register_setting"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 431,
+      "end_line": 435,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "load_settings_types",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.load_settings_types"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 437,
+      "end_line": 447,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "register_setting_internal",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.register_setting_internal"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 449,
+      "end_line": 451,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "merged_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.merged_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 453,
+      "end_line": 464,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "get",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 466,
+      "end_line": 474,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "try_get",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.try_get"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 476,
+      "end_line": 492,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "get_all_locals",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_all_locals"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 494,
+      "end_line": 502,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "override_global",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.override_global"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 504,
+      "end_line": 510,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "raw_user_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.raw_user_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 512,
+      "end_line": 515,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "raw_default_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.raw_default_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 517,
+      "end_line": 522,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "configured_settings_profiles",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.configured_settings_profiles"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 525,
+      "end_line": 531,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "test",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "reason": "Inline/test-support helper, including nested functions, is outside top50 production scope."
+    },
+    {
+      "source_line": 538,
+      "end_line": 554,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "update_user_settings",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "reason": "Inline/test-support helper, including nested functions, is outside top50 production scope."
+    },
+    {
+      "source_line": 545,
+      "end_line": 552,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "trail",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "reason": "Inline/test-support helper, including nested functions, is outside top50 production scope."
+    },
+    {
+      "source_line": 556,
+      "end_line": 568,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "load_settings",
+      "status": "translated",
+      "v_symbols": [
+        "load_settings"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 570,
+      "end_line": 625,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "update_settings_file_inner",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 627,
+      "end_line": 633,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "update_settings_file",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 635,
+      "end_line": 651,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "update_settings_file_with_completion",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_with_completion",
+        "Update.apply"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 653,
+      "end_line": 666,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "import_vscode_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.import_vscode_settings",
+        "SettingsStore.get_vscode_edits"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 668,
+      "end_line": 692,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "get_all_files",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_all_files"
+      ],
+      "v_files": [
+        "settingsstore/query.v"
+      ]
+    },
+    {
+      "source_line": 694,
+      "end_line": 705,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "get_content_for_file",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_content_for_file"
+      ],
+      "v_files": [
+        "settingsstore/query.v"
+      ]
+    },
+    {
+      "source_line": 707,
+      "end_line": 739,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "get_overrides_for_field",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_overrides_for_field"
+      ],
+      "v_files": [
+        "settingsstore/query.v"
+      ]
+    },
+    {
+      "source_line": 741,
+      "end_line": 751,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "get_value_from_file",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_value_from_file"
+      ],
+      "v_files": [
+        "settingsstore/query.v"
+      ]
+    },
+    {
+      "source_line": 753,
+      "end_line": 761,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "get_value_up_to_file",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_value_up_to_file"
+      ],
+      "v_files": [
+        "settingsstore/query.v"
+      ]
+    },
+    {
+      "source_line": 763,
+      "end_line": 804,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "get_value_from_file_inner",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_value_from_file_inner"
+      ],
+      "v_files": [
+        "settingsstore/query.v"
+      ]
+    },
+    {
+      "source_line": 807,
+      "end_line": 838,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "parse_and_migrate_zed_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.parse_and_migrate_zed_settings",
+        "SettingsStore.record_error"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 840,
+      "end_line": 845,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "error_for_file",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.error_for_file"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 849,
+      "end_line": 860,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "new_text_for_update",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.new_text_for_update"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 862,
+      "end_line": 873,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "new_text_for_update_inner",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.new_text_for_update_inner",
+        "apply_text_edits"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 875,
+      "end_line": 879,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "get_vscode_edits",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_vscode_edits"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 881,
+      "end_line": 892,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "edits_for_update",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.edits_for_update"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 894,
+      "end_line": 928,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "edits_for_update_inner",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.edits_for_update_inner",
+        "SettingsStore.old_content_for_update",
+        "SettingsStore.edits_between"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 930,
+      "end_line": 939,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "update_default_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_default_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 941,
+      "end_line": 952,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "set_default_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.set_default_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 954,
+      "end_line": 966,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "parse_default_settings",
+      "status": "translated",
+      "v_symbols": [
+        "parse_default_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 970,
+      "end_line": 993,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "set_user_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.set_user_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 997,
+      "end_line": 1020,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "set_global_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.set_global_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1022,
+      "end_line": 1038,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "set_server_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.set_server_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1040,
+      "end_line": 1052,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "set_language_semantic_token_rules",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.set_language_semantic_token_rules"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1054,
+      "end_line": 1057,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "remove_language_semantic_token_rules",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.remove_language_semantic_token_rules"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1059,
+      "end_line": 1063,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "language_semantic_token_rules",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.language_semantic_token_rules"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1065,
+      "end_line": 1167,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "set_local_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.set_local_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1169,
+      "end_line": 1183,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "set_extension_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.set_extension_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1185,
+      "end_line": 1198,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "clear_local_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.clear_local_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1200,
+      "end_line": 1207,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "has_local_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.has_local_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1209,
+      "end_line": 1222,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "local_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.local_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1224,
+      "end_line": 1305,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "configure_schema_generator",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1307,
+      "end_line": 1362,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "json_schema",
+      "status": "translated",
+      "v_symbols": [
+        "json_schema"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1364,
+      "end_line": 1378,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "project_json_schema",
+      "status": "translated",
+      "v_symbols": [
+        "project_json_schema"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1380,
+      "end_line": 1501,
+      "rust_owner": "impl SettingsStore",
+      "rust_name": "recompute_values",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.recompute_values"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1524,
+      "end_line": 1529,
+      "rust_owner": "impl Default for SettingsParseResult",
+      "rust_name": "default",
+      "status": "translated",
+      "v_symbols": [
+        "default_parse_result"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1533,
+      "end_line": 1535,
+      "rust_owner": "impl SettingsParseResult",
+      "rust_name": "unwrap",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsParseResult.unwrap"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1537,
+      "end_line": 1539,
+      "rust_owner": "impl SettingsParseResult",
+      "rust_name": "expect",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsParseResult.expect"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1541,
+      "end_line": 1563,
+      "rust_owner": "impl SettingsParseResult",
+      "rust_name": "result",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsParseResult.result"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1565,
+      "end_line": 1572,
+      "rust_owner": "impl SettingsParseResult",
+      "rust_name": "requires_user_action",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsParseResult.requires_user_action"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1574,
+      "end_line": 1576,
+      "rust_owner": "impl SettingsParseResult",
+      "rust_name": "ok",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsParseResult.ok"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1578,
+      "end_line": 1583,
+      "rust_owner": "impl SettingsParseResult",
+      "rust_name": "parse_error",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsParseResult.parse_error"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1616,
+      "end_line": 1626,
+      "rust_owner": "impl std::fmt::Display for InvalidSettingsError",
+      "rust_name": "fmt",
+      "status": "translated",
+      "v_symbols": [
+        "InvalidSettingsError.msg"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1631,
+      "end_line": 1645,
+      "rust_owner": "impl Debug for SettingsStore",
+      "rust_name": "fmt",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.debug_string"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1649,
+      "end_line": 1651,
+      "rust_owner": "impl<T: Settings> AnySettingValue for SettingValue<T>",
+      "rust_name": "from_settings",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.from_settings"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1653,
+      "end_line": 1655,
+      "rust_owner": "impl<T: Settings> AnySettingValue for SettingValue<T>",
+      "rust_name": "setting_type_name",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.setting_type_name"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1657,
+      "end_line": 1662,
+      "rust_owner": "impl<T: Settings> AnySettingValue for SettingValue<T>",
+      "rust_name": "all_local_values",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.all_local_values"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1664,
+      "end_line": 1676,
+      "rust_owner": "impl<T: Settings> AnySettingValue for SettingValue<T>",
+      "rust_name": "value_for_path",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.value_for_path"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1678,
+      "end_line": 1680,
+      "rust_owner": "impl<T: Settings> AnySettingValue for SettingValue<T>",
+      "rust_name": "set_global_value",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.set_global_value"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1682,
+      "end_line": 1691,
+      "rust_owner": "impl<T: Settings> AnySettingValue for SettingValue<T>",
+      "rust_name": "set_local_value",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.set_local_value"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1693,
+      "end_line": 1696,
+      "rust_owner": "impl<T: Settings> AnySettingValue for SettingValue<T>",
+      "rust_name": "clear_local_values",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.clear_local_values"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1698,
+      "end_line": 1705,
+      "rust_owner": "impl<T: Settings> AnySettingValue for SettingValue<T>",
+      "rust_name": "has_local_values",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.has_local_values"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 146,
+      "rust_name": "inventory::collect!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.load_settings_types"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 236,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "LocalSettingsPath.is_outside_worktree"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 440,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.register_setting_internal"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 460,
+      "rust_name": "panic!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 480,
+      "rust_name": "panic!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_all_locals"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 500,
+      "rust_name": "panic!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.override_global"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 587,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 596,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 602,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 614,
+      "rust_name": "anyhow::anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 622,
+      "rust_name": "anyhow::format_err!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 904,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.edits_for_update_inner",
+        "SettingsStore.old_content_for_update",
+        "SettingsStore.edits_between"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 1153,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.set_local_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1239,
+      "rust_name": "json_schema!",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1249,
+      "rust_name": "json_schema!",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1280,
+      "rust_name": "serde_json::json!",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1281,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1286,
+      "rust_name": "serde_json::json!",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1287,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1299,
+      "rust_name": "json_schema!",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1323,
+      "rust_name": "json_schema!",
+      "status": "translated",
+      "v_symbols": [
+        "json_schema"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1332,
+      "rust_name": "json_schema!",
+      "status": "translated",
+      "v_symbols": [
+        "json_schema"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1341,
+      "rust_name": "json_schema!",
+      "status": "translated",
+      "v_symbols": [
+        "json_schema"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1547,
+      "rust_name": "anyhow::format_err!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsParseResult.result"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1554,
+      "rust_name": "anyhow::format_err!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsParseResult.result"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1567,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsParseResult.requires_user_action"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1568,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsParseResult.requires_user_action"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1624,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "InvalidSettingsError.msg"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1675,
+      "rust_name": "panic!",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.value_for_path"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 90,
+      "source_parameters": "|store, _|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "register"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 128,
+      "source_parameters": "|s: &SettingsStore, _|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "try_read_global",
+        "try_read_global_with_context"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 207,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsFile.compare"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 333,
+      "source_parameters": "|_|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "from_settings_content",
+        "SettingsStore.process_updates",
+        "PendingUpdate.drop"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/store.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 336,
+      "source_parameters": "|cx|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "from_settings_content",
+        "SettingsStore.process_updates",
+        "PendingUpdate.drop"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/store.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 350,
+      "source_parameters": "|cx|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.observe_active_settings_profile_name",
+        "SettingsStore.active_profile_changed"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 351,
+      "source_parameters": "|store, cx|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.observe_active_settings_profile_name",
+        "SettingsStore.active_profile_changed"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 395,
+      "source_parameters": "|cx|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.watch_settings_files",
+        "SettingsStore.poll_settings_files"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 399,
+      "source_parameters": "|content|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.watch_settings_files",
+        "SettingsStore.poll_settings_files"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 400,
+      "source_parameters": "|content|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.watch_settings_files",
+        "SettingsStore.poll_settings_files"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 404,
+      "source_parameters": "|store: &mut SettingsStore, cx|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.watch_settings_files",
+        "SettingsStore.poll_settings_files"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 420,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.register_setting"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 426,
+      "source_parameters": "|content|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.register_setting"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 427,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.register_setting"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 460,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 472,
+      "source_parameters": "|value|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.try_get"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 473,
+      "source_parameters": "|value|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.try_get"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 480,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_all_locals"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 483,
+      "source_parameters": "|(id, path, any)|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_all_locals"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 500,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.override_global"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 521,
+      "source_parameters": "|settings|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.configured_settings_profiles"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 521,
+      "source_parameters": "|k|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.configured_settings_profiles"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 527,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "source_line": 577,
+      "source_parameters": "|cx: AsyncApp|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 586,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 595,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 601,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 606,
+      "source_parameters": "|store: &mut SettingsStore, cx|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 607,
+      "source_parameters": "|_|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 622,
+      "source_parameters": "|err|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 643,
+      "source_parameters": "|old_text: String, cx: AsyncApp|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_with_completion",
+        "Update.apply"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 644,
+      "source_parameters": "|store: &SettingsStore, cx|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_with_completion",
+        "Update.apply"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 645,
+      "source_parameters": "|content|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_with_completion",
+        "Update.apply"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 660,
+      "source_parameters": "|old_text: String, cx: AsyncApp|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.import_vscode_settings",
+        "SettingsStore.get_vscode_edits"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 661,
+      "source_parameters": "|store: &SettingsStore, _cx|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.import_vscode_settings",
+        "SettingsStore.get_vscode_edits"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 699,
+      "source_parameters": "|settings|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_content_for_file"
+      ],
+      "v_files": [
+        "settingsstore/query.v"
+      ]
+    },
+    {
+      "source_line": 843,
+      "source_parameters": "|parse_result|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.error_for_file"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 857,
+      "source_parameters": "|content|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.new_text_for_update"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 876,
+      "source_parameters": "|content|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.get_vscode_edits"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 889,
+      "source_parameters": "|content|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.edits_for_update"
+      ],
+      "v_files": [
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 1034,
+      "source_parameters": "|settings|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.set_server_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1075,
+      "source_parameters": "|content|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.set_local_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1076,
+      "source_parameters": "|content|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.set_local_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1148,
+      "source_parameters": "|store, _|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.set_local_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1188,
+      "source_parameters": "|(worktree_id, _), _|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.clear_local_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1191,
+      "source_parameters": "|store, _cx|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.clear_local_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1205,
+      "source_parameters": "|setting_value|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.has_local_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1221,
+      "source_parameters": "|((_, path), content)|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.local_settings"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1238,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1242,
+      "source_parameters": "|name|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1248,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1252,
+      "source_parameters": "|name|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1267,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "configure_schema_generator"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1317,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "json_schema"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1331,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "json_schema"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1340,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "json_schema"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1349,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "json_schema"
+      ],
+      "v_files": [
+        "settingsstore/schema.v"
+      ]
+    },
+    {
+      "source_line": 1396,
+      "source_parameters": "|profile|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.recompute_values"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1490,
+      "source_parameters": "|(changed_root_id, changed_local_path)|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.recompute_values"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1638,
+      "source_parameters": "|value|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.debug_string"
+      ],
+      "v_files": [
+        "settingsstore/store.v"
+      ]
+    },
+    {
+      "source_line": 1660,
+      "source_parameters": "|(id, path, value)|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.all_local_values"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1675,
+      "source_parameters": "||",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.value_for_path"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1686,
+      "source_parameters": "|e|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.set_local_value"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1695,
+      "source_parameters": "|(worktree_id, _, _)|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.clear_local_values"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1701,
+      "source_parameters": "|(worktree_id, _, _)|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.has_local_values"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    },
+    {
+      "source_line": 1704,
+      "source_parameters": "|(worktree_id, _, _)|",
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingValue.has_local_values"
+      ],
+      "v_files": [
+        "settingsstore/types.v"
+      ]
+    }
+  ],
+  "async_blocks": [
+    {
+      "source_line": 578,
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    },
+    {
+      "source_line": 579,
+      "ownership": "Stored FnOnce callbacks are move-only Update owners consumed by a FIFO PendingUpdate. Callbacks borrow Content only for the call; retained hosts, resources, content and typed payloads use real Arc allocations. Native await adapters resolve actual results on the serialized executor; completion state stays alive independently of queue ownership.",
+      "status": "translated",
+      "v_symbols": [
+        "SettingsStore.update_settings_file_inner",
+        "SettingsStore.run_update",
+        "SettingsStore.process_next_update",
+        "Completion.finish"
+      ],
+      "v_files": [
+        "settingsstore/native.v",
+        "settingsstore/update.v"
+      ]
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 148,
+      "status": "translated",
+      "v_files": [
+        "settingsstore/types.v",
+        "settingsstore/native.v"
+      ],
+      "adaptation": "Scalar tags remain copyable. Owning content/status/path records use IClone; Value, Host, ContentRef, Resource and Completion clone actual Arc ownership. SettingsFile comparison explicitly preserves source precedence; V structural equality compares the complete owned projections. SettingsLocation returns owning immutable path copies instead of escaping borrowed paths."
+    },
+    {
+      "source_line": 179,
+      "status": "translated",
+      "v_files": [
+        "settingsstore/types.v",
+        "settingsstore/native.v"
+      ],
+      "adaptation": "Scalar tags remain copyable. Owning content/status/path records use IClone; Value, Host, ContentRef, Resource and Completion clone actual Arc ownership. SettingsFile comparison explicitly preserves source precedence; V structural equality compares the complete owned projections. SettingsLocation returns owning immutable path copies instead of escaping borrowed paths."
+    },
+    {
+      "source_line": 220,
+      "status": "translated",
+      "v_files": [
+        "settingsstore/types.v",
+        "settingsstore/native.v"
+      ],
+      "adaptation": "Scalar tags remain copyable. Owning content/status/path records use IClone; Value, Host, ContentRef, Resource and Completion clone actual Arc ownership. SettingsFile comparison explicitly preserves source precedence; V structural equality compares the complete owned projections. SettingsLocation returns owning immutable path copies instead of escaping borrowed paths."
+    },
+    {
+      "source_line": 228,
+      "status": "translated",
+      "v_files": [
+        "settingsstore/types.v",
+        "settingsstore/native.v"
+      ],
+      "adaptation": "Scalar tags remain copyable. Owning content/status/path records use IClone; Value, Host, ContentRef, Resource and Completion clone actual Arc ownership. SettingsFile comparison explicitly preserves source precedence; V structural equality compares the complete owned projections. SettingsLocation returns owning immutable path copies instead of escaping borrowed paths."
+    },
+    {
+      "source_line": 257,
+      "status": "translated",
+      "v_files": [
+        "settingsstore/types.v",
+        "settingsstore/native.v"
+      ],
+      "adaptation": "Scalar tags remain copyable. Owning content/status/path records use IClone; Value, Host, ContentRef, Resource and Completion clone actual Arc ownership. SettingsFile comparison explicitly preserves source precedence; V structural equality compares the complete owned projections. SettingsLocation returns owning immutable path copies instead of escaping borrowed paths."
+    },
+    {
+      "source_line": 263,
+      "status": "translated",
+      "v_files": [
+        "settingsstore/types.v",
+        "settingsstore/native.v"
+      ],
+      "adaptation": "Scalar tags remain copyable. Owning content/status/path records use IClone; Value, Host, ContentRef, Resource and Completion clone actual Arc ownership. SettingsFile comparison explicitly preserves source precedence; V structural equality compares the complete owned projections. SettingsLocation returns owning immutable path copies instead of escaping borrowed paths."
+    },
+    {
+      "source_line": 1505,
+      "status": "translated",
+      "v_files": [
+        "settingsstore/types.v",
+        "settingsstore/native.v"
+      ],
+      "adaptation": "Scalar tags remain copyable. Owning content/status/path records use IClone; Value, Host, ContentRef, Resource and Completion clone actual Arc ownership. SettingsFile comparison explicitly preserves source precedence; V structural equality compares the complete owned projections. SettingsLocation returns owning immutable path copies instead of escaping borrowed paths."
+    },
+    {
+      "source_line": 1513,
+      "status": "translated",
+      "v_files": [
+        "settingsstore/types.v",
+        "settingsstore/native.v"
+      ],
+      "adaptation": "Scalar tags remain copyable. Owning content/status/path records use IClone; Value, Host, ContentRef, Resource and Completion clone actual Arc ownership. SettingsFile comparison explicitly preserves source precedence; V structural equality compares the complete owned projections. SettingsLocation returns owning immutable path copies instead of escaping borrowed paths."
+    },
+    {
+      "source_line": 1586,
+      "status": "translated",
+      "v_files": [
+        "settingsstore/types.v",
+        "settingsstore/native.v"
+      ],
+      "adaptation": "Scalar tags remain copyable. Owning content/status/path records use IClone; Value, Host, ContentRef, Resource and Completion clone actual Arc ownership. SettingsFile comparison explicitly preserves source precedence; V structural equality compares the complete owned projections. SettingsLocation returns owning immutable path copies instead of escaping borrowed paths."
+    }
+  ],
+  "ownership_adaptations": {
+    "mode": "Unmodified V -ownership; all production declarations compiled with -no-skip-unused.",
+    "owned": "SettingsStore exclusively owns mutable registry, queues, maps and caches. Update is consumed once.",
+    "shared": "Immutable Rc defaults become actual sync.arc.Arc content. Payload interface values, native hosts/resources and completion state have real shared ownership.",
+    "borrow": "Native callbacks borrow arguments. Public Content borrows have verified inferred return provenance on the pinned compiler; named lifetime annotations document intent but are erased by its parser. Value getters retain their allocation. Reader callbacks consume Value owners; generic update callbacks consume and return the unique SettingsStore alongside independent results. Immutable path copies replace Arc<RelPath> without changing value semantics.",
+    "async": "The host drives poll_settings_files and process_next_update on its serialized foreground executor. Resource drop cancels subscriptions; pending update drop closes completion without executing the callback.",
+    "external": "Parsing, migration, concrete MergeFrom/serde, settings_json edits, Fs, editorconfig and schemars primitives are typed fail-explicit contracts. Store algorithms, ordering, subtree selection, schema customization and error propagation execute locally."
+  }
+}

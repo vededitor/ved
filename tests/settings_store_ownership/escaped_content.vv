@@ -1,0 +1,10 @@
+module main
+
+import settingsstore
+
+fn leak() &settingsstore.Content {
+	owner := settingsstore.new_content_ref(settingsstore.Content{data: settingsstore.json_string('owned'.to_owned())})
+	return owner.get() // expected ownership error
+}
+
+fn main() { println(leak().disable_ai) }

@@ -1,0 +1,15 @@
+module main
+
+import settingsstore
+
+fn defaults(store settingsstore.SettingsStore) (settingsstore.SettingsStore, &settingsstore.Content) {
+	replacement := settingsstore.from_settings_content(settingsstore.new_host(0, settingsstore.NativeApi{}), settingsstore.Content{})
+	return replacement, store.raw_default_settings() // expected ownership error
+}
+
+fn main() {
+	store := settingsstore.from_settings_content(settingsstore.new_host(0, settingsstore.NativeApi{}), settingsstore.Content{})
+	retained, escaped := settingsstore.update[&settingsstore.Content](store, defaults)
+	println(retained.debug_string())
+	println(escaped.disable_ai)
+}

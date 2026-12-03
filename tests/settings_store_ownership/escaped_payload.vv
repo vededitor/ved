@@ -1,0 +1,16 @@
+module main
+
+import settingsstore
+
+struct Payload implements settingsstore.SettingPayload {
+	text string
+}
+
+fn (value &Payload) setting_type_id() string { return 'payload' }
+
+fn leak() &settingsstore.SettingPayload {
+	owner := settingsstore.new_value(Payload{text: 'owned'.to_owned()})
+	return owner.payload() // expected ownership error
+}
+
+fn main() { println(leak().setting_type_id()) }

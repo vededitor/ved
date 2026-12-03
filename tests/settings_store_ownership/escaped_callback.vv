@@ -1,0 +1,15 @@
+module main
+
+import settingsstore
+
+fn return_payload(value settingsstore.Value) &settingsstore.SettingPayload {
+	return value.payload() // expected ownership error
+}
+
+fn leak() &settingsstore.SettingPayload {
+	store := settingsstore.from_settings_content(settingsstore.new_host(0, settingsstore.NativeApi{}), settingsstore.Content{})
+	key := 'payload'
+	return settingsstore.try_read_global[&settingsstore.SettingPayload](&store, &key, return_payload) or { panic('missing settings') }
+}
+
+fn main() { println(leak().setting_type_id()) }

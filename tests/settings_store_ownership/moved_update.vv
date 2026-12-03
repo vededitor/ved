@@ -1,0 +1,10 @@
+module main
+
+import settingsstore
+
+fn main() {
+	store := settingsstore.from_settings_content(settingsstore.new_host(0, settingsstore.NativeApi{}), settingsstore.Content{})
+	change := settingsstore.new_update(fn (mut content settingsstore.Content) { content.disable_ai = true })
+	_ = store.new_text_for_update('{}'.to_owned(), change) or { return }
+	_ = store.new_text_for_update('{}'.to_owned(), change) or { return } // expected ownership error
+}

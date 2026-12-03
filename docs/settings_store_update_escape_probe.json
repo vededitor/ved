@@ -1,0 +1,23 @@
+{
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "tested_flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-check"
+  ],
+  "original_function": "pub fn update[R](mut store SettingsStore, callback fn (mut SettingsStore) R) R { return callback(mut store) }",
+  "wrapped_reference_probe": "module main\n\nimport settingsstore\n\nstruct View {\n\tcontent &settingsstore.Content\n}\n\nfn defaults(mut store settingsstore.SettingsStore) View {\n\treturn View{content: store.raw_default_settings()}\n}\n\nfn leak() View {\n\tmut store := settingsstore.from_settings_content(settingsstore.new_host(0, settingsstore.NativeApi{}), settingsstore.Content{})\n\treturn settingsstore.update[View](mut store, defaults) // expected ownership error\n}\n\nfn main() { println(leak().content.disable_ai) }\n",
+  "wrapped_probe_sha256": "a13f67e547026edbc03f2402a8bd69eb820d46aa451f4c87a5595dfbc29c35b7",
+  "wrapped_observed_exit_code": 0,
+  "direct_reference_probe": "module main\n\nimport settingsstore\n\nfn defaults(mut store settingsstore.SettingsStore) &settingsstore.Content {\n\treturn store.raw_default_settings()\n}\n\nfn leak() &settingsstore.Content {\n\tmut store := settingsstore.from_settings_content(settingsstore.new_host(0, settingsstore.NativeApi{}), settingsstore.Content{})\n\treturn settingsstore.update[&settingsstore.Content](mut store, defaults) // expected ownership error\n}\n\nfn main() { println(leak().disable_ai) }\n",
+  "direct_probe_sha256": "077d2223045c5cd6ae49ad7d0d873b9d40bc75d0b1c86510489bb4c68865fdb1",
+  "direct_observed_exit_code": 1,
+  "direct_diagnostic": "cannot return a reference to local storage `store`",
+  "adaptation": "Transfer the unique SettingsStore into a capture-free callback and return (SettingsStore, R). The caller rebinds the returned store. Illegal payload borrows are checked inside the callback against its owned parameter."
+}

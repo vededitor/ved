@@ -1,0 +1,128 @@
+{
+  "compiler_version": "V 0.5.2 1c628f9",
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "compiler_sha256": "7a36fed4de8a433232a5127b7375ed4fd90c6f6fb1f4797c34c1d7dff35f07c0",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/56603b98d3a3/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "tests/settings_store_ownership/moved_value.vv",
+      "lines": [
+        14
+      ],
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "a4fab38b80fcfefef932e4a22d91a4998fcaab61106483ba120ff0bdf189fd0b",
+      "log_sha256": "1ce5612372d1dbb51af80921dc0a5acacde513ff3cf3a00b6f15ac4c862dce2f"
+    },
+    {
+      "fixture": "tests/settings_store_ownership/moved_update.vv",
+      "lines": [
+        9
+      ],
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "dff78414718ce8fa49026ecf651c3bdda6a9a5d040043cf747719f636c473ed7",
+      "log_sha256": "4e4c965a15189e1441cd0a03f4c20018b30ebeb8fd01bfd8002ea6b50589c76b"
+    },
+    {
+      "fixture": "tests/settings_store_ownership/escaped_content.vv",
+      "lines": [
+        7
+      ],
+      "expected": "cannot return .*reference.*local|cannot return .*local storage",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "4f50566cc44db76fec3e86f2ce9f66c9dc06f90d1c4034ec5bcf5041eca7b4ae",
+      "log_sha256": "505bdc1a116c6d2f0fa6cac2dc54f5949e5aa2505fb71e5f735fdb0dbd33889e"
+    },
+    {
+      "fixture": "tests/settings_store_ownership/escaped_payload.vv",
+      "lines": [
+        13
+      ],
+      "expected": "cannot return .*reference.*local|cannot return .*local storage",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "3a3fd3784cbde83f7b2a10cc91028e3f74fe2cf5adcb74c3ad45fb87de07e44c",
+      "log_sha256": "5726d239730b25a80ae978894265d78a6869169937b6da5ad36f253aa52de142"
+    },
+    {
+      "fixture": "tests/settings_store_ownership/escaped_store_content.vv",
+      "lines": [
+        7,
+        12
+      ],
+      "expected": "cannot return .*reference.*local|cannot return .*local storage",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "39db2a88ef01bfc2e9f8b45f97470b9f21467897e95331f003cf107387993a7a",
+      "log_sha256": "dc2bfc3ae1da100a199b0b337988204749571348ab0bc2cefe9758da19d42120"
+    },
+    {
+      "fixture": "tests/settings_store_ownership/escaped_callback.vv",
+      "lines": [
+        6
+      ],
+      "expected": "cannot return .*reference.*local|cannot return .*local storage|cannot return .*owned",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "d4de141b12db73e8b7f08df0092986adc0269eb7d155c9c4d1132187e76c192e",
+      "log_sha256": "6d187f57b20b1f1a4f4c4c3f30bc76ba671c050de4fd0f6b296a9d7bd85e8025"
+    },
+    {
+      "fixture": "tests/settings_store_ownership/escaped_callback_wrapper.vv",
+      "lines": [
+        10
+      ],
+      "expected": "cannot return .*reference.*local|cannot return .*local storage|cannot return .*owned",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "b11b1cf1ebbac3e53b2034cf83ff424d1fce4e13338be2fcf27fb6045d295f27",
+      "log_sha256": "20aa34a69f0fada000c6abc0a526c4b51434a23f814a00a0388f53bfb384879f"
+    },
+    {
+      "fixture": "tests/settings_store_ownership/escaped_update.vv",
+      "lines": [
+        7
+      ],
+      "expected": "cannot return .*reference.*local|cannot return .*local storage|cannot return .*owned",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "3ddb3d496e4a23eb29c67b118f1bc638b3ac08bfb3ffc10a1f8e90d57f9ef3ba",
+      "log_sha256": "a39e08a6f5459584f30b538e4bb372fbd99a71586bbec57fe5cc288cfd065f5a"
+    },
+    {
+      "fixture": "tests/settings_store_ownership/escaped_update_wrapper.vv",
+      "lines": [
+        11
+      ],
+      "expected": "cannot return .*reference.*local|cannot return .*local storage|cannot return .*owned",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "09fdb1f822065ff34b5c11c74a97350697f10fc377fcfb5ef2e31e48e594c9c7",
+      "log_sha256": "04411c92749056e4c9f6812a35edb67137a079bb336048f6406e4729e636b8f7"
+    }
+  ],
+  "positive_control": {
+    "fixture": "tests/settings_store_ownership/positive.vv",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "settingsstore ownership positive control passed",
+    "source_sha256": "309e15b50d6a8d3f40dab3871ac05b93a724f257e7d18931df486cd8daa174f9",
+    "binary_sha256": "ad0fe1bf9a2ebca2fb294fb5a4bf08c68a02445d04f9bc4cd58b6a32bef160b7"
+  }
+}

@@ -1,0 +1,19 @@
+module main
+
+import settingsstore
+
+struct View {
+	content &settingsstore.Content
+}
+
+fn defaults(store settingsstore.SettingsStore) (settingsstore.SettingsStore, View) {
+	replacement := settingsstore.from_settings_content(settingsstore.new_host(0, settingsstore.NativeApi{}), settingsstore.Content{})
+	return replacement, View{content: store.raw_default_settings()} // expected ownership error
+}
+
+fn main() {
+	store := settingsstore.from_settings_content(settingsstore.new_host(0, settingsstore.NativeApi{}), settingsstore.Content{})
+	retained, escaped := settingsstore.update[View](store, defaults)
+	println(retained.debug_string())
+	println(escaped.content.disable_ai)
+}

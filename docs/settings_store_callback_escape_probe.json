@@ -1,0 +1,21 @@
+{
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "tested_flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-check"
+  ],
+  "original_api": "try_read_global[R](store ?&SettingsStore, type_id &string, callback fn (&Value) R) ?R",
+  "original_probe": "module main\n\nimport settingsstore\n\nfn return_payload(value &settingsstore.Value) &settingsstore.SettingPayload {\n\treturn value.payload()\n}\n\nfn leak() &settingsstore.SettingPayload {\n\tstore := settingsstore.from_settings_content(settingsstore.new_host(0, settingsstore.NativeApi{}), settingsstore.Content{})\n\tkey := 'payload'\n\treturn settingsstore.try_read_global[&settingsstore.SettingPayload](&store, &key, return_payload) or { panic('missing settings') } // expected ownership error\n}\n\nfn main() { println(leak().setting_type_id()) }\n",
+  "probe_sha256": "5c712242418f61edf2126a02dd7bd600205572256b5f4709e616f1aa17c5aa7d",
+  "observed_exit_code": 0,
+  "observed_result": "The unmodified compiler accepted returning a payload reference through this generic borrowed callback.",
+  "adaptation": "Callbacks consume a retained Value owner. Stateful readers pass a separate owned context to a capture-free callback. The concrete SettingPayload has no Clone requirement.",
+  "original_function": "pub fn try_read_global[R](store ?&SettingsStore, type_id &string, callback fn (&Value) R) ?R {\n    if current := store {\n        value := current.get(type_id, none)\n        return callback(&value)\n    }\n    return none\n}"
+}

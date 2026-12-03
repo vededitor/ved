@@ -1,0 +1,16 @@
+module main
+
+import settingsstore
+
+struct Payload implements settingsstore.SettingPayload {
+	text string
+}
+
+fn (value &Payload) setting_type_id() string { return 'payload' }
+
+fn main() {
+	value := settingsstore.new_value(Payload{text: 'owned'.to_owned()})
+	moved := value
+	println(value.type_id()) // expected ownership error
+	println(moved.type_id())
+}

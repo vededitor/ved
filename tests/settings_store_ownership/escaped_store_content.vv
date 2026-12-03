@@ -1,0 +1,18 @@
+module main
+
+import settingsstore
+
+fn leak_merged() &settingsstore.Content {
+	store := settingsstore.from_settings_content(settingsstore.new_host(0, settingsstore.NativeApi{}), settingsstore.Content{})
+	return store.merged_settings() // expected ownership error
+}
+
+fn leak_defaults() &settingsstore.Content {
+	store := settingsstore.from_settings_content(settingsstore.new_host(0, settingsstore.NativeApi{}), settingsstore.Content{})
+	return store.raw_default_settings() // expected ownership error
+}
+
+fn main() {
+	println(leak_merged().disable_ai)
+	println(leak_defaults().disable_ai)
+}

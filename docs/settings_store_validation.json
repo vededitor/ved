@@ -1,0 +1,76 @@
+{
+  "module": "settingsstore",
+  "rank": 87,
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_source_commit": "1c628f974fe710dfee5afe7712f96834e50b2dfe",
+  "toolchain_record": "docs/ranks_77_87_99_toolchain.json",
+  "production_build": {
+    "command": "bash scripts/test_settings_store.sh",
+    "exit_code": 0,
+    "all_declarations": true,
+    "ownership": true,
+    "gc": "none",
+    "no_skip_unused": true,
+    "shared_library_sha256": "29882c5790546cab5c1bbe7529b1fb9aa2bdebcc226f0feb128b9307e66c54ac"
+  },
+  "behavior": {
+    "suites": 7,
+    "exit_code": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture_sha256": "9ebe24da4f83530a81421a0620707e56b574165b565d929a25560edf72fe4a2a",
+    "checks": [
+      "merge/profile/release/OS precedence and local ancestry",
+      "typed value retention and exact native release",
+      "FIFO completion, receiver abandonment and queue cancellation",
+      "owned callback/context destruction on success and failure",
+      "canonicalize/atomic-write/publish ordering",
+      "path diagnostics, file queries and watcher ordering",
+      "schema scalar-property preservation",
+      "unique store/result transfer and owning callback results"
+    ]
+  },
+  "ownership": {
+    "command": "bash scripts/check_settings_store_ownership.sh",
+    "negative_fixtures": 9,
+    "intended_violations_rejected": 10,
+    "positive_control_passed": true,
+    "record": "docs/settings_store_ownership_validation.json"
+  },
+  "address_sanitizer": {
+    "command": "bash scripts/sanitize_ranks_77_87_99.sh settingsstore",
+    "exit_code": 0,
+    "options": "detect_leaks=0:halt_on_error=1",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "Invalid accesses and frees in all seven behavior suites; native-resource balance is separately asserted. Not a general leak-freedom claim."
+  },
+  "source_audit": {
+    "command": "python3 scripts/audit_ranks_77_87_99.py /path/to/pinned/zed --module settingsstore",
+    "exit_code": 0,
+    "production_bodies": 81,
+    "interface_declarations": 9,
+    "comments": 114,
+    "macros": 29,
+    "closures": 65,
+    "derives": 9,
+    "separate_async_blocks": 2
+  },
+  "known_compiler_gaps": {
+    "accepted_old_probes": 2,
+    "counted_as_rejections": false,
+    "records": [
+      "docs/settings_store_callback_escape_probe.json",
+      "docs/settings_store_update_escape_probe.json"
+    ],
+    "mitigation": "Readers consume retained Value owners; update callbacks consume the unique store and return the store plus result. Direct and wrapped invalid returns are rejected inside those owned scopes."
+  },
+  "production_source_sha256": {
+    "settingsstore/native.v": "f154f8aacd2f490192d0032903b45845be631944feb25463801d7d9e02e97c3a",
+    "settingsstore/query.v": "31fa75ba7c02438aab216ef7f3b81af577af9deec5b8de714272932a883c28a7",
+    "settingsstore/schema.v": "2249e16404f6f3c9bec50a733213e40508a671906ece2680d2a7b165fede4818",
+    "settingsstore/source_comments.v": "7526208c4fe37db6b7e5e40f49306ae096b624ccea9be5b993f2b8a962834934",
+    "settingsstore/store.v": "d1d9ff48d7dea4cbc6fe90f038daaa6f6819981b2abe366b884c2dd418aba2e0",
+    "settingsstore/types.v": "0a74103c2787f9418a031e92a644587ff2dc5635fe4cc5f0885f600e91719860",
+    "settingsstore/update.v": "245bf5d9b8dd3979048dc06ea4fcf674a3335a67258ebbf9ba30e39c646e5c23"
+  },
+  "integration_scope": "Typed native JSON/settings, Fs, oneshot, watcher, schema and GPUI primitives remain to be connected; no full-editor or upstream Rust test claim."
+}
