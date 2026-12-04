@@ -1,0 +1,18 @@
+module main
+import notebookui
+fn main() {
+    entity := notebookui.native_handle(.notebook, 4, notebookui.NativeResource{})
+    weak := entity.downgrade()
+    item := notebookui.new_notebook_item(notebookui.ProjectPath{worktree_id:7,path:'book.ipynb'}, notebookui.native_handle(.languages,2,notebookui.NativeResource{}), notebookui.NotebookData{}, 3, entity.clone())
+    copied := item.clone()
+    assert entity.owner.strong_count() == 2
+    assert copied.entity().id == 4
+    retained := copied.entity().clone()
+    drop_owned(item)
+    drop_owned(copied)
+    assert entity.owner.strong_count() == 2
+    drop_owned(entity)
+    assert retained.id == 4
+    drop_owned(retained)
+    assert weak.upgrade() == none
+}

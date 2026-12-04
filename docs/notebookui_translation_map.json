@@ -1,0 +1,1258 @@
+{
+  "source": "crates/repl/src/notebook/notebook_ui.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "notebookui",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 71,
+      "end_line": 87,
+      "test_only": false,
+      "body_comments": [
+        "// todo: there is no way to unregister a project item, so if the feature flag",
+        "// gets turned off they need to restart Zed."
+      ],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "init"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "new",
+      "source_line": 115,
+      "end_line": 238,
+      "test_only": false,
+      "body_comments": [
+        "// Vec<CellId>",
+        "// HashMap<CellId, Cell>",
+        "// run is handled separately by move_to_next_cell",
+        "// Just reparse here"
+      ],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "new_editor",
+      "v_files": [
+        "notebookui/editor.v",
+        "notebookui/construction.v"
+      ],
+      "v_symbols": [
+        "new_editor",
+        "construct_editor",
+        "subscribe_cell",
+        "invoke",
+        "drop"
+      ]
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "refresh_kernelspecs",
+      "source_line": 240,
+      "end_line": 250,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "refresh_kernelspecs"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "refresh_language",
+      "source_line": 252,
+      "end_line": 270,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "refresh_language",
+      "v_files": [
+        "notebookui/editor.v",
+        "notebookui/jobs.v"
+      ],
+      "v_symbols": [
+        "refresh_language",
+        "run",
+        "resolve_language"
+      ]
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "has_structural_changes",
+      "source_line": 272,
+      "end_line": 274,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "has_structural_changes"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "has_content_changes",
+      "source_line": 276,
+      "end_line": 278,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "has_content_changes"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "to_notebook",
+      "source_line": 280,
+      "end_line": 299,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "to_notebook"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "mark_as_saved",
+      "source_line": 301,
+      "end_line": 340,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "mark_as_saved"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "save_impl",
+      "source_line": 342,
+      "end_line": 390,
+      "test_only": false,
+      "body_comments": [
+        "// The buffer now lives at the new path, so the notebook has",
+        "// to follow it or the next save writes to the old file."
+      ],
+      "status": "translated",
+      "v_file": "notebookui/jobs.v",
+      "v_symbol": "save_impl",
+      "v_files": [
+        "notebookui/jobs.v"
+      ],
+      "v_symbols": [
+        "save_impl",
+        "run_save"
+      ]
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "launch_kernel",
+      "source_line": 392,
+      "end_line": 421,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/kernel.v",
+      "v_symbol": "launch_kernel"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "launch_kernel_with_spec",
+      "source_line": 423,
+      "end_line": 523,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/kernel.v",
+      "v_symbol": "launch_kernel_with_spec"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "change_kernel",
+      "source_line": 525,
+      "end_line": 543,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/kernel.v",
+      "v_symbol": "change_kernel"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "restart_kernel",
+      "source_line": 545,
+      "end_line": 556,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/kernel.v",
+      "v_symbol": "restart_kernel"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "interrupt_kernel",
+      "source_line": 558,
+      "end_line": 570,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/kernel.v",
+      "v_symbol": "interrupt_kernel"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "execute_cell",
+      "source_line": 572,
+      "end_line": 621,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/kernel.v",
+      "v_symbol": "execute_cell"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "get_selected_cell",
+      "source_line": 623,
+      "end_line": 627,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "get_selected_cell"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "has_outputs",
+      "source_line": 629,
+      "end_line": 637,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "has_outputs"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "clear_outputs",
+      "source_line": 639,
+      "end_line": 649,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "clear_outputs"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "run_cells",
+      "source_line": 651,
+      "end_line": 655,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "run_cells"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "run_current_cell",
+      "source_line": 657,
+      "end_line": 680,
+      "test_only": false,
+      "body_comments": [
+        "// for markdown, finish editing and move to next cell"
+      ],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "run_current_cell"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "run_and_advance",
+      "source_line": 682,
+      "end_line": 708,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "run_and_advance"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "enter_edit_mode",
+      "source_line": 710,
+      "end_line": 732,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "enter_edit_mode"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "enter_command_mode",
+      "source_line": 734,
+      "end_line": 738,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "enter_command_mode"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "handle_enter_command_mode",
+      "source_line": 740,
+      "end_line": 747,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "handle_enter_command_mode"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "advance_in_command_mode",
+      "source_line": 749,
+      "end_line": 763,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "advance_in_command_mode"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "move_to_next_cell",
+      "source_line": 765,
+      "end_line": 791,
+      "test_only": false,
+      "body_comments": [
+        "// focus the new cell's editor",
+        "// Don't auto-enter edit mode for next markdown cell",
+        "// Just select it",
+        "// in the end, could optionally create a new cell",
+        "// For now, just stay on the current cell"
+      ],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "move_to_next_cell"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "open_notebook",
+      "source_line": 793,
+      "end_line": 795,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "open_notebook"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "move_cell_up",
+      "source_line": 797,
+      "end_line": 805,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "move_cell_up"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "move_cell_down",
+      "source_line": 807,
+      "end_line": 815,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "move_cell_down"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "delete_cell",
+      "source_line": 817,
+      "end_line": 836,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "delete_cell"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "insert_cell_at_current_position",
+      "source_line": 838,
+      "end_line": 849,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "insert_cell_at_current_position"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "add_markdown_block",
+      "source_line": 851,
+      "end_line": 898,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "add_markdown_block"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "add_code_block",
+      "source_line": 900,
+      "end_line": 945,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "add_code_block"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "cell_count",
+      "source_line": 947,
+      "end_line": 949,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/types.v",
+      "v_symbol": "cell_count"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "selected_index",
+      "source_line": 951,
+      "end_line": 953,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/types.v",
+      "v_symbol": "selected_index"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "select_cell_by_id",
+      "source_line": 955,
+      "end_line": 961,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "select_cell_by_id"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "set_selected_index",
+      "source_line": 963,
+      "end_line": 979,
+      "test_only": false,
+      "body_comments": [
+        "// let previous_index = self.selected_cell_index;",
+        "// in the future we may have some `on_cell_change` event that we want to fire here"
+      ],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "set_selected_index"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "select_next",
+      "source_line": 981,
+      "end_line": 1006,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "select_next"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "select_previous",
+      "source_line": 1008,
+      "end_line": 1029,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "select_previous"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "select_first",
+      "source_line": 1031,
+      "end_line": 1042,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "select_first"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "select_last",
+      "source_line": 1044,
+      "end_line": 1055,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "select_last"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "jump_to_cell",
+      "source_line": 1057,
+      "end_line": 1059,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/editor.v",
+      "v_symbol": "jump_to_cell"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "button_group",
+      "source_line": 1061,
+      "end_line": 1072,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/render.v",
+      "v_symbol": "button_group"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "render_notebook_control",
+      "source_line": 1074,
+      "end_line": 1082,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/render.v",
+      "v_symbol": "render_notebook_control"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "render_notebook_controls",
+      "source_line": 1084,
+      "end_line": 1252,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/render.v",
+      "v_symbol": "render_notebook_controls"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "render_kernel_status_bar",
+      "source_line": 1254,
+      "end_line": 1359,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/render.v",
+      "v_symbol": "render_kernel_status_bar"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "cell_list",
+      "source_line": 1361,
+      "end_line": 1371,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/render.v",
+      "v_symbol": "cell_list"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "render_empty_state",
+      "source_line": 1373,
+      "end_line": 1409,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/render.v",
+      "v_symbol": "render_empty_state"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "cell_position",
+      "source_line": 1411,
+      "end_line": 1417,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/render.v",
+      "v_symbol": "cell_position"
+    },
+    {
+      "rust_owner": "impl NotebookEditor",
+      "rust_name": "render_cell",
+      "source_line": 1419,
+      "end_line": 1453,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/render.v",
+      "v_symbol": "render_cell"
+    },
+    {
+      "rust_owner": "impl Render for NotebookEditor",
+      "rust_name": "render",
+      "source_line": 1457,
+      "end_line": 1624,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/render.v",
+      "v_symbol": "render",
+      "v_files": [
+        "notebookui/render.v",
+        "notebookui/editor.v"
+      ],
+      "v_symbols": [
+        "render",
+        "invoke",
+        "move_cursor_across_cells"
+      ]
+    },
+    {
+      "rust_owner": "impl Focusable for NotebookEditor",
+      "rust_name": "focus_handle",
+      "source_line": 1628,
+      "end_line": 1630,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/types.v",
+      "v_symbol": "focus_handle"
+    },
+    {
+      "rust_owner": "impl project::ProjectItem for NotebookItem",
+      "rust_name": "try_open",
+      "source_line": 1644,
+      "end_line": 1717,
+      "test_only": false,
+      "body_comments": [
+        "// For single-file worktrees the relative path is empty, so fall back",
+        "// to the absolute path to detect notebooks opened directly.",
+        "// todo: watch for changes to the file",
+        "// Pre-process to ensure IDs exist"
+      ],
+      "status": "translated",
+      "v_file": "notebookui/jobs.v",
+      "v_symbol": "try_open",
+      "v_files": [
+        "notebookui/jobs.v"
+      ],
+      "v_symbols": [
+        "try_open",
+        "run",
+        "ensure_cell_ids"
+      ]
+    },
+    {
+      "rust_owner": "impl project::ProjectItem for NotebookItem",
+      "rust_name": "entry_id",
+      "source_line": 1719,
+      "end_line": 1721,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/types.v",
+      "v_symbol": "entry_id"
+    },
+    {
+      "rust_owner": "impl project::ProjectItem for NotebookItem",
+      "rust_name": "project_path",
+      "source_line": 1723,
+      "end_line": 1725,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/types.v",
+      "v_symbol": "project_path"
+    },
+    {
+      "rust_owner": "impl project::ProjectItem for NotebookItem",
+      "rust_name": "is_dirty",
+      "source_line": 1727,
+      "end_line": 1730,
+      "test_only": false,
+      "body_comments": [
+        "// TODO: Track if notebook metadata or structure has changed"
+      ],
+      "status": "translated",
+      "v_file": "notebookui/types.v",
+      "v_symbol": "is_dirty"
+    },
+    {
+      "rust_owner": "impl NotebookItem",
+      "rust_name": "language_name",
+      "source_line": 1734,
+      "end_line": 1746,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/types.v",
+      "v_symbol": "language_name"
+    },
+    {
+      "rust_owner": "impl NotebookItem",
+      "rust_name": "notebook_language",
+      "source_line": 1748,
+      "end_line": 1759,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/jobs.v",
+      "v_symbol": "notebook_language",
+      "v_files": [
+        "notebookui/jobs.v"
+      ],
+      "v_symbols": [
+        "notebook_language",
+        "run",
+        "resolve_language"
+      ]
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "can_split",
+      "source_line": 1814,
+      "end_line": 1816,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "can_split"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "clone_on_split",
+      "source_line": 1818,
+      "end_line": 1830,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "clone_on_split"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "buffer_kind",
+      "source_line": 1832,
+      "end_line": 1834,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "buffer_kind"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "for_each_project_item",
+      "source_line": 1836,
+      "end_line": 1842,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "for_each_project_item"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "tab_content_text",
+      "source_line": 1844,
+      "end_line": 1853,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "tab_content_text"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "tab_content",
+      "source_line": 1855,
+      "end_line": 1861,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "tab_content"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "tab_icon",
+      "source_line": 1863,
+      "end_line": 1865,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "tab_icon"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "show_toolbar",
+      "source_line": 1867,
+      "end_line": 1869,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "show_toolbar"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "pixel_position_of_cursor",
+      "source_line": 1871,
+      "end_line": 1874,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "pixel_position_of_cursor"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "as_searchable",
+      "source_line": 1876,
+      "end_line": 1879,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "as_searchable"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "set_nav_history",
+      "source_line": 1881,
+      "end_line": 1888,
+      "test_only": false,
+      "body_comments": [
+        "// TODO"
+      ],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "set_nav_history"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "can_save",
+      "source_line": 1890,
+      "end_line": 1892,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "can_save"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "save",
+      "source_line": 1894,
+      "end_line": 1902,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "save"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "save_as",
+      "source_line": 1904,
+      "end_line": 1912,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "save_as"
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "reload",
+      "source_line": 1914,
+      "end_line": 1970,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/jobs.v",
+      "v_symbol": "reload",
+      "v_files": [
+        "notebookui/jobs.v"
+      ],
+      "v_symbols": [
+        "reload",
+        "run_reload",
+        "ensure_cell_ids"
+      ]
+    },
+    {
+      "rust_owner": "impl Item for NotebookEditor",
+      "rust_name": "is_dirty",
+      "source_line": 1972,
+      "end_line": 1974,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "is_dirty"
+    },
+    {
+      "rust_owner": "impl ProjectItem for NotebookEditor",
+      "rust_name": "for_project_item",
+      "source_line": 1980,
+      "end_line": 1988,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/item.v",
+      "v_symbol": "for_project_item"
+    },
+    {
+      "rust_owner": "impl KernelSession for NotebookEditor",
+      "rust_name": "route",
+      "source_line": 1992,
+      "end_line": 2023,
+      "test_only": false,
+      "body_comments": [
+        "// Handle kernel status updates (these are broadcast to all)",
+        "// Handle cell-specific messages"
+      ],
+      "status": "translated",
+      "v_file": "notebookui/kernel.v",
+      "v_symbol": "route"
+    },
+    {
+      "rust_owner": "impl KernelSession for NotebookEditor",
+      "rust_name": "kernel_errored",
+      "source_line": 2025,
+      "end_line": 2028,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/kernel.v",
+      "v_symbol": "kernel_errored"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "upgrade_notebook",
+      "source_line": 2031,
+      "end_line": 2042,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "notebookui/jobs.v",
+      "v_symbol": "upgrade_notebook"
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Whether the notebook is in command mode (navigating cells) or edit mode (editing a cell).",
+      "line": 51
+    },
+    {
+      "text": "// todo: there is no way to unregister a project item, so if the feature flag",
+      "line": 81
+    },
+    {
+      "text": "// gets turned off they need to restart Zed.",
+      "line": 82
+    },
+    {
+      "text": "// Vec<CellId>",
+      "line": 132
+    },
+    {
+      "text": "// HashMap<CellId, Cell>",
+      "line": 133
+    },
+    {
+      "text": "// run is handled separately by move_to_next_cell",
+      "line": 177
+    },
+    {
+      "text": "// Just reparse here",
+      "line": 178
+    },
+    {
+      "text": "// The buffer now lives at the new path, so the notebook has",
+      "line": 374
+    },
+    {
+      "text": "// to follow it or the next save writes to the old file.",
+      "line": 375
+    },
+    {
+      "text": "// Note: Python environments are only detected as kernels if ipykernel is installed.",
+      "line": 525
+    },
+    {
+      "text": "// Users need to run `pip install ipykernel` (or `uv pip install ipykernel`) in their",
+      "line": 526
+    },
+    {
+      "text": "// virtual environment for it to appear in the kernel selector.",
+      "line": 527
+    },
+    {
+      "text": "// This happens because we have an ipykernel check inside the function python_env_kernel_specification in mod.rs L:121",
+      "line": 528
+    },
+    {
+      "text": "// for markdown, finish editing and move to next cell",
+      "line": 669
+    },
+    {
+      "text": "/// Advances to the next cell while staying in command mode (used by RunAndAdvance and shift-enter).",
+      "line": 749
+    },
+    {
+      "text": "// Discussion can be done on this default implementation",
+      "line": 765
+    },
+    {
+      "text": "/// Moves focus to the next cell editor (used when already in edit mode).",
+      "line": 766
+    },
+    {
+      "text": "// focus the new cell's editor",
+      "line": 770
+    },
+    {
+      "text": "// Don't auto-enter edit mode for next markdown cell",
+      "line": 779
+    },
+    {
+      "text": "// Just select it",
+      "line": 780
+    },
+    {
+      "text": "// in the end, could optionally create a new cell",
+      "line": 788
+    },
+    {
+      "text": "// For now, just stay on the current cell",
+      "line": 789
+    },
+    {
+      "text": "// let previous_index = self.selected_cell_index;",
+      "line": 970
+    },
+    {
+      "text": "// in the future we may have some `on_cell_change` event that we want to fire here",
+      "line": 974
+    },
+    {
+      "text": "// Intended to be a NotebookBuffer",
+      "line": 1633
+    },
+    {
+      "text": "// Raw notebook data",
+      "line": 1637
+    },
+    {
+      "text": "// Store our version of the notebook in memory (cell_order, cell_map)",
+      "line": 1639
+    },
+    {
+      "text": "// For single-file worktrees the relative path is empty, so fall back",
+      "line": 1653
+    },
+    {
+      "text": "// to the absolute path to detect notebooks opened directly.",
+      "line": 1654
+    },
+    {
+      "text": "// todo: watch for changes to the file",
+      "line": 1664
+    },
+    {
+      "text": "// Pre-process to ensure IDs exist",
+      "line": 1681
+    },
+    {
+      "text": "// TODO: Track if notebook metadata or structure has changed",
+      "line": 1728
+    },
+    {
+      "text": "// pub struct NotebookControls {",
+      "line": 1766
+    },
+    {
+      "text": "//     pane_focused: bool,",
+      "line": 1767
+    },
+    {
+      "text": "//     active_item: Option<Box<dyn ItemHandle>>,",
+      "line": 1768
+    },
+    {
+      "text": "//     // subscription: Option<Subscription>,",
+      "line": 1769
+    },
+    {
+      "text": "// }",
+      "line": 1770
+    },
+    {
+      "text": "// impl NotebookControls {",
+      "line": 1772
+    },
+    {
+      "text": "//     pub fn new() -> Self {",
+      "line": 1773
+    },
+    {
+      "text": "//         Self {",
+      "line": 1774
+    },
+    {
+      "text": "//             pane_focused: false,",
+      "line": 1775
+    },
+    {
+      "text": "//             active_item: Default::default(),",
+      "line": 1776
+    },
+    {
+      "text": "//             // subscription: Default::default(),",
+      "line": 1777
+    },
+    {
+      "text": "//         }",
+      "line": 1778
+    },
+    {
+      "text": "//     }",
+      "line": 1779
+    },
+    {
+      "text": "// }",
+      "line": 1780
+    },
+    {
+      "text": "// impl EventEmitter<ToolbarItemEvent> for NotebookControls {}",
+      "line": 1782
+    },
+    {
+      "text": "// impl Render for NotebookControls {",
+      "line": 1784
+    },
+    {
+      "text": "//     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {",
+      "line": 1785
+    },
+    {
+      "text": "//         div().child(\"notebook controls\")",
+      "line": 1786
+    },
+    {
+      "text": "//     }",
+      "line": 1787
+    },
+    {
+      "text": "// }",
+      "line": 1788
+    },
+    {
+      "text": "// impl ToolbarItemView for NotebookControls {",
+      "line": 1790
+    },
+    {
+      "text": "//     fn set_active_pane_item(",
+      "line": 1791
+    },
+    {
+      "text": "//         &mut self,",
+      "line": 1792
+    },
+    {
+      "text": "//         active_pane_item: Option<&dyn workspace::ItemHandle>,",
+      "line": 1793
+    },
+    {
+      "text": "//         window: &mut Window, cx: &mut Context<Self>,",
+      "line": 1794
+    },
+    {
+      "text": "//     ) -> workspace::ToolbarItemLocation {",
+      "line": 1795
+    },
+    {
+      "text": "//         cx.notify();",
+      "line": 1796
+    },
+    {
+      "text": "//         self.active_item = None;",
+      "line": 1797
+    },
+    {
+      "text": "//         let Some(item) = active_pane_item else {",
+      "line": 1799
+    },
+    {
+      "text": "//             return ToolbarItemLocation::Hidden;",
+      "line": 1800
+    },
+    {
+      "text": "//         };",
+      "line": 1801
+    },
+    {
+      "text": "//         ToolbarItemLocation::PrimaryLeft",
+      "line": 1803
+    },
+    {
+      "text": "//     }",
+      "line": 1804
+    },
+    {
+      "text": "//     fn pane_focus_update(&mut self, pane_focused: bool, _window: &mut Window, _cx: &mut Context<Self>) {",
+      "line": 1806
+    },
+    {
+      "text": "//         self.pane_focused = pane_focused;",
+      "line": 1807
+    },
+    {
+      "text": "//     }",
+      "line": 1808
+    },
+    {
+      "text": "// }",
+      "line": 1809
+    },
+    {
+      "text": "// TODO",
+      "line": 1871
+    },
+    {
+      "text": "// TODO",
+      "line": 1876
+    },
+    {
+      "text": "// TODO",
+      "line": 1887
+    },
+    {
+      "text": "// Handle kernel status updates (these are broadcast to all)",
+      "line": 1993
+    },
+    {
+      "text": "// Handle cell-specific messages",
+      "line": 2013
+    }
+  ],
+  "comment_ledger": "notebookui/source_comments.v"
+}

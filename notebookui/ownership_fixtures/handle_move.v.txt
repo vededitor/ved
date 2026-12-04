@@ -1,0 +1,8 @@
+module main
+import notebookui
+fn main() {
+    handle := notebookui.native_handle(.project, 1, notebookui.NativeResource{})
+    moved := handle
+    println(handle.id) // expected-error: use of moved value
+    println(moved.id)
+}

@@ -1,0 +1,8 @@
+module main
+import notebookui
+fn escape() &notebookui.Handle {
+    item := notebookui.new_notebook_item(notebookui.ProjectPath{worktree_id:7,path:'book.ipynb'}, notebookui.native_handle(.languages,2,notebookui.NativeResource{}), notebookui.NotebookData{}, 3, notebookui.native_handle(.notebook,4,notebookui.NativeResource{}))
+    editor := notebookui.new_editor(notebookui.native_handle(.project,1,notebookui.NativeResource{}), item, notebookui.placeholder_host()) or { panic(err) }
+    return editor.project() // expected-error: cannot return
+}
+fn main() { println(escape().id) }
