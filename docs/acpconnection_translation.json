@@ -1,0 +1,1602 @@
+{
+  "rank": 204,
+  "module": "acpconnection",
+  "source_path": "crates/acp_thread/src/connection.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "bfab1975a72562575d299008c60e26ce3d5ff5d6",
+  "production_ranges": [
+    [
+      1,
+      971
+    ],
+    [
+      1751,
+      1754
+    ]
+  ],
+  "excluded_inline_test_ranges": [
+    [
+      972,
+      1750
+    ],
+    [
+      1755,
+      1934
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 21,
+      "rust": "new",
+      "rust_owner": "impl ClientUserMessageId",
+      "file": "acpconnection/types.v",
+      "symbols": [
+        "new_client_user_message_id"
+      ]
+    },
+    {
+      "source_line": 25,
+      "rust": "message_id",
+      "rust_owner": "impl ClientUserMessageId",
+      "file": "acpconnection/types.v",
+      "symbols": [
+        "message_id"
+      ]
+    },
+    {
+      "source_line": 34,
+      "rust": "new",
+      "rust_owner": "impl AgentModelId",
+      "file": "acpconnection/types.v",
+      "symbols": [
+        "new_agent_model_id"
+      ]
+    },
+    {
+      "source_line": 38,
+      "rust": "as_str",
+      "rust_owner": "impl AgentModelId",
+      "file": "acpconnection/types.v",
+      "symbols": [
+        "as_str"
+      ]
+    },
+    {
+      "source_line": 44,
+      "rust": "as_ref",
+      "rust_owner": "impl AsRef<str> for AgentModelId",
+      "file": "acpconnection/types.v",
+      "symbols": [
+        "as_ref"
+      ]
+    },
+    {
+      "source_line": 50,
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Display for AgentModelId",
+      "file": "acpconnection/types.v",
+      "symbols": [
+        "str"
+      ]
+    },
+    {
+      "source_line": 56,
+      "rust": "from",
+      "rust_owner": "impl From<SharedString> for AgentModelId",
+      "file": "acpconnection/types.v",
+      "symbols": [
+        "agent_model_id_from_shared"
+      ]
+    },
+    {
+      "source_line": 62,
+      "rust": "from",
+      "rust_owner": "impl From<String> for AgentModelId",
+      "file": "acpconnection/types.v",
+      "symbols": [
+        "agent_model_id_from_string"
+      ]
+    },
+    {
+      "source_line": 68,
+      "rust": "from",
+      "rust_owner": "impl From<&str> for AgentModelId",
+      "file": "acpconnection/types.v",
+      "symbols": [
+        "agent_model_id_from_str"
+      ]
+    },
+    {
+      "source_line": 73,
+      "rust": "build_terminal_auth_task",
+      "rust_owner": "free",
+      "file": "acpconnection/types.v",
+      "symbols": [
+        "build_terminal_auth_task"
+      ]
+    },
+    {
+      "source_line": 103,
+      "rust": "agent_id",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "agent_id"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 105,
+      "rust": "telemetry_id",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "telemetry_id"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 107,
+      "rust": "agent_version",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "agent_version"
+      ]
+    },
+    {
+      "source_line": 111,
+      "rust": "description_format",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "description_format"
+      ]
+    },
+    {
+      "source_line": 116,
+      "rust": "shutdown",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "shutdown"
+      ]
+    },
+    {
+      "source_line": 121,
+      "rust": "new_session",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "new_session"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 128,
+      "rust": "supports_load_session",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "supports_load_session"
+      ]
+    },
+    {
+      "source_line": 133,
+      "rust": "load_session",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "load_session"
+      ]
+    },
+    {
+      "source_line": 145,
+      "rust": "supports_close_session",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "supports_close_session"
+      ]
+    },
+    {
+      "source_line": 150,
+      "rust": "announces_subagents",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "announces_subagents"
+      ]
+    },
+    {
+      "source_line": 156,
+      "rust": "answers_permission_requests_on_cancel",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "answers_permission_requests_on_cancel"
+      ]
+    },
+    {
+      "source_line": 162,
+      "rust": "should_close_sessions_on_release",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "should_close_sessions_on_release"
+      ]
+    },
+    {
+      "source_line": 169,
+      "rust": "close_session",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "close_session"
+      ]
+    },
+    {
+      "source_line": 179,
+      "rust": "supports_resume_session",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "supports_resume_session"
+      ]
+    },
+    {
+      "source_line": 184,
+      "rust": "resume_session",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "resume_session"
+      ]
+    },
+    {
+      "source_line": 198,
+      "rust": "supports_session_history",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "supports_session_history"
+      ]
+    },
+    {
+      "source_line": 203,
+      "rust": "supports_session_additional_directories",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "supports_session_additional_directories"
+      ]
+    },
+    {
+      "source_line": 208,
+      "rust": "auth_methods",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "auth_methods"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 210,
+      "rust": "auth_status",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "auth_status"
+      ]
+    },
+    {
+      "source_line": 215,
+      "rust": "refresh_auth_status",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "refresh_auth_status"
+      ]
+    },
+    {
+      "source_line": 217,
+      "rust": "terminal_auth_task",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "terminal_auth_task"
+      ]
+    },
+    {
+      "source_line": 225,
+      "rust": "authenticate",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "authenticate"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 227,
+      "rust": "supports_logout",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "supports_logout"
+      ]
+    },
+    {
+      "source_line": 231,
+      "rust": "logout",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "logout"
+      ]
+    },
+    {
+      "source_line": 235,
+      "rust": "client_user_message_ids",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "client_user_message_ids"
+      ]
+    },
+    {
+      "source_line": 243,
+      "rust": "receipt_submissions",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "receipt_submissions"
+      ]
+    },
+    {
+      "source_line": 253,
+      "rust": "validate_prompt_content",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "validate_prompt_content"
+      ]
+    },
+    {
+      "source_line": 259,
+      "rust": "prompt",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "prompt"
+      ]
+    },
+    {
+      "source_line": 271,
+      "rust": "retry",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "retry"
+      ]
+    },
+    {
+      "source_line": 279,
+      "rust": "cancel",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "cancel"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 282,
+      "rust": "cancel_tool_call",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "cancel_tool_call"
+      ]
+    },
+    {
+      "source_line": 295,
+      "rust": "cancel_terminal",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "cancel_terminal"
+      ]
+    },
+    {
+      "source_line": 308,
+      "rust": "request_elicitations",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "request_elicitations"
+      ]
+    },
+    {
+      "source_line": 315,
+      "rust": "truncate",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "truncate"
+      ]
+    },
+    {
+      "source_line": 323,
+      "rust": "set_title",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "set_title"
+      ]
+    },
+    {
+      "source_line": 331,
+      "rust": "model_selector",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "model_selector"
+      ]
+    },
+    {
+      "source_line": 342,
+      "rust": "telemetry",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "telemetry"
+      ]
+    },
+    {
+      "source_line": 346,
+      "rust": "session_modes",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "session_modes"
+      ]
+    },
+    {
+      "source_line": 354,
+      "rust": "session_config_options",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "session_config_options"
+      ]
+    },
+    {
+      "source_line": 362,
+      "rust": "session_list",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/connection.v",
+      "symbols": [
+        "session_list"
+      ]
+    },
+    {
+      "source_line": 366,
+      "rust": "into_any",
+      "rust_owner": "pub trait AgentConnection",
+      "file": "acpconnection/capability_types.v",
+      "symbols": [
+        "into_any"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 370,
+      "rust": "downcast",
+      "rust_owner": "impl dyn AgentConnection",
+      "file": "acpconnection/capability_types.v",
+      "symbols": [
+        "connection_downcast"
+      ],
+      "additional_targets": [
+        {
+          "file": "acpconnection/ownership.v",
+          "symbols": [
+            "downcast_any"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 376,
+      "rust": "run",
+      "rust_owner": "pub trait AgentSessionTruncate",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "run"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 380,
+      "rust": "new_id",
+      "rust_owner": "pub trait AgentSessionClientUserMessageIds",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "new_id"
+      ]
+    },
+    {
+      "source_line": 384,
+      "rust": "prompt",
+      "rust_owner": "pub trait AgentSessionClientUserMessageIds",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "prompt"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 395,
+      "rust": "submit",
+      "rust_owner": "pub trait ReceiptSessionSubmissions",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "submit"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 404,
+      "rust": "supports_retry",
+      "rust_owner": "pub trait ReceiptSessionSubmissions",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "supports_retry"
+      ]
+    },
+    {
+      "source_line": 408,
+      "rust": "retry",
+      "rust_owner": "pub trait ReceiptSessionSubmissions",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "retry"
+      ]
+    },
+    {
+      "source_line": 417,
+      "rust": "run",
+      "rust_owner": "pub trait AgentSessionRetry",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "run"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 421,
+      "rust": "run",
+      "rust_owner": "pub trait AgentSessionSetTitle",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "run"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 425,
+      "rust": "thread_data",
+      "rust_owner": "pub trait AgentTelemetry",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "thread_data"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 435,
+      "rust": "current_mode",
+      "rust_owner": "pub trait AgentSessionModes",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "current_mode"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 437,
+      "rust": "all_modes",
+      "rust_owner": "pub trait AgentSessionModes",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "all_modes"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 439,
+      "rust": "set_mode",
+      "rust_owner": "pub trait AgentSessionModes",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "set_mode"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 443,
+      "rust": "config_options",
+      "rust_owner": "pub trait AgentSessionConfigOptions",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "config_options"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 446,
+      "rust": "description_format",
+      "rust_owner": "pub trait AgentSessionConfigOptions",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "description_format"
+      ]
+    },
+    {
+      "source_line": 450,
+      "rust": "is_read_only",
+      "rust_owner": "pub trait AgentSessionConfigOptions",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "is_read_only"
+      ]
+    },
+    {
+      "source_line": 455,
+      "rust": "set_config_option",
+      "rust_owner": "pub trait AgentSessionConfigOptions",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "set_config_option"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 464,
+      "rust": "watch",
+      "rust_owner": "pub trait AgentSessionConfigOptions",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "watch"
+      ]
+    },
+    {
+      "source_line": 486,
+      "rust": "new",
+      "rust_owner": "impl AgentSessionListResponse",
+      "file": "acpconnection/sessions.v",
+      "symbols": [
+        "new_agent_session_list_response"
+      ]
+    },
+    {
+      "source_line": 506,
+      "rust": "new",
+      "rust_owner": "impl AgentSessionInfo",
+      "file": "acpconnection/sessions.v",
+      "symbols": [
+        "new_agent_session_info"
+      ]
+    },
+    {
+      "source_line": 517,
+      "rust": "apply_update",
+      "rust_owner": "impl AgentSessionInfo",
+      "file": "acpconnection/sessions.v",
+      "symbols": [
+        "apply_update"
+      ]
+    },
+    {
+      "source_line": 568,
+      "rust": "has_title",
+      "rust_owner": "impl AgentSessionInfoUpdate",
+      "file": "acpconnection/sessions.v",
+      "symbols": [
+        "has_title"
+      ]
+    },
+    {
+      "source_line": 577,
+      "rust": "from",
+      "rust_owner": "impl From<acp_v1::SessionInfoUpdate> for AgentSessionInfoUpdate",
+      "file": "acpconnection/sessions.v",
+      "symbols": [
+        "session_info_update_from_v1"
+      ]
+    },
+    {
+      "source_line": 583,
+      "rust": "from",
+      "rust_owner": "impl From<acp_v2::SessionInfoUpdate> for AgentSessionInfoUpdate",
+      "file": "acpconnection/sessions.v",
+      "symbols": [
+        "session_info_update_from_v2"
+      ]
+    },
+    {
+      "source_line": 598,
+      "rust": "list_sessions",
+      "rust_owner": "pub trait AgentSessionList",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "list_sessions"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 604,
+      "rust": "supports_delete",
+      "rust_owner": "pub trait AgentSessionList",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "supports_delete"
+      ]
+    },
+    {
+      "source_line": 608,
+      "rust": "delete_session",
+      "rust_owner": "pub trait AgentSessionList",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "delete_session"
+      ]
+    },
+    {
+      "source_line": 612,
+      "rust": "delete_sessions",
+      "rust_owner": "pub trait AgentSessionList",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "delete_sessions"
+      ]
+    },
+    {
+      "source_line": 616,
+      "rust": "watch",
+      "rust_owner": "pub trait AgentSessionList",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "watch"
+      ]
+    },
+    {
+      "source_line": 620,
+      "rust": "notify_refresh",
+      "rust_owner": "pub trait AgentSessionList",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "notify_refresh"
+      ]
+    },
+    {
+      "source_line": 622,
+      "rust": "into_any",
+      "rust_owner": "pub trait AgentSessionList",
+      "file": "acpconnection/capability_types.v",
+      "symbols": [
+        "into_any"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 626,
+      "rust": "downcast",
+      "rust_owner": "impl dyn AgentSessionList",
+      "file": "acpconnection/capability_types.v",
+      "symbols": [
+        "session_list_downcast"
+      ],
+      "additional_targets": [
+        {
+          "file": "acpconnection/ownership.v",
+          "symbols": [
+            "downcast_any"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 640,
+      "rust": "from_error",
+      "rust_owner": "impl<'a> ProtocolErrorInfo<'a>",
+      "file": "acpconnection/errors.v",
+      "symbols": [
+        "protocol_error_from_error"
+      ]
+    },
+    {
+      "source_line": 662,
+      "rust": "is_auth_required",
+      "rust_owner": "impl<'a> ProtocolErrorInfo<'a>",
+      "file": "acpconnection/errors.v",
+      "symbols": [
+        "is_auth_required"
+      ]
+    },
+    {
+      "source_line": 673,
+      "rust": "new",
+      "rust_owner": "impl AuthRequired",
+      "file": "acpconnection/errors.v",
+      "symbols": [
+        "new_auth_required"
+      ]
+    },
+    {
+      "source_line": 677,
+      "rust": "with_description",
+      "rust_owner": "impl AuthRequired",
+      "file": "acpconnection/errors.v",
+      "symbols": [
+        "with_auth_description"
+      ]
+    },
+    {
+      "source_line": 682,
+      "rust": "from_error",
+      "rust_owner": "impl AuthRequired",
+      "file": "acpconnection/errors.v",
+      "symbols": [
+        "auth_required_from_error"
+      ]
+    },
+    {
+      "source_line": 698,
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Display for AuthRequired",
+      "file": "acpconnection/errors.v",
+      "symbols": [
+        "str"
+      ]
+    },
+    {
+      "source_line": 707,
+      "rust": "list_models",
+      "rust_owner": "pub trait AgentModelSelector: 'static",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "list_models"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 716,
+      "rust": "select_model",
+      "rust_owner": "pub trait AgentModelSelector: 'static",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "select_model"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 726,
+      "rust": "mark_thread_only",
+      "rust_owner": "pub trait AgentModelSelector: 'static",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "mark_thread_only"
+      ]
+    },
+    {
+      "source_line": 731,
+      "rust": "selected_model",
+      "rust_owner": "pub trait AgentModelSelector: 'static",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "selected_model"
+      ],
+      "declaration_only": true
+    },
+    {
+      "source_line": 740,
+      "rust": "favorite_model_ids",
+      "rust_owner": "pub trait AgentModelSelector: 'static",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "favorite_model_ids"
+      ]
+    },
+    {
+      "source_line": 744,
+      "rust": "toggle_favorite_model",
+      "rust_owner": "pub trait AgentModelSelector: 'static",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "toggle_favorite_model"
+      ]
+    },
+    {
+      "source_line": 747,
+      "rust": "watch",
+      "rust_owner": "pub trait AgentModelSelector: 'static",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "watch"
+      ]
+    },
+    {
+      "source_line": 753,
+      "rust": "should_render_footer",
+      "rust_owner": "pub trait AgentModelSelector: 'static",
+      "file": "acpconnection/capabilities.v",
+      "symbols": [
+        "should_render_footer"
+      ]
+    },
+    {
+      "source_line": 789,
+      "rust": "is_empty",
+      "rust_owner": "impl AgentModelList",
+      "file": "acpconnection/models.v",
+      "symbols": [
+        "is_empty"
+      ]
+    },
+    {
+      "source_line": 805,
+      "rust": "label",
+      "rust_owner": "impl PermissionOptionChoice",
+      "file": "acpconnection/permissions.v",
+      "symbols": [
+        "label"
+      ]
+    },
+    {
+      "source_line": 809,
+      "rust": "build_outcome",
+      "rust_owner": "impl PermissionOptionChoice",
+      "file": "acpconnection/permissions.v",
+      "symbols": [
+        "build_outcome"
+      ]
+    },
+    {
+      "source_line": 852,
+      "rust": "is_empty",
+      "rust_owner": "impl PermissionOptions",
+      "file": "acpconnection/permissions.v",
+      "symbols": [
+        "is_empty"
+      ]
+    },
+    {
+      "source_line": 860,
+      "rust": "option_for_id",
+      "rust_owner": "impl PermissionOptions",
+      "file": "acpconnection/permissions.v",
+      "symbols": [
+        "option_for_id"
+      ]
+    },
+    {
+      "source_line": 880,
+      "rust": "first_option_of_kind",
+      "rust_owner": "impl PermissionOptions",
+      "file": "acpconnection/permissions.v",
+      "symbols": [
+        "first_option_of_kind"
+      ]
+    },
+    {
+      "source_line": 909,
+      "rust": "allow_once_option_id",
+      "rust_owner": "impl PermissionOptions",
+      "file": "acpconnection/permissions.v",
+      "symbols": [
+        "allow_once_option_id"
+      ]
+    },
+    {
+      "source_line": 914,
+      "rust": "deny_once_option_id",
+      "rust_owner": "impl PermissionOptions",
+      "file": "acpconnection/permissions.v",
+      "symbols": [
+        "deny_once_option_id"
+      ]
+    },
+    {
+      "source_line": 919,
+      "rust": "build_outcome_for_checked_patterns",
+      "rust_owner": "impl PermissionOptions",
+      "file": "acpconnection/permissions.v",
+      "symbols": [
+        "build_outcome_for_checked_patterns"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 16,
+      "text": "/// A user-message ID generated by Zed and passed to agents that support client IDs."
+    },
+    {
+      "source_line": 111,
+      "text": "/// Native and v1 descriptions remain literal after conversion to v2 schema types."
+    },
+    {
+      "source_line": 116,
+      "text": "/// Initiate shutdown of connection-owned resources when their shared UI owner ends."
+    },
+    {
+      "source_line": 117,
+      "text": "/// This is independent of session close and may leave retained models alive."
+    },
+    {
+      "source_line": 118,
+      "text": "/// It does not wait for process exit or a complete protocol drain."
+    },
+    {
+      "source_line": 128,
+      "text": "/// Whether this agent supports loading existing sessions."
+    },
+    {
+      "source_line": 133,
+      "text": "/// Load an existing session by ID."
+    },
+    {
+      "source_line": 145,
+      "text": "/// Whether this agent supports explicitly closing existing sessions."
+    },
+    {
+      "source_line": 150,
+      "text": "/// Whether subagents follow the ACP subagents RFD on this connection: they are discovered"
+    },
+    {
+      "source_line": 151,
+      "text": "/// only through their parent's announcements, and must never be loaded or resumed."
+    },
+    {
+      "source_line": 156,
+      "text": "/// Whether cancelling a session's work answers its pending permission requests with"
+    },
+    {
+      "source_line": 157,
+      "text": "/// `cancelled` locally instead of waiting for the agent to cancel them."
+    },
+    {
+      "source_line": 162,
+      "text": "/// Whether conversation teardown should invoke `close_session`."
+    },
+    {
+      "source_line": 163,
+      "text": "/// The default preserves existing UI cleanup; backend-owned release hooks are separate."
+    },
+    {
+      "source_line": 164,
+      "text": "/// Autonomous backends can opt out without disabling explicit close support."
+    },
+    {
+      "source_line": 169,
+      "text": "/// Close an existing session and free its resources. This may cancel remote work;"
+    },
+    {
+      "source_line": 170,
+      "text": "/// automatic cleanup must also respect `should_close_sessions_on_release`."
+    },
+    {
+      "source_line": 179,
+      "text": "/// Whether this agent supports resuming existing sessions without loading history."
+    },
+    {
+      "source_line": 184,
+      "text": "/// Resume an existing session by ID without replaying previous messages."
+    },
+    {
+      "source_line": 198,
+      "text": "/// Whether this agent supports showing session history."
+    },
+    {
+      "source_line": 203,
+      "text": "/// Whether this agent supports additional session directories."
+    },
+    {
+      "source_line": 210,
+      "text": "/// A snapshot belongs to the live process, not to a session or a saved agent configuration."
+    },
+    {
+      "source_line": 235,
+      "text": "/// Returns a capability for agents that accept client-generated user message IDs."
+    },
+    {
+      "source_line": 243,
+      "text": "/// Selected during thread construction, before backend registration may be complete."
+    },
+    {
+      "source_line": 244,
+      "text": "/// Validate the submitting owner when publishing, not when selecting this capability."
+    },
+    {
+      "source_line": 253,
+      "text": "/// Preflight without starting transport work so rejection cannot interrupt an"
+    },
+    {
+      "source_line": 254,
+      "text": "/// existing turn. Adapters must also validate when called directly."
+    },
+    {
+      "source_line": 259,
+      "text": "/// Receipt transports acknowledge acceptance through `receipt_submissions`"
+    },
+    {
+      "source_line": 260,
+      "text": "/// instead of implementing this completion-based path."
+    },
+    {
+      "source_line": 279,
+      "text": "/// Requests cancellation; success does not establish that execution stopped."
+    },
+    {
+      "source_line": 282,
+      "text": "/// Asks the agent to stop one tool call. Success means the agent accepted the request;"
+    },
+    {
+      "source_line": 283,
+      "text": "/// the tool call's own updates report when it stops."
+    },
+    {
+      "source_line": 295,
+      "text": "/// Asks the agent to stop one terminal's process. Success means the agent accepted the"
+    },
+    {
+      "source_line": 296,
+      "text": "/// request; the terminal's exit status reports when it stops."
+    },
+    {
+      "source_line": 308,
+      "text": "/// Request-scoped elicitations are connection-level because they can arrive before a session"
+    },
+    {
+      "source_line": 309,
+      "text": "/// thread exists. Session-scoped elicitations stay in the thread timeline, but use"
+    },
+    {
+      "source_line": 310,
+      "text": "/// `ElicitationStore` for shared processing."
+    },
+    {
+      "source_line": 331,
+      "text": "/// Returns this agent as an [Rc<dyn ModelSelector>] if the model selection capability is supported."
+    },
+    {
+      "source_line": 332,
+      "text": "///"
+    },
+    {
+      "source_line": 333,
+      "text": "/// If the agent does not support model selection, returns [None]."
+    },
+    {
+      "source_line": 334,
+      "text": "/// This allows sharing the selector in UI components."
+    },
+    {
+      "source_line": 392,
+      "text": "/// A session-bound prompt transport whose response acknowledges acceptance, not completion."
+    },
+    {
+      "source_line": 393,
+      "text": "/// Implementations must report foreground state separately through `AcpThread::update_session_state`."
+    },
+    {
+      "source_line": 395,
+      "text": "/// Transport loss must carry [`crate::SubmissionDisconnected`] (which may be"
+    },
+    {
+      "source_line": 396,
+      "text": "/// added as error context) rather than claiming that the agent rejected insertion."
+    },
+    {
+      "source_line": 397,
+      "text": "/// The owner context binds publication even when capability selection preceded registration."
+    },
+    {
+      "source_line": 425,
+      "text": "/// A representation of the current thread state that can be serialized for"
+    },
+    {
+      "source_line": 426,
+      "text": "/// storage with telemetry events."
+    },
+    {
+      "source_line": 443,
+      "text": "/// Get all current config options with their state"
+    },
+    {
+      "source_line": 450,
+      "text": "/// Agent-owned sessions may report configuration without allowing the client to change it."
+    },
+    {
+      "source_line": 455,
+      "text": "/// Set a config option value"
+    },
+    {
+      "source_line": 456,
+      "text": "/// Returns the full updated list of config options"
+    },
+    {
+      "source_line": 464,
+      "text": "/// Whenever the config options are updated the receiver will be notified."
+    },
+    {
+      "source_line": 465,
+      "text": "/// Optional for agents that don't update their config options dynamically."
+    },
+    {
+      "source_line": 560,
+      "text": "/// Retains wire provenance because v1 metadata replaces while v2 metadata patches."
+    },
+    {
+      "source_line": 631,
+      "text": "/// Read protocol fields without replacing the concrete SDK error or its context chain."
+    },
+    {
+      "source_line": 703,
+      "text": "/// Trait for agents that support listing, selecting, and querying language models."
+    },
+    {
+      "source_line": 704,
+      "text": "///"
+    },
+    {
+      "source_line": 705,
+      "text": "/// This is an optional capability; agents indicate support via [AgentConnection::model_selector]."
+    },
+    {
+      "source_line": 707,
+      "text": "/// Lists all available language models for this agent."
+    },
+    {
+      "source_line": 708,
+      "text": "///"
+    },
+    {
+      "source_line": 709,
+      "text": "/// # Parameters"
+    },
+    {
+      "source_line": 710,
+      "text": "/// - `cx`: The GPUI app context for async operations and global access."
+    },
+    {
+      "source_line": 711,
+      "text": "///"
+    },
+    {
+      "source_line": 712,
+      "text": "/// # Returns"
+    },
+    {
+      "source_line": 713,
+      "text": "/// A task resolving to the list of models or an error (e.g., if no models are configured)."
+    },
+    {
+      "source_line": 716,
+      "text": "/// Selects a model for a specific session (thread)."
+    },
+    {
+      "source_line": 717,
+      "text": "///"
+    },
+    {
+      "source_line": 718,
+      "text": "/// # Parameters"
+    },
+    {
+      "source_line": 719,
+      "text": "/// - `model_id`: The model to select (should be one from [list_models])."
+    },
+    {
+      "source_line": 720,
+      "text": "/// - `cx`: The GPUI app context."
+    },
+    {
+      "source_line": 721,
+      "text": "///"
+    },
+    {
+      "source_line": 722,
+      "text": "/// # Returns"
+    },
+    {
+      "source_line": 723,
+      "text": "/// A task resolving to `Ok(())` on success or an error."
+    },
+    {
+      "source_line": 726,
+      "text": "/// Makes the session thread-only: from then on, the models selected in it"
+    },
+    {
+      "source_line": 727,
+      "text": "/// are no longer saved as the user's default. Agents that never save one"
+    },
+    {
+      "source_line": 728,
+      "text": "/// have nothing to do."
+    },
+    {
+      "source_line": 731,
+      "text": "/// Retrieves the currently selected model for a specific session (thread)."
+    },
+    {
+      "source_line": 732,
+      "text": "///"
+    },
+    {
+      "source_line": 733,
+      "text": "/// # Parameters"
+    },
+    {
+      "source_line": 734,
+      "text": "/// - `cx`: The GPUI app context."
+    },
+    {
+      "source_line": 735,
+      "text": "///"
+    },
+    {
+      "source_line": 736,
+      "text": "/// # Returns"
+    },
+    {
+      "source_line": 737,
+      "text": "/// A task resolving to the selected model (always set) or an error (e.g., session not found)."
+    },
+    {
+      "source_line": 747,
+      "text": "/// Whenever the model list is updated the receiver will be notified."
+    },
+    {
+      "source_line": 748,
+      "text": "/// Optional for agents that don't update their model list."
+    },
+    {
+      "source_line": 753,
+      "text": "/// Returns whether the model picker should render a footer."
+    },
+    {
+      "source_line": 759,
+      "text": "/// Icon for a model in the model selector."
+    },
+    {
+      "source_line": 762,
+      "text": "/// A built-in icon from Zed's icon set."
+    },
+    {
+      "source_line": 764,
+      "text": "/// Path to a custom SVG icon file."
+    },
+    {
+      "source_line": 809,
+      "text": "/// Build a `SelectedPermissionOutcome` for this choice."
+    },
+    {
+      "source_line": 810,
+      "text": "///"
+    },
+    {
+      "source_line": 811,
+      "text": "/// If the choice carries `sub_patterns`, they are attached as"
+    },
+    {
+      "source_line": 812,
+      "text": "/// `SelectedPermissionParams::Terminal`."
+    },
+    {
+      "source_line": 829,
+      "text": "/// Pairs a tool's permission pattern with its display name"
+    },
+    {
+      "source_line": 830,
+      "text": "///"
+    },
+    {
+      "source_line": 831,
+      "text": "/// For example, a pattern of `^cargo\\\\s+build(\\\\s|$)` would display as `cargo"
+    },
+    {
+      "source_line": 832,
+      "text": "/// build`. It's handy to keep these together rather than trying to derive"
+    },
+    {
+      "source_line": 833,
+      "text": "/// one from the other."
+    },
+    {
+      "source_line": 919,
+      "text": "/// Build a `SelectedPermissionOutcome` for the `DropdownWithPatterns`"
+    },
+    {
+      "source_line": 920,
+      "text": "/// variant when the user has checked specific pattern indices."
+    },
+    {
+      "source_line": 921,
+      "text": "///"
+    },
+    {
+      "source_line": 922,
+      "text": "/// Returns `Some` with the always-allow/deny outcome when at least one"
+    },
+    {
+      "source_line": 923,
+      "text": "/// pattern is checked. Returns `None` when zero patterns are checked,"
+    },
+    {
+      "source_line": 924,
+      "text": "/// signaling that the caller should degrade to allow-once / deny-once."
+    },
+    {
+      "source_line": 925,
+      "text": "///"
+    },
+    {
+      "source_line": 926,
+      "text": "/// Panics (debug) or returns `None` (release) if called on a non-"
+    },
+    {
+      "source_line": 927,
+      "text": "/// `DropdownWithPatterns` variant."
+    },
+    {
+      "source_line": 955,
+      "text": "// Use the first choice (the \"Always\" choice) as the base for the outcome."
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 e35f54e",
+    "compiler_revision": "e35f54e0b45fc5cfdd5300b29e91a4e329649269",
+    "compiler_unmodified": true,
+    "ownership": true,
+    "behavior_groups": 19,
+    "production_functions": 106,
+    "required_trait_declarations": 23,
+    "comment_tokens": 109,
+    "comment_lines": 109,
+    "source_unchanged": true,
+    "gates": [
+      {
+        "gate": "normal_compile",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-g",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior",
+          "acpconnection/behavior_test.v"
+        ],
+        "exit_code": 0,
+        "seconds": 6.089,
+        "log": "build/tmp_acpconnection5/normal_compile_final.log"
+      },
+      {
+        "gate": "normal_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior"
+        ],
+        "exit_code": 0,
+        "seconds": 0.002,
+        "log": "build/tmp_acpconnection5/normal_run_final.log"
+      },
+      {
+        "gate": "production",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/acpconnection.so",
+          "acpconnection"
+        ],
+        "exit_code": 0,
+        "seconds": 8.397,
+        "log": "build/tmp_acpconnection5/production_final.log"
+      },
+      {
+        "gate": "asan_compile",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior_asan",
+          "acpconnection/behavior_test.v"
+        ],
+        "exit_code": 0,
+        "seconds": 8.827,
+        "log": "build/tmp_acpconnection5/asan_compile_final.log"
+      },
+      {
+        "gate": "asan_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior_asan"
+        ],
+        "exit_code": 0,
+        "seconds": 0.01,
+        "log": "build/tmp_acpconnection5/asan_run_final.log"
+      },
+      {
+        "gate": "source_audit",
+        "command": [
+          "python3",
+          "scripts/audit_top400_batch1.py",
+          "../zed-upstream",
+          "--module",
+          "acpconnection"
+        ],
+        "exit_code": 0,
+        "seconds": 0.306,
+        "log": "build/tmp_acpconnection5/source_audit_final.log"
+      }
+    ],
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "sanitizer_environment": {
+      "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    },
+    "proof": "build/tmp_acpconnection5/final_validation.json"
+  },
+  "validated_files_sha256": {
+    "acpconnection/adapters.v": "ac3ccacfc7bcb8a3c014737560c768683c6352ad3d624082c1a3bc495e6db4cd",
+    "acpconnection/behavior_test.v": "74885a69a492f2da3a0cc73a2c60937f161461eed94de2a6b151723e59b13239",
+    "acpconnection/capabilities.v": "e2af9484b4cc4cb333968fa3b13c5ca1efbbb10ea82c417b889a2272929007ed",
+    "acpconnection/capability_types.v": "9537c92ee75de10f9e5174b9243e4a57f08a85670dc721e6db5c8e736f74de93",
+    "acpconnection/connection.v": "b7419b5946cdafd645ca9ae2a7675c5a0d5ed63e8563add598cb18ae20f99707",
+    "acpconnection/errors.v": "63806f21a31fb6b356f6bdfec5804082d590338141036034115174f7e2ffe5f2",
+    "acpconnection/models.v": "711342c33da173931f369e535445414f47c88d2ff5c35f418e314f05a069169f",
+    "acpconnection/ownership.v": "d22d89c6dbdcafb4fcaca7b28147224428b10154aa209bec5b126284a3750bb2",
+    "acpconnection/permissions.v": "470e6bce11f8c41f037dc1c1060f852c019d60f9b6c0faf0aad1b6e9b66cecf2",
+    "acpconnection/sessions.v": "7cb08f101bbc31eca31c22b7ea72c831f481a9b36a51fbfba78f9eb21fb028be",
+    "acpconnection/source_comments.v": "47c7a1250107aa8ba22ae51e69cb381b315de73bac02c1e0fb197b7571eb92cd",
+    "acpconnection/tasks.v": "73c39070c3c87b678293d446ca55645bde310b504b6573541638dc5934b92c3e",
+    "acpconnection/types.v": "75f875691aec7521c89ddc5c7ef9cb571c87c26c4b9788228270512d658846cb",
+    "docs/acpconnection_adapters.md": "669506630c626560cc040d7882695a2320a57d7a2e80e62d6e7dbf4fc8df69f5"
+  }
+}
