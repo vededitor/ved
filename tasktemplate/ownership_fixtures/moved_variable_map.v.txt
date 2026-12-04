@@ -1,0 +1,9 @@
+import tasktemplate
+fn consume(values tasktemplate.VariableMap) int { return values.len() }
+fn main() {
+	context := tasktemplate.TaskContext{}
+	input := {'name': 'value'}
+	values := tasktemplate.substitute_variables_in_map(&input, &context) or { panic('map') }
+	println(consume(values))
+	println(values.len()) // expected: use of moved value
+}

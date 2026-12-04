@@ -1,0 +1,7 @@
+import tasktemplate
+fn consume(template tasktemplate.TaskTemplate) int { return template.label.len }
+fn main() {
+	template := tasktemplate.TaskTemplate{label: 'build'.to_owned(), command: 'v'.to_owned()}
+	println(consume(template))
+	println(template.label) // expected: use of moved value
+}

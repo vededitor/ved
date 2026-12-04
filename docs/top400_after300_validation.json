@@ -1,216 +1,463 @@
 {
   "status": "in_progress",
+  "pending_modules": [
+    "pathkey"
+  ],
   "compiler": {
-    "version": "V 0.5.2",
+    "version": "V 0.5.2 10f53cd",
     "revision": "10f53cd38904cc5eb2ff11ca76832c90cccb1443",
     "upstream_modified": false
   },
+  "flags": [
+    "-ownership",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
   "modules": [
     {
-      "module": "timeformat",
+      "rank": 302,
+      "module": "reorderpatch",
+      "source_path": "crates/edit_prediction_cli/src/reorder_patch.rs",
+      "source_blob": "cade0e19f6408347a9f3ba0ca9c363947257143e",
+      "production_functions": 22,
+      "production_comment_tokens": 148,
+      "passed": true,
       "production_compile": "passed",
-      "production_flags": [
-        "-ownership",
-        "-cc",
-        "gcc",
-        "-gc",
-        "none",
-        "-no-skip-unused",
-        "-shared"
-      ],
-      "behavior_groups": 8,
-      "behavior_result": "passed",
-      "ownership_rejections": [
+      "tests": [
         {
-          "fixture": "timeformat/ownership_fixtures/moved_formatter.v.txt",
-          "line": 10,
-          "diagnostic": "use of moved value: `formatter`",
-          "passed": true
+          "file": "reorderpatch/patch_test.v",
+          "behavior_groups": 10,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
         }
       ],
-      "source_audit": "passed",
-      "review_fixes": [
-        "Native date formatting occurs before time formatting outside Today/Yesterday branches."
-      ]
-    },
-    {
-      "module": "reorderpatch",
-      "production_compile": "passed",
-      "production_flags": [
-        "-ownership",
-        "-gc",
-        "none",
-        "-no-skip-unused"
-      ],
-      "behavior_groups": 10,
-      "behavior_result": "passed",
       "ownership_rejections": [
         {
           "fixture": "reorderpatch/ownership_fixtures/moved_patch.v.txt",
           "line": 7,
-          "diagnostic": "use of moved value",
+          "diagnostic": "build/top400_after300/reorderpatch_moved_patch.v:7:10: error: use of moved value: `patch`; move occurs because `patch` has type `reorderpatch.Patch`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
           "passed": true
         }
       ],
-      "source_audit": "passed",
-      "review_fixes": [
-        "CRLF and lone final CR preserve Rust str::lines behavior.",
-        "Trimming and splitting preserve Rust Unicode whitespace."
-      ]
+      "behavior_groups": 10
     },
     {
-      "module": "streamingeditparser",
-      "production_compile": "passed",
-      "production_flags": [
-        "-ownership",
-        "-gc",
-        "none",
-        "-no-skip-unused"
-      ],
-      "behavior_groups": 7,
-      "behavior_result": "passed",
-      "ownership_rejections": [
-        {
-          "fixture": "streamingeditparser/ownership_fixtures/moved_parser.v.txt",
-          "line": 8,
-          "diagnostic": "use of moved value",
-          "passed": true
-        }
-      ],
-      "source_audit": "passed"
-    },
-    {
+      "rank": 306,
       "module": "streamingfuzzymatcher",
+      "source_path": "crates/agent/src/tools/edit_session/streaming_fuzzy_matcher.rs",
+      "source_blob": "50d0b3cafbfbbeb3d003d2212ab492dc79d3a97d",
+      "production_functions": 18,
+      "production_comment_tokens": 55,
+      "passed": true,
       "production_compile": "passed",
-      "production_flags": [
-        "-ownership",
-        "-gc",
-        "none",
-        "-W",
-        "-no-skip-unused"
+      "tests": [
+        {
+          "file": "streamingfuzzymatcher/matcher_test.v",
+          "behavior_groups": 9,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
       ],
-      "behavior_groups": 9,
-      "behavior_result": "passed",
       "ownership_rejections": [
         {
           "fixture": "streamingfuzzymatcher/ownership_fixtures/moved_matcher.v.txt",
           "line": 8,
-          "diagnostic": "use of moved value",
+          "diagnostic": "build/top400_after300/streamingfuzzymatcher_moved_matcher.v:8:6: error: use of moved value: `matcher`; move occurs because `matcher` has type `streamingfuzzymatcher.StreamingFuzzyMatcher`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
           "passed": true
         }
       ],
-      "source_audit": "passed"
+      "behavior_groups": 9
     },
     {
-      "module": "streamingdiff",
-      "production_compile": "passed",
-      "production_flags": [
-        "-ownership",
-        "-gc",
-        "none",
-        "-W",
-        "-no-skip-unused"
-      ],
-      "behavior_groups": 9,
-      "behavior_result": "passed",
-      "ownership_rejections": [
-        {
-          "fixture": "streamingdiff/ownership_fixtures/after_finish.v.txt",
-          "line": 7,
-          "diagnostic": "use of moved value",
-          "passed": true
-        }
-      ],
-      "source_audit": "passed",
-      "review_fixes": [
-        "Matrix debug output preserves Rust floating-point display and five-column padding."
-      ]
-    },
-    {
-      "module": "boundstree",
-      "production_compile": "passed",
-      "production_flags": [
-        "-ownership",
-        "-gc",
-        "none",
-        "-W",
-        "-no-skip-unused"
-      ],
-      "behavior_groups": 3,
-      "behavior_result": "passed",
-      "ownership_rejections": [
-        {
-          "fixture": "boundstree/ownership_fixtures/moved_tree.v.txt",
-          "line": 6,
-          "diagnostic": "use of moved value",
-          "passed": true
-        }
-      ],
-      "source_audit": "passed"
-    },
-    {
+      "rank": 307,
       "module": "unifieddiff",
+      "source_path": "crates/zeta_prompt/src/udiff.rs",
+      "source_blob": "b757379e03b724b7d6c4c4fe73d2d3a97bed62bf",
+      "production_functions": 23,
+      "production_comment_tokens": 29,
+      "passed": true,
       "production_compile": "passed",
-      "production_flags": [
-        "-ownership",
-        "-cc",
-        "gcc",
-        "-gc",
-        "none",
-        "-no-skip-unused"
+      "tests": [
+        {
+          "file": "unifieddiff/patch_test.v",
+          "behavior_groups": 12,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
       ],
-      "behavior_groups": 12,
-      "behavior_result": "passed",
       "ownership_rejections": [
         {
           "fixture": "unifieddiff/ownership_fixtures/borrow_escape.v.txt",
           "line": 5,
-          "diagnostic": "build/borrow_escape.v:5:9: error: cannot return a reference to local storage `source`",
+          "diagnostic": "build/top400_after300/unifieddiff_borrow_escape.v:5:9: error: cannot return a reference to local storage `source`",
           "passed": true
         },
         {
           "fixture": "unifieddiff/ownership_fixtures/moved_builder.v.txt",
           "line": 8,
-          "diagnostic": "build/moved_builder.v:8:2: error: use of moved value: `builder`; move occurs because `builder` has type `unifieddiff.OffsetUnifiedDiffBuilder`, which does not implement `Copy`; value moved into function `unifieddiff.OffsetUnifiedDiffBuilder.finish`; consider cloning the value",
+          "diagnostic": "build/top400_after300/unifieddiff_moved_builder.v:8:2: error: use of moved value: `builder`; move occurs because `builder` has type `unifieddiff.OffsetUnifiedDiffBuilder`, which does not implement `Copy`; value moved into function `unifieddiff.OffsetUnifiedDiffBuilder.finish`; consider cloning the value",
           "passed": true
         },
         {
           "fixture": "unifieddiff/ownership_fixtures/moved_hunk.v.txt",
           "line": 7,
-          "diagnostic": "build/moved_hunk.v:7:10: error: use of moved value: `hunk.context`; move occurs because `hunk.context` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "diagnostic": "build/top400_after300/unifieddiff_moved_hunk.v:7:10: error: use of moved value: `hunk.context`; move occurs because `hunk.context` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
           "passed": true
         }
       ],
-      "source_audit": "passed",
-      "review_fixes": [
-        "Unsigned hunk offsets accept one leading plus sign, matching Rust u32 parsing."
-      ]
+      "behavior_groups": 12
     },
     {
-      "module": "patchmetrics",
+      "rank": 312,
+      "module": "tasktemplate",
+      "source_path": "crates/task/src/task_template.rs",
+      "source_blob": "635715c0be19a79dfbb7459de8171325cd9e7f12",
+      "production_functions": 11,
+      "production_comment_tokens": 79,
+      "passed": true,
       "production_compile": "passed",
-      "production_flags": [
-        "-ownership",
-        "-cc",
-        "gcc",
-        "-gc",
-        "none",
-        "-no-skip-unused"
+      "tests": [
+        {
+          "file": "tasktemplate/behavior_test.v",
+          "behavior_groups": 7,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        },
+        {
+          "file": "tasktemplate/json_test.v",
+          "behavior_groups": 10,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        },
+        {
+          "file": "tasktemplate/unicode_test.v",
+          "behavior_groups": 2,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
       ],
-      "behavior_groups": 9,
-      "behavior_result": "passed",
+      "ownership_rejections": [
+        {
+          "fixture": "tasktemplate/ownership_fixtures/moved_template.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300/tasktemplate_moved_template.v:6:10: error: use of moved value: `template.label`; move occurs because `template.label` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "tasktemplate/ownership_fixtures/moved_variable_map.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300/tasktemplate_moved_variable_map.v:8:10: error: use of moved value: `values`; move occurs because `values` has type `tasktemplate.VariableMap`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 19
+    },
+    {
+      "rank": 323,
+      "module": "patchmetrics",
+      "source_path": "crates/edit_prediction_metrics/src/patch_metrics.rs",
+      "source_blob": "523f1d91277fc3fca7205fc39c7291f19a60991d",
+      "production_functions": 24,
+      "production_comment_tokens": 67,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "patchmetrics/metrics_test.v",
+          "behavior_groups": 9,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
       "ownership_rejections": [
         {
           "fixture": "patchmetrics/ownership_fixtures/moved_counts.v.txt",
           "line": 8,
-          "diagnostic": "use of moved value: `counts`",
+          "diagnostic": "build/top400_after300/patchmetrics_moved_counts.v:8:10: error: use of moved value: `counts`; move occurs because `counts` has type `patchmetrics.Counts`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
           "passed": true
         }
       ],
-      "source_audit": "passed"
+      "behavior_groups": 9
+    },
+    {
+      "rank": 331,
+      "module": "boundstree",
+      "source_path": "crates/gpui/src/bounds_tree.rs",
+      "source_blob": "6573d8d9688d2a67585585e85335b531334a4c92",
+      "production_functions": 15,
+      "production_comment_tokens": 75,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "boundstree/behavior_test.v",
+          "behavior_groups": 3,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "boundstree/ownership_fixtures/moved_tree.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300/boundstree_moved_tree.v:6:2: error: use of moved value: `tree`; move occurs because `tree` has type `boundstree.BoundsTree[int]`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 3
+    },
+    {
+      "rank": 334,
+      "module": "streamingeditparser",
+      "source_path": "crates/agent/src/tools/edit_session/streaming_parser.rs",
+      "source_blob": "62b5c5e3706f2c9f817e0560ca4941663f2434e5",
+      "production_functions": 8,
+      "production_comment_tokens": 60,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "streamingeditparser/parser_test.v",
+          "behavior_groups": 7,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "streamingeditparser/ownership_fixtures/moved_parser.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300/streamingeditparser_moved_parser.v:8:6: error: use of moved value: `parser`; move occurs because `parser` has type `streamingeditparser.StreamingParser`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 7
+    },
+    {
+      "rank": 358,
+      "module": "timeformat",
+      "source_path": "crates/time_format/src/time_format.rs",
+      "source_blob": "85c79e9be4bb3529cbc1586039b46077600fc078",
+      "production_functions": 29,
+      "production_comment_tokens": 43,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "timeformat/formatting_test.v",
+          "behavior_groups": 8,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "timeformat/ownership_fixtures/moved_formatter.v.txt",
+          "line": 10,
+          "diagnostic": "build/top400_after300/timeformat_moved_formatter.v:10:10: error: use of moved value: `formatter`; move occurs because `formatter` has type `timeformat.Formatter`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 8
+    },
+    {
+      "rank": 383,
+      "module": "streamingdiff",
+      "source_path": "crates/streaming_diff/src/streaming_diff.rs",
+      "source_blob": "6d455a236bd318a8aa417cca56d0f51b29a7c95c",
+      "production_functions": 21,
+      "production_comment_tokens": 7,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "streamingdiff/diff_test.v",
+          "behavior_groups": 9,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "streamingdiff/ownership_fixtures/after_finish.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300/streamingdiff_after_finish.v:7:6: error: use of moved value: `diff`; move occurs because `diff` has type `streamingdiff.StreamingDiff`, which does not implement `Copy`; value moved into function `streamingdiff.StreamingDiff.finish`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 9
     }
   ],
-  "supplemental_validation_reports": [
-    "docs/streaming_ports_validation.json"
-  ]
+  "behavior_groups": 86,
+  "ownership_rejections": 12,
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "fingerprints": {
+    "reorderpatch/ownership_fixtures/moved_patch.v.txt": "e27c2b9f3245c24fe07583a3c5ebdfa8e298dc3cedb2d1e47040617f37e56152",
+    "reorderpatch/patch.v": "043dcd3eb2317612cb8ec9b210e1b48a6d6c82d014108aca10426dd4c8855186",
+    "reorderpatch/patch_test.v": "f97b120fcb1a88369f4d82825f59c38fb67e2d5a192ef6a6623d3fb684b7ba02",
+    "reorderpatch/source_comments.v": "61c358196e9f1d4650eac6dcce567aa73710464efe3217245c7f4b03311f2221",
+    "streamingfuzzymatcher/adapters.v": "4727d362e8b943c8d193980f96d4764fc9ec08c517a5a2963b5a4471e4fe2c33",
+    "streamingfuzzymatcher/matcher.v": "43a7e6be2ae5e33496b3e90743ce9c9b52cec994ae517cbc88947d62675cc199",
+    "streamingfuzzymatcher/matcher_test.v": "b0e6013f22af7a07836c4de338dee339f704ef16cc89f4eba476ab6a85d23746",
+    "streamingfuzzymatcher/ownership_fixtures/moved_matcher.v.txt": "8679c9d5317237eceed8f25385ec017d3183ac8e03e0dfc8cbf3f5c9f2626570",
+    "streamingfuzzymatcher/source_comments.v": "d77563c6c34d086b63e27233318cf24ce277e546afa748ba99c084b66e064f07",
+    "patchmetrics/adapters.v": "a73bc60a2638f4e02e1a0d95268dcce1e65cd03707b02389f3ba64cc6456315c",
+    "patchmetrics/metrics.v": "a1ed19754c5677c3ce6db9182de4defd6ac15f6b52d16bbeb11c635581bc5968",
+    "patchmetrics/metrics_test.v": "b6da47c07fabafe81f3f0140a1e01501655730d93b50561b27c7c8bc59038678",
+    "patchmetrics/ownership_fixtures/moved_counts.v.txt": "85e363b33605022df1803ddde7b4a931786ce1e2b24a207227f63e54e832b379",
+    "patchmetrics/source_comments.v": "3e3f3a2c4c85a503de8349719eea2c0adc6d9f2780a2dcaf80b34904b4639c93",
+    "boundstree/LICENSE-APACHE": "752daf2fb234ca4a1fa372c073fe127f44b7b90fd2529ae44273a64f9d53da7a",
+    "boundstree/behavior_test.v": "ce78828325ccbb8152616ec7ab6daa74cbf179f0e54e5abbd705f8d3334d10da",
+    "boundstree/bounds_tree.v": "26a3984c55f088a2ae0c99e8573e4489517a092da1716b9927cfe8dfab0e6a4b",
+    "boundstree/ownership_fixtures/moved_tree.v.txt": "4c5a67ca209e4a4b42004ca3186a8c982b9d7dbac513f7911c9166f52fc48497",
+    "boundstree/source_comments.v": "1beba35de661cc6045f5fdc5ad2f4fd5cba1e2e3262611b34dd9c833334b66a5",
+    "streamingeditparser/ownership_fixtures/moved_parser.v.txt": "2da9787db0081f18cae60ef0d06f6545837ccf944cc139f1689c15355012e982",
+    "streamingeditparser/parser.v": "f662c9a619d582744383520e79fbd6f9b2b30f4175b4cf3e4acf2568afbb959f",
+    "streamingeditparser/parser_test.v": "433bf7ac7133f694fb8ff3c83bf0b1679177b4bf6c1bf3faf034e2b5fa8cf644",
+    "streamingeditparser/source_comments.v": "ebfbc82136dd09594d7e15a4eb0a4106080a5c2c5bf1792fe9bb69533ae0bdf8",
+    "timeformat/formatting.v": "ebdce822828087cba5c9b655740b5b328b2316e2c800abf4babac07a18d9eca5",
+    "timeformat/formatting_test.v": "3b86aad2f0a86c5e7dfca8e98f9ed6fff666e2780364a43bc9a15dad715b85c2",
+    "timeformat/native.v": "f00c1f6b86ab0c51ecd32e7dc862e2baa59dba0fb26be2b36e2e65ee300c7b6b",
+    "timeformat/ownership_fixtures/moved_formatter.v.txt": "3751efbe1b644308943515d4822d759d6104f4b476f73847e351d4ea541579f1",
+    "timeformat/relative.v": "6db18b1a5860b065be664fb66b246ff510cd1866ea5da01edd34c41253e3ce11",
+    "timeformat/source_comments.v": "b9b6b2179fab1b1e3e5c259d8d04b8414857f30e00178dd32f11a3198fb95acf",
+    "timeformat/timeformat.v": "095ad8fa379be8f94ce45e3456c92e6bacf74a875f1278c400ac85c6d88e2615",
+    "streamingdiff/adapters.v": "46e652ce53b0f638cc31c47ac7ab6567f50656f360c0b479a5cb3bf3e7a8f293",
+    "streamingdiff/diff.v": "23c7996d88cda7b7020421ea5799f0dea32c98cbd22577a92a90e554adaba7b9",
+    "streamingdiff/diff_test.v": "e08b6f46172608afc923e803f528a40561ffbd0e94e381f6163e3343087dfcab",
+    "streamingdiff/line_diff.v": "38ec22c6177f8b1d31827b4b124595b48cb95d4030d5c9ebc63a0b698998b618",
+    "streamingdiff/ownership_fixtures/after_finish.v.txt": "d1d09982e19420814c8806b1a38109fdf5319724a82b8b00b3070826b7e1b771",
+    "streamingdiff/source_comments.v": "b749e6d3b2a2da512b9f57085bc2df7dbf5b57ad7c8dbdc8d0cf233a9bd5a767",
+    "unifieddiff/builder.v": "e41157480cbc87c0d4c51a564781739bf25a80731a8531f31ed7295acde94b29",
+    "unifieddiff/ownership_fixtures/borrow_escape.v.txt": "0a84de35766771a15a3a361a88647e9d038839fa2781a2b45b3c0e07b5475ea6",
+    "unifieddiff/ownership_fixtures/moved_builder.v.txt": "9d1729e33bfd4b68f37c22beca39e6af840d11a5d0d299d974af7c596f3e41c7",
+    "unifieddiff/ownership_fixtures/moved_hunk.v.txt": "14c724fbb32e0ba8f3c7ee543ca38c649a1f80550124bcf9e1aca50bb74d1cda",
+    "unifieddiff/parser.v": "58780f415c4c3ee32e1682ab031e3df9d61aeeb81abfb599a78ded6234393077",
+    "unifieddiff/patch.v": "0ca53e8b9b92384c7213234149ca5baa6949abf20ab232ed4b9a7ca59c1af11d",
+    "unifieddiff/patch_test.v": "f95b86e63692836e5dba9cdc2571ffbc2a670dc17c94ae9a88e67a717a750fac",
+    "unifieddiff/source_comments.v": "ed4aafce32af284566b78b7c6ae9fb2bc726b00177a7870e62797a51d19eec4a",
+    "unifieddiff/types.v": "a68bc9b73c8f1f0d25d47c415c433dbf9ffb63f55c41d8a2452fb1369ee71e1d",
+    "tasktemplate/behavior_test.v": "fc0d29052a370164b723bb154be5e54b731962fea6b85aaf03e5aef598d8d927",
+    "tasktemplate/json.v": "623618027a6ace91f57c8b9a9eeeefd994f8a2f673fcf98ecbf728ce6f8f56ae",
+    "tasktemplate/json_guard.v": "bf6dab9cdfee89468c91539631ce3744bb1a8cef6bd60143a20109083bd0939b",
+    "tasktemplate/json_test.v": "c38066c8b537625934e42fa63f3f7077b7bec84866270dafbc959fae9e27e229",
+    "tasktemplate/ownership_fixtures/moved_template.v.txt": "e888d203819d1e622bc51e041e0a25f8c21ab76dad50d5c4db551b3f3555116c",
+    "tasktemplate/ownership_fixtures/moved_variable_map.v.txt": "15738a5270d79353aad3167e1fb9302b00c462834795bfad3591d74121f91c29",
+    "tasktemplate/schema.v": "fd9f2ff7ca001013f72869dc111a0d02e5b44fdb2e4b60d52807ed83a9068e0b",
+    "tasktemplate/source_comments.v": "d6ad898f626d472c6b66fac78bc23356eef3f4c294872ced791986694cd569e8",
+    "tasktemplate/substitution.v": "66add354c022cb790dfe052f9c243767538629d42405f6089ea1143773d1ca88",
+    "tasktemplate/task_template.v": "e487880ee45b26e338a0566e88bd30ea400e680e53fbfaa843e392d8ad64a08d",
+    "tasktemplate/tasks.schema.json": "b356f5b04d24ce33b0c419ca33286be338a993e776541682bcee802a57a6eabc",
+    "tasktemplate/types.v": "cd5da6651dac4cb29df9eb54ffd9455cae51a8c5e041e7294477faa89f85675b",
+    "tasktemplate/unicode.v": "e98d122440dce3811b03fda04f3d50baef87029c1f5835b1c56302cbf1e2c867",
+    "tasktemplate/unicode_test.v": "86afa09dea16eabec473e9a01d0f45cf01fda9a76bce550ca84df9b50581b020"
+  },
+  "source_audit": {
+    "modules": [
+      {
+        "rank": 302,
+        "module": "reorderpatch",
+        "source_path": "crates/edit_prediction_cli/src/reorder_patch.rs",
+        "source_blob": "cade0e19f6408347a9f3ba0ca9c363947257143e",
+        "production_functions": 22,
+        "production_comment_tokens": 148,
+        "passed": true
+      },
+      {
+        "rank": 306,
+        "module": "streamingfuzzymatcher",
+        "source_path": "crates/agent/src/tools/edit_session/streaming_fuzzy_matcher.rs",
+        "source_blob": "50d0b3cafbfbbeb3d003d2212ab492dc79d3a97d",
+        "production_functions": 18,
+        "production_comment_tokens": 55,
+        "passed": true
+      },
+      {
+        "rank": 307,
+        "module": "unifieddiff",
+        "source_path": "crates/zeta_prompt/src/udiff.rs",
+        "source_blob": "b757379e03b724b7d6c4c4fe73d2d3a97bed62bf",
+        "production_functions": 23,
+        "production_comment_tokens": 29,
+        "passed": true
+      },
+      {
+        "rank": 312,
+        "module": "tasktemplate",
+        "source_path": "crates/task/src/task_template.rs",
+        "source_blob": "635715c0be19a79dfbb7459de8171325cd9e7f12",
+        "production_functions": 11,
+        "production_comment_tokens": 79,
+        "passed": true
+      },
+      {
+        "rank": 323,
+        "module": "patchmetrics",
+        "source_path": "crates/edit_prediction_metrics/src/patch_metrics.rs",
+        "source_blob": "523f1d91277fc3fca7205fc39c7291f19a60991d",
+        "production_functions": 24,
+        "production_comment_tokens": 67,
+        "passed": true
+      },
+      {
+        "rank": 331,
+        "module": "boundstree",
+        "source_path": "crates/gpui/src/bounds_tree.rs",
+        "source_blob": "6573d8d9688d2a67585585e85335b531334a4c92",
+        "production_functions": 15,
+        "production_comment_tokens": 75,
+        "passed": true
+      },
+      {
+        "rank": 334,
+        "module": "streamingeditparser",
+        "source_path": "crates/agent/src/tools/edit_session/streaming_parser.rs",
+        "source_blob": "62b5c5e3706f2c9f817e0560ca4941663f2434e5",
+        "production_functions": 8,
+        "production_comment_tokens": 60,
+        "passed": true
+      },
+      {
+        "rank": 358,
+        "module": "timeformat",
+        "source_path": "crates/time_format/src/time_format.rs",
+        "source_blob": "85c79e9be4bb3529cbc1586039b46077600fc078",
+        "production_functions": 29,
+        "production_comment_tokens": 43,
+        "passed": true
+      },
+      {
+        "rank": 383,
+        "module": "streamingdiff",
+        "source_path": "crates/streaming_diff/src/streaming_diff.rs",
+        "source_blob": "6d455a236bd318a8aa417cca56d0f51b29a7c95c",
+        "production_functions": 21,
+        "production_comment_tokens": 7,
+        "passed": true
+      }
+    ],
+    "production_functions": 171,
+    "production_comment_tokens": 563,
+    "passed": true
+  }
 }

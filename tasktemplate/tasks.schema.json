@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "title": "TaskTemplates",
+  "description": "A group of Tasks defined in a JSON file.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/TaskTemplate"
+  },
+  "$defs": {
+    "TaskTemplate": {
+      "type": "object",
+      "required": [
+        "label",
+        "command"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Human readable name of the task to display in the UI."
+        },
+        "command": {
+          "type": "string",
+          "description": "Executable command to spawn."
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {}
+        },
+        "cwd": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "use_new_terminal": {
+          "type": "boolean",
+          "default": false
+        },
+        "allow_concurrent_runs": {
+          "type": "boolean",
+          "default": false
+        },
+        "reveal": {
+          "$ref": "#/$defs/RevealStrategy",
+          "default": "always"
+        },
+        "reveal_target": {
+          "$ref": "#/$defs/RevealTarget",
+          "default": "dock"
+        },
+        "hide": {
+          "$ref": "#/$defs/HideStrategy",
+          "default": "never"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "default": []
+        },
+        "shell": {
+          "$ref": "#/$defs/Shell",
+          "default": "system"
+        },
+        "show_summary": {
+          "type": "boolean",
+          "default": true
+        },
+        "show_command": {
+          "type": "boolean",
+          "default": true
+        },
+        "save": {
+          "$ref": "#/$defs/SaveStrategy",
+          "default": "none"
+        },
+        "hooks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TaskHook"
+          },
+          "uniqueItems": true,
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    },
+    "RevealStrategy": {
+      "type": "string",
+      "enum": [
+        "always",
+        "no_focus",
+        "never"
+      ]
+    },
+    "RevealTarget": {
+      "type": "string",
+      "enum": [
+        "dock",
+        "center"
+      ]
+    },
+    "HideStrategy": {
+      "type": "string",
+      "enum": [
+        "never",
+        "always",
+        "on_success"
+      ]
+    },
+    "SaveStrategy": {
+      "type": "string",
+      "enum": [
+        "all",
+        "current",
+        "none"
+      ]
+    },
+    "TaskHook": {
+      "type": "string",
+      "enum": [
+        "create_worktree"
+      ]
+    },
+    "Shell": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "system"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "program": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "program"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "with_arguments": {
+              "type": "object",
+              "properties": {
+                "program": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "title_override": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "program",
+                "args"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "with_arguments"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "allowTrailingCommas": true
+}
