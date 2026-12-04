@@ -1,0 +1,7 @@
+import editoractions
+fn consume(value editoractions.InsertSnippet) { println(value.name or { '' }) }
+fn main() {
+    action := editoractions.InsertSnippet{name: 'owned snippet'.to_owned()}
+    consume(action)
+    println(action.name or { '' }) // expected: use of moved value
+}

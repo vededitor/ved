@@ -61,3 +61,5 @@ python3 scripts/audit_top400_after300_batch2.py ../zed-source --module macoskeyb
 The module receipt records the current unmodified V compiler and focused
 compilation results. The final batch validator supplies the sanitizer results
 and fingerprints of the exact files it validates.
+
+The layout and mapper destructors replace their owned string/map fields with empty values, destroying the original storage. This avoids the current upstream compiler behavior where `drop_owned` on a borrowed receiver field can destroy a clone instead. Borrow lifetimes and mapping behavior are unchanged.

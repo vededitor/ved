@@ -1,0 +1,8 @@
+import editoractions
+import sync.arc
+fn main() {
+    editor := arc.new(editoractions.EditorHandle{id: 1})
+    action := editoractions.new_clipboard_diff('clipboard'.to_owned(), editor)
+    println(action.clipboard_text)
+    println(editor.get().id) // expected: use of moved value
+}

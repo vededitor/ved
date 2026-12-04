@@ -2,13 +2,14 @@
 module macoskeyboard
 
 pub struct MacKeyboardLayout implements Owned, Drop {
+mut:
 	layout_id   string
 	layout_name string
 }
 
 pub fn (mut layout MacKeyboardLayout) drop() {
-	drop_owned(layout.layout_id)
-	drop_owned(layout.layout_name)
+	layout.layout_id = ''
+	layout.layout_name = ''
 }
 
 pub fn (layout &'a MacKeyboardLayout) id['a]() &'a string {
@@ -26,11 +27,12 @@ pub:
 
 pub struct MacKeyboardMapper implements Owned, Drop {
 	has_equivalents bool
+mut:
 	equivalents     KeyEquivalents
 }
 
 pub fn (mut mapper MacKeyboardMapper) drop() {
-	drop_owned(mapper.equivalents)
+	mapper.equivalents = KeyEquivalents{}
 }
 
 pub fn new_mapper(layout_id &string) MacKeyboardMapper {

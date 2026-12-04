@@ -1,0 +1,1484 @@
+{
+  "rank": 367,
+  "module": "editoractions",
+  "source_path": "crates/editor/src/actions.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "136539966e828583492990f9a4cbf9f8b1a42ace",
+  "production_ranges": [
+    [
+      1,
+      1077
+    ]
+  ],
+  "excluded_inline_test_modules": [],
+  "functions": [
+    {
+      "source_line": 160,
+      "rust": "default",
+      "file": "editoractions/types.v",
+      "symbols": [
+        "default_toggle_comments"
+      ]
+    },
+    {
+      "source_line": 1039,
+      "rust": "default",
+      "file": "editoractions/types.v",
+      "symbols": [
+        "default_find_all_references"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! This module contains all actions supported by [`Editor`]."
+    },
+    {
+      "source_line": 8,
+      "text": "/// Selects the next occurrence of the current selection."
+    },
+    {
+      "source_line": 17,
+      "text": "/// Selects the previous occurrence of the current selection."
+    },
+    {
+      "source_line": 26,
+      "text": "/// Moves the cursor to the beginning of the current line."
+    },
+    {
+      "source_line": 37,
+      "text": "/// Selects from the cursor to the beginning of the current line."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Deletes from the cursor to the beginning of the current line."
+    },
+    {
+      "source_line": 57,
+      "text": "/// Moves the cursor up by one page."
+    },
+    {
+      "source_line": 66,
+      "text": "/// Moves the cursor down by one page."
+    },
+    {
+      "source_line": 75,
+      "text": "/// Moves the cursor to the end of the current line."
+    },
+    {
+      "source_line": 84,
+      "text": "/// Selects from the cursor to the end of the current line."
+    },
+    {
+      "source_line": 93,
+      "text": "/// Toggles the display of available code actions at the cursor position."
+    },
+    {
+      "source_line": 98,
+      "text": "// Source from which the action was deployed."
+    },
+    {
+      "source_line": 102,
+      "text": "// Run first available task if there is only one."
+    },
+    {
+      "source_line": 115,
+      "text": "/// Confirms and accepts the currently selected completion suggestion."
+    },
+    {
+      "source_line": 124,
+      "text": "/// Composes multiple completion suggestions into a single completion."
+    },
+    {
+      "source_line": 133,
+      "text": "/// Confirms and applies the currently selected code action."
+    },
+    {
+      "source_line": 142,
+      "text": "/// Toggles comment markers for the selected lines."
+    },
+    {
+      "source_line": 151,
+      "text": "/// Whether to add comment markers to blank lines inside a multi-line"
+    },
+    {
+      "source_line": 152,
+      "text": "/// selection. A line of only whitespace counts as blank. Defaults to true."
+    },
+    {
+      "source_line": 157,
+      "text": "// `Default` is written out rather than derived because `comment_empty_lines`"
+    },
+    {
+      "source_line": 158,
+      "text": "// defaults to true."
+    },
+    {
+      "source_line": 169,
+      "text": "/// Toggles block comment markers for the selected text."
+    },
+    {
+      "source_line": 175,
+      "text": "/// Moves the cursor up by a specified number of lines."
+    },
+    {
+      "source_line": 184,
+      "text": "/// Moves the cursor down by a specified number of lines."
+    },
+    {
+      "source_line": 193,
+      "text": "/// Extends selection up by a specified number of lines."
+    },
+    {
+      "source_line": 202,
+      "text": "/// Extends selection down by a specified number of lines."
+    },
+    {
+      "source_line": 211,
+      "text": "/// Expands all excerpts with selections."
+    },
+    {
+      "source_line": 220,
+      "text": "/// Expands excerpts above the current position."
+    },
+    {
+      "source_line": 229,
+      "text": "/// Expands excerpts below the current position."
+    },
+    {
+      "source_line": 238,
+      "text": "/// Handles text input in the editor."
+    },
+    {
+      "source_line": 243,
+      "text": "/// Deletes from the cursor to the end of the next word."
+    },
+    {
+      "source_line": 244,
+      "text": "/// Stops before the end of the next word, if whitespace sequences of length >= 2 are encountered."
+    },
+    {
+      "source_line": 251,
+      "text": "// Whether to stop before the end of the next word, if language-defined bracket is encountered."
+    },
+    {
+      "source_line": 256,
+      "text": "/// Deletes from the cursor to the start of the previous word."
+    },
+    {
+      "source_line": 257,
+      "text": "/// Stops before the start of the previous word, if whitespace sequences of length >= 2 are encountered."
+    },
+    {
+      "source_line": 264,
+      "text": "// Whether to stop before the start of the previous word, if language-defined bracket is encountered."
+    },
+    {
+      "source_line": 269,
+      "text": "/// Deletes from the cursor to the end of the next subword."
+    },
+    {
+      "source_line": 270,
+      "text": "/// Stops before the end of the next subword, if whitespace sequences of length >= 2 are encountered."
+    },
+    {
+      "source_line": 277,
+      "text": "// Whether to stop before the start of the previous word, if language-defined bracket is encountered."
+    },
+    {
+      "source_line": 282,
+      "text": "/// Deletes from the cursor to the start of the previous subword."
+    },
+    {
+      "source_line": 283,
+      "text": "/// Stops before the start of the previous subword, if whitespace sequences of length >= 2 are encountered."
+    },
+    {
+      "source_line": 290,
+      "text": "// Whether to stop before the start of the previous word, if language-defined bracket is encountered."
+    },
+    {
+      "source_line": 295,
+      "text": "/// Cuts from cursor to end of line."
+    },
+    {
+      "source_line": 304,
+      "text": "/// Folds all code blocks at the specified indentation level."
+    },
+    {
+      "source_line": 309,
+      "text": "/// Spawns the nearest available task from the current cursor position."
+    },
+    {
+      "source_line": 332,
+      "text": "/// Splits selection into individual lines."
+    },
+    {
+      "source_line": 337,
+      "text": "/// Keep the text selected after splitting instead of collapsing to cursors."
+    },
+    {
+      "source_line": 342,
+      "text": "/// Expands the diagnostic under the cursor, if any, in case diagnostics are not"
+    },
+    {
+      "source_line": 343,
+      "text": "/// yet active. Otherwise, goes to the next diagnostic in the file."
+    },
+    {
+      "source_line": 352,
+      "text": "/// Expands the diagnostic under the cursor, if any, in case diagnostics are not"
+    },
+    {
+      "source_line": 353,
+      "text": "/// yet active. Otherwise, goes to the previous diagnostic in the file."
+    },
+    {
+      "source_line": 362,
+      "text": "/// Adds a cursor above the current selection."
+    },
+    {
+      "source_line": 371,
+      "text": "/// Adds a cursor below the current selection."
+    },
+    {
+      "source_line": 380,
+      "text": "/// Inserts a snippet at the cursor."
+    },
+    {
+      "source_line": 385,
+      "text": "/// Language name if using a named snippet, or `None` for a global snippet"
+    },
+    {
+      "source_line": 386,
+      "text": "///"
+    },
+    {
+      "source_line": 387,
+      "text": "/// This is typically lowercase and matches the filename containing the snippet, without the `.json` extension."
+    },
+    {
+      "source_line": 389,
+      "text": "/// Name if using a named snippet"
+    },
+    {
+      "source_line": 392,
+      "text": "/// Snippet body, if not using a named snippet"
+    },
+    {
+      "source_line": 393,
+      "text": "// todo(andrew): use `ListOrDirect` or similar for multiline snippet body"
+    },
+    {
+      "source_line": 400,
+      "text": "/// Runs program execution to the current cursor position."
+    },
+    {
+      "source_line": 402,
+      "text": "/// Evaluates the selected text in the debugger context."
+    },
+    {
+      "source_line": 410,
+      "text": "/// Toggles the go to line dialog."
+    },
+    {
+      "source_line": 419,
+      "text": "/// Toggles a block quote (`> `) prefix on the selected lines (or the"
+    },
+    {
+      "source_line": 420,
+      "text": "/// current line) while in Markdown files."
+    },
+    {
+      "source_line": 428,
+      "text": "/// Accepts the full edit prediction."
+    },
+    {
+      "source_line": 430,
+      "text": "/// Amends the editor text with hint's edit (if sent)."
+    },
+    {
+      "source_line": 432,
+      "text": "/// Accepts a partial edit prediction."
+    },
+    {
+      "source_line": 436,
+      "text": "/// Applies all diff hunks in the editor."
+    },
+    {
+      "source_line": 438,
+      "text": "/// Applies the diff hunk at the current position."
+    },
+    {
+      "source_line": 440,
+      "text": "/// Deletes the character before the cursor."
+    },
+    {
+      "source_line": 442,
+      "text": "/// Shows git blame information for the current line."
+    },
+    {
+      "source_line": 444,
+      "text": "/// Cancels the current operation."
+    },
+    {
+      "source_line": 446,
+      "text": "/// Cancels the running flycheck operation."
+    },
+    {
+      "source_line": 448,
+      "text": "/// Cancels pending language server work."
+    },
+    {
+      "source_line": 450,
+      "text": "/// Clears flycheck results."
+    },
+    {
+      "source_line": 452,
+      "text": "/// Confirms the rename operation."
+    },
+    {
+      "source_line": 454,
+      "text": "/// Confirms completion by inserting at cursor."
+    },
+    {
+      "source_line": 456,
+      "text": "/// Confirms completion by replacing existing text."
+    },
+    {
+      "source_line": 458,
+      "text": "/// Navigates to the first item in the context menu."
+    },
+    {
+      "source_line": 460,
+      "text": "/// Navigates to the last item in the context menu."
+    },
+    {
+      "source_line": 462,
+      "text": "/// Navigates to the next item in the context menu."
+    },
+    {
+      "source_line": 464,
+      "text": "/// Navigates to the previous item in the context menu."
+    },
+    {
+      "source_line": 466,
+      "text": "/// Converts indentation from tabs to spaces."
+    },
+    {
+      "source_line": 468,
+      "text": "/// Converts indentation from spaces to tabs."
+    },
+    {
+      "source_line": 470,
+      "text": "/// Converts selected text to kebab-case."
+    },
+    {
+      "source_line": 472,
+      "text": "/// Converts selected text to lowerCamelCase."
+    },
+    {
+      "source_line": 474,
+      "text": "/// Converts selected text to lowercase."
+    },
+    {
+      "source_line": 476,
+      "text": "/// Toggles the case of selected text."
+    },
+    {
+      "source_line": 478,
+      "text": "/// Converts selected text to sentence case."
+    },
+    {
+      "source_line": 480,
+      "text": "/// Converts selected text to snake_case."
+    },
+    {
+      "source_line": 482,
+      "text": "/// Converts selected text to Title Case."
+    },
+    {
+      "source_line": 484,
+      "text": "/// Converts selected text to UpperCamelCase."
+    },
+    {
+      "source_line": 486,
+      "text": "/// Converts selected text to UPPERCASE."
+    },
+    {
+      "source_line": 488,
+      "text": "/// Applies ROT13 cipher to selected text."
+    },
+    {
+      "source_line": 490,
+      "text": "/// Applies ROT47 cipher to selected text."
+    },
+    {
+      "source_line": 492,
+      "text": "/// Base64-encodes the selected text or word under cursor."
+    },
+    {
+      "source_line": 494,
+      "text": "/// Base64-decodes the selected text or word under cursor."
+    },
+    {
+      "source_line": 496,
+      "text": "/// Copies selected text to the clipboard."
+    },
+    {
+      "source_line": 498,
+      "text": "/// Copies selected text to the clipboard with leading/trailing whitespace trimmed."
+    },
+    {
+      "source_line": 500,
+      "text": "/// Copies the current file location to the clipboard."
+    },
+    {
+      "source_line": 502,
+      "text": "/// Copies the highlighted text as JSON."
+    },
+    {
+      "source_line": 504,
+      "text": "/// Copies the current file name to the clipboard."
+    },
+    {
+      "source_line": 506,
+      "text": "/// Copies the file name without extension to the clipboard."
+    },
+    {
+      "source_line": 508,
+      "text": "/// Copies a permalink to the current line or selection."
+    },
+    {
+      "source_line": 510,
+      "text": "/// Cuts selected text to the clipboard."
+    },
+    {
+      "source_line": 512,
+      "text": "/// Deletes the character after the cursor."
+    },
+    {
+      "source_line": 514,
+      "text": "/// Deletes the current line."
+    },
+    {
+      "source_line": 516,
+      "text": "/// Deletes from cursor to end of line."
+    },
+    {
+      "source_line": 518,
+      "text": "/// Diffs the text stored in the clipboard against the current selection."
+    },
+    {
+      "source_line": 520,
+      "text": "/// Displays names of all active cursors."
+    },
+    {
+      "source_line": 522,
+      "text": "/// Duplicates the current line below."
+    },
+    {
+      "source_line": 524,
+      "text": "/// Duplicates the current line above."
+    },
+    {
+      "source_line": 526,
+      "text": "/// Duplicates the current selection."
+    },
+    {
+      "source_line": 528,
+      "text": "/// Expands all diff hunks in the editor."
+    },
+    {
+      "source_line": 531,
+      "text": "/// Collapses all diff hunks in the editor."
+    },
+    {
+      "source_line": 533,
+      "text": "/// Toggles all diff hunks in the editor. Collapses all hunks if any are"
+    },
+    {
+      "source_line": 534,
+      "text": "/// currently expanded, otherwise expands all hunks."
+    },
+    {
+      "source_line": 536,
+      "text": "/// Expands macros recursively at cursor position."
+    },
+    {
+      "source_line": 538,
+      "text": "/// Finds the next match in the search."
+    },
+    {
+      "source_line": 540,
+      "text": "/// Finds the previous match in the search."
+    },
+    {
+      "source_line": 542,
+      "text": "/// Folds the current code block."
+    },
+    {
+      "source_line": 544,
+      "text": "/// Folds all foldable regions in the editor."
+    },
+    {
+      "source_line": 546,
+      "text": "/// Folds all code blocks at indentation level 1."
+    },
+    {
+      "source_line": 549,
+      "text": "/// Folds all code blocks at indentation level 2."
+    },
+    {
+      "source_line": 552,
+      "text": "/// Folds all code blocks at indentation level 3."
+    },
+    {
+      "source_line": 555,
+      "text": "/// Folds all code blocks at indentation level 4."
+    },
+    {
+      "source_line": 558,
+      "text": "/// Folds all code blocks at indentation level 5."
+    },
+    {
+      "source_line": 561,
+      "text": "/// Folds all code blocks at indentation level 6."
+    },
+    {
+      "source_line": 564,
+      "text": "/// Folds all code blocks at indentation level 7."
+    },
+    {
+      "source_line": 567,
+      "text": "/// Folds all code blocks at indentation level 8."
+    },
+    {
+      "source_line": 570,
+      "text": "/// Folds all code blocks at indentation level 9."
+    },
+    {
+      "source_line": 573,
+      "text": "/// Folds all code blocks at the same indentation level of the current"
+    },
+    {
+      "source_line": 574,
+      "text": "/// line."
+    },
+    {
+      "source_line": 576,
+      "text": "/// Folds all function bodies in the editor."
+    },
+    {
+      "source_line": 578,
+      "text": "/// Folds the current code block and all its children."
+    },
+    {
+      "source_line": 580,
+      "text": "/// Folds the selected ranges."
+    },
+    {
+      "source_line": 582,
+      "text": "/// Toggles focus back to the last active buffer."
+    },
+    {
+      "source_line": 584,
+      "text": "/// Toggles folding at the current position."
+    },
+    {
+      "source_line": 586,
+      "text": "/// Toggles recursive folding at the current position."
+    },
+    {
+      "source_line": 588,
+      "text": "/// Toggles all folds in a buffer or all excerpts in multibuffer."
+    },
+    {
+      "source_line": 590,
+      "text": "/// Formats the entire document."
+    },
+    {
+      "source_line": 592,
+      "text": "/// Formats only the selected text."
+    },
+    {
+      "source_line": 593,
+      "text": "///"
+    },
+    {
+      "source_line": 594,
+      "text": "/// This action is only available when the active formatter can format ranges."
+    },
+    {
+      "source_line": 595,
+      "text": "/// When using a language server, this sends an LSP range formatting request for each"
+    },
+    {
+      "source_line": 596,
+      "text": "/// selection, and is hidden when the selected buffer's configured language server does"
+    },
+    {
+      "source_line": 597,
+      "text": "/// not advertise range-formatting support. When using Prettier, Prettier's own range"
+    },
+    {
+      "source_line": 598,
+      "text": "/// formatting is used to format the encompassing range of all selections, and resulting"
+    },
+    {
+      "source_line": 599,
+      "text": "/// edits outside the selected ranges are discarded. External command formatters do not"
+    },
+    {
+      "source_line": 600,
+      "text": "/// support range formatting and are skipped."
+    },
+    {
+      "source_line": 602,
+      "text": "/// Goes to declaration in a split pane."
+    },
+    {
+      "source_line": 604,
+      "text": "/// Goes to definition in a split pane."
+    },
+    {
+      "source_line": 606,
+      "text": "/// Goes to the next diff hunk."
+    },
+    {
+      "source_line": 608,
+      "text": "/// Goes to the previous diff hunk."
+    },
+    {
+      "source_line": 610,
+      "text": "/// Goes to implementation in a split pane."
+    },
+    {
+      "source_line": 612,
+      "text": "/// Goes to the next bookmark in the file."
+    },
+    {
+      "source_line": 614,
+      "text": "/// Goes to the next change in the file."
+    },
+    {
+      "source_line": 616,
+      "text": "/// Goes to the parent module of the current file."
+    },
+    {
+      "source_line": 618,
+      "text": "/// Goes to the previous bookmark in the file."
+    },
+    {
+      "source_line": 620,
+      "text": "/// Goes to the previous change in the file."
+    },
+    {
+      "source_line": 622,
+      "text": "/// Goes to the next symbol."
+    },
+    {
+      "source_line": 624,
+      "text": "/// Goes to the previous symbol."
+    },
+    {
+      "source_line": 626,
+      "text": "/// Goes to the next reference to the symbol under the cursor."
+    },
+    {
+      "source_line": 628,
+      "text": "/// Goes to the previous reference to the symbol under the cursor."
+    },
+    {
+      "source_line": 630,
+      "text": "/// Goes to type definition in a split pane."
+    },
+    {
+      "source_line": 632,
+      "text": "/// Goes to the next document highlight."
+    },
+    {
+      "source_line": 634,
+      "text": "/// Goes to the previous document highlight."
+    },
+    {
+      "source_line": 636,
+      "text": "/// Scrolls down by half a page."
+    },
+    {
+      "source_line": 638,
+      "text": "/// Scrolls up by half a page."
+    },
+    {
+      "source_line": 640,
+      "text": "/// Shows hover information for the symbol at cursor."
+    },
+    {
+      "source_line": 642,
+      "text": "/// Expands the selected debugger hover entry."
+    },
+    {
+      "source_line": 644,
+      "text": "/// Collapses the selected debugger hover entry."
+    },
+    {
+      "source_line": 646,
+      "text": "/// Selects the next debugger hover entry."
+    },
+    {
+      "source_line": 648,
+      "text": "/// Selects the previous debugger hover entry."
+    },
+    {
+      "source_line": 650,
+      "text": "/// Increases indentation of selected lines."
+    },
+    {
+      "source_line": 652,
+      "text": "/// Inserts a UUID v4 at cursor position."
+    },
+    {
+      "source_line": 654,
+      "text": "/// Inserts a UUID v7 at cursor position."
+    },
+    {
+      "source_line": 656,
+      "text": "/// Joins the current line with the next line."
+    },
+    {
+      "source_line": 658,
+      "text": "/// Cuts to kill ring (Emacs-style)."
+    },
+    {
+      "source_line": 660,
+      "text": "/// Yanks from kill ring (Emacs-style)."
+    },
+    {
+      "source_line": 662,
+      "text": "/// Moves cursor down one line."
+    },
+    {
+      "source_line": 664,
+      "text": "/// Moves cursor up one line."
+    },
+    {
+      "source_line": 666,
+      "text": "/// Moves cursor left."
+    },
+    {
+      "source_line": 668,
+      "text": "/// Moves the current line down."
+    },
+    {
+      "source_line": 670,
+      "text": "/// Moves the current line up."
+    },
+    {
+      "source_line": 672,
+      "text": "/// Moves cursor right."
+    },
+    {
+      "source_line": 674,
+      "text": "/// Moves cursor to the beginning of the document."
+    },
+    {
+      "source_line": 676,
+      "text": "/// Moves cursor to the enclosing bracket."
+    },
+    {
+      "source_line": 678,
+      "text": "/// Selects the content within the nearest enclosing delimiters"
+    },
+    {
+      "source_line": 679,
+      "text": "/// (brackets, braces, parentheses, or quotes), excluding the"
+    },
+    {
+      "source_line": 680,
+      "text": "/// delimiters."
+    },
+    {
+      "source_line": 681,
+      "text": "/// Repeating the action expands the selection to the next enclosing"
+    },
+    {
+      "source_line": 682,
+      "text": "/// pair."
+    },
+    {
+      "source_line": 684,
+      "text": "/// Selects the nearest enclosing delimiters (brackets, braces,"
+    },
+    {
+      "source_line": 685,
+      "text": "/// parentheses, or quotes) together with the content between them."
+    },
+    {
+      "source_line": 686,
+      "text": "/// Repeating the action expands the selection to the next enclosing"
+    },
+    {
+      "source_line": 687,
+      "text": "/// pair."
+    },
+    {
+      "source_line": 689,
+      "text": "/// Moves cursor to the end of the document."
+    },
+    {
+      "source_line": 691,
+      "text": "/// Moves cursor to the end of the paragraph."
+    },
+    {
+      "source_line": 693,
+      "text": "/// Moves cursor to the start of the next comment paragraph."
+    },
+    {
+      "source_line": 695,
+      "text": "/// Moves cursor to the end of the next subword."
+    },
+    {
+      "source_line": 697,
+      "text": "/// Moves cursor to the end of the next word."
+    },
+    {
+      "source_line": 699,
+      "text": "/// Moves cursor to the start of the previous comment paragraph."
+    },
+    {
+      "source_line": 701,
+      "text": "/// Moves cursor to the start of the previous subword."
+    },
+    {
+      "source_line": 703,
+      "text": "/// Moves cursor to the start of the previous word."
+    },
+    {
+      "source_line": 705,
+      "text": "/// Moves cursor to the start of the paragraph."
+    },
+    {
+      "source_line": 707,
+      "text": "/// Moves cursor to the start of the current excerpt."
+    },
+    {
+      "source_line": 709,
+      "text": "/// Moves cursor to the start of the next excerpt."
+    },
+    {
+      "source_line": 711,
+      "text": "/// Moves cursor to the end of the current excerpt."
+    },
+    {
+      "source_line": 713,
+      "text": "/// Moves cursor to the end of the previous excerpt."
+    },
+    {
+      "source_line": 715,
+      "text": "/// Moves cursor to the start of the next larger syntax node."
+    },
+    {
+      "source_line": 717,
+      "text": "/// Moves cursor to the end of the next larger syntax node."
+    },
+    {
+      "source_line": 719,
+      "text": "/// Inserts a new line and moves cursor to it."
+    },
+    {
+      "source_line": 721,
+      "text": "/// Inserts a new line above the current line."
+    },
+    {
+      "source_line": 723,
+      "text": "/// Inserts a new line below the current line."
+    },
+    {
+      "source_line": 725,
+      "text": "/// Navigates to the next edit prediction."
+    },
+    {
+      "source_line": 727,
+      "text": "/// Scrolls to the next screen."
+    },
+    {
+      "source_line": 729,
+      "text": "/// Goes to the next snippet tabstop if one exists."
+    },
+    {
+      "source_line": 731,
+      "text": "/// Opens a view of all bookmarks in the project."
+    },
+    {
+      "source_line": 733,
+      "text": "/// Opens the context menu at cursor position."
+    },
+    {
+      "source_line": 735,
+      "text": "/// Opens excerpts from the current file."
+    },
+    {
+      "source_line": 737,
+      "text": "/// Opens excerpts in a split pane."
+    },
+    {
+      "source_line": 739,
+      "text": "/// Opens the proposed changes editor."
+    },
+    {
+      "source_line": 741,
+      "text": "/// Opens documentation for the symbol at cursor."
+    },
+    {
+      "source_line": 743,
+      "text": "/// Opens a permalink to the current line or selection."
+    },
+    {
+      "source_line": 745,
+      "text": "/// Opens the file whose name is selected in the editor."
+    },
+    {
+      "source_line": 748,
+      "text": "/// Opens all selections in a multibuffer."
+    },
+    {
+      "source_line": 750,
+      "text": "/// Opens the URL at cursor position."
+    },
+    {
+      "source_line": 752,
+      "text": "/// Organizes import statements."
+    },
+    {
+      "source_line": 754,
+      "text": "/// Decreases indentation of selected lines."
+    },
+    {
+      "source_line": 756,
+      "text": "/// Automatically adjusts indentation based on context."
+    },
+    {
+      "source_line": 758,
+      "text": "/// Scrolls down by one page."
+    },
+    {
+      "source_line": 760,
+      "text": "/// Scrolls up by one page."
+    },
+    {
+      "source_line": 762,
+      "text": "/// Pastes from clipboard."
+    },
+    {
+      "source_line": 764,
+      "text": "/// Navigates to the previous edit prediction."
+    },
+    {
+      "source_line": 766,
+      "text": "/// Goes to the previous snippet tabstop if one exists."
+    },
+    {
+      "source_line": 768,
+      "text": "/// Redoes the last undone edit."
+    },
+    {
+      "source_line": 770,
+      "text": "/// Redoes the last selection change."
+    },
+    {
+      "source_line": 772,
+      "text": "/// Renames the symbol at cursor."
+    },
+    {
+      "source_line": 774,
+      "text": "/// Restarts the language server for the current file."
+    },
+    {
+      "source_line": 776,
+      "text": "/// Reverses the order of selected lines."
+    },
+    {
+      "source_line": 778,
+      "text": "/// Reloads the file from disk."
+    },
+    {
+      "source_line": 780,
+      "text": "/// Rewraps text to fit within the preferred line length."
+    },
+    {
+      "source_line": 782,
+      "text": "/// Rotates selections or lines backward."
+    },
+    {
+      "source_line": 784,
+      "text": "/// Rotates selections or lines forward."
+    },
+    {
+      "source_line": 786,
+      "text": "/// Runs flycheck diagnostics."
+    },
+    {
+      "source_line": 788,
+      "text": "/// Scrolls the cursor to the bottom of the viewport."
+    },
+    {
+      "source_line": 790,
+      "text": "/// Scrolls the cursor to the center of the viewport."
+    },
+    {
+      "source_line": 792,
+      "text": "/// Cycles cursor position between center, top, and bottom."
+    },
+    {
+      "source_line": 794,
+      "text": "/// Scrolls the cursor to the top of the viewport."
+    },
+    {
+      "source_line": 796,
+      "text": "/// Selects all text in the editor."
+    },
+    {
+      "source_line": 798,
+      "text": "/// Selects all matches of the current selection."
+    },
+    {
+      "source_line": 800,
+      "text": "/// Selects to the start of the current excerpt."
+    },
+    {
+      "source_line": 802,
+      "text": "/// Selects to the start of the next excerpt."
+    },
+    {
+      "source_line": 804,
+      "text": "/// Selects to the end of the current excerpt."
+    },
+    {
+      "source_line": 806,
+      "text": "/// Selects to the end of the previous excerpt."
+    },
+    {
+      "source_line": 808,
+      "text": "/// Extends selection down."
+    },
+    {
+      "source_line": 810,
+      "text": "/// Selects the enclosing symbol."
+    },
+    {
+      "source_line": 812,
+      "text": "/// Selects to the start of the next larger syntax node."
+    },
+    {
+      "source_line": 814,
+      "text": "/// Selects to the end of the next larger syntax node."
+    },
+    {
+      "source_line": 816,
+      "text": "/// Selects the next larger syntax node."
+    },
+    {
+      "source_line": 818,
+      "text": "/// Selects the next syntax node sibling."
+    },
+    {
+      "source_line": 820,
+      "text": "/// Selects the previous syntax node sibling."
+    },
+    {
+      "source_line": 822,
+      "text": "/// Extends selection left."
+    },
+    {
+      "source_line": 824,
+      "text": "/// Selects the current line."
+    },
+    {
+      "source_line": 826,
+      "text": "/// Extends selection down by one page."
+    },
+    {
+      "source_line": 828,
+      "text": "/// Extends selection up by one page."
+    },
+    {
+      "source_line": 830,
+      "text": "/// Extends selection right."
+    },
+    {
+      "source_line": 832,
+      "text": "/// Selects the next smaller syntax node."
+    },
+    {
+      "source_line": 834,
+      "text": "/// Selects to the beginning of the document."
+    },
+    {
+      "source_line": 836,
+      "text": "/// Selects to the end of the document."
+    },
+    {
+      "source_line": 838,
+      "text": "/// Selects to the end of the paragraph."
+    },
+    {
+      "source_line": 840,
+      "text": "/// Selects to the end of the next subword."
+    },
+    {
+      "source_line": 842,
+      "text": "/// Selects to the end of the next word."
+    },
+    {
+      "source_line": 844,
+      "text": "/// Selects to the start of the previous subword."
+    },
+    {
+      "source_line": 846,
+      "text": "/// Selects to the start of the previous word."
+    },
+    {
+      "source_line": 848,
+      "text": "/// Selects to the start of the paragraph."
+    },
+    {
+      "source_line": 850,
+      "text": "/// Extends selection up."
+    },
+    {
+      "source_line": 852,
+      "text": "/// Shows code completion suggestions at the cursor position."
+    },
+    {
+      "source_line": 854,
+      "text": "/// Shows the system character palette."
+    },
+    {
+      "source_line": 856,
+      "text": "/// Shows edit prediction at cursor."
+    },
+    {
+      "source_line": 858,
+      "text": "/// Shows signature help for the current function."
+    },
+    {
+      "source_line": 860,
+      "text": "/// Shows word completions."
+    },
+    {
+      "source_line": 862,
+      "text": "/// Randomly shuffles selected lines."
+    },
+    {
+      "source_line": 864,
+      "text": "/// Navigates to the next signature in the signature help popup."
+    },
+    {
+      "source_line": 866,
+      "text": "/// Navigates to the previous signature in the signature help popup."
+    },
+    {
+      "source_line": 868,
+      "text": "/// Sorts selected lines by length."
+    },
+    {
+      "source_line": 870,
+      "text": "/// Sorts selected lines case-insensitively."
+    },
+    {
+      "source_line": 872,
+      "text": "/// Sorts selected lines case-sensitively."
+    },
+    {
+      "source_line": 874,
+      "text": "/// Stops the language server for the current file."
+    },
+    {
+      "source_line": 876,
+      "text": "/// Switches between source and header files."
+    },
+    {
+      "source_line": 878,
+      "text": "/// Inserts a tab character or indents."
+    },
+    {
+      "source_line": 880,
+      "text": "/// Removes a tab character or outdents."
+    },
+    {
+      "source_line": 882,
+      "text": "/// Toggles a bookmark at the current line."
+    },
+    {
+      "source_line": 884,
+      "text": "/// Toggles a bookmark at the current line, prompting for a label when adding one."
+    },
+    {
+      "source_line": 886,
+      "text": "/// Edits the bookmark's label at the current line."
+    },
+    {
+      "source_line": 888,
+      "text": "/// Toggles a breakpoint at the current line."
+    },
+    {
+      "source_line": 890,
+      "text": "/// Toggles the case of selected text."
+    },
+    {
+      "source_line": 892,
+      "text": "/// Disables the breakpoint at the current line."
+    },
+    {
+      "source_line": 894,
+      "text": "/// Enables the breakpoint at the current line."
+    },
+    {
+      "source_line": 896,
+      "text": "/// Edits the log message for a breakpoint."
+    },
+    {
+      "source_line": 898,
+      "text": "/// Toggles automatic signature help."
+    },
+    {
+      "source_line": 900,
+      "text": "/// Toggles inline git blame display."
+    },
+    {
+      "source_line": 902,
+      "text": "/// Opens the git commit for the blame at cursor."
+    },
+    {
+      "source_line": 904,
+      "text": "/// Opens a blame of the file at the revision of the blame entry at cursor."
+    },
+    {
+      "source_line": 906,
+      "text": "/// Opens a blame of the file at the revision preceding the blame entry at cursor."
+    },
+    {
+      "source_line": 908,
+      "text": "/// Toggles the diagnostics panel."
+    },
+    {
+      "source_line": 910,
+      "text": "/// Toggles indent guides display."
+    },
+    {
+      "source_line": 912,
+      "text": "/// Toggles inlay hints display."
+    },
+    {
+      "source_line": 914,
+      "text": "/// Toggles code lens display."
+    },
+    {
+      "source_line": 916,
+      "text": "/// Toggles semantic highlights display."
+    },
+    {
+      "source_line": 918,
+      "text": "/// Toggles inline values display."
+    },
+    {
+      "source_line": 920,
+      "text": "/// Toggles inline diagnostics display."
+    },
+    {
+      "source_line": 922,
+      "text": "/// Toggles edit prediction feature."
+    },
+    {
+      "source_line": 924,
+      "text": "/// Toggles line numbers display."
+    },
+    {
+      "source_line": 926,
+      "text": "/// Toggles the minimap display."
+    },
+    {
+      "source_line": 928,
+      "text": "/// Swaps the start and end of the current selection."
+    },
+    {
+      "source_line": 930,
+      "text": "/// Sets a mark at the current position."
+    },
+    {
+      "source_line": 932,
+      "text": "/// Toggles relative line numbers display."
+    },
+    {
+      "source_line": 934,
+      "text": "/// Toggles diff display for selected hunks."
+    },
+    {
+      "source_line": 937,
+      "text": "/// Stores the diff review comment locally (for later batch submission)."
+    },
+    {
+      "source_line": 939,
+      "text": "/// Toggles the expanded state of the comments section in the overlay."
+    },
+    {
+      "source_line": 941,
+      "text": "/// Sends all stored review comments to the Agent panel."
+    },
+    {
+      "source_line": 943,
+      "text": "/// Toggles the selection menu."
+    },
+    {
+      "source_line": 945,
+      "text": "/// Toggles soft wrap mode."
+    },
+    {
+      "source_line": 947,
+      "text": "/// Toggles the tab bar display."
+    },
+    {
+      "source_line": 949,
+      "text": "/// Transposes characters around cursor."
+    },
+    {
+      "source_line": 951,
+      "text": "/// Undoes the last edit."
+    },
+    {
+      "source_line": 953,
+      "text": "/// Undoes the last selection change."
+    },
+    {
+      "source_line": 955,
+      "text": "/// Unfolds all folded regions."
+    },
+    {
+      "source_line": 957,
+      "text": "/// Unfolds lines at cursor."
+    },
+    {
+      "source_line": 959,
+      "text": "/// Unfolds recursively at cursor."
+    },
+    {
+      "source_line": 961,
+      "text": "/// Removes duplicate lines (case-insensitive)."
+    },
+    {
+      "source_line": 963,
+      "text": "/// Removes duplicate lines (case-sensitive)."
+    },
+    {
+      "source_line": 965,
+      "text": "/// Removes the surrounding syntax node (for example brackets, or closures)"
+    },
+    {
+      "source_line": 966,
+      "text": "/// from the current selections."
+    },
+    {
+      "source_line": 968,
+      "text": "/// Wraps selections in tag specified by language."
+    },
+    {
+      "source_line": 970,
+      "text": "/// Wraps selections in an expanded Emmet abbreviation."
+    },
+    {
+      "source_line": 972,
+      "text": "/// Aligns selections from different rows into the same column"
+    },
+    {
+      "source_line": 974,
+      "text": "/// Saves the current location to navigation history."
+    },
+    {
+      "source_line": 976,
+      "text": "/// Toggles breadcrumbs display."
+    },
+    {
+      "source_line": 981,
+      "text": "/// Goes to the definition of the symbol at cursor."
+    },
+    {
+      "source_line": 986,
+      "text": "/// Where to show the definitions. Falls back to the `lsp_results_location`"
+    },
+    {
+      "source_line": 987,
+      "text": "/// setting when omitted. A single result is always opened directly."
+    },
+    {
+      "source_line": 992,
+      "text": "/// Goes to the declaration of the symbol at cursor."
+    },
+    {
+      "source_line": 997,
+      "text": "/// Where to show the declarations. Falls back to the `lsp_results_location`"
+    },
+    {
+      "source_line": 998,
+      "text": "/// setting when omitted. A single result is always opened directly."
+    },
+    {
+      "source_line": 1003,
+      "text": "/// Goes to the implementation of the symbol at cursor."
+    },
+    {
+      "source_line": 1008,
+      "text": "/// Where to show the implementations. Falls back to the `lsp_results_location`"
+    },
+    {
+      "source_line": 1009,
+      "text": "/// setting when omitted. A single result is always opened directly."
+    },
+    {
+      "source_line": 1014,
+      "text": "/// Goes to the type definition of the symbol at cursor."
+    },
+    {
+      "source_line": 1019,
+      "text": "/// Where to show the definitions. Falls back to the `lsp_results_location`"
+    },
+    {
+      "source_line": 1020,
+      "text": "/// setting when omitted. A single result is always opened directly."
+    },
+    {
+      "source_line": 1025,
+      "text": "/// Finds all references to the symbol at cursor."
+    },
+    {
+      "source_line": 1032,
+      "text": "/// Where to show the references. Falls back to the `lsp_results_location`"
+    },
+    {
+      "source_line": 1033,
+      "text": "/// setting when omitted. A single result is always opened directly."
+    },
+    {
+      "source_line": 1047,
+      "text": "/// Edits a stored review comment inline."
+    },
+    {
+      "source_line": 1055,
+      "text": "/// Deletes a stored review comment."
+    },
+    {
+      "source_line": 1063,
+      "text": "/// Confirms an inline edit of a review comment."
+    },
+    {
+      "source_line": 1071,
+      "text": "/// Cancels an inline edit of a review comment."
+    }
+  ],
+  "declarations": {
+    "actions": 310,
+    "unit_actions": 265,
+    "registered_actions": 309,
+    "aliases": 4
+  }
+}

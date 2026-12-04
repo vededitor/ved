@@ -1,0 +1,7 @@
+import editoractions
+fn consume(value editoractions.HandleInput) { println(value.value) }
+fn main() {
+    action := editoractions.HandleInput{value: 'owned input'.to_owned()}
+    consume(action)
+    println(action.value) // expected: use of moved value
+}

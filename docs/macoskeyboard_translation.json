@@ -175,8 +175,8 @@
   },
   "validation": {
     "status": "passed",
-    "compiler": "V 0.5.2 283f830",
-    "compiler_revision": "283f8308e48510590e7c27ea4ff1213a38b39cd2",
+    "compiler": "V 0.5.2 bad3f65",
+    "compiler_revision": "bad3f65fc0ab2d9702967f16ee2c678564bf67c3",
     "compiler_source_modified": false,
     "ownership_required": true,
     "behavior_groups": 6,
@@ -203,7 +203,7 @@
         ],
         "exit_code": 0,
         "passed": true,
-        "log": "build/tmp/macoskeyboard_production.log"
+        "log": "build/tmp/macoskeyboard_refresh_production.log"
       },
       {
         "name": "behavior_compile",
@@ -225,7 +225,7 @@
         ],
         "exit_code": 0,
         "passed": true,
-        "log": "build/tmp/macoskeyboard_behavior_compile.log"
+        "log": "build/tmp/macoskeyboard_refresh_behavior_compile.log"
       },
       {
         "name": "behavior_run",
@@ -234,7 +234,7 @@
         ],
         "exit_code": 0,
         "passed": true,
-        "log": "build/tmp/macoskeyboard_behavior_run.log"
+        "log": "build/tmp/macoskeyboard_refresh_behavior_run.log"
       },
       {
         "name": "escaped_layout_borrow.v.txt",
@@ -258,7 +258,7 @@
         ],
         "exit_code": 1,
         "passed": true,
-        "log": "build/tmp/macoskeyboard_escaped_layout_borrow.v.txt.log"
+        "log": "build/tmp/macoskeyboard_refresh_escaped_layout_borrow.v.txt.log"
       },
       {
         "name": "escaped_mapping_borrow.v.txt",
@@ -282,7 +282,7 @@
         ],
         "exit_code": 1,
         "passed": true,
-        "log": "build/tmp/macoskeyboard_escaped_mapping_borrow.v.txt.log"
+        "log": "build/tmp/macoskeyboard_refresh_escaped_mapping_borrow.v.txt.log"
       },
       {
         "name": "moved_keystroke.v.txt",
@@ -306,7 +306,7 @@
         ],
         "exit_code": 1,
         "passed": true,
-        "log": "build/tmp/macoskeyboard_moved_keystroke.v.txt.log"
+        "log": "build/tmp/macoskeyboard_refresh_moved_keystroke.v.txt.log"
       },
       {
         "name": "moved_native_retain.v.txt",
@@ -330,7 +330,7 @@
         ],
         "exit_code": 1,
         "passed": true,
-        "log": "build/tmp/macoskeyboard_moved_native_retain.v.txt.log"
+        "log": "build/tmp/macoskeyboard_refresh_moved_native_retain.v.txt.log"
       },
       {
         "name": "source_audit",
@@ -343,7 +343,7 @@
         ],
         "exit_code": 0,
         "passed": true,
-        "log": "build/tmp/macoskeyboard_source_audit.log"
+        "log": "build/tmp/macoskeyboard_refresh_source_audit.log"
       },
       {
         "name": "table_audit",
@@ -354,11 +354,24 @@
         ],
         "exit_code": 0,
         "passed": true,
-        "log": "build/tmp/macoskeyboard_table_audit.log"
+        "log": "build/tmp/macoskeyboard_refresh_table_audit.log"
       }
     ],
     "source_audit": "7 production functions,24 comment tokens,59 layouts,1282 mapping pairs",
-    "production_ownership_shared": "passed with -ownership -no-parallel -W -no-skip-unused -cc gcc -gc none -shared"
+    "production_ownership_shared": "passed with -ownership -no-parallel -W -no-skip-unused -cc gcc -gc none -shared",
+    "files_sha256": {
+      "macoskeyboard/adapters.v": "db00d18ca74f75c58daacb63b19a21ddbc8219dce8c46f6cea2bf6aed98b3840",
+      "macoskeyboard/audit_tables.py": "5a6527babb85efb2abd95ef8bc53a322a176ac69e9dbb10c24732452b84658b4",
+      "macoskeyboard/behavior_test.v": "534981b80a9a57ca7c7cca6941906f99fab60ead9cb562ee96776c7c1172952c",
+      "macoskeyboard/key_equivalents.tsv": "3ea466c5f6df3bfb227bc33af51c8320960bb789c6f221bb09fb702edb036b53",
+      "macoskeyboard/key_equivalents.v": "7ef7245dc2b013a146defe4d8932e038734848bc6e1cea07097dd5e8e74a382a",
+      "macoskeyboard/keyboard.v": "eae00e25f1fd0e2bee9da02df3ac61c0aea19d0a5deb94b3413c0b83548fe9b5",
+      "macoskeyboard/ownership_fixtures/escaped_layout_borrow.v.txt": "cadeaffabf5d0a9302bf17f536af0d61f7c07312287de1c93dafc564a17b05cc",
+      "macoskeyboard/ownership_fixtures/escaped_mapping_borrow.v.txt": "1522090972bf2b7060f1dbb882b9e86721e2a3d978b31306a178db4c8c408736",
+      "macoskeyboard/ownership_fixtures/moved_keystroke.v.txt": "91ec8a1917f2097d0f7bbbb2ab27e9586970cc33b9bab438d3ac718930b1a475",
+      "macoskeyboard/ownership_fixtures/moved_native_retain.v.txt": "09184e6d79e924744b51d12e335c6e2fddb673184ca0d25b9ba45916e6d8a798",
+      "macoskeyboard/source_comments.v": "c7c08688bb4960da2ce06d3a0faecfd6b6447dcfa081152937e0f48380fe3bd6"
+    }
   },
   "validated_files_sha256": {
     "macoskeyboard/adapters.v": "db00d18ca74f75c58daacb63b19a21ddbc8219dce8c46f6cea2bf6aed98b3840",
