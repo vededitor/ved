@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage `input`
+module main
+import keystrokeinput
+fn invalid['a](mut host keystrokeinput.Host) keystrokeinput.StrokeView['a] {
+	input := keystrokeinput.new_input(none, mut host)
+	return input.keystrokes()
+}
+fn main() {}

@@ -1,0 +1,32 @@
+module main
+import keystrokeinput
+import sync.arc
+
+struct Capture implements Drop, keystrokeinput.NativeRelease {
+mut:
+	value arc.Arc[string]
+	releases arc.Atomic[int]
+	drops arc.Atomic[int]
+}
+fn (mut capture Capture) release(id u64) { assert id == 43; capture.releases.add(1) }
+fn (mut capture Capture) drop() { capture.drops.add(1); capture.value.drop(); capture.releases.drop(); capture.drops.drop() }
+fn main() {
+	key := keystrokeinput.from_keystroke(keystrokeinput.Keystroke{key: 'a'.to_owned(), key_char: 'A'.to_owned(), modifiers: keystrokeinput.Modifiers{shift: true}})
+	copy := key.clone()
+	assert *key.key() == 'a' && *copy.key() == 'a'
+	assert key.inner.key_char == ?string('A') && copy.modifiers().shift
+	releases := arc.new_atomic(0)
+	drops := arc.new_atomic(0)
+	captured := arc.new('original'.to_owned())
+	weak_captured := captured.downgrade()
+	mut handle := keystrokeinput.native_handle(43, Capture{value: captured, releases: releases.clone(), drops: drops.clone()})
+	weak := handle.downgrade()
+	mut second := handle.clone()
+	assert handle.strong_count() == 2
+	assert second.get().id == handle.get().id
+	handle.drop()
+	assert second.strong_count() == 1 && releases.load() == 0 && drops.load() == 0
+	second.drop()
+	assert weak.upgrade() == none && weak_captured.upgrade() == none
+	assert releases.load() == 1 && drops.load() == 1
+}
