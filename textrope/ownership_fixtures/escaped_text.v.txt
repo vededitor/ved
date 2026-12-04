@@ -1,0 +1,9 @@
+module main
+import textrope
+
+fn escaped() &string {
+	text := 'owned text'.to_owned()
+	rope := textrope.rope_from_str(&text)
+	return rope.text() // expected-error: cannot return
+}
+fn main() { println(*escaped()) }

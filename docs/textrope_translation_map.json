@@ -1,0 +1,1804 @@
+{
+  "source": "crates/rope/src/rope.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "textrope",
+  "functions": [
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "new",
+      "source_line": 31,
+      "end_line": 33,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "new_rope"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "is_char_boundary",
+      "source_line": 35,
+      "end_line": 50,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "is_char_boundary"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "assert_char_boundary",
+      "source_line": 54,
+      "end_line": 80,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "assert_char_boundary"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "floor_char_boundary",
+      "source_line": 82,
+      "end_line": 91,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "floor_char_boundary"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "ceil_char_boundary",
+      "source_line": 93,
+      "end_line": 102,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "ceil_char_boundary"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "append",
+      "source_line": 104,
+      "end_line": 122,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "append"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "replace",
+      "source_line": 124,
+      "end_line": 132,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "replace"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "slice",
+      "source_line": 134,
+      "end_line": 138,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "slice"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "slice_rows",
+      "source_line": 140,
+      "end_line": 145,
+      "test_only": false,
+      "body_comments": [
+        "// This would be more efficient with a forward advance after the first, but it's fine."
+      ],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "slice_rows"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "push",
+      "source_line": 147,
+      "end_line": 202,
+      "test_only": false,
+      "body_comments": [
+        "// We accommodate for NUM_CHUNKS chunks of size MAX_BASE",
+        "// but given the chunk boundary can land within a character",
+        "// we need to accommodate for the worst case where every chunk gets cut short by up to 4 bytes",
+        "// 16 is enough as otherwise we will hit the branch above"
+      ],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "push"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "push_large",
+      "source_line": 204,
+      "end_line": 246,
+      "test_only": false,
+      "body_comments": [
+        "// To avoid frequent reallocs when loading large swaths of file contents,",
+        "// we estimate worst-case `new_chunks` capacity;",
+        "// Chunk is a fixed-capacity buffer. If a character falls on",
+        "// chunk boundary, we push it off to the following chunk (thus leaving a small bit of capacity unfilled in current chunk).",
+        "// Worst-case chunk count when loading a file is then a case where every chunk ends up with that unused capacity.",
+        "// Since we're working with UTF-8, each character is at most 4 bytes wide. It follows then that the worst case is where",
+        "// a chunk ends with 3 bytes of a 4-byte character. These 3 bytes end up being stored in the following chunk, thus wasting",
+        "// 3 bytes of storage in current chunk.",
+        "// For example, a 1024-byte string can occupy between 32 (full ASCII, 1024/32) and 36 (full 4-byte UTF-8, 1024 / 29 rounded up) chunks.",
+        "// We also round up the capacity up by one, for a good measure; we *really* don't want to realloc here, as we assume that the # of characters",
+        "// we're working with there is large."
+      ],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "push_large"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "push_chunk",
+      "source_line": 248,
+      "end_line": 274,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "push_chunk"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "push_front",
+      "source_line": 276,
+      "end_line": 296,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "push_front"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "check_invariants",
+      "source_line": 298,
+      "end_line": 310,
+      "test_only": false,
+      "body_comments": [
+        "// Ensure all chunks except maybe the last one are not underflowing.",
+        "// Allow some wiggle room for multibyte characters at chunk boundaries."
+      ],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "check_invariants"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "summary",
+      "source_line": 312,
+      "end_line": 314,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "summary"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "len",
+      "source_line": 316,
+      "end_line": 318,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "len"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "is_empty",
+      "source_line": 320,
+      "end_line": 322,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "is_empty"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "max_point",
+      "source_line": 324,
+      "end_line": 326,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "max_point"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "max_point_utf16",
+      "source_line": 328,
+      "end_line": 330,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "max_point_utf16"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "cursor",
+      "source_line": 332,
+      "end_line": 334,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/cursor.v",
+      "v_symbol": "cursor"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "chars",
+      "source_line": 336,
+      "end_line": 338,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "chars"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "chars_at",
+      "source_line": 340,
+      "end_line": 342,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "chars_at"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "reversed_chars_at",
+      "source_line": 344,
+      "end_line": 347,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "reversed_chars_at"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "bytes_in_range",
+      "source_line": 349,
+      "end_line": 351,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "bytes_in_range"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "reversed_bytes_in_range",
+      "source_line": 353,
+      "end_line": 355,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "reversed_bytes_in_range"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "chunks",
+      "source_line": 357,
+      "end_line": 359,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "chunks"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "chunks_in_range",
+      "source_line": 361,
+      "end_line": 363,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "chunks_in_range"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "reversed_chunks_in_range",
+      "source_line": 365,
+      "end_line": 367,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "reversed_chunks_in_range"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "offset_to_offset_utf16",
+      "source_line": 369,
+      "end_line": 381,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "offset_to_offset_utf16"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "offset_utf16_to_offset",
+      "source_line": 383,
+      "end_line": 395,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "offset_utf16_to_offset"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "offset_to_point",
+      "source_line": 397,
+      "end_line": 409,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "offset_to_point"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "offset_to_point_utf16",
+      "source_line": 411,
+      "end_line": 423,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "offset_to_point_utf16"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "point_to_point_utf16",
+      "source_line": 425,
+      "end_line": 437,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "point_to_point_utf16"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "point_utf16_to_point",
+      "source_line": 439,
+      "end_line": 452,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "point_utf16_to_point"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "point_to_offset",
+      "source_line": 455,
+      "end_line": 464,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "point_to_offset"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "point_to_offset_utf16",
+      "source_line": 466,
+      "end_line": 477,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "point_to_offset_utf16"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "point_utf16_to_offset",
+      "source_line": 479,
+      "end_line": 481,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "point_utf16_to_offset"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "point_utf16_to_offset_utf16",
+      "source_line": 483,
+      "end_line": 485,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "point_utf16_to_offset_utf16"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "unclipped_point_utf16_to_offset",
+      "source_line": 487,
+      "end_line": 489,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "unclipped_point_utf16_to_offset"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "point_utf16_to_offset_impl",
+      "source_line": 491,
+      "end_line": 503,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "point_utf16_to_offset_impl"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "point_utf16_to_offset_utf16_impl",
+      "source_line": 505,
+      "end_line": 520,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "point_utf16_to_offset_utf16_impl"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "unclipped_point_utf16_to_point",
+      "source_line": 522,
+      "end_line": 534,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "unclipped_point_utf16_to_point"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "clip_offset",
+      "source_line": 536,
+      "end_line": 541,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "clip_offset"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "clip_offset_utf16",
+      "source_line": 543,
+      "end_line": 551,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "clip_offset_utf16"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "clip_point",
+      "source_line": 553,
+      "end_line": 561,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "clip_point"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "clip_point_utf16",
+      "source_line": 563,
+      "end_line": 571,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "clip_point_utf16"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "starts_with",
+      "source_line": 573,
+      "end_line": 592,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "starts_with"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "ends_with",
+      "source_line": 594,
+      "end_line": 613,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "ends_with"
+    },
+    {
+      "rust_owner": "impl Rope",
+      "rust_name": "line_len",
+      "source_line": 615,
+      "end_line": 618,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/conversions.v",
+      "v_symbol": "line_len"
+    },
+    {
+      "rust_owner": "impl<'a> From<&'a str> for Rope",
+      "rust_name": "from",
+      "source_line": 622,
+      "end_line": 626,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "rope_from_str"
+    },
+    {
+      "rust_owner": "impl<'a> FromIterator<&'a str> for Rope",
+      "rust_name": "from_iter",
+      "source_line": 630,
+      "end_line": 636,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "rope_from_iter"
+    },
+    {
+      "rust_owner": "impl From<String> for Rope",
+      "rust_name": "from",
+      "source_line": 641,
+      "end_line": 643,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "rope_from_string"
+    },
+    {
+      "rust_owner": "impl From<&String> for Rope",
+      "rust_name": "from",
+      "source_line": 648,
+      "end_line": 650,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "rope_from_string_ref"
+    },
+    {
+      "rust_owner": "impl fmt::Display for Rope",
+      "rust_name": "fmt",
+      "source_line": 654,
+      "end_line": 659,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "str"
+    },
+    {
+      "rust_owner": "impl fmt::Debug for Rope",
+      "rust_name": "fmt",
+      "source_line": 663,
+      "end_line": 675,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/rope.v",
+      "v_symbol": "debug_string"
+    },
+    {
+      "rust_owner": "impl<'a> Cursor<'a>",
+      "rust_name": "new",
+      "source_line": 685,
+      "end_line": 693,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/cursor.v",
+      "v_symbol": "new_cursor"
+    },
+    {
+      "rust_owner": "impl<'a> Cursor<'a>",
+      "rust_name": "seek_forward",
+      "source_line": 695,
+      "end_line": 709,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/cursor.v",
+      "v_symbol": "seek_forward"
+    },
+    {
+      "rust_owner": "impl<'a> Cursor<'a>",
+      "rust_name": "slice",
+      "source_line": 711,
+      "end_line": 743,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/cursor.v",
+      "v_symbol": "slice"
+    },
+    {
+      "rust_owner": "impl<'a> Cursor<'a>",
+      "rust_name": "summary",
+      "source_line": 745,
+      "end_line": 775,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/cursor.v",
+      "v_symbol": "summary"
+    },
+    {
+      "rust_owner": "impl<'a> Cursor<'a>",
+      "rust_name": "suffix",
+      "source_line": 777,
+      "end_line": 779,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/cursor.v",
+      "v_symbol": "suffix"
+    },
+    {
+      "rust_owner": "impl<'a> Cursor<'a>",
+      "rust_name": "offset",
+      "source_line": 781,
+      "end_line": 783,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/cursor.v",
+      "v_symbol": "offset"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "new",
+      "source_line": 806,
+      "end_line": 825,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "new_chunks"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "offset_is_valid",
+      "source_line": 827,
+      "end_line": 837,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "offset_is_valid"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "offset",
+      "source_line": 839,
+      "end_line": 841,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "offset"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "seek",
+      "source_line": 843,
+      "end_line": 861,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "seek"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "set_range",
+      "source_line": 863,
+      "end_line": 866,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "set_range"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "next_line",
+      "source_line": 868,
+      "end_line": 908,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "next_line"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "prev_line",
+      "source_line": 910,
+      "end_line": 962,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "prev_line"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "peek",
+      "source_line": 964,
+      "end_line": 967,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "peek"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "peek_bytes",
+      "source_line": 969,
+      "end_line": 974,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "peek_bytes"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "current_chunk",
+      "source_line": 976,
+      "end_line": 994,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "current_chunk"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "peek_with_bitmaps",
+      "source_line": 996,
+      "end_line": 1013,
+      "test_only": false,
+      "body_comments": [
+        "// Shift the tabs to align with our slice window"
+      ],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "peek_with_bitmaps"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "lines",
+      "source_line": 1015,
+      "end_line": 1023,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "lines"
+    },
+    {
+      "rust_owner": "impl<'a> Chunks<'a>",
+      "rust_name": "equals_str",
+      "source_line": 1025,
+      "end_line": 1057,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "equals_str"
+    },
+    {
+      "rust_owner": "impl<'a> Iterator for ChunkWithBitmaps<'a>",
+      "rust_name": "next",
+      "source_line": 1066,
+      "end_line": 1081,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "next"
+    },
+    {
+      "rust_owner": "impl<'a> Iterator for Chunks<'a>",
+      "rust_name": "next",
+      "source_line": 1087,
+      "end_line": 1102,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "next"
+    },
+    {
+      "rust_owner": "impl<'a> Bytes<'a>",
+      "rust_name": "new",
+      "source_line": 1112,
+      "end_line": 1124,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "new_bytes"
+    },
+    {
+      "rust_owner": "impl<'a> Bytes<'a>",
+      "rust_name": "peek",
+      "source_line": 1126,
+      "end_line": 1138,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "peek"
+    },
+    {
+      "rust_owner": "impl<'a> Iterator for Bytes<'a>",
+      "rust_name": "next",
+      "source_line": 1144,
+      "end_line": 1154,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "next"
+    },
+    {
+      "rust_owner": "impl io::Read for Bytes<'_>",
+      "rust_name": "read",
+      "source_line": 1158,
+      "end_line": 1181,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "read"
+    },
+    {
+      "rust_owner": "impl<'a> Lines<'a>",
+      "rust_name": "next",
+      "source_line": 1192,
+      "end_line": 1240,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "next"
+    },
+    {
+      "rust_owner": "impl<'a> Lines<'a>",
+      "rust_name": "seek",
+      "source_line": 1242,
+      "end_line": 1246,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "seek"
+    },
+    {
+      "rust_owner": "impl<'a> Lines<'a>",
+      "rust_name": "offset",
+      "source_line": 1248,
+      "end_line": 1250,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/iterators.v",
+      "v_symbol": "offset"
+    },
+    {
+      "rust_owner": "impl sum_tree::Item for Chunk",
+      "rust_name": "summary",
+      "source_line": 1256,
+      "end_line": 1260,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/summary.v",
+      "v_symbol": "summary"
+    },
+    {
+      "rust_owner": "impl sum_tree::ContextLessSummary for ChunkSummary",
+      "rust_name": "zero",
+      "source_line": 1269,
+      "end_line": 1271,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/summary.v",
+      "v_symbol": "zero_chunk_summary"
+    },
+    {
+      "rust_owner": "impl sum_tree::ContextLessSummary for ChunkSummary",
+      "rust_name": "add_summary",
+      "source_line": 1273,
+      "end_line": 1275,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/summary.v",
+      "v_symbol": "add_summary"
+    },
+    {
+      "rust_owner": "impl TextSummary",
+      "rust_name": "lines_utf16",
+      "source_line": 1305,
+      "end_line": 1310,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/summary.v",
+      "v_symbol": "lines_utf16"
+    },
+    {
+      "rust_owner": "impl TextSummary",
+      "rust_name": "newline",
+      "source_line": 1312,
+      "end_line": 1324,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/summary.v",
+      "v_symbol": "newline_summary"
+    },
+    {
+      "rust_owner": "impl<'a> From<&'a str> for TextSummary",
+      "rust_name": "from",
+      "source_line": 1328,
+      "end_line": 1372,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/summary.v",
+      "v_symbol": "summary_from_text"
+    },
+    {
+      "rust_owner": "impl sum_tree::ContextLessSummary for TextSummary",
+      "rust_name": "zero",
+      "source_line": 1376,
+      "end_line": 1378,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/summary.v",
+      "v_symbol": "zero_summary"
+    },
+    {
+      "rust_owner": "impl sum_tree::ContextLessSummary for TextSummary",
+      "rust_name": "add_summary",
+      "source_line": 1380,
+      "end_line": 1382,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/summary.v",
+      "v_symbol": "add_summary"
+    },
+    {
+      "rust_owner": "impl ops::Add<Self> for TextSummary",
+      "rust_name": "add",
+      "source_line": 1388,
+      "end_line": 1391,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/summary.v",
+      "v_symbol": "add"
+    },
+    {
+      "rust_owner": "impl<'a> ops::AddAssign<&'a Self> for TextSummary",
+      "rust_name": "add_assign",
+      "source_line": 1395,
+      "end_line": 1422,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/summary.v",
+      "v_symbol": "add_assign"
+    },
+    {
+      "rust_owner": "impl ops::AddAssign<Self> for TextSummary",
+      "rust_name": "add_assign",
+      "source_line": 1426,
+      "end_line": 1428,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/summary.v",
+      "v_symbol": "add_assign"
+    },
+    {
+      "rust_owner": "pub trait TextDimension:\n    'static + Clone + Copy + Default + for<'a> Dimension<'a, ChunkSummary> + std::fmt::Debug",
+      "rust_name": "from_text_summary",
+      "source_line": 1434,
+      "end_line": 1434,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true,
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_from_text_summary"
+    },
+    {
+      "rust_owner": "pub trait TextDimension:\n    'static + Clone + Copy + Default + for<'a> Dimension<'a, ChunkSummary> + std::fmt::Debug",
+      "rust_name": "from_chunk",
+      "source_line": 1435,
+      "end_line": 1435,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true,
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_from_chunk"
+    },
+    {
+      "rust_owner": "pub trait TextDimension:\n    'static + Clone + Copy + Default + for<'a> Dimension<'a, ChunkSummary> + std::fmt::Debug",
+      "rust_name": "add_assign",
+      "source_line": 1436,
+      "end_line": 1436,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true,
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_add_assign"
+    },
+    {
+      "rust_owner": "impl<D1: TextDimension, D2: TextDimension> TextDimension for Dimensions<D1, D2, ()>",
+      "rust_name": "from_text_summary",
+      "source_line": 1440,
+      "end_line": 1446,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "from_text_summary"
+    },
+    {
+      "rust_owner": "impl<D1: TextDimension, D2: TextDimension> TextDimension for Dimensions<D1, D2, ()>",
+      "rust_name": "from_chunk",
+      "source_line": 1448,
+      "end_line": 1450,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "from_chunk"
+    },
+    {
+      "rust_owner": "impl<D1: TextDimension, D2: TextDimension> TextDimension for Dimensions<D1, D2, ()>",
+      "rust_name": "add_assign",
+      "source_line": 1452,
+      "end_line": 1455,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "add_assign"
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, ChunkSummary> for TextSummary",
+      "rust_name": "zero",
+      "source_line": 1459,
+      "end_line": 1461,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_zero"
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, ChunkSummary> for TextSummary",
+      "rust_name": "add_summary",
+      "source_line": 1463,
+      "end_line": 1465,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_add_summary"
+    },
+    {
+      "rust_owner": "impl TextDimension for TextSummary",
+      "rust_name": "from_text_summary",
+      "source_line": 1469,
+      "end_line": 1471,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "from_text_summary"
+    },
+    {
+      "rust_owner": "impl TextDimension for TextSummary",
+      "rust_name": "from_chunk",
+      "source_line": 1473,
+      "end_line": 1475,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "from_chunk"
+    },
+    {
+      "rust_owner": "impl TextDimension for TextSummary",
+      "rust_name": "add_assign",
+      "source_line": 1477,
+      "end_line": 1479,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/summary.v",
+      "v_symbol": "add_assign"
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, ChunkSummary> for usize",
+      "rust_name": "zero",
+      "source_line": 1483,
+      "end_line": 1485,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_zero"
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, ChunkSummary> for usize",
+      "rust_name": "add_summary",
+      "source_line": 1487,
+      "end_line": 1489,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_add_summary"
+    },
+    {
+      "rust_owner": "impl TextDimension for usize",
+      "rust_name": "from_text_summary",
+      "source_line": 1493,
+      "end_line": 1495,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_from_text_summary"
+    },
+    {
+      "rust_owner": "impl TextDimension for usize",
+      "rust_name": "from_chunk",
+      "source_line": 1497,
+      "end_line": 1499,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_from_chunk"
+    },
+    {
+      "rust_owner": "impl TextDimension for usize",
+      "rust_name": "add_assign",
+      "source_line": 1501,
+      "end_line": 1503,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_add_assign"
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, ChunkSummary> for OffsetUtf16",
+      "rust_name": "zero",
+      "source_line": 1507,
+      "end_line": 1509,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_zero"
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, ChunkSummary> for OffsetUtf16",
+      "rust_name": "add_summary",
+      "source_line": 1511,
+      "end_line": 1513,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_add_summary"
+    },
+    {
+      "rust_owner": "impl TextDimension for OffsetUtf16",
+      "rust_name": "from_text_summary",
+      "source_line": 1517,
+      "end_line": 1519,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "from_text_summary"
+    },
+    {
+      "rust_owner": "impl TextDimension for OffsetUtf16",
+      "rust_name": "from_chunk",
+      "source_line": 1521,
+      "end_line": 1523,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "from_chunk"
+    },
+    {
+      "rust_owner": "impl TextDimension for OffsetUtf16",
+      "rust_name": "add_assign",
+      "source_line": 1525,
+      "end_line": 1527,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/coordinates.v",
+      "v_symbol": "add_assign"
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, ChunkSummary> for Point",
+      "rust_name": "zero",
+      "source_line": 1531,
+      "end_line": 1533,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_zero"
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, ChunkSummary> for Point",
+      "rust_name": "add_summary",
+      "source_line": 1535,
+      "end_line": 1537,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_add_summary"
+    },
+    {
+      "rust_owner": "impl TextDimension for Point",
+      "rust_name": "from_text_summary",
+      "source_line": 1541,
+      "end_line": 1543,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "from_text_summary"
+    },
+    {
+      "rust_owner": "impl TextDimension for Point",
+      "rust_name": "from_chunk",
+      "source_line": 1545,
+      "end_line": 1547,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "from_chunk"
+    },
+    {
+      "rust_owner": "impl TextDimension for Point",
+      "rust_name": "add_assign",
+      "source_line": 1549,
+      "end_line": 1551,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/coordinates.v",
+      "v_symbol": "add_assign"
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, ChunkSummary> for PointUtf16",
+      "rust_name": "zero",
+      "source_line": 1555,
+      "end_line": 1557,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_zero"
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, ChunkSummary> for PointUtf16",
+      "rust_name": "add_summary",
+      "source_line": 1559,
+      "end_line": 1561,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "dimension_add_summary"
+    },
+    {
+      "rust_owner": "impl TextDimension for PointUtf16",
+      "rust_name": "from_text_summary",
+      "source_line": 1565,
+      "end_line": 1567,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "from_text_summary"
+    },
+    {
+      "rust_owner": "impl TextDimension for PointUtf16",
+      "rust_name": "from_chunk",
+      "source_line": 1569,
+      "end_line": 1574,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "from_chunk"
+    },
+    {
+      "rust_owner": "impl TextDimension for PointUtf16",
+      "rust_name": "add_assign",
+      "source_line": 1576,
+      "end_line": 1578,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/coordinates.v",
+      "v_symbol": "add_assign"
+    },
+    {
+      "rust_owner": "impl<K: Default, V: Default> Default for DimensionPair<K, V>",
+      "rust_name": "default",
+      "source_line": 1590,
+      "end_line": 1595,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "default_dimension_pair"
+    },
+    {
+      "rust_owner": "impl<K, V> cmp::Ord for DimensionPair<K, V>\nwhere\n    K: cmp::Ord,",
+      "rust_name": "cmp",
+      "source_line": 1602,
+      "end_line": 1604,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "cmp"
+    },
+    {
+      "rust_owner": "impl<K, V> cmp::PartialOrd for DimensionPair<K, V>\nwhere\n    K: cmp::PartialOrd,",
+      "rust_name": "partial_cmp",
+      "source_line": 1611,
+      "end_line": 1613,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "partial_cmp"
+    },
+    {
+      "rust_owner": "impl<K, V> cmp::PartialEq for DimensionPair<K, V>\nwhere\n    K: cmp::PartialEq,",
+      "rust_name": "eq",
+      "source_line": 1620,
+      "end_line": 1622,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "eq"
+    },
+    {
+      "rust_owner": "impl<R, R2, K, V> ops::Sub for DimensionPair<K, V>\nwhere\n    K: ops::Sub<K, Output = R>,\n    V: ops::Sub<V, Output = R2>,",
+      "rust_name": "sub",
+      "source_line": 1632,
+      "end_line": 1637,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "sub"
+    },
+    {
+      "rust_owner": "impl<R, R2, K, V> ops::AddAssign<DimensionPair<R, R2>> for DimensionPair<K, V>\nwhere\n    K: ops::AddAssign<R>,\n    V: ops::AddAssign<R2>,",
+      "rust_name": "add_assign",
+      "source_line": 1645,
+      "end_line": 1654,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "add_assign"
+    },
+    {
+      "rust_owner": "impl<D> std::ops::AddAssign<DimensionPair<Point, D>> for Point",
+      "rust_name": "add_assign",
+      "source_line": 1658,
+      "end_line": 1660,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "point_add_pair"
+    },
+    {
+      "rust_owner": "impl<'a, K, V, S> sum_tree::Dimension<'a, S> for DimensionPair<K, V>\nwhere\n    S: sum_tree::Summary,\n    K: sum_tree::Dimension<'a, S>,\n    V: sum_tree::Dimension<'a, S>,",
+      "rust_name": "zero",
+      "source_line": 1671,
+      "end_line": 1676,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "zero_dimension_pair"
+    },
+    {
+      "rust_owner": "impl<'a, K, V, S> sum_tree::Dimension<'a, S> for DimensionPair<K, V>\nwhere\n    S: sum_tree::Summary,\n    K: sum_tree::Dimension<'a, S>,\n    V: sum_tree::Dimension<'a, S>,",
+      "rust_name": "add_summary",
+      "source_line": 1678,
+      "end_line": 1683,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "add_summary"
+    },
+    {
+      "rust_owner": "impl<K, V> TextDimension for DimensionPair<K, V>\nwhere\n    K: TextDimension,\n    V: TextDimension,",
+      "rust_name": "add_assign",
+      "source_line": 1691,
+      "end_line": 1700,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "add_assign"
+    },
+    {
+      "rust_owner": "impl<K, V> TextDimension for DimensionPair<K, V>\nwhere\n    K: TextDimension,\n    V: TextDimension,",
+      "rust_name": "from_chunk",
+      "source_line": 1702,
+      "end_line": 1707,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "from_chunk"
+    },
+    {
+      "rust_owner": "impl<K, V> TextDimension for DimensionPair<K, V>\nwhere\n    K: TextDimension,\n    V: TextDimension,",
+      "rust_name": "from_text_summary",
+      "source_line": 1709,
+      "end_line": 1714,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "textrope/dimensions.v",
+      "v_symbol": "from_text_summary"
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Checks that `index`-th byte is the first byte in a UTF-8 code point",
+      "line": 35
+    },
+    {
+      "text": "/// sequence or the end of the string.",
+      "line": 36
+    },
+    {
+      "text": "///",
+      "line": 37
+    },
+    {
+      "text": "/// The start and end of the string (when `index == self.len()`) are",
+      "line": 38
+    },
+    {
+      "text": "/// considered to be boundaries.",
+      "line": 39
+    },
+    {
+      "text": "///",
+      "line": 40
+    },
+    {
+      "text": "/// Returns `false` if `index` is greater than `self.len()`.",
+      "line": 41
+    },
+    {
+      "text": "// This would be more efficient with a forward advance after the first, but it's fine.",
+      "line": 141
+    },
+    {
+      "text": "// We accommodate for NUM_CHUNKS chunks of size MAX_BASE",
+      "line": 180
+    },
+    {
+      "text": "// but given the chunk boundary can land within a character",
+      "line": 181
+    },
+    {
+      "text": "// we need to accommodate for the worst case where every chunk gets cut short by up to 4 bytes",
+      "line": 182
+    },
+    {
+      "text": "// 16 is enough as otherwise we will hit the branch above",
+      "line": 186
+    },
+    {
+      "text": "/// A copy of `push` specialized for working with large quantities of text.",
+      "line": 204
+    },
+    {
+      "text": "// To avoid frequent reallocs when loading large swaths of file contents,",
+      "line": 206
+    },
+    {
+      "text": "// we estimate worst-case `new_chunks` capacity;",
+      "line": 207
+    },
+    {
+      "text": "// Chunk is a fixed-capacity buffer. If a character falls on",
+      "line": 208
+    },
+    {
+      "text": "// chunk boundary, we push it off to the following chunk (thus leaving a small bit of capacity unfilled in current chunk).",
+      "line": 209
+    },
+    {
+      "text": "// Worst-case chunk count when loading a file is then a case where every chunk ends up with that unused capacity.",
+      "line": 210
+    },
+    {
+      "text": "// Since we're working with UTF-8, each character is at most 4 bytes wide. It follows then that the worst case is where",
+      "line": 211
+    },
+    {
+      "text": "// a chunk ends with 3 bytes of a 4-byte character. These 3 bytes end up being stored in the following chunk, thus wasting",
+      "line": 212
+    },
+    {
+      "text": "// 3 bytes of storage in current chunk.",
+      "line": 213
+    },
+    {
+      "text": "// For example, a 1024-byte string can occupy between 32 (full ASCII, 1024/32) and 36 (full 4-byte UTF-8, 1024 / 29 rounded up) chunks.",
+      "line": 214
+    },
+    {
+      "text": "// We also round up the capacity up by one, for a good measure; we *really* don't want to realloc here, as we assume that the # of characters",
+      "line": 217
+    },
+    {
+      "text": "// we're working with there is large.",
+      "line": 218
+    },
+    {
+      "text": "// Ensure all chunks except maybe the last one are not underflowing.",
+      "line": 301
+    },
+    {
+      "text": "// Allow some wiggle room for multibyte characters at chunk boundaries.",
+      "line": 302
+    },
+    {
+      "text": "/// A slice of text up to 128 bytes in size",
+      "line": 787
+    },
+    {
+      "text": "/// Bitmap of character locations in text. LSB ordered",
+      "line": 789
+    },
+    {
+      "text": "/// Bitmap of tab locations in text. LSB ordered",
+      "line": 791
+    },
+    {
+      "text": "/// Bitmap of newlines location in text. LSB ordered",
+      "line": 793
+    },
+    {
+      "text": "/// Moves this cursor to the start of the next line in the rope.",
+      "line": 868
+    },
+    {
+      "text": "///",
+      "line": 869
+    },
+    {
+      "text": "/// This method advances the cursor to the beginning of the next line.",
+      "line": 870
+    },
+    {
+      "text": "/// If the cursor is already at the end of the rope, this method does nothing.",
+      "line": 871
+    },
+    {
+      "text": "/// Reversed chunks iterators are not currently supported and will panic.",
+      "line": 872
+    },
+    {
+      "text": "///",
+      "line": 873
+    },
+    {
+      "text": "/// Returns `true` if the cursor was successfully moved to the next line start,",
+      "line": 874
+    },
+    {
+      "text": "/// or `false` if the cursor was already at the end of the rope.",
+      "line": 875
+    },
+    {
+      "text": "/// Move this cursor to the preceding position in the rope that starts a new line.",
+      "line": 910
+    },
+    {
+      "text": "/// Reversed chunks iterators are not currently supported and will panic.",
+      "line": 911
+    },
+    {
+      "text": "///",
+      "line": 912
+    },
+    {
+      "text": "/// If this cursor is not on the start of a line, it will be moved to the start of",
+      "line": 913
+    },
+    {
+      "text": "/// its current line. Otherwise it will be moved to the start of the previous line.",
+      "line": 914
+    },
+    {
+      "text": "/// It updates the cursor's position and returns true if a previous line was found,",
+      "line": 915
+    },
+    {
+      "text": "/// or false if the cursor was already at the start of the rope.",
+      "line": 916
+    },
+    {
+      "text": "/// Unlike `peek`, this can return bytes starting or ending inside a UTF-8 character.",
+      "line": 969
+    },
+    {
+      "text": "/// The initial offset passed to `new` must still be a character boundary.",
+      "line": 970
+    },
+    {
+      "text": "/// Returns bitmaps that represent character positions and tab positions",
+      "line": 996
+    },
+    {
+      "text": "// Shift the tabs to align with our slice window",
+      "line": 1002
+    },
+    {
+      "text": "/// text, chars bitmap, tabs bitmap",
+      "line": 1063
+    },
+    {
+      "text": "/// Summary of a string of text.",
+      "line": 1278
+    },
+    {
+      "text": "/// Length in bytes.",
+      "line": 1281
+    },
+    {
+      "text": "/// Length in UTF-8.",
+      "line": 1283
+    },
+    {
+      "text": "/// Length in UTF-16 code units",
+      "line": 1285
+    },
+    {
+      "text": "/// A point representing the number of lines and the length of the last line.",
+      "line": 1287
+    },
+    {
+      "text": "///",
+      "line": 1288
+    },
+    {
+      "text": "/// In other words, it marks the point after the last byte in the text, (if",
+      "line": 1289
+    },
+    {
+      "text": "/// EOF was a character, this would be its position).",
+      "line": 1290
+    },
+    {
+      "text": "/// How many `char`s are in the first line",
+      "line": 1292
+    },
+    {
+      "text": "/// How many `char`s are in the last line",
+      "line": 1294
+    },
+    {
+      "text": "/// How many UTF-16 code units are in the last line",
+      "line": 1296
+    },
+    {
+      "text": "/// The row idx of the longest row",
+      "line": 1298
+    },
+    {
+      "text": "/// How many `char`s are in the longest row",
+      "line": 1300
+    },
+    {
+      "text": "/// A pair of text dimensions in which only the first dimension is used for comparison,",
+      "line": 1581
+    },
+    {
+      "text": "/// but both dimensions are updated during addition and subtraction.",
+      "line": 1582
+    }
+  ],
+  "comment_ledger": "textrope/source_comments.v"
+}

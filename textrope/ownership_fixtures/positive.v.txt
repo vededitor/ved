@@ -1,0 +1,23 @@
+module main
+import textrope
+
+fn main() {
+	text := 'retained 🧘 text'.to_owned()
+	mut rope := textrope.rope_from_str(&text)
+	mut copy := rope.clone()
+	assert rope.strong_count() == 2
+	mut cursor := rope.cursor(0)
+	assert rope.strong_count() == 3
+	mut chunks := rope.chunks()
+	assert rope.strong_count() == 4
+	rope.drop()
+	assert copy.strong_count() == 3
+	copy.drop()
+	assert *cursor.text() == text
+	owned := chunks.next() or { panic('missing') }
+	chunks.drop()
+	mut suffix := cursor.suffix()
+	assert suffix.str() == text
+	suffix.drop()
+	assert owned == text
+}

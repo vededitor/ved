@@ -1,0 +1,13 @@
+module main
+import textrope
+
+fn consume(rope textrope.Rope) {
+	mut owned := rope
+	owned.drop()
+}
+fn main() {
+	text := 'owned rope'.to_owned()
+	rope := textrope.rope_from_str(&text)
+	consume(rope)
+	println(rope.len()) // expected-error: use of moved value
+}
