@@ -1,0 +1,602 @@
+{
+  "status": "passed",
+  "validated_source_commit": "19a25a1378eb6127185272326bf25b8a6593fd47",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.2 8720624",
+    "revision": "872062401080747fab42125f2c7c1867e331ec78",
+    "source_modified": false,
+    "ownership_enabled": true
+  },
+  "scope": {
+    "ranked_sources": 10,
+    "first_150_excluded": true,
+    "production_functions": 508,
+    "production_comment_tokens": 528,
+    "production_comment_lines": 528,
+    "sql_statements_checked": 6,
+    "inline_rust_tests_excluded": "Consistent with top 200.txt; explicitly guarded test-support helpers excluded, focused V behavior suites included"
+  },
+  "production_flags": [
+    "-ownership",
+    "-nocache",
+    "-W",
+    "-gc",
+    "none",
+    "-enable-globals",
+    "-cc",
+    "gcc",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "behavior_flags": [
+    "-ownership",
+    "-nocache",
+    "-W",
+    "-gc",
+    "none",
+    "-enable-globals",
+    "-cc",
+    "gcc",
+    "-no-parallel"
+  ],
+  "modules": [
+    {
+      "rank": 158,
+      "module": "copilotchat",
+      "source_path": "crates/copilot_chat/src/copilot_chat.rs",
+      "source_blob": "49deceb797d3e52d550d6a5934fe389670313490",
+      "production_functions": 62,
+      "production_comment_tokens": 23,
+      "production_comment_lines": 23,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 7,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_configuration_headers_model_limits_and_selection",
+        "test_json_wire_and_invalid_model_skipping",
+        "test_auth_initial_loading_sign_in_out_and_exact_owners",
+        "test_configuration_cancellation_fallback_and_errors",
+        "test_completion_stream_filtering_vision_errors_and_lifetime",
+        "test_messages_prefixes_and_error_categories",
+        "test_cancelled_discovery_cannot_cache_stale_endpoint"
+      ],
+      "normal_compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+      "sanitizers": {
+        "address": "passed",
+        "undefined_behavior": "passed",
+        "compiler_revision": "ec332e490be962418b1a9fabb43b1f763f8171a1",
+        "leak_detection": false
+      },
+      "validated_files_sha256": {
+        "copilotchat/adapters.v": "577389a41dc84b207c2c65388e714d2f37db5c13f177fded847a677162b54737",
+        "copilotchat/auth.v": "9f33ddf88a2197e44af4d21aa449105ab16b2e9f9002c19cc0e4cbc202538127",
+        "copilotchat/behavior_test.v": "22d63d57eb0326ee2347ce038449cb54953e96e75d4fd1b4cc474608fe572209",
+        "copilotchat/configuration.v": "ca736c2077d15577040b589d6b0cc0cc16fb23b4ec2cb90ffeaa32b5199dcaba",
+        "copilotchat/json.v": "5a32a5d836cf094391e6edc0669f3dc61a3519384ca716fb023ee2f366ab1776",
+        "copilotchat/models.v": "4096a2d63155dfbd7388f103f7489bf766fbe5f863bb9115e0d021ff05d3e918",
+        "copilotchat/ownership.v": "47b0d988691935d281eb80cbf0f06609f46679316cac47799a12d01137aae470",
+        "copilotchat/source_comments.v": "4dfca8b387b006a45610045e83f99beb34d604f80f8fd61d4bd7b18485cb90ac",
+        "copilotchat/transport.v": "1ca06501a15c65d68d8d0a4ecb131cca5b6f7849b27ab1b5b638710da7e1a09d",
+        "copilotchat/wire.v": "a513c72f2a9dc1b249a04f69454f2bb46b5f3525dc145254b3d253f49f9b4cbf",
+        "copilotchat/wire_decode.v": "81a16aec412b4fef3e6271a0ff26079dec1800e2f26b9da0325c528a83dfe9dd"
+      },
+      "source_map": "docs/copilotchat_translation.json",
+      "adapter_guide": "docs/copilotchat_adapters.md"
+    },
+    {
+      "rank": 164,
+      "module": "threadsarchive",
+      "source_path": "crates/agent_ui/src/threads_archive_view.rs",
+      "source_blob": "1732ae50e15897649487ab2a3aae54dc17c9971f",
+      "production_functions": 62,
+      "production_comment_tokens": 7,
+      "production_comment_lines": 7,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 5,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_time_groups_duration_and_utf8_contiguous_matching",
+        "test_archive_filter_selection_navigation_and_branch_jobs",
+        "test_sibling_scores_grouping_and_workspace_highlights",
+        "test_render_actions_restore_delete_and_native_resource_release",
+        "test_picker_activation_retains_metadata_and_releases_weak_captures"
+      ],
+      "normal_compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+      "sanitizers": {
+        "address": "passed",
+        "undefined_behavior": "not run",
+        "compiler_revision": "ec332e490be962418b1a9fabb43b1f763f8171a1",
+        "leak_detection": false
+      },
+      "validated_files_sha256": {
+        "threadsarchive/adapters.v": "69cdb06a6b33ac575dae734c4f00ba6566f3a0840f80bff22ffbdcfbdeeb45ba",
+        "threadsarchive/archive.v": "a5ced3fa257c8ce6ec369f1a256113a26013338eba4e531c31ec3633b0bb1f09",
+        "threadsarchive/behavior_test.v": "d4526b64ba8138818bfc1800012d272acecd1c8c562e2f0764c2d1b9f4e98eab",
+        "threadsarchive/picker.v": "c62cd70745534cb60c155b5a5111fc75c7e76bf0b9380495c9083171c52517a2",
+        "threadsarchive/render.v": "5698ba2427a29e79d315ea78d4bb704f9d1b7f63399fc256be8b23a1183d26a7",
+        "threadsarchive/source_comments.v": "ebf3505fd1197d07b2e1d25c8f353eb25281d8c087bae66ddeb9846d3843f70a",
+        "threadsarchive/types.v": "fbc041a2f351744635c2afa987e167262019bb32ca5308b6a16a4b14f630bb58"
+      },
+      "source_map": "docs/threadsarchive_translation.json",
+      "adapter_guide": "docs/threadsarchive_adapters.md"
+    },
+    {
+      "rank": 169,
+      "module": "inlineprompt",
+      "source_path": "crates/agent_ui/src/inline_prompt_editor.rs",
+      "source_blob": "b58005fe558566aaad12262821392b521674a793",
+      "production_functions": 57,
+      "production_comment_tokens": 10,
+      "production_comment_lines": 10,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 7,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_ids_model_settings_configuration_and_borrowed_accessors",
+        "test_confirm_cancel_and_distinct_buffer_terminal_codegen_error_states",
+        "test_history_edits_pending_prompt_and_terminal_line_clamp",
+        "test_rating_telemetry_no_model_and_copyable_toast",
+        "test_paste_capture_propagation_and_completion_trigger",
+        "test_unlink_preserves_crease_mentions_focus_and_replaces_subscription",
+        "test_render_variants_margin_mutex_and_exact_theme_capture_release"
+      ],
+      "normal_compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+      "sanitizers": {
+        "address": "passed",
+        "undefined_behavior": "not run",
+        "compiler_revision": "ec332e490be962418b1a9fabb43b1f763f8171a1",
+        "leak_detection": false
+      },
+      "validated_files_sha256": {
+        "inlineprompt/actions.v": "b830db9137016c178063e4021be4340196d7cc899f338177357231cbf2f0ad9d",
+        "inlineprompt/adapters.v": "057d9e27e7b95069866989dd832154d83a4c7f3c47c51f7f0fc817a35ccc905b",
+        "inlineprompt/behavior_test.v": "b51dffb4742960f0c22538438429e213aa3576de77aff0f1642c5c007fe85943",
+        "inlineprompt/lifecycle.v": "656bda76e656bc8c5296bda2868763eef2d5a2e5bf623b8bf99ee642f0bbc1db",
+        "inlineprompt/ownership.v": "20739469d2723b1b054570686f333be2c348eb031fe3fb33c7babbb9c1a3a25c",
+        "inlineprompt/render.v": "86020f3b1860ba51f6e7840ea6bc405037278d4a30709a83b3353cb806fb0d04",
+        "inlineprompt/source_comments.v": "dcd66b52af67db18f245751bf8127a40e2a2e638c8315eb8bbf0ad05e85f7323",
+        "inlineprompt/types.v": "497f0e51da4ec4fe6d1d4f4a44c2cac4d4fbd132f4c86a0ca3e448a207615b95"
+      },
+      "source_map": "docs/inlineprompt_translation.json",
+      "adapter_guide": "docs/inlineprompt_adapters.md"
+    },
+    {
+      "rank": 171,
+      "module": "selectionscollection",
+      "source_path": "crates/editor/src/selections_collection.rs",
+      "source_blob": "2c1b0ad261376e4d7a05e77616a5a1baa9779a6b",
+      "production_functions": 78,
+      "production_comment_tokens": 51,
+      "production_comment_lines": 51,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 10,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_merge_boundaries_and_direction",
+        "test_initial_pending_and_arc_snapshot_replacement",
+        "test_pending_merge_priority_and_clone_state",
+        "test_collapsed_roundtrip_and_preserve_positions",
+        "test_cancellation_deletion_and_buffer_fallback",
+        "test_line_mode_row_queries_and_id_order",
+        "test_cursor_callbacks_pending_mutation_and_change_result",
+        "test_columnar_display_walk_and_empty_past_end",
+        "test_columnar_buffer_walk_batches_hidden_rows_and_boundaries",
+        "test_native_snapshot_arc_drop_and_copy"
+      ],
+      "normal_compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+      "sanitizers": {
+        "address": "passed",
+        "undefined_behavior": "not run",
+        "compiler_revision": "ec332e490be962418b1a9fabb43b1f763f8171a1",
+        "leak_detection": false
+      },
+      "validated_files_sha256": {
+        "selectionscollection/behavior_test.v": "45e0dae65945ca57d822e864d916cbf2a35d89cd726e05ec95f4c7f7a61c8f23",
+        "selectionscollection/collection.v": "0b4137b68f0f0a706968573529e5b05df20cc723582f0ff6c53bca87f0de4094",
+        "selectionscollection/columnar.v": "921fc91b4bc0b2aea7495a257b91d8dcefb6fd00d5275bf9f23fbf5dd0b70221",
+        "selectionscollection/mutable.v": "5b2b40fea6094d272c5370bee443d8c41a8748623db148cda39be659877c1755",
+        "selectionscollection/resolve.v": "6897cf89a0127d691b18f789c016dc24b28252f3ddf3dc7b22bbfd90cefabada",
+        "selectionscollection/source_comments.v": "d71cc945673e500538a5f40f2c8806b923fd11c072837b188e3914cb428d124d",
+        "selectionscollection/types.v": "1bdefdd8146d9a1ae5962255dfe584fabef9d07f7b28b27911e549e8e718d338"
+      },
+      "source_map": "docs/selectionscollection_translation.json",
+      "adapter_guide": "docs/selectionscollection_adapters.md"
+    },
+    {
+      "rank": 172,
+      "module": "pullexamples",
+      "source_path": "crates/edit_prediction_cli/src/pull_examples.rs",
+      "source_blob": "2d3c0652def40dccf5f85824cbffd02d7a7d154d",
+      "production_functions": 37,
+      "production_comment_tokens": 14,
+      "production_comment_lines": 14,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 17,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_prefix_parsers_preserve_exact_suffixes",
+        "test_snowflake_wire_defaults_strict_types_and_large_numbers",
+        "test_case_insensitive_columns_and_last_nonnull_continuation",
+        "test_six_queries_and_version_binding_order",
+        "test_post_polling_and_gzip_partition_headers",
+        "test_partition_transient_retries_and_permanent_error",
+        "test_empty_malformed_and_timeout_http_responses",
+        "test_partition_timeout_continues_with_remaining_limit_and_reset_offset",
+        "test_empty_fetch_avoids_environment_and_timeout_without_rows_fails",
+        "test_requested_and_rated_rows_skip_invalid_inputs_and_build_feedback",
+        "test_accepted_and_rejected_builders_keep_prompt_and_prediction_semantics",
+        "test_captured_and_settled_rows_preserve_spec_and_format_validation",
+        "test_rated_positive_fallback_and_multiline_patch_offsets",
+        "test_runtime_arc_retention_and_final_drop",
+        "test_lossy_error_previews_and_invalid_utf8_json",
+        "test_nested_prompt_arc_clone_and_drop",
+        "test_query_aggregation_releases_each_prompt_owner"
+      ],
+      "normal_compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+      "sanitizers": {
+        "address": "passed",
+        "undefined_behavior": "passed",
+        "compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+        "leak_detection": false
+      },
+      "validated_files_sha256": {
+        "pullexamples/behavior_test.v": "655a311aa12b39ffbc17e2908d1cae05a9b670f008f9d7787d77ea407ca45218",
+        "pullexamples/build.v": "e13c2357c696da891fd9e027fd3512d46fb5339760a99ef7cdb8507f9010df01",
+        "pullexamples/http.v": "519e2829be0cbf660a16590dd815e8219ae8e4509f92945bad77c8b5e419bbd9",
+        "pullexamples/queries.v": "5ac7fe3b13338721e51b2b6de04478161f9f5a5537d7b5c345ec7fe0f3583491",
+        "pullexamples/rows.v": "bc8c321208611d710dcb4547ef9c0f2f92966fbf3f439b076798d052f40b1a56",
+        "pullexamples/source_comments.v": "459275e5b3dc81647fd77d400c6ba1e77334ab59ce764db0c00e948524520733",
+        "pullexamples/sql/accepted.sql": "5d6e8103c4344fb641795b9d47e96f5371671fdb77dc08aed60b7c9e860a4f2b",
+        "pullexamples/sql/captured.sql": "4c4fc92c0d3f1fe28647bf79fb2817775628e2657520ebf3ace84ebd84008d15",
+        "pullexamples/sql/rated.sql": "22a37172f52c349249e95215167380e807a753136ab8ec5b362313f456be8afd",
+        "pullexamples/sql/rejected.sql": "fc095d3f40bda54999171f56e21615f5b44873641e8965d600153ea1c7df6fe1",
+        "pullexamples/sql/requested.sql": "a446354df2effa59fcb9ade48764b4c98c4caecd439f4a4c9dc3ddd1eef4b2ed",
+        "pullexamples/sql/settled.sql": "86c222358018051b440479737c88be1fca02199d1a1711cd05f4c09af455063c",
+        "pullexamples/types.v": "814b22471df7e8a07264d2f8818f53f3a9131aba89b7358a538cd799cf4ad228",
+        "pullexamples/utf8.v": "da9820624d58b29e1194622c74b66da814610a2f06e103e6ed4d5245dc1034a3"
+      },
+      "source_map": "docs/pullexamples_translation.json",
+      "adapter_guide": "docs/pullexamples_adapters.md"
+    },
+    {
+      "rank": 180,
+      "module": "noderuntime",
+      "source_path": "crates/node_runtime/src/node_runtime.rs",
+      "source_blob": "d9de0165cc933459b1ef56a3a9ae524ad1dca843",
+      "production_functions": 56,
+      "production_comment_tokens": 76,
+      "production_comment_lines": 76,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 9,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_versions_and_node_discovery_failures",
+        "test_npm_json_versions_cutoff_and_requirement",
+        "test_command_prefix_proxy_environment_and_isolated_directory",
+        "test_package_json_version_and_executable_resolution",
+        "test_managed_install_revalidates_and_initializes_existing_installations",
+        "test_managed_retries_launch_failure_but_not_unsuccessful_exit",
+        "test_runtime_option_waiting_cache_and_retry_policy",
+        "test_runtime_clones_release_the_owned_state_and_http_lease",
+        "test_lossy_utf8_uses_rust_maximal_invalid_prefixes"
+      ],
+      "normal_compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+      "sanitizers": {
+        "address": "passed",
+        "undefined_behavior": "not run",
+        "compiler_revision": "ec332e490be962418b1a9fabb43b1f763f8171a1",
+        "leak_detection": false
+      },
+      "validated_files_sha256": {
+        "noderuntime/behavior_test.v": "13649f52f50db7f6f994887f3bac974dd0a9ec791ec2beae57a376459662f0db",
+        "noderuntime/missing_host.v": "09851d8b58e11e12d44cf2ad32832b0995e00cf5d02425d52e86d0eb566e9110",
+        "noderuntime/node_runtime.v": "410704fa55e417d244a8dc416e66910a6a81cbad53e1e8bc33e47c2882f97da7",
+        "noderuntime/npm.v": "c4495ff1da8f87758c1c0bfababd42919aaf5b89f42071dcec235720c47b4896",
+        "noderuntime/ownership.v": "572e2b213811b6acb59b4a6242144230071b2b481259bc5d0841b3d6a9215a03",
+        "noderuntime/runtime.v": "d6f4d10fe07bb2764a89df6c0b25c91ecfe2cf334d8598bae92677a6f754b29d",
+        "noderuntime/source_comments.v": "d7f8bbb4c39da1fcc1a64d5340b182cebab1463d5920eb9f472b78f65c3b4c0e",
+        "noderuntime/types.v": "0922f5119cb5fe75e9a7133499dd85cdd9c60ac8da501c661c948926996a1d3f",
+        "noderuntime/utf8.v": "383a209a72fe47d1b792ed95f3a3812747b30055314f513e5a33c205ba931342",
+        "noderuntime/version.v": "b1a5a76fb8b00b339a5e0ae68e2d3be241bb5f9709ef944a75cc1e1e52f84bef"
+      },
+      "source_map": "docs/noderuntime_translation.json",
+      "adapter_guide": "docs/noderuntime_adapters.md"
+    },
+    {
+      "rank": 183,
+      "module": "copilotclient",
+      "source_path": "crates/copilot/src/copilot.rs",
+      "source_blob": "7ff12f6ec1c9c766ba678b1fbafb684afae7c0ff",
+      "production_functions": 32,
+      "production_comment_tokens": 6,
+      "production_comment_lines": 6,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 7,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_environment_installation_and_platform_mapping",
+        "test_start_authentication_events_configuration_and_native_cleanup",
+        "test_disabled_start_settings_shutdown_and_start_failure",
+        "test_registration_serial_changes_and_rename_saved_events",
+        "test_completion_bias_empty_fallback_snapshot_anchors_and_accept",
+        "test_pending_task_cancellation_releases_captures_and_global_switch",
+        "test_report_receiver_does_not_retain_cancelled_producer"
+      ],
+      "normal_compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+      "sanitizers": {
+        "address": "passed",
+        "undefined_behavior": "passed",
+        "compiler_revision": "ec332e490be962418b1a9fabb43b1f763f8171a1",
+        "leak_detection": false
+      },
+      "validated_files_sha256": {
+        "copilotclient/auth.v": "84824d65aeefd4b8847ac9525278742b89853f6b7d83441861483c3028035dfe",
+        "copilotclient/behavior_test.v": "c3d69bb7253e7ba414f34a17338e52ab146c19079e9000c6dc050624d49f83b0",
+        "copilotclient/buffers.v": "2eca55c93e60384242a7825889c8937c64f6ca793ea4cbca343d06d1aa974c18",
+        "copilotclient/client.v": "4926b53b98b1ae7ee6243ffa101d40ccfd723fac4d60521cdaf78d11300a88b6",
+        "copilotclient/completions.v": "7f7616c83c826bd0b0c4634d6099bc92b11a5ff8468831c8d139c8fa278dfc08",
+        "copilotclient/installation.v": "ca904a1ee78cb9c3a2d54e9089bc0a0e7cf579ad89205015362e06b1d5ce051f",
+        "copilotclient/jobs.v": "9d6430bd6fa5d58502873d173d6405434540aaaab941fa36ac7313704427a73c",
+        "copilotclient/ownership.v": "1c25bfdd5ac6ff26120b95fa60285f5b68a9fe1a57737008ee72e10aca5a9419",
+        "copilotclient/placeholders.v": "4a11115e67a029314d5d0ea00ba71102bce6efbb833289fe53a5743065f646ef",
+        "copilotclient/source_comments.v": "49dadf29570fbb4dddb0a4df66f3203be701413ee86ede990c85fad84d4fd310",
+        "copilotclient/types.v": "a6c52141760dd95137f824df8a7eb75988d8e0fefe07c492df61239fded8c102"
+      },
+      "source_map": "docs/copilotclient_translation.json",
+      "adapter_guide": "docs/copilotclient_adapters.md"
+    },
+    {
+      "rank": 188,
+      "module": "titlebar",
+      "source_path": "crates/title_bar/src/title_bar.rs",
+      "source_blob": "4295f3ca06d295202c72b5c9af642314fb7ec827",
+      "production_functions": 25,
+      "production_comment_tokens": 16,
+      "production_comment_lines": 16,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 5,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_repository_preference_longest_prefix_and_borrowed_delta_identity",
+        "test_branch_status_detached_head_loading_and_captured_entity_release",
+        "test_user_menu_deferred_settings_organization_and_sign_in_jobs",
+        "test_remote_states_host_follow_and_update_click_rechecks_status",
+        "test_render_accessibility_menu_placement_and_diagnostic_subscription_replacement"
+      ],
+      "normal_compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+      "sanitizers": {
+        "address": "passed",
+        "undefined_behavior": "not run",
+        "compiler_revision": "ec332e490be962418b1a9fabb43b1f763f8171a1",
+        "leak_detection": false
+      },
+      "validated_files_sha256": {
+        "titlebar/adapters.v": "4cae06d3bf0fe4c443b187ca3980172d2223cd9842a9a59b54c78026816bc546",
+        "titlebar/behavior_test.v": "1b2d2fa32f797185e6011aae444c3d4217b57fe45a11cb1b44f307bc6708fa96",
+        "titlebar/lifecycle.v": "5661f13c1106343633bddf53ac73918e0e3228efa4130c8a90d12ee6d46e48a3",
+        "titlebar/menus.v": "7381dd681daa850f41d78793f582ab838cfda7ea94d6ea2517e534eb077e754a",
+        "titlebar/render.v": "d205706a69770f51d1ca3f696721b6312f6aa6a31a229a89734e0549dda43f23",
+        "titlebar/repository.v": "02169953ae65599a6f6cf53fea2b41f49ea2db0fdd4688e59847fe637f6bbec0",
+        "titlebar/source_comments.v": "ec7738c0db0b6a460dc9a60dde0ec9702ec9974c13ff3777f93ac72d69a671b2",
+        "titlebar/types.v": "d3eb5e8370fbea09a9c89c6177d7ad947cd34cbb93f4bf753f45fdc13a192231"
+      },
+      "source_map": "docs/titlebar_translation.json",
+      "adapter_guide": "docs/titlebar_adapters.md"
+    },
+    {
+      "rank": 194,
+      "module": "nativeviews",
+      "source_path": "crates/gpui_macos/src/window/native_views.rs",
+      "source_blob": "0f551caaa4aed51c8a8cc9010d634cec5e201da6",
+      "production_functions": 50,
+      "production_comment_tokens": 285,
+      "production_comment_lines": 285,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 8,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_placement_clipping_and_stacking_policy",
+        "test_attachment_layout_focus_decline_and_raii_removal",
+        "test_mouse_press_and_release_dispatch_and_pointer_recheck",
+        "test_keyboard_interception_release_and_equivalent_deduplication",
+        "test_accessibility_and_deferred_modifiers_release_task_ownership",
+        "test_callback_errors_restore_slots_and_release_owned_inputs",
+        "test_native_owner_releases_exactly_once_after_last_arc",
+        "test_two_view_stacking_hidden_layout_and_background"
+      ],
+      "normal_compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+      "sanitizers": {
+        "address": "passed",
+        "undefined_behavior": "not run",
+        "compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+        "leak_detection": false
+      },
+      "validated_files_sha256": {
+        "nativeviews/accessibility.v": "1609a2a88326c6cac6957857e8620930601ea35aebbc2f08a22d60340e84a75f",
+        "nativeviews/attachment.v": "763d4387bdbd094fcee0abd4056410c0167d2090cf3187e1ade6b348f2949579",
+        "nativeviews/behavior_test.v": "f7c0327086811b3da1207a1a69ed6368f7cbd51de37a02eb683af36977032788",
+        "nativeviews/focus.v": "69fcda5c1461c035a8a402d5c765a99ff3e833410842a6cba5a327c36191abff",
+        "nativeviews/keyboard.v": "3c5f6db705b1f310f43ab18beae5c260433e751b3b1c356e8a13d2cbc9e92dde",
+        "nativeviews/layout.v": "a216e01c586d22e1eca4e59571ee0e3a7ddccd759ca1b23e081a3e915e8bca8b",
+        "nativeviews/model.v": "ccd91b4dc6a1753724e74a24f5fd1eb4b049eca0b81f9663d18ce7ec1649db87",
+        "nativeviews/ownership.v": "b9d9ff4499835eba2ae16048bbe8428ae8db40f080e81b8ea3ed99abca89d69f",
+        "nativeviews/pointer.v": "6f8a398fef82b8015c058d1d534fbd4d92a775bb51ba39d6983f8e3f49ab6d3e",
+        "nativeviews/source_comments.v": "5f8cfc3994ec83c0496160fbb5e894176a3fb71d600f27e8449e768c970b39b0",
+        "nativeviews/types.v": "05bd2701762c773f0e1e6b082d15344a5587cea72b593d2388cf9155d7f521c1",
+        "docs/nativeviews_adapters.md": "639af6d219d246efbca7724e740119ee17b01ce2619b32debf23591b583c01a6"
+      },
+      "source_map": "docs/nativeviews_translation.json",
+      "adapter_guide": "docs/nativeviews_adapters.md"
+    },
+    {
+      "rank": 195,
+      "module": "cosmictext",
+      "source_path": "crates/gpui_wgpu/src/cosmic_text_system.rs",
+      "source_blob": "eafe97442b7e98a54481db236017b1912dec18c3",
+      "production_functions": 49,
+      "production_comment_tokens": 40,
+      "production_comment_lines": 40,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 7,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_font_family_selection_features_and_nested_owners",
+        "test_fallback_spans_keep_graphemes_and_return_to_primary_for_ascii",
+        "test_separator_segments_preserve_offsets_positions_and_merge_runs",
+        "test_missing_reports_deduplicate_graphemes_and_classify_runs",
+        "test_raster_cache_sources_offsets_swizzle_and_mask_expansion",
+        "test_native_fallback_resolution_emoji_skip_and_fontkit_branch",
+        "test_missing_sink_is_called_and_its_arc_releases_with_the_state"
+      ],
+      "normal_compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+      "sanitizers": {
+        "address": "passed",
+        "undefined_behavior": "not run",
+        "compiler_revision": "ec332e490be962418b1a9fabb43b1f763f8171a1",
+        "leak_detection": false
+      },
+      "validated_files_sha256": {
+        "cosmictext/behavior_test.v": "cd18376d84aa6a12925e1fc09aae2780ef39070c33084babe1aaf0674fde52b2",
+        "cosmictext/font.v": "aaa3455f0a1cb9d7cbc8882a38cb012467fed31195640060d8e20380c2e0f94b",
+        "cosmictext/layout.v": "f02e440fc6f89847daa12ef31e8fe1eda3ed532ad803535a0187476b6db137f2",
+        "cosmictext/missing_host.v": "648b57e4972f8e1c2bceefba6073994076653915848c7f34c201945d5e8bea52",
+        "cosmictext/ownership.v": "b4e95f7059c9948ee98b48f95fe4ed83c3835b434079171eee8d49a4ecd91084",
+        "cosmictext/raster.v": "1c36d2f7fcc79ee79258f8f876a00a943e79fe0fa6f9aa3dd39eb9ca63bf0d95",
+        "cosmictext/source_comments.v": "3eeebbce8188af9e2f3e3981614d4d15917ab9c932e99a891029545430301e62",
+        "cosmictext/spans.v": "652bbdcd1fcbff6ccbb918c47467af7049c323db1121e066b245b73725455d3e",
+        "cosmictext/system.v": "d5f75fac5571a9179ff37f97ca82c5a35534b54a7ee190c8d3ed29e2f5da00e0",
+        "cosmictext/types.v": "ac2db523410954b27a2510cf6eeb9d60a2f65fa4f72f7c732934d656f6ef3843"
+      },
+      "source_map": "docs/cosmictext_translation.json",
+      "adapter_guide": "docs/cosmictext_adapters.md"
+    }
+  ],
+  "totals": {
+    "production_modules_passed": 10,
+    "behavior_groups_passed": 82,
+    "asan_groups_passed": 82,
+    "ubsan_groups_passed": 31,
+    "source_audits_passed": 10,
+    "ownership_rejections_passed": 3
+  },
+  "combined_native": {
+    "source": "examples/top200_after150_batch2/main.v",
+    "status": "passed",
+    "no_skip_unused": true,
+    "compile_exit_code": 0,
+    "run_exit_code": 0,
+    "output": "top200 after150 batch2: combined ownership checks passed",
+    "flags": [
+      "-ownership",
+      "-nocache",
+      "-W",
+      "-gc",
+      "none",
+      "-enable-globals",
+      "-cc",
+      "gcc",
+      "-no-parallel",
+      "-no-skip-unused"
+    ],
+    "source_sha256": "28be380623537b418de72c51bd1d41d5f99b9c538db5b5aa24d205450517ec42"
+  },
+  "ownership_rejections": {
+    "status": "passed",
+    "script": "scripts/check_top200_after150_batch2_ownership.py",
+    "compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
+    "cases": [
+      {
+        "case": "selection_collection_move",
+        "expected": "use of moved value",
+        "rejected": true
+      },
+      {
+        "case": "selection_slice_borrow_escape",
+        "expected": "cannot return a reference",
+        "rejected": true
+      },
+      {
+        "case": "pull_runtime_move",
+        "expected": "use of moved value",
+        "rejected": true
+      }
+    ],
+    "unrelated_diagnostics_accepted": false
+  },
+  "source_audit": {
+    "status": "passed",
+    "script": "scripts/audit_top200_after150_batch2.py",
+    "record": "docs/top200_after150_batch2_source_audit.json",
+    "checks": [
+      "rank after150 and exact ranked path",
+      "pinned Git source blob",
+      "complete production function mapping and V target symbol presence",
+      "complete real comment ledger and preserved text",
+      "six complete SQL strings and hashes"
+    ]
+  },
+  "publication_commits": [
+    {
+      "sha": "cea652afb488721e52a41eb71fb77678d78c8c53",
+      "purpose": "Reserve ten previously untranslated sources after rank150"
+    },
+    {
+      "sha": "2fcd206064ca27be07b13029eb12b6b7fdc182af",
+      "purpose": "Rank171 selections collection"
+    },
+    {
+      "sha": "8f84c29d9b07b132f6f0f566ddba4821c1d588ca",
+      "purpose": "Ranks164 and180 threads archive and Node runtime"
+    },
+    {
+      "sha": "4155807925a74646810d1557cf5b800370d974d0",
+      "purpose": "Rank158 Copilot Chat"
+    },
+    {
+      "sha": "44cad6e06be723b2d410ced6b3a8993fbfd6c618",
+      "purpose": "Rank172 pull examples and Node UTF-8 diagnostics"
+    },
+    {
+      "sha": "461da16b6f811f1c5f1146098d66705b84c50dd9",
+      "purpose": "Ranks188 and195 title bar and Cosmic text"
+    },
+    {
+      "sha": "5d66e40852ed4e10d2fa7ac407945ee934476973",
+      "purpose": "Example aggregation prompt-owner release regression"
+    },
+    {
+      "sha": "fbce3977fd9e1c5b93f13011052cbbca4432d136",
+      "purpose": "Rank169 inline prompt editor"
+    },
+    {
+      "sha": "40b5367eabee1809fc409ace6d2bc7ab96138481",
+      "purpose": "Rank183 Copilot client and Chat payload destruction"
+    },
+    {
+      "sha": "8d31e465556761dd764307a01471b64fc8aa3e84",
+      "purpose": "Rank194 macOS native views"
+    },
+    {
+      "sha": "19a25a1378eb6127185272326bf25b8a6593fd47",
+      "purpose": "Reproducible ownership gates and all-ten-module integration example"
+    }
+  ],
+  "validation_limits": [
+    "Missing native GPUI/AppKit/text/provider/HTTP/executor and sibling services are typed adapter boundaries. Deterministic fixtures supply those services; this does not claim a fully running native Zed application.",
+    "All final production and normal behavior builds use unmodified compiler8720624. ASan/UBSan compiler revisions are recorded per module: pull examples and native views use8720624; the other eight modules useec332e4.",
+    "Sanitizers disable leak detection. Exact retained-owner counters and Weak expiration additionally test selected resource graphs; no global leak-free claim is made.",
+    "Coverage counts unique ranked Rust sources. Validation in this report covers these ten ports, not the entire repository."
+  ]
+}
