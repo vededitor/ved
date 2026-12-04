@@ -29,7 +29,9 @@ borrowed parent; it leaves the parent intact under V ownership inference.
 `JsonValue` stores validated serialized JSON. Its accessors borrow the owner and
 return independent fields or arrays; this avoids sharing mutable tree storage.
 The representation preserves JSON values, rather than preserving insignificant
-whitespace or object member order. Rust's `Result<Option<T>>` is lowered to a
+whitespace or object member order. Numeric tokens retain their exact bytes:
+large integers remain exact, float/exponent indices are rejected, and ordinary
+`_type` object keys stay provider data. Rust's `Result<Option<T>>` is lowered to a
 result containing an optional payload because V does not accept `!?T` syntax.
 
 The source's `entry` method returns an exclusive reference into its call array.
@@ -73,9 +75,9 @@ responsibilities, so this module alone is not an editor or a provider client.
 
 ## Validation
 
-Current unmodified V `0.5.2 94e0969` (source
-`94e0969dbedad6922644123ceaf18ee55919e719`) compiles every production
-declaration with `-ownership -W -gc none -no-skip-unused -shared`. All ten
+Initial validation used unmodified V `0.5.2 94e0969` (source
+`94e0969dbedad6922644123ceaf18ee55919e719`) to compile every production
+declaration with `-ownership -W -gc none -no-skip-unused -shared`. All 14
 focused behavior groups pass both normally and under AddressSanitizer plus
 UndefinedBehaviorSanitizer. Leak detection is disabled because upstream V
 standard-library allocations are outside this module's cleanup contract.

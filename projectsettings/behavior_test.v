@@ -81,9 +81,12 @@ fn (mut h FixtureHost) convert_vscode(_ LocalSettingsKind, _ &string, _ &string)
 }
 
 fn (mut h FixtureHost) local_settings(_ u64) []SnapshotSetting {
-	return [SnapshotSetting{ path: '', content: json2.Any(map[string]json2.Any{
-		'tab_size': json2.Any(4)
-	}) }]
+	return [SnapshotSetting{
+		path:    ''
+		content: json2.Any(map[string]json2.Any{
+			'tab_size': json2.Any(4)
+		})
+	}]
 }
 
 fn (mut h FixtureHost) local_editorconfig(_ u64) []SettingUpdate {
@@ -104,9 +107,11 @@ fn test_trust_queue_editorconfig_exemption_and_replay() {
 	mut host := FixtureHost{}
 	mut observer := fixture_observer(mut host)
 	tree := WorktreeInfo{ id: 1, absolute_path: '/repo' }
-	updates := [SettingUpdate{ path: SettingsPath{}, kind: .settings, content: '{"a":1}' },
+	updates := [
+		SettingUpdate{ path: SettingsPath{}, kind: .settings, content: '{"a":1}' },
 		SettingUpdate{ path: SettingsPath{ path: '.zed' }, kind: .tasks, content: '[]' },
-		SettingUpdate{ path: SettingsPath{}, kind: .editorconfig, content: 'root=true' }]
+		SettingUpdate{ path: SettingsPath{}, kind: .editorconfig, content: 'root=true' },
+	]
 	observer.update_settings(&tree, updates, false, mut host)
 	assert host.trust_checks == 1
 	assert host.applied.len == 1
@@ -135,11 +140,14 @@ fn test_collab_bypass_and_invalid_outside_paths() {
 }
 
 fn test_local_path_classification_and_removal() {
-	mut host := FixtureHost{ trusted: true, files: {
-		'/repo/.zed/settings.json': '{}'
-		'/repo/.vscode/tasks.json': '{}'
-		'/repo/.editorconfig':      'root=true'
-	} }
+	mut host := FixtureHost{
+		trusted: true
+		files:   {
+			'/repo/.zed/settings.json': '{}'
+			'/repo/.vscode/tasks.json': '{}'
+			'/repo/.editorconfig':      'root=true'
+		}
+	}
 	mut observer := fixture_observer(mut host)
 	tree := WorktreeInfo{ id: 1, absolute_path: '/repo' }
 	changes := [ChangedPath{ path: '.zed/settings.json', change: .updated },
@@ -217,4 +225,27 @@ fn test_from_settings_normalizes_optional_defaults_and_interval_floor() {
 	assert settings.diagnostics.inline.max_severity == ?DiagnosticSeverity(.hint)
 	timestamp := Timestamp{ year: 2026, month: 12, day: 4, hour: 8, minute: 9 }
 	assert settings.git.date_format.format(timestamp, mut dates) == ?string('2026-12-04 08:09')
+}
+
+fn test_context_server_json_preserves_numbers_and_rejects_invalid_required_fields() {
+	text := '{"source":"extension","settings":{"integer":9007199254740993,"maximum":18446744073709551615,"fraction":1.0,"_type":"ordinary-key"}}'
+	settings := context_server_from_json(&text) or { panic(err) }
+	assert settings.settings_json == '{"integer":9007199254740993,"maximum":18446744073709551615,"fraction":1.0,"_type":"ordinary-key"}'
+	roundtrip := context_server_to_json(&settings)
+	again := context_server_from_json(&roundtrip) or { panic(err) }
+	assert again.settings_json == settings.settings_json
+	null_settings := '{"source":"extension","settings":null}'
+	assert (context_server_from_json(&null_settings) or { panic(err) }).settings_json == 'null'
+	for invalid in [
+		'{"source":"extension"}',
+		'{"source":"extension","settings":{},"enabled":null}',
+		'{"source":"extension","settings":{},"enabled":"true"}',
+		'{"source":"extension","settings":{},"remote":null}',
+		'{"source":"http"}',
+		'{"source":"http","url":"https://example.invalid","oauth":{}}',
+	] {
+		if _ := context_server_from_json(&invalid) {
+			assert false, 'invalid context-server settings accepted: ${invalid}'
+		}
+	}
 }

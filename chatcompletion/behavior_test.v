@@ -192,3 +192,74 @@ fn test_lazy_stream_keeps_state_across_errors() {
 	assert ok_event(&third).stop_reason == .end_turn
 	assert stream.next() == none
 }
+
+fn test_json_numbers_retain_exact_lexemes_at_every_depth() {
+	for raw in ['9007199254740993', '18446744073709551615', '-9223372036854775808', '1.0', '1e0',
+		'-0.0', '0.12345678901234567890'] {
+		value := json_value(raw.clone())
+		assert value.text == raw
+	}
+	raw := '{"_type":"provider","nested":[{"index":9007199254740993,"value":18446744073709551615},{"negative":-9223372036854775808,"fraction":1.0000000000000001}]}'
+	value := json_value(raw.clone())
+	fields := value.object() or { panic(err) }
+	assert fields['_type'].as_string() or { '' } == 'provider'
+	items := fields['nested'].array() or { panic(err) }
+	first := items[0].object() or { panic(err) }
+	assert first['index'].as_u64() or { 0 } == u64(9007199254740993)
+	assert first['value'].as_u64() or { 0 } == u64(18446744073709551615)
+	second := items[1].object() or { panic(err) }
+	assert second['negative'].text == '-9223372036854775808'
+	assert second['fraction'].text == '1.0000000000000001'
+	assert json_value(value.text.clone()).text == value.text
+}
+
+fn test_wire_numbers_keep_integer_boundaries_and_reject_float_indices() {
+	for index in ['1.0', '1e0', '-1.0', '9223372036854775808'] {
+		raw := '{"choices":[{"delta":{"tool_calls":[{"index":${index}}]}}]}'
+		if _ := decode_response(&raw) {
+			assert false, raw
+		}
+	}
+	for index in ['1.0', '1e0', '4294967296'] {
+		raw := '{"choices":[{"index":${index}}]}'
+		if _ := decode_response(&raw) {
+			assert false, raw
+		}
+	}
+	value := wire('{"choices":[{"delta":{"tool_calls":[{"index":9007199254740993}]}}],"usage":{"prompt_tokens":18446744073709551615,"completion_tokens":9007199254740993}}')
+	delta := value.choices[0].delta or { panic('delta') }
+	calls := delta.tool_calls or { panic('calls') }
+	assert calls[0].index or { 0 } == u64(9007199254740993)
+	usage := value.usage or { panic('usage') }
+	assert usage.prompt_tokens or { 0 } == u64(18446744073709551615)
+	assert usage.completion_tokens or { 0 } == u64(9007199254740993)
+	raw := '{"error":{"message":"numeric code","code":9007199254740993}}'
+	response := decode_response(&raw) or { panic(err) }
+	problem := response.error or { panic('error') }
+	assert problem.code or { '' } == '9007199254740993'
+}
+
+fn test_reasoning_indices_above_float_precision_do_not_merge() {
+	mut accumulator := ReasoningDetailsAccumulator{}
+	_ := accumulator.push(json_value('[{"index":9007199254740992,"text":"first"}]'))
+	result := accumulator.push(json_value('[{"index":9007199254740993,"text":"second"}]')) or { panic('details') }
+	items := result.array() or { panic(err) }
+	assert items.len == 2
+	first := items[0].object() or { panic(err) }
+	second := items[1].object() or { panic(err) }
+	assert first['text'].as_string() or { '' } == 'first'
+	assert second['text'].as_string() or { '' } == 'second'
+}
+
+fn test_json_validation_retains_string_escapes_and_rejects_bad_structure() {
+	value := json_value(r'{"path":"a\\b\"c","unicode":"\u2764","nested":[true,false,null,{"value":2}]}')
+	fields := value.object() or { panic(err) }
+	assert fields['path'].as_string() or { '' } == 'a\\b"c'
+	assert fields['unicode'].as_string() or { '' } == '❤'
+	for raw in ['', '[1,]', '{"a":1,}', '{"a" 1}', '[1 2]', '1 2', '01', '1.', '1e', '1e999',
+		'truefalse', '"unterminated', r'"\x"', '{"a":1}junk'] {
+		if _ := parse_json(&raw) {
+			assert false, raw
+		}
+	}
+}

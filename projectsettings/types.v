@@ -60,7 +60,7 @@ pub fn (settings &GlobalLspSettings) get_request_timeout() Duration {
 
 pub struct OAuthClientSettings implements IClone {
 pub:
-	client_id     string
+	client_id     string @[required]
 	client_secret ?string
 }
 
@@ -570,37 +570,43 @@ pub fn from_settings(content &SettingsContent, mut host DateHost) ProjectSetting
 	}
 }
 
+struct ContextServerHeader {
+	source  string @[required]
+	enabled bool = true
+}
+
+struct ContextServerRemote {
+	remote bool
+}
+
+struct ExtensionSettingsWire {
+	remote   bool
+	settings string @[raw; required]
+}
+
 pub fn context_server_from_json(text &string) !ContextServerSettings {
-	object := json2.decode[map[string]json2.Any](text)!
-	source := object['source'] or { return error('missing context server source') }
-	if source !is string { return error('context server source must be a string') }
-	mut enabled := true
-	if value := object['enabled'] {
-		if value is bool { enabled = value } else { return error('enabled must be boolean') }
-	}
-	mut remote := false
-	if value := object['remote'] {
-		if value is bool { remote = value } else { return error('remote must be boolean') }
-	}
-	match source {
+	header := json2.decode[ContextServerHeader](text, strict: true)!
+	match header.source {
 		'stdio' {
-			command := json2.decode[ContextServerCommand](text)!
-			return ContextServerSettings{ source: .stdio, enabled_flag: enabled, remote: remote, command: command }
+			remote := json2.decode[ContextServerRemote](text, strict: true)!
+			command := json2.decode[ContextServerCommand](text, strict: true)!
+			return ContextServerSettings{ source: .stdio, enabled_flag: header.enabled, remote: remote.remote, command: command }
 		}
 		'extension' {
-			settings := object['settings'] or { return error('missing extension settings') }
-			return ContextServerSettings{ source: .extension, enabled_flag: enabled, remote: remote, settings_json: json2.encode(settings) }
+			// Raw JSON retains serde_json::Value integer precision and arbitrary keys.
+			settings := json2.decode[ExtensionSettingsWire](text, strict: true)!
+			return ContextServerSettings{ source: .extension, enabled_flag: header.enabled, remote: settings.remote, settings_json: settings.settings }
 		}
 		'http' {
-			data := json2.decode[HttpContent](text)!
-			return ContextServerSettings{ source: .http, enabled_flag: enabled, url: data.url, headers: data.headers, timeout: data.timeout, oauth: data.oauth }
+			data := json2.decode[HttpContent](text, strict: true)!
+			return ContextServerSettings{ source: .http, enabled_flag: header.enabled, url: data.url, headers: data.headers, timeout: data.timeout, oauth: data.oauth }
 		}
-		else { return error('unknown context server source: ${source}') }
+		else { return error('unknown context server source: ${header.source}') }
 	}
 }
 
 struct HttpContent {
-	url     string
+	url     string @[required]
 	headers map[string]string
 	timeout ?u64
 	oauth   ?OAuthClientSettings
