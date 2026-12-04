@@ -147,3 +147,23 @@ fn test_invalid_excerpt_and_removed_buffers_drop_actions_and_blocks() {
 	assert editor.state.blocks.len == 0
 	assert editor.state.resolve_task == none
 }
+
+fn test_locations_require_fields_and_preserve_lsp_utf16_coordinates() {
+	text := '[{"uri":"file:///a.rs","range":{"start":{"line":2,"character":4},"end":{"line":3,"character":9}}}]'
+	locations := decode_locations(&text) or { panic(err) }
+	assert locations.len == 1
+	assert locations[0].range.start.line == 2
+	assert locations[0].range.start.character == 4
+	assert locations[0].range.end.line == 3
+	assert locations[0].range.end.character == 9
+	for invalid in [
+		'[{"uri":"file:///a.rs"}]',
+		'[{"range":{"start":{"line":0,"character":0},"end":{"line":0,"character":0}}}]',
+		'[{"uri":"file:///a.rs","range":{"start":{"line":"0","character":0},"end":{"line":0,"character":0}}}]',
+		'[{"uri":"file:///a.rs","range":{"start":{"line":-1,"character":0},"end":{"line":0,"character":0}}}]',
+	] {
+		mut rejected := false
+		decode_locations(&invalid) or { rejected = true }
+		assert rejected
+	}
+}

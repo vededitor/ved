@@ -198,6 +198,7 @@ pub fn run_resolves(batch ResolveBatch, mut editor Editor, host &Host) {
 	mut pending := batch
 	for {
 		completed := host.next_resolve(mut pending) or { break }
+		if !completed.has_action { continue }
 		target := pending.editor.upgrade() or { continue }
 		if !arc.ptr_eq(&target, &editor.identity) { continue }
 		if !editor.enabled { continue }

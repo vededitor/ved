@@ -15,7 +15,8 @@ pub:
 	buffer fn (&Editor, u64) ?arc.Arc[NativeResource] = missing_buffer
 	language_name fn (&Editor, u64) ?string = missing_language
 	path_style fn (&NativeResource) int = missing_path_style
-	client_command fn (u64, &string, &[]string, int) ?ClientCommand = missing_client_command
+	workspace_project fn (&NativeResource) arc.Arc[NativeResource] = missing_workspace_project
+	client_command fn (&NativeResource, u64, &string, &[]string, int) ?ClientCommand = missing_client_command
 	task_id_base fn (&TaskSource) string = missing_task_id_base
 	resolve_task fn (&TaskTemplate, &string, &TaskContext) ?ResolvedTask = missing_resolve_task
 	runnable_key fn (&Editor, u64, u64) ?RunnableKey = missing_runnable_key
@@ -60,7 +61,8 @@ fn missing_offset(_ &Snapshot, _ Anchor) u64 { panic('codelens: implement Host.b
 fn missing_buffer(_ &Editor, _ u64) ?arc.Arc[NativeResource] { panic('codelens: implement Host.buffer') }
 fn missing_language(_ &Editor, _ u64) ?string { panic('codelens: implement Host.language_name') }
 fn missing_path_style(_ &NativeResource) int { panic('codelens: implement Host.path_style') }
-fn missing_client_command(_ u64, _ &string, _ &[]string, _ int) ?ClientCommand { panic('codelens: implement Host.client_command') }
+fn missing_workspace_project(_ &NativeResource) arc.Arc[NativeResource] { panic('codelens: implement Host.workspace_project') }
+fn missing_client_command(_ &NativeResource, _ u64, _ &string, _ &[]string, _ int) ?ClientCommand { panic('codelens: implement Host.client_command') }
 fn missing_task_id_base(_ &TaskSource) string { panic('codelens: implement Host.task_id_base') }
 fn missing_resolve_task(_ &TaskTemplate, _ &string, _ &TaskContext) ?ResolvedTask { panic('codelens: implement Host.resolve_task') }
 fn missing_runnable_key(_ &Editor, _ u64, _ u64) ?RunnableKey { panic('codelens: implement Host.runnable_key') }

@@ -242,6 +242,7 @@ pub:
 
 pub struct ResolveCompletion implements IClone {
 pub:
+	has_action bool = true
 	buffer_id u64
 	lens_id u64
 	action CodeAction
@@ -279,8 +280,10 @@ pub:
 	render RenderBlock
 }
 
-pub struct RenderStyle implements Copy {
+pub struct RenderStyle implements IClone {
 pub:
+	font_id u64
+	font_owners []arc.Arc[NativeResource]
 	font_size_pixels f32
 	em_width f32
 	has_code_lens_foreground bool
@@ -291,6 +294,8 @@ pub:
 
 pub struct RenderChild implements IClone {
 pub:
+	font_id u64
+	font_owners []arc.Arc[NativeResource]
 	id int
 	title string
 	is_separator bool

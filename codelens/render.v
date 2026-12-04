@@ -73,6 +73,8 @@ pub fn (renderer &RenderBlock) render(block_id u64, style RenderStyle) RenderedL
 			children << RenderChild{
 				title: code_lens_separator
 				is_separator: true
+				font_id: style.font_id
+				font_owners: clone_font_owners(&style.font_owners)
 				font_size_pixels: font_size
 				color: color
 			}
@@ -80,6 +82,8 @@ pub fn (renderer &RenderBlock) render(block_id u64, style RenderStyle) RenderedL
 		clickable := item.title != none
 		children << RenderChild{
 			id: rendered_count
+			font_id: style.font_id
+			font_owners: clone_font_owners(&style.font_owners)
 			title: title.get().clone()
 			font_size_pixels: font_size
 			color: color
@@ -113,7 +117,13 @@ pub fn (renderer &RenderBlock) click(item_index int, mut editor Editor, host &Ho
 	action := item.action.clone()
 	workspace := editor.workspace or { return }
 	if try_handle_client_command(&action, mut editor, &workspace, host) { return }
-	project := editor.project or { return }
+	project := host.workspace_project(workspace.get())
 	buffer := host.buffer(&editor, action.range.start.buffer_id) or { return }
 	host.apply_code_action(project.get(), buffer.get(), action, true)
+}
+
+fn clone_font_owners(owners &[]arc.Arc[NativeResource]) []arc.Arc[NativeResource] {
+	mut result := []arc.Arc[NativeResource]{cap: owners.len}
+	for i in 0 .. owners.len { result << owners[i].clone() }
+	return result
 }

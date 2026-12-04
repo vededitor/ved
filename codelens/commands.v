@@ -6,8 +6,9 @@ import sync.arc
 
 pub fn try_handle_client_command(action &CodeAction, mut editor Editor, workspace &arc.Arc[NativeResource], host &Host) bool {
 	command := action.command or { return false }
+	project := host.workspace_project(workspace.get())
 	path_style := host.path_style(workspace.get())
-	mut client := host.client_command(action.server_id, &command.command, &command.arguments, path_style)
+	mut client := host.client_command(project.get(), action.server_id, &command.command, &command.arguments, path_style)
 	if client == none {
 		if command.command in ['editor.action.showReferences', 'editor.action.goToLocations', 'editor.action.peekLocations'] {
 			client = ClientCommand{kind: .show_locations}
@@ -59,7 +60,7 @@ pub fn complete_scheduled_task(completion TaskCompletion, status RunnableTaskSta
 
 pub fn try_show_references(arguments &[]string, action &CodeAction, mut editor Editor, host &Host) bool {
 	if arguments.len < 3 { return false }
-	locations := json2.decode[[]Location](arguments[2]) or { return false }
+	locations := decode_locations(&arguments[2]) or { return false }
 	if locations.len == 0 { return false }
 	entry := host.navigation_entry(&editor, host.newest_selection_head(&editor))
 	mut links := []HoverLink{cap: locations.len}
@@ -68,4 +69,44 @@ pub fn try_show_references(arguments &[]string, action &CodeAction, mut editor E
 	}
 	host.navigate(mut editor, links, entry, false)
 	return true
+}
+
+struct WirePosition {
+	line ?u32
+	character ?u32
+}
+struct WireRange {
+	start ?WirePosition
+	end ?WirePosition
+}
+struct WireLocation {
+	uri ?string
+	range ?WireRange
+}
+
+// serde_json requires every Location/Range/Position field. Optional wire fields
+// distinguish omission from valid zero coordinates; strict decoding rejects
+// coercions such as quoted numeric positions.
+fn decode_locations(encoded &string) ![]Location {
+	wire := json2.decode[[]WireLocation](*encoded, strict: true)!
+	mut locations := []Location{cap: wire.len}
+	for i in 0 .. wire.len {
+		location := &wire[i]
+		uri := location.uri or { return error('missing location uri') }
+		range := location.range or { return error('missing location range') }
+		start := range.start or { return error('missing range start') }
+		end := range.end or { return error('missing range end') }
+		start_line := start.line or { return error('missing start line') }
+		start_character := start.character or { return error('missing start character') }
+		end_line := end.line or { return error('missing end line') }
+		end_character := end.character or { return error('missing end character') }
+		locations << Location{
+			uri: uri.clone()
+			range: LocationRange{
+				start: LspPosition{line: start_line, character: start_character}
+				end: LspPosition{line: end_line, character: end_character}
+			}
+		}
+	}
+	return locations
 }

@@ -221,6 +221,7 @@ pub:
 	tooltip string
 	action Action
 	width_rems f64
+	focus []NativeHandle
 }
 
 pub enum ToolbarElementKind {
@@ -231,6 +232,7 @@ pub enum ToolbarElementKind {
 
 pub struct ToolbarElement implements IClone {
 pub:
+	id string
 	kind ToolbarElementKind
 	button Button
 	additions u32

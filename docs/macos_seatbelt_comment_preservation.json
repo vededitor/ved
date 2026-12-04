@@ -1,0 +1,3914 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_path": "crates/sandbox/src/macos_seatbelt.rs",
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! macOS Seatbelt sandbox integration.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 3,
+      "text": "//! This module is specifically about Apple's Seatbelt sandbox API — the",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "source_line": 4,
+      "text": "//! macOS-only kernel-level sandboxing framework, accessed via the",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "source_line": 5,
+      "text": "//! `sandbox-exec(1)` command-line tool and a Seatbelt-specific config",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "source_line": 6,
+      "text": "//! file (a Scheme-like policy language documented in Apple's",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "source_line": 7,
+      "text": "//! `sandbox.h` and the `sandbox-exec` man page).",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "source_line": 8,
+      "text": "//!",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 9,
+      "text": "//! The integration wraps a shell invocation by:",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "source_line": 10,
+      "text": "//!",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 11,
+      "text": "//! 1. Generating a Seatbelt config file (a string of Scheme-like rules)",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "source_line": 12,
+      "text": "//!    from the requested [`SandboxPermissions`].",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "source_line": 13,
+      "text": "//! 2. Writing it to a temporary file on disk (a [`SeatbeltConfigFile`],",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "source_line": 14,
+      "text": "//!    which cleans itself up when dropped).",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "source_line": 15,
+      "text": "//! 3. Returning the program/args needed to launch the original command",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "source_line": 16,
+      "text": "//!    under `sandbox-exec -f <config-path>`.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "source_line": 17,
+      "text": "//!",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 18,
+      "text": "//! Reads are permitted by default; writes are restricted to a caller-",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "source_line": 19,
+      "text": "//! provided list of directories; IP network access and unrestricted writes",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "source_line": 20,
+      "text": "//! must be opted into per command. Callers may separately allow specific",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "source_line": 21,
+      "text": "//! Unix domain sockets for local IPC; those do not permit sending packets to",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "source_line": 22,
+      "text": "//! other machines.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "source_line": 33,
+      "text": "/// Per-command relaxations of the default Seatbelt sandbox.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "source_line": 34,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 35,
+      "text": "/// All-false is the default, fully-sandboxed run. Setting any field",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "source_line": 36,
+      "text": "/// requires user approval before the command is launched.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "source_line": 37,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 38,
+      "text": "/// There are some baseline OS operations (e.g. arbitrary hardware access)",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "source_line": 39,
+      "text": "/// that are disallowed by Seatbelt's baseline policy regardless of these",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "source_line": 40,
+      "text": "/// flags; even with everything `true` here those operations stay denied.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "source_line": 41,
+      "text": "/// The only way to allow them is to skip the sandbox entirely (which this",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "source_line": 42,
+      "text": "/// module deliberately doesn't expose).",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "source_line": 45,
+      "text": "/// Network access policy for the command.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "source_line": 47,
+      "text": "/// With [`NetworkAccess::LocalhostPort`], whether the command may also",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "source_line": 48,
+      "text": "/// reach the system services for network configuration and TLS trust",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "source_line": 49,
+      "text": "/// evaluation. They run outside the sandbox, and `trustd` fetches URLs",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "source_line": 50,
+      "text": "/// named in certificates it is given, so they are a way around the proxy.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "source_line": 51,
+      "text": "/// [`NetworkAccess::All`] always includes them, and",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "source_line": 52,
+      "text": "/// [`NetworkAccess::None`] never does.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "source_line": 54,
+      "text": "/// Allow unrestricted filesystem writes.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "source_line": 58,
+      "text": "/// Network-access setting for a sandboxed command.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "source_line": 59,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 60,
+      "text": "/// The default ([`NetworkAccess::None`]) blocks all outbound network at the",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "source_line": 61,
+      "text": "/// Seatbelt layer. [`NetworkAccess::LocalhostPort`] confines the command to a",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "source_line": 62,
+      "text": "/// single loopback port — used to force all egress through the in-process",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "source_line": 63,
+      "text": "/// HTTP/HTTPS proxy that enforces a hostname allowlist (see the `http_proxy`",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "source_line": 64,
+      "text": "/// crate). [`NetworkAccess::All`] lifts the restriction entirely.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "source_line": 67,
+      "text": "/// All outbound network blocked.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "source_line": 70,
+      "text": "/// Outbound TCP allowed only to `localhost:<port>`. Used to confine",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "source_line": 71,
+      "text": "/// sandboxed commands to the in-process HTTP/HTTPS proxy.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "source_line": 73,
+      "text": "/// All outbound network allowed.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "source_line": 77,
+      "text": "/// A Seatbelt config file written to a temporary path on disk, suitable",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "source_line": 78,
+      "text": "/// for `sandbox-exec -f <path>`. The file is deleted when this is dropped.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "source_line": 79,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 80,
+      "text": "/// The config-file content is the Scheme-like Seatbelt policy language",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "source_line": 81,
+      "text": "/// (see `sandbox-exec(1)` and the comments in macOS's `sandbox.h`); it's",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "source_line": 82,
+      "text": "/// generated from a [`SandboxPermissions`] by [`generate_seatbelt_config`].",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "source_line": 84,
+      "text": "/// The temporary file containing the Seatbelt config.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "source_line": 85,
+      "text": "/// Kept alive so the file exists for the duration of the command.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "source_line": 87,
+      "text": "/// Path to the temporary config file on disk.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "source_line": 92,
+      "text": "/// Generate a Seatbelt config from `permissions` and write it to a",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "source_line": 93,
+      "text": "/// fresh temporary file.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "source_line": 94,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 95,
+      "text": "/// `writable_directories` lists every directory subtree where the",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "source_line": 96,
+      "text": "/// command is allowed to write when `permissions.allow_fs_write` is",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "source_line": 97,
+      "text": "/// false. Pass the project's worktree paths here — not the working",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "source_line": 98,
+      "text": "/// directory of the command, since that is model-controlled and would",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "source_line": 99,
+      "text": "/// let the model widen its own writable scope.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "source_line": 100,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 101,
+      "text": "/// `protected_paths` lists paths whose writes should be blocked even if they",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "source_line": 102,
+      "text": "/// fall under a writable directory. Contents remain readable.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "source_line": 103,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 104,
+      "text": "/// `protected_file_names` lists file names whose writes are blocked",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "source_line": 105,
+      "text": "/// wherever they appear (see [`ProtectedFileName`]).",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "source_line": 106,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 107,
+      "text": "/// `paths_disallowing_reads` lists subtrees the command may neither read",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "source_line": 108,
+      "text": "/// nor write; `paths_allowing_reads` lists subtrees that behave as if none",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "source_line": 109,
+      "text": "/// of those covered them. Where the two overlap, allowing wins.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "source_line": 110,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 111,
+      "text": "/// `allowed_unix_socket_paths` lists Unix domain sockets the command may",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "source_line": 112,
+      "text": "/// connect to for local IPC even when IP network access is otherwise",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "source_line": 113,
+      "text": "/// disabled. This does not permit sending packets to other machines.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "source_line": 114,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 115,
+      "text": "/// `allowed_tcp_ports` lists destination ports the command may open raw",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "source_line": 116,
+      "text": "/// outbound TCP connections to, on any host, when `permissions.network` is",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "source_line": 117,
+      "text": "/// [`NetworkAccess::LocalhostPort`]. It is ignored for the other modes.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "source_line": 151,
+      "text": "/// Wrap a process invocation so it runs under macOS's `sandbox-exec(1)`",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "source_line": 152,
+      "text": "/// with a Seatbelt config built from `permissions`.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 140
+        }
+      ]
+    },
+    {
+      "source_line": 153,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 154,
+      "text": "/// Returns the new program and arguments to execute, along with a",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "source_line": 155,
+      "text": "/// [`SeatbeltConfigFile`] that **must** be kept alive for the duration of",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "source_line": 156,
+      "text": "/// the command (the file is deleted when dropped, and `sandbox-exec` reads",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 144
+        }
+      ]
+    },
+    {
+      "source_line": 157,
+      "text": "/// it lazily when the child process starts up).",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "source_line": 158,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 159,
+      "text": "/// # Arguments",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "source_line": 160,
+      "text": "/// * `program` - The program to invoke (typically a shell, e.g. `\"/bin/sh\"`,",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "source_line": 161,
+      "text": "///   but anything that takes its arguments via `argv` works).",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "source_line": 162,
+      "text": "/// * `args` - The full argument list that would have been passed to",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 150
+        }
+      ]
+    },
+    {
+      "source_line": 163,
+      "text": "///   `program`.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 151
+        }
+      ]
+    },
+    {
+      "source_line": 164,
+      "text": "/// * `writable_directories` - Directory subtrees where the command is",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 152
+        }
+      ]
+    },
+    {
+      "source_line": 165,
+      "text": "///   allowed to write when `permissions.allow_fs_write` is false. Pass",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "source_line": 166,
+      "text": "///   the project's worktree paths here, not the working directory of the",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 154
+        }
+      ]
+    },
+    {
+      "source_line": 167,
+      "text": "///   command (the working directory is model-controlled, and using it as",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 155
+        }
+      ]
+    },
+    {
+      "source_line": 168,
+      "text": "///   the writable scope would let the model write outside the project).",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 156
+        }
+      ]
+    },
+    {
+      "source_line": 169,
+      "text": "/// * `protected_paths` - Paths whose writes should be denied even if they fall",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 157
+        }
+      ]
+    },
+    {
+      "source_line": 170,
+      "text": "///   under a writable directory. Contents remain readable.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 158
+        }
+      ]
+    },
+    {
+      "source_line": 171,
+      "text": "/// * `protected_file_names` - File names whose writes should be denied wherever",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 159
+        }
+      ]
+    },
+    {
+      "source_line": 172,
+      "text": "///   they appear (see [`ProtectedFileName`]). Contents remain readable.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "source_line": 173,
+      "text": "/// * `paths_disallowing_reads` - Subtrees the command may neither read nor write.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "source_line": 174,
+      "text": "/// * `paths_allowing_reads` - Subtrees that behave as if no path disallowing",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 162
+        }
+      ]
+    },
+    {
+      "source_line": 175,
+      "text": "///   reads covered them: readable, and writable where the write rules would",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 163
+        }
+      ]
+    },
+    {
+      "source_line": 176,
+      "text": "///   otherwise allow it.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 164
+        }
+      ]
+    },
+    {
+      "source_line": 177,
+      "text": "/// * `allowed_unix_socket_paths` - Unix domain sockets the command may",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 165
+        }
+      ]
+    },
+    {
+      "source_line": 178,
+      "text": "///   connect to for local IPC even when IP network access is otherwise",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 166
+        }
+      ]
+    },
+    {
+      "source_line": 179,
+      "text": "///   disabled. This does not permit sending packets to other machines.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 167
+        }
+      ]
+    },
+    {
+      "source_line": 180,
+      "text": "/// * `allowed_tcp_ports` - Destination ports the command may open raw outbound",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 168
+        }
+      ]
+    },
+    {
+      "source_line": 181,
+      "text": "///   TCP connections to, on any host, when `permissions.network` is",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 169
+        }
+      ]
+    },
+    {
+      "source_line": 182,
+      "text": "///   [`NetworkAccess::LocalhostPort`]. Ignored for the other modes.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 170
+        }
+      ]
+    },
+    {
+      "source_line": 183,
+      "text": "/// * `permissions` - Sandbox relaxations requested for this command.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 171
+        }
+      ]
+    },
+    {
+      "source_line": 184,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 185,
+      "text": "/// # Returns",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "source_line": 186,
+      "text": "/// A tuple of `(program, args, config_file)` where `config_file` must be",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 174
+        }
+      ]
+    },
+    {
+      "source_line": 187,
+      "text": "/// kept alive.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 175
+        }
+      ]
+    },
+    {
+      "source_line": 234,
+      "text": "/// Generate a Seatbelt config string that reads everywhere by default.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 242
+        }
+      ]
+    },
+    {
+      "source_line": 235,
+      "text": "/// Writes to each entry in `writable_directories` (typically the project's",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 243
+        }
+      ]
+    },
+    {
+      "source_line": 236,
+      "text": "/// worktree paths plus any per-command scratch directory the caller wants",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 244
+        }
+      ]
+    },
+    {
+      "source_line": 237,
+      "text": "/// allowed) and the standard `/dev/*` write targets are also allowed by",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 245
+        }
+      ]
+    },
+    {
+      "source_line": 238,
+      "text": "/// default. Writes to paths in `protected_paths` are denied even when they",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 246
+        }
+      ]
+    },
+    {
+      "source_line": 239,
+      "text": "/// would otherwise be writable; contents remain readable. The same holds for",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 247
+        }
+      ]
+    },
+    {
+      "source_line": 240,
+      "text": "/// any path whose final component matches one of `protected_file_names`.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 248
+        }
+      ]
+    },
+    {
+      "source_line": 241,
+      "text": "/// Paths in `paths_disallowing_reads` can be neither read nor written, except",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 249
+        }
+      ]
+    },
+    {
+      "source_line": 242,
+      "text": "/// inside `paths_allowing_reads`, which behave as if none of those covered",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 250
+        }
+      ]
+    },
+    {
+      "source_line": 243,
+      "text": "/// them. The directories above a protected path or a path disallowing reads",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 251
+        }
+      ]
+    },
+    {
+      "source_line": 244,
+      "text": "/// can't be renamed or removed, and a missing directory above a protected path",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 252
+        }
+      ]
+    },
+    {
+      "source_line": 245,
+      "text": "/// can't be created. Unix",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 253
+        }
+      ]
+    },
+    {
+      "source_line": 246,
+      "text": "/// domain socket paths in `allowed_unix_socket_paths` are reachable for local",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 254
+        }
+      ]
+    },
+    {
+      "source_line": 247,
+      "text": "/// IPC even when IP network access is otherwise blocked. This does not permit",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 255
+        }
+      ]
+    },
+    {
+      "source_line": 248,
+      "text": "/// sending packets to other machines. With [`NetworkAccess::LocalhostPort`],",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 256
+        }
+      ]
+    },
+    {
+      "source_line": 249,
+      "text": "/// raw outbound TCP to each of `allowed_tcp_ports` is also allowed, on any host.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 257
+        }
+      ]
+    },
+    {
+      "source_line": 250,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 251,
+      "text": "/// Network access and unrestricted filesystem writes must be requested via",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 259
+        }
+      ]
+    },
+    {
+      "source_line": 252,
+      "text": "/// [`SandboxPermissions`].",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 260
+        }
+      ]
+    },
+    {
+      "source_line": 253,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 254,
+      "text": "/// The returned string is the textual content to write to the",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 262
+        }
+      ]
+    },
+    {
+      "source_line": 255,
+      "text": "/// [`SeatbeltConfigFile`] passed to `sandbox-exec -f`.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 263
+        }
+      ]
+    },
+    {
+      "source_line": 266,
+      "text": "// These paths are already the canonical identities captured once, at",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 265
+        }
+      ]
+    },
+    {
+      "source_line": 267,
+      "text": "// validation time, inside each `HostFilesystemLocation` (resolving symlinks",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 266
+        }
+      ]
+    },
+    {
+      "source_line": 268,
+      "text": "// and, for a not-yet-created leaf, its existing parent). We deliberately do",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 267
+        }
+      ]
+    },
+    {
+      "source_line": 269,
+      "text": "// NOT re-canonicalize here: re-resolving a path at profile-generation time",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 268
+        }
+      ]
+    },
+    {
+      "source_line": 270,
+      "text": "// is the time-of-check-to-time-of-use hole this design closes. Use them",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 269
+        }
+      ]
+    },
+    {
+      "source_line": 271,
+      "text": "// verbatim as Seatbelt rule literals.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 270
+        }
+      ]
+    },
+    {
+      "source_line": 280,
+      "text": "// Unix socket literals are emitted verbatim too. Seatbelt matches a",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 273
+        }
+      ]
+    },
+    {
+      "source_line": 281,
+      "text": "// `remote unix-socket` literal against the resolved socket path, so only a",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 274
+        }
+      ]
+    },
+    {
+      "source_line": 282,
+      "text": "// canonical path ever matches.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 275
+        }
+      ]
+    },
+    {
+      "source_line": 366,
+      "text": "// Seatbelt applies the last matching rule, so each allow must follow the",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 278
+        }
+      ]
+    },
+    {
+      "source_line": 367,
+      "text": "// denies for allowing to win.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 279
+        }
+      ]
+    },
+    {
+      "source_line": 433,
+      "text": "// A path allowing reads is writable exactly where it would be if no path",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 301
+        }
+      ]
+    },
+    {
+      "source_line": 434,
+      "text": "// disallowing reads covered it: everywhere with unrestricted writes, otherwise where it overlaps a",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 302
+        }
+      ]
+    },
+    {
+      "source_line": 435,
+      "text": "// writable directory (whichever of the two is nested in the other).",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 303
+        }
+      ]
+    },
+    {
+      "source_line": 468,
+      "text": "// `subpath` already matches the path itself plus everything beneath it,",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 336
+        }
+      ]
+    },
+    {
+      "source_line": 469,
+      "text": "// so no redundant `literal` rule is needed.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 337
+        }
+      ]
+    },
+    {
+      "source_line": 479,
+      "text": "// Seatbelt checks the path at each access, so a rule for a path stops",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 340
+        }
+      ]
+    },
+    {
+      "source_line": 480,
+      "text": "// applying once a directory above it is renamed away: the content can be",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 341
+        }
+      ]
+    },
+    {
+      "source_line": 481,
+      "text": "// changed or read at its new location and the directory renamed back.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 342
+        }
+      ]
+    },
+    {
+      "source_line": 482,
+      "text": "// Renaming a directory away, removing it, and renaming another directory",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 343
+        }
+      ]
+    },
+    {
+      "source_line": 483,
+      "text": "// over it all check `file-write-unlink` on its path, so denying that pins",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 344
+        }
+      ]
+    },
+    {
+      "source_line": 484,
+      "text": "// every directory above a protected path or a path disallowing reads.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 345
+        }
+      ]
+    },
+    {
+      "source_line": 485,
+      "text": "// `literal` matches only the directory itself, so entries inside it stay",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 346
+        }
+      ]
+    },
+    {
+      "source_line": 486,
+      "text": "// creatable, renamable, and removable.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 347
+        }
+      ]
+    },
+    {
+      "source_line": 511,
+      "text": "// Where a directory above a protected path is missing, the command could",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 359
+        }
+      ]
+    },
+    {
+      "source_line": 512,
+      "text": "// supply it as a symlink, or as a directory prepared elsewhere and renamed",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 360
+        }
+      ]
+    },
+    {
+      "source_line": 513,
+      "text": "// into place, with content of its own choosing already at the protected",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 361
+        }
+      ]
+    },
+    {
+      "source_line": 514,
+      "text": "// path. `file-write-create` can't tell those from a new empty directory,",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 362
+        }
+      ]
+    },
+    {
+      "source_line": 515,
+      "text": "// so such a directory can't be created at all. A path disallowing reads",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 363
+        }
+      ]
+    },
+    {
+      "source_line": 516,
+      "text": "// needs no such rule: content supplied that way is the command's own.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 364
+        }
+      ]
+    },
+    {
+      "source_line": 528,
+      "text": "// Seatbelt applies the last matching rule, so these denies must follow the",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 369
+        }
+      ]
+    },
+    {
+      "source_line": 529,
+      "text": "// writable-path allows above. `file-write*` covers creating, writing,",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 370
+        }
+      ]
+    },
+    {
+      "source_line": 530,
+      "text": "// truncating, unlinking, renaming (source and destination), and creating",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 371
+        }
+      ]
+    },
+    {
+      "source_line": 531,
+      "text": "// hard or symbolic links.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 372
+        }
+      ]
+    },
+    {
+      "source_line": 554,
+      "text": "// Seatbelt rejects IP literals in `(remote tcp ...)` rules — it",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 384
+        }
+      ]
+    },
+    {
+      "source_line": 555,
+      "text": "// only accepts `*` or `localhost` as the host part. The runtime",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 385
+        }
+      ]
+    },
+    {
+      "source_line": 556,
+      "text": "// resolves correctly when the sandboxed process connects to",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 386
+        }
+      ]
+    },
+    {
+      "source_line": 557,
+      "text": "// `127.0.0.1:<port>`, so this is a syntactic constraint, not a",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 387
+        }
+      ]
+    },
+    {
+      "source_line": 558,
+      "text": "// routing one.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 388
+        }
+      ]
+    },
+    {
+      "source_line": 592,
+      "text": "// When outbound network is permitted at all, tools that do their own DNS",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 398
+        }
+      ]
+    },
+    {
+      "source_line": 593,
+      "text": "// resolution, TLS trust evaluation, and network-configuration lookups need a",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 399
+        }
+      ]
+    },
+    {
+      "source_line": 594,
+      "text": "// few more Mach services. Kept out of the base allowlist so a no-network",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 400
+        }
+      ]
+    },
+    {
+      "source_line": 595,
+      "text": "// command can't reach them. Still an allowlist (mirrors Codex's Seatbelt",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 401
+        }
+      ]
+    },
+    {
+      "source_line": 596,
+      "text": "// network policy) that excludes LaunchServices/launchd.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 402
+        }
+      ]
+    },
+    {
+      "source_line": 597,
+      "text": "//",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 598,
+      "text": "// These services run outside the sandbox with unrestricted network access.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 404
+        }
+      ]
+    },
+    {
+      "source_line": 599,
+      "text": "// `trustd` fetches the issuer and revocation URLs named in a certificate it",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 405
+        }
+      ]
+    },
+    {
+      "source_line": 600,
+      "text": "// is asked to evaluate, so a command confined to the proxy can still use it",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 406
+        }
+      ]
+    },
+    {
+      "source_line": 601,
+      "text": "// to send data to any host. A caller that needs the proxy's allowlist to",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 407
+        }
+      ]
+    },
+    {
+      "source_line": 602,
+      "text": "// hold therefore leaves them out.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 408
+        }
+      ]
+    },
+    {
+      "source_line": 661,
+      "text": "/// Escape a path for use in a Seatbelt config string.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 427
+        }
+      ]
+    },
+    {
+      "source_line": 662,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 663,
+      "text": "/// Seatbelt configs use a Scheme-like syntax where certain characters need",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 429
+        }
+      ]
+    },
+    {
+      "source_line": 664,
+      "text": "/// to be handled carefully.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 430
+        }
+      ]
+    },
+    {
+      "source_line": 672,
+      "text": "/// Escape text for use inside a double-quoted Seatbelt string literal.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 438
+        }
+      ]
+    },
+    {
+      "source_line": 677,
+      "text": "/// Build a regex matching any absolute path whose final component is `name`.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 443
+        }
+      ]
+    },
+    {
+      "source_line": 678,
+      "text": "///",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 5
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 11
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 13
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 20
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 31
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 34
+        },
+        {
+          "file": "macosseatbelt/types.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 258
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 261
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 403
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 428
+        },
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 444
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 18
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 47
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 53
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 56
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 59
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 63
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 67
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 141
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 146
+        },
+        {
+          "file": "macosseatbelt/native.c.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source_line": 679,
+      "text": "/// Every regex metacharacter is backslash-escaped so the name matches",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 445
+        }
+      ]
+    },
+    {
+      "source_line": 680,
+      "text": "/// literally. ASCII letters become classes such as `[eE]` because APFS is",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 446
+        }
+      ]
+    },
+    {
+      "source_line": 681,
+      "text": "/// case-insensitive by default and Seatbelt's regex has no case-insensitive",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 447
+        }
+      ]
+    },
+    {
+      "source_line": 682,
+      "text": "/// flag. Non-ASCII characters are not case-folded.",
+      "v_locations": [
+        {
+          "file": "macosseatbelt/policy.v",
+          "line": 448
+        }
+      ]
+    }
+  ]
+}
