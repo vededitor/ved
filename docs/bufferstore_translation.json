@@ -1,0 +1,868 @@
+{
+  "rank": 176,
+  "module": "bufferstore",
+  "source_path": "crates/project/src/buffer_store.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "b8a5e277d91a5d44d4a0a5760465d217a2f8d24b",
+  "production_ranges": [
+    [
+      1,
+      1942
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 104,
+      "rust": "eq",
+      "file": "bufferstore/types.v",
+      "symbols": [
+        "equals"
+      ]
+    },
+    {
+      "source_line": 115,
+      "rust": "wait_for_remote_buffer",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "wait_for_remote_buffer"
+      ],
+      "additional_targets": [
+        {
+          "file": "bufferstore/jobs.v",
+          "symbols": [
+            "execute",
+            "signal"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 136,
+      "rust": "save_remote_buffer",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "save_remote_buffer"
+      ],
+      "additional_targets": [
+        {
+          "file": "bufferstore/jobs.v",
+          "symbols": [
+            "execute"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 167,
+      "rust": "handle_create_buffer_for_peer",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "assemble_remote_buffer",
+        "assemble_remote_into",
+        "decode_state_file"
+      ]
+    },
+    {
+      "source_line": 261,
+      "rust": "incomplete_buffer_ids",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "incomplete_buffer_ids"
+      ]
+    },
+    {
+      "source_line": 268,
+      "rust": "deserialize_project_transaction",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "deserialize_project_transaction"
+      ],
+      "additional_targets": [
+        {
+          "file": "bufferstore/jobs.v",
+          "symbols": [
+            "deserialize_transaction",
+            "fill_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 305,
+      "rust": "open_buffer",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "remote_open_buffer"
+      ],
+      "additional_targets": [
+        {
+          "file": "bufferstore/jobs.v",
+          "symbols": [
+            "execute",
+            "wait_buffer"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 334,
+      "rust": "create_buffer",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "remote_create_buffer"
+      ],
+      "additional_targets": [
+        {
+          "file": "bufferstore/jobs.v",
+          "symbols": [
+            "execute"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 364,
+      "rust": "reload_buffers",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "remote_reload_buffers"
+      ],
+      "additional_targets": [
+        {
+          "file": "bufferstore/jobs.v",
+          "symbols": [
+            "execute"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 389,
+      "rust": "save_local_buffer",
+      "file": "bufferstore/local.v",
+      "symbols": [
+        "save_local_buffer",
+        "finish_local_save"
+      ]
+    },
+    {
+      "source_line": 458,
+      "rust": "subscribe_to_worktree",
+      "file": "bufferstore/local.v",
+      "symbols": [
+        "subscribe_to_worktree",
+        "worktree_added"
+      ]
+    },
+    {
+      "source_line": 473,
+      "rust": "local_worktree_entries_changed",
+      "file": "bufferstore/local.v",
+      "symbols": [
+        "local_worktree_entries_changed"
+      ]
+    },
+    {
+      "source_line": 492,
+      "rust": "local_worktree_entry_changed",
+      "file": "bufferstore/local.v",
+      "symbols": [
+        "local_worktree_entry_changed",
+        "file_for_entry",
+        "finish_refresh_entry"
+      ]
+    },
+    {
+      "source_line": 653,
+      "rust": "unloaded_ancestor_hides_path",
+      "file": "bufferstore/local.v",
+      "symbols": [
+        "unloaded_ancestor_hides_path"
+      ]
+    },
+    {
+      "source_line": 660,
+      "rust": "save_buffer",
+      "file": "bufferstore/local.v",
+      "symbols": [
+        "local_save_buffer"
+      ]
+    },
+    {
+      "source_line": 672,
+      "rust": "save_buffer_as",
+      "file": "bufferstore/local.v",
+      "symbols": [
+        "local_save_buffer_as"
+      ]
+    },
+    {
+      "source_line": 690,
+      "rust": "open_buffer",
+      "file": "bufferstore/local.v",
+      "symbols": [
+        "local_open_buffer",
+        "finish_local_open",
+        "load_local_buffer",
+        "build_loaded",
+        "new_missing_file"
+      ]
+    },
+    {
+      "source_line": 786,
+      "rust": "create_buffer",
+      "file": "bufferstore/local.v",
+      "symbols": [
+        "local_create_buffer"
+      ],
+      "additional_targets": [
+        {
+          "file": "bufferstore/jobs.v",
+          "symbols": [
+            "execute",
+            "set_buffer_language"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 811,
+      "rust": "reload_buffers",
+      "file": "bufferstore/local.v",
+      "symbols": [
+        "local_reload_buffers",
+        "finish_local_reload",
+        "fill_local_reload"
+      ]
+    },
+    {
+      "source_line": 837,
+      "rust": "init",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "source_line": 845,
+      "rust": "local",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "local"
+      ]
+    },
+    {
+      "source_line": 871,
+      "rust": "remote",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "remote"
+      ]
+    },
+    {
+      "source_line": 899,
+      "rust": "as_local_mut",
+      "file": "bufferstore/ownership.v",
+      "symbols": [
+        "as_local_mut"
+      ]
+    },
+    {
+      "source_line": 906,
+      "rust": "as_remote_mut",
+      "file": "bufferstore/ownership.v",
+      "symbols": [
+        "as_remote_mut"
+      ]
+    },
+    {
+      "source_line": 913,
+      "rust": "as_remote",
+      "file": "bufferstore/ownership.v",
+      "symbols": [
+        "as_remote"
+      ]
+    },
+    {
+      "source_line": 921,
+      "rust": "open_buffer",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "open_buffer"
+      ],
+      "additional_targets": [
+        {
+          "file": "bufferstore/jobs.v",
+          "symbols": [
+            "finish_open_load",
+            "shared_result"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 975,
+      "rust": "create_buffer",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "create_buffer"
+      ]
+    },
+    {
+      "source_line": 987,
+      "rust": "save_buffer",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "save_buffer"
+      ]
+    },
+    {
+      "source_line": 998,
+      "rust": "save_buffer_as",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "save_buffer_as"
+      ],
+      "additional_targets": [
+        {
+          "file": "bufferstore/jobs.v",
+          "symbols": [
+            "execute"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1019,
+      "rust": "did_change_buffer_file_path",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "did_change_buffer_file_path"
+      ]
+    },
+    {
+      "source_line": 1034,
+      "rust": "add_buffer",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "add_buffer",
+        "on_buffer_release"
+      ]
+    },
+    {
+      "source_line": 1088,
+      "rust": "buffers",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "buffers",
+        "append_buffers"
+      ]
+    },
+    {
+      "source_line": 1094,
+      "rust": "is_searchable",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "is_searchable"
+      ]
+    },
+    {
+      "source_line": 1098,
+      "rust": "loading_buffers",
+      "file": "bufferstore/ownership.v",
+      "symbols": [
+        "loading_buffers",
+        "loading_path",
+        "loading_task"
+      ]
+    },
+    {
+      "source_line": 1115,
+      "rust": "buffer_id_for_project_path",
+      "file": "bufferstore/ownership.v",
+      "symbols": [
+        "buffer_id_for_project_path"
+      ]
+    },
+    {
+      "source_line": 1119,
+      "rust": "get_by_path",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "get_by_path"
+      ]
+    },
+    {
+      "source_line": 1125,
+      "rust": "get",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "get"
+      ]
+    },
+    {
+      "source_line": 1129,
+      "rust": "get_existing",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "get_existing"
+      ]
+    },
+    {
+      "source_line": 1134,
+      "rust": "get_possibly_incomplete",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "get_possibly_incomplete"
+      ]
+    },
+    {
+      "source_line": 1141,
+      "rust": "buffer_version_info",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "buffer_version_info"
+      ]
+    },
+    {
+      "source_line": 1159,
+      "rust": "disconnected_from_host",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "disconnected_from_host"
+      ]
+    },
+    {
+      "source_line": 1179,
+      "rust": "shared",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "shared"
+      ]
+    },
+    {
+      "source_line": 1183,
+      "rust": "unshared",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "unshared"
+      ]
+    },
+    {
+      "source_line": 1188,
+      "rust": "discard_incomplete",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "discard_incomplete"
+      ]
+    },
+    {
+      "source_line": 1193,
+      "rust": "buffer_changed_file",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "buffer_changed_file"
+      ]
+    },
+    {
+      "source_line": 1222,
+      "rust": "on_buffer_event",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "on_buffer_event"
+      ]
+    },
+    {
+      "source_line": 1252,
+      "rust": "handle_update_buffer",
+      "file": "bufferstore/handlers.v",
+      "symbols": [
+        "handle_update_buffer"
+      ]
+    },
+    {
+      "source_line": 1282,
+      "rust": "register_shared_lsp_handle",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "register_shared_lsp_handle"
+      ]
+    },
+    {
+      "source_line": 1297,
+      "rust": "handle_synchronize_buffers",
+      "file": "bufferstore/handlers.v",
+      "symbols": [
+        "handle_synchronize_buffers",
+        "synchronize_into",
+        "finish_synchronize_ops"
+      ]
+    },
+    {
+      "source_line": 1385,
+      "rust": "handle_create_buffer_for_peer",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "handle_create_buffer_for_peer"
+      ]
+    },
+    {
+      "source_line": 1405,
+      "rust": "handle_update_buffer_file",
+      "file": "bufferstore/handlers.v",
+      "symbols": [
+        "handle_update_buffer_file"
+      ]
+    },
+    {
+      "source_line": 1465,
+      "rust": "handle_save_buffer",
+      "file": "bufferstore/handlers.v",
+      "symbols": [
+        "handle_save_buffer",
+        "finish_save_request",
+        "save_requested"
+      ]
+    },
+    {
+      "source_line": 1507,
+      "rust": "handle_close_buffer",
+      "file": "bufferstore/handlers.v",
+      "symbols": [
+        "handle_close_buffer"
+      ]
+    },
+    {
+      "source_line": 1533,
+      "rust": "handle_buffer_saved",
+      "file": "bufferstore/handlers.v",
+      "symbols": [
+        "handle_buffer_saved"
+      ]
+    },
+    {
+      "source_line": 1562,
+      "rust": "handle_buffer_reloaded",
+      "file": "bufferstore/handlers.v",
+      "symbols": [
+        "handle_buffer_reloaded"
+      ]
+    },
+    {
+      "source_line": 1597,
+      "rust": "reload_buffers",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "reload_buffers"
+      ]
+    },
+    {
+      "source_line": 1612,
+      "rust": "handle_reload_buffers",
+      "file": "bufferstore/handlers.v",
+      "symbols": [
+        "handle_reload_buffers"
+      ],
+      "additional_targets": [
+        {
+          "file": "bufferstore/jobs.v",
+          "symbols": [
+            "execute"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1636,
+      "rust": "create_buffer_for_peer",
+      "file": "bufferstore/handlers.v",
+      "symbols": [
+        "create_buffer_for_peer",
+        "finish_share",
+        "send_share_chunks"
+      ]
+    },
+    {
+      "source_line": 1711,
+      "rust": "forget_shared_buffers",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "forget_shared_buffers"
+      ]
+    },
+    {
+      "source_line": 1715,
+      "rust": "forget_shared_buffers_for",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "forget_shared_buffers_for"
+      ]
+    },
+    {
+      "source_line": 1719,
+      "rust": "is_shared",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "is_shared"
+      ]
+    },
+    {
+      "source_line": 1731,
+      "rust": "update_peer_id",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "update_peer_id"
+      ]
+    },
+    {
+      "source_line": 1737,
+      "rust": "has_shared_buffers",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "has_shared_buffers"
+      ]
+    },
+    {
+      "source_line": 1741,
+      "rust": "create_local_buffer",
+      "file": "bufferstore/local.v",
+      "symbols": [
+        "create_local_buffer"
+      ]
+    },
+    {
+      "source_line": 1780,
+      "rust": "deserialize_project_transaction",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "deserialize_project_transaction"
+      ],
+      "additional_targets": [
+        {
+          "file": "bufferstore/jobs.v",
+          "symbols": [
+            "deserialize_transaction",
+            "fill_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1794,
+      "rust": "wait_for_remote_buffer",
+      "file": "bufferstore/remote.v",
+      "symbols": [
+        "wait_for_remote_buffer"
+      ]
+    },
+    {
+      "source_line": 1807,
+      "rust": "serialize_project_transaction_for_peer",
+      "file": "bufferstore/handlers.v",
+      "symbols": [
+        "serialize_project_transaction_for_peer"
+      ]
+    },
+    {
+      "source_line": 1830,
+      "rust": "register_project_search_result_handle",
+      "file": "bufferstore/search.v",
+      "symbols": [
+        "register_project_search_result_handle"
+      ]
+    },
+    {
+      "source_line": 1840,
+      "rust": "register_ongoing_project_search",
+      "file": "bufferstore/search.v",
+      "symbols": [
+        "register_ongoing_project_search"
+      ]
+    },
+    {
+      "source_line": 1849,
+      "rust": "handle_find_search_candidates_cancel",
+      "file": "bufferstore/search.v",
+      "symbols": [
+        "handle_find_search_candidates_cancel"
+      ]
+    },
+    {
+      "source_line": 1864,
+      "rust": "handle_find_search_candidates_chunk",
+      "file": "bufferstore/search.v",
+      "symbols": [
+        "handle_find_search_candidates_chunk",
+        "finish_search_chunk"
+      ]
+    },
+    {
+      "source_line": 1908,
+      "rust": "upgrade",
+      "file": "bufferstore/ownership.v",
+      "symbols": [
+        "upgrade"
+      ]
+    },
+    {
+      "source_line": 1916,
+      "rust": "is_not_found_error",
+      "file": "bufferstore/types.v",
+      "symbols": [
+        "is_not_found_error"
+      ]
+    },
+    {
+      "source_line": 1923,
+      "rust": "apply_initial_line_ending",
+      "file": "bufferstore/store.v",
+      "symbols": [
+        "apply_initial_line_ending"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 33,
+      "text": "/// A set of open buffers."
+    },
+    {
+      "source_line": 50,
+      "text": "// List of ongoing project search chunks from our remote host. Used by the side issuing a search RPC request."
+    },
+    {
+      "source_line": 52,
+      "text": "// Monotonously-increasing handle to hand out to remote host in order to identify the project search result chunk."
+    },
+    {
+      "source_line": 54,
+      "text": "// Used by the side running the actual search for match candidates to potentially cancel the search prematurely."
+    },
+    {
+      "source_line": 245,
+      "text": "// retain buffers sent by peers to avoid races."
+    },
+    {
+      "source_line": 389,
+      "text": "/// `old_file` is given when saving the buffer to a new path, holding the file the buffer had"
+    },
+    {
+      "source_line": 390,
+      "text": "/// before, if any."
+    },
+    {
+      "source_line": 444,
+      "text": "// Report the new path before the save, so that observers like language servers know"
+    },
+    {
+      "source_line": 445,
+      "text": "// the document by its new path when they learn about the save."
+    },
+    {
+      "source_line": 758,
+      "text": "// Check if the file should be read-only based on settings"
+    },
+    {
+      "source_line": 845,
+      "text": "/// Creates a buffer store, optionally retaining its buffers."
+    },
+    {
+      "source_line": 951,
+      "text": "// Record the fact that the buffer is no longer loading."
+    },
+    {
+      "source_line": 1173,
+      "text": "// Wake up all futures currently waiting on a buffer to get opened,"
+    },
+    {
+      "source_line": 1174,
+      "text": "// to give them a chance to fail now that we've disconnected."
+    },
+    {
+      "source_line": 1343,
+      "text": "// TODO(max): do something"
+    },
+    {
+      "source_line": 1344,
+      "text": "// client"
+    },
+    {
+      "source_line": 1345,
+      "text": "//     .send(proto::UpdateStagedText {"
+    },
+    {
+      "source_line": 1346,
+      "text": "//         project_id,"
+    },
+    {
+      "source_line": 1347,
+      "text": "//         buffer_id: buffer_id.into(),"
+    },
+    {
+      "source_line": 1348,
+      "text": "//         diff_base: buffer.diff_base().map(ToString::to_string),"
+    },
+    {
+      "source_line": 1349,
+      "text": "//     })"
+    },
+    {
+      "source_line": 1350,
+      "text": "//     .log_err();"
+    },
+    {
+      "source_line": 1924,
+      "text": "// Only applies for empty rope or a single line with no trailing newline."
+    }
+  ],
+  "validation": {
+    "compiler": "V 0.5.2",
+    "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+    "compiler_modified": false,
+    "production_ownership_shared": "passed",
+    "behavior_groups": 9,
+    "behavior": "9 groups passed with ownership; the same 9 groups passed with ASan and UBSan",
+    "address_sanitizer": "passed",
+    "undefined_behavior_sanitizer": "passed",
+    "leak_detection": false,
+    "native_owner_counts": "passed: every allocated fixture resource releases exactly once, including worktree/store/client entities, buffers, native text and entity reservations, subscriptions, pending native requests, task handles, LSP handles, and canceled searches",
+    "weak_lifetimes": "passed: final store owners cannot be upgraded; ordinary buffer entries retain only Weak owners; caller cancellation preserves an independently owned shared load; completion receivers do not retain peer-transfer producers",
+    "source_audit": "passed: 74 production functions and 23 exact Rust comment tokens",
+    "flags": [
+      "-ownership",
+      "-nocache",
+      "-W",
+      "-gc none",
+      "-enable-globals",
+      "-cc gcc",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "tests": [
+      "test_local_load_dedup_readonly_and_owner_lifetime",
+      "test_missing_file_initial_ending_save_as_order_and_version_snapshot",
+      "test_load_errors_retry_and_shared_caller_cancellation",
+      "test_remote_chunks_listener_errors_and_disconnect",
+      "test_pending_operations_invalid_chunks_and_remote_creation",
+      "test_peer_transfer_order_reuse_close_and_cancelled_sender",
+      "test_search_channel_done_receiver_close_and_search_cancellation",
+      "test_local_rename_nearest_unloaded_ancestor_and_project_transaction_equality",
+      "test_transactions_synchronization_and_save_request_routing"
+    ]
+  },
+  "validated_files_sha256": {
+    "bufferstore/adapters.v": "dbaa7fc767ce54bb588b420179c2519463ddb3db72ffe07e712f87ec78b6d0d6",
+    "bufferstore/behavior_test.v": "68ccdec515724411c7edbb1c9cbbe2dec2322cabb502393b6c43112ee8c4c013",
+    "bufferstore/handlers.v": "f511675f89ef523034d634621128c01427f35b7015fc0eb976870acb86d054ec",
+    "bufferstore/jobs.v": "6df2746a664cb2195468cbee7f9c578a8e73fb56c09bd5e93c531f7b5ebd86f1",
+    "bufferstore/local.v": "ea1728f3eacd626d0e9d7cec2235941f5864604f029677de9c8912a57635530c",
+    "bufferstore/ownership.v": "244c8b62d7389b42d8dc59a3d232a28a5cde490d3cb6607ee6d018cb0b55f505",
+    "bufferstore/remote.v": "dc0cba98c8373775c119f056c4cf46d151044e6881311783c622b9feb8f475ad",
+    "bufferstore/search.v": "a90e65cce1ef583dc6d266175ac4fd138eaca349dae9ae04187850207f74a931",
+    "bufferstore/source_comments.v": "4f2080c5cd1538057f1828052af8dda6f99ff0b384e00151bb823570dd81fd7a",
+    "bufferstore/store.v": "29e9d082b2677cbb5d1d043c46862da8b9d3c33a2d9c33e6c435a44435af82f3",
+    "bufferstore/types.v": "72d204711081110e8ec0de90d9d933df3667a7f4fb1ff80f84342ec66c74609c",
+    "docs/bufferstore_adapters.md": "42cd304a9837f7e80b337b31e9ef6ad59b3768d04b0ea11bb5d6232c16b39044"
+  }
+}
