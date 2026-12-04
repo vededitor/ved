@@ -1,0 +1,8 @@
+import syntaxmap
+fn main() {
+ buffer := syntaxmap.BufferSnapshot{}
+ mut state := syntaxmap.new_syntax_map(&buffer, syntaxmap.default_host())
+ snapshot := state.snapshot()
+ state.did_parse(snapshot)
+ println(snapshot.is_empty()) // expected-error: use of moved value
+}

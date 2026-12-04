@@ -1,0 +1,8 @@
+import syntaxmap
+fn escaped() &syntaxmap.LayerEntry {
+ buffer := syntaxmap.BufferSnapshot{}
+ snapshot := syntaxmap.new_snapshot(&buffer, syntaxmap.default_host())
+ layers := snapshot.layers_for_range(syntaxmap.ByteRange{}, &buffer, true) or { panic(err) }
+ return layers.values[0].entry() // expected-error: cannot return
+}
+fn main() { _ = escaped() }

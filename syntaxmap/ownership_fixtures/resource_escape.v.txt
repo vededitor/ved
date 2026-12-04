@@ -1,0 +1,6 @@
+import syntaxmap
+fn escaped() &syntaxmap.NativeResource {
+ owner := syntaxmap.native_handle(syntaxmap.NativeResource{})
+ return owner.resource() // expected-error: cannot return
+}
+fn main() { _ = escaped() }

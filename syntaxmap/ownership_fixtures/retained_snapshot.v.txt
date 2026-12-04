@@ -1,0 +1,31 @@
+import syntaxmap
+#include "@VMODROOT/syntaxmap/fixture.h"
+fn C.sm_make(int,int) u64
+fn C.sm_free(u64)
+fn C.sm_live() int
+fn C.sm_made() int
+fn C.sm_freed() int
+fn release(id u64) { C.sm_free(id) }
+fn background(_ &syntaxmap.NativeHandle, layers syntaxmap.Shared[syntaxmap.Layers]) ! { drop_owned(layers) }
+fn main() {
+ mut host := syntaxmap.shared(syntaxmap.Host{
+  context: syntaxmap.native_handle(syntaxmap.NativeResource{id:C.sm_make(8,0),release:release})
+  background_drop: background
+ })
+ mut weak := host.downgrade()
+ buffer := syntaxmap.BufferSnapshot{}
+ mut state := syntaxmap.new_syntax_map(&buffer, host.clone())
+ mut first := state.snapshot()
+ mut second := first.clone()
+ assert host.strong_count()==4
+ state.drop()
+ host.drop()
+ assert C.sm_live()==1
+ first.drop()
+ assert C.sm_live()==1
+ if acquired := weak.upgrade() { mut retained:=acquired;assert retained.strong_count()==2;retained.drop() } else {panic('live snapshot lost its native host')}
+ second.drop()
+ assert C.sm_live()==0&&C.sm_made()==C.sm_freed()
+ if _ := weak.upgrade() {panic('expired native host revived')}
+ weak.drop()
+}
