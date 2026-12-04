@@ -1,0 +1,7 @@
+module main
+import anthropicclient
+fn leak() &string {
+ model := anthropicclient.Model{id: 'owned'.to_owned()}
+ return model.request_id(false) // expected-error: cannot return a reference to local storage
+}
+fn main() { println(leak()) }

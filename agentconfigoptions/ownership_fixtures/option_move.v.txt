@@ -1,0 +1,10 @@
+module main
+import agentconfigoptions
+fn main() {
+	mut runtime := agentconfigoptions.Runtime{}
+	owner := agentconfigoptions.backend(agentconfigoptions.Backend{})
+	option := agentconfigoptions.SessionConfigOption{config_id: 'model'.repeat(4), kind: .boolean}
+	first := agentconfigoptions.new_selector(owner.clone(), option, mut runtime)
+	second := agentconfigoptions.new_selector(owner.clone(), option, mut runtime) // expected-error: use of moved value
+	assert *first.config_id() == *second.config_id()
+}

@@ -1,0 +1,498 @@
+{
+  "source": "crates/vim/src/normal.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "vimnormal",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "register",
+      "source_line": 112,
+      "end_line": 393,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/actions.v",
+      "v_symbols": [
+        "register",
+        "dispatch_action",
+        "delete_or_change",
+        "helix_delete",
+        "helix_collapse_selection",
+        "undo_or_redo",
+        "undo_last_line",
+        "undo_line_edit"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "normal_motion",
+      "source_line": 396,
+      "end_line": 498,
+      "test_only": false,
+      "body_comments": [
+        "// Can't do anything for text objects, Ignoring",
+        "// Exit temporary normal mode (if active)."
+      ],
+      "status": "translated",
+      "v_file": "vimnormal/motions.v",
+      "v_symbol": "normal_motion"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "normal_object",
+      "source_line": 500,
+      "end_line": 597,
+      "test_only": false,
+      "body_comments": [
+        "// Can't do anything for namespace operators. Ignoring",
+        "// Can't do anything with change/delete/yank/surrounds and text objects. Ignoring"
+      ],
+      "status": "translated",
+      "v_file": "vimnormal/motions.v",
+      "v_symbol": "normal_object"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "move_cursor",
+      "source_line": 599,
+      "end_line": 638,
+      "test_only": false,
+      "body_comments": [
+        "// If vim is in temporary mode and the motion being used is",
+        "// `EndOfLine` ($), we'll want to disable clipping at line ends so",
+        "// that the newline character can be selected so that, when moving",
+        "// back to visual mode, the cursor will be placed after the last",
+        "// character and not before it."
+      ],
+      "status": "translated",
+      "v_file": "vimnormal/motions.v",
+      "v_symbol": "move_cursor"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "insert_after",
+      "source_line": 640,
+      "end_line": 650,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/insert.v",
+      "v_symbol": "insert_after"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "insert_before",
+      "source_line": 652,
+      "end_line": 670,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/insert.v",
+      "v_symbol": "insert_before"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "insert_first_non_whitespace",
+      "source_line": 672,
+      "end_line": 690,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/insert.v",
+      "v_symbol": "insert_first_non_whitespace"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "insert_end_of_line",
+      "source_line": 692,
+      "end_line": 707,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/insert.v",
+      "v_symbol": "insert_end_of_line"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "insert_at_previous",
+      "source_line": 709,
+      "end_line": 726,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/insert.v",
+      "v_symbol": "insert_at_previous"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "insert_line_above",
+      "source_line": 728,
+      "end_line": 783,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/insert.v",
+      "v_symbol": "insert_line_above"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "insert_line_below",
+      "source_line": 785,
+      "end_line": 853,
+      "test_only": false,
+      "body_comments": [
+        "// If this is an insert after a selection to the end of the line, the",
+        "// cursor needs to be bumped back, because it'll be at the start of the",
+        "// *next* line."
+      ],
+      "status": "translated",
+      "v_file": "vimnormal/insert.v",
+      "v_symbol": "insert_line_below"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "insert_empty_line_above",
+      "source_line": 855,
+      "end_line": 882,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/insert.v",
+      "v_symbol": "insert_empty_line_above"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "insert_empty_line_below",
+      "source_line": 884,
+      "end_line": 926,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/insert.v",
+      "v_symbol": "insert_empty_line_below"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "join_lines_impl",
+      "source_line": 928,
+      "end_line": 954,
+      "test_only": false,
+      "body_comments": [
+        "// 2J joins two lines together (same as J or 1J)"
+      ],
+      "status": "translated",
+      "v_file": "vimnormal/editing.v",
+      "v_symbol": "join_lines_impl"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "yank_line",
+      "source_line": 956,
+      "end_line": 966,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/editing.v",
+      "v_symbol": "yank_line"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "yank_to_end_of_line",
+      "source_line": 968,
+      "end_line": 985,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/editing.v",
+      "v_symbol": "yank_to_end_of_line"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "show_location",
+      "source_line": 987,
+      "end_line": 1028,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/editing.v",
+      "v_symbol": "show_location"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "toggle_comments",
+      "source_line": 1030,
+      "end_line": 1043,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/editing.v",
+      "v_symbol": "toggle_comments"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "toggle_block_comments",
+      "source_line": 1045,
+      "end_line": 1075,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/editing.v",
+      "v_symbol": "toggle_block_comments"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "normal_replace",
+      "source_line": 1077,
+      "end_line": 1134,
+      "test_only": false,
+      "body_comments": [
+        "// We need to use `text.chars().count()` instead of `text.len()` here as",
+        "// `len()` counts bytes, not characters."
+      ],
+      "status": "translated",
+      "v_file": "vimnormal/editing.v",
+      "v_symbol": "normal_replace"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "save_selection_starts",
+      "source_line": 1136,
+      "end_line": 1152,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/editing.v",
+      "v_symbol": "save_selection_starts"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "restore_selection_cursors",
+      "source_line": 1154,
+      "end_line": 1168,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/editing.v",
+      "v_symbol": "restore_selection_cursors"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "exit_temporary_normal",
+      "source_line": 1170,
+      "end_line": 1174,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "vimnormal/motions.v",
+      "v_symbol": "exit_temporary_normal"
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Inserts text after the cursor.",
+      "line": 39
+    },
+    {
+      "text": "/// Inserts text before the cursor.",
+      "line": 41
+    },
+    {
+      "text": "/// Inserts at the first non-whitespace character.",
+      "line": 43
+    },
+    {
+      "text": "/// Inserts at the end of the line.",
+      "line": 45
+    },
+    {
+      "text": "/// Inserts a new line above the current line.",
+      "line": 47
+    },
+    {
+      "text": "/// Inserts a new line below the current line.",
+      "line": 49
+    },
+    {
+      "text": "/// Inserts an empty line above without entering insert mode.",
+      "line": 51
+    },
+    {
+      "text": "/// Inserts an empty line below without entering insert mode.",
+      "line": 53
+    },
+    {
+      "text": "/// Inserts at the previous insert position.",
+      "line": 55
+    },
+    {
+      "text": "/// Joins the current line with the next line.",
+      "line": 57
+    },
+    {
+      "text": "/// Joins lines without adding whitespace.",
+      "line": 59
+    },
+    {
+      "text": "/// Deletes character to the left.",
+      "line": 61
+    },
+    {
+      "text": "/// Deletes character to the right.",
+      "line": 63
+    },
+    {
+      "text": "/// Deletes using Helix-style behavior.",
+      "line": 65
+    },
+    {
+      "text": "/// Collapse the current selection",
+      "line": 67
+    },
+    {
+      "text": "/// Changes from cursor to end of line.",
+      "line": 69
+    },
+    {
+      "text": "/// Deletes from cursor to end of line.",
+      "line": 71
+    },
+    {
+      "text": "/// Yanks (copies) the selected text.",
+      "line": 73
+    },
+    {
+      "text": "/// Yanks the entire line.",
+      "line": 75
+    },
+    {
+      "text": "/// Yanks from cursor to end of line.",
+      "line": 77
+    },
+    {
+      "text": "/// Toggles the case of selected text.",
+      "line": 79
+    },
+    {
+      "text": "/// Converts selected text to uppercase.",
+      "line": 81
+    },
+    {
+      "text": "/// Converts selected text to lowercase.",
+      "line": 83
+    },
+    {
+      "text": "/// Applies ROT13 cipher to selected text.",
+      "line": 85
+    },
+    {
+      "text": "/// Applies ROT47 cipher to selected text.",
+      "line": 87
+    },
+    {
+      "text": "/// Toggles comments for selected lines.",
+      "line": 89
+    },
+    {
+      "text": "/// Toggles block comments for selected lines.",
+      "line": 91
+    },
+    {
+      "text": "/// Shows the current location in the file.",
+      "line": 93
+    },
+    {
+      "text": "/// Undoes the last change.",
+      "line": 95
+    },
+    {
+      "text": "/// Redoes the last undone change.",
+      "line": 97
+    },
+    {
+      "text": "/// Undoes all changes to the most recently changed line.",
+      "line": 99
+    },
+    {
+      "text": "/// Go to tab page (with count support).",
+      "line": 101
+    },
+    {
+      "text": "/// Go to previous tab page (with count support).",
+      "line": 103
+    },
+    {
+      "text": "/// Goes to the previous reference to the symbol under the cursor.",
+      "line": 105
+    },
+    {
+      "text": "/// Goes to the next reference to the symbol under the cursor.",
+      "line": 107
+    },
+    {
+      "text": "// Can't do anything for text objects, Ignoring",
+      "line": 492
+    },
+    {
+      "text": "// Exit temporary normal mode (if active).",
+      "line": 496
+    },
+    {
+      "text": "// Can't do anything for namespace operators. Ignoring",
+      "line": 566
+    },
+    {
+      "text": "// Can't do anything with change/delete/yank/surrounds and text objects. Ignoring",
+      "line": 590
+    },
+    {
+      "text": "// If vim is in temporary mode and the motion being used is",
+      "line": 609
+    },
+    {
+      "text": "// `EndOfLine` ($), we'll want to disable clipping at line ends so",
+      "line": 610
+    },
+    {
+      "text": "// that the newline character can be selected so that, when moving",
+      "line": 611
+    },
+    {
+      "text": "// back to visual mode, the cursor will be placed after the last",
+      "line": 612
+    },
+    {
+      "text": "// character and not before it.",
+      "line": 613
+    },
+    {
+      "text": "// If this is an insert after a selection to the end of the line, the",
+      "line": 833
+    },
+    {
+      "text": "// cursor needs to be bumped back, because it'll be at the start of the",
+      "line": 834
+    },
+    {
+      "text": "// *next* line.",
+      "line": 835
+    },
+    {
+      "text": "// 2J joins two lines together (same as J or 1J)",
+      "line": 940
+    },
+    {
+      "text": "// We need to use `text.chars().count()` instead of `text.len()` here as",
+      "line": 1083
+    },
+    {
+      "text": "// `len()` counts bytes, not characters.",
+      "line": 1084
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1176
+    }
+  ]
+}

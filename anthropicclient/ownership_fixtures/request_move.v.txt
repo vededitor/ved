@@ -1,0 +1,7 @@
+module main
+import anthropicclient
+fn main() {
+ request := anthropicclient.Request{model: 'owned'.to_owned()}
+ _ := request.into_count_tokens_request()
+ println(request.model) // expected-error: use of moved value
+}

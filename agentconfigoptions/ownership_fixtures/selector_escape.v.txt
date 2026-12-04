@@ -1,0 +1,8 @@
+module main
+import agentconfigoptions
+fn escaped() &string {
+	mut runtime := agentconfigoptions.Runtime{}
+	selector := agentconfigoptions.new_selector(agentconfigoptions.backend(agentconfigoptions.Backend{}), agentconfigoptions.SessionConfigOption{config_id: 'model'.repeat(4), kind: .boolean}, mut runtime)
+	return selector.config_id() // expected-error: cannot return
+}
+fn main() { _ = escaped() }

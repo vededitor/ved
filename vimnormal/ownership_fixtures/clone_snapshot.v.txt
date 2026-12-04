@@ -1,0 +1,8 @@
+module main
+import vimnormal
+fn main() {
+ original := vimnormal.new_snapshot(vimnormal.SnapshotData{lines:[vimnormal.LineInfo{indent_and_comment:'owned'.clone()}]})
+ cloned := original.clone()
+ assert cloned.line(0).indent_and_comment == original.line(0).indent_and_comment
+ assert original.data.strong_count() == 2
+}

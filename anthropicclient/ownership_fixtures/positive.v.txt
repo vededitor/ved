@@ -1,0 +1,11 @@
+module main
+import anthropicclient
+fn main() {
+ model := anthropicclient.Model{id: 'owned'.to_owned(), tool_override: ['override'.to_owned()]}
+ assert *model.request_id(false) == 'owned'
+ assert *model.request_id(true) == 'override'
+ request := anthropicclient.Request{model: 'request'.to_owned()}
+ count := request.clone().into_count_tokens_request()
+ compact := request.into_compact_request()
+ assert count.model == compact.model
+}
