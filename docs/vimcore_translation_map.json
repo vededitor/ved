@@ -1,0 +1,715 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6fa6cdc86f79469486ce63a42ac2f76b161d6e8c",
+  "rank": 116,
+  "source_path": "crates/vim/src/vim.rs",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 279,
+      "end_line": 493,
+      "test_only": false,
+      "body_comments": [
+        "// <count>gt goes to tab <count> (1-based).",
+        "// If no count is provided, go to the next tab.",
+        "// gT with count goes back that many tabs with wraparound (not the same as gt!).",
+        "// No count provided, go to the previous tab."
+      ],
+      "v_file": "vimcore/actions.v",
+      "v_symbol": "init",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl editor::Addon for VimAddon",
+      "rust_name": "extend_key_context",
+      "source_line": 501,
+      "end_line": 503,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/owners.v",
+      "v_symbol": "extend_key_context",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl editor::Addon for VimAddon",
+      "rust_name": "to_any",
+      "source_line": 505,
+      "end_line": 507,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/owners.v",
+      "v_symbol": "to_any",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Render for Vim",
+      "rust_name": "render",
+      "source_line": 551,
+      "end_line": 553,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/lifecycle.v",
+      "v_symbol": "render",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "new",
+      "source_line": 565,
+      "end_line": 613,
+      "test_only": false,
+      "body_comments": [
+        "// Otherwise, we panic with a note that we should never get there due to the",
+        "// possible values of VimSettings::get_global(cx).default_mode being either Mode::Normal or Mode::Insert."
+      ],
+      "v_file": "vimcore/lifecycle.v",
+      "v_symbol": "new_vim",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "register",
+      "source_line": 615,
+      "end_line": 661,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/lifecycle.v",
+      "v_symbol": "register",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "activate",
+      "source_line": 663,
+      "end_line": 1011,
+      "test_only": false,
+      "body_comments": [
+        "// In non-insertion modes, predictions will be hidden and instead a jump will be",
+        "// displayed (and performed by `accept_edit_prediction`). This switches to",
+        "// insert mode so that the prediction is displayed after the jump."
+      ],
+      "v_file": "vimcore/actions.v",
+      "v_symbol": "activate",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "deactivate",
+      "source_line": 1013,
+      "end_line": 1033,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/lifecycle.v",
+      "v_symbol": "deactivate",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "action",
+      "source_line": 1035,
+      "end_line": 1050,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/lifecycle.v",
+      "v_symbol": "action",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "editor",
+      "source_line": 1052,
+      "end_line": 1054,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/lifecycle.v",
+      "v_symbol": "editor",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "workspace",
+      "source_line": 1056,
+      "end_line": 1058,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/lifecycle.v",
+      "v_symbol": "workspace",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "pane",
+      "source_line": 1060,
+      "end_line": 1063,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/lifecycle.v",
+      "v_symbol": "pane",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "pane_with_focus",
+      "source_line": 1065,
+      "end_line": 1075,
+      "test_only": false,
+      "body_comments": [
+        "// `focused_pane` falls back to the center pane when a dock panel",
+        "// without its own pane (e.g. the Agent panel) has focus. Guard",
+        "// against that so vim search/match commands don't steal focus."
+      ],
+      "v_file": "vimcore/lifecycle.v",
+      "v_symbol": "pane_with_focus",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "enabled",
+      "source_line": 1077,
+      "end_line": 1079,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "enabled",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "observe_keystrokes",
+      "source_line": 1081,
+      "end_line": 1141,
+      "test_only": false,
+      "body_comments": [
+        "// Don't switch to insert mode if the action is temporary_normal.",
+        "// Keystroke is handled by the vim system, so continue forward",
+        "// Jump overlays use ASCII labels even on non-ASCII keyboard layouts."
+      ],
+      "v_file": "vimcore/events.v",
+      "v_symbol": "observe_keystrokes",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "handle_editor_event",
+      "source_line": 1143,
+      "end_line": 1187,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/events.v",
+      "v_symbol": "handle_editor_event",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "push_operator",
+      "source_line": 1189,
+      "end_line": 1207,
+      "test_only": false,
+      "body_comments": [
+        "// Since these operations can only be entered with pre-operators,",
+        "// we need to clear the previous operators when pushing,",
+        "// so that the current stack is the most correct"
+      ],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "push_operator",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "switch_mode",
+      "source_line": 1209,
+      "end_line": 1368,
+      "test_only": false,
+      "body_comments": [
+        "// Sync editor settings like clip mode",
+        "// Multi-key bindings in Insert mode temporarily insert their pending keys",
+        "// and remove them only after the action runs. Refresh the selection anchors",
+        "// afterward so they re-attach to the remaining text.",
+        "// Adjust selections",
+        "// we cheat with visual block mode and use multiple cursors.",
+        "// the cost of this cheat is we need to convert back to a single",
+        "// cursor whenever vim would."
+      ],
+      "v_file": "vimcore/selections.v",
+      "v_symbol": "switch_mode",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "take_count",
+      "source_line": 1370,
+      "end_line": 1389,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "take_count",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "take_forced_motion",
+      "source_line": 1391,
+      "end_line": 1396,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "take_forced_motion",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "cursor_shape",
+      "source_line": 1398,
+      "end_line": 1437,
+      "test_only": false,
+      "body_comments": [
+        "// Vim jump labels are transient navigation, so keep the",
+        "// user's normal cursor shape while waiting for the label.",
+        "// Navigation operators -> Block cursor",
+        "// All other operators -> Underline cursor"
+      ],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "cursor_shape",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "expects_character_input",
+      "source_line": 1439,
+      "end_line": 1447,
+      "test_only": false,
+      "body_comments": [
+        "// Helix jump labels are commands that need to reach Vim before an active IME."
+      ],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "expects_character_input",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "editor_input_enabled",
+      "source_line": 1449,
+      "end_line": 1466,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "editor_input_enabled",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "should_autoindent",
+      "source_line": 1468,
+      "end_line": 1470,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "should_autoindent",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "clip_at_line_ends",
+      "source_line": 1472,
+      "end_line": 1483,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "clip_at_line_ends",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "extend_key_context",
+      "source_line": 1485,
+      "end_line": 1550,
+      "test_only": false,
+      "body_comments": [
+        "// Helix `[`/`]` take a curated, keymap-dispatched selector key",
+        "// rather than a motion over a range, so they keep `operator_id`",
+        "// set (so `vim_operator == helix_next/previous` context must",
+        "// resolve) but must not use the `operator` mode, as that adds",
+        "// `VimControl` and the `vim_mode == operator` context, whose `g",
+        "// ...` bindings would make a single-key follow-up like `g` a",
+        "// multi-key prefix and leave `] g` waiting for more input.",
+        "// Setting the mode to `waiting` carries none of those",
+        "// conflicting bindings and still provides bindings for",
+        "// `escape`/`ctrl-c` to `ClearOperators`.",
+        "// `vim_mode` is replaced by \"operator\"/\"waiting\" while an operator is",
+        "// pending, so expose helix-ness separately to allow Helix-specific",
+        "// bindings in those states (e.g. text objects after `mi`/`ma`)."
+      ],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "extend_key_context",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "focused",
+      "source_line": 1552,
+      "end_line": 1627,
+      "test_only": false,
+      "body_comments": [
+        "// If editor gains focus while search bar is still open (not dismissed),",
+        "// the user has explicitly navigated away - clear prior_selections so we",
+        "// don't restore to the old position if they later dismiss the search.",
+        "// When following someone, don't switch vim mode."
+      ],
+      "v_file": "vimcore/events.v",
+      "v_symbol": "focused",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "blurred",
+      "source_line": 1629,
+      "end_line": 1638,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/events.v",
+      "v_symbol": "blurred",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "cursor_shape_changed",
+      "source_line": 1640,
+      "end_line": 1644,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "cursor_shape_changed",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "update_editor",
+      "source_line": 1646,
+      "end_line": 1653,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/lifecycle.v",
+      "v_symbol": "update_editor",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "editor_selections",
+      "source_line": 1655,
+      "end_line": 1665,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/lifecycle.v",
+      "v_symbol": "editor_selections",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "start_recording",
+      "source_line": 1667,
+      "end_line": 1713,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "start_recording",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "stop_replaying",
+      "source_line": 1715,
+      "end_line": 1721,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "stop_replaying",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "stop_recording",
+      "source_line": 1723,
+      "end_line": 1732,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "stop_recording",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "stop_recording_immediately",
+      "source_line": 1734,
+      "end_line": 1750,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "stop_recording_immediately",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "record_current_action",
+      "source_line": 1752,
+      "end_line": 1756,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "record_current_action",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "push_count_digit",
+      "source_line": 1758,
+      "end_line": 1782,
+      "test_only": false,
+      "body_comments": [
+        "// update the keymap so that 0 works"
+      ],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "push_count_digit",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "select_register",
+      "source_line": 1784,
+      "end_line": 1791,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "select_register",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "maybe_pop_operator",
+      "source_line": 1793,
+      "end_line": 1795,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "maybe_pop_operator",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "pop_operator",
+      "source_line": 1797,
+      "end_line": 1802,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "pop_operator",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "clear_operator",
+      "source_line": 1804,
+      "end_line": 1813,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "clear_operator",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "clear_helix_jump_ui",
+      "source_line": 1815,
+      "end_line": 1819,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/jumps.v",
+      "v_symbol": "clear_helix_jump_ui",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "apply_helix_jump_ui",
+      "source_line": 1821,
+      "end_line": 1832,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/jumps.v",
+      "v_symbol": "apply_helix_jump_ui",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "handle_helix_jump_input",
+      "source_line": 1834,
+      "end_line": 1882,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/jumps.v",
+      "v_symbol": "handle_helix_jump_input",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "finish_helix_jump",
+      "source_line": 1884,
+      "end_line": 1939,
+      "test_only": false,
+      "body_comments": [
+        "// Vim users expect jump labels to behave like motions, leaving",
+        "// normal mode at the label instead of selecting the word.",
+        "// Jumping forward: extend head to end of target word",
+        "// Jumping backward: extend backward while keeping current extent",
+        "// Use current end as tail to preserve the selection"
+      ],
+      "v_file": "vimcore/jumps.v",
+      "v_symbol": "finish_helix_jump",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "active_operator",
+      "source_line": 1941,
+      "end_line": 1943,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/recording.v",
+      "v_symbol": "active_operator",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "transaction_begun",
+      "source_line": 1945,
+      "end_line": 1964,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/events.v",
+      "v_symbol": "transaction_begun",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "transaction_undone",
+      "source_line": 1966,
+      "end_line": 2016,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/events.v",
+      "v_symbol": "transaction_undone",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "local_selections_changed",
+      "source_line": 2018,
+      "end_line": 2051,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/events.v",
+      "v_symbol": "local_selections_changed",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "input_ignored",
+      "source_line": 2053,
+      "end_line": 2280,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/input.v",
+      "v_symbol": "input_ignored",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "sync_vim_settings",
+      "source_line": 2282,
+      "end_line": 2288,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "sync_vim_settings",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "state_for_editor_settings",
+      "source_line": 2290,
+      "end_line": 2304,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "state_for_editor_settings",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "sync_vim_settings_to_editor",
+      "source_line": 2306,
+      "end_line": 2321,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "sync_vim_settings_to_editor",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "set_status_label",
+      "source_line": 2323,
+      "end_line": 2326,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "set_status_label",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl From<settings::VimInsertModeCursorShape> for InsertModeCursorShape",
+      "rust_name": "from",
+      "source_line": 2388,
+      "end_line": 2404,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "insert_cursor_from",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl From<settings::CursorShapeSettings> for CursorShapeSettings",
+      "rust_name": "from",
+      "source_line": 2408,
+      "end_line": 2415,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "cursor_settings_from",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl From<settings::ModeContent> for Mode",
+      "rust_name": "from",
+      "source_line": 2419,
+      "end_line": 2424,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "mode_from",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Settings for VimSettings",
+      "rust_name": "from_settings",
+      "source_line": 2428,
+      "end_line": 2442,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "vimcore/settings.v",
+      "v_symbol": "from_settings",
+      "status": "translated"
+    }
+  ],
+  "production_comments": 151,
+  "comments_file": "vimcore/source_comments.v"
+}

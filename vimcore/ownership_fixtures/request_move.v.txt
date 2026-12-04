@@ -1,0 +1,12 @@
+module main
+import vimcore
+fn consume(value vimcore.Request) int {
+ mut owner := value
+ defer { owner.drop() }
+ return owner.text.len
+}
+fn main() {
+ request := vimcore.Request{text: 'owned command text'.repeat(3)}
+ assert consume(request)>0
+ println(request.text) // expected-error: use of moved value
+}

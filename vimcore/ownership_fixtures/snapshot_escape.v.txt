@@ -1,0 +1,7 @@
+module main
+import vimcore
+fn escape() &vimcore.SnapshotData {
+ value := vimcore.snapshot(vimcore.SnapshotData{selections: [vimcore.Selection{}]})
+ return value.data() // expected-error: cannot return
+}
+fn main() { println(escape().selections.len) }

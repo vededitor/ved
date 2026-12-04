@@ -1,0 +1,35 @@
+module main
+import vimcore
+#include "@VMODROOT/vimcore/fixture_counts.h"
+fn C.zed_v_vc_reset()
+fn C.zed_v_vc_hit(int)int
+fn C.zed_v_vc_count(int)int
+fn release(value &vimcore.NativeResource) {
+ assert value.state == 'native lease'.repeat(3)
+ unsafe { C.zed_v_vc_hit(1) }
+}
+fn retained_text()vimcore.SharedText {
+ mut text:=vimcore.shared_text('retained text'.repeat(3))
+ defer {text.drop()}
+ return text.clone()
+}
+fn main() {
+ unsafe {C.zed_v_vc_reset()}
+ mut owner:=vimcore.handle(vimcore.NativeResource{id:7,kind:.editor,state:'native lease'.repeat(3),release:release})
+ mut weak:=owner.downgrade()
+ defer {weak.drop()}
+ mut retained:=owner.clone()
+ owner.drop()
+ assert retained.id()==7
+ assert unsafe {C.zed_v_vc_count(1)}==0
+ if mut restored:=weak.upgrade(){assert restored.id()==7;restored.drop()}else{assert false}
+ retained.drop()
+ assert weak.upgrade()==none
+ assert unsafe {C.zed_v_vc_count(1)}==1
+ mut text:=retained_text()
+ defer {text.drop()}
+ assert *text.text()=='retained text'.repeat(3)
+ mut snapshot:=vimcore.snapshot(vimcore.SnapshotData{selections:[vimcore.Selection{id:99}]})
+ defer {snapshot.drop()}
+ assert snapshot.data().selections[0].id==99
+}
