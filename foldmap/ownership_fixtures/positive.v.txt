@@ -1,0 +1,27 @@
+module main
+import foldmap
+
+#include "@VMODROOT/foldmap/test_counters.h"
+fn C.foldmap_native_new(int) u64
+fn C.foldmap_native_release(u64)
+fn C.foldmap_close_count(int) int
+fn release(id u64) { C.foldmap_native_release(id) }
+
+fn main() {
+	mut resource := foldmap.new_resource(C.foldmap_native_new(40), release)
+	mut callback := foldmap.new_fold_renderer(foldmap.FoldRenderData{resource:resource.clone()})
+	assert resource.strong_count() == 2
+	mut placeholder := foldmap.new_placeholder(callback.clone(),foldmap.PlaceholderOptions{collapsed_texts:['owned'.to_owned()]})
+	assert callback.strong_count() == 2
+	callback.drop()
+	assert resource.strong_count() == 2
+	owned := placeholder.collapsed_text_clone() or { panic('missing') }
+	placeholder.drop()
+	assert resource.strong_count() == 1 && owned == 'owned'
+	resource.drop()
+	assert C.foldmap_close_count(40) == 1
+	mut chunk := foldmap.Chunk{text:'borrowed safely'.to_owned()}
+	view := chunk.text_view()
+	assert *view == 'borrowed safely'
+	chunk.drop()
+}

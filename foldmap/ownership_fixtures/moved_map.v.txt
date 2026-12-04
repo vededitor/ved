@@ -1,0 +1,13 @@
+module main
+import foldmap
+
+fn consume(state foldmap.FoldMap) {
+	mut owned := state
+	owned.drop()
+}
+fn main() {
+	state := foldmap.FoldMap{}
+	consume(state)
+	snapshot := state.snapshot_clone() // expected-error: use of moved value
+	println(snapshot.len().value)
+}

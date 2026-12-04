@@ -1,0 +1,8 @@
+module main
+import editornavigation as n
+fn main(){
+ resource:=n.native(n.NativeResource{kind:'editor'.clone()})
+ mut owner:=n.editor(resource,n.backend(n.Backend{}),0,n.NavigationState{})
+ println(resource.resource().id) // expected-error: use of moved value
+ owner.drop()
+}

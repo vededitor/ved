@@ -1,0 +1,8 @@
+module main
+import foldmap
+
+fn escaped() &foldmap.InlaySnapshot {
+	snapshot := foldmap.FoldSnapshot{}
+	return snapshot.buffer() // expected-error: cannot return
+}
+fn main() { println(escaped().length) }

@@ -1,0 +1,23 @@
+module main
+import editornavigation as n
+#flag -I @VMODROOT/editornavigation
+#include "fixture.h"
+fn C.nv_reset()
+fn C.nv_create(&char)u64
+fn C.nv_release(u64)
+fn C.nv_created_count()int
+fn C.nv_released_count()int
+fn release(resource &n.NativeResource){C.nv_release(resource.id)}
+fn main(){
+ C.nv_reset()
+ label:='editor'.clone()
+ mut native:=n.native(n.NativeResource{id:C.nv_create(label.str),kind:label.clone(),release:release})
+ mut owner:=n.editor(native.clone(),n.backend(n.Backend{}),7,n.NavigationState{})
+ mut weak:=owner.downgrade()
+ assert native.strong_count()==2
+ owner.drop();assert native.strong_count()==1
+ native.drop()
+ if acquired:=weak.upgrade(){mut unexpected:=acquired;unexpected.drop();assert false}
+ weak.drop()
+ assert C.nv_created_count()==1 && C.nv_released_count()==1
+}

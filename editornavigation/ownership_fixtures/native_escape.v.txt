@@ -1,0 +1,7 @@
+module main
+import editornavigation as n
+fn escaped()&n.NativeResource{
+ value:=n.native(n.NativeResource{kind:'temporary'.clone()})
+ return value.resource() // expected-error: cannot return
+}
+fn main(){_ = escaped()}
