@@ -1,0 +1,9 @@
+module main
+import collabclient
+import remoteclient
+fn escape() &remoteclient.NativeHandle {
+    app := collabclient.application(collabclient.Host{})
+    client := collabclient.new_client(remoteclient.native_handle(remoteclient.NativeResource{}), remoteclient.native_handle(remoteclient.NativeResource{}), &app) or { panic(err) }
+    return client.telemetry() // expected-error: cannot return
+}
+fn main() { println(escape().resource().name) }

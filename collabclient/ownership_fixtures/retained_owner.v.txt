@@ -1,0 +1,22 @@
+module main
+import collabclient
+import remoteclient
+#include "collabclient_fixture.h"
+fn C.zct_reset()
+fn C.zct_alloc() voidptr
+fn C.zct_release(u64,voidptr)
+fn C.zct_released(int) int
+fn release(value &remoteclient.NativeResource) { C.zct_release(value.id, value.pointer) }
+fn main() {
+    C.zct_reset()
+    mut original := remoteclient.native_handle(remoteclient.NativeResource{id: 1, name: 'actual RPC native payload', pointer: C.zct_alloc(), release: release})
+    mut request := collabclient.NativeRequest{kind: .peer_request, resources: [original.clone()], credentials: [collabclient.Credentials{user_id: 7, access_token: 'owned token'.clone()}]}
+    mut retained := request.clone()
+    original.drop()
+    request.drop()
+    assert C.zct_released(1) == 0
+    assert retained.resources[0].resource().name == 'actual RPC native payload'
+    assert *retained.credentials[0].token() == 'owned token'
+    retained.drop()
+    assert C.zct_released(1) == 1
+}
