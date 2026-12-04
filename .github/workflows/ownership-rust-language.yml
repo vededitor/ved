@@ -21,6 +21,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build latest unmodified V
         run: bash scripts/update_v.sh
+      - name: Verify the compiler checkout remains unmodified
+        run: git -C build/toolchain/v diff --exit-code
       - name: Fetch pinned Rust source for independent audit
         run: |
           mkdir -p build/upstream/crates/languages/src
