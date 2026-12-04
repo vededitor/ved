@@ -150,7 +150,15 @@ def main():
             report["pending"].append(row["module"])
             print(f"{row['module']}: pending translation", flush=True)
             continue
-        report["modules"].append(validate(row, manifest["source_revision"], compiler))
+        module_result = validate(row, manifest["source_revision"], compiler)
+        module_result["compiler_version"] = version
+        module_result["compiler_revision"] = revision
+        module_result["files_sha256"] = {
+            str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted((ROOT / row["module"]).rglob("*")) if path.is_file()
+        }
+        (OUT / row["module"] / "validation.json").write_text(json.dumps(module_result, indent=2) + "\n")
+        report["modules"].append(module_result)
     report["passed"] = all(m["passed"] for m in report["modules"]) and not (args.require_complete and report["pending"])
     (OUT / "validation.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2), flush=True)

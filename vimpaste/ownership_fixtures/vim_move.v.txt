@@ -1,0 +1,12 @@
+// expect-error: use of moved value
+module main
+import vimpaste
+fn consume(value vimpaste.Vim) {}
+fn main() {
+	mut vim := vimpaste.Vim{}
+	consume(vim)
+	mut editor := vimpaste.Editor{}
+	action := vimpaste.Paste{}
+	vim.paste(&action, mut editor)
+}
+

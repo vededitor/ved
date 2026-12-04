@@ -1,0 +1,13 @@
+module main
+import vimpaste
+fn main() {
+	mut vim := vimpaste.Vim{}
+	vim.registers[rune(34)] = vimpaste.Register{text: 'X'.to_owned()}
+	mut editor := vimpaste.Editor{text: 'ab'.to_owned(), selections: [vimpaste.Selection{}]}
+	action := vimpaste.Paste{}
+	vim.paste(&action, mut editor)
+	assert editor.text == 'aXb'
+	vim.paste(&action, mut editor)
+	assert editor.text == 'aXXb'
+}
+

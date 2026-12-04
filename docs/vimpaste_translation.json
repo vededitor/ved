@@ -1,0 +1,165 @@
+{
+  "rank": 285,
+  "source_path": "crates/vim/src/normal/paste.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "069eab7f1952eb095118aa1d611c36a81ccedefd",
+  "production_ranges": [
+    [
+      1,
+      386
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 33,
+      "rust": "paste",
+      "file": "vimpaste/paste.v",
+      "symbols": [
+        "paste",
+        "paste_in_editor"
+      ]
+    },
+    {
+      "source_line": 298,
+      "rust": "replace_with_register_object",
+      "file": "vimpaste/paste.v",
+      "symbols": [
+        "replace_with_register_object"
+      ]
+    },
+    {
+      "source_line": 338,
+      "rust": "replace_with_register_motion",
+      "file": "vimpaste/paste.v",
+      "symbols": [
+        "replace_with_register_motion"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 21,
+      "text": "/// Pastes text from the specified register at the cursor position."
+    },
+    {
+      "source_line": 74,
+      "text": "// unlike zed, if you have a multi-cursor selection from vim block mode,"
+    },
+    {
+      "source_line": 75,
+      "text": "// pasting it will paste it on subsequent lines, even if you don't yet"
+    },
+    {
+      "source_line": 76,
+      "text": "// have a cursor there."
+    },
+    {
+      "source_line": 153,
+      "text": "// If vim is in VISUAL LINE mode and the column for the"
+    },
+    {
+      "source_line": 154,
+      "text": "// selection's end point is 0, that means that the"
+    },
+    {
+      "source_line": 155,
+      "text": "// cursor is at the newline character (\\n) at the end of"
+    },
+    {
+      "source_line": 156,
+      "text": "// the line. In this situation we'll want to move one"
+    },
+    {
+      "source_line": 157,
+      "text": "// position to the left, ensuring we don't join the last"
+    },
+    {
+      "source_line": 158,
+      "text": "// line of the selection with the line directly below."
+    },
+    {
+      "source_line": 200,
+      "text": "// Record anchors before applying edits to track pasted text start."
+    },
+    {
+      "source_line": 201,
+      "text": "// anchor_before(start) stays before inserted text (for `[` mark)."
+    },
+    {
+      "source_line": 233,
+      "text": "// Set `[` and `]` marks to the pasted text range."
+    },
+    {
+      "source_line": 255,
+      "text": "// in line_mode vim will insert the new text on the next (or previous if before) line"
+    },
+    {
+      "source_line": 256,
+      "text": "// and put the cursor on the first non-blank character of the first inserted line (or at the end if the first line is blank)."
+    },
+    {
+      "source_line": 257,
+      "text": "// otherwise vim will insert the next text at (or before) the current cursor position,"
+    },
+    {
+      "source_line": 258,
+      "text": "// the cursor will go to the last (or first, if is_multiline) inserted character."
+    }
+  ],
+  "ownership": {
+    "mode": "v -ownership",
+    "mutable": "Vim and Editor are exclusively borrowed through mut parameters. Paste actions and snapshots are read through immutable borrows.",
+    "owners": "Register clones preserve stored registers; edit strings and arrays move into Editor. Vim maps, marks and Editor snapshots are inferred owning aggregates.",
+    "callbacks": "Object and motion expansion function pointers borrow immutable snapshots and return copyable selections; no borrowed snapshot escapes."
+  },
+  "placeholders": [
+    {
+      "type": "Snapshot/Editor",
+      "source": "editor::DisplaySnapshot, MultiBuffer, movement, GPUI transaction",
+      "contract": "Executable flat-buffer adapter, with UTF-8 byte coordinates and stable before/after anchors through each edit batch. Native folds, wraps, visual layout and persistent anchors across arbitrary future transactions still need editor integration."
+    },
+    {
+      "type": "Editor.block_indent_requested/original_indent_columns",
+      "source": "editor.edit_with_block_indent",
+      "contract": "Records the exact auto-indent branch and per-edit original indent columns; default flat-buffer adapter applies text without language-specific indentation. Native host must execute that request before resolving its native anchors."
+    },
+    {
+      "type": "Editor.clipboard_copy_modes",
+      "source": "Vim.copy_selections_content",
+      "contract": "Records the source's visual clipboard-copy request and mode; native register/clipboard service must consume it."
+    },
+    {
+      "type": "Object/Motion",
+      "source": "Object.expand_selection/Motion.expand_selection",
+      "contract": "Typed function pointers preserve around, count and forced-motion arguments. Uninstalled adapters fail explicitly; tests install deterministic expansion adapters."
+    },
+    {
+      "type": "Vim action/mode/mark counters",
+      "source": "GPUI context recording, visual mark storage, set_mark, switch_mode",
+      "contract": "Captures requested action ordering and mark offsets for the native host; no GUI side effects are pretended."
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "license_source_blob": "601c7c5149e937e7c435db100764cb161a53d6a3",
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 d2f35cf",
+    "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache",
+      "-no-skip-unused"
+    ],
+    "source_audit": true,
+    "all_production_declarations": true,
+    "behavior_groups": 7,
+    "negative_ownership": 1,
+    "positive_ownership": 1
+  }
+}
