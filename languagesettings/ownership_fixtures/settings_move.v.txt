@@ -1,0 +1,9 @@
+module main
+import languagesettings
+fn main() {
+ settings := languagesettings.LanguageSettings{tab_size: 4, debuggers: ['owned'.to_owned()]}
+ first := languagesettings.load_from_content(settings)
+ println(first.tab_size)
+ second := languagesettings.load_from_content(settings) // expected-error: use of moved value
+ println(second.tab_size)
+}

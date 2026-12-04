@@ -1,0 +1,8 @@
+module main
+import languagesettings
+fn leak() &languagesettings.AllLanguageSettings {
+ content := languagesettings.SettingsContent{defaults: languagesettings.LanguageSettings{tab_size: 4}}
+ cx := languagesettings.SettingsContext{global: languagesettings.from_settings(&content)}
+ return languagesettings.all_language_settings(none, &cx) // expected-error: cannot return a reference to local storage
+}
+fn main() { println(leak().defaults.get().tab_size) }

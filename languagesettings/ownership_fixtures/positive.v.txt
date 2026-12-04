@@ -1,0 +1,16 @@
+module main
+import languagesettings
+import sync.arc
+fn retained() arc.Arc[languagesettings.LanguageSettings] {
+ content := languagesettings.SettingsContent{defaults: languagesettings.LanguageSettings{tab_size: 4}}
+ cx := languagesettings.SettingsContext{global: languagesettings.from_settings(&content)}
+ return languagesettings.resolve(none, none, &cx)
+}
+fn main() {
+ owner := retained()
+ assert owner.get().tab_size == 4
+ settings := languagesettings.LanguageSettings{tab_size: 4, debuggers: ['owned'.to_owned()]}
+ first := languagesettings.load_from_content(settings.clone())
+ second := languagesettings.load_from_content(settings)
+ assert first.debuggers == second.debuggers
+}
