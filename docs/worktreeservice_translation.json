@@ -607,19 +607,26 @@
   "comment_lines_preserved": 99,
   "comment_ledger": "worktreeservice/source_comments.v",
   "ownership": {
-    "compiler": "V 0.5.2 94e0969",
-    "compiler_source": "94e0969dbedad6922644123ceaf18ee55919e719",
+    "compiler": "V 0.5.2 23a9611",
+    "compiler_source": "23a9611d80cba890032708cc9743e115eca3b13e",
     "required_flag": "-ownership",
     "borrows": "& snapshots, branches and path slices; explicit RemoteBranchBorrow['a] contains &'a string fields; mutable host exclusivity",
     "shared_owners": "sync.arc.Arc repository/workspace/fs/focus/native-receiver-interest and task-result owners",
     "weak_owners": "sync.arc.Weak workspace captures in queued jobs, credentials and UI listeners",
-    "drop": "CreationTask cancels unless detached and releases handles; ReceiveInterest cancels native receive interest on last owner; explicit drops are idempotent"
+    "drop": "CreationTask cancels unless detached and releases handles; ReceiveInterest cancels native receive interest on last owner; explicit drops are idempotent",
+    "result_cell": "ordinary owned payload plus final-address NativeMutex; non-cloneable lifetime-bound Owned/Drop guard with explicit drop_owned at block end; no custom cell destructor"
   },
   "validation": {
-    "ownership_typecheck": "passed with final full production compilation",
-    "shared_library": "passed final formatted source: -ownership -nocache -no-parallel -W -no-skip-unused -shared",
-    "behavior_tests": "8 cases compiled and passed with -ownership -nocache -no-parallel -W",
-    "address_sanitizer": "same 8 cases passed with -ownership -gc none -cc gcc -g -fsanitize=address -fno-omit-frame-pointer; ASAN_OPTIONS=detect_leaks=0",
-    "peer_review": "completed; fixed component-equivalent PathBuf sets/active-path equality, POSIX backslash preservation, and cancellation during archival; all have regressions"
+    "ownership_typecheck": "passed final formatted full-production compilation on unmodified upstream23a9611",
+    "shared_library": "passed on23a9611: -ownership -nocache -no-parallel -W -no-skip-unused -shared",
+    "behavior_tests": "9 focused cases compiled and passed on23a9611 with -ownership -nocache -no-parallel -W",
+    "address_sanitizer": "same 9 focused cases passed on23a9611 with -ownership -gc none -cc gcc -g -fsanitize=address -fno-omit-frame-pointer; ASAN_OPTIONS=detect_leaks=0",
+    "peer_review": "completed; fixed component-equivalent PathBuf sets/active-path equality, POSIX backslash preservation, and cancellation during archival; all have regressions",
+    "nested_arc_release_regression": {
+      "before_fix": "failed on23a9611: count remained2 after final result-cell owner dropped; expected1",
+      "after_fix": "passed exact counts1 ->2 with cell ->3 with snapshot ->2 after snapshot destruction ->1 after cell destruction",
+      "assertions_disabled": false,
+      "compiler_patches": false
+    }
   }
 }

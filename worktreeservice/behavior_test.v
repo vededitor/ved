@@ -516,3 +516,18 @@ fn test_cancellation_during_archival_does_not_open_workspace() {
 	assert !host.events.contains('begin_open')
 	task.detach()
 }
+
+fn test_creation_cell_releases_its_nested_workspace_owner() {
+	mut workspace := arc.new(WorkspaceIdentity{ id: 51 })
+	assert workspace.strong_count() == 1
+	mut task := new_creation_task()
+	task.result.get().complete(workspace.clone(), false, '', none)
+	assert workspace.strong_count() == 2
+	snapshot := task.snapshot()
+	assert workspace.strong_count() == 3
+	drop_owned(snapshot)
+	assert workspace.strong_count() == 2
+	task.drop()
+	assert workspace.strong_count() == 1
+	workspace.drop()
+}

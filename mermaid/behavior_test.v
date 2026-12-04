@@ -163,3 +163,25 @@ fn test_dropping_cached_task_cancels_queued_render() {
 	run_next(mut host)
 	assert host.render_calls == 0
 }
+
+fn test_render_cell_releases_nested_image_and_svg_owners() {
+	mut image := arc.new(RenderImage{ id: 41, width: 2, height: 3 })
+	mut parsed := arc.new(ParsedSvg{ id: 42 })
+	assert image.strong_count() == 1
+	assert parsed.strong_count() == 1
+	mut cell := new_render_cell(parsed.clone())
+	cell.get().complete(image.clone(), none, '')
+	assert image.strong_count() == 2
+	assert parsed.strong_count() == 2
+	snapshot := cell.get().snapshot()
+	assert image.strong_count() == 3
+	assert parsed.strong_count() == 3
+	drop_owned(snapshot)
+	assert image.strong_count() == 2
+	assert parsed.strong_count() == 2
+	cell.drop()
+	assert image.strong_count() == 1
+	assert parsed.strong_count() == 1
+	image.drop()
+	parsed.drop()
+}

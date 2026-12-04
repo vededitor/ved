@@ -466,19 +466,27 @@
   "comment_lines_preserved": 72,
   "comment_ledger": "mermaid/source_comments.v",
   "ownership": {
-    "compiler": "V 0.5.2 94e0969",
-    "compiler_source": "94e0969dbedad6922644123ceaf18ee55919e719",
+    "compiler": "V 0.5.2 23a9611",
+    "compiler_source": "23a9611d80cba890032708cc9743e115eca3b13e",
     "required_flag": "-ownership",
     "borrowed_inputs": "& receivers and parameters; exclusive mut Host/state",
     "shared_ownership": "sync.arc.Arc cached diagrams, parsed SVG, images, result cells and entity handles; Weak for async completion/timer",
     "drop": "RenderTask implements Drop; cancels queued work on last cached-owner destruction",
-    "once_lock": "shared CellData read/write locks with only pending -> success/failure transition"
+    "once_lock": "mutex-guarded CellData with only pending -> success/failure transition; nested Arc fields released by normal recursive destruction",
+    "result_cell": "ordinary owned payload plus final-address NativeMutex; non-cloneable lifetime-bound Owned/Drop guard with explicit drop_owned at block end; no custom cell destructor"
   },
   "validation": {
-    "ownership_typecheck": "passed",
-    "shared_library": "passed final formatted source: -ownership -nocache -no-parallel -W -no-skip-unused -shared",
-    "behavior_tests": "4 tests passed with ownership enabled",
+    "ownership_typecheck": "passed final formatted full-production compilation on unmodified upstream23a9611",
+    "shared_library": "passed on23a9611: -ownership -nocache -no-parallel -W -no-skip-unused -shared",
+    "behavior_tests": "5 focused cases compiled and passed on23a9611 with -ownership -nocache -no-parallel -W",
     "asan": "4 tests passed with -gc none -cc gcc -g -fsanitize=address -fno-omit-frame-pointer; ASAN_OPTIONS=detect_leaks=0",
-    "asan_scope": "use-after-free, out-of-bounds and double-free checking; leak detection disabled"
+    "asan_scope": "use-after-free, out-of-bounds and double-free checking; leak detection disabled",
+    "address_sanitizer": "same 5 focused cases passed on23a9611 with -ownership -gc none -cc gcc -g -fsanitize=address -fno-omit-frame-pointer; ASAN_OPTIONS=detect_leaks=0",
+    "nested_arc_release_regression": {
+      "before_fix": "failed on23a9611: count remained2 after final result-cell owner dropped; expected1",
+      "after_fix": "passed exact counts1 ->2 with cell ->3 with snapshot ->2 after snapshot destruction ->1 after cell destruction",
+      "assertions_disabled": false,
+      "compiler_patches": false
+    }
   }
 }

@@ -323,7 +323,9 @@ mut:
 }
 
 pub struct CreationCell {
-	value shared CreationData
+mut:
+	data  CreationData
+	mutex NativeMutex
 }
 
 pub struct CreationSnapshot {
@@ -336,39 +338,48 @@ pub:
 }
 
 pub fn (cell &CreationCell) snapshot() CreationSnapshot {
-	rlock cell.value {
-		return CreationSnapshot{
-			status:                 cell.value.status
-			workspace:              if workspace := cell.value.workspace {
+	mut snapshot := CreationSnapshot{}
+	{
+		guard := cell.borrow_mut()
+		snapshot = CreationSnapshot{
+			status:                 guard.data.status
+			workspace:              if workspace := guard.data.workspace {
 				workspace.clone()
 			} else {
 				none
 			}
-			consolidated_worktrees: cell.value.consolidated_worktrees
-			error_message:          cell.value.error_message.clone()
-			fetch_error:            if failure := cell.value.fetch_error {
+			consolidated_worktrees: guard.data.consolidated_worktrees
+			error_message:          guard.data.error_message.clone()
+			fetch_error:            if failure := guard.data.fetch_error {
 				failure.clone()
 			} else {
 				none
 			}
 		}
+		drop_owned(guard)
 	}
+	return snapshot
 }
 
 fn (cell &CreationCell) complete(workspace ?arc.Arc[WorkspaceIdentity], consolidated bool, error_message string, fetch_error ?WorktreeFetchError) {
-	lock cell.value {
-		if cell.value.status != .pending { return }
-		cell.value.status = if workspace != none { .success } else { .failure }
-		cell.value.workspace = workspace
-		cell.value.consolidated_worktrees = consolidated
-		cell.value.error_message = error_message
-		cell.value.fetch_error = fetch_error
+	{
+		mut guard := cell.borrow_mut()
+		if guard.data.status == .pending {
+			guard.data.status = if workspace != none { .success } else { .failure }
+			guard.data.workspace = workspace
+			guard.data.consolidated_worktrees = consolidated
+			guard.data.error_message = error_message
+			guard.data.fetch_error = fetch_error
+		}
+		drop_owned(guard)
 	}
 }
 
 fn (cell &CreationCell) cancel() {
-	lock cell.value {
-		if cell.value.status == .pending { cell.value.status = .canceled }
+	{
+		mut guard := cell.borrow_mut()
+		if guard.data.status == .pending { guard.data.status = .canceled }
+		drop_owned(guard)
 	}
 }
 
@@ -382,8 +393,14 @@ mut:
 }
 
 pub fn new_creation_task() CreationTask {
-	shared value := CreationData{}
-	return CreationTask{ result: arc.new(CreationCell{ value: value }), cancelled: arc.new_atomic(false) }
+	owner := arc.new(CreationCell{})
+	// Initialize only after Arc gives the mutex its final, stable address.
+	{
+		mut cell := unsafe { owner.get() }
+		cell.mutex.value.init()
+		cell.mutex.initialized = true
+	}
+	return CreationTask{ result: owner, cancelled: arc.new_atomic(false) }
 }
 
 pub fn (task &CreationTask) snapshot() CreationSnapshot { return task.result.get().snapshot() }

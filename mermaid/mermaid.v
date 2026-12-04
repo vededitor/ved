@@ -104,7 +104,9 @@ mut:
 }
 
 struct RenderCell {
-	value shared CellData
+mut:
+	data  CellData
+	mutex NativeMutex
 }
 
 struct RenderSnapshot {
@@ -115,27 +117,41 @@ struct RenderSnapshot {
 }
 
 fn new_render_cell(parsed ?arc.Arc[ParsedSvg]) arc.Arc[RenderCell] {
-	shared value := CellData{ parsed: parsed }
-	return arc.new(RenderCell{ value: value })
+	owner := arc.new(RenderCell{ data: CellData{ parsed: parsed } })
+	// Initialize only after Arc gives the mutex its final, stable address.
+	{
+		mut cell := unsafe { owner.get() }
+		cell.mutex.value.init()
+		cell.mutex.initialized = true
+	}
+	return owner
 }
 
 fn (cell &RenderCell) snapshot() RenderSnapshot {
-	rlock cell.value {
-		return RenderSnapshot{ status: cell.value.status, image: if image := cell.value.image {
-			image.clone()
-		} else {
-			none
-		}, parsed: if parsed := cell.value.parsed { parsed.clone() } else { none }, error_message: cell.value.error_message.clone() }
+	mut snapshot := RenderSnapshot{}
+	{
+		guard := cell.borrow_mut()
+		snapshot = RenderSnapshot{
+			status:        guard.data.status
+			image:         if image := guard.data.image { image.clone() } else { none }
+			parsed:        if parsed := guard.data.parsed { parsed.clone() } else { none }
+			error_message: guard.data.error_message.clone()
+		}
+		drop_owned(guard)
 	}
+	return snapshot
 }
 
 fn (cell &RenderCell) complete(image ?arc.Arc[RenderImage], parsed ?arc.Arc[ParsedSvg], error_message string) {
-	lock cell.value {
-		if cell.value.status != .pending { return }
-		cell.value.status = if image != none { .success } else { .failure }
-		cell.value.image = image
-		if tree := parsed { cell.value.parsed = tree }
-		cell.value.error_message = error_message
+	{
+		mut guard := cell.borrow_mut()
+		if guard.data.status == .pending {
+			guard.data.status = if image != none { .success } else { .failure }
+			guard.data.image = image
+			if tree := parsed { guard.data.parsed = tree }
+			guard.data.error_message = error_message
+		}
+		drop_owned(guard)
 	}
 }
 
@@ -631,24 +647,36 @@ pub fn render_mermaid_code_view(contents &string) Element {
 pub fn mermaid_scroll_container(entity arc.Arc[MarkdownHandle], source_offset int, scroll_handle u64, on_zoom ?ZoomCallback, child Element) Element {
 	// Restrict scrolling to its actual axis: plain vertical scrolling must pass
 	// through to the parent; ctrl+vertical zoom must not move this container.
-	return Element{ kind: 'div', id: 'mermaid-diagram-body:${source_offset}', styles: [
-		'w_full',
-		'overflow_x_scroll',
-	], properties: {
-		'track_scroll':            '${scroll_handle}'
-		'restrict_scroll_to_axis': 'true'
-	}, action: on_mermaid_zoom_scroll(entity, source_offset, on_zoom), children: [child] }
+	return Element{
+		kind:       'div'
+		id:         'mermaid-diagram-body:${source_offset}'
+		styles:     [
+			'w_full',
+			'overflow_x_scroll',
+		]
+		properties: {
+			'track_scroll':            '${scroll_handle}'
+			'restrict_scroll_to_axis': 'true'
+		}
+		action:     on_mermaid_zoom_scroll(entity, source_offset, on_zoom)
+		children:   [child]
+	}
 }
 
 pub fn with_mermaid_horizontal_scrollbar(source_offset int, scroll_handle u64, body Element, background u32) Element {
 	// Always-visible scrollbar is drawn only when content actually overflows.
-	return Element{ kind: 'div', styles: ['w_full'], properties: {
-		'scrollbar_id':     'mermaid-diagram-scrollbar:${source_offset}'
-		'scrollbars':       'always_visible_horizontal'
-		'track_scroll':     '${scroll_handle}'
-		'track_background': '${background}'
-		'notify_content':   'true'
-	}, children: [body] }
+	return Element{
+		kind:       'div'
+		styles:     ['w_full']
+		properties: {
+			'scrollbar_id':     'mermaid-diagram-scrollbar:${source_offset}'
+			'scrollbars':       'always_visible_horizontal'
+			'track_scroll':     '${scroll_handle}'
+			'track_background': '${background}'
+			'notify_content':   'true'
+		}
+		children:   [body]
+	}
 }
 
 pub fn render_mermaid_tab_header(source_offset int, showing_code bool, entity arc.Arc[MarkdownHandle]) Element {
@@ -657,18 +685,32 @@ pub fn render_mermaid_tab_header(source_offset int, showing_code bool, entity ar
 		kind:     'h_flex'
 		styles:   ['gap_0p5', 'mb_2p5']
 		children: [
-			Element{ kind: 'button', id: 'mermaid-tab-preview:${id}:${source_offset}', text: 'Preview', styles: [
-				'label_small',
-				'selected_tinted_accent',
-			], properties: {
-				'selected': '${!showing_code}'
-			}, action: Action{ entity: entity.clone(), source_offset: source_offset, kind: .preview_tab } },
-			Element{ kind: 'button', id: 'mermaid-tab-code:${id}:${source_offset}', text: 'Code', styles: [
-				'label_small',
-				'selected_tinted_accent',
-			], properties: {
-				'selected': '${showing_code}'
-			}, action: Action{ entity: entity, source_offset: source_offset, kind: .code_tab } },
+			Element{
+				kind:       'button'
+				id:         'mermaid-tab-preview:${id}:${source_offset}'
+				text:       'Preview'
+				styles:     [
+					'label_small',
+					'selected_tinted_accent',
+				]
+				properties: {
+					'selected': '${!showing_code}'
+				}
+				action:     Action{ entity: entity.clone(), source_offset: source_offset, kind: .preview_tab }
+			},
+			Element{
+				kind:       'button'
+				id:         'mermaid-tab-code:${id}:${source_offset}'
+				text:       'Code'
+				styles:     [
+					'label_small',
+					'selected_tinted_accent',
+				]
+				properties: {
+					'selected': '${showing_code}'
+				}
+				action:     Action{ entity: entity, source_offset: source_offset, kind: .code_tab }
+			},
 		]
 	}
 }
@@ -691,34 +733,49 @@ pub fn render_mermaid_zoom_indicator(source_offset int, zoom f32, entity arc.Arc
 		styles:   ['gap_0p5']
 		children: [
 			Element{ kind: 'label', text: 'Zoom ${percentage}%', styles: ['small', 'muted'] },
-			Element{ kind: 'icon_button', id: 'mermaid-zoom-reset:${source_offset}', styles: ['icon_small',
-				'icon_muted'], properties: {
-				'icon':    'RotateCcw'
-				'tooltip': 'Reset Zoom'
-			}, action: Action{ entity: entity, source_offset: source_offset, kind: .reset_zoom, on_zoom: on_zoom } },
+			Element{
+				kind:       'icon_button'
+				id:         'mermaid-zoom-reset:${source_offset}'
+				styles:     ['icon_small', 'icon_muted']
+				properties: {
+					'icon':    'RotateCcw'
+					'tooltip': 'Reset Zoom'
+				}
+				action:     Action{ entity: entity, source_offset: source_offset, kind: .reset_zoom, on_zoom: on_zoom }
+			},
 		]
 	}
 }
 
 pub fn render_mermaid_copy_button(source_offset int, code string, entity arc.Arc[MarkdownHandle]) Element {
 	id := 'copy-mermaid-code:${entity.get().id}:${source_offset}'
-	return Element{ kind: 'copy_button', id: id.clone(), text: code.clone(), properties: {
-		'visible_on_hover': 'code_block'
-	}, action: Action{ entity: entity, source_offset: source_offset, kind: .copy_code, code: code, element_id: id } }
+	return Element{
+		kind:       'copy_button'
+		id:         id.clone()
+		text:       code.clone()
+		properties: {
+			'visible_on_hover': 'code_block'
+		}
+		action:     Action{ entity: entity, source_offset: source_offset, kind: .copy_code, code: code, element_id: id }
+	}
 }
 
 fn image_body(image arc.Arc[RenderImage], rasterized_scale f32, zoom f32, entity &arc.Arc[MarkdownHandle], source_offset int, on_zoom ?ZoomCallback, style &MarkdownStyle, fallback bool, mut host Host) Element {
 	base := mermaid_base_size(image.get(), rasterized_scale)
 	display := mermaid_display_size(base, zoom)
-	child := Element{ kind: 'image', image: image, properties: {
-		'width':        '${display.width}'
-		'height':       '${display.height}'
-		'load_failure': if fallback {
-			'Failed to load mermaid diagram'
-		} else {
-			'Failed to Load Mermaid Diagram'
+	child := Element{
+		kind:       'image'
+		image:      image
+		properties: {
+			'width':        '${display.width}'
+			'height':       '${display.height}'
+			'load_failure': if fallback {
+				'Failed to load mermaid diagram'
+			} else {
+				'Failed to Load Mermaid Diagram'
+			}
 		}
-	} }
+	}
 	scroll := host.scroll_handle(entity.get().id, source_offset)
 	body := mermaid_scroll_container(entity.clone(), source_offset, scroll, on_zoom, child)
 	return with_mermaid_horizontal_scrollbar(source_offset, scroll, body, style.editor_background)
@@ -769,17 +826,26 @@ pub fn render_mermaid_diagram(parsed &ParsedDiagram, state &MermaidState, style 
 			} else {
 				// No fallback: show source so the user has something to look at.
 				children << render_mermaid_code_view(&parsed.contents.contents)
-				children << Element{ kind: 'div', styles: ['absolute', 'top_1', 'right_2'], children: [Element{ kind: 'label', text: 'Rendering...', styles: [
-					'x_small',
-					'muted',
-				], properties: {
-					'animation_id': 'mermaid-loading-pulse'
-					'duration_ms':  '2000'
-					'repeat':       'true'
-					'easing':       'pulsating_between'
-					'alpha_min':    '0.4'
-					'alpha_max':    '0.8'
-				} }] }
+				children << Element{
+					kind:     'div'
+					styles:   ['absolute', 'top_1', 'right_2']
+					children: [Element{
+						kind:       'label'
+						text:       'Rendering...'
+						styles:     [
+							'x_small',
+							'muted',
+						]
+						properties: {
+							'animation_id': 'mermaid-loading-pulse'
+							'duration_ms':  '2000'
+							'repeat':       'true'
+							'easing':       'pulsating_between'
+							'alpha_min':    '0.4'
+							'alpha_max':    '0.8'
+						}
+					}]
+				}
 			}
 		}
 	}
@@ -788,9 +854,14 @@ pub fn render_mermaid_diagram(parsed &ParsedDiagram, state &MermaidState, style 
 	}
 	mut styles := ['relative', 'w_full', 'rounded_lg']
 	styles << style.code_block
-	return Element{ kind: 'div', styles: styles, properties: {
-		'group': 'code_block'
-	}, children: children }
+	return Element{
+		kind:       'div'
+		styles:     styles
+		properties: {
+			'group': 'code_block'
+		}
+		children:   children
+	}
 }
 
 // Missing other-module/native APIs are explicit adapters, not substituted logic.
