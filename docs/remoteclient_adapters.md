@@ -39,3 +39,8 @@ Validation uses unmodified V 0.5.2, source revision `e35f54e0b45fc5cfdd5300b29e9
 The focused tests cover option/identifier formatting; real channel and generic-signal payload cleanup; handshake acknowledgement/replay rules; malformed responses and consumer barriers; stream cancellation and terminal messages; request timeouts and wrong response types; pooled shared attempts, weak caches and killed connection replacement; initial cancellation and timeout; telemetry and delayed shutdown; reconnect exhaustion and superseding; heartbeat timer behavior, activity recovery and five missed heartbeats; command adapter forwarding; and detached handler retention after the caller releases its client. Native allocations and native operation resources have exact release assertions independent of sanitizer leak detection. Two marked negative fixtures reject moved request reuse and a borrowed host string escaping its actual owner; the positive native fixture retains a real shared native owner through a channel and verifies its final release.
 
 The exact compiler result, source fingerprint and artifact paths are recorded by `scripts/validate_top200_batch_111_143.py --module remoteclient --sanitizers`. Source function/comment identity is checked with `scripts/audit_top200_batch_111_143.py ../zed-upstream --module remoteclient`.
+
+Production and test C headers use module-specific names (`remoteclient_native.h`
+and `remoteclient_fixture.h`) so a combined build cannot resolve another module’s
+header from a different include directory. The complete module gate was rerun
+after the rename.

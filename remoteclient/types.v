@@ -4,7 +4,7 @@ module remoteclient
 import sync.arc
 
 #flag -I @VMODROOT/remoteclient
-#include "native.h"
+#include "remoteclient_native.h"
 
 fn C.zrc_lock()
 fn C.zrc_unlock()

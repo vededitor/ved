@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module remoteclient
 
-#include "fixture.h"
+#include "remoteclient_fixture.h"
 
 fn C.zrt_reset()
 fn C.zrt_alloc() voidptr
