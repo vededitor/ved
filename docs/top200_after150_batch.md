@@ -14,7 +14,7 @@ builds from work still in progress.
 | 167 | `crates/copilot_chat/src/model.rs` | `copilotmodel` | Published and validated |
 | 177 | `crates/markdown/src/mermaid.rs` | `mermaid` | Published and validated |
 | 184 | `crates/language_model_core/src/chat_completion.rs` | `chatcompletion` | Published and validated |
-| 186 | `crates/language_tools/src/lsp_button.rs` | `lspbutton` | In progress |
+| 186 | `crates/language_tools/src/lsp_button.rs` | `lspbutton` | Published and validated |
 | 190 | `crates/git_ui_core/src/worktree_service.rs` | `worktreeservice` | Published and validated |
 | 197 | `crates/project/src/project_settings.rs` | `projectsettings` | Published and validated |
 | 198 | `crates/which_key/src/pending_keystrokes_indicator.rs` | `pendingkeystrokes` | Published and validated |
