@@ -81,7 +81,7 @@ pub:
 	stdin_prefix []u8
 }
 
-pub struct Configuration implements IClone {
+pub struct Configuration implements IClone, Owned, Drop {
 pub:
 	kind               ConfigurationKind
 	command_value      Command
@@ -93,6 +93,36 @@ pub:
 	timeout            ?u64
 	oauth              ?OAuthClientSettings
 }
+
+// An explicit destructor anchors command borrows to this Rust enum owner.
+// Drop through exclusive payload parameters: passing a borrowed field directly
+// to drop_owned would clone the field before dropping it in current upstream V.
+@[markused]
+fn (mut configuration Configuration) drop() {
+	mut command := unsafe { &configuration.command_value }
+	release_configuration_command(mut command)
+	mut launchers := unsafe { &configuration.launcher }
+	release_configuration_launchers(mut launchers)
+	mut settings := unsafe { &configuration.extension_settings }
+	release_configuration_json(mut settings)
+	mut url := unsafe { &configuration.url }
+	release_configuration_url(mut url)
+	mut headers := unsafe { &configuration.headers }
+	release_configuration_headers(mut headers)
+	if oauth_settings := configuration.oauth { drop_owned(oauth_settings) }
+}
+
+// The private mutable loans exist only during the owner's destruction. They
+// release each original payload in place; no clone or replacement is allocated.
+fn release_configuration_command(mut payload Command) { drop_owned(payload) }
+
+fn release_configuration_launchers(mut payload []RemoteStdioLauncher) { drop_owned(payload) }
+
+fn release_configuration_json(mut payload chatcompletion.JsonValue) { drop_owned(payload) }
+
+fn release_configuration_url(mut payload oauth.Url) { drop_owned(payload) }
+
+fn release_configuration_headers(mut payload map[string]string) { drop_owned(payload) }
 
 pub fn (configuration &'a Configuration) command['a]() ?&'a Command {
 	if configuration.kind == .http { return none }

@@ -136,3 +136,26 @@ construction, headless RPC and queued/in-flight cancellation. Fixture counters
 check that every allocated native resource releases exactly once; Weak owners
 check store/configuration destruction. Completed normal/sanitizer gates and file
 hashes are recorded in `contextserverstore_translation.json`.
+
+
+## Configuration destruction and borrowed commands
+
+`Configuration` has a concrete `Drop` implementation. Current upstream V can
+heap-promote an ordinary value receiver and accept an escaping field reference,
+even when its getter has an explicit lifetime. Giving this owning Rust enum a
+real destructor makes the compiler reject an escaped `command()` borrow.
+
+The destructor releases the command, remote launchers, extension JSON, URL,
+headers, and optional OAuth settings. Private exclusive payload helpers pass
+mutable values directly to `drop_owned`. This matters because passing a borrowed
+field directly makes the compiler clone that field and drop the clone. The
+mutable helpers destroy the original storage in place. The OAuth option is taken
+and its local owner consumed. Generated C was checked for actual field cleanup,
+no derived clones, and no replacement map or array allocations. There are no
+manualfree annotations or compiler modifications.
+
+All eight behavior groups pass under ownership, AddressSanitizer, and UBSan after
+this correction on upstream V `38400776d4062c7669a5a63dcb5d789ce25c0f0a`. The
+batch's negative fixtures reject the configuration borrow escape, an owned Arc
+borrow escape, and two uses after moves; a valid clone-and-borrow program compiles
+and runs.

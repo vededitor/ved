@@ -1009,11 +1009,11 @@
   ],
   "validation": {
     "compiler": "V 0.5.2",
-    "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+    "compiler_revision": "38400776d4062c7669a5a63dcb5d789ce25c0f0a",
     "compiler_modified": false,
     "production_ownership_shared": "passed",
     "behavior_groups": 8,
-    "behavior": "8 groups passed with ownership; the same 8 groups passed with ASan and UBSan",
+    "behavior": "8 normal groups and8 ASan/UBSan groups passed after the concrete Configuration destructor correction",
     "address_sanitizer": "passed",
     "undefined_behavior_sanitizer": "passed",
     "leak_detection": false,
@@ -1040,7 +1040,82 @@
       "test_start_failure_cached_session_static_header_and_registration_strategy",
       "test_remote_launcher_and_headless_command_response",
       "test_queued_and_inflight_maintenance_cancellation_releases_all_owners"
-    ]
+    ],
+    "status": "passed",
+    "compiler_version": "V 0.5.2 3840077",
+    "final_commands": [
+      {
+        "label": "contextserverstore_production",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v_final_batch3/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/libcontextserverstore.so",
+          "contextserverstore"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "contextserverstore_behavior_test_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v_final_batch3/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/contextserverstore_behavior_test",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/contextserverstore/behavior_test.v"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "contextserverstore_behavior_test_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/contextserverstore_behavior_test"
+        ],
+        "exit_code": 0
+      },
+      {
+        "label": "source_audit",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "scripts/audit_top200_after150_batch3.py",
+          "/workspace/scratch/9a8e74b0ef5c/zed-upstream",
+          "--module",
+          "contextserverstore"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "final_asan_build": "TMPDIR=\"$PWD/build/tmp_context_final_asan\" build/toolchain/v_final_batch3/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -g -keepc -path \"$PWD|@vlib|@vmodules\" -cflags '-fsanitize=address,undefined -fno-omit-frame-pointer' -ldflags '-fsanitize=address,undefined' -o build/top200_after150_batch3/contextserverstore_asan contextserverstore/behavior_test.v",
+    "final_asan_run": "ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 build/top200_after150_batch3/contextserverstore_asan",
+    "configuration_drop_regression": {
+      "optional_borrow_escape": "correctly rejected with cannot return a reference to local storage",
+      "negative_controls": 4,
+      "positive_native_control": "passed",
+      "actual_payload_release": "Generated C inspected: original payloads destroyed in place; no derived clones, replacement arrays or replacement maps; optional OAuth payload taken and consumed.",
+      "compiler_bypasses": "none; no compiler patches, manualfree annotations or ownership-disabled builds"
+    }
   },
   "validated_files_sha256": {
     "contextserverstore/adapters.v": "eae645059aaca1fa840b8b5d7dfd45518d335e79f19449392a244b3213325516",
@@ -1054,6 +1129,7 @@
     "contextserverstore/sessions.v": "fa1e29c990ddd76dc21faeaf52b4817a96a7c2b5412ff361606970f715f1e2f7",
     "contextserverstore/source_comments.v": "cc98c801253aeacb8f0a5882b4517bc12e8add892ef8306acfbcccaa12774f66",
     "contextserverstore/store.v": "ca9224bd8546b1d6a12de628587d8be253387705bf0349d5cfb88cc9190457d7",
-    "contextserverstore/types.v": "02efe4d4acdfb665d1c01f2db51cf115b73e002d0dd42c5b9b276746c1b28497"
+    "contextserverstore/types.v": "3f973ec9a2c93d4a3a86e5bfd4f65ee0c233532d9e7bc05f7107a28f6663c448",
+    "docs/contextserverstore_adapters.md": "eabeb87c7ec6d1fa309eba53a309897f404ef82fcaef14401e27eb8c5a9ff3b7"
   }
 }
