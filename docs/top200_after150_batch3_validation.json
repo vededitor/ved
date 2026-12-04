@@ -1,0 +1,1906 @@
+{
+  "compiler": {
+    "version": "V 0.5.2 7dc68cf",
+    "revision": "7dc68cf26611dce23b75b477a7632761786fae58",
+    "source_modified": false,
+    "ownership_enabled": true,
+    "ownership_document_url": "https://github.com/vlang/v/blob/master/doc/ownership.md",
+    "tested_ownership_document_url": "https://github.com/vlang/v/blob/7dc68cf26611dce23b75b477a7632761786fae58/doc/ownership.md",
+    "preparation": [
+      "bash scripts/update_v.sh",
+      "TMPDIR=\"$PWD/build/tmp_root3\" build/toolchain/v/v -nocache -d ownership -gc none -prealloc -cc gcc -o build/toolchain/v/v_ownership build/toolchain/v/cmd/v"
+    ],
+    "policy": "Actual final refreshed upstream revision, unmodified. Earlier sanitizer runs retain their actual revisions; these records are evidence, not compiler pins."
+  },
+  "modules": [
+    {
+      "rank": 157,
+      "module": "sumtree",
+      "source_path": "crates/sum_tree/src/sum_tree.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "behavior_groups": 14,
+      "behavior_cases": [
+        "test_root_clone_borrows_and_copy_on_write",
+        "test_construction_append_borrowed_lookups_and_edge_updates",
+        "test_sorted_insert_remove_and_repeated_edit_keys",
+        "test_append_all_height_directions_and_balancing",
+        "test_owned_generic_items_keys_summaries_and_exact_release",
+        "test_lookup_bias_exact_predecessor_and_cross_leaf_boundaries",
+        "test_duplicate_key_edits_span_leaves",
+        "test_persistent_edits_against_sorted_reference",
+        "test_dimension_contracts_and_all_constructors",
+        "test_borrowed_cursor_slices_filter_and_iterator",
+        "test_generic_strong_owner_clone_and_final_release",
+        "test_owned_summary_key_dimension_and_lookup_temporaries_release",
+        "test_owned_internal_keys_summaries_updates_and_sliced_edits_release",
+        "test_scope_drop_releases_generic_tree_and_owned_target_state"
+      ],
+      "validated_files_sha256": {
+        "sumtree/append.v": "9b909731a5a468aaadf5c37c993e650745ce454ac695a77c75ceaf06669e70c8",
+        "sumtree/behavior_test.v": "bb4cf79f7c2177c935fed43ef9664f61f74526911ce7a48d115c0d2d0bfc2727",
+        "sumtree/construction.v": "f6e027c54a8d6b5f6915343d66680897f680c491b66339cedca54a2b3410d63f",
+        "sumtree/cursor_adapter.v": "37d1b0cf612556deeac759f1830dea242ed74d5af655a52056dbcacf6158bd42",
+        "sumtree/debug.v": "2847d1d50669d58f0b12735e072d5dc276de6892922820d761d7d6c8474631b7",
+        "sumtree/dimensions.v": "cda3ddc6c31131569481f017065edd0b2a6a21d626b2508572ce46d537ad8664",
+        "sumtree/edit.v": "1102abb74ec0ee58ffffd415c12fc95bdf4d492e5095a433ed7b200f3eed0150",
+        "sumtree/lookup.v": "118e95907ca09cd2caa5bd6e8b53bd79647b8d6fa1c0b4569ab09c66ce709fac",
+        "sumtree/ownership.v": "989f70889e7783256237c853de81a071169e5d2993514c31b5bb441f6936dfcb",
+        "sumtree/source_comments.v": "05e25b016330b9634f0631db3fa9c1ee439028163df6f13edd424c41ff7cc1eb",
+        "sumtree/targets.v": "f9e5ecaccd19edf748faed81968286ad633f575e3b217e0814f7c1a7fc3c078f",
+        "sumtree/types.v": "e84d88dbd55ad1f534b7f07584c4c814b3d892ffb81e9847eec8dfbd2411aa61",
+        "docs/sumtree_adapters.md": "28d6a5f6869e0f31b35575e0fe986407b0a216ef9970633aba228ec0641fc0fb"
+      }
+    },
+    {
+      "rank": 160,
+      "module": "contextserverstore",
+      "source_path": "crates/project/src/context_server_store.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "behavior_groups": 8,
+      "behavior_cases": [
+        "test_configuration_merge_sort_timeout_and_borrowed_views",
+        "test_concurrent_configuration_timeout_root_restart_disable_remove_and_ai",
+        "test_post_initialize_challenge_and_stale_server_identity",
+        "test_oauth_client_secret_retry_success_refresh_and_logout",
+        "test_oauth_state_mismatch_and_strict_client_secret_utf8",
+        "test_start_failure_cached_session_static_header_and_registration_strategy",
+        "test_remote_launcher_and_headless_command_response",
+        "test_queued_and_inflight_maintenance_cancellation_releases_all_owners"
+      ],
+      "validated_files_sha256": {
+        "contextserverstore/adapters.v": "eae645059aaca1fa840b8b5d7dfd45518d335e79f19449392a244b3213325516",
+        "contextserverstore/authentication.v": "fd2b163972235916c3d9137c6406ab77618945af70b368c5292a1f10e0954c31",
+        "contextserverstore/behavior_test.v": "cfe3163c7afb0fdc67e1cf30d83c88eb644606960a08dbcc66598b309848db3a",
+        "contextserverstore/configuration.v": "46670f9a2fdb8425fd0785d4cd358759d60d6af4b058f704ddc52474699116a3",
+        "contextserverstore/creation.v": "ef84db0e0bf9e695d055d42cab7eaffa544b6b4d3eede5e5c257ac19e1627584",
+        "contextserverstore/jobs.v": "db62fb769aa3f747234e03e3aa841f0f8dea2b0f900837d8ffe1ecd54ec24c26",
+        "contextserverstore/maintenance.v": "a3ebabb55f7b19c4c5f849dfbbd4d49a17fb1c159965e74ee0ec5e46061e675b",
+        "contextserverstore/ownership.v": "5c720d4373312756f14a44c697bd4d29dfbd92fea520c81d329a5a6a38b942f7",
+        "contextserverstore/sessions.v": "fa1e29c990ddd76dc21faeaf52b4817a96a7c2b5412ff361606970f715f1e2f7",
+        "contextserverstore/source_comments.v": "cc98c801253aeacb8f0a5882b4517bc12e8add892ef8306acfbcccaa12774f66",
+        "contextserverstore/store.v": "ca9224bd8546b1d6a12de628587d8be253387705bf0349d5cfb88cc9190457d7",
+        "contextserverstore/types.v": "3f973ec9a2c93d4a3a86e5bfd4f65ee0c233532d9e7bc05f7107a28f6663c448",
+        "docs/contextserverstore_adapters.md": "eabeb87c7ec6d1fa309eba53a309897f404ef82fcaef14401e27eb8c5a9ff3b7"
+      }
+    },
+    {
+      "rank": 162,
+      "module": "directwrite",
+      "source_path": "crates/gpui_windows/src/direct_write.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "behavior_groups": 9,
+      "behavior_cases": [
+        "test_unicode_indices_clusters_and_nullable_arrays",
+        "test_color_compositing_clipping_and_gamma",
+        "test_font_cache_features_fallbacks_and_exact_owner_release",
+        "test_font_refresh_loading_names_and_metrics",
+        "test_separator_layout_merging_and_ligature_boundaries",
+        "test_glyph_clusters_tabs_and_native_fallback_face_cache",
+        "test_monochrome_subpixel_and_emoji_fallback_rasterization",
+        "test_color_layer_filter_union_and_bgra_composition",
+        "test_constructor_error_unregisters_loader_and_missing_dependency_is_explicit"
+      ],
+      "validated_files_sha256": {
+        "directwrite/behavior_test.v": "e22e2184ed2bca5bdada5c87587b850f197d93133a231c5e9db48bf916fbba77",
+        "directwrite/color.v": "5155dac9b23948bc7ab553c173b8e9b75e7da9069dcce976d3caf1ebf755598e",
+        "directwrite/fonts.v": "9b6694a7eac51784a92676051e8bd02b5a8d33cbb811847b5a0c2e200ba736e6",
+        "directwrite/helpers.v": "ae5689e72ad74d2539b72f35f17c025e833e4e209c27f2b5c0e07defe22ac60d",
+        "directwrite/indices.v": "11f2abbc45a579707ca400c58e71f447fb82dbb5e48c053262b7c9f7c054dc81",
+        "directwrite/layout.v": "d08436f0dbea6aa7dece776d887cc5212567c882b84ceeaf7986b8ddf402067c",
+        "directwrite/ownership.v": "4480d34faf0679e5db1bee288e3c5e540d763ee1aa5d038c84d8ef56daf2b78f",
+        "directwrite/raster.v": "671ae7f2cfb9a3315c39fda72fd6cc7363961feeeff32b33490c10435fcc0571",
+        "directwrite/source_comments.v": "d5d109e59d2fb0219383a27e0ac2d80393fd53e3570ded3b3ec11498a751ac6f",
+        "directwrite/system.v": "bfc9258cea16d9845f8b27110e71cbc9364ded1087aa5c5abd63296601de835c",
+        "directwrite/types.v": "69f2e6b27607f9752f21679c788e2d533bdee84e67140b57fc2f13c1abc649bf",
+        "docs/directwrite_adapters.md": "40b363348959c4fe9fcd2821b4f885c30fabef5ee7a95c68cdefaf1ce283c9f0"
+      }
+    },
+    {
+      "rank": 166,
+      "module": "debuggerrunning",
+      "source_path": "crates/debugger_ui/src/session/running.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "behavior_groups": 9,
+      "behavior_cases": [
+        "test_nested_configuration_paths_and_process_replacement",
+        "test_node_terminal_environment_command_and_title_branches",
+        "test_default_layout_thread_selection_commands_and_borrowed_handles",
+        "test_deferred_tab_split_never_reads_the_updating_source_and_releases_captures",
+        "test_serialization_coalesces_and_releases_the_scheduled_handle",
+        "test_scenario_process_selection_invalid_config_and_locator_build",
+        "test_run_in_terminal_sends_success_or_error_and_drops_strong_running_capture",
+        "test_rendered_tabs_indicators_controls_and_capture_owners",
+        "test_rerun_takes_both_options_and_shutdown_preserves_terminal_until_quit"
+      ],
+      "validated_files_sha256": {
+        "debuggerrunning/adapters.v": "280f7dcae2705b4c264666583d0e6fd9ee76af303338fe2d7bd50cbf759da47c",
+        "debuggerrunning/behavior_test.v": "90271c1631d9c8c1b6087aba1a397c615ac238c50989d539566b1006921a14f0",
+        "debuggerrunning/config.v": "359aa95d28e8f4d4f1f617c0b663a8ecf3be56a02c257d78edd3940e2ba7931c",
+        "debuggerrunning/jobs.v": "7334876648c2e8dd23fa0d7bdaa9194f62ddf901129c7f1aaa4a0715899ec90d",
+        "debuggerrunning/panes.v": "fe11dc414f5bf5f11efab5425bff747b864615aa6c973ee5cd492e0133464bbf",
+        "debuggerrunning/render.v": "f6c5c928ff878481665baaa8a37cf17475f35ea0231ddd4aa8bd9924782553dd",
+        "debuggerrunning/source_comments.v": "5564590fcd2308b97e4124f2e420e1e47cbdd4769874bbb6cb1776b2719843a8",
+        "debuggerrunning/state.v": "7a8b899911ada2053f099774c6dcd00e314039f9168927a3d5b4cf1676674876",
+        "debuggerrunning/subview.v": "827a89cbbcecc06d1ec29d1642a227b9300830eb7da2109ed2e824ac258295eb",
+        "debuggerrunning/types.v": "9ca169effd5388eaccb26bf1b78d88100e1a69108f4ccfb012924d115ee2ba25",
+        "docs/debuggerrunning_adapters.md": "9739b27182ba77b747125778738cef1226845fc2df338ee88fbd972fa5b472d9"
+      }
+    },
+    {
+      "rank": 168,
+      "module": "picker",
+      "source_path": "crates/picker/src/picker.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "behavior_groups": 12,
+      "behavior_cases": [
+        "test_construction_defaults_and_delegate_defaults",
+        "test_selection_wrap_skip_history_and_effects",
+        "test_pending_tasks_cancel_before_and_after_poll_and_weak_lifetime",
+        "test_deferred_confirm_normal_secondary_and_completed_asymmetry",
+        "test_scroll_preservation_clear_preview_and_optional_end",
+        "test_multi_selection_and_query_confirm_routing",
+        "test_all_constructor_paths_and_owned_builder_chain",
+        "test_persisted_shape_preview_auto_layout_and_builder_defaults",
+        "test_editor_query_actions_focus_and_blur_policy",
+        "test_row_rendering_tooltip_checkbox_callbacks_and_exact_lifetimes",
+        "test_custom_checkbox_headers_hover_and_virtual_list_processors",
+        "test_constructor_failure_task_failure_and_retained_cancelled_delivery"
+      ],
+      "validated_files_sha256": {
+        "picker/adapters.v": "11dc29b66f420d042639775f2d03790d5c7f1b6e22606fd35e586b42def2d7e5",
+        "picker/behavior_test.v": "1aa2e13c4d23e9a0d2d4a0f80bda4d799e46f0b2794689bf460ce2da5c7e793c",
+        "picker/delegate.v": "4e0042ab32e7553770838bebe5d43288e0ef539499d739b2ad254550ee1867ad",
+        "picker/elements.v": "23d69b270ba8c3cd41c2f09814c402818ad2e263e9a029cc753551ecb6900df4",
+        "picker/matching.v": "706ee6a495d393bfb955669ccbfdb158743daedf38e056a058896df053435ebc",
+        "picker/ownership.v": "2bf9ea2ba75c7b7e55c8e47617e2fd199cf9fe6705671b66937a2ed0e9690824",
+        "picker/picker.v": "19662d86a32ed715f324d82870d7072dc1cad77e4084d0c7fdb0149202c0bc56",
+        "picker/preview.v": "2ede53d69c46da34c87d43c36fc1599e461cac8ca33bd6eb3bf13e8b04d27213",
+        "picker/selection.v": "da82c69fcf753ee75f7980d1e1a4f547d1a41ad5dbb86c55a88e585e119ddce2",
+        "picker/source_comments.v": "7b5ea85d2b082d5775812edb5dc22708785a48b8a3c2aed7f076cc5e7f11e629",
+        "picker/types.v": "f30b20b7c723c8d280f8def8324a09ec8fde7823355889b36548439f8d735f3b",
+        "docs/picker_adapters.md": "772471e99fc0a584022b37d175832d162d4b0737f28663e87f5bec30d8f774af"
+      }
+    },
+    {
+      "rank": 176,
+      "module": "bufferstore",
+      "source_path": "crates/project/src/buffer_store.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "behavior_groups": 9,
+      "behavior_cases": [
+        "test_local_load_dedup_readonly_and_owner_lifetime",
+        "test_missing_file_initial_ending_save_as_order_and_version_snapshot",
+        "test_load_errors_retry_and_shared_caller_cancellation",
+        "test_remote_chunks_listener_errors_and_disconnect",
+        "test_pending_operations_invalid_chunks_and_remote_creation",
+        "test_peer_transfer_order_reuse_close_and_cancelled_sender",
+        "test_search_channel_done_receiver_close_and_search_cancellation",
+        "test_local_rename_nearest_unloaded_ancestor_and_project_transaction_equality",
+        "test_transactions_synchronization_and_save_request_routing"
+      ],
+      "validated_files_sha256": {
+        "bufferstore/adapters.v": "dbaa7fc767ce54bb588b420179c2519463ddb3db72ffe07e712f87ec78b6d0d6",
+        "bufferstore/behavior_test.v": "68ccdec515724411c7edbb1c9cbbe2dec2322cabb502393b6c43112ee8c4c013",
+        "bufferstore/handlers.v": "f511675f89ef523034d634621128c01427f35b7015fc0eb976870acb86d054ec",
+        "bufferstore/jobs.v": "6df2746a664cb2195468cbee7f9c578a8e73fb56c09bd5e93c531f7b5ebd86f1",
+        "bufferstore/local.v": "ea1728f3eacd626d0e9d7cec2235941f5864604f029677de9c8912a57635530c",
+        "bufferstore/ownership.v": "244c8b62d7389b42d8dc59a3d232a28a5cde490d3cb6607ee6d018cb0b55f505",
+        "bufferstore/remote.v": "dc0cba98c8373775c119f056c4cf46d151044e6881311783c622b9feb8f475ad",
+        "bufferstore/search.v": "a90e65cce1ef583dc6d266175ac4fd138eaca349dae9ae04187850207f74a931",
+        "bufferstore/source_comments.v": "4f2080c5cd1538057f1828052af8dda6f99ff0b384e00151bb823570dd81fd7a",
+        "bufferstore/store.v": "29e9d082b2677cbb5d1d043c46862da8b9d3c33a2d9c33e6c435a44435af82f3",
+        "bufferstore/types.v": "72d204711081110e8ec0de90d9d933df3667a7f4fb1ff80f84342ec66c74609c",
+        "docs/bufferstore_adapters.md": "42cd304a9837f7e80b337b31e9ef6ad59b3768d04b0ea11bb5d6232c16b39044"
+      }
+    },
+    {
+      "rank": 182,
+      "module": "metalrenderer",
+      "source_path": "crates/gpui_apple/src/metal_renderer.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "behavior_groups": 8,
+      "behavior_cases": [
+        "test_device_configuration_pipeline_descriptors_and_constructor_cleanup",
+        "test_device_fallback_ios_and_missing_asset_errors",
+        "test_pool_alignment_growth_publication_and_completion_once",
+        "test_pool_limit_zero_writes_cancellation_and_old_size_rejection",
+        "test_complete_scene_batching_depth_slots_and_native_view_transparency",
+        "test_surface_failure_ends_encoder_and_releases_partial_planes",
+        "test_headless_readback_cache_storage_and_nonblocking_submission",
+        "test_layer_image_ceil_drawable_failure_missing_sprite_and_final_release"
+      ],
+      "validated_files_sha256": {
+        "metalrenderer/behavior_test.v": "0889457de0643b72bfb3fed3fa75cb9034fdff743a046bab8ae11dc9ef62d866",
+        "metalrenderer/draw.v": "2f4d8f5e97dc22aad2d2089a2efbd129783f9f72f30afc7ea502f9d8ad5a97a2",
+        "metalrenderer/frame.v": "6063d174e0ecbd9cc1e78d504da5f98a7e4f4f23b522a7b196671844ed2fbdc4",
+        "metalrenderer/headless.v": "f89958ece2071b67e53ec0699d82a90452cbdd824b21ebb17131ca6094f5cc35",
+        "metalrenderer/instances.v": "08a450ea5efc2fe48d6c6b94cf381feae5ba29ac2e8c94504e82fe47f96d4862",
+        "metalrenderer/ownership.v": "5df123358189951ad5eed009cf64d6d32f281417a5e5b460d88b19951eac12ec",
+        "metalrenderer/renderer.v": "51ff5d8b42199c2719f2508a81a11f37476125489d77fecf7527185f9c37e27e",
+        "metalrenderer/source_comments.v": "34ccae5a7b027c0ac6387d61a8594e45a98c794e0985dd5015234cb40efe3d1f",
+        "metalrenderer/types.v": "c575e5444bff4b61c566df9c6e90b4c62b6805e47b7c660ae6cfc1064c424c13",
+        "metalrenderer/assets/LICENSE-APACHE": "752daf2fb234ca4a1fa372c073fe127f44b7b90fd2529ae44273a64f9d53da7a",
+        "metalrenderer/assets/shaders.metal": "bb86d60f6e04c4ecf0994da41a9dfa4eb169679c6c93482b08fc956a28c292ec",
+        "docs/metalrenderer_adapters.md": "b244f3885c13318ce84f7737a16991baa20cc650728d9517481a985eac806c44"
+      }
+    },
+    {
+      "rank": 187,
+      "module": "callroom",
+      "source_path": "crates/call/src/call_impl/room.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "behavior_groups": 13,
+      "behavior_cases": [
+        "test_room_constructor_borrowed_queries_watch_and_exact_release",
+        "test_participant_join_diff_roles_followers_and_lookup_failure",
+        "test_native_events_audio_video_identity_and_disconnect",
+        "test_project_requests_location_call_failure_and_join_factories",
+        "test_connection_publication_diagnostics_and_stats_owner_lifetimes",
+        "test_reconnect_retries_rejoin_metadata_and_deadline",
+        "test_media_predicates_roles_and_immediate_errors",
+        "test_media_microphone_publish_muting_and_capture_cleanup",
+        "test_media_microphone_failure_and_canceled_success_unpublish",
+        "test_media_screen_success_pending_cancel_and_canceled_sound_order",
+        "test_media_wayland_failure_watcher_and_closed_receiver",
+        "test_media_mute_deafen_audio_only_and_explicit_mute_rules",
+        "test_media_stop_publishing_drains_tracks_logs_errors_and_keeps_pending_lag"
+      ],
+      "validated_files_sha256": {
+        "callroom/adapters.v": "77059bdbdcfd9e5eac97d93a69a6b156e7ac138b1b1699355998b3831305a9d8",
+        "callroom/behavior_test.v": "45830fea344db048a83c7ea688eea3e34e46d23d7a86166b86f376ab3ae30dc2",
+        "callroom/connection.v": "fbf7673a7bb416adac127434429c41d853dad2b0161e93e3c9aabb1f89ad6be2",
+        "callroom/events.v": "57d7264921652027e875728487082c04a4df63c47a7b8aee45256c9ecec6d68d",
+        "callroom/jobs.v": "369f284bea0bab6045e1da4f1c00c814b01286413e1254862d817f3bbbce1e81",
+        "callroom/media.v": "c476059ec249bd670db9f041a48ccd8b38bc4e652d785ab3ba168e5195f02ed9",
+        "callroom/media_test.v": "8708dfd88bdc5038569d4875d4cf582dc4511cfd915be092f2d9074279b501af",
+        "callroom/ownership.v": "8842e9560d61f8e9cd5b9dd48645fcb8f50cda5e5d5dea4e91d5a640d13386b5",
+        "callroom/participants.v": "f741a1ef1157fb7733b257d06d729152c074f154ccc7e5e10024790db343661d",
+        "callroom/projects.v": "e2dae02002c28ab2ce10cc599a47a1e698bafc841a118059cbdd5d8982c1ad02",
+        "callroom/room.v": "e594150645de2d4b15eae31f4b452f4603ffaaac18262f1a492a389bcdc5dbd8",
+        "callroom/source_comments.v": "d3fc95b0fda72cb660a9add72797f92e343e2e85daf3c0d55de2697f698ee221",
+        "callroom/types.v": "e1f927b4bd1f1e12e586aa63dfe8034145d5fec9bbae4918a1ecf1a096d512db",
+        "docs/callroom_adapters.md": "c106d3c33b28ec79bc3d081600595f26ceceb9ea743a24d4d1033f1cfc99d23b"
+      }
+    },
+    {
+      "rank": 189,
+      "module": "windowsevents",
+      "source_path": "crates/gpui_windows/src/events.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "behavior_groups": 12,
+      "behavior_cases": [
+        "test_word_surrogate_character_and_immutable_key_rules",
+        "test_keyboard_dead_keys_altgr_modifier_and_capslock_deduplication",
+        "test_mouse_synthetic_suppression_capture_navigation_wheels_and_restoration",
+        "test_nonclient_buttons_hit_testing_and_cursor_policy",
+        "test_minimize_restore_resize_failure_and_dpi_geometry",
+        "test_deferred_activation_visibility_display_and_owned_task_lifetime",
+        "test_cross_window_draw_reentry_force_recovery_and_frame_signal",
+        "test_ime_composition_caret_fallback_commit_and_context_release",
+        "test_ime_enable_is_focus_scoped_and_caret_handler_restores",
+        "test_accessibility_reentrant_conversion_and_focus_unlock",
+        "test_theme_timer_close_destroy_and_validation_routes",
+        "test_missing_native_dependency_is_explicit_and_draw_guard_recovers"
+      ],
+      "validated_files_sha256": {
+        "windowsevents/accessibility.v": "4b7c6343635bc87a4ef93acabfe65af7a3edeabf7eabfc680f3970bca3319479",
+        "windowsevents/behavior_test.v": "c0a83241dff8ba36bc275334221b6a00bf024b2d9c69435ac7e6c8e372931dc1",
+        "windowsevents/constants.v": "fd7402813edd8aaa3a2ebd1f390a5249c0beb83a5adadc67bf82cfef6fd389a8",
+        "windowsevents/events.v": "33bc79ee0abb4541ecacfcf21d16e12492b077da40db76f66f34b7ae2986f5ca",
+        "windowsevents/ime.v": "b9434f4b73438d3719742f7b457a7ec4df3e8dd8fa258aed5209c934dec4563e",
+        "windowsevents/keyboard.v": "d4198cdb90cfd29656f033b87cc1d00a1b832216c5e0000481a6568156a83983",
+        "windowsevents/ownership.v": "40439a7b1f38fe6d1fd5741e849d0bfefd33d1d2c5bdcc3ff83f29c2113394c9",
+        "windowsevents/pointer.v": "0d5f3c690d43db111a034f3e1af263908b003a746740bd4f2bce7e245c740677",
+        "windowsevents/source_comments.v": "e5987a7dcfe187399768c30b562d88d1f9a24059b2ecefbd87dd3dabd32c3bd6",
+        "windowsevents/types.v": "8e261f3ca6c279e92c93fde11a43f705687a6c28f8cba76e59a997c4cfea4e6b",
+        "windowsevents/window.v": "98ab7004b15e6ca2725622f6884d6bed73e888d223cd7f12dc423f1bf55cc31c",
+        "docs/windowsevents_adapters.md": "e8617d959ff169ff794233123d99265f977add3b05be0f0ec4b7b374dc6e2d4d"
+      }
+    },
+    {
+      "rank": 191,
+      "module": "vimstate",
+      "source_path": "crates/vim/src/state.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "behavior_groups": 13,
+      "behavior_cases": [
+        "test_modes_operator_status_and_recording_policy",
+        "test_clipboard_roundtrip_first_string_and_metadata",
+        "test_register_selection_rotation_append_and_clipboard_stamp",
+        "test_recording_clones_actions_and_moves_dot_state_once",
+        "test_global_registration_settings_and_workspace_release",
+        "test_marks_memory_file_rename_delete_and_subscription_release",
+        "test_serialized_mark_delta_jobs_and_exact_path_ownership",
+        "test_loading_marks_clips_points_and_uses_first_matching_worktree",
+        "test_database_sql_json_filtering_and_error_unwind",
+        "test_register_modal_rendering_escape_ranges_and_utf8_cutoff",
+        "test_marks_collection_deduplicates_sorts_and_releases_syntax_styles",
+        "test_marks_tasks_capture_release_cancellation_and_confirmation",
+        "test_expired_load_job_and_failed_database_job_release_captures"
+      ],
+      "validated_files_sha256": {
+        "vimstate/adapters.v": "8f51a80274bb73addc04d32c4490a26b10e8f56bc6c601e749e4e2e4d9e6075d",
+        "vimstate/behavior_test.v": "88ddce9117257d95f7ef398e15987f76241df09f5e3166c9d3304106521c945d",
+        "vimstate/database.v": "0389ad0584d685236fcdc2496fb20265fe4c5a84dee48226e74baa8d38b52c52",
+        "vimstate/globals.v": "dd11687da64afb540fe680879350e0d49a2317d2095fd2a110cdd4776bd42061",
+        "vimstate/marks.v": "4d41e552a05a798081148841d838b16e5298c7e66dd9eb48c06a0b4c487bbb1a",
+        "vimstate/modes.v": "7ea6ad52b618072f129e8d4d4d3a40ab69df0424bad312bf93cb89f9b07ad3fa",
+        "vimstate/registers.v": "4d9ffeea701a019fc5201b45fa85c22d9d6d1cd4442a41a542f5eeafdb668d71",
+        "vimstate/source_comments.v": "8b167b32e9553d727188880c79680c350530c875ec46c0234c0f52ab214680c4",
+        "vimstate/types.v": "53d2a497e83d41baf2163bfcbc21fd3598f1a0d6f88f1b0e597924f7fb04ad73",
+        "vimstate/views.v": "8af1e3f5b5d56370fd9aef78db1711c29b550f201ee053a8060b218ae27af252",
+        "docs/vimstate_adapters.md": "42ccdcdb4899508d2bd40a85876e5979af483a684f03fd9f7013d910a2d59b53"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "label": "sumtree_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/libsumtree.so",
+        "sumtree"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/sumtree_production.log",
+      "passed": true
+    },
+    {
+      "label": "sumtree_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/sumtree_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/sumtree/behavior_test.v"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/sumtree_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "sumtree_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/sumtree_behavior_test"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/sumtree_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "contextserverstore_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/libcontextserverstore.so",
+        "contextserverstore"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/contextserverstore_production.log",
+      "passed": true
+    },
+    {
+      "label": "contextserverstore_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/contextserverstore_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/contextserverstore/behavior_test.v"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/contextserverstore_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "contextserverstore_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/contextserverstore_behavior_test"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/contextserverstore_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "directwrite_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/libdirectwrite.so",
+        "directwrite"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/directwrite_production.log",
+      "passed": true
+    },
+    {
+      "label": "directwrite_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/directwrite_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/directwrite/behavior_test.v"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/directwrite_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "directwrite_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/directwrite_behavior_test"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/directwrite_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "debuggerrunning_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/libdebuggerrunning.so",
+        "debuggerrunning"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/debuggerrunning_production.log",
+      "passed": true
+    },
+    {
+      "label": "debuggerrunning_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/debuggerrunning_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/debuggerrunning/behavior_test.v"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/debuggerrunning_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "debuggerrunning_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/debuggerrunning_behavior_test"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/debuggerrunning_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "picker_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/libpicker.so",
+        "picker"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/picker_production.log",
+      "passed": true
+    },
+    {
+      "label": "picker_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/picker_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/picker/behavior_test.v"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/picker_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "picker_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/picker_behavior_test"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/picker_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "bufferstore_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/libbufferstore.so",
+        "bufferstore"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/bufferstore_production.log",
+      "passed": true
+    },
+    {
+      "label": "bufferstore_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/bufferstore_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/bufferstore/behavior_test.v"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/bufferstore_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "bufferstore_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/bufferstore_behavior_test"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/bufferstore_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "metalrenderer_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/libmetalrenderer.so",
+        "metalrenderer"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/metalrenderer_production.log",
+      "passed": true
+    },
+    {
+      "label": "metalrenderer_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/metalrenderer_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/metalrenderer/behavior_test.v"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/metalrenderer_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "metalrenderer_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/metalrenderer_behavior_test"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/metalrenderer_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "callroom_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/libcallroom.so",
+        "callroom"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/callroom_production.log",
+      "passed": true
+    },
+    {
+      "label": "callroom_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/callroom_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/callroom/behavior_test.v"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/callroom_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "callroom_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/callroom_behavior_test"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/callroom_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "callroom_media_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/callroom_media_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/callroom/media_test.v"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/callroom_media_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "callroom_media_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/callroom_media_test"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/callroom_media_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "windowsevents_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/libwindowsevents.so",
+        "windowsevents"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/windowsevents_production.log",
+      "passed": true
+    },
+    {
+      "label": "windowsevents_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/windowsevents_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/windowsevents/behavior_test.v"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/windowsevents_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "windowsevents_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/windowsevents_behavior_test"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/windowsevents_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "vimstate_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/libvimstate.so",
+        "vimstate"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/vimstate_production.log",
+      "passed": true
+    },
+    {
+      "label": "vimstate_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/vimstate_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/vimstate/behavior_test.v"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/vimstate_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "vimstate_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/vimstate_behavior_test"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/vimstate_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "combined_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/combined",
+        "examples/top200_after150_batch3"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/combined_build.log",
+      "passed": true
+    },
+    {
+      "label": "combined_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/combined"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/combined_run.log",
+      "passed": true
+    },
+    {
+      "label": "source_audit",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/audit_top200_after150_batch3.py",
+        "/workspace/scratch/9a8e74b0ef5c/zed-upstream",
+        "--module",
+        "sumtree",
+        "--module",
+        "contextserverstore",
+        "--module",
+        "directwrite",
+        "--module",
+        "debuggerrunning",
+        "--module",
+        "picker",
+        "--module",
+        "bufferstore",
+        "--module",
+        "metalrenderer",
+        "--module",
+        "callroom",
+        "--module",
+        "windowsevents",
+        "--module",
+        "vimstate"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/source_audit_full.log",
+      "passed": true
+    },
+    {
+      "label": "ownership_rejections",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/check_top200_after150_batch3_ownership.py"
+      ],
+      "exit_code": 0,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top200_after150_batch3/ownership_rejections.log",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "combined_output": "top200 after150 batch3: combined ownership checks passed",
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 157,
+        "module": "sumtree",
+        "source_path": "crates/sum_tree/src/sum_tree.rs",
+        "source_blob": "7c76016479c4fe7e9a516bce5f53a20a809b5dd6",
+        "production_functions": 81,
+        "production_comment_tokens": 76,
+        "production_comment_lines": 76,
+        "passed": true
+      },
+      {
+        "rank": 160,
+        "module": "contextserverstore",
+        "source_path": "crates/project/src/context_server_store.rs",
+        "source_blob": "92a24576d41367691b00331e6b9d9095fec8624b",
+        "production_functions": 55,
+        "production_comment_tokens": 132,
+        "production_comment_lines": 132,
+        "passed": true
+      },
+      {
+        "rank": 162,
+        "module": "directwrite",
+        "source_path": "crates/gpui_windows/src/direct_write.rs",
+        "source_blob": "fcefdfb7739e45424b306187dd31b87dd64b8aa9",
+        "production_functions": 71,
+        "production_comment_tokens": 37,
+        "production_comment_lines": 37,
+        "passed": true
+      },
+      {
+        "rank": 166,
+        "module": "debuggerrunning",
+        "source_path": "crates/debugger_ui/src/session/running.rs",
+        "source_blob": "1ddcb324cb50f429b6693d52bb74f9c6de84bffc",
+        "production_functions": 70,
+        "production_comment_tokens": 12,
+        "production_comment_lines": 12,
+        "passed": true
+      },
+      {
+        "rank": 168,
+        "module": "picker",
+        "source_path": "crates/picker/src/picker.rs",
+        "source_blob": "e96d8060b53a3df0179e818d26eee50f07bab4e6",
+        "production_functions": 112,
+        "production_comment_tokens": 184,
+        "production_comment_lines": 184,
+        "passed": true
+      },
+      {
+        "rank": 176,
+        "module": "bufferstore",
+        "source_path": "crates/project/src/buffer_store.rs",
+        "source_blob": "b8a5e277d91a5d44d4a0a5760465d217a2f8d24b",
+        "production_functions": 74,
+        "production_comment_tokens": 23,
+        "production_comment_lines": 23,
+        "passed": true
+      },
+      {
+        "rank": 182,
+        "module": "metalrenderer",
+        "source_path": "crates/gpui_apple/src/metal_renderer.rs",
+        "source_blob": "60144deb0e08af8dd8cc0bf922f1c98ed98f956f",
+        "production_functions": 52,
+        "production_comment_tokens": 116,
+        "production_comment_lines": 116,
+        "passed": true
+      },
+      {
+        "rank": 187,
+        "module": "callroom",
+        "source_path": "crates/call/src/call_impl/room.rs",
+        "source_blob": "a1c779b0a0a399a34852435a377f016800b35c58",
+        "production_functions": 66,
+        "production_comment_tokens": 28,
+        "production_comment_lines": 28,
+        "passed": true
+      },
+      {
+        "rank": 189,
+        "module": "windowsevents",
+        "source_path": "crates/gpui_windows/src/events.rs",
+        "source_blob": "d7511dcd52b38b2601dc7da2be719097543eaebd",
+        "production_functions": 75,
+        "production_comment_tokens": 108,
+        "production_comment_lines": 108,
+        "passed": true
+      },
+      {
+        "rank": 191,
+        "module": "vimstate",
+        "source_path": "crates/vim/src/state.rs",
+        "source_blob": "b450ba4dedbaf3e2d01aecccea163ca31dc3a5ca",
+        "production_functions": 70,
+        "production_comment_tokens": 14,
+        "production_comment_lines": 14,
+        "passed": true
+      }
+    ],
+    "production_functions": 726,
+    "production_comment_tokens": 730,
+    "production_comment_lines": 730,
+    "passed": true
+  },
+  "ownership_rejections": {
+    "cases": [
+      {
+        "case": "generic_arc_owner_move",
+        "expected": "use of moved value",
+        "rejected": true
+      },
+      {
+        "case": "generic_arc_borrow_escape",
+        "expected": "cannot return a reference",
+        "rejected": true
+      },
+      {
+        "case": "context_native_resource_move",
+        "expected": "use of moved value",
+        "rejected": true
+      },
+      {
+        "case": "context_command_borrow_escape",
+        "expected": "cannot return a reference",
+        "rejected": true
+      }
+    ],
+    "positive_native_control": true,
+    "passed": true
+  },
+  "recorded_on": "2026-12-04",
+  "source_commit": "38ecfb6ddd620418dc76f54c579f13fa4a07334b",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "published_source_verification": {
+    "commit": "38ecfb6ddd620418dc76f54c579f13fa4a07334b",
+    "verified_files": 122,
+    "method": "SHA-256 of each recorded source, test, adapter guide and asset matches both the validated working file and git show at the published source commit.",
+    "passed": true
+  },
+  "individual_sanitizers": [
+    {
+      "module": "sumtree",
+      "rank": 157,
+      "record": "docs/sumtree_translation.json",
+      "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+      "compiler_unmodified": true,
+      "address_sanitizer_groups": 14,
+      "undefined_behavior_sanitizer_groups": 0,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": null,
+      "leak_detection": false,
+      "original_validation": {
+        "status": "passed",
+        "compiler_version": "V 0.5.2 369a192",
+        "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+        "compiler_modified": false,
+        "production_command": "TMPDIR=\"$PWD/build/tmp_sumtree_production\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -path \"$PWD|@vlib|@vmodules\" -no-skip-unused -shared -o build/libsumtree.so sumtree",
+        "production_outcome": "passed; all production declarations compiled",
+        "behavior_command": "TMPDIR=\"$PWD/build/tmp_sumtree_normal\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -path \"$PWD|@vlib|@vmodules\" -o build/sumtree_behavior sumtree/behavior_test.v",
+        "behavior_run": "build/sumtree_behavior",
+        "behavior_outcome": "14 groups passed, exit0, clean output",
+        "asan_command": "TMPDIR=\"$PWD/build/tmp_sumtree_asan\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -path \"$PWD|@vlib|@vmodules\" -g -keepc -cflags '-fsanitize=address -fno-omit-frame-pointer' -ldflags '-fsanitize=address' -o build/sumtree_asan sumtree/behavior_test.v",
+        "asan_run": "ASAN_OPTIONS=detect_leaks=0 build/sumtree_asan",
+        "asan_outcome": "14 groups passed, exit0, clean output",
+        "behavior_groups": 14,
+        "source_audit": "81 production functions and76 comment tokens; passed",
+        "ownership": "Real Arc persistent nodes and COW; explicit lifetime borrows; concrete ArcSlot destructor, no compiler changes. Tests prove exact native releases with owned items, keys, summaries, dimensions and targets, including ordinary scope destruction."
+      }
+    },
+    {
+      "module": "contextserverstore",
+      "rank": 160,
+      "record": "docs/contextserverstore_translation.json",
+      "compiler_revision": "38400776d4062c7669a5a63dcb5d789ce25c0f0a",
+      "compiler_unmodified": true,
+      "address_sanitizer_groups": 8,
+      "undefined_behavior_sanitizer_groups": 8,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "leak_detection": false,
+      "original_validation": {
+        "compiler": "V 0.5.2",
+        "compiler_revision": "38400776d4062c7669a5a63dcb5d789ce25c0f0a",
+        "compiler_modified": false,
+        "production_ownership_shared": "passed",
+        "behavior_groups": 8,
+        "behavior": "8 normal groups and8 ASan/UBSan groups passed after the concrete Configuration destructor correction",
+        "address_sanitizer": "passed",
+        "undefined_behavior_sanitizer": "passed",
+        "leak_detection": false,
+        "native_owner_counts": "passed: every allocated fixture resource releases exactly once, including registry/worktree handles, subscriptions, servers/transports, HTTP clients, credentials, callbacks, providers, refresh endpoints, task handles and command futures",
+        "weak_lifetimes": "passed: store and configuration Weak owners cannot upgrade after final owners are dropped; cancellation during extension resolution also releases captured worktree/descriptor owners",
+        "source_audit": "passed: 55 production functions and 132 real comment tokens",
+        "flags": [
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc none",
+          "-enable-globals",
+          "-cc gcc",
+          "-no-parallel",
+          "-no-skip-unused",
+          "-shared"
+        ],
+        "tests": [
+          "test_configuration_merge_sort_timeout_and_borrowed_views",
+          "test_concurrent_configuration_timeout_root_restart_disable_remove_and_ai",
+          "test_post_initialize_challenge_and_stale_server_identity",
+          "test_oauth_client_secret_retry_success_refresh_and_logout",
+          "test_oauth_state_mismatch_and_strict_client_secret_utf8",
+          "test_start_failure_cached_session_static_header_and_registration_strategy",
+          "test_remote_launcher_and_headless_command_response",
+          "test_queued_and_inflight_maintenance_cancellation_releases_all_owners"
+        ],
+        "status": "passed",
+        "compiler_version": "V 0.5.2 3840077",
+        "final_commands": [
+          {
+            "label": "contextserverstore_production",
+            "command": [
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v_final_batch3/v_ownership",
+              "-ownership",
+              "-nocache",
+              "-W",
+              "-gc",
+              "none",
+              "-enable-globals",
+              "-cc",
+              "gcc",
+              "-no-parallel",
+              "-path",
+              "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+              "-no-skip-unused",
+              "-shared",
+              "-o",
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/libcontextserverstore.so",
+              "contextserverstore"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "contextserverstore_behavior_test_build",
+            "command": [
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v_final_batch3/v_ownership",
+              "-ownership",
+              "-nocache",
+              "-W",
+              "-gc",
+              "none",
+              "-enable-globals",
+              "-cc",
+              "gcc",
+              "-no-parallel",
+              "-path",
+              "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+              "-o",
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/contextserverstore_behavior_test",
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/contextserverstore/behavior_test.v"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "contextserverstore_behavior_test_run",
+            "command": [
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/contextserverstore_behavior_test"
+            ],
+            "exit_code": 0
+          },
+          {
+            "label": "source_audit",
+            "command": [
+              "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+              "scripts/audit_top200_after150_batch3.py",
+              "/workspace/scratch/9a8e74b0ef5c/zed-upstream",
+              "--module",
+              "contextserverstore"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "final_asan_build": "TMPDIR=\"$PWD/build/tmp_context_final_asan\" build/toolchain/v_final_batch3/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -g -keepc -path \"$PWD|@vlib|@vmodules\" -cflags '-fsanitize=address,undefined -fno-omit-frame-pointer' -ldflags '-fsanitize=address,undefined' -o build/top200_after150_batch3/contextserverstore_asan contextserverstore/behavior_test.v",
+        "final_asan_run": "ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1 build/top200_after150_batch3/contextserverstore_asan",
+        "configuration_drop_regression": {
+          "optional_borrow_escape": "correctly rejected with cannot return a reference to local storage",
+          "negative_controls": 4,
+          "positive_native_control": "passed",
+          "actual_payload_release": "Generated C inspected: original payloads destroyed in place; no derived clones, replacement arrays or replacement maps; optional OAuth payload taken and consumed.",
+          "compiler_bypasses": "none; no compiler patches, manualfree annotations or ownership-disabled builds"
+        }
+      }
+    },
+    {
+      "module": "directwrite",
+      "rank": 162,
+      "record": "docs/directwrite_translation.json",
+      "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+      "compiler_unmodified": true,
+      "address_sanitizer_groups": 9,
+      "undefined_behavior_sanitizer_groups": 0,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": null,
+      "leak_detection": false,
+      "original_validation": {
+        "compiler": "V 0.5.2",
+        "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+        "compiler_unmodified": true,
+        "compiler_path": "build/toolchain/v/v_ownership",
+        "private_tmpdir": "build/tmp_native3",
+        "production_command": "env TMPDIR=\"$PWD/build/tmp_native3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared -o build/directwrite.so directwrite",
+        "production_passed": true,
+        "behavior_cases": 9,
+        "behavior_command": "env TMPDIR=\"$PWD/build/tmp_native3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -g -keepc -o build/directwrite_behavior directwrite/behavior_test.v",
+        "behavior_run_command": "timeout 50s build/directwrite_behavior",
+        "behavior_passed": true,
+        "asan_command": "env TMPDIR=\"$PWD/build/tmp_native3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -g -keepc -cflags '-fsanitize=address -fno-omit-frame-pointer' -ldflags '-fsanitize=address' -o build/directwrite_asan directwrite/behavior_test.v",
+        "asan_run_command": "ASAN_OPTIONS=detect_leaks=0 timeout 50s build/directwrite_asan",
+        "asan_passed": true,
+        "audit_command": "python3 scripts/audit_top200_after150_batch3.py ../zed-upstream --module directwrite",
+        "source_audit_passed": true,
+        "ownership_notes": "Ordinary owned mutex payload with explicit lifetime guard release. COM/native handles use fully qualified Arc, source arrays are borrowed by index, loader registration is an idempotent Drop lease. Exact font handle count 1 -> 2 -> 1, every one of 100 tracked native handles returns to its baseline after system Drop, backend and loader unregister each occur once, and native release counters fire once when final fixture owners are dropped. Constructor-error cleanup is also asserted. Final normal/ASan outputs are clean."
+      }
+    },
+    {
+      "module": "debuggerrunning",
+      "rank": 166,
+      "record": "docs/debuggerrunning_translation.json",
+      "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+      "compiler_unmodified": true,
+      "address_sanitizer_groups": 9,
+      "undefined_behavior_sanitizer_groups": 0,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": null,
+      "leak_detection": false,
+      "original_validation": {
+        "status": "passed",
+        "compiler_version": "V 0.5.2 369a192",
+        "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+        "compiler_unmodified": true,
+        "ownership_required": true,
+        "production": "-ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared passed",
+        "behavior": {
+          "groups": 9,
+          "normal": "passed",
+          "address_sanitizer": "passed",
+          "asan_options": "detect_leaks=0",
+          "scope": [
+            "recursive config/path/process transforms",
+            "Node inspector environment/command/title branches",
+            "default pane layout, thread selection, commands and borrowed handles",
+            "deferred split avoids reading the updating source pane and releases captures",
+            "coalesced layout persistence and task handle destruction",
+            "process selection, invalid config, build locator and remote shell behavior",
+            "terminal response success/errors and strong running capture release",
+            "rendered tabs, indicator branches and exact captured resource counts",
+            "rerun option consumption and quit terminal retention"
+          ]
+        },
+        "source_audit": "passed: 70 functions, 12 real comment tokens",
+        "format": "passed",
+        "diff_check": "passed",
+        "compiler_adaptations": [
+          "Optional async payloads use an owning zero-or-one data array, so a ready error carries no native owners.",
+          "Native array elements with potentially escaping host return types are cloned into a local immutable owner before borrowing.",
+          "Fixture reset replaces fields individually because whole-global replacement emitted an unqualified global in generated C. No compiler changes."
+        ]
+      }
+    },
+    {
+      "module": "picker",
+      "rank": 168,
+      "record": "docs/picker_translation.json",
+      "compiler_revision": "38400776d4062c7669a5a63dcb5d789ce25c0f0a",
+      "compiler_unmodified": true,
+      "address_sanitizer_groups": 12,
+      "undefined_behavior_sanitizer_groups": 0,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": null,
+      "leak_detection": false,
+      "original_validation": {
+        "status": "passed",
+        "compiler_revision": "38400776d4062c7669a5a63dcb5d789ce25c0f0a",
+        "compiler_version": "V 0.5.2 3840077",
+        "compiler_path": "build/toolchain/v_final_batch3/v_ownership",
+        "compiler_unmodified": true,
+        "ownership": true,
+        "focused_behavior_groups": 12,
+        "normal_behavior_passed": true,
+        "address_sanitizer_passed": true,
+        "address_sanitizer_options": "detect_leaks=0",
+        "production_all_bodies_native_shared_passed": true,
+        "source_function_comment_audit_passed": true,
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_native3"
+        },
+        "gates": [
+          {
+            "name": "normal_compile",
+            "argv": [
+              "build/toolchain/v_final_batch3/v_ownership",
+              "-ownership",
+              "-nocache",
+              "-W",
+              "-gc",
+              "none",
+              "-enable-globals",
+              "-cc",
+              "gcc",
+              "-no-parallel",
+              "-g",
+              "-keepc",
+              "-o",
+              "build/picker_behavior",
+              "picker/behavior_test.v"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 4.228,
+            "log": "build/picker_normal_compile.log"
+          },
+          {
+            "name": "normal_run",
+            "argv": [
+              "timeout",
+              "50s",
+              "build/picker_behavior"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.003,
+            "log": "build/picker_normal_run.log"
+          },
+          {
+            "name": "asan_compile",
+            "argv": [
+              "build/toolchain/v_final_batch3/v_ownership",
+              "-ownership",
+              "-nocache",
+              "-W",
+              "-gc",
+              "none",
+              "-enable-globals",
+              "-cc",
+              "gcc",
+              "-no-parallel",
+              "-g",
+              "-keepc",
+              "-cflags",
+              "-fsanitize=address -fno-omit-frame-pointer",
+              "-ldflags",
+              "-fsanitize=address",
+              "-o",
+              "build/picker_asan",
+              "picker/behavior_test.v"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 5.335,
+            "log": "build/picker_asan_compile.log"
+          },
+          {
+            "name": "asan_run",
+            "argv": [
+              "env",
+              "ASAN_OPTIONS=detect_leaks=0",
+              "timeout",
+              "50s",
+              "build/picker_asan"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.013,
+            "log": "build/picker_asan_run.log"
+          },
+          {
+            "name": "production_shared",
+            "argv": [
+              "build/toolchain/v_final_batch3/v_ownership",
+              "-ownership",
+              "-nocache",
+              "-W",
+              "-gc",
+              "none",
+              "-enable-globals",
+              "-cc",
+              "gcc",
+              "-no-parallel",
+              "-no-skip-unused",
+              "-shared",
+              "-o",
+              "build/picker.so",
+              "picker"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 4.848,
+            "log": "build/picker_production_shared.log"
+          },
+          {
+            "name": "source_audit",
+            "argv": [
+              "python3",
+              "scripts/audit_top200_after150_batch3.py",
+              "../zed-upstream",
+              "--module",
+              "picker"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.122,
+            "log": "build/picker_source_audit.log"
+          }
+        ],
+        "ownership_regressions": [
+          "Synchronous cancellation of unstarted and suspended delegate tasks; retained cancelled delivery tokens cannot retain a task.",
+          "One strong picker owner during queued weak callbacks and row/list rendering; weak upgrade fails after final release.",
+          "Fallback and custom checkbox-owned request payloads release callback contexts; native/delegate callback requests are explicitly destroyed.",
+          "All sixteen native handles return to baseline and then release once; delegate/backend and task/runner resource leases each release once.",
+          "Shared placeholder text returns to its baseline after head setup and refresh; preview update payloads carry retained typed owners across the native adapter.",
+          "Borrowed set_query and select_history strings remain reusable by their caller."
+        ]
+      }
+    },
+    {
+      "module": "bufferstore",
+      "rank": 176,
+      "record": "docs/bufferstore_translation.json",
+      "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+      "compiler_unmodified": true,
+      "address_sanitizer_groups": 9,
+      "undefined_behavior_sanitizer_groups": 9,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "leak_detection": false,
+      "original_validation": {
+        "compiler": "V 0.5.2",
+        "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+        "compiler_modified": false,
+        "production_ownership_shared": "passed",
+        "behavior_groups": 9,
+        "behavior": "9 groups passed with ownership; the same 9 groups passed with ASan and UBSan",
+        "address_sanitizer": "passed",
+        "undefined_behavior_sanitizer": "passed",
+        "leak_detection": false,
+        "native_owner_counts": "passed: every allocated fixture resource releases exactly once, including worktree/store/client entities, buffers, native text and entity reservations, subscriptions, pending native requests, task handles, LSP handles, and canceled searches",
+        "weak_lifetimes": "passed: final store owners cannot be upgraded; ordinary buffer entries retain only Weak owners; caller cancellation preserves an independently owned shared load; completion receivers do not retain peer-transfer producers",
+        "source_audit": "passed: 74 production functions and 23 exact Rust comment tokens",
+        "flags": [
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc none",
+          "-enable-globals",
+          "-cc gcc",
+          "-no-parallel",
+          "-no-skip-unused",
+          "-shared"
+        ],
+        "tests": [
+          "test_local_load_dedup_readonly_and_owner_lifetime",
+          "test_missing_file_initial_ending_save_as_order_and_version_snapshot",
+          "test_load_errors_retry_and_shared_caller_cancellation",
+          "test_remote_chunks_listener_errors_and_disconnect",
+          "test_pending_operations_invalid_chunks_and_remote_creation",
+          "test_peer_transfer_order_reuse_close_and_cancelled_sender",
+          "test_search_channel_done_receiver_close_and_search_cancellation",
+          "test_local_rename_nearest_unloaded_ancestor_and_project_transaction_equality",
+          "test_transactions_synchronization_and_save_request_routing"
+        ]
+      }
+    },
+    {
+      "module": "metalrenderer",
+      "rank": 182,
+      "record": "docs/metalrenderer_translation.json",
+      "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+      "compiler_unmodified": true,
+      "address_sanitizer_groups": 8,
+      "undefined_behavior_sanitizer_groups": 0,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": null,
+      "leak_detection": false,
+      "original_validation": {
+        "status": "passed",
+        "compiler_path": "build/toolchain/v/v_ownership",
+        "compiler_version": "V 0.5.2 369a192",
+        "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+        "compiler_policy": "Unmodified current upstream compiler provided by root; no patches or historical pins applied.",
+        "production_command": "env TMPDIR=\"$PWD/build/tmp_native3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared -o build/metalrenderer.so metalrenderer",
+        "production_outcome": "Passed; all production functions compiled to native shared library.",
+        "behavior_command": "env TMPDIR=\"$PWD/build/tmp_native3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -g -keepc -o build/metalrenderer_behavior metalrenderer/behavior_test.v",
+        "behavior_run": "timeout 50s build/metalrenderer_behavior",
+        "behavior_outcome": "8 focused cases passed, exit 0, clean output.",
+        "asan_command": "env TMPDIR=\"$PWD/build/tmp_native3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -g -keepc -cflags '-fsanitize=address -fno-omit-frame-pointer' -ldflags '-fsanitize=address' -o build/metalrenderer_asan metalrenderer/behavior_test.v",
+        "asan_run": "env ASAN_OPTIONS=detect_leaks=0 timeout 50s build/metalrenderer_asan",
+        "asan_outcome": "8 focused cases passed, exit 0, clean output. Exact ownership counters supplement ASan with leak detection disabled for V runtime allocations.",
+        "audit_command": "python3 scripts/audit_top200_after150_batch3.py ../zed-upstream --module metalrenderer",
+        "audit_outcome": "Passed:52 non-test Rust functions and116 real comment tokens. Feature render_to_image also implemented.",
+        "ownership_notes": "Exact retention counts cover frame buffer reuse and old-size rejection, cancelled and repeated completion, CoreVideo wrapper lifetime, constructor and partial-frame error cleanup, all 256 native handles returning to their fixture baseline, and every final release exactly once. Writer, bindings, command and plane owners are explicitly scoped to cover current compiler error-return cleanup gaps. Native resource Drops are idempotent.",
+        "native_scope": "Linux native-contract fixtures; Apple Metal/Objective-C APIs require the documented backend and generated shader assets."
+      }
+    },
+    {
+      "module": "callroom",
+      "rank": 187,
+      "record": "docs/callroom_translation.json",
+      "compiler_revision": "38400776d4062c7669a5a63dcb5d789ce25c0f0a",
+      "compiler_unmodified": true,
+      "address_sanitizer_groups": 13,
+      "undefined_behavior_sanitizer_groups": 13,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "leak_detection": false,
+      "original_validation": {
+        "compiler": "V 0.5.2",
+        "compiler_revision": "38400776d4062c7669a5a63dcb5d789ce25c0f0a",
+        "compiler_modified": false,
+        "production_ownership_shared": "passed",
+        "behavior_groups": 13,
+        "behavior": "13 groups passed with ownership: six lifecycle/state/event groups and seven media groups; the same 13 groups passed with ASan and UBSan",
+        "address_sanitizer": "passed",
+        "undefined_behavior_sanitizer": "passed",
+        "leak_detection": false,
+        "native_owner_counts": "passed: every allocated native token releases exactly once after each fixture scope, including clients, user stores/users, projects, queued tasks, subscriptions, request futures, SDK rooms/event streams, publications, playback/capture streams, diagnostics, lag sources, and Wayland failure receivers",
+        "weak_lifetimes": "passed: final room owners cannot be upgraded; completion receivers retain only their watch; replacing participant updates cancels the older queued task and its two user-request owners; cancelled successful media publication retains its publication until detached unpublish completes",
+        "source_audit": "passed: 66 production functions and 28 exact Rust comment tokens",
+        "flags": [
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc none",
+          "-enable-globals",
+          "-cc gcc",
+          "-no-parallel",
+          "-no-skip-unused",
+          "-shared"
+        ],
+        "sanitizer_flags": [
+          "-fsanitize=address,undefined",
+          "ASAN_OPTIONS=detect_leaks=0",
+          "UBSAN_OPTIONS=halt_on_error=1"
+        ],
+        "tests": [
+          "test_room_constructor_borrowed_queries_watch_and_exact_release",
+          "test_participant_join_diff_roles_followers_and_lookup_failure",
+          "test_native_events_audio_video_identity_and_disconnect",
+          "test_project_requests_location_call_failure_and_join_factories",
+          "test_connection_publication_diagnostics_and_stats_owner_lifetimes",
+          "test_reconnect_retries_rejoin_metadata_and_deadline",
+          "test_media_predicates_roles_and_immediate_errors",
+          "test_media_microphone_publish_muting_and_capture_cleanup",
+          "test_media_microphone_failure_and_canceled_success_unpublish",
+          "test_media_screen_success_pending_cancel_and_canceled_sound_order",
+          "test_media_wayland_failure_watcher_and_closed_receiver",
+          "test_media_mute_deafen_audio_only_and_explicit_mute_rules",
+          "test_media_stop_publishing_drains_tracks_logs_errors_and_keeps_pending_lag"
+        ],
+        "logs": [
+          "build/tmp_async3/callroom_final_production_shared.log",
+          "build/tmp_async3/callroom_behavior_compile.log",
+          "build/tmp_async3/callroom_behavior_run.log",
+          "build/tmp_async3/callroom_behavior_asan_compile.log",
+          "build/tmp_async3/callroom_behavior_asan_run.log",
+          "build/callroom_media_test_compile.log",
+          "build/callroom_media_test_run.log",
+          "build/tmp_async3/callroom_media_asan_ubsan_compile.log",
+          "build/tmp_async3/callroom_media_asan_ubsan_run.log",
+          "build/tmp_async3/callroom_source_audit.json"
+        ]
+      }
+    },
+    {
+      "module": "windowsevents",
+      "rank": 189,
+      "record": "docs/windowsevents_translation.json",
+      "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+      "compiler_unmodified": true,
+      "address_sanitizer_groups": 12,
+      "undefined_behavior_sanitizer_groups": 0,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": null,
+      "leak_detection": false,
+      "original_validation": {
+        "status": "passed",
+        "compiler_path": "build/toolchain/v/v_ownership",
+        "compiler_version": "V 0.5.2 369a192",
+        "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+        "compiler_policy": "Unmodified current upstream compiler provided by root; no compiler patches or historical pins.",
+        "production_command": "env TMPDIR=\"$PWD/build/tmp_native3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared -o build/windowsevents.so windowsevents",
+        "production_outcome": "Passed; every production function compiled to native shared library.",
+        "behavior_command": "env TMPDIR=\"$PWD/build/tmp_native3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -g -keepc -o build/windowsevents_behavior windowsevents/behavior_test.v",
+        "behavior_run": "timeout 50s build/windowsevents_behavior",
+        "behavior_outcome": "12 focused behavior groups passed, exit0, clean output.",
+        "asan_command": "env TMPDIR=\"$PWD/build/tmp_native3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -g -keepc -cflags '-fsanitize=address -fno-omit-frame-pointer' -ldflags '-fsanitize=address' -o build/windowsevents_asan windowsevents/behavior_test.v",
+        "asan_run": "env ASAN_OPTIONS=detect_leaks=0 timeout 50s build/windowsevents_asan",
+        "asan_outcome": "12 groups passed, exit0, clean output. Exact resource counts supplement ASan with leak detection disabled for V runtime allocations.",
+        "audit_command": "python3 scripts/audit_top200_after150_batch3.py ../zed-upstream --module windowsevents",
+        "audit_outcome": "Passed:75 Rust functions,108 real comment tokens, all production lines1\u20131857.",
+        "ownership_notes": "Ordinary owned state and explicit lifetime guards; Arc Window/SharedState owners; Owned IME contexts and deferred tasks. Actual runtime assertions prove queued notifications retain the window(1 ->5 owners) until delivery, all callback/input-handler resources drop exactly once, replaced callbacks are released outside the state mutex, every acquired IME context is released, all16 native handles return to baseline, final handles release once, accessibility conversion permits nested getobject, and cross-window reentrant drawing defers without deadlock.",
+        "native_scope": "Linux native-contract fixtures; the documented Win32/GPUI adapters are required for actual Windows integration."
+      }
+    },
+    {
+      "module": "vimstate",
+      "rank": 191,
+      "record": "docs/vimstate_translation.json",
+      "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+      "compiler_unmodified": true,
+      "address_sanitizer_groups": 13,
+      "undefined_behavior_sanitizer_groups": 0,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": null,
+      "leak_detection": false,
+      "original_validation": {
+        "status": "passed",
+        "compiler_version": "V 0.5.2 369a192",
+        "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+        "compiler_unmodified": true,
+        "ownership_required": true,
+        "production": "passed: -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared",
+        "behavior": {
+          "groups": 13,
+          "normal": "passed",
+          "address_sanitizer": "passed",
+          "asan_options": "detect_leaks=0",
+          "scope": [
+            "all mode labels, Serde tags, operator status and ownership-related recording policy",
+            "clipboard first-string conversion and Some(empty) metadata retention",
+            "register append, reserved registers, primary selection, rotation and clipboard stamps",
+            "boxed action clone counts, moved dot recordings, macro differences, Arc insertion text and focus upgrades",
+            "five global observers, settings transitions, workspace registration/release and borrowed global updates",
+            "local/file mark lookup, rename migration, deletion branches and exact subscription destruction",
+            "unchanged serialization suppression, delta jobs and exact path Arc counts",
+            "background loading releases the state before database reads, clips restored points, and selects the first valid worktree",
+            "bound SQL, point-pair JSON, malformed-row filtering and query/lease cleanup",
+            "register modal ordering, UTF-8 byte cutoff, invisible-character ranges and typography",
+            "mark deduplication, sorting, content/title/path render plans and exact syntax-style Arc release",
+            "owned workspace task captures, cancellation, weak picker/workspace behavior and conditional dismissal",
+            "expired loads and database captures released on write-lease, preparation and execution errors"
+          ]
+        },
+        "commands": {
+          "production": "TMPDIR=\"$PWD/build/tmp_ui3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared -path \"$PWD|@vlib|@vmodules\" -o build/libvimstate.so vimstate",
+          "normal_build": "TMPDIR=\"$PWD/build/tmp_ui3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -path \"$PWD|@vlib|@vmodules\" -o build/vimstate_behavior vimstate/behavior_test.v",
+          "normal_run": "build/vimstate_behavior",
+          "asan_build": "TMPDIR=\"$PWD/build/tmp_ui3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -g -cflags '-fsanitize=address -fno-omit-frame-pointer' -ldflags '-fsanitize=address' -path \"$PWD|@vlib|@vmodules\" -o build/vimstate_behavior_asan vimstate/behavior_test.v",
+          "asan_run": "ASAN_OPTIONS=detect_leaks=0 build/vimstate_behavior_asan",
+          "source_audit": "python3 scripts/audit_top200_after150_batch3.py ../zed-upstream --module vimstate",
+          "format": "TMPDIR=\"$PWD/build/tmp_ui3\" build/toolchain/v/v fmt -verify vimstate",
+          "diff_check": "git diff --check -- vimstate docs/vimstate_adapters.md docs/vimstate_translation.json"
+        },
+        "source_audit": "passed: 70 functions, 14 real comment tokens",
+        "format": "passed",
+        "diff_check": "passed",
+        "compiler_adaptations": [
+          "Borrowed output-builder helpers return owning mark/render/match arrays without cloning result arrays.",
+          "Dot-recording extraction moves actions through pop/reverse; direct borrowed-field assignment had generated an extra boxed-action clone.",
+          "Explicit path-argument cleanup covers early SQLite errors as well as query execution errors.",
+          "Native arrays with potentially escaping host results are read through named immutable locals; Arc and Weak generic arguments are self-qualified."
+        ]
+      }
+    }
+  ],
+  "combined_sanitizers": {
+    "compiler_revision": "7dc68cf26611dce23b75b477a7632761786fae58",
+    "compiler_unmodified": true,
+    "all_production_bodies": true,
+    "address_sanitizer": true,
+    "undefined_behavior_sanitizer": true,
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1",
+    "build_log": "build/top200_after150_batch3/combined_asan_ubsan_build.log",
+    "run_log": "build/top200_after150_batch3/combined_asan_ubsan_run.log",
+    "run_command": [
+      "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top200_after150_batch3/combined_asan_ubsan"
+    ],
+    "exit_code": 0,
+    "output": "top200 after150 batch3: combined ownership checks passed",
+    "passed": true,
+    "build_command": [
+      "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+      "-ownership",
+      "-nocache",
+      "-W",
+      "-gc",
+      "none",
+      "-enable-globals",
+      "-cc",
+      "gcc",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-g",
+      "-path",
+      "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+      "-cflags",
+      "-fsanitize=address,undefined -fno-omit-frame-pointer",
+      "-ldflags",
+      "-fsanitize=address,undefined",
+      "-o",
+      "build/top200_after150_batch3/combined_asan_ubsan",
+      "examples/top200_after150_batch3"
+    ],
+    "build_environment": {
+      "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_batch3_sanitized"
+    },
+    "build_exit_code": 0
+  },
+  "totals": {
+    "source_files": 10,
+    "production_functions": 726,
+    "production_comment_tokens": 730,
+    "production_modules_compiled_with_no_skip_unused": 10,
+    "normal_behavior_groups": 107,
+    "address_sanitizer_behavior_groups": 107,
+    "undefined_behavior_sanitizer_behavior_groups": 30,
+    "ownership_rejection_cases": 4,
+    "ownership_positive_controls": 1,
+    "published_files_verified_by_sha256": 122
+  },
+  "scope": {
+    "normal_and_production": "All ten modules and 107 groups validated together using the final compiler revision.",
+    "sanitizers": "107 ASan groups and 30 UBSan groups were validated per module at their recorded compiler revisions. The all-module combined executable additionally passed ASan and UBSan with the final compiler.",
+    "native_integration": "Behavior tests execute typed native/service contract fixtures on Linux. Complete GPUI, Windows, Apple Metal, network, filesystem and media backends require the documented adapters.",
+    "resource_cleanup": "LeakSanitizer is disabled. Exact retained-owner and native-release assertions exercise documented moves, cancellation, early errors, and final destruction.",
+    "source_coverage": "Pinned production Rust functions and real comment tokens, excluding inline test modules according to the source inventory. Coverage is not a claim of complete editor integration."
+  }
+}
