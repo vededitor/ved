@@ -1,0 +1,452 @@
+{
+  "file": "../zed-source/crates/gpui/src/text_system/line.rs",
+  "production_last_line": 1871,
+  "functions": [
+    {
+      "rust_owner": "impl ShapedLine",
+      "rust_name": "cursor",
+      "source_line": 53,
+      "end_line": 76,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ShapedLine",
+      "rust_name": "len",
+      "source_line": 78,
+      "end_line": 81,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ShapedLine",
+      "rust_name": "width",
+      "source_line": 83,
+      "end_line": 89,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ShapedLine",
+      "rust_name": "with_len",
+      "source_line": 91,
+      "end_line": 104,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ShapedLine",
+      "rust_name": "paint",
+      "source_line": 106,
+      "end_line": 125,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ShapedLine",
+      "rust_name": "paint_with_underline_handler",
+      "source_line": 127,
+      "end_line": 156,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ShapedLine",
+      "rust_name": "paint_background",
+      "source_line": 158,
+      "end_line": 184,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ShapedLine",
+      "rust_name": "split_at",
+      "source_line": 186,
+      "end_line": 258,
+      "test_only": false,
+      "body_comments": [
+        "// Partition decoration runs. A run straddling the boundary is split into two.",
+        "// Split text"
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> ShapedLineCursor<'a>",
+      "rust_name": "take_until",
+      "source_line": 280,
+      "end_line": 376,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> ShapedLineCursor<'a>",
+      "rust_name": "x_offset",
+      "source_line": 378,
+      "end_line": 381,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineLayout",
+      "rust_name": "paint",
+      "source_line": 385,
+      "end_line": 412,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineLayout",
+      "rust_name": "paint_background",
+      "source_line": 414,
+      "end_line": 443,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WrappedLine",
+      "rust_name": "len",
+      "source_line": 458,
+      "end_line": 461,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WrappedLine",
+      "rust_name": "paint",
+      "source_line": 463,
+      "end_line": 492,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WrappedLine",
+      "rust_name": "paint_background",
+      "source_line": 494,
+      "end_line": 525,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "paint_line",
+      "source_line": 528,
+      "end_line": 788,
+      "test_only": false,
+      "body_comments": [
+        "// ignore style runs that apply to a partial glyph"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "has_background",
+      "source_line": 790,
+      "end_line": 796,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "paint_line_background",
+      "source_line": 798,
+      "end_line": 938,
+      "test_only": false,
+      "body_comments": [
+        "// ignore style runs that apply to a partial glyph"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "aligned_origin_x",
+      "source_line": 940,
+      "end_line": 961,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Pre-computed glyph data for efficient painting without per-glyph cache lookups.",
+      "line": 10
+    },
+    {
+      "text": "///",
+      "line": 11
+    },
+    {
+      "text": "/// This is produced by `ShapedLine::compute_glyph_raster_data` during prepaint",
+      "line": 12
+    },
+    {
+      "text": "/// and consumed by `ShapedLine::paint_with_raster_data` during paint.",
+      "line": 13
+    },
+    {
+      "text": "/// The raster bounds for each glyph, in paint order.",
+      "line": 16
+    },
+    {
+      "text": "/// The render params for each glyph (needed for sprite atlas lookup).",
+      "line": 18
+    },
+    {
+      "text": "/// Set the text decoration for a run of text.",
+      "line": 22
+    },
+    {
+      "text": "/// The length of the run in utf-8 bytes.",
+      "line": 25
+    },
+    {
+      "text": "/// The color for this run",
+      "line": 28
+    },
+    {
+      "text": "/// The background color for this run",
+      "line": 31
+    },
+    {
+      "text": "/// The underline style for this run",
+      "line": 34
+    },
+    {
+      "text": "/// The strikethrough style for this run",
+      "line": 37
+    },
+    {
+      "text": "/// A line of text that has been shaped and decorated.",
+      "line": 41
+    },
+    {
+      "text": "/// The text that was shaped for this line.",
+      "line": 47
+    },
+    {
+      "text": "/// Returns a forward-only cursor for this shaped line.",
+      "line": 53
+    },
+    {
+      "text": "/// The length of the line in utf-8 bytes.",
+      "line": 78
+    },
+    {
+      "text": "/// The width of the shaped line in pixels.",
+      "line": 83
+    },
+    {
+      "text": "///",
+      "line": 84
+    },
+    {
+      "text": "/// This is the glyph advance width computed by the text shaping system and is useful for",
+      "line": 85
+    },
+    {
+      "text": "/// incrementally advancing a \"pen\" when painting multiple fragments on the same row.",
+      "line": 86
+    },
+    {
+      "text": "/// Override the len, useful if you're rendering text a",
+      "line": 91
+    },
+    {
+      "text": "/// as text b (e.g. rendering invisibles).",
+      "line": 92
+    },
+    {
+      "text": "/// Paint the line of text to the window.",
+      "line": 106
+    },
+    {
+      "text": "/// Paint the line with a handler for each underline.",
+      "line": 127
+    },
+    {
+      "text": "/// Paint the background of the line to the window.",
+      "line": 158
+    },
+    {
+      "text": "/// Split this shaped line at a byte index, returning `(prefix, suffix)`.",
+      "line": 186
+    },
+    {
+      "text": "///",
+      "line": 187
+    },
+    {
+      "text": "/// - `prefix` contains glyphs for bytes `[0, byte_index)` with original positions.",
+      "line": 188
+    },
+    {
+      "text": "///   Its width equals the x-advance up to the split point.",
+      "line": 189
+    },
+    {
+      "text": "/// - `suffix` contains glyphs for bytes `[byte_index, len)` with positions",
+      "line": 190
+    },
+    {
+      "text": "///   shifted left so the first glyph starts at x=0, and byte indices rebased to 0.",
+      "line": 191
+    },
+    {
+      "text": "/// - Decoration runs are partitioned at the boundary; a run that straddles it is",
+      "line": 192
+    },
+    {
+      "text": "///   split into two with adjusted lengths.",
+      "line": 193
+    },
+    {
+      "text": "/// - `font_size`, `ascent`, and `descent` are copied to both halves.",
+      "line": 194
+    },
+    {
+      "text": "// Partition decoration runs. A run straddling the boundary is split into two.",
+      "line": 198
+    },
+    {
+      "text": "// Split text",
+      "line": 233
+    },
+    {
+      "text": "/// Incrementally splits a [`ShapedLine`] at increasing UTF-8 byte boundaries.",
+      "line": 261
+    },
+    {
+      "text": "///",
+      "line": 262
+    },
+    {
+      "text": "/// Each piece preserves the original glyphs and decorations, rebased as in",
+      "line": 263
+    },
+    {
+      "text": "/// [`ShapedLine::split_at`]. Byte-ordered glyphs are advanced in linear time,",
+      "line": 264
+    },
+    {
+      "text": "/// copying each glyph and byte at most once; visually reordered glyphs fall",
+      "line": 265
+    },
+    {
+      "text": "/// back to the existing split operation.",
+      "line": 266
+    },
+    {
+      "text": "/// Bidirectional shaping can put glyphs out of byte order.",
+      "line": 269
+    },
+    {
+      "text": "/// Takes the bytes since the previous boundary.",
+      "line": 280
+    },
+    {
+      "text": "///",
+      "line": 281
+    },
+    {
+      "text": "/// Panics if the boundary precedes the previous one, exceeds the line's",
+      "line": 282
+    },
+    {
+      "text": "/// length, or falls inside a UTF-8 character.",
+      "line": 283
+    },
+    {
+      "text": "/// Returns the original line's x position at the current boundary.",
+      "line": 378
+    },
+    {
+      "text": "/// Paint this layout to the window, using the given decoration runs to color",
+      "line": 385
+    },
+    {
+      "text": "/// glyphs and draw underlines and strikethroughs.",
+      "line": 386
+    },
+    {
+      "text": "///",
+      "line": 387
+    },
+    {
+      "text": "/// This is a lower-level alternative to [`ShapedLine::paint`] for callers that",
+      "line": 388
+    },
+    {
+      "text": "/// hold a bare layout and track decorations themselves.",
+      "line": 389
+    },
+    {
+      "text": "/// Paint the background of this layout to the window, using the given",
+      "line": 414
+    },
+    {
+      "text": "/// decoration runs to determine background colors.",
+      "line": 415
+    },
+    {
+      "text": "///",
+      "line": 416
+    },
+    {
+      "text": "/// This is a lower-level alternative to [`ShapedLine::paint_background`] for",
+      "line": 417
+    },
+    {
+      "text": "/// callers that hold a bare layout and track decorations themselves.",
+      "line": 418
+    },
+    {
+      "text": "/// A line of text that has been shaped, decorated, and wrapped by the text layout system.",
+      "line": 446
+    },
+    {
+      "text": "/// The text that was shaped for this line.",
+      "line": 452
+    },
+    {
+      "text": "/// The length of the underlying, unwrapped layout, in utf-8 bytes.",
+      "line": 458
+    },
+    {
+      "text": "/// Paint this line of text to the window.",
+      "line": 463
+    },
+    {
+      "text": "/// Paint the background of line of text to the window.",
+      "line": 494
+    },
+    {
+      "text": "// ignore style runs that apply to a partial glyph",
+      "line": 639
+    },
+    {
+      "text": "/// Painting backgrounds walks every glyph and opens a layer, so callers skip it when there's",
+      "line": 790
+    },
+    {
+      "text": "/// nothing to paint.",
+      "line": 791
+    },
+    {
+      "text": "// ignore style runs that apply to a partial glyph",
+      "line": 872
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 962
+    }
+  ],
+  "production_lines": 962,
+  "production_bytes": 35243,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 963,
+      "end_line": 1871
+    }
+  ]
+}
