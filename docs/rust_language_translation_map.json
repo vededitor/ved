@@ -1,0 +1,556 @@
+{
+  "source": "crates/languages/src/rust.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "rustlang",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "semantic_token_rules",
+      "source_line": 40,
+      "end_line": 46,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "semantic_token_rules"
+      ],
+      "v_files": [
+        "rustlang/json.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RustLspAdapter",
+      "rust_name": "convert_rust_analyzer_schema",
+      "source_line": 77,
+      "end_line": 133,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "convert_rust_analyzer_schema"
+      ],
+      "v_files": [
+        "rustlang/json.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RustLspAdapter",
+      "rust_name": "build_arch_server_name_linux",
+      "source_line": 136,
+      "end_line": 145,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "build_arch_server_name_linux"
+      ],
+      "v_files": [
+        "rustlang/installer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RustLspAdapter",
+      "rust_name": "rustup_rust_analyzer_for_worktree",
+      "source_line": 147,
+      "end_line": 184,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Adapter.rustup_rust_analyzer_for_worktree"
+      ],
+      "v_files": [
+        "rustlang/installer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RustLspAdapter",
+      "rust_name": "workspace_has_rust_toolchain_override",
+      "source_line": 186,
+      "end_line": 197,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Adapter.workspace_has_rust_toolchain_override"
+      ],
+      "v_files": [
+        "rustlang/installer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RustLspAdapter",
+      "rust_name": "build_asset_name",
+      "source_line": 199,
+      "end_line": 219,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Adapter.build_asset_name"
+      ],
+      "v_files": [
+        "rustlang/installer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ManifestProvider for CargoManifestProvider",
+      "rust_name": "name",
+      "source_line": 225,
+      "end_line": 227,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "manifest_name"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ManifestProvider for CargoManifestProvider",
+      "rust_name": "search",
+      "source_line": 229,
+      "end_line": 246,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "manifest_search"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspAdapter for RustLspAdapter",
+      "rust_name": "name",
+      "source_line": 251,
+      "end_line": 253,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "name"
+      ],
+      "v_files": [
+        "rustlang/installer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspAdapter for RustLspAdapter",
+      "rust_name": "disk_based_diagnostic_sources",
+      "source_line": 255,
+      "end_line": 257,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "disk_based_diagnostic_sources"
+      ],
+      "v_files": [
+        "rustlang/installer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspAdapter for RustLspAdapter",
+      "rust_name": "disk_based_diagnostics_progress_token",
+      "source_line": 259,
+      "end_line": 261,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "disk_based_diagnostics_progress_token"
+      ],
+      "v_files": [
+        "rustlang/installer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspAdapter for RustLspAdapter",
+      "rust_name": "process_diagnostics",
+      "source_line": 263,
+      "end_line": 283,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "process_diagnostics"
+      ],
+      "v_files": [
+        "rustlang/labels.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspAdapter for RustLspAdapter",
+      "rust_name": "diagnostic_message_to_markdown",
+      "source_line": 285,
+      "end_line": 289,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "diagnostic_message_to_markdown"
+      ],
+      "v_files": [
+        "rustlang/labels.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspAdapter for RustLspAdapter",
+      "rust_name": "label_for_completion",
+      "source_line": 291,
+      "end_line": 543,
+      "test_only": false,
+      "body_comments": [
+        "// rust-analyzer calls these detail left and detail right in terms of where it expects things to be rendered",
+        "// this usually contains signatures of the thing to be completed",
+        "// this tends to contain alias and import information",
+        "// we never display the final tabstop",
+        "// Placeholders may nest, e.g. `$2` inside `${1:\"$2\"}`",
+        "// We only include the left detail if it isn't the snippet again"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "Adapter.label_for_completion"
+      ],
+      "v_files": [
+        "rustlang/labels.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspAdapter for RustLspAdapter",
+      "rust_name": "initialization_options_schema",
+      "source_line": 545,
+      "end_line": 592,
+      "test_only": false,
+      "body_comments": [
+        "// Convert rust-analyzer's array-based schema format to nested JSON Schema"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "Adapter.initialization_options_schema"
+      ],
+      "v_files": [
+        "rustlang/json.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspAdapter for RustLspAdapter",
+      "rust_name": "label_for_symbol",
+      "source_line": 594,
+      "end_line": 634,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Adapter.label_for_symbol"
+      ],
+      "v_files": [
+        "rustlang/labels.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspAdapter for RustLspAdapter",
+      "rust_name": "prepare_initialize_params",
+      "source_line": 636,
+      "end_line": 672,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "prepare_initialize_params"
+      ],
+      "v_files": [
+        "rustlang/json.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspAdapter for RustLspAdapter",
+      "rust_name": "client_command",
+      "source_line": 674,
+      "end_line": 692,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Adapter.client_command"
+      ],
+      "v_files": [
+        "rustlang/json.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspInstaller for RustLspAdapter",
+      "rust_name": "check_if_user_installed",
+      "source_line": 697,
+      "end_line": 752,
+      "test_only": false,
+      "body_comments": [
+        "// It is surprisingly common for ~/.cargo/bin/rust-analyzer to be a symlink to",
+        "// /usr/bin/rust-analyzer that fails when you run it; so we need to test it."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "Adapter.check_if_user_installed"
+      ],
+      "v_files": [
+        "rustlang/installer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspInstaller for RustLspAdapter",
+      "rust_name": "fetch_latest_server_version",
+      "source_line": 754,
+      "end_line": 778,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Adapter.fetch_latest_server_version"
+      ],
+      "v_files": [
+        "rustlang/installer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspInstaller for RustLspAdapter",
+      "rust_name": "fetch_server_binary",
+      "source_line": 780,
+      "end_line": 868,
+      "test_only": false,
+      "body_comments": [
+        "// Tar and gzip extract in place.",
+        "// zip contains a .exe"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "Adapter.fetch_server_binary"
+      ],
+      "v_files": [
+        "rustlang/installer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LspInstaller for RustLspAdapter",
+      "rust_name": "cached_server_binary",
+      "source_line": 870,
+      "end_line": 876,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Adapter.cached_server_binary"
+      ],
+      "v_files": [
+        "rustlang/installer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ContextProvider for RustContextProvider",
+      "rust_name": "build_context",
+      "source_line": 913,
+      "end_line": 988,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "build_context"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ContextProvider for RustContextProvider",
+      "rust_name": "associated_tasks",
+      "source_line": 990,
+      "end_line": 1156,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "associated_tasks"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ContextProvider for RustContextProvider",
+      "rust_name": "lsp_task_source",
+      "source_line": 1158,
+      "end_line": 1160,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "lsp_task_source"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Display for TargetKind",
+      "rust_name": "fmt",
+      "source_line": 1192,
+      "end_line": 1197,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "target_kind_string"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TryFrom<&str> for TargetKind",
+      "rust_name": "try_from",
+      "source_line": 1202,
+      "end_line": 1208,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "target_kind_from_string"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "target_info_from_abs_path",
+      "source_line": 1219,
+      "end_line": 1250,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "target_info_from_abs_path"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "has_cargo_manifest",
+      "source_line": 1252,
+      "end_line": 1262,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "has_cargo_manifest"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "target_info_from_metadata",
+      "source_line": 1264,
+      "end_line": 1314,
+      "test_only": false,
+      "body_comments": [
+        "// Pick the most specific manifest path"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "target_info_from_metadata"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "human_readable_package_name",
+      "source_line": 1316,
+      "end_line": 1335,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "human_readable_package_name"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "package_name_from_pkgid",
+      "source_line": 1337,
+      "end_line": 1368,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "package_name_from_pkgid"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "split_off_suffix",
+      "source_line": 1351,
+      "end_line": 1356,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "split_off_suffix"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_cached_server_binary",
+      "source_line": 1370,
+      "end_line": 1412,
+      "test_only": false,
+      "body_comments": [
+        "// Tar and gzip extract in place.",
+        "// zip contains a .exe"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "get_cached_server_binary"
+      ],
+      "v_files": [
+        "rustlang/installer.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "test_fragment",
+      "source_line": 1414,
+      "end_line": 1435,
+      "test_only": false,
+      "body_comments": [
+        "// This isn't quite right---it runs the tests for the entire library, rather than",
+        "// just for the top-level `mod tests`. But we don't really have the means here to",
+        "// filter out just that module."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "test_fragment"
+      ],
+      "v_files": [
+        "rustlang/tasks.v"
+      ]
+    }
+  ]
+}

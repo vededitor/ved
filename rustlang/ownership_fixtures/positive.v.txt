@@ -1,0 +1,25 @@
+module main
+import rustlang
+fn callback(_ &string, _ &rustlang.Request) !rustlang.Reply { return error('placeholder') }
+fn retained() rustlang.Host {
+	host := rustlang.new_host('native-state'.to_owned(), callback)
+	return host.clone()
+}
+fn retained_name() string {
+	id := 'path+file:///work/retained#1.0'.to_owned()
+	return rustlang.package_name_from_pkgid(&id) or { panic('name missing') }
+}
+fn main() {
+	host := retained()
+	assert host.native.get().state == 'native-state'
+	assert host.native.strong_count() == 1
+	id := 'path+file:///work/crate#1.0'.to_owned()
+	name := rustlang.package_name_from_pkgid(&id) or { panic('name missing') }
+	assert name == 'crate'
+	assert id.ends_with('#1.0')
+	result := retained_name()
+	assert result == 'retained'
+	value := rustlang.Binary{path: 'server'.to_owned(), arguments: ['--help']}
+	copy := value.clone()
+	assert copy.path == value.path
+}

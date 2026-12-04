@@ -598,6 +598,8 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('elicitation','elicitation','elicitation.rs',4,2537,minimum_macros=48,production_sections=[{'start_line':1,'end_line':409},{'start_line':1395,'end_line':2537}]),
         check('editoreditprediction','editor_edit_prediction_translation_map.json','editor_edit_prediction_source_inventory.json',expected_production_count=60),
         check_ranked_comments_and_macros('editoreditprediction','editor_edit_prediction','edit_prediction.rs',26,2612,minimum_macros=15),
+        check('rustlang','rust_language_translation_map.json','rust_language_source_inventory.json',expected_production_count=35),
+        check_ranked_comments_and_macros('rustlang','rust_language','rust.rs',36,1436),
         check('gpuigestures','gpui_gestures_translation_map.json','gpui_gestures_source_inventory.json',expected_production_count=36),
         check_ranked_comments_and_macros('gpuigestures','gpui_gestures','gestures.rs',221,1184),
     ]

@@ -1,0 +1,42 @@
+name: Rust language ownership
+on:
+  push:
+    branches: [main, codex/port-108-rustlang-20261204]
+    paths:
+      - 'rustlang/**'
+      - 'docs/rust_language_*'
+      - 'scripts/*rust_language*'
+      - 'scripts/audit_ranks_107_109.py'
+      - '.github/workflows/ownership-rust-language.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rust-language:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build latest unmodified V
+        run: bash scripts/update_v.sh
+      - name: Verify the compiler checkout remains unmodified
+        run: git -C build/toolchain/v diff --exit-code
+      - name: Fetch pinned Rust source for independent audit
+        run: |
+          mkdir -p build/upstream/crates/languages/src
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/zed-industries/zed/1ee5d079e0c70319134f3579db345be210b808bb/crates/languages/src/rust.rs -o build/upstream/crates/languages/src/rust.rs
+      - name: Audit all production logic and comments
+        run: python3 scripts/audit_ranks_107_109.py build/upstream --module rustlang
+      - name: Compile and run with ownership
+        run: bash scripts/validate_rust_language.sh
+      - name: Validate native storage lifetimes under sanitizers
+        run: bash scripts/sanitize_rust_language.sh
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-language-validation
+          path: build/rust_language
+          if-no-files-found: ignore

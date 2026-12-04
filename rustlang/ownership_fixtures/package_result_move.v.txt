@@ -1,0 +1,9 @@
+module main
+import rustlang
+fn consume(value string) { println(value) }
+fn main() {
+	source := 'path+file:///work/package#1.0'.to_owned()
+	name := rustlang.package_name_from_pkgid(&source) or { panic('missing') }
+	consume(name)
+	println(name)
+}

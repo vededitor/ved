@@ -1,0 +1,8 @@
+module main
+import rustlang
+fn main() {
+	host := rustlang.placeholder_host()
+	adapter := rustlang.new_adapter(host, .linux, 'x86_64', false)
+	println(host.native.strong_count())
+	println(adapter.architecture)
+}

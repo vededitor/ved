@@ -1,0 +1,62 @@
+{
+  "compiler_version": "V 0.5.2 bd8add2",
+  "compiler_revision": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+  "compiler_modified": false,
+  "ownership_enabled": true,
+  "checker": true,
+  "native_shared_library": true,
+  "behavior_groups": 14,
+  "native_behavior_passed": true,
+  "ownership_fixtures": [
+    {
+      "fixture": "binary_move.v.txt",
+      "expected": "ownership_rejection",
+      "compiler_exit": 1,
+      "passed": true
+    },
+    {
+      "fixture": "host_move.v.txt",
+      "expected": "ownership_rejection",
+      "compiler_exit": 1,
+      "passed": true
+    },
+    {
+      "fixture": "package_result_move.v.txt",
+      "expected": "ownership_rejection",
+      "compiler_exit": 1,
+      "passed": true
+    },
+    {
+      "fixture": "positive.v.txt",
+      "expected": "compile_and_run",
+      "compiler_exit": 0,
+      "passed": true
+    }
+  ],
+  "execution": "local Linux workspace",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "source_audit": {
+    "rank": 108,
+    "production_functions": 35,
+    "production_comments": 36,
+    "source_git_blob": "f7c1203eb3ab24956f5d6be4749770207bf2343e",
+    "passed": true
+  },
+  "commands": [
+    "python3 scripts/audit_ranks_107_109.py /workspace/scratch/992c035154e0/upstream --module rustlang",
+    "V_COMPILER=/workspace/scratch/992c035154e0/zed.v/build/toolchain/v/v bash scripts/validate_rust_language.sh",
+    "V_COMPILER=/workspace/scratch/992c035154e0/zed.v/build/toolchain/v/v bash scripts/sanitize_rust_language.sh"
+  ],
+  "ownership_adaptation": "The public package-name parser borrows the input and explicitly clones the returned name because returned-slice caller loan tracking did not reject dangling alternatives; see rust_language_compiler_limitations.md.",
+  "native_integrations": "External grammar, snippet, filesystem, process, GitHub downloader, LSP cache, and GPUI scheduling use typed Host contracts. Regressions supply deterministic adapters; live external integrations were not run.",
+  "sanitizers": {
+    "address_sanitizer": true,
+    "undefined_behavior_sanitizer": true,
+    "gc": "none",
+    "leak_detection": false,
+    "behavior_groups": 14,
+    "retained_ownership_fixture": true,
+    "passed": true
+  }
+}
