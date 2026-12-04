@@ -1,0 +1,9 @@
+module main
+import benchmetrics
+fn consume(block benchmetrics.MemoryBlock) { drop_owned(block) }
+fn main() {
+ allocator := benchmetrics.counting_allocator(benchmetrics.Allocator{})
+ block := allocator.block(benchmetrics.Layout{size: 16}, false) or { panic(err) }
+ consume(block)
+ println(block.layout.size) // ownership-error: use of moved value
+}

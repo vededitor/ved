@@ -1,0 +1,7 @@
+module main
+import benchmetrics
+fn escaped() &string {
+ formatter := benchmetrics.count_formatter('owned unit'.repeat(3))
+ return formatter.unit_name() // ownership-error: cannot return a reference
+}
+fn main() { println(escaped()) }

@@ -1,0 +1,18 @@
+module main
+import benchmetrics
+fn main() {
+ owner := benchmetrics.native_handle(benchmetrics.NativeResource{name: 'retained resource'.repeat(4)})
+ retained := owner.clone()
+ assert owner.strong_count() == 2
+ drop_owned(owner)
+ assert retained.resource().name == 'retained resource'.repeat(4)
+ assert retained.strong_count() == 1
+ formatter := benchmetrics.count_formatter('retained units'.repeat(4))
+ copy := formatter.clone()
+ drop_owned(formatter)
+ assert *copy.unit_name() == 'retained units'.repeat(4)
+ allocator := benchmetrics.counting_allocator(benchmetrics.Allocator{})
+ mut block := allocator.block(benchmetrics.Layout{size: 17, alignment: 64}, true) or { panic(err) }
+ block.resize(65) or { panic(err) }
+ block.drop()
+}
