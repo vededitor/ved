@@ -1491,22 +1491,22 @@
     "undefined_behavior_sanitizer": "passed",
     "leak_detection": false,
     "native_owner_counts": "Exact resource-release and real Arc assertions cover task cancellation/completion, optional capability handles/watchers/entities, nested TaskValue owners, downcasts, and missing-adapter cleanup.",
-    "source_audit": "passed: 106 production functions/trait declarations and109 exact Rust comment tokens",
+    "source_audit": "passed: 106 production functions/trait declarations and 109 exact Rust comment tokens",
     "steps": [
       {
         "name": "format",
         "command": [
           "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v",
           "fmt",
-          "-w",
+          "-verify",
           "acpconnection"
         ],
         "environment": {
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5"
         },
         "exit_code": 0,
-        "duration_seconds": 4.055,
-        "log": "build/tmp_acpconnection5/format.log",
+        "duration_seconds": 7.654,
+        "log": "build/tmp_acpconnection5/reachability_format.log",
         "passed": true
       },
       {
@@ -1527,15 +1527,15 @@
           "-no-skip-unused",
           "-shared",
           "-o",
-          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/acpconnection.so",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/acpconnection_reachability.so",
           "acpconnection"
         ],
         "environment": {
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5"
         },
         "exit_code": 0,
-        "duration_seconds": 8.746,
-        "log": "build/tmp_acpconnection5/production.log",
+        "duration_seconds": 8.167,
+        "log": "build/tmp_acpconnection5/reachability_production.log",
         "passed": true
       },
       {
@@ -1554,28 +1554,28 @@
           "-path",
           "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
           "-o",
-          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior_reachability",
           "acpconnection/behavior_test.v"
         ],
         "environment": {
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5"
         },
         "exit_code": 0,
-        "duration_seconds": 6.471,
-        "log": "build/tmp_acpconnection5/normal_compile.log",
+        "duration_seconds": 4.602,
+        "log": "build/tmp_acpconnection5/reachability_normal_compile.log",
         "passed": true
       },
       {
         "name": "normal_run",
         "command": [
-          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior"
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior_reachability"
         ],
         "environment": {
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5"
         },
         "exit_code": 0,
-        "duration_seconds": 0.004,
-        "log": "build/tmp_acpconnection5/normal_run.log",
+        "duration_seconds": 0.002,
+        "log": "build/tmp_acpconnection5/reachability_normal_run.log",
         "passed": true
       },
       {
@@ -1599,21 +1599,21 @@
           "-ldflags",
           "-fsanitize=address,undefined",
           "-o",
-          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior_sanitized",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior_reachability_sanitized",
           "acpconnection/behavior_test.v"
         ],
         "environment": {
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5"
         },
         "exit_code": 0,
-        "duration_seconds": 10.231,
-        "log": "build/tmp_acpconnection5/sanitizer_compile.log",
+        "duration_seconds": 7.72,
+        "log": "build/tmp_acpconnection5/reachability_sanitizer_compile.log",
         "passed": true
       },
       {
         "name": "sanitizer_run",
         "command": [
-          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior_sanitized"
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior_reachability_sanitized"
         ],
         "environment": {
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5",
@@ -1621,8 +1621,8 @@
           "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
         },
         "exit_code": 0,
-        "duration_seconds": 0.022,
-        "log": "build/tmp_acpconnection5/sanitizer_run.log",
+        "duration_seconds": 0.016,
+        "log": "build/tmp_acpconnection5/reachability_sanitizer_run.log",
         "passed": true
       },
       {
@@ -1638,13 +1638,14 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5"
         },
         "exit_code": 0,
-        "duration_seconds": 0.128,
-        "log": "build/tmp_acpconnection5/source_audit.log",
+        "duration_seconds": 0.165,
+        "log": "build/tmp_acpconnection5/reachability_source_audit.log",
         "passed": true
       }
     ],
     "scope": "Complete local ACP connection capabilities, permissions, sessions and model logic; typed GPUI and protocol adapters; no live agent transport integration claimed.",
-    "refresh_note": "Revalidated on refreshed unmodified upstream V. Unused placeholder/fixture parameters are anonymous; formatter updates do not change behavior."
+    "refresh_note": "Marked the existing release_payload[T] destructor callback @[markused] because it is referenced through NativeResource.release. Its payload-drop loop and allocation cleanup are unchanged. All module-specific gates reran on frozen unmodified acdd8dc; root owns the combined integration gate.",
+    "proof": "build/tmp_acpconnection5/reachability_validation.json"
   },
   "validated_files_sha256": {
     "acpconnection/adapters.v": "897b9f117caec4fc561ad0728948e7dcf15a436dfa0a071cf8f3f09360e60978",
@@ -1654,7 +1655,7 @@
     "acpconnection/connection.v": "96fa46562d04c28805ba96712b438b0a3e15f5f794aab087a337eab17a86ca80",
     "acpconnection/errors.v": "63806f21a31fb6b356f6bdfec5804082d590338141036034115174f7e2ffe5f2",
     "acpconnection/models.v": "711342c33da173931f369e535445414f47c88d2ff5c35f418e314f05a069169f",
-    "acpconnection/ownership.v": "d22d89c6dbdcafb4fcaca7b28147224428b10154aa209bec5b126284a3750bb2",
+    "acpconnection/ownership.v": "7f4ebcbb43d675a1908f8f94b9fab50d88c763149fc728d929838b84263b8ccb",
     "acpconnection/permissions.v": "470e6bce11f8c41f037dc1c1060f852c019d60f9b6c0faf0aad1b6e9b66cecf2",
     "acpconnection/sessions.v": "f565d6d3b64c38bf3a297005c3c23991794dac275b5351755c2cb6bf5195bc06",
     "acpconnection/source_comments.v": "47c7a1250107aa8ba22ae51e69cb381b315de73bac02c1e0fb197b7571eb92cd",
@@ -1806,6 +1807,214 @@
         "acpconnection/types.v": "75f875691aec7521c89ddc5c7ef9cb571c87c26c4b9788228270512d658846cb",
         "docs/acpconnection_adapters.md": "669506630c626560cc040d7882695a2320a57d7a2e80e62d6e7dbf4fc8df69f5"
       }
+    },
+    {
+      "validation": {
+        "status": "passed",
+        "compiler_version": "V 0.5.2 acdd8dc",
+        "compiler_revision": "acdd8dcec1588a9c2826ee44b5037ace0520e7ca",
+        "compiler_unmodified": true,
+        "ownership_required": true,
+        "production": "passed: ownership-enabled full no-skip-unused shared build",
+        "behavior_groups": 19,
+        "tests": [
+          "test_identifiers_uuid_shared_values_and_explicit_borrows",
+          "test_terminal_auth_preserves_arguments_and_defaults",
+          "test_connection_default_flags_optional_capabilities_and_noop_notifications",
+          "test_unsupported_tasks_consume_inputs_without_starting_transport",
+          "test_override_composition_short_circuit_and_preflight_are_local",
+          "test_pending_task_completion_cancellation_and_weak_release",
+          "test_all_capability_handles_watchers_and_entities_release_once",
+          "test_required_capability_methods_forward_owned_requests_and_result_kinds",
+          "test_connection_and_list_downcasts_preserve_native_owner_and_type",
+          "test_session_updates_distinguish_missing_null_equal_invalid_and_wire_provenance",
+          "test_protocol_errors_borrow_payload_keep_context_and_obey_sdk_precedence",
+          "test_auth_required_prefers_direct_error_and_custom_description",
+          "test_model_lists_empty_group_and_selector_defaults_and_overrides",
+          "test_list_config_and_receipt_defaults_and_required_list_dispatch",
+          "test_permission_flat_lookup_and_kind_selection_borrow_the_first_option",
+          "test_permission_choices_preserve_subpatterns_and_allow_first_lookup",
+          "test_checked_permission_patterns_use_source_order_and_first_choice",
+          "test_task_completions_destroy_nested_native_and_shared_payloads",
+          "test_missing_required_adapters_report_dependency_errors_and_release_inputs"
+        ],
+        "normal_behavior": "passed",
+        "address_sanitizer": "passed",
+        "undefined_behavior_sanitizer": "passed",
+        "leak_detection": false,
+        "native_owner_counts": "Exact resource-release and real Arc assertions cover task cancellation/completion, optional capability handles/watchers/entities, nested TaskValue owners, downcasts, and missing-adapter cleanup.",
+        "source_audit": "passed: 106 production functions/trait declarations and109 exact Rust comment tokens",
+        "steps": [
+          {
+            "name": "format",
+            "command": [
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v",
+              "fmt",
+              "-w",
+              "acpconnection"
+            ],
+            "environment": {
+              "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5"
+            },
+            "exit_code": 0,
+            "duration_seconds": 4.055,
+            "log": "build/tmp_acpconnection5/format.log",
+            "passed": true
+          },
+          {
+            "name": "production",
+            "command": [
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+              "-ownership",
+              "-nocache",
+              "-W",
+              "-gc",
+              "none",
+              "-enable-globals",
+              "-cc",
+              "gcc",
+              "-no-parallel",
+              "-path",
+              "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+              "-no-skip-unused",
+              "-shared",
+              "-o",
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/acpconnection.so",
+              "acpconnection"
+            ],
+            "environment": {
+              "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5"
+            },
+            "exit_code": 0,
+            "duration_seconds": 8.746,
+            "log": "build/tmp_acpconnection5/production.log",
+            "passed": true
+          },
+          {
+            "name": "normal_compile",
+            "command": [
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+              "-ownership",
+              "-nocache",
+              "-W",
+              "-gc",
+              "none",
+              "-enable-globals",
+              "-cc",
+              "gcc",
+              "-no-parallel",
+              "-path",
+              "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+              "-o",
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior",
+              "acpconnection/behavior_test.v"
+            ],
+            "environment": {
+              "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5"
+            },
+            "exit_code": 0,
+            "duration_seconds": 6.471,
+            "log": "build/tmp_acpconnection5/normal_compile.log",
+            "passed": true
+          },
+          {
+            "name": "normal_run",
+            "command": [
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior"
+            ],
+            "environment": {
+              "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5"
+            },
+            "exit_code": 0,
+            "duration_seconds": 0.004,
+            "log": "build/tmp_acpconnection5/normal_run.log",
+            "passed": true
+          },
+          {
+            "name": "sanitizer_compile",
+            "command": [
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+              "-ownership",
+              "-nocache",
+              "-W",
+              "-gc",
+              "none",
+              "-enable-globals",
+              "-cc",
+              "gcc",
+              "-no-parallel",
+              "-path",
+              "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+              "-g",
+              "-cflags",
+              "-fsanitize=address,undefined -fno-omit-frame-pointer",
+              "-ldflags",
+              "-fsanitize=address,undefined",
+              "-o",
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior_sanitized",
+              "acpconnection/behavior_test.v"
+            ],
+            "environment": {
+              "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5"
+            },
+            "exit_code": 0,
+            "duration_seconds": 10.231,
+            "log": "build/tmp_acpconnection5/sanitizer_compile.log",
+            "passed": true
+          },
+          {
+            "name": "sanitizer_run",
+            "command": [
+              "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5/behavior_sanitized"
+            ],
+            "environment": {
+              "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5",
+              "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            },
+            "exit_code": 0,
+            "duration_seconds": 0.022,
+            "log": "build/tmp_acpconnection5/sanitizer_run.log",
+            "passed": true
+          },
+          {
+            "name": "source_audit",
+            "command": [
+              "python3",
+              "scripts/audit_top400_batch1.py",
+              "../zed-upstream",
+              "--module",
+              "acpconnection"
+            ],
+            "environment": {
+              "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_acpconnection5"
+            },
+            "exit_code": 0,
+            "duration_seconds": 0.128,
+            "log": "build/tmp_acpconnection5/source_audit.log",
+            "passed": true
+          }
+        ],
+        "scope": "Complete local ACP connection capabilities, permissions, sessions and model logic; typed GPUI and protocol adapters; no live agent transport integration claimed.",
+        "refresh_note": "Revalidated on refreshed unmodified upstream V. Unused placeholder/fixture parameters are anonymous; formatter updates do not change behavior."
+      },
+      "validated_files_sha256": {
+        "acpconnection/adapters.v": "897b9f117caec4fc561ad0728948e7dcf15a436dfa0a071cf8f3f09360e60978",
+        "acpconnection/behavior_test.v": "9f1bbba4d9c1d958c7713322ac8358fb76e13469bbbcc6cf817415c4f356cb7f",
+        "acpconnection/capabilities.v": "e2af9484b4cc4cb333968fa3b13c5ca1efbbb10ea82c417b889a2272929007ed",
+        "acpconnection/capability_types.v": "9537c92ee75de10f9e5174b9243e4a57f08a85670dc721e6db5c8e736f74de93",
+        "acpconnection/connection.v": "96fa46562d04c28805ba96712b438b0a3e15f5f794aab087a337eab17a86ca80",
+        "acpconnection/errors.v": "63806f21a31fb6b356f6bdfec5804082d590338141036034115174f7e2ffe5f2",
+        "acpconnection/models.v": "711342c33da173931f369e535445414f47c88d2ff5c35f418e314f05a069169f",
+        "acpconnection/ownership.v": "d22d89c6dbdcafb4fcaca7b28147224428b10154aa209bec5b126284a3750bb2",
+        "acpconnection/permissions.v": "470e6bce11f8c41f037dc1c1060f852c019d60f9b6c0faf0aad1b6e9b66cecf2",
+        "acpconnection/sessions.v": "f565d6d3b64c38bf3a297005c3c23991794dac275b5351755c2cb6bf5195bc06",
+        "acpconnection/source_comments.v": "47c7a1250107aa8ba22ae51e69cb381b315de73bac02c1e0fb197b7571eb92cd",
+        "acpconnection/tasks.v": "8e8ce11c7c1538a0f6d251cb1c04b3a412436a9744ab2b4853ae39e7971b1144",
+        "acpconnection/types.v": "75f875691aec7521c89ddc5c7ef9cb571c87c26c4b9788228270512d658846cb",
+        "docs/acpconnection_adapters.md": "669506630c626560cc040d7882695a2320a57d7a2e80e62d6e7dbf4fc8df69f5"
+      },
+      "superseded_reason": "Combined all-body compilation reported the generic destructor callback release_payload[T] unused despite its typed function-pointer reference; applying a reachability annotation and revalidating."
     }
   ]
 }

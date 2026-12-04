@@ -69,6 +69,7 @@ fn native_context[T](value T) NativeContext {
 	}
 }
 
+@[markused]
 fn release_payload[T](pointer voidptr) {
 	mut box := unsafe { &PayloadBox[T](pointer) }
 	for box.values.len > 0 {
