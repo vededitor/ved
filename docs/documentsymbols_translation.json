@@ -1,0 +1,185 @@
+{
+  "rank": 248,
+  "source_path": "crates/editor/src/document_symbols.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "97c4019fcfe7c0864c8ed7c0580e3ca059cadc07",
+  "production_ranges": [
+    [
+      1,
+      366
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 23,
+      "rust": "buffer_outline_items",
+      "file": "documentsymbols/document_symbols.v",
+      "symbols": [
+        "buffer_outline_items"
+      ],
+      "additional_targets": [
+        {
+          "file": "documentsymbols/tasks.v",
+          "symbols": [
+            "OutlineTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 62,
+      "rust": "uses_lsp_document_symbols",
+      "file": "documentsymbols/document_symbols.v",
+      "symbols": [
+        "uses_lsp_document_symbols"
+      ]
+    },
+    {
+      "source_line": 79,
+      "rust": "lsp_symbols_at_cursor",
+      "file": "documentsymbols/document_symbols.v",
+      "symbols": [
+        "lsp_symbols_at_cursor"
+      ]
+    },
+    {
+      "source_line": 146,
+      "rust": "refresh_document_symbols",
+      "file": "documentsymbols/document_symbols.v",
+      "symbols": [
+        "refresh_document_symbols"
+      ],
+      "additional_targets": [
+        {
+          "file": "documentsymbols/tasks.v",
+          "symbols": [
+            "RefreshTask.poll",
+            "begin_request",
+            "apply_refresh"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 242,
+      "rust": "lsp_symbols_enabled",
+      "file": "documentsymbols/document_symbols.v",
+      "symbols": [
+        "lsp_symbols_enabled"
+      ]
+    },
+    {
+      "source_line": 255,
+      "rust": "highlights_from_buffer",
+      "file": "documentsymbols/highlights.v",
+      "symbols": [
+        "highlights_from_buffer"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 20,
+      "text": "/// Returns all document outline items for a buffer, using LSP or"
+    },
+    {
+      "source_line": 21,
+      "text": "/// tree-sitter based on the `document_symbols` setting."
+    },
+    {
+      "source_line": 22,
+      "text": "/// External consumers (outline modal, outline panel, breadcrumbs) should use this."
+    },
+    {
+      "source_line": 61,
+      "text": "/// Whether the buffer at `cursor` has LSP document symbols enabled."
+    },
+    {
+      "source_line": 77,
+      "text": "/// Filters editor-local LSP document symbols to the ancestor chain"
+    },
+    {
+      "source_line": 78,
+      "text": "/// containing `cursor`. Never triggers an LSP request."
+    },
+    {
+      "source_line": 142,
+      "text": "/// Fetches document symbols from the LSP for buffers that have the setting"
+    },
+    {
+      "source_line": 143,
+      "text": "/// enabled. Called from `update_lsp_data` on edits, server events, etc."
+    },
+    {
+      "source_line": 144,
+      "text": "/// When the fetch completes, stores results in `self.lsp_document_symbols`"
+    },
+    {
+      "source_line": 145,
+      "text": "/// and triggers `refresh_outline_symbols_at_cursor` so breadcrumbs pick up the new data."
+    },
+    {
+      "source_line": 248,
+      "text": "/// Finds where the symbol name appears in the buffer and returns combined"
+    },
+    {
+      "source_line": 249,
+      "text": "/// (tree-sitter + semantic token) highlights for those positions."
+    },
+    {
+      "source_line": 250,
+      "text": "///"
+    },
+    {
+      "source_line": 251,
+      "text": "/// First tries to find the name verbatim near the selection range so that"
+    },
+    {
+      "source_line": 252,
+      "text": "/// complex names (`impl Trait for Type`) get full highlighting. Falls back"
+    },
+    {
+      "source_line": 253,
+      "text": "/// to word-by-word matching for cases like `impl<T> Trait<T> for Type`"
+    },
+    {
+      "source_line": 254,
+      "text": "/// where the LSP name doesn't appear verbatim in the buffer."
+    }
+  ],
+  "ownership": {
+    "jobs": "OutlineTask and RefreshTask are owned resumable futures. Each native timer, request and background snapshot has an owning typed interface with Drop. RefreshCapture owns a strong buffer identity and only Weak editor/project handles. SharedCompletion reproduces cloning and awaiting the existing refresh task. RefreshUpdate consumes the one-shot editor-update continuation.",
+    "data": "Symbol arrays/text and highlight arrays are owned. Reading cached results and translating cursor symbols explicitly clones their owned fields. Snapshot/native handle borrows are synchronous, do not escape, and do not cross suspension.",
+    "weak_updates": "The host supplies live editor update access to apply_refresh, which checks the weak identity before mutation. Closing the editor drops a pending update; closing the project causes its weak update attempt to fail. Cancellation drops pending operations and captured owners and resolves refresh completion."
+  },
+  "placeholders": [
+    {
+      "symbol": "EditorHost / TaskRuntime",
+      "contract": "Required native GPUI scheduling, LSP project access, settings, display snapshots, language metadata, sibling outline refresh and text-highlighting services. Poll operations suspend on native timer/request readiness. No success/no-op fallback is installed."
+    },
+    {
+      "symbol": "BufferSnapshot / MultiBufferSnapshot / DisplaySnapshot",
+      "contract": "Native stable anchors, excerpt visibility, point/byte mapping, chunk syntax styles and combined semantic/tree-sitter highlights. Returned native snapshot owners retain their backing storage."
+    },
+    {
+      "symbol": "WordSegmenter",
+      "contract": "Exact Unicode split_word_bound_indices segments including punctuation/whitespace; no ASCII approximation."
+    }
+  ],
+  "adaptations": [
+    "Async Rust closures are represented by owned state machines and a one-shot editor-update continuation; the native executor must poll/requeue and drop cancelled/replaced jobs.",
+    "Source text is collected once for byte equality against the outline string; native chunk text remains owned by returned chunks. Highlight offsets remain UTF-8 bytes.",
+    "HighlightStyle and Language are typed scalar native descriptors. The host preserves the registry lifetime and Copy semantics of those source values.",
+    "The current latest compiler accepted a separate direct local-reference escape smoke probe; this module does not retain borrowed references across async suspension. Only actual rejected fixtures are counted as negative controls.",
+    "A one-slot owned SymbolItems carrier preserves the fetched allocation when the one-shot refresh continuation transfers it to the editor; it avoids current compiler cleanup of a partially moved struct field."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 929a437",
+    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "behavior_groups": 16,
+    "negative_ownership_fixtures": 2,
+    "positive_ownership_fixtures": 1
+  }
+}

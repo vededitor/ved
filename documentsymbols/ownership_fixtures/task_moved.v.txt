@@ -1,0 +1,10 @@
+// expect-error: use of moved value: `task`
+module main
+import documentsymbols
+
+fn consume(task documentsymbols.OutlineTask) { drop_owned(task) }
+fn main() {
+	task := documentsymbols.OutlineTask{}
+	consume(task)
+	println(task.is_done())
+}

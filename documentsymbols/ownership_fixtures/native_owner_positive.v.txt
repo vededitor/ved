@@ -1,0 +1,38 @@
+module main
+import documentsymbols
+import sync.arc
+
+struct Capture implements Copy { id int }
+struct Native implements Drop {
+mut:
+	capture arc.Arc[Capture]
+	drops arc.Atomic[int]
+	text string
+}
+@[markused]
+fn (mut native Native) drop() {
+	native.drops.add(1)
+	native.capture.drop()
+	native.drops.drop()
+	unsafe { native.text.free() }
+}
+
+fn owner_scope(drops &arc.Atomic[int]) arc.Weak[Capture] {
+	capture := arc.new(Capture{ id: 7 })
+	weak := capture.downgrade()
+	buffer := documentsymbols.new_buffer(1, Native{ capture: capture, drops: drops.clone(), text: 'native capture'.to_owned() })
+	retained := buffer.clone()
+	mut editor := documentsymbols.new_editor(10)
+	editor.add_buffer(buffer)
+	assert retained.strong_count() == 2
+	drop_owned(editor)
+	assert retained.strong_count() == 1 && drops.load() == 0
+	return weak
+}
+
+fn main() {
+	drops := arc.new_atomic(0)
+	weak := owner_scope(&drops)
+	assert drops.load() == 1
+	assert weak.upgrade() == none
+}

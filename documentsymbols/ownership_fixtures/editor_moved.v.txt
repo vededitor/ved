@@ -1,0 +1,10 @@
+// expect-error: use of moved value: `editor`
+module main
+import documentsymbols
+
+fn consume(editor documentsymbols.Editor) { drop_owned(editor) }
+fn main() {
+	editor := documentsymbols.new_editor(10)
+	consume(editor)
+	println(editor.id())
+}
