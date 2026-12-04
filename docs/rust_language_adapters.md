@@ -16,7 +16,10 @@ Owned Rust strings, paths, vectors, JSON values, diagnostics, completions, task 
 | --- | --- |
 | log | Record the supplied level in path and message in text. Logging failures do not alter source decisions. |
 | semantic_rules | Load rust/semantic_token_rules.json, validate UTF-8, parse the external SemanticTokenRules JSONC format; present=false means missing asset. |
-| highlight / highlight_id | Run native Rust grammar highlighting; ranges and returned runs use UTF-8 byte offsets relative to the requested display range. Missing grammar returns present=false. |
+| highlight | Run native Rust grammar highlighting; ranges and returned runs use UTF-8 byte offsets relative to the requested display range. Native missing grammar/configuration or parse failure returns empty runs (present=false is also accepted as an empty native highlight result); labels remain present. A disconnected handler returns an error. |
+| highlight_id | Look up a native grammar highlight identifier. Missing grammar/name returns present=false and retains the source's optional-label suppression for this branch. |
+| path_parent / path_join / path_file_name | Apply exact native Rust Path semantics, or normalized RelPath semantics when relative_path=true (manifest search). Parent/file-name use present=false for absent components; drive, UNC, and verbatim roots have no parent. Join appends text to path and returns the native result in text. |
+| path_strip_prefix / path_equal | Apply native Path component comparison. Strip-prefix returns present=false on mismatch, otherwise component_count is the remaining path's component count. Equality returns its boolean in success. V retains all ancestor iteration and package/target selection. |
 | parse_snippet | Parse the external Snippet syntax and supply text plus ordered tabstops; the final stop is the implicit end stop. Local V code handles nested placeholder rendering. |
 | runnable_task | Deserialize the first argument as the external Runnable and convert it through the external runnable_to_task_template; invalid data returns an error or present=false. |
 | language_server_command | Resolve the external LSP binary while honoring path lookup enabled, download disabled, prerelease disabled and the caller's cache guard. |
@@ -31,6 +34,8 @@ Owned Rust strings, paths, vectors, JSON values, diagnostics, completions, task 
 | make_executable / remove_matching / write_binary_metadata | Apply permission change, remove all siblings except text, then persist metadata_version=1 plus digest. remove_matching errors are ignored as in the external source utility. |
 
 Native stdout decoding and grammar/snippet/JSONC parsers are external contracts, not substitute implementations. A connected application host is required for those services. Every source-local selection, merge, loop, sorting, path/target selection, task construction, diagnostics transformation, and error branch executes in V.
+
+Native Path operations also require the host. This preserves Windows root/prefix semantics that V's generic os.dir does not provide. The source-local manifest, context, and metadata loops remain in V; target_info_from_metadata and test_fragment accept a borrowed Host to obtain those path operations. Linux regressions supply native-style paths plus explicit drive/UNC root responses. This exercises the host contract and root-stop decisions; a live Windows integration was not run.
 
 ## Preserved source details
 

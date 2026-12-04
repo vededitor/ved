@@ -18,7 +18,7 @@ from pathlib import Path
 import json, re
 base=Path('build/rust_language')
 text=(base/'behavior.log').read_text()
-assert not re.search(r'double[ -]free|AddressSanitizer|runtime error:',text,re.I), text
+assert not re.search(r'double[^\n]*free|AddressSanitizer|runtime error:',text,re.I), text
 version=(base/'compiler.log').read_text().splitlines()
 record={'compiler_version':version[0],'compiler_revision':version[1],'compiler_modified':False,'ownership_enabled':True,'checker':True,'native_shared_library':True,'behavior_groups':14,'native_behavior_passed':True,'ownership_fixtures':json.loads((base/'ownership/results.json').read_text())}
 (base/'validation.json').write_text(json.dumps(record,indent=2)+'\n')

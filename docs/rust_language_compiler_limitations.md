@@ -11,3 +11,9 @@ The public `package_name_from_pkgid(pkgid &string) ?string` therefore borrows it
 The private `split_off_suffix['a]` helper retains its explicit borrowed lifetime; its reference is used only while the input remains alive within the parser, and no reference escapes the public function. Actual exported boundaries are validated: owned binaries, shared Host handles, and the returned package name cannot be reused after a consuming call. A positive regression retains a package name after its original source leaves scope.
 
 No ownership diagnostic is disabled, no unsafe block was introduced, and the compiler was not patched or downgraded. The rejected alternatives are recorded as a compiler limitation rather than counted as passing ownership checks.
+
+## Owned local cleanup in nested returns
+
+The native path regressions exposed duplicate cleanup in the same compiler revision: generated C freed the same owned `parent` string descriptor twice before the successful return from the `mod` branch of `test_fragment`. The V runtime printed `double string.free() detected`; its descriptor guard prevented a second C allocation free. The scripted native-path test handler also exposed cleanup crossing match-arm scopes.
+
+The port expresses the `mod` calculation in the private `module_test_fragment` function, and scripted parent/file-name replies in separate test helpers. This keeps each owned local in a function scope, preserves source decisions, and avoids the faulty nested cleanup shape. No compiler change or diagnostic suppression is used. Both native and sanitizer validation scripts reject V double-free diagnostics as well as sanitizer errors, even when the program exits successfully.

@@ -234,6 +234,11 @@ pub:
 }
 
 pub enum NativeOp {
+	path_parent
+	path_join
+	path_strip_prefix
+	path_equal
+	path_file_name
 	log
 	semantic_rules
 	manifest_exists
@@ -266,6 +271,7 @@ pub enum MetadataStatus {
 
 pub struct Request implements Owned, IClone {
 pub:
+	relative_path         bool
 	op                    NativeOp
 	path                  string
 	text                  string
@@ -285,6 +291,7 @@ pub:
 
 pub struct Reply implements Owned, IClone {
 pub:
+	component_count int
 	present         bool
 	text            string
 	value           Json

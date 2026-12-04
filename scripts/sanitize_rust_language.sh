@@ -16,8 +16,11 @@ cp rustlang/ownership_fixtures/positive.v.txt build/rust_language/positive_asan.
 ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 \
   build/rust_language/positive_asan > build/rust_language/sanitizer_positive.log 2>&1
 python3 - <<'PY'
-import json
+import json, re
 from pathlib import Path
+for filename in ['sanitizer_behavior.log','sanitizer_positive.log']:
+    text=Path('build/rust_language',filename).read_text()
+    assert not re.search(r'double[^\n]*free|AddressSanitizer|runtime error:',text,re.I), text
 record={'address_sanitizer':True,'undefined_behavior_sanitizer':True,'gc':'none','leak_detection':False,'behavior_groups':14,'retained_ownership_fixture':True,'passed':True}
 Path('build/rust_language/sanitizer_validation.json').write_text(json.dumps(record,indent=2)+'\n')
 print(json.dumps(record,indent=2))

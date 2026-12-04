@@ -129,8 +129,12 @@ fn server_path(destination &string, kind AssetKind) string {
 }
 
 fn metadata_path(destination &string) string {
-	extension := os.file_ext(*destination)
-	if extension.len > 0 { return (*destination)[..destination.len - extension.len] + '.metadata' }
+	basename := os.file_name(*destination)
+	dot := basename.last_index('.') or { -1 }
+	// Path::with_extension replaces an existing trailing dot as well.
+	if dot > 0 {
+		return (*destination)[..destination.len - basename.len + dot] + '.metadata'
+	}
 	return *destination + '.metadata'
 }
 

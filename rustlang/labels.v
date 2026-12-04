@@ -67,7 +67,7 @@ fn highlights(host &Host, source &string, range Range) ?[]HighlightRun {
 	reply := call(host, &Request{ op: .highlight, text: source.clone(), range: range }) or {
 		return none
 	}
-	if !reply.present { return none }
+	if !reply.present { return []HighlightRun{} }
 	return reply.runs.clone()
 }
 

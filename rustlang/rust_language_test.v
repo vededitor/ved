@@ -2,13 +2,64 @@
 // vtest vflags: -ownership
 module rustlang
 
+import os
+
+fn scripted_parent(state &string, request &Request) !Reply {
+	if *state == 'windows-paths' {
+		return match request.path {
+			'C:\\work', 'C:\\mod.rs' { Reply{ present: true, text: 'C:\\' } }
+			'\\\\server\\share\\folder' {
+				Reply{ present: true, text: '\\\\server\\share\\' }
+			}
+			'C:\\', '\\\\server\\share\\' { Reply{} }
+			else { return error('unexpected Windows parent request: ' + request.path) }
+		}
+	}
+	if request.path.len == 0 { return Reply{} }
+	parent := os.dir(request.path)
+	if parent == request.path { return Reply{} }
+	if parent == '.' && !request.path.contains('/') { return Reply{ present: true } }
+	return Reply{ present: true, text: parent.clone() }
+}
+
+fn scripted_file_name(state &string, request &Request) !Reply {
+	filename := os.file_name(request.path)
+	if *state == 'windows-paths' {
+		assert request.path in ['C:\\', '\\\\server\\share\\']
+		return Reply{}
+	}
+	return Reply{ present: filename !in ['', '/', '.'], text: filename.clone() }
+}
+
 fn host_reply(state &string, request &Request) !Reply {
 	match request.op {
+		.path_parent { return scripted_parent(state, request) }
+		.path_join {
+			if *state == 'windows-paths' {
+				return Reply{ text: request.path.trim_right('\\') + '\\' + request.text }
+			}
+			return Reply{ text: os.join_path(request.path, request.text) }
+		}
+		.path_strip_prefix {
+			path := request.path.split('/').filter(it.len > 0 && it != '.')
+			ancestor := request.text.split('/').filter(it.len > 0 && it != '.')
+			if request.path.starts_with('/') != request.text.starts_with('/') || ancestor.len > path.len {
+				return Reply{}
+			}
+			for i, component in ancestor { if path[i] != component { return Reply{} } }
+			return Reply{ present: true, component_count: path.len - ancestor.len }
+		}
+		.path_equal { return Reply{ success: request.path == request.text } }
+		.path_file_name { return scripted_file_name(state, request) }
 		.log { return Reply{} }
 		.highlight {
+			if *state == 'no-grammar' { return Reply{} }
 			return Reply{ present: true, runs: [HighlightRun{Range{0, request.range.end - request.range.start}, 'syntax'}] }
 		}
-		.highlight_id { return Reply{ present: true, text: request.text.clone() } }
+		.highlight_id {
+			if *state == 'no-grammar' { return Reply{} }
+			return Reply{ present: true, text: request.text.clone() }
+		}
 		.parse_snippet {
 			if request.text == 'nested' {
 				return Reply{
@@ -22,21 +73,33 @@ fn host_reply(state &string, request &Request) !Reply {
 			}
 			return error('invalid snippet')
 		}
-		.shell_env { return Reply{ env: {
-			'SOURCE': 'shell'
-		} } }
+		.shell_env {
+			return Reply{
+				env: {
+					'SOURCE': 'shell'
+				}
+			}
+		}
 		.resolve_relative_path { return Reply{ text: '/work/' + request.path } }
 		.worktree_root { return Reply{ text: '/work' } }
 		.metadata {
+			if *state == 'windows-paths' {
+				if request.path == 'Cargo.toml' { return Reply{ metadata_status: .found } }
+				assert request.path in ['C:\\work\\Cargo.toml', 'C:\\Cargo.toml',
+					'\\\\server\\share\\folder\\Cargo.toml', '\\\\server\\share\\Cargo.toml']
+				return Reply{ metadata_status: .not_found }
+			}
 			if *state == 'permission' { return error('permission denied') }
 			if *state == 'override' && request.path == '/work/rust-toolchain.toml' {
 				return Reply{ metadata_status: .found }
 			}
-			return Reply{ metadata_status: if request.path == '/work/Cargo.toml' {
-				MetadataStatus.found
-			} else {
-				MetadataStatus.not_found
-			} }
+			return Reply{
+				metadata_status: if request.path == '/work/Cargo.toml' {
+					MetadataStatus.found
+				} else {
+					MetadataStatus.not_found
+				}
+			}
 		}
 		.canonicalize { return Reply{ text: request.path.clone() } }
 		.which {
@@ -183,6 +246,18 @@ fn test_completion_and_symbol_labels() {
 	symbol_label := adapter.label_for_symbol(&symbol) or { panic('missing symbol label') }
 	assert symbol_label.text == 'struct Name'
 	assert symbol_label.filter_range == Range{7, 11}
+	no_grammar := adapter_for('no-grammar')
+	unhighlighted_field := no_grammar.label_for_completion(&field) or { panic('field label lost without grammar') }
+	assert unhighlighted_field.text == 'field: u64 (alias)'
+	assert unhighlighted_field.runs.len == 0
+	unhighlighted_fn := no_grammar.label_for_completion(&function) or { panic('function label lost without grammar') }
+	assert unhighlighted_fn.text == 'run(i32) -> bool'
+	assert unhighlighted_fn.runs.len == 0
+	unhighlighted_symbol := no_grammar.label_for_symbol(&symbol) or { panic('symbol label lost without grammar') }
+	assert unhighlighted_symbol.text == 'struct Name'
+	assert unhighlighted_symbol.runs.len == 0
+	keyword := Completion{ label: 'if', kind: .keyword }
+	assert no_grammar.label_for_completion(&keyword) == none
 }
 
 fn test_full_function_signature_and_fallbacks() {
@@ -232,6 +307,8 @@ fn test_cached_binary_order_and_download() {
 	assert cached.path == '/cache/a/rust-analyzer.exe'
 	binary := adapter.fetch_server_binary(BinaryVersion{ name: 'v1', url: 'https://example/ra', digest: Text{true, 'expected'} }, '/cache') or { panic(err) }
 	assert binary.path == '/cache/rust-analyzer-v1'
+	trailing_dot := '/cache/rust-analyzer-v1.'
+	assert metadata_path(&trailing_dot) == '/cache/rust-analyzer-v1.metadata'
 	valid := adapter_for('cache-valid')
 	reused := valid.fetch_server_binary(BinaryVersion{ name: 'v1', digest: Text{true, 'expected'} }, '/cache') or { panic(err) }
 	assert reused.path == '/cache/rust-analyzer-v1'
@@ -248,6 +325,15 @@ fn test_manifest_search_and_permission_errors() {
 	path := 'a/b/c'.to_owned()
 	assert manifest_search(&host, &path, 3) or { panic('manifest missing') } == 'a'
 	assert manifest_search(&host, &path, 1) == none
+	windows := new_host('windows-paths', host_reply)
+	drive_directory := 'C:\\work'
+	unc_directory := '\\\\server\\share\\folder'
+	assert !has_cargo_manifest(&windows, &drive_directory) or { panic(err) }
+	assert !has_cargo_manifest(&windows, &unc_directory) or { panic(err) }
+	root_file := 'C:\\mod.rs'
+	stem := 'mod'
+	empty := map[string]string{}
+	assert test_fragment(&windows, &empty, &root_file, &stem) == '--'
 	work_src := '/work/src'
 	work_root := '/work'
 	assert has_cargo_manifest(&host, &work_src) or { panic(err) }
@@ -260,15 +346,16 @@ fn test_manifest_search_and_permission_errors() {
 }
 
 fn test_metadata_selection_preserves_source_comparator() {
+	host := new_host('', host_reply)
 	raw := Json{ raw: '{"packages":[{"id":"path+file:///work/inner#inner@1","manifest_path":"/work/inner/Cargo.toml","targets":[]},{"id":"path+file:///work#outer@1","manifest_path":"/work/Cargo.toml","targets":[]}]}' }
 	metadata := parse_cargo_metadata(&raw) or { panic(err) }
 	path := '/work/inner/src/lib.rs'.to_owned()
-	matched := target_info_from_metadata(metadata, &path) or { panic('manifest missing') }
+	matched := target_info_from_metadata(&host, metadata, &path) or { panic('manifest missing') }
 	assert matched.manifest_dir == '/work'
 	assert !matched.has_target
 	with_target := Json{ raw: '{"packages":[{"id":"path+file:///work#outer@1","manifest_path":"/work/Cargo.toml","targets":[]},{"id":"path+file:///work/inner#inner@1","manifest_path":"/work/inner/Cargo.toml","targets":[{"name":"bin","kind":["bin"],"src_path":"/work/inner/src/lib.rs"}]}]}' }
 	metadata_with_target := parse_cargo_metadata(&with_target) or { panic(err) }
-	selected := target_info_from_metadata(metadata_with_target, &path) or { panic('target missing') }
+	selected := target_info_from_metadata(&host, metadata_with_target, &path) or { panic('target missing') }
 	assert selected.has_target
 	assert selected.target.package_name == 'inner'
 	assert selected.manifest_dir == '/work'
@@ -295,6 +382,7 @@ fn test_context_order_and_required_features() {
 }
 
 fn test_task_templates_and_fragments() {
+	host := new_host('', host_reply)
 	settings := {
 		'RUST_DEFAULT_PACKAGE_RUN': 'zed'
 		'RUST_TARGET_DIR':          '/target'
@@ -314,9 +402,9 @@ fn test_task_templates_and_fragments() {
 	main_stem := 'main'
 	mod_stem := 'mod'
 	lib_stem := 'lib'
-	assert test_fragment(&vars, &file_path, &main_stem) == '--example=zed'
-	assert test_fragment(&vars, &file_path, &mod_stem) == 'src'
-	assert test_fragment(&vars, &file_path, &lib_stem) == '--lib'
+	assert test_fragment(&host, &vars, &file_path, &main_stem) == '--example=zed'
+	assert test_fragment(&host, &vars, &file_path, &mod_stem) == 'src'
+	assert test_fragment(&host, &vars, &file_path, &lib_stem) == '--lib'
 }
 
 fn test_schema_command_and_client_runnable() {
