@@ -1,0 +1,544 @@
+{
+  "source": "crates/agent/src/tools/read_file_tool.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "readfiletool",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "tool_content_err",
+      "source_line": 18,
+      "end_line": 20,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "readfiletool/types.v",
+      "v_symbol": "tool_content_err"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_line_range",
+      "source_line": 22,
+      "end_line": 37,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "readfiletool/lines.v",
+      "v_symbol": "resolve_line_range"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_with_line_numbers",
+      "source_line": 49,
+      "end_line": 65,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "readfiletool/lines.v",
+      "v_symbol": "format_with_line_numbers"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "append_line_segment",
+      "source_line": 67,
+      "end_line": 89,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "readfiletool/lines.v",
+      "v_symbol": "append_line_segment"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_lines_numbered",
+      "source_line": 91,
+      "end_line": 142,
+      "test_only": false,
+      "body_comments": [
+        "// Writes to a `String` are infallible, so the `Result` can be ignored."
+      ],
+      "status": "translated",
+      "v_file": "readfiletool/lines.v",
+      "v_symbol": "write_lines_numbered"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_global_skill_file",
+      "source_line": 144,
+      "end_line": 189,
+      "test_only": false,
+      "body_comments": [
+        "// `split_inclusive` keeps each line's terminator attached, so CRLF stays",
+        "// CRLF and the trailing newline of the last returned line is preserved \u2014",
+        "// matching `Buffer::text_for_range` in the buffer-backed path."
+      ],
+      "status": "translated",
+      "v_file": "readfiletool/lines.v",
+      "v_symbol": "read_global_skill_file"
+    },
+    {
+      "rust_owner": "impl ReadFileTool",
+      "rust_name": "new",
+      "source_line": 244,
+      "end_line": 254,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "readfiletool/types.v",
+      "v_symbol": "new"
+    },
+    {
+      "rust_owner": "impl AgentTool for ReadFileTool",
+      "rust_name": "kind",
+      "source_line": 263,
+      "end_line": 265,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "readfiletool/types.v",
+      "v_symbol": "kind"
+    },
+    {
+      "rust_owner": "impl AgentTool for ReadFileTool",
+      "rust_name": "initial_title",
+      "source_line": 267,
+      "end_line": 292,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "readfiletool/tool.v",
+      "v_symbol": "initial_title"
+    },
+    {
+      "rust_owner": "impl AgentTool for ReadFileTool",
+      "rust_name": "run",
+      "source_line": 294,
+      "end_line": 570,
+      "test_only": false,
+      "body_comments": [
+        "// Fast path: if the model passes a path that resolves under the",
+        "// global skills directory, read it directly. Global skills live",
+        "// outside any worktree, so the standard project-path machinery",
+        "// would refuse them.",
+        "// Check settings exclusions synchronously",
+        "// Check if specific line ranges are provided",
+        "// `end` is 1-indexed inclusive; `Point` rows are 0-indexed.",
+        "// Using `end` directly as the (exclusive) end row is the",
+        "// standard inclusive\u2192exclusive translation, and since",
+        "// `resolve_line_range` guarantees `end >= start`, we always",
+        "// read at least one line.",
+        "// Stream the numbered output directly from the buffer's",
+        "// chunk iterator so the unnumbered range is never",
+        "// materialized as its own `String`.",
+        "// No line ranges specified, so check file size to see if it's too big.",
+        "// For outline responses, omit the path tag so the markdown renderer",
+        "// does not invoke tree-sitter syntax highlighting against pseudo-code",
+        "// outline text. The outline is not valid source for the file's language,",
+        "// so highlighting would be both expensive and incorrect."
+      ],
+      "status": "translated",
+      "v_file": "readfiletool/types.v",
+      "v_symbol": "run",
+      "v_files": [
+        "readfiletool/types.v",
+        "readfiletool/tool.v"
+      ],
+      "v_symbols": [
+        "run",
+        "ReadTask.complete"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentTool for ReadFileTool",
+      "rust_name": "replay",
+      "source_line": 572,
+      "end_line": 589,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "readfiletool/tool.v",
+      "v_symbol": "replay"
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Resolves the optional `start_line` / `end_line` inputs from the tool schema",
+      "line": 22
+    },
+    {
+      "text": "/// to a concrete 1-indexed, inclusive `(start, end)` line range:",
+      "line": 23
+    },
+    {
+      "text": "///",
+      "line": 24
+    },
+    {
+      "text": "/// - `start` defaults to 1 and is clamped to `>= 1` (the model occasionally passes",
+      "line": 25
+    },
+    {
+      "text": "///   `0` despite instructions to be 1-indexed).",
+      "line": 26
+    },
+    {
+      "text": "/// - `end` defaults to `u32::MAX` and is clamped to `>= start`, so callers always",
+      "line": 27
+    },
+    {
+      "text": "///   read at least one line even when the model passes `end < start`.",
+      "line": 28
+    },
+    {
+      "text": "///",
+      "line": 29
+    },
+    {
+      "text": "/// Callers translate this 1-indexed inclusive range to whichever coordinate",
+      "line": 30
+    },
+    {
+      "text": "/// system their slicing API wants (e.g. 0-indexed exclusive row ranges for",
+      "line": 31
+    },
+    {
+      "text": "/// `Buffer::text_for_range`).",
+      "line": 32
+    },
+    {
+      "text": "/// Maximum number of characters displayed per line before truncating.",
+      "line": 39
+    },
+    {
+      "text": "/// Lines exceeding this limit are truncated with [`LINE_TRUNCATION_MARKER`]",
+      "line": 40
+    },
+    {
+      "text": "/// to prevent minified assets, source maps, or long data rows from overflowing",
+      "line": 41
+    },
+    {
+      "text": "/// the model's context window.",
+      "line": 42
+    },
+    {
+      "text": "/// Marker appended to lines that exceed [`MAX_LINE_LEN`].",
+      "line": 45
+    },
+    {
+      "text": "/// Prefixes each line of `text` with its line number in `cat -n` format:",
+      "line": 49
+    },
+    {
+      "text": "/// the line number is right-aligned in a 6-character field, followed by a",
+      "line": 50
+    },
+    {
+      "text": "/// single tab, followed by the line's original content (including its",
+      "line": 51
+    },
+    {
+      "text": "/// trailing newline if present). Numbering starts at `start_line`.",
+      "line": 52
+    },
+    {
+      "text": "///",
+      "line": 53
+    },
+    {
+      "text": "/// This format matches what the model expects in the edit tool, where the",
+      "line": 54
+    },
+    {
+      "text": "/// line number prefix is `line number + tab` and everything after the tab is",
+      "line": 55
+    },
+    {
+      "text": "/// the actual file content to match.",
+      "line": 56
+    },
+    {
+      "text": "/// Streams `cat -n`-style line-numbered output directly into `output` from an",
+      "line": 91
+    },
+    {
+      "text": "/// iterator of string slices. Chunks do not need to align to line boundaries:",
+      "line": 92
+    },
+    {
+      "text": "/// a single chunk may contain multiple newlines, span multiple lines, or end",
+      "line": 93
+    },
+    {
+      "text": "/// mid-line. This lets callers consume `Buffer::text_for_range`'s `Chunks`",
+      "line": 94
+    },
+    {
+      "text": "/// iterator without materializing the unnumbered text first.",
+      "line": 95
+    },
+    {
+      "text": "///",
+      "line": 96
+    },
+    {
+      "text": "/// Lines longer than [`MAX_LINE_LEN`] are capped and suffixed with [`LINE_TRUNCATION_MARKER`].",
+      "line": 97
+    },
+    {
+      "text": "// Writes to a `String` are infallible, so the `Result` can be ignored.",
+      "line": 114
+    },
+    {
+      "text": "/// Read a file under the global skills directory directly via the filesystem,",
+      "line": 144
+    },
+    {
+      "text": "/// bypassing project/worktree resolution. Used for skill resources that live",
+      "line": 145
+    },
+    {
+      "text": "/// outside any worktree.",
+      "line": 146
+    },
+    {
+      "text": "///",
+      "line": 147
+    },
+    {
+      "text": "/// Skill resources are expected to be plain text (Markdown, scripts, configs).",
+      "line": 148
+    },
+    {
+      "text": "/// Image rendering, the action log, and the buffer-backed outline path are",
+      "line": 149
+    },
+    {
+      "text": "/// intentionally not exercised here \u2014 those are project concerns.",
+      "line": 150
+    },
+    {
+      "text": "// `split_inclusive` keeps each line's terminator attached, so CRLF stays",
+      "line": 167
+    },
+    {
+      "text": "// CRLF and the trailing newline of the last returned line is preserved \u2014",
+      "line": 168
+    },
+    {
+      "text": "// matching `Buffer::text_for_range` in the buffer-backed path.",
+      "line": 169
+    },
+    {
+      "text": "/// Reads the content of the given file in the project.",
+      "line": 197
+    },
+    {
+      "text": "///",
+      "line": 198
+    },
+    {
+      "text": "/// - Never attempt to read a path that hasn't been previously mentioned.",
+      "line": 199
+    },
+    {
+      "text": "/// - For large files, this tool returns a file outline with symbol names and line numbers instead of the full content.",
+      "line": 200
+    },
+    {
+      "text": "///   This outline IS a successful response - use the line numbers to read specific sections with start_line/end_line.",
+      "line": 201
+    },
+    {
+      "text": "///   Do NOT retry reading the same file without line numbers if you receive an outline.",
+      "line": 202
+    },
+    {
+      "text": "/// - Lines longer than 2000 characters are truncated with `... (line truncated to 2000 chars)`.",
+      "line": 203
+    },
+    {
+      "text": "///   Use `grep` or `terminal` to inspect the full content of very long lines.",
+      "line": 204
+    },
+    {
+      "text": "/// - This tool supports reading image files. Supported formats: PNG, JPEG, WebP, GIF, BMP, TIFF.",
+      "line": 205
+    },
+    {
+      "text": "///   Image files are returned as visual content that you can analyze directly.",
+      "line": 206
+    },
+    {
+      "text": "///",
+      "line": 207
+    },
+    {
+      "text": "/// The only supported path outside the project is `~/.agents/skills` or a descendant, for global agent skills.",
+      "line": 208
+    },
+    {
+      "text": "/// The relative path of the file to read.",
+      "line": 211
+    },
+    {
+      "text": "///",
+      "line": 212
+    },
+    {
+      "text": "/// This path should never be absolute, and the first component of the path should always be a root directory in a project, unless it's a global agent skill under `~/.agents/skills`.",
+      "line": 213
+    },
+    {
+      "text": "///",
+      "line": 214
+    },
+    {
+      "text": "/// <example>",
+      "line": 215
+    },
+    {
+      "text": "/// If the project has the following root directories:",
+      "line": 216
+    },
+    {
+      "text": "///",
+      "line": 217
+    },
+    {
+      "text": "/// - /a/b/directory1",
+      "line": 218
+    },
+    {
+      "text": "/// - /c/d/directory2",
+      "line": 219
+    },
+    {
+      "text": "///",
+      "line": 220
+    },
+    {
+      "text": "/// If you want to access `file.txt` in `directory1`, you should use the path `directory1/file.txt`.",
+      "line": 221
+    },
+    {
+      "text": "/// If you want to access `file.txt` in `directory2`, you should use the path `directory2/file.txt`.",
+      "line": 222
+    },
+    {
+      "text": "/// </example>",
+      "line": 223
+    },
+    {
+      "text": "///",
+      "line": 224
+    },
+    {
+      "text": "/// <example>",
+      "line": 225
+    },
+    {
+      "text": "/// To read a global agent skill file, you may provide a path under `~/.agents/skills`, such as `~/.agents/skills/my-skill/SKILL.md`.",
+      "line": 226
+    },
+    {
+      "text": "/// </example>",
+      "line": 227
+    },
+    {
+      "text": "/// Optional line number to start reading on (1-based index)",
+      "line": 229
+    },
+    {
+      "text": "/// Optional line number to end reading on (1-based index, inclusive)",
+      "line": 232
+    },
+    {
+      "text": "// Fast path: if the model passes a path that resolves under the",
+      "line": 309
+    },
+    {
+      "text": "// global skills directory, read it directly. Global skills live",
+      "line": 310
+    },
+    {
+      "text": "// outside any worktree, so the standard project-path machinery",
+      "line": 311
+    },
+    {
+      "text": "// would refuse them.",
+      "line": 312
+    },
+    {
+      "text": "// Check settings exclusions synchronously",
+      "line": 355
+    },
+    {
+      "text": "// Check if specific line ranges are provided",
+      "line": 474
+    },
+    {
+      "text": "// `end` is 1-indexed inclusive; `Point` rows are 0-indexed.",
+      "line": 484
+    },
+    {
+      "text": "// Using `end` directly as the (exclusive) end row is the",
+      "line": 485
+    },
+    {
+      "text": "// standard inclusive\u2192exclusive translation, and since",
+      "line": 486
+    },
+    {
+      "text": "// `resolve_line_range` guarantees `end >= start`, we always",
+      "line": 487
+    },
+    {
+      "text": "// read at least one line.",
+      "line": 488
+    },
+    {
+      "text": "// Stream the numbered output directly from the buffer's",
+      "line": 491
+    },
+    {
+      "text": "// chunk iterator so the unnumbered range is never",
+      "line": 492
+    },
+    {
+      "text": "// materialized as its own `String`.",
+      "line": 493
+    },
+    {
+      "text": "// No line ranges specified, so check file size to see if it's too big.",
+      "line": 509
+    },
+    {
+      "text": "// For outline responses, omit the path tag so the markdown renderer",
+      "line": 556
+    },
+    {
+      "text": "// does not invoke tree-sitter syntax highlighting against pseudo-code",
+      "line": 557
+    },
+    {
+      "text": "// outline text. The outline is not valid source for the file's language,",
+      "line": 558
+    },
+    {
+      "text": "// so highlighting would be both expensive and incorrect.",
+      "line": 559
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 591
+    }
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 592,
+      "end_line": 2272
+    }
+  ]
+}

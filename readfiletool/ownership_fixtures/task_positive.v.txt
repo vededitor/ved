@@ -1,0 +1,10 @@
+module main
+import readfiletool
+import sync.arc
+fn main() {
+ tool := arc.new(readfiletool.new(readfiletool.placeholder_host(),readfiletool.placeholder_host(),false))
+ first := readfiletool.run(tool.clone(),readfiletool.InputPayload{input:readfiletool.ReadFileToolInput{path:'one'}},readfiletool.placeholder_host())
+ second := readfiletool.run(tool,readfiletool.InputPayload{input:readfiletool.ReadFileToolInput{path:'two'}},readfiletool.placeholder_host())
+ _ := first.complete() or { readfiletool.ResultContent{} }
+ _ := second.complete() or { readfiletool.ResultContent{} }
+}

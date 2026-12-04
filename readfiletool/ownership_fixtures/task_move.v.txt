@@ -1,0 +1,9 @@
+module main
+import readfiletool
+import sync.arc
+fn main() {
+ tool := arc.new(readfiletool.new(readfiletool.placeholder_host(),readfiletool.placeholder_host(),false))
+ task := readfiletool.run(tool,readfiletool.InputPayload{input:readfiletool.ReadFileToolInput{path:'file'}},readfiletool.placeholder_host())
+ _ := task.complete() or { readfiletool.ResultContent{} }
+ _ := task.complete() or { readfiletool.ResultContent{} } // expected-error: use of moved value
+}
