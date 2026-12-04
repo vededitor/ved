@@ -64,11 +64,14 @@ fn (formatter &Formatter) format_absolute_timestamp(stamp Timestamp, reference T
 	if formatter.platform == .fallback {
 		return formatter.format_timestamp_fallback(stamp, reference)
 	}
-	formatted_time := formatter.format_absolute_time(stamp)
 	if enhanced {
-		if date := enhanced_date(stamp, reference) { return '${date} at ${formatted_time}' }
+		if date := enhanced_date(stamp, reference) {
+			formatted_time := formatter.format_absolute_time(stamp)
+			return '${date} at ${formatted_time}'
+		}
 	}
 	date := formatter.format_absolute_date(stamp, reference, enhanced)
+	formatted_time := formatter.format_absolute_time(stamp)
 	return '${date} ${formatted_time}'
 }
 

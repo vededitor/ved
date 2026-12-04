@@ -1,0 +1,9 @@
+module main
+import streamingfuzzymatcher
+fn main() {
+	mut matcher := streamingfuzzymatcher.new_matcher(streamingfuzzymatcher.TextBufferSnapshot{text: 'x'})
+	moved := matcher
+	_ = moved
+	query := 'x\n'
+	_ = matcher.push(&query, none) // expected: use of moved value matcher
+}

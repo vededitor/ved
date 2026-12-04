@@ -1,0 +1,405 @@
+{
+  "rank": 306,
+  "module": "streamingfuzzymatcher",
+  "source_path": "crates/agent/src/tools/edit_session/streaming_fuzzy_matcher.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "50d0b3cafbfbbeb3d003d2212ab492dc79d3a97d",
+  "production_ranges": [
+    [
+      1,
+      555
+    ]
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 556,
+      "end_line": 1349
+    }
+  ],
+  "functions": [
+    {
+      "source_line": 41,
+      "rust": "new",
+      "rust_owner": "impl StreamingFuzzyMatcher",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "new_matcher"
+      ]
+    },
+    {
+      "source_line": 55,
+      "rust": "query_lines",
+      "rust_owner": "impl StreamingFuzzyMatcher",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "query_lines"
+      ]
+    },
+    {
+      "source_line": 60,
+      "rust": "push",
+      "rust_owner": "impl StreamingFuzzyMatcher",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "push"
+      ]
+    },
+    {
+      "source_line": 96,
+      "rust": "finish",
+      "rust_owner": "impl StreamingFuzzyMatcher",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "finish"
+      ]
+    },
+    {
+      "source_line": 150,
+      "rust": "refresh",
+      "rust_owner": "impl StreamingFuzzyMatcher",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "refresh"
+      ]
+    },
+    {
+      "source_line": 160,
+      "rust": "resolve_location_fuzzy",
+      "rust_owner": "impl StreamingFuzzyMatcher",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "resolve_location_fuzzy"
+      ]
+    },
+    {
+      "source_line": 278,
+      "rust": "select_best_match",
+      "rust_owner": "impl StreamingFuzzyMatcher",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "select_best_match"
+      ]
+    },
+    {
+      "source_line": 316,
+      "rust": "find_exact_matches",
+      "rust_owner": "free",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "find_exact_matches"
+      ]
+    },
+    {
+      "source_line": 380,
+      "rust": "new",
+      "rust_owner": "impl BufferLines",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "new_buffer_lines"
+      ]
+    },
+    {
+      "source_line": 391,
+      "rust": "iter",
+      "rust_owner": "impl BufferLines",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "iter"
+      ]
+    },
+    {
+      "source_line": 412,
+      "rust": "new",
+      "rust_owner": "impl<'a> QueryLine<'a>",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "new_query_line"
+      ]
+    },
+    {
+      "source_line": 429,
+      "rust": "fuzzy_eq",
+      "rust_owner": "impl<'a> QueryLine<'a>",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "fuzzy_eq"
+      ]
+    },
+    {
+      "source_line": 450,
+      "rust": "levenshtein",
+      "rust_owner": "impl<'a> QueryLine<'a>",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "levenshtein"
+      ]
+    },
+    {
+      "source_line": 516,
+      "rust": "new",
+      "rust_owner": "impl SearchState",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "new_search_state"
+      ]
+    },
+    {
+      "source_line": 528,
+      "rust": "new",
+      "rust_owner": "impl SearchMatrix",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "new_search_matrix"
+      ]
+    },
+    {
+      "source_line": 536,
+      "rust": "resize_rows",
+      "rust_owner": "impl SearchMatrix",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "resize_rows"
+      ]
+    },
+    {
+      "source_line": 545,
+      "rust": "get",
+      "rust_owner": "impl SearchMatrix",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "get"
+      ]
+    },
+    {
+      "source_line": 550,
+      "rust": "set",
+      "rust_owner": "impl SearchMatrix",
+      "file": "streamingfuzzymatcher/matcher.v",
+      "symbols": [
+        "set"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 7,
+      "text": "// Two matches are enough to prove ambiguity, so stop scanning early; exact"
+    },
+    {
+      "source_line": 8,
+      "text": "// matches are byte-identical and can't be ranked."
+    },
+    {
+      "source_line": 11,
+      "text": "/// A streaming fuzzy matcher that can process text chunks incrementally"
+    },
+    {
+      "source_line": 12,
+      "text": "/// and return the best match found so far at each step."
+    },
+    {
+      "source_line": 21,
+      "text": "/// Collected on the first fuzzy pass, which a query that matches exactly"
+    },
+    {
+      "source_line": 22,
+      "text": "/// before completing a line never reaches."
+    },
+    {
+      "source_line": 26,
+      "text": "/// A match candidate: the matched byte range plus the 0-based"
+    },
+    {
+      "source_line": 27,
+      "text": "/// `(query_row, buffer_row)` line pairs the search aligned to produce it."
+    },
+    {
+      "source_line": 55,
+      "text": "/// Returns the query lines."
+    },
+    {
+      "source_line": 60,
+      "text": "/// Push a new chunk of text and get the best match found so far."
+    },
+    {
+      "source_line": 61,
+      "text": "///"
+    },
+    {
+      "source_line": 62,
+      "text": "/// This method accumulates text chunks and processes complete lines."
+    },
+    {
+      "source_line": 63,
+      "text": "/// Partial lines are buffered internally until a newline is received."
+    },
+    {
+      "source_line": 64,
+      "text": "///"
+    },
+    {
+      "source_line": 65,
+      "text": "/// # Returns"
+    },
+    {
+      "source_line": 66,
+      "text": "///"
+    },
+    {
+      "source_line": 67,
+      "text": "/// Returns `Some(range)` if a match has been found with the accumulated"
+    },
+    {
+      "source_line": 68,
+      "text": "/// query so far, or `None` if no suitable match exists yet."
+    },
+    {
+      "source_line": 70,
+      "text": "// Add the chunk to our incomplete line buffer"
+    },
+    {
+      "source_line": 78,
+      "text": "// Split into lines and add to query_lines"
+    },
+    {
+      "source_line": 96,
+      "text": "/// Finish processing and return the final best match(es)."
+    },
+    {
+      "source_line": 97,
+      "text": "///"
+    },
+    {
+      "source_line": 98,
+      "text": "/// This processes any remaining incomplete line before returning the final"
+    },
+    {
+      "source_line": 99,
+      "text": "/// match result."
+    },
+    {
+      "source_line": 120,
+      "text": "// Process any remaining incomplete line"
+    },
+    {
+      "source_line": 130,
+      "text": "// Record the line and its alignment so that `query_lines`"
+    },
+    {
+      "source_line": 131,
+      "text": "// and `line_pairs` stay in sync with the lines covered by"
+    },
+    {
+      "source_line": 132,
+      "text": "// the returned range."
+    },
+    {
+      "source_line": 173,
+      "text": "// Process only the new query lines"
+    },
+    {
+      "source_line": 217,
+      "text": "// Find all matches with the best cost"
+    },
+    {
+      "source_line": 233,
+      "text": "// Find ranges for the matches"
+    },
+    {
+      "source_line": 278,
+      "text": "/// Return the best match with starting position close enough to line_hint."
+    },
+    {
+      "source_line": 280,
+      "text": "// Allow line hint to be off by that many lines."
+    },
+    {
+      "source_line": 281,
+      "text": "// Higher values increase probability of applying edits to a wrong place,"
+    },
+    {
+      "source_line": 282,
+      "text": "// Lower values increase edits failures and overall conversation length."
+    },
+    {
+      "source_line": 294,
+      "text": "// Multiple ambiguous matches"
+    },
+    {
+      "source_line": 316,
+      "text": "// Aho-Corasick's overlapping search requires a contiguous haystack, while its"
+    },
+    {
+      "source_line": 317,
+      "text": "// streaming search skips overlapping matches. KMP detects overlapping ambiguity"
+    },
+    {
+      "source_line": 318,
+      "text": "// while scanning rope chunks without copying the buffer."
+    },
+    {
+      "source_line": 372,
+      "text": "/// The trimmed text of every buffer line, collected once so that each query"
+    },
+    {
+      "source_line": 373,
+      "text": "/// line is compared against it without walking the rope again."
+    },
+    {
+      "source_line": 401,
+      "text": "/// A trimmed query line, prepared for comparison against many buffer lines."
+    },
+    {
+      "source_line": 404,
+      "text": "/// For each ASCII byte, a bitmap `word_count` words long of the positions"
+    },
+    {
+      "source_line": 405,
+      "text": "/// in `text` that hold it. Empty when `text` is empty or isn't ASCII."
+    },
+    {
+      "source_line": 442,
+      "text": "// Rounding up keeps the lower bound returned by the early exit from"
+    },
+    {
+      "source_line": 443,
+      "text": "// passing for a pair whose distance doesn't, since `1. - THRESHOLD`"
+    },
+    {
+      "source_line": 444,
+      "text": "// isn't exact in binary."
+    },
+    {
+      "source_line": 450,
+      "text": "/// Computes the Levenshtein distance from a non-empty ASCII `text` to an"
+    },
+    {
+      "source_line": 451,
+      "text": "/// ASCII `other` with Myers' bit-vector algorithm in Hyyr\u00f6's block"
+    },
+    {
+      "source_line": 452,
+      "text": "/// formulation. One step per byte of `other` advances a whole column of"
+    },
+    {
+      "source_line": 453,
+      "text": "/// the distance matrix, 64 rows per word, by tracking only the +1/-1"
+    },
+    {
+      "source_line": 454,
+      "text": "/// differences between adjacent cells."
+    },
+    {
+      "source_line": 455,
+      "text": "///"
+    },
+    {
+      "source_line": 456,
+      "text": "/// Each remaining byte lowers the distance by at most one, so this stops"
+    },
+    {
+      "source_line": 457,
+      "text": "/// and returns a lower bound once the result must exceed `max_distance`."
+    }
+  ]
+}

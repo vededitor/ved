@@ -1,6 +1,8 @@
 // vtest vflags: -ownership
 module timeformat
 
+import sync.arc
+
 fn test_naive_midnight_noon_and_24_hour() {
 	assert format_timestamp_naive_time(timestamp(2024, 2, 29, 0, 7, 0, 0), true) == '12:07 AM'
 	assert format_timestamp_naive_time(timestamp(2024, 2, 29, 12, 0, 0, 0), true) == '12:00 PM'
@@ -81,4 +83,31 @@ fn test_windows_native_failure_matches_source_fallback() {
 	// The Rust date fallback uses the timestamp as its own reference.
 	assert windows.format_date(stamp, Timestamp{}, false) == 'Today'
 	assert windows.format_date_medium(stamp, Timestamp{}, false) == 'Today'
+}
+
+struct OrderedNative {
+	sequence arc.Atomic[int]
+}
+
+fn (native &OrderedNative) format_macos(_ f64, style DateStyle) !string {
+	previous := native.sequence.load()
+	native.sequence.store(previous + 1)
+	return '${previous}:${style}'
+}
+
+fn (native &OrderedNative) format_windows(_ i64, style DateStyle) !string {
+	previous := native.sequence.load()
+	native.sequence.store(previous + 1)
+	return '${previous}:${style}'
+}
+
+fn test_native_date_precedes_time_for_absolute_timestamps() {
+	stamp := timestamp(2024, 2, 24, 12, 0, 0, 0)
+	reference := timestamp(2024, 3, 1, 0, 0, 0, 0)
+	for platform in [Platform.macos, .windows] {
+		formatter := new_formatter('en-US'.to_owned(), platform, OrderedNative{sequence: arc.new_atomic(0)})
+		assert formatter.format_local_timestamp(stamp, reference, .absolute) == '0:short_date 1:short_time'
+		assert formatter.format_local_timestamp(stamp, reference, .enhanced_absolute) == '2:short_date 3:short_time'
+		assert formatter.format_local_timestamp(stamp, stamp, .enhanced_absolute) == 'Today at 4:short_time'
+	}
 }

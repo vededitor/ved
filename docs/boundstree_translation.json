@@ -1,0 +1,503 @@
+{
+  "rank": 331,
+  "module": "boundstree",
+  "source_path": "crates/gpui/src/bounds_tree.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6573d8d9688d2a67585585e85335b531334a4c92",
+  "production_ranges": [
+    [
+      1,
+      470
+    ]
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 471,
+      "end_line": 1212
+    }
+  ],
+  "functions": [
+    {
+      "source_line": 71,
+      "rust": "from_bounds",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "node_bounds_from_bounds"
+      ]
+    },
+    {
+      "source_line": 80,
+      "rust": "intersects",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "intersects"
+      ]
+    },
+    {
+      "source_line": 87,
+      "rust": "union",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "union"
+      ]
+    },
+    {
+      "source_line": 96,
+      "rust": "half_perimeter",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "half_perimeter"
+      ]
+    },
+    {
+      "source_line": 101,
+      "rust": "min_value",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "min_value"
+      ]
+    },
+    {
+      "source_line": 118,
+      "rust": "max_value",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "max_value"
+      ]
+    },
+    {
+      "source_line": 160,
+      "rust": "new",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "new_node_children"
+      ]
+    },
+    {
+      "source_line": 167,
+      "rust": "push",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "push"
+      ]
+    },
+    {
+      "source_line": 173,
+      "rust": "len",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "len"
+      ]
+    },
+    {
+      "source_line": 177,
+      "rust": "as_slice",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "as_slice"
+      ]
+    },
+    {
+      "source_line": 193,
+      "rust": "clear",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "clear"
+      ]
+    },
+    {
+      "source_line": 202,
+      "rust": "insert",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "insert"
+      ]
+    },
+    {
+      "source_line": 236,
+      "rust": "find_max_key",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "find_max_key"
+      ]
+    },
+    {
+      "source_line": 292,
+      "rust": "insert_leaf",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "insert_leaf"
+      ]
+    },
+    {
+      "source_line": 460,
+      "rust": "default",
+      "file": "boundstree/bounds_tree.v",
+      "symbols": [
+        "new_bounds_tree"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 9,
+      "text": "/// Maximum children per internal node (R-tree style branching factor)."
+    },
+    {
+      "source_line": 10,
+      "text": "/// Higher values = shorter tree = fewer cache misses, but more work per node."
+    },
+    {
+      "source_line": 13,
+      "text": "/// A spatial tree optimized for finding maximum ordering among intersecting bounds."
+    },
+    {
+      "source_line": 14,
+      "text": "///"
+    },
+    {
+      "source_line": 15,
+      "text": "/// This is an R-tree variant specifically designed for the use case of assigning"
+    },
+    {
+      "source_line": 16,
+      "text": "/// z-order to overlapping UI elements. Each bounds has an ordering and a kind;"
+    },
+    {
+      "source_line": 17,
+      "text": "/// bounds sharing an ordering are drawn in the order of their kinds. Key"
+    },
+    {
+      "source_line": 18,
+      "text": "/// optimizations:"
+    },
+    {
+      "source_line": 19,
+      "text": "/// - Tracks the leaf with global max key for O(1) fast-path queries"
+    },
+    {
+      "source_line": 20,
+      "text": "/// - Uses higher branching factor (4) for lower tree height"
+    },
+    {
+      "source_line": 21,
+      "text": "/// - Aggressive pruning during search based on max_key metadata"
+    },
+    {
+      "source_line": 27,
+      "text": "/// All nodes stored contiguously for cache efficiency."
+    },
+    {
+      "source_line": 29,
+      "text": "/// Index of the root node, if any."
+    },
+    {
+      "source_line": 31,
+      "text": "/// Index of the leaf with the highest key (for fast-path lookups)."
+    },
+    {
+      "source_line": 33,
+      "text": "/// Reusable stack for tree traversal during insertion."
+    },
+    {
+      "source_line": 35,
+      "text": "/// Reusable stack for search operations."
+    },
+    {
+      "source_line": 39,
+      "text": "/// A node in the bounds tree."
+    },
+    {
+      "source_line": 45,
+      "text": "/// Bounding box containing this node and all descendants."
+    },
+    {
+      "source_line": 47,
+      "text": "/// Maximum key in this subtree."
+    },
+    {
+      "source_line": 49,
+      "text": "/// Node-specific data."
+    },
+    {
+      "source_line": 53,
+      "text": "/// Bounds stored as corners."
+    },
+    {
+      "source_line": 54,
+      "text": "///"
+    },
+    {
+      "source_line": 55,
+      "text": "/// Storing a union as an origin and size would round its far corner, which"
+    },
+    {
+      "source_line": 56,
+      "text": "/// could then fall short of a child's. The corners are also not reordered for"
+    },
+    {
+      "source_line": 57,
+      "text": "/// negative sizes, so `intersects` agrees with [`Bounds::intersects`] for every"
+    },
+    {
+      "source_line": 58,
+      "text": "/// input."
+    },
+    {
+      "source_line": 101,
+      "text": "/// A bounds with an unordered coordinate (such as an `f32` NaN) never intersects"
+    },
+    {
+      "source_line": 102,
+      "text": "/// anything, so unions skip such coordinates rather than letting them spread into"
+    },
+    {
+      "source_line": 103,
+      "text": "/// the bounds of every ancestor."
+    },
+    {
+      "source_line": 132,
+      "text": "/// The ordering of a bounds, then its kind, which orders the bounds that share"
+    },
+    {
+      "source_line": 133,
+      "text": "/// an ordering."
+    },
+    {
+      "source_line": 142,
+      "text": "/// Leaf node containing actual bounds data."
+    },
+    {
+      "source_line": 144,
+      "text": "/// Internal node with children."
+    },
+    {
+      "source_line": 146,
+      "text": "/// Indices of child nodes (2 to MAX_CHILDREN)."
+    },
+    {
+      "source_line": 151,
+      "text": "/// Fixed-size array for child indices, avoiding heap allocation."
+    },
+    {
+      "source_line": 154,
+      "text": "// Keeps an invariant where the max key child is always at the end"
+    },
+    {
+      "source_line": 193,
+      "text": "/// Clears all nodes from the tree."
+    },
+    {
+      "source_line": 202,
+      "text": "/// Inserts bounds of the given kind into the tree and returns its assigned"
+    },
+    {
+      "source_line": 203,
+      "text": "/// ordering."
+    },
+    {
+      "source_line": 204,
+      "text": "///"
+    },
+    {
+      "source_line": 205,
+      "text": "/// The ordering is one greater than the maximum ordering of any existing"
+    },
+    {
+      "source_line": 206,
+      "text": "/// bounds that intersect with the new bounds. The new bounds share that"
+    },
+    {
+      "source_line": 207,
+      "text": "/// maximum ordering instead if every intersecting bounds there has a kind"
+    },
+    {
+      "source_line": 208,
+      "text": "/// of at most `max_shared_kind`, since those are drawn first."
+    },
+    {
+      "source_line": 223,
+      "text": "// Insert the new leaf"
+    },
+    {
+      "source_line": 226,
+      "text": "// Update max_leaf tracking"
+    },
+    {
+      "source_line": 236,
+      "text": "/// Finds the maximum key among all bounds that intersect with the query."
+    },
+    {
+      "source_line": 240,
+      "text": "// Fast path: check if the max-key leaf intersects"
+    },
+    {
+      "source_line": 248,
+      "text": "// Slow path: search the tree"
+    },
+    {
+      "source_line": 252,
+      "text": "// `None` compares below every key."
+    },
+    {
+      "source_line": 256,
+      "text": "// SAFETY: `node` is guaranteed to be valid as the `nodes` stack is unmodified in this function"
+    },
+    {
+      "source_line": 257,
+      "text": "// and the `search_stack` only contains pointers from this function call."
+    },
+    {
+      "source_line": 260,
+      "text": "// Pruning: skip if this subtree can't improve our result"
+    },
+    {
+      "source_line": 265,
+      "text": "// Spatial pruning: skip if bounds don't intersect"
+    },
+    {
+      "source_line": 275,
+      "text": "// Children are maintained with highest max_key at the end."
+    },
+    {
+      "source_line": 276,
+      "text": "// Push in forward order to highest (last) is popped first."
+    },
+    {
+      "source_line": 292,
+      "text": "/// Inserts a leaf node with the given bounds and key."
+    },
+    {
+      "source_line": 293,
+      "text": "/// Returns the index of the new leaf."
+    },
+    {
+      "source_line": 303,
+      "text": "// Tree is empty, new leaf becomes root"
+    },
+    {
+      "source_line": 308,
+      "text": "// If root is a leaf, create internal node with both"
+    },
+    {
+      "source_line": 314,
+      "text": "// Max end invariant"
+    },
+    {
+      "source_line": 333,
+      "text": "// Descend to find the best internal node to insert into"
+    },
+    {
+      "source_line": 345,
+      "text": "// Find the best child to descend into"
+    },
+    {
+      "source_line": 361,
+      "text": "// Check if best child is a leaf or internal"
+    },
+    {
+      "source_line": 363,
+      "text": "// Best child is a leaf. Check if current node has room for another child."
+    },
+    {
+      "source_line": 365,
+      "text": "// Add new leaf directly to this node"
+    },
+    {
+      "source_line": 370,
+      "text": "// Swap new leaf only if it has the highest max_key"
+    },
+    {
+      "source_line": 381,
+      "text": "// Node is full, create new internal with [best_leaf, new_leaf]"
+    },
+    {
+      "source_line": 386,
+      "text": "// Max end invariant"
+    },
+    {
+      "source_line": 405,
+      "text": "// Replace the leaf with the new internal in parent"
+    },
+    {
+      "source_line": 412,
+      "text": "// If new internal has highest max_key, swap it to the end"
+    },
+    {
+      "source_line": 413,
+      "text": "// to maintain sorting invariant"
+    },
+    {
+      "source_line": 421,
+      "text": "// Best child is internal, continue descent"
+    },
+    {
+      "source_line": 426,
+      "text": "// Propagate bounds and max_key updates up the tree"
+    },
+    {
+      "source_line": 435,
+      "text": "// Swap updated child to end (skip first iteration since the invariant is already handled by previous cases)"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.2 10f53cd",
+    "compiler_revision": "10f53cd38904cc5eb2ff11ca76832c90cccb1443",
+    "compiler_source_modified": false,
+    "ownership_required": true,
+    "behavior_groups": 3,
+    "production_ownership_shared": "passed: all production bodies compiled with -ownership -gc none -W -no-skip-unused -shared",
+    "steps": [
+      {
+        "name": "production",
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-gc",
+          "none",
+          "-W",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/libboundstree.so",
+          "boundstree"
+        ],
+        "exit_code": 0,
+        "log": "build/tmp/boundstree_production.log"
+      },
+      {
+        "name": "behavior_compile",
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-gc",
+          "none",
+          "-W",
+          "-no-skip-unused",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/boundstree_tests",
+          "boundstree/behavior_test.v"
+        ],
+        "exit_code": 0,
+        "log": "build/tmp/boundstree_behavior_compile.log"
+      },
+      {
+        "name": "behavior_run",
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/boundstree_tests"
+        ],
+        "exit_code": 0,
+        "log": "build/tmp/boundstree_behavior_run.log"
+      }
+    ],
+    "source_audit": "15 production functions and 75 exact source comment tokens",
+    "ownership_representation": "Owned generic tree, mutable borrowing, lifetime-bound child slice, index traversal replacing transient raw pointers"
+  },
+  "validated_files_sha256": {
+    "boundstree/behavior_test.v": "ce78828325ccbb8152616ec7ab6daa74cbf179f0e54e5abbd705f8d3334d10da",
+    "boundstree/bounds_tree.v": "26a3984c55f088a2ae0c99e8573e4489517a092da1716b9927cfe8dfab0e6a4b",
+    "boundstree/source_comments.v": "1beba35de661cc6045f5fdc5ad2f4fd5cba1e2e3262611b34dd9c833334b66a5"
+  },
+  "license": "Apache-2.0"
+}

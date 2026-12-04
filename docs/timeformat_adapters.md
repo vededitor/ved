@@ -27,4 +27,4 @@ returning owned V strings. No native service is reported as implemented.
 
 Compile all declarations with `v -ownership -gc none -no-skip-unused -shared
 timeformat`. Compile and execute `timeformat/formatting_test.v` directly with
-`-ownership` to run seven focused behavior groups.
+`-ownership` to run eight focused behavior groups.

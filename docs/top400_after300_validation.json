@@ -18,7 +18,7 @@
         "-no-skip-unused",
         "-shared"
       ],
-      "behavior_groups": 7,
+      "behavior_groups": 8,
       "behavior_result": "passed",
       "ownership_rejections": [
         {
@@ -28,7 +28,10 @@
           "passed": true
         }
       ],
-      "source_audit": "passed"
+      "source_audit": "passed",
+      "review_fixes": [
+        "Native date formatting occurs before time formatting outside Today/Yesterday branches."
+      ]
     },
     {
       "module": "reorderpatch",
@@ -71,6 +74,75 @@
         }
       ],
       "source_audit": "passed"
+    },
+    {
+      "module": "streamingfuzzymatcher",
+      "production_compile": "passed",
+      "production_flags": [
+        "-ownership",
+        "-gc",
+        "none",
+        "-W",
+        "-no-skip-unused"
+      ],
+      "behavior_groups": 9,
+      "behavior_result": "passed",
+      "ownership_rejections": [
+        {
+          "fixture": "streamingfuzzymatcher/ownership_fixtures/moved_matcher.v.txt",
+          "line": 8,
+          "diagnostic": "use of moved value",
+          "passed": true
+        }
+      ],
+      "source_audit": "passed"
+    },
+    {
+      "module": "streamingdiff",
+      "production_compile": "passed",
+      "production_flags": [
+        "-ownership",
+        "-gc",
+        "none",
+        "-W",
+        "-no-skip-unused"
+      ],
+      "behavior_groups": 8,
+      "behavior_result": "passed",
+      "ownership_rejections": [
+        {
+          "fixture": "streamingdiff/ownership_fixtures/after_finish.v.txt",
+          "line": 7,
+          "diagnostic": "use of moved value",
+          "passed": true
+        }
+      ],
+      "source_audit": "passed"
+    },
+    {
+      "module": "boundstree",
+      "production_compile": "passed",
+      "production_flags": [
+        "-ownership",
+        "-gc",
+        "none",
+        "-W",
+        "-no-skip-unused"
+      ],
+      "behavior_groups": 3,
+      "behavior_result": "passed",
+      "ownership_rejections": [
+        {
+          "fixture": "boundstree/ownership_fixtures/moved_tree.v.txt",
+          "line": 6,
+          "diagnostic": "use of moved value",
+          "passed": true
+        }
+      ],
+      "source_audit": "passed"
     }
+  ],
+  "supplemental_validation_reports": [
+    "docs/streaming_ports_validation.json"
   ]
 }

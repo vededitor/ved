@@ -1,0 +1,8 @@
+module main
+import streamingdiff
+fn main() {
+	mut diff := streamingdiff.new_diff('old'.to_owned())
+	_ = diff.finish()
+	text := 'new'
+	_ = diff.push_new(&text) // expected: use of moved value diff
+}

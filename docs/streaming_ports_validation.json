@@ -1,0 +1,102 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_version": "V 0.5.2 10f53cd",
+  "compiler_revision": "10f53cd38904cc5eb2ff11ca76832c90cccb1443",
+  "compiler_modified": false,
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-W",
+    "-cc",
+    "gcc"
+  ],
+  "sanitizer_cflags": [
+    "-fsanitize=address",
+    "-fno-omit-frame-pointer"
+  ],
+  "sanitizer_ldflags": [
+    "-fsanitize=address"
+  ],
+  "asan_options": "detect_leaks=0",
+  "modules": [
+    {
+      "module": "streamingeditparser",
+      "rank": 334,
+      "production_functions": 8,
+      "production_comment_tokens": 60,
+      "behavior_groups": 7,
+      "gcc_asan_compile_exit_code": 0,
+      "gcc_asan_runtime_exit_code": 0,
+      "ownership_negative": {
+        "fixture": "streamingeditparser/ownership_fixtures/moved_parser.v.txt",
+        "exit_code": 1,
+        "expected_line": 8,
+        "diagnostic": "build/tmp/streamingeditparser_moved_parser.v:8:6: error: use of moved value: `parser`; move occurs because `parser` has type `streamingeditparser.StreamingParser`, which does not implement `Copy`; value moved to `moved`; consider cloning the value\n    6 |     _ = moved\n    7 |     text := 'x'\n    8 |     _ = parser.push_content(&text) // expected: use of moved value parser\n      |         ~~~~~~\n    9 | }"
+      }
+    },
+    {
+      "module": "streamingfuzzymatcher",
+      "rank": 306,
+      "production_functions": 18,
+      "production_comment_tokens": 55,
+      "behavior_groups": 9,
+      "gcc_asan_compile_exit_code": 0,
+      "gcc_asan_runtime_exit_code": 0,
+      "ownership_negative": {
+        "fixture": "streamingfuzzymatcher/ownership_fixtures/moved_matcher.v.txt",
+        "exit_code": 1,
+        "expected_line": 8,
+        "diagnostic": "build/tmp/streamingfuzzymatcher_moved_matcher.v:8:6: error: use of moved value: `matcher`; move occurs because `matcher` has type `streamingfuzzymatcher.StreamingFuzzyMatcher`, which does not implement `Copy`; value moved to `moved`; consider cloning the value\n    6 |     _ = moved\n    7 |     query := 'x\\n'\n    8 |     _ = matcher.push(&query, none) // expected: use of moved value matcher\n      |         ~~~~~~~\n    9 | }"
+      }
+    },
+    {
+      "module": "streamingdiff",
+      "rank": 383,
+      "production_functions": 21,
+      "production_comment_tokens": 7,
+      "behavior_groups": 8,
+      "gcc_asan_compile_exit_code": 0,
+      "gcc_asan_runtime_exit_code": 0,
+      "ownership_negative": {
+        "fixture": "streamingdiff/ownership_fixtures/after_finish.v.txt",
+        "exit_code": 1,
+        "expected_line": 7,
+        "diagnostic": "build/tmp/streamingdiff_after_finish.v:7:6: error: use of moved value: `diff`; move occurs because `diff` has type `streamingdiff.StreamingDiff`, which does not implement `Copy`; value moved into function `streamingdiff.StreamingDiff.finish`; consider cloning the value\n    5 |     _ = diff.finish()\n    6 |     text := 'new'\n    7 |     _ = diff.push_new(&text) // expected: use of moved value diff\n      |         ~~~~\n    8 | }"
+      }
+    }
+  ],
+  "production_functions": 47,
+  "production_comment_tokens": 122,
+  "behavior_groups": 24,
+  "ownership_rejection_fixtures": 3,
+  "adaptations": [
+    "streamingfuzzymatcher.query_lines returns independent owning snapshots because upstream accepted mutation while a returned array borrow remained live. Private query/cache views use explicit lifetimes."
+  ],
+  "fingerprints": {
+    "docs/streamingdiff_adapters.md": "f35973ca1916ebcc7a4804c483174e69af8820ae11fd47904755c06b9e305f4c",
+    "docs/streamingdiff_translation.json": "ec635a269e50025ea6385ab1e89a086a49d3b67e6b3c4daca3507ae3fc64fb19",
+    "docs/streamingeditparser_adapters.md": "048b4cd0c9ca2fff254ab329d552197ae0a6f96b0f7f7098d9a0bde20cb327f6",
+    "docs/streamingeditparser_translation.json": "9ed2dae5bd45508caeb72dec230a42e2ce7995b1ac81db14745a4d30ffb23b4c",
+    "docs/streamingfuzzymatcher_adapters.md": "54398f7df2d303df02e55d4e3f0ee4db6acaf26ddb1cfe843b0c5828b8d7348a",
+    "docs/streamingfuzzymatcher_translation.json": "6a7c544b8ee0ae567f38c3ca96eac64f3b28bb3a3084c3b297bced63f93faafb",
+    "scripts/record_streaming_ports.py": "01e9744d00b95aa166bf0a80ad5fc93c7f2b23c4be7691687a9770a1903e5dac",
+    "streamingdiff/adapters.v": "46e652ce53b0f638cc31c47ac7ab6567f50656f360c0b479a5cb3bf3e7a8f293",
+    "streamingdiff/diff.v": "c964ca62b3f5df600b1a20a16030fa5a2cec86c5a3c072340ca466be5df485cc",
+    "streamingdiff/diff_test.v": "04ca50b2285f79dad79bc8823083e05cdde02612d2dd1085a293e0a92cb38d52",
+    "streamingdiff/line_diff.v": "38ec22c6177f8b1d31827b4b124595b48cb95d4030d5c9ebc63a0b698998b618",
+    "streamingdiff/ownership_fixtures/after_finish.v.txt": "d1d09982e19420814c8806b1a38109fdf5319724a82b8b00b3070826b7e1b771",
+    "streamingdiff/source_comments.v": "b749e6d3b2a2da512b9f57085bc2df7dbf5b57ad7c8dbdc8d0cf233a9bd5a767",
+    "streamingeditparser/ownership_fixtures/moved_parser.v.txt": "2da9787db0081f18cae60ef0d06f6545837ccf944cc139f1689c15355012e982",
+    "streamingeditparser/parser.v": "f662c9a619d582744383520e79fbd6f9b2b30f4175b4cf3e4acf2568afbb959f",
+    "streamingeditparser/parser_test.v": "433bf7ac7133f694fb8ff3c83bf0b1679177b4bf6c1bf3faf034e2b5fa8cf644",
+    "streamingeditparser/source_comments.v": "ebfbc82136dd09594d7e15a4eb0a4106080a5c2c5bf1792fe9bb69533ae0bdf8",
+    "streamingfuzzymatcher/adapters.v": "4727d362e8b943c8d193980f96d4764fc9ec08c517a5a2963b5a4471e4fe2c33",
+    "streamingfuzzymatcher/matcher.v": "43a7e6be2ae5e33496b3e90743ce9c9b52cec994ae517cbc88947d62675cc199",
+    "streamingfuzzymatcher/matcher_test.v": "b0e6013f22af7a07836c4de338dee339f704ef16cc89f4eba476ab6a85d23746",
+    "streamingfuzzymatcher/ownership_fixtures/moved_matcher.v.txt": "8679c9d5317237eceed8f25385ec017d3183ac8e03e0dfc8cbf3f5c9f2626570",
+    "streamingfuzzymatcher/source_comments.v": "d77563c6c34d086b63e27233318cf24ce277e546afa748ba99c084b66e064f07"
+  }
+}

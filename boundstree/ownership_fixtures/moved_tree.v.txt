@@ -1,0 +1,7 @@
+import boundstree
+fn main() {
+	mut tree := boundstree.new_bounds_tree[int]()
+	moved := tree
+	_ = moved
+	tree.clear() // expected: use of moved value
+}

@@ -1,0 +1,240 @@
+{
+  "rank": 383,
+  "module": "streamingdiff",
+  "source_path": "crates/streaming_diff/src/streaming_diff.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6d455a236bd318a8aa417cca56d0f51b29a7c95c",
+  "production_ranges": [
+    [
+      1,
+      523
+    ]
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 524,
+      "end_line": 1125
+    }
+  ],
+  "functions": [
+    {
+      "source_line": 18,
+      "rust": "new",
+      "rust_owner": "impl Matrix",
+      "file": "streamingdiff/diff.v",
+      "symbols": [
+        "new_matrix"
+      ]
+    },
+    {
+      "source_line": 26,
+      "rust": "resize",
+      "rust_owner": "impl Matrix",
+      "file": "streamingdiff/diff.v",
+      "symbols": [
+        "resize"
+      ]
+    },
+    {
+      "source_line": 32,
+      "rust": "swap_columns",
+      "rust_owner": "impl Matrix",
+      "file": "streamingdiff/diff.v",
+      "symbols": [
+        "swap_columns"
+      ]
+    },
+    {
+      "source_line": 55,
+      "rust": "get",
+      "rust_owner": "impl Matrix",
+      "file": "streamingdiff/diff.v",
+      "symbols": [
+        "get"
+      ]
+    },
+    {
+      "source_line": 66,
+      "rust": "set",
+      "rust_owner": "impl Matrix",
+      "file": "streamingdiff/diff.v",
+      "symbols": [
+        "set"
+      ]
+    },
+    {
+      "source_line": 78,
+      "rust": "adjacent_columns_mut",
+      "rust_owner": "impl Matrix",
+      "file": "streamingdiff/diff.v",
+      "symbols": [
+        "adjacent_columns_mut"
+      ]
+    },
+    {
+      "source_line": 94,
+      "rust": "fmt",
+      "rust_owner": "impl Debug for Matrix",
+      "file": "streamingdiff/diff.v",
+      "symbols": [
+        "str"
+      ]
+    },
+    {
+      "source_line": 130,
+      "rust": "new",
+      "rust_owner": "impl StreamingDiff",
+      "file": "streamingdiff/diff.v",
+      "symbols": [
+        "new_diff"
+      ]
+    },
+    {
+      "source_line": 149,
+      "rust": "push_new",
+      "rust_owner": "impl StreamingDiff",
+      "file": "streamingdiff/diff.v",
+      "symbols": [
+        "push_new"
+      ]
+    },
+    {
+      "source_line": 201,
+      "rust": "backtrack",
+      "rust_owner": "impl StreamingDiff",
+      "file": "streamingdiff/diff.v",
+      "symbols": [
+        "backtrack"
+      ]
+    },
+    {
+      "source_line": 276,
+      "rust": "finish",
+      "rust_owner": "impl StreamingDiff",
+      "file": "streamingdiff/diff.v",
+      "symbols": [
+        "finish"
+      ]
+    },
+    {
+      "source_line": 305,
+      "rust": "push_char_operations",
+      "rust_owner": "impl LineDiff",
+      "file": "streamingdiff/line_diff.v",
+      "symbols": [
+        "push_char_operations"
+      ]
+    },
+    {
+      "source_line": 315,
+      "rust": "push_char_operation",
+      "rust_owner": "impl LineDiff",
+      "file": "streamingdiff/line_diff.v",
+      "symbols": [
+        "push_char_operation"
+      ]
+    },
+    {
+      "source_line": 355,
+      "rust": "flush_insert",
+      "rust_owner": "impl LineDiff",
+      "file": "streamingdiff/line_diff.v",
+      "symbols": [
+        "flush_insert"
+      ]
+    },
+    {
+      "source_line": 390,
+      "rust": "flush_delete",
+      "rust_owner": "impl LineDiff",
+      "file": "streamingdiff/line_diff.v",
+      "symbols": [
+        "flush_delete"
+      ]
+    },
+    {
+      "source_line": 416,
+      "rust": "keep",
+      "rust_owner": "impl LineDiff",
+      "file": "streamingdiff/line_diff.v",
+      "symbols": [
+        "keep"
+      ]
+    },
+    {
+      "source_line": 428,
+      "rust": "trim_buffered_end",
+      "rust_owner": "impl LineDiff",
+      "file": "streamingdiff/line_diff.v",
+      "symbols": [
+        "trim_buffered_end"
+      ]
+    },
+    {
+      "source_line": 453,
+      "rust": "finish",
+      "rust_owner": "impl LineDiff",
+      "file": "streamingdiff/line_diff.v",
+      "symbols": [
+        "finish"
+      ]
+    },
+    {
+      "source_line": 462,
+      "rust": "line_operations",
+      "rust_owner": "impl LineDiff",
+      "file": "streamingdiff/line_diff.v",
+      "symbols": [
+        "line_operations"
+      ]
+    },
+    {
+      "source_line": 516,
+      "rust": "is_line_start",
+      "rust_owner": "free",
+      "file": "streamingdiff/line_diff.v",
+      "symbols": [
+        "is_line_start"
+      ]
+    },
+    {
+      "source_line": 520,
+      "rust": "is_line_end",
+      "rust_owner": "free",
+      "file": "streamingdiff/line_diff.v",
+      "symbols": [
+        "is_line_end"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 291,
+      "text": "/// The extent of kept and deleted text."
+    },
+    {
+      "source_line": 293,
+      "text": "/// The extent of kept and inserted text."
+    },
+    {
+      "source_line": 295,
+      "text": "/// Deleted rows, expressed in terms of the old text."
+    },
+    {
+      "source_line": 297,
+      "text": "/// Inserted rows, expressed in terms of the new text."
+    },
+    {
+      "source_line": 300,
+      "text": "/// After deleting a newline, we buffer deletion until we keep or insert a character."
+    },
+    {
+      "source_line": 470,
+      "text": "// Check for a run of deleted lines at current old row."
+    },
+    {
+      "source_line": 488,
+      "text": "// Keep lines until the next deletion, insertion, or the end of the old text."
+    }
+  ]
+}
