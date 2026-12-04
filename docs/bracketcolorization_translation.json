@@ -1,0 +1,128 @@
+{
+  "rank": 159,
+  "module": "bracketcolorization",
+  "source_path": "crates/editor/src/bracket_colorization.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "fddf9ca40b36ea516556141c6e2bb5354633a043",
+  "production_ranges": [
+    [
+      1,
+      388
+    ]
+  ],
+  "excluded": "Trailing #[cfg(test)] mod tests",
+  "functions": [
+    {
+      "source_line": 19,
+      "rust": "colorize_brackets",
+      "file": "bracketcolorization/ranges.v",
+      "symbols": [
+        "colorize_brackets",
+        "prepare_colorize_brackets",
+        "run_colorize_job",
+        "apply_colorize_result"
+      ]
+    },
+    {
+      "source_line": 161,
+      "rust": "bracket_colorization_accents",
+      "file": "bracketcolorization/colors.v",
+      "symbols": [
+        "bracket_colorization_accents"
+      ]
+    },
+    {
+      "source_line": 197,
+      "rust": "maximize_adjacent_separation",
+      "file": "bracketcolorization/colors.v",
+      "symbols": [
+        "maximize_adjacent_separation"
+      ]
+    },
+    {
+      "source_line": 225,
+      "rust": "compare_candidates",
+      "file": "bracketcolorization/colors.v",
+      "symbols": [
+        "compare_candidates"
+      ]
+    },
+    {
+      "source_line": 242,
+      "rust": "min_adjacent_oklab_distance",
+      "file": "bracketcolorization/colors.v",
+      "symbols": [
+        "min_adjacent_oklab_distance"
+      ]
+    },
+    {
+      "source_line": 255,
+      "rust": "oklab_distance",
+      "file": "bracketcolorization/colors.v",
+      "symbols": [
+        "oklab_distance"
+      ]
+    },
+    {
+      "source_line": 262,
+      "rust": "adjacent_distance",
+      "file": "bracketcolorization/colors.v",
+      "symbols": [
+        "adjacent_distance"
+      ]
+    },
+    {
+      "source_line": 269,
+      "rust": "adjust_color_for_background",
+      "file": "bracketcolorization/colors.v",
+      "symbols": [
+        "adjust_color_for_background"
+      ]
+    },
+    {
+      "source_line": 308,
+      "rust": "adjusted_lightness_candidate",
+      "file": "bracketcolorization/colors.v",
+      "symbols": [
+        "adjusted_lightness_candidate"
+      ]
+    },
+    {
+      "source_line": 336,
+      "rust": "background_contrast",
+      "file": "bracketcolorization/colors.v",
+      "symbols": [
+        "background_contrast"
+      ]
+    },
+    {
+      "source_line": 340,
+      "rust": "compute_bracket_ranges",
+      "file": "bracketcolorization/ranges.v",
+      "symbols": [
+        "compute_bracket_ranges"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "! Bracket highlights, also known as \"rainbow brackets\"."
+    },
+    {
+      "source_line": 2,
+      "text": "! Uses tree-sitter queries from brackets.scm to capture bracket pairs,"
+    },
+    {
+      "source_line": 3,
+      "text": "! and theme accents to colorize those."
+    }
+  ],
+  "validation": {
+    "compiler_version": "V 0.5.2 94e0969",
+    "compiler_revision": "94e0969dbedad6922644123ceaf18ee55919e719",
+    "ownership_required": true,
+    "status": "Full production shared-library compile and four focused behavior tests passed with -ownership; repeated preparation retains the shared palette without extra Arc owners.",
+    "behavior_groups": 4
+  }
+}
