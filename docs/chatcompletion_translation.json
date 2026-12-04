@@ -1,0 +1,561 @@
+{
+  "rank": 184,
+  "module": "chatcompletion",
+  "source_path": "crates/language_model_core/src/chat_completion.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "1da2524b2f222c2629c1ed7c9abc7541238eed7d",
+  "production_ranges": [
+    [
+      1,
+      690
+    ]
+  ],
+  "excluded": "Trailing #[cfg(test)] mod tests",
+  "functions": [
+    {
+      "source_line": 49,
+      "rust": "deserialize",
+      "file": "chatcompletion/deserialize.v",
+      "symbols": [
+        "deserialize_response"
+      ]
+    },
+    {
+      "source_line": 84,
+      "rust": "deserialize_error_code",
+      "file": "chatcompletion/deserialize.v",
+      "symbols": [
+        "deserialize_error_code"
+      ]
+    },
+    {
+      "source_line": 115,
+      "rust": "null_as_default",
+      "file": "chatcompletion/deserialize.v",
+      "symbols": [
+        "null_as_default"
+      ]
+    },
+    {
+      "source_line": 151,
+      "rust": "deserialize",
+      "file": "chatcompletion/deserialize.v",
+      "symbols": [
+        "deserialize_content"
+      ]
+    },
+    {
+      "source_line": 203,
+      "rust": "lenient_index",
+      "file": "chatcompletion/deserialize.v",
+      "symbols": [
+        "lenient_index"
+      ]
+    },
+    {
+      "source_line": 244,
+      "rust": "token_usage",
+      "file": "chatcompletion/accumulators.v",
+      "symbols": [
+        "token_usage"
+      ]
+    },
+    {
+      "source_line": 295,
+      "rust": "push",
+      "file": "chatcompletion/accumulators.v",
+      "symbols": [
+        "push"
+      ]
+    },
+    {
+      "source_line": 319,
+      "rust": "merge_reasoning_detail",
+      "file": "chatcompletion/accumulators.v",
+      "symbols": [
+        "merge_reasoning_detail"
+      ]
+    },
+    {
+      "source_line": 384,
+      "rust": "entry",
+      "file": "chatcompletion/accumulators.v",
+      "symbols": [
+        "entry"
+      ]
+    },
+    {
+      "source_line": 398,
+      "rust": "call_for_id",
+      "file": "chatcompletion/accumulators.v",
+      "symbols": [
+        "call_for_id"
+      ]
+    },
+    {
+      "source_line": 447,
+      "rust": "call_for_index",
+      "file": "chatcompletion/accumulators.v",
+      "symbols": [
+        "call_for_index"
+      ]
+    },
+    {
+      "source_line": 459,
+      "rust": "new_call",
+      "file": "chatcompletion/accumulators.v",
+      "symbols": [
+        "new_call"
+      ]
+    },
+    {
+      "source_line": 465,
+      "rust": "drain",
+      "file": "chatcompletion/accumulators.v",
+      "symbols": [
+        "drain"
+      ]
+    },
+    {
+      "source_line": 486,
+      "rust": "new",
+      "file": "chatcompletion/mapper.v",
+      "symbols": [
+        "new_mapper"
+      ]
+    },
+    {
+      "source_line": 495,
+      "rust": "map_stream",
+      "file": "chatcompletion/mapper.v",
+      "symbols": [
+        "map_stream"
+      ]
+    },
+    {
+      "source_line": 510,
+      "rust": "map_event",
+      "file": "chatcompletion/mapper.v",
+      "symbols": [
+        "map_event"
+      ]
+    },
+    {
+      "source_line": 679,
+      "rust": "push_thinking_event",
+      "file": "chatcompletion/mapper.v",
+      "symbols": [
+        "push_thinking_event"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "! Wire types and event mapping for streaming responses of OpenAI-compatible"
+    },
+    {
+      "source_line": 2,
+      "text": "! Chat Completions APIs."
+    },
+    {
+      "source_line": 3,
+      "text": "!"
+    },
+    {
+      "source_line": 4,
+      "text": "! Multiple providers (OpenAI, OpenRouter, LM Studio, llama.cpp, and various"
+    },
+    {
+      "source_line": 5,
+      "text": "! OpenAI-compatible proxies) share this format, so the types are deliberately"
+    },
+    {
+      "source_line": 6,
+      "text": "! lenient: every field a consumer does not strictly require is optional or"
+    },
+    {
+      "source_line": 7,
+      "text": "! defaulted, because real-world providers routinely omit fields or send"
+    },
+    {
+      "source_line": 8,
+      "text": "! explicit `null`s where the OpenAI reference implementation would not."
+    },
+    {
+      "source_line": 21,
+      "text": "/ A single decoded Chat Completions stream chunk: either an event or a"
+    },
+    {
+      "source_line": 22,
+      "text": "/ provider error envelope (`{\"error\": {...}}`)."
+    },
+    {
+      "source_line": 23,
+      "text": "/"
+    },
+    {
+      "source_line": 24,
+      "text": "/ The error payload is generic so providers with richer error envelopes"
+    },
+    {
+      "source_line": 25,
+      "text": "/ (e.g. OpenRouter) can preserve their extra fields."
+    },
+    {
+      "source_line": 33,
+      "text": "/ `#[derive(Deserialize)]` with `#[serde(untagged)]` is avoided here because"
+    },
+    {
+      "source_line": 34,
+      "text": "/ untagged enums report unhelpful errors (\"data did not match any variant\")"
+    },
+    {
+      "source_line": 35,
+      "text": "/ and, with the lenient event type below, would silently swallow error"
+    },
+    {
+      "source_line": 36,
+      "text": "/ envelopes as empty events. Instead:"
+    },
+    {
+      "source_line": 37,
+      "text": "/"
+    },
+    {
+      "source_line": 38,
+      "text": "/ * A non-null top-level `error` field decodes as an error, taking"
+    },
+    {
+      "source_line": 39,
+      "text": "/   precedence over any event payload in the same chunk."
+    },
+    {
+      "source_line": 40,
+      "text": "/ * A chunk with a `choices` or `usage` field decodes as an event,"
+    },
+    {
+      "source_line": 41,
+      "text": "/   preserving the underlying deserialization error message on failure."
+    },
+    {
+      "source_line": 42,
+      "text": "/ * Anything else (e.g. non-standard error envelopes like `{\"detail\": ...}`"
+    },
+    {
+      "source_line": 43,
+      "text": "/   or `{\"object\": \"error\", ...}`) is rejected so it surfaces as a stream"
+    },
+    {
+      "source_line": 44,
+      "text": "/   error instead of being silently dropped as an empty event."
+    },
+    {
+      "source_line": 73,
+      "text": "/ The error payload most OpenAI-compatible providers send inside an"
+    },
+    {
+      "source_line": 74,
+      "text": "/ `{\"error\": {...}}` envelope."
+    },
+    {
+      "source_line": 97,
+      "text": "/ Usage-only chunks from some providers omit `choices` entirely or send"
+    },
+    {
+      "source_line": 98,
+      "text": "/ an explicit `null` instead of an empty array."
+    },
+    {
+      "source_line": 112,
+      "text": "/ Deserializes a missing field or an explicit `null` as the type's default,"
+    },
+    {
+      "source_line": 113,
+      "text": "/ honoring this module's leniency guarantee for fields that are not"
+    },
+    {
+      "source_line": 114,
+      "text": "/ themselves optional."
+    },
+    {
+      "source_line": 128,
+      "text": "/ Reasoning text as sent by OpenRouter and compatible providers."
+    },
+    {
+      "source_line": 131,
+      "text": "/ Reasoning text as sent by DeepSeek-style providers and `llama-server`"
+    },
+    {
+      "source_line": 132,
+      "text": "/ (when started with a reasoning format, e.g. `--reasoning-format deepseek`)."
+    },
+    {
+      "source_line": 137,
+      "text": "/ Provider-defined structured reasoning metadata."
+    },
+    {
+      "source_line": 142,
+      "text": "/ Incremental content, which may change representation between chunks."
+    },
+    {
+      "source_line": 168,
+      "text": "/ Text and reasoning blocks carried by compatible streaming APIs."
+    },
+    {
+      "source_line": 176,
+      "text": "/ A text fragment within a structured reasoning block."
+    },
+    {
+      "source_line": 185,
+      "text": "/ `None` when the provider omits the index, sends `null`, or sends a"
+    },
+    {
+      "source_line": 186,
+      "text": "/ negative sentinel such as `-1` (#42584)."
+    },
+    {
+      "source_line": 195,
+      "text": " There is also an optional `type` field that would determine if a"
+    },
+    {
+      "source_line": 196,
+      "text": " function is there. Sometimes this streams in with the `function` before"
+    },
+    {
+      "source_line": 197,
+      "text": " it streams in the `type`"
+    },
+    {
+      "source_line": 201,
+      "text": "/ Treats an explicit `null` and negative sentinels like `-1` (#42584) as an"
+    },
+    {
+      "source_line": 202,
+      "text": "/ absent index rather than a malformed chunk."
+    },
+    {
+      "source_line": 214,
+      "text": "/ Provider-defined metadata required to replay a reasoning tool call."
+    },
+    {
+      "source_line": 224,
+      "text": "/ Prompt-cache usage when reported by the provider."
+    },
+    {
+      "source_line": 229,
+      "text": "/ Reports prompt-cache token usage from compatible providers."
+    },
+    {
+      "source_line": 232,
+      "text": "/ Tokens read from a prompt cache."
+    },
+    {
+      "source_line": 234,
+      "text": "/ Tokens written to a prompt cache."
+    },
+    {
+      "source_line": 239,
+      "text": "/ Converts to a [`TokenUsage`] update, splitting cache reads and writes"
+    },
+    {
+      "source_line": 240,
+      "text": "/ out of `prompt_tokens` when the provider reports them."
+    },
+    {
+      "source_line": 241,
+      "text": "/"
+    },
+    {
+      "source_line": 242,
+      "text": "/ Returns `None` unless both `prompt_tokens` and `completion_tokens` are"
+    },
+    {
+      "source_line": 243,
+      "text": "/ present, because a partial usage object carries no usable totals."
+    },
+    {
+      "source_line": 265,
+      "text": "/ Accumulates structured reasoning metadata from compatible providers."
+    },
+    {
+      "source_line": 266,
+      "text": "/"
+    },
+    {
+      "source_line": 267,
+      "text": "/ Array entries are matched by `index` and then `id`. Fragmented `text`,"
+    },
+    {
+      "source_line": 268,
+      "text": "/ `summary`, and `data` fields are concatenated while other non-null fields"
+    },
+    {
+      "source_line": 269,
+      "text": "/ replace their previous values."
+    },
+    {
+      "source_line": 270,
+      "text": "/"
+    },
+    {
+      "source_line": 271,
+      "text": "/ # Examples"
+    },
+    {
+      "source_line": 272,
+      "text": "/"
+    },
+    {
+      "source_line": 273,
+      "text": "/ ```"
+    },
+    {
+      "source_line": 274,
+      "text": "/ use language_model_core::chat_completion::ReasoningDetailsAccumulator;"
+    },
+    {
+      "source_line": 275,
+      "text": "/ use serde_json::json;"
+    },
+    {
+      "source_line": 276,
+      "text": "/"
+    },
+    {
+      "source_line": 277,
+      "text": "/ let mut accumulator = ReasoningDetailsAccumulator::default();"
+    },
+    {
+      "source_line": 278,
+      "text": "/ accumulator.push(json!([{\"index\": 0, \"text\": \"first \"}]));"
+    },
+    {
+      "source_line": 279,
+      "text": "/ let details = accumulator"
+    },
+    {
+      "source_line": 280,
+      "text": "/     .push(json!([{\"index\": 0, \"text\": \"second\"}]))"
+    },
+    {
+      "source_line": 281,
+      "text": "/     .expect(\"non-empty reasoning details\");"
+    },
+    {
+      "source_line": 282,
+      "text": "/"
+    },
+    {
+      "source_line": 283,
+      "text": "/ assert_eq!(details[0][\"text\"], \"first second\");"
+    },
+    {
+      "source_line": 284,
+      "text": "/ ```"
+    },
+    {
+      "source_line": 291,
+      "text": "/ Merges `chunk` and returns the updated metadata snapshot."
+    },
+    {
+      "source_line": 292,
+      "text": "/"
+    },
+    {
+      "source_line": 293,
+      "text": "/ `null` and empty arrays do not replace previously accumulated metadata"
+    },
+    {
+      "source_line": 294,
+      "text": "/ and return `None`."
+    },
+    {
+      "source_line": 362,
+      "text": "/ Accumulates streamed tool calls, matching chunks by their ID and index when"
+    },
+    {
+      "source_line": 363,
+      "text": "/ both are present. Either value alone is unreliable because some providers"
+    },
+    {
+      "source_line": 364,
+      "text": "/ omit indices (#42584), reuse indices, or repeat IDs across parallel calls."
+    },
+    {
+      "source_line": 381,
+      "text": "/ Returns the call `chunk` belongs to, creating it if the chunk starts"
+    },
+    {
+      "source_line": 382,
+      "text": "/ a new call. Fails rather than guessing (and corrupting arguments) when"
+    },
+    {
+      "source_line": 383,
+      "text": "/ the available identity matches multiple calls in flight."
+    },
+    {
+      "source_line": 409,
+      "text": " A new ID continues the call at its index only while that"
+    },
+    {
+      "source_line": 410,
+      "text": " call is anonymous; a different ID means the index was"
+    },
+    {
+      "source_line": 411,
+      "text": " reused for another parallel call."
+    },
+    {
+      "source_line": 431,
+      "text": " Some providers send the ID only partway through a call."
+    },
+    {
+      "source_line": 464,
+      "text": "/ Removes and returns every call, in the order they appeared in the stream."
+    },
+    {
+      "source_line": 471,
+      "text": "/ Maps a stream of Chat Completions chunks to [`LanguageModelCompletionEvent`]s."
+    },
+    {
+      "source_line": 472,
+      "text": "/"
+    },
+    {
+      "source_line": 473,
+      "text": "/ This is shared by every provider that speaks an OpenAI-compatible Chat"
+    },
+    {
+      "source_line": 474,
+      "text": "/ Completions dialect (OpenAI, OpenAI-compatible endpoints, OpenRouter,"
+    },
+    {
+      "source_line": 475,
+      "text": "/ LM Studio, llama.cpp, Bedrock/Mantle, and others), so its behavior must"
+    },
+    {
+      "source_line": 476,
+      "text": "/ stay provider-neutral: any provider-specific interpretation belongs in the"
+    },
+    {
+      "source_line": 477,
+      "text": "/ provider's own adapter before or after this mapping."
+    },
+    {
+      "source_line": 532,
+      "text": " Gateways can mirror the same reasoning delta in both fields."
+    }
+  ],
+  "validation": {
+    "compiler_version": "V 0.5.2 94e0969",
+    "compiler_revision": "94e0969dbedad6922644123ceaf18ee55919e719",
+    "ownership_required": true,
+    "status": "passed",
+    "production_shared_library": true,
+    "behavior_groups": 10,
+    "address_sanitizer": true,
+    "undefined_behavior_sanitizer": true,
+    "leak_detection": false
+  }
+}

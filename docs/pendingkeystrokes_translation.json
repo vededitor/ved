@@ -1,0 +1,174 @@
+{
+  "rank": 198,
+  "module": "pendingkeystrokes",
+  "source_path": "crates/which_key/src/pending_keystrokes_indicator.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "be145fddf5482e80cd03896c084e318624098b54",
+  "production_ranges": [
+    [
+      1,
+      407
+    ]
+  ],
+  "excluded": "Trailing #[cfg(test)] mod tests",
+  "functions": [
+    {
+      "source_line": 43,
+      "rust": "is_pointer_over",
+      "file": "pendingkeystrokes/types.v",
+      "symbols": [
+        "is_pointer_over"
+      ]
+    },
+    {
+      "source_line": 62,
+      "rust": "new",
+      "file": "pendingkeystrokes/state.v",
+      "symbols": [
+        "new_indicator",
+        "on_pending_input",
+        "on_settings_changed"
+      ]
+    },
+    {
+      "source_line": 105,
+      "rust": "enabled",
+      "file": "pendingkeystrokes/state.v",
+      "symbols": [
+        "enabled"
+      ]
+    },
+    {
+      "source_line": 113,
+      "rust": "popover_enabled",
+      "file": "pendingkeystrokes/state.v",
+      "symbols": [
+        "popover_enabled"
+      ]
+    },
+    {
+      "source_line": 117,
+      "rust": "refresh_render_state",
+      "file": "pendingkeystrokes/state.v",
+      "symbols": [
+        "refresh_render_state"
+      ]
+    },
+    {
+      "source_line": 163,
+      "rust": "clear_render_state",
+      "file": "pendingkeystrokes/state.v",
+      "symbols": [
+        "clear_render_state"
+      ]
+    },
+    {
+      "source_line": 170,
+      "rust": "render_state",
+      "file": "pendingkeystrokes/state.v",
+      "symbols": [
+        "render_state"
+      ]
+    },
+    {
+      "source_line": 174,
+      "rust": "set_indicator_pointer_over",
+      "file": "pendingkeystrokes/state.v",
+      "symbols": [
+        "set_indicator_pointer_over"
+      ]
+    },
+    {
+      "source_line": 184,
+      "rust": "set_popover_pointer_over",
+      "file": "pendingkeystrokes/state.v",
+      "symbols": [
+        "set_popover_pointer_over"
+      ]
+    },
+    {
+      "source_line": 194,
+      "rust": "update_popover_state",
+      "file": "pendingkeystrokes/state.v",
+      "symbols": [
+        "update_popover_state"
+      ]
+    },
+    {
+      "source_line": 228,
+      "rust": "handle_intercepted_keystroke",
+      "file": "pendingkeystrokes/state.v",
+      "symbols": [
+        "handle_intercepted_keystroke"
+      ]
+    },
+    {
+      "source_line": 262,
+      "rust": "render",
+      "file": "pendingkeystrokes/render.v",
+      "symbols": [
+        "render",
+        "animated_progress",
+        "on_indicator_click",
+        "on_intercepted_keystroke"
+      ]
+    },
+    {
+      "source_line": 390,
+      "rust": "set_active_pane_item",
+      "file": "pendingkeystrokes/render.v",
+      "symbols": [
+        "set_active_pane_item"
+      ]
+    },
+    {
+      "source_line": 398,
+      "rust": "hide_setting",
+      "file": "pendingkeystrokes/render.v",
+      "symbols": [
+        "hide_setting",
+        "hide_pending_keystrokes_setting"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 23,
+      "text": "/ A status bar item shown while pending input can complete a multi-stroke key binding."
+    },
+    {
+      "source_line": 137,
+      "text": " Pausing or resuming the timeout also notifies observers, so close a hover-opened"
+    },
+    {
+      "source_line": 138,
+      "text": " popover early only when the pending keys change. A keyboard-opened popover stays open"
+    },
+    {
+      "source_line": 139,
+      "text": " while any input is pending, even if an unmatched key resolves one chord and starts"
+    },
+    {
+      "source_line": 140,
+      "text": " another."
+    },
+    {
+      "source_line": 242,
+      "text": " Only the highest-precedence binding counts, so user overrides can disable the shortcut."
+    },
+    {
+      "source_line": 274,
+      "text": " Inactive workspaces in the same window keep their indicators alive. Storing the"
+    },
+    {
+      "source_line": 275,
+      "text": " subscription in element state ensures only the rendered indicator intercepts input."
+    }
+  ],
+  "validation": {
+    "compiler_version": "V 0.5.2 94e0969",
+    "compiler_revision": "94e0969dbedad6922644123ceaf18ee55919e719",
+    "ownership_required": true,
+    "status": "Full production shared-library compile and both focused runtime tests pass with -ownership, including exact Arc retain/release counts"
+  }
+}
