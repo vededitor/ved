@@ -1,0 +1,9 @@
+module main
+import linewrapper
+import sync.arc
+fn main() {
+    owner := linewrapper.new(0, 1, arc.new(linewrapper.TextSystem{}), linewrapper.char_width_cache_default())
+    cache := owner.into_char_widths()
+    println(cache.other.len)
+    println(owner.font_id) // rejected here
+}

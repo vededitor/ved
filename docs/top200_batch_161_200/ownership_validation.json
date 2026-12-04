@@ -1,0 +1,319 @@
+{
+  "compiler": "build/toolchain/v/v",
+  "compiler_version": "V 0.5.2 94e0969",
+  "compiler_source_revision": "94e0969dbedad6922644123ceaf18ee55919e719",
+  "flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-check",
+    "-path",
+    ".|@vlib|@vmodules"
+  ],
+  "selected_modules": [
+    "formatprompt"
+  ],
+  "positive_controls": true,
+  "results": [
+    {
+      "case": "formatprompt_move",
+      "module": "formatprompt",
+      "fixture": "tests/top200_batch_ownership/formatprompt_move.v.txt",
+      "source_sha256": "0711e2ffff6e713949babfa55f96a9a0cbf161da5d595b9a4f03adcf0cacfd55",
+      "module_sha256": "69630f0583c60bb34e3c71007f9930ec34f2195e75c3558b8e20739fcebbc09c",
+      "expected_line": 11,
+      "expected_diagnostic": "use of moved value",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/formatprompt_move.v",
+          "line": 11,
+          "message": "use of moved value: `state`; move occurs because `state` has type `arc.Arc[formatprompt.AppState]`, which does not implement `Copy`; value moved into function `formatprompt.run_format_prompt`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "all_selected_passed": true,
+  "retained_current_results": [
+    "acpmention_move",
+    "acpmention_path_escape",
+    "defaultcolors_move",
+    "editreversal_move",
+    "golang_move",
+    "linewrapper_fragment_escape",
+    "linewrapper_move",
+    "shellcommandparser_move",
+    "textline_cursor_escape",
+    "textline_move",
+    "typescriptlang_move",
+    "vscodeimport_move"
+  ],
+  "batch_results": [
+    {
+      "case": "golang_move",
+      "module": "golang",
+      "fixture": "tests/top200_batch_ownership/golang_move.v.txt",
+      "source_sha256": "616eea42a43824b45ee7b090e97d59c7b350fba34cfdfc8cdd6830a499c19f19",
+      "module_sha256": "60c22c1e801c51663976fea1d8433396f430ff088456eb2b2cfbb7dc500adcd7",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/golang_move.v",
+          "line": 7,
+          "message": "use of moved value: `host`; move occurs because `host` has type `golang.Host`, which does not implement `Copy`; value moved into function `golang.new_adapter`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "linewrapper_move",
+      "module": "linewrapper",
+      "fixture": "tests/top200_batch_ownership/linewrapper_move.v.txt",
+      "source_sha256": "18314ab48dc608f41d023d6ce212aca2f6d998330c999a8a25383d946e91e073",
+      "module_sha256": "9ad9b4ce29988fa294e4f872a30ca1963c5b70e9f2e06bcd0f18de27f6ee01e5",
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/linewrapper_move.v",
+          "line": 8,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `linewrapper.LineWrapper`, which does not implement `Copy`; value moved into function `linewrapper.LineWrapper.into_char_widths`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "editreversal_move",
+      "module": "editreversal",
+      "fixture": "tests/top200_batch_ownership/editreversal_move.v.txt",
+      "source_sha256": "d1537f18c3c60a651f19991c11029356e161304cf9dba5fcdeadb25bc5bb8a1f",
+      "module_sha256": "e9607b9464625ea2576b6acbd048b88ab36b5c39f39eb947f2c181ba30772ca5",
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/editreversal_move.v",
+          "line": 8,
+          "message": "use of moved value: `edits`; move occurs because `edits` has type `[]editreversal.GranularEdit`, which does not implement `Copy`; value moved into function `editreversal.Engine.normalize_extension_edits`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "typescriptlang_move",
+      "module": "typescriptlang",
+      "fixture": "tests/top200_batch_ownership/typescriptlang_move.v.txt",
+      "source_sha256": "2973ee19794dd85afc0851f1f0f58d7888fb04cd436deab746628fafa7c8d14a",
+      "module_sha256": "b4f4c29b200dabc5fdcbeb8008bc59fd81e57b6ed2c93911d84ce9f651affcb0",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/typescriptlang_move.v",
+          "line": 7,
+          "message": "use of moved value: `host`; move occurs because `host` has type `typescriptlang.Host`, which does not implement `Copy`; value moved into function `typescriptlang.new_adapter`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "textline_move",
+      "module": "textline",
+      "fixture": "tests/top200_batch_ownership/textline_move.v.txt",
+      "source_sha256": "a638454ac48603f7ec7a3e39d2a83c149ce893ceef1adc6eb27dd0f6dc06cd96",
+      "module_sha256": "4915b6cbe87aa7941890a6ae62e48f62a87290a5263400f39d0db3a2c91b2e4a",
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/textline_move.v",
+          "line": 8,
+          "message": "use of moved value: `line`; move occurs because `line` has type `textline.ShapedLine`, which does not implement `Copy`; value moved into function `textline.ShapedLine.with_len`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "shellcommandparser_move",
+      "module": "shellcommandparser",
+      "fixture": "tests/top200_batch_ownership/shellcommandparser_move.v.txt",
+      "source_sha256": "46a505972ff865edb6fc1e286ab3aaa42c4712a2592ed8a2fd3404e125fc69dc",
+      "module_sha256": "007e712ff8b58d36c630c2af4da97592bc32391f9bffefeb55612e5645bc98cd",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/shellcommandparser_move.v",
+          "line": 7,
+          "message": "use of moved value: `program`; move occurs because `program` has type `shellcommandparser.Program`, which does not implement `Copy`; value moved to `moved`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "defaultcolors_move",
+      "module": "defaultcolors",
+      "fixture": "tests/top200_batch_ownership/defaultcolors_move.v.txt",
+      "source_sha256": "8bc8f4dd03cc3c93c4bdf050f0a8dbedc8975cdfddc2b2cc2c430df16a6d3f92",
+      "module_sha256": "9c79ec7fbb1b1991697f838d023bdc6bbaa07b97ab0fbfb7151e2e126d085a2b",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/defaultcolors_move.v",
+          "line": 7,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `defaultcolors.ColorScaleSet`, which does not implement `Copy`; value moved to `moved`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "acpmention_move",
+      "module": "acpmention",
+      "fixture": "tests/top200_batch_ownership/acpmention_move.v.txt",
+      "source_sha256": "6e65ba058d237830c3a780f7261fbc4c74b8682422588a6335306c949febb223",
+      "module_sha256": "4222d74ce7c8ee0b8f44a4873dbf2fcaa73e926a3bfb9ec42999ada938fc07fe",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/acpmention_move.v",
+          "line": 7,
+          "message": "use of moved value: `mention`; move occurs because `mention` has type `acpmention.MentionUri`, which does not implement `Copy`; value moved to `moved`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "vscodeimport_move",
+      "module": "vscodeimport",
+      "fixture": "tests/top200_batch_ownership/vscodeimport_move.v.txt",
+      "source_sha256": "c04bd53cd47a88babea223b881c77fd40dff7f9c7c81a0e33ad2617121404a16",
+      "module_sha256": "011346c378e26147a627e676ce115e5d0eb7fe0bdaf5b6eccea2a77225a2e480",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/vscodeimport_move.v",
+          "line": 7,
+          "message": "use of moved value: `section`; move occurs because `section` has type `vscodeimport.Section`, which does not implement `Copy`; value moved into function `vscodeimport.skip_default`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "formatprompt_move",
+      "module": "formatprompt",
+      "fixture": "tests/top200_batch_ownership/formatprompt_move.v.txt",
+      "source_sha256": "0711e2ffff6e713949babfa55f96a9a0cbf161da5d595b9a4f03adcf0cacfd55",
+      "module_sha256": "69630f0583c60bb34e3c71007f9930ec34f2195e75c3558b8e20739fcebbc09c",
+      "expected_line": 11,
+      "expected_diagnostic": "use of moved value",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/formatprompt_move.v",
+          "line": 11,
+          "message": "use of moved value: `state`; move occurs because `state` has type `arc.Arc[formatprompt.AppState]`, which does not implement `Copy`; value moved into function `formatprompt.run_format_prompt`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "linewrapper_fragment_escape",
+      "module": "linewrapper",
+      "fixture": "tests/top200_batch_ownership/linewrapper_fragment_escape.v.txt",
+      "source_sha256": "7dd5232add1dd41e745ccc82354d16352c9cde5f251235ac3003bad4b1ce9c2a",
+      "module_sha256": "9ad9b4ce29988fa294e4f872a30ca1963c5b70e9f2e06bcd0f18de27f6ee01e5",
+      "expected_line": 6,
+      "expected_diagnostic": "cannot return (?:a )?reference to local storage|cannot return.*local (?:storage|variable|value)|does not live long enough|reference .*outlive",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/linewrapper_fragment_escape.v",
+          "line": 6,
+          "message": "cannot return a reference to local storage `local`"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "textline_cursor_escape",
+      "module": "textline",
+      "fixture": "tests/top200_batch_ownership/textline_cursor_escape.v.txt",
+      "source_sha256": "bfd8991459255a5a01be17e1fd44b6bd64d11e701509a4c77b65e0c752e011f6",
+      "module_sha256": "4915b6cbe87aa7941890a6ae62e48f62a87290a5263400f39d0db3a2c91b2e4a",
+      "expected_line": 10,
+      "expected_diagnostic": "cannot return (?:a )?reference to local storage|cannot return.*local (?:storage|variable|value)|does not live long enough|reference .*outlive",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/textline_cursor_escape.v",
+          "line": 10,
+          "message": "cannot return a reference to local storage `local`"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "acpmention_path_escape",
+      "module": "acpmention",
+      "fixture": "tests/top200_batch_ownership/acpmention_path_escape.v.txt",
+      "source_sha256": "86633a1c6742ee78814c925d834f243937d63dd5abae95cec172cdc6670c79c0",
+      "module_sha256": "4222d74ce7c8ee0b8f44a4873dbf2fcaa73e926a3bfb9ec42999ada938fc07fe",
+      "expected_line": 7,
+      "expected_diagnostic": "cannot return (?:a )?reference to local storage|cannot return.*local (?:storage|variable|value)|does not live long enough|reference .*outlive",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/acpmention_path_escape.v",
+          "line": 7,
+          "message": "cannot return a reference to local storage `mention`"
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "complete_batch": true
+}

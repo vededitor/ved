@@ -1,0 +1,12 @@
+module main
+import formatprompt
+import sync.arc
+fn main() {
+    mut example := formatprompt.Example{}
+    args := formatprompt.FormatPromptArgs{}
+    progress := formatprompt.ExampleProgress{}
+    host := formatprompt.Host{}
+    state := arc.new(formatprompt.AppState{identity: 'owned state'.to_owned()})
+    formatprompt.run_format_prompt(mut example, &args, state, &progress, formatprompt.AsyncApp{}, &host) or {}
+    println(state.strong_count()) // rejected here
+}

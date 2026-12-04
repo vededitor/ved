@@ -1,0 +1,8 @@
+module main
+import golang
+fn main() {
+    host := golang.placeholder_host()
+    adapter := golang.new_adapter(host, false)
+    println(adapter.name())
+    println(host.native.strong_count()) // rejected here
+}

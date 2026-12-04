@@ -1,0 +1,16 @@
+module main
+import textline
+import sync.arc
+fn make_line() textline.ShapedLine {
+    return textline.ShapedLine{layout: arc.new(textline.LineLayout{len: 1}), text: arc.new('x'.to_owned())}
+}
+fn escape['a](fallback &'a textline.ShapedLine) textline.ShapedLineCursor['a] {
+    local := make_line()
+    _ = local.len()
+    return local.cursor() // rejected here
+}
+fn main() {
+    line := make_line()
+    mut cursor := escape(&line)
+    println(cursor.take_until(1).len())
+}

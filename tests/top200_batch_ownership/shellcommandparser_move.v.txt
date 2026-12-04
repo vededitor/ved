@@ -1,0 +1,8 @@
+module main
+import shellcommandparser
+fn main() {
+    program := shellcommandparser.Program{complete_commands: [shellcommandparser.CompoundList{}]}
+    moved := program
+    println(moved.complete_commands.len)
+    println(program.complete_commands.len) // rejected here
+}

@@ -1,0 +1,8 @@
+module main
+import vscodeimport
+fn main() {
+    section := vscodeimport.Section{fields: {'enabled': 'true'.to_owned()}}
+    retained := vscodeimport.skip_default(section) or { panic('nonempty section') }
+    println(retained.json())
+    println(section.json()) // rejected here
+}

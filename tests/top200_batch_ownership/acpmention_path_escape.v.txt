@@ -1,0 +1,12 @@
+module main
+import acpmention
+fn escape['a](fallback &'a acpmention.MentionUri) &'a string {
+    text := '/tmp/owned.rs'.to_owned()
+    mention := acpmention.parse(&text, .posix) or { panic(err) }
+    _ = mention.kind
+    return mention.abs_path() or { panic('missing path') } // rejected here
+}
+fn main() {
+    fallback := acpmention.MentionUri{kind: .file, path: '/caller/owned.rs'.to_owned()}
+    println(escape(&fallback))
+}

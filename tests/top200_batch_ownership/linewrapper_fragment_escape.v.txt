@@ -1,0 +1,12 @@
+module main
+import linewrapper
+fn escape['a](fallback &'a string) linewrapper.LineFragment['a] {
+    local := 'ephemeral'.to_owned()
+    _ = local.len
+    return linewrapper.text_fragment(&local) // rejected here
+}
+fn main() {
+    fallback := 'caller-owned'.to_owned()
+    fragment := escape(&fallback)
+    println(fragment.text.len)
+}

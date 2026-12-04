@@ -1,0 +1,9 @@
+module main
+import textline
+import sync.arc
+fn main() {
+    line := textline.ShapedLine{layout: arc.new(textline.LineLayout{len: 1}), text: arc.new('x'.to_owned())}
+    adjusted := line.with_len(2)
+    println(adjusted.len())
+    println(line.len()) // rejected here
+}

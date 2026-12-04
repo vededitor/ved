@@ -1,0 +1,8 @@
+module main
+import acpmention
+fn main() {
+    mention := acpmention.MentionUri{kind: .file, path: '/workspace/file.rs'.to_owned()}
+    moved := mention
+    println(moved.to_uri())
+    println(mention.name()) // rejected here
+}

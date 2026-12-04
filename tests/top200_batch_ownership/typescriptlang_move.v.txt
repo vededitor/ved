@@ -1,0 +1,8 @@
+module main
+import typescriptlang
+fn main() {
+    host := typescriptlang.placeholder_host()
+    adapter := typescriptlang.new_adapter(host)
+    println(adapter.name())
+    println(host.native.strong_count()) // rejected here
+}

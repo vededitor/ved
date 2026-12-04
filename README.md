@@ -1,8 +1,81 @@
 # Zed source files in V
 
-V translations using ownership mode for the production code in **113 Zed Rust source files: ranks 1–100, 102–109 and 151–155 by on-disk byte size**. The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
+V translations using ownership mode for the production code in **126 Zed Rust source files: ranks 1–100, 102–109, 151–155, 159, 161, 173–174, 178–179, 181, 184–185, 192–193, 198 and 200 by on-disk byte size**. The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
 
-[top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. **113 of 200 files are translated (56.5% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+[top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. **126 of 200 files are translated (63.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+
+## Ten selected translations from ranks 161–200
+
+This batch translates the production code from ten previously untranslated
+sources at Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`.
+The module links describe ownership, external adapters and validation scope.
+
+| Rank | Rust source | V module and guide | Translated behavior | Production functions | Comment entries |
+| ---: | --- | --- | --- | ---: | ---: |
+| 161 | `crates/languages/src/go.rs` | [`golang`](docs/golang_adapters.md) | gopls discovery/install, labels, diagnostics and Go tasks | 23 | 15 |
+| 173 | `crates/gpui/src/text_system/line_wrapper.rs` | [`linewrapper`](docs/line_wrapper_validation.md) | Wrapping, indentation, truncation and text-run splicing | 18 | 64 |
+| 174 | `crates/edit_prediction_metrics/src/reversal.rs` | [`editreversal`](docs/edit_reversal_validation.md) | Edit normalization, history filtering and reversal metrics | 26 | 13 |
+| 178 | `crates/languages/src/typescript.rs` | [`typescriptlang`](docs/typescriptlang_adapters.md) | Language-server discovery/install, labels, settings and package tasks | 23 | 3 |
+| 179 | `crates/gpui/src/text_system/line.rs` | [`textline`](docs/text_line_validation.md) | Shaped-line splitting, cursors, backgrounds and decorations | 19 | 67 |
+| 181 | `crates/shell_command_parser/src/shell_command_parser.rs` | [`shellcommandparser`](docs/shell_command_parser_adapters.md) | AST traversal, normalization, prefixes and expansion classification | 51 | 31 |
+| 185 | `crates/theme/src/default_colors.rs` | [`defaultcolors`](docs/default_colors_adapters.md) | All 33 palettes and light/dark theme assignments | 39 | 10 |
+| 192 | `crates/acp_thread/src/mention.rs` | [`acpmention`](docs/acp_mention_adapters.md) | Mention URIs, path/URL handling, labels, links and JSON | 28 | 47 |
+| 193 | `crates/settings/src/vscode_import.rs` | [`vscodeimport`](docs/vscodeimport_adapters.md) | JSONC settings parsing, typed conversion and default filtering | 46 | 25 |
+| 200 | `crates/edit_prediction_cli/src/format_prompt.rs` | [`formatprompt`](docs/format_prompt_adapters.md) | Prompt/response formatting, excerpts, history and context budgets | 18 | 50 |
+
+The [exact-source manifest](docs/top200_batch_161_200/source_manifest.json)
+records **291 production functions and 325 production comment entries**, their
+source blobs, translated function mappings and excluded inline test ranges.
+The source audit checks every function mapping against production V code and
+checks preserved or V-adapted comment text. All ten production builds and
+**67 behavior groups passed**; the [validation report](docs/top200_batch_161_200/validation.md)
+records compiler flags, ownership results, sanitizer scope and adapter limits.
+Focused behavior suites exercise local algorithms and adapter contracts. The **13 ownership rejection cases
+with paired positive controls** cover real module APIs, including use after
+move and borrowed views escaping their owners.
+
+Owned strings, collections, task payloads and returned aggregates move in V.
+Borrowed APIs use reference receivers and explicit lifetimes for escaping
+views; retained shared resources use real `sync.arc.Arc` owners. All
+source-local logic remains implemented. Typed placeholders describe missing
+sibling and native services, including language-server/process execution,
+font measurement and painting, shell AST parsing, diff engines, project
+services and prompt backends. Focused tests supply those external fixtures;
+full native editor integration remains work for the documented adapters.
+
+The validation toolchain is unmodified upstream V **0.5.2**, source revision
+`94e0969dbedad6922644123ceaf18ee55919e719`. This records the compiler used for the
+batch; refresh upstream V for new work. From the repository root, reproduce
+the production builds, behavior tests, source audit and ownership checks with:
+
+```sh
+mkdir -p build/tmp
+export TMPDIR="$PWD/build/tmp"
+bash scripts/update_v.sh
+export V_COMPILER="$PWD/build/toolchain/v/v"
+
+bash scripts/build_top200_batch_161_200.sh
+python3 scripts/audit_top200_batch_161_200.py /path/to/pinned/zed
+python3 scripts/check_top200_batch_ownership.py --positive-controls
+```
+
+Use a Zed checkout containing the pinned source revision for the audit. The
+build script compiles every production declaration with
+`-ownership -W -gc none -no-skip-unused -shared`, then compiles and executes the
+focused behavior suites. It runs modules sequentially and accepts module names
+to restrict a run. The ownership gate uses `-ownership -W -gc none -check` and
+requires each rejection to occur at the marked source line for its intended
+reason. Results are written to `build/top200_batch/` and
+`build/top200_batch_ownership/`.
+
+Three additional sources were published concurrently: rank **159**
+([`bracketcolorization`](docs/bracketcolorization_adapters.md)), rank **184**
+([`chatcompletion`](docs/chatcompletion_adapters.md)), and rank **198**
+([`pendingkeystrokes`](docs/pendingkeystrokes_adapters.md)). They are included in
+the **126-source** total and have separate module validation records. The
+[coverage ledger](docs/top200_batch_161_200/coverage.json) lists every counted
+rank and the reviewed remote revision. A concurrently published `promptformat`
+module also translates rank 200; that source is counted once.
 
 ## Translations of ranks 151–155
 
@@ -1667,6 +1740,6 @@ Except for the Apache-2.0 modules described below, these translations derive fro
 
 The dev-container source has no crate-specific license override and follows the upstream README’s GPL-3.0-or-later default. The adapted shlex helper retains its MIT notice, and generated Unicode tables retain Rust/Unicode attribution in their source and provenance record.
 
-The `gpuiwindow/`, `macoswindow/`, `gpuilist/`, `utilpaths/`, `waylandclient/`, `randomizedelementtree/`, `x11client/`, `gpuiapp/`, `gpuiplatform/`, `gpuijournal/`, `gpuidiv/`, `wgpurenderer/` and `gpuigestures/` translations are derived from Zed GPUI and utilities, copyright its contributors, under **Apache-2.0**, as specified by `crates/gpui/Cargo.toml`, `crates/gpui_macos/Cargo.toml`, `crates/util/Cargo.toml`, `crates/gpui_linux/Cargo.toml` and `crates/gpui_wgpu/Cargo.toml`. Their files carry Apache SPDX headers and retain the pinned crate license in [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt). All source comments within their production scope are preserved in the indexed ledgers. These are modified V translations, not upstream Zed releases.
+The `gpuiwindow/`, `macoswindow/`, `gpuilist/`, `utilpaths/`, `waylandclient/`, `randomizedelementtree/`, `x11client/`, `gpuiapp/`, `gpuiplatform/`, `gpuijournal/`, `gpuidiv/`, `wgpurenderer/`, `gpuigestures/`, `linewrapper/` and `textline/` translations are derived from Zed GPUI and utilities, copyright its contributors, under **Apache-2.0**, as specified by `crates/gpui/Cargo.toml`, `crates/gpui_macos/Cargo.toml`, `crates/util/Cargo.toml`, `crates/gpui_linux/Cargo.toml` and `crates/gpui_wgpu/Cargo.toml`. Their files carry Apache SPDX headers and retain the pinned crate license in [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt). All source comments within their production scope are preserved in the indexed ledgers. These are modified V translations, not upstream Zed releases.
 
 The `gpuiplatform` hash helpers preserve the contracts of **rustc-hash 2.1.3** (The Rust Project Developers, Apache-2.0 OR MIT) and **SeaHash 4.1.0** (ticki and Tom Almeida, MIT). Dependency source hashes and independent compatibility vectors are recorded in [the hash contract record](docs/gpui_platform_hash_vectors.json); the additional permission notice is retained in [LICENSES/MIT.txt](LICENSES/MIT.txt).

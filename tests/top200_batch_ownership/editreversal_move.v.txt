@@ -1,0 +1,9 @@
+module main
+import editreversal
+fn main() {
+    edits := [editreversal.GranularEdit{old_text: 'old'.to_owned(), new_text: 'new'.to_owned()}]
+    engine := editreversal.Engine{}
+    normalized := engine.normalize_extension_edits(edits)
+    println(normalized.len)
+    println(edits.len) // rejected here
+}
