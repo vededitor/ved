@@ -1,0 +1,685 @@
+{
+  "rank": 206,
+  "module": "vimsearch",
+  "source_path": "crates/vim/src/normal/search.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "0bd50498df1d6e408a7f9de7f4952b47e0579f65",
+  "production_ranges": [
+    [
+      1,
+      853
+    ]
+  ],
+  "excluded_inline_test_ranges": [
+    [
+      854,
+      1880
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 121,
+      "rust": "register",
+      "file": "vimsearch/search.v",
+      "symbols": [
+        "register"
+      ]
+    },
+    {
+      "source_line": 135,
+      "rust": "search_under_cursor",
+      "file": "vimsearch/search.v",
+      "symbols": [
+        "search_under_cursor"
+      ]
+    },
+    {
+      "source_line": 152,
+      "rust": "search_under_cursor_previous",
+      "file": "vimsearch/search.v",
+      "symbols": [
+        "search_under_cursor_previous"
+      ]
+    },
+    {
+      "source_line": 169,
+      "rust": "move_to_next",
+      "file": "vimsearch/search.v",
+      "symbols": [
+        "move_to_next"
+      ]
+    },
+    {
+      "source_line": 181,
+      "rust": "move_to_previous",
+      "file": "vimsearch/search.v",
+      "symbols": [
+        "move_to_previous"
+      ]
+    },
+    {
+      "source_line": 198,
+      "rust": "move_to_next_match",
+      "file": "vimsearch/search.v",
+      "symbols": [
+        "move_to_next_match"
+      ]
+    },
+    {
+      "source_line": 207,
+      "rust": "move_to_previous_match",
+      "file": "vimsearch/search.v",
+      "symbols": [
+        "move_to_previous_match"
+      ]
+    },
+    {
+      "source_line": 216,
+      "rust": "search",
+      "file": "vimsearch/search.v",
+      "symbols": [
+        "search"
+      ],
+      "additional_targets": [
+        {
+          "file": "vimsearch/ownership.v",
+          "symbols": [
+            "dismissed"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 296,
+      "rust": "search_deploy",
+      "file": "vimsearch/search.v",
+      "symbols": [
+        "search_deploy"
+      ]
+    },
+    {
+      "source_line": 306,
+      "rust": "search_submit",
+      "file": "vimsearch/search.v",
+      "symbols": [
+        "search_submit"
+      ]
+    },
+    {
+      "source_line": 381,
+      "rust": "move_to_match_internal",
+      "file": "vimsearch/search.v",
+      "symbols": [
+        "move_to_match_internal"
+      ]
+    },
+    {
+      "source_line": 430,
+      "rust": "move_to_internal",
+      "file": "vimsearch/search.v",
+      "symbols": [
+        "move_to_internal",
+        "cursor_query",
+        "start_cursor_search"
+      ],
+      "additional_targets": [
+        {
+          "file": "vimsearch/jobs.v",
+          "symbols": [
+            "poll_job"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 600,
+      "rust": "find_command",
+      "file": "vimsearch/commands.v",
+      "symbols": [
+        "find_command"
+      ],
+      "additional_targets": [
+        {
+          "file": "vimsearch/jobs.v",
+          "symbols": [
+            "poll_job"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 644,
+      "rust": "replace_command",
+      "file": "vimsearch/commands.v",
+      "symbols": [
+        "replace_command"
+      ],
+      "additional_targets": [
+        {
+          "file": "vimsearch/jobs.v",
+          "symbols": [
+            "poll_job"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 766,
+      "rust": "parse",
+      "file": "vimsearch/replacement.v",
+      "symbols": [
+        "parse_replacement",
+        "append_phase"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 19,
+      "text": "/// Moves to the next search match."
+    },
+    {
+      "source_line": 32,
+      "text": "/// Moves to the previous search match."
+    },
+    {
+      "source_line": 45,
+      "text": "/// Searches for the word under the cursor without moving."
+    },
+    {
+      "source_line": 58,
+      "text": "/// Searches for the word under the cursor without moving (backwards)."
+    },
+    {
+      "source_line": 71,
+      "text": "/// Initiates a search operation with the specified parameters."
+    },
+    {
+      "source_line": 82,
+      "text": "/// Executes a find command to search for patterns in the buffer."
+    },
+    {
+      "source_line": 91,
+      "text": "/// Executes a search and replace command within the specified range."
+    },
+    {
+      "source_line": 112,
+      "text": "/// Submits the current search query."
+    },
+    {
+      "source_line": 114,
+      "text": "/// Moves to the next search match."
+    },
+    {
+      "source_line": 116,
+      "text": "/// Moves to the previous search match."
+    },
+    {
+      "source_line": 296,
+      "text": "// hook into the existing to clear out any vim search state on cmd+f or edit -> find."
+    },
+    {
+      "source_line": 298,
+      "text": "// Preserve the current mode when resetting search state"
+    },
+    {
+      "source_line": 354,
+      "text": "// If the active editor has changed during a search, don't panic."
+    },
+    {
+      "source_line": 465,
+      "text": "// A selection, such as a visual one, is used as the query"
+    },
+    {
+      "source_line": 466,
+      "text": "// as is."
+    },
+    {
+      "source_line": 467,
+      "text": "// Returning `None` leaves that to the search bar's"
+    },
+    {
+      "source_line": 468,
+      "text": "// `query_suggestion` further down."
+    },
+    {
+      "source_line": 473,
+      "text": "// Like vim, search for the first word at or after the cursor"
+    },
+    {
+      "source_line": 474,
+      "text": "// on its line, falling back to the first run of punctuation"
+    },
+    {
+      "source_line": 475,
+      "text": "// when no word follows. The scan only locates the first"
+    },
+    {
+      "source_line": 476,
+      "text": "// character of that run, `surrounding_word` then expands it"
+    },
+    {
+      "source_line": 477,
+      "text": "// in both directions."
+    },
+    {
+      "source_line": 478,
+      "text": "//"
+    },
+    {
+      "source_line": 479,
+      "text": "// The offsets stored are the ones right after the character"
+    },
+    {
+      "source_line": 480,
+      "text": "// rather than before it because, at a boundary,"
+    },
+    {
+      "source_line": 481,
+      "text": "// `surrounding_word` picks the higher kind of its two"
+    },
+    {
+      "source_line": 482,
+      "text": "// neighbors, so from the start of `(` in `function_call(` it"
+    },
+    {
+      "source_line": 483,
+      "text": "// would return `function_call` instead of `(`."
+    },
+    {
+      "source_line": 493,
+      "text": "// A word always wins over punctuation, so the scan"
+    },
+    {
+      "source_line": 494,
+      "text": "// can stop at the first one. Punctuation can't stop"
+    },
+    {
+      "source_line": 495,
+      "text": "// it, since a word may still follow."
+    },
+    {
+      "source_line": 510,
+      "text": "// When the run starts to the right of the cursor, vim jumps"
+    },
+    {
+      "source_line": 511,
+      "text": "// past that occurrence instead of to it."
+    },
+    {
+      "source_line": 512,
+      "text": "// As such, we move the cursor onto it first as that makes the"
+    },
+    {
+      "source_line": 513,
+      "text": "// search treat it as the current match and we avoid scrolling"
+    },
+    {
+      "source_line": 514,
+      "text": "// as the search will deal with that already."
+    },
+    {
+      "source_line": 697,
+      "text": "// Fallback: no explicit i/I flags and smartcase disabled;"
+    },
+    {
+      "source_line": 698,
+      "text": "// use global editor.search.case_sensitive."
+    },
+    {
+      "source_line": 705,
+      "text": "// gdefault inverts the behavior of the 'g' flag."
+    },
+    {
+      "source_line": 753,
+      "text": "// Disable the `ONE_MATCH_PER_LINE` search option when finished, as"
+    },
+    {
+      "source_line": 754,
+      "text": "// this is not properly supported outside of vim mode, and"
+    },
+    {
+      "source_line": 755,
+      "text": "// not disabling it makes the \"Replace All Matches\" button"
+    },
+    {
+      "source_line": 756,
+      "text": "// actually replace only the first match on each line."
+    },
+    {
+      "source_line": 766,
+      "text": "// convert a vim query into something more usable by zed."
+    },
+    {
+      "source_line": 767,
+      "text": "// we don't attempt to fully convert between the two regex syntaxes,"
+    },
+    {
+      "source_line": 768,
+      "text": "// but we do flip \\( and \\) to ( and ) (and vice-versa) in the pattern,"
+    },
+    {
+      "source_line": 769,
+      "text": "// convert \\+, \\{ and \\} to +, { and } in the pattern,"
+    },
+    {
+      "source_line": 770,
+      "text": "// convert \\0..\\9 to $0..$9 in the replacement so that common idioms work,"
+    },
+    {
+      "source_line": 771,
+      "text": "// and escape literal `$` to `$$` in the replacement so vim's literal `$`"
+    },
+    {
+      "source_line": 772,
+      "text": "// is not interpreted as a Rust regex capture-group reference."
+    },
+    {
+      "source_line": 785,
+      "text": "// 0 - parsing search"
+    },
+    {
+      "source_line": 786,
+      "text": "// 1 - parsing replacement"
+    },
+    {
+      "source_line": 787,
+      "text": "// 2 - parsing flags"
+    },
+    {
+      "source_line": 796,
+      "text": "// Second '$' escapes by fallthrough"
+    },
+    {
+      "source_line": 798,
+      "text": "// Vim's default regex syntax escapes grouping and repetition operators,"
+    },
+    {
+      "source_line": 799,
+      "text": "// while Zed's regex syntax uses them unescaped."
+    },
+    {
+      "source_line": 818,
+      "text": "// escape unescaped parens"
+    },
+    {
+      "source_line": 822,
+      "text": "// '$' is not special in the replacement clause,"
+    },
+    {
+      "source_line": 823,
+      "text": "// so we also escape here."
+    }
+  ],
+  "comment_retention": "Every exact Rust production comment token is retained in source_comments.v and mapped to its source line; explanatory comments are also adjacent to the translated logic.",
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 acdd8dc",
+    "compiler_revision": "acdd8dcec1588a9c2826ee44b5037ace0520e7ca",
+    "compiler_unmodified": true,
+    "compiler_source_modified": false,
+    "ownership_required": true,
+    "production": "passed: ownership-enabled full -no-skip-unused -shared build",
+    "behavior_groups": 14,
+    "tests": [
+      "test_replacement_parser_delimiters_escapes_phases_and_flags",
+      "test_action_serde_defaults_required_values_and_unknown_field_rejection",
+      "test_search_registration_setup_dismissal_reset_and_subscription_ownership",
+      "test_search_early_returns_and_regex_setting_gate",
+      "test_search_submit_counts_modes_operators_register_and_invalid_editor_anchors",
+      "test_search_submit_helix_empty_selections_and_saturating_count",
+      "test_next_previous_matches_command_find_reset_and_short_circuit",
+      "test_cursor_scan_unicode_word_priority_owned_capture_and_async_motion",
+      "test_under_cursor_punctuation_newline_selection_fallback_and_cleared_operator",
+      "test_cursor_task_bar_death_and_pending_cancellation_release_strong_vim",
+      "test_find_command_smartcase_weak_entity_capture_and_search_error_cleanup",
+      "test_replace_range_gdefault_case_and_auto_completion_sequence",
+      "test_replace_confirm_and_count_flags_preserve_source_early_returns",
+      "test_replace_missing_entities_range_errors_weak_vim_and_cancellation"
+    ],
+    "normal_behavior": "passed",
+    "address_sanitizer": "passed",
+    "undefined_behavior_sanitizer": "passed",
+    "leak_detection": false,
+    "native_owner_counts": "Every native fixture asserts each allocated entity, snapshot, future, subscription, Vim and native-error resource is released exactly once. Real Arc/Weak checks cover pending work, owner death, completion and cancellation; owned operator and replacement strings are exercised under ASan/UBSan.",
+    "source_audit": "passed: 15 production functions and 59 exact Rust comment tokens",
+    "ownership_controls": {
+      "positive": "passed: construct real Vim Arc, borrow native Resource with explicit lifetime, consume the owning Arc and a separate Resource",
+      "move_negative": "rejected: use of moved value owner after passing Resource to a consuming function",
+      "borrow_negative": "rejected: cannot return a reference to local storage owner through native_resource"
+    },
+    "steps": [
+      {
+        "name": "production",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-no-skip-unused",
+          "-shared",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5/libvimsearch.so",
+          "vimsearch"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 10.214,
+        "log": "build/tmp_vimsearch5/production.log",
+        "passed": true
+      },
+      {
+        "name": "normal_compile",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5/behavior",
+          "vimsearch/behavior_test.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 7.387,
+        "log": "build/tmp_vimsearch5/normal_compile.log",
+        "passed": true
+      },
+      {
+        "name": "normal_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5/behavior"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 0.002,
+        "log": "build/tmp_vimsearch5/normal_run.log",
+        "passed": true,
+        "executed_groups": 14
+      },
+      {
+        "name": "asan_compile",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5/behavior_asan",
+          "vimsearch/behavior_test.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 14.288,
+        "log": "build/tmp_vimsearch5/asan_compile.log",
+        "passed": true
+      },
+      {
+        "name": "asan_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5/behavior_asan"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5",
+          "ASAN_OPTIONS": "detect_leaks=0",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "duration_seconds": 0.012,
+        "log": "build/tmp_vimsearch5/asan_run.log",
+        "passed": true,
+        "executed_groups": 14
+      },
+      {
+        "name": "source_audit",
+        "command": [
+          "python3",
+          "scripts/audit_top400_batch1.py",
+          "../zed-upstream",
+          "--module",
+          "vimsearch"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 0.072,
+        "log": "build/tmp_vimsearch5/source_audit.log",
+        "passed": true
+      },
+      {
+        "name": "ownership_positive",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-check",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5/ownership_positive/main.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 2.439,
+        "log": "build/tmp_vimsearch5/ownership_positive.log",
+        "passed": true
+      },
+      {
+        "name": "move_negative",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-check",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5/move_negative/main.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5"
+        },
+        "exit_code": 1,
+        "duration_seconds": 2.129,
+        "log": "build/tmp_vimsearch5/move_negative.log",
+        "passed": true,
+        "expected_rejection": "use of moved value"
+      },
+      {
+        "name": "borrow_negative",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-check",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5/borrow_negative/main.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_vimsearch5"
+        },
+        "exit_code": 1,
+        "duration_seconds": 2.018,
+        "log": "build/tmp_vimsearch5/borrow_negative.log",
+        "passed": true,
+        "expected_rejection": "error:.*(borrow|lifetime|local)|cannot return"
+      }
+    ],
+    "source_hashes_unchanged": true,
+    "scope": "Complete source-local search, replacement, parser, action-serde and async-continuation logic. GPUI/editor/search-bar/settings and native scheduling primitives remain typed missing adapters; no complete Zed editor integration claimed."
+  },
+  "validated_files_sha256": {
+    "vimsearch/actions.v": "6307325e999b3c1dfcbae1f6679e612e17856cd6188aaed27ec8bb71ea049145",
+    "vimsearch/adapters.v": "4c430483d2cd0311c3e58c62aaea5e887489063dccd9179d821f0c8af2e2d179",
+    "vimsearch/behavior_test.v": "38a188cd9ccc902dce338f44f4ba8a1666ab98fd5d4616bdef8496c75ec33534",
+    "vimsearch/commands.v": "596f98a0120ce5e01352acb3a2484550b3068dc83a12c573204e95aa92de6795",
+    "vimsearch/jobs.v": "fc40d658c2100ae2a1e067590f377493e9dcb5420b6110a72b691d5edb4b4d36",
+    "vimsearch/ownership.v": "a3e71619e08a466dfca82689dc4fc1e2ee6894cf45b516b4d6348480390b8f69",
+    "vimsearch/replacement.v": "b167754e5aa5667f2cce3be0bedf2ed8fb463ef82e9f2df901dfe2499b75038d",
+    "vimsearch/search.v": "a52cc8de6b4f2f5babee967ab7990b2fe94f1937428e98c6744afe0d879bca34",
+    "vimsearch/source_comments.v": "e91a830084d7a512ab2b6cdbad03b45add621d9a0fdf6ec54aa54888326a284c",
+    "vimsearch/types.v": "333c73b67e736395ad6a2f0fa7a7db383fe87af9c6f6485b442866b7c342b3d7",
+    "vimsearch/unicode.v": "1dfdb4c259622f3063976842512e2e95d5e22fb18aaad92909920aa47fffcbfc",
+    "docs/vimsearch_adapters.md": "97f31a7142db09716ea4c1569f0dabe2b597c0efa19c11ccb1c91a65aa14cf47"
+  }
+}
