@@ -1,0 +1,8 @@
+module main
+import openaisubscribed
+fn main() {
+	model := openaisubscribed.model_from_catalog(openaisubscribed.CatalogModel{slug:'heap'.to_owned()})
+	request := openaisubscribed.LanguageModelRequest{payload_json:'owned'.to_owned()}
+	_ = openaisubscribed.codex_responses_request(&model,request,&openaisubscribed.Host{}) or { openaisubscribed.ResponseRequest{} }
+	println(request.payload_json) // expected-error: use of moved value
+}

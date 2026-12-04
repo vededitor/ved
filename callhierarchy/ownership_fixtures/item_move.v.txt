@@ -1,0 +1,10 @@
+module main
+import callhierarchy
+fn main() {
+	owner := callhierarchy.backend(callhierarchy.Backend{})
+	mut delegate := callhierarchy.new_delegate(owner, .incoming, none, 'focus'.to_owned())
+	mut runtime := callhierarchy.Runtime{}
+	item := callhierarchy.CallHierarchyItem{buffer: callhierarchy.buffer(callhierarchy.Buffer{text: 'buffer'.repeat(8)}), name: 'caller'.repeat(2)}
+	delegate.load_calls(item, []callhierarchy.CallHierarchyItem{}, mut runtime)
+	delegate.load_calls(item, []callhierarchy.CallHierarchyItem{}, mut runtime) // expected-error: use of moved value
+}

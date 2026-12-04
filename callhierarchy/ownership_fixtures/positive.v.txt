@@ -1,0 +1,9 @@
+module main
+import callhierarchy
+fn main() {
+	item := callhierarchy.CallHierarchyItem{buffer: callhierarchy.buffer(callhierarchy.Buffer{text: 'buffer'.repeat(8)}), name: 'caller'.to_owned()}
+	retained := item.clone()
+	location := callhierarchy.item_location(&item)
+	assert *retained.buffer_text() == 'buffer'.repeat(8)
+	assert location.buffer.get().text == *item.buffer_text()
+}

@@ -1,0 +1,7 @@
+module main
+import callhierarchy
+fn escaped() &string {
+	item := callhierarchy.CallHierarchyItem{buffer: callhierarchy.buffer(callhierarchy.Buffer{text: 'buffer'.repeat(8)}), name: 'caller'.to_owned()}
+	return item.buffer_text() // expected-error: cannot return
+}
+fn main() { _ = escaped() }

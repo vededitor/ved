@@ -1,0 +1,7 @@
+module main
+import openaisubscribed
+fn escape() &string {
+	model := openaisubscribed.model_from_catalog(openaisubscribed.CatalogModel{slug:'heap'.to_owned()})
+	return model.id() // expected-error: cannot return a reference to local storage
+}
+fn main() { _ = escape() }
