@@ -1,0 +1,894 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "rank": 131,
+  "source_path": "crates/git_ui/src/commit_view.rs",
+  "source_blob": "ed408f5ae9a3081a16987a0449500c8c05691b22",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 63,
+      "end_line": 76,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/loading.v",
+      "v_symbol": "init",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "worktree_id_for_repo_path",
+      "source_line": 104,
+      "end_line": 123,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "worktree_id_for_repo_path",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Addon for CommitDiffAddon",
+      "rust_name": "to_any",
+      "source_line": 131,
+      "end_line": 133,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/loading.v",
+      "v_symbol": "to_any",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Addon for CommitDiffAddon",
+      "rust_name": "override_status_for_buffer_id",
+      "source_line": 135,
+      "end_line": 141,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/loading.v",
+      "v_symbol": "override_status_for_buffer_id",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Addon for CommitDiffAddon",
+      "rust_name": "extend_buffer_header_context_menu",
+      "source_line": 143,
+      "end_line": 180,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/loading.v",
+      "v_symbol": "extend_buffer_header_context_menu",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "open",
+      "source_line": 203,
+      "end_line": 212,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/loading.v",
+      "v_symbol": "open",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "commit_sha",
+      "source_line": 214,
+      "end_line": 216,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/loading.v",
+      "v_symbol": "commit_sha",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "repository",
+      "source_line": 218,
+      "end_line": 220,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/loading.v",
+      "v_symbol": "repository",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "open_with_options",
+      "source_line": 222,
+      "end_line": 303,
+      "test_only": false,
+      "body_comments": [
+        "// Filter to specific file if requested"
+      ],
+      "v_file": "commitview/loading.v",
+      "v_symbol": "open_with_options",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "new",
+      "source_line": 305,
+      "end_line": 469,
+      "test_only": false,
+      "body_comments": [
+        "// A view filtered to a single file is opened to look at that file, so keep it expanded.",
+        "// In case there's a file we should scroll to, i.e.,",
+        "// `CommitViewOptions::reveal_file` is set, we'll append that file",
+        "// first and immediately set the scroll anchor to its buffer",
+        "// header.",
+        "// We'll only want to collapse the target file if it is a",
+        "// binary file, otherwise we'll always want it expanded,",
+        "// regardless of the `CommitView` settings.",
+        "// Establish the scroll anchor before inserting files that may",
+        "// end up being sorted before it."
+      ],
+      "v_file": "commitview/loading.v",
+      "v_symbol": "new_view",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "append_commit_file",
+      "source_line": 471,
+      "end_line": 608,
+      "test_only": false,
+      "body_comments": [
+        "// Batch the insertion of excerpts and yield between batches, to avoid",
+        "// blocking the main thread when a single file has many hunks."
+      ],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "append_commit_file",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "reveal_first_file",
+      "source_line": 610,
+      "end_line": 668,
+      "test_only": false,
+      "body_comments": [
+        "// Since we're guaranteed that the file we're",
+        "// dealing with is the first one for which excerpts",
+        "// are added, we can constrain our search range to",
+        "// simply",
+        "// `DisplayRow(0)..DisplayRow(header_height)`, as",
+        "// the block should always be found within that.",
+        "// The excerpt's anchor points to its first text line, below the file header.",
+        "// Scrolling to that anchor alone would leave the header above the viewport.",
+        "//",
+        "// As such, we use the difference between the header and text display rows as an",
+        "// offset so the viewport starts at the header while following the text anchor",
+        "// as other files might be inserted before it."
+      ],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "reveal_first_file",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "render_shallow_boundary_notice",
+      "source_line": 670,
+      "end_line": 786,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/render.v",
+      "v_symbol": "render_shallow_boundary_notice",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "render_commit_avatar",
+      "source_line": 788,
+      "end_line": 802,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/render.v",
+      "v_symbol": "render_commit_avatar",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "calculate_changed_lines",
+      "source_line": 804,
+      "end_line": 806,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/loading.v",
+      "v_symbol": "calculate_changed_lines",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "open_file_at_head",
+      "source_line": 808,
+      "end_line": 833,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/loading.v",
+      "v_symbol": "open_file_at_head",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "open_file_at_head_action",
+      "source_line": 835,
+      "end_line": 852,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/loading.v",
+      "v_symbol": "open_file_at_head_action",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "render_header",
+      "source_line": 854,
+      "end_line": 1003,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/render.v",
+      "v_symbol": "render_header",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "render_commit_message",
+      "source_line": 1005,
+      "end_line": 1054,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/render.v",
+      "v_symbol": "render_commit_message",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "apply_stash",
+      "source_line": 1056,
+      "end_line": 1081,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/stash.v",
+      "v_symbol": "apply_stash",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "pop_stash",
+      "source_line": 1083,
+      "end_line": 1108,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/stash.v",
+      "v_symbol": "pop_stash",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "remove_stash",
+      "source_line": 1110,
+      "end_line": 1135,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/stash.v",
+      "v_symbol": "remove_stash",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "stash_action",
+      "source_line": 1137,
+      "end_line": 1196,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/stash.v",
+      "v_symbol": "stash_action",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitView",
+      "rust_name": "close_commit_view",
+      "source_line": 1198,
+      "end_line": 1213,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/stash.v",
+      "v_symbol": "close_commit_view",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl language::File for GitBlob",
+      "rust_name": "as_local",
+      "source_line": 1217,
+      "end_line": 1219,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "as_local",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl language::File for GitBlob",
+      "rust_name": "disk_state",
+      "source_line": 1221,
+      "end_line": 1225,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "disk_state",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl language::File for GitBlob",
+      "rust_name": "path_style",
+      "source_line": 1227,
+      "end_line": 1229,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "path_style",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl language::File for GitBlob",
+      "rust_name": "path",
+      "source_line": 1231,
+      "end_line": 1233,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "path",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl language::File for GitBlob",
+      "rust_name": "full_path",
+      "source_line": 1235,
+      "end_line": 1237,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "full_path",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl language::File for GitBlob",
+      "rust_name": "file_name",
+      "source_line": 1239,
+      "end_line": 1241,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "file_name",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl language::File for GitBlob",
+      "rust_name": "worktree_id",
+      "source_line": 1243,
+      "end_line": 1245,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "worktree_id",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl language::File for GitBlob",
+      "rust_name": "to_proto",
+      "source_line": 1247,
+      "end_line": 1249,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "to_proto",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl language::File for GitBlob",
+      "rust_name": "is_private",
+      "source_line": 1251,
+      "end_line": 1253,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "is_private",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl language::File for GitBlob",
+      "rust_name": "can_open",
+      "source_line": 1255,
+      "end_line": 1257,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "can_open",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_buffer",
+      "source_line": 1260,
+      "end_line": 1293,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "build_buffer",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_buffer_diff",
+      "source_line": 1295,
+      "end_line": 1321,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/buffers.v",
+      "v_symbol": "build_buffer_diff",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Focusable for CommitView",
+      "rust_name": "focus_handle",
+      "source_line": 1326,
+      "end_line": 1328,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "focus_handle",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "tab_icon",
+      "source_line": 1334,
+      "end_line": 1336,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "tab_icon",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "tab_content_text",
+      "source_line": 1338,
+      "end_line": 1342,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "tab_content_text",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "tab_tooltip_content",
+      "source_line": 1344,
+      "end_line": 1363,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "tab_tooltip_content",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "to_item_events",
+      "source_line": 1365,
+      "end_line": 1367,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "to_item_events",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "telemetry_event_text",
+      "source_line": 1369,
+      "end_line": 1371,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "telemetry_event_text",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "deactivated",
+      "source_line": 1373,
+      "end_line": 1376,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "deactivated",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "act_as_type",
+      "source_line": 1378,
+      "end_line": 1393,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "act_as_type",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "as_searchable",
+      "source_line": 1395,
+      "end_line": 1397,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "as_searchable",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "for_each_project_item",
+      "source_line": 1399,
+      "end_line": 1405,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "for_each_project_item",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "active_project_path",
+      "source_line": 1407,
+      "end_line": 1409,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "active_project_path",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "set_nav_history",
+      "source_line": 1411,
+      "end_line": 1422,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "set_nav_history",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "navigate",
+      "source_line": 1424,
+      "end_line": 1432,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "navigate",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "added_to_workspace",
+      "source_line": 1434,
+      "end_line": 1443,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "added_to_workspace",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "can_split",
+      "source_line": 1445,
+      "end_line": 1447,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "can_split",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Item for CommitView",
+      "rust_name": "clone_on_split",
+      "source_line": 1449,
+      "end_line": 1528,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "clone_on_split",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Render for CommitView",
+      "rust_name": "render",
+      "source_line": 1532,
+      "end_line": 1548,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/render.v",
+      "v_symbol": "render_view",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl CommitViewToolbar",
+      "rust_name": "new",
+      "source_line": 1556,
+      "end_line": 1558,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "new_toolbar",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Render for CommitViewToolbar",
+      "rust_name": "render",
+      "source_line": 1564,
+      "end_line": 1646,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/render.v",
+      "v_symbol": "render_toolbar",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ToolbarItemView for CommitViewToolbar",
+      "rust_name": "set_active_pane_item",
+      "source_line": 1650,
+      "end_line": 1662,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "set_active_pane_item",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ToolbarItemView for CommitViewToolbar",
+      "rust_name": "pane_focus_update",
+      "source_line": 1664,
+      "end_line": 1670,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/item.v",
+      "v_symbol": "pane_focus_update",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "stash_matches_index",
+      "source_line": 1673,
+      "end_line": 1679,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "commitview/stash.v",
+      "v_symbol": "stash_matches_index",
+      "status": "translated"
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// The zero-based stash index when displaying a stash instead of a regular",
+      "line": 187,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// commit.",
+      "line": 188,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// Restricts the displayed diff to this repository-relative file path.",
+      "line": 190,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// When absent, all files in the commit are displayed.",
+      "line": 191,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// Loads this repository-relative file first, places the cursor at its",
+      "line": 193,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// first excerpt, and reveals its header at the top of the viewport.",
+      "line": 194,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// Other files remain visible in their normal order, subject to",
+      "line": 195,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// `file_filter`.",
+      "line": 196,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// If the file is absent from the displayed diff, normal loading is",
+      "line": 197,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// unchanged.",
+      "line": 198,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// Filter to specific file if requested",
+      "line": 248,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// A view filtered to a single file is opened to look at that file, so keep it expanded.",
+      "line": 363,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// In case there's a file we should scroll to, i.e.,",
+      "line": 369,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// `CommitViewOptions::reveal_file` is set, we'll append that file",
+      "line": 370,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// first and immediately set the scroll anchor to its buffer",
+      "line": 371,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// header.",
+      "line": 372,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// We'll only want to collapse the target file if it is a",
+      "line": 387,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// binary file, otherwise we'll always want it expanded,",
+      "line": 388,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// regardless of the `CommitView` settings.",
+      "line": 389,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// Establish the scroll anchor before inserting files that may",
+      "line": 397,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// end up being sorted before it.",
+      "line": 398,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// Batch the insertion of excerpts and yield between batches, to avoid",
+      "line": 571,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// blocking the main thread when a single file has many hunks.",
+      "line": 572,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// Positions the file's header at the top of the viewport and places the cursor",
+      "line": 610,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// at the start of its first excerpt, without adding a navigation history entry.",
+      "line": 611,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "///",
+      "line": 612,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// The buffer must be the first file inserted into the view, with its header",
+      "line": 613,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// within the initial header-height display rows. Call this before appending",
+      "line": 614,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "/// other files so the scroll anchor preserves its position as they are inserted.",
+      "line": 615,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// Since we're guaranteed that the file we're",
+      "line": 627,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// dealing with is the first one for which excerpts",
+      "line": 628,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// are added, we can constrain our search range to",
+      "line": 629,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// simply",
+      "line": 630,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// `DisplayRow(0)..DisplayRow(header_height)`, as",
+      "line": 631,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// the block should always be found within that.",
+      "line": 632,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// The excerpt's anchor points to its first text line, below the file header.",
+      "line": 655,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// Scrolling to that anchor alone would leave the header above the viewport.",
+      "line": 656,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "//",
+      "line": 657,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// As such, we use the difference between the header and text display rows as an",
+      "line": 658,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// offset so the viewport starts at the header while following the text anchor",
+      "line": 659,
+      "v_file": "commitview/source_comments.v"
+    },
+    {
+      "text": "// as other files might be inserted before it.",
+      "line": 660,
+      "v_file": "commitview/source_comments.v"
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1680
+    }
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1681,
+      "end_line": 2269
+    }
+  ]
+}

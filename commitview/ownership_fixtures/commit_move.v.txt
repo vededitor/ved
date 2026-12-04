@@ -1,0 +1,11 @@
+module main
+import commitview
+fn main() {
+	mut context := commitview.runtime(commitview.Project{})
+	owner := commitview.backend(commitview.Backend{})
+	repository := commitview.share(commitview.Repository{})
+	commit := commitview.CommitDetails{sha: 'abcdef'.repeat(3), message: 'message'.repeat(3)}
+	first := commitview.new_view(commit, commitview.CommitDiff{}, repository.clone(), context.project.clone(), commitview.CommitViewOptions{}, owner.clone(), mut context)
+	second := commitview.new_view(commit, commitview.CommitDiff{}, repository, context.project.clone(), commitview.CommitViewOptions{}, owner, mut context) // expected-error: use of moved value
+	assert *first.commit_sha() == *second.commit_sha()
+}

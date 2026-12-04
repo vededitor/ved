@@ -1,0 +1,15 @@
+module main
+import commitview
+import sync.arc
+fn retained() arc.Arc[commitview.CommitDetails] {
+	mut context := commitview.runtime(commitview.Project{})
+	view := commitview.new_view(commitview.CommitDetails{sha: 'abcdef'.repeat(3)}, commitview.CommitDiff{}, commitview.share(commitview.Repository{}), context.project.clone(), commitview.CommitViewOptions{}, commitview.backend(commitview.Backend{}), mut context)
+	return view.core.get().commit.clone()
+}
+fn main() {
+	owner := retained()
+	assert owner.get().sha == 'abcdefabcdefabcdef'
+	blob := commitview.git_blob('file.rs'.to_owned(), 1, false, false, 'sha - file.rs'.to_owned())
+	retained_blob := blob.clone()
+	assert *blob.file_name() == *retained_blob.file_name()
+}

@@ -1,0 +1,8 @@
+module main
+import commitview
+fn escaped() &string {
+	mut context := commitview.runtime(commitview.Project{})
+	view := commitview.new_view(commitview.CommitDetails{sha: 'abcdef'.repeat(3)}, commitview.CommitDiff{}, commitview.share(commitview.Repository{}), context.project.clone(), commitview.CommitViewOptions{}, commitview.backend(commitview.Backend{}), mut context)
+	return view.commit_sha() // expected-error: cannot return
+}
+fn main() { _ = escaped() }
