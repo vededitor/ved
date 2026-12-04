@@ -13,26 +13,67 @@
     ".|@vlib|@vmodules"
   ],
   "selected_modules": [
-    "formatprompt"
+    "acpmention",
+    "shellcommandparser"
   ],
   "positive_controls": true,
   "results": [
     {
-      "case": "formatprompt_move",
-      "module": "formatprompt",
-      "fixture": "tests/top200_batch_ownership/formatprompt_move.v.txt",
-      "source_sha256": "0711e2ffff6e713949babfa55f96a9a0cbf161da5d595b9a4f03adcf0cacfd55",
-      "module_sha256": "69630f0583c60bb34e3c71007f9930ec34f2195e75c3558b8e20739fcebbc09c",
-      "expected_line": 11,
+      "case": "shellcommandparser_move",
+      "module": "shellcommandparser",
+      "fixture": "tests/top200_batch_ownership/shellcommandparser_move.v.txt",
+      "source_sha256": "46a505972ff865edb6fc1e286ab3aaa42c4712a2592ed8a2fd3404e125fc69dc",
+      "module_sha256": "d6460c2a9e6c955314b8836a9a8f0ac630c535cef06f158ade69b3e33a34f178",
+      "expected_line": 7,
       "expected_diagnostic": "use of moved value",
       "positive_control_exit_code": 0,
       "passed": true,
       "exit_code": 1,
       "diagnostics": [
         {
-          "file": "build/top200_batch_ownership/formatprompt_move.v",
-          "line": 11,
-          "message": "use of moved value: `state`; move occurs because `state` has type `arc.Arc[formatprompt.AppState]`, which does not implement `Copy`; value moved into function `formatprompt.run_format_prompt`; consider cloning the value"
+          "file": "build/top200_batch_ownership/shellcommandparser_move.v",
+          "line": 7,
+          "message": "use of moved value: `program`; move occurs because `program` has type `shellcommandparser.Program`, which does not implement `Copy`; value moved to `moved`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "acpmention_move",
+      "module": "acpmention",
+      "fixture": "tests/top200_batch_ownership/acpmention_move.v.txt",
+      "source_sha256": "6e65ba058d237830c3a780f7261fbc4c74b8682422588a6335306c949febb223",
+      "module_sha256": "de4472a90fc7c2e99da88c9e3b8dfbc7215642f2996f2f4aefc2e8bb24723511",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/acpmention_move.v",
+          "line": 7,
+          "message": "use of moved value: `mention`; move occurs because `mention` has type `acpmention.MentionUri`, which does not implement `Copy`; value moved to `moved`; consider cloning the value"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "case": "acpmention_path_escape",
+      "module": "acpmention",
+      "fixture": "tests/top200_batch_ownership/acpmention_path_escape.v.txt",
+      "source_sha256": "86633a1c6742ee78814c925d834f243937d63dd5abae95cec172cdc6670c79c0",
+      "module_sha256": "de4472a90fc7c2e99da88c9e3b8dfbc7215642f2996f2f4aefc2e8bb24723511",
+      "expected_line": 7,
+      "expected_diagnostic": "cannot return (?:a )?reference to local storage|cannot return.*local (?:storage|variable|value)|does not live long enough|reference .*outlive",
+      "positive_control_exit_code": 0,
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "build/top200_batch_ownership/acpmention_path_escape.v",
+          "line": 7,
+          "message": "cannot return a reference to local storage `mention`"
         }
       ],
       "status": "passed"
@@ -40,14 +81,12 @@
   ],
   "all_selected_passed": true,
   "retained_current_results": [
-    "acpmention_move",
-    "acpmention_path_escape",
     "defaultcolors_move",
     "editreversal_move",
+    "formatprompt_move",
     "golang_move",
     "linewrapper_fragment_escape",
     "linewrapper_move",
-    "shellcommandparser_move",
     "textline_cursor_escape",
     "textline_move",
     "typescriptlang_move",
@@ -159,7 +198,7 @@
       "module": "shellcommandparser",
       "fixture": "tests/top200_batch_ownership/shellcommandparser_move.v.txt",
       "source_sha256": "46a505972ff865edb6fc1e286ab3aaa42c4712a2592ed8a2fd3404e125fc69dc",
-      "module_sha256": "007e712ff8b58d36c630c2af4da97592bc32391f9bffefeb55612e5645bc98cd",
+      "module_sha256": "d6460c2a9e6c955314b8836a9a8f0ac630c535cef06f158ade69b3e33a34f178",
       "expected_line": 7,
       "expected_diagnostic": "use of moved value",
       "positive_control_exit_code": 0,
@@ -199,7 +238,7 @@
       "module": "acpmention",
       "fixture": "tests/top200_batch_ownership/acpmention_move.v.txt",
       "source_sha256": "6e65ba058d237830c3a780f7261fbc4c74b8682422588a6335306c949febb223",
-      "module_sha256": "4222d74ce7c8ee0b8f44a4873dbf2fcaa73e926a3bfb9ec42999ada938fc07fe",
+      "module_sha256": "de4472a90fc7c2e99da88c9e3b8dfbc7215642f2996f2f4aefc2e8bb24723511",
       "expected_line": 7,
       "expected_diagnostic": "use of moved value",
       "positive_control_exit_code": 0,
@@ -299,7 +338,7 @@
       "module": "acpmention",
       "fixture": "tests/top200_batch_ownership/acpmention_path_escape.v.txt",
       "source_sha256": "86633a1c6742ee78814c925d834f243937d63dd5abae95cec172cdc6670c79c0",
-      "module_sha256": "4222d74ce7c8ee0b8f44a4873dbf2fcaa73e926a3bfb9ec42999ada938fc07fe",
+      "module_sha256": "de4472a90fc7c2e99da88c9e3b8dfbc7215642f2996f2f4aefc2e8bb24723511",
       "expected_line": 7,
       "expected_diagnostic": "cannot return (?:a )?reference to local storage|cannot return.*local (?:storage|variable|value)|does not live long enough|reference .*outlive",
       "positive_control_exit_code": 0,

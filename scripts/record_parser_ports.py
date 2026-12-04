@@ -64,7 +64,7 @@ def main():
             comments.append("")
             ledger.append({"marker": marker, "source_line": comment["line"], "text": comment["text"],
                            "v_file": f"{module}/source_comments.v"})
-        (module_root / "source_comments.v").write_text("\n".join(comments) + "\n")
+        (module_root / "source_comments.v").write_text("\n".join(comments).rstrip("\n") + "\n")
         write_json(ROOT / "docs" / (stem + "_source_inventory.json"), source)
         write_json(ROOT / "docs" / (stem + "_translation_map.json"), {
             "commit": REVISION, "source": relative, "module": module, "rank": rank,
