@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import workspacecontent
+fn consume(value workspacecontent.WorkspaceSettingsContent) { drop_owned(value) }
+fn main() {
+    value := workspacecontent.WorkspaceSettingsContent{window_title_format: ?string('owned')}
+    consume(value)
+    println(value.to_json()) // expected: use of moved value
+}

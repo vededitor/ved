@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import workspacecontent
+fn main() {
+    source := '{"confirm_quit":true}'
+    result := workspacecontent.parse_workspace_settings_content(&source)
+    value := result.into_value() or { panic('missing settings') }
+    println(value.to_json())
+    println(result.issues.len) // expected: use of moved value
+}

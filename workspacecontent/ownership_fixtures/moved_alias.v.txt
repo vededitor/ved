@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import workspacecontent
+fn consume(value workspacecontent.CommandAliasTarget) { drop_owned(value) }
+fn main() {
+    value := workspacecontent.new_command_alias('test::Action')
+    consume(value)
+    println(value.value) // expected: use of moved value
+}

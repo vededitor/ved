@@ -1,0 +1,2064 @@
+{
+  "rank": 397,
+  "module": "workspacecontent",
+  "source_path": "crates/settings_content/src/workspace.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "ff17532f57d6be3d841c624943e06c09bbe19888",
+  "production_ranges": [
+    [
+      1,
+      1224
+    ]
+  ],
+  "excluded_inline_test_modules": [],
+  "functions": [
+    {
+      "source_line": 451,
+      "rust": "should_close",
+      "file": "workspacecontent/behavior.v",
+      "symbols": [
+        "should_close"
+      ]
+    },
+    {
+      "source_line": 618,
+      "rust": "should_show",
+      "file": "workspacecontent/behavior.v",
+      "symbols": [
+        "should_show"
+      ]
+    },
+    {
+      "source_line": 656,
+      "rust": "should_save_on_close",
+      "file": "workspacecontent/behavior.v",
+      "symbols": [
+        "should_save_on_close"
+      ]
+    },
+    {
+      "source_line": 794,
+      "rust": "is_quit_app",
+      "file": "workspacecontent/behavior.v",
+      "symbols": [
+        "is_quit_app"
+      ]
+    },
+    {
+      "source_line": 999,
+      "rust": "shows_chevron",
+      "file": "workspacecontent/behavior.v",
+      "symbols": [
+        "shows_chevron"
+      ]
+    },
+    {
+      "source_line": 1003,
+      "rust": "shows_icon",
+      "file": "workspacecontent/behavior.v",
+      "symbols": [
+        "shows_icon"
+      ]
+    },
+    {
+      "source_line": 1070,
+      "rust": "from",
+      "file": "workspacecontent/behavior.v",
+      "symbols": [
+        "to_sort_mode"
+      ]
+    },
+    {
+      "source_line": 1080,
+      "rust": "from",
+      "file": "workspacecontent/behavior.v",
+      "symbols": [
+        "to_sort_order"
+      ]
+    },
+    {
+      "source_line": 1144,
+      "rust": "enabled",
+      "file": "workspacecontent/behavior.v",
+      "symbols": [
+        "enabled"
+      ]
+    },
+    {
+      "source_line": 1149,
+      "rust": "use_tree_sitter",
+      "file": "workspacecontent/behavior.v",
+      "symbols": [
+        "use_tree_sitter"
+      ]
+    },
+    {
+      "source_line": 1180,
+      "rust": "enabled",
+      "file": "workspacecontent/behavior.v",
+      "symbols": [
+        "enabled"
+      ]
+    },
+    {
+      "source_line": 1213,
+      "rust": "lsp_enabled",
+      "file": "workspacecontent/behavior.v",
+      "symbols": [
+        "lsp_enabled"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 16,
+      "text": "/// Active pane styling settings."
+    },
+    {
+      "source_line": 18,
+      "text": "/// The text rendering mode to use."
+    },
+    {
+      "source_line": 19,
+      "text": "///"
+    },
+    {
+      "source_line": 20,
+      "text": "/// Default: platform_default"
+    },
+    {
+      "source_line": 22,
+      "text": "/// Whether to render windows using the Display P3 color space (macOS only)."
+    },
+    {
+      "source_line": 23,
+      "text": "///"
+    },
+    {
+      "source_line": 24,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 26,
+      "text": "/// Layout mode for the bottom dock"
+    },
+    {
+      "source_line": 27,
+      "text": "///"
+    },
+    {
+      "source_line": 28,
+      "text": "/// Default: contained"
+    },
+    {
+      "source_line": 30,
+      "text": "/// Direction to split horizontally."
+    },
+    {
+      "source_line": 31,
+      "text": "///"
+    },
+    {
+      "source_line": 32,
+      "text": "/// Default: \"down\""
+    },
+    {
+      "source_line": 34,
+      "text": "/// Direction to split vertically."
+    },
+    {
+      "source_line": 35,
+      "text": "///"
+    },
+    {
+      "source_line": 36,
+      "text": "/// Default: \"right\""
+    },
+    {
+      "source_line": 38,
+      "text": "/// Centered layout related settings."
+    },
+    {
+      "source_line": 40,
+      "text": "/// Whether or not to prompt the user to confirm before closing the application."
+    },
+    {
+      "source_line": 41,
+      "text": "///"
+    },
+    {
+      "source_line": 42,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 44,
+      "text": "/// Whether or not to show the call status icon in the status bar."
+    },
+    {
+      "source_line": 45,
+      "text": "///"
+    },
+    {
+      "source_line": 46,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 48,
+      "text": "/// When to automatically save edited buffers."
+    },
+    {
+      "source_line": 49,
+      "text": "///"
+    },
+    {
+      "source_line": 50,
+      "text": "/// Default: off"
+    },
+    {
+      "source_line": 52,
+      "text": "/// Controls previous session restoration in freshly launched Zed instance."
+    },
+    {
+      "source_line": 53,
+      "text": "/// Values: empty_tab, last_workspace, last_session, launchpad"
+    },
+    {
+      "source_line": 54,
+      "text": "/// Default: last_session"
+    },
+    {
+      "source_line": 56,
+      "text": "/// The default behavior when opening paths from the CLI without"
+    },
+    {
+      "source_line": 57,
+      "text": "/// an explicit `-e` or `-n` flag."
+    },
+    {
+      "source_line": 58,
+      "text": "///"
+    },
+    {
+      "source_line": 59,
+      "text": "/// Default: existing_window"
+    },
+    {
+      "source_line": 61,
+      "text": "/// The default behavior when opening projects from the UI."
+    },
+    {
+      "source_line": 62,
+      "text": "///"
+    },
+    {
+      "source_line": 63,
+      "text": "/// Default: existing_window"
+    },
+    {
+      "source_line": 65,
+      "text": "/// Whether to attempt to restore previous file's state when opening it again."
+    },
+    {
+      "source_line": 66,
+      "text": "/// The state is stored per pane."
+    },
+    {
+      "source_line": 67,
+      "text": "/// When disabled, defaults are applied instead of the state restoration."
+    },
+    {
+      "source_line": 68,
+      "text": "///"
+    },
+    {
+      "source_line": 69,
+      "text": "/// E.g. for editors, selections, folds and scroll positions are restored, if the same file is closed and, later, opened again in the same pane."
+    },
+    {
+      "source_line": 70,
+      "text": "/// When disabled, a single selection in the very beginning of the file, zero scroll position and no folds state is used as a default."
+    },
+    {
+      "source_line": 71,
+      "text": "///"
+    },
+    {
+      "source_line": 72,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 74,
+      "text": "/// Whether to reveal an already open file in an existing pane instead of opening it in the active pane."
+    },
+    {
+      "source_line": 75,
+      "text": "///"
+    },
+    {
+      "source_line": 76,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 78,
+      "text": "/// The size of the workspace split drop targets on the outer edges."
+    },
+    {
+      "source_line": 79,
+      "text": "/// Given as a fraction that will be multiplied by the smaller dimension of the workspace."
+    },
+    {
+      "source_line": 80,
+      "text": "///"
+    },
+    {
+      "source_line": 81,
+      "text": "/// Default: `0.2` (20% of the smaller dimension of the workspace)"
+    },
+    {
+      "source_line": 84,
+      "text": "/// Whether to close the window when using 'close active item' on a workspace with no tabs"
+    },
+    {
+      "source_line": 85,
+      "text": "///"
+    },
+    {
+      "source_line": 86,
+      "text": "/// Default: auto (\"on\" on macOS, \"off\" otherwise)"
+    },
+    {
+      "source_line": 88,
+      "text": "/// Whether to optimize Zed's interface for assistive technology such as"
+    },
+    {
+      "source_line": 89,
+      "text": "/// screen readers."
+    },
+    {
+      "source_line": 90,
+      "text": "///"
+    },
+    {
+      "source_line": 91,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 93,
+      "text": "/// Whether to use the system provided dialogs for Open and Save As."
+    },
+    {
+      "source_line": 94,
+      "text": "/// When set to false, Zed will use the built-in keyboard-first pickers."
+    },
+    {
+      "source_line": 95,
+      "text": "///"
+    },
+    {
+      "source_line": 96,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 98,
+      "text": "/// Whether to use the system provided prompts."
+    },
+    {
+      "source_line": 99,
+      "text": "/// When set to false, Zed will use the built-in prompts."
+    },
+    {
+      "source_line": 100,
+      "text": "/// Note that this setting has no effect on Linux, where Zed will always"
+    },
+    {
+      "source_line": 101,
+      "text": "/// use the built-in prompts."
+    },
+    {
+      "source_line": 102,
+      "text": "///"
+    },
+    {
+      "source_line": 103,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 105,
+      "text": "/// Aliases for the command palette. When you type a key in this map,"
+    },
+    {
+      "source_line": 106,
+      "text": "/// it will be assumed to equal the value."
+    },
+    {
+      "source_line": 107,
+      "text": "///"
+    },
+    {
+      "source_line": 108,
+      "text": "/// Default: {}"
+    },
+    {
+      "source_line": 111,
+      "text": "/// Maximum open tabs in a pane. Will not close an unsaved"
+    },
+    {
+      "source_line": 112,
+      "text": "/// tab. Set to `None` for unlimited tabs."
+    },
+    {
+      "source_line": 113,
+      "text": "///"
+    },
+    {
+      "source_line": 114,
+      "text": "/// Default: none"
+    },
+    {
+      "source_line": 116,
+      "text": "/// What to show when opening a new window."
+    },
+    {
+      "source_line": 117,
+      "text": "/// Values: empty_tab, launchpad, readme"
+    },
+    {
+      "source_line": 118,
+      "text": "/// Default: launchpad"
+    },
+    {
+      "source_line": 120,
+      "text": "/// What to do when the last window is closed"
+    },
+    {
+      "source_line": 121,
+      "text": "///"
+    },
+    {
+      "source_line": 122,
+      "text": "/// Default: auto (nothing on macOS, \"app quit\" otherwise)"
+    },
+    {
+      "source_line": 124,
+      "text": "/// Whether to resize all the panels in a dock when resizing the dock."
+    },
+    {
+      "source_line": 125,
+      "text": "///"
+    },
+    {
+      "source_line": 126,
+      "text": "/// Default: [\"left\"]"
+    },
+    {
+      "source_line": 128,
+      "text": "/// Whether to automatically close files that have been deleted on disk."
+    },
+    {
+      "source_line": 129,
+      "text": "///"
+    },
+    {
+      "source_line": 130,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 132,
+      "text": "/// Whether to allow windows to tab together based on the user's tabbing preference (macOS only)."
+    },
+    {
+      "source_line": 133,
+      "text": "///"
+    },
+    {
+      "source_line": 134,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 136,
+      "text": "/// Which fullscreen mode the `zed::ToggleFullScreen` action enters (macOS only)."
+    },
+    {
+      "source_line": 137,
+      "text": "///"
+    },
+    {
+      "source_line": 138,
+      "text": "/// Default: native"
+    },
+    {
+      "source_line": 140,
+      "text": "/// Whether to show padding for zoomed panels."
+    },
+    {
+      "source_line": 141,
+      "text": "/// When enabled, zoomed bottom panels will have some top padding,"
+    },
+    {
+      "source_line": 142,
+      "text": "/// while zoomed left/right panels will have padding to the right/left (respectively)."
+    },
+    {
+      "source_line": 143,
+      "text": "///"
+    },
+    {
+      "source_line": 144,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 146,
+      "text": "/// Whether invoking a panel's `ToggleFocus` action while the panel is"
+    },
+    {
+      "source_line": 147,
+      "text": "/// already focused closes the panel, instead of just moving focus back"
+    },
+    {
+      "source_line": 148,
+      "text": "/// to the editor. This only applies to a panel's focus-toggle action, not"
+    },
+    {
+      "source_line": 149,
+      "text": "/// to its regular visibility-toggle action."
+    },
+    {
+      "source_line": 150,
+      "text": "///"
+    },
+    {
+      "source_line": 151,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 153,
+      "text": "/// Window title template."
+    },
+    {
+      "source_line": 154,
+      "text": "///"
+    },
+    {
+      "source_line": 155,
+      "text": "/// Available variables are `${projectName}`, `${fileName}`,"
+    },
+    {
+      "source_line": 156,
+      "text": "/// `${filePath}`, `${relativePath}`, `${fileStem}`, `${remoteName}`,"
+    },
+    {
+      "source_line": 157,
+      "text": "/// `${remoteHost}`, `${appName}`, `${branch}`,"
+    },
+    {
+      "source_line": 158,
+      "text": "/// and `${separator}`."
+    },
+    {
+      "source_line": 159,
+      "text": "/// `${separator}` is omitted when adjacent variables are empty,"
+    },
+    {
+      "source_line": 160,
+      "text": "/// but literal text is preserved."
+    },
+    {
+      "source_line": 161,
+      "text": "/// The collaboration indicator, when present, is appended after the"
+    },
+    {
+      "source_line": 162,
+      "text": "/// rendered template."
+    },
+    {
+      "source_line": 163,
+      "text": "/// If the template renders to nothing, the default template is used instead."
+    },
+    {
+      "source_line": 164,
+      "text": "///"
+    },
+    {
+      "source_line": 165,
+      "text": "/// Default: `${projectName}${separator}${fileName}`"
+    },
+    {
+      "source_line": 167,
+      "text": "/// String substituted for `${separator}` in the window title format."
+    },
+    {
+      "source_line": 168,
+      "text": "/// Include any surrounding whitespace in the value."
+    },
+    {
+      "source_line": 169,
+      "text": "///"
+    },
+    {
+      "source_line": 170,
+      "text": "/// Default: ` — `"
+    },
+    {
+      "source_line": 172,
+      "text": "/// Controls whether Zed or the window manager or compositor draws window decorations on Linux."
+    },
+    {
+      "source_line": 173,
+      "text": "///"
+    },
+    {
+      "source_line": 174,
+      "text": "/// Default: client"
+    },
+    {
+      "source_line": 176,
+      "text": "/// Whether the focused panel follows the mouse location"
+    },
+    {
+      "source_line": 177,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 184,
+      "text": "/// Whether to show the Git file status on a tab item."
+    },
+    {
+      "source_line": 185,
+      "text": "///"
+    },
+    {
+      "source_line": 186,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 188,
+      "text": "/// Position of the close button in a tab."
+    },
+    {
+      "source_line": 189,
+      "text": "///"
+    },
+    {
+      "source_line": 190,
+      "text": "/// Default: right"
+    },
+    {
+      "source_line": 192,
+      "text": "/// Whether to show the file icon for a tab."
+    },
+    {
+      "source_line": 193,
+      "text": "///"
+    },
+    {
+      "source_line": 194,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 196,
+      "text": "/// What to do after closing the current tab."
+    },
+    {
+      "source_line": 197,
+      "text": "///"
+    },
+    {
+      "source_line": 198,
+      "text": "/// Default: history"
+    },
+    {
+      "source_line": 200,
+      "text": "/// Which files containing diagnostic errors/warnings to mark in the tabs."
+    },
+    {
+      "source_line": 201,
+      "text": "/// This setting can take the following three values:"
+    },
+    {
+      "source_line": 202,
+      "text": "///"
+    },
+    {
+      "source_line": 203,
+      "text": "/// Default: off"
+    },
+    {
+      "source_line": 205,
+      "text": "/// When to show the close button on tabs."
+    },
+    {
+      "source_line": 206,
+      "text": "///"
+    },
+    {
+      "source_line": 207,
+      "text": "/// Default: hover"
+    },
+    {
+      "source_line": 214,
+      "text": "/// Whether to show opened editors as preview tabs."
+    },
+    {
+      "source_line": 215,
+      "text": "/// Preview tabs do not stay open, are reused until explicitly set to be kept open opened (via double-click or editing) and show file names in italic."
+    },
+    {
+      "source_line": 216,
+      "text": "///"
+    },
+    {
+      "source_line": 217,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 219,
+      "text": "/// Whether to open tabs in preview mode when opened from the project panel"
+    },
+    {
+      "source_line": 220,
+      "text": "/// with a single click or the `project_panel::Open` action."
+    },
+    {
+      "source_line": 221,
+      "text": "///"
+    },
+    {
+      "source_line": 222,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 224,
+      "text": "/// Whether to open tabs in preview mode when selected from the file finder."
+    },
+    {
+      "source_line": 225,
+      "text": "///"
+    },
+    {
+      "source_line": 226,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 228,
+      "text": "/// Whether to open tabs in preview mode when opened from a multibuffer."
+    },
+    {
+      "source_line": 229,
+      "text": "///"
+    },
+    {
+      "source_line": 230,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 232,
+      "text": "/// Whether to open tabs in preview mode when code navigation is used to open a multibuffer."
+    },
+    {
+      "source_line": 233,
+      "text": "///"
+    },
+    {
+      "source_line": 234,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 236,
+      "text": "/// Whether to open tabs in preview mode when code navigation is used to open a single file."
+    },
+    {
+      "source_line": 237,
+      "text": "///"
+    },
+    {
+      "source_line": 238,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 240,
+      "text": "/// Whether to keep tabs in preview mode when code navigation is used to navigate away from them."
+    },
+    {
+      "source_line": 241,
+      "text": "/// If `enable_preview_file_from_code_navigation` or `enable_preview_multibuffer_from_code_navigation` is also true, the new tab may replace the existing one."
+    },
+    {
+      "source_line": 242,
+      "text": "///"
+    },
+    {
+      "source_line": 243,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 335,
+      "text": "/// Size of the border surrounding the active pane."
+    },
+    {
+      "source_line": 336,
+      "text": "/// When set to 0, the active pane doesn't have any border."
+    },
+    {
+      "source_line": 337,
+      "text": "/// The border is drawn inset."
+    },
+    {
+      "source_line": 338,
+      "text": "///"
+    },
+    {
+      "source_line": 339,
+      "text": "/// Default: `0.0`"
+    },
+    {
+      "source_line": 341,
+      "text": "/// Opacity of inactive panels."
+    },
+    {
+      "source_line": 342,
+      "text": "/// When set to 1.0, the inactive panes have the same opacity as the active one."
+    },
+    {
+      "source_line": 343,
+      "text": "/// If set to 0, the inactive panes content will not be visible at all."
+    },
+    {
+      "source_line": 344,
+      "text": "/// Values are clamped to the [0.0, 1.0] range."
+    },
+    {
+      "source_line": 345,
+      "text": "///"
+    },
+    {
+      "source_line": 346,
+      "text": "/// Default: `1.0`"
+    },
+    {
+      "source_line": 366,
+      "text": "/// Contained between the left and right docks"
+    },
+    {
+      "source_line": 369,
+      "text": "/// Takes up the full width of the window"
+    },
+    {
+      "source_line": 371,
+      "text": "/// Extends under the left dock while snapping to the right dock"
+    },
+    {
+      "source_line": 373,
+      "text": "/// Extends under the right dock while snapping to the left dock"
+    },
+    {
+      "source_line": 392,
+      "text": "/// Use macOS's native fullscreen, which moves the window into its own"
+    },
+    {
+      "source_line": 393,
+      "text": "/// Mission Control space."
+    },
+    {
+      "source_line": 396,
+      "text": "/// Resize the window to cover the entire screen, including the menu bar and,"
+    },
+    {
+      "source_line": 397,
+      "text": "/// on notched displays, the area around the notch."
+    },
+    {
+      "source_line": 401,
+      "text": "/// Configures what draws Zed's window decorations on Linux."
+    },
+    {
+      "source_line": 402,
+      "text": "/// This setting has no effect on other platforms."
+    },
+    {
+      "source_line": 418,
+      "text": "/// Zed draws its own window decorations/titlebar (client-side decoration)."
+    },
+    {
+      "source_line": 421,
+      "text": "/// The window manager or compositor draws the server-side window"
+    },
+    {
+      "source_line": 422,
+      "text": "/// decorations (not supported by GNOME Wayland)."
+    },
+    {
+      "source_line": 441,
+      "text": "/// Match platform conventions by default, so \"on\" on macOS and \"off\" everywhere else"
+    },
+    {
+      "source_line": 444,
+      "text": "/// Close the window when there are no tabs"
+    },
+    {
+      "source_line": 446,
+      "text": "/// Leave the window open when there are no tabs"
+    },
+    {
+      "source_line": 476,
+      "text": "/// Open directories as a new workspace in the current Zed window's sidebar."
+    },
+    {
+      "source_line": 480,
+      "text": "/// Open paths in a new window unless they are subpaths of an existing project."
+    },
+    {
+      "source_line": 501,
+      "text": "/// Open projects in the current Zed window."
+    },
+    {
+      "source_line": 505,
+      "text": "/// Open projects in a new window."
+    },
+    {
+      "source_line": 526,
+      "text": "/// Always start with an empty editor tab"
+    },
+    {
+      "source_line": 529,
+      "text": "/// Restore the workspace that was closed last."
+    },
+    {
+      "source_line": 531,
+      "text": "/// Restore all workspaces that were open when quitting Zed."
+    },
+    {
+      "source_line": 534,
+      "text": "/// Show the launchpad with recent projects (no tabs)."
+    },
+    {
+      "source_line": 541,
+      "text": "/// Whether or not to show the tab bar in the editor."
+    },
+    {
+      "source_line": 542,
+      "text": "///"
+    },
+    {
+      "source_line": 543,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 545,
+      "text": "/// Whether or not to show the navigation history buttons in the tab bar."
+    },
+    {
+      "source_line": 546,
+      "text": "///"
+    },
+    {
+      "source_line": 547,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 549,
+      "text": "/// Whether or not to show the tab bar buttons."
+    },
+    {
+      "source_line": 550,
+      "text": "///"
+    },
+    {
+      "source_line": 551,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 553,
+      "text": "/// Whether or not to show pinned tabs in a separate row."
+    },
+    {
+      "source_line": 554,
+      "text": "/// When enabled, pinned tabs appear in a top row and unpinned tabs in a bottom row."
+    },
+    {
+      "source_line": 555,
+      "text": "///"
+    },
+    {
+      "source_line": 556,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 563,
+      "text": "/// Whether to show the status bar."
+    },
+    {
+      "source_line": 564,
+      "text": "///"
+    },
+    {
+      "source_line": 565,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 568,
+      "text": "/// Whether to show the name of the active file in the status bar."
+    },
+    {
+      "source_line": 569,
+      "text": "///"
+    },
+    {
+      "source_line": 570,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 572,
+      "text": "/// Whether to display the active language button in the status bar."
+    },
+    {
+      "source_line": 573,
+      "text": "///"
+    },
+    {
+      "source_line": 574,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 576,
+      "text": "/// Whether to show the cursor position button in the status bar."
+    },
+    {
+      "source_line": 577,
+      "text": "///"
+    },
+    {
+      "source_line": 578,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 580,
+      "text": "/// Whether to show active line endings button in the status bar."
+    },
+    {
+      "source_line": 581,
+      "text": "///"
+    },
+    {
+      "source_line": 582,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 584,
+      "text": "/// Whether to show the active encoding button in the status bar."
+    },
+    {
+      "source_line": 585,
+      "text": "///"
+    },
+    {
+      "source_line": 586,
+      "text": "/// Default: non_utf8"
+    },
+    {
+      "source_line": 588,
+      "text": "/// Whether to show an indicator while multi-stroke input is pending."
+    },
+    {
+      "source_line": 589,
+      "text": "/// If the input has a timeout, a countdown is shown and hovering the indicator pauses it."
+    },
+    {
+      "source_line": 590,
+      "text": "/// Its binding preview popover is disabled when the which-key popup is enabled."
+    },
+    {
+      "source_line": 591,
+      "text": "///"
+    },
+    {
+      "source_line": 592,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 645,
+      "text": "/// Disable autosave."
+    },
+    {
+      "source_line": 647,
+      "text": "/// Save after inactivity period of `milliseconds`."
+    },
+    {
+      "source_line": 649,
+      "text": "/// Autosave when focus changes."
+    },
+    {
+      "source_line": 651,
+      "text": "/// Autosave when the active window changes."
+    },
+    {
+      "source_line": 708,
+      "text": "/// The relative width of the left padding of the central pane from the"
+    },
+    {
+      "source_line": 709,
+      "text": "/// workspace when the centered layout is used."
+    },
+    {
+      "source_line": 710,
+      "text": "///"
+    },
+    {
+      "source_line": 711,
+      "text": "/// Default: 0.2"
+    },
+    {
+      "source_line": 713,
+      "text": "// The relative width of the right padding of the central pane from the"
+    },
+    {
+      "source_line": 714,
+      "text": "// workspace when the centered layout is used."
+    },
+    {
+      "source_line": 715,
+      "text": "///"
+    },
+    {
+      "source_line": 716,
+      "text": "/// Default: 0.2"
+    },
+    {
+      "source_line": 736,
+      "text": "/// Show an empty untitled buffer when opening a new window"
+    },
+    {
+      "source_line": 738,
+      "text": "/// Show the launchpad with recent projects when opening a new window"
+    },
+    {
+      "source_line": 741,
+      "text": "/// Open a root-level README in a preview tab when opening a project with no open items."
+    },
+    {
+      "source_line": 742,
+      "text": "/// Leave the pane empty if no README is found."
+    },
+    {
+      "source_line": 761,
+      "text": "/// Match platform conventions by default, so don't quit on macOS, and quit on other platforms"
+    },
+    {
+      "source_line": 764,
+      "text": "/// Quit the application the last window is closed"
+    },
+    {
+      "source_line": 784,
+      "text": "/// Use platform default behavior."
+    },
+    {
+      "source_line": 787,
+      "text": "/// Use subpixel (ClearType-style) text rendering."
+    },
+    {
+      "source_line": 789,
+      "text": "/// Use grayscale text rendering."
+    },
+    {
+      "source_line": 805,
+      "text": "/// Whether to automatically open newly created files in the editor."
+    },
+    {
+      "source_line": 806,
+      "text": "///"
+    },
+    {
+      "source_line": 807,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 809,
+      "text": "/// Whether to automatically open files after pasting or duplicating them."
+    },
+    {
+      "source_line": 810,
+      "text": "///"
+    },
+    {
+      "source_line": 811,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 813,
+      "text": "/// Whether to automatically open files dropped from external sources."
+    },
+    {
+      "source_line": 814,
+      "text": "///"
+    },
+    {
+      "source_line": 815,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 822,
+      "text": "/// Whether to show the project panel button in the status bar."
+    },
+    {
+      "source_line": 823,
+      "text": "///"
+    },
+    {
+      "source_line": 824,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 826,
+      "text": "/// Whether to hide gitignore files in the project panel."
+    },
+    {
+      "source_line": 827,
+      "text": "///"
+    },
+    {
+      "source_line": 828,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 830,
+      "text": "/// Customize default width (in pixels) taken by project panel"
+    },
+    {
+      "source_line": 831,
+      "text": "///"
+    },
+    {
+      "source_line": 832,
+      "text": "/// Default: 240"
+    },
+    {
+      "source_line": 834,
+      "text": "/// The position of project panel"
+    },
+    {
+      "source_line": 835,
+      "text": "///"
+    },
+    {
+      "source_line": 836,
+      "text": "/// Default: right (Agentic layout), left (Classic layout)"
+    },
+    {
+      "source_line": 838,
+      "text": "// TODO"
+    },
+    {
+      "source_line": 840,
+      "text": "/// Spacing between worktree entries in the project panel."
+    },
+    {
+      "source_line": 841,
+      "text": "///"
+    },
+    {
+      "source_line": 842,
+      "text": "/// Default: comfortable"
+    },
+    {
+      "source_line": 844,
+      "text": "/// Whether to show file icons in the project panel."
+    },
+    {
+      "source_line": 845,
+      "text": "///"
+    },
+    {
+      "source_line": 846,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 848,
+      "text": "/// What to show for directories in the project panel."
+    },
+    {
+      "source_line": 849,
+      "text": "///"
+    },
+    {
+      "source_line": 850,
+      "text": "/// Default: icon"
+    },
+    {
+      "source_line": 852,
+      "text": "/// Whether to show the git status in the project panel."
+    },
+    {
+      "source_line": 853,
+      "text": "///"
+    },
+    {
+      "source_line": 854,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 856,
+      "text": "/// Amount of indentation (in pixels) for nested items."
+    },
+    {
+      "source_line": 857,
+      "text": "///"
+    },
+    {
+      "source_line": 858,
+      "text": "/// Default: 20"
+    },
+    {
+      "source_line": 860,
+      "text": "/// Whether to reveal it in the project panel automatically,"
+    },
+    {
+      "source_line": 861,
+      "text": "/// when a corresponding project entry becomes active."
+    },
+    {
+      "source_line": 862,
+      "text": "/// Gitignored entries are never auto revealed."
+    },
+    {
+      "source_line": 863,
+      "text": "///"
+    },
+    {
+      "source_line": 864,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 866,
+      "text": "/// Whether to fold directories automatically"
+    },
+    {
+      "source_line": 867,
+      "text": "/// when directory has only one directory inside."
+    },
+    {
+      "source_line": 868,
+      "text": "///"
+    },
+    {
+      "source_line": 869,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 871,
+      "text": "/// Whether to show folder names with bold text in the project panel."
+    },
+    {
+      "source_line": 872,
+      "text": "///"
+    },
+    {
+      "source_line": 873,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 875,
+      "text": "/// Whether the project panel should open on startup."
+    },
+    {
+      "source_line": 876,
+      "text": "///"
+    },
+    {
+      "source_line": 877,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 879,
+      "text": "/// Scrollbar-related settings"
+    },
+    {
+      "source_line": 881,
+      "text": "/// Which files containing diagnostic errors/warnings to mark in the project panel."
+    },
+    {
+      "source_line": 882,
+      "text": "///"
+    },
+    {
+      "source_line": 883,
+      "text": "/// Default: all"
+    },
+    {
+      "source_line": 885,
+      "text": "/// Settings related to indent guides in the project panel."
+    },
+    {
+      "source_line": 887,
+      "text": "/// Whether to hide the root entry when only one folder is open in the window."
+    },
+    {
+      "source_line": 888,
+      "text": "///"
+    },
+    {
+      "source_line": 889,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 891,
+      "text": "/// Whether to hide the hidden entries in the project panel."
+    },
+    {
+      "source_line": 892,
+      "text": "///"
+    },
+    {
+      "source_line": 893,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 895,
+      "text": "/// Whether to stick parent directories at top of the project panel."
+    },
+    {
+      "source_line": 896,
+      "text": "///"
+    },
+    {
+      "source_line": 897,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 899,
+      "text": "/// Whether to enable drag-and-drop operations in the project panel."
+    },
+    {
+      "source_line": 900,
+      "text": "///"
+    },
+    {
+      "source_line": 901,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 903,
+      "text": "/// Settings for automatically opening files."
+    },
+    {
+      "source_line": 905,
+      "text": "/// How to order sibling entries in the project panel."
+    },
+    {
+      "source_line": 906,
+      "text": "///"
+    },
+    {
+      "source_line": 907,
+      "text": "/// Default: directories_first"
+    },
+    {
+      "source_line": 909,
+      "text": "/// Whether to sort file and folder names case-sensitively in the project panel."
+    },
+    {
+      "source_line": 910,
+      "text": "/// This works in combination with `sort_mode`. `sort_mode` controls how files and"
+    },
+    {
+      "source_line": 911,
+      "text": "/// directories are grouped, while this setting controls how names are compared."
+    },
+    {
+      "source_line": 912,
+      "text": "///"
+    },
+    {
+      "source_line": 913,
+      "text": "/// Default: default"
+    },
+    {
+      "source_line": 915,
+      "text": "/// Whether to show error and warning count badges next to file names in the project panel."
+    },
+    {
+      "source_line": 916,
+      "text": "///"
+    },
+    {
+      "source_line": 917,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 919,
+      "text": "/// Whether to show a git status indicator next to file names in the project panel."
+    },
+    {
+      "source_line": 920,
+      "text": "///"
+    },
+    {
+      "source_line": 921,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 925,
+      "text": "/// Controls the width of the git diff hunk indicators in the gutter."
+    },
+    {
+      "source_line": 941,
+      "text": "/// Default is 1500ms."
+    },
+    {
+      "source_line": 944,
+      "text": "/// A custom offset in milliseconds for the tooltip show delay."
+    },
+    {
+      "source_line": 946,
+      "text": "/// Disables the tooltip"
+    },
+    {
+      "source_line": 966,
+      "text": "/// Comfortable spacing of entries."
+    },
+    {
+      "source_line": 969,
+      "text": "/// The standard spacing of entries."
+    },
+    {
+      "source_line": 989,
+      "text": "/// Show a folder icon."
+    },
+    {
+      "source_line": 992,
+      "text": "/// Show a disclosure chevron."
+    },
+    {
+      "source_line": 994,
+      "text": "/// Show a disclosure chevron followed by a folder icon."
+    },
+    {
+      "source_line": 1024,
+      "text": "/// Show directories first, then files"
+    },
+    {
+      "source_line": 1027,
+      "text": "/// Mix directories and files together"
+    },
+    {
+      "source_line": 1029,
+      "text": "/// Show files first, then directories"
+    },
+    {
+      "source_line": 1049,
+      "text": "/// Case-insensitive natural sort with lowercase preferred in ties."
+    },
+    {
+      "source_line": 1050,
+      "text": "/// Numbers in file names are compared by value (e.g., `file2` before `file10`)."
+    },
+    {
+      "source_line": 1053,
+      "text": "/// Uppercase names are grouped before lowercase names, with case-insensitive"
+    },
+    {
+      "source_line": 1054,
+      "text": "/// natural sort within each group. Dot-prefixed names sort before both groups."
+    },
+    {
+      "source_line": 1056,
+      "text": "/// Lowercase names are grouped before uppercase names, with case-insensitive"
+    },
+    {
+      "source_line": 1057,
+      "text": "/// natural sort within each group. Dot-prefixed names sort before both groups."
+    },
+    {
+      "source_line": 1059,
+      "text": "/// Pure Unicode codepoint comparison. No case folding, no natural number sorting."
+    },
+    {
+      "source_line": 1060,
+      "text": "/// Uppercase ASCII sorts before lowercase. Accented characters sort after ASCII."
+    },
+    {
+      "source_line": 1062,
+      "text": "/// Files are grouped by their last extension (case-insensitive) in ascending order,"
+    },
+    {
+      "source_line": 1063,
+      "text": "/// with extensionless files, including dotfiles such as `.gitignore`, first."
+    },
+    {
+      "source_line": 1064,
+      "text": "/// Dotfiles with a further suffix, such as `.config.json`, keep that extension."
+    },
+    {
+      "source_line": 1065,
+      "text": "/// Within a group, names use the default natural sort."
+    },
+    {
+      "source_line": 1096,
+      "text": "/// When to show the scrollbar in the project panel."
+    },
+    {
+      "source_line": 1097,
+      "text": "///"
+    },
+    {
+      "source_line": 1098,
+      "text": "/// Default: inherits editor scrollbar settings"
+    },
+    {
+      "source_line": 1100,
+      "text": "/// Whether to allow horizontal scrolling in the project panel."
+    },
+    {
+      "source_line": 1101,
+      "text": "/// When false, the view is locked to the leftmost position and"
+    },
+    {
+      "source_line": 1102,
+      "text": "/// long file names are clipped."
+    },
+    {
+      "source_line": 1103,
+      "text": "///"
+    },
+    {
+      "source_line": 1104,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 1116,
+      "text": "/// Controls how semantic tokens from language servers are used for syntax highlighting."
+    },
+    {
+      "source_line": 1134,
+      "text": "/// Do not request semantic tokens from language servers."
+    },
+    {
+      "source_line": 1137,
+      "text": "/// Use LSP semantic tokens together with tree-sitter highlighting."
+    },
+    {
+      "source_line": 1139,
+      "text": "/// Use LSP semantic tokens exclusively, replacing tree-sitter highlighting."
+    },
+    {
+      "source_line": 1144,
+      "text": "/// Returns true if semantic tokens should be requested from language servers."
+    },
+    {
+      "source_line": 1149,
+      "text": "/// Returns true if tree-sitter syntax highlighting should be used."
+    },
+    {
+      "source_line": 1150,
+      "text": "/// In `full` mode, tree-sitter is disabled in favor of LSP semantic tokens."
+    },
+    {
+      "source_line": 1172,
+      "text": "/// Do not request folding ranges from language servers; use tree-sitter and indent-based folding."
+    },
+    {
+      "source_line": 1175,
+      "text": "/// Use LSP folding wherever possible, falling back to tree-sitter and indent-based folding when no results were returned by the server."
+    },
+    {
+      "source_line": 1180,
+      "text": "/// Returns true if LSP folding ranges should be requested from language servers."
+    },
+    {
+      "source_line": 1202,
+      "text": "/// Use tree-sitter queries to compute document symbols for outlines and breadcrumbs (default)."
+    },
+    {
+      "source_line": 1206,
+      "text": "/// Use the language server's `textDocument/documentSymbol` LSP response for outlines and"
+    },
+    {
+      "source_line": 1207,
+      "text": "/// breadcrumbs. When enabled, tree-sitter is not used for document symbols."
+    },
+    {
+      "source_line": 1213,
+      "text": "/// Returns true if LSP document symbols should be used instead of tree-sitter."
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "declarations": {
+    "production_structs": 12,
+    "production_unit_enums": 24,
+    "production_data_enums": 2,
+    "external_unit_enums": 4
+  },
+  "validation": {
+    "status": "passed",
+    "compiler": "V 0.5.2 bad3f65",
+    "compiler_revision": "bad3f65fc0ab2d9702967f16ee2c678564bf67c3",
+    "compiler_source_modified": false,
+    "ownership_required": true,
+    "behavior_groups": 14,
+    "ownership_negative_fixtures": 4,
+    "steps": [
+      {
+        "name": "production",
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-no-parallel",
+          "-gc",
+          "none",
+          "-W",
+          "-no-skip-unused",
+          "-cc",
+          "gcc",
+          "-cflags",
+          "-pipe",
+          "-shared",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/workspacecontent.so",
+          "workspacecontent"
+        ],
+        "exit_code": 0,
+        "passed": true,
+        "log": "build/tmp/workspacecontent_production.log"
+      },
+      {
+        "name": "behavior_compile",
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-no-parallel",
+          "-gc",
+          "none",
+          "-W",
+          "-no-skip-unused",
+          "-cc",
+          "gcc",
+          "-cflags",
+          "-pipe",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/workspacecontent_tests",
+          "workspacecontent/behavior_test.v"
+        ],
+        "exit_code": 0,
+        "passed": true,
+        "log": "build/tmp/workspacecontent_behavior_compile.log"
+      },
+      {
+        "name": "behavior_run",
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/workspacecontent_tests"
+        ],
+        "exit_code": 0,
+        "passed": true,
+        "log": "build/tmp/workspacecontent_behavior_run.log"
+      },
+      {
+        "name": "escaped_alias_text.v.txt",
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-no-parallel",
+          "-gc",
+          "none",
+          "-W",
+          "-no-skip-unused",
+          "-cc",
+          "gcc",
+          "-cflags",
+          "-pipe",
+          "-path",
+          "/workspace/scratch/08396021fcf5/zed.v|@vlib",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/workspacecontent_rejected",
+          "build/tmp/workspacecontent_escaped_alias_text.v"
+        ],
+        "exit_code": 1,
+        "passed": true,
+        "expected_diagnostic_line": 6,
+        "log": "build/tmp/workspacecontent_escaped_alias_text.v.txt.log"
+      },
+      {
+        "name": "escaped_aliases.v.txt",
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-no-parallel",
+          "-gc",
+          "none",
+          "-W",
+          "-no-skip-unused",
+          "-cc",
+          "gcc",
+          "-cflags",
+          "-pipe",
+          "-path",
+          "/workspace/scratch/08396021fcf5/zed.v|@vlib",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/workspacecontent_rejected",
+          "build/tmp/workspacecontent_escaped_aliases.v"
+        ],
+        "exit_code": 1,
+        "passed": true,
+        "expected_diagnostic_line": 6,
+        "log": "build/tmp/workspacecontent_escaped_aliases.v.txt.log"
+      },
+      {
+        "name": "moved_alias.v.txt",
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-no-parallel",
+          "-gc",
+          "none",
+          "-W",
+          "-no-skip-unused",
+          "-cc",
+          "gcc",
+          "-cflags",
+          "-pipe",
+          "-path",
+          "/workspace/scratch/08396021fcf5/zed.v|@vlib",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/workspacecontent_rejected",
+          "build/tmp/workspacecontent_moved_alias.v"
+        ],
+        "exit_code": 1,
+        "passed": true,
+        "expected_diagnostic_line": 8,
+        "log": "build/tmp/workspacecontent_moved_alias.v.txt.log"
+      },
+      {
+        "name": "moved_settings.v.txt",
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-no-parallel",
+          "-gc",
+          "none",
+          "-W",
+          "-no-skip-unused",
+          "-cc",
+          "gcc",
+          "-cflags",
+          "-pipe",
+          "-path",
+          "/workspace/scratch/08396021fcf5/zed.v|@vlib",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/workspacecontent_rejected",
+          "build/tmp/workspacecontent_moved_settings.v"
+        ],
+        "exit_code": 1,
+        "passed": true,
+        "expected_diagnostic_line": 8,
+        "log": "build/tmp/workspacecontent_moved_settings.v.txt.log"
+      },
+      {
+        "name": "source_audit",
+        "command": [
+          "python3",
+          "scripts/audit_top400_after300_batch2.py",
+          "../zed-source",
+          "--module",
+          "workspacecontent"
+        ],
+        "exit_code": 0,
+        "passed": true,
+        "log": "build/tmp/workspacecontent_source_audit.log"
+      }
+    ],
+    "files_sha256": {
+      "workspacecontent/adapters.v": "6d726149f9ef1c6b2b6e17c7333b2ac44ef4b0164ab84dde1db18ba40ce9e814",
+      "workspacecontent/behavior.v": "71aa4c14e56ff20a4b5b62b5589983015bcdf3c4e9f96ca69217154918fc8501",
+      "workspacecontent/behavior_test.v": "f30942a0975d708e38c7c1e30825f05ef367954c7af5894a31fa4bfebd356201",
+      "workspacecontent/enum_json.v": "ae3919cf010f288038e862c4a31d2876113926a3eac0b5cc7133f4f34cd1bb70",
+      "workspacecontent/generate_types.py": "ac30e06b6d2475bb194db87ca0eb098d1eac61dfb7dd8a7bf759899a40a1d7d2",
+      "workspacecontent/json.v": "22ff2980a730d5f0c8d9a7e07051f7d262e6b8da8fef2d8b2636b43589489513",
+      "workspacecontent/json_spans.v": "ae1bee5a2c5bcceb57adcb0f8cf60e168ae98bb3d018f8793ec81f320806c41c",
+      "workspacecontent/merge.v": "f0085a5fc7b736dc0296f050dba285ab2fd3bc05dafd50514eeb00f8fb1279a5",
+      "workspacecontent/ownership_fixtures/escaped_alias_text.v.txt": "44f8efa8d503cae6e2ec03a48413ce7c9c3053e8362d2c21391bcdfdeb56768e",
+      "workspacecontent/ownership_fixtures/escaped_aliases.v.txt": "2791054be5c46fc1f5a161a80b38bce8990f16071d0633f05032cdf16fa2fbe8",
+      "workspacecontent/ownership_fixtures/moved_alias.v.txt": "2f6f71db5877f7723bd9a9a4e28b3102615390c32fbd121d1c779dcb09b9156d",
+      "workspacecontent/ownership_fixtures/moved_settings.v.txt": "4915509f461e6d5b46534077de53879c353913dbb148fc29b09e5adf274b03c8",
+      "workspacecontent/schema.v": "2c3db8d426e17089a65b9793f9eebe288d90783d6606d22d6156833983c019f5",
+      "workspacecontent/source_comments.v": "d7a53b6e90c6df4979b931b2ab234fa63ef73a20a26ef88dee9068833f254e1e",
+      "workspacecontent/struct_json.v": "af983a5b77bc5816583ec96cd9c8ed5f28a66b88cdfe3ce034344f7905975e82",
+      "workspacecontent/type_metadata.json": "9a726b2a32c9b37e95d93fb6cd4518d7d459c22ef305b50f74a527ae178d6607",
+      "workspacecontent/types.v": "311cbdebca614b94391992fa15c66d19f671ba8c0e45d1f0cb805a10c9fe8a6d"
+    }
+  },
+  "ownership_correction": {
+    "cause": "A direct partial unwrap of an optional owned settings payload shallow-copied its ownership header while retaining whole-result destruction. Generated C destroyed both aliases.",
+    "fix": "Private ParseResult payload, borrowed clone_value() and consuming into_value() accessors; full payload transfer and diagnostic destruction are explicit. Existing destructors remain unchanged.",
+    "compiler_revision": "bad3f65fc0ab2d9702967f16ee2c678564bf67c3",
+    "compiler_entrypoint": "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+    "compiler_sha256": "d3e3076bc3c717453ff51bf6d7a8a2f34ac215e1fd927552d43a2be6c1818d12",
+    "flags": [
+      "-ownership",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "behavior_sanitizers": {
+      "behavior_test.v": {
+        "groups": 15,
+        "asan_ubsan": "passed"
+      },
+      "json_lexical_test.v": {
+        "groups": 3,
+        "asan_ubsan": "passed"
+      }
+    },
+    "ownership_fixtures": [
+      {
+        "fixture": "workspacecontent/ownership_fixtures/escaped_alias_text.v.txt",
+        "expected_line": 6,
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-b",
+          "c",
+          "-cc",
+          "gcc",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-W",
+          "-no-skip-unused",
+          "-path",
+          "/workspace/scratch/08396021fcf5/zed.v|@vlib",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/workspacecontent_rejected",
+          "build/tmp/workspacecontent_escaped_alias_text.v"
+        ],
+        "exit_code": 1,
+        "passed": true,
+        "log": "build/tmp/workspacecontent_accessor_escaped_alias_text.v.txt.log"
+      },
+      {
+        "fixture": "workspacecontent/ownership_fixtures/escaped_aliases.v.txt",
+        "expected_line": 6,
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-b",
+          "c",
+          "-cc",
+          "gcc",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-W",
+          "-no-skip-unused",
+          "-path",
+          "/workspace/scratch/08396021fcf5/zed.v|@vlib",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/workspacecontent_rejected",
+          "build/tmp/workspacecontent_escaped_aliases.v"
+        ],
+        "exit_code": 1,
+        "passed": true,
+        "log": "build/tmp/workspacecontent_accessor_escaped_aliases.v.txt.log"
+      },
+      {
+        "fixture": "workspacecontent/ownership_fixtures/moved_alias.v.txt",
+        "expected_line": 8,
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-b",
+          "c",
+          "-cc",
+          "gcc",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-W",
+          "-no-skip-unused",
+          "-path",
+          "/workspace/scratch/08396021fcf5/zed.v|@vlib",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/workspacecontent_rejected",
+          "build/tmp/workspacecontent_moved_alias.v"
+        ],
+        "exit_code": 1,
+        "passed": true,
+        "log": "build/tmp/workspacecontent_accessor_moved_alias.v.txt.log"
+      },
+      {
+        "fixture": "workspacecontent/ownership_fixtures/moved_parse_result.v.txt",
+        "expected_line": 9,
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-b",
+          "c",
+          "-cc",
+          "gcc",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-W",
+          "-no-skip-unused",
+          "-path",
+          "/workspace/scratch/08396021fcf5/zed.v|@vlib",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/workspacecontent_rejected",
+          "build/tmp/workspacecontent_moved_parse_result.v"
+        ],
+        "exit_code": 1,
+        "passed": true,
+        "log": "build/tmp/workspacecontent_accessor_moved_parse_result.v.txt.log"
+      },
+      {
+        "fixture": "workspacecontent/ownership_fixtures/moved_settings.v.txt",
+        "expected_line": 8,
+        "command": [
+          "/workspace/scratch/08396021fcf5/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-b",
+          "c",
+          "-cc",
+          "gcc",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-W",
+          "-no-skip-unused",
+          "-path",
+          "/workspace/scratch/08396021fcf5/zed.v|@vlib",
+          "-o",
+          "/workspace/scratch/08396021fcf5/zed.v/build/tmp/workspacecontent_rejected",
+          "build/tmp/workspacecontent_moved_settings.v"
+        ],
+        "exit_code": 1,
+        "passed": true,
+        "log": "build/tmp/workspacecontent_accessor_moved_settings.v.txt.log"
+      }
+    ],
+    "full_shared_batch_gate": "Run by root after freeze",
+    "files_sha256": {
+      "workspacecontent/adapters.v": "6d726149f9ef1c6b2b6e17c7333b2ac44ef4b0164ab84dde1db18ba40ce9e814",
+      "workspacecontent/behavior.v": "71aa4c14e56ff20a4b5b62b5589983015bcdf3c4e9f96ca69217154918fc8501",
+      "workspacecontent/behavior_test.v": "c7d359ab8e7343b1acca12fc3f7423dd04d98effe62838f9ec11effb1ddfdef7",
+      "workspacecontent/enum_json.v": "ae3919cf010f288038e862c4a31d2876113926a3eac0b5cc7133f4f34cd1bb70",
+      "workspacecontent/generate_types.py": "71cb34e41f268d0c60d2eee4aaa28f6e2b15867c2b40b5011fbe775c68b5de3d",
+      "workspacecontent/json.v": "fcca4f6153c63f1488fdf0c3685d150c375a1a84800b1b90498944f8d948a13b",
+      "workspacecontent/json_lexical_test.v": "55b13c2998380c2045f627e2785ba42e5c4e12978776c848a5949d78ea6efa1b",
+      "workspacecontent/json_spans.v": "b895c5e95decd0eac2b0ef162acf4dd803b76b1c307e01a814a9a6d852ec6ae8",
+      "workspacecontent/merge.v": "f0085a5fc7b736dc0296f050dba285ab2fd3bc05dafd50514eeb00f8fb1279a5",
+      "workspacecontent/ownership_fixtures/escaped_alias_text.v.txt": "44f8efa8d503cae6e2ec03a48413ce7c9c3053e8362d2c21391bcdfdeb56768e",
+      "workspacecontent/ownership_fixtures/escaped_aliases.v.txt": "2791054be5c46fc1f5a161a80b38bce8990f16071d0633f05032cdf16fa2fbe8",
+      "workspacecontent/ownership_fixtures/moved_alias.v.txt": "2f6f71db5877f7723bd9a9a4e28b3102615390c32fbd121d1c779dcb09b9156d",
+      "workspacecontent/ownership_fixtures/moved_parse_result.v.txt": "117fef145f9d2403356846688540af9a2097222de8a8dcee365eda8922652153",
+      "workspacecontent/ownership_fixtures/moved_settings.v.txt": "4915509f461e6d5b46534077de53879c353913dbb148fc29b09e5adf274b03c8",
+      "workspacecontent/schema.v": "2c3db8d426e17089a65b9793f9eebe288d90783d6606d22d6156833983c019f5",
+      "workspacecontent/source_comments.v": "d7a53b6e90c6df4979b931b2ab234fa63ef73a20a26ef88dee9068833f254e1e",
+      "workspacecontent/struct_json.v": "e3843194a545c2fbee7f88893117fad89b99014535bde850347a7d235e58a0bf",
+      "workspacecontent/type_metadata.json": "9a726b2a32c9b37e95d93fb6cd4518d7d459c22ef305b50f74a527ae178d6607",
+      "workspacecontent/types.v": "311cbdebca614b94391992fa15c66d19f671ba8c0e45d1f0cb805a10c9fe8a6d"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import workspacecontent
+fn leak() &string {
+    value := workspacecontent.new_command_alias('owned')
+    return value.as_str() // expected: cannot return a reference to local storage
+}
+fn main() { println(*leak()) }
