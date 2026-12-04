@@ -1,0 +1,13 @@
+module main
+import emmetext
+fn main() {
+	mut editor := emmetext.Editor{}
+	mut app := emmetext.App{}
+	first := emmetext.ConfirmTask{input: 'b'.to_owned(), abbreviation: 'b'.to_owned()}
+	first.complete(mut editor, mut app, []emmetext.ExpansionResult{})
+	assert editor.preview != none
+	second := emmetext.ConfirmTask{input: 'i'.to_owned(), abbreviation: 'i'.to_owned()}
+	second.complete(mut editor, mut app, []emmetext.ExpansionResult{})
+	assert app.history.len == 0
+}
+

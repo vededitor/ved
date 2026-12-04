@@ -1,0 +1,11 @@
+// expect-error: use of moved value
+module main
+import jsxautoclose
+import sync.arc
+fn consume(task jsxautoclose.AutoCloseTask) {}
+fn main() {
+	mut task := jsxautoclose.AutoCloseTask{buffer: arc.new(jsxautoclose.BufferIdentity{id: 1})}
+	consume(task)
+	task.receive_parse_status(jsxautoclose.ParseStatus.idle)
+}
+

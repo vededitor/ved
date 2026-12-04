@@ -1,0 +1,224 @@
+{
+  "rank": 238,
+  "source_path": "crates/editor/src/emmet_ext.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6e725c38c0793292cd8ed89012150a82dfca1f93",
+  "production_ranges": [
+    [
+      1,
+      550
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 55,
+      "rust": "apply_related_actions",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "apply_related_actions"
+      ]
+    },
+    {
+      "source_line": 82,
+      "rust": "wrap_with_abbreviation",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "wrap_with_abbreviation"
+      ]
+    },
+    {
+      "source_line": 175,
+      "rust": "language_supports_wrap",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "language_supports_wrap"
+      ]
+    },
+    {
+      "source_line": 184,
+      "rust": "build_wrap_target",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "build_wrap_target"
+      ]
+    },
+    {
+      "source_line": 230,
+      "rust": "selection_lines",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "selection_lines"
+      ]
+    },
+    {
+      "source_line": 255,
+      "rust": "trim_list_marker",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "trim_list_marker"
+      ]
+    },
+    {
+      "source_line": 270,
+      "rust": "parse_abbreviation",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "parse_abbreviation"
+      ]
+    },
+    {
+      "source_line": 293,
+      "rust": "wrap_targets_in_expanded_abbreviation",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "wrap_targets_in_expanded_abbreviation",
+        "complete"
+      ]
+    },
+    {
+      "source_line": 386,
+      "rust": "update_expansion_preview",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "update_expansion_preview",
+        "ready",
+        "complete"
+      ]
+    },
+    {
+      "source_line": 427,
+      "rust": "request_expansion",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "request_expansion"
+      ]
+    },
+    {
+      "source_line": 453,
+      "rust": "expansion_text",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "expansion_text"
+      ]
+    },
+    {
+      "source_line": 459,
+      "rust": "no_expansion_message",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "no_expansion_message"
+      ]
+    },
+    {
+      "source_line": 463,
+      "rust": "remember_abbreviation",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "remember_abbreviation"
+      ]
+    },
+    {
+      "source_line": 470,
+      "rust": "log_unavailable",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "log_unavailable"
+      ]
+    },
+    {
+      "source_line": 474,
+      "rust": "base_indent_for",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "base_indent_for"
+      ]
+    },
+    {
+      "source_line": 479,
+      "rust": "enclosing_element_range",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "enclosing_element_range"
+      ]
+    },
+    {
+      "source_line": 496,
+      "rust": "expand_over_partial_tags",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "expand_over_partial_tags"
+      ]
+    },
+    {
+      "source_line": 510,
+      "rust": "element_range_for_partial_tag",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "element_range_for_partial_tag"
+      ]
+    },
+    {
+      "source_line": 532,
+      "rust": "trim_whitespace",
+      "file": "emmetext/emmet_ext.v",
+      "symbols": [
+        "trim_whitespace"
+      ]
+    }
+  ],
+  "comments": [],
+  "ownership": {
+    "mode": "v -ownership",
+    "shared": "BufferContext, WrapTarget and ExpansionRequest share buffer identity with sync.arc.Arc; cloning retains an owner, and consumption/drop releases it.",
+    "tasks": "ConfirmTask and PreviewTask own move-captured requests, strings and ranges. Consuming complete receivers replace the Rust async move continuations; native host collects request results in order and invokes completion once.",
+    "borrows": "Editor/App are mut borrows only while alive. Snapshot and input/helper parameters use explicit immutable borrows; no callback stores a borrowed editor pointer.",
+    "cloning": "Confirmation and preview range arrays/history are cloned when Rust clones captures. Parsed outputs and request payloads transfer ownership.",
+    "capture_adaptation": "Owning continuation methods forward to consuming free functions so cancellation and early returns release all captures. Captured payload fields are explicitly cloned across consumed aggregates where needed; Arc clones retain the same shared allocation. Runtime assertions verify original-owner counts after success, failure, cancellation and stale-version exits."
+  },
+  "placeholders": [
+    {
+      "type": "ExpansionRequest/ExpansionResult",
+      "source": "Project::request_lsp, GPUI tasks/background timer",
+      "contract": "Typed transport boundary. Native host starts requests concurrently, waits for all confirm results preserving request order, or waits until PreviewTask.deadline_ms (150ms), then consumes the completion. No network or timer is fabricated."
+    },
+    {
+      "type": "Snapshot/BufferContext/Project",
+      "source": "MultiBuffer, tree-sitter, language adapters/settings",
+      "contract": "Host supplies current owned text, syntax node ranges, language regions, buffer identities/routes, adapter IDs and indentation settings. Flat buffer adapter implements ranges and edit application; native excerpt anchors must be resolved against the current live snapshot."
+    },
+    {
+      "type": "SnippetParser",
+      "source": "Snippet::parse and snippet autoindent",
+      "contract": "Typed parser hook returns owned snippet text/tabstops. Default returns None and uses the source parse-failure fallback; native snippet parsing/autoindent must be installed. Tests provide a parser."
+    },
+    {
+      "type": "Editor UI fields/App history",
+      "source": "Global WrapAbbreviationHistory, inline input, selection/scroll/transaction APIs",
+      "contract": "State records preserve the source decisions, history capacity/deduplication, errors and UI requests. Native host connects those records to GUI operations; App history is shared by passing the same App to multiple editors."
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "license_source_blob": "4aeb91daea2fa983ff38c281d55885e783920ff9",
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 d2f35cf",
+    "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache",
+      "-no-skip-unused"
+    ],
+    "source_audit": true,
+    "all_production_declarations": true,
+    "behavior_groups": 8,
+    "negative_ownership": 1,
+    "positive_ownership": 1,
+    "shared_owner_runtime_counts": true
+  }
+}

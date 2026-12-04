@@ -1,0 +1,202 @@
+{
+  "rank": 356,
+  "source_path": "crates/editor/src/jsx_tag_auto_close.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "1cf83e9fadd5f13d3eb7de17c7fc9b6f2b72acaa",
+  "production_ranges": [
+    [
+      1,
+      612
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 30,
+      "rust": "should_auto_close",
+      "file": "jsxautoclose/jsx_tag_auto_close.v",
+      "symbols": [
+        "should_auto_close"
+      ]
+    },
+    {
+      "source_line": 95,
+      "rust": "generate_auto_close_edits",
+      "file": "jsxautoclose/jsx_tag_auto_close.v",
+      "symbols": [
+        "generate_auto_close_edits"
+      ]
+    },
+    {
+      "source_line": 306,
+      "rust": "refresh_enabled_in_any_buffer",
+      "file": "jsxautoclose/jsx_tag_auto_close.v",
+      "symbols": [
+        "refresh_enabled_in_any_buffer"
+      ]
+    },
+    {
+      "source_line": 317,
+      "rust": "refresh_enabled_for_buffer",
+      "file": "jsxautoclose/jsx_tag_auto_close.v",
+      "symbols": [
+        "refresh_enabled_for_buffer"
+      ]
+    },
+    {
+      "source_line": 341,
+      "rust": "construct_initial_buffer_versions_map",
+      "file": "jsxautoclose/jsx_tag_auto_close.v",
+      "symbols": [
+        "construct_initial_buffer_versions_map"
+      ]
+    },
+    {
+      "source_line": 372,
+      "rust": "handle_from",
+      "file": "jsxautoclose/jsx_tag_auto_close.v",
+      "symbols": [
+        "handle_from",
+        "receive_parse_status",
+        "prepare",
+        "compute",
+        "apply",
+        "ensure_no_edits_since_start"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 18,
+      "text": "/// Index of the named child within an open or close tag"
+    },
+    {
+      "source_line": 19,
+      "text": "/// that corresponds to the tag name"
+    },
+    {
+      "source_line": 20,
+      "text": "/// Note that this is not configurable, i.e. we assume the first"
+    },
+    {
+      "source_line": 21,
+      "text": "/// named child of a tag node is the tag name"
+    },
+    {
+      "source_line": 24,
+      "text": "/// Maximum number of parent elements to walk back when checking if an open tag"
+    },
+    {
+      "source_line": 25,
+      "text": "/// is already closed."
+    },
+    {
+      "source_line": 26,
+      "text": "///"
+    },
+    {
+      "source_line": 27,
+      "text": "/// See the comment in `generate_auto_close_edits` for more details"
+    },
+    {
+      "source_line": 128,
+      "text": "/*\n         * Naive check to see if the tag is already closed\n         * Essentially all we do is count the number of open and close tags\n         * with the same tag name as the open tag just entered by the user\n         * The search is limited to some scope determined by\n         * `ALREADY_CLOSED_PARENT_ELEMENT_WALK_BACK_LIMIT`\n         *\n         * The limit is preferable to walking up the tree until we find a non-tag node,\n         * and then checking the entire tree, as this is unnecessarily expensive, and\n         * risks false positives\n         * eg. a `</div>` tag without a corresponding opening tag exists 25 lines away\n         *     and the user typed in `<div>`, intuitively we still want to auto-close it because\n         *     the other `</div>` tag is almost certainly not supposed to be the closing tag for the\n         *     current element\n         *\n         * We have to walk up the tree some amount because tree-sitters error correction is not\n         * designed to handle this case, and usually does not represent the tree structure\n         * in the way we might expect,\n         *\n         * We half to walk up the tree until we hit an element with a different open tag name (`doing_deep_search == true`)\n         * because tree-sitter may pair the new open tag with the root of the tree's closing tag leaving the\n         * root's opening tag unclosed.\n         * e.g\n         *      ```\n         *      <div>\n         *          <div>|cursor here|\n         *      </div>\n         *      ```\n         *     in Astro/vue/svelte tree-sitter represented the tree as\n         *      (\n         *          (jsx_element\n         *              (jsx_opening_element\n         *                  \"<div>\")\n         *          )\n         *          (jsx_element\n         *              (jsx_opening_element\n         *                  \"<div>\") // <- cursor is here\n         *              (jsx_closing_element\n         *                  \"</div>\")\n         *          )\n         *      )\n         *     so if we only walked to the first `jsx_element` node,\n         *     we would mistakenly identify the div entered by the\n         *     user as already being closed, despite this clearly\n         *     being false\n         *\n         * The errors with the tree-sitter tree caused by error correction,\n         * are also why the naive algorithm was chosen, as the alternative\n         * approach would be to maintain or construct a full parse tree (like tree-sitter)\n         * that better represents errors in a way that we can simply check\n         * the enclosing scope of the entered tag for a closing tag\n         * This is far more complex and expensive, and was deemed impractical\n         * given that the naive algorithm is sufficient in the majority of cases.\n         */"
+    },
+    {
+      "source_line": 194,
+      "text": "// estimate of max, not based on any data,"
+    },
+    {
+      "source_line": 195,
+      "text": "// but trying to avoid excessive reallocation"
+    },
+    {
+      "source_line": 200,
+      "text": "// walk down the tree until we hit the open tag"
+    },
+    {
+      "source_line": 201,
+      "text": "// note: this is what node.parent() does internally"
+    },
+    {
+      "source_line": 269,
+      "text": "// perf: use cursor for more efficient traversal"
+    },
+    {
+      "source_line": 270,
+      "text": "// if child -> go to child"
+    },
+    {
+      "source_line": 271,
+      "text": "// else if next sibling -> go to next sibling"
+    },
+    {
+      "source_line": 272,
+      "text": "// else -> go to parent"
+    },
+    {
+      "source_line": 273,
+      "text": "// if parent == tree_root_node -> break"
+    },
+    {
+      "source_line": 289,
+      "text": "// perf: filter only open,close,element,erroneous nodes"
+    },
+    {
+      "source_line": 295,
+      "text": "// skip if already closed"
+    },
+    {
+      "source_line": 498,
+      "text": "// check again after awaiting background task before applying edits"
+    }
+  ],
+  "ownership": {
+    "mode": "v -ownership",
+    "shared": "AutoCloseTask, ComputeTask and PendingEdits retain real sync.arc.Arc buffer identities, preserving Entity clone/retention and final drop.",
+    "tasks": "All asynchronous continuation payloads are owned and consumed once by prepare/compute/apply. Config and snapshot clone sites match captured independent ownership; snapshots cannot leak Node references.",
+    "borrows": "Pure tree algorithms borrow snapshots/config/ranges, mutate only local owned stacks, and consume the completion-state array. Editor mutations use exclusive mut borrows.",
+    "versions": "Owned vector-clock maps preserve the before/after background-work checks rather than reducing a distributed Global clock to a scalar.",
+    "capture_adaptation": "Owning continuation methods forward to consuming free functions so cancellation and early returns release all captures. Captured payload fields are explicitly cloned across consumed aggregates where needed; Arc clones retain the same shared allocation. Runtime assertions verify original-owner counts after success, failure, cancellation and stale-version exits."
+  },
+  "placeholders": [
+    {
+      "type": "BufferSnapshot/Node/SyntaxLayer",
+      "source": "language::BufferSnapshot, tree-sitter::Node",
+      "contract": "Typed owned native snapshot boundary: host provides node identity, kind/grammar, parent and child indices, byte ranges, named/error flags and syntax layers. Traversal/counting algorithms are translated in full; no parser is fabricated."
+    },
+    {
+      "type": "AutoCloseTask parse receive and ComputeTask",
+      "source": "GPUI spawn_in, parse-status watch, background executor",
+      "contract": "Native scheduler supplies first and optional second parse status, consumes prepare while editor is alive, computes off-thread, then consumes apply. Cancellation drops owning captures; stale vector clocks fail both before compute and immediately before application."
+    },
+    {
+      "type": "Buffer/Editor",
+      "source": "MultiBuffer excerpt/anchor routing, buffer.edit, language settings and selection changes",
+      "contract": "Typed flat-buffer adapter provides byte-range routing, text edits and before/after bias remapping. Host must supply native excerpt routes, stable anchors and live parsed snapshots/settings; UI no-scroll/completion flags are recorded for native host."
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "license_source_blob": "4aeb91daea2fa983ff38c281d55885e783920ff9",
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 d2f35cf",
+    "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache",
+      "-no-skip-unused"
+    ],
+    "source_audit": true,
+    "all_production_declarations": true,
+    "behavior_groups": 8,
+    "negative_ownership": 1,
+    "positive_ownership": 1,
+    "shared_owner_runtime_counts": true
+  }
+}

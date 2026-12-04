@@ -1,0 +1,14 @@
+module main
+import jsxautoclose
+import sync.arc
+fn main() {
+	identity := arc.new(jsxautoclose.BufferIdentity{id: 1})
+	mut task := jsxautoclose.AutoCloseTask{buffer: identity.clone()}
+	assert identity.strong_count() == 2
+	assert !task.receive_parse_status(jsxautoclose.ParseStatus.parsing)
+	assert task.receive_parse_status(jsxautoclose.ParseStatus.idle)
+	mut editor := jsxautoclose.Editor{}
+	assert task.prepare(mut editor) == none
+	assert identity.strong_count() == 1
+}
+
