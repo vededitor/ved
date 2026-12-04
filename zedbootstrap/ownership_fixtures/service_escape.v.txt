@@ -1,0 +1,8 @@
+module main
+import zedbootstrap
+import sync.arc
+fn escape() &string {
+ task := zedbootstrap.new_task(zedbootstrap.JobSpec{}, arc.new(zedbootstrap.Backend{}))
+ return task.backend_name() // expected-error: cannot return
+}
+fn main() {println(escape())}

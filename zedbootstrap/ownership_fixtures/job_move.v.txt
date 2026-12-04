@@ -1,0 +1,9 @@
+module main
+import zedbootstrap
+import sync.arc
+fn main() {
+ spec := zedbootstrap.JobSpec{kind: .system_id}
+ mut task := zedbootstrap.new_task(spec, arc.new(zedbootstrap.Backend{}))
+ println(spec.kind) // expected-error: use of moved value
+ task.drop()
+}

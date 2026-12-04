@@ -1,0 +1,14 @@
+module main
+import zedbootstrap
+import sync.arc
+fn release(_ &zedbootstrap.Resource) {}
+fn main() {
+ mut backend := arc.new(zedbootstrap.Backend{resource: zedbootstrap.native_resource(1, 'retained-native-service'.to_owned(), release)})
+ mut task := zedbootstrap.new_task(zedbootstrap.JobSpec{kind: .system_id}, backend.clone())
+ assert *task.backend_name() == 'retained-native-service'
+ assert backend.strong_count() == 2
+ task.drop()
+ assert backend.strong_count() == 1
+ assert backend.get().resource.get().name == 'retained-native-service'
+ backend.drop()
+}
