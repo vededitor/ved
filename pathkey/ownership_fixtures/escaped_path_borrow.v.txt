@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import pathkey
+fn leak() &pathkey.RelPath {
+    key := pathkey.new_path_key(none, 'owned')
+    return key.path.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().value) }

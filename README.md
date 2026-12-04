@@ -2150,3 +2150,9 @@ The `gpuiwindow/`, `macoswindow/`, `gpuilist/`, `utilpaths/`, `waylandclient/`, 
 The configuration-menu grapheme implementation retains the selected **MIT** permission for `unicode-segmentation` 1.13.3, including its Unicode 17 algorithm, property tables and official test data. Its exact [MIT notice](agentconfigoptions/unicode_data/LICENSE-MIT), [copyright notice](agentconfigoptions/unicode_data/COPYRIGHT), and [source provenance](agentconfigoptions/unicode_data/provenance.json) are retained.
 
 The `gpuiplatform` hash helpers preserve the contracts of **rustc-hash 2.1.3** (The Rust Project Developers, Apache-2.0 OR MIT) and **SeaHash 4.1.0** (ticki and Tom Almeida, MIT). Dependency source hashes and independent compatibility vectors are recorded in [the hash contract record](docs/gpui_platform_hash_vectors.json); the additional permission notice is retained in [LICENSES/MIT.txt](LICENSES/MIT.txt).
+
+## Ten additional translations after rank 300
+
+The [after-300 batch](docs/top400_after300.md) translates ten previously untranslated sources at ranks 302, 306, 307, 312, 323, 331, 334, 358, 383, and 400. Its source inventory maps 192 production functions and preserves all 578 indexed production comment tokens. The first 300 entries are outside this batch's translation scope.
+
+All ten modules compile with unmodified upstream V in `-ownership` mode. The [recorded validation](docs/top400_after300_validation.json) covers 97 behavior groups, 16 expected ownership rejections, and a [combined executable](examples/top400_after300/main.v), with GCC AddressSanitizer and UndefinedBehaviorSanitizer. Native text, GUI, scheduling, platform formatting, and external diff engines use the typed adapter contracts described in the guide. The GPUI bounds-tree translation retains its Apache-2.0 license; the guide records the other source and Unicode attributions.

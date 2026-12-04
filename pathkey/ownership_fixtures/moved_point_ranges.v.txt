@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+
+import pathkey
+
+fn consume(ranges pathkey.PointRanges) { _ = ranges }
+
+fn main() {
+    model := pathkey.new_multibuffer()
+    path := pathkey.min_path_key()
+    buffer := pathkey.new_buffer(1, '', []pathkey.PathKey{})
+    ranges := model.merge_new_with_existing_excerpt_ranges(&path, buffer.get(), []pathkey.ExcerptRange[pathkey.Point]{})
+    consume(ranges)
+    println(ranges.ranges.len) // expected: use of moved value
+}

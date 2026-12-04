@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import pathkey
+fn consume(key pathkey.PathKey) { println(key.path.get().value) }
+fn main() {
+    key := pathkey.new_path_key(none, 'owned')
+    consume(key)
+    println(key.path.get().value) // expected: use of moved value
+}

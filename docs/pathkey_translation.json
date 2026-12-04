@@ -1,0 +1,252 @@
+{
+  "rank": 400,
+  "module": "pathkey",
+  "source_path": "crates/multi_buffer/src/path_key.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6eed70806d3ecbdd406ca22e1e5bb3f5f731fe6d",
+  "production_ranges": [
+    [
+      1,
+      934
+    ]
+  ],
+  "excluded_inline_test_modules": [],
+  "functions": [
+    {
+      "source_line": 26,
+      "rust": "min",
+      "file": "pathkey/types.v",
+      "symbols": [
+        "min_path_key"
+      ]
+    },
+    {
+      "source_line": 33,
+      "rust": "sorted",
+      "file": "pathkey/types.v",
+      "symbols": [
+        "sorted"
+      ]
+    },
+    {
+      "source_line": 39,
+      "rust": "with_sort_prefix",
+      "file": "pathkey/types.v",
+      "symbols": [
+        "with_sort_prefix"
+      ]
+    },
+    {
+      "source_line": 46,
+      "rust": "for_buffer",
+      "file": "pathkey/buffer.v",
+      "symbols": [
+        "for_buffer"
+      ]
+    },
+    {
+      "source_line": 62,
+      "rust": "location_for_path",
+      "file": "pathkey/ranges.v",
+      "symbols": [
+        "location_for_path"
+      ]
+    },
+    {
+      "source_line": 69,
+      "rust": "set_excerpts_for_buffer",
+      "file": "pathkey/ranges.v",
+      "symbols": [
+        "set_excerpts_for_buffer"
+      ]
+    },
+    {
+      "source_line": 84,
+      "rust": "set_excerpts_for_path",
+      "file": "pathkey/ranges.v",
+      "symbols": [
+        "set_excerpts_for_path"
+      ]
+    },
+    {
+      "source_line": 102,
+      "rust": "update_excerpts_for_path",
+      "file": "pathkey/ranges.v",
+      "symbols": [
+        "update_excerpts_for_path"
+      ]
+    },
+    {
+      "source_line": 129,
+      "rust": "merge_new_with_existing_excerpt_ranges",
+      "file": "pathkey/ranges.v",
+      "symbols": [
+        "merge_new_with_existing_excerpt_ranges"
+      ]
+    },
+    {
+      "source_line": 170,
+      "rust": "set_excerpt_ranges_for_path",
+      "file": "pathkey/ranges.v",
+      "symbols": [
+        "set_excerpt_ranges_for_path"
+      ]
+    },
+    {
+      "source_line": 184,
+      "rust": "set_anchored_excerpts_for_path",
+      "file": "pathkey/anchored_task.v",
+      "symbols": [
+        "set_anchored_excerpts_for_path",
+        "prepare_background",
+        "finish",
+        "poll"
+      ]
+    },
+    {
+      "source_line": 226,
+      "rust": "expand_excerpts",
+      "file": "pathkey/expand.v",
+      "symbols": [
+        "expand_excerpts",
+        "ordered_excerpt_anchors"
+      ]
+    },
+    {
+      "source_line": 322,
+      "rust": "set_merged_excerpt_ranges_for_path",
+      "file": "pathkey/ranges.v",
+      "symbols": [
+        "set_merged_excerpt_ranges_for_path"
+      ]
+    },
+    {
+      "source_line": 350,
+      "rust": "get_or_create_path_key_index",
+      "file": "pathkey/ranges.v",
+      "symbols": [
+        "get_or_create_path_key_index"
+      ]
+    },
+    {
+      "source_line": 364,
+      "rust": "update_path_excerpts",
+      "file": "pathkey/update.v",
+      "symbols": [
+        "update_path_excerpts",
+        "update_path_excerpts_borrowed"
+      ]
+    },
+    {
+      "source_line": 672,
+      "rust": "ranges_grouped_by_excerpt_path",
+      "file": "pathkey/remove.v",
+      "symbols": [
+        "ranges_grouped_by_excerpt_path"
+      ]
+    },
+    {
+      "source_line": 724,
+      "rust": "remove_excerpts_for_buffer",
+      "file": "pathkey/remove.v",
+      "symbols": [
+        "remove_excerpts_for_buffer"
+      ]
+    },
+    {
+      "source_line": 732,
+      "rust": "remove_excerpts_for_paths",
+      "file": "pathkey/remove.v",
+      "symbols": [
+        "remove_excerpts_for_paths"
+      ]
+    },
+    {
+      "source_line": 836,
+      "rust": "remove_excerpts",
+      "file": "pathkey/remove.v",
+      "symbols": [
+        "remove_excerpts"
+      ]
+    },
+    {
+      "source_line": 908,
+      "rust": "include_preceding_separators",
+      "file": "pathkey/update.v",
+      "symbols": [
+        "include_preceding_separators"
+      ]
+    },
+    {
+      "source_line": 928,
+      "rust": "follows_separator",
+      "file": "pathkey/update.v",
+      "symbols": [
+        "follows_separator"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 20,
+      "text": "// Used by the derived PartialOrd & Ord"
+    },
+    {
+      "source_line": 80,
+      "text": "/// Sets excerpts, returns `true` if at least one new excerpt was added."
+    },
+    {
+      "source_line": 81,
+      "text": "///"
+    },
+    {
+      "source_line": 82,
+      "text": "/// Any existing excerpts for this buffer or this path will be replaced by the provided ranges."
+    },
+    {
+      "source_line": 102,
+      "text": "/// Like [`Self::set_excerpts_for_path`], but expands the provided ranges to cover any overlapping existing excerpts"
+    },
+    {
+      "source_line": 103,
+      "text": "/// for the same buffer and path."
+    },
+    {
+      "source_line": 104,
+      "text": "///"
+    },
+    {
+      "source_line": 105,
+      "text": "/// Existing excerpts that do not overlap any of the provided ranges are discarded."
+    },
+    {
+      "source_line": 322,
+      "text": "/// Sets excerpts, returns `true` if at least one new excerpt was added."
+    },
+    {
+      "source_line": 404,
+      "text": "// handle the case where the path key used to be associated"
+    },
+    {
+      "source_line": 405,
+      "text": "// with a different buffer by removing its excerpts."
+    },
+    {
+      "source_line": 507,
+      "text": "// remove old excerpt"
+    },
+    {
+      "source_line": 516,
+      "text": "// insert new excerpt"
+    },
+    {
+      "source_line": 544,
+      "text": "// remove any further trailing excerpts"
+    },
+    {
+      "source_line": 548,
+      "text": "// if we removed the previous last excerpt, remove the trailing newline from the new last excerpt"
+    }
+  ],
+  "license": "GPL-3.0-or-later"
+}

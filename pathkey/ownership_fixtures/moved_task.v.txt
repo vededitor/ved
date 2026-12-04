@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import pathkey
+fn consume(task pathkey.AnchoredExcerptTask) { _ = task }
+fn main() {
+    model := pathkey.new_multibuffer()
+    buffer := pathkey.new_buffer(1, 'owned', []pathkey.PathKey{})
+    mut task := model.set_anchored_excerpts_for_path(pathkey.min_path_key(), buffer, []pathkey.Range[pathkey.TextAnchor]{}, 0)
+    consume(task)
+    task.prepare_background() // expected: use of moved value
+}
