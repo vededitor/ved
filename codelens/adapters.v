@@ -23,6 +23,8 @@ pub:
 	runnable_status fn (mut Editor, RunnableKey, RunnableTaskStatus) = missing_runnable_status
 	schedule_task fn (&NativeResource, TaskSource, ResolvedTask, ?TaskCompletion, bool) = missing_schedule_task
 	newest_selection_head fn (&Editor) Anchor = missing_head
+	// url::Url::parse from the pinned lsp-types Uri deserializer; returns canonical URL text.
+	parse_lsp_uri fn (&string) !string = missing_parse_lsp_uri
 	navigation_entry fn (&Editor, Anchor) NavigationEntry = missing_navigation
 	navigate fn (mut Editor, []HoverLink, NavigationEntry, bool) = missing_navigate
 	lsp_data_buffers fn (&Editor, ?u64) []arc.Arc[NativeResource] = missing_lsp_buffers
@@ -88,3 +90,5 @@ fn missing_notify(mut _ Editor) { panic('codelens: implement Host.notify') }
 fn missing_clear(mut _ Editor) { panic('codelens: implement Host.clear_lsp_tasks') }
 fn missing_select(mut _ Editor, _ Anchor) { panic('codelens: implement Host.select_anchor') }
 fn missing_apply(_ &NativeResource, _ &NativeResource, _ CodeAction, _ bool) { panic('codelens: implement Host.apply_code_action') }
+
+fn missing_parse_lsp_uri(_ &string) !string { return error('codelens: implement url::Url::parse for LSP Uri') }

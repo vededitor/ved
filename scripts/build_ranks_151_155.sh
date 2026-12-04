@@ -27,6 +27,9 @@ for module in codelens projectdiff markdownparser macosseatbelt vimvisual; do
         status=1
     fi
 done
+if [[ -d macosseatbelt && -f scripts/compare_macos_seatbelt_reference.py ]]; then
+    python3 scripts/compare_macos_seatbelt_reference.py || status=1
+fi
 if [[ -f scripts/check_ranks_151_155_ownership.py ]]; then
     python3 scripts/check_ranks_151_155_ownership.py || status=1
 fi

@@ -36,104 +36,213 @@
       "rust": "default",
       "source_line": 52,
       "v": "default_code_lens_state",
-      "file": "codelens/types.v"
+      "file": "codelens/types.v",
+      "source_end_line": 58
     },
     {
       "rust": "try_handle_client_command",
       "source_line": 61,
       "v": "try_handle_client_command",
-      "file": "codelens/commands.v"
+      "file": "codelens/commands.v",
+      "source_end_line": 101
     },
     {
       "rust": "schedule_task",
       "source_line": 103,
       "v": "schedule_task",
-      "file": "codelens/commands.v"
+      "file": "codelens/commands.v",
+      "source_end_line": 181
     },
     {
       "rust": "try_show_references",
       "source_line": 183,
       "v": "try_show_references",
-      "file": "codelens/commands.v"
+      "file": "codelens/commands.v",
+      "source_end_line": 211
     },
     {
       "rust": "refresh_code_lenses",
       "source_line": 214,
       "v": "refresh_code_lenses, run_fetch",
-      "file": "codelens/state.v"
+      "file": "codelens/state.v",
+      "source_end_line": 275
     },
     {
       "rust": "apply_lens_actions_for_buffer",
       "source_line": 285,
       "v": "apply_lens_actions_for_buffer",
-      "file": "codelens/state.v"
+      "file": "codelens/state.v",
+      "source_end_line": 410
     },
     {
       "rust": "supports_code_lens",
       "source_line": 412,
       "v": "supports_code_lens",
-      "file": "codelens/state.v"
+      "file": "codelens/state.v",
+      "source_end_line": 421
     },
     {
       "rust": "code_lens_enabled",
       "source_line": 423,
       "v": "code_lens_enabled",
-      "file": "codelens/state.v"
+      "file": "codelens/state.v",
+      "source_end_line": 425
     },
     {
       "rust": "toggle_code_lens_action",
       "source_line": 427,
       "v": "toggle_code_lens_action",
-      "file": "codelens/state.v"
+      "file": "codelens/state.v",
+      "source_end_line": 435
     },
     {
       "rust": "toggle_code_lens",
       "source_line": 437,
       "v": "toggle_code_lens",
-      "file": "codelens/state.v"
+      "file": "codelens/state.v",
+      "source_end_line": 449
     },
     {
       "rust": "resolve_visible_code_lenses",
       "source_line": 451,
       "v": "resolve_visible_code_lenses, run_resolves",
-      "file": "codelens/state.v"
+      "file": "codelens/state.v",
+      "source_end_line": 526
     },
     {
       "rust": "remove_invalid_code_lenses",
       "source_line": 528,
       "v": "remove_invalid_code_lenses",
-      "file": "codelens/state.v"
+      "file": "codelens/state.v",
+      "source_end_line": 566
     },
     {
       "rust": "clear_code_lenses",
       "source_line": 568,
       "v": "clear_code_lenses",
-      "file": "codelens/state.v"
+      "file": "codelens/state.v",
+      "source_end_line": 582
     },
     {
       "rust": "rendered_text_matches",
       "source_line": 590,
       "v": "rendered_text_matches",
-      "file": "codelens/render.v"
+      "file": "codelens/render.v",
+      "source_end_line": 597
     },
     {
       "rust": "displayed_title",
       "source_line": 601,
       "v": "displayed_title",
-      "file": "codelens/render.v"
+      "file": "codelens/render.v",
+      "source_end_line": 605
     },
     {
       "rust": "group_lenses_by_row",
       "source_line": 607,
       "v": "group_lenses_by_row",
-      "file": "codelens/render.v"
+      "file": "codelens/render.v",
+      "source_end_line": 629
     },
     {
       "rust": "build_code_lens_renderer",
       "source_line": 631,
       "v": "build_code_lens_renderer, render, click",
-      "file": "codelens/render.v"
+      "file": "codelens/render.v",
+      "source_end_line": 738
     }
   ],
-  "validation_status": "Compilation and focused tests are pending the batch GitHub Actions run; this record makes no passing claim."
+  "validation_status": "Compilation and focused tests are pending the batch GitHub Actions run; this record makes no passing claim.",
+  "comments": [
+    {
+      "source_line": 277,
+      "source_text": "/// Reconcile blocks for `buffer_id` against the latest `actions`.",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 7
+    },
+    {
+      "source_line": 278,
+      "source_text": "///",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 9
+    },
+    {
+      "source_line": 279,
+      "source_text": "/// Lenses without a command cannot be rendered, as it's the only textual data in the [`lsp::CodeLens`].",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 11
+    },
+    {
+      "source_line": 280,
+      "source_text": "/// Worst case, we can know it only after asynchronously issuing a resolve request to the server.",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 13
+    },
+    {
+      "source_line": 281,
+      "source_text": "/// To avoid flickering during typing, keep a placeholder block for each lens and replace it with a resolved command's block when available,",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 15
+    },
+    {
+      "source_line": 282,
+      "source_text": "/// or with a synthetic \"0 references\" title if the server resolve did not return a command.",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 17
+    },
+    {
+      "source_line": 283,
+      "source_text": "///",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 19
+    },
+    {
+      "source_line": 284,
+      "source_text": "/// Also keep the old block until the fresh resolve lands, to avoid flickering during typing.",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 21
+    },
+    {
+      "source_line": 585,
+      "source_text": "/// Whether two lens lines would render the same on screen — same indent",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 23
+    },
+    {
+      "source_line": 586,
+      "source_text": "/// and same titles in the same order. Used to skip recreating a renderer",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 25
+    },
+    {
+      "source_line": 587,
+      "source_text": "/// (and thus a click handler) when nothing about the displayed line",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 27
+    },
+    {
+      "source_line": 588,
+      "source_text": "/// changed; the captured [`CodeAction`] inside the existing renderer keeps",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 29
+    },
+    {
+      "source_line": 589,
+      "source_text": "/// pointing at the right spot because its anchors track buffer edits.",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 31
+    },
+    {
+      "source_line": 599,
+      "source_text": "/// Text rendered for a code lens item, or `None` if it should not render",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 33
+    },
+    {
+      "source_line": 600,
+      "source_text": "/// (placeholder while resolve is in flight).",
+      "v_file": "codelens/source_comments.v",
+      "v_line": 35
+    }
+  ]
 }

@@ -3,23 +3,23 @@ module codelens
 
 import sync.arc
 
-fn test_point(_ &Snapshot, anchor Anchor) Point {
+fn fixture_point(_ &Snapshot, anchor Anchor) Point {
 	return Point{row: u32(anchor.id), column: 0}
 }
 
-fn test_indent(_ &Snapshot, row u32) u32 { return row + 2 }
+fn fixture_indent(_ &Snapshot, row u32) u32 { return row + 2 }
 
-fn test_excerpt(_ &Snapshot, anchor Anchor) ?Anchor {
+fn fixture_excerpt(_ &Snapshot, anchor Anchor) ?Anchor {
 	if anchor.id == 999 { return none }
 	return anchor
 }
 
-fn test_remove(mut _ Editor, _ &[]u64) {}
-fn test_replace(mut _ Editor, _ []RendererReplacement) {}
-fn test_notify(mut _ Editor) {}
-fn test_clear(mut _ Editor) {}
+fn fixture_remove(mut _ Editor, _ &[]u64) {}
+fn fixture_replace(mut _ Editor, _ []RendererReplacement) {}
+fn fixture_notify(mut _ Editor) {}
+fn fixture_clear(mut _ Editor) {}
 
-fn test_insert(mut _ Editor, props []BlockProperties) []u64 {
+fn fixture_insert(mut _ Editor, props []BlockProperties) []u64 {
 	mut ids := []u64{}
 	for i in 0 .. props.len { ids << props[i].above.id + 100 }
 	return ids
@@ -27,14 +27,14 @@ fn test_insert(mut _ Editor, props []BlockProperties) []u64 {
 
 fn lens_host() Host {
 	return Host{
-		point: test_point
-		indent_column: test_indent
-		anchor_in_excerpt: test_excerpt
-		remove_blocks: test_remove
-		replace_blocks: test_replace
-		insert_blocks: test_insert
-		notify: test_notify
-		clear_lsp_tasks: test_clear
+		point: fixture_point
+		indent_column: fixture_indent
+		anchor_in_excerpt: fixture_excerpt
+		remove_blocks: fixture_remove
+		replace_blocks: fixture_replace
+		insert_blocks: fixture_insert
+		notify: fixture_notify
+		clear_lsp_tasks: fixture_clear
 	}
 }
 
@@ -150,7 +150,8 @@ fn test_invalid_excerpt_and_removed_buffers_drop_actions_and_blocks() {
 
 fn test_locations_require_fields_and_preserve_lsp_utf16_coordinates() {
 	text := '[{"uri":"file:///a.rs","range":{"start":{"line":2,"character":4},"end":{"line":3,"character":9}}}]'
-	locations := decode_locations(&text) or { panic(err) }
+	host := Host{parse_lsp_uri: fixture_parse_uri}
+	locations := decode_locations(&text, &host) or { panic(err) }
 	assert locations.len == 1
 	assert locations[0].range.start.line == 2
 	assert locations[0].range.start.character == 4
@@ -161,9 +162,18 @@ fn test_locations_require_fields_and_preserve_lsp_utf16_coordinates() {
 		'[{"range":{"start":{"line":0,"character":0},"end":{"line":0,"character":0}}}]',
 		'[{"uri":"file:///a.rs","range":{"start":{"line":"0","character":0},"end":{"line":0,"character":0}}}]',
 		'[{"uri":"file:///a.rs","range":{"start":{"line":-1,"character":0},"end":{"line":0,"character":0}}}]',
+		'[{"uri":"file:///a.rs","range":{"start":{"line":1.0,"character":0},"end":{"line":0,"character":0}}}]',
+		'[{"uri":"file:///a.rs","range":{"start":{"line":19e-1,"character":0},"end":{"line":0,"character":0}}}]',
+		'[{"uri":"file:///a.rs","range":{"start":{"line":4294967296,"character":0},"end":{"line":0,"character":0}}}]',
+		'[{"uri":"relative path","range":{"start":{"line":0,"character":0},"end":{"line":0,"character":0}}}]',
 	] {
 		mut rejected := false
-		decode_locations(&invalid) or { rejected = true }
+		if parsed := decode_locations(&invalid, &host) { _ = parsed.len } else { rejected = true }
 		assert rejected
 	}
+}
+
+fn fixture_parse_uri(uri &string) !string {
+	if *uri != 'file:///a.rs' { return error('invalid fixture URI') }
+	return uri.clone()
 }

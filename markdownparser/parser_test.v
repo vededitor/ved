@@ -246,16 +246,21 @@ fn test_links_only_and_missing_dependencies_are_explicit() ! {
 	} else { assert err.msg().contains('pulldown-cmark') }
 }
 
+fn retain_shared_text() SharedText {
+	original := shared_text('independent lifetime'.to_owned())
+	retained := original.clone()
+	assert original.strong_count() == 2
+	return retained
+}
+
 fn test_shared_text_survives_cloning_and_owner_drop() {
-	mut retained := SharedText{}
-	{
-		original := shared_text('independent lifetime'.to_owned())
-		retained = original.clone()
-		assert original.strong_count() == 2
-	}
+	retained := retain_shared_text()
 	assert retained.copy_text() == 'independent lifetime'
 	assert retained.strong_count() == 1
+	view := retained.borrow() or { panic('owned text has a view') }
+	assert *view == 'independent lifetime'
 	empty := SharedText{}
 	empty_clone := empty.clone()
 	assert empty_clone.copy_text() == ''
+	assert empty.borrow() == none
 }

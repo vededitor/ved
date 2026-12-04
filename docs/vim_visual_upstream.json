@@ -1,0 +1,478 @@
+{
+  "source_repository": "zed-industries/zed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_path": "crates/vim/src/visual.rs",
+  "source_blob_sha": "97046dedeb32011d1fdf365c3300824fad1a7c55",
+  "rank": 155,
+  "source_bytes": 78045,
+  "source_lines": 2149,
+  "production_lines": [
+    1,
+    945
+  ],
+  "excluded_inline_tests": [
+    946,
+    2149
+  ],
+  "production_functions": 15,
+  "source_comment_lines": 58,
+  "functions": [
+    {
+      "name": "register",
+      "start": 70,
+      "end": 211,
+      "v_file": "vimvisual/actions.v",
+      "v_functions": "register, dispatch, restore_visual_selection"
+    },
+    {
+      "name": "visual_motion",
+      "start": 214,
+      "end": 289,
+      "v_file": "vimvisual/motion.v",
+      "v_functions": "visual_motion"
+    },
+    {
+      "name": "visual_block_motion",
+      "start": 291,
+      "end": 426,
+      "v_file": "vimvisual/motion.v",
+      "v_functions": "visual_block_motion"
+    },
+    {
+      "name": "visual_object",
+      "start": 428,
+      "end": 550,
+      "v_file": "vimvisual/motion.v",
+      "v_functions": "visual_object"
+    },
+    {
+      "name": "visual_insert_end_of_line",
+      "start": 552,
+      "end": 568,
+      "v_file": "vimvisual/actions.v",
+      "v_functions": "visual_insert_end_of_line"
+    },
+    {
+      "name": "visual_insert_first_non_white_space",
+      "start": 570,
+      "end": 589,
+      "v_file": "vimvisual/actions.v",
+      "v_functions": "visual_insert_first_non_white_space"
+    },
+    {
+      "name": "toggle_mode",
+      "start": 591,
+      "end": 597,
+      "v_file": "vimvisual/actions.v",
+      "v_functions": "toggle_mode"
+    },
+    {
+      "name": "other_end",
+      "start": 599,
+      "end": 607,
+      "v_file": "vimvisual/actions.v",
+      "v_functions": "other_end"
+    },
+    {
+      "name": "other_end_row_aware",
+      "start": 609,
+      "end": 626,
+      "v_file": "vimvisual/actions.v",
+      "v_functions": "other_end_row_aware"
+    },
+    {
+      "name": "visual_delete",
+      "start": 628,
+      "end": 719,
+      "v_file": "vimvisual/edit.v",
+      "v_functions": "visual_delete"
+    },
+    {
+      "name": "visual_yank",
+      "start": 721,
+      "end": 764,
+      "v_file": "vimvisual/edit.v",
+      "v_functions": "visual_yank"
+    },
+    {
+      "name": "visual_replace",
+      "start": 766,
+      "end": 814,
+      "v_file": "vimvisual/edit.v",
+      "v_functions": "visual_replace"
+    },
+    {
+      "name": "select_next",
+      "start": 816,
+      "end": 832,
+      "v_file": "vimvisual/search.v",
+      "v_functions": "select_next"
+    },
+    {
+      "name": "select_previous",
+      "start": 834,
+      "end": 854,
+      "v_file": "vimvisual/search.v",
+      "v_functions": "select_previous"
+    },
+    {
+      "name": "select_match",
+      "start": 856,
+      "end": 944,
+      "v_file": "vimvisual/search.v",
+      "v_functions": "select_match"
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 27,
+      "source_text": "/// Toggles visual mode.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 7
+    },
+    {
+      "source_line": 29,
+      "source_text": "/// Toggles visual line mode.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 9
+    },
+    {
+      "source_line": 31,
+      "source_text": "/// Toggles visual block mode.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 11
+    },
+    {
+      "source_line": 33,
+      "source_text": "/// Deletes the visual selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 13
+    },
+    {
+      "source_line": 35,
+      "source_text": "/// Deletes entire lines in visual selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 15
+    },
+    {
+      "source_line": 37,
+      "source_text": "/// Yanks (copies) the visual selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 17
+    },
+    {
+      "source_line": 39,
+      "source_text": "/// Yanks entire lines in visual selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 19
+    },
+    {
+      "source_line": 41,
+      "source_text": "/// Moves cursor to the other end of the selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 21
+    },
+    {
+      "source_line": 43,
+      "source_text": "/// Moves cursor to the other end of the selection (row-aware).",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 23
+    },
+    {
+      "source_line": 45,
+      "source_text": "/// Selects the next occurrence of the current selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 25
+    },
+    {
+      "source_line": 47,
+      "source_text": "/// Selects the previous occurrence of the current selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 27
+    },
+    {
+      "source_line": 49,
+      "source_text": "/// Selects the next match of the current selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 29
+    },
+    {
+      "source_line": 51,
+      "source_text": "/// Selects the previous match of the current selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 31
+    },
+    {
+      "source_line": 53,
+      "source_text": "/// Selects the next smaller syntax node.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 33
+    },
+    {
+      "source_line": 55,
+      "source_text": "/// Selects the next larger syntax node.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 35
+    },
+    {
+      "source_line": 57,
+      "source_text": "/// Selects the next syntax node sibling.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 37
+    },
+    {
+      "source_line": 59,
+      "source_text": "/// Selects the previous syntax node sibling.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 39
+    },
+    {
+      "source_line": 61,
+      "source_text": "/// Restores the previous visual selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 41
+    },
+    {
+      "source_line": 63,
+      "source_text": "/// Inserts at the end of each line in visual selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 43
+    },
+    {
+      "source_line": 65,
+      "source_text": "/// Inserts at the first non-whitespace character of each line.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 45
+    },
+    {
+      "source_line": 247,
+      "source_text": "// our motions assume the current character is after the cursor,",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 47
+    },
+    {
+      "source_line": 248,
+      "source_text": "// but in (forward) visual mode the current character is just",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 49
+    },
+    {
+      "source_line": 249,
+      "source_text": "// before the end of the selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 51
+    },
+    {
+      "source_line": 266,
+      "source_text": "// ensure the current character is included in the selection.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 53
+    },
+    {
+      "source_line": 277,
+      "source_text": "// vim always ensures the anchor character stays selected.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 55
+    },
+    {
+      "source_line": 278,
+      "source_text": "// if our selection has reversed, we need to move the opposite end",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 57
+    },
+    {
+      "source_line": 279,
+      "source_text": "// to ensure the anchor is still selected.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 59
+    },
+    {
+      "source_line": 394,
+      "source_text": "// For neovim parity: cursor is not reversed when column is a single character",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 61
+    },
+    {
+      "source_line": 402,
+      "source_text": "// When dealing with soft wrapped lines, it's possible that",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 63
+    },
+    {
+      "source_line": 403,
+      "source_text": "// `row` ends up being set to a value other than `head.row()` as",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 65
+    },
+    {
+      "source_line": 404,
+      "source_text": "// `head.row()` might be a `DisplayPoint` mapped to a soft",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 67
+    },
+    {
+      "source_line": 405,
+      "source_text": "// wrapped line, hence the need for `<=` and `>=` instead of",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 69
+    },
+    {
+      "source_line": 406,
+      "source_text": "// `==`.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 71
+    },
+    {
+      "source_line": 411,
+      "source_text": "// Find the next or previous buffer row where the `row` should",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 73
+    },
+    {
+      "source_line": 412,
+      "source_text": "// be moved to, so that wrapped lines are skipped.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 75
+    },
+    {
+      "source_line": 448,
+      "source_text": "// all our motions assume that the current character is",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 77
+    },
+    {
+      "source_line": 449,
+      "source_text": "// after the cursor; however in the case of a visual selection",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 79
+    },
+    {
+      "source_line": 450,
+      "source_text": "// the current character is before the cursor.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 81
+    },
+    {
+      "source_line": 451,
+      "source_text": "// But this will affect the judgment of the html tag",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 83
+    },
+    {
+      "source_line": 452,
+      "source_text": "// so the html tag needs to skip this logic.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 85
+    },
+    {
+      "source_line": 490,
+      "source_text": "// In the visual selection result of a paragraph object, the cursor is",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 87
+    },
+    {
+      "source_line": 491,
+      "source_text": "// placed at the start of the last line. And in the visual mode, the",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 89
+    },
+    {
+      "source_line": 492,
+      "source_text": "// selection end is located after the end character. So, adjustment of",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 91
+    },
+    {
+      "source_line": 493,
+      "source_text": "// selection end is needed.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 93
+    },
+    {
+      "source_line": 494,
+      "source_text": "//",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 95
+    },
+    {
+      "source_line": 495,
+      "source_text": "// We don't do this adjustment for a one-line blank paragraph since the",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 97
+    },
+    {
+      "source_line": 496,
+      "source_text": "// trailing newline is included in its selection from the beginning.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 99
+    },
+    {
+      "source_line": 511,
+      "source_text": "// To match vim, if the range starts of the same line as it originally",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 101
+    },
+    {
+      "source_line": 512,
+      "source_text": "// did, we keep the tail of the selection in the same place instead of",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 103
+    },
+    {
+      "source_line": 513,
+      "source_text": "// snapping it to the start of the line",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 105
+    },
+    {
+      "source_line": 697,
+      "source_text": "// Fixup cursor position after the deletion. Helix keeps the",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 107
+    },
+    {
+      "source_line": 698,
+      "source_text": "// cursor on the trailing newline, so only clip in Vim modes.",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 109
+    },
+    {
+      "source_line": 726,
+      "source_text": "// For visual line mode, adjust selections to avoid yanking the next line when on \\n",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 111
+    },
+    {
+      "source_line": 778,
+      "source_text": "// Selections are biased right at the start. So we need to store",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 113
+    },
+    {
+      "source_line": 779,
+      "source_text": "// anchors that are biased left so that we can restore the selections",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 115
+    },
+    {
+      "source_line": 780,
+      "source_text": "// after the change",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 117
+    },
+    {
+      "source_line": 882,
+      "source_text": "// without update_match_index there is a bug when the cursor is before the first match",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 119
+    },
+    {
+      "source_line": 942,
+      "source_text": "// Ignoring other operators",
+      "v_file": "vimvisual/source_comments.v",
+      "v_line": 121
+    }
+  ],
+  "dependencies": "Native editor/selection effects, display/buffer geometry and layout, object/motion algorithms, Unicode grapheme counting, search and transaction primitives are typed Host callbacks; source-local decisions remain in vimvisual.",
+  "validation_status": "Compilation, negative ownership probes, and seven focused tests pending the batch GitHub Actions run."
+}

@@ -13,12 +13,17 @@ on:
       - 'examples/ranks_151_155/**'
       - 'scripts/build_ranks_151_155.sh'
       - 'scripts/check_ranks_151_155_ownership.py'
+      - 'scripts/compare_macos_seatbelt_reference.py'
       - 'scripts/update_v.sh'
       - 'docs/ranks_151_155/**'
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ownership-151-155-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   ownership:

@@ -32,6 +32,13 @@ pub fn (text &SharedText) copy_text() string {
 	return text.owners[0].get().clone()
 }
 
+// A present view borrows the real Arc allocation through this owner. The
+// optional empty case avoids manufacturing a reference for a default value.
+pub fn (text &'a SharedText) borrow['a]() ?&'a string {
+	if text.owners.len == 0 { return none }
+	return text.owners[0].get()
+}
+
 pub fn (text &SharedText) strong_count() u64 {
 	if text.owners.len == 0 { return 0 }
 	return text.owners[0].strong_count()
