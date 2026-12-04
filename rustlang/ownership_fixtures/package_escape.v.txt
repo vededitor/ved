@@ -1,0 +1,10 @@
+module main
+import rustlang
+fn escaped() ?&string {
+	source := 'path+file:///work/package#1.0'.to_owned()
+	return rustlang.package_name_from_pkgid(&source)
+}
+fn main() {
+	value := escaped() or { panic('missing') }
+	println(value)
+}

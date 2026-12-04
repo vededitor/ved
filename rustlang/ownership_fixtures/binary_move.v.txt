@@ -1,0 +1,8 @@
+module main
+import rustlang
+fn consume(value rustlang.Binary) { println(value.path) }
+fn main() {
+	value := rustlang.Binary{path: 'server'.to_owned()}
+	consume(value)
+	println(value.path)
+}
