@@ -1,0 +1,8 @@
+module main
+import remoteclient
+fn consume(value remoteclient.NativeRequest) { assert value.options.host_name == 'host' }
+fn main() {
+    request := remoteclient.NativeRequest{options: remoteclient.RemoteConnectionOptions{host_name: 'host'}}
+    consume(request)
+    println(request.options.host_name) // ownership-error: use of moved value
+}

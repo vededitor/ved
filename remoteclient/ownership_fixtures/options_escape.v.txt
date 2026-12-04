@@ -1,0 +1,7 @@
+module main
+import remoteclient
+fn escaped() &string {
+    owner := remoteclient.RemoteConnectionOptions{kind: .ssh, host_name: 'owned host'.clone()}
+    return owner.host() // ownership-error: cannot return a reference to a local owner
+}
+fn main() { println(*escaped()) }

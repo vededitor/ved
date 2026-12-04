@@ -1,0 +1,26 @@
+module main
+import remoteclient
+#include "fixture.h"
+fn C.zrt_reset()
+fn C.zrt_alloc() voidptr
+fn C.zrt_release(u64,voidptr)
+fn C.zrt_released(int) int
+fn release(value &remoteclient.NativeResource) { C.zrt_release(value.id, value.pointer) }
+fn main() {
+    C.zrt_reset()
+    mut original := remoteclient.native_handle(remoteclient.NativeResource{id: 1, name: 'actual native owner', pointer: C.zrt_alloc(), release: release})
+    mut retained := original.clone()
+    original.drop()
+    assert C.zrt_released(1) == 0
+    assert retained.resource().name == 'actual native owner'
+    mut sender, mut receiver := remoteclient.channel(0)
+    sender.send(remoteclient.Envelope{resources: [retained.clone()]}) or { panic(err) }
+    retained.drop()
+    assert C.zrt_released(1) == 0
+    mut received := receiver.poll()
+    assert received.items[0].message.resources[0].resource().id == 1
+    received.drop()
+    assert C.zrt_released(1) == 1
+    receiver.drop()
+    sender.drop()
+}
