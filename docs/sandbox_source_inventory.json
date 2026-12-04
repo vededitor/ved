@@ -1,0 +1,1918 @@
+{
+  "file": "crates/sandbox/src/sandbox.rs",
+  "production_last_line": 2410,
+  "functions": [
+    {
+      "rust_owner": "impl SandboxFilesystemLocation",
+      "rust_name": "new",
+      "source_line": 58,
+      "end_line": 61,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SandboxFilesystemLocation",
+      "rust_name": "as_path",
+      "source_line": 63,
+      "end_line": 66,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SandboxFilesystemLocation",
+      "rust_name": "into_path_buf",
+      "source_line": 68,
+      "end_line": 71,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<PathBuf> for SandboxFilesystemLocation",
+      "rust_name": "from",
+      "source_line": 75,
+      "end_line": 77,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProtectedFileName",
+      "rust_name": "new",
+      "source_line": 162,
+      "end_line": 187,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProtectedFileName",
+      "rust_name": "as_str",
+      "source_line": 189,
+      "end_line": 192,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SandboxPolicy",
+      "rust_name": "merge",
+      "source_line": 243,
+      "end_line": 256,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SandboxPolicy",
+      "rust_name": "with_protected_paths",
+      "source_line": 258,
+      "end_line": 272,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SandboxPolicy",
+      "rust_name": "with_protected_file_names",
+      "source_line": 274,
+      "end_line": 291,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "merge_unique",
+      "source_line": 294,
+      "end_line": 301,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "merge_locations",
+      "source_line": 303,
+      "end_line": 310,
+      "test_only": false,
+      "body_comments": [
+        "// Union the two sets and reduce to a minimal cover, so a location nested",
+        "// under another (in either input) is dropped rather than bound redundantly."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "validate_writable_paths_do_not_overlap_protected_paths",
+      "source_line": 312,
+      "end_line": 328,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "validate_paths_disallowing_reads_have_effect",
+      "source_line": 330,
+      "end_line": 349,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "merge_read_restrictions",
+      "source_line": 351,
+      "end_line": 375,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "subtree_is_readable",
+      "source_line": 377,
+      "end_line": 395,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "location_is_within",
+      "source_line": 401,
+      "end_line": 406,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "location_is_within",
+      "source_line": 409,
+      "end_line": 416,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "location_is_within",
+      "source_line": 419,
+      "end_line": 426,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "location_is_within",
+      "source_line": 429,
+      "end_line": 436,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "linux_location_is_equal_or_descendant",
+      "source_line": 439,
+      "end_line": 488,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SandboxFsPolicy",
+      "rust_name": "merge",
+      "source_line": 491,
+      "end_line": 578,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SandboxNetPolicy",
+      "rust_name": "merge",
+      "source_line": 582,
+      "end_line": 607,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl fmt::Display for SandboxError",
+      "rust_name": "fmt",
+      "source_line": 659,
+      "end_line": 686,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Sandbox",
+      "rust_name": "new",
+      "source_line": 755,
+      "end_line": 902,
+      "test_only": false,
+      "body_comments": [
+        "// Bubblewrap can only protect inodes that exist when the sandbox is",
+        "// built, so it cannot deny a name in a directory created later. Fail",
+        "// closed until the planned Linux syscall-interception backend lands.",
+        "// Bubblewrap can only hide paths by mounting over them, which neither",
+        "// covers paths created later nor allows reads of paths underneath.",
+        "// Bubblewrap's seccomp filter denies every `AF_UNIX` socket, and its",
+        "// network namespace only reaches the proxy, so neither grant can be",
+        "// honoured there."
+      ]
+    },
+    {
+      "rust_owner": "impl Sandbox",
+      "rust_name": "with_network_events",
+      "source_line": 904,
+      "end_line": 922,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Sandbox",
+      "rust_name": "can_create",
+      "source_line": 924,
+      "end_line": 954,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Sandbox",
+      "rust_name": "wrap",
+      "source_line": 956,
+      "end_line": 977,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Sandbox",
+      "rust_name": "execute",
+      "source_line": 986,
+      "end_line": 996,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Sandbox",
+      "rust_name": "drop_on_current_thread",
+      "source_line": 998,
+      "end_line": 1012,
+      "test_only": false,
+      "body_comments": [
+        "// Drop the proxy here, synchronously, so the `Drop` impl below sees",
+        "// `None` and doesn't spawn a thread to repeat the work."
+      ]
+    },
+    {
+      "rust_owner": "impl Sandbox",
+      "rust_name": "ensure_restricted_proxy",
+      "source_line": 1014,
+      "end_line": 1051,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Sandbox",
+      "rust_name": "protected_paths",
+      "source_line": 1056,
+      "end_line": 1058,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Sandbox",
+      "rust_name": "wrap_linux",
+      "source_line": 1061,
+      "end_line": 1163,
+      "test_only": false,
+      "body_comments": [
+        "// Build the writable binds as (captured fd, bind path) pairs in lockstep.",
+        "// The bind *path* is the verified canonical path of each location — for a",
+        "// persisted grant, `HostFilesystemLocation::reopen` already proved this",
+        "// path's current inode is the approved one (`readlink(fd) == canonical`)",
+        "// and holds the fd open pinning it. The *fd* is what the in-sandbox",
+        "// validator compares the mounted inode against, catching any swap between",
+        "// that host-side check and the mount. The two lists stay in the same",
+        "// order so each fd lines up with its path on the validator side.",
+        "// Fail closed: a bind we can't pin a verifiable fd for is",
+        "// dropped rather than bound unverified.",
+        "// Stand up the host endpoint that sends the captured fds to the",
+        "// in-sandbox validator, when this run has writable binds to verify. It's",
+        "// an in-process background thread owned by this (per-command) `Sandbox`,",
+        "// so it lives only for the command's duration. The sender serves its",
+        "// descriptors to exactly one client and then tears itself down, so each",
+        "// wrap creates a fresh one (replacing any from a prior wrap); a",
+        "// `Sandbox` normally wraps a single command."
+      ]
+    },
+    {
+      "rust_owner": "impl Sandbox",
+      "rust_name": "wrap_macos",
+      "source_line": 1166,
+      "end_line": 1247,
+      "test_only": false,
+      "body_comments": [
+        "// Each location's canonical path was resolved exactly once at capture",
+        "// time; pass it straight through as the Seatbelt rule literal. The",
+        "// profile generator must NOT re-canonicalize (that reopened the",
+        "// verify-vs-enforce gap); see `generate_seatbelt_config`.",
+        "// Keep the temporary Seatbelt policy file alive for the command's life."
+      ]
+    },
+    {
+      "rust_owner": "impl Sandbox",
+      "rust_name": "wrap_windows_psec",
+      "source_line": 1250,
+      "end_line": 1276,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for Sandbox",
+      "rust_name": "drop",
+      "source_line": 1280,
+      "end_line": 1289,
+      "test_only": false,
+      "body_comments": [
+        "// Dropping a `ProxyHandle` joins its listener thread after a loopback",
+        "// wakeup connect; do that off whatever (possibly UI) thread is dropping",
+        "// the sandbox so a slow shutdown can't stall it. Callers already on a",
+        "// background executor should prefer `drop_on_current_thread` to avoid",
+        "// this throwaway thread."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_sandbox_launcher_if_invoked",
+      "source_line": 1298,
+      "end_line": 1303,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_restricted_network",
+      "source_line": 1314,
+      "end_line": 1345,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "linux_probe_network",
+      "source_line": 1348,
+      "end_line": 1355,
+      "test_only": false,
+      "body_comments": [
+        "// The probe only needs the network namespace flag, not a real port."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "upstream_proxy_from_env",
+      "source_line": 1357,
+      "end_line": 1377,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "first_nonempty_env_value",
+      "source_line": 1379,
+      "end_line": 1391,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "apply_proxy_env",
+      "source_line": 1393,
+      "end_line": 1419,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "spawn_proxy_event_logger",
+      "source_line": 1421,
+      "end_line": 1442,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "log_proxy_event",
+      "source_line": 1444,
+      "end_line": 1472,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "map_linux_status",
+      "source_line": 1475,
+      "end_line": 1481,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "map_anyhow_error",
+      "source_line": 1484,
+      "end_line": 1486,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GrantableWriteDir",
+      "rust_name": "prepare",
+      "source_line": 2249,
+      "end_line": 2285,
+      "test_only": false,
+      "body_comments": [
+        "// Roll back any partial creation so a failure leaves no litter."
+      ]
+    },
+    {
+      "rust_owner": "impl GrantableWriteDir",
+      "rust_name": "canonical_path",
+      "source_line": 2287,
+      "end_line": 2291,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GrantableWriteDir",
+      "rust_name": "untrusted_raw_path",
+      "source_line": 2293,
+      "end_line": 2297,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GrantableWriteDir",
+      "rust_name": "finalize",
+      "source_line": 2299,
+      "end_line": 2307,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GrantableWriteDir",
+      "rust_name": "discard",
+      "source_line": 2309,
+      "end_line": 2316,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_missing_dirs",
+      "source_line": 2324,
+      "end_line": 2338,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "pinned_canonical_path",
+      "source_line": 2344,
+      "end_line": 2346,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "//! Cross-platform sandboxing for commands run on behalf of the agent.",
+      "line": 1
+    },
+    {
+      "text": "//!",
+      "line": 2
+    },
+    {
+      "text": "//! The public API is intentionally platform-neutral. Internally, macOS uses",
+      "line": 3
+    },
+    {
+      "text": "//! Seatbelt (`sandbox-exec`), Linux uses Bubblewrap (`bwrap`), and Windows uses",
+      "line": 4
+    },
+    {
+      "text": "//! a Process Security Environment (an AppContainer). Restricted-network policies are enforced by an",
+      "line": 5
+    },
+    {
+      "text": "//! in-process HTTP/HTTPS proxy (the `http_proxy` crate) that this crate",
+      "line": 6
+    },
+    {
+      "text": "//! constructs and owns; callers only describe intent via [`SandboxPolicy`].",
+      "line": 7
+    },
+    {
+      "text": "/// A path *inside the sandbox* — i.e. where a host location is exposed in the",
+      "line": 44
+    },
+    {
+      "text": "/// sandboxed process's view of the filesystem (for example, a bind-mount",
+      "line": 45
+    },
+    {
+      "text": "/// destination on Linux).",
+      "line": 46
+    },
+    {
+      "text": "///",
+      "line": 47
+    },
+    {
+      "text": "/// Unlike [`HostFilesystemLocation`], this needs no hardening and is just a thin",
+      "line": 48
+    },
+    {
+      "text": "/// wrapper around a [`PathBuf`]. It only names a location within the sandbox's",
+      "line": 49
+    },
+    {
+      "text": "/// own namespace: the worst a tampered sandbox-side path can do is expose the",
+      "line": 50
+    },
+    {
+      "text": "/// (already-granted) host files at a *different* path inside the sandbox — it can",
+      "line": 51
+    },
+    {
+      "text": "/// never widen which host files are reachable. It is therefore fine to build one",
+      "line": 52
+    },
+    {
+      "text": "/// from an ordinary, even attacker-influenced, path.",
+      "line": 53
+    },
+    {
+      "text": "/// Name a location inside the sandbox's filesystem view.",
+      "line": 58
+    },
+    {
+      "text": "/// The in-sandbox path. Safe to read: this is not a trusted host identity.",
+      "line": 63
+    },
+    {
+      "text": "/// Consume this wrapper, yielding the underlying in-sandbox path.",
+      "line": 68
+    },
+    {
+      "text": "/// What a command is allowed to do, expressed as intent. This is the entire",
+      "line": 80
+    },
+    {
+      "text": "/// public configuration surface; how each policy is enforced (Seatbelt rules,",
+      "line": 81
+    },
+    {
+      "text": "/// Bubblewrap flags, a loopback proxy, …) is an implementation detail.",
+      "line": 82
+    },
+    {
+      "text": "/// Unix domain sockets the command may connect to for local IPC even when",
+      "line": 87
+    },
+    {
+      "text": "/// the network is blocked or restricted; connecting to any other Unix",
+      "line": 88
+    },
+    {
+      "text": "/// socket is denied unless the network is unrestricted. A socket grant",
+      "line": 89
+    },
+    {
+      "text": "/// never permits sending packets to other machines.",
+      "line": 90
+    },
+    {
+      "text": "///",
+      "line": 91
+    },
+    {
+      "text": "/// Only the macOS backend can enforce this. The Linux and Windows backends",
+      "line": 92
+    },
+    {
+      "text": "/// reject any policy that lists a socket.",
+      "line": 93
+    },
+    {
+      "text": "/// Filesystem policy for a sandboxed command.",
+      "line": 97
+    },
+    {
+      "text": "///",
+      "line": 98
+    },
+    {
+      "text": "/// In both variants, `paths_disallowing_reads` are subtrees the command can",
+      "line": 99
+    },
+    {
+      "text": "/// neither read (including listing and `stat`) nor write, even where a",
+      "line": 100
+    },
+    {
+      "text": "/// writable path covers them. Each of `paths_allowing_reads` is a subtree the",
+      "line": 101
+    },
+    {
+      "text": "/// command can use as if no path disallowing reads covered it: it is readable,",
+      "line": 102
+    },
+    {
+      "text": "/// and writable wherever the rest of the policy makes it writable. Protected",
+      "line": 103
+    },
+    {
+      "text": "/// paths and protected file names still apply inside it.",
+      "line": 104
+    },
+    {
+      "text": "///",
+      "line": 105
+    },
+    {
+      "text": "/// Where the two overlap, allowing wins: a path under both a path disallowing",
+      "line": 106
+    },
+    {
+      "text": "/// reads and a path allowing reads is readable, however the two are nested.",
+      "line": 107
+    },
+    {
+      "text": "/// Because a path disallowing reads would therefore have no effect at or",
+      "line": 108
+    },
+    {
+      "text": "/// beneath a path allowing reads, [`Sandbox::new`] rejects such a policy",
+      "line": 109
+    },
+    {
+      "text": "/// rather than silently leaving the path readable.",
+      "line": 110
+    },
+    {
+      "text": "///",
+      "line": 111
+    },
+    {
+      "text": "/// The macOS and Windows backends enforce both lists; the Linux backend",
+      "line": 112
+    },
+    {
+      "text": "/// rejects any policy with an entry in one. Windows also rejects them on builds",
+      "line": 113
+    },
+    {
+      "text": "/// whose Process Security Environment can't deny access to paths.",
+      "line": 114
+    },
+    {
+      "text": "/// Allow unrestricted filesystem writes except for protected paths and",
+      "line": 117
+    },
+    {
+      "text": "/// protected file names, which remain readable but not writable, and",
+      "line": 118
+    },
+    {
+      "text": "/// paths disallowing reads.",
+      "line": 119
+    },
+    {
+      "text": "/// See [`ProtectedFileName`].",
+      "line": 122
+    },
+    {
+      "text": "/// Reads are allowed everywhere except paths disallowing reads; writes are",
+      "line": 127
+    },
+    {
+      "text": "/// confined to these locations (and the standard ephemeral locations the platform",
+      "line": 128
+    },
+    {
+      "text": "/// provides). Each is a [`HostFilesystemLocation`] captured at validation",
+      "line": 129
+    },
+    {
+      "text": "/// time, never a bare path the enforcement layer would re-resolve.",
+      "line": 130
+    },
+    {
+      "text": "/// See [`ProtectedFileName`].",
+      "line": 134
+    },
+    {
+      "text": "/// A file name whose writes are denied wherever it appears on the filesystem.",
+      "line": 141
+    },
+    {
+      "text": "///",
+      "line": 142
+    },
+    {
+      "text": "/// Matching is on the final path component only, anywhere on the filesystem,",
+      "line": 143
+    },
+    {
+      "text": "/// including in directories that do not exist yet when the sandbox is built.",
+      "line": 144
+    },
+    {
+      "text": "/// The match is ASCII case-insensitive, because the default macOS filesystem",
+      "line": 145
+    },
+    {
+      "text": "/// is case-insensitive and would otherwise let `.ENVRC` stand in for `.envrc`.",
+      "line": 146
+    },
+    {
+      "text": "/// Files of that name stay readable; the sandbox denies creating, writing,",
+      "line": 147
+    },
+    {
+      "text": "/// truncating, deleting, renaming onto, and linking (hard or symbolic) to a",
+      "line": 148
+    },
+    {
+      "text": "/// path whose final component is the name.",
+      "line": 149
+    },
+    {
+      "text": "///",
+      "line": 150
+    },
+    {
+      "text": "/// This complements path-based protected paths for files whose consumers look",
+      "line": 151
+    },
+    {
+      "text": "/// them up by name, such as direnv's `.envrc`, which is read from the working",
+      "line": 152
+    },
+    {
+      "text": "/// directory or any of its ancestors.",
+      "line": 153
+    },
+    {
+      "text": "///",
+      "line": 154
+    },
+    {
+      "text": "/// Only the macOS backend can enforce this today. The Linux and Windows backends",
+      "line": 155
+    },
+    {
+      "text": "/// reject any policy that contains protected file names, pending the planned",
+      "line": 156
+    },
+    {
+      "text": "/// Linux syscall-interception backend.",
+      "line": 157
+    },
+    {
+      "text": "/// Validate `name` as a single, non-empty path component.",
+      "line": 162
+    },
+    {
+      "text": "///",
+      "line": 163
+    },
+    {
+      "text": "/// # Errors",
+      "line": 164
+    },
+    {
+      "text": "///",
+      "line": 165
+    },
+    {
+      "text": "/// Returns [`SandboxError::InvalidRequest`] if `name` is empty, is `.` or",
+      "line": 166
+    },
+    {
+      "text": "/// `..`, or contains `/` or a NUL byte.",
+      "line": 167
+    },
+    {
+      "text": "/// The validated file name.",
+      "line": 189
+    },
+    {
+      "text": "/// Outbound-network policy for a sandboxed command.",
+      "line": 195
+    },
+    {
+      "text": "/// Allow unrestricted outbound network access.",
+      "line": 198
+    },
+    {
+      "text": "/// Block all outbound network access.",
+      "line": 200
+    },
+    {
+      "text": "/// Allow outbound HTTP(S) to `allowed_domains` and raw outbound TCP to",
+      "line": 202
+    },
+    {
+      "text": "/// `allowed_tcp_ports`, and nothing else.",
+      "line": 203
+    },
+    {
+      "text": "/// Hostnames the command may reach over HTTP(S), as exact hosts or",
+      "line": 205
+    },
+    {
+      "text": "/// leading-`*.` subdomain wildcards, enforced by an in-process proxy.",
+      "line": 206
+    },
+    {
+      "text": "/// Destination ports the command may open raw TCP connections to,",
+      "line": 208
+    },
+    {
+      "text": "/// bypassing the proxy, for protocols an HTTP proxy cannot carry (SSH",
+      "line": 209
+    },
+    {
+      "text": "/// on port 22, for example).",
+      "line": 210
+    },
+    {
+      "text": "///",
+      "line": 211
+    },
+    {
+      "text": "/// A port grant applies to every host: the sandbox cannot filter raw",
+      "line": 212
+    },
+    {
+      "text": "/// TCP by hostname, so granting port 22 allows SSH to any host. Port 0",
+      "line": 213
+    },
+    {
+      "text": "/// is rejected. Only the macOS backend can enforce this; the Linux and",
+      "line": 214
+    },
+    {
+      "text": "/// Windows backends reject any policy that lists a port.",
+      "line": 215
+    },
+    {
+      "text": "/// Whether the command may also talk to the macOS system services that",
+      "line": 217
+    },
+    {
+      "text": "/// programs use for network configuration and TLS trust evaluation",
+      "line": 218
+    },
+    {
+      "text": "/// (`configd`, `networkd`, `SecurityServer`, `trustd`, and `ocspd`).",
+      "line": 219
+    },
+    {
+      "text": "///",
+      "line": 220
+    },
+    {
+      "text": "/// Programs that verify certificates through the system's Security",
+      "line": 221
+    },
+    {
+      "text": "/// framework need them. But these services run outside the sandbox",
+      "line": 222
+    },
+    {
+      "text": "/// with unrestricted network access, and `trustd` fetches the URLs",
+      "line": 223
+    },
+    {
+      "text": "/// named in a certificate it is asked to evaluate, so a command that",
+      "line": 224
+    },
+    {
+      "text": "/// can reach it can send data to any host, whatever `allowed_domains`",
+      "line": 225
+    },
+    {
+      "text": "/// says. Pass `false` when nothing the command does may leave the",
+      "line": 226
+    },
+    {
+      "text": "/// allowlist, for example when the allowlist is empty and the proxy",
+      "line": 227
+    },
+    {
+      "text": "/// exists only to report what the command attempted.",
+      "line": 228
+    },
+    {
+      "text": "///",
+      "line": 229
+    },
+    {
+      "text": "/// Only macOS has these services; other platforms ignore this.",
+      "line": 230
+    },
+    {
+      "text": "/// Host paths that should remain readable but not writable, even when they fall",
+      "line": 235
+    },
+    {
+      "text": "/// under a writable subtree.",
+      "line": 236
+    },
+    {
+      "text": "///",
+      "line": 237
+    },
+    {
+      "text": "/// The caller computes this list because the sandbox layer does not know which",
+      "line": 238
+    },
+    {
+      "text": "/// application-specific paths need stronger protection.",
+      "line": 239
+    },
+    {
+      "text": "/// Combine two policy layers. Filesystem/network grants are unioned into the",
+      "line": 243
+    },
+    {
+      "text": "/// least-restrictive policy that satisfies both layers, while protected paths",
+      "line": 244
+    },
+    {
+      "text": "/// within restricted filesystem policies are unioned so every layer's",
+      "line": 245
+    },
+    {
+      "text": "/// protected subtrees remain protected.",
+      "line": 246
+    },
+    {
+      "text": "/// Replace the protected paths in the filesystem policy, keeping writable",
+      "line": 258
+    },
+    {
+      "text": "/// paths and network policy unchanged.",
+      "line": 259
+    },
+    {
+      "text": "/// Replace the protected file names in the filesystem policy, keeping",
+      "line": 274
+    },
+    {
+      "text": "/// every other part of the policy unchanged.",
+      "line": 275
+    },
+    {
+      "text": "// Union the two sets and reduce to a minimal cover, so a location nested",
+      "line": 307
+    },
+    {
+      "text": "// under another (in either input) is dropped rather than bound redundantly.",
+      "line": 308
+    },
+    {
+      "text": "/// Rejects a path disallowing reads at or beneath a path allowing reads.",
+      "line": 330
+    },
+    {
+      "text": "/// Allowing wins where the two overlap, so such an entry would have no effect",
+      "line": 331
+    },
+    {
+      "text": "/// and the path the caller meant to hide would stay readable.",
+      "line": 332
+    },
+    {
+      "text": "/// Unions two layers' paths disallowing reads. A path allowing reads from one",
+      "line": 351
+    },
+    {
+      "text": "/// layer is kept only where the other layer leaves its whole subtree readable",
+      "line": 352
+    },
+    {
+      "text": "/// too, so merging can never make readable a subtree that either layer",
+      "line": 353
+    },
+    {
+      "text": "/// disallows.",
+      "line": 354
+    },
+    {
+      "text": "/// Whether a layer with these paths disallowing and allowing reads leaves the",
+      "line": 377
+    },
+    {
+      "text": "/// whole subtree at `location` readable.",
+      "line": 378
+    },
+    {
+      "text": "/// Whether `location` is the same file or directory as `ancestor`, or lies",
+      "line": 397
+    },
+    {
+      "text": "/// beneath it. Compares what each location resolved to when it was captured",
+      "line": 398
+    },
+    {
+      "text": "/// rather than looking the paths up again.",
+      "line": 399
+    },
+    {
+      "text": "/// Unrestricted access dominates; otherwise the writable subtrees union.",
+      "line": 491
+    },
+    {
+      "text": "/// Protected paths, protected file names, and paths disallowing reads",
+      "line": 492
+    },
+    {
+      "text": "/// always union. A path allowing reads survives only where the other layer",
+      "line": 493
+    },
+    {
+      "text": "/// leaves its whole subtree readable too, so merging never makes readable",
+      "line": 494
+    },
+    {
+      "text": "/// what either layer disallows.",
+      "line": 495
+    },
+    {
+      "text": "/// Unrestricted access dominates and `Blocked` is the identity; otherwise the",
+      "line": 582
+    },
+    {
+      "text": "/// allowed domains and TCP ports each union.",
+      "line": 583
+    },
+    {
+      "text": "/// A command and its execution environment, before sandbox wrapping.",
+      "line": 610
+    },
+    {
+      "text": "/// Program to execute.",
+      "line": 613
+    },
+    {
+      "text": "/// Arguments passed to `program`.",
+      "line": 615
+    },
+    {
+      "text": "/// Environment variables for the spawned process.",
+      "line": 617
+    },
+    {
+      "text": "/// Working directory for the spawned process.",
+      "line": 619
+    },
+    {
+      "text": "/// A command transformed to run inside the platform sandbox. Plain data: spawn",
+      "line": 623
+    },
+    {
+      "text": "/// it however you like (PTY, `std::process`, …). The resources that must",
+      "line": 624
+    },
+    {
+      "text": "/// outlive the spawned process live in the [`Sandbox`] that produced this, not",
+      "line": 625
+    },
+    {
+      "text": "/// here — keep the `Sandbox` alive for the command's duration.",
+      "line": 626
+    },
+    {
+      "text": "/// Errors returned by the sandbox abstraction.",
+      "line": 635
+    },
+    {
+      "text": "/// No sandbox implementation is available for this platform.",
+      "line": 638
+    },
+    {
+      "text": "/// No usable Bubblewrap executable was found.",
+      "line": 640
+    },
+    {
+      "text": "/// The only Bubblewrap executable found is setuid-root, which is refused.",
+      "line": 642
+    },
+    {
+      "text": "/// Bubblewrap was found but failed to create the sandbox.",
+      "line": 644
+    },
+    {
+      "text": "/// The sandbox bridge executable path could not be resolved.",
+      "line": 646
+    },
+    {
+      "text": "/// The requested sandbox policy is not supported on this platform.",
+      "line": 648
+    },
+    {
+      "text": "/// The sandbox request is invalid (e.g. a malformed allowed-domain).",
+      "line": 650
+    },
+    {
+      "text": "/// An I/O error occurred (e.g. spawning the network proxy).",
+      "line": 652
+    },
+    {
+      "text": "/// Any other sandbox setup failure.",
+      "line": 654
+    },
+    {
+      "text": "/// Resolved filesystem setup derived from [`SandboxFsPolicy`].",
+      "line": 691
+    },
+    {
+      "text": "/// Only the Seatbelt backend can enforce these; other platforms reject a",
+      "line": 696
+    },
+    {
+      "text": "/// non-empty list in [`Sandbox::new`].",
+      "line": 697
+    },
+    {
+      "text": "/// Resolved network plan derived from [`SandboxNetPolicy`]. For the restricted",
+      "line": 706
+    },
+    {
+      "text": "/// case the allowlist is parsed up front; the proxy itself is spawned lazily on",
+      "line": 707
+    },
+    {
+      "text": "/// the first [`Sandbox::wrap`] so its upstream-proxy chaining can read the",
+      "line": 708
+    },
+    {
+      "text": "/// command's environment.",
+      "line": 709
+    },
+    {
+      "text": "/// Only the Seatbelt backend can enforce these; other platforms reject",
+      "line": 715
+    },
+    {
+      "text": "/// a non-empty list in [`Sandbox::new`].",
+      "line": 716
+    },
+    {
+      "text": "/// A live sandbox: it owns the per-policy resources (the network proxy, and on",
+      "line": 724
+    },
+    {
+      "text": "/// macOS the temporary Seatbelt policy file) and produces sandboxed command",
+      "line": 725
+    },
+    {
+      "text": "/// invocations via [`Sandbox::wrap`] / [`Sandbox::execute`].",
+      "line": 726
+    },
+    {
+      "text": "///",
+      "line": 727
+    },
+    {
+      "text": "/// Keep it alive for as long as commands wrapped by it are running; dropping it",
+      "line": 728
+    },
+    {
+      "text": "/// tears down the proxy.",
+      "line": 729
+    },
+    {
+      "text": "/// In-process network proxy for the restricted-network case, spawned on the",
+      "line": 735
+    },
+    {
+      "text": "/// first `wrap`. Dropped on a background thread (the join blocks).",
+      "line": 736
+    },
+    {
+      "text": "/// Where proxy events are forwarded, in addition to being logged.",
+      "line": 738
+    },
+    {
+      "text": "/// Linux only: the host endpoint that hands the in-sandbox validator the",
+      "line": 740
+    },
+    {
+      "text": "/// captured `O_PATH` fds over a unix socket. Runs entirely in-process (a",
+      "line": 741
+    },
+    {
+      "text": "/// short-lived background thread, never a separate process) and is owned by",
+      "line": 742
+    },
+    {
+      "text": "/// this `Sandbox` — which is created per command — so it comes up when the",
+      "line": 743
+    },
+    {
+      "text": "/// command is wrapped and is torn down (thread stopped, socket removed) when",
+      "line": 744
+    },
+    {
+      "text": "/// the command finishes. Holds the fds, keeping their inodes pinned until",
+      "line": 745
+    },
+    {
+      "text": "/// then. Created lazily on the wrap that first needs it (a restricted-fs run",
+      "line": 746
+    },
+    {
+      "text": "/// with writable binds); a `Sandbox` normally wraps a single command.",
+      "line": 747
+    },
+    {
+      "text": "/// Create a sandbox for `policy`, validating it for the current platform.",
+      "line": 755
+    },
+    {
+      "text": "///",
+      "line": 756
+    },
+    {
+      "text": "/// This does not spawn the network proxy or probe `bwrap`; the proxy is",
+      "line": 757
+    },
+    {
+      "text": "/// created lazily on the first [`Sandbox::wrap`] (so it can chain through an",
+      "line": 758
+    },
+    {
+      "text": "/// upstream proxy named in the command's environment), and `bwrap`",
+      "line": 759
+    },
+    {
+      "text": "/// availability is checked separately via [`Sandbox::can_create`].",
+      "line": 760
+    },
+    {
+      "text": "///",
+      "line": 761
+    },
+    {
+      "text": "/// # Errors",
+      "line": 762
+    },
+    {
+      "text": "///",
+      "line": 763
+    },
+    {
+      "text": "/// Returns [`SandboxError::UnsupportedPolicy`] on Linux and Windows when the",
+      "line": 764
+    },
+    {
+      "text": "/// policy has any [`ProtectedFileName`]s, paths disallowing or allowing",
+      "line": 765
+    },
+    {
+      "text": "/// reads, Unix socket grants,",
+      "line": 766
+    },
+    {
+      "text": "/// or TCP port grants, because those backends cannot enforce them yet.",
+      "line": 767
+    },
+    {
+      "text": "/// Returns [`SandboxError::InvalidRequest`] for a malformed policy, such as",
+      "line": 768
+    },
+    {
+      "text": "/// a writable path inside a protected path, a path disallowing reads that",
+      "line": 769
+    },
+    {
+      "text": "/// is also, or lies inside, a path allowing reads, or TCP port 0.",
+      "line": 770
+    },
+    {
+      "text": "// Bubblewrap can only protect inodes that exist when the sandbox is",
+      "line": 819
+    },
+    {
+      "text": "// built, so it cannot deny a name in a directory created later. Fail",
+      "line": 820
+    },
+    {
+      "text": "// closed until the planned Linux syscall-interception backend lands.",
+      "line": 821
+    },
+    {
+      "text": "// Bubblewrap can only hide paths by mounting over them, which neither",
+      "line": 828
+    },
+    {
+      "text": "// covers paths created later nor allows reads of paths underneath.",
+      "line": 829
+    },
+    {
+      "text": "// Bubblewrap's seccomp filter denies every `AF_UNIX` socket, and its",
+      "line": 844
+    },
+    {
+      "text": "// network namespace only reaches the proxy, so neither grant can be",
+      "line": 845
+    },
+    {
+      "text": "// honoured there.",
+      "line": 846
+    },
+    {
+      "text": "/// Like [`Sandbox::new`], but also forward every event of the network",
+      "line": 904
+    },
+    {
+      "text": "/// proxy to `network_events`: its `Ready` port, then each request it allows",
+      "line": 905
+    },
+    {
+      "text": "/// or denies (with the host and [`DenyReason`]), and each allowed request's",
+      "line": 906
+    },
+    {
+      "text": "/// completion. Events are still logged as with [`Sandbox::new`].",
+      "line": 907
+    },
+    {
+      "text": "///",
+      "line": 908
+    },
+    {
+      "text": "/// Only a [`SandboxNetPolicy::Restricted`] policy runs a proxy; for any other",
+      "line": 909
+    },
+    {
+      "text": "/// network policy no events are sent.",
+      "line": 910
+    },
+    {
+      "text": "///",
+      "line": 911
+    },
+    {
+      "text": "/// # Errors",
+      "line": 912
+    },
+    {
+      "text": "///",
+      "line": 913
+    },
+    {
+      "text": "/// The same as [`Sandbox::new`].",
+      "line": 914
+    },
+    {
+      "text": "/// Check whether the platform sandbox can be created on this host without",
+      "line": 924
+    },
+    {
+      "text": "/// actually building a command or spawning the proxy. On Linux this runs a",
+      "line": 925
+    },
+    {
+      "text": "/// brief `bwrap` probe (call it off the main thread).",
+      "line": 926
+    },
+    {
+      "text": "///",
+      "line": 927
+    },
+    {
+      "text": "/// This answers a purely *environmental* question — is a bwrap sandbox",
+      "line": 928
+    },
+    {
+      "text": "/// possible here at all (a usable `bwrap`, plus the unprivileged user",
+      "line": 929
+    },
+    {
+      "text": "/// namespace and mount scaffolding we rely on)? It deliberately does **not**",
+      "line": 930
+    },
+    {
+      "text": "/// depend on any command's writable grants or working directory: the probe",
+      "line": 931
+    },
+    {
+      "text": "/// runs a bare, representative sandbox and runs `true` in it. (Unlike the",
+      "line": 932
+    },
+    {
+      "text": "/// former Landlock probe, bwrap needs no ABI-matching against the real",
+      "line": 933
+    },
+    {
+      "text": "/// ruleset, so there's no reason to mirror the real command's mounts.)",
+      "line": 934
+    },
+    {
+      "text": "/// Transform `command` into the invocation that runs it inside this sandbox.",
+      "line": 956
+    },
+    {
+      "text": "/// The returned [`WrappedCommand`] is plain data; keep `self` alive while it",
+      "line": 957
+    },
+    {
+      "text": "/// runs (it owns the proxy and any per-command policy file).",
+      "line": 958
+    },
+    {
+      "text": "/// Run `command` inside the sandbox to completion and collect its output.",
+      "line": 979
+    },
+    {
+      "text": "/// Convenience for non-interactive callers; interactive callers (PTYs) use",
+      "line": 980
+    },
+    {
+      "text": "/// [`Sandbox::wrap`].",
+      "line": 981
+    },
+    {
+      "text": "/// Drop this sandbox on the *current* thread, tearing down the network proxy",
+      "line": 998
+    },
+    {
+      "text": "/// inline (its `Drop` joins a listener thread after a loopback wakeup",
+      "line": 999
+    },
+    {
+      "text": "/// connect).",
+      "line": 1000
+    },
+    {
+      "text": "///",
+      "line": 1001
+    },
+    {
+      "text": "/// The blanket [`Drop`] impl instead offloads that join to a fresh thread,",
+      "line": 1002
+    },
+    {
+      "text": "/// so an accidental drop on a latency-sensitive thread (e.g. the UI thread)",
+      "line": 1003
+    },
+    {
+      "text": "/// can never block. Call this only when you are *already* on a background",
+      "line": 1004
+    },
+    {
+      "text": "/// thread or executor and want the teardown to finish before the surrounding",
+      "line": 1005
+    },
+    {
+      "text": "/// task completes — it avoids spawning a throwaway thread to do work the",
+      "line": 1006
+    },
+    {
+      "text": "/// current one can do.",
+      "line": 1007
+    },
+    {
+      "text": "// Drop the proxy here, synchronously, so the `Drop` impl below sees",
+      "line": 1009
+    },
+    {
+      "text": "// `None` and doesn't spawn a thread to repeat the work.",
+      "line": 1010
+    },
+    {
+      "text": "/// Spawn the restricted-network proxy if it isn't running yet, point the",
+      "line": 1014
+    },
+    {
+      "text": "/// command env at it, and return its `(port, host socket path)`. Returns",
+      "line": 1015
+    },
+    {
+      "text": "/// `None` for non-restricted network policies.",
+      "line": 1016
+    },
+    {
+      "text": "/// Return the protected paths for the enforcement layer. Even with broad",
+      "line": 1053
+    },
+    {
+      "text": "/// filesystem writes, protected paths remain readable but not writable.",
+      "line": 1054
+    },
+    {
+      "text": "// Build the writable binds as (captured fd, bind path) pairs in lockstep.",
+      "line": 1079
+    },
+    {
+      "text": "// The bind *path* is the verified canonical path of each location — for a",
+      "line": 1080
+    },
+    {
+      "text": "// persisted grant, `HostFilesystemLocation::reopen` already proved this",
+      "line": 1081
+    },
+    {
+      "text": "// path's current inode is the approved one (`readlink(fd) == canonical`)",
+      "line": 1082
+    },
+    {
+      "text": "// and holds the fd open pinning it. The *fd* is what the in-sandbox",
+      "line": 1083
+    },
+    {
+      "text": "// validator compares the mounted inode against, catching any swap between",
+      "line": 1084
+    },
+    {
+      "text": "// that host-side check and the mount. The two lists stay in the same",
+      "line": 1085
+    },
+    {
+      "text": "// order so each fd lines up with its path on the validator side.",
+      "line": 1086
+    },
+    {
+      "text": "// Fail closed: a bind we can't pin a verifiable fd for is",
+      "line": 1097
+    },
+    {
+      "text": "// dropped rather than bound unverified.",
+      "line": 1098
+    },
+    {
+      "text": "// Stand up the host endpoint that sends the captured fds to the",
+      "line": 1113
+    },
+    {
+      "text": "// in-sandbox validator, when this run has writable binds to verify. It's",
+      "line": 1114
+    },
+    {
+      "text": "// an in-process background thread owned by this (per-command) `Sandbox`,",
+      "line": 1115
+    },
+    {
+      "text": "// so it lives only for the command's duration. The sender serves its",
+      "line": 1116
+    },
+    {
+      "text": "// descriptors to exactly one client and then tears itself down, so each",
+      "line": 1117
+    },
+    {
+      "text": "// wrap creates a fresh one (replacing any from a prior wrap); a",
+      "line": 1118
+    },
+    {
+      "text": "// `Sandbox` normally wraps a single command.",
+      "line": 1119
+    },
+    {
+      "text": "// Each location's canonical path was resolved exactly once at capture",
+      "line": 1193
+    },
+    {
+      "text": "// time; pass it straight through as the Seatbelt rule literal. The",
+      "line": 1194
+    },
+    {
+      "text": "// profile generator must NOT re-canonicalize (that reopened the",
+      "line": 1195
+    },
+    {
+      "text": "// verify-vs-enforce gap); see `generate_seatbelt_config`.",
+      "line": 1196
+    },
+    {
+      "text": "// Keep the temporary Seatbelt policy file alive for the command's life.",
+      "line": 1238
+    },
+    {
+      "text": "// Dropping a `ProxyHandle` joins its listener thread after a loopback",
+      "line": 1281
+    },
+    {
+      "text": "// wakeup connect; do that off whatever (possibly UI) thread is dropping",
+      "line": 1282
+    },
+    {
+      "text": "// the sandbox so a slow shutdown can't stall it. Callers already on a",
+      "line": 1283
+    },
+    {
+      "text": "// background executor should prefer `drop_on_current_thread` to avoid",
+      "line": 1284
+    },
+    {
+      "text": "// this throwaway thread.",
+      "line": 1285
+    },
+    {
+      "text": "/// Handle a possible re-exec of Zed as the Linux in-sandbox launcher (bind",
+      "line": 1292
+    },
+    {
+      "text": "/// validator + restricted-network bridge), which bwrap runs before the real",
+      "line": 1293
+    },
+    {
+      "text": "/// command. Does not return if it matches.",
+      "line": 1294
+    },
+    {
+      "text": "///",
+      "line": 1295
+    },
+    {
+      "text": "/// Call this at the top of `main`, before normal argument parsing.",
+      "line": 1296
+    },
+    {
+      "text": "/// Handle a possible invocation of the Zed CLI as the Windows launcher, which",
+      "line": 1305
+    },
+    {
+      "text": "/// starts the command in a Process Security Environment. Does not return if it",
+      "line": 1306
+    },
+    {
+      "text": "/// matches.",
+      "line": 1307
+    },
+    {
+      "text": "// The createability probe only needs to know whether a sandbox *can* be built",
+      "line": 1314
+    },
+    {
+      "text": "// (namespaces, `bwrap` availability); it does not enforce any grant, so it runs",
+      "line": 1315
+    },
+    {
+      "text": "// with no writable binds rather than re-deriving paths from the opaque",
+      "line": 1316
+    },
+    {
+      "text": "// locations.",
+      "line": 1317
+    },
+    {
+      "text": "// The probe only needs the network namespace flag, not a real port.",
+      "line": 1352
+    },
+    {
+      "text": "/// Point the child's proxy env vars at the in-process proxy and strip any",
+      "line": 1393
+    },
+    {
+      "text": "/// inherited `NO_PROXY`.",
+      "line": 1394
+    },
+    {
+      "text": "///",
+      "line": 1395
+    },
+    {
+      "text": "/// Both upper- and lower-case forms are set because some clients (notably curl",
+      "line": 1396
+    },
+    {
+      "text": "/// on macOS) only honor the lowercase variant. Windows variable names are",
+      "line": 1397
+    },
+    {
+      "text": "/// case-insensitive, so there any existing spelling is replaced by a single",
+      "line": 1398
+    },
+    {
+      "text": "/// entry instead; otherwise an inherited `https_proxy` could win over ours when",
+      "line": 1399
+    },
+    {
+      "text": "/// the environment block is built. `NO_PROXY` is blanked so all",
+      "line": 1400
+    },
+    {
+      "text": "/// egress goes through our proxy unconditionally: an inherited `NO_PROXY`",
+      "line": 1401
+    },
+    {
+      "text": "/// matching an allowlisted host would make the client attempt a direct",
+      "line": 1402
+    },
+    {
+      "text": "/// connection, which the sandbox blocks — surfacing as a confusing \"connection",
+      "line": 1403
+    },
+    {
+      "text": "/// refused\" instead of a clean policy decision.",
+      "line": 1404
+    },
+    {
+      "text": "/// Drain the proxy's event channel on a background thread, logging each event",
+      "line": 1421
+    },
+    {
+      "text": "/// and forwarding it to `forward_to` until that receiver is dropped. The thread",
+      "line": 1422
+    },
+    {
+      "text": "/// exits when the proxy is dropped and the channel closes.",
+      "line": 1423
+    },
+    {
+      "text": "/// A directory that is about to be granted as a sandbox write path but may not",
+      "line": 2218
+    },
+    {
+      "text": "/// exist yet. Preparing one resolves the platform difference in how a",
+      "line": 2219
+    },
+    {
+      "text": "/// not-yet-existing write grant is materialized, while keeping the same security",
+      "line": 2220
+    },
+    {
+      "text": "/// property: the caller shows [`Self::canonical_path`] to the user and records",
+      "line": 2221
+    },
+    {
+      "text": "/// *that* as the grant, so approval is always against the real, symlink-resolved",
+      "line": 2222
+    },
+    {
+      "text": "/// target.",
+      "line": 2223
+    },
+    {
+      "text": "///",
+      "line": 2224
+    },
+    {
+      "text": "/// - **Linux and Windows**: bubblewrap can only bind an existing inode, and a",
+      "line": 2225
+    },
+    {
+      "text": "///   Process Security Environment can only grant an existing directory, so the",
+      "line": 2226
+    },
+    {
+      "text": "///   missing directory (and any missing parents) is created **eagerly**, per",
+      "line": 2227
+    },
+    {
+      "text": "///   component, and its canonical path is read back. If the grant is denied,",
+      "line": 2228
+    },
+    {
+      "text": "///   [`Self::discard`] removes exactly the directories that were created,",
+      "line": 2229
+    },
+    {
+      "text": "///   deepest-first, following no symlinks (`rmdir` only removes empty dirs and",
+      "line": 2230
+    },
+    {
+      "text": "///   never traverses a swapped-in symlink).",
+      "line": 2231
+    },
+    {
+      "text": "/// - **macOS**: Seatbelt resolves paths at syscall time and can grant a missing",
+      "line": 2232
+    },
+    {
+      "text": "///   path, so nothing is created here; the directory is materialized only after",
+      "line": 2233
+    },
+    {
+      "text": "///   approval via [`Self::finalize`].",
+      "line": 2234
+    },
+    {
+      "text": "///",
+      "line": 2235
+    },
+    {
+      "text": "/// The eventual bind is still protected by the usual capture-and-revalidate path",
+      "line": 2236
+    },
+    {
+      "text": "/// (`HostFilesystemLocation`), which re-pins the inode when the command runs.",
+      "line": 2237
+    },
+    {
+      "text": "/// The path exactly as requested, carried so the caller can persist and",
+      "line": 2240
+    },
+    {
+      "text": "/// display the `(raw, canonical)` pair (see [`HostFilesystemLocation`]).",
+      "line": 2241
+    },
+    {
+      "text": "/// Directories created eagerly to pin the inode, shallowest-first. Empty on",
+      "line": 2243
+    },
+    {
+      "text": "/// platforms that defer creation to [`Self::finalize`].",
+      "line": 2244
+    },
+    {
+      "text": "/// Prepare `path` for use as a sandbox write grant. `path` must be absolute.",
+      "line": 2249
+    },
+    {
+      "text": "// Roll back any partial creation so a failure leaves no litter.",
+      "line": 2256
+    },
+    {
+      "text": "/// The canonical, symlink-resolved path to show the user and record as the",
+      "line": 2287
+    },
+    {
+      "text": "/// grant.",
+      "line": 2288
+    },
+    {
+      "text": "/// The path exactly as requested, for persisting alongside the canonical",
+      "line": 2293
+    },
+    {
+      "text": "/// path and for the \"requested → granted\" approval disclosure.",
+      "line": 2294
+    },
+    {
+      "text": "/// Materialize the directory once the grant is approved. A no-op on platforms",
+      "line": 2299
+    },
+    {
+      "text": "/// that already created it eagerly.",
+      "line": 2300
+    },
+    {
+      "text": "/// Remove exactly the directories we created (deepest-first) when the grant",
+      "line": 2309
+    },
+    {
+      "text": "/// is denied. Best-effort; `rmdir` leaves non-empty dirs and swapped-in",
+      "line": 2310
+    },
+    {
+      "text": "/// symlinks untouched.",
+      "line": 2311
+    },
+    {
+      "text": "/// Create each missing component of `path` with `create_dir` (never",
+      "line": 2319
+    },
+    {
+      "text": "/// `create_dir_all`), recording exactly the directories created so they can be",
+      "line": 2320
+    },
+    {
+      "text": "/// removed again if the grant is denied. Components that already exist are left",
+      "line": 2321
+    },
+    {
+      "text": "/// alone.",
+      "line": 2322
+    },
+    {
+      "text": "/// Read back the canonical path of `path` (on Linux, through an `O_PATH` handle",
+      "line": 2340
+    },
+    {
+      "text": "/// to the inode), so the value shown to the user reflects the real target even",
+      "line": 2341
+    },
+    {
+      "text": "/// when a component is a symlink or junction.",
+      "line": 2342
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1487
+    },
+    {
+      "start_line": 2217,
+      "end_line": 2347
+    }
+  ],
+  "production_lines": 1618,
+  "production_bytes": 65311,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1488,
+      "end_line": 2216
+    },
+    {
+      "start_line": 2348,
+      "end_line": 2410
+    }
+  ]
+}

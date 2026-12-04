@@ -1,0 +1,3910 @@
+{
+  "source": "crates/sandbox/src/sandbox.rs",
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Cross-platform sandboxing for commands run on behalf of the agent.",
+      "marker": "sandbox.rs:L1:C001",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Cross-platform sandboxing for commands run on behalf of the agent.",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "marker": "sandbox.rs:L2:C002",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 3,
+      "text": "//! The public API is intentionally platform-neutral. Internally, macOS uses",
+      "marker": "sandbox.rs:L3:C003",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The public API is intentionally platform-neutral. Internally, macOS uses",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 4,
+      "text": "//! Seatbelt (`sandbox-exec`), Linux uses Bubblewrap (`bwrap`), and Windows uses",
+      "marker": "sandbox.rs:L4:C004",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Seatbelt (`sandbox-exec`), Linux uses Bubblewrap (`bwrap`), and Windows uses",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 5,
+      "text": "//! a Process Security Environment (an AppContainer). Restricted-network policies are enforced by an",
+      "marker": "sandbox.rs:L5:C005",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: a Process Security Environment (an AppContainer). Restricted-network policies are enforced by an",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 6,
+      "text": "//! in-process HTTP/HTTPS proxy (the `http_proxy` crate) that this crate",
+      "marker": "sandbox.rs:L6:C006",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: in-process HTTP/HTTPS proxy (the `http_proxy` crate) that this crate",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 7,
+      "text": "//! constructs and owns; callers only describe intent via [`SandboxPolicy`].",
+      "marker": "sandbox.rs:L7:C007",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: constructs and owns; callers only describe intent via `SandboxPolicy`.",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 44,
+      "text": "/// A path *inside the sandbox* — i.e. where a host location is exposed in the",
+      "marker": "sandbox.rs:L44:C008",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: A path *inside the sandbox* — i.e. where a host location is exposed in the",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 45,
+      "text": "/// sandboxed process's view of the filesystem (for example, a bind-mount",
+      "marker": "sandbox.rs:L45:C009",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: sandboxed process's view of the filesystem (for example, a bind-mount",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 46,
+      "text": "/// destination on Linux).",
+      "marker": "sandbox.rs:L46:C010",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: destination on Linux).",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 47,
+      "text": "///",
+      "marker": "sandbox.rs:L47:C011",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 48,
+      "text": "/// Unlike [`HostFilesystemLocation`], this needs no hardening and is just a thin",
+      "marker": "sandbox.rs:L48:C012",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Unlike `HostFilesystemLocation`, this needs no hardening and is just a thin",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 49,
+      "text": "/// wrapper around a [`PathBuf`]. It only names a location within the sandbox's",
+      "marker": "sandbox.rs:L49:C013",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: wrapper around a `string`. It only names a location within the sandbox's",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 50,
+      "text": "/// own namespace: the worst a tampered sandbox-side path can do is expose the",
+      "marker": "sandbox.rs:L50:C014",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: own namespace: the worst a tampered sandbox-side path can do is expose the",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 51,
+      "text": "/// (already-granted) host files at a *different* path inside the sandbox — it can",
+      "marker": "sandbox.rs:L51:C015",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: (already-granted) host files at a *different* path inside the sandbox — it can",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 52,
+      "text": "/// never widen which host files are reachable. It is therefore fine to build one",
+      "marker": "sandbox.rs:L52:C016",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: never widen which host files are reachable. It is therefore fine to build one",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 53,
+      "text": "/// from an ordinary, even attacker-influenced, path.",
+      "marker": "sandbox.rs:L53:C017",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: from an ordinary, even attacker-influenced, path.",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 58,
+      "text": "/// Name a location inside the sandbox's filesystem view.",
+      "marker": "sandbox.rs:L58:C018",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Name a location inside the sandbox's filesystem view.",
+      "implementation_symbols": [
+        "new_sandbox_filesystem_location"
+      ]
+    },
+    {
+      "source_line": 63,
+      "text": "/// The in-sandbox path. Safe to read: this is not a trusted host identity.",
+      "marker": "sandbox.rs:L63:C019",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The in-sandbox path. Safe to read: this is not a trusted host identity.",
+      "implementation_symbols": [
+        "SandboxFilesystemLocation.as_path"
+      ]
+    },
+    {
+      "source_line": 68,
+      "text": "/// Consume this wrapper, yielding the underlying in-sandbox path.",
+      "marker": "sandbox.rs:L68:C020",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Consume this wrapper, yielding the underlying in-sandbox path.",
+      "implementation_symbols": [
+        "SandboxFilesystemLocation.into_path_buf"
+      ]
+    },
+    {
+      "source_line": 80,
+      "text": "/// What a command is allowed to do, expressed as intent. This is the entire",
+      "marker": "sandbox.rs:L80:C021",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: What a command is allowed to do, expressed as intent. This is the entire",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 81,
+      "text": "/// public configuration surface; how each policy is enforced (Seatbelt rules,",
+      "marker": "sandbox.rs:L81:C022",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: public configuration surface; how each policy is enforced (Seatbelt rules,",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 82,
+      "text": "/// Bubblewrap flags, a loopback proxy, …) is an implementation detail.",
+      "marker": "sandbox.rs:L82:C023",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Bubblewrap flags, a loopback proxy, …) is an implementation detail.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 87,
+      "text": "/// Unix domain sockets the command may connect to for local IPC even when",
+      "marker": "sandbox.rs:L87:C024",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Unix domain sockets the command may connect to for local IPC even when",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 88,
+      "text": "/// the network is blocked or restricted; connecting to any other Unix",
+      "marker": "sandbox.rs:L88:C025",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: the network is blocked or restricted; connecting to any other Unix",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 89,
+      "text": "/// socket is denied unless the network is unrestricted. A socket grant",
+      "marker": "sandbox.rs:L89:C026",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: socket is denied unless the network is unrestricted. A socket grant",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 90,
+      "text": "/// never permits sending packets to other machines.",
+      "marker": "sandbox.rs:L90:C027",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: never permits sending packets to other machines.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 91,
+      "text": "///",
+      "marker": "sandbox.rs:L91:C028",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 92,
+      "text": "/// Only the macOS backend can enforce this. The Linux and Windows backends",
+      "marker": "sandbox.rs:L92:C029",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Only the macOS backend can enforce this. The Linux and Windows backends",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 93,
+      "text": "/// reject any policy that lists a socket.",
+      "marker": "sandbox.rs:L93:C030",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: reject any policy that lists a socket.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 97,
+      "text": "/// Filesystem policy for a sandboxed command.",
+      "marker": "sandbox.rs:L97:C031",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Filesystem policy for a sandboxed command.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 98,
+      "text": "///",
+      "marker": "sandbox.rs:L98:C032",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 99,
+      "text": "/// In both variants, `paths_disallowing_reads` are subtrees the command can",
+      "marker": "sandbox.rs:L99:C033",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: In both variants, `paths_disallowing_reads` are subtrees the command can",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 100,
+      "text": "/// neither read (including listing and `stat`) nor write, even where a",
+      "marker": "sandbox.rs:L100:C034",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: neither read (including listing and `stat`) nor write, even where a",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 101,
+      "text": "/// writable path covers them. Each of `paths_allowing_reads` is a subtree the",
+      "marker": "sandbox.rs:L101:C035",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: writable path covers them. Each of `paths_allowing_reads` is a subtree the",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 102,
+      "text": "/// command can use as if no path disallowing reads covered it: it is readable,",
+      "marker": "sandbox.rs:L102:C036",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: command can use as if no path disallowing reads covered it: it is readable,",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 103,
+      "text": "/// and writable wherever the rest of the policy makes it writable. Protected",
+      "marker": "sandbox.rs:L103:C037",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: and writable wherever the rest of the policy makes it writable. Protected",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 104,
+      "text": "/// paths and protected file names still apply inside it.",
+      "marker": "sandbox.rs:L104:C038",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: paths and protected file names still apply inside it.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 105,
+      "text": "///",
+      "marker": "sandbox.rs:L105:C039",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 106,
+      "text": "/// Where the two overlap, allowing wins: a path under both a path disallowing",
+      "marker": "sandbox.rs:L106:C040",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Where the two overlap, allowing wins: a path under both a path disallowing",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 107,
+      "text": "/// reads and a path allowing reads is readable, however the two are nested.",
+      "marker": "sandbox.rs:L107:C041",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: reads and a path allowing reads is readable, however the two are nested.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 108,
+      "text": "/// Because a path disallowing reads would therefore have no effect at or",
+      "marker": "sandbox.rs:L108:C042",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Because a path disallowing reads would therefore have no effect at or",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 109,
+      "text": "/// beneath a path allowing reads, [`Sandbox::new`] rejects such a policy",
+      "marker": "sandbox.rs:L109:C043",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: beneath a path allowing reads, `new_sandbox` rejects such a policy",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 110,
+      "text": "/// rather than silently leaving the path readable.",
+      "marker": "sandbox.rs:L110:C044",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: rather than silently leaving the path readable.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 111,
+      "text": "///",
+      "marker": "sandbox.rs:L111:C045",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 112,
+      "text": "/// The macOS and Windows backends enforce both lists; the Linux backend",
+      "marker": "sandbox.rs:L112:C046",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The macOS and Windows backends enforce both lists; the Linux backend",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 113,
+      "text": "/// rejects any policy with an entry in one. Windows also rejects them on builds",
+      "marker": "sandbox.rs:L113:C047",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: rejects any policy with an entry in one. Windows also rejects them on builds",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 114,
+      "text": "/// whose Process Security Environment can't deny access to paths.",
+      "marker": "sandbox.rs:L114:C048",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: whose Process Security Environment can't deny access to paths.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 117,
+      "text": "/// Allow unrestricted filesystem writes except for protected paths and",
+      "marker": "sandbox.rs:L117:C049",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Allow unrestricted filesystem writes except for protected paths and",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 118,
+      "text": "/// protected file names, which remain readable but not writable, and",
+      "marker": "sandbox.rs:L118:C050",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: protected file names, which remain readable but not writable, and",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 119,
+      "text": "/// paths disallowing reads.",
+      "marker": "sandbox.rs:L119:C051",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: paths disallowing reads.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 122,
+      "text": "/// See [`ProtectedFileName`].",
+      "marker": "sandbox.rs:L122:C052",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: See `ProtectedFileName`.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 127,
+      "text": "/// Reads are allowed everywhere except paths disallowing reads; writes are",
+      "marker": "sandbox.rs:L127:C053",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Reads are allowed everywhere except paths disallowing reads; writes are",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 128,
+      "text": "/// confined to these locations (and the standard ephemeral locations the platform",
+      "marker": "sandbox.rs:L128:C054",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: confined to these locations (and the standard ephemeral locations the platform",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 129,
+      "text": "/// provides). Each is a [`HostFilesystemLocation`] captured at validation",
+      "marker": "sandbox.rs:L129:C055",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: provides). Each is a `HostFilesystemLocation` captured at validation",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 130,
+      "text": "/// time, never a bare path the enforcement layer would re-resolve.",
+      "marker": "sandbox.rs:L130:C056",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: time, never a bare path the enforcement layer would re-resolve.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 134,
+      "text": "/// See [`ProtectedFileName`].",
+      "marker": "sandbox.rs:L134:C057",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: See `ProtectedFileName`.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 141,
+      "text": "/// A file name whose writes are denied wherever it appears on the filesystem.",
+      "marker": "sandbox.rs:L141:C058",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: A file name whose writes are denied wherever it appears on the filesystem.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 142,
+      "text": "///",
+      "marker": "sandbox.rs:L142:C059",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 143,
+      "text": "/// Matching is on the final path component only, anywhere on the filesystem,",
+      "marker": "sandbox.rs:L143:C060",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Matching is on the final path component only, anywhere on the filesystem,",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 144,
+      "text": "/// including in directories that do not exist yet when the sandbox is built.",
+      "marker": "sandbox.rs:L144:C061",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: including in directories that do not exist yet when the sandbox is built.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 145,
+      "text": "/// The match is ASCII case-insensitive, because the default macOS filesystem",
+      "marker": "sandbox.rs:L145:C062",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The match is ASCII case-insensitive, because the default macOS filesystem",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 146,
+      "text": "/// is case-insensitive and would otherwise let `.ENVRC` stand in for `.envrc`.",
+      "marker": "sandbox.rs:L146:C063",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: is case-insensitive and would otherwise let `.ENVRC` stand in for `.envrc`.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 147,
+      "text": "/// Files of that name stay readable; the sandbox denies creating, writing,",
+      "marker": "sandbox.rs:L147:C064",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Files of that name stay readable; the sandbox denies creating, writing,",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 148,
+      "text": "/// truncating, deleting, renaming onto, and linking (hard or symbolic) to a",
+      "marker": "sandbox.rs:L148:C065",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: truncating, deleting, renaming onto, and linking (hard or symbolic) to a",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 149,
+      "text": "/// path whose final component is the name.",
+      "marker": "sandbox.rs:L149:C066",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: path whose final component is the name.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 150,
+      "text": "///",
+      "marker": "sandbox.rs:L150:C067",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 151,
+      "text": "/// This complements path-based protected paths for files whose consumers look",
+      "marker": "sandbox.rs:L151:C068",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: This complements path-based protected paths for files whose consumers look",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 152,
+      "text": "/// them up by name, such as direnv's `.envrc`, which is read from the working",
+      "marker": "sandbox.rs:L152:C069",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: them up by name, such as direnv's `.envrc`, which is read from the working",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 153,
+      "text": "/// directory or any of its ancestors.",
+      "marker": "sandbox.rs:L153:C070",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: directory or any of its ancestors.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 154,
+      "text": "///",
+      "marker": "sandbox.rs:L154:C071",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 155,
+      "text": "/// Only the macOS backend can enforce this today. The Linux and Windows backends",
+      "marker": "sandbox.rs:L155:C072",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Only the macOS backend can enforce this today. The Linux and Windows backends",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 156,
+      "text": "/// reject any policy that contains protected file names, pending the planned",
+      "marker": "sandbox.rs:L156:C073",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: reject any policy that contains protected file names, pending the planned",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 157,
+      "text": "/// Linux syscall-interception backend.",
+      "marker": "sandbox.rs:L157:C074",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Linux syscall-interception backend.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 162,
+      "text": "/// Validate `name` as a single, non-empty path component.",
+      "marker": "sandbox.rs:L162:C075",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Validate `name` as a single, non-empty path component.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 163,
+      "text": "///",
+      "marker": "sandbox.rs:L163:C076",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 164,
+      "text": "/// # Errors",
+      "marker": "sandbox.rs:L164:C077",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: # Errors",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 165,
+      "text": "///",
+      "marker": "sandbox.rs:L165:C078",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 166,
+      "text": "/// Returns [`SandboxError::InvalidRequest`] if `name` is empty, is `.` or",
+      "marker": "sandbox.rs:L166:C079",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Returns `SandboxError{kind: .invalid_request}` if `name` is empty, is `.` or",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 167,
+      "text": "/// `..`, or contains `/` or a NUL byte.",
+      "marker": "sandbox.rs:L167:C080",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: `..`, or contains `/` or a NUL byte.",
+      "implementation_symbols": [
+        "new_protected_file_name"
+      ]
+    },
+    {
+      "source_line": 189,
+      "text": "/// The validated file name.",
+      "marker": "sandbox.rs:L189:C081",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The validated file name.",
+      "implementation_symbols": [
+        "ProtectedFileName.as_str"
+      ]
+    },
+    {
+      "source_line": 195,
+      "text": "/// Outbound-network policy for a sandboxed command.",
+      "marker": "sandbox.rs:L195:C082",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Outbound-network policy for a sandboxed command.",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 198,
+      "text": "/// Allow unrestricted outbound network access.",
+      "marker": "sandbox.rs:L198:C083",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Allow unrestricted outbound network access.",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 200,
+      "text": "/// Block all outbound network access.",
+      "marker": "sandbox.rs:L200:C084",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Block all outbound network access.",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 202,
+      "text": "/// Allow outbound HTTP(S) to `allowed_domains` and raw outbound TCP to",
+      "marker": "sandbox.rs:L202:C085",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Allow outbound HTTP(S) to `allowed_domains` and raw outbound TCP to",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 203,
+      "text": "/// `allowed_tcp_ports`, and nothing else.",
+      "marker": "sandbox.rs:L203:C086",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: `allowed_tcp_ports`, and nothing else.",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 205,
+      "text": "/// Hostnames the command may reach over HTTP(S), as exact hosts or",
+      "marker": "sandbox.rs:L205:C087",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Hostnames the command may reach over HTTP(S), as exact hosts or",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 206,
+      "text": "/// leading-`*.` subdomain wildcards, enforced by an in-process proxy.",
+      "marker": "sandbox.rs:L206:C088",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: leading-`*.` subdomain wildcards, enforced by an in-process proxy.",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 208,
+      "text": "/// Destination ports the command may open raw TCP connections to,",
+      "marker": "sandbox.rs:L208:C089",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Destination ports the command may open raw TCP connections to,",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 209,
+      "text": "/// bypassing the proxy, for protocols an HTTP proxy cannot carry (SSH",
+      "marker": "sandbox.rs:L209:C090",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: bypassing the proxy, for protocols an HTTP proxy cannot carry (SSH",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 210,
+      "text": "/// on port 22, for example).",
+      "marker": "sandbox.rs:L210:C091",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: on port 22, for example).",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 211,
+      "text": "///",
+      "marker": "sandbox.rs:L211:C092",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 212,
+      "text": "/// A port grant applies to every host: the sandbox cannot filter raw",
+      "marker": "sandbox.rs:L212:C093",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: A port grant applies to every host: the sandbox cannot filter raw",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 213,
+      "text": "/// TCP by hostname, so granting port 22 allows SSH to any host. Port 0",
+      "marker": "sandbox.rs:L213:C094",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: TCP by hostname, so granting port 22 allows SSH to any host. Port 0",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 214,
+      "text": "/// is rejected. Only the macOS backend can enforce this; the Linux and",
+      "marker": "sandbox.rs:L214:C095",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: is rejected. Only the macOS backend can enforce this; the Linux and",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 215,
+      "text": "/// Windows backends reject any policy that lists a port.",
+      "marker": "sandbox.rs:L215:C096",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Windows backends reject any policy that lists a port.",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 217,
+      "text": "/// Whether the command may also talk to the macOS system services that",
+      "marker": "sandbox.rs:L217:C097",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Whether the command may also talk to the macOS system services that",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 218,
+      "text": "/// programs use for network configuration and TLS trust evaluation",
+      "marker": "sandbox.rs:L218:C098",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: programs use for network configuration and TLS trust evaluation",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 219,
+      "text": "/// (`configd`, `networkd`, `SecurityServer`, `trustd`, and `ocspd`).",
+      "marker": "sandbox.rs:L219:C099",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: (`configd`, `networkd`, `SecurityServer`, `trustd`, and `ocspd`).",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 220,
+      "text": "///",
+      "marker": "sandbox.rs:L220:C100",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 221,
+      "text": "/// Programs that verify certificates through the system's Security",
+      "marker": "sandbox.rs:L221:C101",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Programs that verify certificates through the system's Security",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 222,
+      "text": "/// framework need them. But these services run outside the sandbox",
+      "marker": "sandbox.rs:L222:C102",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: framework need them. But these services run outside the sandbox",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 223,
+      "text": "/// with unrestricted network access, and `trustd` fetches the URLs",
+      "marker": "sandbox.rs:L223:C103",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: with unrestricted network access, and `trustd` fetches the URLs",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 224,
+      "text": "/// named in a certificate it is asked to evaluate, so a command that",
+      "marker": "sandbox.rs:L224:C104",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: named in a certificate it is asked to evaluate, so a command that",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 225,
+      "text": "/// can reach it can send data to any host, whatever `allowed_domains`",
+      "marker": "sandbox.rs:L225:C105",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: can reach it can send data to any host, whatever `allowed_domains`",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 226,
+      "text": "/// says. Pass `false` when nothing the command does may leave the",
+      "marker": "sandbox.rs:L226:C106",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: says. Pass `false` when nothing the command does may leave the",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 227,
+      "text": "/// allowlist, for example when the allowlist is empty and the proxy",
+      "marker": "sandbox.rs:L227:C107",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: allowlist, for example when the allowlist is empty and the proxy",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 228,
+      "text": "/// exists only to report what the command attempted.",
+      "marker": "sandbox.rs:L228:C108",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: exists only to report what the command attempted.",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 229,
+      "text": "///",
+      "marker": "sandbox.rs:L229:C109",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 230,
+      "text": "/// Only macOS has these services; other platforms ignore this.",
+      "marker": "sandbox.rs:L230:C110",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Only macOS has these services; other platforms ignore this.",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 235,
+      "text": "/// Host paths that should remain readable but not writable, even when they fall",
+      "marker": "sandbox.rs:L235:C111",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Host paths that should remain readable but not writable, even when they fall",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 236,
+      "text": "/// under a writable subtree.",
+      "marker": "sandbox.rs:L236:C112",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: under a writable subtree.",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 237,
+      "text": "///",
+      "marker": "sandbox.rs:L237:C113",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 238,
+      "text": "/// The caller computes this list because the sandbox layer does not know which",
+      "marker": "sandbox.rs:L238:C114",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The caller computes this list because the sandbox layer does not know which",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 239,
+      "text": "/// application-specific paths need stronger protection.",
+      "marker": "sandbox.rs:L239:C115",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: application-specific paths need stronger protection.",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 243,
+      "text": "/// Combine two policy layers. Filesystem/network grants are unioned into the",
+      "marker": "sandbox.rs:L243:C116",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Combine two policy layers. Filesystem/network grants are unioned into the",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 244,
+      "text": "/// least-restrictive policy that satisfies both layers, while protected paths",
+      "marker": "sandbox.rs:L244:C117",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: least-restrictive policy that satisfies both layers, while protected paths",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 245,
+      "text": "/// within restricted filesystem policies are unioned so every layer's",
+      "marker": "sandbox.rs:L245:C118",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: within restricted filesystem policies are unioned so every layer's",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 246,
+      "text": "/// protected subtrees remain protected.",
+      "marker": "sandbox.rs:L246:C119",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: protected subtrees remain protected.",
+      "implementation_symbols": [
+        "SandboxPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 258,
+      "text": "/// Replace the protected paths in the filesystem policy, keeping writable",
+      "marker": "sandbox.rs:L258:C120",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Replace the protected paths in the filesystem policy, keeping writable",
+      "implementation_symbols": [
+        "SandboxPolicy.with_protected_paths"
+      ]
+    },
+    {
+      "source_line": 259,
+      "text": "/// paths and network policy unchanged.",
+      "marker": "sandbox.rs:L259:C121",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: paths and network policy unchanged.",
+      "implementation_symbols": [
+        "SandboxPolicy.with_protected_paths"
+      ]
+    },
+    {
+      "source_line": 274,
+      "text": "/// Replace the protected file names in the filesystem policy, keeping",
+      "marker": "sandbox.rs:L274:C122",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Replace the protected file names in the filesystem policy, keeping",
+      "implementation_symbols": [
+        "SandboxPolicy.with_protected_file_names"
+      ]
+    },
+    {
+      "source_line": 275,
+      "text": "/// every other part of the policy unchanged.",
+      "marker": "sandbox.rs:L275:C123",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: every other part of the policy unchanged.",
+      "implementation_symbols": [
+        "SandboxPolicy.with_protected_file_names"
+      ]
+    },
+    {
+      "source_line": 307,
+      "text": "// Union the two sets and reduce to a minimal cover, so a location nested",
+      "marker": "sandbox.rs:L307:C124",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Union the two sets and reduce to a minimal cover, so a location nested",
+      "implementation_symbols": [
+        "merge_locations"
+      ]
+    },
+    {
+      "source_line": 308,
+      "text": "// under another (in either input) is dropped rather than bound redundantly.",
+      "marker": "sandbox.rs:L308:C125",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: under another (in either input) is dropped rather than bound redundantly.",
+      "implementation_symbols": [
+        "merge_locations"
+      ]
+    },
+    {
+      "source_line": 330,
+      "text": "/// Rejects a path disallowing reads at or beneath a path allowing reads.",
+      "marker": "sandbox.rs:L330:C126",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Rejects a path disallowing reads at or beneath a path allowing reads.",
+      "implementation_symbols": [
+        "validate_paths_disallowing_reads_have_effect"
+      ]
+    },
+    {
+      "source_line": 331,
+      "text": "/// Allowing wins where the two overlap, so such an entry would have no effect",
+      "marker": "sandbox.rs:L331:C127",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Allowing wins where the two overlap, so such an entry would have no effect",
+      "implementation_symbols": [
+        "validate_paths_disallowing_reads_have_effect"
+      ]
+    },
+    {
+      "source_line": 332,
+      "text": "/// and the path the caller meant to hide would stay readable.",
+      "marker": "sandbox.rs:L332:C128",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: and the path the caller meant to hide would stay readable.",
+      "implementation_symbols": [
+        "validate_paths_disallowing_reads_have_effect"
+      ]
+    },
+    {
+      "source_line": 351,
+      "text": "/// Unions two layers' paths disallowing reads. A path allowing reads from one",
+      "marker": "sandbox.rs:L351:C129",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Unions two layers' paths disallowing reads. A path allowing reads from one",
+      "implementation_symbols": [
+        "merge_read_restrictions"
+      ]
+    },
+    {
+      "source_line": 352,
+      "text": "/// layer is kept only where the other layer leaves its whole subtree readable",
+      "marker": "sandbox.rs:L352:C130",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: layer is kept only where the other layer leaves its whole subtree readable",
+      "implementation_symbols": [
+        "merge_read_restrictions"
+      ]
+    },
+    {
+      "source_line": 353,
+      "text": "/// too, so merging can never make readable a subtree that either layer",
+      "marker": "sandbox.rs:L353:C131",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: too, so merging can never make readable a subtree that either layer",
+      "implementation_symbols": [
+        "merge_read_restrictions"
+      ]
+    },
+    {
+      "source_line": 354,
+      "text": "/// disallows.",
+      "marker": "sandbox.rs:L354:C132",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: disallows.",
+      "implementation_symbols": [
+        "merge_read_restrictions"
+      ]
+    },
+    {
+      "source_line": 377,
+      "text": "/// Whether a layer with these paths disallowing and allowing reads leaves the",
+      "marker": "sandbox.rs:L377:C133",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Whether a layer with these paths disallowing and allowing reads leaves the",
+      "implementation_symbols": [
+        "subtree_is_readable"
+      ]
+    },
+    {
+      "source_line": 378,
+      "text": "/// whole subtree at `location` readable.",
+      "marker": "sandbox.rs:L378:C134",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: whole subtree at `location` readable.",
+      "implementation_symbols": [
+        "subtree_is_readable"
+      ]
+    },
+    {
+      "source_line": 397,
+      "text": "/// Whether `location` is the same file or directory as `ancestor`, or lies",
+      "marker": "sandbox.rs:L397:C135",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Whether `location` is the same file or directory as `ancestor`, or lies",
+      "implementation_symbols": [
+        "location_is_within"
+      ]
+    },
+    {
+      "source_line": 398,
+      "text": "/// beneath it. Compares what each location resolved to when it was captured",
+      "marker": "sandbox.rs:L398:C136",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: beneath it. Compares what each location resolved to when it was captured",
+      "implementation_symbols": [
+        "location_is_within"
+      ]
+    },
+    {
+      "source_line": 399,
+      "text": "/// rather than looking the paths up again.",
+      "marker": "sandbox.rs:L399:C137",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: rather than looking the paths up again.",
+      "implementation_symbols": [
+        "location_is_within"
+      ]
+    },
+    {
+      "source_line": 491,
+      "text": "/// Unrestricted access dominates; otherwise the writable subtrees union.",
+      "marker": "sandbox.rs:L491:C138",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Unrestricted access dominates; otherwise the writable subtrees union.",
+      "implementation_symbols": [
+        "SandboxFsPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 492,
+      "text": "/// Protected paths, protected file names, and paths disallowing reads",
+      "marker": "sandbox.rs:L492:C139",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Protected paths, protected file names, and paths disallowing reads",
+      "implementation_symbols": [
+        "SandboxFsPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 493,
+      "text": "/// always union. A path allowing reads survives only where the other layer",
+      "marker": "sandbox.rs:L493:C140",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: always union. A path allowing reads survives only where the other layer",
+      "implementation_symbols": [
+        "SandboxFsPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 494,
+      "text": "/// leaves its whole subtree readable too, so merging never makes readable",
+      "marker": "sandbox.rs:L494:C141",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: leaves its whole subtree readable too, so merging never makes readable",
+      "implementation_symbols": [
+        "SandboxFsPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 495,
+      "text": "/// what either layer disallows.",
+      "marker": "sandbox.rs:L495:C142",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: what either layer disallows.",
+      "implementation_symbols": [
+        "SandboxFsPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 582,
+      "text": "/// Unrestricted access dominates and `Blocked` is the identity; otherwise the",
+      "marker": "sandbox.rs:L582:C143",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Unrestricted access dominates and `Blocked` is the identity; otherwise the",
+      "implementation_symbols": [
+        "SandboxNetPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 583,
+      "text": "/// allowed domains and TCP ports each union.",
+      "marker": "sandbox.rs:L583:C144",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: allowed domains and TCP ports each union.",
+      "implementation_symbols": [
+        "SandboxNetPolicy.merge"
+      ]
+    },
+    {
+      "source_line": 610,
+      "text": "/// A command and its execution environment, before sandbox wrapping.",
+      "marker": "sandbox.rs:L610:C145",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: A command and its execution environment, before sandbox wrapping.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 613,
+      "text": "/// Program to execute.",
+      "marker": "sandbox.rs:L613:C146",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Program to execute.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 615,
+      "text": "/// Arguments passed to `program`.",
+      "marker": "sandbox.rs:L615:C147",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Arguments passed to `program`.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 617,
+      "text": "/// Environment variables for the spawned process.",
+      "marker": "sandbox.rs:L617:C148",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Environment variables for the spawned process.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 619,
+      "text": "/// Working directory for the spawned process.",
+      "marker": "sandbox.rs:L619:C149",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Working directory for the spawned process.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 623,
+      "text": "/// A command transformed to run inside the platform sandbox. Plain data: spawn",
+      "marker": "sandbox.rs:L623:C150",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: A command transformed to run inside the platform sandbox. Plain data: spawn",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 624,
+      "text": "/// it however you like (PTY, `std::process`, …). The resources that must",
+      "marker": "sandbox.rs:L624:C151",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: it however you like (PTY, the process adapter, …). The resources that must",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 625,
+      "text": "/// outlive the spawned process live in the [`Sandbox`] that produced this, not",
+      "marker": "sandbox.rs:L625:C152",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: outlive the spawned process live in the `Sandbox` that produced this, not",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 626,
+      "text": "/// here — keep the `Sandbox` alive for the command's duration.",
+      "marker": "sandbox.rs:L626:C153",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: here — keep the `Sandbox` alive for the command's duration.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 635,
+      "text": "/// Errors returned by the sandbox abstraction.",
+      "marker": "sandbox.rs:L635:C154",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Errors returned by the sandbox abstraction.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 638,
+      "text": "/// No sandbox implementation is available for this platform.",
+      "marker": "sandbox.rs:L638:C155",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: No sandbox implementation is available for this platform.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 640,
+      "text": "/// No usable Bubblewrap executable was found.",
+      "marker": "sandbox.rs:L640:C156",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: No usable Bubblewrap executable was found.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 642,
+      "text": "/// The only Bubblewrap executable found is setuid-root, which is refused.",
+      "marker": "sandbox.rs:L642:C157",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The only Bubblewrap executable found is setuid-root, which is refused.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 644,
+      "text": "/// Bubblewrap was found but failed to create the sandbox.",
+      "marker": "sandbox.rs:L644:C158",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Bubblewrap was found but failed to create the sandbox.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 646,
+      "text": "/// The sandbox bridge executable path could not be resolved.",
+      "marker": "sandbox.rs:L646:C159",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The sandbox bridge executable path could not be resolved.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 648,
+      "text": "/// The requested sandbox policy is not supported on this platform.",
+      "marker": "sandbox.rs:L648:C160",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The requested sandbox policy is not supported on this platform.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 650,
+      "text": "/// The sandbox request is invalid (e.g. a malformed allowed-domain).",
+      "marker": "sandbox.rs:L650:C161",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The sandbox request is invalid (e.g. a malformed allowed-domain).",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 652,
+      "text": "/// An I/O error occurred (e.g. spawning the network proxy).",
+      "marker": "sandbox.rs:L652:C162",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: An I/O error occurred (e.g. spawning the network proxy).",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 654,
+      "text": "/// Any other sandbox setup failure.",
+      "marker": "sandbox.rs:L654:C163",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Any other sandbox setup failure.",
+      "implementation_symbols": [
+        "SandboxError.msg"
+      ]
+    },
+    {
+      "source_line": 691,
+      "text": "/// Resolved filesystem setup derived from [`SandboxFsPolicy`].",
+      "marker": "sandbox.rs:L691:C164",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Resolved filesystem setup derived from `SandboxFsPolicy`.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 696,
+      "text": "/// Only the Seatbelt backend can enforce these; other platforms reject a",
+      "marker": "sandbox.rs:L696:C165",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Only the Seatbelt backend can enforce these; other platforms reject a",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 697,
+      "text": "/// non-empty list in [`Sandbox::new`].",
+      "marker": "sandbox.rs:L697:C166",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: non-empty list in `new_sandbox`.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 706,
+      "text": "/// Resolved network plan derived from [`SandboxNetPolicy`]. For the restricted",
+      "marker": "sandbox.rs:L706:C167",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Resolved network plan derived from `SandboxNetPolicy`. For the restricted",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 707,
+      "text": "/// case the allowlist is parsed up front; the proxy itself is spawned lazily on",
+      "marker": "sandbox.rs:L707:C168",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: case the allowlist is parsed up front; the proxy itself is spawned lazily on",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 708,
+      "text": "/// the first [`Sandbox::wrap`] so its upstream-proxy chaining can read the",
+      "marker": "sandbox.rs:L708:C169",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: the first `Sandbox.wrap` so its upstream-proxy chaining can read the",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 709,
+      "text": "/// command's environment.",
+      "marker": "sandbox.rs:L709:C170",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: command's environment.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 715,
+      "text": "/// Only the Seatbelt backend can enforce these; other platforms reject",
+      "marker": "sandbox.rs:L715:C171",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Only the Seatbelt backend can enforce these; other platforms reject",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 716,
+      "text": "/// a non-empty list in [`Sandbox::new`].",
+      "marker": "sandbox.rs:L716:C172",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: a non-empty list in `new_sandbox`.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 724,
+      "text": "/// A live sandbox: it owns the per-policy resources (the network proxy, and on",
+      "marker": "sandbox.rs:L724:C173",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: A live sandbox: it owns the per-policy resources (the network proxy, and on",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 725,
+      "text": "/// macOS the temporary Seatbelt policy file) and produces sandboxed command",
+      "marker": "sandbox.rs:L725:C174",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: macOS the temporary Seatbelt policy file) and produces sandboxed command",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 726,
+      "text": "/// invocations via [`Sandbox::wrap`] / [`Sandbox::execute`].",
+      "marker": "sandbox.rs:L726:C175",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: invocations via `Sandbox.wrap` / `Sandbox.execute`.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 727,
+      "text": "///",
+      "marker": "sandbox.rs:L727:C176",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 728,
+      "text": "/// Keep it alive for as long as commands wrapped by it are running; dropping it",
+      "marker": "sandbox.rs:L728:C177",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Keep it alive for as long as commands wrapped by it are running; dropping it",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 729,
+      "text": "/// tears down the proxy.",
+      "marker": "sandbox.rs:L729:C178",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: tears down the proxy.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 735,
+      "text": "/// In-process network proxy for the restricted-network case, spawned on the",
+      "marker": "sandbox.rs:L735:C179",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: In-process network proxy for the restricted-network case, spawned on the",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 736,
+      "text": "/// first `wrap`. Dropped on a background thread (the join blocks).",
+      "marker": "sandbox.rs:L736:C180",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: first `wrap`. Dropped on a background thread (the join blocks).",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 738,
+      "text": "/// Where proxy events are forwarded, in addition to being logged.",
+      "marker": "sandbox.rs:L738:C181",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Where proxy events are forwarded, in addition to being logged.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 740,
+      "text": "/// Linux only: the host endpoint that hands the in-sandbox validator the",
+      "marker": "sandbox.rs:L740:C182",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Linux only: the host endpoint that hands the in-sandbox validator the",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 741,
+      "text": "/// captured `O_PATH` fds over a unix socket. Runs entirely in-process (a",
+      "marker": "sandbox.rs:L741:C183",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: captured `O_PATH` fds over a unix socket. Runs entirely in-process (a",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 742,
+      "text": "/// short-lived background thread, never a separate process) and is owned by",
+      "marker": "sandbox.rs:L742:C184",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: short-lived background thread, never a separate process) and is owned by",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 743,
+      "text": "/// this `Sandbox` — which is created per command — so it comes up when the",
+      "marker": "sandbox.rs:L743:C185",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: this `Sandbox` — which is created per command — so it comes up when the",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 744,
+      "text": "/// command is wrapped and is torn down (thread stopped, socket removed) when",
+      "marker": "sandbox.rs:L744:C186",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: command is wrapped and is torn down (thread stopped, socket removed) when",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 745,
+      "text": "/// the command finishes. Holds the fds, keeping their inodes pinned until",
+      "marker": "sandbox.rs:L745:C187",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: the command finishes. Holds the fds, keeping their inodes pinned until",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 746,
+      "text": "/// then. Created lazily on the wrap that first needs it (a restricted-fs run",
+      "marker": "sandbox.rs:L746:C188",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: then. Created lazily on the wrap that first needs it (a restricted-fs run",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 747,
+      "text": "/// with writable binds); a `Sandbox` normally wraps a single command.",
+      "marker": "sandbox.rs:L747:C189",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: with writable binds); a `Sandbox` normally wraps a single command.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 755,
+      "text": "/// Create a sandbox for `policy`, validating it for the current platform.",
+      "marker": "sandbox.rs:L755:C190",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Create a sandbox for `policy`, validating it for the current platform.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 756,
+      "text": "///",
+      "marker": "sandbox.rs:L756:C191",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 757,
+      "text": "/// This does not spawn the network proxy or probe `bwrap`; the proxy is",
+      "marker": "sandbox.rs:L757:C192",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: This does not spawn the network proxy or probe `bwrap`; the proxy is",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 758,
+      "text": "/// created lazily on the first [`Sandbox::wrap`] (so it can chain through an",
+      "marker": "sandbox.rs:L758:C193",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: created lazily on the first `Sandbox.wrap` (so it can chain through an",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 759,
+      "text": "/// upstream proxy named in the command's environment), and `bwrap`",
+      "marker": "sandbox.rs:L759:C194",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: upstream proxy named in the command's environment), and `bwrap`",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 760,
+      "text": "/// availability is checked separately via [`Sandbox::can_create`].",
+      "marker": "sandbox.rs:L760:C195",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: availability is checked separately via `can_create`.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 761,
+      "text": "///",
+      "marker": "sandbox.rs:L761:C196",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 762,
+      "text": "/// # Errors",
+      "marker": "sandbox.rs:L762:C197",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: # Errors",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 763,
+      "text": "///",
+      "marker": "sandbox.rs:L763:C198",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 764,
+      "text": "/// Returns [`SandboxError::UnsupportedPolicy`] on Linux and Windows when the",
+      "marker": "sandbox.rs:L764:C199",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Returns `SandboxError{kind: .unsupported_policy}` on Linux and Windows when the",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 765,
+      "text": "/// policy has any [`ProtectedFileName`]s, paths disallowing or allowing",
+      "marker": "sandbox.rs:L765:C200",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: policy has any `ProtectedFileName`s, paths disallowing or allowing",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 766,
+      "text": "/// reads, Unix socket grants,",
+      "marker": "sandbox.rs:L766:C201",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: reads, Unix socket grants,",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 767,
+      "text": "/// or TCP port grants, because those backends cannot enforce them yet.",
+      "marker": "sandbox.rs:L767:C202",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: or TCP port grants, because those backends cannot enforce them yet.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 768,
+      "text": "/// Returns [`SandboxError::InvalidRequest`] for a malformed policy, such as",
+      "marker": "sandbox.rs:L768:C203",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Returns `SandboxError{kind: .invalid_request}` for a malformed policy, such as",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 769,
+      "text": "/// a writable path inside a protected path, a path disallowing reads that",
+      "marker": "sandbox.rs:L769:C204",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: a writable path inside a protected path, a path disallowing reads that",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 770,
+      "text": "/// is also, or lies inside, a path allowing reads, or TCP port 0.",
+      "marker": "sandbox.rs:L770:C205",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: is also, or lies inside, a path allowing reads, or TCP port 0.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 819,
+      "text": "// Bubblewrap can only protect inodes that exist when the sandbox is",
+      "marker": "sandbox.rs:L819:C206",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Bubblewrap can only protect inodes that exist when the sandbox is",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 820,
+      "text": "// built, so it cannot deny a name in a directory created later. Fail",
+      "marker": "sandbox.rs:L820:C207",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: built, so it cannot deny a name in a directory created later. Fail",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 821,
+      "text": "// closed until the planned Linux syscall-interception backend lands.",
+      "marker": "sandbox.rs:L821:C208",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: closed until the planned Linux syscall-interception backend lands.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 828,
+      "text": "// Bubblewrap can only hide paths by mounting over them, which neither",
+      "marker": "sandbox.rs:L828:C209",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Bubblewrap can only hide paths by mounting over them, which neither",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 829,
+      "text": "// covers paths created later nor allows reads of paths underneath.",
+      "marker": "sandbox.rs:L829:C210",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: covers paths created later nor allows reads of paths underneath.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 844,
+      "text": "// Bubblewrap's seccomp filter denies every `AF_UNIX` socket, and its",
+      "marker": "sandbox.rs:L844:C211",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Bubblewrap's seccomp filter denies every `AF_UNIX` socket, and its",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 845,
+      "text": "// network namespace only reaches the proxy, so neither grant can be",
+      "marker": "sandbox.rs:L845:C212",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: network namespace only reaches the proxy, so neither grant can be",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 846,
+      "text": "// honoured there.",
+      "marker": "sandbox.rs:L846:C213",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: honoured there.",
+      "implementation_symbols": [
+        "new_sandbox"
+      ]
+    },
+    {
+      "source_line": 904,
+      "text": "/// Like [`Sandbox::new`], but also forward every event of the network",
+      "marker": "sandbox.rs:L904:C214",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Like `new_sandbox`, but also forward every event of the network",
+      "implementation_symbols": [
+        "with_network_events"
+      ]
+    },
+    {
+      "source_line": 905,
+      "text": "/// proxy to `network_events`: its `Ready` port, then each request it allows",
+      "marker": "sandbox.rs:L905:C215",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: proxy to `network_events`: its `Ready` port, then each request it allows",
+      "implementation_symbols": [
+        "with_network_events"
+      ]
+    },
+    {
+      "source_line": 906,
+      "text": "/// or denies (with the host and [`DenyReason`]), and each allowed request's",
+      "marker": "sandbox.rs:L906:C216",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: or denies (with the host and `DenyReason`), and each allowed request's",
+      "implementation_symbols": [
+        "with_network_events"
+      ]
+    },
+    {
+      "source_line": 907,
+      "text": "/// completion. Events are still logged as with [`Sandbox::new`].",
+      "marker": "sandbox.rs:L907:C217",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: completion. Events are still logged as with `new_sandbox`.",
+      "implementation_symbols": [
+        "with_network_events"
+      ]
+    },
+    {
+      "source_line": 908,
+      "text": "///",
+      "marker": "sandbox.rs:L908:C218",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "with_network_events"
+      ]
+    },
+    {
+      "source_line": 909,
+      "text": "/// Only a [`SandboxNetPolicy::Restricted`] policy runs a proxy; for any other",
+      "marker": "sandbox.rs:L909:C219",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Only a `SandboxNetPolicy{mode: .restricted}` policy runs a proxy; for any other",
+      "implementation_symbols": [
+        "with_network_events"
+      ]
+    },
+    {
+      "source_line": 910,
+      "text": "/// network policy no events are sent.",
+      "marker": "sandbox.rs:L910:C220",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: network policy no events are sent.",
+      "implementation_symbols": [
+        "with_network_events"
+      ]
+    },
+    {
+      "source_line": 911,
+      "text": "///",
+      "marker": "sandbox.rs:L911:C221",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "with_network_events"
+      ]
+    },
+    {
+      "source_line": 912,
+      "text": "/// # Errors",
+      "marker": "sandbox.rs:L912:C222",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: # Errors",
+      "implementation_symbols": [
+        "with_network_events"
+      ]
+    },
+    {
+      "source_line": 913,
+      "text": "///",
+      "marker": "sandbox.rs:L913:C223",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "with_network_events"
+      ]
+    },
+    {
+      "source_line": 914,
+      "text": "/// The same as [`Sandbox::new`].",
+      "marker": "sandbox.rs:L914:C224",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The same as `new_sandbox`.",
+      "implementation_symbols": [
+        "with_network_events"
+      ]
+    },
+    {
+      "source_line": 924,
+      "text": "/// Check whether the platform sandbox can be created on this host without",
+      "marker": "sandbox.rs:L924:C225",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Check whether the platform sandbox can be created on this host without",
+      "implementation_symbols": [
+        "can_create"
+      ]
+    },
+    {
+      "source_line": 925,
+      "text": "/// actually building a command or spawning the proxy. On Linux this runs a",
+      "marker": "sandbox.rs:L925:C226",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: actually building a command or spawning the proxy. On Linux this runs a",
+      "implementation_symbols": [
+        "can_create"
+      ]
+    },
+    {
+      "source_line": 926,
+      "text": "/// brief `bwrap` probe (call it off the main thread).",
+      "marker": "sandbox.rs:L926:C227",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: brief `bwrap` probe (call it off the main thread).",
+      "implementation_symbols": [
+        "can_create"
+      ]
+    },
+    {
+      "source_line": 927,
+      "text": "///",
+      "marker": "sandbox.rs:L927:C228",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "can_create"
+      ]
+    },
+    {
+      "source_line": 928,
+      "text": "/// This answers a purely *environmental* question — is a bwrap sandbox",
+      "marker": "sandbox.rs:L928:C229",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: This answers a purely *environmental* question — is a bwrap sandbox",
+      "implementation_symbols": [
+        "can_create"
+      ]
+    },
+    {
+      "source_line": 929,
+      "text": "/// possible here at all (a usable `bwrap`, plus the unprivileged user",
+      "marker": "sandbox.rs:L929:C230",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: possible here at all (a usable `bwrap`, plus the unprivileged user",
+      "implementation_symbols": [
+        "can_create"
+      ]
+    },
+    {
+      "source_line": 930,
+      "text": "/// namespace and mount scaffolding we rely on)? It deliberately does **not**",
+      "marker": "sandbox.rs:L930:C231",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: namespace and mount scaffolding we rely on)? It deliberately does **not**",
+      "implementation_symbols": [
+        "can_create"
+      ]
+    },
+    {
+      "source_line": 931,
+      "text": "/// depend on any command's writable grants or working directory: the probe",
+      "marker": "sandbox.rs:L931:C232",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: depend on any command's writable grants or working directory: the probe",
+      "implementation_symbols": [
+        "can_create"
+      ]
+    },
+    {
+      "source_line": 932,
+      "text": "/// runs a bare, representative sandbox and runs `true` in it. (Unlike the",
+      "marker": "sandbox.rs:L932:C233",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: runs a bare, representative sandbox and runs `true` in it. (Unlike the",
+      "implementation_symbols": [
+        "can_create"
+      ]
+    },
+    {
+      "source_line": 933,
+      "text": "/// former Landlock probe, bwrap needs no ABI-matching against the real",
+      "marker": "sandbox.rs:L933:C234",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: former Landlock probe, bwrap needs no ABI-matching against the real",
+      "implementation_symbols": [
+        "can_create"
+      ]
+    },
+    {
+      "source_line": 934,
+      "text": "/// ruleset, so there's no reason to mirror the real command's mounts.)",
+      "marker": "sandbox.rs:L934:C235",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ruleset, so there's no reason to mirror the real command's mounts.)",
+      "implementation_symbols": [
+        "can_create"
+      ]
+    },
+    {
+      "source_line": 956,
+      "text": "/// Transform `command` into the invocation that runs it inside this sandbox.",
+      "marker": "sandbox.rs:L956:C236",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Transform `command` into the invocation that runs it inside this sandbox.",
+      "implementation_symbols": [
+        "Sandbox.wrap"
+      ]
+    },
+    {
+      "source_line": 957,
+      "text": "/// The returned [`WrappedCommand`] is plain data; keep `self` alive while it",
+      "marker": "sandbox.rs:L957:C237",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The returned `WrappedCommand` is plain data; keep `self` alive while it",
+      "implementation_symbols": [
+        "Sandbox.wrap"
+      ]
+    },
+    {
+      "source_line": 958,
+      "text": "/// runs (it owns the proxy and any per-command policy file).",
+      "marker": "sandbox.rs:L958:C238",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: runs (it owns the proxy and any per-command policy file).",
+      "implementation_symbols": [
+        "Sandbox.wrap"
+      ]
+    },
+    {
+      "source_line": 979,
+      "text": "/// Run `command` inside the sandbox to completion and collect its output.",
+      "marker": "sandbox.rs:L979:C239",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Run `command` inside the sandbox to completion and collect its output.",
+      "implementation_symbols": [
+        "Sandbox.execute"
+      ]
+    },
+    {
+      "source_line": 980,
+      "text": "/// Convenience for non-interactive callers; interactive callers (PTYs) use",
+      "marker": "sandbox.rs:L980:C240",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Convenience for non-interactive callers; interactive callers (PTYs) use",
+      "implementation_symbols": [
+        "Sandbox.execute"
+      ]
+    },
+    {
+      "source_line": 981,
+      "text": "/// [`Sandbox::wrap`].",
+      "marker": "sandbox.rs:L981:C241",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: `Sandbox.wrap`.",
+      "implementation_symbols": [
+        "Sandbox.execute"
+      ]
+    },
+    {
+      "source_line": 998,
+      "text": "/// Drop this sandbox on the *current* thread, tearing down the network proxy",
+      "marker": "sandbox.rs:L998:C242",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Drop this sandbox on the *current* thread, tearing down the network proxy",
+      "implementation_symbols": [
+        "Sandbox.drop_on_current_thread"
+      ]
+    },
+    {
+      "source_line": 999,
+      "text": "/// inline (its `Drop` joins a listener thread after a loopback wakeup",
+      "marker": "sandbox.rs:L999:C243",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: inline (its `drop()` joins a listener thread after a loopback wakeup",
+      "implementation_symbols": [
+        "Sandbox.drop_on_current_thread"
+      ]
+    },
+    {
+      "source_line": 1000,
+      "text": "/// connect).",
+      "marker": "sandbox.rs:L1000:C244",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: connect).",
+      "implementation_symbols": [
+        "Sandbox.drop_on_current_thread"
+      ]
+    },
+    {
+      "source_line": 1001,
+      "text": "///",
+      "marker": "sandbox.rs:L1001:C245",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "Sandbox.drop_on_current_thread"
+      ]
+    },
+    {
+      "source_line": 1002,
+      "text": "/// The blanket [`Drop`] impl instead offloads that join to a fresh thread,",
+      "marker": "sandbox.rs:L1002:C246",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The blanket `drop()` impl instead offloads that join to a fresh thread,",
+      "implementation_symbols": [
+        "Sandbox.drop_on_current_thread"
+      ]
+    },
+    {
+      "source_line": 1003,
+      "text": "/// so an accidental drop on a latency-sensitive thread (e.g. the UI thread)",
+      "marker": "sandbox.rs:L1003:C247",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: so an accidental drop on a latency-sensitive thread (e.g. the UI thread)",
+      "implementation_symbols": [
+        "Sandbox.drop_on_current_thread"
+      ]
+    },
+    {
+      "source_line": 1004,
+      "text": "/// can never block. Call this only when you are *already* on a background",
+      "marker": "sandbox.rs:L1004:C248",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: can never block. Call this only when you are *already* on a background",
+      "implementation_symbols": [
+        "Sandbox.drop_on_current_thread"
+      ]
+    },
+    {
+      "source_line": 1005,
+      "text": "/// thread or executor and want the teardown to finish before the surrounding",
+      "marker": "sandbox.rs:L1005:C249",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: thread or executor and want the teardown to finish before the surrounding",
+      "implementation_symbols": [
+        "Sandbox.drop_on_current_thread"
+      ]
+    },
+    {
+      "source_line": 1006,
+      "text": "/// task completes — it avoids spawning a throwaway thread to do work the",
+      "marker": "sandbox.rs:L1006:C250",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: task completes — it avoids spawning a throwaway thread to do work the",
+      "implementation_symbols": [
+        "Sandbox.drop_on_current_thread"
+      ]
+    },
+    {
+      "source_line": 1007,
+      "text": "/// current one can do.",
+      "marker": "sandbox.rs:L1007:C251",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: current one can do.",
+      "implementation_symbols": [
+        "Sandbox.drop_on_current_thread"
+      ]
+    },
+    {
+      "source_line": 1009,
+      "text": "// Drop the proxy here, synchronously, so the `Drop` impl below sees",
+      "marker": "sandbox.rs:L1009:C252",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Drop the proxy here, synchronously, so the `drop()` impl below sees",
+      "implementation_symbols": [
+        "Sandbox.drop_on_current_thread"
+      ]
+    },
+    {
+      "source_line": 1010,
+      "text": "// `None` and doesn't spawn a thread to repeat the work.",
+      "marker": "sandbox.rs:L1010:C253",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: `none` and doesn't spawn a thread to repeat the work.",
+      "implementation_symbols": [
+        "Sandbox.drop_on_current_thread"
+      ]
+    },
+    {
+      "source_line": 1014,
+      "text": "/// Spawn the restricted-network proxy if it isn't running yet, point the",
+      "marker": "sandbox.rs:L1014:C254",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Spawn the restricted-network proxy if it isn't running yet, point the",
+      "implementation_symbols": [
+        "Sandbox.ensure_restricted_proxy"
+      ]
+    },
+    {
+      "source_line": 1015,
+      "text": "/// command env at it, and return its `(port, host socket path)`. Returns",
+      "marker": "sandbox.rs:L1015:C255",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: command env at it, and return its `(port, host socket path)`. Returns",
+      "implementation_symbols": [
+        "Sandbox.ensure_restricted_proxy"
+      ]
+    },
+    {
+      "source_line": 1016,
+      "text": "/// `None` for non-restricted network policies.",
+      "marker": "sandbox.rs:L1016:C256",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: `none` for non-restricted network policies.",
+      "implementation_symbols": [
+        "Sandbox.ensure_restricted_proxy"
+      ]
+    },
+    {
+      "source_line": 1053,
+      "text": "/// Return the protected paths for the enforcement layer. Even with broad",
+      "marker": "sandbox.rs:L1053:C257",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Return the protected paths for the enforcement layer. Even with broad",
+      "implementation_symbols": [
+        "Sandbox.protected_paths"
+      ]
+    },
+    {
+      "source_line": 1054,
+      "text": "/// filesystem writes, protected paths remain readable but not writable.",
+      "marker": "sandbox.rs:L1054:C258",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: filesystem writes, protected paths remain readable but not writable.",
+      "implementation_symbols": [
+        "Sandbox.protected_paths"
+      ]
+    },
+    {
+      "source_line": 1079,
+      "text": "// Build the writable binds as (captured fd, bind path) pairs in lockstep.",
+      "marker": "sandbox.rs:L1079:C259",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Build the writable binds as (captured fd, bind path) pairs in lockstep.",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1080,
+      "text": "// The bind *path* is the verified canonical path of each location — for a",
+      "marker": "sandbox.rs:L1080:C260",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The bind *path* is the verified canonical path of each location — for a",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1081,
+      "text": "// persisted grant, `HostFilesystemLocation::reopen` already proved this",
+      "marker": "sandbox.rs:L1081:C261",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: persisted grant, `the native capture/reopen adapter` already proved this",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1082,
+      "text": "// path's current inode is the approved one (`readlink(fd) == canonical`)",
+      "marker": "sandbox.rs:L1082:C262",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: path's current inode is the approved one (`readlink(fd) == canonical`)",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1083,
+      "text": "// and holds the fd open pinning it. The *fd* is what the in-sandbox",
+      "marker": "sandbox.rs:L1083:C263",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: and holds the fd open pinning it. The *fd* is what the in-sandbox",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1084,
+      "text": "// validator compares the mounted inode against, catching any swap between",
+      "marker": "sandbox.rs:L1084:C264",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: validator compares the mounted inode against, catching any swap between",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1085,
+      "text": "// that host-side check and the mount. The two lists stay in the same",
+      "marker": "sandbox.rs:L1085:C265",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: that host-side check and the mount. The two lists stay in the same",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1086,
+      "text": "// order so each fd lines up with its path on the validator side.",
+      "marker": "sandbox.rs:L1086:C266",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: order so each fd lines up with its path on the validator side.",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1097,
+      "text": "// Fail closed: a bind we can't pin a verifiable fd for is",
+      "marker": "sandbox.rs:L1097:C267",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Fail closed: a bind we can't pin a verifiable fd for is",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1098,
+      "text": "// dropped rather than bound unverified.",
+      "marker": "sandbox.rs:L1098:C268",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: dropped rather than bound unverified.",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1113,
+      "text": "// Stand up the host endpoint that sends the captured fds to the",
+      "marker": "sandbox.rs:L1113:C269",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Stand up the host endpoint that sends the captured fds to the",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1114,
+      "text": "// in-sandbox validator, when this run has writable binds to verify. It's",
+      "marker": "sandbox.rs:L1114:C270",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: in-sandbox validator, when this run has writable binds to verify. It's",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1115,
+      "text": "// an in-process background thread owned by this (per-command) `Sandbox`,",
+      "marker": "sandbox.rs:L1115:C271",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: an in-process background thread owned by this (per-command) `Sandbox`,",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1116,
+      "text": "// so it lives only for the command's duration. The sender serves its",
+      "marker": "sandbox.rs:L1116:C272",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: so it lives only for the command's duration. The sender serves its",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1117,
+      "text": "// descriptors to exactly one client and then tears itself down, so each",
+      "marker": "sandbox.rs:L1117:C273",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: descriptors to exactly one client and then tears itself down, so each",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1118,
+      "text": "// wrap creates a fresh one (replacing any from a prior wrap); a",
+      "marker": "sandbox.rs:L1118:C274",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: wrap creates a fresh one (replacing any from a prior wrap); a",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1119,
+      "text": "// `Sandbox` normally wraps a single command.",
+      "marker": "sandbox.rs:L1119:C275",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: `Sandbox` normally wraps a single command.",
+      "implementation_symbols": [
+        "Sandbox.wrap_linux"
+      ]
+    },
+    {
+      "source_line": 1193,
+      "text": "// Each location's canonical path was resolved exactly once at capture",
+      "marker": "sandbox.rs:L1193:C276",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Each location's canonical path was resolved exactly once at capture",
+      "implementation_symbols": [
+        "Sandbox.wrap_macos"
+      ]
+    },
+    {
+      "source_line": 1194,
+      "text": "// time; pass it straight through as the Seatbelt rule literal. The",
+      "marker": "sandbox.rs:L1194:C277",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: time; pass it straight through as the Seatbelt rule literal. The",
+      "implementation_symbols": [
+        "Sandbox.wrap_macos"
+      ]
+    },
+    {
+      "source_line": 1195,
+      "text": "// profile generator must NOT re-canonicalize (that reopened the",
+      "marker": "sandbox.rs:L1195:C278",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: profile generator must NOT re-canonicalize (that reopened the",
+      "implementation_symbols": [
+        "Sandbox.wrap_macos"
+      ]
+    },
+    {
+      "source_line": 1196,
+      "text": "// verify-vs-enforce gap); see `generate_seatbelt_config`.",
+      "marker": "sandbox.rs:L1196:C279",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: verify-vs-enforce gap); see `generate_seatbelt_config`.",
+      "implementation_symbols": [
+        "Sandbox.wrap_macos"
+      ]
+    },
+    {
+      "source_line": 1238,
+      "text": "// Keep the temporary Seatbelt policy file alive for the command's life.",
+      "marker": "sandbox.rs:L1238:C280",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Keep the temporary Seatbelt policy file alive for the command's life.",
+      "implementation_symbols": [
+        "Sandbox.wrap_macos"
+      ]
+    },
+    {
+      "source_line": 1281,
+      "text": "// Dropping a `ProxyHandle` joins its listener thread after a loopback",
+      "marker": "sandbox.rs:L1281:C281",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Dropping a `ProxyHandle` joins its listener thread after a loopback",
+      "implementation_symbols": [
+        "Sandbox.drop"
+      ]
+    },
+    {
+      "source_line": 1282,
+      "text": "// wakeup connect; do that off whatever (possibly UI) thread is dropping",
+      "marker": "sandbox.rs:L1282:C282",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: wakeup connect; do that off whatever (possibly UI) thread is dropping",
+      "implementation_symbols": [
+        "Sandbox.drop"
+      ]
+    },
+    {
+      "source_line": 1283,
+      "text": "// the sandbox so a slow shutdown can't stall it. Callers already on a",
+      "marker": "sandbox.rs:L1283:C283",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: the sandbox so a slow shutdown can't stall it. Callers already on a",
+      "implementation_symbols": [
+        "Sandbox.drop"
+      ]
+    },
+    {
+      "source_line": 1284,
+      "text": "// background executor should prefer `drop_on_current_thread` to avoid",
+      "marker": "sandbox.rs:L1284:C284",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: background executor should prefer `drop_on_current_thread` to avoid",
+      "implementation_symbols": [
+        "Sandbox.drop"
+      ]
+    },
+    {
+      "source_line": 1285,
+      "text": "// this throwaway thread.",
+      "marker": "sandbox.rs:L1285:C285",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: this throwaway thread.",
+      "implementation_symbols": [
+        "Sandbox.drop"
+      ]
+    },
+    {
+      "source_line": 1292,
+      "text": "/// Handle a possible re-exec of Zed as the Linux in-sandbox launcher (bind",
+      "marker": "sandbox.rs:L1292:C286",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Handle a possible re-exec of Zed as the Linux in-sandbox launcher (bind",
+      "implementation_symbols": [
+        "run_sandbox_launcher_if_invoked"
+      ]
+    },
+    {
+      "source_line": 1293,
+      "text": "/// validator + restricted-network bridge), which bwrap runs before the real",
+      "marker": "sandbox.rs:L1293:C287",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: validator + restricted-network bridge), which bwrap runs before the real",
+      "implementation_symbols": [
+        "run_sandbox_launcher_if_invoked"
+      ]
+    },
+    {
+      "source_line": 1294,
+      "text": "/// command. Does not return if it matches.",
+      "marker": "sandbox.rs:L1294:C288",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: command. Does not return if it matches.",
+      "implementation_symbols": [
+        "run_sandbox_launcher_if_invoked"
+      ]
+    },
+    {
+      "source_line": 1295,
+      "text": "///",
+      "marker": "sandbox.rs:L1295:C289",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "run_sandbox_launcher_if_invoked"
+      ]
+    },
+    {
+      "source_line": 1296,
+      "text": "/// Call this at the top of `main`, before normal argument parsing.",
+      "marker": "sandbox.rs:L1296:C290",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Call this at the top of `main`, before normal argument parsing.",
+      "implementation_symbols": [
+        "run_sandbox_launcher_if_invoked"
+      ]
+    },
+    {
+      "source_line": 1305,
+      "text": "/// Handle a possible invocation of the Zed CLI as the Windows launcher, which",
+      "marker": "sandbox.rs:L1305:C291",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Handle a possible invocation of the Zed CLI as the Windows launcher, which",
+      "implementation_symbols": [
+        "resolve_restricted_network"
+      ]
+    },
+    {
+      "source_line": 1306,
+      "text": "/// starts the command in a Process Security Environment. Does not return if it",
+      "marker": "sandbox.rs:L1306:C292",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: starts the command in a Process Security Environment. Does not return if it",
+      "implementation_symbols": [
+        "resolve_restricted_network"
+      ]
+    },
+    {
+      "source_line": 1307,
+      "text": "/// matches.",
+      "marker": "sandbox.rs:L1307:C293",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: matches.",
+      "implementation_symbols": [
+        "resolve_restricted_network"
+      ]
+    },
+    {
+      "source_line": 1314,
+      "text": "// The createability probe only needs to know whether a sandbox *can* be built",
+      "marker": "sandbox.rs:L1314:C294",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The createability probe only needs to know whether a sandbox *can* be built",
+      "implementation_symbols": [
+        "resolve_restricted_network"
+      ]
+    },
+    {
+      "source_line": 1315,
+      "text": "// (namespaces, `bwrap` availability); it does not enforce any grant, so it runs",
+      "marker": "sandbox.rs:L1315:C295",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: (namespaces, `bwrap` availability); it does not enforce any grant, so it runs",
+      "implementation_symbols": [
+        "resolve_restricted_network"
+      ]
+    },
+    {
+      "source_line": 1316,
+      "text": "// with no writable binds rather than re-deriving paths from the opaque",
+      "marker": "sandbox.rs:L1316:C296",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: with no writable binds rather than re-deriving paths from the opaque",
+      "implementation_symbols": [
+        "resolve_restricted_network"
+      ]
+    },
+    {
+      "source_line": 1317,
+      "text": "// locations.",
+      "marker": "sandbox.rs:L1317:C297",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: locations.",
+      "implementation_symbols": [
+        "resolve_restricted_network"
+      ]
+    },
+    {
+      "source_line": 1352,
+      "text": "// The probe only needs the network namespace flag, not a real port.",
+      "marker": "sandbox.rs:L1352:C298",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The probe only needs the network namespace flag, not a real port.",
+      "implementation_symbols": [
+        "linux_probe_network"
+      ]
+    },
+    {
+      "source_line": 1393,
+      "text": "/// Point the child's proxy env vars at the in-process proxy and strip any",
+      "marker": "sandbox.rs:L1393:C299",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Point the child's proxy env vars at the in-process proxy and strip any",
+      "implementation_symbols": [
+        "apply_proxy_env"
+      ]
+    },
+    {
+      "source_line": 1394,
+      "text": "/// inherited `NO_PROXY`.",
+      "marker": "sandbox.rs:L1394:C300",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: inherited `NO_PROXY`.",
+      "implementation_symbols": [
+        "apply_proxy_env"
+      ]
+    },
+    {
+      "source_line": 1395,
+      "text": "///",
+      "marker": "sandbox.rs:L1395:C301",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "apply_proxy_env"
+      ]
+    },
+    {
+      "source_line": 1396,
+      "text": "/// Both upper- and lower-case forms are set because some clients (notably curl",
+      "marker": "sandbox.rs:L1396:C302",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Both upper- and lower-case forms are set because some clients (notably curl",
+      "implementation_symbols": [
+        "apply_proxy_env"
+      ]
+    },
+    {
+      "source_line": 1397,
+      "text": "/// on macOS) only honor the lowercase variant. Windows variable names are",
+      "marker": "sandbox.rs:L1397:C303",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: on macOS) only honor the lowercase variant. Windows variable names are",
+      "implementation_symbols": [
+        "apply_proxy_env"
+      ]
+    },
+    {
+      "source_line": 1398,
+      "text": "/// case-insensitive, so there any existing spelling is replaced by a single",
+      "marker": "sandbox.rs:L1398:C304",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: case-insensitive, so there any existing spelling is replaced by a single",
+      "implementation_symbols": [
+        "apply_proxy_env"
+      ]
+    },
+    {
+      "source_line": 1399,
+      "text": "/// entry instead; otherwise an inherited `https_proxy` could win over ours when",
+      "marker": "sandbox.rs:L1399:C305",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: entry instead; otherwise an inherited `https_proxy` could win over ours when",
+      "implementation_symbols": [
+        "apply_proxy_env"
+      ]
+    },
+    {
+      "source_line": 1400,
+      "text": "/// the environment block is built. `NO_PROXY` is blanked so all",
+      "marker": "sandbox.rs:L1400:C306",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: the environment block is built. `NO_PROXY` is blanked so all",
+      "implementation_symbols": [
+        "apply_proxy_env"
+      ]
+    },
+    {
+      "source_line": 1401,
+      "text": "/// egress goes through our proxy unconditionally: an inherited `NO_PROXY`",
+      "marker": "sandbox.rs:L1401:C307",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: egress goes through our proxy unconditionally: an inherited `NO_PROXY`",
+      "implementation_symbols": [
+        "apply_proxy_env"
+      ]
+    },
+    {
+      "source_line": 1402,
+      "text": "/// matching an allowlisted host would make the client attempt a direct",
+      "marker": "sandbox.rs:L1402:C308",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: matching an allowlisted host would make the client attempt a direct",
+      "implementation_symbols": [
+        "apply_proxy_env"
+      ]
+    },
+    {
+      "source_line": 1403,
+      "text": "/// connection, which the sandbox blocks — surfacing as a confusing \"connection",
+      "marker": "sandbox.rs:L1403:C309",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: connection, which the sandbox blocks — surfacing as a confusing \"connection",
+      "implementation_symbols": [
+        "apply_proxy_env"
+      ]
+    },
+    {
+      "source_line": 1404,
+      "text": "/// refused\" instead of a clean policy decision.",
+      "marker": "sandbox.rs:L1404:C310",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: refused\" instead of a clean policy decision.",
+      "implementation_symbols": [
+        "apply_proxy_env"
+      ]
+    },
+    {
+      "source_line": 1421,
+      "text": "/// Drain the proxy's event channel on a background thread, logging each event",
+      "marker": "sandbox.rs:L1421:C311",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Drain the proxy's event channel on a background thread, logging each event",
+      "implementation_symbols": [
+        "spawn_proxy_event_logger"
+      ]
+    },
+    {
+      "source_line": 1422,
+      "text": "/// and forwarding it to `forward_to` until that receiver is dropped. The thread",
+      "marker": "sandbox.rs:L1422:C312",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: and forwarding it to `forward_to` until that receiver is dropped. The thread",
+      "implementation_symbols": [
+        "spawn_proxy_event_logger"
+      ]
+    },
+    {
+      "source_line": 1423,
+      "text": "/// exits when the proxy is dropped and the channel closes.",
+      "marker": "sandbox.rs:L1423:C313",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: exits when the proxy is dropped and the channel closes.",
+      "implementation_symbols": [
+        "spawn_proxy_event_logger"
+      ]
+    },
+    {
+      "source_line": 2218,
+      "text": "/// A directory that is about to be granted as a sandbox write path but may not",
+      "marker": "sandbox.rs:L2218:C314",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: A directory that is about to be granted as a sandbox write path but may not",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2219,
+      "text": "/// exist yet. Preparing one resolves the platform difference in how a",
+      "marker": "sandbox.rs:L2219:C315",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: exist yet. Preparing one resolves the platform difference in how a",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2220,
+      "text": "/// not-yet-existing write grant is materialized, while keeping the same security",
+      "marker": "sandbox.rs:L2220:C316",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: not-yet-existing write grant is materialized, while keeping the same security",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2221,
+      "text": "/// property: the caller shows [`Self::canonical_path`] to the user and records",
+      "marker": "sandbox.rs:L2221:C317",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: property: the caller shows `GrantableWriteDir.canonical_path` to the user and records",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2222,
+      "text": "/// *that* as the grant, so approval is always against the real, symlink-resolved",
+      "marker": "sandbox.rs:L2222:C318",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: *that* as the grant, so approval is always against the real, symlink-resolved",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2223,
+      "text": "/// target.",
+      "marker": "sandbox.rs:L2223:C319",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: target.",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2224,
+      "text": "///",
+      "marker": "sandbox.rs:L2224:C320",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2225,
+      "text": "/// - **Linux and Windows**: bubblewrap can only bind an existing inode, and a",
+      "marker": "sandbox.rs:L2225:C321",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: - **Linux and Windows**: bubblewrap can only bind an existing inode, and a",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2226,
+      "text": "///   Process Security Environment can only grant an existing directory, so the",
+      "marker": "sandbox.rs:L2226:C322",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation:   Process Security Environment can only grant an existing directory, so the",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2227,
+      "text": "///   missing directory (and any missing parents) is created **eagerly**, per",
+      "marker": "sandbox.rs:L2227:C323",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation:   missing directory (and any missing parents) is created **eagerly**, per",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2228,
+      "text": "///   component, and its canonical path is read back. If the grant is denied,",
+      "marker": "sandbox.rs:L2228:C324",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation:   component, and its canonical path is read back. If the grant is denied,",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2229,
+      "text": "///   [`Self::discard`] removes exactly the directories that were created,",
+      "marker": "sandbox.rs:L2229:C325",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation:   `GrantableWriteDir.discard` removes exactly the directories that were created,",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2230,
+      "text": "///   deepest-first, following no symlinks (`rmdir` only removes empty dirs and",
+      "marker": "sandbox.rs:L2230:C326",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation:   deepest-first, following no symlinks (the native remove_dir adapter (rmdir) only removes empty dirs and",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2231,
+      "text": "///   never traverses a swapped-in symlink).",
+      "marker": "sandbox.rs:L2231:C327",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation:   never traverses a swapped-in symlink).",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2232,
+      "text": "/// - **macOS**: Seatbelt resolves paths at syscall time and can grant a missing",
+      "marker": "sandbox.rs:L2232:C328",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: - **macOS**: Seatbelt resolves paths at syscall time and can grant a missing",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2233,
+      "text": "///   path, so nothing is created here; the directory is materialized only after",
+      "marker": "sandbox.rs:L2233:C329",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation:   path, so nothing is created here; the directory is materialized only after",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2234,
+      "text": "///   approval via [`Self::finalize`].",
+      "marker": "sandbox.rs:L2234:C330",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation:   approval via `GrantableWriteDir.finalize`.",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2235,
+      "text": "///",
+      "marker": "sandbox.rs:L2235:C331",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: ",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2236,
+      "text": "/// The eventual bind is still protected by the usual capture-and-revalidate path",
+      "marker": "sandbox.rs:L2236:C332",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The eventual bind is still protected by the usual capture-and-revalidate path",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2237,
+      "text": "/// (`HostFilesystemLocation`), which re-pins the inode when the command runs.",
+      "marker": "sandbox.rs:L2237:C333",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: (`HostFilesystemLocation`), which re-pins the inode when the command runs.",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2240,
+      "text": "/// The path exactly as requested, carried so the caller can persist and",
+      "marker": "sandbox.rs:L2240:C334",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The path exactly as requested, carried so the caller can persist and",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2241,
+      "text": "/// display the `(raw, canonical)` pair (see [`HostFilesystemLocation`]).",
+      "marker": "sandbox.rs:L2241:C335",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: display the `(raw, canonical)` pair (see `HostFilesystemLocation`).",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2243,
+      "text": "/// Directories created eagerly to pin the inode, shallowest-first. Empty on",
+      "marker": "sandbox.rs:L2243:C336",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Directories created eagerly to pin the inode, shallowest-first. Empty on",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2244,
+      "text": "/// platforms that defer creation to [`Self::finalize`].",
+      "marker": "sandbox.rs:L2244:C337",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: platforms that defer creation to `GrantableWriteDir.finalize`.",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2249,
+      "text": "/// Prepare `path` for use as a sandbox write grant. `path` must be absolute.",
+      "marker": "sandbox.rs:L2249:C338",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Prepare `path` for use as a sandbox write grant. `path` must be absolute.",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2256,
+      "text": "// Roll back any partial creation so a failure leaves no litter.",
+      "marker": "sandbox.rs:L2256:C339",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Roll back any partial creation so a failure leaves no litter.",
+      "implementation_symbols": [
+        "prepare_write_dir"
+      ]
+    },
+    {
+      "source_line": 2287,
+      "text": "/// The canonical, symlink-resolved path to show the user and record as the",
+      "marker": "sandbox.rs:L2287:C340",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The canonical, symlink-resolved path to show the user and record as the",
+      "implementation_symbols": [
+        "GrantableWriteDir.canonical_path"
+      ]
+    },
+    {
+      "source_line": 2288,
+      "text": "/// grant.",
+      "marker": "sandbox.rs:L2288:C341",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: grant.",
+      "implementation_symbols": [
+        "GrantableWriteDir.canonical_path"
+      ]
+    },
+    {
+      "source_line": 2293,
+      "text": "/// The path exactly as requested, for persisting alongside the canonical",
+      "marker": "sandbox.rs:L2293:C342",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: The path exactly as requested, for persisting alongside the canonical",
+      "implementation_symbols": [
+        "GrantableWriteDir.untrusted_raw_path"
+      ]
+    },
+    {
+      "source_line": 2294,
+      "text": "/// path and for the \"requested → granted\" approval disclosure.",
+      "marker": "sandbox.rs:L2294:C343",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: path and for the \"requested → granted\" approval disclosure.",
+      "implementation_symbols": [
+        "GrantableWriteDir.untrusted_raw_path"
+      ]
+    },
+    {
+      "source_line": 2299,
+      "text": "/// Materialize the directory once the grant is approved. A no-op on platforms",
+      "marker": "sandbox.rs:L2299:C344",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Materialize the directory once the grant is approved. A no-op on platforms",
+      "implementation_symbols": [
+        "GrantableWriteDir.finalize"
+      ]
+    },
+    {
+      "source_line": 2300,
+      "text": "/// that already created it eagerly.",
+      "marker": "sandbox.rs:L2300:C345",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: that already created it eagerly.",
+      "implementation_symbols": [
+        "GrantableWriteDir.finalize"
+      ]
+    },
+    {
+      "source_line": 2309,
+      "text": "/// Remove exactly the directories we created (deepest-first) when the grant",
+      "marker": "sandbox.rs:L2309:C346",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Remove exactly the directories we created (deepest-first) when the grant",
+      "implementation_symbols": [
+        "GrantableWriteDir.discard"
+      ]
+    },
+    {
+      "source_line": 2310,
+      "text": "/// is denied. Best-effort; `rmdir` leaves non-empty dirs and swapped-in",
+      "marker": "sandbox.rs:L2310:C347",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: is denied. Best-effort; the native remove_dir adapter (rmdir) leaves non-empty dirs and swapped-in",
+      "implementation_symbols": [
+        "GrantableWriteDir.discard"
+      ]
+    },
+    {
+      "source_line": 2311,
+      "text": "/// symlinks untouched.",
+      "marker": "sandbox.rs:L2311:C348",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: symlinks untouched.",
+      "implementation_symbols": [
+        "GrantableWriteDir.discard"
+      ]
+    },
+    {
+      "source_line": 2319,
+      "text": "/// Create each missing component of `path` with `create_dir` (never",
+      "marker": "sandbox.rs:L2319:C349",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Create each missing component of `path` with `create_dir` (never",
+      "implementation_symbols": [
+        "create_missing_dirs"
+      ]
+    },
+    {
+      "source_line": 2320,
+      "text": "/// `create_dir_all`), recording exactly the directories created so they can be",
+      "marker": "sandbox.rs:L2320:C350",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: `create_dir_all`), recording exactly the directories created so they can be",
+      "implementation_symbols": [
+        "create_missing_dirs"
+      ]
+    },
+    {
+      "source_line": 2321,
+      "text": "/// removed again if the grant is denied. Components that already exist are left",
+      "marker": "sandbox.rs:L2321:C351",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: removed again if the grant is denied. Components that already exist are left",
+      "implementation_symbols": [
+        "create_missing_dirs"
+      ]
+    },
+    {
+      "source_line": 2322,
+      "text": "/// alone.",
+      "marker": "sandbox.rs:L2322:C352",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: alone.",
+      "implementation_symbols": [
+        "create_missing_dirs"
+      ]
+    },
+    {
+      "source_line": 2340,
+      "text": "/// Read back the canonical path of `path` (on Linux, through an `O_PATH` handle",
+      "marker": "sandbox.rs:L2340:C353",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: Read back the canonical path of `path` (on Linux, through an `O_PATH` handle",
+      "implementation_symbols": [
+        "pinned_canonical_path"
+      ]
+    },
+    {
+      "source_line": 2341,
+      "text": "/// to the inode), so the value shown to the user reflects the real target even",
+      "marker": "sandbox.rs:L2341:C354",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: to the inode), so the value shown to the user reflects the real target even",
+      "implementation_symbols": [
+        "pinned_canonical_path"
+      ]
+    },
+    {
+      "source_line": 2342,
+      "text": "/// when a component is a symlink or junction.",
+      "marker": "sandbox.rs:L2342:C355",
+      "v_file": "sandbox/source_comments.v",
+      "translated_v_file": "sandbox/source_comments.v",
+      "translated_comment": "V documentation: when a component is a symlink or junction.",
+      "implementation_symbols": [
+        "pinned_canonical_path"
+      ]
+    }
+  ]
+}
