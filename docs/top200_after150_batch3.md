@@ -26,3 +26,4 @@ Concurrent reservation bfc8a80 included rank165, so it was replaced with unreser
 ## Completed modules
 
 - `directwrite` (rank162): 71 production functions, 37 comments, full ownership build, nine behavior groups, AddressSanitizer and exact native-handle release checks passed on upstream V369a192. See `docs/directwrite_translation.json`.
+- `contextserverstore` (rank160): 55 production functions, 132 comments, full ownership build, eight behavior groups, ASan/UBSan, cancellation and exact native-owner checks passed on upstream V369a192. See `docs/contextserverstore_translation.json`.
