@@ -1,0 +1,4063 @@
+{
+  "compiler": {
+    "version": "V 0.5.2 acdd8dc",
+    "revision": "acdd8dcec1588a9c2826ee44b5037ace0520e7ca",
+    "source_modified": false,
+    "ownership_enabled": true,
+    "path": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+    "source_root": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v",
+    "binary_sha256": "d4db1096aff1a13f8cbab5ddc217e20f2c2dce4acde6ceb2877250e762ecf9ba"
+  },
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "selection": [
+    "linuxsandbox",
+    "predictioncli",
+    "uiscrollbar",
+    "acpconnection",
+    "devcontainerclient",
+    "vimsearch",
+    "openairesponses",
+    "threadworktreearchive",
+    "commandpalette",
+    "workspacedock"
+  ],
+  "full_batch": true,
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "leak_detection": false,
+  "modules": [
+    {
+      "rank": 201,
+      "module": "linuxsandbox",
+      "source_path": "crates/sandbox/src/linux_bubblewrap.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "behavior_groups": 13,
+      "address_sanitizer_groups": 13,
+      "undefined_behavior_sanitizer_groups": 13,
+      "behavior_cases": [
+        "test_bind_arguments_preserve_paths_order_and_network_policy",
+        "test_binary_discovery_setuid_and_representative_probe",
+        "test_launcher_protocol_roundtrip_and_argument_errors",
+        "test_launcher_decode_numeric_utf8_and_optional_boundaries",
+        "test_validation_sender_pins_fds_sends_once_and_cancels",
+        "test_validation_sender_construction_errors_release_all_owners",
+        "test_received_descriptors_count_identity_truncation_and_failure_cleanup",
+        "test_seccomp_local_rules_and_direct_exec_fail_closed",
+        "test_launcher_entry_errors_validation_and_native_exit_boundary",
+        "test_bridge_child_only_filter_exit_status_and_failures",
+        "test_bidirectional_pumps_half_close_and_release_on_all_exits",
+        "test_bridge_listener_connections_accept_errors_and_cancelled_captures",
+        "test_exact_writable_limit_invalid_path_utf8_and_unique_destinations"
+      ],
+      "validated_files_sha256": {
+        "docs/linuxsandbox_adapters.md": "79054fdf472835e8e1063eeb5561fb7fdbe60cee99fa7c5bcb28287a2fbf6c9f",
+        "linuxsandbox/adapters.v": "14c973f90faece386e3bc4e174a4f7a2f0cc41938048c441ed0e8e24e16feac9",
+        "linuxsandbox/arguments.v": "fa687a4e8d55c7b912310f135eb68f342854b02a7cce472087af5de820aac562",
+        "linuxsandbox/behavior_test.v": "bc43bbe5855c20f5aee864dddee0611a140fb81019ed3e0bc07991af103d3d32",
+        "linuxsandbox/bridge.v": "451db3d1b296cd7b9ce9ccb37a6eedd7dc64224952784423e8095e3a36c4ce4e",
+        "linuxsandbox/launcher.v": "9696d671281e6bfd2f2af8516f4cb25537fdbacfeaa39342e6411af224390f60",
+        "linuxsandbox/ownership.v": "20891efb95eeed92ce93177cad96cf422b81bab94c2012a8383911d15a3004dd",
+        "linuxsandbox/seccomp.v": "7fa3c1cb0d90e98be3448aa14b93563018beb22df938e29d6996db81fdcc78de",
+        "linuxsandbox/source_comments.v": "a74a22dfd1e8ff25befb699b412eede1dcc1ded9957a05f5175ae6b7671d0230",
+        "linuxsandbox/strings.v": "4bbe55d66ec09bba3dade740b51724efb2fe99c453e63a61382ff092c51d1e07",
+        "linuxsandbox/types.v": "07079cd2f0539e054dc602c2bf1fcea67ce7c904835d4fe351f8448182077815",
+        "linuxsandbox/validation.v": "c55d8f090be9044efa2ff0ff6b0d775ec9271b1c34739f0e0c3856ec721cdb36"
+      }
+    },
+    {
+      "rank": 202,
+      "module": "predictioncli",
+      "source_path": "crates/edit_prediction_cli/src/main.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "behavior_groups": 13,
+      "address_sanitizer_groups": 13,
+      "undefined_behavior_sanitizer_groups": 13,
+      "behavior_cases": [
+        "test_provider_aliases_formats_serialization_and_errors",
+        "test_command_display_context_defaults_and_output_selection",
+        "test_token_windows_union_find_and_diversity",
+        "test_chunk_sizes_and_zero_parallelism",
+        "test_loading_offset_limit_order_sort_and_filters",
+        "test_file_limit_skips_remote_and_in_place_skips_resume",
+        "test_resume_qa_keeps_only_complete_unique_input_lines",
+        "test_resume_repair_accepts_empty_patch_and_missing_output",
+        "test_rewrite_markdown_jsonl_and_stdout",
+        "test_early_commands_and_argument_parsing",
+        "test_pipeline_workers_writer_cleanup_and_batch_wait",
+        "test_pipeline_eval_context_only_report_and_skipped_failures",
+        "test_failed_example_artifacts_and_canceled_task_owners"
+      ],
+      "validated_files_sha256": {
+        "docs/predictioncli_adapters.md": "35087a4ef4fd79d74b4f5cee474c789b8d317c7d00162afaa3ddf8678f2ef5b1",
+        "predictioncli/adapters.v": "ca17cffeb61c6a22226cf40abddee7270a23f5c754645aaf8fbdcb75f9c0512a",
+        "predictioncli/behavior_test.v": "d631ec8a093713453e91fa1fb300897b1d7b1e22241da8cde7dccad1948d81f1",
+        "predictioncli/commands.v": "7af019e81db683c3a03da40bc8870f0163f6cb205cbafeadadba24d17a7f4e58",
+        "predictioncli/deduplicate.v": "697c0d2457fdd669beac8761371c93937e96797cbad44c0cd907644e8aa9d6b2",
+        "predictioncli/help.v": "efef25520b602dff3ef73e432a8606e97394b70069f7e01247f195c32843305d",
+        "predictioncli/inputs.v": "5168ccf2e528971958e49b34a46ea5df1ecbfb5099d03b1dce152295bb200c35",
+        "predictioncli/jobs.v": "dc4f6ee7576fd5b1b8cbfe1e54765eaff92267b5038e9e1a2f47043330dff80d",
+        "predictioncli/output.v": "c146567ff0d78f3dfa6ea7346cdeb0592c16caf5b5751fedc7ba89e2403ff6c8",
+        "predictioncli/ownership.v": "fa630650c5b27bd35de0ddb17e13c1e945c988c29537bc15c9225b3905a83c7d",
+        "predictioncli/pipeline.v": "806f31f159173e411410570e201d0283dbd42c12fe9a0d6a8d66020abfee8693",
+        "predictioncli/providers.v": "a302b47afc5caa30b3ee526f71040cc7f8e1ee8f57ee105192e257df4da1faef",
+        "predictioncli/source_comments.v": "9f191a6d8dcbebda49dd0a6472610cd00fd7a4a9906cdc24a91b4735803b689d",
+        "predictioncli/types.v": "210107060f2fbeceb9a6866c48c82813d365bf70f797c2fb42388c35bbe140b6"
+      }
+    },
+    {
+      "rank": 203,
+      "module": "uiscrollbar",
+      "source_path": "crates/ui/src/components/scrollbar.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "behavior_groups": 12,
+      "address_sanitizer_groups": 12,
+      "undefined_behavior_sanitizer_groups": 12,
+      "behavior_cases": [
+        "test_visibility_policy_animation_and_settings_defaults",
+        "test_thumb_geometry_minimum_size_clamping_and_reveal_policy",
+        "test_config_keyed_reuse_radii_and_parent_padding",
+        "test_tracked_handle_and_div_wrapper_uniform_decoration",
+        "test_prepaint_regular_and_editor_track_geometry",
+        "test_hide_timer_restart_cancel_weak_capture_and_reentrant_notify",
+        "test_reduced_motion_fade_and_stable_track_hidden_thumb",
+        "test_animation_uses_previous_delta_and_requests_frame",
+        "test_mouse_track_click_drag_capture_and_parent_notifications",
+        "test_hover_scroll_parent_entry_exit_and_owned_frame_callbacks",
+        "test_settings_callbacks_detached_globals_and_handle_release",
+        "test_stale_and_expired_timer_jobs_release_all_captures"
+      ],
+      "validated_files_sha256": {
+        "docs/uiscrollbar_adapters.md": "1bd3348a8c382b61bf07b6cd1401779d18d654f9e344bc0ca202199e46ceb162",
+        "uiscrollbar/adapters.v": "5c8e5aa56090c7841a0fab76541921a52361fcd2a94ccede8b7283735452d11c",
+        "uiscrollbar/behavior_test.v": "7b97f436f8bc1a4d96af4207f46851bb19437f684365d679c25635ec3e3f8729",
+        "uiscrollbar/config.v": "f10b7daee2c769b4a01dbd891acbe1027fb8123101b54d9de4e1a5f53dde658d",
+        "uiscrollbar/element.v": "6de4d55228360c88e3324e0bcd698d35dee54f434ee2c3d9437d0e957f68bed6",
+        "uiscrollbar/events.v": "0dcbd2b0f59d9aca36ab53b83e99a5bed7bf66a1981e1cdea4bbf9f170e59664",
+        "uiscrollbar/model.v": "e6de5c9438763262fcdf7a97ce9d2f375fe3e2581fa0136a968d12086ad26472",
+        "uiscrollbar/ownership.v": "40eb8449104c22c6ae2b0110c472d4ad5bf23640035ae3262d9e0c31856f09db",
+        "uiscrollbar/source_comments.v": "bf9318f91e3a5fd8fe9910bc30e7d69d6643eee8b2138d0458b7479b9b9ed57a",
+        "uiscrollbar/state.v": "f9a8297d5a98f7d0f96d11aed90700fd5f813867f0fc67207c25e07adb4df739"
+      }
+    },
+    {
+      "rank": 204,
+      "module": "acpconnection",
+      "source_path": "crates/acp_thread/src/connection.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "behavior_groups": 19,
+      "address_sanitizer_groups": 19,
+      "undefined_behavior_sanitizer_groups": 19,
+      "behavior_cases": [
+        "test_identifiers_uuid_shared_values_and_explicit_borrows",
+        "test_terminal_auth_preserves_arguments_and_defaults",
+        "test_connection_default_flags_optional_capabilities_and_noop_notifications",
+        "test_unsupported_tasks_consume_inputs_without_starting_transport",
+        "test_override_composition_short_circuit_and_preflight_are_local",
+        "test_pending_task_completion_cancellation_and_weak_release",
+        "test_all_capability_handles_watchers_and_entities_release_once",
+        "test_required_capability_methods_forward_owned_requests_and_result_kinds",
+        "test_connection_and_list_downcasts_preserve_native_owner_and_type",
+        "test_session_updates_distinguish_missing_null_equal_invalid_and_wire_provenance",
+        "test_protocol_errors_borrow_payload_keep_context_and_obey_sdk_precedence",
+        "test_auth_required_prefers_direct_error_and_custom_description",
+        "test_model_lists_empty_group_and_selector_defaults_and_overrides",
+        "test_list_config_and_receipt_defaults_and_required_list_dispatch",
+        "test_permission_flat_lookup_and_kind_selection_borrow_the_first_option",
+        "test_permission_choices_preserve_subpatterns_and_allow_first_lookup",
+        "test_checked_permission_patterns_use_source_order_and_first_choice",
+        "test_task_completions_destroy_nested_native_and_shared_payloads",
+        "test_missing_required_adapters_report_dependency_errors_and_release_inputs"
+      ],
+      "validated_files_sha256": {
+        "acpconnection/adapters.v": "897b9f117caec4fc561ad0728948e7dcf15a436dfa0a071cf8f3f09360e60978",
+        "acpconnection/behavior_test.v": "9f1bbba4d9c1d958c7713322ac8358fb76e13469bbbcc6cf817415c4f356cb7f",
+        "acpconnection/capabilities.v": "e2af9484b4cc4cb333968fa3b13c5ca1efbbb10ea82c417b889a2272929007ed",
+        "acpconnection/capability_types.v": "9537c92ee75de10f9e5174b9243e4a57f08a85670dc721e6db5c8e736f74de93",
+        "acpconnection/connection.v": "96fa46562d04c28805ba96712b438b0a3e15f5f794aab087a337eab17a86ca80",
+        "acpconnection/errors.v": "63806f21a31fb6b356f6bdfec5804082d590338141036034115174f7e2ffe5f2",
+        "acpconnection/models.v": "711342c33da173931f369e535445414f47c88d2ff5c35f418e314f05a069169f",
+        "acpconnection/ownership.v": "5c78f18fd8711f6fd6de1429a64283c84009c90a06a6de2c6f2c4cdcde82ca07",
+        "acpconnection/permissions.v": "470e6bce11f8c41f037dc1c1060f852c019d60f9b6c0faf0aad1b6e9b66cecf2",
+        "acpconnection/sessions.v": "f565d6d3b64c38bf3a297005c3c23991794dac275b5351755c2cb6bf5195bc06",
+        "acpconnection/source_comments.v": "47c7a1250107aa8ba22ae51e69cb381b315de73bac02c1e0fb197b7571eb92cd",
+        "acpconnection/tasks.v": "8e8ce11c7c1538a0f6d251cb1c04b3a412436a9744ab2b4853ae39e7971b1144",
+        "acpconnection/types.v": "75f875691aec7521c89ddc5c7ef9cb571c87c26c4b9788228270512d658846cb",
+        "docs/acpconnection_adapters.md": "669506630c626560cc040d7882695a2320a57d7a2e80e62d6e7dbf4fc8df69f5"
+      }
+    },
+    {
+      "rank": 205,
+      "module": "devcontainerclient",
+      "source_path": "crates/dev_container/src/lib.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "behavior_groups": 19,
+      "address_sanitizer_groups": 19,
+      "undefined_behavior_sanitizer_groups": 19,
+      "behavior_cases": [
+        "test_unicode_safe_ids_settings_and_scalar_deserialization",
+        "test_option_precedence_feature_byte_versions_and_entry_equality",
+        "test_context_settings_and_layered_environment_preserve_utf8_and_project_overrides",
+        "test_environment_missing_weak_entity_or_failed_update_keeps_process_environment",
+        "test_registry_request_order_source_repositories_and_error_short_circuit",
+        "test_pending_registry_and_environment_cancel_native_operations_once",
+        "test_action_registration_and_modal_toggle_own_closures_without_cycles",
+        "test_modal_stale_success_is_ignored_but_error_and_feature_states_match_source",
+        "test_template_picker_matching_clamps_selection_and_confirms_only_valid_entries",
+        "test_option_navigation_clicks_preserve_captured_selections_and_backtracking",
+        "test_render_initial_querying_errors_and_confirmation_keep_source_actions",
+        "test_feature_toggle_set_equality_secondary_confirmation_and_footers",
+        "test_apply_selects_directory_worktree_checks_environment_then_confirms_overwrite",
+        "test_apply_error_wraps_template_error_and_keeps_modal_open",
+        "test_apply_open_failure_logs_then_dismisses_and_no_config_skips_open",
+        "test_apply_context_loss_or_no_directory_returns_without_dismissing",
+        "test_detached_registry_survives_modal_drop_and_cancellation_releases_captures",
+        "test_weak_workspace_blocks_apply_and_rendered_picker_retains_native_entity",
+        "test_missing_native_adapters_report_dependencies_and_destroy_owned_captures"
+      ],
+      "validated_files_sha256": {
+        "devcontainerclient/adapters.v": "af3111378e6c7cc0a756b94f8ace7d8c24bd266463ede9317f304f65fc2498a0",
+        "devcontainerclient/behavior_test.v": "83a58e94587b6bffabfffb1f89f8b02303d7e9642670b0a0b9e638206a82b3c2",
+        "devcontainerclient/context.v": "37bab7deded2678ea8a9975ce1566759605d14828290d40ac02e4f1998bab992",
+        "devcontainerclient/delegates.v": "f34353b0489e5173f2e248cd615ff644c15a8922d7b17a67980169c575904f43",
+        "devcontainerclient/elements.v": "31ee12164880c46b3a369362273a1c8d42303278eb84e3824bc19fbae2b94d14",
+        "devcontainerclient/initialization.v": "51acff65df8b152f4c135b32ed85c8658476be38f3f5b38ad04078338eab16f4",
+        "devcontainerclient/jobs.v": "2f54184891f2a25344a9845d8bfce9a241a9395a8dfe23e850de9e8d5b321f24",
+        "devcontainerclient/modal.v": "97724ff58bdf5be729f2b49f253391e176a2deeaab2548f31721a4eb72edc23f",
+        "devcontainerclient/modal_owner.v": "2cbf807b3397eef467468d5732ce780a10ac2fd38c37dcd125cfb278a23f7685",
+        "devcontainerclient/ownership.v": "4a0789bd4ffb4d1aa88cd94aaf9ba62a069d3af55f3dc6e38215ea8a35ef23ba",
+        "devcontainerclient/picker_owner.v": "d1f002b2643a7dbb6dc8692b1aaa914b3ad23c23fd2ae6bd30382865c5bfb67f",
+        "devcontainerclient/picker_render.v": "c24ff5033025bacffbb46f2550aa8b2c3a0a7c670b1ed5cd348e9b29690bf7b2",
+        "devcontainerclient/registry.v": "50ce9da5f6419b0257e75f8edff2a5e0ae7c0887802d97d5ab93462ac9b6fdeb",
+        "devcontainerclient/render.v": "9058af67195e2eff846949a60a1d1ed5849c456c67155677ec1c572d743fe567",
+        "devcontainerclient/source_comments.v": "a08c9503f57492367767f887f1e424fa6e03ca2ca9952681c4fb91ca364d7769",
+        "devcontainerclient/state.v": "a9f01933c45789f5108f1de7e9af264200fe5f3e512105a648e60de5b2d073a8",
+        "devcontainerclient/types.v": "8ecb79abf82d3ba75d718947cec67230a90ef2d3c31eaeedb672b496dac430b5",
+        "devcontainerclient/unicode.v": "e5dd7d94cb90c8880d4e294ce45b374db45b3d20b9dfe4cb77c1e4ec500fad10",
+        "docs/devcontainerclient_adapters.md": "063e070c1928171e7b8528ca0df3e0abd9b8c005ac5bcf031bd7536eebae72b7"
+      }
+    },
+    {
+      "rank": 206,
+      "module": "vimsearch",
+      "source_path": "crates/vim/src/normal/search.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "behavior_groups": 14,
+      "address_sanitizer_groups": 14,
+      "undefined_behavior_sanitizer_groups": 14,
+      "behavior_cases": [
+        "test_replacement_parser_delimiters_escapes_phases_and_flags",
+        "test_action_serde_defaults_required_values_and_unknown_field_rejection",
+        "test_search_registration_setup_dismissal_reset_and_subscription_ownership",
+        "test_search_early_returns_and_regex_setting_gate",
+        "test_search_submit_counts_modes_operators_register_and_invalid_editor_anchors",
+        "test_search_submit_helix_empty_selections_and_saturating_count",
+        "test_next_previous_matches_command_find_reset_and_short_circuit",
+        "test_cursor_scan_unicode_word_priority_owned_capture_and_async_motion",
+        "test_under_cursor_punctuation_newline_selection_fallback_and_cleared_operator",
+        "test_cursor_task_bar_death_and_pending_cancellation_release_strong_vim",
+        "test_find_command_smartcase_weak_entity_capture_and_search_error_cleanup",
+        "test_replace_range_gdefault_case_and_auto_completion_sequence",
+        "test_replace_confirm_and_count_flags_preserve_source_early_returns",
+        "test_replace_missing_entities_range_errors_weak_vim_and_cancellation"
+      ],
+      "validated_files_sha256": {
+        "docs/vimsearch_adapters.md": "97f31a7142db09716ea4c1569f0dabe2b597c0efa19c11ccb1c91a65aa14cf47",
+        "vimsearch/actions.v": "6307325e999b3c1dfcbae1f6679e612e17856cd6188aaed27ec8bb71ea049145",
+        "vimsearch/adapters.v": "4c430483d2cd0311c3e58c62aaea5e887489063dccd9179d821f0c8af2e2d179",
+        "vimsearch/behavior_test.v": "38a188cd9ccc902dce338f44f4ba8a1666ab98fd5d4616bdef8496c75ec33534",
+        "vimsearch/commands.v": "596f98a0120ce5e01352acb3a2484550b3068dc83a12c573204e95aa92de6795",
+        "vimsearch/jobs.v": "fc40d658c2100ae2a1e067590f377493e9dcb5420b6110a72b691d5edb4b4d36",
+        "vimsearch/ownership.v": "a3e71619e08a466dfca82689dc4fc1e2ee6894cf45b516b4d6348480390b8f69",
+        "vimsearch/replacement.v": "b167754e5aa5667f2cce3be0bedf2ed8fb463ef82e9f2df901dfe2499b75038d",
+        "vimsearch/search.v": "a52cc8de6b4f2f5babee967ab7990b2fe94f1937428e98c6744afe0d879bca34",
+        "vimsearch/source_comments.v": "e91a830084d7a512ab2b6cdbad03b45add621d9a0fdf6ec54aa54888326a284c",
+        "vimsearch/types.v": "333c73b67e736395ad6a2f0fa7a7db383fe87af9c6f6485b442866b7c342b3d7",
+        "vimsearch/unicode.v": "1dfdb4c259622f3063976842512e2e95d5e22fb18aaad92909920aa47fffcbfc"
+      }
+    },
+    {
+      "rank": 207,
+      "module": "openairesponses",
+      "source_path": "crates/open_ai/src/responses.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "behavior_groups": 12,
+      "address_sanitizer_groups": 12,
+      "undefined_behavior_sanitizer_groups": 12,
+      "behavior_cases": [
+        "test_request_serialization_preserves_input_order_and_omission_rules",
+        "test_consuming_conversions_and_real_arc_weak_lifetimes",
+        "test_provider_compaction_ownership_formats_and_exact_numbers",
+        "test_serde_tagged_inputs_defaults_unknown_outputs_and_strict_numbers",
+        "test_generic_error_precedence_and_consumed_sse_discriminator",
+        "test_stream_event_variants_optional_indices_and_strict_required_fields",
+        "test_nonstreaming_synthesis_order_and_shared_compaction_clones",
+        "test_count_and_compact_http_requests_headers_pending_states_and_cleanup",
+        "test_http_failure_categories_headers_and_host_fallback",
+        "test_cancellation_drops_unpolled_send_and_read_captures",
+        "test_stream_line_filters_error_recovery_owned_provider_and_body_lifetime",
+        "test_nonstreaming_response_completion_errors_and_abandoned_stream_cleanup"
+      ],
+      "validated_files_sha256": {
+        "docs/openairesponses_adapters.md": "2234adda46ad9eb8010ca886f3e9a80589839d064c5433da58f2c500f35456b4",
+        "openairesponses/adapters.v": "d2a509a345032be30b2d455d449604862f5d64e20cbae74861ed394fe2f9890b",
+        "openairesponses/behavior_test.v": "b2fcad1fb008e9868a7a505689cb2bef3e45082fc289b7365609957f0b877a4e",
+        "openairesponses/decode_input.v": "4f5a4a8ecb2aa01721c527c84afa075c62ea9c3b24bf9f875c98a7ec7c5f235f",
+        "openairesponses/decode_response.v": "7e4a33713fa424ef33c4fad296ef96bb95ed4f9e44a6a6631e41e0feeb5a694c",
+        "openairesponses/events.v": "2a0d75ea4e3ab265e1061fc1f90edb4dd1d251a27038e49136a9ae1a7d3dbffd",
+        "openairesponses/input.v": "a7a1002942790f502c2151c482b03f4e451787c869797beb78d4eaffbd9d3076",
+        "openairesponses/json.v": "ac434ad340537522a5dc8315c2045dcd9d75b0b2daf1f7b0cb3aa70320bdc433",
+        "openairesponses/json_value.v": "73bb7009921faad8de2f7c47f094c5ea4db46325c5bc0ef2c9fa6fd92b3144e4",
+        "openairesponses/ownership.v": "65c735020cb52742d2b3956af476d85bcc40e3ab4a28ce1306ceb951d1ee0546",
+        "openairesponses/serialize.v": "162a7922fffe4dd31530bc999be1f6a120279a8549c4596721ad2bf469d45310",
+        "openairesponses/source_comments.v": "d36077f54defb6f8fd4689b2be9a3546fccc6519528b2eee8d451af9476f2fdd",
+        "openairesponses/transport.v": "0867505112051b11eed9a6e5fd722ba8403b7df62d9f4d8656e9fb658264fc85",
+        "openairesponses/types.v": "b6a01eee4178409de76d3979bd6c21fab31df3847e7435f454ba113490faff1e"
+      }
+    },
+    {
+      "rank": 208,
+      "module": "threadworktreearchive",
+      "source_path": "crates/agent_ui/src/thread_worktree_archive.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "behavior_groups": 14,
+      "address_sanitizer_groups": 14,
+      "undefined_behavior_sanitizer_groups": 14,
+      "behavior_cases": [
+        "test_plan_collection_remote_identity_and_managed_registry_guards",
+        "test_planning_rejects_main_unmanaged_unregistered_and_unloaded_paths",
+        "test_creation_time_verification_missing_recreated_failed_and_canceled",
+        "test_removal_waits_all_projects_keeps_temp_owner_and_forgets_registry",
+        "test_failed_git_removal_rolls_back_every_project_and_retains_registry",
+        "test_repository_live_and_temporary_local_remote_failures",
+        "test_persistence_captures_head_checkpoint_links_and_fatal_gc_ref",
+        "test_persist_link_rollback_and_early_failures",
+        "test_rollback_persist_deletes_db_even_without_repository",
+        "test_restore_existing_repairs_moved_branch_and_retains_directory_on_failure",
+        "test_restore_new_recreates_missing_branch_and_removes_only_new_failure",
+        "test_restore_warning_only_head_failures_and_no_branch",
+        "test_cleanup_thread_reference_filter_and_error_boundaries",
+        "test_native_future_cancellation_retains_owner_and_context_until_drop"
+      ],
+      "validated_files_sha256": {
+        "docs/threadworktreearchive_adapters.md": "d2086a0361e341188b9daee77afe54bb505091ac6fc5468d5e3068c827b41451",
+        "threadworktreearchive/adapters.v": "2f2d47461724e2409778df5f91a69901011db1d3f6abfcf1ab53667c2ca959bc",
+        "threadworktreearchive/behavior_test.v": "a5b04d22286d2c7adc3e8f680815295714f09c29ffa114222ce30c670e7ca8f0",
+        "threadworktreearchive/cleanup.v": "629c2cbabcaa5acfa3024576a706c9b352b708c903b959fd70207947f51f6c77",
+        "threadworktreearchive/persist.v": "aabb4bdf21c8ee00c3fd6c118863cbfa3d5a1ec62a2a996ff2d3b578f9fd9e3f",
+        "threadworktreearchive/planning.v": "ee82217ca8b83844d2e1733f8e0b4959ad5aa9787acbe143e79f804c56bb0dac",
+        "threadworktreearchive/repository.v": "f85ac13e9ee2955eb609588344fee5969628fde21e5a09fcf930c787e56e7d4f",
+        "threadworktreearchive/restore.v": "7e4da0d5321907697b7d60926b87556eaa2c98893217892936336e5e2d69fb9d",
+        "threadworktreearchive/source_comments.v": "fe8d59acbb35894d394e7208e4f0d57aaf661e19eba5d4115b820c4f1e0ff46a",
+        "threadworktreearchive/types.v": "1930016932d97e28e69ff35b3f2cda2b90e31a381199d86c78d4fa307e4d7b96"
+      }
+    },
+    {
+      "rank": 209,
+      "module": "commandpalette",
+      "source_path": "crates/command_palette/src/command_palette.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "behavior_groups": 14,
+      "address_sanitizer_groups": 14,
+      "undefined_behavior_sanitizer_groups": 14,
+      "behavior_cases": [
+        "test_unicode_names_and_query_normalization",
+        "test_query_history_prefix_navigation_dedup_and_lazy_load",
+        "test_registration_modal_gates_construction_and_focus",
+        "test_background_usage_order_fuzzy_stability_and_receiver",
+        "test_alias_interception_duplicate_replacement_and_exclusive",
+        "test_zed_link_precedes_interceptor_and_history_disabled",
+        "test_replacing_and_dropping_tasks_cancels_owned_captures",
+        "test_finalize_timeout_ready_and_closed_restores_bundle",
+        "test_history_delete_callbacks_error_and_weak_target",
+        "test_primary_confirmation_order_and_invocation_error",
+        "test_secondary_empty_and_headless_confirmation",
+        "test_render_rows_footer_bindings_and_owned_actions",
+        "test_channel_capacity_receiver_clones_and_closed_delivery",
+        "test_usage_errors_selected_clamp_and_action_debug"
+      ],
+      "validated_files_sha256": {
+        "commandpalette/adapters.v": "8dafd3d3e4f0614ac6fa2f6920aedb6a03dea15b9443ac7aadeaf690732940ee",
+        "commandpalette/behavior_test.v": "ad8bb056153670fde40095bf37d5e9e628036d5fa62bff10471e7deb84715a97",
+        "commandpalette/channel.v": "b104eeaed1e2b28db81a617e51b03ddf61f41983e24a56b7010284ba7bb6d6ba",
+        "commandpalette/confirm.v": "0b755521b88d1f82e88c3c70bb802a741da1d787ff1f8a497076c3dac157408d",
+        "commandpalette/generate_unicode.py": "4807d49ddcabb74205980c26e4d0ce1c27792ab3d3d2eaf643f58ff498835d77",
+        "commandpalette/history.v": "f2fa3b1f46969d28cf5ddb78e7126159cfa7ed72d931f03c50ae4fe6055d407a",
+        "commandpalette/jobs.v": "2fd223c2641fe07cbda20e794e9894cc1940855f3e65d12c8d75be6474285e92",
+        "commandpalette/matching.v": "eaf92c9ee01f7c46319262a911ad9fbbfc3d2caa858f956a4ec191c0ad1eb4a8",
+        "commandpalette/model.v": "325f7e6646b4fdd2dff5baf5b157bfc7a806d3c02e1aa9448bba7df683eb154d",
+        "commandpalette/names.v": "53094717955b9a91c94905be750d95d9efa0f0b48b2aebfd44ec9b19151f7ede",
+        "commandpalette/ownership.v": "f3011072ad862aa81c26e2ce899d58ca99723887ed78efe7b1348cda98d5d69d",
+        "commandpalette/palette.v": "b8cc9bea3b9cd32205e48cb6f673b53edba3148f29faab85bd63141be0cbb8ac",
+        "commandpalette/render.v": "8f0afadd8411a8f031c0ad353b42b1e5682617800707c8e11554678542d53f37",
+        "commandpalette/source_comments.v": "2d01956bcdbcfa1d94d6eb49e10e21415e7b3a27203cabf0014fadaf3dd86636",
+        "commandpalette/unicode.v": "dbf38a34b8b310bc77f049aa076f5c62a4a78af9b3a504abfb5a8140f7e11fdf",
+        "commandpalette/unicode_provenance.json": "fe7a2d7eda8a80b14e87e5c72e2916fbdf3754840b42d402ef94882b89729f28",
+        "docs/commandpalette_adapters.md": "5c9fdf6b1f6069147ec99a5d6be146e0d36a82d853ff8d5eeceb88dc9eaa99f2"
+      }
+    },
+    {
+      "rank": 210,
+      "module": "workspacedock",
+      "source_path": "crates/workspace/src/dock.rs",
+      "production_passed": true,
+      "behavior_passed": true,
+      "address_sanitizer_passed": true,
+      "undefined_behavior_sanitizer_passed": true,
+      "behavior_groups": 13,
+      "address_sanitizer_groups": 13,
+      "undefined_behavior_sanitizer_groups": 13,
+      "behavior_cases": [
+        "test_panel_defaults_position_cycle_and_borrows",
+        "test_ordering_selection_lookup_and_removal",
+        "test_pending_restoration_late_panels_and_user_cancellation",
+        "test_focus_zoom_activation_close_and_workspace_observers",
+        "test_resize_round_clamp_reset_toggle_and_deferred_persistence",
+        "test_resize_all_respects_mode_and_axis",
+        "test_panel_migration_preserves_same_axis_and_resets_cross_axis",
+        "test_settings_subscription_resolves_target_dock",
+        "test_persisted_json_legacy_flex_missing_and_failure_paths",
+        "test_dock_render_geometry_focus_context_and_resize_events",
+        "test_button_order_cached_tooltips_badges_actions_and_menus",
+        "test_badge_parse_and_empty_status_bar",
+        "test_detached_weak_callbacks_and_deferred_jobs_after_owner_drop"
+      ],
+      "validated_files_sha256": {
+        "docs/workspacedock_adapters.md": "d33fb8d4123e806e142524c3b5359e9bb5aa5b8ee11c0beb13395616a7e09371",
+        "workspacedock/adapters.v": "1f822311ad2fd64c2fb160d99a61e197420badbaaf8017cb4ce872d08b15716c",
+        "workspacedock/behavior_test.v": "4054d8c5d127ee537dd4c8d312ed0cd48e6b875209e50cfc971d0a76ceb13f4f",
+        "workspacedock/dock.v": "07304f765c8a379313e7f388b4c2d5c82abdf4f2d04d13c1b7f08119850fa6a5",
+        "workspacedock/events.v": "47d4bc8192d02e39a639eff35f6861f70dcb16239571d8b0d1d061b041532909",
+        "workspacedock/ownership.v": "99d875a139edb0b7b523ebbb26a47f41a3304f6dee1b0b1d7806cb7f4360046d",
+        "workspacedock/panel.v": "5d415e9bf5946833b7325af196ba76b04055e578ebd6f7fa9a3f84655f38779e",
+        "workspacedock/render.v": "3ed3f623ced7140aed4066e442975369d09179f6155999a5a0c8e31e04cfcd42",
+        "workspacedock/source_comments.v": "5a8d0656eb3d96e6d5d0df3bdb72a3f52b4dab2fd908eb4a5dcf6b3c75783c91",
+        "workspacedock/types.v": "9c46d5e6c4ec7f8347e7565ae0501b391fb8d1107c816a303bd250ec05ac62b4"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "label": "linuxsandbox_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/liblinuxsandbox.so",
+        "linuxsandbox"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 4.173,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/linuxsandbox_production.log",
+      "passed": true
+    },
+    {
+      "label": "linuxsandbox_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/linuxsandbox_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/linuxsandbox/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 3.313,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/linuxsandbox_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "linuxsandbox_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/linuxsandbox_behavior_test"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.002,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/linuxsandbox_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "linuxsandbox_behavior_test_sanitizer_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-g",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/linuxsandbox_behavior_test_sanitized",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/linuxsandbox/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 7.334,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/linuxsandbox_behavior_test_sanitizer_build.log",
+      "passed": true
+    },
+    {
+      "label": "linuxsandbox_behavior_test_sanitizer_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/linuxsandbox_behavior_test_sanitized"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.018,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/linuxsandbox_behavior_test_sanitizer_run.log",
+      "passed": true
+    },
+    {
+      "label": "predictioncli_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/libpredictioncli.so",
+        "predictioncli"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 10.423,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/predictioncli_production.log",
+      "passed": true
+    },
+    {
+      "label": "predictioncli_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/predictioncli_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/predictioncli/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.914,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/predictioncli_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "predictioncli_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/predictioncli_behavior_test"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.002,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/predictioncli_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "predictioncli_behavior_test_sanitizer_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-g",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/predictioncli_behavior_test_sanitized",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/predictioncli/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 11.257,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/predictioncli_behavior_test_sanitizer_build.log",
+      "passed": true
+    },
+    {
+      "label": "predictioncli_behavior_test_sanitizer_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/predictioncli_behavior_test_sanitized"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.015,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/predictioncli_behavior_test_sanitizer_run.log",
+      "passed": true
+    },
+    {
+      "label": "uiscrollbar_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/libuiscrollbar.so",
+        "uiscrollbar"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.239,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/uiscrollbar_production.log",
+      "passed": true
+    },
+    {
+      "label": "uiscrollbar_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/uiscrollbar_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/uiscrollbar/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 3.283,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/uiscrollbar_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "uiscrollbar_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/uiscrollbar_behavior_test"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.002,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/uiscrollbar_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "uiscrollbar_behavior_test_sanitizer_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-g",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/uiscrollbar_behavior_test_sanitized",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/uiscrollbar/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.185,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/uiscrollbar_behavior_test_sanitizer_build.log",
+      "passed": true
+    },
+    {
+      "label": "uiscrollbar_behavior_test_sanitizer_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/uiscrollbar_behavior_test_sanitized"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.01,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/uiscrollbar_behavior_test_sanitizer_run.log",
+      "passed": true
+    },
+    {
+      "label": "devcontainerclient_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/libdevcontainerclient.so",
+        "devcontainerclient"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.856,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/devcontainerclient_production.log",
+      "passed": true
+    },
+    {
+      "label": "devcontainerclient_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/devcontainerclient_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/devcontainerclient/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 3.998,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/devcontainerclient_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "devcontainerclient_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/devcontainerclient_behavior_test"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.003,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/devcontainerclient_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "devcontainerclient_behavior_test_sanitizer_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-g",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/devcontainerclient_behavior_test_sanitized",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/devcontainerclient/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 8.166,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/devcontainerclient_behavior_test_sanitizer_build.log",
+      "passed": true
+    },
+    {
+      "label": "devcontainerclient_behavior_test_sanitizer_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/devcontainerclient_behavior_test_sanitized"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.025,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/devcontainerclient_behavior_test_sanitizer_run.log",
+      "passed": true
+    },
+    {
+      "label": "vimsearch_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/libvimsearch.so",
+        "vimsearch"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 11.506,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/vimsearch_production.log",
+      "passed": true
+    },
+    {
+      "label": "vimsearch_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/vimsearch_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/vimsearch/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.96,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/vimsearch_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "vimsearch_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/vimsearch_behavior_test"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.002,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/vimsearch_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "vimsearch_behavior_test_sanitizer_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-g",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/vimsearch_behavior_test_sanitized",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/vimsearch/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 9.43,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/vimsearch_behavior_test_sanitizer_build.log",
+      "passed": true
+    },
+    {
+      "label": "vimsearch_behavior_test_sanitizer_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/vimsearch_behavior_test_sanitized"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.014,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/vimsearch_behavior_test_sanitizer_run.log",
+      "passed": true
+    },
+    {
+      "label": "openairesponses_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/libopenairesponses.so",
+        "openairesponses"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 8.89,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/openairesponses_production.log",
+      "passed": true
+    },
+    {
+      "label": "openairesponses_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/openairesponses_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/openairesponses/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 7.052,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/openairesponses_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "openairesponses_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/openairesponses_behavior_test"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.006,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/openairesponses_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "openairesponses_behavior_test_sanitizer_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-g",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/openairesponses_behavior_test_sanitized",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/openairesponses/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 13.051,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/openairesponses_behavior_test_sanitizer_build.log",
+      "passed": true
+    },
+    {
+      "label": "openairesponses_behavior_test_sanitizer_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/openairesponses_behavior_test_sanitized"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.038,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/openairesponses_behavior_test_sanitizer_run.log",
+      "passed": true
+    },
+    {
+      "label": "threadworktreearchive_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/libthreadworktreearchive.so",
+        "threadworktreearchive"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 3.369,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/threadworktreearchive_production.log",
+      "passed": true
+    },
+    {
+      "label": "threadworktreearchive_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/threadworktreearchive_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/threadworktreearchive/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.732,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/threadworktreearchive_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "threadworktreearchive_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/threadworktreearchive_behavior_test"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.004,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/threadworktreearchive_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "threadworktreearchive_behavior_test_sanitizer_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-g",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/threadworktreearchive_behavior_test_sanitized",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/threadworktreearchive/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 4.636,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/threadworktreearchive_behavior_test_sanitizer_build.log",
+      "passed": true
+    },
+    {
+      "label": "threadworktreearchive_behavior_test_sanitizer_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/threadworktreearchive_behavior_test_sanitized"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.044,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/threadworktreearchive_behavior_test_sanitizer_run.log",
+      "passed": true
+    },
+    {
+      "label": "commandpalette_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/libcommandpalette.so",
+        "commandpalette"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 4.493,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/commandpalette_production.log",
+      "passed": true
+    },
+    {
+      "label": "commandpalette_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/commandpalette_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/commandpalette/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 3.098,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/commandpalette_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "commandpalette_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/commandpalette_behavior_test"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.18,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/commandpalette_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "commandpalette_behavior_test_sanitizer_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-g",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/commandpalette_behavior_test_sanitized",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/commandpalette/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.446,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/commandpalette_behavior_test_sanitizer_build.log",
+      "passed": true
+    },
+    {
+      "label": "commandpalette_behavior_test_sanitizer_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/commandpalette_behavior_test_sanitized"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.31,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/commandpalette_behavior_test_sanitizer_run.log",
+      "passed": true
+    },
+    {
+      "label": "workspacedock_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/libworkspacedock.so",
+        "workspacedock"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 9.771,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/workspacedock_production.log",
+      "passed": true
+    },
+    {
+      "label": "workspacedock_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/workspacedock_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/workspacedock/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.947,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/workspacedock_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "workspacedock_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/workspacedock_behavior_test"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.002,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/workspacedock_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "workspacedock_behavior_test_sanitizer_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-g",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/workspacedock_behavior_test_sanitized",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/workspacedock/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 10.078,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/workspacedock_behavior_test_sanitizer_build.log",
+      "passed": true
+    },
+    {
+      "label": "workspacedock_behavior_test_sanitizer_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/workspacedock_behavior_test_sanitized"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.017,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/workspacedock_behavior_test_sanitizer_run.log",
+      "passed": true
+    },
+    {
+      "label": "acpconnection_production",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-shared",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/libacpconnection.so",
+        "acpconnection"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 10.143,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/acpconnection_production.log",
+      "passed": true
+    },
+    {
+      "label": "acpconnection_behavior_test_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/acpconnection_behavior_test",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/acpconnection/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 4.69,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/acpconnection_behavior_test_build.log",
+      "passed": true
+    },
+    {
+      "label": "acpconnection_behavior_test_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/acpconnection_behavior_test"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.002,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/acpconnection_behavior_test_run.log",
+      "passed": true
+    },
+    {
+      "label": "acpconnection_behavior_test_sanitizer_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-g",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/acpconnection_behavior_test_sanitized",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/acpconnection/behavior_test.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 7.667,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/acpconnection_behavior_test_sanitizer_build.log",
+      "passed": true
+    },
+    {
+      "label": "acpconnection_behavior_test_sanitizer_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/acpconnection_behavior_test_sanitized"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.011,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/acpconnection_behavior_test_sanitizer_run.log",
+      "passed": true
+    },
+    {
+      "label": "combined_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/combined",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/smoke"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 17.25,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/combined_build.log",
+      "passed": true
+    },
+    {
+      "label": "combined_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/combined"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.001,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/combined_run.log",
+      "passed": true
+    },
+    {
+      "label": "combined_sanitizer_build",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-g",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-no-skip-unused",
+        "-o",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/combined_sanitized",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/smoke"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 36.361,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/combined_sanitizer_build.log",
+      "passed": true
+    },
+    {
+      "label": "combined_sanitizer_run",
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/combined_sanitized"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.01,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/combined_sanitizer_run.log",
+      "passed": true
+    },
+    {
+      "label": "source_audit",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/audit_top400_batch1.py",
+        "/workspace/scratch/9a8e74b0ef5c/zed-upstream",
+        "--module",
+        "linuxsandbox",
+        "--module",
+        "predictioncli",
+        "--module",
+        "uiscrollbar",
+        "--module",
+        "acpconnection",
+        "--module",
+        "devcontainerclient",
+        "--module",
+        "vimsearch",
+        "--module",
+        "openairesponses",
+        "--module",
+        "threadworktreearchive",
+        "--module",
+        "commandpalette",
+        "--module",
+        "workspacedock"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.615,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/source_audit_full.log",
+      "passed": true
+    },
+    {
+      "label": "ownership_rejections",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/check_top400_batch1_ownership.py",
+        "linuxsandbox",
+        "predictioncli",
+        "uiscrollbar",
+        "acpconnection",
+        "devcontainerclient",
+        "vimsearch",
+        "openairesponses",
+        "threadworktreearchive",
+        "commandpalette",
+        "workspacedock"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 132.606,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/ownership_rejections_full.log",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "resumed_from": "build/top400_batch1/previous_attempt_c05e7d1a90e7.json",
+  "previous_failed_steps": [
+    {
+      "label": "ownership_rejections",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/check_top400_batch1_ownership.py",
+        "linuxsandbox",
+        "predictioncli",
+        "uiscrollbar",
+        "acpconnection",
+        "devcontainerclient",
+        "vimsearch",
+        "openairesponses",
+        "threadworktreearchive",
+        "commandpalette",
+        "workspacedock"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+      },
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_seconds": 6.118,
+      "runtime_failure_diagnostic": false,
+      "log": "build/top400_batch1/ownership_rejections_full.log",
+      "passed": false
+    }
+  ],
+  "reuse_policy": "Only completed native module gates; exact module, compiler source and compiler binary hashes are checked before reuse. Combined imports, source audit and ownership controls run again.",
+  "combined_source_sha256": "dc0716cd157dade5a11ffc7875921d673e84199669b1033a3b3516b371da805f",
+  "combined_output": "top400 batch1 smoke passed",
+  "combined_sanitizer_output": "top400 batch1 smoke passed",
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 201,
+        "module": "linuxsandbox",
+        "source_path": "crates/sandbox/src/linux_bubblewrap.rs",
+        "source_blob": "f3738e9d9a2d34c263d154b956d85ef38b890cfb",
+        "production_functions": 42,
+        "production_comment_tokens": 269,
+        "production_comment_lines": 269,
+        "passed": true
+      },
+      {
+        "rank": 202,
+        "module": "predictioncli",
+        "source_path": "crates/edit_prediction_cli/src/main.rs",
+        "source_blob": "f77621eff4c647acacb1c4429b9c743993ee7014",
+        "production_functions": 24,
+        "production_comment_tokens": 65,
+        "production_comment_lines": 65,
+        "passed": true
+      },
+      {
+        "rank": 203,
+        "module": "uiscrollbar",
+        "source_path": "crates/ui/src/components/scrollbar.rs",
+        "source_blob": "de9df116bcad9cda8fee83aac984f00f0a3e1ed7",
+        "production_functions": 102,
+        "production_comment_tokens": 71,
+        "production_comment_lines": 71,
+        "passed": true
+      },
+      {
+        "rank": 204,
+        "module": "acpconnection",
+        "source_path": "crates/acp_thread/src/connection.rs",
+        "source_blob": "bfab1975a72562575d299008c60e26ce3d5ff5d6",
+        "production_functions": 106,
+        "production_comment_tokens": 109,
+        "production_comment_lines": 109,
+        "passed": true
+      },
+      {
+        "rank": 205,
+        "module": "devcontainerclient",
+        "source_path": "crates/dev_container/src/lib.rs",
+        "source_blob": "5d023a238f9055020467bc10b61057350bb34e14",
+        "production_functions": 62,
+        "production_comment_tokens": 11,
+        "production_comment_lines": 11,
+        "passed": true
+      },
+      {
+        "rank": 206,
+        "module": "vimsearch",
+        "source_path": "crates/vim/src/normal/search.rs",
+        "source_blob": "0bd50498df1d6e408a7f9de7f4952b47e0579f65",
+        "production_functions": 15,
+        "production_comment_tokens": 59,
+        "production_comment_lines": 59,
+        "passed": true
+      },
+      {
+        "rank": 207,
+        "module": "openairesponses",
+        "source_path": "crates/open_ai/src/responses.rs",
+        "source_blob": "802c7e31b105f09f71651d6cc24d97f0806c05bc",
+        "production_functions": 17,
+        "production_comment_tokens": 25,
+        "production_comment_lines": 25,
+        "passed": true
+      },
+      {
+        "rank": 208,
+        "module": "threadworktreearchive",
+        "source_path": "crates/agent_ui/src/thread_worktree_archive.rs",
+        "source_blob": "006c7f33c9cf7380967b539768ba31b2482e7ab5",
+        "production_functions": 17,
+        "production_comment_tokens": 200,
+        "production_comment_lines": 200,
+        "passed": true
+      },
+      {
+        "rank": 209,
+        "module": "commandpalette",
+        "source_path": "crates/command_palette/src/command_palette.rs",
+        "source_blob": "44b8b2951bbcb38fc7890f13a5b150a8d5429568",
+        "production_functions": 37,
+        "production_comment_tokens": 12,
+        "production_comment_lines": 12,
+        "passed": true
+      },
+      {
+        "rank": 210,
+        "module": "workspacedock",
+        "source_path": "crates/workspace/src/dock.rs",
+        "source_blob": "aba52db7a237c33f96f0c0448971d81b80d195b8",
+        "production_functions": 147,
+        "production_comment_tokens": 25,
+        "production_comment_lines": 25,
+        "passed": true
+      }
+    ],
+    "production_functions": 569,
+    "production_comment_tokens": 846,
+    "production_comment_lines": 846,
+    "passed": true
+  },
+  "ownership_rejections": {
+    "selection": [
+      "linuxsandbox",
+      "predictioncli",
+      "uiscrollbar",
+      "acpconnection",
+      "devcontainerclient",
+      "vimsearch",
+      "openairesponses",
+      "threadworktreearchive",
+      "commandpalette",
+      "workspacedock"
+    ],
+    "compiler": {
+      "version": "V 0.5.2 acdd8dc",
+      "revision": "acdd8dcec1588a9c2826ee44b5037ace0520e7ca",
+      "source_modified": false,
+      "ownership_enabled": true,
+      "path": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+      "source_root": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v",
+      "binary_sha256": "d4db1096aff1a13f8cbab5ddc217e20f2c2dce4acde6ceb2877250e762ecf9ba"
+    },
+    "sanitizer_environment": {
+      "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1"
+    },
+    "leak_detection": false,
+    "validated_files_sha256": {
+      "acpconnection/adapters.v": "897b9f117caec4fc561ad0728948e7dcf15a436dfa0a071cf8f3f09360e60978",
+      "acpconnection/behavior_test.v": "9f1bbba4d9c1d958c7713322ac8358fb76e13469bbbcc6cf817415c4f356cb7f",
+      "acpconnection/capabilities.v": "e2af9484b4cc4cb333968fa3b13c5ca1efbbb10ea82c417b889a2272929007ed",
+      "acpconnection/capability_types.v": "9537c92ee75de10f9e5174b9243e4a57f08a85670dc721e6db5c8e736f74de93",
+      "acpconnection/connection.v": "96fa46562d04c28805ba96712b438b0a3e15f5f794aab087a337eab17a86ca80",
+      "acpconnection/errors.v": "63806f21a31fb6b356f6bdfec5804082d590338141036034115174f7e2ffe5f2",
+      "acpconnection/models.v": "711342c33da173931f369e535445414f47c88d2ff5c35f418e314f05a069169f",
+      "acpconnection/ownership.v": "5c78f18fd8711f6fd6de1429a64283c84009c90a06a6de2c6f2c4cdcde82ca07",
+      "acpconnection/permissions.v": "470e6bce11f8c41f037dc1c1060f852c019d60f9b6c0faf0aad1b6e9b66cecf2",
+      "acpconnection/sessions.v": "f565d6d3b64c38bf3a297005c3c23991794dac275b5351755c2cb6bf5195bc06",
+      "acpconnection/source_comments.v": "47c7a1250107aa8ba22ae51e69cb381b315de73bac02c1e0fb197b7571eb92cd",
+      "acpconnection/tasks.v": "8e8ce11c7c1538a0f6d251cb1c04b3a412436a9744ab2b4853ae39e7971b1144",
+      "acpconnection/types.v": "75f875691aec7521c89ddc5c7ef9cb571c87c26c4b9788228270512d658846cb",
+      "commandpalette/adapters.v": "8dafd3d3e4f0614ac6fa2f6920aedb6a03dea15b9443ac7aadeaf690732940ee",
+      "commandpalette/behavior_test.v": "ad8bb056153670fde40095bf37d5e9e628036d5fa62bff10471e7deb84715a97",
+      "commandpalette/channel.v": "b104eeaed1e2b28db81a617e51b03ddf61f41983e24a56b7010284ba7bb6d6ba",
+      "commandpalette/confirm.v": "0b755521b88d1f82e88c3c70bb802a741da1d787ff1f8a497076c3dac157408d",
+      "commandpalette/history.v": "f2fa3b1f46969d28cf5ddb78e7126159cfa7ed72d931f03c50ae4fe6055d407a",
+      "commandpalette/jobs.v": "2fd223c2641fe07cbda20e794e9894cc1940855f3e65d12c8d75be6474285e92",
+      "commandpalette/matching.v": "eaf92c9ee01f7c46319262a911ad9fbbfc3d2caa858f956a4ec191c0ad1eb4a8",
+      "commandpalette/model.v": "325f7e6646b4fdd2dff5baf5b157bfc7a806d3c02e1aa9448bba7df683eb154d",
+      "commandpalette/names.v": "53094717955b9a91c94905be750d95d9efa0f0b48b2aebfd44ec9b19151f7ede",
+      "commandpalette/ownership.v": "f3011072ad862aa81c26e2ce899d58ca99723887ed78efe7b1348cda98d5d69d",
+      "commandpalette/palette.v": "b8cc9bea3b9cd32205e48cb6f673b53edba3148f29faab85bd63141be0cbb8ac",
+      "commandpalette/render.v": "8f0afadd8411a8f031c0ad353b42b1e5682617800707c8e11554678542d53f37",
+      "commandpalette/source_comments.v": "2d01956bcdbcfa1d94d6eb49e10e21415e7b3a27203cabf0014fadaf3dd86636",
+      "commandpalette/unicode.v": "dbf38a34b8b310bc77f049aa076f5c62a4a78af9b3a504abfb5a8140f7e11fdf",
+      "devcontainerclient/adapters.v": "af3111378e6c7cc0a756b94f8ace7d8c24bd266463ede9317f304f65fc2498a0",
+      "devcontainerclient/behavior_test.v": "83a58e94587b6bffabfffb1f89f8b02303d7e9642670b0a0b9e638206a82b3c2",
+      "devcontainerclient/context.v": "37bab7deded2678ea8a9975ce1566759605d14828290d40ac02e4f1998bab992",
+      "devcontainerclient/delegates.v": "f34353b0489e5173f2e248cd615ff644c15a8922d7b17a67980169c575904f43",
+      "devcontainerclient/elements.v": "31ee12164880c46b3a369362273a1c8d42303278eb84e3824bc19fbae2b94d14",
+      "devcontainerclient/initialization.v": "51acff65df8b152f4c135b32ed85c8658476be38f3f5b38ad04078338eab16f4",
+      "devcontainerclient/jobs.v": "2f54184891f2a25344a9845d8bfce9a241a9395a8dfe23e850de9e8d5b321f24",
+      "devcontainerclient/modal.v": "97724ff58bdf5be729f2b49f253391e176a2deeaab2548f31721a4eb72edc23f",
+      "devcontainerclient/modal_owner.v": "2cbf807b3397eef467468d5732ce780a10ac2fd38c37dcd125cfb278a23f7685",
+      "devcontainerclient/ownership.v": "4a0789bd4ffb4d1aa88cd94aaf9ba62a069d3af55f3dc6e38215ea8a35ef23ba",
+      "devcontainerclient/picker_owner.v": "d1f002b2643a7dbb6dc8692b1aaa914b3ad23c23fd2ae6bd30382865c5bfb67f",
+      "devcontainerclient/picker_render.v": "c24ff5033025bacffbb46f2550aa8b2c3a0a7c670b1ed5cd348e9b29690bf7b2",
+      "devcontainerclient/registry.v": "50ce9da5f6419b0257e75f8edff2a5e0ae7c0887802d97d5ab93462ac9b6fdeb",
+      "devcontainerclient/render.v": "9058af67195e2eff846949a60a1d1ed5849c456c67155677ec1c572d743fe567",
+      "devcontainerclient/source_comments.v": "a08c9503f57492367767f887f1e424fa6e03ca2ca9952681c4fb91ca364d7769",
+      "devcontainerclient/state.v": "a9f01933c45789f5108f1de7e9af264200fe5f3e512105a648e60de5b2d073a8",
+      "devcontainerclient/types.v": "8ecb79abf82d3ba75d718947cec67230a90ef2d3c31eaeedb672b496dac430b5",
+      "devcontainerclient/unicode.v": "e5dd7d94cb90c8880d4e294ce45b374db45b3d20b9dfe4cb77c1e4ec500fad10",
+      "linuxsandbox/adapters.v": "14c973f90faece386e3bc4e174a4f7a2f0cc41938048c441ed0e8e24e16feac9",
+      "linuxsandbox/arguments.v": "fa687a4e8d55c7b912310f135eb68f342854b02a7cce472087af5de820aac562",
+      "linuxsandbox/behavior_test.v": "bc43bbe5855c20f5aee864dddee0611a140fb81019ed3e0bc07991af103d3d32",
+      "linuxsandbox/bridge.v": "451db3d1b296cd7b9ce9ccb37a6eedd7dc64224952784423e8095e3a36c4ce4e",
+      "linuxsandbox/launcher.v": "9696d671281e6bfd2f2af8516f4cb25537fdbacfeaa39342e6411af224390f60",
+      "linuxsandbox/ownership.v": "20891efb95eeed92ce93177cad96cf422b81bab94c2012a8383911d15a3004dd",
+      "linuxsandbox/seccomp.v": "7fa3c1cb0d90e98be3448aa14b93563018beb22df938e29d6996db81fdcc78de",
+      "linuxsandbox/source_comments.v": "a74a22dfd1e8ff25befb699b412eede1dcc1ded9957a05f5175ae6b7671d0230",
+      "linuxsandbox/strings.v": "4bbe55d66ec09bba3dade740b51724efb2fe99c453e63a61382ff092c51d1e07",
+      "linuxsandbox/types.v": "07079cd2f0539e054dc602c2bf1fcea67ce7c904835d4fe351f8448182077815",
+      "linuxsandbox/validation.v": "c55d8f090be9044efa2ff0ff6b0d775ec9271b1c34739f0e0c3856ec721cdb36",
+      "openairesponses/adapters.v": "d2a509a345032be30b2d455d449604862f5d64e20cbae74861ed394fe2f9890b",
+      "openairesponses/behavior_test.v": "b2fcad1fb008e9868a7a505689cb2bef3e45082fc289b7365609957f0b877a4e",
+      "openairesponses/decode_input.v": "4f5a4a8ecb2aa01721c527c84afa075c62ea9c3b24bf9f875c98a7ec7c5f235f",
+      "openairesponses/decode_response.v": "7e4a33713fa424ef33c4fad296ef96bb95ed4f9e44a6a6631e41e0feeb5a694c",
+      "openairesponses/events.v": "2a0d75ea4e3ab265e1061fc1f90edb4dd1d251a27038e49136a9ae1a7d3dbffd",
+      "openairesponses/input.v": "a7a1002942790f502c2151c482b03f4e451787c869797beb78d4eaffbd9d3076",
+      "openairesponses/json.v": "ac434ad340537522a5dc8315c2045dcd9d75b0b2daf1f7b0cb3aa70320bdc433",
+      "openairesponses/json_value.v": "73bb7009921faad8de2f7c47f094c5ea4db46325c5bc0ef2c9fa6fd92b3144e4",
+      "openairesponses/ownership.v": "65c735020cb52742d2b3956af476d85bcc40e3ab4a28ce1306ceb951d1ee0546",
+      "openairesponses/serialize.v": "162a7922fffe4dd31530bc999be1f6a120279a8549c4596721ad2bf469d45310",
+      "openairesponses/source_comments.v": "d36077f54defb6f8fd4689b2be9a3546fccc6519528b2eee8d451af9476f2fdd",
+      "openairesponses/transport.v": "0867505112051b11eed9a6e5fd722ba8403b7df62d9f4d8656e9fb658264fc85",
+      "openairesponses/types.v": "b6a01eee4178409de76d3979bd6c21fab31df3847e7435f454ba113490faff1e",
+      "predictioncli/adapters.v": "ca17cffeb61c6a22226cf40abddee7270a23f5c754645aaf8fbdcb75f9c0512a",
+      "predictioncli/behavior_test.v": "d631ec8a093713453e91fa1fb300897b1d7b1e22241da8cde7dccad1948d81f1",
+      "predictioncli/commands.v": "7af019e81db683c3a03da40bc8870f0163f6cb205cbafeadadba24d17a7f4e58",
+      "predictioncli/deduplicate.v": "697c0d2457fdd669beac8761371c93937e96797cbad44c0cd907644e8aa9d6b2",
+      "predictioncli/help.v": "efef25520b602dff3ef73e432a8606e97394b70069f7e01247f195c32843305d",
+      "predictioncli/inputs.v": "5168ccf2e528971958e49b34a46ea5df1ecbfb5099d03b1dce152295bb200c35",
+      "predictioncli/jobs.v": "dc4f6ee7576fd5b1b8cbfe1e54765eaff92267b5038e9e1a2f47043330dff80d",
+      "predictioncli/output.v": "c146567ff0d78f3dfa6ea7346cdeb0592c16caf5b5751fedc7ba89e2403ff6c8",
+      "predictioncli/ownership.v": "fa630650c5b27bd35de0ddb17e13c1e945c988c29537bc15c9225b3905a83c7d",
+      "predictioncli/pipeline.v": "806f31f159173e411410570e201d0283dbd42c12fe9a0d6a8d66020abfee8693",
+      "predictioncli/providers.v": "a302b47afc5caa30b3ee526f71040cc7f8e1ee8f57ee105192e257df4da1faef",
+      "predictioncli/source_comments.v": "9f191a6d8dcbebda49dd0a6472610cd00fd7a4a9906cdc24a91b4735803b689d",
+      "predictioncli/types.v": "210107060f2fbeceb9a6866c48c82813d365bf70f797c2fb42388c35bbe140b6",
+      "threadworktreearchive/adapters.v": "2f2d47461724e2409778df5f91a69901011db1d3f6abfcf1ab53667c2ca959bc",
+      "threadworktreearchive/behavior_test.v": "a5b04d22286d2c7adc3e8f680815295714f09c29ffa114222ce30c670e7ca8f0",
+      "threadworktreearchive/cleanup.v": "629c2cbabcaa5acfa3024576a706c9b352b708c903b959fd70207947f51f6c77",
+      "threadworktreearchive/persist.v": "aabb4bdf21c8ee00c3fd6c118863cbfa3d5a1ec62a2a996ff2d3b578f9fd9e3f",
+      "threadworktreearchive/planning.v": "ee82217ca8b83844d2e1733f8e0b4959ad5aa9787acbe143e79f804c56bb0dac",
+      "threadworktreearchive/repository.v": "f85ac13e9ee2955eb609588344fee5969628fde21e5a09fcf930c787e56e7d4f",
+      "threadworktreearchive/restore.v": "7e4da0d5321907697b7d60926b87556eaa2c98893217892936336e5e2d69fb9d",
+      "threadworktreearchive/source_comments.v": "fe8d59acbb35894d394e7208e4f0d57aaf661e19eba5d4115b820c4f1e0ff46a",
+      "threadworktreearchive/types.v": "1930016932d97e28e69ff35b3f2cda2b90e31a381199d86c78d4fa307e4d7b96",
+      "uiscrollbar/adapters.v": "5c8e5aa56090c7841a0fab76541921a52361fcd2a94ccede8b7283735452d11c",
+      "uiscrollbar/behavior_test.v": "7b97f436f8bc1a4d96af4207f46851bb19437f684365d679c25635ec3e3f8729",
+      "uiscrollbar/config.v": "f10b7daee2c769b4a01dbd891acbe1027fb8123101b54d9de4e1a5f53dde658d",
+      "uiscrollbar/element.v": "6de4d55228360c88e3324e0bcd698d35dee54f434ee2c3d9437d0e957f68bed6",
+      "uiscrollbar/events.v": "0dcbd2b0f59d9aca36ab53b83e99a5bed7bf66a1981e1cdea4bbf9f170e59664",
+      "uiscrollbar/model.v": "e6de5c9438763262fcdf7a97ce9d2f375fe3e2581fa0136a968d12086ad26472",
+      "uiscrollbar/ownership.v": "40eb8449104c22c6ae2b0110c472d4ad5bf23640035ae3262d9e0c31856f09db",
+      "uiscrollbar/source_comments.v": "bf9318f91e3a5fd8fe9910bc30e7d69d6643eee8b2138d0458b7479b9b9ed57a",
+      "uiscrollbar/state.v": "f9a8297d5a98f7d0f96d11aed90700fd5f813867f0fc67207c25e07adb4df739",
+      "vimsearch/actions.v": "6307325e999b3c1dfcbae1f6679e612e17856cd6188aaed27ec8bb71ea049145",
+      "vimsearch/adapters.v": "4c430483d2cd0311c3e58c62aaea5e887489063dccd9179d821f0c8af2e2d179",
+      "vimsearch/behavior_test.v": "38a188cd9ccc902dce338f44f4ba8a1666ab98fd5d4616bdef8496c75ec33534",
+      "vimsearch/commands.v": "596f98a0120ce5e01352acb3a2484550b3068dc83a12c573204e95aa92de6795",
+      "vimsearch/jobs.v": "fc40d658c2100ae2a1e067590f377493e9dcb5420b6110a72b691d5edb4b4d36",
+      "vimsearch/ownership.v": "a3e71619e08a466dfca82689dc4fc1e2ee6894cf45b516b4d6348480390b8f69",
+      "vimsearch/replacement.v": "b167754e5aa5667f2cce3be0bedf2ed8fb463ef82e9f2df901dfe2499b75038d",
+      "vimsearch/search.v": "a52cc8de6b4f2f5babee967ab7990b2fe94f1937428e98c6744afe0d879bca34",
+      "vimsearch/source_comments.v": "e91a830084d7a512ab2b6cdbad03b45add621d9a0fdf6ec54aa54888326a284c",
+      "vimsearch/types.v": "333c73b67e736395ad6a2f0fa7a7db383fe87af9c6f6485b442866b7c342b3d7",
+      "vimsearch/unicode.v": "1dfdb4c259622f3063976842512e2e95d5e22fb18aaad92909920aa47fffcbfc",
+      "workspacedock/adapters.v": "1f822311ad2fd64c2fb160d99a61e197420badbaaf8017cb4ce872d08b15716c",
+      "workspacedock/behavior_test.v": "4054d8c5d127ee537dd4c8d312ed0cd48e6b875209e50cfc971d0a76ceb13f4f",
+      "workspacedock/dock.v": "07304f765c8a379313e7f388b4c2d5c82abdf4f2d04d13c1b7f08119850fa6a5",
+      "workspacedock/events.v": "47d4bc8192d02e39a639eff35f6861f70dcb16239571d8b0d1d061b041532909",
+      "workspacedock/ownership.v": "99d875a139edb0b7b523ebbb26a47f41a3304f6dee1b0b1d7806cb7f4360046d",
+      "workspacedock/panel.v": "5d415e9bf5946833b7325af196ba76b04055e578ebd6f7fa9a3f84655f38779e",
+      "workspacedock/render.v": "3ed3f623ced7140aed4066e442975369d09179f6155999a5a0c8e31e04cfcd42",
+      "workspacedock/source_comments.v": "5a8d0656eb3d96e6d5d0df3bdb72a3f52b4dab2fd908eb4a5dcf6b3c75783c91",
+      "workspacedock/types.v": "9c46d5e6c4ec7f8347e7565ae0501b391fb8d1107c816a303bd250ec05ac62b4"
+    },
+    "cases": [
+      {
+        "case": "linuxsandbox_resource_move",
+        "module": "linuxsandbox",
+        "expected": "use of moved value",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/linuxsandbox_resource_move.v",
+        "sha256": "0636f3048058c4ca9bc19f627d565aaf4922e1b948eed8293f4818a564639fcb",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/linuxsandbox_resource_move.v:7:10: error: use of moved value: `owner`; move occurs because `owner` has type `linuxsandbox.NativeResource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "predictioncli_resource_move",
+        "module": "predictioncli",
+        "expected": "use of moved value",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/predictioncli_resource_move.v",
+        "sha256": "03b9949826066140d1460042e7578cfe335cb9fd26aded9f5f82bbab029350e8",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/predictioncli_resource_move.v:7:10: error: use of moved value: `owner`; move occurs because `owner` has type `predictioncli.Resource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "uiscrollbar_resource_move",
+        "module": "uiscrollbar",
+        "expected": "use of moved value",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/uiscrollbar_resource_move.v",
+        "sha256": "a3068a250aeedafafb18e20a5fa4e6a9987ad92df109ba680e477c2975754ed9",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/uiscrollbar_resource_move.v:7:10: error: use of moved value: `owner`; move occurs because `owner` has type `uiscrollbar.Resource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "acpconnection_resource_move",
+        "module": "acpconnection",
+        "expected": "use of moved value",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/acpconnection_resource_move.v",
+        "sha256": "7288be141ff6639d0c66d0be00f7ce6c16b4691cba1d5bf4ae30ecfab5acf3f6",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/acpconnection_resource_move.v:7:10: error: use of moved value: `owner`; move occurs because `owner` has type `acpconnection.NativeResource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "openairesponses_resource_move",
+        "module": "openairesponses",
+        "expected": "use of moved value",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/openairesponses_resource_move.v",
+        "sha256": "440d30ca414c223c69b6cd1aaeab01002f08cdb734b513d55e79c1def8d6f16d",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/openairesponses_resource_move.v:7:10: error: use of moved value: `owner`; move occurs because `owner` has type `openairesponses.Resource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "threadworktreearchive_resource_move",
+        "module": "threadworktreearchive",
+        "expected": "use of moved value",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/threadworktreearchive_resource_move.v",
+        "sha256": "5e9c7a6fed96b31cf1faa09a335bf154657e655fce8006828e1b54cd2e8a8b66",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/threadworktreearchive_resource_move.v:7:10: error: use of moved value: `owner`; move occurs because `owner` has type `threadworktreearchive.Resource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "workspacedock_resource_move",
+        "module": "workspacedock",
+        "expected": "use of moved value",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/workspacedock_resource_move.v",
+        "sha256": "1f1cedee2ef6d7ea2d04e7a08bfc6d171097188eb3662d192ef294857690d07d",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/workspacedock_resource_move.v:7:10: error: use of moved value: `owner`; move occurs because `owner` has type `workspacedock.NativeResource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "linuxsandbox_borrow_escape",
+        "module": "linuxsandbox",
+        "expected": "cannot return a reference to local storage",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/linuxsandbox_borrow_escape.v",
+        "sha256": "ecccc3bf47c2478f7744cc4d88855403324432f912843270f2eecf1706960bad",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/linuxsandbox_borrow_escape.v:5:9: error: cannot return a reference to local storage `owner`"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "predictioncli_borrow_escape",
+        "module": "predictioncli",
+        "expected": "cannot return a reference to local storage",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/predictioncli_borrow_escape.v",
+        "sha256": "2599de072e77f29e277bcf238f686a813e4d73ae236cf8c377c75635e2375f11",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/predictioncli_borrow_escape.v:5:9: error: cannot return a reference to local storage `owner`"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "uiscrollbar_borrow_escape",
+        "module": "uiscrollbar",
+        "expected": "cannot return a reference to local storage",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/uiscrollbar_borrow_escape.v",
+        "sha256": "ce4150bf60bc9a655983107de2466939acda4c8440124a7d37a56d319ecc3cc1",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/uiscrollbar_borrow_escape.v:5:9: error: cannot return a reference to local storage `owner`"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "acpconnection_borrow_escape",
+        "module": "acpconnection",
+        "expected": "cannot return a reference to local storage",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/acpconnection_borrow_escape.v",
+        "sha256": "65b9c514c7854e1fb3ce98d951987aa6ae5c62d2fdb2b9a41fa5de4a63dbcece",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/acpconnection_borrow_escape.v:5:9: error: cannot return a reference to local storage `owner`"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "openairesponses_borrow_escape",
+        "module": "openairesponses",
+        "expected": "cannot return a reference to local storage",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/openairesponses_borrow_escape.v",
+        "sha256": "4d7547df3bca8ec686cc5b4864a4f45f4e31afe824824dd9c8ed7c8bdbc62bfb",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/openairesponses_borrow_escape.v:5:9: error: cannot return a reference to local storage `owner`"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "threadworktreearchive_borrow_escape",
+        "module": "threadworktreearchive",
+        "expected": "cannot return a reference to local storage",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/threadworktreearchive_borrow_escape.v",
+        "sha256": "41c13301f0981f0550bc8b8c02d0e759eb1ae51b12f7d2bdc411875a243e0ea3",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/threadworktreearchive_borrow_escape.v:5:9: error: cannot return a reference to local storage `owner`"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "workspacedock_borrow_escape",
+        "module": "workspacedock",
+        "expected": "cannot return a reference to local storage",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/workspacedock_borrow_escape.v",
+        "sha256": "45718fa07cd03751c4b2aa8e10be98b86ddbc2253c370136f69eaa3c65d110cf",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/workspacedock_borrow_escape.v:6:9: error: cannot return a reference to local storage `view`"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "devcontainerclient_resource_move",
+        "module": "devcontainerclient",
+        "expected": "use of moved value",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/devcontainerclient_resource_move.v",
+        "sha256": "50a9ca36f78959b795add1c333ed3c5c3a29bed6a3d98339c87deedcb61b4910",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/devcontainerclient_resource_move.v:4:83: error: use of moved value: `owner`; move occurs because `owner` has type `devcontainerclient.NativeResource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "vimsearch_resource_move",
+        "module": "vimsearch",
+        "expected": "use of moved value",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/vimsearch_resource_move.v",
+        "sha256": "b5b3cda4f0143dd591ac225c4cd1070394388d1e2bed3fcdbdb1ab21619b6d53",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/vimsearch_resource_move.v:4:68: error: use of moved value: `owner`; move occurs because `owner` has type `vimsearch.Resource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "commandpalette_resource_move",
+        "module": "commandpalette",
+        "expected": "use of moved value",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/commandpalette_resource_move.v",
+        "sha256": "b7bdc97121ca7266a57a322e2066212241e67ecce00479ecbaf4686af68d04b9",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/commandpalette_resource_move.v:4:73: error: use of moved value: `owner`; move occurs because `owner` has type `commandpalette.Resource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "devcontainerclient_borrow_escape",
+        "module": "devcontainerclient",
+        "expected": "cannot return a reference to local storage",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/devcontainerclient_borrow_escape.v",
+        "sha256": "e9ef445335613530135c1042bea428e544ea64f0a10b9333bedf61137894b0b1",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/devcontainerclient_borrow_escape.v:5:9: error: cannot return a reference to local storage `owner`"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "vimsearch_borrow_escape",
+        "module": "vimsearch",
+        "expected": "cannot return a reference to local storage",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/vimsearch_borrow_escape.v",
+        "sha256": "346f330a86d697b00e361a8ed0047ea9322f80c0a2e09188dc195344e788dc91",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/vimsearch_borrow_escape.v:5:9: error: cannot return a reference to local storage `owner`"
+        ],
+        "unexpected_diagnostics": []
+      },
+      {
+        "case": "commandpalette_borrow_escape",
+        "module": "commandpalette",
+        "expected": "cannot return a reference to local storage",
+        "rejected": true,
+        "source": "build/top400_batch1/ownership/fixtures/commandpalette_borrow_escape.v",
+        "sha256": "1aa03ffa6d0ef23016f9e4a3927dc00c8a7f67a787135d04f7b93feb3176d1ed",
+        "diagnostics": [
+          "build/top400_batch1/ownership/fixtures/commandpalette_borrow_escape.v:5:9: error: cannot return a reference to local storage `owner`"
+        ],
+        "unexpected_diagnostics": []
+      }
+    ],
+    "positive_controls": [
+      {
+        "module": "linuxsandbox",
+        "passed": true,
+        "source": "build/top400_batch1/ownership/fixtures/linuxsandbox_positive.v",
+        "sha256": "6cf1ca667d5a987f1afbd8ef8da75f14101fc0e4190d34bdf779f7cef8d23eb2",
+        "native_passed": true,
+        "sanitizer_passed": true
+      },
+      {
+        "module": "predictioncli",
+        "passed": true,
+        "source": "build/top400_batch1/ownership/fixtures/predictioncli_positive.v",
+        "sha256": "e5e62a316ff515c537aae58f33c49674d61ab472132604775dcf1776ee953419",
+        "native_passed": true,
+        "sanitizer_passed": true
+      },
+      {
+        "module": "uiscrollbar",
+        "passed": true,
+        "source": "build/top400_batch1/ownership/fixtures/uiscrollbar_positive.v",
+        "sha256": "f22ce478e9c7e88208943ab89f8ce248c8bf3652910dcb3a83cafe4dcfefccf1",
+        "native_passed": true,
+        "sanitizer_passed": true
+      },
+      {
+        "module": "acpconnection",
+        "passed": true,
+        "source": "build/top400_batch1/ownership/fixtures/acpconnection_positive.v",
+        "sha256": "a3241b29f5ab7b22f59fe5cea86e9fc26df53eff595e547b4453c125875b8447",
+        "native_passed": true,
+        "sanitizer_passed": true
+      },
+      {
+        "module": "devcontainerclient",
+        "passed": true,
+        "source": "build/top400_batch1/ownership/fixtures/devcontainerclient_positive.v",
+        "sha256": "40fda9b93b1564ec2d503419cd23e33032f8a1026c0b1ddfe069d1539abce654",
+        "native_passed": true,
+        "sanitizer_passed": true
+      },
+      {
+        "module": "vimsearch",
+        "passed": true,
+        "source": "build/top400_batch1/ownership/fixtures/vimsearch_positive.v",
+        "sha256": "23edfd2441e05dc8d563066f58173df5717cdcf41455070e3f409fbfb0fa45b8",
+        "native_passed": true,
+        "sanitizer_passed": true
+      },
+      {
+        "module": "openairesponses",
+        "passed": true,
+        "source": "build/top400_batch1/ownership/fixtures/openairesponses_positive.v",
+        "sha256": "33d848a372d9b2ec0451cfa7c54469ebe17fd13eb074d22d8bb4c7004e00d10b",
+        "native_passed": true,
+        "sanitizer_passed": true
+      },
+      {
+        "module": "threadworktreearchive",
+        "passed": true,
+        "source": "build/top400_batch1/ownership/fixtures/threadworktreearchive_positive.v",
+        "sha256": "3f509c6049fed49461e1e1553317d9203952739586efe09b5a00bea2646a6518",
+        "native_passed": true,
+        "sanitizer_passed": true
+      },
+      {
+        "module": "commandpalette",
+        "passed": true,
+        "source": "build/top400_batch1/ownership/fixtures/commandpalette_positive.v",
+        "sha256": "ada47051d880f49fbd7b68605f1ce5866d066076df2bc6ba1d62dd3f0a74919c",
+        "native_passed": true,
+        "sanitizer_passed": true
+      },
+      {
+        "module": "workspacedock",
+        "passed": true,
+        "source": "build/top400_batch1/ownership/fixtures/workspacedock_positive.v",
+        "sha256": "4d7bbef506438d3f47765386866fad151db6c813fac346d18d7541172e06fdc6",
+        "native_passed": true,
+        "sanitizer_passed": true
+      }
+    ],
+    "steps": [
+      {
+        "label": "linuxsandbox_resource_move",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/linuxsandbox_resource_move.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 1.027,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/linuxsandbox_resource_move.log",
+        "passed": true
+      },
+      {
+        "label": "predictioncli_resource_move",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/predictioncli_resource_move.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 2.126,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/predictioncli_resource_move.log",
+        "passed": true
+      },
+      {
+        "label": "uiscrollbar_resource_move",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/uiscrollbar_resource_move.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 1.18,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/uiscrollbar_resource_move.log",
+        "passed": true
+      },
+      {
+        "label": "acpconnection_resource_move",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/acpconnection_resource_move.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 2.696,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/acpconnection_resource_move.log",
+        "passed": true
+      },
+      {
+        "label": "openairesponses_resource_move",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/openairesponses_resource_move.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 2.862,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/openairesponses_resource_move.log",
+        "passed": true
+      },
+      {
+        "label": "threadworktreearchive_resource_move",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/threadworktreearchive_resource_move.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 0.924,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/threadworktreearchive_resource_move.log",
+        "passed": true
+      },
+      {
+        "label": "workspacedock_resource_move",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/workspacedock_resource_move.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 2.642,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/workspacedock_resource_move.log",
+        "passed": true
+      },
+      {
+        "label": "linuxsandbox_borrow_escape",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/linuxsandbox_borrow_escape.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 0.922,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/linuxsandbox_borrow_escape.log",
+        "passed": true
+      },
+      {
+        "label": "predictioncli_borrow_escape",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/predictioncli_borrow_escape.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 1.991,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/predictioncli_borrow_escape.log",
+        "passed": true
+      },
+      {
+        "label": "uiscrollbar_borrow_escape",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/uiscrollbar_borrow_escape.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 1.475,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/uiscrollbar_borrow_escape.log",
+        "passed": true
+      },
+      {
+        "label": "acpconnection_borrow_escape",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/acpconnection_borrow_escape.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 2.458,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/acpconnection_borrow_escape.log",
+        "passed": true
+      },
+      {
+        "label": "openairesponses_borrow_escape",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/openairesponses_borrow_escape.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 3.337,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/openairesponses_borrow_escape.log",
+        "passed": true
+      },
+      {
+        "label": "threadworktreearchive_borrow_escape",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/threadworktreearchive_borrow_escape.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 1.144,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/threadworktreearchive_borrow_escape.log",
+        "passed": true
+      },
+      {
+        "label": "workspacedock_borrow_escape",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/workspacedock_borrow_escape.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 4.83,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/workspacedock_borrow_escape.log",
+        "passed": true
+      },
+      {
+        "label": "devcontainerclient_resource_move",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/devcontainerclient_resource_move.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 2.622,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/devcontainerclient_resource_move.log",
+        "passed": true
+      },
+      {
+        "label": "vimsearch_resource_move",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/vimsearch_resource_move.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 3.283,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/vimsearch_resource_move.log",
+        "passed": true
+      },
+      {
+        "label": "commandpalette_resource_move",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/commandpalette_resource_move.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 1.173,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/commandpalette_resource_move.log",
+        "passed": true
+      },
+      {
+        "label": "devcontainerclient_borrow_escape",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/devcontainerclient_borrow_escape.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 1.805,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/devcontainerclient_borrow_escape.log",
+        "passed": true
+      },
+      {
+        "label": "vimsearch_borrow_escape",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/vimsearch_borrow_escape.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 2.864,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/vimsearch_borrow_escape.log",
+        "passed": true
+      },
+      {
+        "label": "commandpalette_borrow_escape",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-check",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/commandpalette_borrow_escape.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_seconds": 1.662,
+        "runtime_or_compiler_diagnostic": true,
+        "log": "build/top400_batch1/ownership/commandpalette_borrow_escape.log",
+        "passed": true
+      },
+      {
+        "label": "linuxsandbox_positive_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/linuxsandbox_positive",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/linuxsandbox_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 5.098,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/linuxsandbox_positive_build.log",
+        "passed": true
+      },
+      {
+        "label": "linuxsandbox_positive_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/linuxsandbox_positive"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.005,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/linuxsandbox_positive_run.log",
+        "passed": true
+      },
+      {
+        "label": "linuxsandbox_positive_sanitized_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/linuxsandbox_positive_sanitized",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/linuxsandbox_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 8.6,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/linuxsandbox_positive_sanitized_build.log",
+        "passed": true
+      },
+      {
+        "label": "linuxsandbox_positive_sanitized_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/linuxsandbox_positive_sanitized"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+          "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.006,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/linuxsandbox_positive_sanitized_run.log",
+        "passed": true
+      },
+      {
+        "label": "predictioncli_positive_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/predictioncli_positive",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/predictioncli_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 4.036,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/predictioncli_positive_build.log",
+        "passed": true
+      },
+      {
+        "label": "predictioncli_positive_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/predictioncli_positive"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.001,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/predictioncli_positive_run.log",
+        "passed": true
+      },
+      {
+        "label": "predictioncli_positive_sanitized_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/predictioncli_positive_sanitized",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/predictioncli_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 7.082,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/predictioncli_positive_sanitized_build.log",
+        "passed": true
+      },
+      {
+        "label": "predictioncli_positive_sanitized_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/predictioncli_positive_sanitized"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+          "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.019,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/predictioncli_positive_sanitized_run.log",
+        "passed": true
+      },
+      {
+        "label": "uiscrollbar_positive_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/uiscrollbar_positive",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/uiscrollbar_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 2.466,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/uiscrollbar_positive_build.log",
+        "passed": true
+      },
+      {
+        "label": "uiscrollbar_positive_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/uiscrollbar_positive"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.011,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/uiscrollbar_positive_run.log",
+        "passed": true
+      },
+      {
+        "label": "uiscrollbar_positive_sanitized_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/uiscrollbar_positive_sanitized",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/uiscrollbar_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 3.298,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/uiscrollbar_positive_sanitized_build.log",
+        "passed": true
+      },
+      {
+        "label": "uiscrollbar_positive_sanitized_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/uiscrollbar_positive_sanitized"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+          "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.008,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/uiscrollbar_positive_sanitized_run.log",
+        "passed": true
+      },
+      {
+        "label": "acpconnection_positive_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/acpconnection_positive",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/acpconnection_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 2.809,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/acpconnection_positive_build.log",
+        "passed": true
+      },
+      {
+        "label": "acpconnection_positive_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/acpconnection_positive"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.001,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/acpconnection_positive_run.log",
+        "passed": true
+      },
+      {
+        "label": "acpconnection_positive_sanitized_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/acpconnection_positive_sanitized",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/acpconnection_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 4.391,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/acpconnection_positive_sanitized_build.log",
+        "passed": true
+      },
+      {
+        "label": "acpconnection_positive_sanitized_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/acpconnection_positive_sanitized"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+          "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.007,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/acpconnection_positive_sanitized_run.log",
+        "passed": true
+      },
+      {
+        "label": "devcontainerclient_positive_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/devcontainerclient_positive",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/devcontainerclient_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 2.678,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/devcontainerclient_positive_build.log",
+        "passed": true
+      },
+      {
+        "label": "devcontainerclient_positive_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/devcontainerclient_positive"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.001,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/devcontainerclient_positive_run.log",
+        "passed": true
+      },
+      {
+        "label": "devcontainerclient_positive_sanitized_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/devcontainerclient_positive_sanitized",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/devcontainerclient_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 4.523,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/devcontainerclient_positive_sanitized_build.log",
+        "passed": true
+      },
+      {
+        "label": "devcontainerclient_positive_sanitized_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/devcontainerclient_positive_sanitized"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+          "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.007,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/devcontainerclient_positive_sanitized_run.log",
+        "passed": true
+      },
+      {
+        "label": "vimsearch_positive_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/vimsearch_positive",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/vimsearch_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 3.702,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/vimsearch_positive_build.log",
+        "passed": true
+      },
+      {
+        "label": "vimsearch_positive_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/vimsearch_positive"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.002,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/vimsearch_positive_run.log",
+        "passed": true
+      },
+      {
+        "label": "vimsearch_positive_sanitized_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/vimsearch_positive_sanitized",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/vimsearch_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 6.335,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/vimsearch_positive_sanitized_build.log",
+        "passed": true
+      },
+      {
+        "label": "vimsearch_positive_sanitized_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/vimsearch_positive_sanitized"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+          "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.006,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/vimsearch_positive_sanitized_run.log",
+        "passed": true
+      },
+      {
+        "label": "openairesponses_positive_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/openairesponses_positive",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/openairesponses_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 4.482,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/openairesponses_positive_build.log",
+        "passed": true
+      },
+      {
+        "label": "openairesponses_positive_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/openairesponses_positive"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.002,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/openairesponses_positive_run.log",
+        "passed": true
+      },
+      {
+        "label": "openairesponses_positive_sanitized_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/openairesponses_positive_sanitized",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/openairesponses_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 8.02,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/openairesponses_positive_sanitized_build.log",
+        "passed": true
+      },
+      {
+        "label": "openairesponses_positive_sanitized_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/openairesponses_positive_sanitized"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+          "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.011,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/openairesponses_positive_sanitized_run.log",
+        "passed": true
+      },
+      {
+        "label": "threadworktreearchive_positive_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/threadworktreearchive_positive",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/threadworktreearchive_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 1.287,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/threadworktreearchive_positive_build.log",
+        "passed": true
+      },
+      {
+        "label": "threadworktreearchive_positive_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/threadworktreearchive_positive"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.001,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/threadworktreearchive_positive_run.log",
+        "passed": true
+      },
+      {
+        "label": "threadworktreearchive_positive_sanitized_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/threadworktreearchive_positive_sanitized",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/threadworktreearchive_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 2.064,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/threadworktreearchive_positive_sanitized_build.log",
+        "passed": true
+      },
+      {
+        "label": "threadworktreearchive_positive_sanitized_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/threadworktreearchive_positive_sanitized"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+          "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.006,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/threadworktreearchive_positive_sanitized_run.log",
+        "passed": true
+      },
+      {
+        "label": "commandpalette_positive_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/commandpalette_positive",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/commandpalette_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 2.061,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/commandpalette_positive_build.log",
+        "passed": true
+      },
+      {
+        "label": "commandpalette_positive_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/commandpalette_positive"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.001,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/commandpalette_positive_run.log",
+        "passed": true
+      },
+      {
+        "label": "commandpalette_positive_sanitized_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/commandpalette_positive_sanitized",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/commandpalette_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 3.079,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/commandpalette_positive_sanitized_build.log",
+        "passed": true
+      },
+      {
+        "label": "commandpalette_positive_sanitized_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/commandpalette_positive_sanitized"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+          "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.007,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/commandpalette_positive_sanitized_run.log",
+        "passed": true
+      },
+      {
+        "label": "workspacedock_positive_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/workspacedock_positive",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/workspacedock_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 3.819,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/workspacedock_positive_build.log",
+        "passed": true
+      },
+      {
+        "label": "workspacedock_positive_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/workspacedock_positive"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.002,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/workspacedock_positive_run.log",
+        "passed": true
+      },
+      {
+        "label": "workspacedock_positive_sanitized_build",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/workspacedock_positive_sanitized",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/fixtures/workspacedock_positive.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 9.023,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/workspacedock_positive_sanitized_build.log",
+        "passed": true
+      },
+      {
+        "label": "workspacedock_positive_sanitized_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/ownership/workspacedock_positive_sanitized"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/top400_batch1/tmp",
+          "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "timed_out": false,
+        "duration_seconds": 0.013,
+        "runtime_or_compiler_diagnostic": false,
+        "log": "build/top400_batch1/ownership/workspacedock_positive_sanitized_run.log",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "frozen_hashes_verified": true,
+    "positive_native_control": true,
+    "positive_sanitizer_control": true,
+    "positive_native_controls": 10,
+    "positive_address_sanitizer_controls": 10,
+    "positive_undefined_behavior_sanitizer_controls": 10,
+    "rejected_cases": 20
+  },
+  "frozen_hashes_verified": true,
+  "normal_behavior_groups": 143,
+  "address_sanitizer_groups": 143,
+  "undefined_behavior_sanitizer_groups": 143,
+  "validated_tooling_sha256": {
+    "scripts/build_top400_batch1.sh": "b9b086b9130bf11756aae09d18536f75a1da6d1191e2ed16950a423c813057c0",
+    "scripts/verify_top400_batch1.py": "cc292643e858b76181a542cc63525fbfc53787db6cfa175493b3076cb183d735",
+    "scripts/check_top400_batch1_ownership.py": "312a971365e942bbf4222425d15467ffa4832c3223c082418f15cd3ae50db748",
+    "scripts/audit_top400_coverage.py": "6396d700f8e85629e69f5c0044ced7c39a6960ec24c7b6e86e850c716a3c02e8",
+    "scripts/audit_top400_batch1.py": "c3d60d48159e3666955d2adb12d35b3e7c72e8c9571be5386cd9a11e5fca3886",
+    "examples/top400_batch1/main.v": "dc0716cd157dade5a11ffc7875921d673e84199669b1033a3b3516b371da805f"
+  },
+  "publication_snapshot": {
+    "repository_revision": "5017fd5bd5e2d69c4139763229d83f87500fd757",
+    "last_batch_source_commit": "5017fd5bd5e2d69c4139763229d83f87500fd757",
+    "all_validated_files_match_committed_git_blobs": true,
+    "publication_commits": {
+      "reservation": "1f3ab472874294549c9240276f37f2cf5bcbd2b1",
+      "uiscrollbar": "30620515ce5c66d0d31be828c097ee12292a91af",
+      "linuxsandbox": "301e466a8e3e0707a760aa11dde2b3dab84e2516",
+      "threadworktreearchive": "1cb217b0b87e383926c0510bf598fb933b939dce",
+      "workspacedock": "155b6051cac82c36f3903407592fcd0051121663",
+      "openairesponses": "f1cec9726cc95d5750c839a2f23cbc1d62edb90b",
+      "acpconnection": "3f6cad565cd209d32f1876cb37c1a4712f28f47f",
+      "predictioncli": "fe6a773bf16aa18f6fcf5aee9e0f8f284de9c488",
+      "vimsearch": "7ea23da89b0ac7d5b4d18bba73dbfa4de287a94e",
+      "acpconnection_refresh": "9c39d8f6877d496cf7c68a960358059730d0160b",
+      "commandpalette": "d25e1c31093e559e1d5fd6e44d995766693277ec",
+      "commandpalette_followup": "2b95063d2484f20a0aa6ff8b68b23eca8c96ca91",
+      "devcontainerclient": "9314d72e419b0af3e14ecc6b1a20f71a8ff36b02",
+      "devcontainerclient_refresh": "8cc517d04ea60b8cbfa8caa9a05b7d808a8fa2f1",
+      "linuxsandbox_refresh": "278f3b01f39372584c2110c9564fd7b6b91b7b74",
+      "acpconnection_combined_refresh": "ba3f36c66b2f1f64a1b73ff0ffa70081e3339063",
+      "acpconnection_ownership_controls": "5017fd5bd5e2d69c4139763229d83f87500fd757"
+    },
+    "coverage": "docs/top400_batch1_coverage.json"
+  }
+}
