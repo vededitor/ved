@@ -1,0 +1,16 @@
+module main
+
+import clienttelemetry
+
+fn consume(request clienttelemetry.HttpRequest) {
+	drop_owned(request)
+}
+
+fn main() {
+	request := clienttelemetry.HttpRequest{
+		url: 'https://example.invalid/telemetry/events'.to_owned()
+		body: '{}'.bytes()
+	}
+	consume(request)
+	println(request.url) // expected: use of moved value
+}

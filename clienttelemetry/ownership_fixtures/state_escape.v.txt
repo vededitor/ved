@@ -1,0 +1,12 @@
+module main
+
+import clienttelemetry
+
+fn escape() &clienttelemetry.EditThrottle {
+	owner := clienttelemetry.new_edit_throttle()
+	return owner.get() // expected: cannot return a reference to local storage
+}
+
+fn main() {
+	_ = escape()
+}

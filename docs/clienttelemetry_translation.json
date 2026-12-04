@@ -1,0 +1,418 @@
+{
+  "rank": 384,
+  "module": "clienttelemetry",
+  "source_path": "crates/client/src/telemetry.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a15ed91a672ed61d28f1eb05c24cda177b33e41f",
+  "production_ranges": [
+    [
+      1,
+      302
+    ],
+    [
+      308,
+      557
+    ],
+    [
+      573,
+      742
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 99,
+      "rust": "should_install_crash_handler",
+      "file": "clienttelemetry/platform.v",
+      "symbols": [
+        "should_install_crash_handler"
+      ]
+    },
+    {
+      "source_line": 115,
+      "rust": "os_name",
+      "file": "clienttelemetry/platform.v",
+      "symbols": [
+        "os_name"
+      ]
+    },
+    {
+      "source_line": 135,
+      "rust": "guessed_os_name",
+      "file": "clienttelemetry/platform.v",
+      "symbols": [
+        "guessed_os_name"
+      ]
+    },
+    {
+      "source_line": 159,
+      "rust": "os_version",
+      "file": "clienttelemetry/platform.v",
+      "symbols": [
+        "os_version",
+        "macos_os_version",
+        "unix_os_version",
+        "windows_os_version",
+        "strip_stable_macos_build"
+      ]
+    },
+    {
+      "source_line": 216,
+      "rust": "new",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "new_telemetry"
+      ]
+    },
+    {
+      "source_line": 311,
+      "rust": "shutdown_telemetry",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "shutdown_telemetry"
+      ]
+    },
+    {
+      "source_line": 317,
+      "rust": "log_file_path",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "log_file_path"
+      ]
+    },
+    {
+      "source_line": 321,
+      "rust": "subscribe_with_history",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "subscribe_with_history"
+      ]
+    },
+    {
+      "source_line": 342,
+      "rust": "read_log_file",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "read_log_file"
+      ],
+      "additional_targets": [
+        {
+          "file": "clienttelemetry/events.v",
+          "symbols": [
+            "parse_history"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 385,
+      "rust": "start",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "start"
+      ]
+    },
+    {
+      "source_line": 400,
+      "rust": "metrics_enabled",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "metrics_enabled"
+      ]
+    },
+    {
+      "source_line": 404,
+      "rust": "diagnostics_enabled",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "diagnostics_enabled"
+      ]
+    },
+    {
+      "source_line": 408,
+      "rust": "set_authenticated_user_info",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "set_authenticated_user_info"
+      ]
+    },
+    {
+      "source_line": 425,
+      "rust": "log_edit_event",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "log_edit_event"
+      ]
+    },
+    {
+      "source_line": 458,
+      "rust": "report_discovered_project_type_events",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "report_discovered_project_type_events"
+      ]
+    },
+    {
+      "source_line": 473,
+      "rust": "detect_project_types",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "detect_project_types"
+      ]
+    },
+    {
+      "source_line": 518,
+      "rust": "report_remote_event",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "report_remote_event"
+      ],
+      "additional_targets": [
+        {
+          "file": "clienttelemetry/events.v",
+          "symbols": [
+            "parse_flexible_event"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 573,
+      "rust": "report_event",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "report_event"
+      ]
+    },
+    {
+      "source_line": 628,
+      "rust": "metrics_id",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "metrics_id"
+      ]
+    },
+    {
+      "source_line": 632,
+      "rust": "system_id",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "system_id"
+      ]
+    },
+    {
+      "source_line": 636,
+      "rust": "installation_id",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "installation_id"
+      ]
+    },
+    {
+      "source_line": 640,
+      "rust": "is_staff",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "is_staff"
+      ]
+    },
+    {
+      "source_line": 644,
+      "rust": "build_request",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "build_request"
+      ],
+      "additional_targets": [
+        {
+          "file": "clienttelemetry/events.v",
+          "symbols": [
+            "to_json"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 667,
+      "rust": "flush_events_inner",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "flush_events_inner"
+      ]
+    },
+    {
+      "source_line": 719,
+      "rust": "flush_events",
+      "file": "clienttelemetry/telemetry.v",
+      "symbols": [
+        "flush_events"
+      ]
+    },
+    {
+      "source_line": 727,
+      "rust": "calculate_json_checksum",
+      "file": "clienttelemetry/platform.v",
+      "symbols": [
+        "calculate_json_checksum"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 48,
+      "text": "// Per system"
+    },
+    {
+      "source_line": 49,
+      "text": "// Per app installation (different for dev, nightly, preview, and stable)"
+    },
+    {
+      "source_line": 50,
+      "text": "// Per app launch"
+    },
+    {
+      "source_line": 51,
+      "text": "// Per logged-in user"
+    },
+    {
+      "source_line": 110,
+      "text": "/// Returns the OS name, including the display server the platform connected to."
+    },
+    {
+      "source_line": 135,
+      "text": "/// Returns the OS name, guessing the display server from the environment."
+    },
+    {
+      "source_line": 136,
+      "text": "///"
+    },
+    {
+      "source_line": 137,
+      "text": "/// Prefer [`os_name`] once an [`App`] exists; the platform may connect to a"
+    },
+    {
+      "source_line": 138,
+      "text": "/// different display server than the environment suggests."
+    },
+    {
+      "source_line": 159,
+      "text": "/// Note: This might do blocking IO! Only call from background threads"
+    },
+    {
+      "source_line": 163,
+      "text": "// MacOS branch in particular is quite slow, hence we ought to \"avoid\" it in tests."
+    },
+    {
+      "source_line": 173,
+      "text": "// \"Version 15.6.1 (Build 24G90)\" -> \"15.6.1 (Build 24G90)\""
+    },
+    {
+      "source_line": 175,
+      "text": "// \"15.6.1 (Build 24G90)\" -> \"15.6.1\""
+    },
+    {
+      "source_line": 176,
+      "text": "// \"26.0.0 (Build 25A5349a)\" -> unchanged (Beta or Rapid Security Response; ends with letter)"
+    },
+    {
+      "source_line": 293,
+      "text": "// We should only ever have one instance of Telemetry, leak the subscription to keep it alive"
+    },
+    {
+      "source_line": 294,
+      "text": "// rather than store in TelemetryState, complicating spawn as subscriptions are not Send"
+    },
+    {
+      "source_line": 308,
+      "text": "// Skip calling this function in tests."
+    },
+    {
+      "source_line": 309,
+      "text": "// TestAppContext ends up calling this function on shutdown and it panics when trying to find the TelemetrySettings"
+    },
+    {
+      "source_line": 313,
+      "text": "// TODO: close final edit period and make sure it's sent"
+    },
+    {
+      "source_line": 518,
+      "text": "/// Report a telemetry event that originated on a remote server."
+    },
+    {
+      "source_line": 519,
+      "text": "///"
+    },
+    {
+      "source_line": 520,
+      "text": "/// The remote server cannot upload telemetry itself, so it forwards events"
+    },
+    {
+      "source_line": 521,
+      "text": "/// (as a JSON-serialized [`Event`]) to the client. Since the OS metadata in"
+    },
+    {
+      "source_line": 522,
+      "text": "/// [`EventRequestBody`] is batch-level (describing the uploading client),"
+    },
+    {
+      "source_line": 523,
+      "text": "/// the remote server's OS is attached as event properties instead, so the"
+    },
+    {
+      "source_line": 524,
+      "text": "/// origin can still be distinguished downstream."
+    },
+    {
+      "source_line": 533,
+      "text": "// The remote server forwards a bare `telemetry_events::FlexibleEvent`"
+    },
+    {
+      "source_line": 534,
+      "text": "// (the type behind `telemetry::event!`), not the tagged `Event` enum."
+    },
+    {
+      "source_line": 575,
+      "text": "// RUST_LOG=telemetry=trace to debug telemetry events"
+    },
+    {
+      "source_line": 646,
+      "text": "// We take in the JSON bytes buffer so we can reuse the existing allocation."
+    }
+  ],
+  "ownership": {
+    "state": "Telemetry and Mutex-protected StateCell use actual Arc allocations. Settings/background initialization retain StateCell. The event loop captures Weak Telemetry; the quit subscription and flush tasks retain Arc Telemetry. Native handles own exactly-once Release contexts.",
+    "transfers": "Events, requests, jobs and subscription results are owned payloads. Jobs explicitly consume their captured owners on every run exit. Identifiers return retained Arc owners, never references escaping a state lock. Channel owners are explicitly cloned into receivers/senders before the temporary channel aggregate drops.",
+    "interior_mutability": "Unsafe is limited to the Arc interior-mutability boundary and freeing the native mutex allocation. Every StateCell/EditThrottle mutable access is protected by its actual sync.Mutex."
+  },
+  "placeholders": [
+    {
+      "symbol": "Host",
+      "contract": "Required native GPUI settings, executor/channel/task, HTTP, filesystem, clock, OS metadata and logging operations. Schedulers retain jobs asynchronously; native task leases cancel captures on final release. edit_throttle returns one process-wide shared EditThrottle. config supplies compile/runtime environment values selected using choose_environment_value and native platform/release values."
+    }
+  ],
+  "validation": {
+    "status": "covered_by_batch_gate",
+    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "behavior_groups": 15,
+    "negative_fixtures": 2,
+    "positive_fixtures": 1,
+    "flags": [
+      "-ownership",
+      "-nocache",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none"
+    ],
+    "production_additional_flags": [
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "report": "docs/top400_after300_batch3_validation.json"
+  }
+}

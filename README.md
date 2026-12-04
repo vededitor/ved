@@ -4,6 +4,12 @@ V translations using ownership mode for the production code in **213 of the firs
 
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
 
+## Third ten-file translation batch after rank 300
+
+This batch adds `projectcontent`, `copilotpredictiondelegate`, `googlecompletion`, `compliancechecks`, `mistralprovider`, `bufferdiagnostics`, `clienttelemetry`, `modelselector`, `uniformlist` and `watcherdebug` from previously untranslated ranks 309, 318, 324, 349, 354, 376, 384, 387, 393 and 399. All **217 production functions and 630 source comment tokens** are mapped and preserved. Ranks 1–300 are outside this batch.
+
+Unmodified **V 0.5.2 929a437** (`929a437f0278ec29a60348bfc04f629b09c28b30`) passed ten complete `-ownership -gc none -no-skip-unused` production builds, **103 behavior groups** normally and under ASan/UBSan, **24 intended ownership rejections**, **10 positive controls**, and the combined executable in both modes. Missing native services and sibling dependencies have typed adapters. See the [batch report](docs/top400_after300_batch3_validation.md), [execution receipt](docs/top400_after300_batch3_validation.json), and [selection manifest](docs/top400_after300_batch3_selection.json).
+
 ## Ten more top400 ownership translations, ranks 220–390
 
 This parallel batch adds `multiregion`, `vimsurround`, `greptool`, `hashedregions`, `acpthreadiff`, `gotoline`, `vimrepeat`, `eslintadapter`, `filecontent`, and `agenttoolpermissions`: **200 production functions and 595 exact source comment tokens** from ten previously untranslated files at pinned Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`. Completed modules were pushed incrementally to `main`.

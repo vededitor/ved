@@ -55,6 +55,7 @@ pub fn (mut delegate CopilotEditPredictionDelegate) refresh(owner &arc.Arc[Nativ
 // This is the body of cx.spawn's async move closure. Blocking/waiting happens
 // inside the executor adapter; callers must schedule this owned job there.
 pub fn (job RefreshJob) run(mut host Host) ! {
+	defer { drop_owned(job) }
 	if job.debounce_millis != 0 { host.wait_millis(job.debounce_millis)! }
 	mut completions := host.completions(job.copilot.get().id, job.buffer.get().id, job.cursor_position)!
 	if completions.len == 0 { return }

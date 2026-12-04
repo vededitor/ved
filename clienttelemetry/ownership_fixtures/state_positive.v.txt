@@ -1,0 +1,14 @@
+module main
+
+import clienttelemetry
+
+fn main() {
+	mut owner := clienttelemetry.new_edit_throttle()
+	weak := owner.downgrade()
+	mut retained := owner.clone()
+	assert owner.strong_count() == 2
+	owner.drop()
+	assert retained.strong_count() == 1
+	retained.drop()
+	assert weak.upgrade() == none
+}

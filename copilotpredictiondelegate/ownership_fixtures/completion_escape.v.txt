@@ -1,0 +1,101 @@
+// Actual public borrowed API must not outlive its local owner.
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+
+import sync.arc
+import copilotpredictiondelegate
+
+struct MockRelease implements Drop {}
+fn (mut _ MockRelease) release(_ u64) {}
+fn (mut _ MockRelease) drop() {}
+fn handle(id u64) arc.Arc[copilotpredictiondelegate.NativeHandle] { return copilotpredictiondelegate.native_handle(id, MockRelease{}) }
+
+struct MockHost {
+mut:
+	text string = 'abc old xyz'
+	authorized bool = true
+	valid bool = true
+	interpolate bool = true
+	empty_edits bool
+	server bool = true
+	queued []copilotpredictiondelegate.CopilotEditPrediction
+	jobs []copilotpredictiondelegate.RefreshJob
+	completed []copilotpredictiondelegate.ActiveCompletion
+	task_weaks []arc.Weak[copilotpredictiondelegate.NativeHandle]
+	calls []string
+	inline_items []copilotpredictiondelegate.InlineCompletionItem
+	inline_arguments []string
+}
+fn (mut h MockHost) is_authorized(_ u64) bool { return h.authorized }
+fn (mut h MockHost) spawn_refresh(job copilotpredictiondelegate.RefreshJob) arc.Arc[copilotpredictiondelegate.NativeHandle] {
+	h.jobs << job
+	lease := handle(90)
+	h.task_weaks << lease.downgrade()
+	return lease
+}
+fn (mut h MockHost) wait_millis(duration u64) ! { h.calls << 'wait:${duration}' }
+fn (mut h MockHost) completions(_ u64, _ u64, _ copilotpredictiondelegate.Anchor) ![]copilotpredictiondelegate.CopilotEditPrediction {
+	h.calls << 'completions'
+	mut result := []copilotpredictiondelegate.CopilotEditPrediction{}
+	for h.queued.len > 0 { result << h.queued.pop_left() }
+	return result
+}
+fn (mut h MockHost) buffer_snapshot(id u64) copilotpredictiondelegate.BufferSnapshot {
+	return copilotpredictiondelegate.BufferSnapshot{lease: handle(30), buffer_id: id}
+}
+fn (mut h MockHost) range_offsets(_ u64, range copilotpredictiondelegate.AnchorRange) copilotpredictiondelegate.OffsetRange {
+	return copilotpredictiondelegate.OffsetRange{start: int(range.start.native_id), end: int(range.end.native_id)}
+}
+fn (mut h MockHost) text_for_range(_ u64, range copilotpredictiondelegate.OffsetRange) string { return h.text[range.start..range.end] }
+fn (mut h MockHost) anchor_after(_ u64, offset int) copilotpredictiondelegate.Anchor { return copilotpredictiondelegate.Anchor{buffer_id: 2, native_id: u64(offset)} }
+fn (mut h MockHost) preview_edits(_ u64, edits []copilotpredictiondelegate.Edit) !arc.Arc[copilotpredictiondelegate.NativeHandle] {
+	h.calls << 'preview:${*edits[0].text.get()}'
+	return handle(40)
+}
+fn (mut h MockHost) complete_refresh(_ u64, completion copilotpredictiondelegate.ActiveCompletion) ! {
+	h.calls << 'complete'
+	h.completed << completion
+}
+fn (mut h MockHost) notify(_ u64) { h.calls << 'notify' }
+fn (mut h MockHost) accept_completion(_ u64, _ &copilotpredictiondelegate.CopilotEditPrediction) { h.calls << 'accept' }
+fn (mut h MockHost) anchor_valid(_ u64, _ copilotpredictiondelegate.Anchor) bool { return h.valid }
+fn (mut h MockHost) interpolate_edits(_ &copilotpredictiondelegate.BufferSnapshot, _ &copilotpredictiondelegate.BufferSnapshot, edits &[]copilotpredictiondelegate.Edit) ?[]copilotpredictiondelegate.Edit {
+	if !h.interpolate { return none }
+	if h.empty_edits { return []copilotpredictiondelegate.Edit{} }
+	mut result := []copilotpredictiondelegate.Edit{}
+	for edit in *edits { result << copilotpredictiondelegate.Edit{range: edit.range, text: edit.text.clone()} }
+	return result
+}
+fn (mut h MockHost) server_authenticated(_ u64) bool { return h.server }
+fn (mut h MockHost) notify_inline_edit(_ u64, arguments &string) ! {
+	h.inline_arguments << arguments.clone()
+	return error('notification intentionally ignored')
+}
+fn (mut h MockHost) notify_completion(_ u64, item copilotpredictiondelegate.InlineCompletionItem) ! {
+	h.inline_items << item
+	return error('notification intentionally ignored')
+}
+fn (mut h MockHost) to_point_utf16(_ u64, anchor copilotpredictiondelegate.Anchor) copilotpredictiondelegate.Utf16Point {
+	return copilotpredictiondelegate.Utf16Point{character: u32(anchor.native_id)}
+}
+fn prediction(text string, source copilotpredictiondelegate.CompletionSource, command ?copilotpredictiondelegate.Command) copilotpredictiondelegate.CopilotEditPrediction {
+	return copilotpredictiondelegate.CopilotEditPrediction{
+		buffer: handle(2)
+		source: source
+		command: command
+		range: copilotpredictiondelegate.AnchorRange{start: copilotpredictiondelegate.Anchor{buffer_id: 2}, end: copilotpredictiondelegate.Anchor{buffer_id: 2, native_id: 11}}
+		text: text
+		snapshot: copilotpredictiondelegate.BufferSnapshot{lease: handle(31), buffer_id: 2}
+	}
+}
+fn active_fixture(source copilotpredictiondelegate.CompletionSource, command ?copilotpredictiondelegate.Command) copilotpredictiondelegate.ActiveCompletion {
+	return copilotpredictiondelegate.ActiveCompletion{completion: prediction('abc new xyz', source, command), edit_preview: handle(40)}
+}
+
+fn escape_completion() &copilotpredictiondelegate.ActiveCompletion {
+ mut host := MockHost{}
+ mut delegate := copilotpredictiondelegate.new_delegate(handle(1))
+ delegate.finish_refresh(1, active_fixture(.next_edit_suggestion, none), mut host)
+ return delegate.active_completion() or { panic('missing completion') } // expected: cannot return a reference to local storage
+}
+fn main() { println(escape_completion().completion.text) }
