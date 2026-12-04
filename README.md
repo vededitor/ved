@@ -1,8 +1,50 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **107 Zed Rust source files: ranks 1–100, 102–106 and 108–109 by on-disk byte size**. The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
+V translations using ownership mode for the production code in **112 Zed Rust source files: ranks 1–100, 102–106, 108–109 and 151–155 by on-disk byte size**. The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
 
-[top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. **107 of 200 files are translated (53.5% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+[top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. **112 of 200 files are translated (56.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+
+## Translations of ranks 151–155
+
+These five additions skip the first 150 ranked sources, which are handled separately.
+They use the pinned Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`.
+
+| Rank | Rust source | V module | Production functions | Rust comment lines |
+| --- | --- | --- | ---: | ---: |
+| 151 | `crates/editor/src/code_lens.rs` | [`codelens`](codelens) | 17 | 15 |
+| 152 | `crates/git_ui/src/project_diff.rs` | [`projectdiff`](projectdiff) | 57 | 18 |
+| 153 | `crates/markdown/src/parser.rs` | [`markdownparser`](markdownparser) | 12 | 59 |
+| 154 | `crates/sandbox/src/macos_seatbelt.rs` | [`macosseatbelt`](macosseatbelt) | 6 | 206 |
+| 155 | `crates/vim/src/visual.rs` | [`vimvisual`](vimvisual) | 15 | 58 |
+
+The batch translates **107 production function bodies and 356 Rust comment lines**.
+The source-local Seatbelt directory closure and all 19 policy string blocks are
+also retained. Inline test modules and the two guarded ProjectDiff test helpers
+are excluded according to the list's scope.
+
+Owned tasks and returned aggregates move; retained resources use real
+`sync.arc` owners and weak handles; borrowed APIs use references and explicit
+lifetimes where needed. The Seatbelt configuration file is a single `Drop`
+owner that closes and removes its temporary file. Missing native and sibling
+services use typed placeholders with explicit dependency failures. The ports
+are not yet wired into a complete native editor.
+
+See the [source manifest](docs/ranks_151_155/source_manifest.json), the
+[publication and validation status](docs/ranks_151_155/validation.md), and the
+module guides for [code lenses](docs/code_lens_adapters.md),
+[project diff](docs/project_diff_adapters.md),
+[Markdown parsing](docs/markdown_parser_adapters.md),
+[Seatbelt](docs/macos_seatbelt_adapters.md), and
+[Vim visual mode](docs/vim_visual_adapters.md).
+
+The translations were pushed at the user's direction without waiting for CI
+or test completion. A successful final compile or test run is not claimed.
+The prepared build command is:
+
+```sh
+bash scripts/update_v.sh
+V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/build_ranks_151_155.sh
+```
 
 ## New translations beyond rank 100
 

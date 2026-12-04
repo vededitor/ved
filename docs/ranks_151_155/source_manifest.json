@@ -1,0 +1,939 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "first_allowed_rank": 151,
+  "modules": [
+    {
+      "rank": 151,
+      "module": "codelens",
+      "path": "crates/editor/src/code_lens.rs",
+      "last": 739,
+      "functions": 17,
+      "blob": "1f6263b489fd0172403fcc71f0790f49ea4fb480",
+      "comments": 15,
+      "exclude_functions": [],
+      "targets": [
+        {
+          "source_line": 52,
+          "rust": "default",
+          "file": "codelens/types.v",
+          "symbols": [
+            "default_code_lens_state"
+          ]
+        },
+        {
+          "source_line": 61,
+          "rust": "try_handle_client_command",
+          "file": "codelens/commands.v",
+          "symbols": [
+            "try_handle_client_command"
+          ]
+        },
+        {
+          "source_line": 103,
+          "rust": "schedule_task",
+          "file": "codelens/commands.v",
+          "symbols": [
+            "schedule_task"
+          ]
+        },
+        {
+          "source_line": 183,
+          "rust": "try_show_references",
+          "file": "codelens/commands.v",
+          "symbols": [
+            "try_show_references"
+          ]
+        },
+        {
+          "source_line": 214,
+          "rust": "refresh_code_lenses",
+          "file": "codelens/state.v",
+          "symbols": [
+            "refresh_code_lenses",
+            "run_fetch"
+          ]
+        },
+        {
+          "source_line": 285,
+          "rust": "apply_lens_actions_for_buffer",
+          "file": "codelens/state.v",
+          "symbols": [
+            "apply_lens_actions_for_buffer"
+          ]
+        },
+        {
+          "source_line": 412,
+          "rust": "supports_code_lens",
+          "file": "codelens/state.v",
+          "symbols": [
+            "supports_code_lens"
+          ]
+        },
+        {
+          "source_line": 423,
+          "rust": "code_lens_enabled",
+          "file": "codelens/state.v",
+          "symbols": [
+            "code_lens_enabled"
+          ]
+        },
+        {
+          "source_line": 427,
+          "rust": "toggle_code_lens_action",
+          "file": "codelens/state.v",
+          "symbols": [
+            "toggle_code_lens_action"
+          ]
+        },
+        {
+          "source_line": 437,
+          "rust": "toggle_code_lens",
+          "file": "codelens/state.v",
+          "symbols": [
+            "toggle_code_lens"
+          ]
+        },
+        {
+          "source_line": 451,
+          "rust": "resolve_visible_code_lenses",
+          "file": "codelens/state.v",
+          "symbols": [
+            "resolve_visible_code_lenses",
+            "run_resolves"
+          ]
+        },
+        {
+          "source_line": 528,
+          "rust": "remove_invalid_code_lenses",
+          "file": "codelens/state.v",
+          "symbols": [
+            "remove_invalid_code_lenses"
+          ]
+        },
+        {
+          "source_line": 568,
+          "rust": "clear_code_lenses",
+          "file": "codelens/state.v",
+          "symbols": [
+            "clear_code_lenses"
+          ]
+        },
+        {
+          "source_line": 590,
+          "rust": "rendered_text_matches",
+          "file": "codelens/render.v",
+          "symbols": [
+            "rendered_text_matches"
+          ]
+        },
+        {
+          "source_line": 601,
+          "rust": "displayed_title",
+          "file": "codelens/render.v",
+          "symbols": [
+            "displayed_title"
+          ]
+        },
+        {
+          "source_line": 607,
+          "rust": "group_lenses_by_row",
+          "file": "codelens/render.v",
+          "symbols": [
+            "group_lenses_by_row"
+          ]
+        },
+        {
+          "source_line": 631,
+          "rust": "build_code_lens_renderer",
+          "file": "codelens/render.v",
+          "symbols": [
+            "build_code_lens_renderer",
+            "render",
+            "click"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 152,
+      "module": "projectdiff",
+      "path": "crates/git_ui/src/project_diff.rs",
+      "last": 964,
+      "functions": 57,
+      "blob": "01d5aee125e48378ed54d04a8a3ae41f8d667466",
+      "comments": 18,
+      "exclude_functions": [
+        "excerpt_paths",
+        "excerpt_file_paths"
+      ],
+      "targets": [
+        {
+          "source_line": 77,
+          "rust": "register",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "register"
+          ]
+        },
+        {
+          "source_line": 116,
+          "rust": "deploy",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "deploy"
+          ]
+        },
+        {
+          "source_line": 130,
+          "rust": "deploy_at",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "deploy_at"
+          ]
+        },
+        {
+          "source_line": 187,
+          "rust": "autoscroll",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "autoscroll"
+          ]
+        },
+        {
+          "source_line": 191,
+          "rust": "new",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "new_project_diff"
+          ]
+        },
+        {
+          "source_line": 203,
+          "rust": "new_impl",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "new_impl"
+          ]
+        },
+        {
+          "source_line": 234,
+          "rust": "from_diff",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "from_diff"
+          ]
+        },
+        {
+          "source_line": 256,
+          "rust": "diff_base",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "diff_base"
+          ]
+        },
+        {
+          "source_line": 260,
+          "rust": "repo",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "repo"
+          ]
+        },
+        {
+          "source_line": 264,
+          "rust": "set_repo",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "set_repo"
+          ]
+        },
+        {
+          "source_line": 269,
+          "rust": "move_to_entry",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "move_to_entry"
+          ]
+        },
+        {
+          "source_line": 279,
+          "rust": "move_to_project_path",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "move_to_project_path"
+          ]
+        },
+        {
+          "source_line": 290,
+          "rust": "move_to_beginning",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "move_to_beginning"
+          ]
+        },
+        {
+          "source_line": 295,
+          "rust": "calculate_changed_lines",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "calculate_changed_lines"
+          ]
+        },
+        {
+          "source_line": 300,
+          "rust": "total_review_comment_count",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "total_review_comment_count"
+          ]
+        },
+        {
+          "source_line": 305,
+          "rust": "editor",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "editor"
+          ]
+        },
+        {
+          "source_line": 310,
+          "rust": "multibuffer",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "multibuffer"
+          ]
+        },
+        {
+          "source_line": 314,
+          "rust": "button_states",
+          "file": "projectdiff/core.v",
+          "symbols": [
+            "button_states"
+          ]
+        },
+        {
+          "source_line": 384,
+          "rust": "focus_handle",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "focus_handle"
+          ]
+        },
+        {
+          "source_line": 392,
+          "rust": "tab_icon",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "tab_icon"
+          ]
+        },
+        {
+          "source_line": 396,
+          "rust": "to_item_events",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "to_item_events"
+          ]
+        },
+        {
+          "source_line": 400,
+          "rust": "deactivated",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "deactivated"
+          ]
+        },
+        {
+          "source_line": 405,
+          "rust": "navigate",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "navigate"
+          ]
+        },
+        {
+          "source_line": 415,
+          "rust": "tab_tooltip_text",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "tab_tooltip_text"
+          ]
+        },
+        {
+          "source_line": 419,
+          "rust": "tab_content_text",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "tab_content_text"
+          ]
+        },
+        {
+          "source_line": 423,
+          "rust": "telemetry_event_text",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "telemetry_event_text"
+          ]
+        },
+        {
+          "source_line": 427,
+          "rust": "as_searchable",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "as_searchable"
+          ]
+        },
+        {
+          "source_line": 431,
+          "rust": "for_each_project_item",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "for_each_project_item"
+          ]
+        },
+        {
+          "source_line": 439,
+          "rust": "active_project_path",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "active_project_path"
+          ]
+        },
+        {
+          "source_line": 443,
+          "rust": "set_nav_history",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "set_nav_history"
+          ]
+        },
+        {
+          "source_line": 453,
+          "rust": "can_split",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "can_split"
+          ]
+        },
+        {
+          "source_line": 457,
+          "rust": "clone_on_split",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "clone_on_split"
+          ]
+        },
+        {
+          "source_line": 474,
+          "rust": "is_dirty",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "is_dirty"
+          ]
+        },
+        {
+          "source_line": 478,
+          "rust": "has_conflict",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "has_conflict"
+          ]
+        },
+        {
+          "source_line": 482,
+          "rust": "can_save",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "can_save"
+          ]
+        },
+        {
+          "source_line": 486,
+          "rust": "save",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "save"
+          ]
+        },
+        {
+          "source_line": 497,
+          "rust": "save_as",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "save_as"
+          ]
+        },
+        {
+          "source_line": 507,
+          "rust": "reload",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "reload"
+          ]
+        },
+        {
+          "source_line": 517,
+          "rust": "act_as_type",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "act_as_type"
+          ]
+        },
+        {
+          "source_line": 544,
+          "rust": "added_to_workspace",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "added_to_workspace"
+          ]
+        },
+        {
+          "source_line": 557,
+          "rust": "render",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "render"
+          ]
+        },
+        {
+          "source_line": 563,
+          "rust": "serialized_item_kind",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "serialized_item_kind"
+          ]
+        },
+        {
+          "source_line": 567,
+          "rust": "cleanup",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "cleanup"
+          ]
+        },
+        {
+          "source_line": 576,
+          "rust": "deserialize",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "deserialize"
+          ]
+        },
+        {
+          "source_line": 598,
+          "rust": "serialize",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "serialize"
+          ]
+        },
+        {
+          "source_line": 608,
+          "rust": "should_serialize",
+          "file": "projectdiff/item.v",
+          "symbols": [
+            "should_serialize"
+          ]
+        },
+        {
+          "source_line": 659,
+          "rust": "save_project_diff_base",
+          "file": "projectdiff/persistence.v",
+          "symbols": [
+            "save_project_diff_base"
+          ]
+        },
+        {
+          "source_line": 679,
+          "rust": "get_project_diff_base",
+          "file": "projectdiff/persistence.v",
+          "symbols": [
+            "get_project_diff_base"
+          ]
+        },
+        {
+          "source_line": 707,
+          "rust": "new",
+          "file": "projectdiff/toolbar.v",
+          "symbols": [
+            "new_toolbar"
+          ]
+        },
+        {
+          "source_line": 714,
+          "rust": "project_diff",
+          "file": "projectdiff/toolbar.v",
+          "symbols": [
+            "toolbar_project_diff"
+          ]
+        },
+        {
+          "source_line": 718,
+          "rust": "dispatch_action",
+          "file": "projectdiff/toolbar.v",
+          "symbols": [
+            "dispatch_action"
+          ]
+        },
+        {
+          "source_line": 728,
+          "rust": "stage_all",
+          "file": "projectdiff/toolbar.v",
+          "symbols": [
+            "stage_all"
+          ]
+        },
+        {
+          "source_line": 740,
+          "rust": "unstage_all",
+          "file": "projectdiff/toolbar.v",
+          "symbols": [
+            "unstage_all"
+          ]
+        },
+        {
+          "source_line": 757,
+          "rust": "set_active_pane_item",
+          "file": "projectdiff/toolbar.v",
+          "symbols": [
+            "set_active_pane_item"
+          ]
+        },
+        {
+          "source_line": 773,
+          "rust": "pane_focus_update",
+          "file": "projectdiff/toolbar.v",
+          "symbols": [
+            "pane_focus_update"
+          ]
+        },
+        {
+          "source_line": 783,
+          "rust": "render",
+          "file": "projectdiff/toolbar.v",
+          "symbols": [
+            "toolbar_render"
+          ]
+        },
+        {
+          "source_line": 945,
+          "rust": "render_send_review_to_agent_button",
+          "file": "projectdiff/toolbar.v",
+          "symbols": [
+            "render_send_review_to_agent_button"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 153,
+      "module": "markdownparser",
+      "path": "crates/markdown/src/parser.rs",
+      "last": 1036,
+      "functions": 12,
+      "blob": "07e7541de122e1fa59fe9ba67ff5dc947b90dfa7",
+      "comments": 59,
+      "exclude_functions": [],
+      "targets": [
+        {
+          "source_line": 62,
+          "rust": "push_event",
+          "file": "markdownparser/helpers.v",
+          "symbols": [
+            "push_event"
+          ]
+        },
+        {
+          "source_line": 104,
+          "rust": "build_heading_slugs",
+          "file": "markdownparser/helpers.v",
+          "symbols": [
+            "build_heading_slugs"
+          ]
+        },
+        {
+          "source_line": 175,
+          "rust": "parse_metadata_table_rows",
+          "file": "markdownparser/helpers.v",
+          "symbols": [
+            "parse_metadata_table_rows"
+          ]
+        },
+        {
+          "source_line": 211,
+          "rust": "trim_metadata_range",
+          "file": "markdownparser/helpers.v",
+          "symbols": [
+            "trim_metadata_range"
+          ]
+        },
+        {
+          "source_line": 220,
+          "rust": "is_br_tag",
+          "file": "markdownparser/helpers.v",
+          "symbols": [
+            "is_br_tag"
+          ]
+        },
+        {
+          "source_line": 235,
+          "rust": "yaml_frontmatter_candidate",
+          "file": "markdownparser/helpers.v",
+          "symbols": [
+            "yaml_frontmatter_candidate"
+          ]
+        },
+        {
+          "source_line": 276,
+          "rust": "parse_markdown_with_options",
+          "file": "markdownparser/parser.v",
+          "symbols": [
+            "parse_markdown_with_options"
+          ]
+        },
+        {
+          "source_line": 539,
+          "rust": "event_for",
+          "file": "markdownparser/helpers.v",
+          "symbols": [
+            "event_for"
+          ]
+        },
+        {
+          "source_line": 756,
+          "rust": "build_footnote_definitions",
+          "file": "markdownparser/helpers.v",
+          "symbols": [
+            "build_footnote_definitions"
+          ]
+        },
+        {
+          "source_line": 782,
+          "rust": "parse_links_only",
+          "file": "markdownparser/parser.v",
+          "symbols": [
+            "parse_links_only"
+          ]
+        },
+        {
+          "source_line": 964,
+          "rust": "extract_code_content_range",
+          "file": "markdownparser/helpers.v",
+          "symbols": [
+            "extract_code_content_range"
+          ]
+        },
+        {
+          "source_line": 985,
+          "rust": "extract_code_block_content_range",
+          "file": "markdownparser/helpers.v",
+          "symbols": [
+            "extract_code_block_content_range"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 154,
+      "module": "macosseatbelt",
+      "path": "crates/sandbox/src/macos_seatbelt.rs",
+      "last": 701,
+      "functions": 6,
+      "blob": "51792c39d97bc088333836b3a12e3bfc4400d1c1",
+      "comments": 206,
+      "exclude_functions": [],
+      "targets": [
+        {
+          "source_line": 118,
+          "rust": "SeatbeltConfigFile::new",
+          "file": "macosseatbelt/native.c.v",
+          "symbols": [
+            "new_config_file"
+          ]
+        },
+        {
+          "source_line": 188,
+          "rust": "wrap_invocation",
+          "file": "macosseatbelt/native.c.v",
+          "symbols": [
+            "wrap_invocation"
+          ]
+        },
+        {
+          "source_line": 256,
+          "rust": "generate_seatbelt_config",
+          "file": "macosseatbelt/policy.v",
+          "symbols": [
+            "generate_seatbelt_config"
+          ]
+        },
+        {
+          "source_line": 487,
+          "rust": "directories_above (closure)",
+          "file": "macosseatbelt/policy.v",
+          "symbols": [
+            "directories_above"
+          ]
+        },
+        {
+          "source_line": 665,
+          "rust": "escape_sandbox_path",
+          "file": "macosseatbelt/policy.v",
+          "symbols": [
+            "escape_sandbox_path"
+          ]
+        },
+        {
+          "source_line": 673,
+          "rust": "escape_sandbox_string",
+          "file": "macosseatbelt/policy.v",
+          "symbols": [
+            "escape_sandbox_string"
+          ]
+        },
+        {
+          "source_line": 683,
+          "rust": "protected_file_name_regex",
+          "file": "macosseatbelt/policy.v",
+          "symbols": [
+            "protected_file_name_regex"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 155,
+      "module": "vimvisual",
+      "path": "crates/vim/src/visual.rs",
+      "last": 945,
+      "functions": 15,
+      "blob": "97046dedeb32011d1fdf365c3300824fad1a7c55",
+      "comments": 58,
+      "exclude_functions": [],
+      "targets": [
+        {
+          "source_line": 70,
+          "rust": "register",
+          "file": "vimvisual/actions.v",
+          "symbols": [
+            "register",
+            "dispatch",
+            "restore_visual_selection"
+          ]
+        },
+        {
+          "source_line": 214,
+          "rust": "visual_motion",
+          "file": "vimvisual/motion.v",
+          "symbols": [
+            "visual_motion"
+          ]
+        },
+        {
+          "source_line": 291,
+          "rust": "visual_block_motion",
+          "file": "vimvisual/motion.v",
+          "symbols": [
+            "visual_block_motion"
+          ]
+        },
+        {
+          "source_line": 428,
+          "rust": "visual_object",
+          "file": "vimvisual/motion.v",
+          "symbols": [
+            "visual_object"
+          ]
+        },
+        {
+          "source_line": 552,
+          "rust": "visual_insert_end_of_line",
+          "file": "vimvisual/actions.v",
+          "symbols": [
+            "visual_insert_end_of_line"
+          ]
+        },
+        {
+          "source_line": 570,
+          "rust": "visual_insert_first_non_white_space",
+          "file": "vimvisual/actions.v",
+          "symbols": [
+            "visual_insert_first_non_white_space"
+          ]
+        },
+        {
+          "source_line": 591,
+          "rust": "toggle_mode",
+          "file": "vimvisual/actions.v",
+          "symbols": [
+            "toggle_mode"
+          ]
+        },
+        {
+          "source_line": 599,
+          "rust": "other_end",
+          "file": "vimvisual/actions.v",
+          "symbols": [
+            "other_end"
+          ]
+        },
+        {
+          "source_line": 609,
+          "rust": "other_end_row_aware",
+          "file": "vimvisual/actions.v",
+          "symbols": [
+            "other_end_row_aware"
+          ]
+        },
+        {
+          "source_line": 628,
+          "rust": "visual_delete",
+          "file": "vimvisual/edit.v",
+          "symbols": [
+            "visual_delete"
+          ]
+        },
+        {
+          "source_line": 721,
+          "rust": "visual_yank",
+          "file": "vimvisual/edit.v",
+          "symbols": [
+            "visual_yank"
+          ]
+        },
+        {
+          "source_line": 766,
+          "rust": "visual_replace",
+          "file": "vimvisual/edit.v",
+          "symbols": [
+            "visual_replace"
+          ]
+        },
+        {
+          "source_line": 816,
+          "rust": "select_next",
+          "file": "vimvisual/search.v",
+          "symbols": [
+            "select_next"
+          ]
+        },
+        {
+          "source_line": 834,
+          "rust": "select_previous",
+          "file": "vimvisual/search.v",
+          "symbols": [
+            "select_previous"
+          ]
+        },
+        {
+          "source_line": 856,
+          "rust": "select_match",
+          "file": "vimvisual/search.v",
+          "symbols": [
+            "select_match"
+          ]
+        }
+      ]
+    }
+  ]
+}
