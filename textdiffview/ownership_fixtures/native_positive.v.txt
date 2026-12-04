@@ -1,0 +1,23 @@
+module main
+import textdiffview
+import sync.arc
+struct Release implements Drop, textdiffview.NativeRelease { mut: count arc.Atomic[int] }
+fn (mut release Release) release(_ u64) { release.count.add(1) }
+@[markused]
+fn (mut release Release) drop() { release.count.drop() }
+fn main() {
+ count := arc.new_atomic(0)
+ mut diff := textdiffview.native_handle(1, Release{count: count.clone()})
+ mut source := textdiffview.native_handle(2, Release{count: count.clone()})
+ mut clipboard := textdiffview.native_handle(3, Release{count: count.clone()})
+ weak_diff := diff.downgrade()
+ weak_source := source.downgrade()
+ weak_clipboard := clipboard.downgrade()
+ task := textdiffview.update_diff_buffer(&diff, &source, &clipboard)
+ assert source.get().id == 2
+ diff.drop(); source.drop(); clipboard.drop()
+ assert count.load() == 0
+ drop_owned(task)
+ assert count.load() == 3
+ assert weak_diff.upgrade() == none && weak_source.upgrade() == none && weak_clipboard.upgrade() == none
+}

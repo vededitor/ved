@@ -1,0 +1,15 @@
+// expect-error: use of moved value: `task`
+module main
+import textdiffview
+struct Release implements Drop, textdiffview.NativeRelease {}
+fn (mut _ Release) release(_ u64) {}
+fn (mut _ Release) drop() {}
+fn consume(task textdiffview.DiffUpdateTask) { drop_owned(task) }
+fn main() {
+ diff := textdiffview.native_handle(1, Release{})
+ source := textdiffview.native_handle(2, Release{})
+ clipboard := textdiffview.native_handle(3, Release{})
+ task := textdiffview.update_diff_buffer(&diff, &source, &clipboard)
+ consume(task)
+ consume(task)
+}

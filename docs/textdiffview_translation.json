@@ -1,0 +1,266 @@
+{
+  "rank": 395,
+  "source_path": "crates/git_ui/src/text_diff_view.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "106ff71b2a8642da9664a5a55d97b754ae6653ed",
+  "production_ranges": [
+    [
+      1,
+      466
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 45,
+      "rust": "open",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "open"
+      ],
+      "additional_targets": [
+        {
+          "file": "textdiffview/tasks.v",
+          "symbols": [
+            "OpenTask.poll",
+            "OpenTask.take_result"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 165,
+      "rust": "new",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "new_text_diff_view"
+      ],
+      "additional_targets": [
+        {
+          "file": "textdiffview/tasks.v",
+          "symbols": [
+            "RecalculateTask.poll"
+          ]
+        },
+        {
+          "file": "textdiffview/types.v",
+          "symbols": [
+            "SourceSubscription.apply"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 264,
+      "rust": "build_clipboard_buffer",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "build_clipboard_buffer"
+      ]
+    },
+    {
+      "source_line": 289,
+      "rust": "update_diff_buffer",
+      "file": "textdiffview/tasks.v",
+      "symbols": [
+        "update_diff_buffer",
+        "DiffUpdateTask.poll"
+      ]
+    },
+    {
+      "source_line": 316,
+      "rust": "focus_handle",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "source_line": 324,
+      "rust": "tab_icon",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "tab_icon"
+      ]
+    },
+    {
+      "source_line": 328,
+      "rust": "tab_content_text",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "tab_content_text"
+      ]
+    },
+    {
+      "source_line": 332,
+      "rust": "tab_tooltip_text",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "tab_tooltip_text"
+      ]
+    },
+    {
+      "source_line": 336,
+      "rust": "to_item_events",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "to_item_events"
+      ]
+    },
+    {
+      "source_line": 340,
+      "rust": "telemetry_event_text",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "telemetry_event_text"
+      ]
+    },
+    {
+      "source_line": 344,
+      "rust": "deactivated",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "deactivated"
+      ]
+    },
+    {
+      "source_line": 349,
+      "rust": "act_as_type",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "act_as_type"
+      ]
+    },
+    {
+      "source_line": 366,
+      "rust": "as_searchable",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "as_searchable"
+      ]
+    },
+    {
+      "source_line": 370,
+      "rust": "for_each_project_item",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "for_each_project_item"
+      ]
+    },
+    {
+      "source_line": 378,
+      "rust": "active_project_path",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "active_project_path"
+      ]
+    },
+    {
+      "source_line": 382,
+      "rust": "set_nav_history",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "set_nav_history"
+      ]
+    },
+    {
+      "source_line": 394,
+      "rust": "navigate",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "navigate"
+      ]
+    },
+    {
+      "source_line": 404,
+      "rust": "added_to_workspace",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "added_to_workspace"
+      ]
+    },
+    {
+      "source_line": 415,
+      "rust": "can_save",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "can_save"
+      ]
+    },
+    {
+      "source_line": 420,
+      "rust": "save",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "save"
+      ]
+    },
+    {
+      "source_line": 433,
+      "rust": "selection_location_text",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "selection_location_text"
+      ]
+    },
+    {
+      "source_line": 462,
+      "rust": "render",
+      "file": "textdiffview/view.v",
+      "symbols": [
+        "render"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! TextDiffView currently provides a UI for displaying differences between the clipboard and selected text.",
+      "file": "textdiffview/view.v"
+    },
+    {
+      "source_line": 416,
+      "text": "// The editor handles the new buffer, so delegate to it",
+      "file": "textdiffview/view.v"
+    },
+    {
+      "source_line": 427,
+      "text": "// Delegate saving to the editor, which manages the new buffer",
+      "file": "textdiffview/view.v"
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "license_source": "crates/git_ui/Cargo.toml",
+  "ownership": "Native entity identities use Arc, subscriptions and pending workspace updates use Weak, and open/update/recalculate suspension states own their entities, snapshots, base text, timers and native operation leases. Their Drop implementations release pending work. No caller or UI borrow crosses a suspension.",
+  "placeholders": "Host requires the missing native buffer/snapshot/diff/GPUI/editor/workspace/watch/timer services. All selection expansion, clipboard construction sequencing, rebasing, title construction, debounce control flow and item delegation are implemented locally. The adapter must retain consumed tasks and native values and register readiness for pending poll operations.",
+  "validation_status": "passed",
+  "validation": {
+    "compiler_version": "V 0.5.2 929a437",
+    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "compiler_modified": false,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache"
+    ],
+    "all_production_declarations": {
+      "passed": true,
+      "additional_flags": [
+        "-no-skip-unused",
+        "-shared"
+      ]
+    },
+    "behavior_test_functions": 17,
+    "behavior_tests_passed": true,
+    "ownership_negative_fixtures": 2,
+    "ownership_positive_fixtures": 1,
+    "ownership_fixtures_passed": true,
+    "source_and_comment_audit_passed": true,
+    "asan_ubsan_passed": true,
+    "asan_options": "detect_leaks=0"
+  }
+}

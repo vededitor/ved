@@ -1,0 +1,12 @@
+// expect-error: use of moved value: `data.clipboard_text`
+module main
+import textdiffview
+struct Release implements Drop, textdiffview.NativeRelease {}
+fn (mut _ Release) release(_ u64) {}
+fn (mut _ Release) drop() {}
+fn consume(data textdiffview.DiffClipboardData) { drop_owned(data) }
+fn main() {
+ data := textdiffview.DiffClipboardData{editor: textdiffview.native_handle(1, Release{}), clipboard_text: 'clipboard'.to_owned()}
+ consume(data)
+ println(data.clipboard_text)
+}
