@@ -1,0 +1,8 @@
+module main
+import multiworkspace as m
+fn main() {
+ resource := m.native(m.NativeResource{id: 7,kind:'sidebar'.clone()})
+ owner := m.sidebar_handle(resource,m.backend(m.Backend{}),m.SidebarCallbacks{},1)
+ println(resource.resource().id) // expected-error: use of moved value
+ println(owner.entity_id())
+}

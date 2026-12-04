@@ -1,0 +1,28 @@
+module main
+import multiworkspace as m
+#flag -I @VMODROOT/multiworkspace
+#include "fixture.h"
+fn C.mw_reset()
+fn C.mw_create(&char)int
+fn C.mw_release(int)
+fn C.mw_created_count()int
+fn C.mw_released_count()int
+fn release(resource &m.NativeResource){C.mw_release(int(resource.id))}
+fn main(){
+ C.mw_reset()
+ name:='sidebar'.clone()
+ mut original:=m.native(m.NativeResource{id:u64(C.mw_create(name.str)),kind:name.clone(),release:release})
+ mut host:=m.backend(m.Backend{})
+ mut sidebar:=m.sidebar_handle(original.clone(),host.clone(),m.SidebarCallbacks{},1)
+ mut weak:=original.downgrade()
+ assert original.strong_count()==2
+ original.drop()
+ assert sidebar.entity_id()==1
+ mut view:=sidebar.to_any()
+ sidebar.drop()
+ assert view.resource().id==1
+ view.drop()
+ if upgraded:=weak.upgrade(){mut unexpected:=upgraded;unexpected.drop();assert false}
+ weak.drop();host.drop()
+ assert C.mw_created_count()==1&&C.mw_released_count()==1
+}

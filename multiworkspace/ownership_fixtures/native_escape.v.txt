@@ -1,0 +1,7 @@
+module main
+import multiworkspace as m
+fn escaped() &m.NativeResource {
+ resource := m.native(m.NativeResource{id: 7,kind:'sidebar'.clone()})
+ return resource.resource() // expected-error: cannot return
+}
+fn main() { println(escaped().id) }
