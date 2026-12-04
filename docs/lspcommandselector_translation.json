@@ -258,6 +258,7 @@
     "Native closures are represented by owning interfaces requiring explicit Drop. Final Arc release invokes release and then destroys the environment.",
     "The opened-server Option is normalized into an owned array plus an explicit presence flag, preserving Some(empty) and avoiding repeated owning Option-field extraction while traversing the iterator.",
     "Command normalization borrows and clones immutable text values before sorting; constructor input still has consuming ownership.",
-    "The imported positive control binds upgraded Arc values in a helper scope so temporary Option comparison does not retain an untracked strong owner. Native Weak storage in the test adapter is a single-slot owning array, with explicit clone on extraction."
+    "The imported positive control binds upgraded Arc values in a helper scope so temporary Option comparison does not retain an untracked strong owner. Native Weak storage in the test adapter is a single-slot owning array, with explicit clone on extraction.",
+    "Dismissal explicitly releases its successful Weak-upgrade selector guard. Exact selector/picker counts after match and execution completion, including identity mismatch, verify that these synchronous callbacks retain no extra native owner."
   ]
 }

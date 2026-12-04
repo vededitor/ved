@@ -458,6 +458,7 @@ fn test_empty_match_task_retains_candidates_then_releases_them() {
 	completion := complete_match_task(mut task) or { panic('missing') }
 	assert d.candidates.strong_count() == 1
 	finish_matches(mut d, &picker, completion, mut host)
+	assert picker.strong_count() == 1
 	assert d.matches.len == 2 && d.matches[1].candidate_id == 1
 	assert d.matches[0].positions.len == 0 && d.matches[0].score == 0
 	assert d.selected == 0 && host.resets == 1 && host.notified == 1 && host.fuzzy_calls == 0
@@ -475,6 +476,7 @@ fn test_fuzzy_task_parameters_cancellation_and_identity_guard() {
 	completion := complete_match_task(mut task) or { panic('missing') }
 	assert host.match_drops.load() == 1 && d.candidates.strong_count() == 1
 	finish_matches(mut d, &other, completion, mut host)
+	assert picker.strong_count() == 1 && other.strong_count() == 1
 	assert host.notified == 0 && d.matches.len == 0
 	mut cancelled := d.update_matches('x'.to_owned(), &picker, mut host)
 	assert d.candidates.strong_count() == 2
@@ -520,6 +522,7 @@ fn test_success_completion_logs_unlocks_notifies_and_dismisses_in_order() {
 	completion := complete_execution_task(mut task, mut host) or { panic('missing') }
 	assert host.execute_drops.load() == 1
 	finish_execution(mut d, &picker, completion, mut host)
+	assert picker.strong_count() == 1 && selector.strong_count() == 1
 	assert host.logs == ['LSP command beta returned {"ok":true}']
 	assert host.read_only == [true, false] && !d.is_executing() && d.can_select(0)
 	assert host.order == ['lock', 'notify', 'unlock', 'notify', 'dismiss']

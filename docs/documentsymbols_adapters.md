@@ -42,3 +42,7 @@ V_COMPILER="$PWD/build/toolchain/v/v" \
 Validation uses V 0.5.2 `929a437`, full source revision `929a437f0278ec29a60348bfc04f629b09c28b30`, with `-ownership -enable-globals -no-parallel -cc gcc -gc none -nocache`. Production adds `-no-skip-unused -shared`. The focused checks cover the exact source map/comment ledger, all declarations, 16 behavior groups, two rejected move controls, and one importing positive control that observes native capture lifetime and exact destruction. The behavior executable also passes AddressSanitizer and UndefinedBehaviorSanitizer with `ASAN_OPTIONS=detect_leaks=0`; native capture release and Weak expiry assertions remain active.
 
 `documentsymbols.Anchor{}` is a public scalar value suitable for the combined link smoke test.
+
+## Completion guard regression checks
+
+The outline refresh branch explicitly releases its successful Weak-upgrade guard. Exact editor/project strong-count assertions exposed missing inferred cleanup at that branch and verify that the continuation retains no strong editor owner. The focused ownership gate passes with these assertions enabled.

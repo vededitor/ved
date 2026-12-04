@@ -399,12 +399,15 @@ fn test_refresh_awaits_both_operations_and_applies_before_outline_completion() {
 	control.get().timer_ready.store(true)
 	assert task.poll(mut host) == none
 	assert control.get().timer_drops.load() == 1 && control.get().fetch_count.load() == 1
+	assert editor.projects[0].strong_count() == 1
 	control.get().request_ready.store(true)
 	update := task.poll(mut host) or { panic('missing update') }
 	assert task.is_done() && outline.poll(&editor) == none
 	assert apply_refresh(update, mut editor, mut host)
+	assert editor.identity.strong_count() == 1
 	assert control.get().request_drops.load() == 1 && control.get().notify_count.load() == 1
 	result := outline.poll(&editor) or { panic('refresh completion not signalled') }
+	assert editor.identity.strong_count() == 1
 	assert result.items.len == 1 && result.items[0].highlight_ranges[0].style.id == 1100
 	assert outline.is_done() && outline.poll(&editor) == none
 }

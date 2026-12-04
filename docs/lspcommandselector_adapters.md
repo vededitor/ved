@@ -33,3 +33,7 @@ V_COMPILER="$PWD/build/toolchain/v/v" python3 scripts/validate_top400_batch4.py 
 ```
 
 The gate audits the exact pinned source, compiles every production declaration with ownership enabled, runs focused branch/lifetime tests, checks a precise moved-command diagnostic, and runs an imported native-capture ownership control. The final focused gate passed on unmodified V 0.5.2, revision `929a437f0278ec29a60348bfc04f629b09c28b30`: 24 functions, zero source comment tokens, 12 behavior groups, one negative and one imported positive control. ASan and UBSan also passed with `ASAN_OPTIONS=detect_leaks=0`. Native GUI/LSP services are represented by observable fixtures; a linked production GUI adapter is not supplied by this standalone source translation.
+
+## Completion guard regression checks
+
+Dismissal explicitly releases its successful Weak-upgrade selector guard. Exact selector/picker counts after match and execution completion, including identity mismatch, verify that these synchronous callbacks retain no extra native owner. The focused ownership gate passes with these assertions enabled.

@@ -186,7 +186,10 @@ pub fn (mut delegate Delegate) confirm(picker &arc.Arc[NativeHandle], mut host H
 }
 
 pub fn (delegate &Delegate) dismissed(mut host Host) {
-	if selector := delegate.selector.upgrade() { host.emit_dismiss(selector.get().id) }
+	if mut selector := delegate.selector.upgrade() {
+		host.emit_dismiss(selector.get().id)
+		selector.drop()
+	}
 }
 
 pub fn (delegate &Delegate) selected_index() int { return delegate.selected }

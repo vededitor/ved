@@ -31,7 +31,8 @@ pub fn (mut task OutlineTask) poll(editor ?&Editor) ?SymbolItems {
 		.refresh {
 			if task.waiting.len > 0 && !task.waiting[0].is_ready() { return none }
 			task.stage = .done
-			guard := task.editors[0].upgrade() or { return SymbolItems{} }
+			mut guard := task.editors[0].upgrade() or { return SymbolItems{} }
+			defer { guard.drop() }
 			active := editor or { return SymbolItems{} }
 			if !arc.ptr_eq(&guard, &active.identity) { return SymbolItems{} }
 			return active.symbols_for(task.buffer_id)
