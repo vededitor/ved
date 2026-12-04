@@ -47,14 +47,14 @@ fn fixture_resource(number int) NativeResource {
 
 fn fixture_cancel(resource &NativeResource) { fixture_cancels[int(resource.context)]++ }
 
-fn fixture_poll(resource &NativeResource, kind TaskKind) !TaskPoll {
+fn fixture_poll(resource &NativeResource, _ TaskKind) !TaskPoll {
 	number := int(resource.context)
 	fixture_polls[number]++
 	if fixture_polls[number] == 1 { return TaskPoll{} }
 	return TaskPoll{ ready: [TaskResolution{ values: [TaskValue(Done{})] }] }
 }
 
-fn fixture_query(handle &SharedHandle, operation Operation, request &NativeRequest, app &App) !NativeReply {
+fn fixture_query(handle &SharedHandle, operation Operation, request &NativeRequest, _ &App) !NativeReply {
 	_ = handle.context().borrow[FixturePayload]()!
 	fixture_calls[operation] = (fixture_calls[operation] or { 0 }) + 1
 	match operation {
@@ -79,10 +79,12 @@ fn fixture_query(handle &SharedHandle, operation Operation, request &NativeReque
 		.client_new_id { return NativeReply{ texts: [shared_text('custom-client-id'.clone())] } }
 		.current_mode { return NativeReply{ texts: [shared_text('plan'.clone())] } }
 		.all_modes {
-			return NativeReply{ modes: [
-				SessionConfigSelectOption{ id: shared_text('plan'.clone()), name: shared_text('Plan'.clone()) },
-				SessionConfigSelectOption{ id: shared_text('act'.clone()), name: shared_text('Act'.clone()) },
-			] }
+			return NativeReply{
+				modes: [
+					SessionConfigSelectOption{ id: shared_text('plan'.clone()), name: shared_text('Plan'.clone()) },
+					SessionConfigSelectOption{ id: shared_text('act'.clone()), name: shared_text('Act'.clone()) },
+				]
+			}
 		}
 		.config_options {
 			return NativeReply{ config_options: [SessionConfigOption{ id: shared_text('mode'.clone()), json: JsonValue{ text: '{"value":"plan"}'.clone() } }] }
@@ -117,7 +119,7 @@ fn fixture_task_kind(operation Operation) TaskKind {
 	}
 }
 
-fn fixture_task(handle SharedHandle, operation Operation, request NativeRequest, app &App) !Task {
+fn fixture_task(handle SharedHandle, operation Operation, request NativeRequest, _ &App) !Task {
 	defer { drop_owned(request) }
 	_ = handle.context().borrow[FixturePayload]()!
 	fixture_calls[operation] = (fixture_calls[operation] or { 0 }) + 1
@@ -138,7 +140,7 @@ fn fixture_task(handle SharedHandle, operation Operation, request NativeRequest,
 	return pending_task(fixture_task_kind(operation), fixture_resource(number), [handle], fixture_poll, fixture_cancel)
 }
 
-fn fixture_notify(handle &SharedHandle, operation Operation, request &NativeRequest, app &App) ! {
+fn fixture_notify(handle &SharedHandle, operation Operation, request &NativeRequest, _ &App) ! {
 	_ = handle.context().borrow[FixturePayload]()!
 	fixture_calls[operation] = (fixture_calls[operation] or { 0 }) + 1
 	if operation == .validate_prompt_content && request.content.len > 1 {
@@ -580,7 +582,7 @@ fn fixture_parse_timestamp(value &string) !Timestamp {
 	}
 }
 
-fn fixture_metadata(version ProtocolVersion, patch &MetadataPatch, mut stored []Metadata) !bool {
+fn fixture_metadata(version ProtocolVersion, patch &MetadataPatch, mut _ []Metadata) !bool {
 	fixture_metadata_calls++
 	fixture_metadata_version = version
 	fixture_metadata_state = patch.state
@@ -633,10 +635,13 @@ fn test_session_updates_distinguish_missing_null_equal_invalid_and_wire_provenan
 }
 
 fn fixture_protocol_error(kind ErrorKind, message string, code int) AgentError {
-	return AgentError{ frames: [
-		ErrorFrame{ kind: .other_context, message: 'transport context'.clone() },
-		ErrorFrame{ kind: kind, code: code, message: message, data: [JsonValue{ text: '{"n":9007199254740993}'.clone() }] },
-	], codes: ProtocolErrorCodes{ auth_required: -42, auth_required_display: 'SDK auth'.clone() } }
+	return AgentError{
+		frames: [
+			ErrorFrame{ kind: .other_context, message: 'transport context'.clone() },
+			ErrorFrame{ kind: kind, code: code, message: message, data: [JsonValue{ text: '{"n":9007199254740993}'.clone() }] },
+		]
+		codes:  ProtocolErrorCodes{ auth_required: -42, auth_required_display: 'SDK auth'.clone() }
+	}
 }
 
 fn test_protocol_errors_borrow_payload_keep_context_and_obey_sdk_precedence() {
@@ -652,11 +657,13 @@ fn test_protocol_errors_borrow_payload_keep_context_and_obey_sdk_precedence() {
 		drop_owned(auth)
 		drop_owned(err)
 	}
-	mixed := AgentError{ frames: [
-		ErrorFrame{ kind: .v2_protocol, code: 2, message: 'v2'.clone() },
-		ErrorFrame{ kind: .v1_protocol, code: 1, message: 'v1'.clone() },
-		ErrorFrame{ kind: .legacy_protocol, code: 0, message: 'legacy'.clone() },
-	] }
+	mixed := AgentError{
+		frames: [
+			ErrorFrame{ kind: .v2_protocol, code: 2, message: 'v2'.clone() },
+			ErrorFrame{ kind: .v1_protocol, code: 1, message: 'v1'.clone() },
+			ErrorFrame{ kind: .legacy_protocol, code: 0, message: 'legacy'.clone() },
+		]
+	}
 	chosen := protocol_error_from_error(&mixed) or { panic('mixed missing') }
 	assert chosen.code == 0 && *chosen.message == 'legacy'
 	drop_owned(mixed)
@@ -669,10 +676,13 @@ fn test_protocol_errors_borrow_payload_keep_context_and_obey_sdk_precedence() {
 }
 
 fn test_auth_required_prefers_direct_error_and_custom_description() {
-	direct := AgentError{ frames: [
-		ErrorFrame{ kind: .v2_protocol, code: -42, message: 'other'.clone() },
-		ErrorFrame{ kind: .auth_required, description: ['reconnect'.clone()] },
-	], codes: ProtocolErrorCodes{ auth_required: -42, auth_required_display: 'SDK auth'.clone() } }
+	direct := AgentError{
+		frames: [
+			ErrorFrame{ kind: .v2_protocol, code: -42, message: 'other'.clone() },
+			ErrorFrame{ kind: .auth_required, description: ['reconnect'.clone()] },
+		]
+		codes:  ProtocolErrorCodes{ auth_required: -42, auth_required_display: 'SDK auth'.clone() }
+	}
 	auth := auth_required_from_error(&direct) or { panic('direct missing') }
 	assert auth.description == ['reconnect']
 	drop_owned(auth)
@@ -790,11 +800,13 @@ fn fixture_choice(patterns []string) PermissionOptionChoice {
 }
 
 fn test_permission_flat_lookup_and_kind_selection_borrow_the_first_option() {
-	options := PermissionOptions{ options: [
-		fixture_permission('same'.clone(), 'first'.clone(), .allow_once),
-		fixture_permission('same'.clone(), 'second'.clone(), .reject_once),
-		fixture_permission('deny'.clone(), 'third'.clone(), .reject_once),
-	] }
+	options := PermissionOptions{
+		options: [
+			fixture_permission('same'.clone(), 'first'.clone(), .allow_once),
+			fixture_permission('same'.clone(), 'second'.clone(), .reject_once),
+			fixture_permission('deny'.clone(), 'third'.clone(), .reject_once),
+		]
+	}
 	id := shared_text('same'.clone())
 	first := options.option_for_id(&id) or { panic('id missing') }
 	assert *first.name.as_str() == 'first'
@@ -860,11 +872,16 @@ fn test_permission_choices_preserve_subpatterns_and_allow_first_lookup() {
 }
 
 fn test_checked_permission_patterns_use_source_order_and_first_choice() {
-	options := PermissionOptions{ kind: .dropdown_with_patterns, choices: [
-		fixture_choice([]string{}),
-		PermissionOptionChoice{ allow: fixture_permission('ignored'.clone(), 'ignored'.clone(), .allow_once), deny: fixture_permission('ignored-deny'.clone(), 'ignored'.clone(), .reject_always) },
-	], patterns: [PermissionPattern{ pattern: 'zero'.clone() },
-		PermissionPattern{ pattern: 'one'.clone() }, PermissionPattern{ pattern: 'two'.clone() }], tool_name: 'terminal'.clone() }
+	options := PermissionOptions{
+		kind:      .dropdown_with_patterns
+		choices:   [
+			fixture_choice([]string{}),
+			PermissionOptionChoice{ allow: fixture_permission('ignored'.clone(), 'ignored'.clone(), .allow_once), deny: fixture_permission('ignored-deny'.clone(), 'ignored'.clone(), .reject_always) },
+		]
+		patterns:  [PermissionPattern{ pattern: 'zero'.clone() },
+			PermissionPattern{ pattern: 'one'.clone() }, PermissionPattern{ pattern: 'two'.clone() }]
+		tool_name: 'terminal'.clone()
+	}
 	selected := options.build_outcome_for_checked_patterns([u64(2), 0, 2, 99], true) or { panic('patterns missing') }
 	assert *selected.option_id.as_str() == 'allow' && selected.kind == .allow_always
 	assert selected.terminal[0].patterns == ['zero', 'two']
@@ -985,10 +1002,16 @@ fn test_task_completions_destroy_nested_native_and_shared_payloads() {
 	drop_owned(result)
 	assert text.strong_count() == 1
 	drop_owned(text)
-	mut receipt := ReceiptSubmission{ task: ready_resolution(.receipt, TaskResolution{ errors: [AgentError{ frames: [
-		ErrorFrame{ kind: .other_context, message: 'publishing owner'.clone() },
-		ErrorFrame{ kind: .submission_disconnected, message: 'transport lost'.clone() },
-	] }] }) }
+	mut receipt := ReceiptSubmission{
+		task: ready_resolution(.receipt, TaskResolution{
+			errors: [AgentError{
+				frames: [
+					ErrorFrame{ kind: .other_context, message: 'publishing owner'.clone() },
+					ErrorFrame{ kind: .submission_disconnected, message: 'transport lost'.clone() },
+				]
+			}]
+		})
+	}
 	resolution := receipt.task.take_result() or { panic(err) }
 	assert !resolution.succeeded()
 	assert resolution.errors[0].contains(.submission_disconnected)

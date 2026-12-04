@@ -173,20 +173,24 @@ pub fn (connection &AgentConnection) cancel_tool_call(session_id &SharedText, to
 	if !connection.handle.overrides(.cancel_tool_call) {
 		return ready_error(.unit, 'Cancelling tool calls is not supported')
 	}
-	return invoke_task(connection.handle.clone(), .cancel_tool_call, NativeRequest{ texts: [
-		session_id.clone(),
-		tool_call_id.clone(),
-	] }, .unit, app)
+	return invoke_task(connection.handle.clone(), .cancel_tool_call, NativeRequest{
+		texts: [
+			session_id.clone(),
+			tool_call_id.clone(),
+		]
+	}, .unit, app)
 }
 
 pub fn (connection &AgentConnection) cancel_terminal(session_id &SharedText, terminal_id &SharedText, app &App) Task {
 	if !connection.handle.overrides(.cancel_terminal) {
 		return ready_error(.unit, 'Cancelling terminals is not supported')
 	}
-	return invoke_task(connection.handle.clone(), .cancel_terminal, NativeRequest{ texts: [
-		session_id.clone(),
-		terminal_id.clone(),
-	] }, .unit, app)
+	return invoke_task(connection.handle.clone(), .cancel_terminal, NativeRequest{
+		texts: [
+			session_id.clone(),
+			terminal_id.clone(),
+		]
+	}, .unit, app)
 }
 
 pub fn (connection &AgentConnection) client_user_message_ids(app &App) []AgentSessionClientUserMessageIds {

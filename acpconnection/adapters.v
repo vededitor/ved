@@ -119,11 +119,11 @@ pub:
 	notify                 fn (&SharedHandle, Operation, &NativeRequest, &App) !            = missing_notify
 }
 
-fn missing_query(handle &SharedHandle, operation Operation, request &NativeRequest, app &App) !NativeReply {
+fn missing_query(_ &SharedHandle, operation Operation, _ &NativeRequest, _ &App) !NativeReply {
 	return error('Missing dependency: Agent capability query ${operation}')
 }
 
-fn missing_agent_task(handle SharedHandle, operation Operation, request NativeRequest, app &App) !Task {
+fn missing_agent_task(handle SharedHandle, operation Operation, request NativeRequest, _ &App) !Task {
 	defer {
 		drop_owned(handle)
 		drop_owned(request)
@@ -131,7 +131,7 @@ fn missing_agent_task(handle SharedHandle, operation Operation, request NativeRe
 	return error('Missing dependency: Agent capability task ${operation}')
 }
 
-fn missing_notify(handle &SharedHandle, operation Operation, request &NativeRequest, app &App) ! {
+fn missing_notify(_ &SharedHandle, operation Operation, _ &NativeRequest, _ &App) ! {
 	return error('Missing dependency: Agent capability operation ${operation}')
 }
 

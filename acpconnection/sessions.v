@@ -68,11 +68,14 @@ pub fn session_info_update_from_v1(update SessionInfoUpdateV1) AgentSessionInfoU
 		version:    .v1
 		title:      update.title
 		updated_at: update.updated_at
-		meta:       MetadataPatch{ state: if update.meta.len == 0 {
-			PatchState.undefined
-		} else {
-			PatchState.value
-		}, values: update.meta }
+		meta:       MetadataPatch{
+			state:  if update.meta.len == 0 {
+				PatchState.undefined
+			} else {
+				PatchState.value
+			}
+			values: update.meta
+		}
 	}
 }
 
@@ -104,11 +107,11 @@ pub:
 	warn           fn (&string) = default_warn
 }
 
-fn missing_rfc3339(value &string) !Timestamp {
+fn missing_rfc3339(_ &string) !Timestamp {
 	return error('Missing dependency: chrono::DateTime::parse_from_rfc3339')
 }
 
-fn missing_metadata_update(version ProtocolVersion, patch &MetadataPatch, mut stored []Metadata) !bool {
+fn missing_metadata_update(_ ProtocolVersion, _ &MetadataPatch, mut _ []Metadata) !bool {
 	return error('Missing dependency: acp_thread::MetadataUpdate::apply')
 }
 

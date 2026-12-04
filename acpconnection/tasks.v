@@ -80,11 +80,11 @@ mut:
 	released  bool
 }
 
-fn missing_task_poll(resource &NativeResource, kind TaskKind) !TaskPoll {
+fn missing_task_poll(_ &NativeResource, _ TaskKind) !TaskPoll {
 	return error('Missing dependency: gpui::Task executor')
 }
 
-fn ignore_task_cancel(resource &NativeResource) {}
+fn ignore_task_cancel(_ &NativeResource) {}
 
 pub fn ready_error(kind TaskKind, message string) Task {
 	return ready_resolution(kind, TaskResolution{ errors: [message_error(message)] })
