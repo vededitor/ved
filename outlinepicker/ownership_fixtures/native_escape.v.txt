@@ -1,0 +1,11 @@
+// expect-error: cannot return a reference to local storage
+module main
+import outlinepicker
+import sync.arc
+struct Release {}
+fn (mut release Release) release(_ u64) {}
+fn escape() &outlinepicker.NativeHandle {
+	handle := outlinepicker.new_native_handle(1, Release{})
+	return handle.get()
+}
+fn main() { println(escape().id) }

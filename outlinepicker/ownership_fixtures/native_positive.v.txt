@@ -1,0 +1,16 @@
+module main
+import outlinepicker
+import sync.arc
+struct Release {}
+fn (mut release Release) release(_ u64) {}
+fn make_weak() arc.Weak[outlinepicker.NativeHandle] {
+	handle := outlinepicker.new_native_handle(1, Release{})
+	shared_handle := handle.clone()
+	assert shared_handle.get().id == 1
+	assert handle.strong_count() == 2
+	return handle.downgrade()
+}
+fn main() {
+	weak := make_weak()
+	assert weak.upgrade() == none
+}

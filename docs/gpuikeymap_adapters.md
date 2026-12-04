@@ -8,6 +8,8 @@ Bindings and indices are owned. Immutable methods borrow the map; public binding
 
 Missing sibling services are four typed callbacks on `KeymapAdapters`: key equivalence, action equality, predicate depth, and predicate superset. Their defaults panic with a precise missing-adapter message. A native bridge must supply canonical identity/payload carriers and callbacks; no successful native dispatch is simulated by a placeholder. Core keymap logic is implemented here.
 
+Those four function hooks are stateless, noncapturing external entry points. Captured native resources must have explicit owning carriers; ordinary raw V function values do not provide the captured-owner destruction required by this port on the recorded compiler revision.
+
 Action queries materialize scalar indices instead of exposing a lazy Rust iterator. The referenced bindings remain borrowed and ordered. Pending structural keystroke sequences use a collision-free length-prefixed hash key rather than a quadratic array search.
 
 Eleven focused behavior groups cover ordering, versions, null source metadata, targeted Unbind, context depth, shared predicate ownership, pending cancellation, typed-prefix preservation, final predicate release, shared action-input metadata through every returned-binding route, and repeated context filtering without consuming the predicate. Two ownership rejection fixtures cover a moved keymap and escaping borrowed bindings; a positive control checks borrowed reuse.

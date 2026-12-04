@@ -1,0 +1,13 @@
+module main
+import gpuianimation
+fn read(animation &gpuianimation.Animation) bool { return animation.oneshot }
+fn main() {
+	animation := gpuianimation.new_animation(gpuianimation.duration_ns(10))
+	cloned := animation.clone()
+	assert read(&animation)
+	assert read(&cloned)
+	repeating := animation.repeat()
+	assert !read(&repeating)
+	assert read(&cloned)
+}
+

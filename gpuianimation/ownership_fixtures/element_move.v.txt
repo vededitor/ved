@@ -1,0 +1,12 @@
+// expect-error: use of moved value
+module main
+import gpuianimation
+struct Animator {}
+fn (_ Animator) animate(element gpuianimation.Element, _ f32) gpuianimation.Element { return element }
+fn main() {
+	element := gpuianimation.Element{payload: 'owned'.to_owned()}
+	wrapper := gpuianimation.with_animation(element, 'id', gpuianimation.new_animation(gpuianimation.duration_ns(10)), Animator{})
+	println(wrapper.id())
+	println(element.payload)
+}
+

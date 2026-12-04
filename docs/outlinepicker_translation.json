@@ -1,0 +1,271 @@
+{
+  "rank": 320,
+  "source_path": "crates/outline/src/outline.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "4151fb555a4c805fb8f5da24d521e50a9df46030",
+  "production_ranges": [
+    [
+      1,
+      487
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 18,
+      "rust": "init",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "init",
+        "dispatch_global_toggle"
+      ]
+    },
+    {
+      "source_line": 31,
+      "rust": "toggle",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "toggle",
+        "complete_toggle"
+      ]
+    },
+    {
+      "source_line": 72,
+      "rust": "outline_for_editor",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "outline_for_editor",
+        "complete_outline",
+        "anchor_range"
+      ]
+    },
+    {
+      "source_line": 120,
+      "rust": "focus_handle",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "source_line": 127,
+      "rust": "on_before_dismiss",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "on_before_dismiss"
+      ]
+    },
+    {
+      "source_line": 140,
+      "rust": "render",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "render",
+        "on_toggle"
+      ]
+    },
+    {
+      "source_line": 156,
+      "rust": "register",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "register_editor",
+        "invoke"
+      ]
+    },
+    {
+      "source_line": 169,
+      "rust": "new",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "new_view"
+      ]
+    },
+    {
+      "source_line": 207,
+      "rust": "new",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "new_delegate"
+      ]
+    },
+    {
+      "source_line": 224,
+      "rust": "restore_active_editor",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "restore_active_editor"
+      ]
+    },
+    {
+      "source_line": 233,
+      "rust": "set_selected_index",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "set_selected_index"
+      ]
+    },
+    {
+      "source_line": 270,
+      "rust": "name",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "source_line": 274,
+      "rust": "placeholder_text",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "placeholder_text"
+      ]
+    },
+    {
+      "source_line": 278,
+      "rust": "match_count",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "match_count"
+      ]
+    },
+    {
+      "source_line": 282,
+      "rust": "selected_index",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "selected_index"
+      ]
+    },
+    {
+      "source_line": 286,
+      "rust": "can_select",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "can_select"
+      ]
+    },
+    {
+      "source_line": 290,
+      "rust": "set_selected_index",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "select_match"
+      ]
+    },
+    {
+      "source_line": 299,
+      "rust": "try_get_preview_data_for_match",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "try_get_preview_data_for_match"
+      ]
+    },
+    {
+      "source_line": 323,
+      "rust": "update_matches",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "update_matches",
+        "complete_match_task",
+        "finish_update",
+        "await_matches",
+        "total_score_compare"
+      ]
+    },
+    {
+      "source_line": 402,
+      "rust": "confirm",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "confirm"
+      ]
+    },
+    {
+      "source_line": 430,
+      "rust": "dismissed",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "dismissed"
+      ]
+    },
+    {
+      "source_line": 437,
+      "rust": "render_match",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "render_match"
+      ]
+    },
+    {
+      "source_line": 463,
+      "rust": "render_item",
+      "file": "outlinepicker/outline.v",
+      "symbols": [
+        "render_item"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 147,
+      "text": "// When outline::Toggle is triggered while the outline is open, dismiss it"
+    }
+  ],
+  "ownership": {
+    "views": "Strong Arc leases retain native editor, workspace, project, picker, focus handle, view and immutable Outline data. Registered editor actions retain Weak editor leases; search completion targets a Weak picker lease. Outline-view dismissal retains its separate Weak view lease.",
+    "native_release": "NativeHandle implements Drop: final Arc release drains its single owning NativeRelease interface, invokes release(id) once, and explicitly drop_owned destroys that context and its captures. No capturing raw fn pointer is stored.",
+    "tasks": "OutlineTask retains its snapshot and pending native outline task. ToggleTask retains workspace/editor leases. MatchTask owns an OutlineSearchTask that owns the query and cloned outline Arc; worker completion awaits without a delegate borrow, then returns MatchCompletion for the later Weak-picker-gated UI update. Dropping a pending task cancels and releases its native search captures.",
+    "borrowed_reads": "Queries borrow immutable outline data; rendered text/styles clone where Rust clones them. Optional Arc/Weak fields are read through direct smart casts. Placeholder text returns Arc[string] and focus returns a native Arc lease."
+  },
+  "placeholders": [
+    {
+      "symbol": "Host",
+      "contract": "Typed native boundary for GPUI/editor/workspace/picker services, editor downcast, outline search launch and highlight combination. Installs the translated EditorObserver and GlobalToggleAction values. No default success implementation."
+    },
+    {
+      "symbol": "OutlineSourceTask / OutlineSearchTask",
+      "contract": "Concrete native tasks own cancellation and release. Search construction is nonblocking; await methods suspend/resume a worker independently of the UI delegate. Native picker replacement must drop the preceding MatchTask just as the Rust picker drops its pending task."
+    },
+    {
+      "symbol": "NativeRelease",
+      "contract": "Typed owning release context; release(id) runs once before the context and all captured owners are explicitly destroyed."
+    },
+    {
+      "symbol": "NativeHandle, Snapshot, Anchor and render carriers",
+      "contract": "Complete native identities/data come from the adapter. Retained entities cross the boundary as owning Arc leases; operation arguments use IDs only while the module retains those leases."
+    }
+  ],
+  "adaptations": [
+    "Rust asynchronous closures become owned task values and named worker/UI continuations. No mutable delegate borrow is held while native search awaits. Pending native task destruction carries cancellation.",
+    "Native picker creation binds the returned Weak picker lease into the delegate before exposing update_matches. Search completion gates on that picker; dismiss gates on the outline view.",
+    "Native adapter retains the V delegate with the native picker and invokes typed observer/global/editor action objects. The translated global action performs the editor downcast branch.",
+    "One-shot outline and search completion mutably drain their unique task owners and reject repeated completion, avoiding partial moves of nested owning interfaces.",
+    "Native schedulers own one-shot tasks, call the mutable worker continuation, then release the completed task. Replacing a pending search must drop that task before scheduling the replacement."
+  ],
+  "validation": {
+    "status": "passed locally with latest unmodified upstream V",
+    "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc gcc",
+      "-gc none",
+      "-nocache"
+    ],
+    "behavior_groups": 12,
+    "negative_fixtures": 2,
+    "positive_fixtures": 1,
+    "sanitizers": "All 12 behavior groups passed with AddressSanitizer and UndefinedBehaviorSanitizer; leak detection disabled",
+    "production_build": "all declarations compiled with -no-skip-unused -shared",
+    "source_audit": {
+      "functions": 23,
+      "comments": 1
+    },
+    "ownership_rejections": [
+      "use of moved value",
+      "cannot return a reference to local storage"
+    ]
+  }
+}

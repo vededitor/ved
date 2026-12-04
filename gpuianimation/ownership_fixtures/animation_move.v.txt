@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import gpuianimation
+fn main() {
+	animation := gpuianimation.new_animation(gpuianimation.duration_ns(10))
+	repeating := animation.repeat()
+	println(repeating.oneshot)
+	println(animation.oneshot)
+}
+
