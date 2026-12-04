@@ -167,8 +167,8 @@ pub fn (mut vim Vim) other_end_row_aware(host &Host) {
 	if !vim.editor.available { return }
 	mut selections := vim.editor.selections.clone()
 	for mut selection in selections { selection.reversed = !selection.reversed }
-	if vim.mode == .visual_block { selections.reverse_in_place() }
 	host.select(mut vim.editor, selections, false)
+	if vim.mode == .visual_block { host.reverse_selections(mut vim.editor) }
 }
 
 fn min_int(a int, b int) int { return if a < b { a } else { b } }

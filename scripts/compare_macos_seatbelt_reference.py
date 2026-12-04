@@ -39,6 +39,7 @@ CASES = [
     {"names": [".envrc", "E.n[v]+(x)?$^|{}\\é"], "protected": ["/project/a/b", "/project/a-/c"]},
     {"writable": ["/project//./src/", "/project"], "allow": ["/project/src", "/project/src"], "disallow": ["/project"]},
     {"protected": ["foo/bar/baz", "./foo/bar", "/absolute//./path/leaf", "single"]},
+    {"protected": ["./a/b", "../b/c", "!normal/sub/leaf", "/absolute/../b/leaf"]},
     {"writable": ["/tmp/a\nb", '/tmp/"quoted"\\name'], "protected": ["/tmp/a\nb/private"]},
 ]
 

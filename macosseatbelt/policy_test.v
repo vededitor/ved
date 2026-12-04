@@ -134,6 +134,11 @@ fn test_path_component_semantics_and_escaping() {
     if _ := escape_sandbox_path(&invalid) {
         assert false, 'invalid UTF-8 was accepted'
     }
+    incomplete := [u8(226), 130].bytestr()
+    broken := [u8(240), 144, 40, 188].bytestr()
+    assert display_path(&invalid) == '�'
+    assert display_path(&incomplete) == '�'
+    assert display_path(&broken) == '�(�'
     for invalid_name in ['', '.', '..', 'a/b', 'a\x00b'] {
         if _ := new_protected_file_name(invalid_name.clone()) {
             assert false, 'invalid protected filename was accepted'

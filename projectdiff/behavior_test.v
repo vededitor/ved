@@ -127,6 +127,8 @@ fn test_diff_base_serde_roundtrip_and_invalid_variants() {
 	decoded := decode_diff_base(&encoded) or { panic(err) }
 	assert decoded.kind == .merge && decoded.base_ref == merge.base_ref
 	for invalid in ['null', '"Unknown"', '{}', '{"Merge":{}}', '{"Merge":{"base_ref":1}}',
+		'{"Merge":{"base_ref":"a","base_ref":"b"}}', '{"Merge":{"base_ref":"a"},"Merge":{"base_ref":"b"}}',
+		'{"Head":0}', '{"Merge":[]}', '{"Merge":[1]}', '{"Merge":["a","b"]}',
 		'{"Merge":{"base_ref":"x"},"Head":{}}'] {
 		if _ := decode_diff_base(&invalid) { assert false }
 	}
@@ -239,4 +241,19 @@ fn test_missing_adapters_report_errors_and_static_item_policies() {
 fn test_diff_base_toggle_reduces_current_file_value() {
 	assert toggle_setting(.head) == .default_branch
 	assert toggle_setting(.default_branch) == .head
+}
+
+fn test_serde_alternate_unit_and_struct_sequence_representations() {
+	for text in ['{"Head":null}', '{"\\u0048ead":null}', ' "Head" '] {
+		base := decode_diff_base(&text) or { panic(err) }
+		assert base.kind == .head
+	}
+	sequence := '{"Merge":["main"]}'
+	base := decode_diff_base(&sequence) or { panic(err) }
+	assert base.kind == .merge && base.base_ref == 'main'
+	unknown := '{"Merge":{"unknown":{"a":[1,{"b":"comma,quote\\""}]},"base_ref":"main","unknown":false}}'
+	known := decode_diff_base(&unknown) or { panic(err) }
+	assert known.base_ref == 'main'
+	escaped_duplicate := '{"Merge":{"base_ref":"a","base_\\u0072ef":"b"}}'
+	if _ := decode_diff_base(&escaped_duplicate) { assert false }
 }

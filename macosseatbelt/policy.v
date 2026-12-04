@@ -430,7 +430,7 @@ pub fn generate_seatbelt_config(request &ConfigRequest) !string {
 // to be handled carefully.
 pub fn escape_sandbox_path(path &string) !string {
     if !validate.utf8_string(*path) {
-        return error('path contains invalid UTF-8: ' + *path)
+        return error('path contains invalid UTF-8: ' + display_path(path))
     }
     return escape_sandbox_string(path)
 }
@@ -503,10 +503,24 @@ fn compare_paths(a &string, b &string) int {
     bb := path_components(b)
     limit := if aa.len < bb.len { aa.len } else { bb.len }
     for i in 0 .. limit {
+        a_rank := component_rank(&aa[i])
+        b_rank := component_rank(&bb[i])
+        if a_rank < b_rank { return -1 }
+        if a_rank > b_rank { return 1 }
         if aa[i] < bb[i] { return -1 }
         if aa[i] > bb[i] { return 1 }
     }
     return if aa.len < bb.len { -1 } else if aa.len > bb.len { 1 } else { 0 }
+}
+
+// Rust Component's derived Ord compares variant tags before Normal bytes.
+fn component_rank(value &string) int {
+    return match *value {
+        '/' { 0 }
+        '.' { 1 }
+        '..' { 2 }
+        else { 3 }
+    }
 }
 
 // Ancestors preserve the original spelling up to their last real component,
@@ -566,4 +580,50 @@ fn directories_above(paths &[]string) !string {
         literals.write_string('")')
     }
     return literals.str()
+}
+
+// Path::display adapter: Rust renders invalid Unix path bytes lossily. Consume
+// one maximal invalid UTF-8 prefix per replacement character; keep ASCII and
+// valid multibyte sequences unchanged.
+fn display_path(path &string) string {
+    if validate.utf8_string(*path) { return path.clone() }
+    mut result := strings.new_builder(path.len)
+    mut i := 0
+    for i < path.len {
+        lead := (*path)[i]
+        if lead < 128 {
+            result.write_u8(lead)
+            i++
+            continue
+        }
+        width := if lead >= 194 && lead <= 223 { 2 }
+            else if lead >= 224 && lead <= 239 { 3 }
+            else if lead >= 240 && lead <= 244 { 4 }
+            else { 0 }
+        if width == 0 {
+            result.write_string('�')
+            i++
+            continue
+        }
+        mut prefix := 1
+        for prefix < width && i + prefix < path.len {
+            byte := (*path)[i + prefix]
+            if byte < 128 || byte > 191 { break }
+            if prefix == 1 {
+                if (lead == 224 && byte < 160) || (lead == 237 && byte > 159)
+                    || (lead == 240 && byte < 144) || (lead == 244 && byte > 143) {
+                    break
+                }
+            }
+            prefix++
+        }
+        if prefix == width {
+            result.write_string(path[i..i + width])
+            i += width
+        } else {
+            result.write_string('�')
+            i += prefix
+        }
+    }
+    return result.str()
 }

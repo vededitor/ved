@@ -117,7 +117,7 @@ fn retained_render() RenderedLine {
 		]
 	}
 	renderer := build_code_lens_renderer(line, editor.identity.downgrade())
-	return renderer.render(5, RenderStyle{font_size_pixels: 20, em_width: 10, text_muted: 8, text: 9})
+	return renderer.render(5, RenderStyle{font_size_pixels: 20, em_width: 10, text_muted: Color{l: 0.4}, text: Color{l: 0.9}})
 }
 
 fn test_renderer_survives_source_scope_without_retaining_editor() {

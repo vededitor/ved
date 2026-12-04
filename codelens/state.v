@@ -5,7 +5,7 @@ import sync.arc
 
 pub fn (mut editor Editor) refresh_code_lenses(for_buffer ?u64, host &Host) {
 	if !editor.lsp_data_enabled || !editor.enabled { return }
-	project := editor.project or { return }
+	project := project_for(&editor) or { return }
 	buffers := host.lsp_data_buffers(&editor, for_buffer)
 	if buffers.len == 0 { return }
 	mut tasks := []FetchTask{cap: buffers.len}
@@ -81,7 +81,7 @@ pub fn (mut editor Editor) apply_lens_actions_for_buffer(buffer_id u64, actions 
 	for i in 0 .. old_blocks.len {
 		old := &old_blocks[i]
 		row := host.point(snapshot, old.anchor).row
-		new_line := new_lines[row] or {
+		new_line := copy_line_at(&new_lines, row) or {
 			removed << old.block_id
 			continue
 		}
@@ -150,7 +150,7 @@ pub fn (mut editor Editor) apply_lens_actions_for_buffer(buffer_id u64, actions 
 }
 
 pub fn (editor &Editor) supports_code_lens(host &Host) bool {
-	project := editor.project or { return false }
+	project := project_for(editor) or { return false }
 	capabilities := host.provider_capabilities(project.get())
 	for enabled in capabilities { if enabled { return true } }
 	return false
@@ -173,7 +173,7 @@ pub fn (mut editor Editor) toggle_code_lens(enabled bool, host &Host) {
 
 pub fn (mut editor Editor) resolve_visible_code_lenses(host &Host) {
 	if !editor.lsp_data_enabled || !editor.enabled { return }
-	project := editor.project or { return }
+	project := project_for(&editor) or { return }
 	visible := host.visible_ranges(&editor)
 	snapshot := host.snapshot(&editor)
 	mut requests := []ResolveRequest{}
@@ -202,8 +202,7 @@ pub fn run_resolves(batch ResolveBatch, mut editor Editor, host &Host) {
 		target := pending.editor.upgrade() or { continue }
 		if !arc.ptr_eq(&target, &editor.identity) { continue }
 		if !editor.enabled { continue }
-		old_actions := editor.state.actions[completed.buffer_id] or { continue }
-		mut actions := copy_actions(&old_actions)
+		mut actions := copy_buffer_actions(&editor.state, completed.buffer_id) or { continue }
 		if completed.lens_id in actions {
 			actions[completed.lens_id] = completed.action.clone()
 		}
@@ -217,7 +216,7 @@ pub fn (mut editor Editor) remove_invalid_code_lenses(buffer_ids &[]u64, buffers
 	mut removed := []u64{}
 	for buffer_id in buffer_ids {
 		if buffer_id !in snapshot.buffer_ids { editor.state.actions.delete(buffer_id) }
-		blocks := editor.state.blocks[buffer_id] or { continue }
+		blocks := copy_buffer_blocks(&editor.state, buffer_id) or { continue }
 		mut retained := []CodeLensBlock{}
 		for i in 0 .. blocks.len {
 			block := &blocks[i]
@@ -260,3 +259,30 @@ fn copy_actions(source &map[u64]CodeAction) map[u64]CodeAction {
 }
 
 fn int_min(a int, b int) int { return if a < b { a } else { b } }
+
+fn project_for(editor &Editor) ?arc.Arc[NativeResource] {
+	if project := editor.project { return project.clone() }
+	return none
+}
+
+fn workspace_for(editor &Editor) ?arc.Arc[NativeResource] {
+	if workspace := editor.workspace { return workspace.clone() }
+	return none
+}
+
+fn copy_line_at(lines &map[u32]CodeLensLine, row u32) ?CodeLensLine {
+	line := lines[row] or { return none }
+	return line.clone()
+}
+
+fn copy_buffer_actions(state &CodeLensState, buffer_id u64) ?map[u64]CodeAction {
+	actions := state.actions[buffer_id] or { return none }
+	return copy_actions(&actions)
+}
+
+fn copy_buffer_blocks(state &CodeLensState, buffer_id u64) ?[]CodeLensBlock {
+	blocks := state.blocks[buffer_id] or { return none }
+	mut copied := []CodeLensBlock{cap: blocks.len}
+	for i in 0 .. blocks.len { copied << blocks[i].clone() }
+	return copied
+}

@@ -44,24 +44,102 @@ pub fn encode_diff_base(base &DiffBase) string {
 }
 
 pub fn decode_diff_base(encoded &string) !DiffBase {
+	// Parsing validates syntax before the span scanner below. Keep raw object
+	// entries too: parsing into a map alone would hide duplicate serde fields.
 	value := json2.parse(encoded.clone())!
 	if value is string {
-		return match value {
-			'Head' { DiffBase{ kind: .head } }
-			'Index' { DiffBase{ kind: .index } }
-			'Staged' { DiffBase{ kind: .staged } }
-			else { return error('unknown DiffBase variant') }
-		}
+		return decode_unit_diff_base(value.str())
 	}
 	if value !is map[string]json2.Any { return error('expected externally tagged DiffBase') }
-	object := value.as_map()
-	if object.len != 1 { return error('expected one DiffBase variant') }
-	merge := object['Merge'] or { return error('unknown DiffBase variant') }
-	if merge !is map[string]json2.Any { return error('expected Merge fields') }
-	fields := merge.as_map()
-	base_ref := fields['base_ref'] or { return error('missing field base_ref') }
+	variants := json_object_fields(encoded)!
+	if variants.len != 1 { return error('expected one DiffBase variant') }
+	variant := &variants[0]
+	if variant.name != 'Merge' {
+		unit := decode_unit_diff_base(variant.name.clone())!
+		if variant.value.trim_space() != 'null' { return error('expected null for unit DiffBase variant') }
+		return unit
+	}
+	payload := json2.parse(variant.value.clone())!
+	if payload is []json2.Any {
+		// serde's struct visitor also accepts its one field as a sequence.
+		fields := payload.as_array()
+		if fields.len != 1 { return error('Merge expects one field') }
+		field := fields[0]
+		if field !is string { return error('base_ref must be a string') }
+		return DiffBase{ kind: .merge, base_ref: field.str() }
+	}
+	if payload !is map[string]json2.Any { return error('expected Merge fields') }
+	fields := json_object_fields(&variant.value)!
+	mut base_ref_fields := []string{}
+	for field in fields {
+		if field.name == 'base_ref' { base_ref_fields << field.value.clone() }
+	}
+	if base_ref_fields.len == 0 { return error('missing field base_ref') }
+	if base_ref_fields.len > 1 { return error('duplicate field base_ref') }
+	base_ref := json2.parse(base_ref_fields[0].clone())!
 	if base_ref !is string { return error('base_ref must be a string') }
 	return DiffBase{ kind: .merge, base_ref: base_ref.str() }
+}
+
+fn decode_unit_diff_base(name string) !DiffBase {
+	return match name {
+		'Head' { DiffBase{ kind: .head } }
+		'Index' { DiffBase{ kind: .index } }
+		'Staged' { DiffBase{ kind: .staged } }
+		else { return error('unknown DiffBase variant') }
+	}
+}
+
+struct JsonField {
+	name string
+	value string
+}
+
+// The input has already passed json2.parse. This scanner only keeps duplicate
+// top-level keys and exact value spans; it never implements JSON unescaping.
+fn json_object_fields(input &string) ![]JsonField {
+	text := input.trim_space()
+	if text.len < 2 || text[0] != 123 || text[text.len - 1] != 125 {
+		return error('expected JSON object')
+	}
+	mut fields := []JsonField{}
+	mut at := 1
+	for at < text.len - 1 {
+		for at < text.len && text[at] in [u8(32), 9, 10, 13] { at++ }
+		if text[at] == 125 { break }
+		key_start := at
+		at++
+		for at < text.len {
+			if text[at] == 92 { at += 2; continue }
+			if text[at] == 34 { at++; break }
+			at++
+		}
+		name := json2.decode[string](text[key_start..at], strict: true)!
+		for at < text.len && text[at] in [u8(32), 9, 10, 13] { at++ }
+		at++ // validated colon
+		value_start := at
+		mut depth := 0
+		mut quoted := false
+		for at < text.len {
+			c := text[at]
+			if quoted {
+				if c == 92 { at += 2; continue }
+				if c == 34 { quoted = false }
+			} else {
+				if c == 34 { quoted = true }
+				if c == 123 || c == 91 { depth++ }
+				if c == 125 || c == 93 {
+					if depth == 0 { break }
+					depth--
+				}
+				if c == 44 && depth == 0 { break }
+			}
+			at++
+		}
+		fields << JsonField{ name: name, value: text[value_start..at] }
+		if at < text.len && text[at] == 44 { at++ }
+	}
+	return fields
 }
 
 // A pending database write owns its payload until the adapter has consumed it.

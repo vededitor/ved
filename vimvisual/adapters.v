@@ -26,6 +26,7 @@ pub:
 	object_range fn (&Snapshot, Object, Selection, bool, ?int) ?DisplayRange = missing_object_range
 	object_expands_both fn (Object) bool = missing_expands
 	select fn (mut Editor, []Selection, bool) = model_select
+	reverse_selections fn (mut Editor) = missing_reverse_selections
 	split_selection_lines fn (mut Editor) = missing_split
 	switch_mode fn (mut Vim, Mode, bool) = missing_switch
 	record_action fn (mut Vim) = missing_record
@@ -65,7 +66,7 @@ pub:
 	clear_operator fn (mut Vim) = model_clear_operator
 	stop_replaying fn (mut Vim) = missing_stop_replaying
 	stop_recording fn (mut Vim) = missing_stop_recording
-	substitute fn (mut Vim) = missing_substitute
+	substitute fn (mut Vim, ?int, bool) = missing_substitute
 	syntax_select fn (mut Editor, Action) = missing_syntax
 	register_action fn (Action) = missing_register
 }
@@ -127,8 +128,10 @@ fn missing_offsets(_ &Editor) OffsetRange { panic('vimvisual: implement Host.new
 fn missing_select_offsets(mut _ Editor, _ OffsetRange) { panic('vimvisual: implement Host.select_offsets') }
 fn missing_stop_replaying(mut _ Vim) { panic('vimvisual: implement Host.stop_replaying') }
 fn missing_stop_recording(mut _ Vim) { panic('vimvisual: implement Host.stop_recording') }
-fn missing_substitute(mut _ Vim) { panic('vimvisual: implement Host.substitute') }
+fn missing_substitute(mut _ Vim, _ ?int, _ bool) { panic('vimvisual: implement Host.substitute') }
 fn missing_syntax(mut _ Editor, _ Action) { panic('vimvisual: implement Host.syntax_select') }
 fn missing_register(_ Action) { panic('vimvisual: implement Host.register_action') }
 
 fn missing_adjusted(_ &Editor, _ &Snapshot) []Selection { panic('vimvisual: implement Host.adjusted_selections') }
+
+fn missing_reverse_selections(mut _ Editor) { panic('vimvisual: implement native selection-ID reversal') }

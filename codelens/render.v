@@ -115,7 +115,7 @@ pub fn (renderer &RenderBlock) click(item_index int, mut editor Editor, host &Ho
 	if !arc.ptr_eq(&target, &editor.identity) { return }
 	host.select_anchor(mut editor, data.line.position)
 	action := item.action.clone()
-	workspace := editor.workspace or { return }
+	workspace := workspace_for(&editor) or { return }
 	if try_handle_client_command(&action, mut editor, &workspace, host) { return }
 	project := host.workspace_project(workspace.get())
 	buffer := host.buffer(&editor, action.range.start.buffer_id) or { return }

@@ -53,6 +53,7 @@ fn fixture_clip(_ &Snapshot, point DisplayPoint, _ Bias) DisplayPoint {
 }
 fn basic_host() Host {
 	return Host{
+		reverse_selections: fixture_reverse_selections
 		to_point: fixture_to_point
 		to_display: fixture_to_display
 		movement: fixture_movement
@@ -110,14 +111,14 @@ fn test_block_motion_skips_wrapped_rows_and_uses_actual_head_row() {
 }
 
 fn test_row_aware_other_end_reverses_block_selection_order() {
-	mut vim := Vim{mode: .visual_block, editor: Editor{selections: [
+	mut vim := Vim{mode: .visual_block, editor: Editor{next_selection_id: 3, selections: [
 		Selection{id: 1, start: DisplayPoint{row: 0}, end: DisplayPoint{row: 0, column: 2}},
 		Selection{id: 2, start: DisplayPoint{row: 1}, end: DisplayPoint{row: 1, column: 2}},
 	]}}
 	host := basic_host()
 	vim.other_end_row_aware(&host)
-	assert vim.editor.selections[0].id == 2
-	assert vim.editor.selections[1].id == 1
+	assert vim.editor.selections[0].id == 4
+	assert vim.editor.selections[1].id == 3
 	assert vim.editor.selections[0].reversed
 	assert vim.editor.selections[1].reversed
 }
@@ -225,4 +226,12 @@ fn test_occurrence_counts_and_clip_policy_differ_between_directions() {
 	vim.select_previous(&host)
 	assert vim.count == none
 	assert vim.editor.next_selection_id == 16
+}
+
+fn fixture_reverse_selections(mut editor Editor) {
+	mut selections := editor.selections.clone()
+	selections.sort(a.id > b.id)
+	for mut selection in selections { selection.id = editor.new_selection_id() }
+	selections.sort(a.start.row < b.start.row)
+	editor.selections = selections
 }

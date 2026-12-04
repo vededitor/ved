@@ -10,7 +10,6 @@ $if !windows {
     #include <fcntl.h>
     #include <errno.h>
     fn C.mkstemp(&char) int
-    fn C.fcntl(int, int, ...int) int
 }
 
 // A Seatbelt config file written to a temporary path on disk, suitable
@@ -111,7 +110,7 @@ fn (file &SeatbeltConfigFile) write_all(content &string) ! {
         mut written := 0
         for written < content.len {
             count := unsafe {
-                int(C.write(file.fd, content.str + written, usize(content.len - written)))
+                int(C.write(file.fd, content.str + written, uint(content.len - written)))
             }
             if count < 0 {
                 if C.errno == C.EINTR { continue }
@@ -176,7 +175,7 @@ pub:
 pub fn wrap_invocation(program &string, args &[]string, request &ConfigRequest) !WrappedInvocation {
     config_file := new_config_file(request)!
     if !validate.utf8_string(*config_file.path()) {
-        return error('Seatbelt config file path contains invalid UTF-8: ' + *config_file.path())
+        return error('Seatbelt config file path contains invalid UTF-8: ' + display_path(config_file.path()))
     }
     mut wrapped_args := ['-f'.to_owned(), config_file.path().clone(), program.clone()]
     for i in 0 .. args.len { wrapped_args << args[i].clone() }

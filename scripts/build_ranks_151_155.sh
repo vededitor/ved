@@ -16,6 +16,9 @@ V
 "$V_COMPILER" "${flags[@]}" -o build/ranks_151_155/ownership_probe build/ranks_151_155/ownership_probe.v
 build/ranks_151_155/ownership_probe
 status=0
+if [[ -f scripts/audit_ranks_151_155.py ]]; then
+    python3 scripts/audit_ranks_151_155.py || status=1
+fi
 for module in codelens projectdiff markdownparser macosseatbelt vimvisual; do
     # This permits incremental commits while the five source ports are prepared.
     [[ -d "$module" ]] || continue

@@ -81,7 +81,7 @@ pub fn (mut vim Vim) select_match(direction Direction, host &Host) {
 	}
 	if operator := vim.pop_operator() {
 		match operator.kind {
-			.change { host.substitute(mut vim) }
+			.change { host.substitute(mut vim, none, false) }
 			.delete {
 				host.stop_recording(mut vim)
 				_ := vim.visual_delete(false, host) or { u64(0) }

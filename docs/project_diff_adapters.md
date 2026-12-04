@@ -14,7 +14,7 @@ The [function map](project_diff_translation_map.json) records all **57 productio
 - Item behavior preserves forwarding, the fixed tab and telemetry labels, type projection, navigation, save/reload ownership, the unreachable Save As branch, split cloning and weak workspace failure.
 - Serialization retains its no-op success and false event trigger. Deserialization creates the HEAD list on the window executor and then requires a live workspace.
 - Toolbar rendering keeps the conditional diff statistics, grouped navigation, selected-range toggle versus separate stage/unstage actions, all-changes button selection, commit, optional review action, exact labels and tooltip action targets. Buttons retain their focus owners; their native renderer must use that focus for action tooltip lookup. Stage All and Unstage All route to GitPanel; other clicks focus the item and defer action dispatch.
-- The database domain, WorkspaceDb dependency, both SQL migrations, upsert and select statements are concrete. The codec implements the pinned DiffBase serde representation: `"Head"`, `"Index"`, `"Staged"` and `{"Merge":{"base_ref":"..."}}`. Missing rows return Head and decoding/query errors retain source context.
+- The database domain, WorkspaceDb dependency, both SQL migrations, upsert and select statements are concrete. The codec implements the pinned DiffBase serde representation: `"Head"`, `"Index"`, `"Staged"` and `{"Merge":{"base_ref":"..."}}`. Decoding also accepts serde's unit-object and struct-sequence forms, rejects duplicate variant/base_ref keys (including escaped keys), and ignores unknown Merge fields. Missing rows return Head and decoding/query errors retain source context.
 
 ## Ownership
 

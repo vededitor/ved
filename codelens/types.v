@@ -251,6 +251,7 @@ pub:
 pub struct ResolveBatch implements Owned {
 pub:
 	editor arc.Weak[NativeResource]
+pub mut:
 	requests []ResolveRequest
 }
 
@@ -280,6 +281,15 @@ pub:
 	render RenderBlock
 }
 
+// GPUI theme colors preserve their floating-point HSLA channels.
+pub struct Color implements Copy {
+pub:
+	h f32
+	s f32
+	l f32
+	a f32 = 1
+}
+
 pub struct RenderStyle implements IClone {
 pub:
 	font_id u64
@@ -287,9 +297,9 @@ pub:
 	font_size_pixels f32
 	em_width f32
 	has_code_lens_foreground bool
-	code_lens_foreground u32
-	text_muted u32
-	text u32
+	code_lens_foreground Color
+	text_muted Color
+	text Color
 }
 
 pub struct RenderChild implements IClone {
@@ -300,8 +310,8 @@ pub:
 	title string
 	is_separator bool
 	font_size_pixels f32
-	color u32
-	hover_color u32
+	color Color
+	hover_color Color
 	clickable bool
 	stop_left_mouse_down bool
 	stop_right_mouse_down bool
