@@ -1,0 +1,226 @@
+{
+  "file": "crates/languages/src/typescript.rs",
+  "production_last_line": 2003,
+  "functions": [
+    {
+      "rust_owner": "impl PackageJsonData",
+      "rust_name": "fill_task_templates",
+      "source_line": 70,
+      "end_line": 319,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TypeScriptContextProvider",
+      "rust_name": "new",
+      "source_line": 323,
+      "end_line": 328,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TypeScriptContextProvider",
+      "rust_name": "combined_package_json_data",
+      "source_line": 330,
+      "end_line": 352,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TypeScriptContextProvider",
+      "rust_name": "package_json_data",
+      "source_line": 354,
+      "end_line": 404,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "detect_package_manager",
+      "source_line": 407,
+      "end_line": 424,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ContextProvider for TypeScriptContextProvider",
+      "rust_name": "associated_tasks",
+      "source_line": 427,
+      "end_line": 475,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ContextProvider for TypeScriptContextProvider",
+      "rust_name": "build_context",
+      "source_line": 477,
+      "end_line": 591,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "typescript_server_binary_arguments",
+      "source_line": 594,
+      "end_line": 596,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "replace_test_name_parameters",
+      "source_line": 598,
+      "end_line": 602,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TypeScriptLspAdapter",
+      "rust_name": "new",
+      "source_line": 622,
+      "end_line": 624,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TypeScriptLspAdapter",
+      "rust_name": "tsdk_path",
+      "source_line": 626,
+      "end_line": 656,
+      "test_only": false,
+      "body_comments": [
+        "// typescript-language-server doesn't support TypeScript 7+, which no longer",
+        "// ships `tsserver.js`."
+      ]
+    },
+    {
+      "rust_owner": "impl LspInstaller for TypeScriptLspAdapter",
+      "rust_name": "fetch_latest_server_version",
+      "source_line": 667,
+      "end_line": 686,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspInstaller for TypeScriptLspAdapter",
+      "rust_name": "check_if_version_installed",
+      "source_line": 688,
+      "end_line": 733,
+      "test_only": false,
+      "body_comments": [
+        "// Pin rather than Latest so an unusable TypeScript 7.x install gets downgraded."
+      ]
+    },
+    {
+      "rust_owner": "impl LspInstaller for TypeScriptLspAdapter",
+      "rust_name": "fetch_server_binary",
+      "source_line": 735,
+      "end_line": 762,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspInstaller for TypeScriptLspAdapter",
+      "rust_name": "cached_server_binary",
+      "source_line": 764,
+      "end_line": 770,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapter for TypeScriptLspAdapter",
+      "rust_name": "name",
+      "source_line": 775,
+      "end_line": 777,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapter for TypeScriptLspAdapter",
+      "rust_name": "code_action_kinds",
+      "source_line": 779,
+      "end_line": 786,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapter for TypeScriptLspAdapter",
+      "rust_name": "label_for_completion",
+      "source_line": 788,
+      "end_line": 823,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapter for TypeScriptLspAdapter",
+      "rust_name": "initialization_options",
+      "source_line": 825,
+      "end_line": 848,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapter for TypeScriptLspAdapter",
+      "rust_name": "workspace_configuration",
+      "source_line": 850,
+      "end_line": 869,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapter for TypeScriptLspAdapter",
+      "rust_name": "language_ids",
+      "source_line": 871,
+      "end_line": 877,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapter for TypeScriptLspAdapter",
+      "rust_name": "is_opt_in_for",
+      "source_line": 879,
+      "end_line": 881,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_cached_ts_server_binary",
+      "source_line": 884,
+      "end_line": 909,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "// typescript-language-server doesn't support TypeScript 7+, which no longer",
+      "line": 640
+    },
+    {
+      "text": "// ships `tsserver.js`.",
+      "line": 641
+    },
+    {
+      "text": "// Pin rather than Latest so an unusable TypeScript 7.x install gets downgraded.",
+      "line": 702
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 910
+    }
+  ],
+  "production_lines": 910,
+  "production_bytes": 33798,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 911,
+      "end_line": 2003
+    }
+  ]
+}
