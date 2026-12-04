@@ -13,6 +13,13 @@ enum TouchGestureStateKind {
 	touch_dragging
 }
 
+// The latest raw position reported for this touch.
+// The position pan output has scrolled to so far. While panning this
+// may run ahead of the raw touch by the event's predicted position;
+// the release event targets the raw position again, so the total
+// scrolled distance always converges to the finger's actual travel.
+// Retained across stationary samples so prediction corrections cannot
+// reverse a pan when integer browser coordinates repeat.
 struct ActiveTouch {
 mut:
 	id u64
@@ -25,6 +32,13 @@ mut:
 
 // A tagged owned state replaces Rust's enum. Only the tag's fields are read.
 // Resetting to Idle drops the previous ActiveTouch and its owned sample queue.
+// The touch is still within `touch_slop` of where it started: it can
+// still resolve into either a tap or a pan.
+// The touch exceeded `touch_slop`: it is a pan until it ends, and its
+// movement flows out as scroll events.
+// The touch caught a fling: it is a pan from its first pixel, and can
+// never be a tap, but its axis is its own — decided by its first
+// movement, not inherited from the fling it stopped.
 struct TouchGestureState {
 mut:
 	kind TouchGestureStateKind
@@ -41,6 +55,15 @@ struct CompletedTap {
 	count usize
 }
 
+// One fling in progress. The trajectory is a closed-form curve of elapsed
+// time — each tick evaluates it and emits the increment — so the fling is
+// exactly frame-rate independent: a stalled frame simply resumes further
+// along the same curve.
+// Where the pan started; synthesized scroll events keep hit-testing
+// there so momentum stays with the container the gesture began on.
+// Unit vector of the release velocity.
+// Release speed in pixels per second.
+// Distance already emitted along `direction`, in pixels.
 struct Momentum {
 	position Point
 	direction Point
@@ -53,6 +76,18 @@ mut:
 
 // One touch competes between tap/pan/long-press/direct drag. Taps synthesize
 // mouse events. Extra touches and pinch are deliberately not recognized yet.
+// The portable recognizer behind raw touch input: it watches the
+// `TouchEvent` stream for one touch at a time and resolves it into either
+// a tap or a pan, following the competition model described in the module
+// docs. Pans continue into post-release momentum when the touch lifts at
+// speed; the window drives that phase through `tick_momentum`.
+// 
+// Taps are currently surfaced as synthesized mouse presses rather than
+// `ClickEvent::Touch`, which keeps every existing
+// mouse-driven behavior (click listeners, caret placement, double-tap
+// selection) working before elements grow a direct tap-delivery path.
+// Pinch recognition is not implemented yet, and additional touches are ignored
+// while one is being recognized.
 pub struct TouchGestureRecognizer {
 	tuning GestureTuning
 mut:
@@ -71,6 +106,22 @@ pub fn (mut recognizer TouchGestureRecognizer) handle_event(event &TouchEvent) [
 
 // Explicit monotonic time makes all production transitions usable by a host's
 // scheduler and by deterministic behavioral checks.
+// A touch that catches a fling is a drag from the
+// first pixel: waiting out the slop would freeze the
+// content mid-scroll and then jump. It can also never
+// be a tap; releasing it just leaves the content
+// stopped, as on Android and iOS. Which way it pans
+// is its own to decide: a finger that stops a
+// sideways fling and moves up scrolls up.
+// Carry the full movement so far into the first scroll
+// step: the content catches up to the finger instead
+// of losing the slop distance.
+// The first movement picks the axis; from here on this
+// is an ordinary pan, so let the pan arm emit it.
+// Prediction error must not reverse content while the raw
+// touch still advances. Fall back to the raw position so a
+// real finger reversal remains responsive.
+// Never moved: the content it stopped stays where it is.
 pub fn (mut recognizer TouchGestureRecognizer) handle_event_at(event &TouchEvent, now i64) []RecognizedTouchGesture {
 	mut recognized := []RecognizedTouchGesture{cap: 2}
 	match event.phase {
@@ -234,6 +285,19 @@ pub fn (mut recognizer TouchGestureRecognizer) handle_event_at(event &TouchEvent
 	return recognized
 }
 
+// The release deliberately contributes no velocity
+// sample: it usually repeats the last movement's position
+// with a later timestamp, which would dilute the
+// estimate. But a release long after the last movement
+// means the finger had already stopped, so nothing
+// flings.
+// Prediction may have left the content ahead of
+// the raw release position. Emitting that
+// correction here would visibly snap the content
+// backwards just as the fling launches, so fold
+// it into the fling instead: start the curve
+// already advanced by the overshoot, keeping the
+// total travel exact while staying monotonic.
 fn (mut recognizer TouchGestureRecognizer) finish_pan(event &TouchEvent, now i64) RecognizedTouchGesture {
 	// Release adds no velocity sample: it repeats the previous position and
 	// dilutes the estimate. A long pause before release suppresses the fling.
@@ -316,10 +380,15 @@ pub fn (recognizer &TouchGestureRecognizer) has_momentum() bool {
 }
 
 // The final momentum tick closes the synthetic scroll stream with Ended.
+// Advances post-fling momentum by one frame, returning the scroll step
+// to dispatch, or `none` when no momentum is in progress. The final step
+// carries `TouchPhase.ended` to close the synthetic scroll stream.
 pub fn (mut recognizer TouchGestureRecognizer) tick_momentum() ?RecognizedTouchGesture {
 	return recognizer.tick_momentum_at(monotonic_now())
 }
 
+// Prediction overshoot can start momentum ahead of its curve. Hold
+// that position until the curve catches up instead of stepping back.
 pub fn (mut recognizer TouchGestureRecognizer) tick_momentum_at(now i64) ?RecognizedTouchGesture {
 	mut momentum := recognizer.momentum or { return none }
 	elapsed := elapsed_since(now, momentum.started_at)

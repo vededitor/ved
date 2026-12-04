@@ -1,0 +1,2436 @@
+{
+  "source": "crates/gpui/src/gestures.rs",
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Touch gesture recognition vocabulary.",
+      "marker": "gestures.rs:L1:C001",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Touch gesture recognition vocabulary.",
+      "implementation_symbols": [
+        "point"
+      ]
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "marker": "gestures.rs:L2:C002",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "point"
+      ]
+    },
+    {
+      "source_line": 3,
+      "text": "//! GPUI recognizes gestures from raw [`TouchEvent`](crate::TouchEvent)s using",
+      "marker": "gestures.rs:L3:C003",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "GPUI recognizes gestures from raw `TouchEvent`s using",
+      "implementation_symbols": [
+        "point"
+      ]
+    },
+    {
+      "source_line": 4,
+      "text": "//! a portable recognizer. Taps synthesize mouse presses and releases so",
+      "marker": "gestures.rs:L4:C004",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "a portable recognizer. Taps synthesize mouse presses and releases so",
+      "implementation_symbols": [
+        "point"
+      ]
+    },
+    {
+      "source_line": 5,
+      "text": "//! existing click listeners and text selection work on mobile. Pans produce",
+      "marker": "gestures.rs:L5:C005",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "existing click listeners and text selection work on mobile. Pans produce",
+      "implementation_symbols": [
+        "point"
+      ]
+    },
+    {
+      "source_line": 6,
+      "text": "//! [`ScrollEvent`](crate::ScrollEvent)s, including post-release",
+      "marker": "gestures.rs:L6:C006",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "`ScrollEvent`s, including post-release",
+      "implementation_symbols": [
+        "point"
+      ]
+    },
+    {
+      "source_line": 7,
+      "text": "//! momentum. Long presses and touch drags can be claimed by element listeners.",
+      "marker": "gestures.rs:L7:C007",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "momentum. Long presses and touch drags can be claimed by element listeners.",
+      "implementation_symbols": [
+        "point"
+      ]
+    },
+    {
+      "source_line": 43,
+      "text": "/// Tracks the dominant axis across the events in a scroll gesture.",
+      "marker": "gestures.rs:L43:C008",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/scroll.v",
+      "translated_comment": "Tracks the dominant axis across the events in a scroll gesture.",
+      "implementation_symbols": [
+        "OngoingScroll.filter"
+      ]
+    },
+    {
+      "source_line": 51,
+      "text": "/// Filters the given delta to the dominant axis of the current scroll gesture.",
+      "marker": "gestures.rs:L51:C009",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/scroll.v",
+      "translated_comment": "Filters the given delta to the dominant axis of the current scroll gesture.",
+      "implementation_symbols": [
+        "OngoingScroll.filter"
+      ]
+    },
+    {
+      "source_line": 52,
+      "text": "///",
+      "marker": "gestures.rs:L52:C010",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/scroll.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "OngoingScroll.filter"
+      ]
+    },
+    {
+      "source_line": 53,
+      "text": "/// Gestures are delimited by their touch phase when available, with a timeout",
+      "marker": "gestures.rs:L53:C011",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/scroll.v",
+      "translated_comment": "Gestures are delimited by their touch phase when available, with a timeout",
+      "implementation_symbols": [
+        "OngoingScroll.filter"
+      ]
+    },
+    {
+      "source_line": 54,
+      "text": "/// fallback for platforms that only emit [`TouchPhase::Moved`].",
+      "marker": "gestures.rs:L54:C012",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/scroll.v",
+      "translated_comment": "fallback for platforms that only emit `TouchPhase.moved`.",
+      "implementation_symbols": [
+        "OngoingScroll.filter"
+      ]
+    },
+    {
+      "source_line": 106,
+      "text": "/// Feel constants consumed by gesture recognizers. Provided on a best-effort",
+      "marker": "gestures.rs:L106:C013",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Feel constants consumed by gesture recognizers. Provided on a best-effort",
+      "implementation_symbols": [
+        "default_gesture_tuning"
+      ]
+    },
+    {
+      "source_line": 107,
+      "text": "/// basis, depending on each platform's support, defaulting to GPUI's own",
+      "marker": "gestures.rs:L107:C014",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "basis, depending on each platform's support, defaulting to GPUI's own",
+      "implementation_symbols": [
+        "default_gesture_tuning"
+      ]
+    },
+    {
+      "source_line": 108,
+      "text": "/// (iOS flavored) values",
+      "marker": "gestures.rs:L108:C015",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "(iOS flavored) values",
+      "implementation_symbols": [
+        "default_gesture_tuning"
+      ]
+    },
+    {
+      "source_line": 111,
+      "text": "/// Distance a touch may travel before it stops being a potential tap and",
+      "marker": "gestures.rs:L111:C016",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Distance a touch may travel before it stops being a potential tap and",
+      "implementation_symbols": [
+        "default_gesture_tuning"
+      ]
+    },
+    {
+      "source_line": 112,
+      "text": "/// becomes a pan/drag.",
+      "marker": "gestures.rs:L112:C017",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "becomes a pan/drag.",
+      "implementation_symbols": [
+        "default_gesture_tuning"
+      ]
+    },
+    {
+      "source_line": 114,
+      "text": "/// Maximum interval between taps for them to accumulate a tap count.",
+      "marker": "gestures.rs:L114:C018",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Maximum interval between taps for them to accumulate a tap count.",
+      "implementation_symbols": [
+        "default_gesture_tuning"
+      ]
+    },
+    {
+      "source_line": 116,
+      "text": "/// Maximum distance between taps for them to accumulate a tap count.",
+      "marker": "gestures.rs:L116:C019",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Maximum distance between taps for them to accumulate a tap count.",
+      "implementation_symbols": [
+        "default_gesture_tuning"
+      ]
+    },
+    {
+      "source_line": 118,
+      "text": "/// How long a touch must remain within [`Self::touch_slop`] to be",
+      "marker": "gestures.rs:L118:C020",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "How long a touch must remain within `touch_slop` to be",
+      "implementation_symbols": [
+        "default_gesture_tuning"
+      ]
+    },
+    {
+      "source_line": 119,
+      "text": "/// recognized as a long press.",
+      "marker": "gestures.rs:L119:C021",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "recognized as a long press.",
+      "implementation_symbols": [
+        "default_gesture_tuning"
+      ]
+    },
+    {
+      "source_line": 121,
+      "text": "/// How scroll momentum decelerates after a fling.",
+      "marker": "gestures.rs:L121:C022",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "How scroll momentum decelerates after a fling.",
+      "implementation_symbols": [
+        "default_gesture_tuning"
+      ]
+    },
+    {
+      "source_line": 123,
+      "text": "/// Minimum release velocity, in pixels per second, required to start",
+      "marker": "gestures.rs:L123:C023",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Minimum release velocity, in pixels per second, required to start",
+      "implementation_symbols": [
+        "default_gesture_tuning"
+      ]
+    },
+    {
+      "source_line": 124,
+      "text": "/// scroll momentum.",
+      "marker": "gestures.rs:L124:C024",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "scroll momentum.",
+      "implementation_symbols": [
+        "default_gesture_tuning"
+      ]
+    },
+    {
+      "source_line": 141,
+      "text": "/// How free scrolling decelerates after a fling.",
+      "marker": "gestures.rs:L141:C025",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "How free scrolling decelerates after a fling.",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 142,
+      "text": "///",
+      "marker": "gestures.rs:L142:C026",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 143,
+      "text": "/// This models deceleration only. Boundary behavior — bouncing, edge glow,",
+      "marker": "gestures.rs:L143:C027",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "This models deceleration only. Boundary behavior — bouncing, edge glow,",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 144,
+      "text": "/// clamping — is the scroll container's policy: the container is the one that",
+      "marker": "gestures.rs:L144:C028",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "clamping — is the scroll container's policy: the container is the one that",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 145,
+      "text": "/// knows its extents.",
+      "marker": "gestures.rs:L145:C029",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "knows its extents.",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 148,
+      "text": "/// Exponential velocity decay, the `UIScrollView` model:",
+      "marker": "gestures.rs:L148:C030",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "Exponential velocity decay, the `UIScrollView` model:",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 149,
+      "text": "/// `velocity(t) = v₀ · decay_per_msᵐˢ`.",
+      "marker": "gestures.rs:L149:C031",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "`velocity(t) = v₀ · decay_per_msᵐˢ`.",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 151,
+      "text": "/// Per-millisecond velocity decay factor. `UIScrollView`'s normal",
+      "marker": "gestures.rs:L151:C032",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "Per-millisecond velocity decay factor. `UIScrollView`'s normal",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 152,
+      "text": "/// deceleration rate is `0.998`.",
+      "marker": "gestures.rs:L152:C033",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "deceleration rate is `0.998`.",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 155,
+      "text": "/// The friction spline of Android's `OverScroller`: fling duration and",
+      "marker": "gestures.rs:L155:C034",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "The friction spline of Android's `OverScroller`: fling duration and",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 156,
+      "text": "/// distance follow a logarithmic deceleration law, and progress along",
+      "marker": "gestures.rs:L156:C035",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "distance follow a logarithmic deceleration law, and progress along",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 157,
+      "text": "/// the fling follows a cubic-Bezier ease-out curve. Transcribed from",
+      "marker": "gestures.rs:L157:C036",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "the fling follows a cubic-Bezier ease-out curve. Transcribed from",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 158,
+      "text": "/// AOSP's `SplineOverScroller` (Apache-2.0).",
+      "marker": "gestures.rs:L158:C037",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "AOSP's `SplineOverScroller` (Apache-2.0).",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 160,
+      "text": "/// The scroll friction coefficient;",
+      "marker": "gestures.rs:L160:C038",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "The scroll friction coefficient;",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 161,
+      "text": "/// `ViewConfiguration.getScrollFriction()` is `0.015` on Android.",
+      "marker": "gestures.rs:L161:C039",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "`ViewConfiguration.getScrollFriction()` is `0.015` on Android.",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 163,
+      "text": "/// Pixels per physical inch of the display, in the coordinate space",
+      "marker": "gestures.rs:L163:C040",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "Pixels per physical inch of the display, in the coordinate space",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 164,
+      "text": "/// the fling runs in. Android folds display density into its",
+      "marker": "gestures.rs:L164:C041",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "the fling runs in. Android folds display density into its",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 165,
+      "text": "/// deceleration coefficient, so the same finger speed flings",
+      "marker": "gestures.rs:L165:C042",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "deceleration coefficient, so the same finger speed flings",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 166,
+      "text": "/// further in pixels on a denser screen.",
+      "marker": "gestures.rs:L166:C043",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "further in pixels on a denser screen.",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 172,
+      "text": "/// iOS scroll feel: `UIScrollView`'s normal deceleration rate.",
+      "marker": "gestures.rs:L172:C044",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "iOS scroll feel: `UIScrollView`'s normal deceleration rate.",
+      "implementation_symbols": [
+        "ios_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 179,
+      "text": "/// Android scroll feel: `OverScroller` with stock friction, at Android's",
+      "marker": "gestures.rs:L179:C045",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "Android scroll feel: `OverScroller` with stock friction, at Android's",
+      "implementation_symbols": [
+        "android_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 180,
+      "text": "/// nominal density of 160 density-independent pixels per inch — the",
+      "marker": "gestures.rs:L180:C046",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "nominal density of 160 density-independent pixels per inch — the",
+      "implementation_symbols": [
+        "android_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 181,
+      "text": "/// right pairing when fling distances are in logical pixels. Platforms",
+      "marker": "gestures.rs:L181:C047",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "right pairing when fling distances are in logical pixels. Platforms",
+      "implementation_symbols": [
+        "android_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 182,
+      "text": "/// that fling in physical pixels, or know the display's true density in",
+      "marker": "gestures.rs:L182:C048",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "that fling in physical pixels, or know the display's true density in",
+      "implementation_symbols": [
+        "android_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 183,
+      "text": "/// their logical space, should construct",
+      "marker": "gestures.rs:L183:C049",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "their logical space, should construct",
+      "implementation_symbols": [
+        "android_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 184,
+      "text": "/// [`ScrollPhysics::FrictionSpline`] directly.",
+      "marker": "gestures.rs:L184:C050",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "`ScrollPhysics with kind .friction_spline` directly.",
+      "implementation_symbols": [
+        "android_scroll_physics"
+      ]
+    },
+    {
+      "source_line": 192,
+      "text": "/// How long a fling released at `speed` pixels per second coasts before",
+      "marker": "gestures.rs:L192:C051",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "How long a fling released at `speed` pixels per second coasts before",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_duration"
+      ]
+    },
+    {
+      "source_line": 193,
+      "text": "/// it stops.",
+      "marker": "gestures.rs:L193:C052",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "it stops.",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_duration"
+      ]
+    },
+    {
+      "source_line": 217,
+      "text": "/// Distance traveled `elapsed` into a fling released at `speed` pixels",
+      "marker": "gestures.rs:L217:C053",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "Distance traveled `elapsed` into a fling released at `speed` pixels",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_distance"
+      ]
+    },
+    {
+      "source_line": 218,
+      "text": "/// per second, in pixels along the fling direction. Evaluated in closed",
+      "marker": "gestures.rs:L218:C054",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "per second, in pixels along the fling direction. Evaluated in closed",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_distance"
+      ]
+    },
+    {
+      "source_line": 219,
+      "text": "/// form so the trajectory is independent of tick timing.",
+      "marker": "gestures.rs:L219:C055",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "form so the trajectory is independent of tick timing.",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_distance"
+      ]
+    },
+    {
+      "source_line": 228,
+      "text": "// ∫₀ᵗ v₀·kᵐˢ dms, with speed converted to pixels per",
+      "marker": "gestures.rs:L228:C056",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "∫₀ᵗ v₀·kᵐˢ dms, with speed converted to pixels per",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_distance"
+      ]
+    },
+    {
+      "source_line": 229,
+      "text": "// millisecond.",
+      "marker": "gestures.rs:L229:C057",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "millisecond.",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_distance"
+      ]
+    },
+    {
+      "source_line": 249,
+      "text": "/// The fling model of Android's `OverScroller.SplineOverScroller`,",
+      "marker": "gestures.rs:L249:C058",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "The fling model of Android's `OverScroller.SplineOverScroller`,",
+      "implementation_symbols": [
+        "build_spline_position"
+      ]
+    },
+    {
+      "source_line": 250,
+      "text": "/// transcribed from AOSP (Apache-2.0). `SPLINE_TIME`, which AOSP uses for",
+      "marker": "gestures.rs:L250:C059",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "transcribed from AOSP (Apache-2.0). `SPLINE_TIME`, which AOSP uses for",
+      "implementation_symbols": [
+        "build_spline_position"
+      ]
+    },
+    {
+      "source_line": 251,
+      "text": "/// programmatic scroll animations rather than flings, is intentionally not",
+      "marker": "gestures.rs:L251:C060",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "programmatic scroll animations rather than flings, is intentionally not",
+      "implementation_symbols": [
+        "build_spline_position"
+      ]
+    },
+    {
+      "source_line": 252,
+      "text": "/// transcribed.",
+      "marker": "gestures.rs:L252:C061",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "transcribed.",
+      "implementation_symbols": [
+        "build_spline_position"
+      ]
+    },
+    {
+      "source_line": 263,
+      "text": "/// Android's `DECELERATION_RATE`: `ln(0.78) / ln(0.9)`.",
+      "marker": "gestures.rs:L263:C062",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "Android's `DECELERATION_RATE`: `ln(0.78) / ln(0.9)`.",
+      "implementation_symbols": [
+        "spline_deceleration_rate"
+      ]
+    },
+    {
+      "source_line": 268,
+      "text": "/// `SPLINE_POSITION` from AOSP's static initializer: fractional fling",
+      "marker": "gestures.rs:L268:C063",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "`spline_position` from AOSP's static initializer: fractional fling",
+      "implementation_symbols": [
+        "build_spline_position"
+      ]
+    },
+    {
+      "source_line": 269,
+      "text": "/// distance sampled at 100 evenly spaced fractions of the fling",
+      "marker": "gestures.rs:L269:C064",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "distance sampled at 100 evenly spaced fractions of the fling",
+      "implementation_symbols": [
+        "build_spline_position"
+      ]
+    },
+    {
+      "source_line": 270,
+      "text": "/// duration, from a cubic Bezier with control points shaped by",
+      "marker": "gestures.rs:L270:C065",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "duration, from a cubic Bezier with control points shaped by",
+      "implementation_symbols": [
+        "build_spline_position"
+      ]
+    },
+    {
+      "source_line": 271,
+      "text": "/// `INFLEXION` and the start/end tensions.",
+      "marker": "gestures.rs:L271:C066",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "`INFLEXION` and the start/end tensions.",
+      "implementation_symbols": [
+        "build_spline_position"
+      ]
+    },
+    {
+      "source_line": 297,
+      "text": "/// `SensorManager.GRAVITY_EARTH · 39.37 in/m · ppi · 0.84`, AOSP's",
+      "marker": "gestures.rs:L297:C067",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "`SensorManager.GRAVITY_EARTH · 39.37 in/m · ppi · 0.84`, AOSP's",
+      "implementation_symbols": [
+        "spline_physical_coefficient"
+      ]
+    },
+    {
+      "source_line": 298,
+      "text": "/// `mPhysicalCoeff`: gravity expressed in pixels, times an empirical",
+      "marker": "gestures.rs:L298:C068",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "`mPhysicalCoeff`: gravity expressed in pixels, times an empirical",
+      "implementation_symbols": [
+        "spline_physical_coefficient"
+      ]
+    },
+    {
+      "source_line": 299,
+      "text": "/// \"look and feel\" tuning factor.",
+      "marker": "gestures.rs:L299:C069",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "\"look and feel\" tuning factor.",
+      "implementation_symbols": [
+        "spline_physical_coefficient"
+      ]
+    },
+    {
+      "source_line": 304,
+      "text": "/// AOSP's `getSplineDeceleration`.",
+      "marker": "gestures.rs:L304:C070",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "AOSP's `getSplineDeceleration`.",
+      "implementation_symbols": [
+        "spline_deceleration"
+      ]
+    },
+    {
+      "source_line": 311,
+      "text": "/// Fraction of the total fling distance covered at fraction `time` of",
+      "marker": "gestures.rs:L311:C071",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "Fraction of the total fling distance covered at fraction `time` of",
+      "implementation_symbols": [
+        "spline_distance_coefficient"
+      ]
+    },
+    {
+      "source_line": 312,
+      "text": "/// the fling duration: table lookup plus linear interpolation, as in",
+      "marker": "gestures.rs:L312:C072",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "the fling duration: table lookup plus linear interpolation, as in",
+      "implementation_symbols": [
+        "spline_distance_coefficient"
+      ]
+    },
+    {
+      "source_line": 313,
+      "text": "/// `SplineOverScroller.update`.",
+      "marker": "gestures.rs:L313:C073",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "`SplineOverScroller.update`.",
+      "implementation_symbols": [
+        "spline_distance_coefficient"
+      ]
+    },
+    {
+      "source_line": 343,
+      "text": "/// The set of gesture kinds that participate in recognition.",
+      "marker": "gestures.rs:L343:C074",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The set of gesture kinds that participate in recognition.",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 344,
+      "text": "///",
+      "marker": "gestures.rs:L344:C075",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 345,
+      "text": "/// Used by [`PlatformGestures::native_recognizers`] to declare which gestures",
+      "marker": "gestures.rs:L345:C076",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Used by `PlatformGestures.native_recognizers` to declare which gestures",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 346,
+      "text": "/// the platform recognizes natively rather than leaving to gpui core's",
+      "marker": "gestures.rs:L346:C077",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "the platform recognizes natively rather than leaving to gpui core's",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 347,
+      "text": "/// portable recognizers.",
+      "marker": "gestures.rs:L347:C078",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "portable recognizers.",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 350,
+      "text": "/// Tap (and multi-tap), synthesized as mouse presses by the portable recognizer.",
+      "marker": "gestures.rs:L350:C079",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Tap (and multi-tap), synthesized as mouse presses by the portable recognizer.",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 352,
+      "text": "/// Long press, surfaced as [`LongPressEvent`].",
+      "marker": "gestures.rs:L352:C080",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Long press, surfaced as `LongPressEvent`.",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 354,
+      "text": "/// Pan/scroll (including fling momentum), surfaced as",
+      "marker": "gestures.rs:L354:C081",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Pan/scroll (including fling momentum), surfaced as",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 355,
+      "text": "/// [`ScrollEvent`](crate::ScrollEvent)s.",
+      "marker": "gestures.rs:L355:C082",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "`ScrollEvent`s.",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 357,
+      "text": "/// Pinch to zoom, surfaced as [`PinchEvent`](crate::PinchEvent)s.",
+      "marker": "gestures.rs:L357:C083",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Pinch to zoom, surfaced as `PinchEvent`s.",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 362,
+      "text": "/// No gestures; gpui core's portable recognizers handle everything.",
+      "marker": "gestures.rs:L362:C084",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "No gestures; gpui core's portable recognizers handle everything.",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 370,
+      "text": "/// All gesture kinds.",
+      "marker": "gestures.rs:L370:C085",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "All gesture kinds.",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 379,
+      "text": "/// A direct touch drag claimed by an element before touch input becomes a tap,",
+      "marker": "gestures.rs:L379:C086",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "A direct touch drag claimed by an element before touch input becomes a tap,",
+      "implementation_symbols": [
+        "TouchDragEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 380,
+      "text": "/// long press, or scrolling gesture.",
+      "marker": "gestures.rs:L380:C087",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "long press, or scrolling gesture.",
+      "implementation_symbols": [
+        "TouchDragEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 383,
+      "text": "/// The phase of the touch drag.",
+      "marker": "gestures.rs:L383:C088",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The phase of the touch drag.",
+      "implementation_symbols": [
+        "TouchDragEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 385,
+      "text": "/// The position where the touch started.",
+      "marker": "gestures.rs:L385:C089",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The position where the touch started.",
+      "implementation_symbols": [
+        "TouchDragEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 387,
+      "text": "/// The touch's current position.",
+      "marker": "gestures.rs:L387:C090",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The touch's current position.",
+      "implementation_symbols": [
+        "TouchDragEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 400,
+      "text": "/// A back-navigation gesture, such as the iOS swipe from the leading screen",
+      "marker": "gestures.rs:L400:C091",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "A back-navigation gesture, such as the iOS swipe from the leading screen",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 401,
+      "text": "/// edge.",
+      "marker": "gestures.rs:L401:C092",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "edge.",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 402,
+      "text": "///",
+      "marker": "gestures.rs:L402:C093",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 403,
+      "text": "/// Elements receive it through",
+      "marker": "gestures.rs:L403:C094",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Elements receive it through",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 404,
+      "text": "/// [`InteractiveElement::on_back_gesture`](crate::InteractiveElement::on_back_gesture).",
+      "marker": "gestures.rs:L404:C095",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "`InteractiveElement::on_back_gesture`.",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 405,
+      "text": "/// The innermost element under [`Self::start_position`] claims the whole",
+      "marker": "gestures.rs:L405:C096",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The innermost element under `start_position` claims the whole",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 406,
+      "text": "/// gesture when it starts; the platform cancels the gesture if no element does.",
+      "marker": "gestures.rs:L406:C097",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "gesture when it starts; the platform cancels the gesture if no element does.",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 407,
+      "text": "/// Every phase is delivered at the start position, so the claiming element",
+      "marker": "gestures.rs:L407:C098",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Every phase is delivered at the start position, so the claiming element",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 408,
+      "text": "/// should stay in place while it animates its contents.",
+      "marker": "gestures.rs:L408:C099",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "should stay in place while it animates its contents.",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 411,
+      "text": "/// The phase of the gesture.",
+      "marker": "gestures.rs:L411:C100",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The phase of the gesture.",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 413,
+      "text": "/// Where the gesture started.",
+      "marker": "gestures.rs:L413:C101",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Where the gesture started.",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 415,
+      "text": "/// How far the gesture has travelled toward going back, from 0 to 1.",
+      "marker": "gestures.rs:L415:C102",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "How far the gesture has travelled toward going back, from 0 to 1.",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 419,
+      "text": "/// The phase of a [`BackGestureEvent`].",
+      "marker": "gestures.rs:L419:C103",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The phase of a `BackGestureEvent`.",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 422,
+      "text": "/// The gesture began. Claiming it here routes the remaining phases to the",
+      "marker": "gestures.rs:L422:C104",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The gesture began. Claiming it here routes the remaining phases to the",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 423,
+      "text": "/// same element.",
+      "marker": "gestures.rs:L423:C105",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "same element.",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 426,
+      "text": "/// The gesture moved; [`BackGestureEvent::progress`] changed.",
+      "marker": "gestures.rs:L426:C106",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The gesture moved; `BackGestureEvent.progress` changed.",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 428,
+      "text": "/// The gesture ended and the platform decided to go back.",
+      "marker": "gestures.rs:L428:C107",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The gesture ended and the platform decided to go back.",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 430,
+      "text": "/// The gesture ended without going back.",
+      "marker": "gestures.rs:L430:C108",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The gesture ended without going back.",
+      "implementation_symbols": [
+        "BackGestureEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 443,
+      "text": "/// A phased long-press gesture recognized from a touch.",
+      "marker": "gestures.rs:L443:C109",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "A phased long-press gesture recognized from a touch.",
+      "implementation_symbols": [
+        "LongPressEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 446,
+      "text": "/// The phase of the long press.",
+      "marker": "gestures.rs:L446:C110",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The phase of the long press.",
+      "implementation_symbols": [
+        "LongPressEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 448,
+      "text": "/// The position where the touch started.",
+      "marker": "gestures.rs:L448:C111",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The position where the touch started.",
+      "implementation_symbols": [
+        "LongPressEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 450,
+      "text": "/// The touch's current position.",
+      "marker": "gestures.rs:L450:C112",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The touch's current position.",
+      "implementation_symbols": [
+        "LongPressEvent.to_platform_input"
+      ]
+    },
+    {
+      "source_line": 473,
+      "text": "/// Platform gesture recognition services.",
+      "marker": "gestures.rs:L473:C113",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Platform gesture recognition services.",
+      "implementation_symbols": [
+        "NullPlatformGestures.tuning"
+      ]
+    },
+    {
+      "source_line": 474,
+      "text": "///",
+      "marker": "gestures.rs:L474:C114",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "NullPlatformGestures.tuning"
+      ]
+    },
+    {
+      "source_line": 475,
+      "text": "/// If your mobile platform supports native gesture recognition, use this",
+      "marker": "gestures.rs:L475:C115",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "If your mobile platform supports native gesture recognition, use this",
+      "implementation_symbols": [
+        "NullPlatformGestures.tuning"
+      ]
+    },
+    {
+      "source_line": 476,
+      "text": "/// to share it with GPUI.",
+      "marker": "gestures.rs:L476:C116",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "to share it with GPUI.",
+      "implementation_symbols": [
+        "NullPlatformGestures.tuning"
+      ]
+    },
+    {
+      "source_line": 478,
+      "text": "/// Feel constants for the portable recognizers on this platform.",
+      "marker": "gestures.rs:L478:C117",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "Feel constants for the portable recognizers on this platform.",
+      "implementation_symbols": [
+        "NullPlatformGestures.tuning"
+      ]
+    },
+    {
+      "source_line": 483,
+      "text": "/// The gesture kinds this platform recognizes natively.",
+      "marker": "gestures.rs:L483:C118",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "The gesture kinds this platform recognizes natively.",
+      "implementation_symbols": [
+        "NullPlatformGestures.tuning"
+      ]
+    },
+    {
+      "source_line": 489,
+      "text": "/// A no-op [`PlatformGestures`] implementation: no native recognizers and",
+      "marker": "gestures.rs:L489:C119",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "A no-op `PlatformGestures` implementation: no native recognizers and",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 490,
+      "text": "/// default tuning. Suitable for desktop platforms and tests.",
+      "marker": "gestures.rs:L490:C120",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "default tuning. Suitable for desktop platforms and tests.",
+      "implementation_symbols": [
+        "NullPlatformGestures.native_recognizers"
+      ]
+    },
+    {
+      "source_line": 495,
+      "text": "/// Ceiling on recognized fling velocity, in pixels per second (matches",
+      "marker": "gestures.rs:L495:C121",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "Ceiling on recognized fling velocity, in pixels per second (matches",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_duration"
+      ]
+    },
+    {
+      "source_line": 496,
+      "text": "/// Flutter's `kMaxFlingVelocity`).",
+      "marker": "gestures.rs:L496:C122",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "Flutter's `kMaxFlingVelocity`).",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_duration"
+      ]
+    },
+    {
+      "source_line": 499,
+      "text": "/// Momentum below this speed, in pixels per second, is imperceptible. The",
+      "marker": "gestures.rs:L499:C123",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "Momentum below this speed, in pixels per second, is imperceptible. The",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_duration"
+      ]
+    },
+    {
+      "source_line": 500,
+      "text": "/// exponential model, which never mathematically stops, treats reaching this",
+      "marker": "gestures.rs:L500:C124",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "exponential model, which never mathematically stops, treats reaching this",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_duration"
+      ]
+    },
+    {
+      "source_line": 501,
+      "text": "/// speed as the end of the fling. (The friction spline has a finite duration",
+      "marker": "gestures.rs:L501:C125",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "speed as the end of the fling. (The friction spline has a finite duration",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_duration"
+      ]
+    },
+    {
+      "source_line": 502,
+      "text": "/// of its own.)",
+      "marker": "gestures.rs:L502:C126",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/physics.v",
+      "translated_comment": "of its own.)",
+      "implementation_symbols": [
+        "ScrollPhysics.fling_duration"
+      ]
+    },
+    {
+      "source_line": 505,
+      "text": "/// How far back the release-velocity estimate looks. Samples older than this",
+      "marker": "gestures.rs:L505:C127",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "How far back the release-velocity estimate looks. Samples older than this",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 506,
+      "text": "/// reflect an earlier part of the gesture, not the speed at release.",
+      "marker": "gestures.rs:L506:C128",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "reflect an earlier part of the gesture, not the speed at release.",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 509,
+      "text": "/// A pause between samples longer than this means the finger stopped:",
+      "marker": "gestures.rs:L509:C129",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "A pause between samples longer than this means the finger stopped:",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 510,
+      "text": "/// anything before the pause describes an earlier motion, not the release",
+      "marker": "gestures.rs:L510:C130",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "anything before the pause describes an earlier motion, not the release",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 511,
+      "text": "/// (Flutter's `kAssumePointerMoveStoppedMilliseconds`). Touch hardware",
+      "marker": "gestures.rs:L511:C131",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "(Flutter's `kAssumePointerMoveStoppedMilliseconds`). Touch hardware",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 512,
+      "text": "/// reports movement every 8–16ms while the finger is in motion.",
+      "marker": "gestures.rs:L512:C132",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "reports movement every 8–16ms while the finger is in motion.",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 517,
+      "text": "/// The portable recognizer behind raw touch input: it watches the",
+      "marker": "gestures.rs:L517:C133",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "The portable recognizer behind raw touch input: it watches the",
+      "implementation_symbols": [
+        "new_touch_gesture_recognizer"
+      ]
+    },
+    {
+      "source_line": 518,
+      "text": "/// [`TouchEvent`] stream for one touch at a time and resolves it into either",
+      "marker": "gestures.rs:L518:C134",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "`TouchEvent` stream for one touch at a time and resolves it into either",
+      "implementation_symbols": [
+        "new_touch_gesture_recognizer"
+      ]
+    },
+    {
+      "source_line": 519,
+      "text": "/// a tap or a pan, following the competition model described in the module",
+      "marker": "gestures.rs:L519:C135",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "a tap or a pan, following the competition model described in the module",
+      "implementation_symbols": [
+        "new_touch_gesture_recognizer"
+      ]
+    },
+    {
+      "source_line": 520,
+      "text": "/// docs. Pans continue into post-release momentum when the touch lifts at",
+      "marker": "gestures.rs:L520:C136",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "docs. Pans continue into post-release momentum when the touch lifts at",
+      "implementation_symbols": [
+        "new_touch_gesture_recognizer"
+      ]
+    },
+    {
+      "source_line": 521,
+      "text": "/// speed; the window drives that phase through [`Self::tick_momentum`].",
+      "marker": "gestures.rs:L521:C137",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "speed; the window drives that phase through `tick_momentum`.",
+      "implementation_symbols": [
+        "new_touch_gesture_recognizer"
+      ]
+    },
+    {
+      "source_line": 522,
+      "text": "///",
+      "marker": "gestures.rs:L522:C138",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "new_touch_gesture_recognizer"
+      ]
+    },
+    {
+      "source_line": 523,
+      "text": "/// Taps are currently surfaced as synthesized mouse presses rather than",
+      "marker": "gestures.rs:L523:C139",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Taps are currently surfaced as synthesized mouse presses rather than",
+      "implementation_symbols": [
+        "new_touch_gesture_recognizer"
+      ]
+    },
+    {
+      "source_line": 524,
+      "text": "/// [`ClickEvent::Touch`](crate::ClickEvent), which keeps every existing",
+      "marker": "gestures.rs:L524:C140",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "`ClickEvent::Touch`, which keeps every existing",
+      "implementation_symbols": [
+        "new_touch_gesture_recognizer"
+      ]
+    },
+    {
+      "source_line": 525,
+      "text": "/// mouse-driven behavior (click listeners, caret placement, double-tap",
+      "marker": "gestures.rs:L525:C141",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "mouse-driven behavior (click listeners, caret placement, double-tap",
+      "implementation_symbols": [
+        "new_touch_gesture_recognizer"
+      ]
+    },
+    {
+      "source_line": 526,
+      "text": "/// selection) working before elements grow a direct tap-delivery path.",
+      "marker": "gestures.rs:L526:C142",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "selection) working before elements grow a direct tap-delivery path.",
+      "implementation_symbols": [
+        "new_touch_gesture_recognizer"
+      ]
+    },
+    {
+      "source_line": 527,
+      "text": "/// Pinch recognition is not implemented yet, and additional touches are ignored",
+      "marker": "gestures.rs:L527:C143",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Pinch recognition is not implemented yet, and additional touches are ignored",
+      "implementation_symbols": [
+        "new_touch_gesture_recognizer"
+      ]
+    },
+    {
+      "source_line": 528,
+      "text": "/// while one is being recognized.",
+      "marker": "gestures.rs:L528:C144",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "while one is being recognized.",
+      "implementation_symbols": [
+        "new_touch_gesture_recognizer"
+      ]
+    },
+    {
+      "source_line": 536,
+      "text": "/// A semantic event recognized from raw touches, ready to dispatch through",
+      "marker": "gestures.rs:L536:C145",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "A semantic event recognized from raw touches, ready to dispatch through",
+      "implementation_symbols": [
+        "scroll_event"
+      ]
+    },
+    {
+      "source_line": 537,
+      "text": "/// the window's existing input paths.",
+      "marker": "gestures.rs:L537:C146",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "the window's existing input paths.",
+      "implementation_symbols": [
+        "scroll_event"
+      ]
+    },
+    {
+      "source_line": 540,
+      "text": "/// One step of a pan (or of its post-release momentum), delivered to",
+      "marker": "gestures.rs:L540:C147",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "One step of a pan (or of its post-release momentum), delivered to",
+      "implementation_symbols": [
+        "scroll_event"
+      ]
+    },
+    {
+      "source_line": 541,
+      "text": "/// scroll listeners at the pan's starting position.",
+      "marker": "gestures.rs:L541:C148",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "scroll listeners at the pan's starting position.",
+      "implementation_symbols": [
+        "scroll_event"
+      ]
+    },
+    {
+      "source_line": 543,
+      "text": "/// A recognized tap, delivered as a synthesized mouse press and release.",
+      "marker": "gestures.rs:L543:C149",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/types.v",
+      "translated_comment": "A recognized tap, delivered as a synthesized mouse press and release.",
+      "implementation_symbols": [
+        "scroll_event"
+      ]
+    },
+    {
+      "source_line": 554,
+      "text": "/// The touch is still within `touch_slop` of where it started: it can",
+      "marker": "gestures.rs:L554:C150",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "The touch is still within `touch_slop` of where it started: it can",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 555,
+      "text": "/// still resolve into either a tap or a pan.",
+      "marker": "gestures.rs:L555:C151",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "still resolve into either a tap or a pan.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 562,
+      "text": "/// The touch exceeded `touch_slop`: it is a pan until it ends, and its",
+      "marker": "gestures.rs:L562:C152",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "The touch exceeded `touch_slop`: it is a pan until it ends, and its",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 563,
+      "text": "/// movement flows out as scroll events.",
+      "marker": "gestures.rs:L563:C153",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "movement flows out as scroll events.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 568,
+      "text": "/// The touch caught a fling: it is a pan from its first pixel, and can",
+      "marker": "gestures.rs:L568:C154",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "The touch caught a fling: it is a pan from its first pixel, and can",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 569,
+      "text": "/// never be a tap, but its axis is its own — decided by its first",
+      "marker": "gestures.rs:L569:C155",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "never be a tap, but its axis is its own — decided by its first",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 570,
+      "text": "/// movement, not inherited from the fling it stopped.",
+      "marker": "gestures.rs:L570:C156",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "movement, not inherited from the fling it stopped.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 579,
+      "text": "/// The latest raw position reported for this touch.",
+      "marker": "gestures.rs:L579:C157",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "The latest raw position reported for this touch.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 581,
+      "text": "/// The position pan output has scrolled to so far. While panning this",
+      "marker": "gestures.rs:L581:C158",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "The position pan output has scrolled to so far. While panning this",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 582,
+      "text": "/// may run ahead of the raw touch by the event's predicted position;",
+      "marker": "gestures.rs:L582:C159",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "may run ahead of the raw touch by the event's predicted position;",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 583,
+      "text": "/// the release event targets the raw position again, so the total",
+      "marker": "gestures.rs:L583:C160",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "the release event targets the raw position again, so the total",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 584,
+      "text": "/// scrolled distance always converges to the finger's actual travel.",
+      "marker": "gestures.rs:L584:C161",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "scrolled distance always converges to the finger's actual travel.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 586,
+      "text": "/// Retained across stationary samples so prediction corrections cannot",
+      "marker": "gestures.rs:L586:C162",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Retained across stationary samples so prediction corrections cannot",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 587,
+      "text": "/// reverse a pan when integer browser coordinates repeat.",
+      "marker": "gestures.rs:L587:C163",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "reverse a pan when integer browser coordinates repeat.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 598,
+      "text": "/// One fling in progress. The trajectory is a closed-form curve of elapsed",
+      "marker": "gestures.rs:L598:C164",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "One fling in progress. The trajectory is a closed-form curve of elapsed",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum_at"
+      ]
+    },
+    {
+      "source_line": 599,
+      "text": "/// time — each tick evaluates it and emits the increment — so the fling is",
+      "marker": "gestures.rs:L599:C165",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "time — each tick evaluates it and emits the increment — so the fling is",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum_at"
+      ]
+    },
+    {
+      "source_line": 600,
+      "text": "/// exactly frame-rate independent: a stalled frame simply resumes further",
+      "marker": "gestures.rs:L600:C166",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "exactly frame-rate independent: a stalled frame simply resumes further",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum_at"
+      ]
+    },
+    {
+      "source_line": 601,
+      "text": "/// along the same curve.",
+      "marker": "gestures.rs:L601:C167",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "along the same curve.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum_at"
+      ]
+    },
+    {
+      "source_line": 603,
+      "text": "/// Where the pan started; synthesized scroll events keep hit-testing",
+      "marker": "gestures.rs:L603:C168",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Where the pan started; synthesized scroll events keep hit-testing",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum_at"
+      ]
+    },
+    {
+      "source_line": 604,
+      "text": "/// there so momentum stays with the container the gesture began on.",
+      "marker": "gestures.rs:L604:C169",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "there so momentum stays with the container the gesture began on.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum_at"
+      ]
+    },
+    {
+      "source_line": 606,
+      "text": "/// Unit vector of the release velocity.",
+      "marker": "gestures.rs:L606:C170",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Unit vector of the release velocity.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum_at"
+      ]
+    },
+    {
+      "source_line": 608,
+      "text": "/// Release speed in pixels per second.",
+      "marker": "gestures.rs:L608:C171",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Release speed in pixels per second.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum_at"
+      ]
+    },
+    {
+      "source_line": 612,
+      "text": "/// Distance already emitted along `direction`, in pixels.",
+      "marker": "gestures.rs:L612:C172",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Distance already emitted along `direction`, in pixels.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum_at"
+      ]
+    },
+    {
+      "source_line": 663,
+      "text": "// A touch that catches a fling is a drag from the",
+      "marker": "gestures.rs:L663:C173",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "A touch that catches a fling is a drag from the",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 664,
+      "text": "// first pixel: waiting out the slop would freeze the",
+      "marker": "gestures.rs:L664:C174",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "first pixel: waiting out the slop would freeze the",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 665,
+      "text": "// content mid-scroll and then jump. It can also never",
+      "marker": "gestures.rs:L665:C175",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "content mid-scroll and then jump. It can also never",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 666,
+      "text": "// be a tap; releasing it just leaves the content",
+      "marker": "gestures.rs:L666:C176",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "be a tap; releasing it just leaves the content",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 667,
+      "text": "// stopped, as on Android and iOS. Which way it pans",
+      "marker": "gestures.rs:L667:C177",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "stopped, as on Android and iOS. Which way it pans",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 668,
+      "text": "// is its own to decide: a finger that stops a",
+      "marker": "gestures.rs:L668:C178",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "is its own to decide: a finger that stops a",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 669,
+      "text": "// sideways fling and moves up scrolls up.",
+      "marker": "gestures.rs:L669:C179",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "sideways fling and moves up scrolls up.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 697,
+      "text": "// Carry the full movement so far into the first scroll",
+      "marker": "gestures.rs:L697:C180",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Carry the full movement so far into the first scroll",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 698,
+      "text": "// step: the content catches up to the finger instead",
+      "marker": "gestures.rs:L698:C181",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "step: the content catches up to the finger instead",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 699,
+      "text": "// of losing the slop distance.",
+      "marker": "gestures.rs:L699:C182",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "of losing the slop distance.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 732,
+      "text": "// The first movement picks the axis; from here on this",
+      "marker": "gestures.rs:L732:C183",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "The first movement picks the axis; from here on this",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 733,
+      "text": "// is an ordinary pan, so let the pan arm emit it.",
+      "marker": "gestures.rs:L733:C184",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "is an ordinary pan, so let the pan arm emit it.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 750,
+      "text": "// Prediction error must not reverse content while the raw",
+      "marker": "gestures.rs:L750:C185",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Prediction error must not reverse content while the raw",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 751,
+      "text": "// touch still advances. Fall back to the raw position so a",
+      "marker": "gestures.rs:L751:C186",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "touch still advances. Fall back to the raw position so a",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 752,
+      "text": "// real finger reversal remains responsive.",
+      "marker": "gestures.rs:L752:C187",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "real finger reversal remains responsive.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 824,
+      "text": "// Never moved: the content it stopped stays where it is.",
+      "marker": "gestures.rs:L824:C188",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Never moved: the content it stopped stays where it is.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.handle_event_at"
+      ]
+    },
+    {
+      "source_line": 832,
+      "text": "// The release deliberately contributes no velocity",
+      "marker": "gestures.rs:L832:C189",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "The release deliberately contributes no velocity",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 833,
+      "text": "// sample: it usually repeats the last movement's position",
+      "marker": "gestures.rs:L833:C190",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "sample: it usually repeats the last movement's position",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 834,
+      "text": "// with a later timestamp, which would dilute the",
+      "marker": "gestures.rs:L834:C191",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "with a later timestamp, which would dilute the",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 835,
+      "text": "// estimate. But a release long after the last movement",
+      "marker": "gestures.rs:L835:C192",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "estimate. But a release long after the last movement",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 836,
+      "text": "// means the finger had already stopped, so nothing",
+      "marker": "gestures.rs:L836:C193",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "means the finger had already stopped, so nothing",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 837,
+      "text": "// flings.",
+      "marker": "gestures.rs:L837:C194",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "flings.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 864,
+      "text": "// Prediction may have left the content ahead of",
+      "marker": "gestures.rs:L864:C195",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Prediction may have left the content ahead of",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 865,
+      "text": "// the raw release position. Emitting that",
+      "marker": "gestures.rs:L865:C196",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "the raw release position. Emitting that",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 866,
+      "text": "// correction here would visibly snap the content",
+      "marker": "gestures.rs:L866:C197",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "correction here would visibly snap the content",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 867,
+      "text": "// backwards just as the fling launches, so fold",
+      "marker": "gestures.rs:L867:C198",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "backwards just as the fling launches, so fold",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 868,
+      "text": "// it into the fling instead: start the curve",
+      "marker": "gestures.rs:L868:C199",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "it into the fling instead: start the curve",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 869,
+      "text": "// already advanced by the overshoot, keeping the",
+      "marker": "gestures.rs:L869:C200",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "already advanced by the overshoot, keeping the",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 870,
+      "text": "// total travel exact while staying monotonic.",
+      "marker": "gestures.rs:L870:C201",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "total travel exact while staying monotonic.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.finish_pan"
+      ]
+    },
+    {
+      "source_line": 1030,
+      "text": "/// Advances post-fling momentum by one frame, returning the scroll step",
+      "marker": "gestures.rs:L1030:C202",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Advances post-fling momentum by one frame, returning the scroll step",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum"
+      ]
+    },
+    {
+      "source_line": 1031,
+      "text": "/// to dispatch, or `None` when no momentum is in progress. The final step",
+      "marker": "gestures.rs:L1031:C203",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "to dispatch, or `none` when no momentum is in progress. The final step",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum"
+      ]
+    },
+    {
+      "source_line": 1032,
+      "text": "/// carries [`TouchPhase::Ended`] to close the synthetic scroll stream.",
+      "marker": "gestures.rs:L1032:C204",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "carries `TouchPhase.ended` to close the synthetic scroll stream.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum"
+      ]
+    },
+    {
+      "source_line": 1044,
+      "text": "// Prediction overshoot can start momentum ahead of its curve. Hold",
+      "marker": "gestures.rs:L1044:C205",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "Prediction overshoot can start momentum ahead of its curve. Hold",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum_at"
+      ]
+    },
+    {
+      "source_line": 1045,
+      "text": "// that position until the curve catches up instead of stepping back.",
+      "marker": "gestures.rs:L1045:C206",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/recognizer.v",
+      "translated_comment": "that position until the curve catches up instead of stepping back.",
+      "implementation_symbols": [
+        "TouchGestureRecognizer.tick_momentum_at"
+      ]
+    },
+    {
+      "source_line": 1084,
+      "text": "/// Estimates the velocity a touch had at its newest sample.",
+      "marker": "gestures.rs:L1084:C207",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "Estimates the velocity a touch had at its newest sample.",
+      "implementation_symbols": [
+        "VelocityTracker.push"
+      ]
+    },
+    {
+      "source_line": 1102,
+      "text": "/// The velocity at the newest sample, in pixels per second.",
+      "marker": "gestures.rs:L1102:C208",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "The velocity at the newest sample, in pixels per second.",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 1103,
+      "text": "///",
+      "marker": "gestures.rs:L1103:C209",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 1104,
+      "text": "/// Fits a second-degree polynomial by least squares over the trailing",
+      "marker": "gestures.rs:L1104:C210",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "Fits a second-degree polynomial by least squares over the trailing",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 1105,
+      "text": "/// [`VELOCITY_WINDOW`] and takes its derivative at the newest sample,",
+      "marker": "gestures.rs:L1105:C211",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "`velocity_window` and takes its derivative at the newest sample,",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 1106,
+      "text": "/// like Flutter's `VelocityTracker` and Android's `lsq2` strategy. An",
+      "marker": "gestures.rs:L1106:C212",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "like Flutter's `VelocityTracker` and Android's `lsq2` strategy. An",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 1107,
+      "text": "/// endpoint difference over the same window would report the window's",
+      "marker": "gestures.rs:L1107:C213",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "endpoint difference over the same window would report the window's",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 1108,
+      "text": "/// *average* speed, which for a flick — still accelerating at lift-off —",
+      "marker": "gestures.rs:L1108:C214",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "*average* speed, which for a flick — still accelerating at lift-off —",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 1109,
+      "text": "/// is roughly half the speed the finger actually had at release.",
+      "marker": "gestures.rs:L1109:C215",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "is roughly half the speed the finger actually had at release.",
+      "implementation_symbols": [
+        "VelocityTracker.velocity"
+      ]
+    },
+    {
+      "source_line": 1153,
+      "text": "/// Least-squares fit of `value = a0 + a1·t + a2·t²` returning `a1`: the",
+      "marker": "gestures.rs:L1153:C216",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "Least-squares fit of `value = a0 + a1·t + a2·t²` returning `a1`: the",
+      "implementation_symbols": [
+        "quadratic_velocity_at_newest"
+      ]
+    },
+    {
+      "source_line": 1154,
+      "text": "/// fitted curve's velocity at `t = 0`, which callers place at the newest",
+      "marker": "gestures.rs:L1154:C217",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "fitted curve's velocity at `t = 0`, which callers place at the newest",
+      "implementation_symbols": [
+        "quadratic_velocity_at_newest"
+      ]
+    },
+    {
+      "source_line": 1155,
+      "text": "/// sample. `None` when the samples are too degenerate to fit (all",
+      "marker": "gestures.rs:L1155:C218",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "sample. `none` when the samples are too degenerate to fit (all",
+      "implementation_symbols": [
+        "quadratic_velocity_at_newest"
+      ]
+    },
+    {
+      "source_line": 1156,
+      "text": "/// simultaneous, for example).",
+      "marker": "gestures.rs:L1156:C219",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "simultaneous, for example).",
+      "implementation_symbols": [
+        "quadratic_velocity_at_newest"
+      ]
+    },
+    {
+      "source_line": 1171,
+      "text": "// Cramer's rule on the 3×3 normal equations, solved for the linear",
+      "marker": "gestures.rs:L1171:C220",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "Cramer's rule on the 3×3 normal equations, solved for the linear",
+      "implementation_symbols": [
+        "quadratic_velocity_at_newest"
+      ]
+    },
+    {
+      "source_line": 1172,
+      "text": "// coefficient only.",
+      "marker": "gestures.rs:L1172:C221",
+      "v_file": "gpuigestures/source_comments.v",
+      "translated_v_file": "gpuigestures/velocity.v",
+      "translated_comment": "coefficient only.",
+      "implementation_symbols": [
+        "quadratic_velocity_at_newest"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,13 @@ module gpuigestures
 
 import math
 
+// Momentum below this speed, in pixels per second, is imperceptible. The
+// exponential model, which never mathematically stops, treats reaching this
+// speed as the end of the fling. (The friction spline has a finite duration
+// of its own.)
 pub const momentum_stop_velocity = f32(10)
+// Ceiling on recognized fling velocity, in pixels per second (matches
+// Flutter's `kMaxFlingVelocity`).
 pub const max_fling_velocity = f32(8000)
 
 pub enum ScrollPhysicsKind {
@@ -14,6 +20,25 @@ pub enum ScrollPhysicsKind {
 
 // Deceleration only. Bouncing, edge glow and clamping belong to the container,
 // which knows its own extents.
+// How free scrolling decelerates after a fling.
+// 
+// This models deceleration only. Boundary behavior — bouncing, edge glow,
+// clamping — is the scroll container's policy: the container is the one that
+// knows its extents.
+// Exponential velocity decay, the `UIScrollView` model:
+// `velocity(t) = v₀ · decay_per_msᵐˢ`.
+// Per-millisecond velocity decay factor. `UIScrollView`'s normal
+// deceleration rate is `0.998`.
+// The friction spline of Android's `OverScroller`: fling duration and
+// distance follow a logarithmic deceleration law, and progress along
+// the fling follows a cubic-Bezier ease-out curve. Transcribed from
+// AOSP's `SplineOverScroller` (Apache-2.0).
+// The scroll friction coefficient;
+// `ViewConfiguration.getScrollFriction()` is `0.015` on Android.
+// Pixels per physical inch of the display, in the coordinate space
+// the fling runs in. Android folds display density into its
+// deceleration coefficient, so the same finger speed flings
+// further in pixels on a denser screen.
 pub struct ScrollPhysics {
 pub:
 	kind ScrollPhysicsKind
@@ -23,16 +48,25 @@ pub:
 }
 
 // UIScrollView's normal deceleration rate.
+// iOS scroll feel: `UIScrollView`'s normal deceleration rate.
 pub fn ios_scroll_physics() ScrollPhysics {
 	return ScrollPhysics{kind: .exponential, decay_per_ms: 0.998}
 }
 
 // OverScroller stock friction at 160 logical pixels per inch.
+// Android scroll feel: `OverScroller` with stock friction, at Android's
+// nominal density of 160 density-independent pixels per inch — the
+// right pairing when fling distances are in logical pixels. Platforms
+// that fling in physical pixels, or know the display's true density in
+// their logical space, should construct
+// `ScrollPhysics with kind .friction_spline` directly.
 pub fn android_scroll_physics() ScrollPhysics {
 	return ScrollPhysics{kind: .friction_spline, friction: 0.015, pixels_per_inch: 160}
 }
 
 // Nanoseconds of free coasting from the supplied pixels-per-second speed.
+// How long a fling released at `speed` pixels per second coasts before
+// it stops.
 pub fn (physics ScrollPhysics) fling_duration(speed f32) i64 {
 	match physics.kind {
 		.exponential {
@@ -58,6 +92,11 @@ fn duration_from_seconds(seconds f64) i64 {
 }
 
 // Closed-form distance makes every trajectory independent of frame timing.
+// Distance traveled `elapsed` into a fling released at `speed` pixels
+// per second, in pixels along the fling direction. Evaluated in closed
+// form so the trajectory is independent of tick timing.
+// ∫₀ᵗ v₀·kᵐˢ dms, with speed converted to pixels per
+// millisecond.
 pub fn (physics ScrollPhysics) fling_distance(speed f32, elapsed_ns i64) f32 {
 	duration := physics.fling_duration(speed)
 	if duration == 0 { return 0 }
@@ -80,14 +119,19 @@ pub fn (physics ScrollPhysics) fling_distance(speed f32, elapsed_ns i64) f32 {
 	}
 }
 
+// Android's `DECELERATION_RATE`: `ln(0.78) / ln(0.9)`.
 pub fn spline_deceleration_rate() f64 {
 	return math.log(0.78) / math.log(0.9)
 }
 
+// `SensorManager.GRAVITY_EARTH · 39.37 in/m · ppi · 0.84`, AOSP's
+// `mPhysicalCoeff`: gravity expressed in pixels, times an empirical
+// "look and feel" tuning factor.
 pub fn spline_physical_coefficient(pixels_per_inch f32) f64 {
 	return 9.80665 * 39.37 * f64(pixels_per_inch) * 0.84
 }
 
+// AOSP's `getSplineDeceleration`.
 pub fn spline_deceleration(speed f32, friction f32, pixels_per_inch f32) f64 {
 	return math.log(f64(f32(0.35)) * f64(speed)
 		/ (f64(friction) * spline_physical_coefficient(pixels_per_inch)))
@@ -96,8 +140,16 @@ pub fn spline_deceleration(speed f32, friction f32, pixels_per_inch f32) f64 {
 // SplineOverScroller's 101 position samples. V initializes this immutable
 // scalar array once; it replaces Rust's LazyLock without shared mutable state.
 // AOSP's SPLINE_TIME is intentionally omitted: it serves animations, not flings.
+// The fling model of Android's `OverScroller.SplineOverScroller`,
+// transcribed from AOSP (Apache-2.0). `SPLINE_TIME`, which AOSP uses for
+// programmatic scroll animations rather than flings, is intentionally not
+// transcribed.
 const spline_position = build_spline_position()
 
+// `spline_position` from AOSP's static initializer: fractional fling
+// distance sampled at 100 evenly spaced fractions of the fling
+// duration, from a cubic Bezier with control points shaped by
+// `INFLEXION` and the start/end tensions.
 fn build_spline_position() [101]f32 {
 	mut result := [101]f32{}
 	mut x_min := f32(0)
@@ -122,6 +174,9 @@ fn build_spline_position() [101]f32 {
 }
 
 // Table lookup and linear interpolation, as in SplineOverScroller.update.
+// Fraction of the total fling distance covered at fraction `time` of
+// the fling duration: table lookup plus linear interpolation, as in
+// `SplineOverScroller.update`.
 pub fn spline_distance_coefficient(t f32) f32 {
 	if t >= 1 { return 1 }
 	// Rust's float-to-usize cast saturates negative inputs to zero.

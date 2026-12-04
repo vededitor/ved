@@ -22,6 +22,7 @@ pub fn movements_oppose(left Point, right Point) bool {
 }
 
 // Tracks the dominant axis across the events in a scroll gesture.
+// Tracks the dominant axis across the events in a scroll gesture.
 pub struct OngoingScroll {
 mut:
 	last_event ?i64
@@ -29,6 +30,10 @@ mut:
 }
 
 // Touch phases delimit gestures; platforms emitting only Moved use a timeout.
+// Filters the given delta to the dominant axis of the current scroll gesture.
+// 
+// Gestures are delimited by their touch phase when available, with a timeout
+// fallback for platforms that only emit `TouchPhase.moved`.
 pub fn (mut scroll OngoingScroll) filter(mut delta Point, phase TouchPhase) {
 	scroll.filter_at(mut delta, phase, monotonic_now())
 }

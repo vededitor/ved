@@ -7,6 +7,13 @@ import time
 
 // Pixels and time are supplied at the platform boundary. Coordinates retain
 // Rust's f32 precision; instants and durations are monotonic nanoseconds.
+// Touch gesture recognition vocabulary.
+// 
+// GPUI recognizes gestures from raw `TouchEvent`s using
+// a portable recognizer. Taps synthesize mouse presses and releases so
+// existing click listeners and text selection work on mobile. Pans produce
+// `ScrollEvent`s, including post-release
+// momentum. Long presses and touch drags can be claimed by element listeners.
 pub struct Point {
 pub mut:
 	x f32
@@ -26,7 +33,7 @@ pub fn (a Point) sub(b Point) Point {
 }
 
 pub fn (a Point) magnitude() f64 {
-	return math.sqrt(f64(a.x) * f64(a.x) + f64(a.y) * f64(a.y))
+	return math.sqrt(f64(a.x * a.x + a.y * a.y))
 }
 
 pub fn (a Point) is_zero() bool {
@@ -106,6 +113,11 @@ pub:
 }
 
 // A direct touch drag claimed before a tap, long press, or scroll.
+// A direct touch drag claimed by an element before touch input becomes a tap,
+// long press, or scrolling gesture.
+// The phase of the touch drag.
+// The position where the touch started.
+// The touch's current position.
 pub struct TouchDragEvent {
 pub:
 	phase TouchPhase
@@ -114,6 +126,24 @@ pub:
 }
 
 // Back events remain hit-tested at their start position throughout the gesture.
+// A back-navigation gesture, such as the iOS swipe from the leading screen
+// edge.
+// 
+// Elements receive it through
+// `InteractiveElement::on_back_gesture`.
+// The innermost element under `start_position` claims the whole
+// gesture when it starts; the platform cancels the gesture if no element does.
+// Every phase is delivered at the start position, so the claiming element
+// should stay in place while it animates its contents.
+// The phase of the gesture.
+// Where the gesture started.
+// How far the gesture has travelled toward going back, from 0 to 1.
+// The phase of a `BackGestureEvent`.
+// The gesture began. Claiming it here routes the remaining phases to the
+// same element.
+// The gesture moved; `BackGestureEvent.progress` changed.
+// The gesture ended and the platform decided to go back.
+// The gesture ended without going back.
 pub struct BackGestureEvent {
 pub:
 	phase BackGesturePhase
@@ -129,6 +159,10 @@ pub enum BackGesturePhase {
 }
 
 // A phased long press recognized from a touch.
+// A phased long-press gesture recognized from a touch.
+// The phase of the long press.
+// The position where the touch started.
+// The touch's current position.
 pub struct LongPressEvent {
 pub:
 	phase TouchPhase
@@ -161,6 +195,18 @@ pub fn default_long_press_event() LongPressEvent {
 }
 
 // GestureKinds declares which gestures the platform recognizes natively.
+// The set of gesture kinds that participate in recognition.
+// 
+// Used by `PlatformGestures.native_recognizers` to declare which gestures
+// the platform recognizes natively rather than leaving to gpui core's
+// portable recognizers.
+// Tap (and multi-tap), synthesized as mouse presses by the portable recognizer.
+// Long press, surfaced as `LongPressEvent`.
+// Pan/scroll (including fling momentum), surfaced as
+// `ScrollEvent`s.
+// Pinch to zoom, surfaced as `PinchEvent`s.
+// No gestures; gpui core's portable recognizers handle everything.
+// All gesture kinds.
 pub struct GestureKinds {
 pub:
 	tap bool
@@ -178,6 +224,18 @@ pub const all_gesture_kinds = GestureKinds{
 }
 
 // Best-effort platform feel constants, with GPUI's iOS-flavored defaults.
+// Feel constants consumed by gesture recognizers. Provided on a best-effort
+// basis, depending on each platform's support, defaulting to GPUI's own
+// (iOS flavored) values
+// Distance a touch may travel before it stops being a potential tap and
+// becomes a pan/drag.
+// Maximum interval between taps for them to accumulate a tap count.
+// Maximum distance between taps for them to accumulate a tap count.
+// How long a touch must remain within `touch_slop` to be
+// recognized as a long press.
+// How scroll momentum decelerates after a fling.
+// Minimum release velocity, in pixels per second, required to start
+// scroll momentum.
 pub struct GestureTuning {
 pub:
 	touch_slop f32 = 8
@@ -194,12 +252,20 @@ pub fn default_gesture_tuning() GestureTuning {
 
 // Platforms may implement these two borrowed read methods. Rust's default
 // trait bodies are shared by NullPlatformGestures below.
+// Platform gesture recognition services.
+// 
+// If your mobile platform supports native gesture recognition, use this
+// to share it with GPUI.
+// Feel constants for the portable recognizers on this platform.
+// The gesture kinds this platform recognizes natively.
 pub interface PlatformGestures {
 	tuning() GestureTuning
 	native_recognizers() GestureKinds
 }
 
 // No native recognizers and default tuning, for desktops and tests.
+// A no-op `PlatformGestures` implementation: no native recognizers and
+// default tuning. Suitable for desktop platforms and tests.
 pub struct NullPlatformGestures {}
 
 pub fn (platform &NullPlatformGestures) tuning() GestureTuning {
@@ -219,6 +285,11 @@ pub enum GestureKind {
 
 // The returned batch owns these events and transfers as an array. A tagged
 // record keeps the same four alternatives as Rust's enum without native APIs.
+// A semantic event recognized from raw touches, ready to dispatch through
+// the window's existing input paths.
+// One step of a pan (or of its post-release momentum), delivered to
+// scroll listeners at the pan's starting position.
+// A recognized tap, delivered as a synthesized mouse press and release.
 pub struct RecognizedTouchGesture {
 pub:
 	kind GestureKind
