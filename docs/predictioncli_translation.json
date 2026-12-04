@@ -1,0 +1,731 @@
+{
+  "rank": 202,
+  "module": "predictioncli",
+  "source_path": "crates/edit_prediction_cli/src/main.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "f77621eff4c647acacb1c4429b9c743993ee7014",
+  "production_ranges": [
+    [
+      1,
+      622
+    ],
+    [
+      647,
+      1704
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 142,
+      "rust": "context_types",
+      "rust_owner": "impl ContextArgs",
+      "file": "predictioncli/types.v",
+      "symbols": [
+        "context_types"
+      ]
+    },
+    {
+      "source_line": 261,
+      "rust": "fmt",
+      "rust_owner": "impl Display for Command",
+      "file": "predictioncli/commands.v",
+      "symbols": [
+        "display"
+      ]
+    },
+    {
+      "source_line": 387,
+      "rust": "context_source_filter",
+      "rust_owner": "impl EvalArgs",
+      "file": "predictioncli/types.v",
+      "symbols": [
+        "context_source_filter"
+      ]
+    },
+    {
+      "source_line": 407,
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for TeacherBackend",
+      "file": "predictioncli/providers.v",
+      "symbols": [
+        "display"
+      ]
+    },
+    {
+      "source_line": 421,
+      "rust": "from_str",
+      "rust_owner": "impl std::str::FromStr for TeacherBackend",
+      "file": "predictioncli/providers.v",
+      "symbols": [
+        "parse_teacher_backend"
+      ]
+    },
+    {
+      "source_line": 437,
+      "rust": "model_name",
+      "rust_owner": "impl TeacherBackend",
+      "file": "predictioncli/providers.v",
+      "symbols": [
+        "model_name"
+      ]
+    },
+    {
+      "source_line": 462,
+      "rust": "default",
+      "rust_owner": "impl Default for PredictionProvider",
+      "file": "predictioncli/providers.v",
+      "symbols": [
+        "default_provider"
+      ]
+    },
+    {
+      "source_line": 468,
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for PredictionProvider",
+      "file": "predictioncli/providers.v",
+      "symbols": [
+        "display"
+      ]
+    },
+    {
+      "source_line": 494,
+      "rust": "from_str",
+      "rust_owner": "impl std::str::FromStr for PredictionProvider",
+      "file": "predictioncli/providers.v",
+      "symbols": [
+        "parse_provider"
+      ]
+    },
+    {
+      "source_line": 548,
+      "rust": "parse_teacher_args",
+      "rust_owner": "free",
+      "file": "predictioncli/providers.v",
+      "symbols": [
+        "parse_teacher_args"
+      ]
+    },
+    {
+      "source_line": 570,
+      "rust": "serialize",
+      "rust_owner": "impl Serialize for PredictionProvider",
+      "file": "predictioncli/providers.v",
+      "symbols": [
+        "serialize_provider"
+      ]
+    },
+    {
+      "source_line": 579,
+      "rust": "deserialize",
+      "rust_owner": "impl<'de> Deserialize<'de> for PredictionProvider",
+      "file": "predictioncli/providers.v",
+      "symbols": [
+        "deserialize_provider"
+      ]
+    },
+    {
+      "source_line": 649,
+      "rust": "output_path",
+      "rust_owner": "impl EpArgs",
+      "file": "predictioncli/types.v",
+      "symbols": [
+        "output_path"
+      ]
+    },
+    {
+      "source_line": 671,
+      "rust": "deduplicate_examples",
+      "rust_owner": "free",
+      "file": "predictioncli/deduplicate.v",
+      "symbols": [
+        "deduplicate_examples"
+      ]
+    },
+    {
+      "source_line": 706,
+      "rust": "find",
+      "rust_owner": "free",
+      "file": "predictioncli/deduplicate.v",
+      "symbols": [
+        "find_parent"
+      ]
+    },
+    {
+      "source_line": 752,
+      "rust": "greedy_max_min_diverse",
+      "rust_owner": "free",
+      "file": "predictioncli/deduplicate.v",
+      "symbols": [
+        "greedy_max_min_diverse"
+      ]
+    },
+    {
+      "source_line": 785,
+      "rust": "code_token_ngrams",
+      "rust_owner": "free",
+      "file": "predictioncli/deduplicate.v",
+      "symbols": [
+        "code_token_ngrams"
+      ]
+    },
+    {
+      "source_line": 801,
+      "rust": "load_examples",
+      "rust_owner": "free",
+      "file": "predictioncli/inputs.v",
+      "symbols": [
+        "load_examples"
+      ]
+    },
+    {
+      "source_line": 996,
+      "rust": "spec_hash",
+      "rust_owner": "free",
+      "file": "predictioncli/inputs.v",
+      "symbols": [
+        "spec_hash"
+      ]
+    },
+    {
+      "source_line": 1002,
+      "rust": "chunk_examples",
+      "rust_owner": "free",
+      "file": "predictioncli/inputs.v",
+      "symbols": [
+        "chunk_examples"
+      ]
+    },
+    {
+      "source_line": 1014,
+      "rust": "resume_from_output",
+      "rust_owner": "free",
+      "file": "predictioncli/inputs.v",
+      "symbols": [
+        "resume_from_output"
+      ]
+    },
+    {
+      "source_line": 1077,
+      "rust": "main",
+      "rust_owner": "free",
+      "file": "predictioncli/pipeline.v",
+      "symbols": [
+        "main_with_host"
+      ],
+      "additional_targets": [
+        {
+          "file": "predictioncli/pipeline.v",
+          "symbols": [
+            "run_cli",
+            "run_pipeline",
+            "has_batch_sync",
+            "waits_for_batches"
+          ]
+        },
+        {
+          "file": "predictioncli/jobs.v",
+          "symbols": [
+            "run",
+            "run_application_body",
+            "run_worker",
+            "run_writer",
+            "process_options"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1590,
+      "rust": "rewrite_output",
+      "rust_owner": "free",
+      "file": "predictioncli/output.v",
+      "symbols": [
+        "rewrite_output"
+      ]
+    },
+    {
+      "source_line": 1625,
+      "rust": "handle_error",
+      "rust_owner": "free",
+      "file": "predictioncli/output.v",
+      "symbols": [
+        "handle_error"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 78,
+      "text": "/// Process all examples from a repository together instead of distributing examples across workers."
+    },
+    {
+      "source_line": 81,
+      "text": "/// The limit for the number of examples to process"
+    },
+    {
+      "source_line": 82,
+      "text": "/// Default is unlimited for processing local datasets, 5000 when pulling from snowflake"
+    },
+    {
+      "source_line": 87,
+      "text": "/// Filter examples by name"
+    },
+    {
+      "source_line": 90,
+      "text": "/// Filter examples by repository"
+    },
+    {
+      "source_line": 93,
+      "text": "/// Deduplicate by cursor position and keep at most this many examples per cluster"
+    },
+    {
+      "source_line": 98,
+      "text": "/// Input file paths"
+    },
+    {
+      "source_line": 107,
+      "text": "/// How to handle failed examples in output: keep them or skip them."
+    },
+    {
+      "source_line": 108,
+      "text": "/// Failed examples are always logged to the run's failed directory."
+    },
+    {
+      "source_line": 111,
+      "text": "/// Output as markdown files instead of JSONL. When set, -o specifies a directory"
+    },
+    {
+      "source_line": 112,
+      "text": "/// where one .md file per example will be written (named after each example)."
+    },
+    {
+      "source_line": 117,
+      "text": "/// Controls whether failed examples are included in the main output."
+    },
+    {
+      "source_line": 118,
+      "text": "/// Failed examples are always logged to the run's failed/ directory regardless of this setting."
+    },
+    {
+      "source_line": 121,
+      "text": "/// Include failed examples in the main output (default)"
+    },
+    {
+      "source_line": 124,
+      "text": "/// Exclude failed examples from the main output"
+    },
+    {
+      "source_line": 126,
+      "text": "/// Skip writing files"
+    },
+    {
+      "source_line": 132,
+      "text": "/// Which context collectors to run."
+    },
+    {
+      "source_line": 133,
+      "text": "/// May be repeated or comma-delimited, e.g. `--type=all,oracle-file`."
+    },
+    {
+      "source_line": 136,
+      "text": "/// Recompute context even if the example already has related files."
+    },
+    {
+      "source_line": 218,
+      "text": "/// Read examples from files or fetch from Snowflake, output as .jsonl"
+    },
+    {
+      "source_line": 220,
+      "text": "/// Create git worktrees for each example and load file contents"
+    },
+    {
+      "source_line": 222,
+      "text": "/// Retrieve context for input examples."
+    },
+    {
+      "source_line": 224,
+      "text": "/// Generate a prompt string for a specific model"
+    },
+    {
+      "source_line": 226,
+      "text": "/// Runs edit prediction"
+    },
+    {
+      "source_line": 228,
+      "text": "/// Parse model outputs (actual_output) into unified diffs (actual_patch)."
+    },
+    {
+      "source_line": 229,
+      "text": "/// Requires format-prompt to have been run first. Uses provider from prompt."
+    },
+    {
+      "source_line": 231,
+      "text": "/// Computes a score based on actual and expected patches"
+    },
+    {
+      "source_line": 233,
+      "text": "/// Prepares a distillation dataset by copying expected outputs to"
+    },
+    {
+      "source_line": 234,
+      "text": "/// predicted outputs and removing actual outputs and prompts."
+    },
+    {
+      "source_line": 236,
+      "text": "/// Print aggregated scores"
+    },
+    {
+      "source_line": 238,
+      "text": "/// Generate eval examples by analyzing git commits from a repository"
+    },
+    {
+      "source_line": 240,
+      "text": "/// Remove git repositories and worktrees"
+    },
+    {
+      "source_line": 242,
+      "text": "/// Generate an evaluation example by splitting a chronologically-ordered commit"
+    },
+    {
+      "source_line": 244,
+      "text": "/// Truncate expected patch by the given criteria"
+    },
+    {
+      "source_line": 246,
+      "text": "/// Split a JSONL dataset into multiple files (stratified by repository_url if present)"
+    },
+    {
+      "source_line": 248,
+      "text": "/// Filter a JSONL dataset by programming language (based on cursor_path extension)"
+    },
+    {
+      "source_line": 250,
+      "text": "/// Import Anthropic batch results by batch IDs (useful for recovering after database loss)"
+    },
+    {
+      "source_line": 252,
+      "text": "/// Assess the quality of predictions using LLM-as-a-judge"
+    },
+    {
+      "source_line": 254,
+      "text": "/// Repair predictions that received poor QA scores by generating improved predictions"
+    },
+    {
+      "source_line": 256,
+      "text": "/// Print all valid zeta formats (lowercase, one per line)"
+    },
+    {
+      "source_line": 345,
+      "text": "/// Token budget for related-file context in teacher-jumps prompts."
+    },
+    {
+      "source_line": 356,
+      "text": "/// Only use cached responses, don't queue new requests for batching"
+    },
+    {
+      "source_line": 359,
+      "text": "/// Wait for all batches to complete before exiting (only applies to batched providers like teacher)"
+    },
+    {
+      "source_line": 368,
+      "text": "/// Only compute editable context coverage from expected patches and retrieved context."
+    },
+    {
+      "source_line": 371,
+      "text": "/// Only score persisted related context excerpts from these context types."
+    },
+    {
+      "source_line": 372,
+      "text": "/// May be repeated or comma-delimited, e.g. `--type=current-file,edit-history`."
+    },
+    {
+      "source_line": 375,
+      "text": "/// Maximum number of retrieved context tokens to include when scoring."
+    },
+    {
+      "source_line": 378,
+      "text": "/// Path to write summary scores as JSON"
+    },
+    {
+      "source_line": 381,
+      "text": "/// Print all individual example lines (default: up to 20)"
+    },
+    {
+      "source_line": 590,
+      "text": "/// Repository URLs (git@github.com:owner/repo or https://...)"
+    },
+    {
+      "source_line": 594,
+      "text": "/// Number of examples to generate per repository"
+    },
+    {
+      "source_line": 598,
+      "text": "/// Maximum commits to scan per repository before giving up"
+    },
+    {
+      "source_line": 602,
+      "text": "/// Ignore state file and reprocess all commits"
+    },
+    {
+      "source_line": 609,
+      "text": "/// Batch IDs to import (e.g., msgbatch_xxx for Anthropic, batch_xxx for OpenAI)"
+    },
+    {
+      "source_line": 612,
+      "text": "/// Which provider's batches to import (anthropic or openai)"
+    },
+    {
+      "source_line": 662,
+      "text": "/// Minimum Zed version required for Snowflake queries."
+    },
+    {
+      "source_line": 663,
+      "text": "/// This version introduced the current request schema with predicted edits in the edit"
+    },
+    {
+      "source_line": 664,
+      "text": "/// history, and open source repos distinguished."
+    },
+    {
+      "source_line": 703,
+      "text": "// Build clusters via union-find on LSH candidate pairs."
+    },
+    {
+      "source_line": 845,
+      "text": "// Apply offset to file examples first, then pass remaining offset to Snowflake."
+    },
+    {
+      "source_line": 971,
+      "text": "// Skip resume logic for --in-place since input and output are the same file,"
+    },
+    {
+      "source_line": 972,
+      "text": "// which would incorrectly treat all input examples as already processed."
+    },
+    {
+      "source_line": 1247,
+      "text": "// For --markdown mode, create the output directory if it doesn't exist"
+    },
+    {
+      "source_line": 1254,
+      "text": "// Set up JSONL output writer (not used in markdown mode)"
+    },
+    {
+      "source_line": 1569,
+      "text": "// For --in-place, atomically rename temp file to original"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 acdd8dc",
+    "compiler_revision": "acdd8dcec1588a9c2826ee44b5037ace0520e7ca",
+    "compiler_unmodified": true,
+    "ownership_required": true,
+    "production": "passed: ownership-enabled full no-skip-unused shared build",
+    "behavior_groups": 13,
+    "tests": [
+      "test_provider_aliases_formats_serialization_and_errors",
+      "test_command_display_context_defaults_and_output_selection",
+      "test_token_windows_union_find_and_diversity",
+      "test_chunk_sizes_and_zero_parallelism",
+      "test_loading_offset_limit_order_sort_and_filters",
+      "test_file_limit_skips_remote_and_in_place_skips_resume",
+      "test_resume_qa_keeps_only_complete_unique_input_lines",
+      "test_resume_repair_accepts_empty_patch_and_missing_output",
+      "test_rewrite_markdown_jsonl_and_stdout",
+      "test_early_commands_and_argument_parsing",
+      "test_pipeline_workers_writer_cleanup_and_batch_wait",
+      "test_pipeline_eval_context_only_report_and_skipped_failures",
+      "test_failed_example_artifacts_and_canceled_task_owners"
+    ],
+    "normal_behavior": "passed",
+    "address_sanitizer": "passed",
+    "undefined_behavior_sanitizer": "passed",
+    "leak_detection": false,
+    "native_owner_counts": "All allocated native tokens release exactly once in every group; completion and cancellation release real task, Arc, file, channel and project captures.",
+    "source_audit": "passed: 24 production functions and 65 exact Rust comment tokens",
+    "steps": [
+      {
+        "name": "format",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v",
+          "fmt",
+          "-w",
+          "predictioncli"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_predictioncli5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 3.936,
+        "log": "build/tmp_predictioncli5/format.log",
+        "passed": true
+      },
+      {
+        "name": "production",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_predictioncli5/predictioncli.so",
+          "predictioncli"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_predictioncli5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 10.742,
+        "log": "build/tmp_predictioncli5/production.log",
+        "passed": true
+      },
+      {
+        "name": "normal_compile",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_predictioncli5/behavior",
+          "predictioncli/behavior_test.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_predictioncli5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 6.653,
+        "log": "build/tmp_predictioncli5/normal_compile.log",
+        "passed": true
+      },
+      {
+        "name": "normal_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_predictioncli5/behavior"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_predictioncli5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 0.002,
+        "log": "build/tmp_predictioncli5/normal_run.log",
+        "passed": true
+      },
+      {
+        "name": "sanitizer_compile",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_predictioncli5/behavior_sanitized",
+          "predictioncli/behavior_test.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_predictioncli5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 12.19,
+        "log": "build/tmp_predictioncli5/sanitizer_compile.log",
+        "passed": true
+      },
+      {
+        "name": "sanitizer_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_predictioncli5/behavior_sanitized"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_predictioncli5",
+          "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+        },
+        "exit_code": 0,
+        "duration_seconds": 0.014,
+        "log": "build/tmp_predictioncli5/sanitizer_run.log",
+        "passed": true
+      },
+      {
+        "name": "source_audit",
+        "command": [
+          "python3",
+          "scripts/audit_top400_batch1.py",
+          "../zed-upstream",
+          "--module",
+          "predictioncli"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_predictioncli5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 0.079,
+        "log": "build/tmp_predictioncli5/source_audit.log",
+        "passed": true
+      }
+    ],
+    "scope": "Complete local CLI logic; typed imported command, serialization, filesystem, hashing, service and executor adapters; no live GPUI, Snowflake or model-service integration claimed.",
+    "independent_source_review": {
+      "reviewer": "parallel translation agent",
+      "source_functions_reviewed": 24,
+      "production_ranges": [
+        [
+          1,
+          622
+        ],
+        [
+          647,
+          1704
+        ]
+      ],
+      "result": "No concrete source-local control-flow omission found. Review covered provider, deduplication, input/resume, early dispatch, worker/output/error, project cleanup, batching/reporting and rename decisions."
+    }
+  },
+  "validated_files_sha256": {
+    "predictioncli/adapters.v": "ca17cffeb61c6a22226cf40abddee7270a23f5c754645aaf8fbdcb75f9c0512a",
+    "predictioncli/behavior_test.v": "d631ec8a093713453e91fa1fb300897b1d7b1e22241da8cde7dccad1948d81f1",
+    "predictioncli/commands.v": "7af019e81db683c3a03da40bc8870f0163f6cb205cbafeadadba24d17a7f4e58",
+    "predictioncli/deduplicate.v": "697c0d2457fdd669beac8761371c93937e96797cbad44c0cd907644e8aa9d6b2",
+    "predictioncli/help.v": "efef25520b602dff3ef73e432a8606e97394b70069f7e01247f195c32843305d",
+    "predictioncli/inputs.v": "5168ccf2e528971958e49b34a46ea5df1ecbfb5099d03b1dce152295bb200c35",
+    "predictioncli/jobs.v": "dc4f6ee7576fd5b1b8cbfe1e54765eaff92267b5038e9e1a2f47043330dff80d",
+    "predictioncli/output.v": "c146567ff0d78f3dfa6ea7346cdeb0592c16caf5b5751fedc7ba89e2403ff6c8",
+    "predictioncli/ownership.v": "fa630650c5b27bd35de0ddb17e13c1e945c988c29537bc15c9225b3905a83c7d",
+    "predictioncli/pipeline.v": "806f31f159173e411410570e201d0283dbd42c12fe9a0d6a8d66020abfee8693",
+    "predictioncli/providers.v": "a302b47afc5caa30b3ee526f71040cc7f8e1ee8f57ee105192e257df4da1faef",
+    "predictioncli/source_comments.v": "9f191a6d8dcbebda49dd0a6472610cd00fd7a4a9906cdc24a91b4735803b689d",
+    "predictioncli/types.v": "210107060f2fbeceb9a6866c48c82813d365bf70f797c2fb42388c35bbe140b6",
+    "docs/predictioncli_adapters.md": "35087a4ef4fd79d74b4f5cee474c789b8d317c7d00162afaa3ddf8678f2ef5b1"
+  }
+}
