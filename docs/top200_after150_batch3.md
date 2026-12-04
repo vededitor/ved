@@ -22,3 +22,7 @@ does not claim completed implementation or passing validation.
 | 191 | `crates/vim/src/state.rs` | `vimstate` |
 
 Concurrent reservation bfc8a80 included rank165, so it was replaced with unreserved rank157 before implementation.
+
+## Completed modules
+
+- `directwrite` (rank162): 71 production functions, 37 comments, full ownership build, nine behavior groups, AddressSanitizer and exact native-handle release checks passed on upstream V369a192. See `docs/directwrite_translation.json`.
