@@ -1,0 +1,8 @@
+module main
+import anthropiccompletion
+fn main() {
+ mut mapper:=anthropiccompletion.new('Anthropic','anthropic',anthropiccompletion.Host{})
+ mut stream:=mapper.map_stream(anthropiccompletion.event_stream([]anthropiccompletion.WireEvent{}))
+ _=stream.next()
+ _=mapper.map_event(anthropiccompletion.WireEvent{kind:.message_stop}) // expected-error: use of moved value
+}

@@ -1,0 +1,14 @@
+module main
+import settingsjson
+fn main() {
+ value := settingsjson.json_string('owned'.to_owned())
+ mut object := settingsjson.json_object()
+ object.put('first', value.clone())
+ object.put('second', value)
+ mut text := settingsjson.Text{value: '{}'.to_owned()}
+ path := ['key']
+ edit := settingsjson.replace_value_in_json_text(text.as_str(), &path, 2, &object, none)
+ edit.apply(mut text)
+ parsed := settingsjson.parse_json_with_comments(text.as_str()) or { panic(err) }
+ assert parsed.keys == ['key']
+}

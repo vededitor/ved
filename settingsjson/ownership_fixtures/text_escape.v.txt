@@ -1,0 +1,7 @@
+module main
+import settingsjson
+fn leak() &string {
+ text := settingsjson.Text{value: 'owned'.to_owned()}
+ return text.as_str() // expected-error: cannot return a reference to local storage
+}
+fn main() { println(leak()) }

@@ -1,0 +1,328 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "rank": 150,
+  "source_path": "crates/settings_json/src/settings_json.rs",
+  "source_blob": "1d067efeb2320e8713b8d5184edbd400f68f599c",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "update_value_in_json_text",
+      "source_line": 13,
+      "end_line": 70,
+      "test_only": false,
+      "body_comments": [
+        "// If the old and new values are both objects, then compare them key by key,",
+        "// preserving the comments and formatting of the unchanged parts. Otherwise,",
+        "// replace the old value with the new value.",
+        "// Key exists in both old and new, recursively update",
+        "// Key was removed from new object, remove the entire key-value pair"
+      ],
+      "v_symbol": "update_value_in_json_text",
+      "v_file": "settingsjson/edit.v",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_value_range_in_json_text",
+      "source_line": 73,
+      "end_line": 101,
+      "test_only": false,
+      "body_comments": [],
+      "v_symbol": "find_value_range_in_json_text",
+      "v_file": "settingsjson/edit.v",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "replace_value_in_json_text",
+      "source_line": 105,
+      "end_line": 314,
+      "test_only": false,
+      "body_comments": [
+        "// Don't enter sub objects until we find an exact",
+        "// match for the current keypath",
+        "// Reset last value range when increasing in depth",
+        "// We found the exact key we want",
+        "// Look backward for a preceding comma first",
+        "// Check if there are only whitespace characters between the comma and our key",
+        "// Also consume whitespace after the comma",
+        "// We have key paths, construct the sub objects",
+        "// We don't have the key, construct the nested objects",
+        "// depth is 0 based, but division needs to be 1 based.",
+        "// We don't have the key, construct the nested objects",
+        "// best effort to keep comments with best effort indentation"
+      ],
+      "v_symbol": "replace_value_in_json_text",
+      "v_file": "settingsjson/edit.v",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "construct_json_value",
+      "source_line": 317,
+      "end_line": 331,
+      "test_only": false,
+      "body_comments": [],
+      "v_symbol": "construct_json_value",
+      "v_file": "settingsjson/edit.v",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_index_key",
+      "source_line": 334,
+      "end_line": 336,
+      "test_only": false,
+      "body_comments": [],
+      "v_symbol": "parse_index_key",
+      "v_file": "settingsjson/edit.v",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_possible_array_value",
+      "source_line": 339,
+      "end_line": 404,
+      "test_only": false,
+      "body_comments": [
+        "// replace the full value if it wasn't an array",
+        "// remove indentation"
+      ],
+      "v_symbol": "handle_possible_array_value",
+      "v_file": "settingsjson/edit.v",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "replace_top_level_array_value_in_json_text",
+      "source_line": 414,
+      "end_line": 545,
+      "test_only": false,
+      "body_comments": [
+        "// false if no children",
+        "//"
+      ],
+      "v_symbol": "replace_top_level_array_value_in_json_text",
+      "v_file": "settingsjson/arrays.v",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "append_top_level_array_value_in_json_text",
+      "source_line": 548,
+      "end_line": 657,
+      "test_only": false,
+      "body_comments": [],
+      "v_symbol": "append_top_level_array_value_in_json_text",
+      "v_file": "settingsjson/arrays.v",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_error_of_kind",
+      "source_line": 660,
+      "end_line": 669,
+      "test_only": false,
+      "body_comments": [],
+      "v_symbol": "is_error_of_kind",
+      "v_file": "settingsjson/arrays.v",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "infer_json_indent_size",
+      "source_line": 674,
+      "end_line": 764,
+      "test_only": false,
+      "body_comments": [
+        "// Traverse the tree to find indentation patterns",
+        "// For objects and arrays, check the indentation of their first content child",
+        "// Skip the opening bracket",
+        "// Look for the first actual content (pair for objects, value for arrays)",
+        "// Only count if the child is on a different line",
+        "// Recurse to children",
+        "// Find the indent size with the highest count"
+      ],
+      "v_symbol": "infer_json_indent_size",
+      "v_file": "settingsjson/format.v",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "visit_node",
+      "source_line": 689,
+      "end_line": 748,
+      "test_only": false,
+      "body_comments": [
+        "// For objects and arrays, check the indentation of their first content child",
+        "// Skip the opening bracket",
+        "// Look for the first actual content (pair for objects, value for arrays)",
+        "// Only count if the child is on a different line",
+        "// Recurse to children"
+      ],
+      "v_symbol": "visit_node",
+      "v_file": "settingsjson/format.v",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_pretty_json",
+      "source_line": 767,
+      "end_line": 792,
+      "test_only": false,
+      "body_comments": [],
+      "v_symbol": "to_pretty_json",
+      "v_file": "settingsjson/format.v",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_json_with_comments",
+      "source_line": 794,
+      "end_line": 799,
+      "test_only": false,
+      "body_comments": [],
+      "v_symbol": "parse_json_with_comments",
+      "v_file": "settingsjson/format.v",
+      "status": "translated"
+    }
+  ],
+  "comments": [
+    {
+      "text": "// If the old and new values are both objects, then compare them key by key,",
+      "line": 21
+    },
+    {
+      "text": "// preserving the comments and formatting of the unchanged parts. Otherwise,",
+      "line": 22
+    },
+    {
+      "text": "// replace the old value with the new value.",
+      "line": 23
+    },
+    {
+      "text": "// Key exists in both old and new, recursively update",
+      "line": 28
+    },
+    {
+      "text": "// Key was removed from new object, remove the entire key-value pair",
+      "line": 38
+    },
+    {
+      "text": "/// * `replace_key` - When an exact key match according to `key_path` is found, replace the key with `replace_key` if `Some`.",
+      "line": 103
+    },
+    {
+      "text": "// Don't enter sub objects until we find an exact",
+      "line": 143
+    },
+    {
+      "text": "// match for the current keypath",
+      "line": 144
+    },
+    {
+      "text": "// Reset last value range when increasing in depth",
+      "line": 170
+    },
+    {
+      "text": "// We found the exact key we want",
+      "line": 194
+    },
+    {
+      "text": "// Look backward for a preceding comma first",
+      "line": 216
+    },
+    {
+      "text": "// Check if there are only whitespace characters between the comma and our key",
+      "line": 219
+    },
+    {
+      "text": "// Also consume whitespace after the comma",
+      "line": 233
+    },
+    {
+      "text": "// We have key paths, construct the sub objects",
+      "line": 251
+    },
+    {
+      "text": "// We don't have the key, construct the nested objects",
+      "line": 253
+    },
+    {
+      "text": "// depth is 0 based, but division needs to be 1 based.",
+      "line": 271
+    },
+    {
+      "text": "// We don't have the key, construct the nested objects",
+      "line": 283
+    },
+    {
+      "text": "// best effort to keep comments with best effort indentation",
+      "line": 290
+    },
+    {
+      "text": "// replace the full value if it wasn't an array",
+      "line": 375
+    },
+    {
+      "text": "// remove indentation",
+      "line": 395
+    },
+    {
+      "text": "// false if no children",
+      "line": 443
+    },
+    {
+      "text": "//",
+      "line": 444
+    },
+    {
+      "text": "/// Infers the indentation size used in JSON text by analyzing the tree structure.",
+      "line": 671
+    },
+    {
+      "text": "/// Returns the detected indent size, or a default of 2 if no indentation is found.",
+      "line": 672
+    },
+    {
+      "text": "// Traverse the tree to find indentation patterns",
+      "line": 689
+    },
+    {
+      "text": "// For objects and arrays, check the indentation of their first content child",
+      "line": 701
+    },
+    {
+      "text": "// Skip the opening bracket",
+      "line": 707
+    },
+    {
+      "text": "// Look for the first actual content (pair for objects, value for arrays)",
+      "line": 712
+    },
+    {
+      "text": "// Only count if the child is on a different line",
+      "line": 720
+    },
+    {
+      "text": "// Recurse to children",
+      "line": 738
+    },
+    {
+      "text": "// Find the indent size with the highest count",
+      "line": 752
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 800
+    }
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 801,
+      "end_line": 2809
+    }
+  ]
+}

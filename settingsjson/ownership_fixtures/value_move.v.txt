@@ -1,0 +1,8 @@
+module main
+import settingsjson
+fn main() {
+ value := settingsjson.json_string('owned'.to_owned())
+ mut object := settingsjson.json_object()
+ object.put('first', value)
+ object.put('second', value) // expected-error: use of moved value
+}

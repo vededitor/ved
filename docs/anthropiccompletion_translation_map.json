@@ -1,0 +1,384 @@
+{
+  "source": "crates/anthropic/src/completion.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "anthropiccompletion",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "provider_compaction_state_from_encrypted_content",
+      "source_line": 27,
+      "end_line": 44,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "anthropiccompletion/request.v",
+      "v_symbol": "provider_compaction_state_from_encrypted_content"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "provider_compaction_encrypted_content",
+      "source_line": 46,
+      "end_line": 63,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "anthropiccompletion/request.v",
+      "v_symbol": "provider_compaction_encrypted_content"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "collect_compaction_result",
+      "source_line": 65,
+      "end_line": 120,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "anthropiccompletion/stream.v",
+      "v_symbol": "collect_compaction_result"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_cache_control",
+      "source_line": 130,
+      "end_line": 161,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "anthropiccompletion/request.v",
+      "v_symbol": "set_cache_control"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mark_last_cacheable_content",
+      "source_line": 163,
+      "end_line": 169,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "anthropiccompletion/request.v",
+      "v_symbol": "mark_last_cacheable_content"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_anthropic_content",
+      "source_line": 171,
+      "end_line": 282,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "anthropiccompletion/request.v",
+      "v_symbol": "to_anthropic_content"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "into_anthropic",
+      "source_line": 284,
+      "end_line": 578,
+      "test_only": false,
+      "body_comments": [
+        "// Only the last selection at this boundary governs the reply.",
+        "// When caching is enabled, mark the static prefix (tools + system) with an",
+        "// explicit long-TTL breakpoint, and let Anthropic's automatic top-level",
+        "// cache_control handle the short-TTL conversation breakpoint. Anthropic",
+        "// requires that longer TTLs appear earlier in the prefix, and the prefix",
+        "// order is tools \u2192 system \u2192 messages, so long-TTL tools/system before a",
+        "// short-TTL conversation breakpoint is a valid mix.",
+        "// Opt into Anthropic's automatic prompt caching for the conversation",
+        "// tail. Omitting `ttl` uses the default (short) TTL, which refreshes",
+        "// for free on every cache hit \u2014 ideal for the rapidly-changing",
+        "// conversation suffix."
+      ],
+      "status": "translated",
+      "v_file": "anthropiccompletion/request.v",
+      "v_symbol": "into_anthropic"
+    },
+    {
+      "rust_owner": "impl AnthropicEventMapper",
+      "rust_name": "new",
+      "source_line": 590,
+      "end_line": 605,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "anthropiccompletion/types.v",
+      "v_symbol": "new"
+    },
+    {
+      "rust_owner": "impl AnthropicEventMapper",
+      "rust_name": "map_stream",
+      "source_line": 607,
+      "end_line": 621,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "anthropiccompletion/stream.v",
+      "v_symbol": "map_stream"
+    },
+    {
+      "rust_owner": "impl AnthropicEventMapper",
+      "rust_name": "map_event",
+      "source_line": 623,
+      "end_line": 869,
+      "test_only": false,
+      "body_comments": [
+        "// Unlike summary text, `encrypted_content` arrives whole:",
+        "// a later delta carries a complete replacement value, not",
+        "// a chunk to append (Anthropic's own SDKs assign it, the",
+        "// way they do thinking signatures).",
+        "// Try to convert invalid (incomplete) JSON into",
+        "// valid JSON that serde can accept, e.g. by closing",
+        "// unclosed delimiters. This way, we can update the",
+        "// UI with whatever has been streamed back so far.",
+        "// A compaction block that closes without content is a",
+        "// documented failed compaction, which the server treats",
+        "// as a no-op: there is nothing to persist, and the",
+        "// conversation continues on the uncompacted transcript.",
+        "// Classifier timing does not identify which content triggered it.",
+        "// Anthropic closes every content block before ending the",
+        "// message, so an unclosed compaction block means the stream",
+        "// was malformed and its finalized summary never arrived.",
+        "// Consumers would otherwise see `Started` with no terminal",
+        "// event and treat the compaction as still in progress."
+      ],
+      "status": "translated",
+      "v_file": "anthropiccompletion/events.v",
+      "v_symbol": "map_event"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_usage",
+      "source_line": 884,
+      "end_line": 901,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "anthropiccompletion/events.v",
+      "v_symbol": "update_usage"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "convert_usage",
+      "source_line": 903,
+      "end_line": 930,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "anthropiccompletion/events.v",
+      "v_symbol": "convert_usage"
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Packages a compaction block's opaque `encrypted_content` into provider",
+      "line": 27
+    },
+    {
+      "text": "/// state owned by `owner`.",
+      "line": 28
+    },
+    {
+      "text": "///",
+      "line": 29
+    },
+    {
+      "text": "/// Anthropic requires the metadata to be round-tripped verbatim, and only the",
+      "line": 30
+    },
+    {
+      "text": "/// backend whose infrastructure produced it can make sense of it. The owner",
+      "line": 31
+    },
+    {
+      "text": "/// recorded here is what [`provider_compaction_encrypted_content`] later",
+      "line": 32
+    },
+    {
+      "text": "/// compares against, so it must identify that backend, not merely the wire",
+      "line": 33
+    },
+    {
+      "text": "/// protocol.",
+      "line": 34
+    },
+    {
+      "text": "/// Recovers the `encrypted_content` to round-trip from `state` if it is owned",
+      "line": 46
+    },
+    {
+      "text": "/// by `owner`, or `None` when the state belongs to a different backend and the",
+      "line": 47
+    },
+    {
+      "text": "/// summary should be replayed without it.",
+      "line": 48
+    },
+    {
+      "text": "/// Collects one paused compaction stream into replacement context and usage.",
+      "line": 65
+    },
+    {
+      "text": "///",
+      "line": 66
+    },
+    {
+      "text": "/// # Errors",
+      "line": 67
+    },
+    {
+      "text": "///",
+      "line": 68
+    },
+    {
+      "text": "/// Returns an error when the stream fails, ends without finalized replacement",
+      "line": 69
+    },
+    {
+      "text": "/// context, or reports that the provider abandoned compaction.",
+      "line": 70
+    },
+    {
+      "text": "// Only the last selection at this boundary governs the reply.",
+      "line": 425
+    },
+    {
+      "text": "// When caching is enabled, mark the static prefix (tools + system) with an",
+      "line": 457
+    },
+    {
+      "text": "// explicit long-TTL breakpoint, and let Anthropic's automatic top-level",
+      "line": 458
+    },
+    {
+      "text": "// cache_control handle the short-TTL conversation breakpoint. Anthropic",
+      "line": 459
+    },
+    {
+      "text": "// requires that longer TTLs appear earlier in the prefix, and the prefix",
+      "line": 460
+    },
+    {
+      "text": "// order is tools \u2192 system \u2192 messages, so long-TTL tools/system before a",
+      "line": 461
+    },
+    {
+      "text": "// short-TTL conversation breakpoint is a valid mix.",
+      "line": 462
+    },
+    {
+      "text": "// Opt into Anthropic's automatic prompt caching for the conversation",
+      "line": 536
+    },
+    {
+      "text": "// tail. Omitting `ttl` uses the default (short) TTL, which refreshes",
+      "line": 537
+    },
+    {
+      "text": "// for free on every cache hit \u2014 ideal for the rapidly-changing",
+      "line": 538
+    },
+    {
+      "text": "// conversation suffix.",
+      "line": 539
+    },
+    {
+      "text": "/// `compaction_state_owner` identifies the backend whose infrastructure",
+      "line": 590
+    },
+    {
+      "text": "/// produced this stream, so that any `encrypted_content` it emits is only",
+      "line": 591
+    },
+    {
+      "text": "/// ever round-tripped back to that same backend.",
+      "line": 592
+    },
+    {
+      "text": "// Unlike summary text, `encrypted_content` arrives whole:",
+      "line": 704
+    },
+    {
+      "text": "// a later delta carries a complete replacement value, not",
+      "line": 705
+    },
+    {
+      "text": "// a chunk to append (Anthropic's own SDKs assign it, the",
+      "line": 706
+    },
+    {
+      "text": "// way they do thinking signatures).",
+      "line": 707
+    },
+    {
+      "text": "// Try to convert invalid (incomplete) JSON into",
+      "line": 725
+    },
+    {
+      "text": "// valid JSON that serde can accept, e.g. by closing",
+      "line": 726
+    },
+    {
+      "text": "// unclosed delimiters. This way, we can update the",
+      "line": 727
+    },
+    {
+      "text": "// UI with whatever has been streamed back so far.",
+      "line": 728
+    },
+    {
+      "text": "// A compaction block that closes without content is a",
+      "line": 749
+    },
+    {
+      "text": "// documented failed compaction, which the server treats",
+      "line": 750
+    },
+    {
+      "text": "// as a no-op: there is nothing to persist, and the",
+      "line": 751
+    },
+    {
+      "text": "// conversation continues on the uncompacted transcript.",
+      "line": 752
+    },
+    {
+      "text": "// Classifier timing does not identify which content triggered it.",
+      "line": 830
+    },
+    {
+      "text": "// Anthropic closes every content block before ending the",
+      "line": 846
+    },
+    {
+      "text": "// message, so an unclosed compaction block means the stream",
+      "line": 847
+    },
+    {
+      "text": "// was malformed and its finalized summary never arrived.",
+      "line": 848
+    },
+    {
+      "text": "// Consumers would otherwise see `Started` with no terminal",
+      "line": 849
+    },
+    {
+      "text": "// event and treat the compaction as still in progress.",
+      "line": 850
+    },
+    {
+      "text": "/// Updates usage data by preferring counts from `new`.",
+      "line": 884
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 931
+    }
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 932,
+      "end_line": 2490
+    }
+  ]
+}

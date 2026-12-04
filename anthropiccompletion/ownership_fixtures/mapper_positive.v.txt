@@ -1,0 +1,8 @@
+module main
+import anthropiccompletion
+fn main() {
+ mapper:=anthropiccompletion.new('Anthropic','anthropic',anthropiccompletion.Host{})
+ mut stream:=mapper.map_stream(anthropiccompletion.event_stream([anthropiccompletion.WireEvent{kind:.message_stop}]))
+ result:=stream.next() or { panic('missing stop') }
+ assert result.kind==.stop
+}

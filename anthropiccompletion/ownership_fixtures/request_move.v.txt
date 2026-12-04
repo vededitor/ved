@@ -1,0 +1,9 @@
+module main
+import anthropiccompletion
+fn main() {
+ request:=anthropiccompletion.LanguageModelRequest{messages:[anthropiccompletion.RequestMessage{content:[anthropiccompletion.MessageContent{text:'owned'.to_owned()}]}]}
+ owner:='anthropic'
+ host:=anthropiccompletion.Host{}
+ _:=anthropiccompletion.into_anthropic(request,'model',0.5,100,anthropiccompletion.ModelMode{},none,false,.disabled,&owner,&host) or { anthropiccompletion.Request{} }
+ println(request.messages.len) // expected-error: use of moved value
+}
