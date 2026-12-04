@@ -599,16 +599,31 @@ pub fn context_server_from_json(text &string) !ContextServerSettings {
 		}
 		'http' {
 			data := json2.decode[HttpContent](text, strict: true)!
-			return ContextServerSettings{ source: .http, enabled_flag: header.enabled, url: data.url, headers: data.headers, timeout: data.timeout, oauth: data.oauth }
+			// A missing headers field defaults to {}, while explicit null is invalid.
+			// Decode the raw field separately because json2 clears null struct maps
+			// before applying strict mode. Rust's HashMap rejects explicit null.
+			headers := json2.decode[map[string]string](data.headers, strict: true)!
+			mut timeout := ?u64(none)
+			if data.timeout != 'null' {
+				// Strict numeric conversion still accepts 1.0 and 1e0 in json2.
+				// serde's Option<u64> requires an unsigned integer JSON token.
+				for digit in data.timeout {
+					if digit < `0` || digit > `9` {
+						return error('HTTP context server timeout must be an unsigned integer or null')
+					}
+				}
+				timeout = json2.decode[u64](data.timeout, strict: true)!
+			}
+			return ContextServerSettings{ source: .http, enabled_flag: header.enabled, url: data.url, headers: headers, timeout: timeout, oauth: data.oauth }
 		}
 		else { return error('unknown context server source: ${header.source}') }
 	}
 }
 
 struct HttpContent {
-	url     string @[required]
-	headers map[string]string
-	timeout ?u64
+	url     string          @[required]
+	headers string = '{}'   @[raw]
+	timeout string = 'null' @[raw]
 	oauth   ?OAuthClientSettings
 }
 

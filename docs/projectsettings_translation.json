@@ -1098,8 +1098,8 @@
   "comment_lines_preserved": 212,
   "comment_ledger": "projectsettings/source_comments.v",
   "ownership": {
-    "compiler": "V 0.5.2 94e0969",
-    "compiler_source": "94e0969dbedad6922644123ceaf18ee55919e719",
+    "compiler": "V 0.5.2 23a9611",
+    "compiler_source": "23a9611d80cba890032708cc9743e115eca3b13e",
     "required_flag": "-ownership",
     "borrows": "& references for configuration, file changes, host operations; mut observers/hosts",
     "shared_owners": "sync.arc.Arc entity, filesystem, client and compiled-date handles",
@@ -1107,9 +1107,10 @@
     "drop": "WatchHandle implements Drop signals cancellation and drops its shared atomic"
   },
   "validation": {
-    "ownership_typecheck": "passed -ownership -nocache -no-parallel -check -no-skip-unused -shared",
-    "shared_library": "passed final formatted source: -ownership -nocache -no-parallel -W -no-skip-unused -shared",
-    "behavior_tests": "7 cases passed with -ownership -nocache -no-parallel -W, including exact extension JSON numbers and strict required fields",
-    "json_number_regression": "Extension settings preserve numeric lexemes and arbitrary keys; missing required fields and invalid boolean defaults are rejected"
+    "ownership_typecheck": "passed production compile with -ownership -nocache -no-parallel -W -gc none -enable-globals -no-skip-unused -shared",
+    "shared_library": "passed on unmodified V 0.5.2 23a9611: -ownership -nocache -no-parallel -W -gc none -enable-globals -no-skip-unused -shared",
+    "behavior_tests": "7 cases passed with -ownership -nocache -no-parallel -W -gc none, including exact extension JSON numbers, strict required fields, HTTP headers and timeout boundaries",
+    "json_number_regression": "Extension settings preserve numeric lexemes and arbitrary keys; missing required fields and invalid boolean defaults are rejected; explicit null HTTP headers and non-integer timeout tokens are rejected; u64::MAX timeout round-trips exactly",
+    "sanitizers": "7 cases passed with AddressSanitizer and UndefinedBehaviorSanitizer on unmodified 23a9611; ASAN_OPTIONS=detect_leaks=0 and UBSAN_OPTIONS=halt_on_error=1"
   }
 }

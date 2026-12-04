@@ -236,6 +236,15 @@ fn test_context_server_json_preserves_numbers_and_rejects_invalid_required_field
 	assert again.settings_json == settings.settings_json
 	null_settings := '{"source":"extension","settings":null}'
 	assert (context_server_from_json(&null_settings) or { panic(err) }).settings_json == 'null'
+	http_text := '{"source":"http","url":"https://example.invalid","headers":{"Authorization":"Bearer example"},"timeout":18446744073709551615,"oauth":{"client_id":"client"}}'
+	http := context_server_from_json(&http_text) or { panic(err) }
+	assert http.headers['Authorization'] == 'Bearer example'
+	assert http.timeout or { 0 } == u64(18446744073709551615)
+	http_roundtrip := context_server_to_json(&http)
+	http_again := context_server_from_json(&http_roundtrip) or { panic(err) }
+	assert http_again.headers == http.headers && http_again.timeout == http.timeout
+	null_timeout := '{"source":"http","url":"https://example.invalid","headers":{},"timeout":null}'
+	assert (context_server_from_json(&null_timeout) or { panic(err) }).timeout == none
 	for invalid in [
 		'{"source":"extension"}',
 		'{"source":"extension","settings":{},"enabled":null}',
@@ -243,6 +252,16 @@ fn test_context_server_json_preserves_numbers_and_rejects_invalid_required_field
 		'{"source":"extension","settings":{},"remote":null}',
 		'{"source":"http"}',
 		'{"source":"http","url":"https://example.invalid","oauth":{}}',
+		'{"source":"http","url":"https://example.invalid","headers":null}',
+		'{"source":"http","url":"https://example.invalid","headers":[]}',
+		'{"source":"http","url":"https://example.invalid","headers":{"x":null}}',
+		'{"source":"http","url":"https://example.invalid","headers":{"x":1}}',
+		'{"source":"http","url":"https://example.invalid","timeout":1.0}',
+		'{"source":"http","url":"https://example.invalid","timeout":1e0}',
+		'{"source":"http","url":"https://example.invalid","timeout":1.5}',
+		'{"source":"http","url":"https://example.invalid","timeout":-1}',
+		'{"source":"http","url":"https://example.invalid","timeout":"3"}',
+		'{"source":"http","url":"https://example.invalid","timeout":18446744073709551616}',
 	] {
 		if _ := context_server_from_json(&invalid) {
 			assert false, 'invalid context-server settings accepted: ${invalid}'
