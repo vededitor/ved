@@ -1,0 +1,79 @@
+{
+  "source_repository": "zed-industries/zed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_path": "crates/sandbox/src/macos_seatbelt.rs",
+  "rank": 154,
+  "source_blob_sha": "51792c39d97bc088333836b3a12e3bfc4400d1c1",
+  "source_bytes": 78367,
+  "source_lines": 2103,
+  "production_lines": [
+    1,
+    701
+  ],
+  "excluded_inline_tests": [
+    702,
+    2103
+  ],
+  "module": "macosseatbelt",
+  "ownership_flag": "-ownership",
+  "functions": [
+    {
+      "rust": "SeatbeltConfigFile::new",
+      "source_line": 118,
+      "v": "new_config_file",
+      "file": "macosseatbelt/native.c.v",
+      "notes": "Moves one Drop owner; error propagation drops temporary file."
+    },
+    {
+      "rust": "wrap_invocation",
+      "source_line": 188,
+      "v": "wrap_invocation",
+      "file": "macosseatbelt/native.c.v",
+      "notes": "Returned WrappedInvocation owns program, cloned argv and config file; path borrowing remains tied to owner."
+    },
+    {
+      "rust": "generate_seatbelt_config",
+      "source_line": 256,
+      "v": "generate_seatbelt_config",
+      "file": "macosseatbelt/policy.v",
+      "notes": "All 19 raw policy strings and ordered control flow retained; eight borrowed inputs grouped in ConfigRequest."
+    },
+    {
+      "rust": "directories_above (closure)",
+      "source_line": 487,
+      "v": "directories_above",
+      "file": "macosseatbelt/policy.v",
+      "notes": "All lexical parents, component ordering and BTreeSet uniqueness."
+    },
+    {
+      "rust": "escape_sandbox_path",
+      "source_line": 665,
+      "v": "escape_sandbox_path",
+      "file": "macosseatbelt/policy.v",
+      "notes": "Rejects invalid UTF-8 and escapes Scheme string characters."
+    },
+    {
+      "rust": "escape_sandbox_string",
+      "source_line": 673,
+      "v": "escape_sandbox_string",
+      "file": "macosseatbelt/policy.v",
+      "notes": "Backslash escaping precedes quote escaping."
+    },
+    {
+      "rust": "protected_file_name_regex",
+      "source_line": 683,
+      "v": "protected_file_name_regex",
+      "file": "macosseatbelt/policy.v",
+      "notes": "ASCII case classes, literal regex metacharacters, unchanged non-ASCII."
+    }
+  ],
+  "production_function_bodies": 6,
+  "source_local_closures": 1,
+  "production_comment_lines": 206,
+  "policy_string_blocks": 19,
+  "validation": {
+    "status": "pending execution",
+    "compiler": "latest unmodified upstream V; scripts/update_v.sh",
+    "tests": "macosseatbelt/policy_test.v"
+  }
+}
