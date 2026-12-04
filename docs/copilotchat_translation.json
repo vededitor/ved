@@ -1,0 +1,659 @@
+{
+  "rank": 158,
+  "module": "copilotchat",
+  "source_path": "crates/copilot_chat/src/copilot_chat.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "49deceb797d3e52d550d6a5934fe389670313490",
+  "production_ranges": [
+    [
+      1,
+      1321
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 35,
+      "rust": "oauth_domain",
+      "file": "copilotchat/configuration.v",
+      "symbols": [
+        "oauth_domain"
+      ]
+    },
+    {
+      "source_line": 43,
+      "rust": "graphql_url",
+      "file": "copilotchat/configuration.v",
+      "symbols": [
+        "graphql_url"
+      ]
+    },
+    {
+      "source_line": 52,
+      "rust": "credentials_url",
+      "file": "copilotchat/configuration.v",
+      "symbols": [
+        "credentials_url"
+      ]
+    },
+    {
+      "source_line": 56,
+      "rust": "chat_completions_url",
+      "file": "copilotchat/configuration.v",
+      "symbols": [
+        "chat_completions_url"
+      ]
+    },
+    {
+      "source_line": 60,
+      "rust": "responses_url",
+      "file": "copilotchat/configuration.v",
+      "symbols": [
+        "responses_url"
+      ]
+    },
+    {
+      "source_line": 64,
+      "rust": "messages_url",
+      "file": "copilotchat/configuration.v",
+      "symbols": [
+        "messages_url"
+      ]
+    },
+    {
+      "source_line": 68,
+      "rust": "models_url",
+      "file": "copilotchat/configuration.v",
+      "symbols": [
+        "models_url"
+      ]
+    },
+    {
+      "source_line": 72,
+      "rust": "device_code_url",
+      "file": "copilotchat/configuration.v",
+      "symbols": [
+        "device_code_url"
+      ]
+    },
+    {
+      "source_line": 76,
+      "rust": "access_token_url",
+      "file": "copilotchat/configuration.v",
+      "symbols": [
+        "access_token_url"
+      ]
+    },
+    {
+      "source_line": 80,
+      "rust": "parse_domain",
+      "file": "copilotchat/configuration.v",
+      "symbols": [
+        "parse_domain"
+      ]
+    },
+    {
+      "source_line": 113,
+      "rust": "to_intent_string",
+      "file": "copilotchat/configuration.v",
+      "symbols": [
+        "to_intent_string"
+      ]
+    },
+    {
+      "source_line": 144,
+      "rust": "deserialize_models_skip_errors",
+      "file": "copilotchat/json.v",
+      "symbols": [
+        "deserialize_models_skip_errors"
+      ]
+    },
+    {
+      "source_line": 216,
+      "rust": "max_prompt_tokens_before_surcharge",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "max_prompt_tokens_before_surcharge"
+      ]
+    },
+    {
+      "source_line": 312,
+      "rust": "uses_streaming",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "uses_streaming"
+      ]
+    },
+    {
+      "source_line": 316,
+      "rust": "id",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "id"
+      ]
+    },
+    {
+      "source_line": 320,
+      "rust": "display_name",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "display_name"
+      ]
+    },
+    {
+      "source_line": 324,
+      "rust": "max_token_count",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "max_token_count"
+      ]
+    },
+    {
+      "source_line": 336,
+      "rust": "max_prompt_tokens",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "max_prompt_tokens"
+      ]
+    },
+    {
+      "source_line": 348,
+      "rust": "max_output_tokens",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "max_output_tokens"
+      ]
+    },
+    {
+      "source_line": 353,
+      "rust": "supports_tools",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "supports_tools"
+      ]
+    },
+    {
+      "source_line": 357,
+      "rust": "vendor",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "vendor"
+      ]
+    },
+    {
+      "source_line": 361,
+      "rust": "supports_vision",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "supports_vision"
+      ]
+    },
+    {
+      "source_line": 365,
+      "rust": "supports_parallel_tool_calls",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "supports_parallel_tool_calls"
+      ]
+    },
+    {
+      "source_line": 369,
+      "rust": "tokenizer",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "tokenizer"
+      ]
+    },
+    {
+      "source_line": 373,
+      "rust": "supports_response",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "supports_response"
+      ]
+    },
+    {
+      "source_line": 378,
+      "rust": "supports_messages",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "supports_messages"
+      ]
+    },
+    {
+      "source_line": 383,
+      "rust": "supports_thinking",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "supports_thinking"
+      ]
+    },
+    {
+      "source_line": 387,
+      "rust": "supports_adaptive_thinking",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "supports_adaptive_thinking"
+      ]
+    },
+    {
+      "source_line": 391,
+      "rust": "can_think",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "can_think"
+      ]
+    },
+    {
+      "source_line": 398,
+      "rust": "max_thinking_budget",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "max_thinking_budget"
+      ]
+    },
+    {
+      "source_line": 402,
+      "rust": "min_thinking_budget",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "min_thinking_budget"
+      ]
+    },
+    {
+      "source_line": 406,
+      "rust": "reasoning_effort_levels",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "reasoning_effort_levels"
+      ]
+    },
+    {
+      "source_line": 410,
+      "rust": "family",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "family"
+      ]
+    },
+    {
+      "source_line": 414,
+      "rust": "multiplier",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "multiplier"
+      ]
+    },
+    {
+      "source_line": 418,
+      "rust": "token_cost",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "token_cost"
+      ]
+    },
+    {
+      "source_line": 497,
+      "rust": "empty",
+      "file": "copilotchat/wire.v",
+      "symbols": [
+        "empty_content"
+      ]
+    },
+    {
+      "source_line": 503,
+      "rust": "from",
+      "file": "copilotchat/wire.v",
+      "symbols": [
+        "content_from_parts"
+      ]
+    },
+    {
+      "source_line": 513,
+      "rust": "from",
+      "file": "copilotchat/wire.v",
+      "symbols": [
+        "content_from_string"
+      ]
+    },
+    {
+      "source_line": 614,
+      "rust": "init",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "source_line": 625,
+      "rust": "oauth_token_from_env",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "oauth_token_from_env"
+      ]
+    },
+    {
+      "source_line": 631,
+      "rust": "load_stored_token",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "load_stored_token"
+      ]
+    },
+    {
+      "source_line": 648,
+      "rust": "global",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "global"
+      ]
+    },
+    {
+      "source_line": 653,
+      "rust": "new",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "new",
+        "schedule",
+        "execute",
+        "load"
+      ]
+    },
+    {
+      "source_line": 711,
+      "rust": "status",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "status"
+      ]
+    },
+    {
+      "source_line": 715,
+      "rust": "sign_in",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "sign_in",
+        "sign_in_flow",
+        "run_auth_job",
+        "set_error"
+      ]
+    },
+    {
+      "source_line": 782,
+      "rust": "sign_out",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "sign_out"
+      ]
+    },
+    {
+      "source_line": 802,
+      "rust": "update_models",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "update_models"
+      ]
+    },
+    {
+      "source_line": 827,
+      "rust": "is_authenticated",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "is_authenticated"
+      ]
+    },
+    {
+      "source_line": 831,
+      "rust": "models",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "models"
+      ]
+    },
+    {
+      "source_line": 835,
+      "rust": "stream_completion",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "stream_completion"
+      ]
+    },
+    {
+      "source_line": 857,
+      "rust": "stream_response",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "stream_response"
+      ]
+    },
+    {
+      "source_line": 879,
+      "rust": "stream_messages",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "stream_messages_for_chat"
+      ]
+    },
+    {
+      "source_line": 903,
+      "rust": "get_auth_details",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "get_auth_details"
+      ]
+    },
+    {
+      "source_line": 935,
+      "rust": "resolve_api_endpoint",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "resolve_api_endpoint"
+      ]
+    },
+    {
+      "source_line": 962,
+      "rust": "set_configuration",
+      "file": "copilotchat/auth.v",
+      "symbols": [
+        "set_configuration",
+        "load"
+      ]
+    },
+    {
+      "source_line": 1009,
+      "rust": "get_models",
+      "file": "copilotchat/transport.v",
+      "symbols": [
+        "get_models"
+      ]
+    },
+    {
+      "source_line": 1018,
+      "rust": "chat_models",
+      "file": "copilotchat/models.v",
+      "symbols": [
+        "chat_models"
+      ]
+    },
+    {
+      "source_line": 1077,
+      "rust": "discover_api_endpoint",
+      "file": "copilotchat/transport.v",
+      "symbols": [
+        "discover_api_endpoint"
+      ]
+    },
+    {
+      "source_line": 1116,
+      "rust": "copilot_request_headers",
+      "file": "copilotchat/transport.v",
+      "symbols": [
+        "copilot_request_headers"
+      ]
+    },
+    {
+      "source_line": 1147,
+      "rust": "request_models",
+      "file": "copilotchat/transport.v",
+      "symbols": [
+        "request_models"
+      ]
+    },
+    {
+      "source_line": 1180,
+      "rust": "stream_chat_completion",
+      "file": "copilotchat/transport.v",
+      "symbols": [
+        "stream_chat_completion",
+        "next"
+      ]
+    },
+    {
+      "source_line": 1263,
+      "rust": "stream_messages",
+      "file": "copilotchat/transport.v",
+      "symbols": [
+        "stream_messages",
+        "next"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 21,
+      "text": "// The Copilot language server unofficially supports both token env vars:"
+    },
+    {
+      "source_line": 22,
+      "text": "// https://github.com/github/copilot-language-server-release/issues/3#issuecomment-2699433055"
+    },
+    {
+      "source_line": 133,
+      "text": "/// Unknown endpoint that we don't explicitly support yet"
+    },
+    {
+      "source_line": 172,
+      "text": "// The model with this value true is selected by VSCode copilot if a premium request limit is"
+    },
+    {
+      "source_line": 173,
+      "text": "// reached. Zed does not currently implement this behaviour"
+    },
+    {
+      "source_line": 186,
+      "text": "// List of plans a model is restricted to"
+    },
+    {
+      "source_line": 187,
+      "text": "// Field is not present if a model is available for all plans"
+    },
+    {
+      "source_line": 285,
+      "text": "// Azure OpenAI should have no functional difference from OpenAI in Copilot Chat"
+    },
+    {
+      "source_line": 292,
+      "text": "/// Unknown vendor that we don't explicitly support yet"
+    },
+    {
+      "source_line": 339,
+      "text": "// Under the tiered API, `capabilities.limits.max_prompt_tokens` describes the"
+    },
+    {
+      "source_line": 340,
+      "text": "// long-context tier, so keep surcharged models within the standard tier."
+    },
+    {
+      "source_line": 589,
+      "text": "/// Authentication state for the Copilot agent (chat) provider."
+    },
+    {
+      "source_line": 592,
+      "text": "/// Still loading a previously-stored token from the keychain."
+    },
+    {
+      "source_line": 661,
+      "text": "// Load a previously-stored token (or the one from the environment) and"
+    },
+    {
+      "source_line": 662,
+      "text": "// fetch models if we end up authenticated."
+    },
+    {
+      "source_line": 715,
+      "text": "/// Begins the GitHub OAuth device-code flow. Progress is reported through"
+    },
+    {
+      "source_line": 716,
+      "text": "/// [`Self::status`]; observe this entity to react to state changes."
+    },
+    {
+      "source_line": 1018,
+      "text": "/// Selects the models Copilot offers for chat, with the default model first."
+    },
+    {
+      "source_line": 1019,
+      "text": "///"
+    },
+    {
+      "source_line": 1020,
+      "text": "/// Copilot Free lists every model with `model_picker_enabled: false`, and"
+    },
+    {
+      "source_line": 1021,
+      "text": "/// rejects requests for all of them except the default chat model, even ones"
+    },
+    {
+      "source_line": 1022,
+      "text": "/// whose policy is `enabled`. So when no usable model is marked for the picker,"
+    },
+    {
+      "source_line": 1023,
+      "text": "/// only the default model is offered."
+    }
+  ],
+  "validation": {
+    "compiler": "V 0.5.2",
+    "compiler_revision": "ec332e490be962418b1a9fabb43b1f763f8171a1",
+    "compiler_modified": false,
+    "production_ownership_shared": "passed",
+    "behavior_groups": 7,
+    "behavior": "7 groups passed with ownership, ASan and UBSan",
+    "address_sanitizer": "passed",
+    "undefined_behavior_sanitizer": "passed",
+    "leak_detection": false,
+    "source_audit": "passed: 62 functions, 23 real comment tokens",
+    "flags": [
+      "-ownership",
+      "-nocache",
+      "-W",
+      "-gc none",
+      "-enable-globals",
+      "-cc gcc",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "tests": [
+      "model limits/filtering and configuration headers",
+      "wire request/model round trips and exact numbers",
+      "initial load/sign in/sign out plus exact native owner counts",
+      "configuration cancellation/enterprise fallback/error states",
+      "chat event filters, vision headers and response owner cleanup",
+      "messages event prefixes and typed error categories",
+      "cancel during endpoint discovery blocks stale cache writes"
+    ]
+  },
+  "validated_files_sha256": {
+    "copilotchat/adapters.v": "577389a41dc84b207c2c65388e714d2f37db5c13f177fded847a677162b54737",
+    "copilotchat/auth.v": "1534983e491b82c3d5d9782223c9f64f0e893c4ffae659882c587c54dbe1d262",
+    "copilotchat/behavior_test.v": "b272ca1353aba5d82905aeb22cfeebc4bf7c532f092ae6ffacac2abb78bd1e17",
+    "copilotchat/configuration.v": "ca736c2077d15577040b589d6b0cc0cc16fb23b4ec2cb90ffeaa32b5199dcaba",
+    "copilotchat/json.v": "6b200c4ae4119fc89f76f71ef6362654bd0f1f7b486e309e3abb1e22869f635a",
+    "copilotchat/models.v": "4096a2d63155dfbd7388f103f7489bf766fbe5f863bb9115e0d021ff05d3e918",
+    "copilotchat/ownership.v": "47b0d988691935d281eb80cbf0f06609f46679316cac47799a12d01137aae470",
+    "copilotchat/source_comments.v": "4dfca8b387b006a45610045e83f99beb34d604f80f8fd61d4bd7b18485cb90ac",
+    "copilotchat/transport.v": "52721b82e3da6255d9ebc2b32d4f6b48a98c8a39ed3141567e51e76ada02cf98",
+    "copilotchat/wire.v": "a513c72f2a9dc1b249a04f69454f2bb46b5f3525dc145254b3d253f49f9b4cbf",
+    "copilotchat/wire_decode.v": "c4b99cfc73300aad092c67d7a1fb430bb7a00042f2df3eb0ded7740c9c5fe817"
+  }
+}
