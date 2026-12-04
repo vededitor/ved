@@ -1,0 +1,1240 @@
+{
+  "source": "crates/gpui_linux/src/linux/platform.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "linuxplatform",
+  "functions": [
+    {
+      "rust_owner": "impl LinuxCommon",
+      "rust_name": "new",
+      "source_line": 121,
+      "end_line": 165,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "new_common",
+      "v_file": "linuxplatform/common.v"
+    },
+    {
+      "rust_owner": "impl LinuxCommon",
+      "rust_name": "start_power_listener",
+      "source_line": 167,
+      "end_line": 182,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "start_power_listener",
+      "v_file": "linuxplatform/common.v"
+    },
+    {
+      "rust_owner": "impl LinuxCommon",
+      "rust_name": "register_sources",
+      "source_line": 184,
+      "end_line": 227,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "register_sources",
+      "v_file": "linuxplatform/common.v"
+    },
+    {
+      "rust_owner": "impl LinuxCommon",
+      "rust_name": "handle_system_power_event",
+      "source_line": 229,
+      "end_line": 259,
+      "test_only": false,
+      "body_comments": [
+        "// The callback may have replaced itself."
+      ],
+      "status": "translated",
+      "v_symbol": "handle_system_power_event",
+      "v_file": "linuxplatform/common.v"
+    },
+    {
+      "rust_owner": "impl LinuxCommon",
+      "rust_name": "slot",
+      "source_line": 239,
+      "end_line": 248,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "slot",
+      "v_file": "linuxplatform/common.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "listen_for_system_power_events",
+      "source_line": 263,
+      "end_line": 288,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "listen_for_system_power_events",
+      "v_file": "linuxplatform/jobs.v"
+    },
+    {
+      "rust_owner": "impl LinuxPlatform",
+      "rust_name": "new",
+      "source_line": 327,
+      "end_line": 352,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "new_platform",
+      "v_file": "linuxplatform/platform.v"
+    },
+    {
+      "rust_owner": "impl LinuxPlatform",
+      "rust_name": "connect_initially",
+      "source_line": 354,
+      "end_line": 393,
+      "test_only": false,
+      "body_comments": [
+        "// Dropped unused when starting headless, closing any inherited `WAYLAND_SOCKET`."
+      ],
+      "status": "translated",
+      "v_symbol": "connect_initially",
+      "v_file": "linuxplatform/platform.v"
+    },
+    {
+      "rust_owner": "impl LinuxPlatform",
+      "rust_name": "with_common",
+      "source_line": 395,
+      "end_line": 397,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "with_common",
+      "v_files": [
+        "linuxplatform/platform.v",
+        "linuxplatform/api.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LinuxPlatform",
+      "rust_name": "connect",
+      "source_line": 410,
+      "end_line": 442,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "connect",
+      "v_file": "linuxplatform/platform.v"
+    },
+    {
+      "rust_owner": "impl LinuxPlatform",
+      "rust_name": "replace_connection",
+      "source_line": 444,
+      "end_line": 474,
+      "test_only": false,
+      "body_comments": [
+        "// The app caches the keyboard layout and the displays, which belong to",
+        "// the connection.",
+        "// The callback may have replaced itself."
+      ],
+      "status": "translated",
+      "v_symbol": "replace_connection",
+      "v_file": "linuxplatform/platform.v"
+    },
+    {
+      "rust_owner": "impl LinuxPlatform",
+      "rust_name": "apply_pending_mode",
+      "source_line": 476,
+      "end_line": 507,
+      "test_only": false,
+      "body_comments": [
+        "// `request_mode` rejects open windows, but one can be opened before this runs."
+      ],
+      "status": "translated",
+      "v_symbol": "apply_pending_mode",
+      "v_file": "linuxplatform/platform.v"
+    },
+    {
+      "rust_owner": "impl LinuxPlatform",
+      "rust_name": "request_mode",
+      "source_line": 509,
+      "end_line": 557,
+      "test_only": false,
+      "body_comments": [
+        "// The wakeup persists until the loop next polls, so a request made before `run` starts is",
+        "// applied after its first iteration."
+      ],
+      "status": "translated",
+      "v_symbol": "request_mode",
+      "v_file": "linuxplatform/platform.v"
+    },
+    {
+      "rust_owner": "impl Drop for LinuxPlatform",
+      "rust_name": "drop",
+      "source_line": 561,
+      "end_line": 565,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "drop",
+      "v_file": "linuxplatform/platform.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "platform_info",
+      "source_line": 569,
+      "end_line": 578,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "platform_info",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "background_executor",
+      "source_line": 580,
+      "end_line": 582,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "background_executor",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "foreground_executor",
+      "source_line": 584,
+      "end_line": 586,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "foreground_executor",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "text_system",
+      "source_line": 588,
+      "end_line": 590,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "text_system",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "keyboard_layout",
+      "source_line": 592,
+      "end_line": 594,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "keyboard_layout",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "keyboard_mapper",
+      "source_line": 596,
+      "end_line": 598,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "keyboard_mapper",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_keyboard_layout_change",
+      "source_line": 600,
+      "end_line": 602,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_keyboard_layout_change",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_thermal_state_change",
+      "source_line": 604,
+      "end_line": 604,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_thermal_state_change",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "thermal_state",
+      "source_line": 606,
+      "end_line": 608,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "thermal_state",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "power_mode",
+      "source_line": 610,
+      "end_line": 612,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "power_mode",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_power_mode_change",
+      "source_line": 614,
+      "end_line": 636,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_power_mode_change",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "prevent_idle_sleep",
+      "source_line": 639,
+      "end_line": 643,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "prevent_idle_sleep",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "prevent_idle_sleep",
+      "source_line": 646,
+      "end_line": 663,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "prevent_idle_sleep",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "run",
+      "source_line": 665,
+      "end_line": 684,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "run",
+      "v_files": [
+        "linuxplatform/jobs.v",
+        "linuxplatform/platform.v",
+        "linuxplatform/common.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "quit",
+      "source_line": 686,
+      "end_line": 688,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "quit",
+      "v_file": "linuxplatform/platform.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "set_initial_windowing",
+      "source_line": 690,
+      "end_line": 692,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "set_initial_windowing",
+      "v_file": "linuxplatform/platform.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "request_windowing",
+      "source_line": 694,
+      "end_line": 696,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "request_windowing",
+      "v_file": "linuxplatform/platform.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "compositor_name",
+      "source_line": 698,
+      "end_line": 700,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "compositor_name",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "graphical_environment",
+      "source_line": 702,
+      "end_line": 704,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "graphical_environment",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "restart",
+      "source_line": 706,
+      "end_line": 756,
+      "test_only": false,
+      "body_comments": [
+        "// get the process id of the current process",
+        "// get the path to the executable",
+        "// Script to wait for the current process to exit and then restart the app.",
+        "// Pass dynamic values as positional parameters to avoid shell interpolation issues."
+      ],
+      "status": "translated",
+      "v_symbol": "restart",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "activate",
+      "source_line": 758,
+      "end_line": 760,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "activate",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "hide",
+      "source_line": 762,
+      "end_line": 764,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "hide",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "hide_other_apps",
+      "source_line": 766,
+      "end_line": 768,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "hide_other_apps",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "unhide_other_apps",
+      "source_line": 770,
+      "end_line": 772,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "unhide_other_apps",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "primary_display",
+      "source_line": 774,
+      "end_line": 776,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "primary_display",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "displays",
+      "source_line": 778,
+      "end_line": 780,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "displays",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_displays_changed",
+      "source_line": 782,
+      "end_line": 784,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_displays_changed",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "is_screen_capture_supported",
+      "source_line": 787,
+      "end_line": 789,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "is_screen_capture_supported",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "screen_capture_sources",
+      "source_line": 792,
+      "end_line": 796,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "screen_capture_sources",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "active_window",
+      "source_line": 798,
+      "end_line": 800,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "active_window",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "window_stack",
+      "source_line": 802,
+      "end_line": 804,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "window_stack",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "open_window",
+      "source_line": 806,
+      "end_line": 812,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "open_window",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "open_url",
+      "source_line": 814,
+      "end_line": 816,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "open_url",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_open_urls",
+      "source_line": 818,
+      "end_line": 820,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_open_urls",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "prompt_for_paths",
+      "source_line": 822,
+      "end_line": 880,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "prompt_for_paths",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "prompt_for_new_path",
+      "source_line": 882,
+      "end_line": 943,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "prompt_for_new_path",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "can_select_mixed_files_and_dirs",
+      "source_line": 945,
+      "end_line": 948,
+      "test_only": false,
+      "body_comments": [
+        "// org.freedesktop.portal.FileChooser only supports \"pick files\" and \"pick directories\"."
+      ],
+      "status": "translated",
+      "v_symbol": "can_select_mixed_files_and_dirs",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "reveal_path",
+      "source_line": 950,
+      "end_line": 952,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "reveal_path",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "open_with_system",
+      "source_line": 954,
+      "end_line": 971,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "open_with_system",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_quit",
+      "source_line": 973,
+      "end_line": 977,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_quit",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_reopen",
+      "source_line": 979,
+      "end_line": 983,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_reopen",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_system_sleep",
+      "source_line": 985,
+      "end_line": 990,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_system_sleep",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_system_wake",
+      "source_line": 992,
+      "end_line": 997,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_system_wake",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "set_app_identity",
+      "source_line": 999,
+      "end_line": 1001,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "set_app_identity",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "show_system_notification",
+      "source_line": 1003,
+      "end_line": 1009,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "show_system_notification",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "dismiss_system_notification",
+      "source_line": 1011,
+      "end_line": 1014,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "dismiss_system_notification",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_system_notification_response",
+      "source_line": 1016,
+      "end_line": 1024,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_system_notification_response",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_app_menu_action",
+      "source_line": 1026,
+      "end_line": 1030,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_app_menu_action",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_will_open_app_menu",
+      "source_line": 1032,
+      "end_line": 1036,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_will_open_app_menu",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_validate_app_menu_command",
+      "source_line": 1038,
+      "end_line": 1042,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_validate_app_menu_command",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "app_path",
+      "source_line": 1044,
+      "end_line": 1048,
+      "test_only": false,
+      "body_comments": [
+        "// get the path of the executable of the current process"
+      ],
+      "status": "translated",
+      "v_symbol": "app_path",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "set_menus",
+      "source_line": 1050,
+      "end_line": 1054,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "set_menus",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "get_menus",
+      "source_line": 1056,
+      "end_line": 1058,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "get_menus",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "set_dock_menu",
+      "source_line": 1060,
+      "end_line": 1062,
+      "test_only": false,
+      "body_comments": [
+        "// todo(linux)"
+      ],
+      "status": "translated",
+      "v_symbol": "set_dock_menu",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "path_for_auxiliary_executable",
+      "source_line": 1064,
+      "end_line": 1068,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "path_for_auxiliary_executable",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "set_cursor_style",
+      "source_line": 1070,
+      "end_line": 1072,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "set_cursor_style",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "hide_cursor_until_mouse_moves",
+      "source_line": 1074,
+      "end_line": 1076,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "hide_cursor_until_mouse_moves",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "is_cursor_visible",
+      "source_line": 1078,
+      "end_line": 1080,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "is_cursor_visible",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "should_auto_hide_scrollbars",
+      "source_line": 1082,
+      "end_line": 1084,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "should_auto_hide_scrollbars",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "write_credentials",
+      "source_line": 1086,
+      "end_line": 1103,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "write_credentials",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "read_credentials",
+      "source_line": 1105,
+      "end_line": 1131,
+      "test_only": false,
+      "body_comments": [
+        "// we lose the zeroizing capabilities at this boundary,",
+        "// a current limitation GPUI's credentials api"
+      ],
+      "status": "translated",
+      "v_symbol": "read_credentials",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "delete_credentials",
+      "source_line": 1133,
+      "end_line": 1150,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "delete_credentials",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "window_appearance",
+      "source_line": 1152,
+      "end_line": 1154,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "window_appearance",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "button_layout",
+      "source_line": 1156,
+      "end_line": 1158,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "button_layout",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "text_scale_factor",
+      "source_line": 1160,
+      "end_line": 1162,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "text_scale_factor",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "on_text_scale_factor_change",
+      "source_line": 1164,
+      "end_line": 1166,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "on_text_scale_factor_change",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "register_url_scheme",
+      "source_line": 1168,
+      "end_line": 1170,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "register_url_scheme",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "write_to_primary",
+      "source_line": 1172,
+      "end_line": 1174,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "write_to_primary",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "write_to_clipboard",
+      "source_line": 1176,
+      "end_line": 1178,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "write_to_clipboard",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "read_from_primary",
+      "source_line": 1180,
+      "end_line": 1182,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "read_from_primary",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "read_from_clipboard",
+      "source_line": 1184,
+      "end_line": 1186,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "read_from_clipboard",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "impl Platform for LinuxPlatform",
+      "rust_name": "add_recent_document",
+      "source_line": 1188,
+      "end_line": 1188,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "add_recent_document",
+      "v_file": "linuxplatform/api.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_open_commands",
+      "source_line": 1194,
+      "end_line": 1215,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "run_open_commands",
+      "v_file": "linuxplatform/jobs.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_uri_internal",
+      "source_line": 1218,
+      "end_line": 1250,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "open_uri_internal",
+      "v_file": "linuxplatform/jobs.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "reveal_path_internal",
+      "source_line": 1253,
+      "end_line": 1284,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "reveal_path_internal",
+      "v_file": "linuxplatform/jobs.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_within_click_distance",
+      "source_line": 1287,
+      "end_line": 1290,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "is_within_click_distance",
+      "v_file": "linuxplatform/helpers.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "new_xkb_context",
+      "source_line": 1297,
+      "end_line": 1299,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "new_xkb_context",
+      "v_file": "linuxplatform/keyboard.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "validate_xkb_context",
+      "source_line": 1302,
+      "end_line": 1308,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "validate_xkb_context",
+      "v_file": "linuxplatform/keyboard.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_xkb_compose_state",
+      "source_line": 1311,
+      "end_line": 1330,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "get_xkb_compose_state",
+      "v_file": "linuxplatform/keyboard.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_fd_with_timeout",
+      "source_line": 1336,
+      "end_line": 1370,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "read_fd_with_timeout",
+      "v_file": "linuxplatform/helpers.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "cursor_style_to_icon_names",
+      "source_line": 1376,
+      "end_line": 1402,
+      "test_only": false,
+      "body_comments": [
+        "// Based on cursor names from chromium:",
+        "// https://github.com/chromium/chromium/blob/d3069cf9c973dc3627fa75f64085c6a86c8f41bf/ui/base/cursor/cursor_factory.cc#L113"
+      ],
+      "status": "translated",
+      "v_symbol": "cursor_style_to_icon_names",
+      "v_file": "linuxplatform/keyboard.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "log_cursor_icon_warning",
+      "source_line": 1405,
+      "end_line": 1416,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "log_cursor_icon_warning",
+      "v_file": "linuxplatform/keyboard.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "guess_ascii",
+      "source_line": 1419,
+      "end_line": 1470,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "guess_ascii",
+      "v_file": "linuxplatform/keyboard.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "keystroke_from_xkb",
+      "source_line": 1473,
+      "end_line": 1595,
+      "test_only": false,
+      "body_comments": [
+        "// map ctrl-a to `a`",
+        "// ctrl-0..9 may emit control codes like ctrl-[, but",
+        "// we don't want to map them to `[`",
+        "// we only include the shift for upper-case letters by convention,",
+        "// so don't include for numbers and symbols, but do include for",
+        "// tab/enter, etc.",
+        "// Ignore control characters (and DEL) for the purposes of key_char"
+      ],
+      "status": "translated",
+      "v_symbol": "keystroke_from_xkb",
+      "v_file": "linuxplatform/keyboard.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "keystroke_underlying_dead_key",
+      "source_line": 1602,
+      "end_line": 1655,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "keystroke_underlying_dead_key",
+      "v_file": "linuxplatform/keyboard.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "modifiers_from_xkb",
+      "source_line": 1657,
+      "end_line": 1669,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "modifiers_from_xkb",
+      "v_file": "linuxplatform/keyboard.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "capslock_from_xkb",
+      "source_line": 1672,
+      "end_line": 1675,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "capslock_from_xkb",
+      "v_file": "linuxplatform/keyboard.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compositor_gpu_hint_from_dev_t",
+      "source_line": 1681,
+      "end_line": 1715,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "compositor_gpu_hint_from_dev_t",
+      "v_file": "linuxplatform/helpers.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dev_major",
+      "source_line": 1682,
+      "end_line": 1684,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "dev_major",
+      "v_file": "linuxplatform/helpers.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dev_minor",
+      "source_line": 1686,
+      "end_line": 1688,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "dev_minor",
+      "v_file": "linuxplatform/helpers.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_sysfs_hex_id",
+      "source_line": 1690,
+      "end_line": 1694,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "read_sysfs_hex_id",
+      "v_file": "linuxplatform/helpers.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "inhibit_idle_sleep",
+      "source_line": 1718,
+      "end_line": 1734,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "inhibit_idle_sleep",
+      "v_file": "linuxplatform/jobs.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "release_on_drop",
+      "source_line": 1737,
+      "end_line": 1749,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "release_on_drop",
+      "v_file": "linuxplatform/jobs.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "await_idle_sleep_prevention",
+      "source_line": 1752,
+      "end_line": 1765,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "await_idle_sleep_prevention",
+      "v_file": "linuxplatform/jobs.v"
+    }
+  ]
+}

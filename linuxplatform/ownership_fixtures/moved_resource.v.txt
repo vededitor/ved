@@ -1,0 +1,12 @@
+module main
+import linuxplatform
+
+fn consume(resource linuxplatform.Resource) {
+	mut owned := resource
+	owned.drop()
+}
+fn main() {
+	resource := linuxplatform.Resource{}
+	consume(resource)
+	println(resource.strong_count()) // expected-error: use of moved value
+}

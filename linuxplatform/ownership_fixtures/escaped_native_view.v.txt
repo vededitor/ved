@@ -1,0 +1,8 @@
+module main
+import linuxplatform
+
+fn escaped() &linuxplatform.NativeResource {
+	resource := linuxplatform.Resource{}
+	return resource.get() // expected-error: cannot return
+}
+fn main() { println(escaped().id) }

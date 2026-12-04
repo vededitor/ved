@@ -1,0 +1,31 @@
+module main
+import linuxplatform
+
+#include "@VMODROOT/linuxplatform/test_counters.h"
+fn C.lp_native_new(int) u64
+fn C.lp_native_release(u64)
+fn C.lp_close_count(int) int
+fn release(id u64) { C.lp_native_release(id) }
+
+fn main() {
+	mut resource := linuxplatform.new_resource(C.lp_native_new(90), release)
+	mut callback := linuxplatform.Callback{resource:resource.clone()}
+	mut job := linuxplatform.Job{kind:.open_uri,subjects:[resource.clone()],text:'https://example.test'.to_owned()}
+	assert resource.strong_count() == 3
+	job.drop()
+	assert resource.strong_count() == 2
+	callback.drop()
+	assert resource.strong_count() == 1
+	view := resource.get()
+	assert view.id != 0
+	resource.drop()
+	assert C.lp_close_count(90) == 1
+	mut input := linuxplatform.XkbKey{symbol:'A'.to_owned(),name:'A'.to_owned(),utf8:'A'.to_owned(),utf32:65}
+	mut stroke := linuxplatform.keystroke_from_key(&input,linuxplatform.Modifiers{shift:true},38)
+	input.drop()
+	text := stroke.key_view()
+	assert *text == 'a' && stroke.modifiers.shift
+	character := stroke.key_char_clone() or {panic('missing key character')}
+	stroke.drop()
+	assert character == 'A'
+}
