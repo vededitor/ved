@@ -1,0 +1,7 @@
+module main
+import shellutil
+fn escaped() shellutil.CowText {
+ input := 'plain'.to_owned()
+ return shellutil.ShellKind.posix.try_quote(&input) or { panic('quote') } // expected: local storage
+}
+fn main() { println(escaped().to_string()) }

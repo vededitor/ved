@@ -24,6 +24,8 @@ def standalone_test(lines, source_line):
 
 
 def audit(source_root, selected):
+    if not __debug__:
+        raise RuntimeError('Source auditing requires Python assertions; disable -O/PYTHONOPTIMIZE.')
     manifest = json.loads((ROOT / 'docs/top400_after300_batch2_selection.json').read_text())
     ranked = {int(n): p for n, p in re.findall(
         r'^\s*(\d+)\s+\d+\s+\d+\s+(\S+)$', (ROOT / 'top400.txt').read_text(), re.M)}

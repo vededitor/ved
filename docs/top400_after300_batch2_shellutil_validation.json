@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_extracted_from_active_collective_run",
+  "extraction_note": "This module completed production, behavior, sanitizer and exact-diagnostic ownership checks. The collective ten-module run was still in progress at extraction; the final collective receipt supersedes this progress receipt.",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.2 bad3f65",
+    "revision": "bad3f65fc0ab2d9702967f16ee2c678564bf67c3",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "executable_sha256": "d3e3076bc3c717453ff51bf6d7a8a2f34ac215e1fd927552d43a2be6c1818d12",
+    "ownership_executable_sha256": "d3e3076bc3c717453ff51bf6d7a8a2f34ac215e1fd927552d43a2be6c1818d12"
+  },
+  "flags": [
+    "-ownership",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validator_sha256": "68f0dc3e7864c487d30fa05c2f4308ec8f7dca2b6fa6b7db45887306cb0c29b7",
+  "modules": [
+    {
+      "rank": 308,
+      "module": "shellutil",
+      "source_path": "crates/util/src/shell.rs",
+      "source_blob": "65f68cdf50692cbbeb3ab8919de01181933834ff",
+      "production_functions": 40,
+      "production_comment_tokens": 58,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "shellutil/behavior_test.v",
+          "behavior_groups": 10,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        },
+        {
+          "file": "shellutil/json_lexical_test.v",
+          "behavior_groups": 3,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        },
+        {
+          "file": "shellutil/runtime_test.v",
+          "behavior_groups": 3,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "shellutil/ownership_fixtures/borrowed_args_escape.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch2/shellutil_borrowed_args_escape.v:7:9: error: cannot return a reference to local storage `parts`",
+          "passed": true
+        },
+        {
+          "fixture": "shellutil/ownership_fixtures/borrowed_quote_escape.v.txt",
+          "line": 5,
+          "diagnostic": "build/top400_after300_batch2/shellutil_borrowed_quote_escape.v:5:9: error: cannot return a reference to local storage `input`",
+          "passed": true
+        },
+        {
+          "fixture": "shellutil/ownership_fixtures/moved_shell.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch2/shellutil_moved_shell.v:7:10: error: use of moved value: `shell`; move occurs because `shell` has type `shellutil.Shell`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "shellutil/ownership_fixtures/program_args_owner_escape.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch2/shellutil_program_args_owner_escape.v:6:9: error: cannot return a reference to local storage `shell`",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "behavior_groups": 16
+    }
+  ],
+  "fingerprints": {
+    "shellutil/behavior_test.v": "958e02ac55579530157bade8c2d01a283f53aba215fc87eaa5063f2d17d5a637",
+    "shellutil/json.v": "2fc642c59894a98b128fa02529f0e79707564ffd28c9b94e7d529d95b7544bbe",
+    "shellutil/json_lexical_test.v": "b1010c3b99e8001bae893822f33dceaabbd4d0cf84f40a3252442be7231568fb",
+    "shellutil/json_spans.v": "d05ecf51c7b55773566d8c2eef64f488a98ea30f1b91356683b49ecf144c65e6",
+    "shellutil/ownership_fixtures/borrowed_args_escape.v.txt": "61268cb88c79b05f5244afdd0af85f6b2f644202ef44fda4de579535ec8be292",
+    "shellutil/ownership_fixtures/borrowed_quote_escape.v.txt": "72a53ea3c96b3cb77467422314f740acfa6a554292b2f6dcfec17640ae28273c",
+    "shellutil/ownership_fixtures/moved_shell.v.txt": "ab0c85ea5f14bdc331b012fa762351415df99610ea65f0be713cc5dd8dc22c7b",
+    "shellutil/ownership_fixtures/program_args_owner_escape.v.txt": "3b4ee54ccd29a55fd92173208497e1d38d58a4fafcb3cd324a3af454b1c612fe",
+    "shellutil/quoting.v": "24b898050f9b78294e5d3811a4cef076c264a71ba98f7f6a1131866f7257cb09",
+    "shellutil/runtime.v": "4b7daa6ea5dd31fcfa6f14a1225c3dd8c2dfa7c532196f39ed3cc3312ece851a",
+    "shellutil/runtime_test.v": "d62cf1138a661f2f0ffd70d0644d329e1313ee42ecdfaa479f57f94309ff00c4",
+    "shellutil/shell.v": "eddf3b7a90266c6fd824f650c7604b06c72f286394e664552680abf6e51fe932",
+    "shellutil/shlex.v": "d4bd806980899ac98ff946625ccbd2c3d6036f8ea1f0c266fd60f5bc19a42ef5",
+    "shellutil/source_comments.v": "87b852dadc715693b0b338328ba18855cbb04b2d339ef01dc570b703c07448b6",
+    "shellutil/types.v": "e6d1a992014866f25791025e08148bd5c029c5f3ff0b212e1a6b76236dcb30f4",
+    "shellutil/unicode.v": "4b42de7bc633caa6556f0c957f121ed120facdbce8ebb8140bb01808a4b00485",
+    "shellutil/variables.v": "50be338da3ce873e3e4062bbec1ceb351f9265a0a64acb33e4212a5d03b5fe02"
+  },
+  "behavior_groups": 16,
+  "ownership_rejections": 4,
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  }
+}

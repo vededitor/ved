@@ -1,0 +1,8 @@
+module main
+import shellutil
+fn escaped() shellutil.ProgramArgs {
+ runtime := shellutil.native_runtime()
+ shell := shellutil.shell_with_arguments('sh', ['-i'], none)
+ return shell.program_and_args(&runtime) // expected: local storage
+}
+fn main() { println(escaped().program) }

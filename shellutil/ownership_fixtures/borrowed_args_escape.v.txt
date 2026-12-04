@@ -1,0 +1,9 @@
+module main
+import shellutil
+fn escaped() &shellutil.BorrowedArguments {
+ runtime := shellutil.native_runtime()
+ shell := shellutil.shell_with_arguments('sh', ['-i'], none)
+ parts := shell.program_and_args(&runtime)
+ return parts.args() // expected: local storage
+}
+fn main() { println(escaped().len()) }

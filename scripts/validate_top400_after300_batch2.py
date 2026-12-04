@@ -12,10 +12,26 @@ import time
 from audit_top400_after300_batch2 import audit
 
 ROOT = Path(__file__).resolve().parents[1]
-FLAGS = ['-ownership', '-cc', 'gcc', '-gc', 'none', '-no-parallel', '-W', '-no-skip-unused']
+FLAGS = ['-ownership', '-b', 'c', '-cc', 'gcc', '-gc', 'none', '-no-parallel', '-W', '-no-skip-unused']
+NORMALIZED_EMPTY = ['VFLAGS', 'VCFLAGS', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS', 'VTEST_ONLY_FN',
+                    'VTEST_SHOW_ASSERTS', 'V_CHECK_INSTANCES_IN_BUILD',
+                    'V_CHECK_SELECTED_FILES_ONLY', 'V_DIAGNOSTICS_SERVER']
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def selection_identity():
+    manifest = json.loads((ROOT / 'docs/top400_after300_batch2_selection.json').read_text())
+    return dict(source_revision=manifest['source_revision'], modules=[
+        {key: row[key] for key in ['rank', 'module', 'source_path', 'source_blob']}
+        for row in manifest['modules']])
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError('Validation requires Python assertions; disable -O/PYTHONOPTIMIZE.')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_root', type=Path)
     parser.add_argument('--module', action='append', default=[])
@@ -30,26 +46,41 @@ def main():
     env['TMPDIR'] = str(ROOT / 'build/tmp')
     env['ASAN_OPTIONS'] = 'detect_leaks=0'
     env['UBSAN_OPTIONS'] = 'halt_on_error=1:print_stacktrace=1'
+    env['V_SKIP_VVMRC'] = '1'
     # These checks use the explicit flags below, without ambient compiler flags.
-    for name in ['VFLAGS', 'VCFLAGS', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS']:
+    for name in NORMALIZED_EMPTY:
         env[name] = ''
     configured = env.get('V_COMPILER')
     if not configured:
         raise SystemExit('Refresh the unmodified upstream compiler with scripts/update_v.sh, then set V_COMPILER to its absolute path. Validation never mutates a shared compiler.')
     compiler = Path(configured).resolve()
+    if compiler.name != 'v_ownership':
+        raise SystemExit('Set V_COMPILER to the explicitly built upstream v_ownership executable. The regular v launcher delegates to a separate cached checker whose identity this report cannot establish.')
     version = subprocess.check_output([str(compiler), '-version'], text=True, env=env).strip()
     revision = subprocess.check_output(['git', '-C', str(compiler.parent), 'rev-parse', 'HEAD'], text=True).strip()
     subprocess.run(['git', '-C', str(compiler.parent), 'diff', '--quiet'], check=True)
     subprocess.run(['git', '-C', str(compiler.parent), 'diff', '--cached', '--quiet'], check=True)
+    selection = selection_identity()
+    selected = set(args.module) or {row['module'] for row in selection['modules']}
+    assert selected <= {row['module'] for row in selection['modules']}, 'Unknown module selection'
+    inputs = ['scripts/validate_top400_after300_batch2.py',
+              'scripts/audit_top400_after300_batch2.py', 'scripts/source_inventory.py', 'top400.txt']
+    inputs.extend(f'docs/{module}_translation.json' for module in sorted(selected))
+    if not args.module:
+        inputs.extend(['examples/top400_after300_batch2/main.v',
+                       'docs/top400_after300_batch2_borrow_after_move.v.txt'])
+    input_fingerprints = {name: digest(ROOT / name) for name in inputs}
     source_audit = audit(args.source_root.resolve(), set(args.module))
     rows = source_audit['modules']
     report = dict(status='in_progress', source_revision=source_audit['source_revision'],
-                  validator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  validator_sha256=digest(__file__), execution_model='fresh_execution',
+                  validation_input_fingerprints=input_fingerprints, selection_identity=selection,
                   compiler=dict(version=version, revision=revision, upstream_modified=False,
+                      entrypoint=compiler.name,
                       executable_sha256=hashlib.sha256(compiler.read_bytes()).hexdigest(),
                       ownership_executable_sha256=hashlib.sha256((compiler.parent / 'v_ownership').read_bytes()).hexdigest()),
                   normalized_environment={name: env[name] for name in
-                      ['VFLAGS', 'VCFLAGS', 'CFLAGS', 'CPPFLAGS', 'LDFLAGS', 'ASAN_OPTIONS', 'UBSAN_OPTIONS']},
+                      [*NORMALIZED_EMPTY, 'V_SKIP_VVMRC', 'ASAN_OPTIONS', 'UBSAN_OPTIONS']},
                   flags=FLAGS, source_audit=source_audit, modules=[], fingerprints={})
     started = time.monotonic()
 
@@ -71,6 +102,13 @@ def main():
                         pending.append(candidate)
         return sorted(found)
 
+    # Snapshot every selected module and dependency before compilation, then
+    # compare complete file sets again after the entire run.
+    module_names = [row['module'] for row in rows]
+    dependency_names = {name: local_dependencies(name) for name in module_names}
+    all_names = sorted({name for names in dependency_names.values() for name in names})
+    initial_sources = {name: fingerprints(name) for name in all_names}
+
     def save():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, indent=2) + '\n')
@@ -89,8 +127,8 @@ def main():
 
     for source_row in rows:
         module = source_row['module']
-        current = fingerprints(module)
-        dependencies = {name: fingerprints(name) for name in local_dependencies(module) if name != module}
+        current = initial_sources[module]
+        dependencies = {name: initial_sources[name] for name in dependency_names[module] if name != module}
         result = dict(source_row, production_compile='pending', tests=[], ownership_rejections=[],
                       local_dependency_fingerprints=dependencies)
         report['modules'].append(result)
@@ -141,6 +179,7 @@ def main():
         result['behavior_groups'] = sum(t['behavior_groups'] for t in result['tests'])
         after = fingerprints(module)
         assert current == after, (module, 'source files changed during validation')
+        assert dependency_names[module] == local_dependencies(module), (module, 'dependency set changed during validation')
         assert dependencies == {name: fingerprints(name) for name in dependencies}, (module, 'dependencies changed during validation')
         report['fingerprints'].update(after)
         save()
@@ -159,13 +198,38 @@ def main():
             run([str(sanitized)], 'combined_sanitizers_run')
             sanitized.unlink()
             report['combined']['asan_ubsan'] = 'passed'
+        gap = ROOT / 'docs/top400_after300_batch2_borrow_after_move.v.txt'
+        target = build / 'known_borrow_after_move.v'
+        target.write_bytes(gap.read_bytes())
+        code, output = run([str(compiler), '-ownership', '-b', 'c', '-check', str(target)],
+                           'known_borrow_after_move_compile_only', reject=True)
+        clean = re.sub(r'\x1b\[[0-9;]*m', '', output)
+        if code == 0:
+            observed = 'accepted'
+        elif re.search(r'^.*known_borrow_after_move\.v:\d+:\d+: error: [^\n]*use of moved value', clean, re.M):
+            observed = 'rejected_by_ownership_checker'
+        else:
+            report.update(status='failed', failure=dict(label='known_borrow_after_move_compile_only',
+                                                       exit_code=code, output=output))
+            save()
+            raise RuntimeError('Unexpected failure while checking the documented compiler gap: ' + output)
+        report['known_compiler_gap'] = dict(file=str(gap.relative_to(ROOT)), sha256=digest(gap),
+            executed=False, expected_rust_behavior='reject borrow of consumed owner',
+            compiler_exit_code=code, observed=observed, output=output)
     report['status'] = 'passed'
     report['behavior_groups'] = sum(row['behavior_groups'] for row in report['modules'])
     report['ownership_rejections'] = sum(len(row['ownership_rejections']) for row in report['modules'])
     report['sanitizers'] = dict(enabled=args.sanitizers, leak_detection=False)
+    assert selection == selection_identity(), 'source selection changed during validation'
+    assert input_fingerprints == {name: digest(ROOT / name) for name in inputs}, 'validation inputs changed during the run'
+    assert dependency_names == {name: local_dependencies(name) for name in module_names}, 'dependency sets changed during the run'
+    assert initial_sources == {name: fingerprints(name) for name in all_names}, 'module/dependency file sets changed during the run'
     assert report['validator_sha256'] == hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'validator changed during the run'
     assert report['compiler']['executable_sha256'] == hashlib.sha256(compiler.read_bytes()).hexdigest(), 'compiler changed during the run'
     assert report['compiler']['ownership_executable_sha256'] == hashlib.sha256((compiler.parent / 'v_ownership').read_bytes()).hexdigest(), 'ownership compiler changed during the run'
+    assert revision == subprocess.check_output(['git', '-C', str(compiler.parent), 'rev-parse', 'HEAD'], text=True).strip()
+    subprocess.run(['git', '-C', str(compiler.parent), 'diff', '--quiet'], check=True)
+    subprocess.run(['git', '-C', str(compiler.parent), 'diff', '--cached', '--quiet'], check=True)
     report['elapsed_seconds'] = round(time.monotonic() - started, 3)
     save()
     print(json.dumps({k: report[k] for k in ['status', 'behavior_groups', 'ownership_rejections', 'elapsed_seconds']}, indent=2))

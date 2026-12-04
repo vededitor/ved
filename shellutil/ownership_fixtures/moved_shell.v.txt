@@ -1,0 +1,8 @@
+module main
+import shellutil
+fn consume(value shellutil.Shell) { _ = value.kind }
+fn main() {
+ shell := shellutil.program_shell('pwsh'.to_owned())
+ consume(shell)
+ println(shell.kind) // expected: moved
+}
