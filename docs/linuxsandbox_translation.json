@@ -643,11 +643,11 @@
     },
     {
       "source_line": 174,
-      "text": "// *why* bwrap refused — the difference between \"user namespaces disabled\","
+      "text": "// *why* bwrap refused \u2014 the difference between \"user namespaces disabled\","
     },
     {
       "source_line": 175,
-      "text": "// \"chdir target missing\", \"no permission\", etc. — instead of a bare"
+      "text": "// \"chdir target missing\", \"no permission\", etc. \u2014 instead of a bare"
     },
     {
       "source_line": 176,
@@ -679,7 +679,7 @@
     },
     {
       "source_line": 270,
-      "text": "// Bind each writable directory at its *exact* path, **verbatim** —"
+      "text": "// Bind each writable directory at its *exact* path, **verbatim** \u2014"
     },
     {
       "source_line": 271,
@@ -731,7 +731,7 @@
     },
     {
       "source_line": 291,
-      "text": "// is read-only — its contents stay readable but can't be written. A"
+      "text": "// is read-only \u2014 its contents stay readable but can't be written. A"
     },
     {
       "source_line": 292,
@@ -1087,7 +1087,7 @@
     },
     {
       "source_line": 606,
-      "text": "// agent's ambient permissions — recreating from path text would bind a"
+      "text": "// agent's ambient permissions \u2014 recreating from path text would bind a"
     },
     {
       "source_line": 607,
@@ -1103,7 +1103,7 @@
     },
     {
       "source_line": 610,
-      "text": "// less access than it believes it has — so fail closed with a clear error."
+      "text": "// less access than it believes it has \u2014 so fail closed with a clear error."
     },
     {
       "source_line": 649,
@@ -1235,7 +1235,7 @@
     },
     {
       "source_line": 826,
-      "text": "/// numbers. Any mismatch — or any failure to obtain the expected number of fds —"
+      "text": "/// numbers. Any mismatch \u2014 or any failure to obtain the expected number of fds \u2014"
     },
     {
       "source_line": 827,
@@ -1271,7 +1271,7 @@
     },
     {
       "source_line": 863,
-      "text": "///   `AF_NETLINK` — so no `AF_UNIX` (session IPC) or `AF_VSOCK` (VM host) sockets."
+      "text": "///   `AF_NETLINK` \u2014 so no `AF_UNIX` (session IPC) or `AF_VSOCK` (VM host) sockets."
     },
     {
       "source_line": 864,
@@ -1303,7 +1303,7 @@
     },
     {
       "source_line": 871,
-      "text": "/// way to create a forbidden socket (and — by fd hygiene — no forbidden fd"
+      "text": "/// way to create a forbidden socket (and \u2014 by fd hygiene \u2014 no forbidden fd"
     },
     {
       "source_line": 872,
@@ -1335,7 +1335,7 @@
     },
     {
       "source_line": 890,
-      "text": "// `socket(domain, ...)`: deny unless `domain` (arg0, an `int` — compare the"
+      "text": "// `socket(domain, ...)`: deny unless `domain` (arg0, an `int` \u2014 compare the"
     },
     {
       "source_line": 891,
@@ -1371,7 +1371,7 @@
     },
     {
       "source_line": 952,
-      "text": "/// architecture there is no filter to install — log and proceed rather than"
+      "text": "/// architecture there is no filter to install \u2014 log and proceed rather than"
     },
     {
       "source_line": 953,
@@ -1399,7 +1399,7 @@
     },
     {
       "source_line": 1004,
-      "text": "// `pre_exec` — *this* bridge process must NOT be filtered, since it keeps"
+      "text": "// `pre_exec` \u2014 *this* bridge process must NOT be filtered, since it keeps"
     },
     {
       "source_line": 1005,
@@ -1419,7 +1419,7 @@
     },
     {
       "source_line": 1018,
-      "text": "// built before the fork) — async-signal-safe and allocation-free."
+      "text": "// built before the fork) \u2014 async-signal-safe and allocation-free."
     },
     {
       "source_line": 1051,
@@ -1502,8 +1502,8 @@
   "scope": "All production function bodies, closures, native-argument decisions, launcher parsing, descriptor validation, seccomp policy construction and bridge pump loops are translated. Typed native adapters cover imported operating-system/library operations only.",
   "validation": {
     "status": "passed",
-    "compiler": "V 0.5.2 e35f54e",
-    "compiler_revision": "e35f54e0b45fc5cfdd5300b29e91a4e329649269",
+    "compiler": "V 0.5.2 acdd8dc",
+    "compiler_revision": "acdd8dcec1588a9c2826ee44b5037ace0520e7ca",
     "compiler_path": "build/toolchain/v/v_ownership",
     "compiler_source_modified": false,
     "production_ownership_shared": "passed: all production bodies compiled with -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared",
@@ -1514,8 +1514,8 @@
     "leak_detection": false,
     "native_owner_counts": "passed: every created descriptor, listener, stream, filter/program, child/thread handle and backend context releases exactly once, including setup errors, ancillary-data errors, native operation failures and cancelled queued jobs.",
     "shared_owner_counts": "passed: the shutdown flag has two strong owners before the sender thread runs, one afterward, and no upgradeable owner after the sender drops. Native callback context remains alive until the final captured Host drops.",
-    "cleanup_diagnostics": "No double string.free() diagnostic or sanitizer/undefined-behavior report appears in the passing final logs.",
-    "source_audit": "passed: all 42 production functions (41 bodies and one trait declaration) and 269 exact Rust comment tokens in lines1–1222.",
+    "cleanup_diagnostics": "No compiler notice/warning/error or sanitizer/undefined-behavior report appears in the passing module logs.",
+    "source_audit": "passed: all 42 production functions (41 bodies and one trait declaration) and 269 exact Rust comment tokens in lines1\u20131222.",
     "ownership_representation": "Owning optional strings use zero-or-one arrays; NativeReply and ThreadJob use explicit idempotent actual-field destructors; borrowed fd/path APIs use explicit apostrophe lifetimes. No compiler changes.",
     "tests": [
       "bind_arguments_preserve_paths_order_and_network_policy",
@@ -1556,9 +1556,10 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_linuxsandbox5"
         },
         "exit_code": 0,
-        "duration_seconds": 9.914,
+        "duration_seconds": 4.895,
         "log": "build/tmp_linuxsandbox5/production.log",
-        "passed": true
+        "passed": true,
+        "diagnostics": []
       },
       {
         "name": "normal_compile",
@@ -1581,9 +1582,10 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_linuxsandbox5"
         },
         "exit_code": 0,
-        "duration_seconds": 3.647,
+        "duration_seconds": 4.596,
         "log": "build/tmp_linuxsandbox5/normal_compile.log",
-        "passed": true
+        "passed": true,
+        "diagnostics": []
       },
       {
         "name": "normal_run",
@@ -1594,7 +1596,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_linuxsandbox5"
         },
         "exit_code": 0,
-        "duration_seconds": 0.002,
+        "duration_seconds": 0.012,
         "log": "build/tmp_linuxsandbox5/normal_run.log",
         "passed": true,
         "executed_groups": 13
@@ -1625,9 +1627,10 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_linuxsandbox5"
         },
         "exit_code": 0,
-        "duration_seconds": 8.223,
+        "duration_seconds": 6.912,
         "log": "build/tmp_linuxsandbox5/asan_compile.log",
-        "passed": true
+        "passed": true,
+        "diagnostics": []
       },
       {
         "name": "asan_run",
@@ -1640,7 +1643,7 @@
           "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
         },
         "exit_code": 0,
-        "duration_seconds": 0.017,
+        "duration_seconds": 0.014,
         "log": "build/tmp_linuxsandbox5/asan_run.log",
         "passed": true,
         "executed_groups": 13
@@ -1658,20 +1661,52 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_linuxsandbox5"
         },
         "exit_code": 0,
-        "duration_seconds": 0.107,
+        "duration_seconds": 0.091,
         "log": "build/tmp_linuxsandbox5/source_audit.log",
         "passed": true
       }
     ],
     "source_hashes_unchanged": true,
-    "proof": "build/tmp_linuxsandbox5/final_validation.json"
+    "proof": "build/tmp_linuxsandbox5/final_validation.json",
+    "clean_diagnostics": true,
+    "combined_check": {
+      "command": [
+        "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+        "-ownership",
+        "-nocache",
+        "-W",
+        "-gc",
+        "none",
+        "-enable-globals",
+        "-cc",
+        "gcc",
+        "-no-parallel",
+        "-path",
+        "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+        "-no-skip-unused",
+        "-o",
+        "build/tmp_linuxsandbox5/combined",
+        "examples/top400_batch1/main.v"
+      ],
+      "environment": {
+        "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_linuxsandbox5"
+      },
+      "build_exit_code": 0,
+      "build_log": "build/tmp_linuxsandbox5/combined_build.log",
+      "diagnostics": [
+        "acpconnection/ownership.v:72:4: notice: unused function: `release_payload`"
+      ],
+      "run_exit_code": 0,
+      "run_log": "build/tmp_linuxsandbox5/combined_run.log",
+      "result": "All-body compile and smoke execution pass; one ACP unused-generic notice remains for separate integration cleanup."
+    }
   },
   "validated_files_sha256": {
     "linuxsandbox/adapters.v": "14c973f90faece386e3bc4e174a4f7a2f0cc41938048c441ed0e8e24e16feac9",
     "linuxsandbox/arguments.v": "fa687a4e8d55c7b912310f135eb68f342854b02a7cce472087af5de820aac562",
     "linuxsandbox/behavior_test.v": "bc43bbe5855c20f5aee864dddee0611a140fb81019ed3e0bc07991af103d3d32",
     "linuxsandbox/bridge.v": "451db3d1b296cd7b9ce9ccb37a6eedd7dc64224952784423e8095e3a36c4ce4e",
-    "linuxsandbox/launcher.v": "6524994a340333c1b94af210ec42fdb4a2e86ffff7cb6d4de6e0ecc1294a14de",
+    "linuxsandbox/launcher.v": "9696d671281e6bfd2f2af8516f4cb25537fdbacfeaa39342e6411af224390f60",
     "linuxsandbox/ownership.v": "20891efb95eeed92ce93177cad96cf422b81bab94c2012a8383911d15a3004dd",
     "linuxsandbox/seccomp.v": "7fa3c1cb0d90e98be3448aa14b93563018beb22df938e29d6996db81fdcc78de",
     "linuxsandbox/source_comments.v": "a74a22dfd1e8ff25befb699b412eede1dcc1ded9957a05f5175ae6b7671d0230",

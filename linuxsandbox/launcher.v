@@ -42,9 +42,8 @@ pub fn decode_launcher_args(args &[]string) !LauncherInvocation {
 	defer { drop_owned(port_field) }
 	defer { drop_owned(bridge_socket) }
 	if port_field.len > 0 {
-		value := &port_field[0]
-		if !valid_utf8(value) { return error('bridge port is not valid UTF-8') }
-		port = u16(parse_unsigned(value, 65535, 'invalid bridge port')!)
+		if !valid_utf8(&port_field[0]) { return error('bridge port is not valid UTF-8') }
+		port = u16(parse_unsigned(&port_field[0], 65535, 'invalid bridge port')!)
 	}
 	mut bridge := []Bridge{}
 	if bridge_socket.len > 0 {
