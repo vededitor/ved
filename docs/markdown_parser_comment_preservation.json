@@ -1,0 +1,361 @@
+{
+  "source_path": "crates/markdown/src/parser.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_comment_line_count": 59,
+  "comments": [
+    {
+      "line": 43,
+      "text": "Source spans of link reference definitions (`[id]: https://example.com`), which are",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 6
+    },
+    {
+      "line": 44,
+      "text": "consumed by the parser and never appear in any event range.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 7
+    },
+    {
+      "line": 413,
+      "text": "Valid to use bytes since multi-byte UTF-8 doesn't use ASCII chars.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 8
+    },
+    {
+      "line": 429,
+      "text": "Languages should never contain a slash, and PathRanges always should.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 9
+    },
+    {
+      "line": 430,
+      "text": "(Models are told to specify them relative to a workspace root.)",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 10
+    },
+    {
+      "line": 500,
+      "text": "this is handled above separately",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 11
+    },
+    {
+      "line": 619,
+      "text": "Find links in the merged text",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 12
+    },
+    {
+      "line": 819,
+      "text": "A static-lifetime equivalent of pulldown_cmark::Event so we can cache the",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 13
+    },
+    {
+      "line": 820,
+      "text": "parse result for rendering without resorting to unsafe lifetime coercion.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 14
+    },
+    {
+      "line": 823,
+      "text": "Start of a tagged element. Events that are yielded after this event",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 15
+    },
+    {
+      "line": 824,
+      "text": "and before its corresponding `End` event are inside this element.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 16
+    },
+    {
+      "line": 825,
+      "text": "Start and end events are guaranteed to be balanced.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 17
+    },
+    {
+      "line": 827,
+      "text": "End of a tagged element.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 18
+    },
+    {
+      "line": 829,
+      "text": "Text that uses the associated range from the markdown source.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 19
+    },
+    {
+      "line": 831,
+      "text": "Text that differs from the markdown source - typically due to substitution of HTML entities",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 20
+    },
+    {
+      "line": 832,
+      "text": "and smart punctuation.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 21
+    },
+    {
+      "line": 834,
+      "text": "An inline code node.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 22
+    },
+    {
+      "line": 836,
+      "text": "An inline code node that differs from the markdown source due to escape decoding.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 23
+    },
+    {
+      "line": 838,
+      "text": "An HTML node.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 24
+    },
+    {
+      "line": 840,
+      "text": "An inline HTML node.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 25
+    },
+    {
+      "line": 842,
+      "text": "A reference to a footnote with given label, which may or may not be defined",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 26
+    },
+    {
+      "line": 843,
+      "text": "by an event with a `Tag::FootnoteDefinition` tag. Definitions and references to them may",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 27
+    },
+    {
+      "line": 844,
+      "text": "occur in any order.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 28
+    },
+    {
+      "line": 846,
+      "text": "A soft line break.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 29
+    },
+    {
+      "line": 848,
+      "text": "A hard line break.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 30
+    },
+    {
+      "line": 850,
+      "text": "A horizontal ruler.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 31
+    },
+    {
+      "line": 852,
+      "text": "A task list marker, rendered as a checkbox in HTML. Contains a true when it is checked.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 32
+    },
+    {
+      "line": 854,
+      "text": "Start of a root-level block (a top-level structural element like a paragraph, heading, list, etc.).",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 33
+    },
+    {
+      "line": 856,
+      "text": "End of a root-level block. Contains the root block index.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 34
+    },
+    {
+      "line": 860,
+      "text": "Tags for elements that can contain other elements.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 35
+    },
+    {
+      "line": 863,
+      "text": "A paragraph of text and other inline elements.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 36
+    },
+    {
+      "line": 866,
+      "text": "A heading, with optional identifier, classes and custom attributes.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 37
+    },
+    {
+      "line": 867,
+      "text": "The identifier is prefixed with `#` and the last one in the attributes",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 38
+    },
+    {
+      "line": 868,
+      "text": "list is chosen, classes are prefixed with `.` and custom attributes",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 39
+    },
+    {
+      "line": 869,
+      "text": "have no prefix and can optionally have a value (`myattr` o `myattr=myvalue`).",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 40
+    },
+    {
+      "line": 874,
+      "text": "The first item of the tuple is the attr and second one the value.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 41
+    },
+    {
+      "line": 880,
+      "text": "A code block.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 42
+    },
+    {
+      "line": 886,
+      "text": "A HTML block.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 43
+    },
+    {
+      "line": 889,
+      "text": "A list. If the list is ordered the field indicates the number of the first item.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 44
+    },
+    {
+      "line": 890,
+      "text": "Contains only list items.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 45
+    },
+    {
+      "line": 891,
+      "text": "TODO: add delim and tight for ast (not needed for html)",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 46
+    },
+    {
+      "line": 893,
+      "text": "A list item.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 47
+    },
+    {
+      "line": 896,
+      "text": "A footnote definition. The value contained is the footnote's label by which it can",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 48
+    },
+    {
+      "line": 897,
+      "text": "be referred to.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 49
+    },
+    {
+      "line": 900,
+      "text": "A table. Contains a vector describing the text-alignment for each of its columns.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 50
+    },
+    {
+      "line": 903,
+      "text": "A table header. Contains only `TableCell`s. Note that the table body starts immediately",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 51
+    },
+    {
+      "line": 904,
+      "text": "after the closure of the `TableHead` tag. There is no `TableBody` tag.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 52
+    },
+    {
+      "line": 907,
+      "text": "A table row. Is used both for header rows as body rows. Contains only `TableCell`s.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 53
+    },
+    {
+      "line": 911,
+      "text": "span-level tags",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 54
+    },
+    {
+      "line": 918,
+      "text": "A link.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 55
+    },
+    {
+      "line": 923,
+      "text": "Identifier of reference links, e.g. `world` in the link `[hello][world]`.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 56
+    },
+    {
+      "line": 927,
+      "text": "An image. The first field is the link type, the second the destination URL and the third is a title,",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 57
+    },
+    {
+      "line": 928,
+      "text": "the fourth is the link identifier.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 58
+    },
+    {
+      "line": 933,
+      "text": "Identifier of reference links, e.g. `world` in the link `[hello][world]`.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 59
+    },
+    {
+      "line": 937,
+      "text": "A metadata block.",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 60
+    },
+    {
+      "line": 948,
+      "text": "\"Fenced\" means \"surrounded by triple backticks.\"",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 61
+    },
+    {
+      "line": 949,
+      "text": "There can optionally be either a language after the backticks (like in traditional Markdown)",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 62
+    },
+    {
+      "line": 950,
+      "text": "or, if an agent is specifying a path for a source location in the project, it can be a PathRange,",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 63
+    },
+    {
+      "line": 951,
+      "text": "e.g. ```path/to/foo.rs#L123-456 instead of ```rust",
+      "target_file": "markdownparser/source_comments.v",
+      "target_line": 64
+    }
+  ]
+}

@@ -73,7 +73,7 @@ pub fn save(view &ProjectDiff, options SaveOptions, project NativeHandle, host &
 	return host.save(&view.diff, options, project)
 }
 
-pub fn save_as() !Task {
+pub fn save_as(_ NativeHandle, _ ProjectPath) !Task {
 	panic('unreachable: ProjectDiff::save_as')
 }
 
@@ -104,7 +104,7 @@ pub fn render(view &ProjectDiff) ItemRender {
 
 pub fn serialized_item_kind() string { return 'ProjectDiff' }
 
-pub fn cleanup() Task { return Task{ ready: true } }
+pub fn cleanup(_ u64, _ []u64) Task { return Task{ ready: true } }
 
 pub struct DeserializeTask implements Owned {
 	project NativeHandle

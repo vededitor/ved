@@ -19,9 +19,7 @@ pub fn handle_action(mut workspace WorkspaceState, action Action, host &Host) ! 
 			deploy_at(mut workspace, []GitStatusEntry{}, host)!
 		}
 		.toggle_diff_base {
-			current := host.diff_base_setting(&workspace.project)!
-			next := if current == .head { DiffBaseSetting.default_branch } else { DiffBaseSetting.head }
-			host.update_diff_base_setting(&workspace.identity, next)!
+			host.update_diff_base_setting(&workspace.identity, toggle_setting)!
 		}
 		.view_unstaged_changes, .view_staged_changes {
 			host.deploy_sibling(&workspace.identity, action)!
@@ -56,7 +54,12 @@ pub fn deploy_at(mut workspace WorkspaceState, entry []GitStatusEntry, host &Hos
 	}
 	if intended.len == 1 {
 		current := repo(&workspace.items[0], host)!
-		if current.len == 0 || current[0].id != intended[0].id {
+		needs_switch := if current.len == 0 {
+			true
+		} else {
+			host.repository_id(&current[0])! != host.repository_id(&intended[0])!
+		}
+		if needs_switch {
 			set_repo(&workspace.items[0], [intended[0].clone()], host)!
 		}
 	}
@@ -196,4 +199,10 @@ pub fn button_states(view &ProjectDiff, host &Host) !ButtonStates {
 		panel = host.panel_state(&workspace) or { PanelState{} }
 	}
 	return button_states_from_snapshot(&snapshot, panel)
+}
+
+// The settings-file adapter runs this reducer while editing current settings;
+// an absent Git section or diff_base field supplies the default Head value.
+pub fn toggle_setting(current DiffBaseSetting) DiffBaseSetting {
+	return if current == .head { DiffBaseSetting.default_branch } else { DiffBaseSetting.head }
 }

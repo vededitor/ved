@@ -1,0 +1,161 @@
+{
+  "source_repository": "zed-industries/zed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_path": "crates/markdown/src/parser.rs",
+  "rank": 153,
+  "module": "markdownparser",
+  "scope": {
+    "production_lines": [
+      1,
+      1036
+    ],
+    "excluded": [
+      {
+        "lines": [
+          1038,
+          2084
+        ],
+        "reason": "Inline #[cfg(test)] module; excluded by top 200.txt translation convention"
+      }
+    ]
+  },
+  "function_body_count": 12,
+  "source_local_functions": [
+    {
+      "source_start": 62,
+      "source_end": 99,
+      "signature": "fn push_event(&mut self, range: Range<usize>, event: MarkdownEvent) {",
+      "name": "push_event",
+      "target_file": "markdownparser/helpers.v",
+      "target_symbol": "push_event"
+    },
+    {
+      "source_start": 104,
+      "source_end": 173,
+      "signature": "fn build_heading_slugs(",
+      "name": "build_heading_slugs",
+      "target_file": "markdownparser/helpers.v",
+      "target_symbol": "build_heading_slugs"
+    },
+    {
+      "source_start": 175,
+      "source_end": 209,
+      "signature": "fn parse_metadata_table_rows(source: &str, source_range: Range<usize>) -> Option<Vec<MetadataRow>> {",
+      "name": "parse_metadata_table_rows",
+      "target_file": "markdownparser/helpers.v",
+      "target_symbol": "parse_metadata_table_rows"
+    },
+    {
+      "source_start": 211,
+      "source_end": 218,
+      "signature": "fn trim_metadata_range(source: &str, range: Range<usize>) -> Range<usize> {",
+      "name": "trim_metadata_range",
+      "target_file": "markdownparser/helpers.v",
+      "target_symbol": "trim_metadata_range"
+    },
+    {
+      "source_start": 220,
+      "source_end": 233,
+      "signature": "fn is_br_tag(html: &str) -> bool {",
+      "name": "is_br_tag",
+      "target_file": "markdownparser/helpers.v",
+      "target_symbol": "is_br_tag"
+    },
+    {
+      "source_start": 235,
+      "source_end": 274,
+      "signature": "fn yaml_frontmatter_candidate(text: &str) -> Option<&str> {",
+      "name": "yaml_frontmatter_candidate",
+      "target_file": "markdownparser/helpers.v",
+      "target_symbol": "yaml_frontmatter_candidate"
+    },
+    {
+      "source_start": 276,
+      "source_end": 754,
+      "signature": "pub(crate) fn parse_markdown_with_options(",
+      "name": "parse_markdown_with_options",
+      "target_file": "markdownparser/parser.v",
+      "target_symbol": "parse_markdown_with_options"
+    },
+    {
+      "source_start": 539,
+      "source_end": 549,
+      "signature": "fn event_for(",
+      "name": "event_for",
+      "target_file": "markdownparser/helpers.v",
+      "target_symbol": "event_for"
+    },
+    {
+      "source_start": 756,
+      "source_end": 780,
+      "signature": "fn build_footnote_definitions(",
+      "name": "build_footnote_definitions",
+      "target_file": "markdownparser/helpers.v",
+      "target_symbol": "build_footnote_definitions"
+    },
+    {
+      "source_start": 782,
+      "source_end": 817,
+      "signature": "pub fn parse_links_only(text: &str) -> Vec<(Range<usize>, MarkdownEvent)> {",
+      "name": "parse_links_only",
+      "target_file": "markdownparser/parser.v",
+      "target_symbol": "parse_links_only"
+    },
+    {
+      "source_start": 964,
+      "source_end": 983,
+      "signature": "fn extract_code_content_range(text: &str) -> Range<usize> {",
+      "name": "extract_code_content_range",
+      "target_file": "markdownparser/helpers.v",
+      "target_symbol": "extract_code_content_range"
+    },
+    {
+      "source_start": 985,
+      "source_end": 1036,
+      "signature": "pub(crate) fn extract_code_block_content_range(text: &str) -> Range<usize> {",
+      "name": "extract_code_block_content_range",
+      "target_file": "markdownparser/helpers.v",
+      "target_symbol": "extract_code_block_content_range"
+    }
+  ],
+  "main_state_machine": {
+    "target": "markdownparser/parser.v:parse_markdown_with_options",
+    "preserved": [
+      "Eleven PARSE_OPTIONS flags; conditional YAML metadata flag only for the initial candidate",
+      "Separate bounded frontmatter parse, body parser restart, source-offset rebasing and sorted reference spans",
+      "Metadata disabling, accumulated metadata content and optional table row parsing",
+      "HTML start/end handling and parsed HTML block event suppression",
+      "All 23 tag variants and owned field conversion; link/code/table nesting state",
+      "Indented/fenced source ranges, newline counts, closing fence and empty/language/path information",
+      "Adjacent text and inline HTML merging, source-vs-decoded substitutions, URL projection across ranges",
+      "Inline code extraction and escaped table pipe substitution",
+      "Footnote, break, ruler and task events; math ignored",
+      "Heading slug collision resolution and footnote first-text indexing",
+      "Root block starts and balanced root boundary events"
+    ],
+    "extracted_helpers": [
+      "convert_raw_tag",
+      "emit_merged_text",
+      "take_text_prefix",
+      "autolink_tag",
+      "push_spanned"
+    ],
+    "external_calls": [
+      "ParserHost.parse",
+      "ParserHost.links",
+      "ParserHost.parse_html_block",
+      "ParserHost.heading_slug",
+      "ParserHost.path_with_range"
+    ]
+  },
+  "ownership": {
+    "rust_str": "Borrowed V &string parameters; no output contains a reference to temporary source storage",
+    "rust_string": "Owned V strings for substitutions and parser-adapter values",
+    "rust_shared_string_and_arc_str": "SharedText uses real sync.arc.Arc[string], explicit clone() retains allocation identity",
+    "rust_vec": "Owning V arrays and returned ParsedMarkdownData; byte-range records remain copyable",
+    "rust_hash_set": "String-keyed maps retaining SharedText owners; same content equality and shared ownership",
+    "rust_btree_map": "V maps with integer keys; key order is exposed using sorted helper functions",
+    "rust_option_borrow": "yaml_frontmatter_candidate returns a copyable source range rather than an escaping slice reference",
+    "external_adapters": "Immutable borrowed ParserHost; returned values are owned snapshots"
+  }
+}

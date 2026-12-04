@@ -231,7 +231,12 @@ fn test_missing_adapters_report_errors_and_static_item_policies() {
 	assert tab_content_text(100) == 'Uncommitted Changes'
 	assert telemetry_event_text() == 'Project Diff Opened'
 	assert serialized_item_kind() == 'ProjectDiff'
-	assert cleanup().ready
+	assert cleanup(1, []u64{}).ready
 	event := EditorEvent{}
 	assert !should_serialize(&event)
+}
+
+fn test_diff_base_toggle_reduces_current_file_value() {
+	assert toggle_setting(.head) == .default_branch
+	assert toggle_setting(.default_branch) == .head
 }

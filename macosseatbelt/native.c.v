@@ -175,11 +175,10 @@ pub:
 // kept alive.
 pub fn wrap_invocation(program &string, args &[]string, request &ConfigRequest) !WrappedInvocation {
     config_file := new_config_file(request)!
-    path := config_file.path()
-    if !validate.utf8_string(*path) {
-        return error('Seatbelt config file path contains invalid UTF-8: ' + *path)
+    if !validate.utf8_string(*config_file.path()) {
+        return error('Seatbelt config file path contains invalid UTF-8: ' + *config_file.path())
     }
-    mut wrapped_args := ['-f'.to_owned(), path.clone(), program.clone()]
+    mut wrapped_args := ['-f'.to_owned(), config_file.path().clone(), program.clone()]
     for i in 0 .. args.len { wrapped_args << args[i].clone() }
     return WrappedInvocation{
         program: '/usr/bin/sandbox-exec'.to_owned()

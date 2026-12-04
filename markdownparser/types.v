@@ -6,6 +6,7 @@ module markdownparser
 import sync.arc
 
 pub const max_duplicate_heading_slugs = 128
+pub const parse_options = ParserOptions{}
 
 // Owned strings returned by pulldown-cmark become immutable shared text.
 // The zero-or-one array permits a default empty SharedString without a null
@@ -343,4 +344,18 @@ pub fn (_ &MissingParserHost) heading_slug(_ &string) !string {
 }
 pub fn (_ &MissingParserHost) path_with_range(_ &string) !PathWithRange {
 	return error('path_range::PathWithRange adapter is not installed')
+}
+
+// BTreeMap iteration in Rust is ascending; callers use these offsets when
+// traversing the HTML or metadata block tables in document order.
+pub fn (data &ParsedMarkdownData) html_block_offsets() []int {
+	mut offsets := data.html_blocks.keys()
+	offsets.sort()
+	return offsets
+}
+
+pub fn (data &ParsedMarkdownData) metadata_block_offsets() []int {
+	mut offsets := data.metadata_blocks.keys()
+	offsets.sort()
+	return offsets
 }

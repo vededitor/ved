@@ -12,6 +12,7 @@ pub:
 	subscribe fn (&NativeHandle, &WeakHandle, SubscriptionKind) !NativeHandle = missing_subscribe
 	diff_resource fn (&NativeHandle, NativeKind) !NativeHandle = missing_resource
 	diff_base fn (&NativeHandle) !DiffBase = missing_diff_base
+	repository_id fn (&NativeHandle) !u64 = missing_repository_id
 	diff_repo fn (&NativeHandle) ![]NativeHandle = missing_repo
 	set_diff_repo fn (&NativeHandle, []NativeHandle) ! = missing_set_repo
 	diff_snapshot fn (&NativeHandle) !DiffSnapshot = missing_snapshot
@@ -25,7 +26,7 @@ pub:
 	emit_editor_event fn (&NativeHandle, EditorEvent) ! = missing_emit
 	notify fn (&NativeHandle) ! = missing_notify
 	diff_base_setting fn (&NativeHandle) !DiffBaseSetting = missing_setting
-	update_diff_base_setting fn (&NativeHandle, DiffBaseSetting) ! = missing_update_setting
+	update_diff_base_setting fn (&NativeHandle, fn (DiffBaseSetting) DiffBaseSetting) ! = missing_update_setting
 	active_repository fn (&NativeHandle) ![]NativeHandle = missing_active_repo
 	activate_item fn (&NativeHandle, &NativeHandle, bool, bool) ! = missing_activate
 	add_item fn (&NativeHandle, &NativeHandle, bool) ! = missing_add_item
@@ -59,7 +60,7 @@ fn missing_item_events(_ &EditorEvent) ![]ItemEvent { return error('missing Edit
 fn missing_emit(_ &NativeHandle, _ EditorEvent) ! { return error('missing GPUI editor event adapter') }
 fn missing_notify(_ &NativeHandle) ! { return error('missing GPUI notify adapter') }
 fn missing_setting(_ &NativeHandle) !DiffBaseSetting { return error('missing GitStore::diff_base adapter') }
-fn missing_update_setting(_ &NativeHandle, _ DiffBaseSetting) ! { return error('missing settings::update_settings_file adapter') }
+fn missing_update_setting(_ &NativeHandle, _ fn (DiffBaseSetting) DiffBaseSetting) ! { return error('missing settings::update_settings_file adapter') }
 fn missing_active_repo(_ &NativeHandle) ![]NativeHandle { return error('missing Project::active_repository adapter') }
 fn missing_activate(_ &NativeHandle, _ &NativeHandle, _ bool, _ bool) ! { return error('missing Workspace::activate_item adapter') }
 fn missing_add_item(_ &NativeHandle, _ &NativeHandle, _ bool) ! { return error('missing Workspace::add_item_to_active_pane adapter') }
@@ -75,3 +76,5 @@ fn missing_database_write(_ &string, _ u64, _ u64, _ &string) ! { return error('
 fn missing_database_read(_ &string, _ u64, _ u64) ![]string { return error('missing ProjectDiffDb select-row adapter') }
 
 fn missing_diff_base(_ &NativeHandle) !DiffBase { return error('missing DiffMultibuffer::diff_base adapter') }
+
+fn missing_repository_id(_ &NativeHandle) !u64 { return error('missing Repository::id adapter') }
