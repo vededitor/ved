@@ -1,0 +1,791 @@
+{
+  "rank": 302,
+  "module": "reorderpatch",
+  "source_path": "crates/edit_prediction_cli/src/reorder_patch.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "cade0e19f6408347a9f3ba0ca9c363947257143e",
+  "production_ranges": [
+    [
+      1,
+      744
+    ]
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 745,
+      "end_line": 1542
+    }
+  ],
+  "functions": [
+    {
+      "source_line": 5,
+      "rust": "reorder_edits",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "reorder_edits"
+      ]
+    },
+    {
+      "source_line": 117,
+      "rust": "extract_edits",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "extract_edits"
+      ]
+    },
+    {
+      "source_line": 149,
+      "rust": "to_string",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "to_string"
+      ]
+    },
+    {
+      "source_line": 171,
+      "rust": "parse_unified_diff",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "parse_unified_diff"
+      ]
+    },
+    {
+      "source_line": 238,
+      "rust": "remove_empty_hunks",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "remove_empty_hunks"
+      ]
+    },
+    {
+      "source_line": 247,
+      "rust": "normalize_hunks",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "normalize_hunks"
+      ]
+    },
+    {
+      "source_line": 302,
+      "rust": "stats",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "stats"
+      ]
+    },
+    {
+      "source_line": 334,
+      "rust": "to_string",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "to_string"
+      ]
+    },
+    {
+      "source_line": 347,
+      "rust": "is_file_creation",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "is_file_creation"
+      ]
+    },
+    {
+      "source_line": 352,
+      "rust": "is_file_deletion",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "is_file_deletion"
+      ]
+    },
+    {
+      "source_line": 357,
+      "rust": "header_string",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "header_string"
+      ]
+    },
+    {
+      "source_line": 371,
+      "rust": "from_header",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "hunk_from_header"
+      ]
+    },
+    {
+      "source_line": 386,
+      "rust": "parse_hunk_header",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "parse_hunk_header"
+      ]
+    },
+    {
+      "source_line": 420,
+      "rust": "parse_hunk_header_range",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "parse_hunk_header_range"
+      ]
+    },
+    {
+      "source_line": 446,
+      "rust": "parse",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "parse_patch_line"
+      ]
+    },
+    {
+      "source_line": 460,
+      "rust": "to_string",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "to_string"
+      ]
+    },
+    {
+      "source_line": 478,
+      "rust": "remove_edits",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "remove_edits"
+      ]
+    },
+    {
+      "source_line": 534,
+      "rust": "apply_edits",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "apply_edits"
+      ]
+    },
+    {
+      "source_line": 585,
+      "rust": "parse_order_spec",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "parse_order_spec"
+      ]
+    },
+    {
+      "source_line": 664,
+      "rust": "edit_locations",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "edit_locations"
+      ]
+    },
+    {
+      "source_line": 724,
+      "rust": "locate_edited_line",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "locate_edited_line"
+      ]
+    },
+    {
+      "source_line": 734,
+      "rust": "count_lines",
+      "file": "reorderpatch/patch.v",
+      "symbols": [
+        "count_lines"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 5,
+      "text": "/// Reorder selected groups of edits (additions & deletions) into a new patch."
+    },
+    {
+      "source_line": 6,
+      "text": "///"
+    },
+    {
+      "source_line": 7,
+      "text": "/// Intuition:"
+    },
+    {
+      "source_line": 8,
+      "text": "/// Think of the original patch as a timeline of atomic edit indices (0..N),"
+    },
+    {
+      "source_line": 9,
+      "text": "/// where one edit is one deleted or inserted line."
+    },
+    {
+      "source_line": 10,
+      "text": "/// This function recombines these edits into a new patch which can be thought"
+    },
+    {
+      "source_line": 11,
+      "text": "/// of as a sequence of patches."
+    },
+    {
+      "source_line": 12,
+      "text": "///"
+    },
+    {
+      "source_line": 13,
+      "text": "/// You provide `edits_order` describing logical chunks (e.g., \"write a feature\","
+    },
+    {
+      "source_line": 14,
+      "text": "/// \"refactor\", \"add tests\"). For each group the function:"
+    },
+    {
+      "source_line": 15,
+      "text": "///  1. Extracts those edits"
+    },
+    {
+      "source_line": 16,
+      "text": "///  2. Appends them to the output patch"
+    },
+    {
+      "source_line": 17,
+      "text": "///  3. Removes them from an internal remainder so subsequent original indices"
+    },
+    {
+      "source_line": 18,
+      "text": "///     still point to the right (yet-to-be-extracted) edits."
+    },
+    {
+      "source_line": 19,
+      "text": "///"
+    },
+    {
+      "source_line": 20,
+      "text": "/// The returned `Patch` contains only the edits you listed, emitted group by"
+    },
+    {
+      "source_line": 21,
+      "text": "/// group. The leftover remainder is discarded."
+    },
+    {
+      "source_line": 22,
+      "text": "///"
+    },
+    {
+      "source_line": 23,
+      "text": "/// Parameters:"
+    },
+    {
+      "source_line": 24,
+      "text": "/// * `patch` - Source patch"
+    },
+    {
+      "source_line": 25,
+      "text": "/// * `edits_order` - Vector of sets of original (0-based) edit indexes"
+    },
+    {
+      "source_line": 26,
+      "text": "///"
+    },
+    {
+      "source_line": 27,
+      "text": "/// Returns:"
+    },
+    {
+      "source_line": 28,
+      "text": "/// * A new `Patch` containing the grouped edits in the requested order."
+    },
+    {
+      "source_line": 29,
+      "text": "///"
+    },
+    {
+      "source_line": 30,
+      "text": "/// Example:"
+    },
+    {
+      "source_line": 31,
+      "text": "/// ```rust"
+    },
+    {
+      "source_line": 32,
+      "text": "/// use std::collections::BTreeSet;"
+    },
+    {
+      "source_line": 33,
+      "text": "/// use reorder_patch::{Patch, reorder_edits};"
+    },
+    {
+      "source_line": 34,
+      "text": "///"
+    },
+    {
+      "source_line": 35,
+      "text": "/// // Edits (indexes): 0:-old, 1:+new, 2:-old2, 3:+new2, 4:+added"
+    },
+    {
+      "source_line": 36,
+      "text": "/// let diff = \"\\"
+    },
+    {
+      "source_line": 37,
+      "text": "/// --- a/a.txt"
+    },
+    {
+      "source_line": 38,
+      "text": "/// +++ b/a.txt"
+    },
+    {
+      "source_line": 39,
+      "text": "/// @@ -1,3 +1,3 @@"
+    },
+    {
+      "source_line": 40,
+      "text": "///  one"
+    },
+    {
+      "source_line": 41,
+      "text": "/// -old"
+    },
+    {
+      "source_line": 42,
+      "text": "/// +new"
+    },
+    {
+      "source_line": 43,
+      "text": "///  end"
+    },
+    {
+      "source_line": 44,
+      "text": "/// @@ -5,3 +5,4 @@"
+    },
+    {
+      "source_line": 45,
+      "text": "///  tail"
+    },
+    {
+      "source_line": 46,
+      "text": "/// -old2"
+    },
+    {
+      "source_line": 47,
+      "text": "/// +new2"
+    },
+    {
+      "source_line": 48,
+      "text": "/// +added"
+    },
+    {
+      "source_line": 49,
+      "text": "///  fin"
+    },
+    {
+      "source_line": 50,
+      "text": "/// \";"
+    },
+    {
+      "source_line": 51,
+      "text": "/// let patch = Patch::parse_unified_diff(diff);"
+    },
+    {
+      "source_line": 52,
+      "text": "///"
+    },
+    {
+      "source_line": 53,
+      "text": "/// // First take the part of the second hunk's edits (2),"
+    },
+    {
+      "source_line": 54,
+      "text": "/// // then the first hunk (0,1), then the rest of the second hunk (3,4)"
+    },
+    {
+      "source_line": 55,
+      "text": "/// let order = vec![BTreeSet::from([2]), BTreeSet::from([0, 1]), BTreeSet::from([3, 4])];"
+    },
+    {
+      "source_line": 56,
+      "text": "/// let reordered = reorder_edits(&patch, order);"
+    },
+    {
+      "source_line": 57,
+      "text": "/// println!(\"{}\", reordered.to_string());"
+    },
+    {
+      "source_line": 58,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 67,
+      "text": "// Indexes in `edits_order` will shift as we apply edits."
+    },
+    {
+      "source_line": 68,
+      "text": "// This structure maps the original index to the actual index."
+    },
+    {
+      "source_line": 74,
+      "text": "// Skip duplicated indexes that were already processed"
+    },
+    {
+      "source_line": 77,
+      "text": "// skip duplicated indexes"
+    },
+    {
+      "source_line": 96,
+      "text": "// Update indexes_map to reflect applied edits. For example:"
+    },
+    {
+      "source_line": 97,
+      "text": "//"
+    },
+    {
+      "source_line": 98,
+      "text": "// Original_index | Removed?  | Mapped_value"
+    },
+    {
+      "source_line": 99,
+      "text": "//       0        | false     | 0"
+    },
+    {
+      "source_line": 100,
+      "text": "//       1        | true      | None"
+    },
+    {
+      "source_line": 101,
+      "text": "//       2        | true      | None"
+    },
+    {
+      "source_line": 102,
+      "text": "//       3        | false     | 1"
+    },
+    {
+      "source_line": 117,
+      "text": "/// Split a patch into (extracted, remainder) based on a set of edit indexes."
+    },
+    {
+      "source_line": 118,
+      "text": "/// The first returned patch contains only the chosen edits; the second contains"
+    },
+    {
+      "source_line": 119,
+      "text": "/// everything else with those edits applied (converted into context)."
+    },
+    {
+      "source_line": 171,
+      "text": "/// Parse a unified diff (git style) string into a `Patch`."
+    },
+    {
+      "source_line": 238,
+      "text": "/// Drop hunks that contain no additions or deletions."
+    },
+    {
+      "source_line": 247,
+      "text": "/// Make sure there are no more than `context_lines` lines of context around each change."
+    },
+    {
+      "source_line": 250,
+      "text": "// Find indices of all changes (additions and deletions)"
+    },
+    {
+      "source_line": 261,
+      "text": "// If there are no changes, clear the hunk (it's all context)"
+    },
+    {
+      "source_line": 269,
+      "text": "// Determine the range to keep"
+    },
+    {
+      "source_line": 276,
+      "text": "// Count lines trimmed from the beginning"
+    },
+    {
+      "source_line": 279,
+      "text": "// Keep only the lines in range + garbage"
+    },
+    {
+      "source_line": 293,
+      "text": "// Update hunk header"
+    },
+    {
+      "source_line": 302,
+      "text": "/// Count total added and removed lines"
+    },
+    {
+      "source_line": 347,
+      "text": "/// Returns true if this hunk represents a file creation (old side is empty)."
+    },
+    {
+      "source_line": 352,
+      "text": "/// Returns true if this hunk represents a file deletion (new side is empty)."
+    },
+    {
+      "source_line": 357,
+      "text": "/// Render the hunk header"
+    },
+    {
+      "source_line": 371,
+      "text": "/// Create a `Hunk` from a raw header line and associated filename."
+    },
+    {
+      "source_line": 386,
+      "text": "/// Parse hunk headers like `@@ -3,2 +3,2 @@ some garbage\""
+    },
+    {
+      "source_line": 478,
+      "text": "///"
+    },
+    {
+      "source_line": 479,
+      "text": "/// Removes specified edits from a patch by their indexes and adjusts line numbers accordingly."
+    },
+    {
+      "source_line": 480,
+      "text": "///"
+    },
+    {
+      "source_line": 481,
+      "text": "/// This function removes edits (additions and deletions) from the patch as they never were made."
+    },
+    {
+      "source_line": 482,
+      "text": "/// The resulting patch is adjusted to maintain correctness."
+    },
+    {
+      "source_line": 483,
+      "text": "///"
+    },
+    {
+      "source_line": 484,
+      "text": "/// # Arguments"
+    },
+    {
+      "source_line": 485,
+      "text": "///"
+    },
+    {
+      "source_line": 486,
+      "text": "/// * `patch` - A patch to modify"
+    },
+    {
+      "source_line": 487,
+      "text": "/// * `edit_indexes` - A vector of edit indexes to remove (0-based, counting only additions and deletions)"
+    },
+    {
+      "source_line": 488,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 534,
+      "text": "///"
+    },
+    {
+      "source_line": 535,
+      "text": "/// Apply specified edits in the patch."
+    },
+    {
+      "source_line": 536,
+      "text": "///"
+    },
+    {
+      "source_line": 537,
+      "text": "/// This generates another patch that looks like selected edits are already made"
+    },
+    {
+      "source_line": 538,
+      "text": "/// and became part of the context"
+    },
+    {
+      "source_line": 539,
+      "text": "///"
+    },
+    {
+      "source_line": 540,
+      "text": "/// See also: `remove_edits()`"
+    },
+    {
+      "source_line": 541,
+      "text": "///"
+    },
+    {
+      "source_line": 585,
+      "text": "/// Parse an order specification text into groups of edit indexes."
+    },
+    {
+      "source_line": 586,
+      "text": "/// Supports numbers, ranges (a-b), commas, comments starting with `//`, and blank lines."
+    },
+    {
+      "source_line": 587,
+      "text": "///"
+    },
+    {
+      "source_line": 588,
+      "text": "/// # Example spec"
+    },
+    {
+      "source_line": 589,
+      "text": "///"
+    },
+    {
+      "source_line": 590,
+      "text": "/// // Add new dependency"
+    },
+    {
+      "source_line": 591,
+      "text": "/// 1, 49"
+    },
+    {
+      "source_line": 592,
+      "text": "///"
+    },
+    {
+      "source_line": 593,
+      "text": "/// // Add new imports and types"
+    },
+    {
+      "source_line": 594,
+      "text": "/// 8-9, 51"
+    },
+    {
+      "source_line": 595,
+      "text": "///"
+    },
+    {
+      "source_line": 596,
+      "text": "/// // Add new struct and methods"
+    },
+    {
+      "source_line": 597,
+      "text": "/// 10-47"
+    },
+    {
+      "source_line": 598,
+      "text": "///"
+    },
+    {
+      "source_line": 599,
+      "text": "/// // Update tests"
+    },
+    {
+      "source_line": 600,
+      "text": "/// 48, 50"
+    },
+    {
+      "source_line": 601,
+      "text": "///"
+    },
+    {
+      "source_line": 608,
+      "text": "// Skip empty lines and comments"
+    },
+    {
+      "source_line": 613,
+      "text": "// Parse the line into a BTreeSet"
+    },
+    {
+      "source_line": 620,
+      "text": "// Handle ranges like \"8-9\" or \"10-47\""
+    },
+    {
+      "source_line": 637,
+      "text": "// Handle single numbers"
+    },
+    {
+      "source_line": 681,
+      "text": "// old  new"
+    },
+    {
+      "source_line": 682,
+      "text": "//  1    1       context"
+    },
+    {
+      "source_line": 683,
+      "text": "//  2    2       context"
+    },
+    {
+      "source_line": 684,
+      "text": "//  3    3      -deleted"
+    },
+    {
+      "source_line": 685,
+      "text": "//  4    3      +insert"
+    },
+    {
+      "source_line": 686,
+      "text": "//  4    4       more context"
+    },
+    {
+      "source_line": 687,
+      "text": "//"
+    },
+    {
+      "source_line": 688,
+      "text": "// old   new"
+    },
+    {
+      "source_line": 689,
+      "text": "//  1     1      context"
+    },
+    {
+      "source_line": 690,
+      "text": "//  2     2      context"
+    },
+    {
+      "source_line": 691,
+      "text": "//  3     3     +inserted"
+    },
+    {
+      "source_line": 692,
+      "text": "//  3     4      more context"
+    },
+    {
+      "source_line": 693,
+      "text": "//"
+    },
+    {
+      "source_line": 694,
+      "text": "// old  new"
+    },
+    {
+      "source_line": 695,
+      "text": "//  1    1      -deleted"
+    },
+    {
+      "source_line": 696,
+      "text": "//"
+    },
+    {
+      "source_line": 697,
+      "text": "// old  new"
+    },
+    {
+      "source_line": 698,
+      "text": "//  1    1       context"
+    },
+    {
+      "source_line": 699,
+      "text": "//  2    2       context"
+    },
+    {
+      "source_line": 700,
+      "text": "//  3    3      -deleted"
+    },
+    {
+      "source_line": 701,
+      "text": "//  4    3       more context"
+    },
+    {
+      "source_line": 728,
+      "text": "// take from end"
+    },
+    {
+      "source_line": 732,
+      "text": "// remove to take ownership"
+    },
+    {
+      "source_line": 734,
+      "text": "//"
+    },
+    {
+      "source_line": 735,
+      "text": "// Helper function to count old and new lines"
+    }
+  ]
+}

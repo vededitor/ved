@@ -1,0 +1,335 @@
+{
+  "rank": 334,
+  "module": "streamingeditparser",
+  "source_path": "crates/agent/src/tools/edit_session/streaming_parser.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "62b5c5e3706f2c9f817e0560ca4941663f2434e5",
+  "production_ranges": [
+    [
+      1,
+      389
+    ]
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 390,
+      "end_line": 1304
+    }
+  ],
+  "functions": [
+    {
+      "source_line": 62,
+      "rust": "push_edits",
+      "rust_owner": "impl StreamingParser",
+      "file": "streamingeditparser/parser.v",
+      "symbols": [
+        "push_edits"
+      ]
+    },
+    {
+      "source_line": 164,
+      "rust": "push_content",
+      "rust_owner": "impl StreamingParser",
+      "file": "streamingeditparser/parser.v",
+      "symbols": [
+        "push_content"
+      ]
+    },
+    {
+      "source_line": 182,
+      "rust": "finalize_edits",
+      "rust_owner": "impl StreamingParser",
+      "file": "streamingeditparser/parser.v",
+      "symbols": [
+        "finalize_edits"
+      ]
+    },
+    {
+      "source_line": 259,
+      "rust": "finalize_content",
+      "rust_owner": "impl StreamingParser",
+      "file": "streamingeditparser/parser.v",
+      "symbols": [
+        "finalize_content"
+      ]
+    },
+    {
+      "source_line": 273,
+      "rust": "finalize_previous_edit",
+      "rust_owner": "impl StreamingParser",
+      "file": "streamingeditparser/parser.v",
+      "symbols": [
+        "finalize_previous_edit"
+      ]
+    },
+    {
+      "source_line": 344,
+      "rust": "safe_emit_end",
+      "rust_owner": "free",
+      "file": "streamingeditparser/parser.v",
+      "symbols": [
+        "safe_emit_end"
+      ]
+    },
+    {
+      "source_line": 359,
+      "rust": "safe_emit_end_for_edit_text",
+      "rust_owner": "free",
+      "file": "streamingeditparser/parser.v",
+      "symbols": [
+        "safe_emit_end_for_edit_text"
+      ]
+    },
+    {
+      "source_line": 369,
+      "rust": "find_char_boundary",
+      "rust_owner": "free",
+      "file": "streamingeditparser/parser.v",
+      "symbols": [
+        "find_char_boundary"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 5,
+      "text": "/// Events emitted by `StreamingParser` for edit-mode input."
+    },
+    {
+      "source_line": 8,
+      "text": "/// A chunk of `old_text` for an edit operation."
+    },
+    {
+      "source_line": 14,
+      "text": "/// A chunk of `new_text` for an edit operation."
+    },
+    {
+      "source_line": 22,
+      "text": "/// Events emitted by `StreamingParser` for write-mode input."
+    },
+    {
+      "source_line": 25,
+      "text": "/// A chunk of content for write/overwrite mode."
+    },
+    {
+      "source_line": 29,
+      "text": "/// Tracks the streaming state of a single edit to detect deltas."
+    },
+    {
+      "source_line": 40,
+      "text": "/// Converts incrementally-growing tool call JSON into a stream of chunk events."
+    },
+    {
+      "source_line": 41,
+      "text": "///"
+    },
+    {
+      "source_line": 42,
+      "text": "/// The tool call streaming infrastructure delivers partial JSON objects where"
+    },
+    {
+      "source_line": 43,
+      "text": "/// string fields grow over time. This parser compares consecutive partials,"
+    },
+    {
+      "source_line": 44,
+      "text": "/// computes the deltas, and emits `EditEvent`s or `WriteEvent`s that downstream"
+    },
+    {
+      "source_line": 45,
+      "text": "/// pipeline stages (`StreamingFuzzyMatcher` for old_text, `StreamingDiff` for"
+    },
+    {
+      "source_line": 46,
+      "text": "/// new_text) can consume incrementally."
+    },
+    {
+      "source_line": 47,
+      "text": "///"
+    },
+    {
+      "source_line": 48,
+      "text": "/// Because partial JSON comes through a fixer (`partial-json-fixer`) that"
+    },
+    {
+      "source_line": 49,
+      "text": "/// closes incomplete escape sequences, a string can temporarily contain wrong"
+    },
+    {
+      "source_line": 50,
+      "text": "/// trailing characters (e.g. a literal `\\` instead of `\\n`).  We handle this"
+    },
+    {
+      "source_line": 51,
+      "text": "/// by holding back trailing backslash characters in non-finalized chunks: if"
+    },
+    {
+      "source_line": 52,
+      "text": "/// a partial string ends with `\\` (0x5C), that byte is not emitted until the"
+    },
+    {
+      "source_line": 53,
+      "text": "/// next partial confirms or corrects it.  This avoids feeding corrupted bytes"
+    },
+    {
+      "source_line": 54,
+      "text": "/// to downstream consumers."
+    },
+    {
+      "source_line": 62,
+      "text": "/// Push a new set of partial edits (from edit mode) and return any events."
+    },
+    {
+      "source_line": 63,
+      "text": "///"
+    },
+    {
+      "source_line": 64,
+      "text": "/// Each call should pass the *entire current* edits array as seen in the"
+    },
+    {
+      "source_line": 65,
+      "text": "/// latest partial input. The parser will diff it against its internal state"
+    },
+    {
+      "source_line": 66,
+      "text": "/// to produce only the new events."
+    },
+    {
+      "source_line": 72,
+      "text": "// A new edit appeared \u2014 finalize the previous one if there was one."
+    },
+    {
+      "source_line": 110,
+      "text": "// Process old_text changes."
+    },
+    {
+      "source_line": 115,
+      "text": "// new_text appeared after old_text, so old_text is done \u2014 emit everything."
+    },
+    {
+      "source_line": 141,
+      "text": "// Process new_text changes."
+    },
+    {
+      "source_line": 164,
+      "text": "/// Push new content and return any events."
+    },
+    {
+      "source_line": 165,
+      "text": "///"
+    },
+    {
+      "source_line": 166,
+      "text": "/// Each call should pass the *entire current* content string. The parser"
+    },
+    {
+      "source_line": 167,
+      "text": "/// will diff it against its internal state to emit only the new chunk."
+    },
+    {
+      "source_line": 182,
+      "text": "/// Finalize all edits with the complete input. This emits `done: true`"
+    },
+    {
+      "source_line": 183,
+      "text": "/// events for any in-progress old_text or new_text that hasn't been"
+    },
+    {
+      "source_line": 184,
+      "text": "/// finalized yet."
+    },
+    {
+      "source_line": 185,
+      "text": "///"
+    },
+    {
+      "source_line": 186,
+      "text": "/// `final_edits` should be the fully deserialized final edits array. The"
+    },
+    {
+      "source_line": 187,
+      "text": "/// parser compares against its tracked state and emits any remaining deltas"
+    },
+    {
+      "source_line": 188,
+      "text": "/// with `done: true`."
+    },
+    {
+      "source_line": 194,
+      "text": "// This edit was never seen in partials \u2014 emit it fully."
+    },
+    {
+      "source_line": 259,
+      "text": "/// Finalize content with the complete input."
+    },
+    {
+      "source_line": 273,
+      "text": "/// When a new edit appears at `index`, finalize the edit at `index - 1`"
+    },
+    {
+      "source_line": 274,
+      "text": "/// by emitting a `NewTextChunk { done: true }` if it hasn't been finalized."
+    },
+    {
+      "source_line": 344,
+      "text": "/// Returns the byte position up to which it is safe to emit from a partial"
+    },
+    {
+      "source_line": 345,
+      "text": "/// string.  If the string ends with a backslash (`\\`, 0x5C), that byte is"
+    },
+    {
+      "source_line": 346,
+      "text": "/// held back because it may be an artifact of the partial JSON fixer closing"
+    },
+    {
+      "source_line": 347,
+      "text": "/// an incomplete escape sequence (e.g. turning a half-received `\\n` into `\\\\`)."
+    },
+    {
+      "source_line": 348,
+      "text": "/// The next partial will reveal the correct character."
+    },
+    {
+      "source_line": 349,
+      "text": "///"
+    },
+    {
+      "source_line": 350,
+      "text": "/// The returned position is always a valid UTF-8 character boundary."
+    },
+    {
+      "source_line": 361,
+      "text": "// Use string slicing to check the last character, ensuring we respect UTF-8 boundaries."
+    },
+    {
+      "source_line": 369,
+      "text": "/// Finds a valid UTF-8 character boundary at or before the target position."
+    },
+    {
+      "source_line": 370,
+      "text": "///"
+    },
+    {
+      "source_line": 371,
+      "text": "/// When streaming partial JSON, the text structure can change between updates"
+    },
+    {
+      "source_line": 372,
+      "text": "/// (e.g., an escape sequence being completed). This means a byte position that"
+    },
+    {
+      "source_line": 373,
+      "text": "/// was valid in one partial may land inside a multi-byte character in the next."
+    },
+    {
+      "source_line": 374,
+      "text": "/// This function finds the nearest valid boundary at or before the target."
+    },
+    {
+      "source_line": 382,
+      "text": "// Walk backwards to find a valid boundary."
+    }
+  ]
+}

@@ -29,6 +29,48 @@
         }
       ],
       "source_audit": "passed"
+    },
+    {
+      "module": "reorderpatch",
+      "production_compile": "passed",
+      "production_flags": [
+        "-ownership",
+        "-gc",
+        "none",
+        "-no-skip-unused"
+      ],
+      "behavior_groups": 9,
+      "behavior_result": "passed",
+      "ownership_rejections": [
+        {
+          "fixture": "reorderpatch/ownership_fixtures/moved_patch.v.txt",
+          "line": 7,
+          "diagnostic": "use of moved value",
+          "passed": true
+        }
+      ],
+      "source_audit": "passed"
+    },
+    {
+      "module": "streamingeditparser",
+      "production_compile": "passed",
+      "production_flags": [
+        "-ownership",
+        "-gc",
+        "none",
+        "-no-skip-unused"
+      ],
+      "behavior_groups": 7,
+      "behavior_result": "passed",
+      "ownership_rejections": [
+        {
+          "fixture": "streamingeditparser/ownership_fixtures/moved_parser.v.txt",
+          "line": 8,
+          "diagnostic": "use of moved value",
+          "passed": true
+        }
+      ],
+      "source_audit": "passed"
     }
   ]
 }

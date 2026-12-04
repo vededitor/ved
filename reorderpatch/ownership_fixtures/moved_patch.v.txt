@@ -1,0 +1,8 @@
+import reorderpatch
+fn consume(patch reorderpatch.Patch) int { return patch.stats().added }
+fn main() {
+	text := '@@ -1 +1 @@\n-a\n+b\n'
+	patch := reorderpatch.parse_unified_diff(&text)
+	println(consume(patch))
+	println(patch.stats().added) // expected: use of moved value
+}

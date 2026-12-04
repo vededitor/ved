@@ -1,0 +1,9 @@
+module main
+import streamingeditparser
+fn main() {
+	mut parser := streamingeditparser.StreamingParser{}
+	moved := parser
+	_ = moved
+	text := 'x'
+	_ = parser.push_content(&text) // expected: use of moved value parser
+}
