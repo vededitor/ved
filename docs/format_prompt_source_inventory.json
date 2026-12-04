@@ -1,0 +1,403 @@
+{
+  "file": "crates/edit_prediction_cli/src/format_prompt.rs",
+  "production_last_line": 1676,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "resolved_excerpt_ranges_for_format",
+      "source_line": 19,
+      "end_line": 27,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_format_prompt",
+      "source_line": 29,
+      "end_line": 141,
+      "test_only": false,
+      "body_comments": [
+        "// Teacher-jumps addresses every edit through related-file excerpts and",
+        "// hard-errors unless the cursor file is covered by one. Settled-data",
+        "// samples carry a `cursor_excerpt` but were not run through current-file",
+        "// context retrieval, so normalize the input to synthesize a current-file",
+        "// excerpt from it when the cursor isn't already covered (a no-op for proper",
+        "// `ep context --type=current-file` runs)."
+      ]
+    },
+    {
+      "rust_owner": "impl TeacherPrompt",
+      "rust_name": "format_prompt",
+      "source_line": 154,
+      "end_line": 175,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TeacherPrompt",
+      "rust_name": "parse",
+      "source_line": 177,
+      "end_line": 254,
+      "test_only": false,
+      "body_comments": [
+        "// Check if the model indicated no edits are needed",
+        "// Extract updated (new) editable region from the model response.",
+        "// Normalize leading newlines: if old starts with newline but new doesn't,",
+        "// prepend newline to new to preserve whitespace structure.",
+        "// This handles the case where the model drops the leading blank line."
+      ]
+    },
+    {
+      "rust_owner": "impl TeacherPrompt",
+      "rust_name": "format_edit_history",
+      "source_line": 256,
+      "end_line": 269,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TeacherPrompt",
+      "rust_name": "format_context",
+      "source_line": 271,
+      "end_line": 289,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TeacherPrompt",
+      "rust_name": "format_cursor_excerpt",
+      "source_line": 291,
+      "end_line": 314,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TeacherPrompt",
+      "rust_name": "extract_editable_region",
+      "source_line": 316,
+      "end_line": 328,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TeacherPrompt",
+      "rust_name": "format_diagnostics",
+      "source_line": 330,
+      "end_line": 355,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TeacherJumpsPrompt",
+      "rust_name": "format_prompt",
+      "source_line": 372,
+      "end_line": 400,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TeacherJumpsPrompt",
+      "rust_name": "parse",
+      "source_line": 402,
+      "end_line": 456,
+      "test_only": false,
+      "body_comments": [
+        "// The teacher emits reasoning plus a sequence of markdown code fences,",
+        "// one per edit, each a marker-bounded span. Extract the spans from the",
+        "// fences, then hand off to the shared hash-region patch assembler that",
+        "// the student parser also uses."
+      ]
+    },
+    {
+      "rust_owner": "impl TeacherJumpsPrompt",
+      "rust_name": "format_edit_history",
+      "source_line": 458,
+      "end_line": 466,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TeacherJumpsPrompt",
+      "rust_name": "format_context",
+      "source_line": 468,
+      "end_line": 594,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TeacherJumpsPrompt",
+      "rust_name": "format_cursor_excerpt",
+      "source_line": 596,
+      "end_line": 642,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "line_start_offset",
+      "source_line": 645,
+      "end_line": 651,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_cursor_excerpt_from_example",
+      "source_line": 653,
+      "end_line": 697,
+      "test_only": false,
+      "body_comments": [
+        "// If we have the original prompt, extract the cursor excerpt from it",
+        "// Find \"# 3. Current File\" section and extract the content",
+        "// Find the path line and skip it",
+        "// Find the closing backticks",
+        "// Fallback: construct from prompt_inputs if available",
+        "// Simple fallback: just show content around cursor with markers"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_all_codeblocks",
+      "source_line": 699,
+      "end_line": 733,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_last_codeblock",
+      "source_line": 735,
+      "end_line": 778,
+      "test_only": false,
+      "body_comments": [
+        "// Search from the end for a closing fence (line containing only backticks, 3+)",
+        "// Search backwards for matching opening fence",
+        "// Opening fence starts with same backtick count, possibly followed by language/metadata",
+        "// Ensure it's exactly the right number of backticks (not more)",
+        "// Found matching opening fence",
+        "// Extract content between opening and closing (exclusive)",
+        "// Preserve trailing newline to match previous behavior",
+        "// Empty block"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "text": "// Teacher-jumps addresses every edit through related-file excerpts and",
+      "line": 46
+    },
+    {
+      "text": "// hard-errors unless the cursor file is covered by one. Settled-data",
+      "line": 47
+    },
+    {
+      "text": "// samples carry a `cursor_excerpt` but were not run through current-file",
+      "line": 48
+    },
+    {
+      "text": "// context retrieval, so normalize the input to synthesize a current-file",
+      "line": 49
+    },
+    {
+      "text": "// excerpt from it when the cursor isn't already covered (a no-op for proper",
+      "line": 50
+    },
+    {
+      "text": "// `ep context --type=current-file` runs).",
+      "line": 51
+    },
+    {
+      "text": "/// Truncate edit history to this number of last lines",
+      "line": 151
+    },
+    {
+      "text": "// Check if the model indicated no edits are needed",
+      "line": 178
+    },
+    {
+      "text": "// Extract updated (new) editable region from the model response.",
+      "line": 193
+    },
+    {
+      "text": "// Normalize leading newlines: if old starts with newline but new doesn't,",
+      "line": 211
+    },
+    {
+      "text": "// prepend newline to new to preserve whitespace structure.",
+      "line": 212
+    },
+    {
+      "text": "// This handles the case where the model drops the leading blank line.",
+      "line": 213
+    },
+    {
+      "text": "/// Teacher prompt for long-range edit prediction (\"jumps\"). All prompt",
+      "line": 358
+    },
+    {
+      "text": "/// context — the cursor file and every related-file excerpt — is annotated",
+      "line": 359
+    },
+    {
+      "text": "/// with hashed region markers (V0609HashedRegions), and the teacher may",
+      "line": 360
+    },
+    {
+      "text": "/// output a sequence of marker-bounded edits targeting any of it.",
+      "line": 361
+    },
+    {
+      "text": "// The teacher emits reasoning plus a sequence of markdown code fences,",
+      "line": 419
+    },
+    {
+      "text": "// one per edit, each a marker-bounded span. Extract the spans from the",
+      "line": 420
+    },
+    {
+      "text": "// fences, then hand off to the shared hash-region patch assembler that",
+      "line": 421
+    },
+    {
+      "text": "// the student parser also uses.",
+      "line": 422
+    },
+    {
+      "text": "/// Render related files with hashed region markers, within a token",
+      "line": 468
+    },
+    {
+      "text": "/// budget. Mirrors `zeta_prompt::format_related_files_within_budget`,",
+      "line": 469
+    },
+    {
+      "text": "/// but inserts marker tags into every included excerpt. The cursor file",
+      "line": 470
+    },
+    {
+      "text": "/// is skipped: it renders in its own prompt section via",
+      "line": 471
+    },
+    {
+      "text": "/// `format_cursor_excerpt`, and including it here would duplicate it.",
+      "line": 472
+    },
+    {
+      "text": "/// Render the current file from its related-file entry, with marker tags",
+      "line": 596
+    },
+    {
+      "text": "/// and the user cursor injected. The current file gets its own prompt",
+      "line": 597
+    },
+    {
+      "text": "/// section but shares the related-file snippets and markers, so its",
+      "line": 598
+    },
+    {
+      "text": "/// content appears in the prompt exactly once.",
+      "line": 599
+    },
+    {
+      "text": "/// Extract the cursor excerpt from an example.",
+      "line": 653
+    },
+    {
+      "text": "/// First tries to extract from an existing prompt, then falls back to constructing from prompt_inputs.",
+      "line": 654
+    },
+    {
+      "text": "// If we have the original prompt, extract the cursor excerpt from it",
+      "line": 656
+    },
+    {
+      "text": "// Find \"# 3. Current File\" section and extract the content",
+      "line": 658
+    },
+    {
+      "text": "// Find the path line and skip it",
+      "line": 667
+    },
+    {
+      "text": "// Find the closing backticks",
+      "line": 671
+    },
+    {
+      "text": "// Fallback: construct from prompt_inputs if available",
+      "line": 681
+    },
+    {
+      "text": "// Simple fallback: just show content around cursor with markers",
+      "line": 686
+    },
+    {
+      "text": "/// Extract all top-level fenced codeblocks from `text`, in order.",
+      "line": 699
+    },
+    {
+      "text": "///",
+      "line": 700
+    },
+    {
+      "text": "/// A fence opens with 3+ backticks (optionally followed by an info string)",
+      "line": 701
+    },
+    {
+      "text": "/// and closes with a line of at least as many backticks, so codeblocks that",
+      "line": 702
+    },
+    {
+      "text": "/// themselves contain shorter fences are handled.",
+      "line": 703
+    },
+    {
+      "text": "// Search from the end for a closing fence (line containing only backticks, 3+)",
+      "line": 738
+    },
+    {
+      "text": "// Search backwards for matching opening fence",
+      "line": 753
+    },
+    {
+      "text": "// Opening fence starts with same backtick count, possibly followed by language/metadata",
+      "line": 754
+    },
+    {
+      "text": "// Ensure it's exactly the right number of backticks (not more)",
+      "line": 760
+    },
+    {
+      "text": "// Found matching opening fence",
+      "line": 763
+    },
+    {
+      "text": "// Extract content between opening and closing (exclusive)",
+      "line": 764
+    },
+    {
+      "text": "// Preserve trailing newline to match previous behavior",
+      "line": 767
+    },
+    {
+      "text": "// Empty block",
+      "line": 770
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 779
+    }
+  ],
+  "production_lines": 779,
+  "production_bytes": 29498,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 780,
+      "end_line": 1676
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "module": "formatprompt",
+  "rank": 200,
+  "date": "2026-12-04",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "4a647946b07c03f91ba801f6372bb39d9ecd61b2",
+  "compiler": {
+    "version": "V 0.5.2 94e0969",
+    "revision": "94e0969dbedad6922644123ceaf18ee55919e719",
+    "ownership_doc_blob": "42cf38146d33891b9186f8207150b1a1f8a9ec37",
+    "unmodified": true
+  },
+  "native_flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-cc",
+    "gcc"
+  ],
+  "production_additional_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "all_production_declarations_compiled": true,
+  "production_sha256": "69630f0583c60bb34e3c71007f9930ec34f2195e75c3558b8e20739fcebbc09c",
+  "production_functions": 18,
+  "preserved_comments": 50,
+  "behavior_groups": 14,
+  "behavior_passed": true,
+  "behavior_files": [
+    {
+      "path": "formatprompt/behavior_test.v",
+      "groups": 8,
+      "sha256": "710e0519db30bdce51c9237202a4ecea72a521a6cce7d79480bf6ee2e30da8e6"
+    },
+    {
+      "path": "formatprompt/parse_test.v",
+      "groups": 6,
+      "sha256": "acdc47a73bc9daf279e02dee5a12566e92380f867edd89406a9cb5e9f43dd3f8"
+    }
+  ],
+  "cleanup_diagnostics": false,
+  "address_sanitizer": {
+    "passed": true,
+    "groups": 14,
+    "detect_leaks": false
+  },
+  "ownership_move_negative_and_positive_control_passed": true,
+  "compiler_adaptations": [
+    "Materialize owned related-file candidates before borrowing elements.",
+    "Materialize scalar values before constructing options from borrowed fields.",
+    "Use typed optional arguments in function-pointer calls.",
+    "Keep owned saved-prompt temporaries in one helper scope to avoid duplicate cleanup for nested returns."
+  ],
+  "semantics_regressions": [
+    "Rust CRLF and final unpaired CR line handling.",
+    "Unicode whitespace around fences and NO_EDITS.",
+    "Malformed saved sections return none; absent sections use input fallback.",
+    "Successful teacher edits, repeated snippet matching, leading blank lines, UTF-8 cursor offsets, and CRLF content.",
+    "Successful marker-bounded jumps across multiple fences, cursor mapping, and exact adapter error propagation."
+  ],
+  "limitations": [
+    "Native zeta/headless/project/diff/prompt backends are typed host adapters.",
+    "Leak detection was disabled."
+  ]
+}

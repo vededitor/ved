@@ -1,0 +1,306 @@
+{
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source": "crates/edit_prediction_cli/src/format_prompt.rs",
+  "comments": [
+    {
+      "marker": "RUST_COMMENT_001_L46",
+      "source_line": 46,
+      "text": "// Teacher-jumps addresses every edit through related-file excerpts and",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_002_L47",
+      "source_line": 47,
+      "text": "// hard-errors unless the cursor file is covered by one. Settled-data",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_003_L48",
+      "source_line": 48,
+      "text": "// samples carry a `cursor_excerpt` but were not run through current-file",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_004_L49",
+      "source_line": 49,
+      "text": "// context retrieval, so normalize the input to synthesize a current-file",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_005_L50",
+      "source_line": 50,
+      "text": "// excerpt from it when the cursor isn't already covered (a no-op for proper",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_006_L51",
+      "source_line": 51,
+      "text": "// `ep context --type=current-file` runs).",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_007_L151",
+      "source_line": 151,
+      "text": "/// Truncate edit history to this number of last lines",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_008_L178",
+      "source_line": 178,
+      "text": "// Check if the model indicated no edits are needed",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_009_L193",
+      "source_line": 193,
+      "text": "// Extract updated (new) editable region from the model response.",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_010_L211",
+      "source_line": 211,
+      "text": "// Normalize leading newlines: if old starts with newline but new doesn't,",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_011_L212",
+      "source_line": 212,
+      "text": "// prepend newline to new to preserve whitespace structure.",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_012_L213",
+      "source_line": 213,
+      "text": "// This handles the case where the model drops the leading blank line.",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_013_L358",
+      "source_line": 358,
+      "text": "/// Teacher prompt for long-range edit prediction (\"jumps\"). All prompt",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_014_L359",
+      "source_line": 359,
+      "text": "/// context — the cursor file and every related-file excerpt — is annotated",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_015_L360",
+      "source_line": 360,
+      "text": "/// with hashed region markers (V0609HashedRegions), and the teacher may",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_016_L361",
+      "source_line": 361,
+      "text": "/// output a sequence of marker-bounded edits targeting any of it.",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_017_L419",
+      "source_line": 419,
+      "text": "// The teacher emits reasoning plus a sequence of markdown code fences,",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_018_L420",
+      "source_line": 420,
+      "text": "// one per edit, each a marker-bounded span. Extract the spans from the",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_019_L421",
+      "source_line": 421,
+      "text": "// fences, then hand off to the shared hash-region patch assembler that",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_020_L422",
+      "source_line": 422,
+      "text": "// the student parser also uses.",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_021_L468",
+      "source_line": 468,
+      "text": "/// Render related files with hashed region markers, within a token",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_022_L469",
+      "source_line": 469,
+      "text": "/// budget. Mirrors `zeta_prompt::format_related_files_within_budget`,",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_023_L470",
+      "source_line": 470,
+      "text": "/// but inserts marker tags into every included excerpt. The cursor file",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_024_L471",
+      "source_line": 471,
+      "text": "/// is skipped: it renders in its own prompt section via",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_025_L472",
+      "source_line": 472,
+      "text": "/// `format_cursor_excerpt`, and including it here would duplicate it.",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_026_L596",
+      "source_line": 596,
+      "text": "/// Render the current file from its related-file entry, with marker tags",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_027_L597",
+      "source_line": 597,
+      "text": "/// and the user cursor injected. The current file gets its own prompt",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_028_L598",
+      "source_line": 598,
+      "text": "/// section but shares the related-file snippets and markers, so its",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_029_L599",
+      "source_line": 599,
+      "text": "/// content appears in the prompt exactly once.",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_030_L653",
+      "source_line": 653,
+      "text": "/// Extract the cursor excerpt from an example.",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_031_L654",
+      "source_line": 654,
+      "text": "/// First tries to extract from an existing prompt, then falls back to constructing from prompt_inputs.",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_032_L656",
+      "source_line": 656,
+      "text": "// If we have the original prompt, extract the cursor excerpt from it",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_033_L658",
+      "source_line": 658,
+      "text": "// Find \"# 3. Current File\" section and extract the content",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_034_L667",
+      "source_line": 667,
+      "text": "// Find the path line and skip it",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_035_L671",
+      "source_line": 671,
+      "text": "// Find the closing backticks",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_036_L681",
+      "source_line": 681,
+      "text": "// Fallback: construct from prompt_inputs if available",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_037_L686",
+      "source_line": 686,
+      "text": "// Simple fallback: just show content around cursor with markers",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_038_L699",
+      "source_line": 699,
+      "text": "/// Extract all top-level fenced codeblocks from `text`, in order.",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_039_L700",
+      "source_line": 700,
+      "text": "///",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_040_L701",
+      "source_line": 701,
+      "text": "/// A fence opens with 3+ backticks (optionally followed by an info string)",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_041_L702",
+      "source_line": 702,
+      "text": "/// and closes with a line of at least as many backticks, so codeblocks that",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_042_L703",
+      "source_line": 703,
+      "text": "/// themselves contain shorter fences are handled.",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_043_L738",
+      "source_line": 738,
+      "text": "// Search from the end for a closing fence (line containing only backticks, 3+)",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_044_L753",
+      "source_line": 753,
+      "text": "// Search backwards for matching opening fence",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_045_L754",
+      "source_line": 754,
+      "text": "// Opening fence starts with same backtick count, possibly followed by language/metadata",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_046_L760",
+      "source_line": 760,
+      "text": "// Ensure it's exactly the right number of backticks (not more)",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_047_L763",
+      "source_line": 763,
+      "text": "// Found matching opening fence",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_048_L764",
+      "source_line": 764,
+      "text": "// Extract content between opening and closing (exclusive)",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_049_L767",
+      "source_line": 767,
+      "text": "// Preserve trailing newline to match previous behavior",
+      "v_file": "formatprompt/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_050_L770",
+      "source_line": 770,
+      "text": "// Empty block",
+      "v_file": "formatprompt/source_comments.v"
+    }
+  ]
+}
