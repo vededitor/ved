@@ -1,0 +1,8 @@
+module main
+import agentskills
+
+fn main() {
+	result := agentskills.SkillResult{}
+	_ = result.skill // expected-error: field `agentskills.SkillResult.skill` is not public
+	_ = result.failure // expected-error: field `agentskills.SkillResult.failure` is not public
+}

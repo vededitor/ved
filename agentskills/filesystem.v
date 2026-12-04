@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module agentskills
 
-import os
 import sync.arc
 
 pub struct FileMetadata implements Copy {
@@ -126,7 +125,6 @@ fn missing_watch(_ &FsResource, _ &string, _ u64) Watcher {
 // A tagged result keeps the Rust Vec<Result<Skill, SkillLoadError>> shape:
 // each result has exactly one initialized variant, including its owned path.
 pub struct SkillResult implements IClone {
-pub:
 	skill   ?Skill
 	failure ?SkillLoadError
 }
@@ -135,7 +133,20 @@ fn result_error(path &string, message string) SkillResult {
 	return SkillResult{ failure: SkillLoadError{ path: path.clone(), message: message } }
 }
 
-fn (result &SkillResult) path() string {
+// Borrow the container and return an independent owner. Direct option payload
+// extraction from a copied array-loop binding triggers duplicate cleanup in
+// the current V compiler; these accessors keep that operation inside a borrow.
+pub fn (result &SkillResult) skill_clone() ?Skill {
+	if skill := result.skill { return skill.clone() }
+	return none
+}
+
+pub fn (result &SkillResult) failure_clone() ?SkillLoadError {
+	if failure := result.failure { return failure.clone() }
+	return none
+}
+
+pub fn (result &SkillResult) path() string {
 	if skill := result.skill { return skill.skill_file_path.clone() }
 	if failure := result.failure { return failure.path.clone() }
 	panic('agentskills: invalid empty SkillResult')
@@ -164,7 +175,7 @@ fn discover_entry(fs FsHandle, path string) ?string {
 	metadata := fs.api.metadata(fs.resource.get(), &path) or { return none }
 	item := metadata.value or { return none }
 	if !item.is_dir { return none }
-	file := os.join_path(path, skill_file_name)
+	file := join_path(&path, &skill_file_name)
 	if !fs.api.is_file(fs.resource.get(), &file) { return none }
 	return file
 }
@@ -233,9 +244,7 @@ pub fn load_skills_from_directory(fs &FsHandle, directory &string,
 	results.sort_with_compare(fn (a &SkillResult, b &SkillResult) int {
 		left := a.path()
 		right := b.path()
-		if left < right { return -1 }
-		if left > right { return 1 }
-		return 0
+		return path_compare(&left, &right)
 	})
 	return results
 }
@@ -274,12 +283,14 @@ pub fn watch_skills_dir(fs FsHandle, skills_dir string, callback ChangeCallback)
 		for event in events {
 			if event.kind == .created {
 				if parent := parent_path(&event.path) {
-					if parent == skills_dir && fs.api.is_dir(fs.resource.get(), &event.path) {
+					if path_equal(&parent, &skills_dir) && fs.api.is_dir(fs.resource.get(), &event.path) {
 						watcher.add(&watcher.resource, &event.path) or {}
 					}
 				}
 			}
-			if event.path == skills_dir && event.kind == .removed { root_removed = true }
+			if path_equal(&event.path, &skills_dir) && event.kind == .removed {
+				root_removed = true
+			}
 		}
 		if !callback.call(&callback.context) { return false }
 		if root_removed { return true }
@@ -297,7 +308,7 @@ pub fn existing_skill_path_error(name &string, skill_dir &string, is_dir bool) s
 pub fn write_skill_to_disk(fs &FsHandle, skills_dir &string, name &string,
 	description &string, body &string, disable_model_invocation bool,
 	codec &YamlCodec) !string {
-	skill_dir := os.join_path(*skills_dir, *name)
+	skill_dir := join_path(skills_dir, name)
 	metadata := fs.api.metadata(fs.resource.get(), &skill_dir) or {
 		return error('failed to check whether ${skill_dir} already exists: ${err.msg()}')
 	}
@@ -308,7 +319,7 @@ pub fn write_skill_to_disk(fs &FsHandle, skills_dir &string, name &string,
 	fs.api.create_dir(fs.resource.get(), &skill_dir) or {
 		return error('failed to create skill directory ${skill_dir}: ${err.msg()}')
 	}
-	file := os.join_path(skill_dir, skill_file_name)
+	file := join_path(&skill_dir, &skill_file_name)
 	fs.api.write(fs.resource.get(), &file, &content) or {
 		return error('failed to write ${file}: ${err.msg()}')
 	}

@@ -1,0 +1,35 @@
+module main
+import agentskills
+import sync.arc
+
+fn fixture_metadata(_ &agentskills.FsResource, _ &string) !agentskills.MetadataLookup {
+	return agentskills.MetadataLookup{value:agentskills.FileMetadata{len:50}}
+}
+
+fn fixture_load(_ &agentskills.FsResource, _ &string) !string {
+	return '---\nname: safe\ndescription: fixture\n---\n'.to_owned()
+}
+
+fn fixture_decode(_ &string) !agentskills.SkillMetadata {
+	return agentskills.SkillMetadata{name:'safe'.to_owned(),description:'fixture'.to_owned()}
+}
+
+fn main() {
+	fs := agentskills.FsHandle{
+		resource:arc.new(agentskills.FsResource{})
+		api:agentskills.FsApi{metadata:fixture_metadata,load:fixture_load}
+	}
+	source := agentskills.project_source(agentskills.SkillScopeId{value:1}, 'project'.to_owned())
+	codec := agentskills.YamlCodec{decode_first_document:fixture_decode}
+	loaded := agentskills.load_skill_frontmatter(fs, '/skills/safe/SKILL.md'.to_owned(), source.clone(), codec)
+	results := [loaded]
+	for _ in 0 .. 2 {
+		for result in results {
+			value := result.skill_clone() or { panic('missing skill') }
+			assert value.name == 'safe'
+			assert result.path() == '/skills/safe/SKILL.md'
+			assert result.failure_clone() == none
+			assert arc.ptr_eq(&value.source.root_name, &source.root_name)
+		}
+	}
+}

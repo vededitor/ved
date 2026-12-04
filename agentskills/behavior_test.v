@@ -153,6 +153,11 @@ fn test_skill_formatting_builtins_and_paths() {
 	body := '\u2003 body \n'
 	formatted := format_skill_file(&name, &description, &body, true, &codec) or { panic(err) }
 	assert formatted == '---\nname: sample\ndescription: A sample\ndisable-model-invocation: true\n---\n\nbody\n'
+	synthetic_name := '/absolute'
+	synthetic := parse_builtin_skill(&synthetic_name, &formatted, &codec) or { panic(err) }
+	expected_directory := '<built-in>//absolute'
+	assert synthetic.directory_path == expected_directory
+	assert synthetic.skill_file_path == join_path(&expected_directory, &skill_file_name)
 	skills := builtin_skills(&codec)
 	assert skills.len == 1
 	assert skills[0].source.kind == .built_in
@@ -321,4 +326,227 @@ fn test_watch_batch_root_removal_and_callback_precedence() {
 		ChangeCallback{ context: HookResource{}, call: keep_watching })
 	assert !watch_skills_dir(fs.clone(), '/skills',
 		ChangeCallback{ context: HookResource{}, call: stop_watching })
+}
+
+struct PathComparisonCase implements IClone {
+	left    string
+	right   string
+	order   int
+	windows bool
+}
+
+fn test_path_components_ordering_parents_and_native_join_rules() {
+	cases := [
+		PathComparisonCase{ left: '/skills/a/SKILL.md', right: '/skills/a-/SKILL.md', order: -1 },
+		PathComparisonCase{ left: '/skills//a/./SKILL.md/', right: '/skills/a/SKILL.md' },
+		PathComparisonCase{ left: './a', right: 'a', order: -1 },
+		PathComparisonCase{ left: 'a/../b', right: 'b', order: -1 },
+		PathComparisonCase{ left: r'a\b', right: 'a/b', order: 1 },
+		PathComparisonCase{ left: r'c:\skills\\a\.\SKILL.md', right: 'C:/skills/a/SKILL.md', windows: true },
+		PathComparisonCase{ left: r'C:\Skills', right: r'C:\skills', order: -1, windows: true },
+		PathComparisonCase{ left: r'\\server\share\a', right: '//server/share/a/', windows: true },
+		PathComparisonCase{ left: r'\\server\share', right: r'\\server\share\', windows: true },
+		PathComparisonCase{ left: r'\\.\pipe\name', right: '//./pipe/name', windows: true },
+		PathComparisonCase{ left: r'\\?\c:\a', right: r'\\?\C:\a', windows: true },
+		PathComparisonCase{ left: r'\\?\C:\a\.\b', right: r'\\?\C:\a\b', order: -1, windows: true },
+		PathComparisonCase{ left: r'\\?\C:\a/b', right: r'\\?\C:\a\b', order: 1, windows: true },
+		PathComparisonCase{ left: r'\\?\UNC\server\share\a', right: r'\\?\UNC\server\share\a\', windows: true },
+	]
+	for sample in cases {
+		assert path_compare_for_platform(&sample.left, &sample.right, sample.windows) == sample.order, '${sample.left} versus ${sample.right}'
+	}
+	for child, expected in {
+		'SKILL.md':       ''
+		'./SKILL.md':     '.'
+		'/SKILL.md':      '/'
+		'a//./SKILL.md/': 'a'
+		'a/.':            ''
+		'a/../SKILL.md':  'a/..'
+		r'a\b':           ''
+	} {
+		assert parent_path_for_platform(&child, false) or { panic(child) } == expected
+	}
+	for child in ['', '/', '////'] {
+		assert parent_path_for_platform(&child, false) == none
+	}
+	for child, expected in {
+		r'C:\SKILL.md':             r'C:\'
+		r'C:SKILL.md':              'C:'
+		r'C:.\SKILL.md':            'C:.'
+		r'\\server\share\SKILL.md': r'\\server\share\'
+		r'\\?\C:\a\.\SKILL.md':     r'\\?\C:\a\.'
+	} {
+		assert parent_path_for_platform(&child, true) or { panic(child) } == expected
+	}
+	unix_base := r'/skills/with\backslash'
+	filename := 'SKILL.md'
+	assert join_path_for_platform(&unix_base, &filename, false) == r'/skills/with\backslash/SKILL.md'
+	absolute := '/elsewhere'
+	assert join_path_for_platform(&unix_base, &absolute, false) == absolute
+	parent := '../other'
+	assert join_path_for_platform(&unix_base, &parent, false) == r'/skills/with\backslash/../other'
+	drive := 'C:'
+	assert join_path_for_platform(&drive, &filename, true) == 'C:SKILL.md'
+	rooted := r'\root'
+	assert join_path_for_platform(&drive, &rooted, true) == r'C:\root'
+	verbatim := r'\\?\C:\skills\old'
+	assert join_path_for_platform(&verbatim, &parent, true) == r'\\?\C:\skills\other'
+	builtin := '<built-in>//create-skill/./SKILL.md/'
+	assert builtin_skill_content(&builtin) != none
+}
+
+fn test_loading_collision_order_uses_path_components() {
+	root := os.join_path(os.temp_dir(), 'zed-v-skills-paths-${os.getpid()}')
+	os.mkdir_all(root.clone()) or { panic(err) }
+	defer { os.rmdir_all(root.clone()) or {} }
+	for name in ['a-', 'a'] {
+		directory := join_path(&root, &name)
+		os.mkdir_all(directory.clone()) or { panic(err) }
+		file := join_path(&directory, &skill_file_name)
+		os.write_file(file, '---\nname: collision\ndescription: fixture\n---\nbody') or { panic(err) }
+	}
+	codec := fixture_codec()
+	fs := fixture_fs()
+	results := load_skills_from_directory(&fs, &root, global_source(), &codec)
+	assert results.len == 2
+	first_name := 'a'
+	second_name := 'a-'
+	first_dir := join_path(&root, &first_name)
+	second_dir := join_path(&root, &second_name)
+	expected_first := join_path(&first_dir, &skill_file_name)
+	expected_second := join_path(&second_dir, &skill_file_name)
+	actual_first := results[0].path()
+	actual_second := results[1].path()
+	assert path_equal(&actual_first, &expected_first)
+	assert path_equal(&actual_second, &expected_second)
+}
+
+fn test_unix_backslash_discovery_path() {
+	$if windows {
+		return
+	}
+	backslash_fs := FsHandle{
+		resource: arc.new(FsResource{})
+		api:      FsApi{
+			read_dir: fn (_ &FsResource, _ &string) ![]DirectoryEntry {
+				return [DirectoryEntry{ path: r'/skills/with\backslash' }]
+			}
+			metadata: fn (_ &FsResource, path &string) !MetadataLookup {
+				assert *path == r'/skills/with\backslash'
+				return MetadataLookup{ value: FileMetadata{ is_dir: true } }
+			}
+			is_file:  fn (_ &FsResource, path &string) bool {
+				assert *path == r'/skills/with\backslash/SKILL.md'
+				return true
+			}
+		}
+	}
+	skills_root := '/skills'
+	files := find_skill_files(&backslash_fs, &skills_root)
+	assert files == [r'/skills/with\backslash/SKILL.md']
+}
+
+fn path_watch_trace(suffix string) string {
+	return os.join_path(os.temp_dir(), 'zed-v-skills-watch-${os.getpid()}-${suffix}')
+}
+
+fn path_watch_batch(_ &WatchResource) ?[]PathEvent {
+	marker := path_watch_trace('batch')
+	if os.exists(marker.clone()) { return none }
+	os.write_file(marker, 'delivered') or { panic(err) }
+	return [PathEvent{ path: '/skills/new', kind: .created },
+		PathEvent{ path: '/skills', kind: .removed }]
+}
+
+fn path_watch_add(_ &WatchResource, path &string) ! {
+	assert *path == '/skills/new'
+	os.write_file(path_watch_trace('add'), *path)!
+}
+
+fn test_watch_paths_compare_normalized_components() {
+	batch_trace := path_watch_trace('batch')
+	add_trace := path_watch_trace('add')
+	os.rm(batch_trace.clone()) or {}
+	os.rm(add_trace.clone()) or {}
+	defer {
+		os.rm(batch_trace.clone()) or {}
+		os.rm(add_trace.clone()) or {}
+	}
+	fs := FsHandle{
+		resource: arc.new(FsResource{})
+		api:      FsApi{
+			read_dir: fn (_ &FsResource, _ &string) ![]DirectoryEntry { return []DirectoryEntry{} }
+			is_dir:   watch_is_dir
+			watch:    fn (_ &FsResource, root &string, latency u64) Watcher {
+				assert *root == '/skills//./'
+				assert latency == 500
+				return Watcher{ resource: WatchResource{}, add: path_watch_add, next_batch: path_watch_batch }
+			}
+		}
+	}
+	assert watch_skills_dir(fs, '/skills//./', ChangeCallback{ context: HookResource{}, call: keep_watching })
+	assert os.read_file(path_watch_trace('add')) or { panic(err) } == '/skills/new'
+}
+
+struct RetainedResultOwners {
+	skills   []Skill
+	failures []SkillLoadError
+}
+
+fn clone_result_payloads(source &SkillSource) RetainedResultOwners {
+	results := [
+		SkillResult{
+			skill: Skill{
+				name:            'retained'.to_owned()
+				description:     'independent payload'.to_owned()
+				source:          source.clone()
+				directory_path:  '/skills/retained'.to_owned()
+				skill_file_path: '/skills/retained/SKILL.md'.to_owned()
+			}
+		},
+		SkillResult{ failure: SkillLoadError{ path: '/skills/missing/SKILL.md'.to_owned(), message: 'unavailable'.to_owned() } },
+	]
+	mut skills := []Skill{}
+	mut failures := []SkillLoadError{}
+	// Repeated reads borrow the array-loop binding. The returned clones retain
+	// independent payload owners and can outlive this local results array.
+	for _ in 0 .. 2 {
+		for result in results {
+			if skill := result.skill_clone() {
+				assert result.failure_clone() == none
+				assert result.path() == '/skills/retained/SKILL.md'
+				assert arc.ptr_eq(&skill.source.root_name, &source.root_name)
+				skills << skill
+			} else if failure := result.failure_clone() {
+				assert result.skill_clone() == none
+				assert result.path() == '/skills/missing/SKILL.md'
+				failures << failure
+			} else {
+				assert false
+			}
+		}
+	}
+	return RetainedResultOwners{ skills: skills, failures: failures }
+}
+
+fn verify_result_owner_scope(source &SkillSource) {
+	retained := clone_result_payloads(source)
+	assert retained.skills.len == 2
+	assert retained.failures.len == 2
+	assert source.root_name.strong_count() == 3
+	for skill in retained.skills {
+		assert skill.name == 'retained'
+		assert skill.description == 'independent payload'
+	}
+	for failure in retained.failures {
+		assert failure.path == '/skills/missing/SKILL.md'
+		assert failure.message == 'unavailable'
+	}
+}
+
+fn test_skill_result_clone_accessors_retain_and_release_payload_owners() {
+	source := project_source(SkillScopeId{ value: 1 }, 'shared root'.to_owned())
+	assert source.root_name.strong_count() == 1
+	verify_result_owner_scope(&source)
+	assert source.root_name.strong_count() == 1
 }

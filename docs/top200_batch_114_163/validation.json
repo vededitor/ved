@@ -1,0 +1,1363 @@
+{
+  "date": "2026-12-04",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "selection_baseline": "f830033321023dd8dd4247c8743593815d832ced",
+  "validation_base_commit": "ba687b3fcc604088224d4ecea18484bd18d203c0",
+  "source_identity": "Module fingerprints identify the exact tested source; this record accompanies the compatibility and validation follow-up commit.",
+  "compiler": {
+    "compiler_repository": "https://github.com/vlang/v",
+    "compiler_version": "V 0.5.2 23a9611",
+    "compiler_revision": "23a9611d80cba890032708cc9743e115eca3b13e",
+    "compiler_unmodified": true,
+    "ownership_document_url": "https://github.com/vlang/v/blob/master/doc/ownership.md",
+    "ownership_document_tested_url": "https://github.com/vlang/v/blob/23a9611d80cba890032708cc9743e115eca3b13e/doc/ownership.md",
+    "ownership_document_blob": "42cf38146d33891b9186f8207150b1a1f8a9ec37",
+    "host_system": "Linux",
+    "host_machine": "x86_64",
+    "c_compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "pcre2_version": "10.46",
+    "production_flags": [
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "ownership_flags": [
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-check"
+    ],
+    "compiler_policy": "Revision records executed validation; refresh latest unmodified upstream with bash scripts/update_v.sh for new work. No compiler patch or downgrade was applied."
+  },
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 114,
+        "module": "anthropiccompletion",
+        "source_blob": "63bd43f1e2ebc69fdfdabfa730e1f2c31551fd0e",
+        "production_functions": 12,
+        "production_comments": 50,
+        "passed": true
+      },
+      {
+        "rank": 122,
+        "module": "agentskills",
+        "source_blob": "db204d261cb397f81247bfd60060e9fe93e39672",
+        "production_functions": 39,
+        "production_comments": 267,
+        "passed": true
+      },
+      {
+        "rank": 135,
+        "module": "tabmap",
+        "source_blob": "da7eb614b7e4323aa04a41ab05cfe84c5555b833",
+        "production_functions": 40,
+        "production_comments": 60,
+        "passed": true
+      },
+      {
+        "rank": 136,
+        "module": "agentsettings",
+        "source_blob": "48325b15739dc71c8988826bbf279ae931a9ebe4",
+        "production_functions": 38,
+        "production_comments": 70,
+        "passed": true
+      },
+      {
+        "rank": 137,
+        "module": "toolpermissions",
+        "source_blob": "c28f51e122d89fc2dd627939bfea018e60e83c98",
+        "production_functions": 13,
+        "production_comments": 116,
+        "passed": true
+      },
+      {
+        "rank": 144,
+        "module": "readfiletool",
+        "source_blob": "655d4ed8f0cccb56e720c835c780250c6644dc61",
+        "production_functions": 11,
+        "production_comments": 92,
+        "passed": true
+      },
+      {
+        "rank": 147,
+        "module": "keydispatch",
+        "source_blob": "c273f160d1f76df70dbde82835d914acd4a79e19",
+        "production_functions": 36,
+        "production_comments": 76,
+        "passed": true
+      },
+      {
+        "rank": 148,
+        "module": "languagesettings",
+        "source_blob": "b7d62a664f3de462b3e69b37bf18f9c86e7700bf",
+        "production_functions": 22,
+        "production_comments": 246,
+        "passed": true
+      },
+      {
+        "rank": 150,
+        "module": "settingsjson",
+        "source_blob": "1d067efeb2320e8713b8d5184edbd400f68f599c",
+        "production_functions": 13,
+        "production_comments": 31,
+        "passed": true
+      },
+      {
+        "rank": 163,
+        "module": "devcontainerjson",
+        "source_blob": "d51de2a90e6d19e01adc08d8706625c304c4087a",
+        "production_functions": 27,
+        "production_comments": 15,
+        "passed": true
+      }
+    ],
+    "production_functions": 251,
+    "production_comments": 1023,
+    "passed": true
+  },
+  "totals": {
+    "production_modules": 10,
+    "behavior_groups": 80,
+    "behavior_executables": 11,
+    "ownership_rejection_fixtures": 18,
+    "api_boundary_rejection_fixtures": 1,
+    "positive_compile_controls": 14
+  },
+  "sanitizer_scope": {
+    "address_behavior_groups": 80,
+    "undefined_behavior_groups": 64,
+    "combined_all_ten_modules": true,
+    "leak_detection": false,
+    "agentsettings_provenance": "The standalone seven-group ASan/UBSan binary precedes V formatting. No semantic edits followed that build; all current declarations and the final combined source are separately compiled and validated.",
+    "native_platform": "Linux x86_64; Windows path branches are covered by platform-selectable pure fixtures, not a native Windows executable."
+  },
+  "published_port_commits": [
+    {
+      "commit": "9cda0239330fe6e20fab67b162fceca8026e11f9",
+      "modules": [
+        "readfiletool"
+      ]
+    },
+    {
+      "commit": "2f324313b61a7e59baf406ca343ff1af3c2bc34e",
+      "modules": [
+        "devcontainerjson"
+      ]
+    },
+    {
+      "commit": "090d30e840ab6ae38c94f9dddbd057341736db01",
+      "modules": [
+        "agentskills",
+        "agentsettings",
+        "toolpermissions",
+        "keydispatch",
+        "tabmap"
+      ]
+    },
+    {
+      "commit": "bd028b3d9b20a6a91bcdfccb6568b2ad9ee584fc",
+      "modules": [
+        "anthropiccompletion",
+        "settingsjson"
+      ]
+    },
+    {
+      "commit": "8afc4173c29f1d2702b7ec549ddc3e36b59ca5af",
+      "modules": [
+        "languagesettings"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "rank": 114,
+      "module": "anthropiccompletion",
+      "source_path": "crates/anthropic/src/completion.rs",
+      "production_functions": 12,
+      "production_comments": 50,
+      "behavior_groups": 9,
+      "ownership_rejection_fixtures": 2,
+      "api_boundary_rejection_fixtures": 0,
+      "positive_compile_controls": 2,
+      "sanitizer_validation": {
+        "module": "anthropiccompletion",
+        "binary": "build/anthropiccompletion_tests_asan",
+        "binary_sha256": "d367e35991964a8c851690481d2e8518defc104bd447bf36796334a7865b8b01",
+        "runtime_command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/anthropiccompletion_tests_asan"
+        ],
+        "address_sanitizer_instrumented": true,
+        "undefined_behavior_sanitizer_instrumented": false,
+        "leak_detection": false,
+        "run_exit_code": 0,
+        "run_output": "",
+        "log": "build/top200_batch_114_163/anthropiccompletion_standalone_sanitizer_run.log",
+        "passed": true,
+        "source": "standalone behavior executable",
+        "address": true,
+        "undefined": false
+      },
+      "validation": {
+        "compiler_version": "V 0.5.2 23a9611",
+        "compiler_source_revision": "23a9611d80cba890032708cc9743e115eca3b13e",
+        "compiler_unmodified": true,
+        "module": "anthropiccompletion",
+        "fingerprint": "605504320f798eddc9fe1baecb4ab8cc47bbe6e4d8bd29b3868239f6ea4afcc7",
+        "production": {
+          "command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-no-skip-unused",
+            "-shared",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_114_163/anthropiccompletion/anthropiccompletion.so",
+            "anthropiccompletion"
+          ],
+          "exit_code": 0,
+          "passed": true
+        },
+        "behavior": [
+          {
+            "file": "anthropiccompletion/behavior_test.v",
+            "compile_exit_code": 0,
+            "sanitizers": false,
+            "passed": true,
+            "run_exit_code": 0
+          }
+        ],
+        "ownership": [
+          {
+            "file": "anthropiccompletion/ownership_fixtures/mapper_move.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                7,
+                "use of moved value"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/anthropiccompletion/mapper_move.v",
+                "7",
+                "4",
+                "use of moved value: `mapper`; move occurs because `mapper` has type `anthropiccompletion.AnthropicEventMapper`, which does not implement `Copy`; value moved into function `anthropiccompletion.AnthropicEventMapper.map_stream`; consider cloning the value"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "anthropiccompletion/ownership_fixtures/mapper_positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          },
+          {
+            "file": "anthropiccompletion/ownership_fixtures/request_move.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                8,
+                "use of moved value"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/anthropiccompletion/request_move.v",
+                "8",
+                "10",
+                "use of moved value: `request`; move occurs because `request` has type `anthropiccompletion.LanguageModelRequest`, which does not implement `Copy`; value moved into function `anthropiccompletion.into_anthropic`; consider cloning the value"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "anthropiccompletion/ownership_fixtures/request_positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "rank": 122,
+      "module": "agentskills",
+      "source_path": "crates/agent_skills/agent_skills.rs",
+      "production_functions": 39,
+      "production_comments": 267,
+      "behavior_groups": 19,
+      "ownership_rejection_fixtures": 3,
+      "api_boundary_rejection_fixtures": 1,
+      "positive_compile_controls": 4,
+      "sanitizer_validation": {
+        "source": "shared validation driver",
+        "address": true,
+        "undefined": true,
+        "current_source_fingerprint": "38d32697fe7665a1623855571da7dfb4f62eb55cd5cf6140bc58f4b0fa72947e",
+        "executables": [
+          "agentskills/behavior_test.v",
+          "agentskills/share_url_test.v"
+        ],
+        "passed": true,
+        "leak_detection": false
+      },
+      "validation": {
+        "compiler_version": "V 0.5.2 23a9611",
+        "compiler_source_revision": "23a9611d80cba890032708cc9743e115eca3b13e",
+        "compiler_unmodified": true,
+        "module": "agentskills",
+        "fingerprint": "38d32697fe7665a1623855571da7dfb4f62eb55cd5cf6140bc58f4b0fa72947e",
+        "production": {
+          "command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-no-skip-unused",
+            "-shared",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_114_163/agentskills/agentskills.so",
+            "agentskills"
+          ],
+          "exit_code": 0,
+          "passed": true
+        },
+        "behavior": [
+          {
+            "file": "agentskills/behavior_test.v",
+            "compile_exit_code": 0,
+            "sanitizers": true,
+            "passed": true,
+            "run_exit_code": 0
+          },
+          {
+            "file": "agentskills/share_url_test.v",
+            "compile_exit_code": 0,
+            "sanitizers": true,
+            "passed": true,
+            "run_exit_code": 0
+          }
+        ],
+        "ownership": [
+          {
+            "file": "agentskills/ownership_fixtures/body_escape.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                7,
+                "cannot return"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/agentskills/body_escape.v",
+                "7",
+                "9",
+                "cannot return a reference to local storage `parsed`"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "agentskills/ownership_fixtures/body_positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          },
+          {
+            "file": "agentskills/ownership_fixtures/proto_move.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                8,
+                "use of moved value"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/agentskills/proto_move.v",
+                "8",
+                "10",
+                "use of moved value: `proto.name`; move occurs because `proto.name` has type `string`, which does not implement `Copy`; value moved into function `agentskills.skill_from_proto`; consider cloning the value"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "agentskills/ownership_fixtures/proto_positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          },
+          {
+            "file": "agentskills/ownership_fixtures/result_payload_private.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                6,
+                "field `agentskills.SkillResult.skill` is not public"
+              ],
+              [
+                7,
+                "field `agentskills.SkillResult.failure` is not public"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/agentskills/result_payload_private.v",
+                "6",
+                "13",
+                "field `agentskills.SkillResult.skill` is not public"
+              ],
+              [
+                "build/top200_batch_114_163/agentskills/result_payload_private.v",
+                "7",
+                "13",
+                "field `agentskills.SkillResult.failure` is not public"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "agentskills/ownership_fixtures/result_positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          },
+          {
+            "file": "agentskills/ownership_fixtures/source_escape.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                6,
+                "cannot return"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/agentskills/source_escape.v",
+                "6",
+                "9",
+                "cannot return a reference to local storage `source`"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "agentskills/ownership_fixtures/source_positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "rank": 135,
+      "module": "tabmap",
+      "source_path": "crates/editor/src/display_map/tab_map.rs",
+      "production_functions": 40,
+      "production_comments": 60,
+      "behavior_groups": 8,
+      "ownership_rejection_fixtures": 2,
+      "api_boundary_rejection_fixtures": 0,
+      "positive_compile_controls": 1,
+      "sanitizer_validation": {
+        "source": "shared validation driver",
+        "address": true,
+        "undefined": true,
+        "current_source_fingerprint": "e00b1abe2c31725300afdc0936b9bd66d5fca3b9fbc34420a7a15616937dd01a",
+        "executables": [
+          "tabmap/behavior_test.v"
+        ],
+        "passed": true,
+        "leak_detection": false
+      },
+      "validation": {
+        "compiler_version": "V 0.5.2 23a9611",
+        "compiler_source_revision": "23a9611d80cba890032708cc9743e115eca3b13e",
+        "compiler_unmodified": true,
+        "module": "tabmap",
+        "fingerprint": "e00b1abe2c31725300afdc0936b9bd66d5fca3b9fbc34420a7a15616937dd01a",
+        "production": {
+          "command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-no-skip-unused",
+            "-shared",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_114_163/tabmap/tabmap.so",
+            "tabmap"
+          ],
+          "exit_code": 0,
+          "passed": true
+        },
+        "behavior": [
+          {
+            "file": "tabmap/behavior_test.v",
+            "compile_exit_code": 0,
+            "sanitizers": true,
+            "passed": true,
+            "run_exit_code": 0
+          }
+        ],
+        "ownership": [
+          {
+            "file": "tabmap/ownership_fixtures/positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          },
+          {
+            "file": "tabmap/ownership_fixtures/snapshot_move.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                8,
+                "use of moved value"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/tabmap/snapshot_move.v",
+                "8",
+                "10",
+                "use of moved value: `fold`; move occurs because `fold` has type `tabmap.FoldSnapshot`, which does not implement `Copy`; value moved into function `tabmap.TabMap@static@new`; consider cloning the value"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "tabmap/ownership_fixtures/text_escape.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                5,
+                "cannot return"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/tabmap/text_escape.v",
+                "5",
+                "9",
+                "cannot return a reference to local storage `chunk`"
+              ]
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "rank": 136,
+      "module": "agentsettings",
+      "source_path": "crates/agent_settings/src/agent_settings.rs",
+      "production_functions": 38,
+      "production_comments": 70,
+      "behavior_groups": 7,
+      "ownership_rejection_fixtures": 2,
+      "api_boundary_rejection_fixtures": 0,
+      "positive_compile_controls": 1,
+      "sanitizer_validation": {
+        "module": "agentsettings",
+        "binary": "build/agentsettings_asan",
+        "binary_sha256": "fff76c4aeb985fe3edd855fc332b98ca1e22bf97f072ce26d07caabf388ae28a",
+        "runtime_command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/agentsettings_asan"
+        ],
+        "address_sanitizer_instrumented": true,
+        "undefined_behavior_sanitizer_instrumented": true,
+        "leak_detection": false,
+        "run_exit_code": 0,
+        "run_output": "Invalid regex pattern in tool_permissions for terminal tool (always_allow):  - empty regex patterns are not allowed\nInvalid regex pattern in tool_permissions for terminal tool (always_allow): [ - regex error at byte 1: missing terminating ] for character class\n",
+        "log": "build/top200_batch_114_163/agentsettings_standalone_sanitizer_run.log",
+        "passed": true,
+        "source_provenance_note": "Standalone binary validates the completed implementation before final V formatting. Current source is separately verified by the all-declaration native gate and the combined ASan/UBSan executable; no preformat source fingerprint was retained.",
+        "source": "standalone behavior executable",
+        "address": true,
+        "undefined": true
+      },
+      "validation": {
+        "compiler_version": "V 0.5.2 23a9611",
+        "compiler_source_revision": "23a9611d80cba890032708cc9743e115eca3b13e",
+        "compiler_unmodified": true,
+        "module": "agentsettings",
+        "fingerprint": "0b1e2380ef8b3735db984317c107552d9a0006fad2e184b8666a2db359783cef",
+        "production": {
+          "command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-no-skip-unused",
+            "-shared",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_114_163/agentsettings/agentsettings.so",
+            "agentsettings"
+          ],
+          "exit_code": 0,
+          "passed": true
+        },
+        "behavior": [
+          {
+            "file": "agentsettings/behavior_test.v",
+            "compile_exit_code": 0,
+            "sanitizers": false,
+            "passed": true,
+            "run_exit_code": 0
+          }
+        ],
+        "ownership": [
+          {
+            "file": "agentsettings/ownership_fixtures/positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          },
+          {
+            "file": "agentsettings/ownership_fixtures/profile_escape.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                5,
+                "cannot return"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/agentsettings/profile_escape.v",
+                "5",
+                "9",
+                "cannot return a reference to local storage `id`"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "agentsettings/ownership_fixtures/selection_move.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                8,
+                "use of moved value"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/agentsettings/selection_move.v",
+                "8",
+                "62",
+                "use of moved value: `selection`; move occurs because `selection` has type `agentsettings.LanguageModelSelection`, which does not implement `Copy`; value moved into function `agentsettings.language_model_to_selection`; consider cloning the value"
+              ]
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "rank": 137,
+      "module": "toolpermissions",
+      "source_path": "crates/agent/src/tool_permissions.rs",
+      "production_functions": 13,
+      "production_comments": 116,
+      "behavior_groups": 7,
+      "ownership_rejection_fixtures": 1,
+      "api_boundary_rejection_fixtures": 0,
+      "positive_compile_controls": 1,
+      "sanitizer_validation": {
+        "source": "shared validation driver",
+        "address": true,
+        "undefined": true,
+        "current_source_fingerprint": "46cbf3b78fc195d83648807b0005ab37ca1e2a2ac23ccad8bcbf9c6925074c3f",
+        "executables": [
+          "toolpermissions/behavior_test.v"
+        ],
+        "passed": true,
+        "leak_detection": false
+      },
+      "validation": {
+        "compiler_version": "V 0.5.2 23a9611",
+        "compiler_source_revision": "23a9611d80cba890032708cc9743e115eca3b13e",
+        "compiler_unmodified": true,
+        "module": "toolpermissions",
+        "fingerprint": "46cbf3b78fc195d83648807b0005ab37ca1e2a2ac23ccad8bcbf9c6925074c3f",
+        "production": {
+          "command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-no-skip-unused",
+            "-shared",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_114_163/toolpermissions/toolpermissions.so",
+            "toolpermissions"
+          ],
+          "exit_code": 0,
+          "passed": true
+        },
+        "behavior": [
+          {
+            "file": "toolpermissions/behavior_test.v",
+            "compile_exit_code": 0,
+            "sanitizers": true,
+            "passed": true,
+            "run_exit_code": 0
+          }
+        ],
+        "ownership": [
+          {
+            "file": "toolpermissions/ownership_fixtures/decision_move.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                7,
+                "use of moved value"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/toolpermissions/decision_move.v",
+                "7",
+                "10",
+                "use of moved value: `decision.message`; move occurs because `decision.message` has type `string`, which does not implement `Copy`; value moved into function `toolpermissions.most_restrictive`; consider cloning the value"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "toolpermissions/ownership_fixtures/decision_positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "rank": 144,
+      "module": "readfiletool",
+      "source_path": "crates/agent/src/tools/read_file_tool.rs",
+      "production_functions": 11,
+      "production_comments": 92,
+      "behavior_groups": 7,
+      "ownership_rejection_fixtures": 1,
+      "api_boundary_rejection_fixtures": 0,
+      "positive_compile_controls": 1,
+      "sanitizer_validation": {
+        "module": "readfiletool",
+        "binary": "build/readfiletool_tests_asan",
+        "binary_sha256": "fdcbb73a4645e347afb729155c9d29be9a4d0ff93d8b8a14412f6b8085611b27",
+        "runtime_command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/readfiletool_tests_asan"
+        ],
+        "address_sanitizer_instrumented": true,
+        "undefined_behavior_sanitizer_instrumented": false,
+        "leak_detection": false,
+        "run_exit_code": 0,
+        "run_output": "",
+        "log": "build/top200_batch_114_163/readfiletool_standalone_sanitizer_run.log",
+        "passed": true,
+        "source": "standalone behavior executable",
+        "address": true,
+        "undefined": false
+      },
+      "validation": {
+        "compiler_version": "V 0.5.2 23a9611",
+        "compiler_source_revision": "23a9611d80cba890032708cc9743e115eca3b13e",
+        "compiler_unmodified": true,
+        "module": "readfiletool",
+        "fingerprint": "7cd92478e9b8b72c30180fac78f48208d977b78bc82efee52a5886135c237936",
+        "production": {
+          "command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-no-skip-unused",
+            "-shared",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_114_163/readfiletool/readfiletool.so",
+            "readfiletool"
+          ],
+          "exit_code": 0,
+          "passed": true
+        },
+        "behavior": [
+          {
+            "file": "readfiletool/behavior_test.v",
+            "compile_exit_code": 0,
+            "sanitizers": false,
+            "passed": true,
+            "run_exit_code": 0
+          }
+        ],
+        "ownership": [
+          {
+            "file": "readfiletool/ownership_fixtures/task_move.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                8,
+                "use of moved value"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/readfiletool/task_move.v",
+                "8",
+                "7",
+                "use of moved value: `task`; move occurs because `task` has type `readfiletool.ReadTask`, which does not implement `Copy`; value moved into function `readfiletool.ReadTask.complete`; consider cloning the value"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "readfiletool/ownership_fixtures/task_positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "rank": 147,
+      "module": "keydispatch",
+      "source_path": "crates/gpui/src/key_dispatch.rs",
+      "production_functions": 36,
+      "production_comments": 76,
+      "behavior_groups": 5,
+      "ownership_rejection_fixtures": 2,
+      "api_boundary_rejection_fixtures": 0,
+      "positive_compile_controls": 1,
+      "sanitizer_validation": {
+        "source": "shared validation driver",
+        "address": true,
+        "undefined": true,
+        "current_source_fingerprint": "995afec4149a7f8c3def1713e2d249c09bdf25d8116ef7dbca261d42e5bea0e2",
+        "executables": [
+          "keydispatch/behavior_test.v"
+        ],
+        "passed": true,
+        "leak_detection": false
+      },
+      "validation": {
+        "compiler_version": "V 0.5.2 23a9611",
+        "compiler_source_revision": "23a9611d80cba890032708cc9743e115eca3b13e",
+        "compiler_unmodified": true,
+        "module": "keydispatch",
+        "fingerprint": "995afec4149a7f8c3def1713e2d249c09bdf25d8116ef7dbca261d42e5bea0e2",
+        "production": {
+          "command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-no-skip-unused",
+            "-shared",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_114_163/keydispatch/keydispatch.so",
+            "keydispatch"
+          ],
+          "exit_code": 0,
+          "passed": true
+        },
+        "behavior": [
+          {
+            "file": "keydispatch/behavior_test.v",
+            "compile_exit_code": 0,
+            "sanitizers": true,
+            "passed": true,
+            "run_exit_code": 0
+          }
+        ],
+        "ownership": [
+          {
+            "file": "keydispatch/ownership_fixtures/node_escape.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                6,
+                "cannot return"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/keydispatch/node_escape.v",
+                "6",
+                "9",
+                "cannot return a reference to local storage `tree`"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "keydispatch/ownership_fixtures/positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          },
+          {
+            "file": "keydispatch/ownership_fixtures/tree_move.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                7,
+                "use of moved value"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/keydispatch/tree_move.v",
+                "7",
+                "10",
+                "use of moved value: `services`; move occurs because `services` has type `keydispatch.Services`, which does not implement `Copy`; value moved into function `keydispatch.new_tree`; consider cloning the value"
+              ]
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "rank": 148,
+      "module": "languagesettings",
+      "source_path": "crates/language/src/language_settings.rs",
+      "production_functions": 22,
+      "production_comments": 246,
+      "behavior_groups": 6,
+      "ownership_rejection_fixtures": 2,
+      "api_boundary_rejection_fixtures": 0,
+      "positive_compile_controls": 1,
+      "sanitizer_validation": {
+        "module": "languagesettings",
+        "binary": "build/languagesettings_asan",
+        "binary_sha256": "451e5d5e620475c63a6bc41f4be1fb8ac4ba245bade6f8bbb23dbccbd0271a80",
+        "runtime_command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/languagesettings_asan"
+        ],
+        "address_sanitizer_instrumented": true,
+        "undefined_behavior_sanitizer_instrumented": true,
+        "leak_detection": false,
+        "run_exit_code": 0,
+        "run_output": "Failed to parse a file_types pattern for Rust. Skipping this pattern: unclosed glob character class\n",
+        "log": "build/top200_batch_114_163/languagesettings_standalone_sanitizer_run.log",
+        "passed": true,
+        "source": "standalone behavior executable",
+        "address": true,
+        "undefined": true
+      },
+      "validation": {
+        "compiler_version": "V 0.5.2 23a9611",
+        "compiler_source_revision": "23a9611d80cba890032708cc9743e115eca3b13e",
+        "compiler_unmodified": true,
+        "module": "languagesettings",
+        "fingerprint": "c102c5b4a3538f07e61a0bd3dc17e0c1b2901d89d6e65ba95c4de32458278c4d",
+        "production": {
+          "command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-no-skip-unused",
+            "-shared",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_114_163/languagesettings/languagesettings.so",
+            "languagesettings"
+          ],
+          "exit_code": 0,
+          "passed": true
+        },
+        "behavior": [
+          {
+            "file": "languagesettings/behavior_test.v",
+            "compile_exit_code": 0,
+            "sanitizers": false,
+            "passed": true,
+            "run_exit_code": 0
+          }
+        ],
+        "ownership": [
+          {
+            "file": "languagesettings/ownership_fixtures/context_escape.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                6,
+                "cannot return a reference to local storage"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/languagesettings/context_escape.v",
+                "6",
+                "9",
+                "cannot return a reference to local storage `cx`"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "languagesettings/ownership_fixtures/positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          },
+          {
+            "file": "languagesettings/ownership_fixtures/settings_move.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                7,
+                "use of moved value"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/languagesettings/settings_move.v",
+                "7",
+                "47",
+                "use of moved value: `settings`; move occurs because `settings` has type `languagesettings.LanguageSettings`, which does not implement `Copy`; value moved into function `languagesettings.load_from_content`; consider cloning the value"
+              ]
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "rank": 150,
+      "module": "settingsjson",
+      "source_path": "crates/settings_json/src/settings_json.rs",
+      "production_functions": 13,
+      "production_comments": 31,
+      "behavior_groups": 7,
+      "ownership_rejection_fixtures": 2,
+      "api_boundary_rejection_fixtures": 0,
+      "positive_compile_controls": 1,
+      "sanitizer_validation": {
+        "module": "settingsjson",
+        "binary": "build/settingsjson_review_tests_asan",
+        "binary_sha256": "bf7f926d97ff0d47cf4cf1ad8c1f262f73061e285593ad985db8b92956647b5a",
+        "runtime_command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/settingsjson_review_tests_asan"
+        ],
+        "address_sanitizer_instrumented": true,
+        "undefined_behavior_sanitizer_instrumented": true,
+        "leak_detection": false,
+        "run_exit_code": 0,
+        "run_output": "",
+        "log": "build/top200_batch_114_163/settingsjson_standalone_sanitizer_run.log",
+        "passed": true,
+        "source": "standalone behavior executable",
+        "address": true,
+        "undefined": true
+      },
+      "validation": {
+        "compiler_version": "V 0.5.2 23a9611",
+        "compiler_source_revision": "23a9611d80cba890032708cc9743e115eca3b13e",
+        "compiler_unmodified": true,
+        "module": "settingsjson",
+        "fingerprint": "e1dd94c257fb7c2aa87fcfb0ee218e7147d35b6b07c51ca3b2045c27911a809e",
+        "production": {
+          "command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-no-skip-unused",
+            "-shared",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_114_163/settingsjson/settingsjson.so",
+            "settingsjson"
+          ],
+          "exit_code": 0,
+          "passed": true
+        },
+        "behavior": [
+          {
+            "file": "settingsjson/behavior_test.v",
+            "compile_exit_code": 0,
+            "sanitizers": false,
+            "passed": true,
+            "run_exit_code": 0
+          }
+        ],
+        "ownership": [
+          {
+            "file": "settingsjson/ownership_fixtures/positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          },
+          {
+            "file": "settingsjson/ownership_fixtures/text_escape.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                5,
+                "cannot return a reference to local storage"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/settingsjson/text_escape.v",
+                "5",
+                "9",
+                "cannot return a reference to local storage `text`"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "file": "settingsjson/ownership_fixtures/value_move.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                7,
+                "use of moved value"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/settingsjson/value_move.v",
+                "7",
+                "23",
+                "use of moved value: `value`; move occurs because `value` has type `settingsjson.JsonValue`, which does not implement `Copy`; value moved into function `settingsjson.JsonValue.put`; consider cloning the value"
+              ]
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    {
+      "rank": 163,
+      "module": "devcontainerjson",
+      "source_path": "crates/dev_container/src/devcontainer_json.rs",
+      "production_functions": 27,
+      "production_comments": 15,
+      "behavior_groups": 5,
+      "ownership_rejection_fixtures": 1,
+      "api_boundary_rejection_fixtures": 0,
+      "positive_compile_controls": 1,
+      "sanitizer_validation": {
+        "source": "shared validation driver",
+        "address": true,
+        "undefined": true,
+        "current_source_fingerprint": "01f36ed309e75978f398367d73383023da84ab137f9e007552c3f91060fb2510",
+        "executables": [
+          "devcontainerjson/behavior_test.v"
+        ],
+        "passed": true,
+        "leak_detection": false
+      },
+      "validation": {
+        "compiler_version": "V 0.5.2 23a9611",
+        "compiler_source_revision": "23a9611d80cba890032708cc9743e115eca3b13e",
+        "compiler_unmodified": true,
+        "module": "devcontainerjson",
+        "fingerprint": "01f36ed309e75978f398367d73383023da84ab137f9e007552c3f91060fb2510",
+        "production": {
+          "command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-no-skip-unused",
+            "-shared",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_114_163/devcontainerjson/devcontainerjson.so",
+            "devcontainerjson"
+          ],
+          "exit_code": 0,
+          "passed": true
+        },
+        "behavior": [
+          {
+            "file": "devcontainerjson/behavior_test.v",
+            "compile_exit_code": 0,
+            "sanitizers": true,
+            "passed": true,
+            "run_exit_code": 0
+          }
+        ],
+        "ownership": [
+          {
+            "file": "devcontainerjson/ownership_fixtures/positive.v.txt",
+            "exit_code": 0,
+            "expected_diagnostics": [],
+            "diagnostics": [],
+            "passed": true
+          },
+          {
+            "file": "devcontainerjson/ownership_fixtures/value_move.v.txt",
+            "exit_code": 1,
+            "expected_diagnostics": [
+              [
+                8,
+                "use of moved value"
+              ]
+            ],
+            "diagnostics": [
+              [
+                "build/top200_batch_114_163/devcontainerjson/value_move.v",
+                "8",
+                "10",
+                "use of moved value: `value`; move occurs because `value` has type `json2.Any`, which does not implement `Copy`; value moved into function `devcontainerjson.deserialize_devcontainer_json_from_value`; consider cloning the value"
+              ]
+            ],
+            "passed": true
+          }
+        ],
+        "passed": true
+      }
+    }
+  ],
+  "combined": {
+    "source": "examples/top200_batch_114_163/main.v",
+    "command": [
+      "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-path",
+      "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+      "-no-skip-unused",
+      "-g",
+      "-cflags",
+      "-fsanitize=address,undefined -fno-omit-frame-pointer",
+      "-ldflags",
+      "-fsanitize=address,undefined",
+      "-o",
+      "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_114_163/combined/combined_asan",
+      "/workspace/scratch/b4ce3ed7f57a/zed.v/examples/top200_batch_114_163/main.v"
+    ],
+    "source_sha256": "0b75dd082cbcef4ddb2e3a6e0db6ecfbf03ce7714f7e0941e5aa74202575223d",
+    "module_fingerprints": {
+      "anthropiccompletion": "605504320f798eddc9fe1baecb4ab8cc47bbe6e4d8bd29b3868239f6ea4afcc7",
+      "agentskills": "38d32697fe7665a1623855571da7dfb4f62eb55cd5cf6140bc58f4b0fa72947e",
+      "tabmap": "e00b1abe2c31725300afdc0936b9bd66d5fca3b9fbc34420a7a15616937dd01a",
+      "agentsettings": "0b1e2380ef8b3735db984317c107552d9a0006fad2e184b8666a2db359783cef",
+      "toolpermissions": "46cbf3b78fc195d83648807b0005ab37ca1e2a2ac23ccad8bcbf9c6925074c3f",
+      "readfiletool": "7cd92478e9b8b72c30180fac78f48208d977b78bc82efee52a5886135c237936",
+      "keydispatch": "995afec4149a7f8c3def1713e2d249c09bdf25d8116ef7dbca261d42e5bea0e2",
+      "languagesettings": "c102c5b4a3538f07e61a0bd3dc17e0c1b2901d89d6e65ba95c4de32458278c4d",
+      "settingsjson": "e1dd94c257fb7c2aa87fcfb0ee218e7147d35b6b07c51ca3b2045c27911a809e",
+      "devcontainerjson": "01f36ed309e75978f398367d73383023da84ab137f9e007552c3f91060fb2510"
+    },
+    "compile_exit_code": 0,
+    "sanitizers": true,
+    "leak_detection": false,
+    "passed": true,
+    "run_exit_code": 0,
+    "binary_sha256": "e0f0fc0026b991cba4e3b7aa27f5fb04b8f8004d584be713c59632b52576b241",
+    "run_output": "image\nAll ten selected modules linked; owned values and retained views passed.\n"
+  },
+  "passed": true
+}

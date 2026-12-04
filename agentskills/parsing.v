@@ -2,7 +2,6 @@
 module agentskills
 
 import encoding.utf8
-import os
 import sync.arc
 
 // serde_yaml_ng is an external dependency. The first callback must deserialize
@@ -157,23 +156,6 @@ pub fn parse_skill_file_content_for_loading(content &string, codec &YamlCodec) !
 		body_owner:    parsed.body_owner.clone()
 		load_warnings: warnings
 	}
-}
-
-fn parent_path(path &string) ?string {
-	if path.len == 0 { return none }
-	mut trimmed := path.trim_right('/')
-	$if windows {
-		trimmed = path.trim_right('/\\')
-	}
-	if trimmed.len == 0 { return none }
-	directory := os.dir(trimmed.clone())
-	if directory == '.' && !trimmed.contains('/') {
-		$if windows {
-			if trimmed.contains('\\') { return directory }
-		}
-		return ''
-	}
-	return directory
 }
 
 pub fn parse_skill_frontmatter(path &string, content &string, source SkillSource, codec &YamlCodec) !Skill {

@@ -96,7 +96,7 @@ fn test_invalid_patterns_and_defaults() {
 	assert fixture_decide('read_file', ['file'], &deny, .posix, &env).message == 'Blocked by global default: deny'
 }
 
-fn fixture_paths_check_both_raw_and_normalized_and_preserve_borrows() {
+fn test_paths_check_both_raw_and_normalized_and_preserve_borrows() {
 	settings := agentsettings.AgentSettings{
 		default_profile:  agentsettings.profile_id('default')
 		tool_permissions: agentsettings.ToolPermissions{

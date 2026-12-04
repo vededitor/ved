@@ -1,6 +1,6 @@
 Module {
 	name: 'zed_v'
 	description: 'Ownership-checked V translations of ranked Zed sources, including editor and workspace integration'
-	version: '0.115.0'
+	version: '0.116.0'
 	license: 'GPL-3.0-or-later'
 }

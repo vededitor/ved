@@ -3,7 +3,6 @@ module agentskills
 
 import encoding.base64
 import encoding.utf8
-import net.urllib
 import os
 
 pub fn project_skills_relative_path() string {
@@ -11,18 +10,16 @@ pub fn project_skills_relative_path() string {
 }
 
 pub fn global_skills_dir() string {
-	return os.join_path(os.home_dir(), agents_dir_name, skills_dir_name)
+	home := os.home_dir()
+	agents := join_path(&home, &agents_dir_name)
+	return join_path(&agents, &skills_dir_name)
 }
 
 pub fn is_agents_skills_path(path &string) bool {
-	mut text := path.clone()
-	$if windows {
-		text = text.replace('\\', '/')
-	}
+	components := native_path_components(path, native_windows_paths())
 	mut previous := ''
-	for part in text.split('/') {
-		if part.len == 0 || part == '.' { continue }
-		current := part.to_lower()
+	for part in components.parts {
+		current := part.text.to_lower()
 		if previous == agents_dir_name && current == skills_dir_name { return true }
 		previous = current
 	}
@@ -97,7 +94,7 @@ fn decode_unpadded_url_base64(text &string) ![]u8 {
 }
 
 pub fn decode_skill_share_link(link &string) !string {
-	url := urllib.parse(*link) or {
+	url := parse_skill_share_url(link) or {
 		return error('skill share link is not a valid URL: ${err.msg()}')
 	}
 	if url.scheme.len == 0 { return error('skill share link is not a valid URL') }
@@ -128,8 +125,9 @@ pub fn parse_builtin_skill(name &string, content &string, codec &YamlCodec) !Ski
 	parsed := extract_frontmatter(content, codec)!
 	validate_name(&parsed.metadata.name)!
 	validate_description(&parsed.metadata.description)!
-	directory := os.join_path('<built-in>', *name)
-	path := os.join_path(directory.clone(), skill_file_name)
+	// Rust formats this synthetic directory before joining the file name.
+	directory := '<built-in>/${*name}'
+	path := join_path(&directory, &skill_file_name)
 	return Skill{
 		name:                     parsed.metadata.name.clone()
 		description:              parsed.metadata.description.clone()
@@ -152,8 +150,9 @@ pub fn builtin_skills(codec &YamlCodec) []Skill {
 // The source returns &'static str. Returning an owned copy in V keeps the same
 // unbounded validity without exposing an untracked embedded buffer reference.
 pub fn builtin_skill_content(path &string) ?string {
-	expected := os.join_path('<built-in>', 'create-skill', skill_file_name)
-	if *path == expected {
+	builtin_directory := '<built-in>/create-skill'
+	expected := join_path(&builtin_directory, &skill_file_name)
+	if path_equal(path, &expected) {
 		return $embed_file('builtin/create-skill/SKILL.md').to_string().clone()
 	}
 	return none

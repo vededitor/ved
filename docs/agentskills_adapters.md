@@ -22,6 +22,21 @@ classification; and strict unpadded base64url sharing with size and UTF-8 checks
 The embedded `create-skill/SKILL.md` is copied byte-for-byte from the pinned
 upstream resource. It is source data used by the port, not a development skill.
 
+Path sorting and equality follow Rust `Path` component semantics. Repeated
+separators and internal `.` components compare equally, while leading `.` and
+`..` remain meaningful. This preserves duplicate-name precedence (a directory
+`a` sorts before `a-`), watches created below a root with trailing separators,
+and recognizes equivalent synthetic built-in paths. Platform-specific prefix
+handling covers Windows disk, UNC, device and verbatim paths; drive letters are
+case-normalized while ordinary names remain case-sensitive. Unix backslashes
+remain filename bytes in both discovery and joins. Parent extraction and joins
+also follow Rust's rules, including drive-relative and verbatim Windows joins.
+These helpers are based on the primary
+[Rust path implementation](https://doc.rust-lang.org/stable/src/std/path.rs.html)
+and its Windows prefix parser, rather than V's differently normalizing
+`os.join_path` and `os.dir`. Focused pure-parser cases exercise both target path
+syntaxes on the build host; filesystem/watch fixtures exercise the host target.
+
 ## Ownership
 
 Inputs used only for reading are references. Consuming protocol conversions
@@ -48,6 +63,44 @@ to each worker and transferring results through channels. Workers return void
 to avoid a current upstream C-generation failure for arrays of threads whose
 return type owns fields. Batches may wait for their slowest worker before the
 next batch; the source's final sorting and I/O bound are preserved.
+
+### Reading directory-load results
+
+`SkillResult` retains the same success/error payload representation, with the
+stored options private. Read it through `skill_clone()`, `failure_clone()`, or
+`path()`. Each method borrows the result; a payload accessor returns an owned
+clone without consuming the array element. Strings and collections have their
+own storage, and a cloned project source retains the same real Arc allocation.
+Returned clones remain valid after the results array is destroyed.
+
+```v
+for result in results {
+    if skill := result.skill_clone() {
+        println(skill.name)
+    } else if failure := result.failure_clone() {
+        println(failure.message)
+    }
+}
+```
+
+This boundary also avoids a confirmed upstream compiler defect in unmodified
+V 0.5.2 `23a9611d80cba890032708cc9743e115eca3b13e`. When the fields were public,
+the following ordinary-looking option projection compiled with `-ownership`
+but generated duplicate cleanup of owned payload storage:
+
+```v
+for result in results {
+    value := result.skill or { continue }
+    println(value.name)
+}
+```
+
+That direct projection is now rejected outside this module because `skill`
+and `failure` are private. The supported equivalent is
+`value := result.skill_clone() or { continue }`. A focused regression reads
+both variants repeatedly, retains their clones past the array's scope, and
+checks Arc identity and release counts. The ownership-mode AddressSanitizer
+run verifies this access path. The compiler is not patched or downgraded.
 
 ## External adapters
 
