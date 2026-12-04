@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `command.command`
+module main
+import lspcommandselector
+fn consume(command lspcommandselector.AvailableCommand) { assert command.command == 'owned' }
+fn main() {
+	command := lspcommandselector.AvailableCommand{server_name: 'server'.to_owned(), server_id: 1, command: 'owned'.to_owned()}
+	consume(command)
+	println(command.command)
+}

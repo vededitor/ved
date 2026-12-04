@@ -1,0 +1,47 @@
+module main
+import lspcommandselector
+import sync.arc
+
+struct Capture implements lspcommandselector.NativeRelease, Drop {
+	owner arc.Arc[int]
+	calls arc.Atomic[int]
+}
+fn (mut value Capture) release(id u64) { assert id == 12; value.calls.add(1) }
+@[markused]
+fn (mut value Capture) drop() { value.owner.drop(); value.calls.drop() }
+
+fn retained_native(owner arc.Arc[int], calls arc.Atomic[int]) arc.Arc[lspcommandselector.NativeHandle] {
+	value := lspcommandselector.native_handle(12, Capture{owner: owner, calls: calls})
+	assert value.strong_count() == 1
+	clone := value.clone()
+	assert value.strong_count() == 2 && arc.ptr_eq(&value, &clone)
+	return clone
+}
+
+fn consume_delegate(value lspcommandselector.Delegate) {
+	assert value.commands.get().values.len == 1
+	assert value.candidates.get().values[0].text == 'owned'
+}
+
+fn assert_alive(weak &arc.Weak[int]) {
+	value := weak.upgrade() or { panic('expected live capture') }
+	assert *value.get() == 42
+}
+
+fn main() {
+	mut owner := arc.new(42)
+	weak := owner.downgrade()
+	calls := arc.new_atomic(0)
+	mut native := retained_native(owner.clone(), calls.clone())
+	assert owner.strong_count() == 2 && native.strong_count() == 1
+	owner.drop()
+	assert_alive(&weak)
+	selector_weak := native.downgrade()
+	value := lspcommandselector.new_delegate(selector_weak, native.clone(), native.clone(), [lspcommandselector.AvailableCommand{server_name: 'server'.to_owned(), server_id: 1, command: 'owned'.to_owned()}])
+	assert native.strong_count() == 3
+	consume_delegate(value)
+	assert native.strong_count() == 1
+	native.drop()
+	assert calls.load() == 1
+	assert weak.upgrade() == none
+}

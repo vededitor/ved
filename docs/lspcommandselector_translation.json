@@ -1,0 +1,263 @@
+{
+  "rank": 347,
+  "source_path": "crates/lsp_command_selector/src/lsp_command_selector.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "78d0a21d50856bd7ee641b8c7a0dae4089e4e5d8",
+  "production_ranges": [
+    [
+      1,
+      467
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 21,
+      "rust": "init",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "source_line": 30,
+      "rust": "register",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "register",
+        "CommandActionRenderer.render",
+        "WorkspaceToggle.invoke"
+      ]
+    },
+    {
+      "source_line": 46,
+      "rust": "toggle",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "toggle"
+      ]
+    },
+    {
+      "source_line": 58,
+      "rust": "new",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "source_line": 83,
+      "rust": "toggle_arguments_focus",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "toggle_arguments_focus"
+      ]
+    },
+    {
+      "source_line": 105,
+      "rust": "render",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "source_line": 114,
+      "rust": "focus_handle",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "source_line": 147,
+      "rust": "new",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "new_delegate"
+      ]
+    },
+    {
+      "source_line": 171,
+      "rust": "is_executing",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "is_executing"
+      ]
+    },
+    {
+      "source_line": 175,
+      "rust": "parse_arguments",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "parse_arguments"
+      ]
+    },
+    {
+      "source_line": 191,
+      "rust": "name",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "source_line": 195,
+      "rust": "placeholder_text",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "placeholder_text"
+      ]
+    },
+    {
+      "source_line": 199,
+      "rust": "match_count",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "match_count"
+      ]
+    },
+    {
+      "source_line": 203,
+      "rust": "can_select",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "can_select"
+      ]
+    },
+    {
+      "source_line": 207,
+      "rust": "has_another_open_menu",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "has_another_open_menu"
+      ]
+    },
+    {
+      "source_line": 213,
+      "rust": "confirm",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "confirm"
+      ],
+      "additional_targets": [
+        {
+          "file": "lspcommandselector/tasks.v",
+          "symbols": [
+            "complete_execution_task",
+            "finish_execution"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 270,
+      "rust": "dismissed",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "dismissed"
+      ]
+    },
+    {
+      "source_line": 274,
+      "rust": "selected_index",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "selected_index"
+      ]
+    },
+    {
+      "source_line": 278,
+      "rust": "set_selected_index",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "set_selected_index"
+      ]
+    },
+    {
+      "source_line": 287,
+      "rust": "update_matches",
+      "file": "lspcommandselector/tasks.v",
+      "symbols": [
+        "update_matches",
+        "AllCandidates.await_matches",
+        "complete_match_task",
+        "finish_matches"
+      ]
+    },
+    {
+      "source_line": 330,
+      "rust": "render_match",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "render_match"
+      ]
+    },
+    {
+      "source_line": 357,
+      "rust": "render_footer",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "render_footer"
+      ]
+    },
+    {
+      "source_line": 411,
+      "rust": "active_buffer",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "active_buffer"
+      ]
+    },
+    {
+      "source_line": 421,
+      "rust": "available_commands",
+      "file": "lspcommandselector/selector.v",
+      "symbols": [
+        "available_commands",
+        "CommandIterator.next"
+      ]
+    }
+  ],
+  "comments": [],
+  "license": "GPL-3.0-or-later",
+  "license_source": "crates/lsp_command_selector/Cargo.toml",
+  "ownership": "Entity ownership uses Arc and Weak. Delegate owns commands, candidates, arguments editor, LSP store and the current execution cancellation token. Native callback environments have explicit required Drop methods. MatchTask and ExecutionTask own awaited source environments; no delegate or mutable UI borrow spans suspension. Completions upgrade only the Weak picker and validate entity identity before applying state. A picker native owner must retain the consumed Delegate even after the outer Selector value drops.",
+  "placeholders": "Host supplies only missing GPUI, workspace/project/editor/LSP, serde_json streaming deserializer and fuzzy matcher services. DTO fields fully preserve render properties. Task await methods are native suspension points, not successful defaults. Native ExecuteSource errors must preserve anyhow alternate-display error chains; the JSON service must collect the complete value stream or return an error. Filtering, ordering, collection, argument fallback, UI state transitions and completion handling remain implemented in this module.",
+  "validation_status": "passed",
+  "validation": {
+    "compiler_version": "V 0.5.2 929a437",
+    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "compiler_modified": false,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache"
+    ],
+    "all_production_declarations": {
+      "passed": true,
+      "additional_flags": [
+        "-no-skip-unused",
+        "-shared"
+      ]
+    },
+    "behavior_test_functions": 12,
+    "behavior_tests_passed": true,
+    "ownership_negative_fixtures": 1,
+    "ownership_positive_fixtures": 1,
+    "ownership_fixtures_passed": true,
+    "source_and_comment_audit_passed": true,
+    "asan_ubsan_passed": true,
+    "asan_options": "detect_leaks=0"
+  },
+  "compiler_adaptations": [
+    "Native closures are represented by owning interfaces requiring explicit Drop. Final Arc release invokes release and then destroys the environment.",
+    "The opened-server Option is normalized into an owned array plus an explicit presence flag, preserving Some(empty) and avoiding repeated owning Option-field extraction while traversing the iterator.",
+    "Command normalization borrows and clones immutable text values before sorting; constructor input still has consuming ownership.",
+    "The imported positive control binds upgraded Arc values in a helper scope so temporary Option comparison does not retain an untracked strong owner. Native Weak storage in the test adapter is a single-slot owning array, with explicit clone on extraction."
+  ]
+}
