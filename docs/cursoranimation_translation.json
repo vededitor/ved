@@ -357,19 +357,20 @@
       "text": "// the pending selection."
     }
   ],
-  "ownership": "CursorAnimationState explicitly implements Owned because Rust derives Clone but not Copy. clone creates an independent fixed-size snapshot; mutable methods borrow, maps and optional saved snapshots own their values. Point, geometry and spring records preserve scalar copy semantics.",
+  "ownership": "CursorAnimationState explicitly implements Owned because Rust derives Clone but not Copy. clone creates an independent fixed-size snapshot; mutable methods borrow, maps and optional saved snapshots own their values. Point, geometry and spring records preserve scalar copy semantics. retain consumes an owning SelectionFilter with mutable keep and explicit drop methods; implementations declare implements Drop, SelectionFilter and destroy captured owners in their destructor. drop_owned consumes the callable after the final mutable invocation.",
   "placeholders": "GPUI geometry uses equivalent scalar value adapters. Monotonic Instant values are supplied as u64 nanoseconds by the host. No source algorithm is stubbed. Map updates explicitly clone the constant-size state before mutation/replacement to avoid retaining a borrow through map insertion.",
   "license": "GPL-3.0-or-later; adapted cursor physics retain LengineerC MIT notice in cursoranimation/LICENSE-MIT",
-  "test_scope": "One source cfg(test) helper and the trailing inline tests are excluded; eleven focused behavior groups and ownership negative/positive controls are added.",
+  "test_scope": "One source cfg(test) helper and the trailing inline tests are excluded; twelve focused behavior groups and ownership negative/positive controls are added.",
   "numeric_fidelity": "C expf/hypotf preserve Rust f32 operation precision; overlap preserves GPUI Bounds::from_corners subtraction and addition order.",
   "validation": {
     "compiler_version": "V 0.5.2 d2f35cf",
     "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
-    "behavior_groups": 11,
+    "behavior_groups": 12,
     "positive_ownership_fixtures": 1,
     "negative_ownership_fixtures": 1,
     "status": "passed",
     "source_audit": true,
-    "all_production_declarations": true
+    "all_production_declarations": true,
+    "captured_predicate_weak_expiry": true
   }
 }

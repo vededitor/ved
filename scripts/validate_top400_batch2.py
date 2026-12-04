@@ -2,6 +2,7 @@
 """Audit and compile the second top400 batch with unmodified latest V."""
 from __future__ import annotations
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -15,9 +16,15 @@ from source_inventory import inventory, mask_rust
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build/top400_batch2"
 
-def run(command, log):
+def expected_error(output, expected):
+    plain = re.sub(r"\x1b\[[0-9;]*m", "", output)
+    diagnostics = re.findall(
+        r"(?m)^(?:[^\n|]*:\d+:\d+:[ \t]*)?error:[ \t]*([^\n]*)$", plain)
+    return any(expected in message for message in diagnostics)
+
+def run(command, log, environment=None):
     result = subprocess.run([str(arg) for arg in command], cwd=ROOT,
-                            env=os.environ.copy(), text=True, stdout=subprocess.PIPE,
+                            env=environment or os.environ.copy(), text=True, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT)
     log.parent.mkdir(parents=True, exist_ok=True)
     log.write_text(result.stdout)
@@ -86,40 +93,51 @@ def validate(row, revision, compiler):
     module = row["module"]
     out = OUT / module
     out.mkdir(parents=True, exist_ok=True)
+    module_temp = out / "tmp"
+    module_temp.mkdir(parents=True, exist_ok=True)
+    environment = dict(os.environ, TMPDIR=str(module_temp))
     result = {"module": module, "rank": row["rank"], "passed": False, "checks": []}
     try:
         result["audit"] = audit(row, revision)
         print(f"{module}: source and comment audit passed", flush=True)
         flags = [compiler, "-ownership", "-enable-globals", "-no-parallel", "-cc", "gcc",
                  "-gc", "none", "-nocache", "-path", f"{ROOT}|@vlib|@vmodules"]
-        code, _ = run(flags + ["-no-skip-unused", "-shared", "-o", out / f"lib{module}.so", module], out / "build.log")
+        code, _ = run(flags + ["-no-skip-unused", "-shared", "-o", out / f"lib{module}.so", module], out / "build.log", environment)
         result["checks"].append({"name": "all_production_declarations", "passed": code == 0})
         if code:
             return result
         tests = sorted((ROOT / module).glob("*_test.v"))
         assert tests, (module, "missing behavior tests")
+        result["behavior_groups"] = sum(
+            len(re.findall(r"(?m)^fn test_\w+\(", test.read_text())) for test in tests)
         for test in tests:
             executable = out / test.stem
-            code, _ = run(flags + ["-o", executable, test], out / f"{test.stem}_compile.log")
+            code, _ = run(flags + ["-o", executable, test], out / f"{test.stem}_compile.log", environment)
             if code == 0:
-                code, _ = run([executable], out / f"{test.stem}_run.log")
+                code, _ = run([executable], out / f"{test.stem}_run.log", environment)
             result["checks"].append({"name": test.name, "passed": code == 0})
         fixtures = sorted((ROOT / module / "ownership_fixtures").glob("*.v.txt"))
         assert fixtures, (module, "missing ownership fixtures")
+        result["positive_ownership_fixtures"] = sum(
+            fixture.name.endswith("_positive.v.txt") for fixture in fixtures)
+        result["negative_ownership_fixtures"] = len(fixtures) - result["positive_ownership_fixtures"]
+        assert result["positive_ownership_fixtures"] > 0, (module, "missing positive ownership control")
+        assert result["negative_ownership_fixtures"] > 0, (module, "missing negative ownership fixture")
         for fixture in fixtures:
             source = out / fixture.name.removesuffix(".txt")
             source.write_text(fixture.read_text())
             executable = source.with_suffix("")
-            code, output = run(flags + ["-o", executable, source], out / f"{source.stem}.log")
+            code, output = run(flags + ["-o", executable, source], out / f"{source.stem}.log", environment)
             if fixture.name.endswith("_positive.v.txt"):
                 passed = code == 0
                 if passed:
-                    code, _ = run([executable], out / f"{source.stem}_run.log")
+                    code, _ = run([executable], out / f"{source.stem}_run.log", environment)
                     passed = code == 0
             else:
                 expected = re.search(r"(?m)^// expect-error: (.+)$", fixture.read_text())
                 assert expected, (module, "missing expected diagnostic", fixture.name)
-                passed = code != 0 and expected[1] in output
+                # Match an actual error, never a marker echoed in source context.
+                passed = code != 0 and expected_error(output, expected[1])
             result["checks"].append({"name": fixture.name, "passed": passed})
         result["passed"] = all(check["passed"] for check in result["checks"])
     except Exception as exc:
@@ -131,8 +149,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module", action="append", default=[])
     parser.add_argument("--require-complete", action="store_true")
+    parser.add_argument("--jobs", type=int, default=1,
+                        help="independent module checks after serial compiler bootstrap (1-4)")
     args = parser.parse_args()
+    if not 1 <= args.jobs <= 4:
+        parser.error("--jobs must be between 1 and 4")
+    if args.require_complete and args.module:
+        parser.error("--require-complete checks the entire batch; omit --module")
     manifest = json.loads((ROOT / "docs/top400_batch2_selection.json").read_text())
+    assert len(manifest["modules"]) == manifest["requested_source_count"]
+    for key in ["module", "rank", "source_path"]:
+        assert len({row[key] for row in manifest["modules"]}) == len(manifest["modules"]), ("duplicate selection", key)
     OUT.mkdir(parents=True, exist_ok=True)
     temp = ROOT / "build/tmp"
     temp.mkdir(parents=True, exist_ok=True)
@@ -140,9 +167,20 @@ def main():
     compiler = Path(os.environ.get("V_COMPILER", str(ROOT / "build/toolchain/v/v"))).resolve()
     version = subprocess.check_output([str(compiler), "-version"], text=True).strip()
     revision = subprocess.check_output(["git", "-C", str(compiler.parent), "rev-parse", "HEAD"], text=True).strip()
+    compiler_clean = subprocess.run(
+        ["git", "-C", str(compiler.parent), "diff", "--quiet", "HEAD", "--"],
+        check=False).returncode == 0
     report = {"compiler_version": version, "compiler_revision": revision,
+              "compiler_source_unmodified": compiler_clean,
+              "parallel_module_jobs": args.jobs,
               "source_revision": manifest["source_revision"],
               "modules": [], "pending": []}
+    if not compiler_clean:
+        raise RuntimeError("Validation requires an unmodified upstream V compiler checkout")
+    unknown = set(args.module) - {row["module"] for row in manifest["modules"]}
+    if unknown:
+        parser.error("unknown modules: " + ", ".join(sorted(unknown)))
+    selected = []
     for row in manifest["modules"]:
         if args.module and row["module"] not in args.module:
             continue
@@ -150,6 +188,9 @@ def main():
             report["pending"].append(row["module"])
             print(f"{row['module']}: pending translation", flush=True)
             continue
+        selected.append(row)
+
+    def validate_and_record(row):
         module_result = validate(row, manifest["source_revision"], compiler)
         module_result["compiler_version"] = version
         module_result["compiler_revision"] = revision
@@ -158,8 +199,39 @@ def main():
             for path in sorted((ROOT / row["module"]).rglob("*")) if path.is_file()
         }
         (OUT / row["module"] / "validation.json").write_text(json.dumps(module_result, indent=2) + "\n")
-        report["modules"].append(module_result)
+        return module_result
+
+    # V may bootstrap its ownership compiler on first invocation. Complete one
+    # module serially before independent compiles use separate temporary roots.
+    if selected:
+        report["modules"].append(validate_and_record(selected[0]))
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            report["modules"].extend(pool.map(validate_and_record, selected[1:]))
     report["passed"] = all(m["passed"] for m in report["modules"]) and not (args.require_complete and report["pending"])
+    if not args.module and not report["pending"] and report["passed"]:
+        combined = OUT / "combined"
+        combined.mkdir(parents=True, exist_ok=True)
+        executable = combined / "smoke"
+        flags = [compiler, "-ownership", "-enable-globals", "-no-parallel", "-cc", "gcc",
+                 "-gc", "none", "-nocache", "-path", f"{ROOT}|@vlib|@vmodules",
+                 "-no-skip-unused", "-o", executable, ROOT / "examples/top400_batch2"]
+        code, _ = run(flags, combined / "build.log")
+        linked = code == 0
+        if linked:
+            code, _ = run([executable], combined / "run.log")
+        report["combined"] = {"all_production_declarations_linked": linked,
+                              "smoke_ran": linked and code == 0,
+                              "native_adapters_invoked": False,
+                              "passed": linked and code == 0}
+        report["passed"] = report["passed"] and report["combined"]["passed"]
+    report["totals"] = {
+        "modules": len(report["modules"]),
+        "production_functions": sum(m.get("audit", {}).get("functions", 0) for m in report["modules"]),
+        "comment_tokens": sum(m.get("audit", {}).get("comments", 0) for m in report["modules"]),
+        "behavior_groups": sum(m.get("behavior_groups", 0) for m in report["modules"]),
+        "negative_ownership_fixtures": sum(m.get("negative_ownership_fixtures", 0) for m in report["modules"]),
+        "positive_ownership_fixtures": sum(m.get("positive_ownership_fixtures", 0) for m in report["modules"]),
+    }
     (OUT / "validation.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2), flush=True)
     return 0 if report["passed"] else 1

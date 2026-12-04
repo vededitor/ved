@@ -339,12 +339,26 @@ pub fn (mut states CursorAnimationStates) remove(selection_id u64) {
 	states.states.delete(selection_id)
 }
 
-pub fn (mut states CursorAnimationStates) retain(keep fn (u64) bool) {
+// An owning callable translates Rust's consumed FnMut. Implementations declare
+// Drop and destroy their captured owners in drop(), like a Rust closure's
+// generated destructor. The explicit method keeps that destruction reachable
+// when the callable is stored behind an interface.
+pub interface SelectionFilter {
+mut:
+	keep(id u64) bool
+	drop()
+}
+
+pub fn (mut states CursorAnimationStates) retain(keep SelectionFilter) {
+	mut predicate := keep
 	for id in states.states.keys() {
-		if !keep(id) {
+		if !predicate.keep(id) {
 			states.states.delete(id)
 		}
 	}
+	// Rust drops its consumed FnMut here. The intrinsic destroys the dynamic
+	// implementation and its captured owners after the final mutable borrow.
+	drop_owned(predicate)
 }
 
 pub fn (mut states CursorAnimationStates) clear() {

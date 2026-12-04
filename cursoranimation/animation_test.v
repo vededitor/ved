@@ -3,6 +3,40 @@
 module cursoranimation
 
 import math
+import sync.arc
+
+struct KeepSelection implements Drop, SelectionFilter {
+	id u64
+}
+
+fn (mut filter KeepSelection) keep(id u64) bool {
+	return filter.id == id
+}
+
+fn (mut filter KeepSelection) drop() {}
+
+struct CapturedFilter implements Drop, SelectionFilter {
+mut:
+	owner arc.Arc[int]
+	calls int
+}
+
+fn (mut filter CapturedFilter) keep(_ u64) bool {
+	assert *filter.owner.get() == 42
+	filter.calls++
+	return filter.calls == 1
+}
+
+fn (mut filter CapturedFilter) drop() {
+	filter.owner.drop()
+}
+
+fn retain_with_captured_owner(mut states CursorAnimationStates) arc.Weak[int] {
+	owner := arc.new(42)
+	weak := owner.downgrade()
+	states.retain(CapturedFilter{ owner: owner })
+	return weak
+}
 
 fn viewport() CursorViewport {
 	return new_viewport(Point{}, Bounds{Point{}, 800, 600}, DoublePoint{}, DoublePoint{}, 20, 10)
@@ -128,7 +162,7 @@ fn test_mouse_selection_inherits_an_independent_snapshot() {
 	_ = states.update(2, LogicalCursorPosition{4, 8}, Bounds{Point{80, 80}, 2, 20}, view, 200)
 	assert states.states[2].corners[0].target_position != original.corners[0].target_position
 	states.reconcile_newest_selection(u64(3))
-	states.retain(fn (id u64) bool { return id == 3 })
+	states.retain(KeepSelection{ id: 3 })
 	assert 2 !in states.states && 3 in states.states
 	states.clear()
 	assert states.states.len == 0 && states.newest_state == none
@@ -144,6 +178,16 @@ fn test_existing_newest_selection_keeps_its_own_state() {
 	states.reconcile_newest_selection(u64(2))
 	assert states.states[2].corners[0].current_position == AnimationPoint{80, 0}
 	assert states.states[1].corners[0].current_position == AnimationPoint{}
+}
+
+fn test_retention_predicate_preserves_mutable_state_and_releases_capture() {
+	mut states := new_states()
+	view := viewport()
+	_ = states.update(1, LogicalCursorPosition{}, Bounds{Point{}, 2, 20}, view, 0)
+	_ = states.update(2, LogicalCursorPosition{0, 1}, Bounds{Point{10, 0}, 2, 20}, view, 0)
+	weak := retain_with_captured_owner(mut states)
+	assert states.states.len == 1
+	assert weak.upgrade() == none
 }
 
 fn test_geometry_changes_without_cursor_motion_snap() {

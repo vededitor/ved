@@ -20,6 +20,8 @@ maps and optional remembered snapshots own their values; methods borrow them
 through `&` and `mut` receivers. Updating a map entry clones this constant-size
 snapshot before replacing it, so no reference to a map entry survives insertion.
 
+`retain` consumes a `SelectionFilter` with mutable `keep(id)` and `drop()` methods. Implementations declare `implements Drop, SelectionFilter` and destroy their captured owners in that destructor. The port consumes the callable with `drop_owned` after the final predicate call. This keeps concrete destruction reachable through the interface on the unmodified compiler. The regression checks mutable predicate state and exact expiry of a captured Arc through Weak.
+
 GPUI points, bounds and pixels have equivalent scalar value types here. The host
 supplies monotonic timestamps as u64 nanoseconds in place of `Instant`; use one
 clock consistently. No renderer is required to exercise the animation logic,
@@ -30,7 +32,7 @@ and no production algorithm is replaced by a placeholder.
 The latest unmodified V compiler at validation time was V 0.5.2,
 `d2f35cf92381fa807eb2fb89546d975ba4397d34`. Every production declaration compiles
 with `-ownership -enable-globals -no-parallel -cc gcc -gc none -no-skip-unused`.
-Eleven behavioral regression groups pass, including closed-form spring values,
+Twelve behavioral regression groups pass, including closed-form spring values,
 convergence, scroll and layout transitions, invalid input, snapshot independence,
 frame-time limits, signed-zero ordering, strict bounds intersection, active-scroll
 momentum, short-retarget momentum and retention of existing newest-selection state. A moved
