@@ -1,0 +1,8 @@
+import unifieddiff
+fn consume(hunk unifieddiff.Hunk) unifieddiff.Hunk { return hunk }
+fn main() {
+ hunk := unifieddiff.Hunk{context: 'owned'.to_owned()}
+ moved := consume(hunk)
+ println(moved.context)
+ println(hunk.context) // expected: use of moved value
+}

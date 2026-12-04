@@ -1,0 +1,323 @@
+{
+  "rank": 307,
+  "module": "unifieddiff",
+  "source_path": "crates/zeta_prompt/src/udiff.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "b757379e03b724b7d6c4c4fe73d2d3a97bed62bf",
+  "production_ranges": [
+    [
+      1,
+      792
+    ]
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 793,
+      "end_line": 1433
+    }
+  ],
+  "functions": [
+    {
+      "source_line": 11,
+      "rust": "strip_diff_path_prefix",
+      "file": "unifieddiff/patch.v",
+      "symbols": [
+        "strip_diff_path_prefix"
+      ]
+    },
+    {
+      "source_line": 56,
+      "rust": "strip_diff_metadata",
+      "file": "unifieddiff/patch.v",
+      "symbols": [
+        "strip_diff_metadata"
+      ]
+    },
+    {
+      "source_line": 87,
+      "rust": "extract_cursor_from_patch",
+      "file": "unifieddiff/patch.v",
+      "symbols": [
+        "extract_cursor_from_patch"
+      ]
+    },
+    {
+      "source_line": 125,
+      "rust": "find_context_candidates",
+      "file": "unifieddiff/patch.v",
+      "symbols": [
+        "find_context_candidates"
+      ]
+    },
+    {
+      "source_line": 185,
+      "rust": "disambiguate_by_line_number",
+      "file": "unifieddiff/patch.v",
+      "symbols": [
+        "disambiguate_by_line_number"
+      ]
+    },
+    {
+      "source_line": 205,
+      "rust": "unified_diff_with_context",
+      "file": "unifieddiff/builder.v",
+      "symbols": [
+        "unified_diff_with_context"
+      ]
+    },
+    {
+      "source_line": 242,
+      "rust": "new",
+      "file": "unifieddiff/builder.v",
+      "symbols": [
+        "new_offset_unified_diff_builder"
+      ]
+    },
+    {
+      "source_line": 265,
+      "rust": "print_tokens",
+      "file": "unifieddiff/builder.v",
+      "symbols": [
+        "print_tokens"
+      ]
+    },
+    {
+      "source_line": 271,
+      "rust": "flush",
+      "file": "unifieddiff/builder.v",
+      "symbols": [
+        "flush"
+      ]
+    },
+    {
+      "source_line": 294,
+      "rust": "update_pos",
+      "file": "unifieddiff/builder.v",
+      "symbols": [
+        "update_pos"
+      ]
+    },
+    {
+      "source_line": 304,
+      "rust": "process_change",
+      "file": "unifieddiff/builder.v",
+      "symbols": [
+        "process_change"
+      ]
+    },
+    {
+      "source_line": 324,
+      "rust": "finish",
+      "file": "unifieddiff/builder.v",
+      "symbols": [
+        "finish"
+      ]
+    },
+    {
+      "source_line": 330,
+      "rust": "encode_cursor_in_patch",
+      "file": "unifieddiff/patch.v",
+      "symbols": [
+        "encode_cursor_in_patch"
+      ]
+    },
+    {
+      "source_line": 376,
+      "rust": "apply_diff_to_string",
+      "file": "unifieddiff/patch.v",
+      "symbols": [
+        "apply_diff_to_string"
+      ]
+    },
+    {
+      "source_line": 380,
+      "rust": "apply_diff_to_string_with_hunk_offset",
+      "file": "unifieddiff/patch.v",
+      "symbols": [
+        "apply_diff_to_string_with_hunk_offset"
+      ]
+    },
+    {
+      "source_line": 485,
+      "rust": "is_empty",
+      "file": "unifieddiff/types.v",
+      "symbols": [
+        "is_empty"
+      ]
+    },
+    {
+      "source_line": 497,
+      "rust": "new",
+      "file": "unifieddiff/parser.v",
+      "symbols": [
+        "new_diff_parser"
+      ]
+    },
+    {
+      "source_line": 511,
+      "rust": "next",
+      "file": "unifieddiff/parser.v",
+      "symbols": [
+        "next"
+      ]
+    },
+    {
+      "source_line": 676,
+      "rust": "parse",
+      "file": "unifieddiff/types.v",
+      "symbols": [
+        "parse_diff_line"
+      ]
+    },
+    {
+      "source_line": 680,
+      "rust": "try_parse",
+      "file": "unifieddiff/types.v",
+      "symbols": [
+        "try_parse_diff_line"
+      ]
+    },
+    {
+      "source_line": 722,
+      "rust": "fmt",
+      "file": "unifieddiff/types.v",
+      "symbols": [
+        "to_string"
+      ]
+    },
+    {
+      "source_line": 746,
+      "rust": "parse_header_path",
+      "file": "unifieddiff/types.v",
+      "symbols": [
+        "parse_header_path"
+      ]
+    },
+    {
+      "source_line": 783,
+      "rust": "eat_required_whitespace",
+      "file": "unifieddiff/types.v",
+      "symbols": [
+        "eat_required_whitespace"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 56,
+      "text": "/// Strip unnecessary git metadata lines from a diff, keeping only the lines"
+    },
+    {
+      "source_line": 57,
+      "text": "/// needed for patch application: path headers (--- and +++), hunk headers (@@),"
+    },
+    {
+      "source_line": 58,
+      "text": "/// and content lines (+, -, space)."
+    },
+    {
+      "source_line": 65,
+      "text": "// Keep path headers, hunk headers, and content lines"
+    },
+    {
+      "source_line": 76,
+      "text": "// Skip garbage lines (diff --git, index, etc.)"
+    },
+    {
+      "source_line": 87,
+      "text": "/// Extract cursor offset from a patch and return `(clean_patch, cursor_offset)`."
+    },
+    {
+      "source_line": 125,
+      "text": "/// Find all byte offsets where `hunk.context` occurs as a substring of `text`."
+    },
+    {
+      "source_line": 126,
+      "text": "///"
+    },
+    {
+      "source_line": 127,
+      "text": "/// If no exact matches are found and the context ends with `'\\n'` but `text`"
+    },
+    {
+      "source_line": 128,
+      "text": "/// does not, retries without the trailing newline, accepting only a match at"
+    },
+    {
+      "source_line": 129,
+      "text": "/// the very end of `text`. When this fallback fires, the hunk's context is"
+    },
+    {
+      "source_line": 130,
+      "text": "/// trimmed and its edit ranges are clamped so that downstream code doesn't"
+    },
+    {
+      "source_line": 131,
+      "text": "/// index past the end of the matched region. This handles diffs that are"
+    },
+    {
+      "source_line": 132,
+      "text": "/// missing a `\\ No newline at end of file` marker: the parser always appends"
+    },
+    {
+      "source_line": 133,
+      "text": "/// `'\\n'` via `writeln!`, so the context can have a trailing newline that"
+    },
+    {
+      "source_line": 134,
+      "text": "/// doesn't exist in the source text."
+    },
+    {
+      "source_line": 163,
+      "text": "// The replacement text was also written with a"
+    },
+    {
+      "source_line": 164,
+      "text": "// trailing '\\n' that corresponds to the phantom"
+    },
+    {
+      "source_line": 165,
+      "text": "// newline we just removed from the context."
+    },
+    {
+      "source_line": 174,
+      "text": "// Restore if fallback didn't help either."
+    },
+    {
+      "source_line": 185,
+      "text": "/// Given multiple candidate offsets where context matches, use line numbers to disambiguate."
+    },
+    {
+      "source_line": 186,
+      "text": "/// Returns the offset that matches the expected line, or None if no match or no line number available."
+    },
+    {
+      "source_line": 212,
+      "text": "// The builder appends its own line terminators, so tokenize without them."
+    },
+    {
+      "source_line": 380,
+      "text": "/// Applies a diff to a string and returns the result along with the offset where"
+    },
+    {
+      "source_line": 381,
+      "text": "/// the first hunk's context matched in the original text. This offset can be used"
+    },
+    {
+      "source_line": 382,
+      "text": "/// to adjust cursor positions that are relative to the hunk's content."
+    },
+    {
+      "source_line": 622,
+      "text": "// Remove trailing newline from the last addition"
+    },
+    {
+      "source_line": 628,
+      "text": "// Remove trailing newline from context (which includes the deletion)"
+    },
+    {
+      "source_line": 635,
+      "text": "// Remove trailing newline from context"
+    }
+  ]
+}

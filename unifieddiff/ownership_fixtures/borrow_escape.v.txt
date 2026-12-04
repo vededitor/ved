@@ -1,0 +1,11 @@
+import unifieddiff
+fn escaped['a](fallback &'a string) unifieddiff.DiffParser['a] {
+ _ = fallback
+ source := '--- a/f\n+++ b/f\n'.to_owned()
+ return unifieddiff.new_diff_parser(&source) // expected: cannot return reference to local storage
+}
+fn main() {
+ live := 'live'.to_owned()
+ parser := escaped(&live)
+ println(parser)
+}

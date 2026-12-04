@@ -1,0 +1,9 @@
+import unifieddiff
+fn main() {
+ before := ['a']
+ after := ['b']
+ mut builder := unifieddiff.new_offset_unified_diff_builder(&before, &after, 0, 0, 1)
+ text := builder.finish()
+ println(text)
+ builder.flush() // expected: use of moved value
+}

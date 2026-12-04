@@ -1,0 +1,15 @@
+# Unified diff processing (top400 rank 307)
+
+The source is `crates/zeta_prompt/src/udiff.rs` at Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`.
+
+All 23 production functions are implemented: path and metadata stripping, cursor extraction/insertion, context matching and phantom-newline fallback, line-number disambiguation, offset/context diff rendering, patch application with first-hunk offsets, streaming diff events, no-newline handling, path escape/quote parsing, and all line variants. The source's inline tests are excluded from production; 29 production comment tokens are preserved with source locations.
+
+`DiffParser['a]` borrows the input string with an explicit apostrophe lifetime. `OffsetUnifiedDiffBuilder['a]` borrows its before/after line arrays and `finish()` consumes its owner. `CowText['a]` retains the source borrow on the unchanged path; rewrites own a new string. Patch, hunk, edit and event payloads are owners. Query receivers borrow; explicit clones create independent payloads where the V translation returns records or resets a mutable accumulator. Parser events own path copies instead of retaining a Rust Cow view into the parser input. A borrowed `get_event()` accessor clones optional payloads to accommodate the current compiler's optional-owner extraction rules.
+
+V represents Rust `Result<Option<DiffEvent>>` as `!ParserStep`, where `ParserStep.event` is optional. String-buffer writes cannot fail in V; the parser retains its fallible interface and patch application still reports unresolved context and invalid ranges. Context candidate searches are non-overlapping and use UTF-8 boundaries for an empty pattern. Cursor positions are byte offsets; insertion inside a UTF-8 code point is ignored like Rust's checked slices.
+
+The missing `imara_diff` dependency has a typed `LineDiffAdapter` contract. The default `line_diff_adapter` supplies an exact LCS edit script, so generated output remains a valid minimal line diff and the entire source builder works. It is a compilable substitute for Histogram, not a claim to reproduce Histogram's match choices on repeated/ambiguous lines. Time and memory are O(before_lines × after_lines). `unified_diff_with_context_using` accepts the native Histogram adapter when available; offset, context merging, rendering and patch application remain unchanged.
+
+Validation uses the unmodified latest V compiler: `TMPDIR="$PWD/build/tmp" build/toolchain/v/v -ownership -no-skip-unused -cc gcc -gc none unifieddiff/patch_test.v`. The compiler revision, behavioral checks, and ownership rejection outcomes are recorded in the batch validation report.
+
+All 11 behavioral groups pass with unmodified V 0.5.2 revision `10f53cd38904cc5eb2ff11ca76832c90cccb1443`. Three negative fixtures reject parser escape from a local input owner, hunk reuse after transfer, and builder reuse after consuming finish. The parser constructor returns its aggregate directly, preserving source-lifetime provenance through V inference. Unicode-separated hunk tokens are accepted while the source-specific ASCII-only header whitespace rule remains ASCII-only.

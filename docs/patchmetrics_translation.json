@@ -1,0 +1,491 @@
+{
+  "rank": 323,
+  "module": "patchmetrics",
+  "source_path": "crates/edit_prediction_metrics/src/patch_metrics.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "523f1d91277fc3fca7205fc39c7291f19a60991d",
+  "production_ranges": [
+    [
+      1,
+      718
+    ],
+    [
+      894,
+      894
+    ]
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 719,
+      "end_line": 893
+    },
+    {
+      "start_line": 895,
+      "end_line": 1356
+    }
+  ],
+  "functions": [
+    {
+      "source_line": 24,
+      "rust": "from_counts",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "from_counts"
+      ]
+    },
+    {
+      "source_line": 52,
+      "rust": "accumulate",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "accumulate"
+      ]
+    },
+    {
+      "source_line": 58,
+      "rust": "precision",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "precision"
+      ]
+    },
+    {
+      "source_line": 66,
+      "rust": "recall",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "recall"
+      ]
+    },
+    {
+      "source_line": 74,
+      "rust": "f1",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "f1"
+      ]
+    },
+    {
+      "source_line": 102,
+      "rust": "delta_chr_f_beta",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "delta_chr_f_beta"
+      ]
+    },
+    {
+      "source_line": 115,
+      "rust": "delta_chr_f",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "delta_chr_f"
+      ]
+    },
+    {
+      "source_line": 250,
+      "rust": "filter_whitespace_chars",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "filter_whitespace_chars"
+      ]
+    },
+    {
+      "source_line": 259,
+      "rust": "collapse_whitespace",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "collapse_whitespace"
+      ]
+    },
+    {
+      "source_line": 283,
+      "rust": "extract_changed_regions",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "extract_changed_regions"
+      ]
+    },
+    {
+      "source_line": 335,
+      "rust": "count_ngrams_from_chars",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "count_ngrams_from_chars"
+      ]
+    },
+    {
+      "source_line": 352,
+      "rust": "chr_f_ngram_counts",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "chr_f_ngram_counts"
+      ]
+    },
+    {
+      "source_line": 369,
+      "rust": "compute_ngram_delta",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "compute_ngram_delta"
+      ]
+    },
+    {
+      "source_line": 386,
+      "rust": "ngram_delta_to_counts",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "ngram_delta_to_counts"
+      ]
+    },
+    {
+      "source_line": 405,
+      "rust": "count_ngrams",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "count_ngrams"
+      ]
+    },
+    {
+      "source_line": 417,
+      "rust": "braces_disbalance",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "braces_disbalance"
+      ]
+    },
+    {
+      "source_line": 435,
+      "rust": "extract_changed_lines_from_diff",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "extract_changed_lines_from_diff"
+      ]
+    },
+    {
+      "source_line": 463,
+      "rust": "exact_lines_match",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "exact_lines_match"
+      ]
+    },
+    {
+      "source_line": 472,
+      "rust": "has_isolated_whitespace_changes",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "has_isolated_whitespace_changes"
+      ]
+    },
+    {
+      "source_line": 517,
+      "rust": "is_whitespace_change_isolated",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "is_whitespace_change_isolated"
+      ]
+    },
+    {
+      "source_line": 545,
+      "rust": "is_editable_region_correct",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "is_editable_region_correct"
+      ]
+    },
+    {
+      "source_line": 573,
+      "rust": "count_patch_token_changes",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "count_patch_token_changes"
+      ]
+    },
+    {
+      "source_line": 666,
+      "rust": "diff_tokens",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "diff_tokens"
+      ]
+    },
+    {
+      "source_line": 689,
+      "rust": "reconstruct_texts_from_diff",
+      "file": "patchmetrics/metrics.v",
+      "symbols": [
+        "reconstruct_texts_from_diff"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 13,
+      "text": "/// Context characters needed on each side of a change to capture all affected n-grams"
+    },
+    {
+      "source_line": 86,
+      "text": "/// Preserve whitespace as-is"
+    },
+    {
+      "source_line": 90,
+      "text": "/// Ignore all whitespace differences"
+    },
+    {
+      "source_line": 94,
+      "text": "/// Collapse whitespace into single spaces"
+    },
+    {
+      "source_line": 115,
+      "text": "/// Computes delta-chrF metrics that compare two sets of edits."
+    },
+    {
+      "source_line": 116,
+      "text": "///"
+    },
+    {
+      "source_line": 117,
+      "text": "/// This metric works by:"
+    },
+    {
+      "source_line": 118,
+      "text": "/// 1. Computing n-gram count differences (deltas) between original\u2192expected and original\u2192actual"
+    },
+    {
+      "source_line": 119,
+      "text": "/// 2. Comparing these deltas to measure how well actual edits match expected edits"
+    },
+    {
+      "source_line": 120,
+      "text": "///"
+    },
+    {
+      "source_line": 121,
+      "text": "/// Returns a score from 0.0 to 100.0, where 100.0 means the actual edits perfectly match"
+    },
+    {
+      "source_line": 122,
+      "text": "/// the expected edits."
+    },
+    {
+      "source_line": 138,
+      "text": "// Find the changed regions between original\u2192expected and original\u2192actual"
+    },
+    {
+      "source_line": 139,
+      "text": "// We only need to compute n-grams on these regions (plus context for boundary n-grams)"
+    },
+    {
+      "source_line": 190,
+      "text": "/// Reference implementation of delta-chrF metrics (original, non-optimized version)."
+    },
+    {
+      "source_line": 191,
+      "text": "/// Used for testing that the optimized version produces identical results."
+    },
+    {
+      "source_line": 250,
+      "text": "/// Filter whitespace from a string and return as Vec<char>"
+    },
+    {
+      "source_line": 259,
+      "text": "/// Collapse whitespace into single spaces."
+    },
+    {
+      "source_line": 260,
+      "text": "/// Newlines and spaces are collapsed separately."
+    },
+    {
+      "source_line": 283,
+      "text": "/// Extract only the changed regions between two texts, with context for n-gram boundaries."
+    },
+    {
+      "source_line": 284,
+      "text": "///"
+    },
+    {
+      "source_line": 285,
+      "text": "/// Returns (original_affected_region, modified_affected_region) as Vec<char>."
+    },
+    {
+      "source_line": 286,
+      "text": "///"
+    },
+    {
+      "source_line": 287,
+      "text": "/// The key insight: when computing n-gram delta between two nearly-identical texts,"
+    },
+    {
+      "source_line": 288,
+      "text": "/// n-grams from unchanged regions cancel out. We only need to process:"
+    },
+    {
+      "source_line": 289,
+      "text": "/// 1. The changed content itself"
+    },
+    {
+      "source_line": 290,
+      "text": "/// 2. CONTEXT_CHARS (n-1) characters before and after, to capture boundary-crossing n-grams"
+    },
+    {
+      "source_line": 292,
+      "text": "// Find longest common prefix"
+    },
+    {
+      "source_line": 299,
+      "text": "// Find longest common suffix (that doesn't overlap with prefix)"
+    },
+    {
+      "source_line": 312,
+      "text": "// Calculate the changed region boundaries"
+    },
+    {
+      "source_line": 318,
+      "text": "// If there's no actual change, return empty regions"
+    },
+    {
+      "source_line": 323,
+      "text": "// Expand to include context for n-gram boundaries"
+    },
+    {
+      "source_line": 335,
+      "text": "/// Count n-grams directly from a char slice (avoids String allocation for the full text)"
+    },
+    {
+      "source_line": 386,
+      "text": "/// Convert negative counts to special deletion tokens."
+    },
+    {
+      "source_line": 387,
+      "text": "/// For example, if expected delta is {\"foo\": -1} and actual delta is {\"bar\": -1},"
+    },
+    {
+      "source_line": 388,
+      "text": "/// we convert it to {\"\u00acfoo\": +1} and {\"\u00acbar\": +1}. This way _not_ deleting \"foo\""
+    },
+    {
+      "source_line": 389,
+      "text": "/// will result in a false negative, and mistakenly deleting \"bar\" will result in a false positive."
+    },
+    {
+      "source_line": 435,
+      "text": "/// Extracts changed lines from a unified diff string."
+    },
+    {
+      "source_line": 436,
+      "text": "/// Returns a bag (multiset) of lines that were added (+) or removed (-)."
+    },
+    {
+      "source_line": 437,
+      "text": "/// The +/- prefix is included in the line to distinguish additions from deletions."
+    },
+    {
+      "source_line": 442,
+      "text": "// Skip file headers (--- and +++)"
+    },
+    {
+      "source_line": 446,
+      "text": "// Skip hunk headers (@@)"
+    },
+    {
+      "source_line": 450,
+      "text": "// Skip diff header lines (diff --git, index, etc.)"
+    },
+    {
+      "source_line": 454,
+      "text": "// Include added and removed lines (with their prefix)"
+    },
+    {
+      "source_line": 463,
+      "text": "/// Computes exact lines match metrics between expected and actual patches."
+    },
+    {
+      "source_line": 464,
+      "text": "/// Treats changed lines as a bag (multiset) - order is discarded but count matters."
+    },
+    {
+      "source_line": 465,
+      "text": "/// Returns ClassificationMetrics with TP/FP/FN counts."
+    },
+    {
+      "source_line": 472,
+      "text": "/// Returns whether the patch contains any isolated whitespace-only changes."
+    },
+    {
+      "source_line": 473,
+      "text": "///"
+    },
+    {
+      "source_line": 474,
+      "text": "/// A whitespace-only change is an added or deleted line whose content is empty or"
+    },
+    {
+      "source_line": 475,
+      "text": "/// contains only whitespace. It is \"isolated\" when it is not adjacent to any"
+    },
+    {
+      "source_line": 476,
+      "text": "/// substantive (non-whitespace) change within the same contiguous change group."
+    },
+    {
+      "source_line": 518,
+      "text": "// Look backward for a non-whitespace change before hitting a context line"
+    },
+    {
+      "source_line": 530,
+      "text": "// Look forward for a non-whitespace change before hitting a context line"
+    },
+    {
+      "source_line": 545,
+      "text": "/// A simple proxy for whether the prediction respects editable region."
+    },
+    {
+      "source_line": 547,
+      "text": "// A typical sign of a wrong editable region: a bunch of lines deletion"
+    },
+    {
+      "source_line": 548,
+      "text": "// at the beginning or end of the patch."
+    },
+    {
+      "source_line": 573,
+      "text": "/// Counts the number of inserted and deleted tokens in a unified diff patch."
+    },
+    {
+      "source_line": 574,
+      "text": "///"
+    },
+    {
+      "source_line": 575,
+      "text": "/// Tokens are words and whitespace sequences (as defined by `word_diff::tokenize`)."
+    },
+    {
+      "source_line": 576,
+      "text": "/// Within each hunk, the old (`-`) and new (`+`) lines are compared at the token level"
+    },
+    {
+      "source_line": 577,
+      "text": "/// using an LCS-based diff, so modified lines only count the actually changed tokens"
+    },
+    {
+      "source_line": 578,
+      "text": "/// rather than the entire line."
+    },
+    {
+      "source_line": 689,
+      "text": "/// Reconstruct old and new text from a unified diff."
+    },
+    {
+      "source_line": 690,
+      "text": "///"
+    },
+    {
+      "source_line": 691,
+      "text": "/// Context and deletion lines form the old text; context and addition"
+    },
+    {
+      "source_line": 692,
+      "text": "/// lines form the new text. Returns `(old_text, new_text)`."
+    }
+  ]
+}

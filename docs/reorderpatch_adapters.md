@@ -10,4 +10,6 @@ The source comment ledger preserves each production comment with its source loca
 
 Validation command: `TMPDIR="$PWD/build/tmp" build/toolchain/v/v -ownership -no-skip-unused reorderpatch/patch_test.v`.
 
-Validated with unmodified V 0.5.2 at `10f53cd38904cc5eb2ff11ca76832c90cccb1443`: all nine behavioral groups and every declaration compile/run with `-ownership -no-skip-unused -cc gcc -gc none`. Parsing keeps independent header/hunk locals and explicitly clones each completed hunk before resetting its accumulator. This preserves value independence on the current ownership compiler.
+Validated with unmodified V 0.5.2 at `10f53cd38904cc5eb2ff11ca76832c90cccb1443`: all ten behavioral groups and every declaration compile/run with `-ownership -no-skip-unused -cc gcc -gc none`. Parsing keeps independent header/hunk locals and explicitly clones each completed hunk before resetting its accumulator. This preserves value independence on the current ownership compiler.
+
+Unicode White_Space is handled explicitly for Rust trim, trim_end and split_whitespace behavior; NBSP and EM SPACE header/order regressions pass. The Rust-specific helper does not use V ASCII-only fields/trim_space.

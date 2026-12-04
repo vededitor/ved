@@ -1,0 +1,9 @@
+import patchmetrics
+fn consume(counts patchmetrics.Counts) patchmetrics.Counts { return counts }
+fn main() {
+ text := 'abc'
+ counts := patchmetrics.count_ngrams(&text, 1)
+ moved := consume(counts)
+ println(moved.len())
+ println(counts.len()) // expected: use of moved value
+}
