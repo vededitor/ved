@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+module main
+import linelayout
+fn leak() &[]linelayout.ShapedRun {
+    layout := linelayout.default_wrapped_layout()
+    return layout.runs() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().len) }

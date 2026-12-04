@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import bracketranges
+fn escaped['a](fallback &'a string) &'a string {
+	_ = fallback
+	snapshot := bracketranges.new_snapshot(bracketranges.SnapshotData{text: '()'})
+	return snapshot.text() // expected: cannot return a reference to local storage
+}
+fn main() {
+	fallback := 'caller'
+	println(*escaped(&fallback))
+}

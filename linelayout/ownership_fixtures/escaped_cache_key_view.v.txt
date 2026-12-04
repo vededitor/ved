@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+module main
+import linelayout
+fn leak['a]() linelayout.CacheKeyRef['a] {
+    key := linelayout.CacheKey{text: linelayout.shared_text('owned'), runs: []linelayout.FontRun{}}
+    return key.as_cache_key_ref() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().font_size) }

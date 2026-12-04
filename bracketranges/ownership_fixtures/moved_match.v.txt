@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import bracketranges
+fn main() {
+	value := bracketranges.BracketMatch{open_range: bracketranges.ByteRange{end: 1}, close_range: bracketranges.ByteRange{start: 1, end: 2}}
+	pair := value.bracket_ranges()
+	println(pair.close.end)
+	println(value.open_range.start) // expected: use of moved value
+}

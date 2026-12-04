@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+module main
+import linelayout
+fn consume(boundaries linelayout.WrapBoundaries) { drop_owned(boundaries) }
+fn main() {
+    boundaries := linelayout.WrapBoundaries{values: [linelayout.WrapBoundary{}]}
+    consume(boundaries)
+    println(boundaries.values.len) // expected: use of moved value
+}

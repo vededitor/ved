@@ -5,7 +5,7 @@ import encoding.utf8
 
 // Explicit destruction also makes every borrowed view retain its chunk owner.
 pub fn (mut chunk Chunk) drop() {
-	drop_owned(chunk.text)
+	chunk.text = ''
 }
 
 pub fn (chunk &'a Chunk) text['a]() &'a string {

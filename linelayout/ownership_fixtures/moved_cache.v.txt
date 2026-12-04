@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+module main
+import linelayout
+import sync.arc
+fn consume(cache linelayout.LineLayoutCache) { drop_owned(cache) }
+fn main() {
+    mut cache := linelayout.new_cache(arc.new(linelayout.PlatformTextSystem{}), linelayout.font_generation(0))
+    consume(cache)
+    println(cache.layout_index()) // expected: use of moved value
+}

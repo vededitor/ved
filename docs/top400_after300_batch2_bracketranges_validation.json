@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "validator_sha256": "5c700e13450f61eaa1b36b8c99d79d01b32167abb2d9320f5058fc69787dcabc",
+  "compiler": {
+    "version": "V 0.5.2 bad3f65",
+    "revision": "bad3f65fc0ab2d9702967f16ee2c678564bf67c3",
+    "upstream_modified": false,
+    "executable_sha256": "2b0ca435884dfac275d84d08f3f919c2283131f5b7f98c3e1fd7814c8e030522",
+    "ownership_executable_sha256": "d3e3076bc3c717453ff51bf6d7a8a2f34ac215e1fd927552d43a2be6c1818d12"
+  },
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "flags": [
+    "-ownership",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 394,
+        "module": "bracketranges",
+        "source_path": "crates/language/src/buffer/bracket_ranges.rs",
+        "source_blob": "d4e257d2ffd9d43954708e4c813ea8e4499e15bb",
+        "production_functions": 27,
+        "production_comment_tokens": 86,
+        "passed": true
+      }
+    ],
+    "production_functions": 27,
+    "production_comment_tokens": 86,
+    "passed": true
+  },
+  "modules": [
+    {
+      "rank": 394,
+      "module": "bracketranges",
+      "source_path": "crates/language/src/buffer/bracket_ranges.rs",
+      "source_blob": "d4e257d2ffd9d43954708e4c813ea8e4499e15bb",
+      "production_functions": 27,
+      "production_comment_tokens": 86,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "bracketranges/behavior_test.v",
+          "behavior_groups": 14,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "bracketranges/ownership_fixtures/escaped_text.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch2/bracketranges_escaped_text.v:7:9: error: cannot return a reference to local storage `snapshot`",
+          "passed": true
+        },
+        {
+          "fixture": "bracketranges/ownership_fixtures/moved_match.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch2/bracketranges_moved_match.v:8:10: error: use of moved value: `value`; move occurs because `value` has type `bracketranges.BracketMatch`, which does not implement `Copy`; value moved into function `bracketranges.BracketMatch.bracket_ranges`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "bracketranges/ownership_fixtures/moved_matches.v.txt",
+          "line": 9,
+          "diagnostic": "build/top400_after300_batch2/bracketranges_moved_matches.v:9:10: error: use of moved value: `matches`; move occurs because `matches` has type `bracketranges.BracketMatches`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "bracketranges/ownership_fixtures/moved_snapshot.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch2/bracketranges_moved_snapshot.v:8:11: error: use of moved value: `snapshot`; move occurs because `snapshot` has type `bracketranges.BufferSnapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "behavior_groups": 14
+    }
+  ],
+  "fingerprints": {
+    "bracketranges/adapters.v": "79638f93a8189612b4cc54a457ea395926794da9195eb66e7736a3d76e4ac838",
+    "bracketranges/behavior_test.v": "1cca638d57b168ead966c945acc3a0e51278b78a5268cd07f9d8e0a7210ed073",
+    "bracketranges/color.v": "93e368a1eb2f2f3a803cba47e93a7dbf1adaafbc1f344feb5730eca2a3de0895",
+    "bracketranges/ownership_fixtures/escaped_text.v.txt": "101d01492c96a5ec7b96765a72f7f15a1f3ad463547c603a9a8a87ddff7c73df",
+    "bracketranges/ownership_fixtures/moved_match.v.txt": "97d00ea4fedae2ff7a6814fc714b865e8a617c049138735948fefd79dce87e21",
+    "bracketranges/ownership_fixtures/moved_matches.v.txt": "1897f7953e9e555cda68bc5ca540388136eec29691efafd36be6c45bbf1bdc00",
+    "bracketranges/ownership_fixtures/moved_snapshot.v.txt": "3655e554ae5cace65557aa12f87c2f2c233c3cb42af21111168d63f719b224d9",
+    "bracketranges/query.v": "f8598e84ba17a8e7cc6687ff06cb187f8b6c18bdd416aab4f5954d3c6036813d",
+    "bracketranges/ranges.v": "462601c60fbe3a9aee6d34dcb10b6aea1f8abc6c034f32e058572598c8277357",
+    "bracketranges/recovery.v": "78e51141f59805df42cd7f06aa5b9b135fadcfed0927e3bf81cb00aab2d07ab3",
+    "bracketranges/repair.v": "f76b254865c0b3eba4b49f15297a93ec4482c89b4613e1079b33f01f4c783834",
+    "bracketranges/source_comments.v": "e073d75af6d6114143eab5068b0b0cb5663366cc9941dd98e9a5be1cd7a18569",
+    "bracketranges/types.v": "3fd059773b21123c805c05f5d15cb0d3d277794380f0daefd3662a528327fe97"
+  },
+  "behavior_groups": 14,
+  "ownership_rejections": 4,
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "elapsed_seconds": 41.773
+}

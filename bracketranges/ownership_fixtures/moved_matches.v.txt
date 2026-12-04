@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import bracketranges
+fn consume(value bracketranges.BracketMatches) { _ = value }
+fn main() {
+	snapshot := bracketranges.new_snapshot(bracketranges.SnapshotData{text: '()'})
+	matches := snapshot.all_bracket_ranges(bracketranges.ByteRange{end: 2})
+	consume(matches)
+	println(matches.entries.len) // expected: use of moved value
+}

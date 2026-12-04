@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "validator_sha256": "5c700e13450f61eaa1b36b8c99d79d01b32167abb2d9320f5058fc69787dcabc",
+  "compiler": {
+    "version": "V 0.5.2 bad3f65",
+    "revision": "bad3f65fc0ab2d9702967f16ee2c678564bf67c3",
+    "upstream_modified": false,
+    "executable_sha256": "2b0ca435884dfac275d84d08f3f919c2283131f5b7f98c3e1fd7814c8e030522",
+    "ownership_executable_sha256": "d3e3076bc3c717453ff51bf6d7a8a2f34ac215e1fd927552d43a2be6c1818d12"
+  },
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "flags": [
+    "-ownership",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 377,
+        "module": "linelayout",
+        "source_path": "crates/gpui/src/text_system/line_layout.rs",
+        "source_blob": "1b9ccc4d89f46d621ab16bdf2aae5dd5c029e0cc",
+        "production_functions": 36,
+        "production_comment_tokens": 74,
+        "passed": true
+      }
+    ],
+    "production_functions": 36,
+    "production_comment_tokens": 74,
+    "passed": true
+  },
+  "modules": [
+    {
+      "rank": 377,
+      "module": "linelayout",
+      "source_path": "crates/gpui/src/text_system/line_layout.rs",
+      "source_blob": "1b9ccc4d89f46d621ab16bdf2aae5dd5c029e0cc",
+      "production_functions": 36,
+      "production_comment_tokens": 74,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "linelayout/behavior_test.v",
+          "behavior_groups": 16,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "linelayout/ownership_fixtures/escaped_cache_key_view.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch2/linelayout_escaped_cache_key_view.v:6:12: error: cannot return a reference to local storage `key`",
+          "passed": true
+        },
+        {
+          "fixture": "linelayout/ownership_fixtures/escaped_wrapped_runs.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch2/linelayout_escaped_wrapped_runs.v:6:12: error: cannot return a reference to local storage `layout`",
+          "passed": true
+        },
+        {
+          "fixture": "linelayout/ownership_fixtures/moved_boundaries.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch2/linelayout_moved_boundaries.v:8:13: error: use of moved value: `boundaries`; move occurs because `boundaries` has type `linelayout.WrapBoundaries`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "linelayout/ownership_fixtures/moved_cache.v.txt",
+          "line": 9,
+          "diagnostic": "build/top400_after300_batch2/linelayout_moved_cache.v:9:13: error: use of moved value: `cache`; move occurs because `cache` has type `linelayout.LineLayoutCache`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "behavior_groups": 16
+    }
+  ],
+  "fingerprints": {
+    "linelayout/behavior_test.v": "b6d6ce8836034ca918a04bc8cf1b5a8843e2c481200e38b6c9c8fd98155ffbcd",
+    "linelayout/cache.v": "9a015ddcf58be65eaaa0e1712850d5ecb207fe4e169d320fb6451ea53aa13438",
+    "linelayout/cache_key.v": "23906e96969b17acf238ff1b79d48d5409035f9a5fdc1cd802962a0c3712e64b",
+    "linelayout/cache_map.v": "49c0d3f6cbaf30848ae61cc0394f4b7a7a6184dc7baa0fc0be227859ee8b36d7",
+    "linelayout/line.v": "becbd1a0f44708039609ee450fcc2c47704955d63f8df670551b03a8b0f91dae",
+    "linelayout/ownership_fixtures/escaped_cache_key_view.v.txt": "355aee4e7fd435e78bbd1235bad784f9bd3aa93548536f0c3ff60962c86f47b3",
+    "linelayout/ownership_fixtures/escaped_wrapped_runs.v.txt": "d6327385845532794409d080495f016a86e3d2d5ddf768c33c78b5d9225d4959",
+    "linelayout/ownership_fixtures/moved_boundaries.v.txt": "45ab2be871db97758b64447daad7087d043ac8bfb4d79011a7f700d68837c29d",
+    "linelayout/ownership_fixtures/moved_cache.v.txt": "be93f0e90874fc47433ddf9fe462c64460a8c6b014e9b2d2fe11607a1fda663b",
+    "linelayout/pixels.v": "3034ac123f5166c05f6558dca4dd374a8f194055d0c3bebefdbb6d4a78b3fc3d",
+    "linelayout/source_comments.v": "685da00231205f042a8f87730c2cc0836cfc2c813023aa81680d04efe8fe18da",
+    "linelayout/types.v": "6b1b60342a8f9c26e106b417d964ce6318aeced5214613e0de39f98cd852c869",
+    "linelayout/wrap.v": "6d0a5e7641ce8b04e593fd224102892208d5b45441d9bc6cafdca5b9d1174374",
+    "linelayout/wrapped.v": "a945bc73a3699c6a7c0f7feed801437ca544287aedbcb8bdf1c6eb364225f6e0"
+  },
+  "behavior_groups": 16,
+  "ownership_rejections": 4,
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "elapsed_seconds": 62.17,
+  "receipt_scope": "Module result extracted from a shared validator run; elapsed_seconds is the complete original run.",
+  "original_report_sha256": "6200dbc5353ad0287264bf54df8ddb20d5d6100694c83f2ca3d539559416e70d"
+}

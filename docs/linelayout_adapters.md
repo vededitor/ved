@@ -1,0 +1,31 @@
+# Line layout translation
+
+`linelayout/` translates rank 377, `crates/gpui/src/text_system/line_layout.rs`, from Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`. The production range is lines 1–886. All 36 production function declarations/bodies and 74 production comment tokens are mapped in `linelayout_translation.json`; the test-only helper and the inline Rust test module at 887–1164 are excluded from that inventory. The V tests reproduce the source's shaping-independent cases and add ownership, cache, geometry, and generation tests. The source and this translation are Apache-2.0; see `LICENSES/Apache-2.0.txt`.
+
+## Implemented behavior
+
+The module implements glyph/index lookup, nearest character boundaries, font lookup, run-preserving layout splitting, cluster-preserving wrapping, RTL segment transitions, clamping, wrapped coordinate conversion, and force-width alignment of base and combining glyphs. The frame cache implements current-frame hits, previous-frame promotion, captured layout ranges, truncation, retention of externally held layouts, wrapped-before-unwrapped eviction, and font-generation invalidation. Cache equality and hashing cover text, font size, font runs, wrap width, maximum lines, and force width.
+
+`WrappedLineLayout.width` and every comparison involving GPUI `Pixels` use the source's numeric comparison with IEEE total ordering for otherwise unordered NaN values. This adapter was checked against `crates/gpui/src/geometry.rs` at the same pinned revision. Signed zeros compare equally and hash identically. Byte offsets are nonnegative V `int` values; `f32` retains the source's pixel arithmetic. Position conversion reproduces Rust's saturating float-to-unsigned conversion: negative and NaN rows become zero; rows beyond the representable collection range return `Err(0)` without an invalid C float-to-integer cast. `IndexResult.inside` distinguishes Rust `Ok(index)` from `Err(index)`.
+
+## External boundaries
+
+`PlatformTextSystem.shape` is the typed boundary for the sibling/native text shaper. It borrows UTF-8 text and font runs and returns an owned `LineLayout`. `PlatformTextSystem.line_breaks` supplies the sibling `LineWrapper::break_indices`/ICU result as owned `BreakIndices`; offsets must follow that provider's ascending UTF-8-byte order. The local filtering, cluster deduplication, segment search, wrap-candidate selection, and clamping algorithms are implemented here. The default callbacks fail explicitly until those external services are supplied. The deterministic ASCII callbacks in `behavior_test.v` are test providers, not substitutes for native shaping or ICU.
+
+`SharedText` is the stand-alone adapter for `SharedString`; `shared_text` returns an actual `sync.arc.Arc[SharedText]`. Both cache entry points consume one such handle. Callers retain sharing by passing `.clone()`. The tests verify that cold cache keys share the original text owner and that warm hits release the consumed input handle. `FontRun`, glyph IDs, points, and sizes are local typed counterparts of their sibling definitions.
+
+The source's `FxHashMap<Arc<CacheKey>, Arc<T>>` is represented by `LayoutMap[T]`, an owned vector of keyed entries with a stored equality-compatible hash and full collision checks. Lookup and removal are O(n), and this implementation does not provide FxHashMap's average O(1) performance. Retention still drops unheld entries, swaps which map is retained when appropriate, and moves only the smaller surviving set. Array order is not a public cache contract. `CacheHasher` is a concrete FNV-1a implementation of the external Rust `Hasher` boundary; the observable equality/hash consistency is preserved without depending on a particular upstream hash-table seed or algorithm. The trait-object projection/borrow operations map to explicit typed `CacheKeyRef['a]` views.
+
+## Ownership and lifetimes
+
+Layouts, runs, cache entries, frame caches, scratch storage, boundary results, break results, and cache keys have actual V ownership. Shared layout, key, platform, text, and generation owners use `sync.arc.Arc`; no integer reference-count simulation is used. Held-layout retention reads `Arc.strong_count()`. The tests assert exact counts across cache hits, promotions, range reuse, frame swaps, and both retention branches, and verify real `Weak.upgrade()` failure after eviction and scope exit.
+
+The cache's exclusive `mut` receiver replaces its Rust `RefCell` mutable-borrow boundary. Its shared font generation uses actual atomic loads/increments and its cached generation uses atomic loads/stores. Current V's sequentially consistent operations are stronger than the source's Acquire/Release operations. Both generation checks and the reset sequence remain present.
+
+Borrowed glyph runs, wrap boundaries, and cache-key views carry explicit apostrophe lifetimes. `CacheKeyRef` also retains the originating key reference when projected from an owned key, preserving lifetime provenance through the returned aggregate. The four negative fixtures reject reuse of moved cache/boundary owners and escaping references into a local wrapped layout or cache key.
+
+Explicit `Drop` implementations release Arc fields directly and replace owned array/state fields with empty values. This is necessary for the current unmodified compiler: `drop_owned(self.field)` from a borrowed receiver can clone a field before destroying the clone. Consumed local owners use `drop_owned` where needed. Frame maps are moved into newly constructed frames after reconciliation, avoiding reassignment through a field whose owner has already moved. No compiler modifications, raw reference-count manipulation, or unsafe memory access are used in this translation.
+
+## Validation
+
+The per-module receipt records the actual unmodified compiler revision and commands. The focused checks use `-ownership -W -no-skip-unused -gc none`, a production shared-library build, 16 behavior groups, four diagnostic-line-checked ownership rejection fixtures, and the pinned-source function/comment audit. The shared batch validator adds the final sanitizer checks and aggregate report. Native shaping, ICU integration, and the performance of a complete editor remain integration work at the explicit external boundaries above.
