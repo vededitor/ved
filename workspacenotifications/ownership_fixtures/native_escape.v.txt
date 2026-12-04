@@ -1,0 +1,7 @@
+module main
+import workspacenotifications
+fn escaped()&workspacenotifications.NativeResource{
+ resource:=workspacenotifications.native(workspacenotifications.NativeResource{kind:'temporary'.clone()})
+ return resource.resource() // expected-error: cannot return
+}
+fn main(){_ = escaped()}

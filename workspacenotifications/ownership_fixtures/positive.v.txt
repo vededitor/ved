@@ -1,0 +1,24 @@
+module main
+import workspacenotifications as n
+#flag -I @VMODROOT/workspacenotifications
+#include "fixture.h"
+fn C.wn_reset()
+fn C.wn_create(&char)u64
+fn C.wn_release(u64)
+fn C.wn_created_count()int
+fn C.wn_released_count()int
+fn release(resource &n.NativeResource){C.wn_release(resource.id)}
+fn main(){
+ C.wn_reset()
+ name:='workspace'.clone()
+ mut resource:=n.native(n.NativeResource{id:C.wn_create(name.str),kind:name.clone(),release:release})
+ mut weak:=resource.downgrade()
+ mut copied:=resource.clone()
+ assert copied.resource().kind=='workspace'
+ mut owner:=n.workspace(resource.clone(),n.backend(n.Backend{}),7)
+ assert resource.strong_count()==3
+ owner.drop();copied.drop();resource.drop()
+ assert C.wn_created_count()==1 && C.wn_released_count()==1
+ if acquired:=weak.upgrade(){mut unexpected:=acquired;unexpected.drop();assert false}
+ weak.drop()
+}

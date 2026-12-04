@@ -1,0 +1,8 @@
+module main
+import workspacenotifications
+fn main(){
+ resource:=workspacenotifications.native(workspacenotifications.NativeResource{kind:'workspace'.clone()})
+ mut owner:=workspacenotifications.workspace(resource,workspacenotifications.backend(workspacenotifications.Backend{}),7)
+ println(resource.resource().id) // expected-error: use of moved value
+ owner.drop()
+}
