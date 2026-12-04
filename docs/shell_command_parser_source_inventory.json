@@ -1,0 +1,581 @@
+{
+  "file": "crates/shell_command_parser/src/shell_command_parser.rs",
+  "production_last_line": 1928,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands",
+      "source_line": 23,
+      "end_line": 35,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_terminal_command_prefix",
+      "source_line": 37,
+      "end_line": 99,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "validate_terminal_command",
+      "source_line": 101,
+      "end_line": 117,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "first_simple_command",
+      "source_line": 126,
+      "end_line": 135,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_display_bounds",
+      "source_line": 137,
+      "end_line": 144,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_assignment_for_command_prefix",
+      "source_line": 151,
+      "end_line": 174,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "shell_value_requires_quoting",
+      "source_line": 176,
+      "end_line": 196,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "program_validation",
+      "source_line": 198,
+      "end_line": 205,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compound_list_validation",
+      "source_line": 207,
+      "end_line": 214,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "and_or_list_validation",
+      "source_line": 216,
+      "end_line": 226,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "pipeline_validation",
+      "source_line": 228,
+      "end_line": 230,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "command_validation",
+      "source_line": 232,
+      "end_line": 244,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "simple_command_validation",
+      "source_line": 246,
+      "end_line": 255,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "command_prefix_validation",
+      "source_line": 257,
+      "end_line": 259,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "command_suffix_validation",
+      "source_line": 261,
+      "end_line": 263,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "prefix_or_suffix_item_validation",
+      "source_line": 265,
+      "end_line": 278,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "io_redirect_validation",
+      "source_line": 280,
+      "end_line": 300,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "assignment_validation",
+      "source_line": 302,
+      "end_line": 313,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "word_validation",
+      "source_line": 315,
+      "end_line": 327,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "word_piece_validation",
+      "source_line": 329,
+      "end_line": 358,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compound_command_validation",
+      "source_line": 360,
+      "end_line": 411,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "do_group_validation",
+      "source_line": 413,
+      "end_line": 415,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "function_body_validation",
+      "source_line": 417,
+      "end_line": 422,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "redirect_list_validation",
+      "source_line": 424,
+      "end_line": 426,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extended_test_expr_validation",
+      "source_line": 428,
+      "end_line": 432,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extended_test_expr_inner_validation",
+      "source_line": 434,
+      "end_line": 450,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "combine_validations",
+      "source_line": 452,
+      "end_line": 473,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_program",
+      "source_line": 475,
+      "end_line": 480,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_compound_list",
+      "source_line": 482,
+      "end_line": 490,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_and_or_list",
+      "source_line": 492,
+      "end_line": 506,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_pipeline",
+      "source_line": 508,
+      "end_line": 516,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_command",
+      "source_line": 518,
+      "end_line": 552,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_simple_command",
+      "source_line": 559,
+      "end_line": 648,
+      "test_only": false,
+      "body_comments": [
+        "// Build a normalized command string from individual words, stripping shell",
+        "// quotes so that security patterns match regardless of quoting style.",
+        "// For example, both `rm -rf '/'` and `rm -rf /` normalize to \"rm -rf /\".",
+        "//",
+        "// If any word fails to normalize, we return None so that `extract_commands`",
+        "// returns None — the same as a shell parse failure. The caller then falls",
+        "// back to raw-input matching with always_allow disabled.",
+        "// Extract nested commands from command substitutions, process substitutions, etc."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_word",
+      "source_line": 650,
+      "end_line": 666,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_word_piece_into",
+      "source_line": 668,
+      "end_line": 710,
+      "test_only": false,
+      "body_comments": [
+        "// For parameter expansions, command substitutions, and arithmetic expressions,",
+        "// preserve the original source text so that patterns like `\\$HOME` continue",
+        "// to match."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_known_safe_redirect_target",
+      "source_line": 712,
+      "end_line": 714,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_io_redirect",
+      "source_line": 716,
+      "end_line": 764,
+      "test_only": false,
+      "body_comments": [
+        "// The parser pairs DuplicateInput/DuplicateOutput with",
+        "// IoFileRedirectTarget::Duplicate (not Filename), so the",
+        "// target match above will return Skip before we reach here.",
+        "// These arms are kept for defensiveness."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_command_prefix",
+      "source_line": 766,
+      "end_line": 774,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_command_suffix",
+      "source_line": 776,
+      "end_line": 784,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_prefix_or_suffix_item",
+      "source_line": 786,
+      "end_line": 805,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_io_redirect",
+      "source_line": 807,
+      "end_line": 834,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_assignment",
+      "source_line": 836,
+      "end_line": 854,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_word",
+      "source_line": 856,
+      "end_line": 863,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_word_piece",
+      "source_line": 865,
+      "end_line": 896,
+      "test_only": false,
+      "body_comments": [
+        "// The arithmetic body may contain `$(...)` or `${...}` that bash will",
+        "// evaluate before doing arithmetic. Re-parse to extract those.",
+        "// We propagate parse failures with `?` so that callers fail closed",
+        "// (treating the whole input as a parse failure) rather than silently",
+        "// dropping commands hidden inside content brush couldn't tokenize."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_word_string",
+      "source_line": 898,
+      "end_line": 909,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_parameter_expr",
+      "source_line": 911,
+      "end_line": 975,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_compound_command",
+      "source_line": 977,
+      "end_line": 1040,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_do_group",
+      "source_line": 1042,
+      "end_line": 1047,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_function_body",
+      "source_line": 1049,
+      "end_line": 1073,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_extended_test_expr",
+      "source_line": 1075,
+      "end_line": 1080,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_commands_from_extended_test_expr_inner",
+      "source_line": 1082,
+      "end_line": 1106,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "// Build a normalized command string from individual words, stripping shell",
+      "line": 563
+    },
+    {
+      "text": "// quotes so that security patterns match regardless of quoting style.",
+      "line": 564
+    },
+    {
+      "text": "// For example, both `rm -rf '/'` and `rm -rf /` normalize to \"rm -rf /\".",
+      "line": 565
+    },
+    {
+      "text": "//",
+      "line": 566
+    },
+    {
+      "text": "// If any word fails to normalize, we return None so that `extract_commands`",
+      "line": 567
+    },
+    {
+      "text": "// returns None — the same as a shell parse failure. The caller then falls",
+      "line": 568
+    },
+    {
+      "text": "// back to raw-input matching with always_allow disabled.",
+      "line": 569
+    },
+    {
+      "text": "// Extract nested commands from command substitutions, process substitutions, etc.",
+      "line": 637
+    },
+    {
+      "text": "/// Normalizes a shell word by stripping quoting syntax and returning the",
+      "line": 650
+    },
+    {
+      "text": "/// semantic (unquoted) value. Returns `None` if word parsing fails.",
+      "line": 651
+    },
+    {
+      "text": "// For parameter expansions, command substitutions, and arithmetic expressions,",
+      "line": 698
+    },
+    {
+      "text": "// preserve the original source text so that patterns like `\\$HOME` continue",
+      "line": 699
+    },
+    {
+      "text": "// to match.",
+      "line": 700
+    },
+    {
+      "text": "// The parser pairs DuplicateInput/DuplicateOutput with",
+      "line": 729
+    },
+    {
+      "text": "// IoFileRedirectTarget::Duplicate (not Filename), so the",
+      "line": 730
+    },
+    {
+      "text": "// target match above will return Skip before we reach here.",
+      "line": 731
+    },
+    {
+      "text": "// These arms are kept for defensiveness.",
+      "line": 732
+    },
+    {
+      "text": "// The arithmetic body may contain `$(...)` or `${...}` that bash will",
+      "line": 879
+    },
+    {
+      "text": "// evaluate before doing arithmetic. Re-parse to extract those.",
+      "line": 880
+    },
+    {
+      "text": "// We propagate parse failures with `?` so that callers fail closed",
+      "line": 881
+    },
+    {
+      "text": "// (treating the whole input as a parse failure) rather than silently",
+      "line": 882
+    },
+    {
+      "text": "// dropping commands hidden inside content brush couldn't tokenize.",
+      "line": 883
+    },
+    {
+      "text": "/// Re-parses a string as a bash word and recurses into its pieces to extract",
+      "line": 898
+    },
+    {
+      "text": "/// any nested command substitutions. Returns `None` (failing closed) if brush",
+      "line": 899
+    },
+    {
+      "text": "/// cannot tokenize the input, so callers treat allowlist decisions about this",
+      "line": 900
+    },
+    {
+      "text": "/// input as untrusted.",
+      "line": 901
+    },
+    {
+      "text": "/// Recurses into the string-typed fields of a parameter expansion that bash",
+      "line": 911
+    },
+    {
+      "text": "/// will subject to command substitution at expansion time, mirroring the",
+      "line": 912
+    },
+    {
+      "text": "/// arithmetic expansion handling. Failing to extend this when adding new",
+      "line": 913
+    },
+    {
+      "text": "/// `ParameterExpr` variants risks an allowlist bypass via e.g.",
+      "line": 914
+    },
+    {
+      "text": "/// `${V:-$(curl evil)}`, `${V/pat/$(curl evil)}`, `${V:$(($(curl))):1}`.",
+      "line": 915
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1107
+    }
+  ],
+  "production_lines": 1107,
+  "production_bytes": 41513,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1108,
+      "end_line": 1928
+    }
+  ]
+}

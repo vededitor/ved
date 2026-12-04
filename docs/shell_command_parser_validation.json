@@ -1,0 +1,47 @@
+{
+  "module": "shellcommandparser",
+  "rank": 181,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_version": "V 0.5.2",
+  "compiler_revision": "94e0969dbedad6922644123ceaf18ee55919e719",
+  "compiler_modified": false,
+  "ownership": true,
+  "gc": "none",
+  "production_all_declarations": {
+    "passed": true,
+    "flags": [
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ]
+  },
+  "behavior": {
+    "passed": true,
+    "groups": 6,
+    "address_sanitizer": false,
+    "cleanup_diagnostics": false
+  },
+  "source_coverage": {
+    "production_bodies": 51,
+    "comments": 31,
+    "passed": true
+  },
+  "negative_ownership_fixtures": {
+    "executed": [
+      "program_move"
+    ],
+    "passed": true,
+    "positive_control_passed": true,
+    "gate": "scripts/check_top200_batch_ownership.py"
+  },
+  "limitations": [
+    "brush_parser parse_program and parse_word require typed ParserHost adapters. Default callbacks fail closed. Tests supply fixture trees; no general shell grammar port is claimed."
+  ]
+}

@@ -1,0 +1,8 @@
+module main
+import shellcommandparser
+fn consume(program shellcommandparser.Program) { println(program.complete_commands.len) }
+fn main() {
+    program := shellcommandparser.Program{complete_commands: [shellcommandparser.CompoundList{}]}
+    consume(program)
+    println(program.complete_commands.len)
+}
