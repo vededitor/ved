@@ -1,0 +1,166 @@
+{
+  "rank": 318,
+  "module": "copilotpredictiondelegate",
+  "source_path": "crates/copilot/src/copilot_edit_prediction_delegate.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "f28daa7e361405fa9f8a923bb034db34d6e40c04",
+  "production_ranges": [
+    [
+      1,
+      229
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 25,
+      "rust": "new",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "new_delegate"
+      ]
+    },
+    {
+      "source_line": 33,
+      "rust": "active_completion",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "active_completion"
+      ]
+    },
+    {
+      "source_line": 39,
+      "rust": "name",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "source_line": 43,
+      "rust": "display_name",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "display_name"
+      ]
+    },
+    {
+      "source_line": 47,
+      "rust": "show_predictions_in_menu",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "show_predictions_in_menu"
+      ]
+    },
+    {
+      "source_line": 51,
+      "rust": "show_tab_accept_marker",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "show_tab_accept_marker"
+      ]
+    },
+    {
+      "source_line": 55,
+      "rust": "icons",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "icons"
+      ]
+    },
+    {
+      "source_line": 61,
+      "rust": "is_refreshing",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "is_refreshing"
+      ]
+    },
+    {
+      "source_line": 65,
+      "rust": "is_enabled",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "is_enabled"
+      ]
+    },
+    {
+      "source_line": 74,
+      "rust": "refresh",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "refresh"
+      ]
+    },
+    {
+      "source_line": 121,
+      "rust": "accept",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "accept"
+      ]
+    },
+    {
+      "source_line": 129,
+      "rust": "discard",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "discard"
+      ]
+    },
+    {
+      "source_line": 133,
+      "rust": "suggest",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "suggest"
+      ]
+    },
+    {
+      "source_line": 195,
+      "rust": "trim_completion",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "trim_completion"
+      ]
+    },
+    {
+      "source_line": 223,
+      "rust": "common_prefix",
+      "file": "copilotpredictiondelegate/copilot_edit_prediction_delegate.v",
+      "symbols": [
+        "common_prefix"
+      ]
+    }
+  ],
+  "comments": [],
+  "ownership": {
+    "entities": "Real Arc native handles; weak delegate capture in owned RefreshJob; cancellation through task lease destruction. Active completion has an explicit lifetime-bound borrow. Owned strings and arrays transfer at source move sites.",
+    "native_release": "Owning Release interface contexts declare Drop; NativeHandle destroys each context exactly once."
+  },
+  "placeholders": [
+    {
+      "symbol": "Host",
+      "contract": "Required typed GPUI/executor/Copilot/buffer/interpolation/LSP operations. The native scheduler owns RefreshJob and invokes run on its executor, and complete_refresh routes the final value to finish_refresh on the live delegate."
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "behavior_groups": 8,
+    "negative_fixtures": 2,
+    "positive_fixtures": 1,
+    "flags": [
+      "-ownership",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none"
+    ],
+    "production_additional_flags": [
+      "-no-skip-unused",
+      "-shared"
+    ]
+  }
+}

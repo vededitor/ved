@@ -1,0 +1,13 @@
+module main
+import googlecompletion
+fn main() {
+	text := googlecompletion.shared_text('hello'.to_owned())
+	other := text.clone()
+	assert text.strong_count() == 2
+	assert other.text() == 'hello'
+	request := googlecompletion.LanguageModelRequest{messages: [googlecompletion.Message{content: [googlecompletion.MessageContent{text: 'hello'.to_owned()}]}]}
+	model := 'gemini-3.5-flash'.to_owned()
+	assert googlecompletion.thinking_config_for_request(&request, &model, googlecompletion.GoogleModelMode{}) == none
+	converted := googlecompletion.into_google(request, model, googlecompletion.GoogleModelMode{}) or { panic(err) }
+	assert converted.contents[0].parts[0].text == 'hello'
+}

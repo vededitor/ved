@@ -1,0 +1,7 @@
+module main
+import googlecompletion
+fn main() {
+	request := googlecompletion.LanguageModelRequest{}
+	_ := googlecompletion.into_google(request, 'model'.to_owned(), googlecompletion.GoogleModelMode{}) or { panic(err) }
+	println(request.messages.len) // expected: use of moved value
+}

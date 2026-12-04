@@ -1,0 +1,9 @@
+// expected-error: use of moved value
+module main
+import copilotpredictiondelegate
+fn take(value copilotpredictiondelegate.Command) {}
+fn main() {
+ value := copilotpredictiondelegate.Command{command: 'owned'.to_owned()}
+ take(value)
+ println(value.command) // expected: use of moved value
+}

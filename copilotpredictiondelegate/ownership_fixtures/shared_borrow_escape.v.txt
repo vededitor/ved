@@ -1,0 +1,8 @@
+// expected-error: cannot return a reference to local storage
+module main
+import sync.arc
+fn escape() &string {
+ owner := arc.new('owned'.to_owned())
+ return owner.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape()) }

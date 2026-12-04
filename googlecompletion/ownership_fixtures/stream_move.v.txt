@@ -1,0 +1,8 @@
+module main
+import googlecompletion
+fn main() {
+	mapper := googlecompletion.new_mapper()
+	consume(mapper)
+	consume(mapper) // expected: use of moved value
+}
+fn consume(_ googlecompletion.GoogleEventMapper) {}

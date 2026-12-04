@@ -1,0 +1,149 @@
+{
+  "rank": 324,
+  "module": "googlecompletion",
+  "source_path": "crates/google_ai/src/completion.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "3d996c336992397e47bc4f2a9095a804bfd71be1",
+  "production_ranges": [
+    [
+      1,
+      518
+    ]
+  ],
+  "excluded_inline_test_modules": [
+    [
+      519,
+      1152
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 18,
+      "rust": "into_google",
+      "file": "googlecompletion/conversion.v",
+      "symbols": [
+        "into_google"
+      ]
+    },
+    {
+      "source_line": 215,
+      "rust": "thinking_config_for_request",
+      "file": "googlecompletion/conversion.v",
+      "symbols": [
+        "thinking_config_for_request"
+      ]
+    },
+    {
+      "source_line": 250,
+      "rust": "is_empty",
+      "file": "googlecompletion/conversion.v",
+      "symbols": [
+        "is_empty"
+      ]
+    },
+    {
+      "source_line": 264,
+      "rust": "new",
+      "file": "googlecompletion/mapper.v",
+      "symbols": [
+        "new_mapper"
+      ]
+    },
+    {
+      "source_line": 272,
+      "rust": "map_stream",
+      "file": "googlecompletion/mapper.v",
+      "symbols": [
+        "map_stream"
+      ]
+    },
+    {
+      "source_line": 295,
+      "rust": "map_event",
+      "file": "googlecompletion/mapper.v",
+      "symbols": [
+        "map_event"
+      ]
+    },
+    {
+      "source_line": 453,
+      "rust": "refusal_details",
+      "file": "googlecompletion/mapper.v",
+      "symbols": [
+        "refusal_details"
+      ]
+    },
+    {
+      "source_line": 470,
+      "rust": "add_previous_hops_usage",
+      "file": "googlecompletion/mapper.v",
+      "symbols": [
+        "add_previous_hops_usage"
+      ]
+    },
+    {
+      "source_line": 483,
+      "rust": "update_usage",
+      "file": "googlecompletion/mapper.v",
+      "symbols": [
+        "update_usage"
+      ]
+    },
+    {
+      "source_line": 504,
+      "rust": "convert_usage",
+      "file": "googlecompletion/mapper.v",
+      "symbols": [
+        "convert_usage"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 107,
+      "text": "// The API expects a valid JSON object"
+    },
+    {
+      "source_line": 181,
+      "text": "// Google AI doesn't have a system role"
+    },
+    {
+      "source_line": 307,
+      "text": "// Streamed chunks carry an empty `usageMetadata` until the final one."
+    },
+    {
+      "source_line": 308,
+      "text": "// Reporting usage before the prompt count is known would show zero context."
+    },
+    {
+      "source_line": 342,
+      "text": "// A long decode continues in another request, whose counts start over."
+    },
+    {
+      "source_line": 415,
+      "text": "// Normalize empty string signatures to None"
+    },
+    {
+      "source_line": 438,
+      "text": "// Even when Gemini wants to use a Tool, the API"
+    },
+    {
+      "source_line": 439,
+      "text": "// responds with `finish_reason: STOP`"
+    },
+    {
+      "source_line": 470,
+      "text": "/// Later long decode hops count everything generated so far as input again. That's already in"
+    },
+    {
+      "source_line": 471,
+      "text": "/// the output counts, so the first hop's input counts are kept to avoid overstating the context."
+    }
+  ],
+  "behavior_groups": 11,
+  "ownership_fixtures": [
+    "googlecompletion/ownership_fixtures/request_move.v.txt",
+    "googlecompletion/ownership_fixtures/stream_move.v.txt"
+  ],
+  "positive_control": "googlecompletion/ownership_fixtures/positive.v.txt"
+}

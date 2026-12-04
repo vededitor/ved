@@ -1,0 +1,9 @@
+module main
+import sync.arc
+import copilotpredictiondelegate
+fn main() {
+ owner := arc.new(copilotpredictiondelegate.Command{command: 'owned'.to_owned()})
+ another := owner.clone()
+ assert owner.strong_count() == 2
+ assert another.get().command == 'owned'
+}
