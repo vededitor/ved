@@ -1,0 +1,12 @@
+// expect-error: use of moved value: `task`
+module main
+import remoteconnections
+
+struct Owner implements Drop {}
+fn (mut owner Owner) drop() {}
+fn consume(task remoteconnections.OpenTask) { drop_owned(task) }
+fn main() {
+	task := remoteconnections.open_remote_project(remoteconnections.RemoteConnectionOptions(remoteconnections.SshConnectionOptions{}), []remoteconnections.Path{}, remoteconnections.entity(1, Owner{}), remoteconnections.OpenOptions{})
+	consume(task)
+	println(task.is_done())
+}

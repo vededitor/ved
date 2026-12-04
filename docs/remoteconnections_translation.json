@@ -1,0 +1,199 @@
+{
+  "rank": 263,
+  "source_path": "crates/recent_projects/src/remote_connections.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "627687a322fec36496481622fc2c10d8dacccaa4",
+  "production_ranges": [
+    [
+      1,
+      539
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 36,
+      "rust": "ssh_connections",
+      "file": "remoteconnections/settings.v",
+      "symbols": [
+        "ssh_connections"
+      ]
+    },
+    {
+      "source_line": 40,
+      "rust": "wsl_connections",
+      "file": "remoteconnections/settings.v",
+      "symbols": [
+        "wsl_connections"
+      ]
+    },
+    {
+      "source_line": 44,
+      "rust": "fill_connection_options_from_settings",
+      "file": "remoteconnections/settings.v",
+      "symbols": [
+        "fill_connection_options_from_settings"
+      ]
+    },
+    {
+      "source_line": 57,
+      "rust": "connection_options_for",
+      "file": "remoteconnections/settings.v",
+      "symbols": [
+        "connection_options_for"
+      ]
+    },
+    {
+      "source_line": 82,
+      "rust": "from",
+      "file": "remoteconnections/settings.v",
+      "symbols": [
+        "connection_into_options"
+      ]
+    },
+    {
+      "source_line": 101,
+      "rust": "from",
+      "file": "remoteconnections/settings.v",
+      "symbols": [
+        "connection_from_ssh"
+      ]
+    },
+    {
+      "source_line": 107,
+      "rust": "from",
+      "file": "remoteconnections/settings.v",
+      "symbols": [
+        "connection_from_wsl"
+      ]
+    },
+    {
+      "source_line": 113,
+      "rust": "from_settings",
+      "file": "remoteconnections/settings.v",
+      "symbols": [
+        "remote_settings_from_content"
+      ]
+    },
+    {
+      "source_line": 123,
+      "rust": "open_remote_project",
+      "file": "remoteconnections/open.v",
+      "symbols": [
+        "open_remote_project",
+        "OpenTask.poll",
+        "prompt_failure",
+        "reset_attempt",
+        "show_open_errors",
+        "successful_items"
+      ]
+    },
+    {
+      "source_line": 440,
+      "rust": "navigate_to_positions",
+      "file": "remoteconnections/open.v",
+      "symbols": [
+        "navigate_to_positions"
+      ]
+    },
+    {
+      "source_line": 472,
+      "rust": "determine_paths_with_positions",
+      "file": "remoteconnections/paths.v",
+      "symbols": [
+        "determine_paths_with_positions",
+        "DeterminePathsTask.poll"
+      ]
+    },
+    {
+      "source_line": 496,
+      "rust": "url_paths_to_paths",
+      "file": "remoteconnections/paths.v",
+      "symbols": [
+        "url_paths_to_paths"
+      ]
+    },
+    {
+      "source_line": 504,
+      "rust": "path_exists",
+      "file": "remoteconnections/paths.v",
+      "symbols": [
+        "path_exists",
+        "PathExistsTask.poll"
+      ]
+    },
+    {
+      "source_line": 525,
+      "rust": "wait_while_reconnecting",
+      "file": "remoteconnections/signals.v",
+      "symbols": [
+        "wait_while_reconnecting",
+        "ReconnectTask.poll",
+        "ReconnectObserver.changed"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 31,
+      "text": "/// Whether to read ~/.ssh/config for ssh connection sources."
+    },
+    {
+      "source_line": 212,
+      "text": "// If the remote connection is dead (e.g. server not running after failed reconnect),"
+    },
+    {
+      "source_line": 213,
+      "text": "// fall through to establish a fresh connection instead of showing an error."
+    },
+    {
+      "source_line": 494,
+      "text": "/// `ssh://` URL paths are converted here rather than when the URL is parsed, because the remote's"
+    },
+    {
+      "source_line": 495,
+      "text": "/// path style is only known once connected."
+    }
+  ],
+  "ownership": {
+    "async": "OpenTask, DeterminePathsTask, PathExistsTask and ReconnectTask retain owned resumable jobs at every source await. Native Future[T] implementations own captures and implement Drop. App/workspace/client/delegate and remote-connection identities are shared with Arc; modal delegates use weak prompt identity. Native integrations must use concrete non-generic owner structs; imported generic implementation destruction is a documented compiler limitation with a retained failing probe.",
+    "oneshot": "CancellationSender is a unique owner; sender drop closes its receiver. ReconnectObserver atomically sends once after leaving Reconnecting and closes the receiver when the native subscription releases the callback.",
+    "navigation": "ItemSlot owns each optional native item handle. Navigation consumes the items while synchronously borrowing positions and live native editor/snapshot services; surplus items are dropped."
+  },
+  "placeholders": [
+    {
+      "symbol": "Host",
+      "contract": "Required GPUI context/window/modal, workspace/project/database, remote transport, native command process and observer services. Futures return pending until native readiness and drop on cancellation. show_connection_modal activates the window, hides the old modal, toggles the requested connection modal and returns its optional prompt; critical_prompt uses Critical severity. Native methods have no successful fallback."
+    },
+    {
+      "symbol": "PathAdapters",
+      "contract": "Native PathBuf UTF-8/lossy conversion, util::paths PathWithPosition parsing and url_path_to_path conversion. Raw OS-native path data preserves non-UTF-8 values."
+    },
+    {
+      "symbol": "SettingsAdapters",
+      "contract": "Missing SSH host parsing/formatting and settings-to-SSH/WSL option conversions; assigned setting matching/defaults and DevContainer conversion remain local."
+    },
+    {
+      "symbol": "Host.select_cancel_first",
+      "contract": "Polling-order choice corresponding to futures::select for connection versus cancellation; both simultaneous-ready outcomes are preserved."
+    }
+  ],
+  "adaptations": [
+    "Async returns are explicit owned resumable tasks; a completed task must be dropped by the native executor after consuming its result. PollState distinguishes pending, ready and failed; all source error/retry branches remain local.",
+    "OS-native paths are represented by an encoding-tagged owned byte/code-unit payload, interpreted only by required native path services. There is no UTF-8-only or POSIX-only production approximation.",
+    "A concrete Connected result record wraps the Arc connection owner. The current compiler bypassed custom Drop for a concrete generic future whose result type was itself Arc[T]; the record restores exact native destructor dispatch without copying the connection.",
+    "Moving whole owning arrays through mutation uses owning carriers and taking helpers. Some Vec transfers allocate a new array container while moving, not cloning, each element in linear time.",
+    "Settings matching clones selected immutable string/array fields out of the independently cloned settings iterator; data is equivalent and remains linear in settings size, with an additional allocation for the selected fields.",
+    "Narrow unsafe element addresses borrow a bounded array element only during a synchronous native operation; the native contract forbids retention, and no array shape changes during the borrow.",
+    "The imported generic native-future destructor probe compiles but reports zero destructions instead of two. It is retained under compiler_probes, not counted as passing. A concrete native implementation passes the same exact counter/Weak checks and is required by the adapter contract."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "behavior_groups": 21,
+    "negative_fixtures": 2,
+    "positive_fixtures": 1,
+    "command": "V_COMPILER=\"$PWD/build/toolchain/v/v\" python3 scripts/validate_top400_batch4.py --module remoteconnections",
+    "address_undefined_sanitizers": "passed; ASAN_OPTIONS=detect_leaks=0; exact native release and Weak expiry assertions enabled"
+  }
+}

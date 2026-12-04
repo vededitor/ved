@@ -1,0 +1,12 @@
+// expect-error: use of moved value: `paths`
+module main
+import remoteconnections
+
+struct Owner implements Drop {}
+fn (mut owner Owner) drop() {}
+fn main() {
+	paths := [remoteconnections.Path{ bytes: [u8(65)] }]
+	task := remoteconnections.open_remote_project(remoteconnections.RemoteConnectionOptions(remoteconnections.SshConnectionOptions{}), paths, remoteconnections.entity(1, Owner{}), remoteconnections.OpenOptions{})
+	println(paths.len)
+	drop_owned(task)
+}

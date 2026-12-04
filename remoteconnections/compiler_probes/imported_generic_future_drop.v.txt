@@ -1,0 +1,31 @@
+module main
+import remoteconnections
+import sync.arc
+
+struct Capture implements Drop { mut: drops arc.Atomic[int] }
+@[markused]
+fn (mut capture Capture) drop() { capture.drops.add(1); capture.drops.drop() }
+
+struct NativeFuture[T] implements Drop {
+mut:
+	capture arc.Arc[Capture]
+	drops arc.Atomic[int]
+}
+fn (mut future NativeFuture[T]) poll[T]() remoteconnections.Poll[T] { return remoteconnections.pending[T]() }
+@[markused]
+fn (mut future NativeFuture[T]) drop[T]() { future.drops.add(1); future.capture.drop(); future.drops.drop() }
+
+fn future_scope(drops &arc.Atomic[int]) arc.Weak[Capture] {
+	capture := arc.new(Capture{ drops: drops.clone() })
+	weak := capture.downgrade()
+	mut job := remoteconnections.job[remoteconnections.Connected](NativeFuture[remoteconnections.Connected]{ capture: capture, drops: drops.clone() })
+	assert job.poll().state == .pending
+	drop_owned(job)
+	return weak
+}
+fn main() {
+	drops := arc.new_atomic(0)
+	weak := future_scope(&drops)
+	assert drops.load() == 2
+	assert weak.upgrade() == none
+}
