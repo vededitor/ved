@@ -1,0 +1,11 @@
+// expect-error: use of moved value
+module main
+import multiregion
+fn consume(values []int) { assert values.len >= 2 }
+fn main() {
+    text := 'alpha\nbeta\n'.to_owned()
+    offsets := multiregion.compute_marker_offsets(&text)
+    moved := offsets
+    consume(moved)
+    println(offsets)
+}

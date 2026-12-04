@@ -1,0 +1,19 @@
+module main
+import multiregion
+fn make_result() string {
+    old := 'old'.to_owned()
+    output := '<|marker_1|>new<|marker_2|>'.to_owned()
+    result := multiregion.apply_marker_span_v0316(&old, &output) or { panic(err) }
+    assert old == 'old' && output.contains('new')
+    return result
+}
+fn main() {
+    assert make_result() == 'new'
+    text := 'alpha\nbeta\n'.to_owned()
+    first := multiregion.compute_marker_offsets(&text)
+    second := multiregion.compute_marker_offsets(&text)
+    assert first == second && text == 'alpha\nbeta\n'
+    result := multiregion.marker_tag(12)
+    clone := result.clone()
+    assert clone == result
+}

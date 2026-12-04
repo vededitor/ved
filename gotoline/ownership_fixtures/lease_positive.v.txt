@@ -1,0 +1,17 @@
+module main
+import gotoline
+import sync.arc
+struct Release implements Drop, gotoline.NativeRelease {}
+fn (mut release Release) release(_ u64) {}
+fn (mut release Release) drop() {}
+fn make_weak() arc.Weak[gotoline.NativeHandle] {
+ lease := gotoline.native_handle(1, Release{})
+ shared_lease := lease.clone()
+ assert shared_lease.get().id == 1
+ assert lease.strong_count() == 2
+ return lease.downgrade()
+}
+fn main() {
+ weak := make_weak()
+ assert weak.upgrade() == none
+}

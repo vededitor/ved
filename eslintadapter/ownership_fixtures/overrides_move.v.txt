@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import eslintadapter
+import json2
+fn main() {
+    overrides := eslintadapter.eslint_settings_overrides_for(eslintadapter.Version{major: 9}, .legacy)
+    mut value := json2.Any(map[string]json2.Any{})
+    overrides.apply_to(mut value)
+    overrides.apply_to(mut value)
+}

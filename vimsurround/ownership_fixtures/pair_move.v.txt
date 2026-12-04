@@ -1,0 +1,10 @@
+// expect-error: use of moved value: `pair`
+module main
+import vimsurround
+fn consume(pair vimsurround.BracketPair) { println(pair.start) }
+fn main() {
+	text := '('.to_owned()
+	pair := vimsurround.bracket_pair_for_str_vim(&text)
+	consume(pair)
+	println(pair.end)
+}

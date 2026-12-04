@@ -1,0 +1,22 @@
+// Positive borrowed reader lifetime and move control.
+module main
+import filecontent
+struct Source implements Drop, filecontent.Reader { mut: reads int }
+fn (mut source Source) read(mut buffer []u8) !int { source.reads++; if buffer.len > 0 { buffer[0] = 65; return if source.reads == 1 { 1 } else { 0 } }; return 0 }
+fn (mut source Source) drop() {}
+struct Detector implements Drop, filecontent.EncodingDetector {}
+fn (mut d Detector) feed(_ &[]u8, _ bool) {}
+fn (mut d Detector) guess(_ bool) filecontent.Encoding { return filecontent.utf8_encoding }
+fn (mut d Detector) drop() {}
+struct Decoder implements Drop, filecontent.Decoder {}
+fn (_ &Decoder) encoding() filecontent.Encoding { return filecontent.utf8_encoding }
+fn (_ &Decoder) max_utf8_buffer_length(n int) ?int { return n }
+fn (mut d Decoder) decode_to_utf8(input &[]u8, mut output []u8, _ bool) filecontent.DecodeProgress { for i, b in *input { output[i] = b }; return filecontent.DecodeProgress{consumed: input.len, written: input.len} }
+fn (mut d Decoder) drop() {}
+struct Codecs {}
+fn (mut c Codecs) new_detector() filecontent.EncodingDetector { return Detector{} }
+fn (mut c Codecs) decode(input &[]u8, _ filecontent.Encoding, _ bool) string { return input.bytestr() }
+fn (mut c Codecs) encode(input &string, _ filecontent.Encoding) []u8 { return input.bytes() }
+fn (mut c Codecs) new_decoder(_ filecontent.Encoding) filecontent.Decoder { return Decoder{} }
+fn read_scoped['a](reader filecontent.DecodingReader['a]) int { mut owned := reader; mut output := []u8{len: 1}; assert owned.read(mut output) or { panic(err) } == 1; return int(output[0]) }
+fn main() { mut source := filecontent.new_reader_owner(Source{}); mut codecs := Codecs{}; reader := filecontent.new_decoding_reader(source.borrow_mut() or { panic(err) }, filecontent.utf8_encoding, mut codecs); assert read_scoped(reader) == 65; mut output := []u8{len: 1}; assert source.read(mut output)! == 0 }

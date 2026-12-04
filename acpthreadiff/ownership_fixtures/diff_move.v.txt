@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import acpthreadiff
+import sync.arc
+struct Release implements Drop, acpthreadiff.NativeRelease {}
+fn (mut release Release) release(_ u64) {}
+fn (mut release Release) drop() {}
+fn registry() arc.Arc[acpthreadiff.NativeHandle] { return acpthreadiff.native_handle(1, Release{}) }
+fn consume(value acpthreadiff.Diff) {}
+fn main() { value := acpthreadiff.finalized('a'.to_owned(), none, 'x'.to_owned(), registry()); consume(value); println(value.base_text().get()) }

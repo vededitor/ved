@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import multiregion
+fn consume(text string) { assert text.len > 0 }
+fn main() {
+    result := multiregion.marker_tag(12)
+    moved := result
+    consume(moved)
+    println(result)
+}

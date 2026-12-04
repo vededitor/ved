@@ -1,0 +1,286 @@
+{
+  "rank": 350,
+  "source_path": "crates/languages/src/eslint.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "c55d713585082107b7eda43d39fbc815564b55c0",
+  "production_ranges": [
+    [
+      1,
+      641
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 24,
+      "rust": "eslint_server_binary_arguments",
+      "file": "eslintadapter/install.v",
+      "symbols": [
+        "eslint_server_binary_arguments"
+      ]
+    },
+    {
+      "source_line": 69,
+      "rust": "new",
+      "file": "eslintadapter/adapters.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "source_line": 73,
+      "rust": "build_destination_path",
+      "file": "eslintadapter/install.v",
+      "symbols": [
+        "build_destination_path"
+      ]
+    },
+    {
+      "source_line": 81,
+      "rust": "fetch_latest_server_version",
+      "file": "eslintadapter/install.v",
+      "symbols": [
+        "fetch_latest_server_version"
+      ]
+    },
+    {
+      "source_line": 100,
+      "rust": "fetch_server_binary",
+      "file": "eslintadapter/install.v",
+      "symbols": [
+        "fetch_server_binary",
+        "run_fetch_server_task"
+      ]
+    },
+    {
+      "source_line": 160,
+      "rust": "cached_server_binary",
+      "file": "eslintadapter/install.v",
+      "symbols": [
+        "cached_server_binary"
+      ]
+    },
+    {
+      "source_line": 189,
+      "rust": "apply_to",
+      "file": "eslintadapter/configuration.v",
+      "symbols": [
+        "apply_to"
+      ]
+    },
+    {
+      "source_line": 214,
+      "rust": "code_action_kinds",
+      "file": "eslintadapter/adapters.v",
+      "symbols": [
+        "code_action_kinds"
+      ]
+    },
+    {
+      "source_line": 221,
+      "rust": "workspace_configuration",
+      "file": "eslintadapter/workspace.v",
+      "symbols": [
+        "workspace_configuration",
+        "run_workspace_configuration"
+      ]
+    },
+    {
+      "source_line": 328,
+      "rust": "name",
+      "file": "eslintadapter/adapters.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "source_line": 333,
+      "rust": "ancestor_directories",
+      "file": "eslintadapter/configuration.v",
+      "symbols": [
+        "ancestor_directories"
+      ]
+    },
+    {
+      "source_line": 347,
+      "rust": "flat_config_file_names",
+      "file": "eslintadapter/configuration.v",
+      "symbols": [
+        "flat_config_file_names"
+      ]
+    },
+    {
+      "source_line": 361,
+      "rust": "find_eslint_config_kind",
+      "file": "eslintadapter/configuration.v",
+      "symbols": [
+        "find_eslint_config_kind"
+      ]
+    },
+    {
+      "source_line": 386,
+      "rust": "eslint_settings_overrides_for",
+      "file": "eslintadapter/configuration.v",
+      "symbols": [
+        "eslint_settings_overrides_for"
+      ]
+    },
+    {
+      "source_line": 417,
+      "rust": "find_eslint_version",
+      "file": "eslintadapter/configuration.v",
+      "symbols": [
+        "find_eslint_version"
+      ]
+    },
+    {
+      "source_line": 438,
+      "rust": "normalize_path_separators",
+      "file": "eslintadapter/configuration.v",
+      "symbols": [
+        "normalize_path_separators"
+      ]
+    },
+    {
+      "source_line": 449,
+      "rust": "determine_working_directory",
+      "file": "eslintadapter/working_directories.v",
+      "symbols": [
+        "determine_working_directory"
+      ]
+    },
+    {
+      "source_line": 544,
+      "rust": "match_glob_pattern",
+      "file": "eslintadapter/working_directories.v",
+      "symbols": [
+        "match_glob_pattern"
+      ]
+    },
+    {
+      "source_line": 571,
+      "rust": "handle_symlink",
+      "file": "eslintadapter/install.v",
+      "symbols": [
+        "handle_symlink"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 268,
+      "text": "// We enable this, but without also configuring code_actions_on_format"
+    },
+    {
+      "source_line": 269,
+      "text": "// in the Zed configuration, it doesn't have an effect."
+    },
+    {
+      "source_line": 390,
+      "text": "// vscode-eslint 3.x already discovers config files and chooses a working"
+    },
+    {
+      "source_line": 391,
+      "text": "// directory from the active file on its own. Zed only overrides settings"
+    },
+    {
+      "source_line": 392,
+      "text": "// for the two cases where leaving everything unset is known to be wrong:"
+    },
+    {
+      "source_line": 393,
+      "text": "//"
+    },
+    {
+      "source_line": 394,
+      "text": "// - ESLint 8.21-8.56 flat config still needs experimental.useFlatConfig."
+    },
+    {
+      "source_line": 395,
+      "text": "// - ESLint 9.x legacy config needs useFlatConfig = false."
+    },
+    {
+      "source_line": 396,
+      "text": "//"
+    },
+    {
+      "source_line": 397,
+      "text": "// All other cases should defer to the server's own defaults and discovery."
+    },
+    {
+      "source_line": 436,
+      "text": "/// On Windows, converts Unix-style separators (/) to Windows-style (\\)."
+    },
+    {
+      "source_line": 437,
+      "text": "/// On Unix, returns the path unchanged"
+    }
+  ],
+  "ownership": {
+    "mode": "v -ownership",
+    "shared": "EsLintLspAdapter owns NodeRuntime and Arc[FileSystem]. NodeRuntime clones share Arc[NodeHost] and Arc[InstallHost]. FetchServerTask owns the cloned node/delegate and moved version/container; WorkspaceConfigurationTask owns Arc<Self>, a retained delegate, optional toolchain, URI and settings service.",
+    "tasks": "Owning continuation run methods forward into consuming free functions. Pending cancellation, normal completion and failures release captures. The unused Rust async Option<Toolchain> parameter is still retained until completion. Native host interfaces require drop(); DirectoryCursor and GlobOwner use owning single-slot carriers and idempotent explicit defers to release native objects exactly once on every exit.",
+    "borrows": "Configuration/version/path algorithms borrow strings, filesystem services and JSON during inspection. Owned arrays, variants and JSON results transfer independently. Settings and working-directory objects preserve distinct optional booleans rather than collapsing missing and false.",
+    "noncopy_scalars": "EslintSettingsOverrides is Owned with IClone, preserving Rust Clone without Copy; ModeItem is Owned despite its scalar discriminator. Negative controls require use-after-move errors for settings consumption, directory ownership, variant arrays, and produced path strings."
+  },
+  "placeholders": [
+    {
+      "type": "NodeHost, InstallHost, DirectoryStream",
+      "source": "node_runtime, github_releases, smol::fs, util::fs::remove_matching",
+      "contract": "Native host supplies package asset URLs, filesystem metadata/iteration/rename/removal/copy, Node runtime binary and npm processes. Errors and iteration exhaustion remain separate. The full download/install/cache and Windows symlink-copy orchestration is translated; no synthetic successful native operation is provided."
+    },
+    {
+      "type": "LspDelegate, GlobMatcher",
+      "source": "language::LspAdapterDelegate, node_runtime::read_package_installed_version, globset::GlobBuilder",
+      "contract": "Host supplies decoded native package versions, download executor/HTTP service, worktree identity/URI, and a compiled glob matcher with literal_separator(true). All ancestor discovery, precedence, outermost glob-parent scan and configuration-version decisions are translated."
+    },
+    {
+      "type": "SettingsHost, Uri",
+      "source": "GPUI AsyncApp update, language_server_settings_for, util::merge_json_value_into, lsp::Uri",
+      "contract": "Host returns native settings for exact worktree/location and implements the sibling JSON merge utility. URI records carry the native scheme and optional decoded file path; worktree URI conversion fallback is supplied by the delegate. JSON working-directory untagged parsing and serialization are implemented here."
+    },
+    {
+      "type": "Toolchain/ToolchainHost",
+      "source": "language::Toolchain",
+      "contract": "Opaque owning native toolchain handle retained even though the Rust async body never reads this parameter. Native owner lifetime is verified after cancellation, success and final scope exit."
+    }
+  ],
+  "adaptations": [
+    "Async Rust futures are owning V continuation values executed by a native scheduler via run(); each external await operation is represented by its typed host completion call.",
+    "Rust Result<Option<T>> uses a Result containing an optional-value record because V cannot nest !? return types.",
+    "Rust Path joins retain lexical parent components; bounded ancestors and starts_with compare path components. Windows separators and platform asset selection use native compile-time branches.",
+    "Serde untagged working-directory variant precedence, optional booleans, invalid-value fallback, mode ordering, longest matching directory and first-wins length ties are preserved.",
+    "Detached native continuations retain a cloned shared delegate handle and settings service; path iterators materialize independently owned path strings. Typed borrows remain local to each invocation. Explicit owned return acquisition and native-resource carriers account for current upstream ownership inference limits."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 5f62b50",
+    "compiler_revision": "5f62b5079ebf2dea05773c4f9a606dced7345d60",
+    "source_audit": true,
+    "all_production_declarations": true,
+    "behavior_groups": 14,
+    "negative_ownership": 4,
+    "positive_ownership": 1,
+    "shared_owner_runtime_counts": true,
+    "native_stream_and_glob_drop_counts": true,
+    "weak_final_owner_expiry": true,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache",
+      "-no-skip-unused"
+    ],
+    "address_undefined_sanitizers": {
+      "passed": true,
+      "behavior_groups": 14,
+      "asan_options": "detect_leaks=0",
+      "ubsan_options": "halt_on_error=1",
+      "note": "Native resource ownership is checked with exact drop/Arc counts and Weak expiry; upstream standard-library allocation leak checking is disabled."
+    }
+  }
+}

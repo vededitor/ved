@@ -1,0 +1,12 @@
+// expect-error: cannot return a reference to local storage
+module main
+import gotoline
+import sync.arc
+struct Release implements Drop, gotoline.NativeRelease {}
+fn (mut release Release) release(_ u64) {}
+fn (mut release Release) drop() {}
+fn escape() &gotoline.NativeHandle {
+ lease := gotoline.native_handle(1, Release{})
+ return lease.get()
+}
+fn main() { println(escape().id) }

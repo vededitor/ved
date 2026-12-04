@@ -1,0 +1,17 @@
+module main
+import greptool
+import sync.arc
+fn consume(tool greptool.GrepTool) { assert tool.project.get().id == 17 }
+fn make_weak() arc.Weak[greptool.Project] {
+	project := arc.new(greptool.Project{ id: 17 })
+	weak := project.downgrade()
+	consume(greptool.new(project))
+	return weak
+}
+fn main() {
+	input := greptool.Input{ regex: 'pattern'.to_owned(), offset: 20 }
+	assert input.page() == 2
+	assert input.regex == 'pattern'
+	weak := make_weak()
+	assert weak.upgrade() == none
+}

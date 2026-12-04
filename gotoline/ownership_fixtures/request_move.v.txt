@@ -1,0 +1,13 @@
+// expect-error: use of moved value
+module main
+import gotoline
+import sync.arc
+struct Release implements Drop, gotoline.NativeRelease {}
+fn (mut release Release) release(_ u64) {}
+fn (mut release Release) drop() {}
+fn consume(request gotoline.ModalRequest) u64 { return request.active_editor.get().id }
+fn main() {
+ request := gotoline.ModalRequest{active_editor: gotoline.native_handle(1, Release{}), active_buffer: gotoline.native_handle(2, Release{})}
+ assert consume(request) == 1
+ println(request.active_editor.get().id)
+}

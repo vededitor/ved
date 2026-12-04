@@ -1,0 +1,14 @@
+module main
+
+import vimrepeat
+
+fn main() {
+    replayer := vimrepeat.new()
+    weak := replayer.downgrade()
+    second := replayer.clone()
+    assert replayer.owner_count() == 2
+    vimrepeat.stop(second)
+    assert replayer.owner_count() == 1
+    vimrepeat.stop(replayer)
+    assert weak.upgrade() == none
+}

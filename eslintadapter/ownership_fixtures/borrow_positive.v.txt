@@ -1,0 +1,17 @@
+module main
+import eslintadapter
+fn read(item &eslintadapter.DirectoryItem) int { return item.directory.len }
+fn main() {
+    item := eslintadapter.DirectoryItem{ directory: 'packages/ui'.to_owned(), not_cwd: true }
+    assert read(&item) == 11 && read(&item) == 11
+    copy := eslintadapter.DirectoryItem{ directory: item.directory.clone(), not_cwd: item.not_cwd }
+    assert read(&copy) == read(&item)
+    path := 'packages/ui'.to_owned()
+    first := eslintadapter.normalize_path_separators(&path)
+    second := eslintadapter.normalize_path_separators(&path)
+    assert first == second && path.len == 11
+    version := eslintadapter.Version{ major: 8, minor: 57 }
+    names := eslintadapter.flat_config_file_names(version)
+    assert names == ['eslint.config.js', 'eslint.config.mjs', 'eslint.config.cjs']
+    assert eslintadapter.eslint_settings_overrides_for(version, .flat) == eslintadapter.EslintSettingsOverrides{}
+}

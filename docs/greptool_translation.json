@@ -1,0 +1,322 @@
+{
+  "rank": 236,
+  "source_path": "crates/agent/src/tools/grep_tool.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "3162e1bcc386b0807564388404ab23dbdde2780e",
+  "production_ranges": [
+    [
+      1,
+      412
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 20,
+      "rust": "default_max_ancestor_lines",
+      "file": "greptool/grep_tool.v",
+      "symbols": [
+        "default_max_ancestor_lines"
+      ]
+    },
+    {
+      "source_line": 23,
+      "rust": "default_context_lines",
+      "file": "greptool/grep_tool.v",
+      "symbols": [
+        "default_context_lines"
+      ]
+    },
+    {
+      "source_line": 84,
+      "rust": "page",
+      "file": "greptool/grep_tool.v",
+      "symbols": [
+        "page"
+      ]
+    },
+    {
+      "source_line": 96,
+      "rust": "new",
+      "file": "greptool/grep_tool.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "source_line": 107,
+      "rust": "kind",
+      "file": "greptool/grep_tool.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "source_line": 111,
+      "rust": "initial_title",
+      "file": "greptool/grep_tool.v",
+      "symbols": [
+        "initial_title"
+      ]
+    },
+    {
+      "source_line": 137,
+      "rust": "run",
+      "file": "greptool/grep_tool.v",
+      "symbols": [
+        "run"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 27,
+      "text": "/// Searches the contents of files in the project with a regular expression"
+    },
+    {
+      "source_line": 28,
+      "text": "///"
+    },
+    {
+      "source_line": 29,
+      "text": "/// - Prefer this tool to path search when searching for symbols in the project, because you won't need to guess what path it's in."
+    },
+    {
+      "source_line": 30,
+      "text": "/// - Supports full regex syntax (eg. \"log.*Error\", \"function\\\\s+\\\\w+\", etc.)"
+    },
+    {
+      "source_line": 31,
+      "text": "/// - Pass an `include_pattern` if you know how to narrow your search on the files system"
+    },
+    {
+      "source_line": 32,
+      "text": "/// - Never use this tool to search for paths. Only search file contents with this tool."
+    },
+    {
+      "source_line": 33,
+      "text": "/// - Use this tool when you need to find files containing specific patterns"
+    },
+    {
+      "source_line": 34,
+      "text": "/// - Results are paginated with 20 matches per page. Use the optional 'offset' parameter to request subsequent pages."
+    },
+    {
+      "source_line": 35,
+      "text": "/// - DO NOT use HTML entities solely to escape characters in the tool parameters."
+    },
+    {
+      "source_line": 37,
+      "text": "// Reject unknown fields so that a mistyped scoping parameter (e.g. `path`) fails loudly instead"
+    },
+    {
+      "source_line": 38,
+      "text": "// of being silently dropped, which would widen the search to the whole project."
+    },
+    {
+      "source_line": 41,
+      "text": "/// A regex pattern to search for in the entire project. Note that the regex will be parsed by the Rust `regex` crate."
+    },
+    {
+      "source_line": 42,
+      "text": "///"
+    },
+    {
+      "source_line": 43,
+      "text": "/// Do NOT specify a path here! This will only be matched against the code **content**."
+    },
+    {
+      "source_line": 45,
+      "text": "/// A glob pattern for the paths of files to include in the search."
+    },
+    {
+      "source_line": 46,
+      "text": "/// Supports standard glob patterns like \"**/*.rs\" or \"frontend/src/**/*.ts\"."
+    },
+    {
+      "source_line": 47,
+      "text": "/// If omitted, all files in the project will be searched."
+    },
+    {
+      "source_line": 48,
+      "text": "///"
+    },
+    {
+      "source_line": 49,
+      "text": "/// The glob pattern is matched against the full path including the project root directory."
+    },
+    {
+      "source_line": 50,
+      "text": "///"
+    },
+    {
+      "source_line": 51,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 52,
+      "text": "/// If the project has the following root directories:"
+    },
+    {
+      "source_line": 53,
+      "text": "///"
+    },
+    {
+      "source_line": 54,
+      "text": "/// - /a/b/backend"
+    },
+    {
+      "source_line": 55,
+      "text": "/// - /c/d/frontend"
+    },
+    {
+      "source_line": 56,
+      "text": "///"
+    },
+    {
+      "source_line": 57,
+      "text": "/// Use \"backend/**/*.rs\" to search only Rust files in the backend root directory."
+    },
+    {
+      "source_line": 58,
+      "text": "/// Use \"frontend/src/**/*.ts\" to search TypeScript files only in the frontend root directory (sub-directory \"src\")."
+    },
+    {
+      "source_line": 59,
+      "text": "/// Use \"**/*.rs\" to search Rust files across all root directories."
+    },
+    {
+      "source_line": 60,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 62,
+      "text": "/// Optional starting position for paginated results (0-based)."
+    },
+    {
+      "source_line": 63,
+      "text": "/// When not provided, starts from the beginning."
+    },
+    {
+      "source_line": 66,
+      "text": "/// Whether the regex is case-sensitive. Defaults to false (case-insensitive)."
+    },
+    {
+      "source_line": 69,
+      "text": "/// The syntax-ancestor prefix includes its first line and up to this many following lines."
+    },
+    {
+      "source_line": 70,
+      "text": "/// Defaults to 10."
+    },
+    {
+      "source_line": 71,
+      "text": "/// 0 permits only the first line."
+    },
+    {
+      "source_line": 72,
+      "text": "/// If this prefix does not contain all matched lines, or no syntax ancestor is available, use context_lines instead."
+    },
+    {
+      "source_line": 75,
+      "text": "/// The number of lines to include before and after the matched lines in fallback context."
+    },
+    {
+      "source_line": 76,
+      "text": "/// Defaults to 2."
+    },
+    {
+      "source_line": 77,
+      "text": "/// Used only when no syntax ancestor is available or its capped prefix does not contain all matched lines."
+    },
+    {
+      "source_line": 83,
+      "text": "/// Which page of search results this is."
+    },
+    {
+      "source_line": 163,
+      "text": "// Exclude global file_scan_exclusions and private_files settings"
+    },
+    {
+      "source_line": 183,
+      "text": "// Always match file include pattern against *full project paths* that start with a project root."
+    },
+    {
+      "source_line": 194,
+      "text": "// Keep the search alive for the duration of result iteration. Dropping this task is the"
+    },
+    {
+      "source_line": 195,
+      "text": "// cancellation mechanism; we intentionally do not detach it."
+    },
+    {
+      "source_line": 246,
+      "text": "// Check if this file should be excluded based on its worktree settings"
+    },
+    {
+      "source_line": 307,
+      "text": "// We'd already found a full page of matches, and we just found one more."
+    },
+    {
+      "source_line": 361,
+      "text": "// ACP numbers lines from 1."
+    },
+    {
+      "source_line": 366,
+      "text": "// Use a fence longer than any backtick run in the snippet so"
+    },
+    {
+      "source_line": 367,
+      "text": "// matches containing code fences don't break the rendering."
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "license_source": "crates/agent/Cargo.toml",
+  "ownership": "run consumes the tool Arc, input receiver, and event-stream owner. It retains only the cloned project while constructing the query, then downgrades it and drops its strong project owner before streaming. SearchTask owns the native producer and receive stream together and destroys the dynamic SearchSource capture on all exits. Buffer entities use Arc; parse watches and immutable snapshots have native Drop owners. Mutable receivers enforce exclusive polling. Explicit stateless native hooks do not capture closure environments. Strings, arrays, matchers, metadata, and emitted content have ordinary V move ownership.",
+  "placeholders": "Typed ProjectServices and BufferServices connect only missing project/search/settings/parser/URI operations. InputSource.recv, SearchSource.select_next, and ParseWatch.changed are native awaited suspension points; select_next must race user cancellation against the next streamed result and retain the producer until its owner drops. Missing connected services fail explicitly. Snapshot UTF-8 byte/point conversion, context selection/merging, pagination, output rendering, and every source branch are implemented here.",
+  "supplemental_sources": [
+    {
+      "path": "crates/util/src/markdown.rs",
+      "source_blob": "0d7b7196d74d2692d2c13565be3085a1888f8d50",
+      "symbols": [
+        "MarkdownInlineCode",
+        "MarkdownCodeBlock"
+      ],
+      "license": "Apache-2.0"
+    }
+  ],
+  "validation_status": "passed",
+  "validation": {
+    "compiler_version": "V 0.5.2 5f62b50",
+    "compiler_revision": "5f62b5079ebf2dea05773c4f9a606dced7345d60",
+    "compiler_modified": false,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache"
+    ],
+    "all_production_declarations": {
+      "passed": true,
+      "additional_flags": [
+        "-no-skip-unused",
+        "-shared"
+      ]
+    },
+    "behavior_test_functions": 11,
+    "behavior_tests_passed": true,
+    "ownership_negative_fixtures": 1,
+    "ownership_positive_fixtures": 1,
+    "ownership_fixtures_passed": true,
+    "source_and_comment_audit_passed": true
+  },
+  "compiler_adaptations": [
+    "Native Arc owners have concrete Drop methods and explicit Arc.drop release points; search/result carriers destroy their dynamic payloads at the original Rust scopes.",
+    "The test SearchSource destructor uses markused so its dynamically dispatched Drop specialization remains reachable under ordinary compilation.",
+    "Nested copyable point fields are copied through borrowed accessor helpers to avoid the compiler treating an indexed owning ContextRange as moved.",
+    "Custom destructors explicitly free their uniquely owned drained array buffers and snapshot text; V custom Drop does not implicitly release all fields. These narrowly scoped frees occur only after the final borrow and dynamic payload destruction."
+  ]
+}

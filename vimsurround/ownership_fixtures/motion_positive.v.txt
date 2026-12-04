@@ -1,0 +1,20 @@
+module main
+import vimsurround
+import sync.arc
+fn consume(motion vimsurround.Motion) {
+	assert motion.native.get().id == 7
+	drop_owned(motion)
+}
+fn main() {
+	text := 'b'.to_owned()
+	assert vimsurround.surround_alias(&text) == ')'
+	assert text == 'b'
+	owner := arc.new(vimsurround.NativeMotion{ id: 7 })
+	weak := owner.downgrade()
+	consume(vimsurround.Motion{ kind: .current_line, native: owner })
+	assert weak.upgrade() == none
+	pair := vimsurround.new(`(`, `)`)
+	assert pair.open == `(`
+	assert pair.to_bracket_pair().end == ')'
+	assert pair.close == `)`
+}

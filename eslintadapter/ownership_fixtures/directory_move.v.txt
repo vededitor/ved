@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import eslintadapter
+fn consume(item eslintadapter.DirectoryItem) { assert item.directory.len > 0 }
+fn main() {
+    item := eslintadapter.DirectoryItem{ directory: 'packages/ui'.to_owned(), not_cwd: true }
+    consume(item)
+    println(item.directory)
+}

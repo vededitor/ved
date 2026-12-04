@@ -1,0 +1,192 @@
+{
+  "rank": 341,
+  "source_path": "crates/go_to_line/src/go_to_line.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "439929d8fb647f19272ac20e19a2203c7b60d098",
+  "production_ranges": [
+    [
+      1,
+      350
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 20,
+      "rust": "init",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "init",
+        "on_new"
+      ]
+    },
+    {
+      "source_line": 35,
+      "rust": "on_before_dismiss",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "on_before_dismiss"
+      ]
+    },
+    {
+      "source_line": 46,
+      "rust": "focus_handle",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "source_line": 55,
+      "rust": "register",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "register_editor",
+        "invoke"
+      ]
+    },
+    {
+      "source_line": 78,
+      "rust": "new",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "new_modal",
+        "invoke"
+      ]
+    },
+    {
+      "source_line": 154,
+      "rust": "release",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "release"
+      ]
+    },
+    {
+      "source_line": 165,
+      "rust": "on_line_editor_event",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "on_line_editor_event"
+      ]
+    },
+    {
+      "source_line": 182,
+      "rust": "highlight_current_line",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "highlight_current_line"
+      ]
+    },
+    {
+      "source_line": 212,
+      "rust": "anchor_from_query",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "anchor_from_query",
+        "saturated_target"
+      ]
+    },
+    {
+      "source_line": 238,
+      "rust": "relative_line_from_query",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "relative_line_from_query",
+        "relative_line_from_text",
+        "rust_trim",
+        "parse_u32",
+        "signed_i32"
+      ]
+    },
+    {
+      "source_line": 273,
+      "rust": "line_and_char_from_query",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "line_and_char_from_query",
+        "line_and_char_from_text",
+        "parse_u32"
+      ]
+    },
+    {
+      "source_line": 284,
+      "rust": "cancel",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "cancel"
+      ]
+    },
+    {
+      "source_line": 288,
+      "rust": "confirm",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "confirm"
+      ]
+    },
+    {
+      "source_line": 309,
+      "rust": "render",
+      "file": "gotoline/go_to_line.v",
+      "symbols": [
+        "render",
+        "saturated_target"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 191,
+      "text": "// Force non-empty range to ensure the line is highlighted."
+    }
+  ],
+  "ownership": {
+    "entities": "Editor, buffer, focus, workspace and native subscription entities use shared Arc leases. Registered toggle and Tab actions retain Weak editor references. SharedString values remain Arc[string], including the rendering fallback.",
+    "release": "NativeRelease is an owning callable with required Drop semantics. NativeHandle drains its one-slot owner, invokes release once, then explicitly destroys the concrete context. No capturing raw function pointer is stored. Custom destructors drain and free their owned one-slot/subscription array allocations under gc none, with idempotence guards.",
+    "subscriptions": "GoToLine owns both subscription leases. The native host invokes the registered ReleaseListener with the live GoToLine receiver and window/application context before destroying that receiver.",
+    "reads": "All read-only methods borrow their receiver; snapshots are retained during coordinate mapping. Queries and temporary render strings are owned; shared fallback labels clone only their Arc. Failed toggle registration paths explicitly release the upgraded editor; workspace leases are released after the native operation. Exact tests assert editor counts and workspace/snapshot Weak expiry."
+  },
+  "placeholders": [
+    {
+      "symbol": "Host",
+      "contract": "Required typed native GPUI/editor/buffer/theme/render services. Observers/actions/listeners are concrete translated values installed by the host. Native operations have no successful default stubs."
+    },
+    {
+      "symbol": "UserCaretPosition / BufferSnapshot / Anchor",
+      "contract": "Sibling cursor-position, multibuffer and text APIs provide exact native cursor/anchor data. Excerpt maximum, query parsing, saturation, highlight-range fallback and lifecycle decisions remain implemented in gotoline."
+    },
+    {
+      "symbol": "NativeRelease",
+      "contract": "Native release implementations declare Drop and destroy all captures in drop(); native_handle consumes the context."
+    }
+  ],
+  "adaptations": [
+    "Rust closures are concrete observer/action/listener values, with Weak captures for editor registrations and an explicit owning native release context.",
+    "The native renderer consumes RenderedModal, retaining both child editor and shared help label with all source layout/style/action settings.",
+    "Unicode White_Space trimming and checked u32 parsing are implemented explicitly because V trim_space is ASCII-only. Signed relative casts preserve Rust release-build i32 bit behavior, using unsigned negation to avoid C signed overflow."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "5f62b5079ebf2dea05773c4f9a606dced7345d60",
+    "behavior_groups": 12,
+    "negative_fixtures": 2,
+    "positive_fixtures": 1,
+    "command": "V_COMPILER=\"$PWD/build/toolchain/v/v\" python3 scripts/validate_top400_batch3.py --module gotoline",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache"
+    ],
+    "production_additional_flags": [
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "address_undefined_sanitizers": "passed; ASAN_OPTIONS=detect_leaks=0; explicit release and Weak expiry assertions enabled"
+  }
+}

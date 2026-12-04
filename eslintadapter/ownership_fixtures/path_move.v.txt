@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import eslintadapter
+fn main() {
+    root := '/cache'.to_owned()
+    path := eslintadapter.build_destination_path(&root)
+    moved := path
+    assert moved.len > 0
+    println(path)
+}

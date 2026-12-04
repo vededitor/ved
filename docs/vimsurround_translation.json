@@ -1,0 +1,466 @@
+{
+  "rank": 226,
+  "source_path": "crates/vim/src/surrounds.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "e60500443ba38ef0698195e31ee83ae11d0d84bd",
+  "production_ranges": [
+    [
+      1,
+      658
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 22,
+      "rust": "new",
+      "file": "vimsurround/pairs.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "source_line": 26,
+      "rust": "to_bracket_pair",
+      "file": "vimsurround/pairs.v",
+      "symbols": [
+        "to_bracket_pair"
+      ]
+    },
+    {
+      "source_line": 36,
+      "rust": "to_object",
+      "file": "vimsurround/pairs.v",
+      "symbols": [
+        "to_object"
+      ]
+    },
+    {
+      "source_line": 86,
+      "rust": "add_surrounds",
+      "file": "vimsurround/surrounds.v",
+      "symbols": [
+        "add_surrounds"
+      ]
+    },
+    {
+      "source_line": 181,
+      "rust": "delete_surrounds",
+      "file": "vimsurround/surrounds.v",
+      "symbols": [
+        "delete_surrounds"
+      ]
+    },
+    {
+      "source_line": 278,
+      "rust": "change_surrounds",
+      "file": "vimsurround/surrounds.v",
+      "symbols": [
+        "change_surrounds"
+      ]
+    },
+    {
+      "source_line": 403,
+      "rust": "prepare_and_move_to_valid_bracket_pair",
+      "file": "vimsurround/surrounds.v",
+      "symbols": [
+        "prepare_and_move_to_valid_bracket_pair"
+      ]
+    },
+    {
+      "source_line": 471,
+      "rust": "object_to_bracket_pair",
+      "file": "vimsurround/surrounds.v",
+      "symbols": [
+        "object_to_bracket_pair"
+      ]
+    },
+    {
+      "source_line": 488,
+      "rust": "any_pair",
+      "file": "vimsurround/surrounds.v",
+      "symbols": [
+        "any_pair"
+      ]
+    },
+    {
+      "source_line": 552,
+      "rust": "mini_pair",
+      "file": "vimsurround/surrounds.v",
+      "symbols": [
+        "mini_pair"
+      ]
+    },
+    {
+      "source_line": 573,
+      "rust": "object_to_surround_pair",
+      "file": "vimsurround/pairs.v",
+      "symbols": [
+        "object_to_surround_pair"
+      ]
+    },
+    {
+      "source_line": 588,
+      "rust": "surround_alias",
+      "file": "vimsurround/pairs.v",
+      "symbols": [
+        "surround_alias"
+      ]
+    },
+    {
+      "source_line": 598,
+      "rust": "literal_surround_pair",
+      "file": "vimsurround/pairs.v",
+      "symbols": [
+        "literal_surround_pair"
+      ]
+    },
+    {
+      "source_line": 607,
+      "rust": "surround_pair_for_char_vim",
+      "file": "vimsurround/pairs.v",
+      "symbols": [
+        "surround_pair_for_char_vim"
+      ]
+    },
+    {
+      "source_line": 621,
+      "rust": "bracket_pair_for_str_vim",
+      "file": "vimsurround/pairs.v",
+      "symbols": [
+        "bracket_pair_for_str_vim"
+      ]
+    },
+    {
+      "source_line": 637,
+      "rust": "surround_pair_for_char_helix",
+      "file": "vimsurround/pairs.v",
+      "symbols": [
+        "surround_pair_for_char_helix"
+      ]
+    },
+    {
+      "source_line": 645,
+      "rust": "bracket_pair_for_str_helix",
+      "file": "vimsurround/pairs.v",
+      "symbols": [
+        "bracket_pair_for_str_helix"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 13,
+      "text": "/// A char-based surround pair definition."
+    },
+    {
+      "source_line": 14,
+      "text": "/// Single source of truth for all supported surround pairs."
+    },
+    {
+      "source_line": 51,
+      "text": "/// All supported surround pairs - single source of truth."
+    },
+    {
+      "source_line": 63,
+      "text": "/// Bracket-only pairs for AnyBrackets matching."
+    },
+    {
+      "source_line": 71,
+      "text": "/// Quote-only pairs for AnyQuotes matching."
+    },
+    {
+      "source_line": 124,
+      "text": "// The Motion::CurrentLine operation will contain the newline of the current line and leading/trailing whitespace"
+    },
+    {
+      "source_line": 189,
+      "text": "// only legitimate surrounds can be removed"
+    },
+    {
+      "source_line": 214,
+      "text": "// If the current parenthesis object is single-line,"
+    },
+    {
+      "source_line": 215,
+      "text": "// then we need to filter whether it is the current line or not"
+    },
+    {
+      "source_line": 224,
+      "text": "// This is a bit cumbersome, and it is written to deal with some special cases, as shown below"
+    },
+    {
+      "source_line": 225,
+      "text": "// hello«ˇ  \"hello in a word\"  »again."
+    },
+    {
+      "source_line": 226,
+      "text": "// Sometimes the expand_selection will not be matched at both ends, and there will be extra spaces"
+    },
+    {
+      "source_line": 227,
+      "text": "// In order to be able to accurately match and replace in this case, some cumbersome methods are used"
+    },
+    {
+      "source_line": 295,
+      "text": "// A single space should be added if the new surround is a"
+    },
+    {
+      "source_line": 296,
+      "text": "// bracket and not a quote (pair.start != pair.end) and if"
+    },
+    {
+      "source_line": 297,
+      "text": "// the bracket used is the opening bracket."
+    },
+    {
+      "source_line": 301,
+      "text": "// Space should be preserved if either the surrounding"
+    },
+    {
+      "source_line": 302,
+      "text": "// characters being updated are quotes"
+    },
+    {
+      "source_line": 303,
+      "text": "// (will_replace_pair.start == will_replace_pair.end) or if"
+    },
+    {
+      "source_line": 304,
+      "text": "// the bracket used in the command is not an opening"
+    },
+    {
+      "source_line": 305,
+      "text": "// bracket."
+    },
+    {
+      "source_line": 312,
+      "text": "// Collect (open_offset, close_offset) pairs to replace from the"
+    },
+    {
+      "source_line": 313,
+      "text": "// pre-computed anchors stored during check_and_move_to_valid_bracket_pair."
+    },
+    {
+      "source_line": 333,
+      "text": "// skip the bracket itself"
+    },
+    {
+      "source_line": 391,
+      "text": "/// **Only intended for use by the `cs` (change surrounds) operator.**"
+    },
+    {
+      "source_line": 392,
+      "text": "///"
+    },
+    {
+      "source_line": 393,
+      "text": "/// For each cursor, checks whether it is surrounded by a valid bracket pair for the given"
+    },
+    {
+      "source_line": 394,
+      "text": "/// object. Moves each cursor to the opening bracket of its found pair, and returns a"
+    },
+    {
+      "source_line": 395,
+      "text": "/// `Vec<Option<(Anchor, Anchor)>>` with one entry per selection containing the pre-computed"
+    },
+    {
+      "source_line": 396,
+      "text": "/// open and close bracket positions."
+    },
+    {
+      "source_line": 397,
+      "text": "///"
+    },
+    {
+      "source_line": 398,
+      "text": "/// Storing these anchors avoids re-running the bracket search from the moved cursor position,"
+    },
+    {
+      "source_line": 399,
+      "text": "/// which can misidentify the opening bracket for symmetric quote characters when the same"
+    },
+    {
+      "source_line": 400,
+      "text": "/// character appears earlier on the line (e.g. `I'm 'good'`)."
+    },
+    {
+      "source_line": 401,
+      "text": "///"
+    },
+    {
+      "source_line": 402,
+      "text": "/// Returns an empty `Vec` if no valid pair was found for any cursor."
+    },
+    {
+      "source_line": 493,
+      "text": "// If we're dealing with `AnyBrackets`, which can map to multiple bracket"
+    },
+    {
+      "source_line": 494,
+      "text": "// pairs, we'll need to first determine which `BracketPair` to target."
+    },
+    {
+      "source_line": 495,
+      "text": "// As such, we keep track of the smallest range size, so that in cases"
+    },
+    {
+      "source_line": 496,
+      "text": "// like `({ name: \"John\" })` if the cursor is inside the curly brackets,"
+    },
+    {
+      "source_line": 497,
+      "text": "// we target the curly brackets instead of the parentheses."
+    },
+    {
+      "source_line": 504,
+      "text": "// Even if there's multiple cursors, we'll simply rely on the first one"
+    },
+    {
+      "source_line": 505,
+      "text": "// to understand what bracket pair to map to. I believe we could, if"
+    },
+    {
+      "source_line": 506,
+      "text": "// worth it, go one step above and have a `BracketPair` per selection, so"
+    },
+    {
+      "source_line": 507,
+      "text": "// that `AnyBracket` could work in situations where the transformation"
+    },
+    {
+      "source_line": 508,
+      "text": "// below could be done."
+    },
+    {
+      "source_line": 509,
+      "text": "//"
+    },
+    {
+      "source_line": 510,
+      "text": "// ```"
+    },
+    {
+      "source_line": 511,
+      "text": "// (< name:ˇ'Zed' >)"
+    },
+    {
+      "source_line": 512,
+      "text": "// <[ name:ˇ'DeltaDB' ]>"
+    },
+    {
+      "source_line": 513,
+      "text": "// ```"
+    },
+    {
+      "source_line": 514,
+      "text": "//"
+    },
+    {
+      "source_line": 515,
+      "text": "// After using `csb{`:"
+    },
+    {
+      "source_line": 516,
+      "text": "//"
+    },
+    {
+      "source_line": 517,
+      "text": "// ```"
+    },
+    {
+      "source_line": 518,
+      "text": "// (ˇ{ name:'Zed' })"
+    },
+    {
+      "source_line": 519,
+      "text": "// <ˇ{ name:'DeltaDB' }>"
+    },
+    {
+      "source_line": 520,
+      "text": "// ```"
+    },
+    {
+      "source_line": 557,
+      "text": "// For now, only primary selection is used to select the bracket/quote pair. It might be weird"
+    },
+    {
+      "source_line": 558,
+      "text": "// if multi-select resulted in different quote kinds being replaced for different selections."
+    },
+    {
+      "source_line": 559,
+      "text": "// any_pair uses the same logic, so this should be consistent across {Any,Mini}{Quotes,Brackets}"
+    },
+    {
+      "source_line": 572,
+      "text": "/// Convert an Object to its corresponding SurroundPair."
+    },
+    {
+      "source_line": 605,
+      "text": "/// Resolve a character (including Vim aliases) to its surround pair."
+    },
+    {
+      "source_line": 606,
+      "text": "/// Returns None for 'm' (match nearest) or unknown chars."
+    },
+    {
+      "source_line": 619,
+      "text": "/// Get a BracketPair for the given string, with fallback for unknown chars."
+    },
+    {
+      "source_line": 620,
+      "text": "/// For vim surround operations that accept any character as a surround."
+    },
+    {
+      "source_line": 635,
+      "text": "/// Resolve a character to its surround pair using Helix semantics (no Vim aliases)."
+    },
+    {
+      "source_line": 636,
+      "text": "/// Returns None only for 'm' (match nearest). Unknown chars map to symmetric pairs."
+    },
+    {
+      "source_line": 644,
+      "text": "/// Get a BracketPair for the given string in Helix mode (literal, symmetric fallback)."
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "license_source": "crates/vim/Cargo.toml",
+  "ownership": "The three surround operations consume Arc[string] inputs; add also owns its SurroundsType payload, including any native Motion Arc. Vim retains a Weak editor. Each synchronous editor update upgrades it for the operation and releases the temporary Arc. Layout and display snapshot leases have concrete Drop owners. Edits own their replacement strings and move to the native editor. Stable anchor and point data is copyable; bracket-pair strings are owned. Native hooks are stateless function pointers, with state stored in the correctly owned native resource.",
+  "placeholders": "EditorServices, SnapshotServices and VimServices are typed missing sibling/native GPUI, editor, motion, object and Vim-state operations. They preserve entity update, transaction, selection adjustment, native stable-anchor, display coordinate, and motion/object lookup contracts. Every assigned surround algorithm, delimiter mapping, whitespace branch, search order, deduplication, cursor update and editing order is implemented in this module; missing services panic explicitly.",
+  "compiler_adaptations": [
+    "surround_alias borrows the input and returns an independent string for the identity branch rather than returning an escaping string view.",
+    "Optional native function-pointer arguments explicitly use ?uint(none) to retain the declared option type through C generation.",
+    "Explicit consuming drop_owned calls preserve native layout/snapshot/motion destruction where current inference omits cleanup; concrete Drop methods are marked used for ordinary builds and release their own storage."
+  ],
+  "validation_status": "passed",
+  "validation": {
+    "compiler_version": "V 0.5.2 5f62b50",
+    "compiler_revision": "5f62b5079ebf2dea05773c4f9a606dced7345d60",
+    "compiler_modified": false,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache"
+    ],
+    "all_production_declarations": {
+      "passed": true,
+      "additional_flags": [
+        "-no-skip-unused",
+        "-shared"
+      ]
+    },
+    "behavior_test_functions": 10,
+    "behavior_tests_passed": true,
+    "ownership_negative_fixtures": 1,
+    "ownership_positive_fixtures": 1,
+    "ownership_fixtures_passed": true,
+    "source_and_comment_audit_passed": true
+  }
+}

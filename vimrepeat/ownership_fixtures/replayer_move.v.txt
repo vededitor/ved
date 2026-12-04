@@ -1,0 +1,10 @@
+// expect-error: use of moved value: `replayer`
+module main
+
+import vimrepeat
+
+fn main() {
+    replayer := vimrepeat.new()
+    vimrepeat.stop(replayer)
+    println(replayer.owner_count())
+}

@@ -1,0 +1,601 @@
+{
+  "rank": 366,
+  "source_path": "crates/file_content/src/file_content.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "785611f2efcc769aaec7e5e204797a4f6e691057",
+  "production_ranges": [
+    [
+      1,
+      491
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 26,
+      "rust": "read_byte_header",
+      "file": "filecontent/file_content.v",
+      "symbols": [
+        "read_byte_header",
+        "read_remaining"
+      ]
+    },
+    {
+      "source_line": 45,
+      "rust": "decode_byte_header",
+      "file": "filecontent/file_content.v",
+      "symbols": [
+        "decode_byte_header",
+        "bom_encoding"
+      ]
+    },
+    {
+      "source_line": 54,
+      "rust": "decode_text",
+      "file": "filecontent/file_content.v",
+      "symbols": [
+        "decode_text"
+      ]
+    },
+    {
+      "source_line": 89,
+      "rust": "detect_encoding",
+      "file": "filecontent/file_content.v",
+      "symbols": [
+        "detect_encoding",
+        "poll"
+      ]
+    },
+    {
+      "source_line": 112,
+      "rust": "encode_text",
+      "file": "filecontent/file_content.v",
+      "symbols": [
+        "encode_text",
+        "append_u16"
+      ]
+    },
+    {
+      "source_line": 158,
+      "rust": "new",
+      "file": "filecontent/file_content.v",
+      "symbols": [
+        "new_decoding_reader"
+      ]
+    },
+    {
+      "source_line": 169,
+      "rust": "encoding",
+      "file": "filecontent/file_content.v",
+      "symbols": [
+        "encoding"
+      ]
+    },
+    {
+      "source_line": 173,
+      "rust": "fill_output",
+      "file": "filecontent/file_content.v",
+      "symbols": [
+        "fill_output"
+      ]
+    },
+    {
+      "source_line": 188,
+      "rust": "read",
+      "file": "filecontent/file_content.v",
+      "symbols": [
+        "read"
+      ]
+    },
+    {
+      "source_line": 225,
+      "rust": "encoding",
+      "file": "filecontent/classification.v",
+      "symbols": [
+        "encoding"
+      ]
+    },
+    {
+      "source_line": 239,
+      "rust": "analyze_byte_content",
+      "file": "filecontent/classification.v",
+      "symbols": [
+        "analyze_byte_content"
+      ]
+    },
+    {
+      "source_line": 312,
+      "rust": "decode_block",
+      "file": "filecontent/file_content.v",
+      "symbols": [
+        "decode_block",
+        "decode_into_tail"
+      ]
+    },
+    {
+      "source_line": 331,
+      "rust": "decode_with_detected_encoding",
+      "file": "filecontent/file_content.v",
+      "symbols": [
+        "decode_with_detected_encoding"
+      ]
+    },
+    {
+      "source_line": 401,
+      "rust": "has_binary_header",
+      "file": "filecontent/classification.v",
+      "symbols": [
+        "has_binary_header",
+        "compare_bytes",
+        "starts_with"
+      ]
+    },
+    {
+      "source_line": 408,
+      "rust": "is_gguf_header",
+      "file": "filecontent/classification.v",
+      "symbols": [
+        "is_gguf_header"
+      ]
+    },
+    {
+      "source_line": 412,
+      "rust": "is_bitmap_header",
+      "file": "filecontent/classification.v",
+      "symbols": [
+        "is_bitmap_header"
+      ]
+    },
+    {
+      "source_line": 416,
+      "rust": "is_safetensors_header",
+      "file": "filecontent/classification.v",
+      "symbols": [
+        "is_safetensors_header"
+      ]
+    },
+    {
+      "source_line": 424,
+      "rust": "is_plausible_utf16_text",
+      "file": "filecontent/classification.v",
+      "symbols": [
+        "is_plausible_utf16_text"
+      ]
+    },
+    {
+      "source_line": 484,
+      "rust": "read_u16",
+      "file": "filecontent/classification.v",
+      "symbols": [
+        "read_u16"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Classifies file contents as text or binary and decodes text of any"
+    },
+    {
+      "source_line": 2,
+      "text": "//! supported encoding into UTF-8, both whole and as a stream."
+    },
+    {
+      "source_line": 11,
+      "text": "/// Number of leading bytes that [`analyze_byte_content`] inspects."
+    },
+    {
+      "source_line": 16,
+      "text": "/// Text produced by [`decode_text`], with what is needed to write it back via [`encode_text`]."
+    },
+    {
+      "source_line": 18,
+      "text": "/// The decoded UTF-8 text."
+    },
+    {
+      "source_line": 20,
+      "text": "/// The encoding the bytes were decoded from."
+    },
+    {
+      "source_line": 22,
+      "text": "/// Whether the bytes started with a byte order mark."
+    },
+    {
+      "source_line": 43,
+      "text": "/// Inspects the start of a file."
+    },
+    {
+      "source_line": 44,
+      "text": "/// Returns the BOM encoding, if any, and otherwise the [`ByteContent`] classification of the prefix."
+    },
+    {
+      "source_line": 52,
+      "text": "/// Decodes a whole file into UTF-8, detecting its encoding."
+    },
+    {
+      "source_line": 53,
+      "text": "/// Fails when the bytes are classified as [`ByteContent::Binary`]."
+    },
+    {
+      "source_line": 111,
+      "text": "/// Inverse of [`decode_text`]: encodes UTF-8 text into `encoding`, prepending a BOM when asked."
+    },
+    {
+      "source_line": 117,
+      "text": "// encoding_rs follows the WHATWG standard and encodes UTF-16 labels as UTF-8."
+    },
+    {
+      "source_line": 147,
+      "text": "/// A [`Read`] adapter that transcodes its source into UTF-8 block by block, with bounded memory."
+    },
+    {
+      "source_line": 210,
+      "text": "/// Verdict of [`analyze_byte_content`] on a file prefix."
+    },
+    {
+      "source_line": 213,
+      "text": "/// UTF-16 little-endian text without a BOM."
+    },
+    {
+      "source_line": 215,
+      "text": "/// UTF-16 big-endian text without a BOM."
+    },
+    {
+      "source_line": 217,
+      "text": "/// Not text; the file must not be decoded or searched."
+    },
+    {
+      "source_line": 219,
+      "text": "/// Text in UTF-8 or some yet unknown encoding."
+    },
+    {
+      "source_line": 224,
+      "text": "/// The encoding this classification pins down, if any."
+    },
+    {
+      "source_line": 234,
+      "text": "/// Classifies the first [`FILE_ANALYSIS_BYTES`] of a file."
+    },
+    {
+      "source_line": 235,
+      "text": "///"
+    },
+    {
+      "source_line": 236,
+      "text": "/// Heuristic check using null byte distribution plus a generic text-likeness"
+    },
+    {
+      "source_line": 237,
+      "text": "/// heuristic. This prefers UTF-16 when many bytes are NUL and otherwise"
+    },
+    {
+      "source_line": 238,
+      "text": "/// distinguishes between text-like and binary-like content."
+    },
+    {
+      "source_line": 283,
+      "text": "// UTF-16BE ASCII: [0x00, char] \u2014 nulls at even positions (high byte first)"
+    },
+    {
+      "source_line": 284,
+      "text": "// UTF-16LE ASCII: [char, 0x00] \u2014 nulls at odd positions (low byte first)"
+    },
+    {
+      "source_line": 344,
+      "text": "// PDF"
+    },
+    {
+      "source_line": 345,
+      "text": "// GIF87a"
+    },
+    {
+      "source_line": 346,
+      "text": "// GIF89a"
+    },
+    {
+      "source_line": 347,
+      "text": "// MP3 with ID3v2 tag"
+    },
+    {
+      "source_line": 348,
+      "text": "// Doom IWAD archive"
+    },
+    {
+      "source_line": 349,
+      "text": "// OGG (Vorbis, Opus, FLAC)"
+    },
+    {
+      "source_line": 350,
+      "text": "// ZIP local header"
+    },
+    {
+      "source_line": 351,
+      "text": "// ZIP end of central directory"
+    },
+    {
+      "source_line": 352,
+      "text": "// ZIP spanning/splitting"
+    },
+    {
+      "source_line": 353,
+      "text": "// Doom PWAD archive"
+    },
+    {
+      "source_line": 354,
+      "text": "// WAV, AVI, WebP"
+    },
+    {
+      "source_line": 355,
+      "text": "// FLAC"
+    },
+    {
+      "source_line": 356,
+      "text": "// PNG"
+    },
+    {
+      "source_line": 357,
+      "text": "// JPEG"
+    },
+    {
+      "source_line": 358,
+      "text": "// MP3 frame sync (MPEG2 Layer3)"
+    },
+    {
+      "source_line": 359,
+      "text": "// MP3 frame sync (MPEG2 Layer3)"
+    },
+    {
+      "source_line": 360,
+      "text": "// MP3 frame sync (MPEG1 Layer3)"
+    },
+    {
+      "source_line": 361,
+      "text": "// MP3 frame sync (MPEG1 Layer3)"
+    },
+    {
+      "source_line": 365,
+      "text": "// JPEG XL container"
+    },
+    {
+      "source_line": 366,
+      "text": "// JPEG 2000"
+    },
+    {
+      "source_line": 367,
+      "text": "// Windows ICO"
+    },
+    {
+      "source_line": 368,
+      "text": "// Windows CUR"
+    },
+    {
+      "source_line": 369,
+      "text": "// TrueType font"
+    },
+    {
+      "source_line": 370,
+      "text": "// WebAssembly"
+    },
+    {
+      "source_line": 371,
+      "text": "// LZ4 frame"
+    },
+    {
+      "source_line": 372,
+      "text": "// Matroska, WebM"
+    },
+    {
+      "source_line": 373,
+      "text": "// gzip"
+    },
+    {
+      "source_line": 374,
+      "text": "// 7-Zip"
+    },
+    {
+      "source_line": 375,
+      "text": "// Photoshop PSD"
+    },
+    {
+      "source_line": 376,
+      "text": "// DirectDraw Surface"
+    },
+    {
+      "source_line": 377,
+      "text": "// TIFF little-endian"
+    },
+    {
+      "source_line": 378,
+      "text": "// FBX binary"
+    },
+    {
+      "source_line": 379,
+      "text": "// TIFF big-endian"
+    },
+    {
+      "source_line": 380,
+      "text": "// Microsoft Cabinet"
+    },
+    {
+      "source_line": 381,
+      "text": "// OpenType font with CFF outlines"
+    },
+    {
+      "source_line": 382,
+      "text": "// RAR"
+    },
+    {
+      "source_line": 383,
+      "text": "// SQLite database"
+    },
+    {
+      "source_line": 384,
+      "text": "// Binary glTF 1"
+    },
+    {
+      "source_line": 385,
+      "text": "// Binary glTF 2"
+    },
+    {
+      "source_line": 386,
+      "text": "// ELF"
+    },
+    {
+      "source_line": 387,
+      "text": "// HDF5"
+    },
+    {
+      "source_line": 388,
+      "text": "// NumPy array"
+    },
+    {
+      "source_line": 391,
+      "text": "// gettext MO big-endian"
+    },
+    {
+      "source_line": 392,
+      "text": "// pcap big-endian"
+    },
+    {
+      "source_line": 393,
+      "text": "// KTX texture"
+    },
+    {
+      "source_line": 395,
+      "text": "// OLE2 compound file (legacy MS Office)"
+    },
+    {
+      "source_line": 396,
+      "text": "// pcap little-endian"
+    },
+    {
+      "source_line": 397,
+      "text": "// gettext MO little-endian"
+    },
+    {
+      "source_line": 398,
+      "text": "// xz"
+    },
+    {
+      "source_line": 420,
+      "text": "// Null byte skew alone is not enough to identify UTF-16 -- binary formats with"
+    },
+    {
+      "source_line": 421,
+      "text": "// small 16-bit values (like PCM audio) produce the same pattern. Decode the"
+    },
+    {
+      "source_line": 422,
+      "text": "// bytes as UTF-16 and reject if too many code units land in control character"
+    },
+    {
+      "source_line": 423,
+      "text": "// ranges or form unpaired surrogates, which real text almost never contains."
+    },
+    {
+      "source_line": 438,
+      "text": "// C0/C1 control characters and non-characters"
+    },
+    {
+      "source_line": 452,
+      "text": "// Lone low surrogate without a preceding high surrogate"
+    },
+    {
+      "source_line": 465,
+      "text": "// Real UTF-16 text has near-zero control characters; binary data with"
+    },
+    {
+      "source_line": 466,
+      "text": "// small 16-bit values typically exceeds 5%. 2% provides a safe margin."
+    },
+    {
+      "source_line": 469,
+      "text": "// Binary formats that interleave short ASCII fragments with small"
+    },
+    {
+      "source_line": 470,
+      "text": "// length/type fields (e.g. game asset formats) can dodge the control"
+    },
+    {
+      "source_line": 471,
+      "text": "// character check above while barely containing any real words: their"
+    },
+    {
+      "source_line": 472,
+      "text": "// code units land on ASCII punctuation and Latin-1 symbol values rather"
+    },
+    {
+      "source_line": 473,
+      "text": "// than letters, digits, or spaces. Real text is overwhelmingly made of"
+    },
+    {
+      "source_line": 474,
+      "text": "// word characters, so require a minimum share of them. Code units above"
+    },
+    {
+      "source_line": 475,
+      "text": "// the Latin-1 range (and surrogate pairs) also count as word-like so"
+    },
+    {
+      "source_line": 476,
+      "text": "// that scripts such as Cyrillic or Greek, whose letters are non-ASCII,"
+    },
+    {
+      "source_line": 477,
+      "text": "// are still recognized -- tag bytes paired with a zero byte can never"
+    },
+    {
+      "source_line": 478,
+      "text": "// land there."
+    }
+  ],
+  "ownership": {
+    "readers": "DetectionTask['a] and DecodingReader['a] consume an owned ReaderLease['a] borrowing the same native reader and I/O position. ReaderOwner retains native identity; its atomic exclusive-borrow guard rejects a second lease or direct read while leased. Explicit lifetime provenance rejects escaping local readers. A retained native state allocation prevents dangling use in aggregate-move cases that current V accepts; cancellation releases the guard and the lease without copying the source.",
+    "native_state": "Each task/reader owns its detector/decoder through a one-slot interface carrier. Drop drains that carrier, explicitly dispatches concrete cleanup, releases the ReaderLease, and frees owned buffer storage. ReaderState.drop is markused to retain the indirect generic Arc destructor target in importing executables.",
+    "static_encoding": "Encoding is a Copy descriptor for a process-lifetime registry entry, translating &'static Encoding.",
+    "buffers": "Owned input/output blocks are bounded; addressed views borrow buffers for synchronous native calls, without a hidden array clone. decode_text and encode_text consume their byte/string input."
+  },
+  "placeholders": [
+    {
+      "symbol": "Codecs / EncodingDetector / Decoder",
+      "contract": "Required native encoding_rs and chardetng services; all methods have typed inputs/results, no success stubs. Native returned contexts implement Drop and release captures."
+    },
+    {
+      "symbol": "Reader",
+      "contract": "Synchronous std::io::Read-compatible service: short reads permitted, zero is EOF, interrupted_error identifies retryable interruptions. It must not retain provided buffers."
+    },
+    {
+      "symbol": "DetectionTask.poll",
+      "contract": "Executor bridge polls a cancellable translated future. Each pending result corresponds exactly to yield_now().await after a full 64 KiB feed; native executor reschedules rather than spinning."
+    }
+  ],
+  "adaptations": [
+    "V UTF-8 strings require owned string storage, so validated bytes are copied once by utf8.View.str instead of reusing Rust Vec allocation. Time complexity is unchanged.",
+    "UTF-16 output is implemented locally, including endianness, supplementary-plane surrogate pairs, and BOM rules.",
+    "Narrowly scoped unsafe mutable slice addresses are required by the V API; buffers remain live and unchanged in size until synchronous borrowed calls return. Atomic guarded native-reader interior access uses a retained Arc, never a copied reader.",
+    "Current V does not statically protect every mutable borrow nested in a returned generic aggregate. ReaderLease combines explicit lifetime provenance, an owned move-only token, retained native identity, and runtime atomic exclusivity. Tests cover compile-time escape/move failures and runtime alias rejection/resource release separately."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "5f62b5079ebf2dea05773c4f9a606dced7345d60",
+    "behavior_groups": 21,
+    "negative_fixtures": 3,
+    "positive_fixtures": 1,
+    "command": "V_COMPILER=\"$PWD/build/toolchain/v/v\" python3 scripts/validate_top400_batch3.py --module filecontent",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache"
+    ],
+    "production_additional_flags": [
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "address_undefined_sanitizers": "passed; ASAN_OPTIONS=detect_leaks=0; native release/Weak expiry and exclusive borrow checks enabled"
+  }
+}

@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import eslintadapter
+fn consume(items []eslintadapter.WorkingDirectory) { assert items.len == 1 }
+fn main() {
+    items := [eslintadapter.WorkingDirectory(eslintadapter.PatternItem{ pattern: 'packages/*'.to_owned() })]
+    consume(items)
+    println(items.len)
+}

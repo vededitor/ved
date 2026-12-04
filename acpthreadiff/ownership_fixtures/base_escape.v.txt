@@ -1,0 +1,11 @@
+// expect-error: cannot return a reference to local storage
+module main
+import acpthreadiff
+import sync.arc
+struct Release implements Drop, acpthreadiff.NativeRelease {}
+fn (mut release Release) release(_ u64) {}
+fn (mut release Release) drop() {}
+fn registry() arc.Arc[acpthreadiff.NativeHandle] { return acpthreadiff.native_handle(1, Release{}) }
+fn consume(value acpthreadiff.Diff) {}
+fn escape() &string { value := acpthreadiff.finalized('a'.to_owned(), 'base'.to_owned(), 'x'.to_owned(), registry()); return value.base_text().get() }
+fn main() { println(escape()) }
