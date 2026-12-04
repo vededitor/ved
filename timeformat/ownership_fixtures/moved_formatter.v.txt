@@ -1,0 +1,11 @@
+import timeformat
+
+fn consume(formatter timeformat.Formatter) string {
+	return formatter.format_time(timeformat.Timestamp{})
+}
+
+fn main() {
+	formatter := timeformat.new_formatter('en-US'.to_owned(), .fallback, timeformat.UnavailableNativeFormatter{})
+	println(consume(formatter))
+	println(formatter.format_time(timeformat.Timestamp{})) // expected: use of moved value
+}

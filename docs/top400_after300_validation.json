@@ -1,0 +1,34 @@
+{
+  "status": "in_progress",
+  "compiler": {
+    "version": "V 0.5.2",
+    "revision": "10f53cd38904cc5eb2ff11ca76832c90cccb1443",
+    "upstream_modified": false
+  },
+  "modules": [
+    {
+      "module": "timeformat",
+      "production_compile": "passed",
+      "production_flags": [
+        "-ownership",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-skip-unused",
+        "-shared"
+      ],
+      "behavior_groups": 7,
+      "behavior_result": "passed",
+      "ownership_rejections": [
+        {
+          "fixture": "timeformat/ownership_fixtures/moved_formatter.v.txt",
+          "line": 10,
+          "diagnostic": "use of moved value: `formatter`",
+          "passed": true
+        }
+      ],
+      "source_audit": "passed"
+    }
+  ]
+}
