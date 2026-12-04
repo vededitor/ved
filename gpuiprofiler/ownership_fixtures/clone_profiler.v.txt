@@ -1,0 +1,16 @@
+module main
+import gpuiprofiler
+fn consume(runtime gpuiprofiler.Profiler) { assert !runtime.trace_enabled(); drop_owned(runtime) }
+fn consume_guard(guard gpuiprofiler.TraceGuard) { drop_owned(guard) }
+fn main() {
+ runtime := gpuiprofiler.new_profiler(false,gpuiprofiler.monotonic_clock(),gpuiprofiler.placeholder_journal())
+ consume(runtime.clone())
+ assert !runtime.trace_enabled()
+ first := runtime.trace_scope()
+ second := runtime.trace_scope()
+ assert runtime.trace_enabled()
+ consume_guard(first)
+ assert runtime.trace_enabled()
+ consume_guard(second)
+ assert !runtime.trace_enabled()
+}

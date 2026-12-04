@@ -1,0 +1,1841 @@
+{
+  "source": "crates/gpui/src/profiler.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "gpuiprofiler",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "get_all_timings",
+      "source_line": 36,
+      "end_line": 38,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "get_all_timings"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_current_thread_timings",
+      "source_line": 42,
+      "end_line": 44,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "get_current_thread_timings"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "take_all_stats",
+      "source_line": 48,
+      "end_line": 50,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "take_all_stats"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_all_timings",
+      "source_line": 54,
+      "end_line": 56,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "get_all_timings"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_current_thread_timings",
+      "source_line": 59,
+      "end_line": 67,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "get_current_thread_timings"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "take_all_stats",
+      "source_line": 70,
+      "end_line": 72,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "take_all_stats"
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for TaskTiming",
+      "rust_name": "fmt",
+      "source_line": 88,
+      "end_line": 95,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "debug_string"
+    },
+    {
+      "rust_owner": "impl TaskTiming",
+      "rust_name": "placeholder",
+      "source_line": 107,
+      "end_line": 116,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "task_placeholder"
+    },
+    {
+      "rust_owner": "impl TaskTiming",
+      "rust_name": "poll_duration",
+      "source_line": 119,
+      "end_line": 121,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "poll_duration"
+    },
+    {
+      "rust_owner": "impl TaskTiming",
+      "rust_name": "since_spawn",
+      "source_line": 124,
+      "end_line": 126,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "since_spawn"
+    },
+    {
+      "rust_owner": "impl ThreadTaskTimings",
+      "rust_name": "collect",
+      "source_line": 140,
+      "end_line": 177,
+      "test_only": false,
+      "body_comments": [
+        "// +1 for running task"
+      ],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "collect_thread_timings"
+    },
+    {
+      "rust_owner": "impl ThreadTaskStatistics",
+      "rust_name": "collect_and_reset",
+      "source_line": 189,
+      "end_line": 225,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "collect_and_reset_stats"
+    },
+    {
+      "rust_owner": "impl From<&core::panic::Location<'static>> for SerializedLocation",
+      "rust_name": "from",
+      "source_line": 240,
+      "end_line": 246,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "serialized_location"
+    },
+    {
+      "rust_owner": "impl SerializedTaskTiming",
+      "rust_name": "convert",
+      "source_line": 261,
+      "end_line": 281,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "serialize_task_timings"
+    },
+    {
+      "rust_owner": "impl SerializedTaskTiming",
+      "rust_name": "from",
+      "source_line": 283,
+      "end_line": 292,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "serialize_task_timing"
+    },
+    {
+      "rust_owner": "impl SerializedThreadTaskTimings",
+      "rust_name": "convert",
+      "source_line": 307,
+      "end_line": 324,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "serialize_thread_timings"
+    },
+    {
+      "rust_owner": "impl ProfilingCollector",
+      "rust_name": "new",
+      "source_line": 347,
+      "end_line": 352,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "new_profiling_collector"
+    },
+    {
+      "rust_owner": "impl ProfilingCollector",
+      "rust_name": "startup_time",
+      "source_line": 354,
+      "end_line": 356,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "startup_time"
+    },
+    {
+      "rust_owner": "impl ProfilingCollector",
+      "rust_name": "collect_unseen",
+      "source_line": 358,
+      "end_line": 399,
+      "test_only": false,
+      "body_comments": [
+        "// Cursor fell behind the buffer \u2014 some entries were evicted.",
+        "// Return everything still in the buffer."
+      ],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "collect_unseen"
+    },
+    {
+      "rust_owner": "impl ProfilingCollector",
+      "rust_name": "reset",
+      "source_line": 401,
+      "end_line": 403,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "reset"
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for TaskStatistics",
+      "rust_name": "fmt",
+      "source_line": 434,
+      "end_line": 454,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "str"
+    },
+    {
+      "rust_owner": "impl Default for TaskStatistics",
+      "rust_name": "default",
+      "source_line": 458,
+      "end_line": 467,
+      "test_only": false,
+      "body_comments": [
+        "// Do not track polls that are not problematic",
+        "// this keeps more calls on the fast path"
+      ],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "default_task_statistics"
+    },
+    {
+      "rust_owner": "impl TaskStatistics",
+      "rust_name": "add_yield_timing",
+      "source_line": 472,
+      "end_line": 490,
+      "test_only": false,
+      "body_comments": [
+        "// most tasks are not the worst, optimize for that"
+      ],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "add_yield_timing"
+    },
+    {
+      "rust_owner": "impl TaskStatistics",
+      "rust_name": "add_runtime",
+      "source_line": 493,
+      "end_line": 511,
+      "test_only": false,
+      "body_comments": [
+        "// most tasks are not the worst, optimize for that"
+      ],
+      "status": "translated",
+      "v_file": "gpuiprofiler/tasks.v",
+      "v_symbol": "add_runtime"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "upgraded_thread_timings",
+      "source_line": 518,
+      "end_line": 533,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "upgraded_thread_timings"
+    },
+    {
+      "rust_owner": "impl ThreadTimings",
+      "rust_name": "new",
+      "source_line": 568,
+      "end_line": 577,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "new_thread_timings"
+    },
+    {
+      "rust_owner": "impl ThreadTimings",
+      "rust_name": "update_running_task",
+      "source_line": 580,
+      "end_line": 591,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "update_running_task"
+    },
+    {
+      "rust_owner": "impl ThreadTimings",
+      "rust_name": "update_running_task",
+      "source_line": 593,
+      "end_line": 593,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "update_running_task"
+    },
+    {
+      "rust_owner": "impl ThreadTimings",
+      "rust_name": "save_task_timing",
+      "source_line": 596,
+      "end_line": 624,
+      "test_only": false,
+      "body_comments": [
+        "// optimize for when the profiling is off"
+      ],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "save_task_timing"
+    },
+    {
+      "rust_owner": "impl ThreadTimings",
+      "rust_name": "save_task_timing",
+      "source_line": 626,
+      "end_line": 626,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "save_task_timing"
+    },
+    {
+      "rust_owner": "impl ThreadTimings",
+      "rust_name": "get_thread_task_timings",
+      "source_line": 628,
+      "end_line": 652,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "get_thread_task_timings"
+    },
+    {
+      "rust_owner": "impl Drop for ThreadTimings",
+      "rust_name": "drop",
+      "source_line": 656,
+      "end_line": 667,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "drop"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_running_task",
+      "source_line": 671,
+      "end_line": 677,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "update_running_task"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "save_task_timing",
+      "source_line": 680,
+      "end_line": 691,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "save_task_timing"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_current_thread_task_timings",
+      "source_line": 694,
+      "end_line": 696,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "get_current_thread_task_timings"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_trace_enabled",
+      "source_line": 702,
+      "end_line": 737,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "set_trace_enabled"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "trace_scope",
+      "source_line": 743,
+      "end_line": 749,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "trace_scope"
+    },
+    {
+      "rust_owner": "impl Drop for TraceGuard",
+      "rust_name": "drop",
+      "source_line": 753,
+      "end_line": 762,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "drop"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "trace_enabled",
+      "source_line": 765,
+      "end_line": 768,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "trace_enabled"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "clear_trace_buffers",
+      "source_line": 770,
+      "end_line": 784,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "clear_trace_buffers"
+    },
+    {
+      "rust_owner": "impl ViewPhase",
+      "rust_name": "as_str",
+      "source_line": 839,
+      "end_line": 846,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/frames.v",
+      "v_symbol": "as_str"
+    },
+    {
+      "rust_owner": "impl FrameTiming",
+      "rust_name": "work_start",
+      "source_line": 888,
+      "end_line": 900,
+      "test_only": false,
+      "body_comments": [
+        "// A frame signal can fire while the main thread is busy and only be",
+        "// handled after the window became dirty; time before then isn't the",
+        "// frame's."
+      ],
+      "status": "translated",
+      "v_file": "gpuiprofiler/frames.v",
+      "v_symbol": "work_start"
+    },
+    {
+      "rust_owner": "impl FrameTiming",
+      "rust_name": "work",
+      "source_line": 902,
+      "end_line": 907,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/frames.v",
+      "v_symbol": "work"
+    },
+    {
+      "rust_owner": "impl FrameTiming",
+      "rust_name": "is_late",
+      "source_line": 909,
+      "end_line": 913,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/frames.v",
+      "v_symbol": "is_late"
+    },
+    {
+      "rust_owner": "impl FrameTiming",
+      "rust_name": "budget",
+      "source_line": 915,
+      "end_line": 923,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/frames.v",
+      "v_symbol": "budget"
+    },
+    {
+      "rust_owner": "impl FrameTiming",
+      "rust_name": "missed_refreshes",
+      "source_line": 925,
+      "end_line": 932,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/frames.v",
+      "v_symbol": "missed_refreshes"
+    },
+    {
+      "rust_owner": "impl FrameTiming",
+      "rust_name": "draw_duration",
+      "source_line": 934,
+      "end_line": 937,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/frames.v",
+      "v_symbol": "draw_duration"
+    },
+    {
+      "rust_owner": "impl FrameTiming",
+      "rust_name": "dirty_to_draw_duration",
+      "source_line": 939,
+      "end_line": 944,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/frames.v",
+      "v_symbol": "dirty_to_draw_duration"
+    },
+    {
+      "rust_owner": "impl PresentTiming",
+      "rust_name": "present_duration",
+      "source_line": 965,
+      "end_line": 968,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/frames.v",
+      "v_symbol": "present_duration"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "histogram_bucket_counts",
+      "source_line": 1017,
+      "end_line": 1035,
+      "test_only": false,
+      "body_comments": [
+        "// Cumulative counts, since adjacent bounds can share a histogram",
+        "// bucket."
+      ],
+      "status": "translated",
+      "v_file": "gpuiprofiler/histograms.v",
+      "v_symbol": "histogram_bucket_counts"
+    },
+    {
+      "rust_owner": "impl RefreshIntervalFrames",
+      "rust_name": "new",
+      "source_line": 1074,
+      "end_line": 1088,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/frames.v",
+      "v_symbol": "new_refresh_interval_frames"
+    },
+    {
+      "rust_owner": "impl RefreshIntervalFrames",
+      "rust_name": "since",
+      "source_line": 1090,
+      "end_line": 1124,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/frames.v",
+      "v_symbol": "since"
+    },
+    {
+      "rust_owner": "impl RefreshIntervalFrames",
+      "rust_name": "record_presented_frame",
+      "source_line": 1126,
+      "end_line": 1150,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/frames.v",
+      "v_symbol": "record_presented_frame"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_duration",
+      "source_line": 1155,
+      "end_line": 1160,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/histograms.v",
+      "v_symbol": "record_duration"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "new",
+      "source_line": 1223,
+      "end_line": 1261,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "new_window_profiler"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "begin_input",
+      "source_line": 1263,
+      "end_line": 1271,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "begin_input"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "end_input",
+      "source_line": 1273,
+      "end_line": 1312,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "end_input"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "begin_action_handler",
+      "source_line": 1314,
+      "end_line": 1319,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "begin_action_handler"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "end_action_handler",
+      "source_line": 1321,
+      "end_line": 1340,
+      "test_only": false,
+      "body_comments": [
+        "// Dual-write to the legacy aggregate store; its single global running",
+        "// slot misbehaves when tests run actions concurrently, which is why",
+        "// the journal entry is tracked here on the window instead."
+      ],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "end_action_handler"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "record_frame_throttled",
+      "source_line": 1342,
+      "end_line": 1346,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "record_frame_throttled"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "record_frame_signal",
+      "source_line": 1348,
+      "end_line": 1352,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "record_frame_signal"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "set_refresh_interval",
+      "source_line": 1354,
+      "end_line": 1358,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "set_refresh_interval"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "begin_draw",
+      "source_line": 1360,
+      "end_line": 1367,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "begin_draw"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "record_draw_phases",
+      "source_line": 1369,
+      "end_line": 1372,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "record_draw_phases"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "begin_view",
+      "source_line": 1374,
+      "end_line": 1379,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "begin_view"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "end_view",
+      "source_line": 1381,
+      "end_line": 1400,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "end_view"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "end_draw",
+      "source_line": 1402,
+      "end_line": 1433,
+      "test_only": false,
+      "body_comments": [
+        "// Taken even when the draw isn't recorded, so a later draw can't claim it."
+      ],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "end_draw"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "record_present",
+      "source_line": 1435,
+      "end_line": 1456,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "record_present"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "input_latency_snapshot",
+      "source_line": 1458,
+      "end_line": 1465,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "input_latency_snapshot"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "frame_duration_snapshot",
+      "source_line": 1467,
+      "end_line": 1475,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "frame_duration_snapshot"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "frames_for",
+      "source_line": 1477,
+      "end_line": 1493,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "frames_for"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "record_present_at",
+      "source_line": 1495,
+      "end_line": 1571,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "record_present_at"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "record_draw_timing",
+      "source_line": 1573,
+      "end_line": 1581,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "record_draw_timing"
+    },
+    {
+      "rust_owner": "impl WindowProfiler",
+      "rust_name": "record_draw_duration",
+      "source_line": 1583,
+      "end_line": 1587,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "record_draw_duration"
+    },
+    {
+      "rust_owner": "impl Drop for WindowProfiler",
+      "rust_name": "drop",
+      "source_line": 1592,
+      "end_line": 1594,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/window.v",
+      "v_symbol": "drop"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_frame_event",
+      "source_line": 1617,
+      "end_line": 1629,
+      "test_only": false,
+      "body_comments": [
+        "// optimize for when profiling is off"
+      ],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "record_frame_event"
+    },
+    {
+      "rust_owner": "impl Default for FrameTimingCollector",
+      "rust_name": "default",
+      "source_line": 1640,
+      "end_line": 1642,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "default_frame_timing_collector"
+    },
+    {
+      "rust_owner": "impl FrameTimingCollector",
+      "rust_name": "new",
+      "source_line": 1647,
+      "end_line": 1652,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "new_frame_timing_collector"
+    },
+    {
+      "rust_owner": "impl FrameTimingCollector",
+      "rust_name": "collect_unseen",
+      "source_line": 1654,
+      "end_line": 1670,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "gpuiprofiler/runtime.v",
+      "v_symbol": "collect_unseen_frames"
+    }
+  ],
+  "production_comments": [
+    {
+      "text": "//! Profiling utilities for task, frame, and thread performance tracking.",
+      "line": 1
+    },
+    {
+      "text": "/// A task timing with a duration of zero. Any task will replace this in history.",
+      "line": 107
+    },
+    {
+      "text": "/// Convert upgraded per-thread timings into their structured format.",
+      "line": 140
+    },
+    {
+      "text": "// +1 for running task",
+      "line": 153
+    },
+    {
+      "text": "/// Serializable variant of [`core::panic::Location`]",
+      "line": 228
+    },
+    {
+      "text": "/// Name of the source file",
+      "line": 231
+    },
+    {
+      "text": "/// Line in the source file",
+      "line": 233
+    },
+    {
+      "text": "/// Column in the source file",
+      "line": 235
+    },
+    {
+      "text": "/// Serializable variant of [`TaskTiming`]",
+      "line": 249
+    },
+    {
+      "text": "/// Location of the timing",
+      "line": 252
+    },
+    {
+      "text": "/// Time at which the measurement was reported in nanoseconds",
+      "line": 254
+    },
+    {
+      "text": "/// Duration of the measurement in nanoseconds",
+      "line": 256
+    },
+    {
+      "text": "/// Convert an array of [`TaskTiming`] into their serializable format",
+      "line": 261
+    },
+    {
+      "text": "///",
+      "line": 262
+    },
+    {
+      "text": "/// # Params",
+      "line": 263
+    },
+    {
+      "text": "///",
+      "line": 264
+    },
+    {
+      "text": "/// `anchor` - [`Instant`] that should be earlier than all timings to use as base anchor",
+      "line": 265
+    },
+    {
+      "text": "/// `anchor` - [`Instant`] that should be earlier than all timings to use as base anchor",
+      "line": 283
+    },
+    {
+      "text": "/// Serializable variant of [`ThreadTaskTimings`]",
+      "line": 295
+    },
+    {
+      "text": "/// Thread name",
+      "line": 298
+    },
+    {
+      "text": "/// Hash of the thread id",
+      "line": 300
+    },
+    {
+      "text": "/// Timing records for this thread",
+      "line": 302
+    },
+    {
+      "text": "/// Convert [`ThreadTaskTimings`] into their serializable format",
+      "line": 307
+    },
+    {
+      "text": "///",
+      "line": 308
+    },
+    {
+      "text": "/// # Params",
+      "line": 309
+    },
+    {
+      "text": "///",
+      "line": 310
+    },
+    {
+      "text": "/// `anchor` - [`Instant`] that should be earlier than all timings to use as base anchor",
+      "line": 311
+    },
+    {
+      "text": "/// Hashed thread id",
+      "line": 330
+    },
+    {
+      "text": "/// Thread name, if known",
+      "line": 332
+    },
+    {
+      "text": "/// New timings since the last call. If the circular buffer wrapped around",
+      "line": 334
+    },
+    {
+      "text": "/// since the previous poll, some entries may have been lost.",
+      "line": 335
+    },
+    {
+      "text": "/// Tracks which timing events have already been seen so that callers can request only unseen events.",
+      "line": 339
+    },
+    {
+      "text": "// Cursor fell behind the buffer \u2014 some entries were evicted.",
+      "line": 374
+    },
+    {
+      "text": "// Return everything still in the buffer.",
+      "line": 375
+    },
+    {
+      "text": "// Allow 16MiB of task timing entries.",
+      "line": 406
+    },
+    {
+      "text": "// VecDeque grows by doubling its capacity when full, so keep this a power of 2 to avoid wasting",
+      "line": 407
+    },
+    {
+      "text": "// memory.",
+      "line": 408
+    },
+    {
+      "text": "// Do not track polls that are not problematic",
+      "line": 460
+    },
+    {
+      "text": "// this keeps more calls on the fast path",
+      "line": 461
+    },
+    {
+      "text": "// most tasks are not the worst, optimize for that",
+      "line": 475
+    },
+    {
+      "text": "// most tasks are not the worst, optimize for that",
+      "line": 496
+    },
+    {
+      "text": "/// Upgrades all live per-thread timing handles, holding the global registry",
+      "line": 518
+    },
+    {
+      "text": "/// lock only for the duration of the upgrades.",
+      "line": 519
+    },
+    {
+      "text": "///",
+      "line": 520
+    },
+    {
+      "text": "/// The upgraded `Arc`s must never be dropped while `GLOBAL_THREAD_TIMINGS` is",
+      "line": 521
+    },
+    {
+      "text": "/// locked: dropping the last strong reference runs [`ThreadTimings::drop`],",
+      "line": 522
+    },
+    {
+      "text": "/// which locks `GLOBAL_THREAD_TIMINGS` again and would deadlock the",
+      "line": 523
+    },
+    {
+      "text": "/// non-reentrant spinlock. A thread exiting concurrently can hand off its last",
+      "line": 524
+    },
+    {
+      "text": "/// reference to us at any time, so callers of this function process (lock,",
+      "line": 525
+    },
+    {
+      "text": "/// read, drop) the returned handles only after the global lock is released.",
+      "line": 526
+    },
+    {
+      "text": "// optimize for when the profiling is off",
+      "line": 616
+    },
+    {
+      "text": "// Running tasks are included in the reliability trace, which is written",
+      "line": 628
+    },
+    {
+      "text": "// whenever the foreground executor makes no progress for > n seconds",
+      "line": 629
+    },
+    {
+      "text": "/// Enables or disables profiler trace collection at runtime.",
+      "line": 702
+    },
+    {
+      "text": "///",
+      "line": 703
+    },
+    {
+      "text": "/// When transitioning from enabled to disabled, `add_task_timing` becomes",
+      "line": 704
+    },
+    {
+      "text": "/// cheaper since only cheap statistics are gathered. The existing per-thread",
+      "line": 705
+    },
+    {
+      "text": "/// task buffers and the frame-event buffer are cleared so stale data isn't",
+      "line": 706
+    },
+    {
+      "text": "/// reported after a later re-enable. Active trace scopes keep collection enabled",
+      "line": 707
+    },
+    {
+      "text": "/// until the last scope ends. Calls with the current setting are a no-op.",
+      "line": 708
+    },
+    {
+      "text": "/// Returns whether profiler trace collection is enabled.",
+      "line": 765
+    },
+    {
+      "text": "/// Timing for a single drawn window frame.",
+      "line": 786
+    },
+    {
+      "text": "/// The window that was drawn.",
+      "line": 790
+    },
+    {
+      "text": "/// When the frame first became dirty (its first invalidation). `None` if",
+      "line": 792
+    },
+    {
+      "text": "/// profiler tracing was not yet enabled when the invalidation occurred.",
+      "line": 793
+    },
+    {
+      "text": "/// Number of invalidations coalesced into this frame.",
+      "line": 795
+    },
+    {
+      "text": "/// When `Window::draw` started.",
+      "line": 797
+    },
+    {
+      "text": "/// When `Window::draw` finished.",
+      "line": 799
+    },
+    {
+      "text": "/// The refresh interval of the window's display when the frame was drawn,",
+      "line": 801
+    },
+    {
+      "text": "/// or `None` when the platform doesn't report it.",
+      "line": 802
+    },
+    {
+      "text": "/// When the platform's frame signal for this frame fired, or `None` when",
+      "line": 804
+    },
+    {
+      "text": "/// the platform doesn't report it. Coalesced signals report the first.",
+      "line": 805
+    },
+    {
+      "text": "/// How long each phase of the draw took.",
+      "line": 807
+    },
+    {
+      "text": "/// How long each phase of a window draw took.",
+      "line": 811
+    },
+    {
+      "text": "/// Rendering views into elements and requesting their layout.",
+      "line": 815
+    },
+    {
+      "text": "/// Computing layout and prepainting elements, including deferred draws,",
+      "line": 817
+    },
+    {
+      "text": "/// prompts, drags, and tooltips.",
+      "line": 818
+    },
+    {
+      "text": "/// Painting elements into the scene.",
+      "line": 820
+    },
+    {
+      "text": "/// A phase of drawing a view.",
+      "line": 824
+    },
+    {
+      "text": "/// Rendering the view and requesting its layout.",
+      "line": 828
+    },
+    {
+      "text": "/// Prepainting the view's elements. Views whose cached elements are",
+      "line": 830
+    },
+    {
+      "text": "/// stale also render and lay out here.",
+      "line": 831
+    },
+    {
+      "text": "/// Painting the view's elements.",
+      "line": 833
+    },
+    {
+      "text": "/// The phase's name, e.g. `\"prepaint\"`.",
+      "line": 839
+    },
+    {
+      "text": "/// Views whose own work in one draw phase takes less than this aren't",
+      "line": 849
+    },
+    {
+      "text": "/// recorded, keeping the journal's per-frame cost bounded while still naming",
+      "line": 850
+    },
+    {
+      "text": "/// the views that make a frame late.",
+      "line": 851
+    },
+    {
+      "text": "/// One phase of drawing one view, recorded when its own work took at least",
+      "line": 855
+    },
+    {
+      "text": "/// [`VIEW_TIMING_FLOOR`].",
+      "line": 856
+    },
+    {
+      "text": "/// The view's type name.",
+      "line": 860
+    },
+    {
+      "text": "/// The draw phase.",
+      "line": 862
+    },
+    {
+      "text": "/// When the view's phase began.",
+      "line": 864
+    },
+    {
+      "text": "/// When the view's phase ended.",
+      "line": 866
+    },
+    {
+      "text": "/// The phase's duration excluding views nested inside it, so a parent",
+      "line": 868
+    },
+    {
+      "text": "/// view isn't blamed for its children's work.",
+      "line": 869
+    },
+    {
+      "text": "/// The least work a frame can take before it counts as late: one refresh",
+      "line": 873
+    },
+    {
+      "text": "/// at 120 Hz. Frames rarely fit a single refresh on faster displays yet, so",
+      "line": 874
+    },
+    {
+      "text": "/// judging them by it would count nearly every frame as late and hide",
+      "line": 875
+    },
+    {
+      "text": "/// regressions; missed refreshes still measure against the real interval.",
+      "line": 876
+    },
+    {
+      "text": "/// The work a frame can take before it counts as late when its display's",
+      "line": 880
+    },
+    {
+      "text": "/// refresh interval is unknown: one refresh at 60 Hz, the most common rate,",
+      "line": 881
+    },
+    {
+      "text": "/// so frames on faster displays may be judged leniently but none too strictly.",
+      "line": 882
+    },
+    {
+      "text": "/// When the frame's work began: the later of its signal and its first",
+      "line": 888
+    },
+    {
+      "text": "/// invalidation, since waiting for the platform's frame signal isn't work,",
+      "line": 889
+    },
+    {
+      "text": "/// however late it fires. `None` without a frame signal.",
+      "line": 890
+    },
+    {
+      "text": "// A frame signal can fire while the main thread is busy and only be",
+      "line": 893
+    },
+    {
+      "text": "// handled after the window became dirty; time before then isn't the",
+      "line": 894
+    },
+    {
+      "text": "// frame's.",
+      "line": 895
+    },
+    {
+      "text": "/// The main-thread time from [`FrameTiming::work_start`] until the frame",
+      "line": 902
+    },
+    {
+      "text": "/// was submitted at `submitted_at`: the start of its submission, which may",
+      "line": 903
+    },
+    {
+      "text": "/// consist mostly of waiting for the display to free a buffer.",
+      "line": 904
+    },
+    {
+      "text": "/// Whether the frame's work, submitted at `submitted_at`, exceeded",
+      "line": 909
+    },
+    {
+      "text": "/// [`FrameTiming::budget`], when its work is known.",
+      "line": 910
+    },
+    {
+      "text": "/// The work a frame can take before it counts as late: one refresh",
+      "line": 915
+    },
+    {
+      "text": "/// interval, but no less than [`FRAME_BUDGET_FLOOR`], or",
+      "line": 916
+    },
+    {
+      "text": "/// [`UNKNOWN_REFRESH_FRAME_BUDGET`] when the interval is unknown.",
+      "line": 917
+    },
+    {
+      "text": "/// How many refreshes the frame missed when submitted at `submitted_at`:",
+      "line": 925
+    },
+    {
+      "text": "/// zero when its work fit within one refresh interval.",
+      "line": 926
+    },
+    {
+      "text": "/// Time spent inside `Window::draw`.",
+      "line": 934
+    },
+    {
+      "text": "/// Time from the frame's first invalidation to the end of its draw, if the",
+      "line": 939
+    },
+    {
+      "text": "/// first invalidation was observed.",
+      "line": 940
+    },
+    {
+      "text": "/// Work spent submitting a window frame to the platform.",
+      "line": 947
+    },
+    {
+      "text": "/// The window whose frame was submitted.",
+      "line": 951
+    },
+    {
+      "text": "/// When the platform submission began.",
+      "line": 953
+    },
+    {
+      "text": "/// When the platform submission completed.",
+      "line": 955
+    },
+    {
+      "text": "/// The interval since the previous animation frame was submitted, when",
+      "line": 957
+    },
+    {
+      "text": "/// both belong to an active animation. Animation frames are newly drawn",
+      "line": 958
+    },
+    {
+      "text": "/// frames and presents that only advance GPU scene animations.",
+      "line": 959
+    },
+    {
+      "text": "/// Time spent submitting the frame to the platform.",
+      "line": 965
+    },
+    {
+      "text": "/// A frame event observed by the profiler.",
+      "line": 971
+    },
+    {
+      "text": "/// A window frame was drawn.",
+      "line": 975
+    },
+    {
+      "text": "/// A newly drawn window frame was presented.",
+      "line": 977
+    },
+    {
+      "text": "/// A point-in-time snapshot of the frame-duration histograms for a window,",
+      "line": 981
+    },
+    {
+      "text": "/// suitable for external formatting.",
+      "line": 982
+    },
+    {
+      "text": "/// Histogram of durations from the first invalidation through presentation, in nanoseconds.",
+      "line": 986
+    },
+    {
+      "text": "/// Histogram of `Window::draw` durations, in nanoseconds.",
+      "line": 988
+    },
+    {
+      "text": "/// Histogram of intervals between consecutively presented frames while the",
+      "line": 990
+    },
+    {
+      "text": "/// window was animating, in nanoseconds.",
+      "line": 991
+    },
+    {
+      "text": "/// The same frames, split by the refresh interval of the window's display",
+      "line": 993
+    },
+    {
+      "text": "/// when they were drawn.",
+      "line": 994
+    },
+    {
+      "text": "/// Upper bounds, in milliseconds, of the duration buckets in",
+      "line": 998
+    },
+    {
+      "text": "/// [`RefreshIntervalFrames`]. Each bucket counts values up to and including its",
+      "line": 999
+    },
+    {
+      "text": "/// bound; a final bucket counts everything longer.",
+      "line": 1000
+    },
+    {
+      "text": "/// Upper bounds, in percent of the display's real refresh interval, of the",
+      "line": 1004
+    },
+    {
+      "text": "/// work-per-frame buckets in [`RefreshIntervalFrames`]. Each bucket counts",
+      "line": 1005
+    },
+    {
+      "text": "/// values up to and including its bound; a final bucket counts everything",
+      "line": 1006
+    },
+    {
+      "text": "/// more. Whether a frame was on time is judged by [`FrameTiming::budget`]",
+      "line": 1007
+    },
+    {
+      "text": "/// instead, which never drops below [`FRAME_BUDGET_FLOOR`], so on displays",
+      "line": 1008
+    },
+    {
+      "text": "/// faster than 120 Hz frames above 100% can still be on time.",
+      "line": 1009
+    },
+    {
+      "text": "/// Counts `histogram`'s values above the previous bound and up to and",
+      "line": 1013
+    },
+    {
+      "text": "/// including each of `upper_bounds`, plus a final count of the values above",
+      "line": 1014
+    },
+    {
+      "text": "/// the last bound.",
+      "line": 1015
+    },
+    {
+      "text": "// Cumulative counts, since adjacent bounds can share a histogram",
+      "line": 1025
+    },
+    {
+      "text": "// bucket.",
+      "line": 1026
+    },
+    {
+      "text": "/// Statistics for the frames a window drew and presented while its display had",
+      "line": 1037
+    },
+    {
+      "text": "/// one refresh interval.",
+      "line": 1038
+    },
+    {
+      "text": "///",
+      "line": 1039
+    },
+    {
+      "text": "/// A frame is on time when its [`FrameTiming::work`] fit within",
+      "line": 1040
+    },
+    {
+      "text": "/// [`FrameTiming::budget`].",
+      "line": 1041
+    },
+    {
+      "text": "/// The display's refresh interval, or `None` when the platform doesn't",
+      "line": 1045
+    },
+    {
+      "text": "/// report it. Frame pacing is only measured for known intervals.",
+      "line": 1046
+    },
+    {
+      "text": "/// Frames drawn, whether or not they were presented.",
+      "line": 1048
+    },
+    {
+      "text": "/// Draw durations, in nanoseconds.",
+      "line": 1050
+    },
+    {
+      "text": "/// Presented frames whose work fit within [`FrameTiming::budget`].",
+      "line": 1052
+    },
+    {
+      "text": "/// Presented frames whose work exceeded [`FrameTiming::budget`].",
+      "line": 1054
+    },
+    {
+      "text": "/// Refreshes that on-time and late frames missed in total, when the",
+      "line": 1056
+    },
+    {
+      "text": "/// refresh interval is known.",
+      "line": 1057
+    },
+    {
+      "text": "/// Presented frames without a frame signal to measure their work from.",
+      "line": 1059
+    },
+    {
+      "text": "/// Work of on-time and late frames, in nanoseconds.",
+      "line": 1061
+    },
+    {
+      "text": "/// Of `frames_on_time`, the frames that responded to input.",
+      "line": 1063
+    },
+    {
+      "text": "/// Of `frames_late`, the frames that responded to input.",
+      "line": 1065
+    },
+    {
+      "text": "/// Work of on-time and late frames that responded to input, in",
+      "line": 1067
+    },
+    {
+      "text": "/// nanoseconds.",
+      "line": 1068
+    },
+    {
+      "text": "/// The frames recorded since `earlier`, a previous snapshot of the same",
+      "line": 1090
+    },
+    {
+      "text": "/// statistics.",
+      "line": 1091
+    },
+    {
+      "text": "/// Records `duration` in nanoseconds, growing the histogram as needed.",
+      "line": 1153
+    },
+    {
+      "text": "/// A point-in-time snapshot of the input-latency histograms for a window,",
+      "line": 1162
+    },
+    {
+      "text": "/// suitable for external formatting.",
+      "line": 1163
+    },
+    {
+      "text": "/// Histogram of input-to-frame latency samples, in nanoseconds.",
+      "line": 1167
+    },
+    {
+      "text": "/// Histogram of input events coalesced per rendered frame.",
+      "line": 1169
+    },
+    {
+      "text": "/// Count of input events that arrived mid-draw and were excluded from",
+      "line": 1171
+    },
+    {
+      "text": "/// latency recording.",
+      "line": 1172
+    },
+    {
+      "text": "/// Collects profiling information for one window.",
+      "line": 1187
+    },
+    {
+      "text": "///",
+      "line": 1188
+    },
+    {
+      "text": "/// Aggregate histograms are always populated when the `profiler` feature is",
+      "line": 1189
+    },
+    {
+      "text": "/// compiled in. Individual draw and present events are added to the global",
+      "line": 1190
+    },
+    {
+      "text": "/// profiler buffer only while tracing is enabled.",
+      "line": 1191
+    },
+    {
+      "text": "/// Cloned for each new refresh interval's histograms, since creating one",
+      "line": 1212
+    },
+    {
+      "text": "/// can fail.",
+      "line": 1213
+    },
+    {
+      "text": "/// For each view phase in progress, the time spent in views nested",
+      "line": 1216
+    },
+    {
+      "text": "/// inside it so far.",
+      "line": 1217
+    },
+    {
+      "text": "/// Creates a profiler for a window.",
+      "line": 1223
+    },
+    {
+      "text": "/// Records the beginning of an input dispatch. `kind` names the platform",
+      "line": 1263
+    },
+    {
+      "text": "/// input variant being dispatched (see [`crate::PlatformInput::kind_name`]).",
+      "line": 1264
+    },
+    {
+      "text": "/// Records the end of an input dispatch.",
+      "line": 1273
+    },
+    {
+      "text": "/// Records the beginning of an action handler.",
+      "line": 1314
+    },
+    {
+      "text": "/// Records the end of the current action handler.",
+      "line": 1321
+    },
+    {
+      "text": "// Dual-write to the legacy aggregate store; its single global running",
+      "line": 1323
+    },
+    {
+      "text": "// slot misbehaves when tests run actions concurrently, which is why",
+      "line": 1324
+    },
+    {
+      "text": "// the journal entry is tracked here on the window instead.",
+      "line": 1325
+    },
+    {
+      "text": "/// Records that frame pacing deferred the pending frame, so its latency",
+      "line": 1342
+    },
+    {
+      "text": "/// measures the frame rate limit and isn't recorded when it presents.",
+      "line": 1343
+    },
+    {
+      "text": "/// Records when the frame signal for the frame the next draw will produce",
+      "line": 1348
+    },
+    {
+      "text": "/// fired. Coalesced signals report the first.",
+      "line": 1349
+    },
+    {
+      "text": "/// Sets the refresh interval of the window's display, which frames drawn",
+      "line": 1354
+    },
+    {
+      "text": "/// from now on are attributed to.",
+      "line": 1355
+    },
+    {
+      "text": "/// Records the beginning of a window draw.",
+      "line": 1360
+    },
+    {
+      "text": "/// Records the phases of the window draw in progress.",
+      "line": 1369
+    },
+    {
+      "text": "/// Records the start of one phase of drawing a view, returning its start",
+      "line": 1374
+    },
+    {
+      "text": "/// time to pass to [`WindowProfiler::end_view`].",
+      "line": 1375
+    },
+    {
+      "text": "/// Records the end of a view phase begun at `start`, journaling it when",
+      "line": 1381
+    },
+    {
+      "text": "/// its own work reached [`VIEW_TIMING_FLOOR`].",
+      "line": 1382
+    },
+    {
+      "text": "/// Records the end of a window draw and returns the draw duration.",
+      "line": 1402
+    },
+    {
+      "text": "// Taken even when the draw isn't recorded, so a later draw can't claim it.",
+      "line": 1414
+    },
+    {
+      "text": "/// Records that a frame was presented.",
+      "line": 1435
+    },
+    {
+      "text": "///",
+      "line": 1436
+    },
+    {
+      "text": "/// `next_frame_scheduled` marks the animation state for the interval",
+      "line": 1437
+    },
+    {
+      "text": "/// ending at the next animation frame's presentation. `scene_animating`",
+      "line": 1438
+    },
+    {
+      "text": "/// marks a present that advances GPU scene animations, which is an",
+      "line": 1439
+    },
+    {
+      "text": "/// animation frame even when nothing was newly drawn.",
+      "line": 1440
+    },
+    {
+      "text": "/// Returns a snapshot of the current input-latency histograms.",
+      "line": 1458
+    },
+    {
+      "text": "/// Returns a snapshot of the current frame-duration histograms.",
+      "line": 1467
+    },
+    {
+      "text": "// Allow 16MiB of frame event entries.",
+      "line": 1597
+    },
+    {
+      "text": "/// Records a frame event.",
+      "line": 1613
+    },
+    {
+      "text": "///",
+      "line": 1614
+    },
+    {
+      "text": "/// No-op unless profiler tracing is enabled via [`set_trace_enabled`].",
+      "line": 1615
+    },
+    {
+      "text": "// optimize for when profiling is off",
+      "line": 1621
+    },
+    {
+      "text": "/// Drains frame events recorded after this collector was created, tracking a",
+      "line": 1631
+    },
+    {
+      "text": "/// cursor so each call to [`Self::collect_unseen`] returns only new entries.",
+      "line": 1632
+    },
+    {
+      "text": "/// Creates a collector that only sees frame events recorded from this point on.",
+      "line": 1647
+    },
+    {
+      "text": "/// Returns frame events recorded since the previous call (or since the",
+      "line": 1654
+    },
+    {
+      "text": "/// collector was created). If the ring buffer wrapped around since the",
+      "line": 1655
+    },
+    {
+      "text": "/// previous poll, the evicted entries are lost.",
+      "line": 1656
+    }
+  ],
+  "comment_ledger": "gpuiprofiler/source_comments.v",
+  "ownership": "Owning values, borrowed receivers, real Arc/Weak owners, atomic trace scopes, mutex-protected registries and deep-cloned native histogram handles."
+}

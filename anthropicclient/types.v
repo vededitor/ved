@@ -83,16 +83,17 @@ pub:
 	supports_compaction        bool
 	supported_effort_levels    []Effort
 	// Zero or one owned string preserves Option without a borrowed smartcast.
+pub mut:
 	tool_override      []string
 	extra_beta_headers []string
 }
 
 pub fn (mut model Model) drop() {
-	drop_owned(model.id)
-	drop_owned(model.display_name)
-	drop_owned(model.supported_effort_levels)
-	drop_owned(model.tool_override)
-	drop_owned(model.extra_beta_headers)
+	unsafe { model.id.free() }
+	unsafe { model.display_name.free() }
+	unsafe { model.supported_effort_levels.free() }
+	model.tool_override = []string{}
+	model.extra_beta_headers = []string{}
 }
 
 pub struct ListModelEntry implements IClone {

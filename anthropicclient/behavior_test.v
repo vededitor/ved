@@ -335,3 +335,56 @@ fn test_retained_native_stream_and_unavailable_dependencies() {
 		assert err.msg().contains('HTTP request builder is not connected')
 	}
 }
+
+#include "@VMODROOT/anthropicclient/lifetime_counters.h"
+
+fn C.zed_v_anthropicclient_count_reset()
+fn C.zed_v_anthropicclient_count_release(int)
+fn C.zed_v_anthropicclient_count_get(int) int
+
+fn release_scope_transport(resource &TransportResource) {
+	assert resource.state == 'transport'
+	unsafe { C.zed_v_anthropicclient_count_release(0) }
+}
+
+fn release_scope_body(resource &BodyResource) {
+	assert resource.state == 'body'
+	unsafe { C.zed_v_anthropicclient_count_release(1) }
+}
+
+fn release_scope_build(request HttpRequest) !HttpRequest { return request }
+
+fn release_scope_send(_ &TransportResource, _ HttpRequest) !HttpResponse {
+	return HttpResponse{ status: 200, body: native_body(BodyResource{ state: 'body'.to_owned(), release: release_scope_body, poll: release_scope_poll }) }
+}
+
+fn release_scope_poll(_ &BodyResource, index int) !LinePoll {
+	return if index == 0 { LinePoll{ line: 'data: {}'.to_owned() } } else { LinePoll{ done: true } }
+}
+
+fn release_scope_encode(_ &Request, _ bool) !string { return '{}'.to_owned() }
+
+fn release_scope_decode(_ &string) !Event { return Event{ kind: .ping } }
+
+fn release_scope_retained_stream() !EventStream {
+	client := http_client(TransportResource{ state: 'transport'.to_owned(), release: release_scope_transport }, HttpApi{ build: release_scope_build, send: release_scope_send }, Codec{ serialize_request: release_scope_encode, parse_event: release_scope_decode })
+	url := 'http://example.test'
+	key := 'fixture'
+	headers := Headers{}
+	return stream_completion(&client, &url, &key, Request{ model: 'model'.to_owned() }, none, &headers)!
+}
+
+fn release_scope_stream() ! {
+	mut stream := release_scope_retained_stream()!
+	assert unsafe { C.zed_v_anthropicclient_count_get(0) } == 1
+	assert unsafe { C.zed_v_anthropicclient_count_get(1) } == 0
+	assert (stream.next() or { panic('expected ping') }).event.kind == .ping
+	assert stream.next() == none
+}
+
+fn test_exact_transport_and_body_release_after_retained_stream() {
+	unsafe { C.zed_v_anthropicclient_count_reset() }
+	release_scope_stream()!
+	assert unsafe { C.zed_v_anthropicclient_count_get(0) } == 1
+	assert unsafe { C.zed_v_anthropicclient_count_get(1) } == 1
+}

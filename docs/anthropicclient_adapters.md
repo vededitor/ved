@@ -62,7 +62,13 @@ actual owning objects with Drop. `Model.drop` and `Headers.drop` release their
 real strings/arrays; they are not marker owners. `HttpClient` retains a real Arc
 transport resource, and native response bodies retain an independent Arc
 resource so a returned stream can outlive its client. Resource Drop invokes the
-external destructor exactly once.
+external destructor exactly once. Explicit idempotent body/response/stream cleanup
+closes the original owners after projecting a retained body. Native Arc arrays
+clone by index so the current compiler cannot introduce an unreleased implicit
+loop-local Arc clone. The body destructor explicitly closes each Arc element
+before clearing its array, ensuring its generic destructor is also instantiated
+when the client is linked alone. Custom string and array destructors destroy original fields,
+not cloned projections.
 
 Compaction text uses `SharedText`, a zero-or-one array containing a real Arc of
 an owned string. Its clone retains that allocation, including nested event and
@@ -79,7 +85,8 @@ Validation uses the unmodified V 0.5.2 compiler at
 `369a19248be1d70ae9f36d0c5473496f9df6024f` through `build/toolchain/v/v`, with
 `-ownership -W -gc none -no-parallel -cc gcc`. The shared batch validator builds
 all declarations with `-no-skip-unused -shared`, compiles/runs the behavior suite
-with ASan and UBSan, rejects use of a consumed request and an escaping model
+with ASan and UBSan (ten behavior groups, including exact final transport/body
+release after a returned stream outlives its client), rejects use of a consumed request and an escaping model
 reference at marked fixture lines, and runs the positive clone/borrow control.
 Each compiler invocation uses an isolated fresh temporary directory. Validation
 results and command lines are written under

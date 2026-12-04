@@ -10,11 +10,12 @@ pub:
 }
 
 pub struct Headers implements IClone, Drop {
-pub:
+pub mut:
 	entries []Header
 }
 
-pub fn (mut headers Headers) drop() { drop_owned(headers.entries) }
+@[markused]
+pub fn (mut headers Headers) drop() { headers.entries = []Header{} }
 
 pub fn get_header['a](key &string, headers &'a Headers) !&'a string {
 	for index in 0 .. headers.entries.len {
@@ -107,9 +108,10 @@ pub:
 
 fn no_transport_release(_ &TransportResource) {}
 
+@[markused]
 pub fn (mut resource TransportResource) drop() {
 	resource.release(&resource)
-	drop_owned(resource.state)
+	unsafe { resource.state.free() }
 }
 
 pub struct BodyResource implements Drop {
@@ -123,9 +125,10 @@ pub:
 
 fn no_body_release(_ &BodyResource) {}
 
+@[markused]
 pub fn (mut resource BodyResource) drop() {
 	resource.release(&resource)
-	drop_owned(resource.state)
+	unsafe { resource.state.free() }
 }
 
 pub struct BodyLine implements IClone {
@@ -146,8 +149,8 @@ pub enum BodyKind {
 	native
 }
 
-pub struct ResponseBody implements Owned, IClone {
-pub:
+pub struct ResponseBody implements Owned, IClone, Drop {
+pub mut:
 	kind         BodyKind
 	text         string
 	lines        []BodyLine
@@ -159,7 +162,7 @@ mut:
 
 pub fn (body &ResponseBody) clone() ResponseBody {
 	mut resources := []arc.Arc[BodyResource]{}
-	for owner in body.resources { resources << owner.clone() }
+	for index in 0 .. body.resources.len { resources << body.resources[index].clone() }
 	return ResponseBody{ kind: body.kind, text: body.text.clone(), lines: body.lines.clone(), read_failure: owned_option(body.read_failure), resources: resources, index: body.index }
 }
 
@@ -214,8 +217,8 @@ fn (mut body ResponseBody) next_line() !LinePoll {
 	return LinePoll{ line: body.text[start..end].clone() }
 }
 
-pub struct HttpResponse implements Owned {
-pub:
+pub struct HttpResponse implements Owned, Drop {
+pub mut:
 	status  int
 	headers Headers
 	body    ResponseBody
@@ -302,6 +305,7 @@ pub fn list_models(client &HttpClient, api_url &string, api_key &string, extra_h
 		limits := rate_limit_info_from_headers(&response.headers, client.codec.parse_datetime)
 		return handle_error_response(response, limits, &client.codec)
 	}
+	defer { response.drop() }
 	body := response.body.read_to_string() or { return AnthropicError{ kind: .read_response, message: err.msg() } }
 	parsed := client.codec.parse_models(&body) or { return AnthropicError{ kind: .deserialize_response, message: err.msg() } }
 	mut models := []Model{}
@@ -312,10 +316,11 @@ pub fn list_models(client &HttpClient, api_url &string, api_key &string, extra_h
 }
 
 pub fn non_streaming_completion(client &HttpClient, api_url &string, api_key &string, request Request, beta_headers ?string, extra_headers &Headers) !Response {
-	response, limits := send_request(client, api_url, api_key, RequestPayload{ request: request }, beta_headers, extra_headers)!
+	mut response, limits := send_request(client, api_url, api_key, RequestPayload{ request: request }, beta_headers, extra_headers)!
 	if !is_success(response.status) {
 		return handle_error_response(response, limits, &client.codec)
 	}
+	defer { response.drop() }
 	mut body_source := response.body.clone()
 	body := body_source.read_to_string() or { return AnthropicError{ kind: .read_response, message: err.msg() } }
 	return client.codec.parse_response(&body) or { return AnthropicError{ kind: .deserialize_response, message: err.msg() } }
@@ -323,30 +328,33 @@ pub fn non_streaming_completion(client &HttpClient, api_url &string, api_key &st
 
 pub fn count_input_tokens(client &HttpClient, api_url &string, api_key &string, request CountTokensRequest, beta_headers ?string, extra_headers &Headers) !u64 {
 	route := '/v1/messages/count_tokens'
-	response, limits := send_request_to_route(client, api_url, &route, api_key, RequestPayload{ kind: .count_tokens, count: request }, beta_headers, extra_headers)!
+	mut response, limits := send_request_to_route(client, api_url, &route, api_key, RequestPayload{ kind: .count_tokens, count: request }, beta_headers, extra_headers)!
 	if !is_success(response.status) {
 		return handle_error_response(response, limits, &client.codec)
 	}
+	defer { response.drop() }
 	mut body_source := response.body.clone()
 	body := body_source.read_to_string() or { return AnthropicError{ kind: .read_response, message: err.msg() } }
 	return client.codec.parse_count(&body) or { return AnthropicError{ kind: .deserialize_response, message: err.msg() } }
 }
 
 pub fn handle_error_response(response HttpResponse, limits RateLimitInfo, codec &Codec) AnthropicError {
-	if response.status == 529 {
-		return AnthropicError{ kind: .server_overloaded, status: response.status, retry_after: limits.retry_after, message: 'server overloaded' }
+	mut owned := response
+	defer { owned.drop() }
+	if owned.status == 529 {
+		return AnthropicError{ kind: .server_overloaded, status: owned.status, retry_after: limits.retry_after, message: 'server overloaded' }
 	}
 	if retry := limits.retry_after {
-		return AnthropicError{ kind: .rate_limit, status: response.status, retry_after: retry, message: 'rate limit exceeded' }
+		return AnthropicError{ kind: .rate_limit, status: owned.status, retry_after: retry, message: 'rate limit exceeded' }
 	}
-	mut body_source := response.body.clone()
+	mut body_source := owned.body.clone()
 	body := body_source.read_to_string() or { return AnthropicError{ kind: .read_response, message: err.msg() } }
 	if event := codec.parse_event(&body) {
 		if event.kind == .error {
-			return AnthropicError{ kind: .api_error, status: response.status, api_error: event.error.clone(), message: event.error.message.clone() }
+			return AnthropicError{ kind: .api_error, status: owned.status, api_error: event.error.clone(), message: event.error.message.clone() }
 		}
 	}
-	return AnthropicError{ kind: .http_response_error, status: response.status, message: body }
+	return AnthropicError{ kind: .http_response_error, status: owned.status, message: body }
 }
 
 fn is_success(status int) bool { return status >= 200 && status < 300 }
@@ -358,15 +366,15 @@ pub:
 	error  AnthropicError
 }
 
-pub struct EventStream implements Owned {
+pub struct EventStream implements Owned, Drop {
 mut:
 	body ResponseBody
 pub:
 	codec Codec
 }
 
-pub struct StreamWithRateLimit implements Owned {
-pub:
+pub struct StreamWithRateLimit implements Owned, Drop {
+pub mut:
 	stream      EventStream
 	rate_limits ?RateLimitInfo
 }
@@ -391,15 +399,17 @@ pub fn (mut stream EventStream) next() ?EventItem {
 }
 
 pub fn stream_completion_with_rate_limit_info(client &HttpClient, api_url &string, api_key &string, request Request, beta_headers ?string, extra_headers &Headers) !StreamWithRateLimit {
-	response, limits := send_request(client, api_url, api_key, RequestPayload{ kind: .streaming, request: request }, beta_headers, extra_headers)!
+	mut response, limits := send_request(client, api_url, api_key, RequestPayload{ kind: .streaming, request: request }, beta_headers, extra_headers)!
 	if !is_success(response.status) {
 		return handle_error_response(response, limits, &client.codec)
 	}
+	defer { response.drop() }
 	return StreamWithRateLimit{ stream: EventStream{ body: response.body.clone(), codec: client.codec }, rate_limits: limits }
 }
 
 pub fn stream_completion(client &HttpClient, api_url &string, api_key &string, request Request, beta_headers ?string, extra_headers &Headers) !EventStream {
-	result := stream_completion_with_rate_limit_info(client, api_url, api_key, request, beta_headers, extra_headers)!
+	mut result := stream_completion_with_rate_limit_info(client, api_url, api_key, request, beta_headers, extra_headers)!
+	defer { result.drop() }
 	return EventStream{ body: result.stream.body.clone(), codec: result.stream.codec }
 }
 
@@ -446,3 +456,28 @@ fn missing_body_read(_ &BodyResource) !string {
 fn missing_body_poll(_ &BodyResource, _ int) !LinePoll {
 	return error('anthropicclient: native line reader is not connected')
 }
+
+// Explicit owner cleanup is also used by adapters returning cloned body
+// projections; each retained Arc is released once when its owner closes.
+@[markused]
+pub fn (mut body ResponseBody) drop() {
+	// Explicit calls also register this generic Arc destructor when this is
+	// the only array of the resource type in an independently linked client.
+	for index in 0 .. body.resources.len { body.resources[index].drop() }
+	body.resources = []arc.Arc[BodyResource]{}
+	body.text = ''
+	body.lines = []BodyLine{}
+	body.read_failure = none
+}
+
+@[markused]
+pub fn (mut response HttpResponse) drop() {
+	response.body.drop()
+	response.headers.drop()
+}
+
+@[markused]
+pub fn (mut stream EventStream) drop() { stream.body.drop() }
+
+@[markused]
+pub fn (mut result StreamWithRateLimit) drop() { result.stream.drop() }

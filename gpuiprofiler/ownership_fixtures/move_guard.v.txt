@@ -1,0 +1,9 @@
+module main
+import gpuiprofiler
+fn consume(guard gpuiprofiler.TraceGuard) { drop_owned(guard) }
+fn main() {
+ runtime := gpuiprofiler.new_profiler(false,gpuiprofiler.monotonic_clock(),gpuiprofiler.placeholder_journal())
+ guard := runtime.trace_scope()
+ consume(guard)
+ consume(guard) // expected-error: use of moved value
+}
