@@ -1,0 +1,12 @@
+// expect-error: moved
+module main
+import cursoranimation
+fn consume(state cursoranimation.CursorAnimationState) {
+	_ = state
+}
+fn main() {
+	mut state := cursoranimation.new_state()
+	consume(state)
+	state.reset()
+}
+

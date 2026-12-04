@@ -1,0 +1,13 @@
+module main
+import cursoranimation
+fn main() {
+	mut state := cursoranimation.new_state()
+	mut independent := state.clone()
+	state.reset()
+	independent.reset()
+	mut states := cursoranimation.new_states()
+	states.reconcile_newest_selection(u64(1))
+	states.capture_newest_state()
+	states.clear()
+}
+

@@ -10,7 +10,7 @@ import re
 import subprocess
 import sys
 import urllib.request
-from source_inventory import inventory
+from source_inventory import inventory, mask_rust
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build/top400_batch2"
@@ -33,15 +33,32 @@ def audit(row, revision):
     assert spec["source_blob"] == row["source_blob"]
     source = OUT / "source" / row["source_path"]
     source.parent.mkdir(parents=True, exist_ok=True)
-    raw = urllib.request.urlopen(
-        f"https://raw.githubusercontent.com/zed-industries/zed/{revision}/{row['source_path']}",
-        timeout=60).read()
-    source.write_bytes(raw)
+    if source.exists():
+        raw = source.read_bytes()
+    else:
+        raw = urllib.request.urlopen(
+            f"https://raw.githubusercontent.com/zed-industries/zed/{revision}/{row['source_path']}",
+            timeout=60).read()
+        source.write_bytes(raw)
     blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
     assert blob == row["source_blob"], (module, "source identity")
     assert len(raw) == row["source_bytes"]
     actual = inventory(source, True, True, True, True)
-    expected = {(f["source_line"], f["rust_name"]) for f in actual["functions"] if not f["test_only"]}
+    # The shared inventory includes leading masked doc-comment lines in some
+    # function spans. Maps for this batch identify the actual fn signature.
+    masked_lines = mask_rust(raw.decode())[0].splitlines()
+    fn_start = re.compile(r"^\s*(?:pub(?:\([^)]*\))?\s+)?(?:(?:async|unsafe|safe|extern|const)\s+)*fn\s+(\w+)")
+    expected = set()
+    for function in actual["functions"]:
+        if function["test_only"]:
+            continue
+        for number in range(function["source_line"], function["end_line"] + 1):
+            match = fn_start.match(masked_lines[number - 1])
+            if match and match[1] == function["rust_name"]:
+                expected.add((number, function["rust_name"]))
+                break
+        else:
+            raise AssertionError((module, "signature not found", function))
     entries = spec["functions"]
     recorded = {(f["source_line"], f["rust"]) for f in entries}
     assert len(recorded) == len(entries), (module, "duplicate mapping")
