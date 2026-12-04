@@ -1,0 +1,10 @@
+module main
+import agentdiff
+fn escaped()&string{
+ workspace:=agentdiff.workspace(1,agentdiff.WorkspaceData{})
+ thread_owner:=agentdiff.thread(2,agentdiff.ThreadData{})
+ mut runtime:=agentdiff.Runtime{}
+ pane:=agentdiff.new_pane(thread_owner,workspace.downgrade(),agentdiff.backend(agentdiff.Backend{name:'owned service'.repeat(10)}),mut runtime)
+ return pane.get().service_name() // expected-error: cannot return
+}
+fn main(){_=escaped()}

@@ -1,0 +1,8 @@
+module main
+import debuggerpanel
+fn main() {
+	handle := debuggerpanel.native_handle(.session, 1, debuggerpanel.NativeResource{})
+	retained := handle
+	println(handle.id) // expected-error: use of moved value
+	drop_owned(retained)
+}

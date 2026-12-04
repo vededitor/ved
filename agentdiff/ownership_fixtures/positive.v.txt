@@ -1,0 +1,11 @@
+module main
+import agentdiff
+fn main(){
+ data:=agentdiff.BufferData{text:'owned buffer'.repeat(20)}
+ owner:=agentdiff.buffer(1,data.clone())
+ snapshot:=owner.get().state.snapshot()
+ assert snapshot.text==data.text
+ other:=owner.clone()
+ assert owner.strong_count()==2
+ assert other.get().state.snapshot().text==data.text
+}

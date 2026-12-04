@@ -1,0 +1,8 @@
+module main
+import agentdiff
+fn main(){
+ data:=agentdiff.BufferData{text:'owned buffer'.repeat(20)}
+ owner:=agentdiff.buffer(1,data)
+ println(data.text) // expected-error: use of moved value
+ _=owner
+}

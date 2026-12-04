@@ -1,0 +1,653 @@
+{
+  "source": "crates/debugger_ui/src/debugger_panel.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "debuggerpanel",
+  "functions": [
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "new",
+      "source_line": 79,
+      "end_line": 125,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "new_panel"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "focus_active_item",
+      "source_line": 127,
+      "end_line": 140,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "focus_active_item"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "active_session",
+      "source_line": 147,
+      "end_line": 149,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "active_session"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "running_state",
+      "source_line": 151,
+      "end_line": 154,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "running_state"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "project",
+      "source_line": 156,
+      "end_line": 158,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "project"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "load",
+      "source_line": 160,
+      "end_line": 182,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/jobs.v",
+      "v_symbol": "load"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "start_session",
+      "source_line": 184,
+      "end_line": 310,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/jobs.v",
+      "v_symbol": "start_session"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "rerun_last_session",
+      "source_line": 312,
+      "end_line": 351,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/jobs.v",
+      "v_symbol": "rerun_last_session"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "register_session",
+      "source_line": 353,
+      "end_line": 372,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/jobs.v",
+      "v_symbol": "register_session"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "handle_restart_request",
+      "source_line": 374,
+      "end_line": 436,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/jobs.v",
+      "v_symbol": "handle_restart_request"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "handle_start_debugging_request",
+      "source_line": 438,
+      "end_line": 483,
+      "test_only": false,
+      "body_comments": [
+        "// Focus child sessions if the parent has never emitted a stopped event;",
+        "// this improves our JavaScript experience, as it always spawns a \"main\" session that then spawns subsessions."
+      ],
+      "status": "translated",
+      "v_file": "debuggerpanel/jobs.v",
+      "v_symbol": "handle_start_debugging_request"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "close_session",
+      "source_line": 485,
+      "end_line": 543,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/jobs.v",
+      "v_symbol": "close_session"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "deploy_context_menu",
+      "source_line": 545,
+      "end_line": 594,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/render.v",
+      "v_symbol": "deploy_context_menu"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "copy_debug_adapter_arguments",
+      "source_line": 596,
+      "end_line": 614,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/persistence.v",
+      "v_symbol": "copy_debug_adapter_arguments"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "top_controls_strip",
+      "source_line": 616,
+      "end_line": 1041,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/render.v",
+      "v_symbol": "top_controls_strip"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "activate_pane_in_direction",
+      "source_line": 1043,
+      "end_line": 1056,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "activate_pane_in_direction"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "activate_item",
+      "source_line": 1058,
+      "end_line": 1071,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "activate_item"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "activate_session_by_id",
+      "source_line": 1073,
+      "end_line": 1086,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "activate_session_by_id"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "activate_session",
+      "source_line": 1088,
+      "end_line": 1103,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "activate_session"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "go_to_scenario_definition",
+      "source_line": 1105,
+      "end_line": 1178,
+      "test_only": false,
+      "body_comments": [
+        "// unfortunately debug tasks don't have an easy way to globally",
+        "// identify them. to jump to the one that you just created or an",
+        "// old one that you're choosing to edit we use a heuristic of searching for a line with `label:  <your label>` from the end rather than the start so we bias towards more renctly"
+      ],
+      "status": "translated",
+      "v_file": "debuggerpanel/persistence.v",
+      "v_symbol": "go_to_scenario_definition"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "save_scenario",
+      "source_line": 1180,
+      "end_line": 1255,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/persistence.v",
+      "v_symbol": "save_scenario"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "insert_task_into_editor",
+      "source_line": 1257,
+      "end_line": 1266,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/persistence.v",
+      "v_symbol": "insert_task_into_editor"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "toggle_thread_picker",
+      "source_line": 1268,
+      "end_line": 1270,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "toggle_thread_picker"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "toggle_session_picker",
+      "source_line": 1272,
+      "end_line": 1274,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "toggle_session_picker"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "toggle_zoom",
+      "source_line": 1276,
+      "end_line": 1290,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "toggle_zoom"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "label_for_child_session",
+      "source_line": 1292,
+      "end_line": 1305,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/jobs.v",
+      "v_symbol": "label_for_child_session"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "retain_sessions",
+      "source_line": 1307,
+      "end_line": 1318,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "retain_sessions"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "render_history_button",
+      "source_line": 1320,
+      "end_line": 1342,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/render.v",
+      "v_symbol": "render_history_button"
+    },
+    {
+      "rust_owner": "impl DebugPanel",
+      "rust_name": "render_history_toggle_button",
+      "source_line": 1344,
+      "end_line": 1413,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/render.v",
+      "v_symbol": "render_history_toggle_button"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "register_session_inner",
+      "source_line": 1416,
+      "end_line": 1503,
+      "test_only": false,
+      "body_comments": [
+        "// We might want to make this an event subscription and only notify when a new thread is selected",
+        "// This is used to filter the command menu correctly",
+        "// Maintain topological sort order of sessions"
+      ],
+      "status": "translated",
+      "v_file": "debuggerpanel/jobs.v",
+      "v_symbol": "register_session_inner"
+    },
+    {
+      "rust_owner": "impl Focusable for DebugPanel",
+      "rust_name": "focus_handle",
+      "source_line": 1508,
+      "end_line": 1510,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "focus_handle"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "persistent_name",
+      "source_line": 1514,
+      "end_line": 1516,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "persistent_name"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "panel_key",
+      "source_line": 1518,
+      "end_line": 1520,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "panel_key"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "position",
+      "source_line": 1522,
+      "end_line": 1524,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "position"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "position_is_valid",
+      "source_line": 1526,
+      "end_line": 1528,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "position_is_valid"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "set_position",
+      "source_line": 1530,
+      "end_line": 1548,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "set_position"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "default_size",
+      "source_line": 1550,
+      "end_line": 1556,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "default_size"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "remote_id",
+      "source_line": 1558,
+      "end_line": 1560,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "remote_id"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "icon",
+      "source_line": 1562,
+      "end_line": 1566,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "icon"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "icon_tooltip",
+      "source_line": 1568,
+      "end_line": 1574,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "icon_tooltip"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "toggle_action",
+      "source_line": 1576,
+      "end_line": 1578,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "toggle_action"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "pane",
+      "source_line": 1580,
+      "end_line": 1582,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "pane"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "activation_priority",
+      "source_line": 1584,
+      "end_line": 1586,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "activation_priority"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "hide_button_setting",
+      "source_line": 1588,
+      "end_line": 1592,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "hide_button_setting"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "set_active",
+      "source_line": 1594,
+      "end_line": 1594,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "set_active"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "is_zoomed",
+      "source_line": 1596,
+      "end_line": 1598,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "is_zoomed"
+    },
+    {
+      "rust_owner": "impl Panel for DebugPanel",
+      "rust_name": "set_zoomed",
+      "source_line": 1600,
+      "end_line": 1603,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "set_zoomed"
+    },
+    {
+      "rust_owner": "impl Render for DebugPanel",
+      "rust_name": "render",
+      "source_line": 1607,
+      "end_line": 1935,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/render.v",
+      "v_symbol": "render"
+    },
+    {
+      "rust_owner": "impl workspace::DebuggerProvider for DebuggerProvider",
+      "rust_name": "start_session",
+      "source_line": 1941,
+      "end_line": 1955,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "start_session"
+    },
+    {
+      "rust_owner": "impl workspace::DebuggerProvider for DebuggerProvider",
+      "rust_name": "spawn_task_or_modal",
+      "source_line": 1957,
+      "end_line": 1965,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "spawn_task_or_modal"
+    },
+    {
+      "rust_owner": "impl workspace::DebuggerProvider for DebuggerProvider",
+      "rust_name": "debug_scenario_scheduled",
+      "source_line": 1967,
+      "end_line": 1971,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "debug_scenario_scheduled"
+    },
+    {
+      "rust_owner": "impl workspace::DebuggerProvider for DebuggerProvider",
+      "rust_name": "task_scheduled",
+      "source_line": 1973,
+      "end_line": 1977,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "task_scheduled"
+    },
+    {
+      "rust_owner": "impl workspace::DebuggerProvider for DebuggerProvider",
+      "rust_name": "debug_scenario_scheduled_last",
+      "source_line": 1979,
+      "end_line": 1981,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "debug_scenario_scheduled_last"
+    },
+    {
+      "rust_owner": "impl workspace::DebuggerProvider for DebuggerProvider",
+      "rust_name": "active_thread_state",
+      "source_line": 1983,
+      "end_line": 1987,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "debuggerpanel/state.v",
+      "v_symbol": "active_thread_state"
+    }
+  ],
+  "comments": [
+    {
+      "text": "// Focus child sessions if the parent has never emitted a stopped event;",
+      "line": 476
+    },
+    {
+      "text": "// this improves our JavaScript experience, as it always spawns a \"main\" session that then spawns subsessions.",
+      "line": 477
+    },
+    {
+      "text": "// unfortunately debug tasks don't have an easy way to globally",
+      "line": 1156
+    },
+    {
+      "text": "// identify them. to jump to the one that you just created or an",
+      "line": 1157
+    },
+    {
+      "text": "// old one that you're choosing to edit we use a heuristic of searching for a line with `label:  <your label>` from the end rather than the start so we bias towards more renctly",
+      "line": 1158
+    },
+    {
+      "text": "// We might want to make this an event subscription and only notify when a new thread is selected",
+      "line": 1474
+    },
+    {
+      "text": "// This is used to filter the command menu correctly",
+      "line": 1475
+    },
+    {
+      "text": "// Maintain topological sort order of sessions",
+      "line": 1487
+    }
+  ],
+  "comment_ledger": "debuggerpanel/source_comments.v",
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1988
+    }
+  ]
+}

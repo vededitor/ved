@@ -1,0 +1,8 @@
+module main
+import debuggerpanel
+fn escape() &debuggerpanel.Handle {
+	workspace := debuggerpanel.native_handle(.workspace, 1, debuggerpanel.NativeResource{})
+	panel := debuggerpanel.panel_from_init(workspace.downgrade(), debuggerpanel.placeholder_host(), debuggerpanel.PanelInit{project: debuggerpanel.native_handle(.project, 2, debuggerpanel.NativeResource{}),filesystem: debuggerpanel.native_handle(.filesystem, 3, debuggerpanel.NativeResource{}),focus: debuggerpanel.native_handle(.focus, 4, debuggerpanel.NativeResource{}),breakpoint_list: debuggerpanel.native_handle(.breakpoint_list, 5, debuggerpanel.NativeResource{}),thread_picker: debuggerpanel.native_handle(.popover, 6, debuggerpanel.NativeResource{}),session_picker: debuggerpanel.native_handle(.popover, 7, debuggerpanel.NativeResource{})})
+	return panel.project() // expected-error: cannot return
+}
+fn main() { println(escape().id) }

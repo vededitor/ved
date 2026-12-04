@@ -1,0 +1,19 @@
+module main
+import debuggerpanel
+fn main() {
+	workspace := debuggerpanel.native_handle(.workspace, 1, debuggerpanel.NativeResource{})
+	panel := debuggerpanel.panel_from_init(workspace.downgrade(), debuggerpanel.placeholder_host(), debuggerpanel.PanelInit{project: debuggerpanel.native_handle(.project, 2, debuggerpanel.NativeResource{}),filesystem: debuggerpanel.native_handle(.filesystem, 3, debuggerpanel.NativeResource{}),focus: debuggerpanel.native_handle(.focus, 4, debuggerpanel.NativeResource{}),breakpoint_list: debuggerpanel.native_handle(.breakpoint_list, 5, debuggerpanel.NativeResource{}),thread_picker: debuggerpanel.native_handle(.popover, 6, debuggerpanel.NativeResource{}),session_picker: debuggerpanel.native_handle(.popover, 7, debuggerpanel.NativeResource{})})
+	assert panel.project().id == 2
+	weak := panel.downgrade()
+	cloned := panel.clone()
+	assert panel.strong_count() == 2
+	drop_owned(panel)
+	assert cloned.strong_count() == 1
+	owned_project := cloned.project().clone()
+	drop_owned(cloned)
+	assert weak.upgrade() == none
+	assert owned_project.id == 2
+	drop_owned(owned_project)
+	drop_owned(weak)
+	drop_owned(workspace)
+}
