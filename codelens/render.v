@@ -35,7 +35,7 @@ pub fn group_lenses_by_row(lenses []PositionedLens, snapshot &Snapshot, host &Ho
 	for i in 0 .. lenses.len {
 		entry := &lenses[i]
 		row := host.point(snapshot, entry.position).row
-		if row !in positions { positions[row] = entry.position }
+		if row !in positions { positions[row] = copy_anchor(&entry.position) }
 		items[row] << entry.item.clone()
 	}
 	mut rows := positions.keys()
@@ -113,7 +113,7 @@ pub fn (renderer &RenderBlock) click(item_index int, mut editor Editor, host &Ho
 	if item.title == none { return }
 	target := data.editor.upgrade() or { return }
 	if !arc.ptr_eq(&target, &editor.identity) { return }
-	host.select_anchor(mut editor, data.line.position)
+	host.select_anchor(mut editor, copy_anchor(&data.line.position))
 	action := item.action.clone()
 	workspace := workspace_for(&editor) or { return }
 	if try_handle_client_command(&action, mut editor, &workspace, host) { return }
@@ -126,4 +126,8 @@ fn clone_font_owners(owners &[]arc.Arc[NativeResource]) []arc.Arc[NativeResource
 	mut result := []arc.Arc[NativeResource]{cap: owners.len}
 	for i in 0 .. owners.len { result << owners[i].clone() }
 	return result
+}
+
+fn copy_anchor(anchor &Anchor) Anchor {
+	return Anchor{id: anchor.id, buffer_id: anchor.buffer_id, raw_text_anchor: anchor.raw_text_anchor}
 }

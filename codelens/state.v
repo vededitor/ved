@@ -52,7 +52,7 @@ pub fn (mut editor Editor) apply_lens_actions_for_buffer(buffer_id u64, actions 
 	mut ids := actions.keys()
 	ids.sort()
 	for id in ids {
-		action := &actions[id]
+		action := actions[id].clone()
 		position := host.anchor_in_excerpt(snapshot, action.range.start) or { continue }
 		if action.kind != .code_lens { continue }
 		mut title := ?arc.Arc[string](none)
@@ -79,7 +79,7 @@ pub fn (mut editor Editor) apply_lens_actions_for_buffer(buffer_id u64, actions 
 	mut removed := []u64{}
 	mut covered := map[u32]bool{}
 	for i in 0 .. old_blocks.len {
-		old := &old_blocks[i]
+		old := old_blocks[i].clone()
 		row := host.point(snapshot, old.anchor).row
 		new_line := copy_line_at(&new_lines, row) or {
 			removed << old.block_id
@@ -179,7 +179,7 @@ pub fn (mut editor Editor) resolve_visible_code_lenses(host &Host) {
 	mut requests := []ResolveRequest{}
 	for range in visible {
 		buffer := host.buffer(&editor, range.buffer_id) or { continue }
-		actions := editor.state.actions[range.buffer_id] or { continue }
+		actions := (editor.state.actions[range.buffer_id] or { continue }).clone()
 		for lens_id, action in actions {
 			if action.resolved { continue }
 			if action.kind == .code_lens && action.command != none { continue }
@@ -214,7 +214,8 @@ pub fn run_resolves(batch ResolveBatch, mut editor Editor, host &Host) {
 pub fn (mut editor Editor) remove_invalid_code_lenses(buffer_ids &[]u64, buffers_removed bool, snapshot &Snapshot, host &Host) {
 	if !editor.enabled { return }
 	mut removed := []u64{}
-	for buffer_id in buffer_ids {
+	for buffer_index in 0 .. buffer_ids.len {
+		buffer_id := buffer_ids[buffer_index]
 		if buffer_id !in snapshot.buffer_ids { editor.state.actions.delete(buffer_id) }
 		blocks := copy_buffer_blocks(&editor.state, buffer_id) or { continue }
 		mut retained := []CodeLensBlock{}
@@ -254,7 +255,8 @@ pub fn (mut editor Editor) clear_code_lenses(host &Host) {
 
 fn copy_actions(source &map[u64]CodeAction) map[u64]CodeAction {
 	mut result := map[u64]CodeAction{}
-	for id, action in source { result[id] = action.clone() }
+	ids := source.keys()
+	for id in ids { result[id] = source[id].clone() }
 	return result
 }
 
@@ -271,17 +273,16 @@ fn workspace_for(editor &Editor) ?arc.Arc[NativeResource] {
 }
 
 fn copy_line_at(lines &map[u32]CodeLensLine, row u32) ?CodeLensLine {
-	line := lines[row] or { return none }
-	return line.clone()
+	return (lines[row] or { return none }).clone()
 }
 
 fn copy_buffer_actions(state &CodeLensState, buffer_id u64) ?map[u64]CodeAction {
-	actions := state.actions[buffer_id] or { return none }
+	actions := (state.actions[buffer_id] or { return none }).clone()
 	return copy_actions(&actions)
 }
 
 fn copy_buffer_blocks(state &CodeLensState, buffer_id u64) ?[]CodeLensBlock {
-	blocks := state.blocks[buffer_id] or { return none }
+	blocks := (state.blocks[buffer_id] or { return none }).clone()
 	mut copied := []CodeLensBlock{cap: blocks.len}
 	for i in 0 .. blocks.len { copied << blocks[i].clone() }
 	return copied
