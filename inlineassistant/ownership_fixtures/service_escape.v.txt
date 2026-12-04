@@ -1,0 +1,8 @@
+module main
+import inlineassistant
+import sync.arc
+fn escaped()&string{
+ owner:=inlineassistant.new_assistant(arc.new(inlineassistant.Resource{id:1}),arc.new(inlineassistant.Resource{id:2}),inlineassistant.backend(inlineassistant.Backend{name:'owned service'.repeat(12)}))
+ return owner.service_name() // expected-error: cannot return
+}
+fn main(){_=escaped()}

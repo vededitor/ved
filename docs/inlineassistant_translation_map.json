@@ -1,0 +1,530 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_path": "crates/agent_ui/src/inline_assistant.rs",
+  "rank": 149,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 55,
+      "end_line": 78,
+      "test_only": false,
+      "body_comments": [
+        "// Hide any active inline assist UI when AI is disabled"
+      ],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "init",
+      "status": "translated",
+      "v_files": [
+        "inlineassistant/assistant.v"
+      ],
+      "v_symbols": [
+        "init",
+        "settings_changed",
+        "workspace_created"
+      ]
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "new",
+      "source_line": 103,
+      "end_line": 116,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "new_assistant",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "register_workspace",
+      "source_line": 118,
+      "end_line": 159,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "register_workspace",
+      "status": "translated",
+      "v_files": [
+        "inlineassistant/assistant.v"
+      ],
+      "v_symbols": [
+        "register_workspace",
+        "workspace_settings_changed"
+      ]
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "cancel_all_active_completions",
+      "source_line": 161,
+      "end_line": 179,
+      "test_only": false,
+      "body_comments": [
+        "// Cancel all active completions in editors"
+      ],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "cancel_all_active_completions",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "handle_workspace_event",
+      "source_line": 181,
+      "end_line": 204,
+      "test_only": false,
+      "body_comments": [
+        "// When the user manually saves an editor, automatically accepts all finished transformations."
+      ],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "handle_workspace_event",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "inline_assist",
+      "source_line": 206,
+      "end_line": 298,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "inline_assist",
+      "status": "translated",
+      "v_files": [
+        "inlineassistant/assistant.v"
+      ],
+      "v_symbols": [
+        "inline_assist",
+        "handle_target",
+        "poll_configuration_tasks"
+      ]
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "codegen_ranges",
+      "source_line": 300,
+      "end_line": 429,
+      "test_only": false,
+      "body_comments": [
+        "// Check if there is already an inline assistant that contains the",
+        "// newest selection, if there is, focus it",
+        "// If the selection ends at the start of the line, we don't want to include it."
+      ],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "codegen_ranges",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "batch_assist",
+      "source_line": 431,
+      "end_line": 564,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "batch_assist",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "assist",
+      "source_line": 566,
+      "end_line": 602,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "assist",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "insert_assist_blocks",
+      "source_line": 604,
+      "end_line": 652,
+      "test_only": false,
+      "body_comments": [
+        "// Placeholder for tool description - will be updated dynamically"
+      ],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "insert_assist_blocks",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "handle_prompt_editor_focus_in",
+      "source_line": 654,
+      "end_line": 688,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/events.v",
+      "v_symbol": "handle_prompt_editor_focus_in",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "handle_prompt_editor_focus_out",
+      "source_line": 690,
+      "end_line": 705,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/events.v",
+      "v_symbol": "handle_prompt_editor_focus_out",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "handle_prompt_editor_event",
+      "source_line": 707,
+      "end_line": 732,
+      "test_only": false,
+      "body_comments": [
+        "// This only matters for the terminal inline assistant"
+      ],
+      "v_file": "inlineassistant/events.v",
+      "v_symbol": "handle_prompt_editor_event",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "handle_editor_newline",
+      "source_line": 734,
+      "end_line": 765,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/events.v",
+      "v_symbol": "handle_editor_newline",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "handle_editor_cancel",
+      "source_line": 767,
+      "end_line": 823,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/events.v",
+      "v_symbol": "handle_editor_cancel",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "handle_editor_release",
+      "source_line": 825,
+      "end_line": 836,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/events.v",
+      "v_symbol": "handle_editor_release",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "handle_editor_change",
+      "source_line": 838,
+      "end_line": 861,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/events.v",
+      "v_symbol": "handle_editor_change",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "handle_editor_event",
+      "source_line": 863,
+      "end_line": 933,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/events.v",
+      "v_symbol": "handle_editor_event",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "finish_assist",
+      "source_line": 935,
+      "end_line": 1039,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/lifecycle.v",
+      "v_symbol": "finish_assist",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "dismiss_assist",
+      "source_line": 1041,
+      "end_line": 1087,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/lifecycle.v",
+      "v_symbol": "dismiss_assist",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "focus_next_assist",
+      "source_line": 1089,
+      "end_line": 1118,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/lifecycle.v",
+      "v_symbol": "focus_next_assist",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "focus_assist",
+      "source_line": 1120,
+      "end_line": 1135,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/lifecycle.v",
+      "v_symbol": "focus_assist",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "scroll_to_assist",
+      "source_line": 1137,
+      "end_line": 1200,
+      "test_only": false,
+      "body_comments": [
+        "// Don't scroll up too far in the case of a large vertical_scroll_margin.",
+        "// Don't scroll down past where the top would still be visible."
+      ],
+      "v_file": "inlineassistant/lifecycle.v",
+      "v_symbol": "scroll_to_assist",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "unlink_assist_group",
+      "source_line": 1202,
+      "end_line": 1220,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/lifecycle.v",
+      "v_symbol": "unlink_assist_group",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "start_assist",
+      "source_line": 1222,
+      "end_line": 1259,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/lifecycle.v",
+      "v_symbol": "start_assist",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "stop_assist",
+      "source_line": 1261,
+      "end_line": 1269,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/lifecycle.v",
+      "v_symbol": "stop_assist",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "update_editor_highlights",
+      "source_line": 1271,
+      "end_line": 1361,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/render.v",
+      "v_symbol": "update_editor_highlights",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "update_editor_blocks",
+      "source_line": 1363,
+      "end_line": 1456,
+      "test_only": false,
+      "body_comments": [
+        "// todo(lw): start and end might come from different snapshots!"
+      ],
+      "v_file": "inlineassistant/render.v",
+      "v_symbol": "update_editor_blocks",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssistant",
+      "rust_name": "resolve_inline_assist_target",
+      "source_line": 1458,
+      "end_line": 1495,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "resolve_inline_assist_target",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl EditorInlineAssists",
+      "rust_name": "new",
+      "source_line": 1533,
+      "end_line": 1592,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "new_editor_assists",
+      "status": "translated",
+      "v_files": [
+        "inlineassistant/assistant.v",
+        "inlineassistant/events.v"
+      ],
+      "v_symbols": [
+        "new_editor_assists",
+        "flush_highlight_updates"
+      ]
+    },
+    {
+      "rust_owner": "impl InlineAssistGroup",
+      "rust_name": "new",
+      "source_line": 1602,
+      "end_line": 1608,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/types.v",
+      "v_symbol": "new_group",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_assist_editor_renderer",
+      "source_line": 1611,
+      "end_line": 1620,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/render.v",
+      "v_symbol": "build_assist_editor_renderer",
+      "status": "translated",
+      "v_files": [
+        "inlineassistant/render.v"
+      ],
+      "v_symbols": [
+        "build_assist_editor_renderer",
+        "render"
+      ]
+    },
+    {
+      "rust_owner": "impl InlineAssistGroupId",
+      "rust_name": "post_inc",
+      "source_line": 1626,
+      "end_line": 1630,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/types.v",
+      "v_symbol": "post_inc",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssist",
+      "rust_name": "new",
+      "source_line": 1644,
+      "end_line": 1753,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "new_inline_assist",
+      "status": "translated",
+      "v_files": [
+        "inlineassistant/assistant.v",
+        "inlineassistant/events.v"
+      ],
+      "v_symbols": [
+        "new_inline_assist",
+        "handle_codegen_change",
+        "handle_codegen_event"
+      ]
+    },
+    {
+      "rust_owner": "impl InlineAssist",
+      "rust_name": "user_prompt",
+      "source_line": 1755,
+      "end_line": 1758,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "user_prompt",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl InlineAssist",
+      "rust_name": "mention_set",
+      "source_line": 1760,
+      "end_line": 1763,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/assistant.v",
+      "v_symbol": "mention_set",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "merge_ranges",
+      "source_line": 1774,
+      "end_line": 1794,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "inlineassistant/render.v",
+      "v_symbol": "merge_ranges",
+      "status": "translated"
+    }
+  ],
+  "comments": [
+    {
+      "text": "// Hide any active inline assist UI when AI is disabled",
+      "line": 60
+    },
+    {
+      "text": "/// Hides all active inline assists when AI is disabled",
+      "line": 161
+    },
+    {
+      "text": "// Cancel all active completions in editors",
+      "line": 163
+    },
+    {
+      "text": "// When the user manually saves an editor, automatically accepts all finished transformations.",
+      "line": 190
+    },
+    {
+      "text": "// Check if there is already an inline assistant that contains the",
+      "line": 316
+    },
+    {
+      "text": "// newest selection, if there is, focus it",
+      "line": 317
+    },
+    {
+      "text": "// If the selection ends at the start of the line, we don't want to include it.",
+      "line": 365
+    },
+    {
+      "text": "// Placeholder for tool description - will be updated dynamically",
+      "line": 624
+    },
+    {
+      "text": "// This only matters for the terminal inline assistant",
+      "line": 729
+    },
+    {
+      "text": "// Don't scroll up too far in the case of a large vertical_scroll_margin.",
+      "line": 1181
+    },
+    {
+      "text": "// Don't scroll down past where the top would still be visible.",
+      "line": 1184
+    },
+    {
+      "text": "// todo(lw): start and end might come from different snapshots!",
+      "line": 1404
+    }
+  ]
+}

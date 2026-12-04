@@ -1,0 +1,9 @@
+module main
+import inlineassistant
+import sync.arc
+fn main(){
+ fs:=arc.new(inlineassistant.Resource{id:1,name:'owned fs'.repeat(8)})
+ mut assistant:=inlineassistant.new_assistant(fs,arc.new(inlineassistant.Resource{id:2}),inlineassistant.backend(inlineassistant.Backend{}))
+ defer{assistant.drop()}
+ println(fs.get().name) // expected-error: use of moved value
+}
