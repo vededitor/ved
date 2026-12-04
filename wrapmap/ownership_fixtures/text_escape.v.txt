@@ -1,0 +1,7 @@
+module main
+import wrapmap
+fn escaped() &string {
+ tab:=wrapmap.tab_snapshot(wrapmap.TabData{text:'owned'.to_owned()},0,4)
+ return tab.text() // expected-error: cannot return
+}
+fn main() {_=escaped()}

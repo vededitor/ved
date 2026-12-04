@@ -1,0 +1,8 @@
+module main
+import wrapmap
+fn main() {
+ tab:=wrapmap.tab_snapshot(wrapmap.TabData{text:'owned'.to_owned()},0,4)
+ snapshot:=wrapmap.new_snapshot(tab)
+ println(tab.text()) // expected-error: use of moved value
+ _=snapshot.max_point()
+}

@@ -1,0 +1,12 @@
+module main
+import wrapmap
+fn retained() wrapmap.WrapSnapshot {
+ tab:=wrapmap.tab_snapshot(wrapmap.TabData{text:'owned'.to_owned()},0,4)
+ snapshot:=wrapmap.new_snapshot(tab)
+ return snapshot.clone()
+}
+fn main() {
+ snapshot:=retained()
+ assert *snapshot.deref().text()=='owned'
+ assert snapshot.max_point().column()==5
+}
