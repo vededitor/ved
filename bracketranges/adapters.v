@@ -123,13 +123,14 @@ mut:
 }
 
 fn (mut cache BracketCache) drop() {
-	drop_owned(cache.values)
+	cache.values = map[int]BracketMatches{}
 	cache.mutex.destroy()
 	unsafe { free(cache.mutex) }
 }
 
 @[heap; noinit]
 pub struct BufferSnapshot implements Owned, Drop {
+mut:
 	data  SnapshotData
 	cache &BracketCache
 }
@@ -140,7 +141,7 @@ pub fn new_snapshot(data SnapshotData) BufferSnapshot {
 }
 
 pub fn (mut snapshot BufferSnapshot) drop() {
-	drop_owned(snapshot.data)
+	snapshot.data = SnapshotData{}
 	snapshot.cache.drop()
 	unsafe { free(snapshot.cache) }
 }

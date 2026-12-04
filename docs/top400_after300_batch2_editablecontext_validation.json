@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "validator_sha256": "5c700e13450f61eaa1b36b8c99d79d01b32167abb2d9320f5058fc69787dcabc",
+  "compiler": {
+    "version": "V 0.5.2 bad3f65",
+    "revision": "bad3f65fc0ab2d9702967f16ee2c678564bf67c3",
+    "upstream_modified": false,
+    "executable_sha256": "2b0ca435884dfac275d84d08f3f919c2283131f5b7f98c3e1fd7814c8e030522",
+    "ownership_executable_sha256": "d3e3076bc3c717453ff51bf6d7a8a2f34ac215e1fd927552d43a2be6c1818d12"
+  },
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "flags": [
+    "-ownership",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 337,
+        "module": "editablecontext",
+        "source_path": "crates/edit_prediction_context/src/editable_context.rs",
+        "source_blob": "ce275191417bab19eb40fe82d99d47cb5d8700eb",
+        "production_functions": 31,
+        "production_comment_tokens": 50,
+        "passed": true
+      }
+    ],
+    "production_functions": 31,
+    "production_comment_tokens": 50,
+    "passed": true
+  },
+  "modules": [
+    {
+      "rank": 337,
+      "module": "editablecontext",
+      "source_path": "crates/edit_prediction_context/src/editable_context.rs",
+      "source_blob": "ce275191417bab19eb40fe82d99d47cb5d8700eb",
+      "production_functions": 31,
+      "production_comment_tokens": 50,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "editablecontext/behavior_test.v",
+          "behavior_groups": 12,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "editablecontext/ownership_fixtures/escaped_shared_text.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch2/editablecontext_escaped_shared_text.v:7:9: error: cannot return a reference to local storage `owner`",
+          "passed": true
+        },
+        {
+          "fixture": "editablecontext/ownership_fixtures/moved_input.v.txt",
+          "line": 9,
+          "diagnostic": "build/top400_after300_batch2/editablecontext_moved_input.v:9:10: error: use of moved value: `input`; move occurs because `input` has type `editablecontext.CollectionInput`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "editablecontext/ownership_fixtures/moved_ranges.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch2/editablecontext_moved_ranges.v:8:10: error: use of moved value: `ranges`; move occurs because `ranges` has type `editablecontext.RangesByBuffer`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "editablecontext/ownership_fixtures/moved_results.v.txt",
+          "line": 9,
+          "diagnostic": "build/top400_after300_batch2/editablecontext_moved_results.v:9:10: error: use of moved value: `limited`; move occurs because `limited` has type `editablecontext.RelatedFiles`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "behavior_groups": 12
+    }
+  ],
+  "fingerprints": {
+    "editablecontext/behavior_test.v": "13b8986037e7e0250405a15c6bd572c538b134a284e15608e92d96f26374b722",
+    "editablecontext/budget.v": "c116b6d3ecb2b43d03e1b4b49e103ec3382d0ce3906df7835cdcfa263adf744b",
+    "editablecontext/collectors.v": "285e095bf3d57a11f43650f94c1b6d8fcc90f13ea5fefeaf10788be8651ea13b",
+    "editablecontext/ownership_fixtures/escaped_shared_text.v.txt": "f761e110fcb5742728a8866453b898f1c01d2b520477e6297e3f274939e2bd04",
+    "editablecontext/ownership_fixtures/moved_input.v.txt": "719cb6dc6408d1502f88c50183e27ec91fd6eb57961dd9174267576a7aa83892",
+    "editablecontext/ownership_fixtures/moved_ranges.v.txt": "2276868aaf430486ae98d40eeda0e815261bda93f83809f93d16102f6d0c151f",
+    "editablecontext/ownership_fixtures/moved_results.v.txt": "bc7cb3d3c9701e4b9c6b3378beec02c60bc122911eac651904fc8214625820d0",
+    "editablecontext/ranges.v": "d44cab1e3b12fd2e2cbe4e173cae7154ef1338bd62f260fdbd8ba9904c0edf38",
+    "editablecontext/source_comments.v": "8e3664ba69bc038e35501e5e56b61c21e7dc1313241e38e1f395742951b022ed",
+    "editablecontext/types.v": "4f74ab8404f28e6127dcd9b90bd3274ac0ae70e7505bda0b7774beceb0a5a23a"
+  },
+  "behavior_groups": 12,
+  "ownership_rejections": 4,
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "elapsed_seconds": 30.203
+}

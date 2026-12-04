@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import editablecontext
+fn consume(value editablecontext.RelatedFiles) { _ = value }
+fn main() {
+	source := editablecontext.RelatedFiles{}
+	limited := editablecontext.limit_retrieved_context_to_bytes(&source, 100)
+	consume(limited)
+	println(limited.files.len) // expected: use of moved value
+}

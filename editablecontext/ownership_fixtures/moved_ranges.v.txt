@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import editablecontext
+fn consume(value editablecontext.RangesByBuffer) { _ = value }
+fn main() {
+	ranges := editablecontext.RangesByBuffer{}
+	consume(ranges)
+	println(ranges.entries.len) // expected: use of moved value
+}

@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import editablecontext
+import sync.arc
+fn consume(value editablecontext.CollectionInput) { _ = value }
+fn main() {
+	input := editablecontext.CollectionInput{project: arc.new(editablecontext.ProjectHandle{}), active_buffer: arc.new(editablecontext.BufferHandle{})}
+	consume(input)
+	println(input.context_sources.len) // expected: use of moved value
+}

@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import editablecontext
+fn escaped['a](fallback &'a string) &'a string {
+	_ = fallback
+	owner := editablecontext.shared_text('local')
+	return editablecontext.shared_text_value(&owner) // expected: cannot return a reference to local storage
+}
+fn main() {
+	fallback := 'caller'
+	println(*escaped(&fallback))
+}
