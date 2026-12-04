@@ -1,0 +1,35 @@
+module main
+import editordiagnostics
+import sync.arc
+
+struct Capture implements editordiagnostics.NativeRelease, Drop {
+	owner arc.Arc[int]
+	calls arc.Atomic[int]
+}
+fn (mut capture Capture) release(id u64) { assert id == 12; capture.calls.add(1) }
+@[markused]
+fn (mut capture Capture) drop() { capture.owner.drop(); capture.calls.drop() }
+
+fn consume(snapshot editordiagnostics.BufferSnapshot) {
+	assert snapshot.len() == 10
+	entry := snapshot.entry(0)
+	assert entry.diagnostic.message.text == 'same owned bytes'
+}
+fn assert_alive(weak &arc.Weak[int]) { value := weak.upgrade() or { panic('capture missing') }; assert *value.get() == 42 }
+fn main() {
+	mut owner := arc.new(42); weak := owner.downgrade(); calls := arc.new_atomic(0)
+	mut native := editordiagnostics.native_handle(12, Capture{owner: owner.clone(), calls: calls.clone()})
+	text := 'same owned bytes'.to_owned(); original_bytes := text.str
+	snapshot := editordiagnostics.buffer_snapshot(native.clone(), 10, [editordiagnostics.DiagnosticEntry{
+		range: editordiagnostics.OffsetRange{start: 1, end: 2}
+		diagnostic: editordiagnostics.Diagnostic{message: editordiagnostics.DiagnosticMessage{text: text, native: native.clone()}, group_id: 1, severity: .error}
+	}])
+	assert snapshot.entry(0).diagnostic.message.text.str == original_bytes
+	clone := snapshot.clone()
+	assert snapshot.storage.strong_count() == 2 && arc.ptr_eq(&snapshot.storage, &clone.storage)
+	owner.drop(); native.drop(); assert_alive(&weak)
+	consume(clone)
+	assert snapshot.storage.strong_count() == 1
+	consume(snapshot)
+	assert calls.load() == 1 && weak.upgrade() == none
+}

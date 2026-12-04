@@ -1,0 +1,10 @@
+// expect-error: use of moved value: `snapshot`
+module main
+import editordiagnostics
+fn consume(snapshot editordiagnostics.BufferSnapshot) { assert snapshot.len() > 0 }
+fn bad(mut host editordiagnostics.Host) {
+	snapshot := host.buffer_snapshot(1)
+	consume(snapshot)
+	println(snapshot.len())
+}
+fn main() {}

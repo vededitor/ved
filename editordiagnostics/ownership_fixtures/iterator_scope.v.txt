@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage `snapshot`
+module main
+import editordiagnostics
+fn escape['a](mut host editordiagnostics.Host) editordiagnostics.DiagnosticIterator['a] {
+	snapshot := host.buffer_snapshot(1)
+	return editordiagnostics.diagnostics_before_cursor(&snapshot, 1, editordiagnostics.SeverityFilter{}, mut host)
+}
+fn main() {}
