@@ -1,25 +1,26 @@
 {
   "status": "passed",
+  "execution_model": "completed_module_extracted_from_collective_run",
+  "extraction_note": "This module completed all recorded checks before an unrelated module sanitizer failure. No additional executions occurred during extraction.",
+  "extraction_source": {
+    "file": "docs/top400_after300_batch2_pre_fix_validation.json",
+    "sha256": "104e655b70a42d38ad197f963531358293cd12ba36d30bc0935818b56f87dacf",
+    "overall_status": "failed",
+    "failure_scope": "workspacecontent_behavior_test_sanitizers_run"
+  },
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
-  "validator_sha256": "5c700e13450f61eaa1b36b8c99d79d01b32167abb2d9320f5058fc69787dcabc",
   "compiler": {
     "version": "V 0.5.2 bad3f65",
     "revision": "bad3f65fc0ab2d9702967f16ee2c678564bf67c3",
     "upstream_modified": false,
-    "executable_sha256": "2b0ca435884dfac275d84d08f3f919c2283131f5b7f98c3e1fd7814c8e030522",
+    "entrypoint": "v_ownership",
+    "executable_sha256": "d3e3076bc3c717453ff51bf6d7a8a2f34ac215e1fd927552d43a2be6c1818d12",
     "ownership_executable_sha256": "d3e3076bc3c717453ff51bf6d7a8a2f34ac215e1fd927552d43a2be6c1818d12"
-  },
-  "normalized_environment": {
-    "VFLAGS": "",
-    "VCFLAGS": "",
-    "CFLAGS": "",
-    "CPPFLAGS": "",
-    "LDFLAGS": "",
-    "ASAN_OPTIONS": "detect_leaks=0",
-    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
   },
   "flags": [
     "-ownership",
+    "-b",
+    "c",
     "-cc",
     "gcc",
     "-gc",
@@ -28,6 +29,29 @@
     "-W",
     "-no-skip-unused"
   ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validator_sha256": "68f0dc3e7864c487d30fa05c2f4308ec8f7dca2b6fa6b7db45887306cb0c29b7",
+  "validation_input_fingerprints": {
+    "scripts/validate_top400_after300_batch2.py": "68f0dc3e7864c487d30fa05c2f4308ec8f7dca2b6fa6b7db45887306cb0c29b7",
+    "scripts/audit_top400_after300_batch2.py": "75c3ebdde8d9bd9e4112f5386537924df6b7c14334f7fdcbc526d9c93df097ea",
+    "scripts/source_inventory.py": "6197e0c9683c6448f624bd48378a3b8b1d832e676723da8aa87f99887e872798",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "docs/editoractions_translation.json": "46519707af733a2185ce149d62adb23242c295fed29d9c21f4a8b3b3f2a427ac"
+  },
   "source_audit": {
     "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
     "modules": [
@@ -62,6 +86,13 @@
           "compile": "passed",
           "run": "passed",
           "asan_ubsan": "passed"
+        },
+        {
+          "file": "editoractions/json_lexical_test.v",
+          "behavior_groups": 3,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
         }
       ],
       "ownership_rejections": [
@@ -85,13 +116,14 @@
         }
       ],
       "local_dependency_fingerprints": {},
-      "behavior_groups": 10
+      "behavior_groups": 13
     }
   ],
   "fingerprints": {
     "editoractions/behavior_test.v": "7a9ddc866518d8c2a3d271253228a5c33b80a2bbdb5c9934ec807c648522197c",
     "editoractions/builders.v": "1cc7171559c5c4567f73ad9b0086e9dbaee43c77df2f71ffdd5db95486b6d736",
-    "editoractions/json_spans.v": "a7c485b6b901e45035b5cfcef8958453c72752b20fe9584a70d4c78d2462b2b7",
+    "editoractions/json_lexical_test.v": "ea85ed5682a16e17dcf803ef493596c1fc2f518e84d91de74b6ead5c89115cec",
+    "editoractions/json_spans.v": "3528ab13693dbf4958873dd7e54e977a1ffbdff97ea103872a63d4d46c5fefa7",
     "editoractions/json_value.v": "be4fe2386de2a07e9999a41aa13bf03ac0f7441c6efa7e91723f2337ef3d2ea1",
     "editoractions/metadata.v": "e2be79e0878129f27ed069f204265c300da36dc61ce54f7ebe79c407b7d4976c",
     "editoractions/ownership_fixtures/moved_input.v.txt": "9f7c5f7b0bd68dd38764eae04ebbb20212690190531073ebacbe0644a1a5ab6d",
@@ -101,11 +133,10 @@
     "editoractions/source_comments.v": "95d32e38cc4b5579c04a98697f503302404dfdf90cbb32da6323e9beaf9eafdd",
     "editoractions/types.v": "7fe372add70b35fe62135e676ebc5294d40c6629d87f236065f20f57509e399f"
   },
-  "behavior_groups": 10,
+  "behavior_groups": 13,
   "ownership_rejections": 3,
   "sanitizers": {
     "enabled": true,
     "leak_detection": false
-  },
-  "elapsed_seconds": 67.255
+  }
 }

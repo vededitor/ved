@@ -1,7 +1,13 @@
 {
   "status": "passed",
-  "execution_model": "completed_module_extracted_from_active_collective_run",
-  "extraction_note": "This module completed production, behavior, sanitizer and exact-diagnostic ownership checks. The collective ten-module run was still in progress at extraction; the final collective receipt supersedes this progress receipt.",
+  "execution_model": "completed_module_extracted_from_collective_run",
+  "extraction_note": "This module completed all recorded checks before an unrelated module sanitizer failure. No additional executions occurred during extraction.",
+  "extraction_source": {
+    "file": "docs/top400_after300_batch2_pre_fix_validation.json",
+    "sha256": "104e655b70a42d38ad197f963531358293cd12ba36d30bc0935818b56f87dacf",
+    "overall_status": "failed",
+    "failure_scope": "workspacecontent_behavior_test_sanitizers_run"
+  },
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
   "compiler": {
     "version": "V 0.5.2 bad3f65",
@@ -39,6 +45,30 @@
     "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
   },
   "validator_sha256": "68f0dc3e7864c487d30fa05c2f4308ec8f7dca2b6fa6b7db45887306cb0c29b7",
+  "validation_input_fingerprints": {
+    "scripts/validate_top400_after300_batch2.py": "68f0dc3e7864c487d30fa05c2f4308ec8f7dca2b6fa6b7db45887306cb0c29b7",
+    "scripts/audit_top400_after300_batch2.py": "75c3ebdde8d9bd9e4112f5386537924df6b7c14334f7fdcbc526d9c93df097ea",
+    "scripts/source_inventory.py": "6197e0c9683c6448f624bd48378a3b8b1d832e676723da8aa87f99887e872798",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "docs/shellutil_translation.json": "0ef6918a9d78de81e9304fc2ede4a9416d55f11efb79cc1c3d66754095e0b83b"
+  },
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 308,
+        "module": "shellutil",
+        "source_path": "crates/util/src/shell.rs",
+        "source_blob": "65f68cdf50692cbbeb3ab8919de01181933834ff",
+        "production_functions": 40,
+        "production_comment_tokens": 58,
+        "passed": true
+      }
+    ],
+    "production_functions": 40,
+    "production_comment_tokens": 58,
+    "passed": true
+  },
   "modules": [
     {
       "rank": 308,

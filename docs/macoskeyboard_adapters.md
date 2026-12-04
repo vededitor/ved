@@ -12,8 +12,9 @@ character pairs are represented. The source crate is Apache-2.0; the repository'
 return explicit lifetime-bound borrows. `MacKeyboardMapper` owns its optional
 mapping data, and `get_key_equivalents` borrows that map from the mapper. The
 `KeyEquivalents` wrapper gives a returned map an explicit owning boundary.
-The layout and mapper implement `Drop` with field cleanup through `drop_owned`,
-so their accessors retain the owning receiver's lifetime even for empty values.
+The layout and mapper implement `Drop` with original-field cleanup through empty
+replacement values, so their accessors retain the owning receiver's lifetime
+even for empty values.
 
 `map_key_equivalent` consumes the incoming keystroke. When enabled and a mapping
 exists, it substitutes only a key containing exactly one Unicode scalar value.

@@ -39,6 +39,14 @@ accepts unit actions with any valid JSON value. Numbers retain exact tokens:
 `u32` and 64-bit `usize` reject fractions, exponents, negative values, strings,
 nulls and overflow. Enum names also accept serde's externally tagged unit form.
 
+The local JSON scanner validates UTF-8 before decoding and checks every string
+and object key for raw control bytes, the JSON escape alphabet, exactly four
+hexadecimal digits per Unicode escape, and correctly paired UTF-16 surrogates.
+These checks run before the external decoder sees malformed string tokens.
+Escaped NULs, valid surrogate pairs, and ordinary Unicode remain accepted. Three
+focused regression groups cover invalid tokens, valid boundary cases, and keys
+or nested values that a settings/action decoder might otherwise ignore.
+
 Strings, optional strings, metadata, JSON trees and dispatched messages own
 their storage. `IClone` supplies independent copies; editor Arc clones retain
 shared entity identity. Input text may be dropped after builders return.
