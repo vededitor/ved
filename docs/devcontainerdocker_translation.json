@@ -1,0 +1,561 @@
+{
+  "rank": 265,
+  "source_path": "crates/dev_container/src/docker.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "adce9a90d619f5cfa0002e757b6ef09cf0208a54",
+  "production_ranges": [
+    [
+      1,
+      754
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 59,
+      "rust": "env_as_map",
+      "file": "devcontainerdocker/types.v",
+      "symbols": [
+        "env_as_map"
+      ]
+    },
+    {
+      "source_line": 111,
+      "rust": "deserialize_string_or_int",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "deserialize_string_or_int"
+      ]
+    },
+    {
+      "source_line": 199,
+      "rust": "is_running",
+      "file": "devcontainerdocker/types.v",
+      "symbols": [
+        "is_running"
+      ]
+    },
+    {
+      "source_line": 205,
+      "rust": "new",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "new_docker"
+      ],
+      "additional_targets": [
+        {
+          "file": "devcontainerdocker/tasks.v",
+          "symbols": [
+            "DockerTask.poll",
+            "DockerTask.discovered"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 235,
+      "rust": "is_podman",
+      "file": "devcontainerdocker/types.v",
+      "symbols": [
+        "is_podman"
+      ]
+    },
+    {
+      "source_line": 239,
+      "rust": "pull_image",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "pull_image"
+      ],
+      "additional_targets": [
+        {
+          "file": "devcontainerdocker/tasks.v",
+          "symbols": [
+            "DockerTask.poll",
+            "DockerTask.process_error",
+            "DockerTask.process_completed"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 256,
+      "rust": "create_docker_query_containers",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "create_docker_query_containers"
+      ]
+    },
+    {
+      "source_line": 268,
+      "rust": "create_docker_inspect",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "create_docker_inspect"
+      ]
+    },
+    {
+      "source_line": 274,
+      "rust": "create_docker_compose_config_command",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "create_docker_compose_config_command"
+      ]
+    },
+    {
+      "source_line": 287,
+      "rust": "inspect",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "inspect"
+      ],
+      "additional_targets": [
+        {
+          "file": "devcontainerdocker/tasks.v",
+          "symbols": [
+            "DockerTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 307,
+      "rust": "get_docker_compose_config",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "get_docker_compose_config"
+      ],
+      "additional_targets": [
+        {
+          "file": "devcontainerdocker/tasks.v",
+          "symbols": [
+            "DockerTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 315,
+      "rust": "docker_compose_build",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "docker_compose_build"
+      ],
+      "additional_targets": [
+        {
+          "file": "devcontainerdocker/tasks.v",
+          "symbols": [
+            "DockerTask.poll",
+            "DockerTask.process_error",
+            "DockerTask.process_completed"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 357,
+      "rust": "run_docker_exec",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "run_docker_exec"
+      ],
+      "additional_targets": [
+        {
+          "file": "devcontainerdocker/tasks.v",
+          "symbols": [
+            "DockerTask.poll",
+            "DockerTask.process_error",
+            "DockerTask.process_completed"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 402,
+      "rust": "start_container",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "start_container"
+      ],
+      "additional_targets": [
+        {
+          "file": "devcontainerdocker/tasks.v",
+          "symbols": [
+            "DockerTask.poll",
+            "DockerTask.process_error",
+            "DockerTask.process_completed"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 423,
+      "rust": "find_process_by_filters",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "find_process_by_filters"
+      ],
+      "additional_targets": [
+        {
+          "file": "devcontainerdocker/tasks.v",
+          "symbols": [
+            "DockerTask.poll",
+            "DockerTask.process_error",
+            "DockerTask.process_completed"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 451,
+      "rust": "docker_cli",
+      "file": "devcontainerdocker/types.v",
+      "symbols": [
+        "docker_cli"
+      ]
+    },
+    {
+      "source_line": 455,
+      "rust": "supports_compose_buildkit",
+      "file": "devcontainerdocker/types.v",
+      "symbols": [
+        "supports_compose_buildkit"
+      ]
+    },
+    {
+      "source_line": 468,
+      "rust": "parse_find_process_output",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "parse_find_process_output"
+      ]
+    },
+    {
+      "source_line": 489,
+      "rust": "inspect",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "inspect"
+      ]
+    },
+    {
+      "source_line": 490,
+      "rust": "get_docker_compose_config",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "get_docker_compose_config"
+      ]
+    },
+    {
+      "source_line": 494,
+      "rust": "docker_compose_build",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "docker_compose_build"
+      ]
+    },
+    {
+      "source_line": 500,
+      "rust": "run_docker_exec",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "run_docker_exec"
+      ]
+    },
+    {
+      "source_line": 508,
+      "rust": "start_container",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "start_container"
+      ]
+    },
+    {
+      "source_line": 509,
+      "rust": "find_process_by_filters",
+      "file": "devcontainerdocker/commands.v",
+      "symbols": [
+        "find_process_by_filters"
+      ]
+    },
+    {
+      "source_line": 513,
+      "rust": "supports_compose_buildkit",
+      "file": "devcontainerdocker/types.v",
+      "symbols": [
+        "supports_compose_buildkit"
+      ]
+    },
+    {
+      "source_line": 516,
+      "rust": "docker_cli",
+      "file": "devcontainerdocker/types.v",
+      "symbols": [
+        "docker_cli"
+      ]
+    },
+    {
+      "source_line": 519,
+      "rust": "deserialize_environment",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "deserialize_environment"
+      ]
+    },
+    {
+      "source_line": 554,
+      "rust": "deserialize_labels",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "deserialize_labels"
+      ]
+    },
+    {
+      "source_line": 563,
+      "rust": "expecting",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "expecting"
+      ]
+    },
+    {
+      "source_line": 567,
+      "rust": "visit_seq",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "visit_seq"
+      ]
+    },
+    {
+      "source_line": 584,
+      "rust": "visit_map",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "visit_map"
+      ]
+    },
+    {
+      "source_line": 592,
+      "rust": "visit_none",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "visit_none"
+      ]
+    },
+    {
+      "source_line": 599,
+      "rust": "visit_unit",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "visit_unit"
+      ]
+    },
+    {
+      "source_line": 610,
+      "rust": "deserialize_compose_volumes",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "deserialize_compose_volumes"
+      ]
+    },
+    {
+      "source_line": 635,
+      "rust": "parse_compose_volume_string",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "parse_compose_volume_string"
+      ]
+    },
+    {
+      "source_line": 699,
+      "rust": "deserialize_compose_top_level_volumes",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "deserialize_compose_top_level_volumes"
+      ]
+    },
+    {
+      "source_line": 712,
+      "rust": "deserialize_nullable_vec",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "deserialize_nullable_vec"
+      ]
+    },
+    {
+      "source_line": 720,
+      "rust": "deserialize_nullable_labels",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "deserialize_nullable_labels"
+      ]
+    },
+    {
+      "source_line": 727,
+      "rust": "deserialize_metadata",
+      "file": "devcontainerdocker/deserialization.v",
+      "symbols": [
+        "deserialize_metadata"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 209,
+      "text": "// Honor the explicit `dev_container_use_buildkit` setting. Setting it"
+    },
+    {
+      "source_line": 210,
+      "text": "// to `false` forces the classic Docker builder for Docker-compatible"
+    },
+    {
+      "source_line": 211,
+      "text": "// engines that lack an integrated BuildKit (e.g. Apple Container via"
+    },
+    {
+      "source_line": 212,
+      "text": "// a Docker-API bridge), where BuildKit builds cannot resolve"
+    },
+    {
+      "source_line": 213,
+      "text": "// locally-built images. The classic builder builds the feature"
+    },
+    {
+      "source_line": 214,
+      "text": "// content as an image and references it with an ordinary"
+    },
+    {
+      "source_line": 215,
+      "text": "// multi-stage `FROM`."
+    },
+    {
+      "source_line": 288,
+      "text": "// Always try inspect first — avoid pulling unless necessary."
+    },
+    {
+      "source_line": 295,
+      "text": "// Inspect failed — try pulling and retry."
+    },
+    {
+      "source_line": 326,
+      "text": "// Without a usable BuildKit, build through the classic builder so"
+    },
+    {
+      "source_line": 327,
+      "text": "// multi-stage `FROM` of locally-built images (the feature content"
+    },
+    {
+      "source_line": 328,
+      "text": "// image) resolves from the daemon's image store."
+    },
+    {
+      "source_line": 441,
+      "text": "// Preserve the dedicated multi-match error; log and re-wrap other parse failures."
+    },
+    {
+      "source_line": 460,
+      "text": "/// Parses output of `docker ps -a --format={{ json . }}`. When a single"
+    },
+    {
+      "source_line": 461,
+      "text": "/// container matches the label filters, docker emits one JSON object; when"
+    },
+    {
+      "source_line": 462,
+      "text": "/// multiple match, it emits newline-delimited JSON (one object per line)."
+    },
+    {
+      "source_line": 463,
+      "text": "///"
+    },
+    {
+      "source_line": 464,
+      "text": "/// Returns `Ok(None)` for no matches, `Ok(Some(_))` for exactly one match,"
+    },
+    {
+      "source_line": 465,
+      "text": "/// and `DevContainerError::MultipleMatchingContainers` for ≥2 matches — the"
+    },
+    {
+      "source_line": 466,
+      "text": "/// spec expects identifying labels to be unique per project, so the caller"
+    },
+    {
+      "source_line": 467,
+      "text": "/// can't silently pick one."
+    },
+    {
+      "source_line": 514,
+      "text": "/// This operates as an escape hatch for more custom uses of the docker API."
+    },
+    {
+      "source_line": 515,
+      "text": "/// See DevContainerManifest::create_docker_build as an example"
+    },
+    {
+      "source_line": 632,
+      "text": "/// Parses Docker Compose short volume syntax: `[SOURCE:]TARGET[:MODE]`."
+    },
+    {
+      "source_line": 633,
+      "text": "/// A leading drive letter (e.g. `C:`) on the source is treated as part of the"
+    },
+    {
+      "source_line": 634,
+      "text": "/// path rather than as a source/target separator."
+    },
+    {
+      "source_line": 638,
+      "text": "// Find the colon that separates source from target, skipping a possible"
+    },
+    {
+      "source_line": 639,
+      "text": "// Windows drive-letter prefix (single ASCII letter followed by `:`)."
+    },
+    {
+      "source_line": 645,
+      "text": "// Skip past the drive letter prefix (e.g. \"C:\\\")"
+    },
+    {
+      "source_line": 657,
+      "text": "// `rest` may itself start with a Windows drive letter, so skip past"
+    },
+    {
+      "source_line": 658,
+      "text": "// that before looking for a second colon that would delimit the mode."
+    },
+    {
+      "source_line": 686,
+      "text": "// No colon at all — anonymous volume with only a target path"
+    },
+    {
+      "source_line": 736,
+      "text": "// The devcontainer metadata label can be either a JSON array (e.g. from"
+    },
+    {
+      "source_line": 737,
+      "text": "// image-based devcontainers) or a single JSON object (e.g. from"
+    },
+    {
+      "source_line": 738,
+      "text": "// docker-compose-based devcontainers created by the devcontainer CLI)."
+    },
+    {
+      "source_line": 739,
+      "text": "// Handle both formats."
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 929a437",
+    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "behavior_groups": 25,
+    "negative_ownership_fixtures": 2,
+    "positive_ownership_fixtures": 1,
+    "sanitizers": {
+      "address": true,
+      "undefined_behavior": true,
+      "leak_detection": false
+    }
+  }
+}

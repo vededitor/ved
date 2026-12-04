@@ -1,0 +1,10 @@
+// expect-error: use of moved value: `operation`
+module main
+import devcontainerdocker
+fn consume(operation devcontainerdocker.DockerTask) {}
+fn main() {
+	cli := 'docker'.to_owned()
+	operation := devcontainerdocker.new_docker(&cli, true)
+	consume(operation)
+	println(operation.is_ready())
+}

@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `command.program`
+module main
+import devcontainerdocker
+fn consume(command devcontainerdocker.Command) {}
+fn main() {
+	command := devcontainerdocker.new_command('echo'.to_owned())
+	consume(command)
+	println(command.program)
+}

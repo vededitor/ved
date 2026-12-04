@@ -1,0 +1,31 @@
+module main
+import devcontainerdocker
+import sync.arc
+
+struct Release implements Drop, devcontainerdocker.NativeRelease {
+mut:
+	count arc.Atomic[int]
+}
+fn (mut release Release) release_ticket(id u64) {
+	assert id == 7
+	release.count.add(1)
+}
+fn (mut release Release) drop() { release.count.drop() }
+
+fn main() {
+	count := arc.new_atomic(0)
+	mut owner := devcontainerdocker.native_ticket(7, Release{count: count.clone()})
+	weak := owner.downgrade()
+	mut another := owner.clone()
+	assert owner.get().id == 7
+	owner.drop()
+	assert another.get().id == 7 && count.load() == 0
+	another.drop()
+	assert count.load() == 1 && weak.upgrade() == none
+	cli := 'docker'.to_owned()
+	operation := devcontainerdocker.new_docker(&cli, true)
+	assert cli == 'docker' && !operation.is_ready()
+	command := devcontainerdocker.new_command('echo'.to_owned())
+	borrow := &command.program
+	assert *borrow == 'echo'
+}
