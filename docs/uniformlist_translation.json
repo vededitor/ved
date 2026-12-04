@@ -1,0 +1,563 @@
+{
+  "rank": 393,
+  "module": "uniformlist",
+  "source_path": "crates/gpui/src/elements/uniform_list.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "e1967b076048b186c280151d7d5b0221cf5fdcac",
+  "production_ranges": [
+    [
+      1,
+      714
+    ]
+  ],
+  "excluded_inline_test_modules": [
+    [
+      715,
+      929
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 22,
+      "rust": "uniform_list",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "uniform_list"
+      ]
+    },
+    {
+      "source_line": 135,
+      "rust": "new",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "new_scroll_handle"
+      ]
+    },
+    {
+      "source_line": 145,
+      "rust": "scroll_to_item",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "scroll_to_item"
+      ]
+    },
+    {
+      "source_line": 159,
+      "rust": "scroll_to_item_strict",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "scroll_to_item_strict"
+      ]
+    },
+    {
+      "source_line": 172,
+      "rust": "scroll_to_item_with_offset",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "scroll_to_item_with_offset"
+      ]
+    },
+    {
+      "source_line": 191,
+      "rust": "scroll_to_item_strict_with_offset",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "scroll_to_item_strict_with_offset"
+      ]
+    },
+    {
+      "source_line": 215,
+      "rust": "y_flipped",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "y_flipped"
+      ]
+    },
+    {
+      "source_line": 230,
+      "rust": "is_scrollable",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "is_scrollable"
+      ]
+    },
+    {
+      "source_line": 239,
+      "rust": "is_scrolled_to_end",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "is_scrolled_to_end"
+      ]
+    },
+    {
+      "source_line": 251,
+      "rust": "scroll_to_bottom",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "scroll_to_bottom"
+      ]
+    },
+    {
+      "source_line": 258,
+      "rust": "style",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "style"
+      ]
+    },
+    {
+      "source_line": 267,
+      "rust": "id",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "id"
+      ]
+    },
+    {
+      "source_line": 271,
+      "rust": "source_location",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "source_location"
+      ]
+    },
+    {
+      "source_line": 275,
+      "rust": "request_layout",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "request_layout"
+      ]
+    },
+    {
+      "source_line": 332,
+      "rust": "prepaint",
+      "file": "uniformlist/prepaint.v",
+      "symbols": [
+        "prepaint"
+      ]
+    },
+    {
+      "source_line": 545,
+      "rust": "paint",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "paint"
+      ]
+    },
+    {
+      "source_line": 577,
+      "rust": "compute",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "compute"
+      ]
+    },
+    {
+      "source_line": 592,
+      "rust": "compute",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "compute"
+      ]
+    },
+    {
+      "source_line": 617,
+      "rust": "with_width_from_item",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "with_width_from_item"
+      ]
+    },
+    {
+      "source_line": 623,
+      "rust": "with_sizing_behavior",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "with_sizing_behavior"
+      ]
+    },
+    {
+      "source_line": 629,
+      "rust": "with_horizontal_sizing_behavior",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "with_horizontal_sizing_behavior"
+      ]
+    },
+    {
+      "source_line": 648,
+      "rust": "with_decoration",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "with_decoration"
+      ]
+    },
+    {
+      "source_line": 654,
+      "rust": "measure_item",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "measure_item"
+      ]
+    },
+    {
+      "source_line": 678,
+      "rust": "track_scroll",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "track_scroll"
+      ]
+    },
+    {
+      "source_line": 685,
+      "rust": "y_flipped",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "y_flipped"
+      ]
+    },
+    {
+      "source_line": 711,
+      "rust": "interactivity",
+      "file": "uniformlist/uniform_list.v",
+      "symbols": [
+        "interactivity"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! A scrollable list of elements with uniform height, optimized for large lists."
+    },
+    {
+      "source_line": 2,
+      "text": "//! Rather than use the full taffy layout system, uniform_list simply measures"
+    },
+    {
+      "source_line": 3,
+      "text": "//! the first element and then lays out all remaining elements in a line based on that"
+    },
+    {
+      "source_line": 4,
+      "text": "//! measurement. This is much faster than the full layout system, but only works for"
+    },
+    {
+      "source_line": 5,
+      "text": "//! elements with uniform height."
+    },
+    {
+      "source_line": 18,
+      "text": "/// uniform_list provides lazy rendering for a set of items that are of uniform height."
+    },
+    {
+      "source_line": 19,
+      "text": "/// When rendered into a container with overflow-y: hidden and a fixed (or max) height,"
+    },
+    {
+      "source_line": 20,
+      "text": "/// uniform_list will only render the visible subset of items."
+    },
+    {
+      "source_line": 57,
+      "text": "/// A list element for efficiently laying out and displaying a list of uniform-height elements."
+    },
+    {
+      "source_line": 71,
+      "text": "/// Frame state used by the [UniformList]."
+    },
+    {
+      "source_line": 77,
+      "text": "/// A handle for controlling the scroll position of a uniform list."
+    },
+    {
+      "source_line": 78,
+      "text": "/// This should be stored in your view and passed to the uniform_list on each frame."
+    },
+    {
+      "source_line": 82,
+      "text": "/// Where to place the element scrolled to."
+    },
+    {
+      "source_line": 85,
+      "text": "/// Place the element at the top of the list's viewport."
+    },
+    {
+      "source_line": 87,
+      "text": "/// Attempt to place the element in the middle of the list's viewport."
+    },
+    {
+      "source_line": 88,
+      "text": "/// May not be possible if there's not enough list items above the item scrolled to:"
+    },
+    {
+      "source_line": 89,
+      "text": "/// in this case, the element will be placed at the closest possible position."
+    },
+    {
+      "source_line": 91,
+      "text": "/// Attempt to place the element at the bottom of the list's viewport."
+    },
+    {
+      "source_line": 92,
+      "text": "/// May not be possible if there's not enough list items above the item scrolled to:"
+    },
+    {
+      "source_line": 93,
+      "text": "/// in this case, the element will be placed at the closest possible position."
+    },
+    {
+      "source_line": 95,
+      "text": "/// If the element is not visible attempt to place it at:"
+    },
+    {
+      "source_line": 96,
+      "text": "/// - The top of the list's viewport if the target element is above currently visible elements."
+    },
+    {
+      "source_line": 97,
+      "text": "/// - The bottom of the list's viewport if the target element is above currently visible elements."
+    },
+    {
+      "source_line": 104,
+      "text": "/// The item index to scroll to"
+    },
+    {
+      "source_line": 106,
+      "text": "/// The scroll strategy to use"
+    },
+    {
+      "source_line": 108,
+      "text": "/// The offset in number of items"
+    },
+    {
+      "source_line": 118,
+      "text": "/// Size of the item, captured during last layout."
+    },
+    {
+      "source_line": 120,
+      "text": "/// Whether the list was vertically flipped during last layout."
+    },
+    {
+      "source_line": 125,
+      "text": "/// The size of the item and its contents."
+    },
+    {
+      "source_line": 127,
+      "text": "/// The size of the item."
+    },
+    {
+      "source_line": 129,
+      "text": "/// The size of the item's contents, which may be larger than the item itself,"
+    },
+    {
+      "source_line": 130,
+      "text": "/// if the item was bounded by a parent element."
+    },
+    {
+      "source_line": 135,
+      "text": "/// Create a new scroll handle to bind to a uniform list."
+    },
+    {
+      "source_line": 145,
+      "text": "/// Scroll the list so that the given item index is visible."
+    },
+    {
+      "source_line": 146,
+      "text": "///"
+    },
+    {
+      "source_line": 147,
+      "text": "/// This uses non-strict scrolling: if the item is already fully visible, no scrolling occurs."
+    },
+    {
+      "source_line": 148,
+      "text": "/// If the item is out of view, it scrolls the minimum amount to bring it into view according"
+    },
+    {
+      "source_line": 149,
+      "text": "/// to the strategy."
+    },
+    {
+      "source_line": 159,
+      "text": "/// Scroll the list so that the given item index is at scroll strategy position."
+    },
+    {
+      "source_line": 160,
+      "text": "///"
+    },
+    {
+      "source_line": 161,
+      "text": "/// This uses strict scrolling: the item will always be scrolled to match the strategy position,"
+    },
+    {
+      "source_line": 162,
+      "text": "/// even if it's already visible. Use this when you need precise positioning."
+    },
+    {
+      "source_line": 172,
+      "text": "/// Scroll the list to the given item index with an offset in number of items."
+    },
+    {
+      "source_line": 173,
+      "text": "///"
+    },
+    {
+      "source_line": 174,
+      "text": "/// This uses non-strict scrolling: if the item is already visible within the offset region,"
+    },
+    {
+      "source_line": 175,
+      "text": "/// no scrolling occurs."
+    },
+    {
+      "source_line": 176,
+      "text": "///"
+    },
+    {
+      "source_line": 177,
+      "text": "/// The offset parameter shrinks the effective viewport by the specified number of items"
+    },
+    {
+      "source_line": 178,
+      "text": "/// from the corresponding edge, then applies the scroll strategy within that reduced viewport:"
+    },
+    {
+      "source_line": 179,
+      "text": "/// - `ScrollStrategy::Top`: Shrinks from top, positions item at the new top"
+    },
+    {
+      "source_line": 180,
+      "text": "/// - `ScrollStrategy::Center`: Shrinks from top, centers item in the reduced viewport"
+    },
+    {
+      "source_line": 181,
+      "text": "/// - `ScrollStrategy::Bottom`: Shrinks from bottom, positions item at the new bottom"
+    },
+    {
+      "source_line": 191,
+      "text": "/// Scroll the list so that the given item index is at the exact scroll strategy position with an offset."
+    },
+    {
+      "source_line": 192,
+      "text": "///"
+    },
+    {
+      "source_line": 193,
+      "text": "/// This uses strict scrolling: the item will always be scrolled to match the strategy position,"
+    },
+    {
+      "source_line": 194,
+      "text": "/// even if it's already visible."
+    },
+    {
+      "source_line": 195,
+      "text": "///"
+    },
+    {
+      "source_line": 196,
+      "text": "/// The offset parameter shrinks the effective viewport by the specified number of items"
+    },
+    {
+      "source_line": 197,
+      "text": "/// from the corresponding edge, then applies the scroll strategy within that reduced viewport:"
+    },
+    {
+      "source_line": 198,
+      "text": "/// - `ScrollStrategy::Top`: Shrinks from top, positions item at the new top"
+    },
+    {
+      "source_line": 199,
+      "text": "/// - `ScrollStrategy::Center`: Shrinks from top, centers item in the reduced viewport"
+    },
+    {
+      "source_line": 200,
+      "text": "/// - `ScrollStrategy::Bottom`: Shrinks from bottom, positions item at the new bottom"
+    },
+    {
+      "source_line": 215,
+      "text": "/// Check if the list is flipped vertically."
+    },
+    {
+      "source_line": 220,
+      "text": "/// Get the index of the topmost visible child."
+    },
+    {
+      "source_line": 230,
+      "text": "/// Checks if the list can be scrolled vertically."
+    },
+    {
+      "source_line": 239,
+      "text": "/// Whether the list is scrolled to the end, or `None` if the list is"
+    },
+    {
+      "source_line": 240,
+      "text": "/// not scrollable."
+    },
+    {
+      "source_line": 251,
+      "text": "/// Scroll to the bottom of the list."
+    },
+    {
+      "source_line": 433,
+      "text": "// is the selected item above/below currently visible items"
+    },
+    {
+      "source_line": 467,
+      "text": "// Nearest, but the item is visible -> no scroll is required"
+    },
+    {
+      "source_line": 574,
+      "text": "/// A decoration for a [`UniformList`]. This can be used for various things,"
+    },
+    {
+      "source_line": 575,
+      "text": "/// such as rendering indent guides, or other visual effects."
+    },
+    {
+      "source_line": 577,
+      "text": "/// Compute the decoration element, given the visible range of list items,"
+    },
+    {
+      "source_line": 578,
+      "text": "/// the bounds of the list, and the height of each item."
+    },
+    {
+      "source_line": 617,
+      "text": "/// Selects a specific list item for measurement."
+    },
+    {
+      "source_line": 623,
+      "text": "/// Sets the sizing behavior, similar to the `List` element."
+    },
+    {
+      "source_line": 629,
+      "text": "/// Sets the horizontal sizing behavior, controlling the way list items laid out horizontally."
+    },
+    {
+      "source_line": 630,
+      "text": "/// With [`ListHorizontalSizingBehavior::Unconstrained`] behavior, every item and the list itself will"
+    },
+    {
+      "source_line": 631,
+      "text": "/// have the size of the widest item and lay out pushing the `end_slot` to the right end."
+    },
+    {
+      "source_line": 648,
+      "text": "/// Adds a decoration element to the list."
+    },
+    {
+      "source_line": 678,
+      "text": "/// Track and render scroll state of this list with reference to the given scroll handle."
+    },
+    {
+      "source_line": 685,
+      "text": "/// Sets whether the list is flipped vertically, such that item 0 appears at the bottom."
+    },
+    {
+      "source_line": 698,
+      "text": "// Handle case where list is initially flipped."
+    }
+  ]
+}

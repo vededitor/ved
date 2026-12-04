@@ -1,0 +1,14 @@
+module main
+import bufferdiagnostics
+import sync.arc
+fn read(entry &bufferdiagnostics.DiagnosticEntry) int { return entry.message.len }
+fn main() {
+    entry := bufferdiagnostics.DiagnosticEntry{message: 'owned'.to_owned()}
+    assert read(&entry) == 5
+    clone := entry.clone()
+    assert clone.message == entry.message
+    snapshot := arc.new(bufferdiagnostics.SnapshotData{payload: 'buffer'.to_owned()})
+    other := snapshot.clone()
+    assert other.get().payload == 'buffer'
+    assert snapshot.strong_count() == 2
+}

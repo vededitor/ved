@@ -1,0 +1,13 @@
+module main
+import modelselector
+import sync.arc
+fn read_name(model &modelselector.AgentModelInfo) int { return model.name.len }
+fn main() {
+    model := modelselector.AgentModelInfo{id: 'x'.to_owned(), name: 'X'.to_owned()}
+    assert read_name(&model) == 1
+    assert model.name == 'X'
+    owner := arc.new(modelselector.Selector{id: 1})
+    other := owner.clone()
+    assert owner.strong_count() == 2
+    assert other.get().id == 1
+}

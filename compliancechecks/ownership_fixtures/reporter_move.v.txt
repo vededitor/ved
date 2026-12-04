@@ -1,0 +1,8 @@
+module main
+import compliancechecks
+fn take(commit compliancechecks.CommitDetails) {}
+fn main() {
+ commit := compliancechecks.CommitDetails{sha:'abc'.to_owned()}
+ take(commit)
+ println(commit.sha) // expected: use of moved value
+}

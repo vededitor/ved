@@ -1,0 +1,261 @@
+{
+  "rank": 387,
+  "module": "modelselector",
+  "source_path": "crates/agent_ui/src/model_selector.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "cf0e56fbd6a4ea8507b1562e15dc1d017ae558a8",
+  "production_ranges": [
+    [
+      1,
+      500
+    ]
+  ],
+  "excluded_inline_test_modules": [
+    [
+      501,
+      1037
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 29,
+      "rust": "acp_model_selector",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "acp_model_selector"
+      ]
+    },
+    {
+      "source_line": 61,
+      "rust": "new",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "new_delegate"
+      ]
+    },
+    {
+      "source_line": 71,
+      "rust": "refresh",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "refresh"
+      ]
+    },
+    {
+      "source_line": 130,
+      "rust": "active_model",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "active_model"
+      ],
+      "additional_targets": [
+        {
+          "file": "modelselector/model_selector.v",
+          "symbols": [
+            "get"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 134,
+      "rust": "refresh_selected_model",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "refresh_selected_model"
+      ]
+    },
+    {
+      "source_line": 156,
+      "rust": "selected_model_index",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "selected_model_index"
+      ]
+    },
+    {
+      "source_line": 163,
+      "rust": "favorites_count",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "favorites_count"
+      ]
+    },
+    {
+      "source_line": 167,
+      "rust": "cycle_favorite_models",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "cycle_favorite_models"
+      ]
+    },
+    {
+      "source_line": 223,
+      "rust": "name",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "source_line": 227,
+      "rust": "match_count",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "match_count"
+      ]
+    },
+    {
+      "source_line": 231,
+      "rust": "selected_index",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "selected_index"
+      ]
+    },
+    {
+      "source_line": 235,
+      "rust": "set_selected_index",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "set_selected_index"
+      ]
+    },
+    {
+      "source_line": 240,
+      "rust": "can_select",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "can_select"
+      ]
+    },
+    {
+      "source_line": 247,
+      "rust": "placeholder_text",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "placeholder_text"
+      ]
+    },
+    {
+      "source_line": 251,
+      "rust": "update_matches",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "update_matches"
+      ],
+      "additional_targets": [
+        {
+          "file": "modelselector/matches_task.v",
+          "symbols": [
+            "begin_update_matches",
+            "run",
+            "complete_update_matches"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 284,
+      "rust": "confirm",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "confirm"
+      ]
+    },
+    {
+      "source_line": 303,
+      "rust": "dismissed",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "dismissed"
+      ]
+    },
+    {
+      "source_line": 309,
+      "rust": "render_match",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "render_match"
+      ]
+    },
+    {
+      "source_line": 370,
+      "rust": "documentation_aside",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "documentation_aside"
+      ]
+    },
+    {
+      "source_line": 387,
+      "rust": "documentation_aside_index",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "documentation_aside_index"
+      ]
+    },
+    {
+      "source_line": 391,
+      "rust": "render_footer",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "render_footer"
+      ]
+    },
+    {
+      "source_line": 406,
+      "rust": "info_list_to_picker_entries",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "info_list_to_picker_entries"
+      ]
+    },
+    {
+      "source_line": 455,
+      "rust": "fuzzy_search",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "fuzzy_search"
+      ]
+    },
+    {
+      "source_line": 460,
+      "rust": "fuzzy_search_list",
+      "file": "modelselector/model_selector.v",
+      "symbols": [
+        "fuzzy_search_list"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 105,
+      "text": "// Only refresh if the favorites actually changed to avoid redundant work"
+    },
+    {
+      "source_line": 106,
+      "text": "// when other settings are modified (e.g., user editing settings.json)"
+    },
+    {
+      "source_line": 136,
+      "text": "// Replacing the task drops a refresh that is still waiting, so an older"
+    },
+    {
+      "source_line": 137,
+      "text": "// one can't land after a newer one."
+    },
+    {
+      "source_line": 145,
+      "text": "// The highlighted row is what Enter picks, so it has to follow the"
+    },
+    {
+      "source_line": 146,
+      "text": "// model, and be in view when the picker opens again."
+    },
+    {
+      "source_line": 211,
+      "text": "// Keep the picker selection aligned with the newly-selected model"
+    }
+  ]
+}

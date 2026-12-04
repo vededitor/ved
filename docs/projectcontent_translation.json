@@ -1,0 +1,1694 @@
+{
+  "rank": 309,
+  "module": "projectcontent",
+  "source_path": "crates/settings_content/src/project.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "dadad238ba1976175d4bfbcb657b3f6c9f347d23",
+  "production_ranges": [
+    [
+      1,
+      1120
+    ]
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1121,
+      "end_line": 1454
+    }
+  ],
+  "functions": [
+    {
+      "source_line": 28,
+      "rust": "into_iter",
+      "file": "projectcontent/adapters.v",
+      "symbols": [
+        "into_iter"
+      ]
+    },
+    {
+      "source_line": 34,
+      "rust": "parse_json",
+      "file": "projectcontent/behavior.v",
+      "symbols": [
+        "parse_json"
+      ]
+    },
+    {
+      "source_line": 37,
+      "rust": "parse_json_with_comments",
+      "file": "projectcontent/behavior.v",
+      "symbols": [
+        "parse_json_with_comments"
+      ]
+    },
+    {
+      "source_line": 297,
+      "rust": "default",
+      "file": "projectcontent/behavior.v",
+      "symbols": [
+        "default_lsp_settings"
+      ]
+    },
+    {
+      "source_line": 372,
+      "rust": "load",
+      "file": "projectcontent/behavior.v",
+      "symbols": [
+        "load_semantic_token_rules"
+      ]
+    },
+    {
+      "source_line": 388,
+      "rust": "parse",
+      "file": "projectcontent/behavior.v",
+      "symbols": [
+        "parse_semantic_token_rules"
+      ]
+    },
+    {
+      "source_line": 395,
+      "rust": "merge_from",
+      "file": "projectcontent/behavior.v",
+      "symbols": [
+        "merge_from"
+      ]
+    },
+    {
+      "source_line": 417,
+      "rust": "no_style_defined",
+      "file": "projectcontent/behavior.v",
+      "symbols": [
+        "no_style_defined"
+      ]
+    },
+    {
+      "source_line": 560,
+      "rust": "set_enabled",
+      "file": "projectcontent/behavior.v",
+      "symbols": [
+        "set_enabled"
+      ]
+    },
+    {
+      "source_line": 607,
+      "rust": "fmt",
+      "file": "projectcontent/behavior.v",
+      "symbols": [
+        "debug_string"
+      ]
+    },
+    {
+      "source_line": 736,
+      "rust": "is_git_status_enabled",
+      "file": "projectcontent/behavior.v",
+      "symbols": [
+        "is_git_status_enabled"
+      ]
+    },
+    {
+      "source_line": 740,
+      "rust": "is_git_diff_enabled",
+      "file": "projectcontent/behavior.v",
+      "symbols": [
+        "is_git_diff_enabled"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 51,
+      "text": "/// Configuration for language servers."
+    },
+    {
+      "source_line": 52,
+      "text": "///"
+    },
+    {
+      "source_line": 53,
+      "text": "/// The following settings can be overridden for specific language servers:"
+    },
+    {
+      "source_line": 54,
+      "text": "/// - initialization_options"
+    },
+    {
+      "source_line": 55,
+      "text": "///"
+    },
+    {
+      "source_line": 56,
+      "text": "/// To override settings for a language, add an entry for that language server's"
+    },
+    {
+      "source_line": 57,
+      "text": "/// name to the lsp value."
+    },
+    {
+      "source_line": 58,
+      "text": "/// Default: null"
+    },
+    {
+      "source_line": 64,
+      "text": "/// Configuration for Debugger-related features"
+    },
+    {
+      "source_line": 68,
+      "text": "/// Settings for context servers used for AI-related features."
+    },
+    {
+      "source_line": 72,
+      "text": "/// Default timeout in seconds for context server tool calls."
+    },
+    {
+      "source_line": 73,
+      "text": "/// Can be overridden per-server in context_servers configuration."
+    },
+    {
+      "source_line": 74,
+      "text": "///"
+    },
+    {
+      "source_line": 75,
+      "text": "/// Default: 60"
+    },
+    {
+      "source_line": 78,
+      "text": "/// Configuration for how direnv configuration should be loaded"
+    },
+    {
+      "source_line": 81,
+      "text": "/// The list of custom Git hosting providers."
+    },
+    {
+      "source_line": 84,
+      "text": "/// Whether to disable all AI features in Zed."
+    },
+    {
+      "source_line": 85,
+      "text": "///"
+    },
+    {
+      "source_line": 86,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 98,
+      "text": "/// When to scan content of linked directories."
+    },
+    {
+      "source_line": 115,
+      "text": "/// Always scan symlinked directories"
+    },
+    {
+      "source_line": 117,
+      "text": "/// Only scan symlinked directories when they've been expanded in the workspace"
+    },
+    {
+      "source_line": 125,
+      "text": "/// Whether to prevent this project from being shared in public channels."
+    },
+    {
+      "source_line": 126,
+      "text": "///"
+    },
+    {
+      "source_line": 127,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 131,
+      "text": "/// Exclude files matching these glob patterns from file scans, file searches,"
+    },
+    {
+      "source_line": 132,
+      "text": "/// and the project file tree. Takes precedence over `file_scan_inclusions`."
+    },
+    {
+      "source_line": 133,
+      "text": "///"
+    },
+    {
+      "source_line": 134,
+      "text": "/// Default:"
+    },
+    {
+      "source_line": 135,
+      "text": "///"
+    },
+    {
+      "source_line": 136,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 137,
+      "text": "/// {"
+    },
+    {
+      "source_line": 138,
+      "text": "///   \"file_scan_exclusions\": ["
+    },
+    {
+      "source_line": 139,
+      "text": "///     \"**/.git\","
+    },
+    {
+      "source_line": 140,
+      "text": "///     \"**/.svn\","
+    },
+    {
+      "source_line": 141,
+      "text": "///     \"**/.hg\","
+    },
+    {
+      "source_line": 142,
+      "text": "///     \"**/.jj\","
+    },
+    {
+      "source_line": 143,
+      "text": "///     \"**/.sl\","
+    },
+    {
+      "source_line": 144,
+      "text": "///     \"**/.repo\","
+    },
+    {
+      "source_line": 145,
+      "text": "///     \"**/CVS\","
+    },
+    {
+      "source_line": 146,
+      "text": "///     \"**/.DS_Store\","
+    },
+    {
+      "source_line": 147,
+      "text": "///     \"**/Thumbs.db\","
+    },
+    {
+      "source_line": 148,
+      "text": "///     \"**/.classpath\","
+    },
+    {
+      "source_line": 149,
+      "text": "///     \"**/.settings\""
+    },
+    {
+      "source_line": 150,
+      "text": "///   ]"
+    },
+    {
+      "source_line": 151,
+      "text": "/// }"
+    },
+    {
+      "source_line": 152,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 153,
+      "text": "///"
+    },
+    {
+      "source_line": 154,
+      "text": "/// Use `\"...\"` to add patterns without repeating Zed's defaults. In project"
+    },
+    {
+      "source_line": 155,
+      "text": "/// settings, it extends the user or parent configuration value. Omit"
+    },
+    {
+      "source_line": 156,
+      "text": "/// `\"...\"` to replace the inherited list."
+    },
+    {
+      "source_line": 157,
+      "text": "///"
+    },
+    {
+      "source_line": 158,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 159,
+      "text": "/// {"
+    },
+    {
+      "source_line": 160,
+      "text": "///   \"file_scan_exclusions\": [\"**/node_modules\", \"...\"]"
+    },
+    {
+      "source_line": 161,
+      "text": "/// }"
+    },
+    {
+      "source_line": 162,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 163,
+      "text": "///"
+    },
+    {
+      "source_line": 164,
+      "text": "/// Inherited patterns are inserted at `\"...\"`, and duplicates keep their first"
+    },
+    {
+      "source_line": 165,
+      "text": "/// occurrence."
+    },
+    {
+      "source_line": 168,
+      "text": "/// Include files matching these glob patterns when scanning, even if ignored"
+    },
+    {
+      "source_line": 169,
+      "text": "/// by Git. Note that broad patterns can slow file scanning."
+    },
+    {
+      "source_line": 170,
+      "text": "/// `file_scan_exclusions` takes precedence."
+    },
+    {
+      "source_line": 171,
+      "text": "///"
+    },
+    {
+      "source_line": 172,
+      "text": "/// Default:"
+    },
+    {
+      "source_line": 173,
+      "text": "///"
+    },
+    {
+      "source_line": 174,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 175,
+      "text": "/// {"
+    },
+    {
+      "source_line": 176,
+      "text": "///   \"file_scan_inclusions\": [\".env*\"]"
+    },
+    {
+      "source_line": 177,
+      "text": "/// }"
+    },
+    {
+      "source_line": 178,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 179,
+      "text": "///"
+    },
+    {
+      "source_line": 180,
+      "text": "/// Use `\"...\"` to add patterns without repeating Zed's defaults. In project"
+    },
+    {
+      "source_line": 181,
+      "text": "/// settings, it extends the user or parent configuration value. Omit"
+    },
+    {
+      "source_line": 182,
+      "text": "/// `\"...\"` to replace the inherited list."
+    },
+    {
+      "source_line": 183,
+      "text": "///"
+    },
+    {
+      "source_line": 184,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 185,
+      "text": "/// {"
+    },
+    {
+      "source_line": 186,
+      "text": "///   \"file_scan_inclusions\": [\"**/build/**\", \"...\"]"
+    },
+    {
+      "source_line": 187,
+      "text": "/// }"
+    },
+    {
+      "source_line": 188,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 189,
+      "text": "///"
+    },
+    {
+      "source_line": 190,
+      "text": "/// Inherited patterns are inserted at `\"...\"`, and duplicates keep their first"
+    },
+    {
+      "source_line": 191,
+      "text": "/// occurrence."
+    },
+    {
+      "source_line": 194,
+      "text": "/// When to scan content of linked directories."
+    },
+    {
+      "source_line": 195,
+      "text": "///"
+    },
+    {
+      "source_line": 196,
+      "text": "/// Default: expanded"
+    },
+    {
+      "source_line": 199,
+      "text": "/// Maximum directory depth to eagerly index outside of git repositories;"
+    },
+    {
+      "source_line": 200,
+      "text": "/// contents of directories at this depth or deeper are indexed on demand."
+    },
+    {
+      "source_line": 201,
+      "text": "/// Repositories rooted shallower than this depth are always indexed fully."
+    },
+    {
+      "source_line": 202,
+      "text": "/// In projects that are not rooted at a git repository, repositories directly"
+    },
+    {
+      "source_line": 203,
+      "text": "/// inside a root folder activate their git features immediately; deeper ones"
+    },
+    {
+      "source_line": 204,
+      "text": "/// activate on first use."
+    },
+    {
+      "source_line": 205,
+      "text": "/// `0` means no limit and activates all git repositories immediately."
+    },
+    {
+      "source_line": 206,
+      "text": "///"
+    },
+    {
+      "source_line": 207,
+      "text": "/// Default: 5"
+    },
+    {
+      "source_line": 210,
+      "text": "/// Treat the files matching these globs as `.env` files."
+    },
+    {
+      "source_line": 211,
+      "text": "/// Default: [\"**/.env*\", \"**/*.pem\", \"**/*.key\", \"**/*.cert\", \"**/*.crt\", \"**/secrets.yml\"]"
+    },
+    {
+      "source_line": 214,
+      "text": "/// Treat files and folders matching these glob patterns as hidden, including"
+    },
+    {
+      "source_line": 215,
+      "text": "/// files inside matching folders. To hide these entries, run"
+    },
+    {
+      "source_line": 216,
+      "text": "/// `project panel: toggle hide hidden` from the command palette or set"
+    },
+    {
+      "source_line": 217,
+      "text": "/// `project_panel.hide_hidden` to `true`."
+    },
+    {
+      "source_line": 218,
+      "text": "///"
+    },
+    {
+      "source_line": 219,
+      "text": "/// Default:"
+    },
+    {
+      "source_line": 220,
+      "text": "///"
+    },
+    {
+      "source_line": 221,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 222,
+      "text": "/// {"
+    },
+    {
+      "source_line": 223,
+      "text": "///   \"hidden_files\": [\"**/.*\"]"
+    },
+    {
+      "source_line": 224,
+      "text": "/// }"
+    },
+    {
+      "source_line": 225,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 226,
+      "text": "///"
+    },
+    {
+      "source_line": 227,
+      "text": "/// Use `\"...\"` to add patterns without repeating Zed's defaults. In project"
+    },
+    {
+      "source_line": 228,
+      "text": "/// settings, it extends the user or parent configuration value. Omit"
+    },
+    {
+      "source_line": 229,
+      "text": "/// `\"...\"` to replace the inherited list."
+    },
+    {
+      "source_line": 230,
+      "text": "///"
+    },
+    {
+      "source_line": 231,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 232,
+      "text": "/// {"
+    },
+    {
+      "source_line": 233,
+      "text": "///   \"hidden_files\": [\"**/*.log\", \"...\"],"
+    },
+    {
+      "source_line": 234,
+      "text": "///   \"project_panel\": {"
+    },
+    {
+      "source_line": 235,
+      "text": "///     \"hide_hidden\": true"
+    },
+    {
+      "source_line": 236,
+      "text": "///   }"
+    },
+    {
+      "source_line": 237,
+      "text": "/// }"
+    },
+    {
+      "source_line": 238,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 239,
+      "text": "///"
+    },
+    {
+      "source_line": 240,
+      "text": "/// Inherited patterns are inserted at `\"...\"`, and duplicates keep their first"
+    },
+    {
+      "source_line": 241,
+      "text": "/// occurrence."
+    },
+    {
+      "source_line": 244,
+      "text": "/// Treat files matching these glob patterns as read-only when opened. You can"
+    },
+    {
+      "source_line": 245,
+      "text": "/// view but not edit them, which is useful for build outputs, external"
+    },
+    {
+      "source_line": 246,
+      "text": "/// dependencies, or generated files."
+    },
+    {
+      "source_line": 247,
+      "text": "///"
+    },
+    {
+      "source_line": 248,
+      "text": "/// Default:"
+    },
+    {
+      "source_line": 249,
+      "text": "///"
+    },
+    {
+      "source_line": 250,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 251,
+      "text": "/// {"
+    },
+    {
+      "source_line": 252,
+      "text": "///   \"read_only_files\": []"
+    },
+    {
+      "source_line": 253,
+      "text": "/// }"
+    },
+    {
+      "source_line": 254,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 255,
+      "text": "///"
+    },
+    {
+      "source_line": 256,
+      "text": "/// Use `\"...\"` to add patterns without repeating Zed's defaults. In project"
+    },
+    {
+      "source_line": 257,
+      "text": "/// settings, it extends the user or parent configuration value. Omit"
+    },
+    {
+      "source_line": 258,
+      "text": "/// `\"...\"` to replace the inherited list."
+    },
+    {
+      "source_line": 259,
+      "text": "///"
+    },
+    {
+      "source_line": 260,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 261,
+      "text": "/// {"
+    },
+    {
+      "source_line": 262,
+      "text": "///   \"read_only_files\": [\"**/build/**\", \"...\"]"
+    },
+    {
+      "source_line": 263,
+      "text": "/// }"
+    },
+    {
+      "source_line": 264,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 265,
+      "text": "///"
+    },
+    {
+      "source_line": 266,
+      "text": "/// Inherited patterns are inserted at `\"...\"`, and duplicates keep their first"
+    },
+    {
+      "source_line": 267,
+      "text": "/// occurrence."
+    },
+    {
+      "source_line": 276,
+      "text": "/// Options passed to the language server at startup."
+    },
+    {
+      "source_line": 277,
+      "text": "///"
+    },
+    {
+      "source_line": 278,
+      "text": "/// Ref: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#initialize"
+    },
+    {
+      "source_line": 279,
+      "text": "///"
+    },
+    {
+      "source_line": 280,
+      "text": "/// Consult the documentation for the specific language server to see which settings are supported."
+    },
+    {
+      "source_line": 282,
+      "text": "/// Language server settings."
+    },
+    {
+      "source_line": 283,
+      "text": "///"
+    },
+    {
+      "source_line": 284,
+      "text": "/// Ref: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#workspace_configuration"
+    },
+    {
+      "source_line": 285,
+      "text": "///"
+    },
+    {
+      "source_line": 286,
+      "text": "/// Consult the documentation for the specific language server to see which settings are supported."
+    },
+    {
+      "source_line": 288,
+      "text": "/// If the server supports sending tasks over LSP extensions,"
+    },
+    {
+      "source_line": 289,
+      "text": "/// this setting can be used to enable or disable them in Zed."
+    },
+    {
+      "source_line": 290,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 324,
+      "text": "// Whether to consider pre-releases for fetching"
+    },
+    {
+      "source_line": 328,
+      "text": "/// Common language server settings."
+    },
+    {
+      "source_line": 332,
+      "text": "/// Whether to show the LSP servers button in the status bar."
+    },
+    {
+      "source_line": 333,
+      "text": "///"
+    },
+    {
+      "source_line": 334,
+      "text": "/// Default: `true`"
+    },
+    {
+      "source_line": 336,
+      "text": "/// The maximum amount of time to wait for responses from language servers, in seconds."
+    },
+    {
+      "source_line": 337,
+      "text": "/// A value of `0` will result in no timeout being applied (causing all LSP responses to wait indefinitely until completed)."
+    },
+    {
+      "source_line": 338,
+      "text": "///"
+    },
+    {
+      "source_line": 339,
+      "text": "/// Default: `120`"
+    },
+    {
+      "source_line": 341,
+      "text": "/// The maximum line length a buffer may contain before language server features are disabled for the entire buffer."
+    },
+    {
+      "source_line": 342,
+      "text": "///"
+    },
+    {
+      "source_line": 343,
+      "text": "/// Default: `20000`"
+    },
+    {
+      "source_line": 346,
+      "text": "/// Settings for language server notifications"
+    },
+    {
+      "source_line": 348,
+      "text": "/// Rules for rendering LSP semantic tokens."
+    },
+    {
+      "source_line": 355,
+      "text": "/// Timeout in milliseconds for automatically dismissing language server notifications."
+    },
+    {
+      "source_line": 356,
+      "text": "/// Set to 0 to disable auto-dismiss."
+    },
+    {
+      "source_line": 357,
+      "text": "///"
+    },
+    {
+      "source_line": 358,
+      "text": "/// Default: 5000"
+    },
+    {
+      "source_line": 362,
+      "text": "/// Custom rules for rendering LSP semantic tokens."
+    },
+    {
+      "source_line": 491,
+      "text": "/// Whether or not to restore unsaved buffers on restart."
+    },
+    {
+      "source_line": 492,
+      "text": "///"
+    },
+    {
+      "source_line": 493,
+      "text": "/// If this is true, user won't be prompted whether to save/discard"
+    },
+    {
+      "source_line": 494,
+      "text": "/// dirty files when closing the application."
+    },
+    {
+      "source_line": 495,
+      "text": "///"
+    },
+    {
+      "source_line": 496,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 498,
+      "text": "/// Whether or not to skip worktree trust checks."
+    },
+    {
+      "source_line": 499,
+      "text": "/// When trusted, project settings are synchronized automatically,"
+    },
+    {
+      "source_line": 500,
+      "text": "/// language and MCP servers are downloaded and started automatically."
+    },
+    {
+      "source_line": 501,
+      "text": "///"
+    },
+    {
+      "source_line": 502,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 510,
+      "text": "/// Whether the context server is enabled."
+    },
+    {
+      "source_line": 513,
+      "text": "/// Whether to run the context server on the remote server when using remote development."
+    },
+    {
+      "source_line": 514,
+      "text": "///"
+    },
+    {
+      "source_line": 515,
+      "text": "/// If this is false, the context server will always run on the local machine."
+    },
+    {
+      "source_line": 516,
+      "text": "///"
+    },
+    {
+      "source_line": 517,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 524,
+      "text": "/// Whether the context server is enabled."
+    },
+    {
+      "source_line": 527,
+      "text": "/// The URL of the remote context server."
+    },
+    {
+      "source_line": 529,
+      "text": "/// Optional headers to send."
+    },
+    {
+      "source_line": 532,
+      "text": "/// Timeout for tool calls in seconds. Defaults to global context_server_timeout if not specified."
+    },
+    {
+      "source_line": 534,
+      "text": "/// Pre-registered OAuth client credentials for authorization servers that"
+    },
+    {
+      "source_line": 535,
+      "text": "/// require out-of-band client registration."
+    },
+    {
+      "source_line": 540,
+      "text": "/// Whether the context server is enabled."
+    },
+    {
+      "source_line": 543,
+      "text": "/// Whether to run the context server on the remote server when using remote development."
+    },
+    {
+      "source_line": 544,
+      "text": "///"
+    },
+    {
+      "source_line": 545,
+      "text": "/// If this is false, the context server will always run on the local machine."
+    },
+    {
+      "source_line": 546,
+      "text": "///"
+    },
+    {
+      "source_line": 547,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 550,
+      "text": "/// The settings for this context server specified by the extension."
+    },
+    {
+      "source_line": 551,
+      "text": "///"
+    },
+    {
+      "source_line": 552,
+      "text": "/// Consult the documentation for the context server to see what settings"
+    },
+    {
+      "source_line": 553,
+      "text": "/// are supported."
+    },
+    {
+      "source_line": 580,
+      "text": "/// Pre-registered OAuth client credentials for MCP servers that don't support"
+    },
+    {
+      "source_line": 581,
+      "text": "/// Dynamic Client Registration."
+    },
+    {
+      "source_line": 584,
+      "text": "/// The OAuth client ID obtained from out-of-band registration with the"
+    },
+    {
+      "source_line": 585,
+      "text": "/// authorization server."
+    },
+    {
+      "source_line": 587,
+      "text": "/// The OAuth client secret, if this is a confidential client. For security,"
+    },
+    {
+      "source_line": 588,
+      "text": "/// prefer providing this interactively; we will prompt and store it in"
+    },
+    {
+      "source_line": 589,
+      "text": "/// the system keychain."
+    },
+    {
+      "source_line": 602,
+      "text": "/// Timeout for tool calls in seconds. Defaults to 60 if not specified."
+    },
+    {
+      "source_line": 634,
+      "text": "/// Format for absolute Git dates: \"locale\", \"iso\", or a strftime format"
+    },
+    {
+      "source_line": 635,
+      "text": "/// such as \"%Y-%m-%d %H:%M\" or \"%b %d, %Y\". Invalid formats fall back to \"locale\"."
+    },
+    {
+      "source_line": 636,
+      "text": "///"
+    },
+    {
+      "source_line": 637,
+      "text": "/// Default: locale"
+    },
+    {
+      "source_line": 640,
+      "text": "/// Whether or not to enable git integration."
+    },
+    {
+      "source_line": 641,
+      "text": "///"
+    },
+    {
+      "source_line": 642,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 645,
+      "text": "/// Whether or not to show the git gutter."
+    },
+    {
+      "source_line": 646,
+      "text": "///"
+    },
+    {
+      "source_line": 647,
+      "text": "/// Default: tracked_files"
+    },
+    {
+      "source_line": 649,
+      "text": "/// Sets the debounce threshold (in milliseconds) after which changes are reflected in the git gutter."
+    },
+    {
+      "source_line": 650,
+      "text": "///"
+    },
+    {
+      "source_line": 651,
+      "text": "/// Default: 0"
+    },
+    {
+      "source_line": 653,
+      "text": "/// Whether or not to show git blame data inline in"
+    },
+    {
+      "source_line": 654,
+      "text": "/// the currently focused line."
+    },
+    {
+      "source_line": 655,
+      "text": "///"
+    },
+    {
+      "source_line": 656,
+      "text": "/// Default: on"
+    },
+    {
+      "source_line": 658,
+      "text": "/// Git blame settings."
+    },
+    {
+      "source_line": 660,
+      "text": "/// Which information to show in the branch picker."
+    },
+    {
+      "source_line": 661,
+      "text": "///"
+    },
+    {
+      "source_line": 662,
+      "text": "/// Default: on"
+    },
+    {
+      "source_line": 664,
+      "text": "/// Stash picker settings."
+    },
+    {
+      "source_line": 666,
+      "text": "/// Commit view settings."
+    },
+    {
+      "source_line": 668,
+      "text": "/// File diff settings."
+    },
+    {
+      "source_line": 670,
+      "text": "/// How hunks are displayed visually in the editor."
+    },
+    {
+      "source_line": 671,
+      "text": "///"
+    },
+    {
+      "source_line": 672,
+      "text": "/// Default: staged_hollow"
+    },
+    {
+      "source_line": 674,
+      "text": "/// Which base git features (gutter, file colors, git::Diff) diff against."
+    },
+    {
+      "source_line": 675,
+      "text": "///"
+    },
+    {
+      "source_line": 676,
+      "text": "/// Default: head"
+    },
+    {
+      "source_line": 678,
+      "text": "/// How file paths are displayed in the git gutter."
+    },
+    {
+      "source_line": 679,
+      "text": "///"
+    },
+    {
+      "source_line": 680,
+      "text": "/// Default: file_name_first"
+    },
+    {
+      "source_line": 682,
+      "text": "/// Whether to show the stage and restore buttons on diff hunks."
+    },
+    {
+      "source_line": 683,
+      "text": "///"
+    },
+    {
+      "source_line": 684,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 686,
+      "text": "/// Directory where git worktrees are created, relative to the repository"
+    },
+    {
+      "source_line": 687,
+      "text": "/// working directory."
+    },
+    {
+      "source_line": 688,
+      "text": "///"
+    },
+    {
+      "source_line": 689,
+      "text": "/// When the resolved directory is outside the project root, the"
+    },
+    {
+      "source_line": 690,
+      "text": "/// project's directory name is automatically appended so that"
+    },
+    {
+      "source_line": 691,
+      "text": "/// sibling repos don't collide. For example, with the default"
+    },
+    {
+      "source_line": 692,
+      "text": "/// `\"../worktrees\"` and a project at `~/code/zed`, worktrees are"
+    },
+    {
+      "source_line": 693,
+      "text": "/// created under `~/code/worktrees/zed/`."
+    },
+    {
+      "source_line": 694,
+      "text": "///"
+    },
+    {
+      "source_line": 695,
+      "text": "/// When the resolved directory is inside the project root, no"
+    },
+    {
+      "source_line": 696,
+      "text": "/// extra component is added (it's already project-scoped)."
+    },
+    {
+      "source_line": 697,
+      "text": "///"
+    },
+    {
+      "source_line": 698,
+      "text": "/// Examples:"
+    },
+    {
+      "source_line": 699,
+      "text": "/// - `\"../worktrees\"` \u2014 `~/code/worktrees/<project>/` (default)"
+    },
+    {
+      "source_line": 700,
+      "text": "/// - `\".git/zed-worktrees\"` \u2014 `<project>/.git/zed-worktrees/`"
+    },
+    {
+      "source_line": 701,
+      "text": "/// - `\"my-worktrees\"` \u2014 `<project>/my-worktrees/`"
+    },
+    {
+      "source_line": 702,
+      "text": "///"
+    },
+    {
+      "source_line": 703,
+      "text": "/// Trailing slashes are ignored."
+    },
+    {
+      "source_line": 704,
+      "text": "///"
+    },
+    {
+      "source_line": 705,
+      "text": "/// Default: ../worktrees"
+    },
+    {
+      "source_line": 707,
+      "text": "/// Settings for automatically fetching the default branch's remote and the current branch's upstream remote."
+    },
+    {
+      "source_line": 715,
+      "text": "/// Whether to automatically fetch in the background."
+    },
+    {
+      "source_line": 716,
+      "text": "///"
+    },
+    {
+      "source_line": 717,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 719,
+      "text": "/// How long to wait between automatic fetches, in seconds."
+    },
+    {
+      "source_line": 720,
+      "text": "/// Only used when `enabled` is true. (min: 15)"
+    },
+    {
+      "source_line": 721,
+      "text": "///"
+    },
+    {
+      "source_line": 722,
+      "text": "/// Default: 60"
+    },
+    {
+      "source_line": 760,
+      "text": "/// Show git gutter in tracked files."
+    },
+    {
+      "source_line": 763,
+      "text": "/// Hide git gutter"
+    },
+    {
+      "source_line": 782,
+      "text": "/// Show git blame inline at the current line."
+    },
+    {
+      "source_line": 785,
+      "text": "/// Show git blame in the status bar at the bottom of the window."
+    },
+    {
+      "source_line": 793,
+      "text": "/// Whether to show relative or absolute dates."
+    },
+    {
+      "source_line": 794,
+      "text": "///"
+    },
+    {
+      "source_line": 795,
+      "text": "/// Default: relative"
+    },
+    {
+      "source_line": 797,
+      "text": "/// Whether or not to show git blame data inline in"
+    },
+    {
+      "source_line": 798,
+      "text": "/// the currently focused line."
+    },
+    {
+      "source_line": 799,
+      "text": "///"
+    },
+    {
+      "source_line": 800,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 802,
+      "text": "/// Whether to only show the inline blame information"
+    },
+    {
+      "source_line": 803,
+      "text": "/// after a delay once the cursor stops moving."
+    },
+    {
+      "source_line": 804,
+      "text": "///"
+    },
+    {
+      "source_line": 805,
+      "text": "/// Default: 0"
+    },
+    {
+      "source_line": 807,
+      "text": "/// Where to render the blame information when enabled."
+    },
+    {
+      "source_line": 808,
+      "text": "///"
+    },
+    {
+      "source_line": 809,
+      "text": "/// Default: inline"
+    },
+    {
+      "source_line": 811,
+      "text": "/// The amount of padding between the end of the source line and the start"
+    },
+    {
+      "source_line": 812,
+      "text": "/// of the inline blame in units of columns."
+    },
+    {
+      "source_line": 813,
+      "text": "///"
+    },
+    {
+      "source_line": 814,
+      "text": "/// Default: 7"
+    },
+    {
+      "source_line": 816,
+      "text": "/// The minimum column number to show the inline blame information at"
+    },
+    {
+      "source_line": 817,
+      "text": "///"
+    },
+    {
+      "source_line": 818,
+      "text": "/// Default: 0"
+    },
+    {
+      "source_line": 820,
+      "text": "/// Whether to show commit summary as part of the inline blame."
+    },
+    {
+      "source_line": 821,
+      "text": "///"
+    },
+    {
+      "source_line": 822,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 830,
+      "text": "/// Whether to show relative or absolute dates in the blame gutter."
+    },
+    {
+      "source_line": 831,
+      "text": "///"
+    },
+    {
+      "source_line": 832,
+      "text": "/// Default: relative"
+    },
+    {
+      "source_line": 834,
+      "text": "/// Whether to show the avatar of the author of the commit."
+    },
+    {
+      "source_line": 835,
+      "text": "///"
+    },
+    {
+      "source_line": 836,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 844,
+      "text": "/// Whether to show relative or absolute dates."
+    },
+    {
+      "source_line": 845,
+      "text": "///"
+    },
+    {
+      "source_line": 846,
+      "text": "/// Default: relative"
+    },
+    {
+      "source_line": 848,
+      "text": "/// Whether to show author name as part of the commit information."
+    },
+    {
+      "source_line": 849,
+      "text": "///"
+    },
+    {
+      "source_line": 850,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 878,
+      "text": "/// Whether to show relative or absolute dates."
+    },
+    {
+      "source_line": 879,
+      "text": "///"
+    },
+    {
+      "source_line": 880,
+      "text": "/// Default: relative"
+    },
+    {
+      "source_line": 888,
+      "text": "/// Whether newly opened commit views show the full commit description."
+    },
+    {
+      "source_line": 889,
+      "text": "///"
+    },
+    {
+      "source_line": 890,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 892,
+      "text": "/// Whether newly opened commit views expand every changed file."
+    },
+    {
+      "source_line": 893,
+      "text": "///"
+    },
+    {
+      "source_line": 894,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 902,
+      "text": "/// Whether newly opened file diffs show the full file instead of changes only."
+    },
+    {
+      "source_line": 903,
+      "text": "///"
+    },
+    {
+      "source_line": 904,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 923,
+      "text": "/// Show unstaged hunks with a filled background and staged hunks hollow."
+    },
+    {
+      "source_line": 926,
+      "text": "/// Show unstaged hunks hollow and staged hunks with a filled background."
+    },
+    {
+      "source_line": 945,
+      "text": "/// Diff against HEAD: show working (uncommitted) changes."
+    },
+    {
+      "source_line": 948,
+      "text": "/// Diff against the merge base between HEAD and the repository's"
+    },
+    {
+      "source_line": 949,
+      "text": "/// default branch: show all changes on the branch."
+    },
+    {
+      "source_line": 950,
+      "text": "///"
+    },
+    {
+      "source_line": 951,
+      "text": "/// Repositories where no default branch can be resolved fall back"
+    },
+    {
+      "source_line": 952,
+      "text": "/// to `head` behavior."
+    },
+    {
+      "source_line": 972,
+      "text": "/// Show file name first, then path"
+    },
+    {
+      "source_line": 975,
+      "text": "/// Show full path first"
+    },
+    {
+      "source_line": 982,
+      "text": "/// Whether to show the project diagnostics button in the status bar."
+    },
+    {
+      "source_line": 985,
+      "text": "/// Whether or not to include warning diagnostics."
+    },
+    {
+      "source_line": 986,
+      "text": "///"
+    },
+    {
+      "source_line": 987,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 990,
+      "text": "/// Settings for using LSP pull diagnostics mechanism in Zed."
+    },
+    {
+      "source_line": 993,
+      "text": "/// Settings for showing inline diagnostics."
+    },
+    {
+      "source_line": 1002,
+      "text": "/// Whether to pull for diagnostics or not."
+    },
+    {
+      "source_line": 1003,
+      "text": "///"
+    },
+    {
+      "source_line": 1004,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 1006,
+      "text": "/// Minimum time to wait before pulling diagnostics from the language server(s)."
+    },
+    {
+      "source_line": 1007,
+      "text": "/// 0 turns the debounce off."
+    },
+    {
+      "source_line": 1008,
+      "text": "///"
+    },
+    {
+      "source_line": 1009,
+      "text": "/// Default: 50"
+    },
+    {
+      "source_line": 1018,
+      "text": "/// Whether or not to show inline diagnostics"
+    },
+    {
+      "source_line": 1019,
+      "text": "///"
+    },
+    {
+      "source_line": 1020,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 1022,
+      "text": "/// Whether to only show the inline diagnostics after a delay after the"
+    },
+    {
+      "source_line": 1023,
+      "text": "/// last editor event."
+    },
+    {
+      "source_line": 1024,
+      "text": "///"
+    },
+    {
+      "source_line": 1025,
+      "text": "/// Default: 150"
+    },
+    {
+      "source_line": 1027,
+      "text": "/// The amount of padding between the end of the source line and the start"
+    },
+    {
+      "source_line": 1028,
+      "text": "/// of the inline diagnostic in units of columns."
+    },
+    {
+      "source_line": 1029,
+      "text": "///"
+    },
+    {
+      "source_line": 1030,
+      "text": "/// Default: 4"
+    },
+    {
+      "source_line": 1032,
+      "text": "/// The minimum column to display inline diagnostics. This setting can be"
+    },
+    {
+      "source_line": 1033,
+      "text": "/// used to horizontally align inline diagnostics at some position. Lines"
+    },
+    {
+      "source_line": 1034,
+      "text": "/// longer than this value will still push diagnostics further to the right."
+    },
+    {
+      "source_line": 1035,
+      "text": "///"
+    },
+    {
+      "source_line": 1036,
+      "text": "/// Default: 0"
+    },
+    {
+      "source_line": 1045,
+      "text": "/// The path to the Node binary."
+    },
+    {
+      "source_line": 1047,
+      "text": "/// The path to the npm binary Zed should use (defaults to `.path/../npm`)."
+    },
+    {
+      "source_line": 1049,
+      "text": "/// If enabled, Zed will download its own copy of Node."
+    },
+    {
+      "source_line": 1056,
+      "text": "/// Load direnv configuration through a shell hook"
+    },
+    {
+      "source_line": 1058,
+      "text": "/// Load direnv configuration directly using `direnv export json`"
+    },
+    {
+      "source_line": 1061,
+      "text": "/// Do not load direnv configuration"
+    },
+    {
+      "source_line": 1082,
+      "text": "// No diagnostics are shown."
+    },
+    {
+      "source_line": 1091,
+      "text": "/// A custom Git hosting provider."
+    },
+    {
+      "source_line": 1095,
+      "text": "/// The type of the provider."
+    },
+    {
+      "source_line": 1096,
+      "text": "///"
+    },
+    {
+      "source_line": 1097,
+      "text": "/// Must be one of `github`, `gitlab`, `bitbucket`, `gitea`, `forgejo`, `gerrit`, `sourcehut`, `tangled`, or `gitiles`."
+    },
+    {
+      "source_line": 1100,
+      "text": "/// The base URL for the provider (e.g., \"https://code.corp.big.com\")."
+    },
+    {
+      "source_line": 1103,
+      "text": "/// The display name for the provider (e.g., \"BigCorp GitHub\")."
+    }
+  ],
+  "generated": {
+    "structs": 27,
+    "unit_enums": 12,
+    "other_types": [
+      "LspSettingsMap",
+      "ContextServerSettingsContent",
+      "SemanticTokenColorOverride"
+    ],
+    "generator": "projectcontent/generate_types.py"
+  },
+  "license": "GPL-3.0-or-later"
+}

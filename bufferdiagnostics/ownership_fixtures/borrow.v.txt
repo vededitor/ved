@@ -1,0 +1,8 @@
+module main
+import bufferdiagnostics
+import sync.arc
+fn bad() &bufferdiagnostics.SnapshotData {
+    snapshot := arc.new(bufferdiagnostics.SnapshotData{payload: 'owned'.to_owned()})
+    return snapshot.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(bad().payload) }

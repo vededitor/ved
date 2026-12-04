@@ -1,0 +1,8 @@
+module main
+import uniformlist
+fn consume(handle uniformlist.UniformListScrollHandle) { println(handle.strong_count()) }
+fn main() {
+    handle := uniformlist.new_scroll_handle()
+    consume(handle)
+    println(handle.snapshot()) // expected: use of moved value
+}

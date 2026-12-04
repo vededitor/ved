@@ -1,0 +1,13 @@
+module main
+import mistralprovider
+import googlecompletion as core
+struct Payload { text string }
+fn main() {
+	cell := mistralprovider.shared_cell(Payload{text: 'owned'.to_owned()})
+	mut guard := mistralprovider.read_recover(&cell)
+	assert guard.get().text == 'owned'
+	guard.drop()
+	request := core.LanguageModelRequest{messages: [core.Message{content: [core.MessageContent{text: 'hello'.to_owned()}]}]}
+	converted := mistralprovider.into_mistral(request, mistralprovider.Model{name: 'model'.to_owned()}, none) or { panic(err) }
+	assert converted.request.messages[0].content.text == 'hello'
+}

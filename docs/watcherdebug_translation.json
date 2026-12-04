@@ -1,0 +1,200 @@
+{
+  "rank": 399,
+  "module": "watcherdebug",
+  "source_path": "crates/zed/src/watcher_debug.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "7077a729ceccc6740bdc9c05108c18d6db0b703f",
+  "production_ranges": [
+    [
+      1,
+      521
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 28,
+      "rust": "init",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "source_line": 97,
+      "rust": "label",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "label"
+      ]
+    },
+    {
+      "source_line": 105,
+      "rust": "description",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "source_line": 115,
+      "rust": "empty_message",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "empty_message"
+      ]
+    },
+    {
+      "source_line": 124,
+      "rust": "format_event",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "format_event"
+      ]
+    },
+    {
+      "source_line": 151,
+      "rust": "create_editor",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "create_editor"
+      ]
+    },
+    {
+      "source_line": 172,
+      "rust": "update_editor_text",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "update_editor_text"
+      ]
+    },
+    {
+      "source_line": 197,
+      "rust": "worktree_exclusions",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "worktree_exclusions"
+      ]
+    },
+    {
+      "source_line": 240,
+      "rust": "new",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "new_view"
+      ]
+    },
+    {
+      "source_line": 276,
+      "rust": "refresh",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "refresh"
+      ]
+    },
+    {
+      "source_line": 312,
+      "rust": "refresh_events",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "refresh_events"
+      ]
+    },
+    {
+      "source_line": 352,
+      "rust": "compact_editors",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "compact_editors"
+      ]
+    },
+    {
+      "source_line": 393,
+      "rust": "editor",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "editor"
+      ]
+    },
+    {
+      "source_line": 397,
+      "rust": "select_tab",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "select_tab"
+      ]
+    },
+    {
+      "source_line": 403,
+      "rust": "save",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "save"
+      ]
+    },
+    {
+      "source_line": 452,
+      "rust": "focus_handle",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "source_line": 458,
+      "rust": "render",
+      "file": "watcherdebug/watcher_debug.v",
+      "symbols": [
+        "render"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 23,
+      "text": "/// Open an app-wide recording of raw local filesystem watcher events."
+    },
+    {
+      "source_line": 336,
+      "text": "// Keep anchors in retained events intact when the recording rolls over."
+    },
+    {
+      "source_line": 360,
+      "text": "// Deletions leave CRDT tombstones and undo history behind. Replacing"
+    },
+    {
+      "source_line": 361,
+      "text": "// the editor releases that storage without invalidating live selections."
+    }
+  ],
+  "ownership": {
+    "entities": "Native app state/editors/recording/task leases use real Arc ownership. PollJob and SaveJob capture Weak view identities. Event snapshots clone Arc event references and own their root arrays. Running a job explicitly consumes its owned captures on all return paths.",
+    "borrows": "WatcherDebug.editor returns a lifetime-bound reference; methods reading the view borrow it. Text/edit/export payloads move into typed native operations. Native release context cleanup is explicit and exactly once."
+  },
+  "placeholders": [
+    {
+      "symbol": "Host",
+      "contract": "Required typed GPUI/window/editor/filesystem/executor/workspace/time services. LocalClock is the chrono checked timestamp-to-local-time boundary. Native open_window invokes new_view, titles/activates/focuses it; poll_view invokes poll; finish_save routes to the live view method."
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "behavior_groups": 10,
+    "negative_fixtures": 2,
+    "positive_fixtures": 1,
+    "flags": [
+      "-ownership",
+      "-nocache",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none"
+    ],
+    "production_additional_flags": [
+      "-no-skip-unused",
+      "-shared"
+    ]
+  }
+}

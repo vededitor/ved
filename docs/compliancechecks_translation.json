@@ -1,0 +1,192 @@
+{
+  "rank": 349,
+  "module": "compliancechecks",
+  "source_path": "tooling/compliance/src/checks.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6558f6e3622977311838f04f032a8de872150c0d",
+  "production_ranges": [
+    [
+      1,
+      446
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 27,
+      "rust": "reviewers",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "reviewers"
+      ]
+    },
+    {
+      "source_line": 53,
+      "rust": "fmt",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "source_line": 79,
+      "rust": "fmt",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "source_line": 112,
+      "rust": "fmt",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "description"
+      ]
+    },
+    {
+      "source_line": 149,
+      "rust": "validate_changes",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "validate_changes"
+      ]
+    },
+    {
+      "source_line": 182,
+      "rust": "from",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "other_failure"
+      ]
+    },
+    {
+      "source_line": 193,
+      "rust": "new",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "new_reporter"
+      ]
+    },
+    {
+      "source_line": 200,
+      "rust": "result_for_commit",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "result_for_commit"
+      ]
+    },
+    {
+      "source_line": 209,
+      "rust": "check_commit",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "check_commit"
+      ]
+    },
+    {
+      "source_line": 248,
+      "rust": "check_zippy_automated_change",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "check_zippy_automated_change"
+      ]
+    },
+    {
+      "source_line": 314,
+      "rust": "check_commit_co_authors",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "check_commit_co_authors"
+      ]
+    },
+    {
+      "source_line": 347,
+      "rust": "check_approving_pull_request_review",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "check_approving_pull_request_review"
+      ]
+    },
+    {
+      "source_line": 367,
+      "rust": "check_approving_pull_request_comment",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "check_approving_pull_request_comment"
+      ]
+    },
+    {
+      "source_line": 387,
+      "rust": "is_qualifying_approval",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "is_qualifying_approval"
+      ]
+    },
+    {
+      "source_line": 409,
+      "rust": "contains_approving_pattern",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "contains_approving_pattern"
+      ]
+    },
+    {
+      "source_line": 413,
+      "rust": "generate_report",
+      "file": "compliancechecks/checks.v",
+      "symbols": [
+        "generate_report"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 71,
+      "text": "// todo: We could still query the GitHub API here to search for one"
+    },
+    {
+      "source_line": 209,
+      "text": "/// Method that checks every commit for compliance"
+    }
+  ],
+  "ownership": {
+    "shared_client": "An owning GithubApiClient lives inside a real Arc; commit tasks receive owned Arc clones, and borrowing check helpers do not move the caller. Reporter.generate_report moves its client and commits and joins a bounded ordered thread queue. Native thread handles are scalar Copy wrapper values to avoid the current upstream array-of-thread clone codegen gap.",
+    "reads": "Reviewers borrow success data; imported git snapshots supply owned metadata and parsed automated-change values. Default IClone clones owning snapshots when a borrowed imported map value must outlive its lookup."
+  },
+  "placeholders": [
+    {
+      "symbol": "GithubApiClient",
+      "contract": "Required fallible typed GitHub API functions; implementation must support concurrent read operations. No successful default implementations."
+    },
+    {
+      "symbol": "CommitDetails",
+      "contract": "Owned snapshot from missing git.rs: parsed PR number, coauthor presence, bot identity, automated change kind and responsible actor. Author display is supplied by the sibling CommitAuthor formatter."
+    }
+  ],
+  "adaptations": [
+    "Rust Rc async concurrency becomes Arc with bounded native tasks; the typed client implementation must be thread-safe. Output order and max in-flight work are preserved.",
+    "Nonpositive report concurrency is rejected instead of constructing a permanently stalled buffered stream."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "behavior_groups": 9,
+    "negative_fixtures": 2,
+    "positive_fixtures": 1,
+    "flags": [
+      "-ownership",
+      "-nocache",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none"
+    ],
+    "production_additional_flags": [
+      "-no-skip-unused",
+      "-shared"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+module main
+import projectcontent
+fn consume(value projectcontent.ProjectSettingsContent) { drop_owned(value) }
+fn main() {
+	settings := projectcontent.ProjectSettingsContent{}
+	consume(settings)
+	println(settings.to_json()) // expected: use of moved value
+}

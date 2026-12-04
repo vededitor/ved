@@ -1,0 +1,8 @@
+module main
+import sync.arc
+import compliancechecks
+fn escape() &compliancechecks.CommitDetails {
+ owner := arc.new(compliancechecks.CommitDetails{sha:'abc'.to_owned()})
+ return owner.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().sha) }

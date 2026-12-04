@@ -1,0 +1,29 @@
+module main
+import modelselector
+import sync.arc
+struct NativeHost {}
+fn cancel(_ u64) {}
+fn lease() modelselector.TaskLease { return modelselector.TaskLease{cancel:cancel} }
+fn (mut h NativeHost) watch(_ &modelselector.Selector) ?modelselector.TaskLease { return none }
+fn (mut h NativeHost) list_models(_ &modelselector.Selector) modelselector.TaskLease { return lease() }
+fn (mut h NativeHost) selected_model(_ &modelselector.Selector) modelselector.TaskLease { return lease() }
+fn (mut h NativeHost) observe_settings(_ &modelselector.Selector) modelselector.TaskLease { return lease() }
+fn (mut h NativeHost) favorite_model_ids(_ &modelselector.Selector) []string { return []string{} }
+fn (mut h NativeHost) select_model(_ &modelselector.Selector,_ string) {}
+fn (mut h NativeHost) mark_thread_only(_ &modelselector.Selector) {}
+fn (mut h NativeHost) toggle_favorite_model(_ &modelselector.Selector,_ string,_ bool) {}
+fn (mut h NativeHost) should_render_footer(_ &modelselector.Selector) bool { return false }
+fn (mut h NativeHost) search(models []modelselector.AgentModelInfo,_ []modelselector.SearchCandidate,_ &string) []modelselector.AgentModelInfo { return models }
+fn (mut h NativeHost) notify() {}
+fn (mut h NativeHost) refresh_picker() {}
+fn (mut h NativeHost) set_picker_index(_ int,_ bool,_ bool) {}
+fn (mut h NativeHost) emit_dismiss() {}
+fn (mut h NativeHost) defer_clear_query() {}
+fn bad() &modelselector.AgentModelInfo {
+    mut host := NativeHost{}
+    mut picker := modelselector.new_delegate(arc.new(modelselector.Selector{}),0,mut host)
+    picker.refresh(none,modelselector.AgentModelInfo{id:'owned'.to_owned(),name:'Owned'.to_owned()},mut host)
+    view := picker.active_model() or { panic('missing') }
+    return view.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(bad().name) }

@@ -1,0 +1,9 @@
+module main
+import uniformlist
+fn main() {
+    handle := uniformlist.new_scroll_handle()
+    other := handle.clone()
+    other.set_offset(uniformlist.Point{y: -10})
+    assert handle.snapshot().offset.y == -10
+    assert handle.strong_count() == 2
+}

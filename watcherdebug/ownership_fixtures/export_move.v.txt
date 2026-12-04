@@ -1,0 +1,8 @@
+module main
+import watcherdebug
+fn take(value watcherdebug.Export) {}
+fn main() {
+ value := watcherdebug.Export{zed_version:'owned'.to_owned()}
+ take(value)
+ println(value.zed_version) // expected: use of moved value
+}

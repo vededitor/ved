@@ -1,0 +1,8 @@
+module main
+import uniformlist
+import sync.arc
+fn bad() &uniformlist.Element {
+    element := arc.new(uniformlist.Element{payload: 'owned'.to_owned()})
+    return element.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(bad().payload) }

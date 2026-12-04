@@ -1,0 +1,8 @@
+module main
+import modelselector
+fn consume(model modelselector.AgentModelInfo) { println(model.name) }
+fn main() {
+    model := modelselector.AgentModelInfo{id: 'x'.to_owned(), name: 'X'.to_owned()}
+    consume(model)
+    println(model.name) // expected: use of moved value
+}

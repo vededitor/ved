@@ -1,0 +1,9 @@
+module main
+import mistralprovider
+struct Payload { text string }
+fn escape() &Payload {
+	cell := mistralprovider.shared_cell(Payload{text: 'owned'.to_owned()})
+	guard := mistralprovider.read_recover(&cell)
+	return guard.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().text) }

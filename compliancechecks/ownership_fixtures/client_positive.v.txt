@@ -1,0 +1,9 @@
+module main
+import sync.arc
+import compliancechecks
+fn main() {
+ value := arc.new(compliancechecks.CommitDetails{sha:'abc'.to_owned()})
+ other := value.clone()
+ assert value.strong_count() == 2
+ assert other.get().sha == 'abc'
+}

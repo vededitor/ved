@@ -1,0 +1,121 @@
+// Actual public borrowed API must not outlive its local owner.
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+
+import sync.arc
+import watcherdebug
+
+struct TestRelease implements Drop {}
+fn (mut _ TestRelease) release(_ u64) {}
+fn (mut _ TestRelease) drop() {}
+fn handle(id u64) arc.Arc[watcherdebug.NativeHandle] { return watcherdebug.native_handle(id,TestRelease{}) }
+struct TestHost {
+mut:
+	clock_valid bool = true
+	existing bool
+	recording bool = true
+	next_id u64 = 100
+	texts map[u64]string
+	options []watcherdebug.EditorOptions
+	actions []watcherdebug.OpenWatcherAction
+	polls []watcherdebug.PollJob
+	saves []watcherdebug.SaveJob
+	opened []watcherdebug.WindowOptions
+	logs []string
+	last_edits []watcherdebug.BufferEdit
+	snapshot watcherdebug.WatchSnapshot
+	worktrees []watcherdebug.WorktreeInfo
+	restores int
+	restored_selections []watcherdebug.Selection
+	focused u64
+	path ?string = '/tmp/watcher.json'
+	save_failure bool
+	prompt_failure bool
+	saved string
+	finished []string
+	notified int
+}
+fn (mut h TestHost) register_action(action watcherdebug.OpenWatcherAction) { h.actions << action }
+fn (mut h TestHost) local_clock(_ i64) ?watcherdebug.LocalClock {
+	if !h.clock_valid { return none }
+	return watcherdebug.LocalClock{hour:14,minute:5,second:6,millisecond:7}
+}
+fn (mut h TestHost) existing_watcher_window() ?arc.Arc[watcherdebug.NativeHandle] { if h.existing { return handle(999) }; return none }
+fn (mut h TestHost) activate_and_focus(id u64) ! { h.focused = id }
+fn (mut h TestHost) active_display() ?u64 { return u64(42) }
+fn (mut h TestHost) open_window(options watcherdebug.WindowOptions, _ arc.Arc[watcherdebug.NativeHandle]) ! { h.opened << options }
+fn (mut h TestHost) create_editor(text string, options watcherdebug.EditorOptions) arc.Arc[watcherdebug.NativeHandle] {
+	h.next_id++
+	h.texts[h.next_id] = text
+	h.options << options
+	return handle(h.next_id)
+}
+fn (mut h TestHost) editor_text(id u64) string { return h.texts[id].clone() }
+fn (mut h TestHost) normalize_line_endings(text &string) string { return text.replace('\r\n','\n').replace('\r','\n') }
+fn (mut h TestHost) text_diff(previous &string, current &string) []watcherdebug.BufferEdit {
+	return [watcherdebug.BufferEdit{start:0,end:u64(previous.len),text:current.clone()}]
+}
+fn (mut h TestHost) edit_buffer(id u64, edits []watcherdebug.BufferEdit) {
+	mut next := h.texts[id].clone()
+	for back in 0 .. edits.len {
+		edit := &edits[edits.len - 1 - back]
+		next = next[..int(edit.start)] + edit.text + next[int(edit.end)..]
+	}
+	h.texts[id] = next
+	h.last_edits = edits
+}
+fn (mut h TestHost) workspaces(_ u64) []watcherdebug.WorkspaceInfo {
+	mut worktrees := []watcherdebug.WorktreeInfo{}
+	for item in h.worktrees { worktrees << item.clone() }
+	return [watcherdebug.WorkspaceInfo{live:true,worktrees:worktrees}]
+}
+fn (mut h TestHost) record_watcher_diagnostics(_ u64) ?arc.Arc[watcherdebug.NativeHandle] { if h.recording { return handle(8) };return none }
+fn (mut h TestHost) recording_snapshot(_ u64) watcherdebug.WatchSnapshot { return h.snapshot.clone() }
+fn (mut h TestHost) spawn_poll(job watcherdebug.PollJob) arc.Arc[watcherdebug.NativeHandle] { h.polls << job;return handle(9) }
+fn (mut h TestHost) wait_millis(duration u64) { h.logs << 'wait:${duration}' }
+fn (mut h TestHost) poll_view(_ u64) ! { return error('view released') }
+fn (mut h TestHost) editor_length(id u64) u64 { return u64(h.texts[id].len) }
+fn (mut h TestHost) editor_state(id u64) watcherdebug.EditorState {
+	return watcherdebug.EditorState{text:h.texts[id].clone(),selections:[watcherdebug.Selection{id:1,start:2,end:4}],scroll_position:watcherdebug.ScrollPosition{x:3,y:4},focused:true}
+}
+fn (mut h TestHost) restore_editor(_ u64, selections []watcherdebug.Selection, scroll watcherdebug.ScrollPosition, focused bool) {
+	h.restores++
+	h.restored_selections = selections
+	assert scroll.y == 4 && focused
+}
+fn (mut h TestHost) editor_focus(id u64) arc.Arc[watcherdebug.NativeHandle] { return handle(id + 1000) }
+fn (mut h TestHost) focus(id u64) { h.focused = id }
+fn (mut h TestHost) notify(_ u64) { h.notified++ }
+fn (mut h TestHost) zed_version() string { return '1.2.3' }
+fn (mut h TestHost) os_name() string { return 'Linux' }
+fn (mut h TestHost) os_version() string { return 'test' }
+fn (mut h TestHost) home_directory() string { return '/home/test' }
+fn (mut h TestHost) prompt_for_new_path(directory &string, filename &string) arc.Arc[watcherdebug.NativeHandle] {
+	assert *directory == '/home/test' && *filename == 'filesystem-watcher.json'
+	return handle(10)
+}
+fn (mut h TestHost) await_path(_ u64) !watcherdebug.PathSelection {
+	if h.prompt_failure { return error('prompt failed') }
+	mut path := ?string(none)
+	if h.path != none { path = h.path.clone() }
+	return watcherdebug.PathSelection{path:path}
+}
+fn (mut h TestHost) filesystem(_ u64) arc.Arc[watcherdebug.NativeHandle] { return handle(11) }
+fn (mut h TestHost) write_file(_ u64, path &string, contents &string) ! {
+	assert *path == '/tmp/watcher.json'
+	if h.save_failure { return error('disk failed') }
+	h.saved = contents.clone()
+}
+fn (mut h TestHost) spawn_save(job watcherdebug.SaveJob) { h.saves << job }
+fn (mut h TestHost) finish_save(_ u64, error_message ?string) ! {
+	if error_message != none { h.finished << error_message.clone() } else { h.finished << '' }
+}
+fn (mut h TestHost) log_error(message &string) { h.logs << message.clone() }
+
+fn escape_editor() &arc.Arc[watcherdebug.NativeHandle] {
+ mut host := TestHost{}
+ owner := handle(1)
+ view := watcherdebug.new_view(handle(2), &owner, mut host)
+ return view.editor(.raw_events) // expected: cannot return a reference to local storage
+}
+fn main() { println(escape_editor().get().id) }

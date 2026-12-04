@@ -1,0 +1,9 @@
+module main
+import sync.arc
+import watcherdebug
+fn main() {
+ snapshot := watcherdebug.WatchSnapshot{events:[arc.new(watcherdebug.WatchDiagnosticEvent{operation:'owned'.to_owned()})]}
+ second := snapshot.clone()
+ assert snapshot.events[0].strong_count() == 2
+ assert second.events[0].get().operation == 'owned'
+}

@@ -1,0 +1,8 @@
+module main
+import projectcontent
+fn main() {
+	settings := projectcontent.LspSettingsMap{values: {'s': projectcontent.default_lsp_settings()}}
+	entries := settings.into_iter()
+	assert entries.len == 1
+	println(settings.to_json()) // expected: use of moved value
+}

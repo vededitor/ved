@@ -1,0 +1,8 @@
+module main
+import modelselector
+import sync.arc
+fn bad() &modelselector.Selector {
+    selector := arc.new(modelselector.Selector{id: 7})
+    return selector.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(bad().id) }

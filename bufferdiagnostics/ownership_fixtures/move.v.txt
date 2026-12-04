@@ -1,0 +1,8 @@
+module main
+import bufferdiagnostics
+fn consume(entry bufferdiagnostics.DiagnosticEntry) { println(entry.message) }
+fn main() {
+    entry := bufferdiagnostics.DiagnosticEntry{message: 'owned'.to_owned()}
+    consume(entry)
+    println(entry.message) // expected: use of moved value
+}

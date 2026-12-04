@@ -1,0 +1,8 @@
+module main
+import sync.arc
+import watcherdebug
+fn escape() &watcherdebug.WatchDiagnosticEvent {
+ owner := arc.new(watcherdebug.WatchDiagnosticEvent{operation:'owned'.to_owned()})
+ return owner.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().operation) }

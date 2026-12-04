@@ -1,0 +1,15 @@
+module main
+import projectcontent
+fn parsed() projectcontent.ProjectSettingsContent {
+	input := '{"lsp":{"owned":{"binary":{"path":"server"}}}}'.to_owned()
+	result := projectcontent.parse_json(&input)
+	copy := result.clone_value() or { panic('missing copy') }
+	assert copy.lsp.values.len == 1
+	return result.into_value() or { panic('missing result') }
+}
+fn main() {
+	settings := parsed()
+	copy := settings.clone()
+	assert copy.lsp.values['owned'].binary?.path? == 'server'
+	assert settings.lsp.values['owned'].binary?.path? == 'server'
+}

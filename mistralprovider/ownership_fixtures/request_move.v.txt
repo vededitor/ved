@@ -1,0 +1,8 @@
+module main
+import mistralprovider
+import googlecompletion as core
+fn main() {
+	request := core.LanguageModelRequest{}
+	_ := mistralprovider.into_mistral(request, mistralprovider.Model{name: 'model'.to_owned()}, none) or { panic(err) }
+	println(request.messages.len) // expected: use of moved value
+}

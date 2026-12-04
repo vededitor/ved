@@ -1,0 +1,9 @@
+module main
+import projectcontent
+fn main() {
+	input := '{"file_scan_depth":3}'.to_owned()
+	result := projectcontent.parse_json(&input)
+	settings := result.into_value() or { panic('settings unavailable') }
+	assert settings.worktree.file_scan_depth? == 3
+	println(result.issues.len) // expected: use of moved value
+}
