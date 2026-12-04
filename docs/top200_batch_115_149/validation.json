@@ -1,0 +1,1341 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_version": "V 0.5.2 23293ee",
+  "compiler_source_revision": "23293ee891d89a0355bf73c5c7255b38773e0be7",
+  "compiler_unmodified": true,
+  "toolchain": "docs/top200_batch_115_149/toolchain.json",
+  "source_manifest": "docs/top200_batch_115_149/source_manifest.json",
+  "source_audit": "docs/top200_batch_115_149/source_audit.json",
+  "scope": "All production declarations from ten previously untranslated ranked Rust sources at ranks <=150, plus source-local behavior and typed native/sibling boundaries; native editor integration remains separate.",
+  "results": [
+    {
+      "compiler_version": "V 0.5.2 23293ee",
+      "compiler_source_revision": "23293ee891d89a0355bf73c5c7255b38773e0be7",
+      "compiler_unmodified": true,
+      "module": "zedbootstrap",
+      "fingerprint": "07ad1081d42d6b2111510b3f6e0b03d30d33701026d3dced294af130c5850e2e",
+      "production": {
+        "command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+          "-ownership",
+          "-W",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-cc",
+          "gcc",
+          "-path",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/zedbootstrap/zedbootstrap.so",
+          "zedbootstrap"
+        ],
+        "exit_code": 0,
+        "passed": true
+      },
+      "behavior": [
+        {
+          "file": "zedbootstrap/behavior_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        }
+      ],
+      "ownership": [
+        {
+          "file": "zedbootstrap/ownership_fixtures/job_move.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              7,
+              "use of moved value"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/zedbootstrap/job_move.v",
+              "7",
+              "10",
+              "use of moved value: `spec`; move occurs because `spec` has type `zedbootstrap.JobSpec`, which does not implement `Copy`; value moved into function `zedbootstrap.new_task`; consider cloning the value"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "zedbootstrap/ownership_fixtures/positive.v.txt",
+          "exit_code": 0,
+          "expected_diagnostics": [],
+          "diagnostics": [],
+          "passed": true,
+          "native_compile_exit_code": 0,
+          "native_sanitizers": true,
+          "native_command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-cflags",
+            "-fsanitize=address,undefined -fno-omit-frame-pointer",
+            "-ldflags",
+            "-fsanitize=address,undefined",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/zedbootstrap/positive_positive",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/zedbootstrap/positive.v"
+          ],
+          "native_run_exit_code": 0
+        },
+        {
+          "file": "zedbootstrap/ownership_fixtures/service_escape.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              6,
+              "cannot return"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/zedbootstrap/service_escape.v",
+              "6",
+              "9",
+              "cannot return a reference to local storage `task`"
+            ]
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "behavior_groups": 14,
+      "negative_ownership_cases": 2,
+      "positive_ownership_controls": 1,
+      "log_sha256": {
+        "build/top200_batch_115_149/zedbootstrap/behavior_test_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/zedbootstrap/behavior_test_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/zedbootstrap/job_move.log": "331be545ce7fa059de200368475038efecfc525b7b4c64f748d56581fb266a30",
+        "build/top200_batch_115_149/zedbootstrap/positive.log": "3a7c83ad4e3be62bd2fb87094dbc72fe24dd3fdecc664adce30697248e4212d4",
+        "build/top200_batch_115_149/zedbootstrap/positive_native_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/zedbootstrap/positive_native_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/zedbootstrap/production.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/zedbootstrap/service_escape.log": "7c6ef78351afcee7756af9d328c843a820fa52ac7abfbd85110b6f154ee8444a"
+      },
+      "production_functions": 40,
+      "production_comments": 83
+    },
+    {
+      "compiler_version": "V 0.5.2 23293ee",
+      "compiler_source_revision": "23293ee891d89a0355bf73c5c7255b38773e0be7",
+      "compiler_unmodified": true,
+      "module": "vimcore",
+      "fingerprint": "27c07170acf0885368c15561fd54ce9a348b270dc6d74e3a9bd20564c33a1987",
+      "production": {
+        "command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+          "-ownership",
+          "-W",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-cc",
+          "gcc",
+          "-path",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/vimcore/vimcore.so",
+          "vimcore"
+        ],
+        "exit_code": 0,
+        "passed": true
+      },
+      "behavior": [
+        {
+          "file": "vimcore/behavior_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        }
+      ],
+      "ownership": [
+        {
+          "file": "vimcore/ownership_fixtures/request_move.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              11,
+              "use of moved value"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/vimcore/request_move.v",
+              "11",
+              "10",
+              "use of moved value: `request.text`; move occurs because `request.text` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "vimcore/ownership_fixtures/retained_owner.v.txt",
+          "exit_code": 0,
+          "expected_diagnostics": [],
+          "diagnostics": [],
+          "passed": true,
+          "native_compile_exit_code": 0,
+          "native_sanitizers": true,
+          "native_command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-cflags",
+            "-fsanitize=address,undefined -fno-omit-frame-pointer",
+            "-ldflags",
+            "-fsanitize=address,undefined",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/vimcore/retained_owner_positive",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/vimcore/retained_owner.v"
+          ],
+          "native_run_exit_code": 0
+        },
+        {
+          "file": "vimcore/ownership_fixtures/snapshot_escape.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              5,
+              "cannot return"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/vimcore/snapshot_escape.v",
+              "5",
+              "9",
+              "cannot return a reference to local storage `value`"
+            ]
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "behavior_groups": 17,
+      "negative_ownership_cases": 2,
+      "positive_ownership_controls": 1,
+      "log_sha256": {
+        "build/top200_batch_115_149/vimcore/behavior_test_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/vimcore/behavior_test_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/vimcore/production.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/vimcore/request_move.log": "63249701080c5f7932b811bd3de3978eb35251108ffb0c15692343a7a2a4b48f",
+        "build/top200_batch_115_149/vimcore/retained_owner.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/vimcore/retained_owner_native_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/vimcore/retained_owner_native_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/vimcore/snapshot_escape.log": "c91f6385ec43174976fd30f65cfc17e10e712c7974457312d47e28f77c609d93"
+      },
+      "production_functions": 58,
+      "production_comments": 151
+    },
+    {
+      "compiler_version": "V 0.5.2 23293ee",
+      "compiler_source_revision": "23293ee891d89a0355bf73c5c7255b38773e0be7",
+      "compiler_unmodified": true,
+      "module": "extensionhost",
+      "fingerprint": "e4d6cefd7678efb9895e042b76d67c307b39d4372f295363f974124962ad6c19",
+      "production": {
+        "command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+          "-ownership",
+          "-W",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-cc",
+          "gcc",
+          "-path",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/extensionhost/extensionhost.so",
+          "extensionhost"
+        ],
+        "exit_code": 0,
+        "passed": true
+      },
+      "behavior": [
+        {
+          "file": "extensionhost/behavior_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        }
+      ],
+      "ownership": [
+        {
+          "file": "extensionhost/ownership_fixtures/manifest_escape.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              5,
+              "cannot return"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/extensionhost/manifest_escape.v",
+              "5",
+              "9",
+              "cannot return a reference to local storage `manifest`"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "extensionhost/ownership_fixtures/request_move.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              10,
+              "use of moved value"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/extensionhost/request_move.v",
+              "10",
+              "10",
+              "use of moved value: `request.path`; move occurs because `request.path` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "extensionhost/ownership_fixtures/retained_service.v.txt",
+          "exit_code": 0,
+          "expected_diagnostics": [],
+          "diagnostics": [],
+          "passed": true,
+          "native_compile_exit_code": 0,
+          "native_sanitizers": true,
+          "native_command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-cflags",
+            "-fsanitize=address,undefined -fno-omit-frame-pointer",
+            "-ldflags",
+            "-fsanitize=address,undefined",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/extensionhost/retained_service_positive",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/extensionhost/retained_service.v"
+          ],
+          "native_run_exit_code": 0
+        }
+      ],
+      "passed": true,
+      "behavior_groups": 20,
+      "negative_ownership_cases": 2,
+      "positive_ownership_controls": 1,
+      "log_sha256": {
+        "build/top200_batch_115_149/extensionhost/behavior_test_compile.log": "128456dde7eb00f0983f29eed5d5a3c9a78771720f1e1f02b639a379a942cdd0",
+        "build/top200_batch_115_149/extensionhost/behavior_test_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/extensionhost/manifest_escape.log": "8f7c138ff7e48064419dfaebeefdd496c8b297d9c851cba2febbe43d32bc0fcd",
+        "build/top200_batch_115_149/extensionhost/production.log": "16bf5b29331e00ef7f607a10ff59f632b6fafd0a051b03676880fa8fc6296451",
+        "build/top200_batch_115_149/extensionhost/request_move.log": "d5aff05ca1807a7f4ee8643ab4b83c715c4ac29c8b4e307d1ef9e5a00a70cc61",
+        "build/top200_batch_115_149/extensionhost/retained_service.log": "018d79c145d058a8cac58a1ba42f4b4a1e351fba81568285fada1492d04a274b",
+        "build/top200_batch_115_149/extensionhost/retained_service_native_compile.log": "018d79c145d058a8cac58a1ba42f4b4a1e351fba81568285fada1492d04a274b",
+        "build/top200_batch_115_149/extensionhost/retained_service_native_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "production_functions": 53,
+      "production_comments": 50
+    },
+    {
+      "compiler_version": "V 0.5.2 23293ee",
+      "compiler_source_revision": "23293ee891d89a0355bf73c5c7255b38773e0be7",
+      "compiler_unmodified": true,
+      "module": "notebookui",
+      "fingerprint": "1ddedccb76f2c019dd3f2117cec58a3e1c5ae072332f762038065865879d15ae",
+      "production": {
+        "command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+          "-ownership",
+          "-W",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-cc",
+          "gcc",
+          "-path",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/notebookui/notebookui.so",
+          "notebookui"
+        ],
+        "exit_code": 0,
+        "passed": true
+      },
+      "behavior": [
+        {
+          "file": "notebookui/behavior_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        }
+      ],
+      "ownership": [
+        {
+          "file": "notebookui/ownership_fixtures/editor_escape.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              6,
+              "cannot return"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/notebookui/editor_escape.v",
+              "6",
+              "12",
+              "cannot return a reference to local storage `editor`"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "notebookui/ownership_fixtures/handle_move.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              6,
+              "use of moved value"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/notebookui/handle_move.v",
+              "6",
+              "13",
+              "use of moved value: `handle`; move occurs because `handle` has type `notebookui.Handle`, which does not implement `Copy`; value moved to `moved`; consider cloning the value"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "notebookui/ownership_fixtures/item_escape.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              5,
+              "cannot return"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/notebookui/item_escape.v",
+              "5",
+              "12",
+              "cannot return a reference to local storage `item`"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "notebookui/ownership_fixtures/positive.v.txt",
+          "exit_code": 0,
+          "expected_diagnostics": [],
+          "diagnostics": [],
+          "passed": true,
+          "native_compile_exit_code": 0,
+          "native_sanitizers": true,
+          "native_command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-cflags",
+            "-fsanitize=address,undefined -fno-omit-frame-pointer",
+            "-ldflags",
+            "-fsanitize=address,undefined",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/notebookui/positive_positive",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/notebookui/positive.v"
+          ],
+          "native_run_exit_code": 0
+        }
+      ],
+      "passed": true,
+      "behavior_groups": 11,
+      "negative_ownership_cases": 3,
+      "positive_ownership_controls": 1,
+      "log_sha256": {
+        "build/top200_batch_115_149/notebookui/behavior_review_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/notebookui/behavior_review_run.log": "d958f49c6eec33470aa8c99d769a206de8be69e02d2ea3a57e44a529ba28cdf9",
+        "build/top200_batch_115_149/notebookui/behavior_test_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/notebookui/behavior_test_run.log": "d958f49c6eec33470aa8c99d769a206de8be69e02d2ea3a57e44a529ba28cdf9",
+        "build/top200_batch_115_149/notebookui/double_free_trace.log": "12bf9fe478f59921c5c35ccaba5a8b563feba4eaef7624c290f5be447aed9824",
+        "build/top200_batch_115_149/notebookui/editor_escape.log": "8d197af3a6dd247592de0c6819f8d7168a28e4f6111ba70cfb3e3628468a9eaa",
+        "build/top200_batch_115_149/notebookui/handle_move.log": "c2b564e4ea6c53c0bfb7df9027e82fd556a79886239b65262da58d7eeda7da84",
+        "build/top200_batch_115_149/notebookui/item_escape.log": "74468e7fc3d5438156b46ef24c22b618d3fe0f67ae2863db012c9b1fb6b220fb",
+        "build/top200_batch_115_149/notebookui/positive.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/notebookui/positive_native_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/notebookui/positive_native_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/notebookui/production.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "production_functions": 78,
+      "production_comments": 74
+    },
+    {
+      "compiler_version": "V 0.5.2 23293ee",
+      "compiler_source_revision": "23293ee891d89a0355bf73c5c7255b38773e0be7",
+      "compiler_unmodified": true,
+      "module": "editpredictionbutton",
+      "fingerprint": "215d97e3373b7527d8c3046dd1659d0f3073c7ce251fa6d20478e5951c1ba164",
+      "production": {
+        "command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+          "-ownership",
+          "-W",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-cc",
+          "gcc",
+          "-path",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/editpredictionbutton/editpredictionbutton.so",
+          "editpredictionbutton"
+        ],
+        "exit_code": 0,
+        "passed": true
+      },
+      "behavior": [
+        {
+          "file": "editpredictionbutton/behavior_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        }
+      ],
+      "ownership": [
+        {
+          "file": "editpredictionbutton/ownership_fixtures/label_escape.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              7,
+              "cannot return"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/editpredictionbutton/label_escape.v",
+              "7",
+              "9",
+              "cannot return a reference to local storage `button`"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "editpredictionbutton/ownership_fixtures/menu_move.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              7,
+              "use of moved value"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/editpredictionbutton/menu_move.v",
+              "7",
+              "10",
+              "use of moved value: `item`; move occurs because `item` has type `editpredictionbutton.MenuItem`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "editpredictionbutton/ownership_fixtures/positive.v.txt",
+          "exit_code": 0,
+          "expected_diagnostics": [],
+          "diagnostics": [],
+          "passed": true,
+          "native_compile_exit_code": 0,
+          "native_sanitizers": true,
+          "native_command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-cflags",
+            "-fsanitize=address,undefined -fno-omit-frame-pointer",
+            "-ldflags",
+            "-fsanitize=address,undefined",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/editpredictionbutton/positive_positive",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/editpredictionbutton/positive.v"
+          ],
+          "native_run_exit_code": 0
+        }
+      ],
+      "passed": true,
+      "behavior_groups": 8,
+      "negative_ownership_cases": 2,
+      "positive_ownership_controls": 1,
+      "log_sha256": {
+        "build/top200_batch_115_149/editpredictionbutton/behavior_test_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/editpredictionbutton/behavior_test_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/editpredictionbutton/label_escape.log": "f09bf5eb19c47ae149cb4105625100ed34c5c9db74758bf07443cd02acdbef5b",
+        "build/top200_batch_115_149/editpredictionbutton/menu_move.log": "b676983cf73b3ea14669b8245a9903c3895031e4ec8414fe9a3f301af960a3c8",
+        "build/top200_batch_115_149/editpredictionbutton/positive.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/editpredictionbutton/positive_native_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/editpredictionbutton/positive_native_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/editpredictionbutton/production.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "production_functions": 24,
+      "production_comments": 4
+    },
+    {
+      "compiler_version": "V 0.5.2 23293ee",
+      "compiler_source_revision": "23293ee891d89a0355bf73c5c7255b38773e0be7",
+      "compiler_unmodified": true,
+      "module": "agentdiff",
+      "fingerprint": "9ccf21d931586f1b9550155d05df3fd0201e8276f1d79f352ceedaf1cd5989c6",
+      "production": {
+        "command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+          "-ownership",
+          "-W",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-cc",
+          "gcc",
+          "-path",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/agentdiff/agentdiff.so",
+          "agentdiff"
+        ],
+        "exit_code": 0,
+        "passed": true
+      },
+      "behavior": [
+        {
+          "file": "agentdiff/behavior_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        }
+      ],
+      "ownership": [
+        {
+          "file": "agentdiff/ownership_fixtures/buffer_move.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              6,
+              "use of moved value"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/agentdiff/buffer_move.v",
+              "6",
+              "10",
+              "use of moved value: `data.text`; move occurs because `data.text` has type `string`, which does not implement `Copy`; value moved into function `agentdiff.buffer`; consider cloning the value"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "agentdiff/ownership_fixtures/positive.v.txt",
+          "exit_code": 0,
+          "expected_diagnostics": [],
+          "diagnostics": [],
+          "passed": true,
+          "native_compile_exit_code": 0,
+          "native_sanitizers": true,
+          "native_command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-cflags",
+            "-fsanitize=address,undefined -fno-omit-frame-pointer",
+            "-ldflags",
+            "-fsanitize=address,undefined",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/agentdiff/positive_positive",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/agentdiff/positive.v"
+          ],
+          "native_run_exit_code": 0
+        },
+        {
+          "file": "agentdiff/ownership_fixtures/service_escape.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              8,
+              "cannot return"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/agentdiff/service_escape.v",
+              "8",
+              "9",
+              "cannot return a reference to local storage `pane`"
+            ]
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "behavior_groups": 9,
+      "negative_ownership_cases": 2,
+      "positive_ownership_controls": 1,
+      "log_sha256": {
+        "build/top200_batch_115_149/agentdiff/behavior_test_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/agentdiff/behavior_test_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/agentdiff/buffer_move.log": "fab286442ddf71f904ed9c37c8a849c0cb570d9a18d3dd1a8d65aceafe4a3b20",
+        "build/top200_batch_115_149/agentdiff/positive.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/agentdiff/positive_native_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/agentdiff/positive_native_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/agentdiff/production.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/agentdiff/service_escape.log": "4491e573b0972feaf7c677185d6e3694905b4ade43101e9de720fe838c3da74e"
+      },
+      "production_functions": 73,
+      "production_comments": 13
+    },
+    {
+      "compiler_version": "V 0.5.2 23293ee",
+      "compiler_source_revision": "23293ee891d89a0355bf73c5c7255b38773e0be7",
+      "compiler_unmodified": true,
+      "module": "codecontextmenus",
+      "fingerprint": "503c2189ef8e0024b76af72020e2846845cd239824a4a2b8ecf0482a29836dd4",
+      "production": {
+        "command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+          "-ownership",
+          "-W",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-cc",
+          "gcc",
+          "-path",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/codecontextmenus/codecontextmenus.so",
+          "codecontextmenus"
+        ],
+        "exit_code": 0,
+        "passed": true
+      },
+      "behavior": [
+        {
+          "file": "codecontextmenus/code_actions_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        },
+        {
+          "file": "codecontextmenus/completion_behavior_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        },
+        {
+          "file": "codecontextmenus/label_helpers_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        },
+        {
+          "file": "codecontextmenus/sort_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        }
+      ],
+      "ownership": [
+        {
+          "file": "codecontextmenus/ownership_fixtures/host_move.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              8,
+              "use of moved value"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/codecontextmenus/host_move.v",
+              "8",
+              "10",
+              "use of moved value: `host`; move occurs because `host` has type `arc.Arc[codecontextmenus.CompletionHost]`, which does not implement `Copy`; value moved into function `codecontextmenus.new_completions_menu`; consider cloning the value"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "codecontextmenus/ownership_fixtures/menu_escape.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              8,
+              "cannot return"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/codecontextmenus/menu_escape.v",
+              "8",
+              "9",
+              "cannot return a reference to local storage `menu`"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "codecontextmenus/ownership_fixtures/positive.v.txt",
+          "exit_code": 0,
+          "expected_diagnostics": [],
+          "diagnostics": [],
+          "passed": true,
+          "native_compile_exit_code": 0,
+          "native_sanitizers": true,
+          "native_command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-cflags",
+            "-fsanitize=address,undefined -fno-omit-frame-pointer",
+            "-ldflags",
+            "-fsanitize=address,undefined",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/codecontextmenus/positive_positive",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/codecontextmenus/positive.v"
+          ],
+          "native_run_exit_code": 0
+        }
+      ],
+      "passed": true,
+      "behavior_groups": 28,
+      "negative_ownership_cases": 2,
+      "positive_ownership_controls": 1,
+      "log_sha256": {
+        "build/top200_batch_115_149/codecontextmenus/code_actions_test_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/codecontextmenus/code_actions_test_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/codecontextmenus/completion_behavior_test_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/codecontextmenus/completion_behavior_test_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/codecontextmenus/host_move.log": "f86f2bc5adb920bf5925b571d36d7a4ddb5375fd47cd752489a64995fc212242",
+        "build/top200_batch_115_149/codecontextmenus/label_helpers_test_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/codecontextmenus/label_helpers_test_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/codecontextmenus/menu_escape.log": "770d7fee153d74b6bf4ce8363234fd87cd1d42b06e1f10b82c75a159616819f7",
+        "build/top200_batch_115_149/codecontextmenus/positive.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/codecontextmenus/positive_native_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/codecontextmenus/positive_native_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/codecontextmenus/production.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/codecontextmenus/sort_test_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/codecontextmenus/sort_test_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "production_functions": 66,
+      "production_comments": 80
+    },
+    {
+      "compiler_version": "V 0.5.2 23293ee",
+      "compiler_source_revision": "23293ee891d89a0355bf73c5c7255b38773e0be7",
+      "compiler_unmodified": true,
+      "module": "debuggerpanel",
+      "fingerprint": "fadbd2305a9d44611c11b1ff5a364add91c3f53fed028c2b6ec44758f3b3d84e",
+      "production": {
+        "command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+          "-ownership",
+          "-W",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-cc",
+          "gcc",
+          "-path",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/debuggerpanel/debuggerpanel.so",
+          "debuggerpanel"
+        ],
+        "exit_code": 0,
+        "passed": true
+      },
+      "behavior": [
+        {
+          "file": "debuggerpanel/behavior_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        }
+      ],
+      "ownership": [
+        {
+          "file": "debuggerpanel/ownership_fixtures/handle_move.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              6,
+              "use of moved value"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/debuggerpanel/handle_move.v",
+              "6",
+              "10",
+              "use of moved value: `handle`; move occurs because `handle` has type `debuggerpanel.Handle`, which does not implement `Copy`; value moved to `retained`; consider cloning the value"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "debuggerpanel/ownership_fixtures/positive.v.txt",
+          "exit_code": 0,
+          "expected_diagnostics": [],
+          "diagnostics": [],
+          "passed": true,
+          "native_compile_exit_code": 0,
+          "native_sanitizers": true,
+          "native_command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-cflags",
+            "-fsanitize=address,undefined -fno-omit-frame-pointer",
+            "-ldflags",
+            "-fsanitize=address,undefined",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/debuggerpanel/positive_positive",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/debuggerpanel/positive.v"
+          ],
+          "native_run_exit_code": 0
+        },
+        {
+          "file": "debuggerpanel/ownership_fixtures/project_escape.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              6,
+              "cannot return"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/debuggerpanel/project_escape.v",
+              "6",
+              "9",
+              "cannot return a reference to local storage `panel`"
+            ]
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "behavior_groups": 9,
+      "negative_ownership_cases": 2,
+      "positive_ownership_controls": 1,
+      "log_sha256": {
+        "build/top200_batch_115_149/debuggerpanel/behavior_review_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/debuggerpanel/behavior_review_run.log": "888dc7b21334c339cf3a72e2a1673633971a62c8b48423b11a3f10b5d318bd62",
+        "build/top200_batch_115_149/debuggerpanel/behavior_test_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/debuggerpanel/behavior_test_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/debuggerpanel/double_free_trace.log": "cf14b607149e63512ce0448a55d8abb855d8c7857bf03ffba4f11e4d74a4cb4d",
+        "build/top200_batch_115_149/debuggerpanel/early.log": "88e5b095aff580a8e1408786785409e0224d9f2f9b236d85da07cbd77aa8916c",
+        "build/top200_batch_115_149/debuggerpanel/handle_move.log": "e8307e47db25bce8f791acca8028627aef11da17848fb737bfd826087f4d6ec8",
+        "build/top200_batch_115_149/debuggerpanel/positive.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/debuggerpanel/positive_native_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/debuggerpanel/positive_native_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/debuggerpanel/production.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/debuggerpanel/project_escape.log": "c7438fe3f70ed6b9f16a7c64a1c2b1bf69aeada45eeef019b0a2bd44058c2a5f"
+      },
+      "production_functions": 54,
+      "production_comments": 8
+    },
+    {
+      "compiler_version": "V 0.5.2 23293ee",
+      "compiler_source_revision": "23293ee891d89a0355bf73c5c7255b38773e0be7",
+      "compiler_unmodified": true,
+      "module": "wrapmap",
+      "fingerprint": "c0f0eac4aed057e61966ca89c717754de10b1f2912e953d8621243696f64be0c",
+      "production": {
+        "command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+          "-ownership",
+          "-W",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-cc",
+          "gcc",
+          "-path",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/wrapmap/wrapmap.so",
+          "wrapmap"
+        ],
+        "exit_code": 0,
+        "passed": true
+      },
+      "behavior": [
+        {
+          "file": "wrapmap/behavior_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        }
+      ],
+      "ownership": [
+        {
+          "file": "wrapmap/ownership_fixtures/positive.v.txt",
+          "exit_code": 0,
+          "expected_diagnostics": [],
+          "diagnostics": [],
+          "passed": true,
+          "native_compile_exit_code": 0,
+          "native_sanitizers": true,
+          "native_command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-cflags",
+            "-fsanitize=address,undefined -fno-omit-frame-pointer",
+            "-ldflags",
+            "-fsanitize=address,undefined",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/wrapmap/positive_positive",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/wrapmap/positive.v"
+          ],
+          "native_run_exit_code": 0
+        },
+        {
+          "file": "wrapmap/ownership_fixtures/snapshot_move.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              6,
+              "use of moved value"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/wrapmap/snapshot_move.v",
+              "6",
+              "10",
+              "use of moved value: `tab`; move occurs because `tab` has type `wrapmap.TabSnapshot`, which does not implement `Copy`; value moved into function `wrapmap.new_snapshot`; consider cloning the value"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "wrapmap/ownership_fixtures/text_escape.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              5,
+              "cannot return"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/wrapmap/text_escape.v",
+              "5",
+              "9",
+              "cannot return a reference to local storage `tab`"
+            ]
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "behavior_groups": 11,
+      "negative_ownership_cases": 2,
+      "positive_ownership_controls": 1,
+      "log_sha256": {
+        "build/top200_batch_115_149/wrapmap/behavior_test_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/wrapmap/behavior_test_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/wrapmap/positive.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/wrapmap/positive_native_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/wrapmap/positive_native_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/wrapmap/production.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/wrapmap/snapshot_move.log": "de56ce17d1c5ac2fb8acfe84fde1075bce470dd8feb28d7e2b2a8c0f0dfd2a2c",
+        "build/top200_batch_115_149/wrapmap/text_escape.log": "82ae274fbcd1632cb4500bf6f646b2138f484bf93d75c194397c89e5a2cc25e8"
+      },
+      "production_functions": 61,
+      "production_comments": 32
+    },
+    {
+      "compiler_version": "V 0.5.2 23293ee",
+      "compiler_source_revision": "23293ee891d89a0355bf73c5c7255b38773e0be7",
+      "compiler_unmodified": true,
+      "module": "inlineassistant",
+      "fingerprint": "203fc9d09cdc2772e0267caf2c40d16544797c5fbe4f8a861e3db83e05ae16d9",
+      "production": {
+        "command": [
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+          "-ownership",
+          "-W",
+          "-gc",
+          "none",
+          "-no-parallel",
+          "-cc",
+          "gcc",
+          "-path",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/inlineassistant/inlineassistant.so",
+          "inlineassistant"
+        ],
+        "exit_code": 0,
+        "passed": true
+      },
+      "behavior": [
+        {
+          "file": "inlineassistant/behavior_test.v",
+          "compile_exit_code": 0,
+          "sanitizers": true,
+          "passed": true,
+          "run_exit_code": 0
+        }
+      ],
+      "ownership": [
+        {
+          "file": "inlineassistant/ownership_fixtures/positive.v.txt",
+          "exit_code": 0,
+          "expected_diagnostics": [],
+          "diagnostics": [],
+          "passed": true,
+          "native_compile_exit_code": 0,
+          "native_sanitizers": true,
+          "native_command": [
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+            "-ownership",
+            "-W",
+            "-gc",
+            "none",
+            "-no-parallel",
+            "-cc",
+            "gcc",
+            "-path",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+            "-cflags",
+            "-fsanitize=address,undefined -fno-omit-frame-pointer",
+            "-ldflags",
+            "-fsanitize=address,undefined",
+            "-o",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/inlineassistant/positive_positive",
+            "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/inlineassistant/positive.v"
+          ],
+          "native_run_exit_code": 0
+        },
+        {
+          "file": "inlineassistant/ownership_fixtures/resource_move.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              8,
+              "use of moved value"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/inlineassistant/resource_move.v",
+              "8",
+              "10",
+              "use of moved value: `fs`; move occurs because `fs` has type `arc.Arc[inlineassistant.Resource]`, which does not implement `Copy`; value moved into function `inlineassistant.new_assistant`; consider cloning the value"
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "file": "inlineassistant/ownership_fixtures/service_escape.v.txt",
+          "exit_code": 1,
+          "expected_diagnostics": [
+            [
+              6,
+              "cannot return"
+            ]
+          ],
+          "diagnostics": [
+            [
+              "build/top200_batch_115_149/inlineassistant/service_escape.v",
+              "6",
+              "9",
+              "cannot return a reference to local storage `owner`"
+            ]
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "behavior_groups": 13,
+      "negative_ownership_cases": 2,
+      "positive_ownership_controls": 1,
+      "log_sha256": {
+        "build/top200_batch_115_149/inlineassistant/behavior_test_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/inlineassistant/behavior_test_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/inlineassistant/positive.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/inlineassistant/positive_native_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/inlineassistant/positive_native_run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/inlineassistant/production.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/top200_batch_115_149/inlineassistant/resource_move.log": "33c834f6b8fe57371415d88d954f7bc436379a5586a3fd7167074596cba769a9",
+        "build/top200_batch_115_149/inlineassistant/service_escape.log": "9adbf45d046870c161e552ed309747366902905462b91cf09b1a7b760d2af462"
+      },
+      "production_functions": 37,
+      "production_comments": 12
+    }
+  ],
+  "combined": {
+    "source": "examples/top200_batch_115_149/main.v",
+    "command": [
+      "/workspace/scratch/b4ce3ed7f57a/zed.v/build/toolchain/v/v",
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-path",
+      "/workspace/scratch/b4ce3ed7f57a/zed.v|@vlib|@vmodules",
+      "-no-skip-unused",
+      "-g",
+      "-cflags",
+      "-pipe -fsanitize=address,undefined -fno-omit-frame-pointer",
+      "-ldflags",
+      "-fsanitize=address,undefined",
+      "-o",
+      "/workspace/scratch/b4ce3ed7f57a/zed.v/build/top200_batch_115_149/combined/combined_asan",
+      "/workspace/scratch/b4ce3ed7f57a/zed.v/examples/top200_batch_115_149/main.v"
+    ],
+    "source_sha256": "c5bbd19feba56a03a1dd7c9f409a2bdb64e45f97271f0935f0d628b42f532f9c",
+    "module_fingerprints": {
+      "zedbootstrap": "07ad1081d42d6b2111510b3f6e0b03d30d33701026d3dced294af130c5850e2e",
+      "vimcore": "27c07170acf0885368c15561fd54ce9a348b270dc6d74e3a9bd20564c33a1987",
+      "extensionhost": "e4d6cefd7678efb9895e042b76d67c307b39d4372f295363f974124962ad6c19",
+      "notebookui": "1ddedccb76f2c019dd3f2117cec58a3e1c5ae072332f762038065865879d15ae",
+      "editpredictionbutton": "215d97e3373b7527d8c3046dd1659d0f3073c7ce251fa6d20478e5951c1ba164",
+      "agentdiff": "9ccf21d931586f1b9550155d05df3fd0201e8276f1d79f352ceedaf1cd5989c6",
+      "codecontextmenus": "503c2189ef8e0024b76af72020e2846845cd239824a4a2b8ecf0482a29836dd4",
+      "debuggerpanel": "fadbd2305a9d44611c11b1ff5a364add91c3f53fed028c2b6ec44758f3b3d84e",
+      "wrapmap": "c0f0eac4aed057e61966ca89c717754de10b1f2912e953d8621243696f64be0c",
+      "inlineassistant": "203fc9d09cdc2772e0267caf2c40d16544797c5fbe4f8a861e3db83e05ae16d9"
+    },
+    "compile_exit_code": 0,
+    "sanitizers": true,
+    "leak_detection": false,
+    "passed": true,
+    "run_exit_code": 0
+  },
+  "totals": {
+    "production_functions": 544,
+    "production_comments": 507,
+    "behavior_groups": 140,
+    "negative_ownership_cases": 21,
+    "positive_ownership_controls": 10
+  },
+  "sanitizers": {
+    "address": true,
+    "undefined_behavior": true,
+    "leak_detection": false
+  },
+  "passed": true
+}

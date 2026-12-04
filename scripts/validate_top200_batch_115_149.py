@@ -152,8 +152,10 @@ def validate_combined(compiler: str, env: dict[str, str], sanitize: bool,
     binary = destination / ("combined_asan" if sanitize else "combined")
     flags = ["-ownership", "-W", "-gc", "none", "-no-parallel", "-cc", "gcc",
              "-path", f"{ROOT}|@vlib|@vmodules", "-no-skip-unused"]
+    # Stream GCC assembly to the assembler: all ten modules with debug and
+    # sanitizers otherwise need a large temporary assembly file.
     if sanitize:
-        flags += ["-g", "-cflags", "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        flags += ["-g", "-cflags", "-pipe -fsanitize=address,undefined -fno-omit-frame-pointer",
                   "-ldflags", "-fsanitize=address,undefined"]
     command = [compiler, *flags, "-o", str(binary), str(source)]
     code, output = run_command(command, destination / "compile.log", env)

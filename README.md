@@ -1,8 +1,63 @@
 # Zed source files in V
 
-V translations using ownership mode for the production code in **172 Zed Rust source files**. The [coverage ledger](docs/top200_after150_batch3_coverage.json) records each counted rank from `top 200.txt`. The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
+V translations using ownership mode for the production code in **186 Zed Rust source files**. The [coverage ledger](docs/top200_batch_115_149/coverage.json) records each counted rank from `top 200.txt`. The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
 
-[top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **172 of 200 files (86.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+[top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **186 of 200 files (93.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+
+
+## Ten selected translations from ranks 115–149
+
+Ten previously untranslated files within the first 150 ranks add **544 production
+functions and 507 production comment entries**. Parallel translation and independent
+source/ownership review used Zed revision
+`1ee5d079e0c70319134f3579db345be210b808bb`; completed modules were pushed incrementally
+to `main`. All ten source crates use GPL-3.0-or-later.
+
+| Rank | Rust source | V module and guide | Functions | Comments | Behavior groups | Negative / positive ownership |
+| ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 115 | `crates/zed/src/main.rs` | [`zedbootstrap`](docs/zedbootstrap_adapters.md) | 40 | 83 | 14 | 2 / 1 |
+| 116 | `crates/vim/src/vim.rs` | [`vimcore`](docs/vimcore_adapters.md) | 58 | 151 | 17 | 2 / 1 |
+| 120 | `crates/extension_host/src/extension_host.rs` | [`extensionhost`](docs/extensionhost_adapters.md) | 53 | 50 | 20 | 2 / 1 |
+| 123 | `crates/repl/src/notebook/notebook_ui.rs` | [`notebookui`](docs/notebookui_adapters.md) | 78 | 74 | 11 | 3 / 1 |
+| 127 | `crates/edit_prediction_ui/src/edit_prediction_button.rs` | [`editpredictionbutton`](docs/editpredictionbutton_adapters.md) | 24 | 4 | 8 | 2 / 1 |
+| 133 | `crates/agent_ui/src/agent_diff.rs` | [`agentdiff`](docs/agentdiff_adapters.md) | 73 | 13 | 9 | 2 / 1 |
+| 139 | `crates/editor/src/code_context_menus.rs` | [`codecontextmenus`](docs/codecontextmenus_adapters.md) | 66 | 80 | 28 | 2 / 1 |
+| 140 | `crates/debugger_ui/src/debugger_panel.rs` | [`debuggerpanel`](docs/debuggerpanel_adapters.md) | 54 | 8 | 9 | 2 / 1 |
+| 145 | `crates/editor/src/display_map/wrap_map.rs` | [`wrapmap`](docs/wrapmap_adapters.md) | 61 | 32 | 11 | 2 / 1 |
+| 149 | `crates/agent_ui/src/inline_assistant.rs` | [`inlineassistant`](docs/inlineassistant_adapters.md) | 37 | 12 | 13 | 2 / 1 |
+
+The [source manifest](docs/top200_batch_115_149/source_manifest.json),
+[source audit](docs/top200_batch_115_149/source_audit.json),
+[batch report](docs/top200_batch_115_149/validation.md) and
+[validation record](docs/top200_batch_115_149/validation.json) record exact source
+coverage, adapter contracts, tested fingerprints and compiler flags. All production
+declarations build with `-ownership -W -gc none -no-skip-unused` and GCC using
+unmodified V 0.5.2 revision `23293ee891d89a0355bf73c5c7255b38773e0be7`.
+**140 behavior groups, 21 ownership rejection fixtures
+and 10 native positive controls pass.** Behavior, positive controls
+and the [combined executable](examples/top200_batch_115_149/main.v) run under both
+ASan and UBSan. General leak detection is disabled; exact native-release and Arc
+counts check documented resource lifetimes, cancellation and error cleanup.
+
+Real owning requests/tasks, Arc/Weak captures, lifetime-bound borrows and concrete
+destructors preserve Rust ownership relationships. Named reply cleanup and safe
+optional-owner accessors accommodate current compiler limitations without compiler
+patches. Typed missing-service adapters return explicit unavailable errors; native
+GPUI/editor/platform integration remains required.
+
+Reproduce with the latest unmodified compiler:
+
+```sh
+bash scripts/update_v.sh
+export V_COMPILER="$PWD/build/toolchain/v/v"
+python3 scripts/audit_top200_batch_115_149.py /path/to/pinned/zed
+python3 scripts/validate_top200_batch_115_149.py --sanitizers
+```
+
+The [coverage snapshot](docs/top200_batch_115_149/coverage.json) records
+**186 of 200 sources (93.0%)** at reviewed remote
+revision `dc3fac8d58b11d1cac5bc6f096b3c0ca3f7d9c1b`, preserving prior snapshots and excluding unfinished
+reservations.
 
 ## Third ownership batch after rank 150
 
