@@ -1,0 +1,48 @@
+name: Top400 batch 2 ownership
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'writefiletool/**'
+      - 'streamingfuzzymatcher/**'
+      - 'tasktemplate/**'
+      - 'outlinepicker/**'
+      - 'gpuikeymap/**'
+      - 'boundstree/**'
+      - 'editstreamparser/**'
+      - 'listdirectorytool/**'
+      - 'timeformat/**'
+      - 'streamingdiff/**'
+      - 'docs/*_translation.json'
+      - 'docs/top400_batch2_selection.json'
+      - 'scripts/validate_top400_batch2.py'
+      - '.github/workflows/top400-batch2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: top400-batch2-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+      TMPDIR: ${{ github.workspace }}/build/tmp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build latest unmodified V
+        run: |
+          mkdir -p build/tmp
+          bash scripts/update_v.sh
+      - name: Audit sources and compile with ownership
+        run: python3 scripts/validate_top400_batch2.py
+      - name: Retain exact compiler diagnostics and validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: top400-batch2-validation
+          path: |
+            build/top400_batch2/**/*.log
+            build/top400_batch2/validation.json

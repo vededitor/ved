@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Audit and compile the second top400 batch with unmodified latest V."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import urllib.request
+from source_inventory import inventory
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "build/top400_batch2"
+
+def run(command, log):
+    result = subprocess.run([str(arg) for arg in command], cwd=ROOT,
+                            env=os.environ.copy(), text=True, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT)
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.write_text(result.stdout)
+    print(result.stdout, end="", flush=True)
+    return result.returncode, result.stdout
+
+def audit(row, revision):
+    module = row["module"]
+    spec = json.loads((ROOT / "docs" / f"{module}_translation.json").read_text())
+    assert spec["rank"] == row["rank"]
+    assert spec["source_path"] == row["source_path"]
+    assert spec["source_revision"] == revision
+    assert spec["source_blob"] == row["source_blob"]
+    source = OUT / "source" / row["source_path"]
+    source.parent.mkdir(parents=True, exist_ok=True)
+    raw = urllib.request.urlopen(
+        f"https://raw.githubusercontent.com/zed-industries/zed/{revision}/{row['source_path']}",
+        timeout=60).read()
+    source.write_bytes(raw)
+    blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+    assert blob == row["source_blob"], (module, "source identity")
+    assert len(raw) == row["source_bytes"]
+    actual = inventory(source, True, True, True, True)
+    expected = {(f["source_line"], f["rust_name"]) for f in actual["functions"] if not f["test_only"]}
+    entries = spec["functions"]
+    recorded = {(f["source_line"], f["rust"]) for f in entries}
+    assert len(recorded) == len(entries), (module, "duplicate mapping")
+    assert expected == recorded, (module, "function coverage", sorted(expected-recorded), sorted(recorded-expected))
+    selected = {n for first, last in spec["production_ranges"] for n in range(first, last+1)}
+    for entry in entries:
+        assert entry["source_line"] in selected
+        for target in [entry, *entry.get("additional_targets", [])]:
+            assert not target["file"].endswith("_test.v")
+            code = (ROOT / target["file"]).read_text()
+            for symbol in target["symbols"]:
+                name = symbol.rsplit(".", 1)[-1]
+                pattern = r"\bfn\s+(?:\([^)]*\)\s*)?(?:\w+\.)?" + re.escape(name) + r"(?:\[|\s*\()"
+                assert re.search(pattern, code), (module, "missing V function", symbol)
+    comments = {(c["line"], c["text"]) for c in actual["comments"]}
+    recorded_comments = {(c["source_line"], c["text"]) for c in spec["comments"]}
+    assert comments == recorded_comments, (module, "comment coverage", sorted(comments-recorded_comments), sorted(recorded_comments-comments))
+    corpus = "\n".join(p.read_text() for p in (ROOT / module).glob("*.v") if not p.name.endswith("_test.v"))
+    for line, comment in comments:
+        for text in comment.splitlines():
+            assert text.strip() in corpus, (module, "missing source comment", line)
+    return {"functions": len(entries), "comments": len(comments), "source_blob": blob}
+
+def validate(row, revision, compiler):
+    module = row["module"]
+    out = OUT / module
+    out.mkdir(parents=True, exist_ok=True)
+    result = {"module": module, "rank": row["rank"], "passed": False, "checks": []}
+    try:
+        result["audit"] = audit(row, revision)
+        print(f"{module}: source and comment audit passed", flush=True)
+        flags = [compiler, "-ownership", "-enable-globals", "-no-parallel", "-cc", "gcc",
+                 "-gc", "none", "-nocache", "-path", f"{ROOT}|@vlib|@vmodules"]
+        code, _ = run(flags + ["-no-skip-unused", "-shared", "-o", out / f"lib{module}.so", module], out / "build.log")
+        result["checks"].append({"name": "all_production_declarations", "passed": code == 0})
+        if code:
+            return result
+        tests = sorted((ROOT / module).glob("*_test.v"))
+        assert tests, (module, "missing behavior tests")
+        for test in tests:
+            executable = out / test.stem
+            code, _ = run(flags + ["-o", executable, test], out / f"{test.stem}_compile.log")
+            if code == 0:
+                code, _ = run([executable], out / f"{test.stem}_run.log")
+            result["checks"].append({"name": test.name, "passed": code == 0})
+        fixtures = sorted((ROOT / module / "ownership_fixtures").glob("*.v.txt"))
+        assert fixtures, (module, "missing ownership fixtures")
+        for fixture in fixtures:
+            source = out / fixture.name.removesuffix(".txt")
+            source.write_text(fixture.read_text())
+            executable = source.with_suffix("")
+            code, output = run(flags + ["-o", executable, source], out / f"{source.stem}.log")
+            if fixture.name.endswith("_positive.v.txt"):
+                passed = code == 0
+                if passed:
+                    code, _ = run([executable], out / f"{source.stem}_run.log")
+                    passed = code == 0
+            else:
+                expected = re.search(r"(?m)^// expect-error: (.+)$", fixture.read_text())
+                assert expected, (module, "missing expected diagnostic", fixture.name)
+                passed = code != 0 and expected[1] in output
+            result["checks"].append({"name": fixture.name, "passed": passed})
+        result["passed"] = all(check["passed"] for check in result["checks"])
+    except Exception as exc:
+        result["error"] = repr(exc)
+        print(f"{module}: {exc!r}", flush=True)
+    return result
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--module", action="append", default=[])
+    parser.add_argument("--require-complete", action="store_true")
+    args = parser.parse_args()
+    manifest = json.loads((ROOT / "docs/top400_batch2_selection.json").read_text())
+    OUT.mkdir(parents=True, exist_ok=True)
+    temp = ROOT / "build/tmp"
+    temp.mkdir(parents=True, exist_ok=True)
+    os.environ["TMPDIR"] = str(temp)
+    compiler = Path(os.environ.get("V_COMPILER", str(ROOT / "build/toolchain/v/v"))).resolve()
+    version = subprocess.check_output([str(compiler), "-version"], text=True).strip()
+    revision = subprocess.check_output(["git", "-C", str(compiler.parent), "rev-parse", "HEAD"], text=True).strip()
+    report = {"compiler_version": version, "compiler_revision": revision,
+              "source_revision": manifest["source_revision"],
+              "modules": [], "pending": []}
+    for row in manifest["modules"]:
+        if args.module and row["module"] not in args.module:
+            continue
+        if not (ROOT / "docs" / f"{row['module']}_translation.json").exists():
+            report["pending"].append(row["module"])
+            print(f"{row['module']}: pending translation", flush=True)
+            continue
+        report["modules"].append(validate(row, manifest["source_revision"], compiler))
+    report["passed"] = all(m["passed"] for m in report["modules"]) and not (args.require_complete and report["pending"])
+    (OUT / "validation.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps(report, indent=2), flush=True)
+    return 0 if report["passed"] else 1
+
+if __name__ == "__main__":
+    sys.exit(main())
