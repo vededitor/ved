@@ -1,0 +1,10 @@
+module main
+import devcontainerjson
+fn main() {
+ text := '{"image":"base"}'.to_owned()
+ value := devcontainerjson.deserialize_devcontainer_json_to_value(&text) or { panic(err) }
+ config := devcontainerjson.deserialize_devcontainer_json_from_value(devcontainerjson.clone_json(&value)) or { panic(err) }
+ println(config.build_type().kind)
+ println(value)
+ println(text)
+}
