@@ -1,0 +1,33 @@
+# Thread worktree archive translation
+
+`threadworktreearchive` translates rank 208, `crates/agent_ui/src/thread_worktree_archive.rs`, from Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`, blob `006c7f33c9cf7380967b539768ba31b2482e7ab5`. The production range is lines 1–957; the trailing inline tests are excluded. All 17 production functions and 200 actual comment tokens are mapped in [threadworktreearchive_translation.json](threadworktreearchive_translation.json). The original comments, including the detailed planning, deletion and restoration guarantees, are preserved in `source_comments.v`.
+
+## Implemented workflow
+
+Planning scans every requested workspace, compares remote connection identities, finds all projects exposing the requested root, then selects a linked repository with a main-worktree path. It reads the global worktree-directory setting, applies the native path-prefix check, and requires the created-worktree registry timestamp. The plan retains every affected project and the worktree repository before workspace teardown.
+
+Removal verifies the repository metadata creation time before detaching anything. A missing directory is allowed; a changed creation time removes the stale registry record and refuses deletion; a read error leaves the record intact. It starts every release wait before awaiting them, logs release-wait failures, opens the main repository, and requests forced Git worktree removal. A removal/open failure re-adds the worktree to every affected project. Only successful removal forgets the registry record.
+
+Repository discovery searches live workspaces with the matching remote identity first. The fallback obtains app state, verifies a remote connection is active when needed, connects through the pool, creates a local or remote temporary project, creates its worktree, waits for initial scanning, resolves the repository and awaits its barrier. The project remains owned until the repository operation completes.
+
+Persistence reads HEAD, creates detached staged/unstaged checkpoints, records their paths, branch and hashes, links every thread referencing the path, and creates the main-repository archive ref. Failed linkage attempts delete the DB record. Archive-ref failure remains fatal, preserving the source's protection against Git garbage collection. Persistence rollback deletes the ref and DB record without resetting branches.
+
+Restoration distinguishes an existing directory from a newly created worktree. It repairs existing invalid worktree metadata, or creates a detached worktree at the recorded original commit. It attempts the original branch, recreates a missing branch, and detects moved branch HEADs before attempting a detached checkout of the original commit. Warning-only branch failures remain nonfatal. Checkpoint restoration failures delete only a newly created worktree. A successful newly created worktree is registered again as Zed-created.
+
+Thread cleanup fetches associated rows, unlinks the thread, checks each remaining reference and deletes only unreferenced archive refs/records. The local code retains all early-return, logging, best-effort cleanup and remote-identity decisions.
+
+## Native adapters and asynchronous ownership
+
+`Host` supplies typed adapters for imported GPUI entities/windows, project and GitStore snapshots, native path semantics, global settings, created-worktree registry, app state, connection pools, native project constructors, filesystem metadata, Git operations and the metadata database. `Operation` and `Request` describe individual imported calls with explicit paths, branch/hash strings, remote options, IDs and record fields. The adapter does not receive an opaque archive/restore instruction: the workflow and every decision remain local V code.
+
+`Host.begin` starts one native operation and returns its unique cancellation resource. `NativeFuture` retains the context and any entity required by that operation. `await_native` consumes the future and uses `Host.await_reply` as the native executor integration point. A canceled receiver and an operation error are distinct `Reply` fields, allowing the translated cancellation/context messages and warning-only branches to match the Rust source. A real application must provide an executor-compatible await bridge; the fixture completes requests deterministically. This package does not claim to implement GPUI's executor, Git, SQLite, SSH, or a live archive operation by itself.
+
+`Entity` and `Context` use real `sync.arc.Arc` ownership with explicit concrete `Drop`. `RootPlan` clones retain the same entity resources. `RepositoryProject` is a concrete owned pair, so a repository and its supporting temporary project have one clear return owner. The consumed removal plan and received native results also have concrete Arc-backed scope owners (`RootOwner` and `Response`) across fallible branches. These owners release their payloads exactly once; they do not suppress destruction or leak native state. `Entity.resource['a]`, `Context.host['a]` and `Response.get['a]` return actual lifetime-bound borrows.
+
+Required missing services fail explicitly; they do not issue filesystem or Git commands. Native adapters must preserve the requested force/visibility flags, complete or cancel each future once, destroy captured payloads on cancellation, and keep their returned entities valid. Paths are passed as native path strings and the adapter supplies `Path::starts_with` semantics; database strings should use the source platform's lossy path conversion when native paths are not UTF-8.
+
+## Validation
+
+The manifest records the unmodified compiler revision, all exact commands, logs, exit statuses and validated source hashes. Full production compilation includes `-ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared`.
+
+Fourteen focused groups exercise managed-directory and registry guards, remote filtering and workspace deduplication, creation-time refusal/cancellation, all-project release ordering, deletion rollback, live and temporary repository ownership, remote disconnection and missing handles, staged/unstaged persistence and GC refs, link rollback, restoration and moved/missing branches, reference-sensitive cleanup, and cancellation before a native future is awaited. Every allocated native token must be released exactly once, temporary projects must be gone after their last owner, and a pending future must retain its native subject/context until canceled or completed. The same groups run normally and with AddressSanitizer plus UndefinedBehaviorSanitizer; leak detection is disabled for external V standard-library allocations while explicit native-token assertions verify this translation's resources.

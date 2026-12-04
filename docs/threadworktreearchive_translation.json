@@ -1,0 +1,1098 @@
+{
+  "rank": 208,
+  "module": "threadworktreearchive",
+  "source_path": "crates/agent_ui/src/thread_worktree_archive.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "006c7f33c9cf7380967b539768ba31b2482e7ab5",
+  "production_ranges": [
+    [
+      1,
+      957
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 77,
+      "rust": "archived_worktree_ref_name",
+      "file": "threadworktreearchive/types.v",
+      "symbols": [
+        "archived_worktree_ref_name"
+      ]
+    },
+    {
+      "source_line": 81,
+      "rust": "worktrees_base_for_repo",
+      "file": "threadworktreearchive/planning.v",
+      "symbols": [
+        "worktrees_base_for_repo"
+      ]
+    },
+    {
+      "source_line": 95,
+      "rust": "build_root_plan",
+      "file": "threadworktreearchive/planning.v",
+      "symbols": [
+        "build_root_plan"
+      ]
+    },
+    {
+      "source_line": 210,
+      "rust": "remove_root",
+      "file": "threadworktreearchive/repository.v",
+      "symbols": [
+        "remove_root",
+        "detach_affected_projects",
+        "forget_created",
+        "remove_owned_root"
+      ]
+    },
+    {
+      "source_line": 257,
+      "rust": "verify_created_by_zed",
+      "file": "threadworktreearchive/repository.v",
+      "symbols": [
+        "verify_created_by_zed"
+      ]
+    },
+    {
+      "source_line": 307,
+      "rust": "remove_root_after_worktree_removal",
+      "file": "threadworktreearchive/repository.v",
+      "symbols": [
+        "remove_root_after_worktree_removal"
+      ]
+    },
+    {
+      "source_line": 341,
+      "rust": "find_or_create_repository",
+      "file": "threadworktreearchive/repository.v",
+      "symbols": [
+        "find_or_create_repository"
+      ]
+    },
+    {
+      "source_line": 474,
+      "rust": "rollback_root",
+      "file": "threadworktreearchive/repository.v",
+      "symbols": [
+        "rollback_root"
+      ]
+    },
+    {
+      "source_line": 485,
+      "rust": "persist_worktree_state",
+      "file": "threadworktreearchive/persist.v",
+      "symbols": [
+        "persist_worktree_state",
+        "delete_archive_on_link_error"
+      ]
+    },
+    {
+      "source_line": 610,
+      "rust": "rollback_persist",
+      "file": "threadworktreearchive/persist.v",
+      "symbols": [
+        "rollback_persist"
+      ]
+    },
+    {
+      "source_line": 640,
+      "rust": "restore_worktree_via_git",
+      "file": "threadworktreearchive/restore.v",
+      "symbols": [
+        "restore_worktree_via_git",
+        "restore_branch",
+        "restore_missing_branch"
+      ]
+    },
+    {
+      "source_line": 808,
+      "rust": "remove_new_worktree_on_error",
+      "file": "threadworktreearchive/restore.v",
+      "symbols": [
+        "remove_new_worktree_on_error"
+      ]
+    },
+    {
+      "source_line": 822,
+      "rust": "cleanup_archived_worktree_record",
+      "file": "threadworktreearchive/cleanup.v",
+      "symbols": [
+        "cleanup_archived_worktree_record"
+      ]
+    },
+    {
+      "source_line": 854,
+      "rust": "cleanup_thread_archived_worktrees",
+      "file": "threadworktreearchive/cleanup.v",
+      "symbols": [
+        "cleanup_thread_archived_worktrees"
+      ]
+    },
+    {
+      "source_line": 915,
+      "rust": "all_open_workspaces",
+      "file": "threadworktreearchive/planning.v",
+      "symbols": [
+        "all_open_workspaces"
+      ]
+    },
+    {
+      "source_line": 929,
+      "rust": "workspaces_for_archive",
+      "file": "threadworktreearchive/planning.v",
+      "symbols": [
+        "workspaces_for_archive"
+      ]
+    },
+    {
+      "source_line": 950,
+      "rust": "current_app_state",
+      "file": "threadworktreearchive/planning.v",
+      "symbols": [
+        "current_app_state"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 21,
+      "text": "/// The plan for archiving a single git worktree root."
+    },
+    {
+      "source_line": 22,
+      "text": "///"
+    },
+    {
+      "source_line": 23,
+      "text": "/// A thread can have multiple folder paths open, so there may be multiple"
+    },
+    {
+      "source_line": 24,
+      "text": "/// `RootPlan`s per archival operation. Each one captures everything needed to"
+    },
+    {
+      "source_line": 25,
+      "text": "/// persist the worktree's git state and then remove it from disk."
+    },
+    {
+      "source_line": 26,
+      "text": "///"
+    },
+    {
+      "source_line": 27,
+      "text": "/// All fields are gathered synchronously by [`build_root_plan`] while the"
+    },
+    {
+      "source_line": 28,
+      "text": "/// worktree is still loaded in open projects. This is important because"
+    },
+    {
+      "source_line": 29,
+      "text": "/// workspace removal tears down project and repository entities, making"
+    },
+    {
+      "source_line": 30,
+      "text": "/// them unavailable for the later async persist/remove steps."
+    },
+    {
+      "source_line": 33,
+      "text": "/// Absolute path of the git worktree on disk."
+    },
+    {
+      "source_line": 35,
+      "text": "/// Absolute path to the main git repository this worktree is linked to."
+    },
+    {
+      "source_line": 36,
+      "text": "/// Used both for creating a git ref to prevent GC of WIP commits during"
+    },
+    {
+      "source_line": 37,
+      "text": "/// [`persist_worktree_state`], and for `git worktree remove` during"
+    },
+    {
+      "source_line": 38,
+      "text": "/// [`remove_root`]."
+    },
+    {
+      "source_line": 40,
+      "text": "/// Every open `Project` that has this worktree loaded, so they can all"
+    },
+    {
+      "source_line": 41,
+      "text": "/// call `remove_worktree` and release it during [`remove_root`]."
+    },
+    {
+      "source_line": 42,
+      "text": "/// Multiple projects can reference the same path when the user has the"
+    },
+    {
+      "source_line": 43,
+      "text": "/// worktree open in more than one workspace."
+    },
+    {
+      "source_line": 45,
+      "text": "/// The `Repository` entity for this linked worktree, used to run git"
+    },
+    {
+      "source_line": 46,
+      "text": "/// commands (create WIP commits, stage files, reset) during"
+    },
+    {
+      "source_line": 47,
+      "text": "/// [`persist_worktree_state`]."
+    },
+    {
+      "source_line": 49,
+      "text": "/// The branch the worktree was on, so it can be restored later."
+    },
+    {
+      "source_line": 50,
+      "text": "/// `None` if the worktree was in detached HEAD state."
+    },
+    {
+      "source_line": 52,
+      "text": "/// Remote connection options for the project that owns this worktree,"
+    },
+    {
+      "source_line": 53,
+      "text": "/// used to create temporary remote projects when the main repo isn't"
+    },
+    {
+      "source_line": 54,
+      "text": "/// loaded in any open workspace."
+    },
+    {
+      "source_line": 56,
+      "text": "/// The creation time of the worktree's git metadata directory that was"
+    },
+    {
+      "source_line": 57,
+      "text": "/// recorded when Zed created the worktree. [`remove_root`] re-stats the"
+    },
+    {
+      "source_line": 58,
+      "text": "/// directory and refuses to delete anything if the time has changed,"
+    },
+    {
+      "source_line": 59,
+      "text": "/// which means the worktree was recreated outside Zed."
+    },
+    {
+      "source_line": 63,
+      "text": "/// A `Project` that references a worktree being archived, paired with the"
+    },
+    {
+      "source_line": 64,
+      "text": "/// `WorktreeId` it uses for that worktree."
+    },
+    {
+      "source_line": 65,
+      "text": "///"
+    },
+    {
+      "source_line": 66,
+      "text": "/// The same worktree path can appear in multiple open workspaces/projects"
+    },
+    {
+      "source_line": 67,
+      "text": "/// (e.g. when the user has two windows open that both include the same"
+    },
+    {
+      "source_line": 68,
+      "text": "/// linked worktree). Each one needs to call `remove_worktree` and wait for"
+    },
+    {
+      "source_line": 69,
+      "text": "/// the release during [`remove_root`], otherwise the project would still"
+    },
+    {
+      "source_line": 70,
+      "text": "/// hold a reference to the directory and `git worktree remove` would fail."
+    },
+    {
+      "source_line": 81,
+      "text": "/// Resolves the Zed-managed worktrees base directory for a given repo."
+    },
+    {
+      "source_line": 82,
+      "text": "///"
+    },
+    {
+      "source_line": 83,
+      "text": "/// This intentionally reads the *global* `git.worktree_directory` setting"
+    },
+    {
+      "source_line": 84,
+      "text": "/// rather than any project-local override, because Zed always uses the"
+    },
+    {
+      "source_line": 85,
+      "text": "/// global value when creating worktrees and the archive check must match."
+    },
+    {
+      "source_line": 95,
+      "text": "/// Builds a [`RootPlan`] for archiving the git worktree at `path`."
+    },
+    {
+      "source_line": 96,
+      "text": "///"
+    },
+    {
+      "source_line": 97,
+      "text": "/// This is a synchronous planning step that must run *before* any workspace"
+    },
+    {
+      "source_line": 98,
+      "text": "/// removal, because it needs live project and repository entities that are"
+    },
+    {
+      "source_line": 99,
+      "text": "/// torn down when a workspace is removed. It does three things:"
+    },
+    {
+      "source_line": 100,
+      "text": "///"
+    },
+    {
+      "source_line": 101,
+      "text": "/// 1. Finds every `Project` across all open workspaces that has this"
+    },
+    {
+      "source_line": 102,
+      "text": "///    worktree loaded (`affected_projects`)."
+    },
+    {
+      "source_line": 103,
+      "text": "/// 2. Looks for a `Repository` entity whose snapshot identifies this path"
+    },
+    {
+      "source_line": 104,
+      "text": "///    as a linked worktree (`worktree_repo`), which is needed for the git"
+    },
+    {
+      "source_line": 105,
+      "text": "///    operations in [`persist_worktree_state`]."
+    },
+    {
+      "source_line": 106,
+      "text": "/// 3. Determines the `main_repo_path` \u2014 the parent repo that owns this"
+    },
+    {
+      "source_line": 107,
+      "text": "///    linked worktree \u2014 needed for both git ref creation and"
+    },
+    {
+      "source_line": 108,
+      "text": "///    `git worktree remove`."
+    },
+    {
+      "source_line": 109,
+      "text": "///"
+    },
+    {
+      "source_line": 110,
+      "text": "/// Returns `None` if the path is not a linked worktree (main worktrees"
+    },
+    {
+      "source_line": 111,
+      "text": "/// cannot be archived to disk) or if no open project has it loaded."
+    },
+    {
+      "source_line": 172,
+      "text": "// Only linked worktrees can be archived to disk via `git worktree remove`."
+    },
+    {
+      "source_line": 173,
+      "text": "// Main worktrees must be left alone \u2014 git refuses to remove them."
+    },
+    {
+      "source_line": 177,
+      "text": "// Only archive worktrees that live inside the Zed-managed worktrees"
+    },
+    {
+      "source_line": 178,
+      "text": "// directory (configured via `git.worktree_directory`). Worktrees the"
+    },
+    {
+      "source_line": 179,
+      "text": "// user created outside that directory should be left untouched."
+    },
+    {
+      "source_line": 185,
+      "text": "// Only archive worktrees that Zed explicitly created. The directory"
+    },
+    {
+      "source_line": 186,
+      "text": "// check above constrains paths, but the database record is what"
+    },
+    {
+      "source_line": 187,
+      "text": "// distinguishes a Zed-created worktree from one the user manually"
+    },
+    {
+      "source_line": 188,
+      "text": "// created under the same directory layout. The recorded creation time"
+    },
+    {
+      "source_line": 189,
+      "text": "// is re-verified against the filesystem in [`remove_root`] before"
+    },
+    {
+      "source_line": 190,
+      "text": "// anything is deleted."
+    },
+    {
+      "source_line": 210,
+      "text": "/// Removes a worktree from all affected projects and deletes it from disk"
+    },
+    {
+      "source_line": 211,
+      "text": "/// via `git worktree remove`."
+    },
+    {
+      "source_line": 212,
+      "text": "///"
+    },
+    {
+      "source_line": 213,
+      "text": "/// This is the destructive counterpart to [`persist_worktree_state`]. It"
+    },
+    {
+      "source_line": 214,
+      "text": "/// first detaches the worktree from every [`AffectedProject`], waits for"
+    },
+    {
+      "source_line": 215,
+      "text": "/// each project to fully release it, then asks the main repository to"
+    },
+    {
+      "source_line": 216,
+      "text": "/// delete the worktree directory. If the git removal fails, the worktree"
+    },
+    {
+      "source_line": 217,
+      "text": "/// is re-added to each project via [`rollback_root`]."
+    },
+    {
+      "source_line": 240,
+      "text": "// The worktree is gone, so its registry record is now stale. If the"
+    },
+    {
+      "source_line": 241,
+      "text": "// user later creates a new worktree at the same path outside Zed, a"
+    },
+    {
+      "source_line": 242,
+      "text": "// leftover record would only be saved by the creation time check, so"
+    },
+    {
+      "source_line": 243,
+      "text": "// remove it eagerly."
+    },
+    {
+      "source_line": 257,
+      "text": "/// Confirms that the worktree on disk is still the one Zed created, by"
+    },
+    {
+      "source_line": 258,
+      "text": "/// comparing the creation time of its git metadata directory against the"
+    },
+    {
+      "source_line": 259,
+      "text": "/// time recorded when Zed created it."
+    },
+    {
+      "source_line": 260,
+      "text": "///"
+    },
+    {
+      "source_line": 261,
+      "text": "/// Outcomes:"
+    },
+    {
+      "source_line": 262,
+      "text": "/// - Creation time matches the recorded one: proceed."
+    },
+    {
+      "source_line": 263,
+      "text": "/// - Worktree directory no longer exists: proceed \u2014 there is nothing on"
+    },
+    {
+      "source_line": 264,
+      "text": "///   disk to protect, and removal will only clean up git metadata."
+    },
+    {
+      "source_line": 265,
+      "text": "/// - Creation time differs: the worktree was removed and recreated outside"
+    },
+    {
+      "source_line": 266,
+      "text": "///   Zed. The registry record is removed (so subsequent archival attempts"
+    },
+    {
+      "source_line": 267,
+      "text": "///   skip the worktree entirely) and an error is returned so the caller"
+    },
+    {
+      "source_line": 268,
+      "text": "///   leaves the directory untouched."
+    },
+    {
+      "source_line": 269,
+      "text": "/// - Creation time cannot be read: return an error but keep the record,"
+    },
+    {
+      "source_line": 270,
+      "text": "///   since the failure may be transient (e.g. a disconnected remote)."
+    },
+    {
+      "source_line": 322,
+      "text": "// `Repository::remove_worktree` with `force = true` deletes the working"
+    },
+    {
+      "source_line": 323,
+      "text": "// directory before running `git worktree remove --force`, so there's no"
+    },
+    {
+      "source_line": 324,
+      "text": "// need to touch the filesystem here. For remote projects that cleanup"
+    },
+    {
+      "source_line": 325,
+      "text": "// runs on the headless server via the `GitRemoveWorktree` RPC, which is"
+    },
+    {
+      "source_line": 326,
+      "text": "// the only code path with access to the remote machine's filesystem."
+    },
+    {
+      "source_line": 333,
+      "text": "// `project` may be a live workspace project or a temporary one created"
+    },
+    {
+      "source_line": 334,
+      "text": "// by `find_or_create_repository`. In the temporary case we must keep it"
+    },
+    {
+      "source_line": 335,
+      "text": "// alive until the repo removes the worktree"
+    },
+    {
+      "source_line": 341,
+      "text": "/// Finds a live `Repository` entity for the given path, or creates a temporary"
+    },
+    {
+      "source_line": 342,
+      "text": "/// project to obtain one."
+    },
+    {
+      "source_line": 343,
+      "text": "///"
+    },
+    {
+      "source_line": 344,
+      "text": "/// `Repository` entities can only be obtained through a `Project` because"
+    },
+    {
+      "source_line": 345,
+      "text": "/// `GitStore` (which creates and manages `Repository` entities) is owned by"
+    },
+    {
+      "source_line": 346,
+      "text": "/// `Project`. When no open workspace contains the repo we need, we spin up a"
+    },
+    {
+      "source_line": 347,
+      "text": "/// headless project just to get a `Repository` handle. For local paths this is"
+    },
+    {
+      "source_line": 348,
+      "text": "/// a `Project::local`; for remote paths we build a `Project::remote` through"
+    },
+    {
+      "source_line": 349,
+      "text": "/// the connection pool (reusing the existing SSH transport), which requires"
+    },
+    {
+      "source_line": 350,
+      "text": "/// the caller to pass the matching `RemoteConnectionOptions` so we only match"
+    },
+    {
+      "source_line": 351,
+      "text": "/// and fall back onto projects that share the same remote identity. The"
+    },
+    {
+      "source_line": 352,
+      "text": "/// caller keeps the returned `Entity<Project>` alive for the duration of the"
+    },
+    {
+      "source_line": 353,
+      "text": "/// git operations, then drops it."
+    },
+    {
+      "source_line": 354,
+      "text": "///"
+    },
+    {
+      "source_line": 355,
+      "text": "/// Future improvement: decoupling `GitStore` from `Project` so that"
+    },
+    {
+      "source_line": 356,
+      "text": "/// `Repository` entities can be created standalone would eliminate this"
+    },
+    {
+      "source_line": 357,
+      "text": "/// temporary-project workaround."
+    },
+    {
+      "source_line": 366,
+      "text": "// First, try to find a live repository in any open workspace whose"
+    },
+    {
+      "source_line": 367,
+      "text": "// remote connection matches (so a local `/project` and a remote"
+    },
+    {
+      "source_line": 368,
+      "text": "// `/project` are not confused)."
+    },
+    {
+      "source_line": 403,
+      "text": "// For remote paths, create a fresh RemoteClient through the connection"
+    },
+    {
+      "source_line": 404,
+      "text": "// pool (reusing the existing SSH transport) and build a temporary"
+    },
+    {
+      "source_line": 405,
+      "text": "// remote project. Each RemoteClient gets its own server-side headless"
+    },
+    {
+      "source_line": 406,
+      "text": "// project, so there are no RPC routing conflicts with other projects."
+    },
+    {
+      "source_line": 474,
+      "text": "/// Re-adds the worktree to every affected project after a failed"
+    },
+    {
+      "source_line": 475,
+      "text": "/// [`remove_root`]."
+    },
+    {
+      "source_line": 485,
+      "text": "/// Saves the worktree's full git state so it can be restored later."
+    },
+    {
+      "source_line": 486,
+      "text": "///"
+    },
+    {
+      "source_line": 487,
+      "text": "/// This creates two detached commits (via [`create_archive_checkpoint`] on"
+    },
+    {
+      "source_line": 488,
+      "text": "/// the `GitRepository` trait) that capture the staged and unstaged state"
+    },
+    {
+      "source_line": 489,
+      "text": "/// without moving any branch ref. The commits are:"
+    },
+    {
+      "source_line": 490,
+      "text": "///   - \"WIP staged\": a tree matching the current index, parented on HEAD"
+    },
+    {
+      "source_line": 491,
+      "text": "///   - \"WIP unstaged\": a tree with all files (including untracked),"
+    },
+    {
+      "source_line": 492,
+      "text": "///     parented on the staged commit"
+    },
+    {
+      "source_line": 493,
+      "text": "///"
+    },
+    {
+      "source_line": 494,
+      "text": "/// After creating the commits, this function:"
+    },
+    {
+      "source_line": 495,
+      "text": "///   1. Records the commit SHAs, branch name, and paths in a DB record."
+    },
+    {
+      "source_line": 496,
+      "text": "///   2. Links every thread referencing this worktree to that record."
+    },
+    {
+      "source_line": 497,
+      "text": "///   3. Creates a git ref on the main repo to prevent GC of the commits."
+    },
+    {
+      "source_line": 498,
+      "text": "///"
+    },
+    {
+      "source_line": 499,
+      "text": "/// On success, returns the archived worktree DB row ID for rollback."
+    },
+    {
+      "source_line": 510,
+      "text": "// Create two detached WIP commits without moving the branch."
+    },
+    {
+      "source_line": 517,
+      "text": "// Create DB record"
+    },
+    {
+      "source_line": 551,
+      "text": "// Link all threads on this worktree to the archived record"
+    },
+    {
+      "source_line": 588,
+      "text": "// Create git ref on main repo to prevent GC of the detached commits."
+    },
+    {
+      "source_line": 589,
+      "text": "// This is fatal: without the ref, git gc will eventually collect the"
+    },
+    {
+      "source_line": 590,
+      "text": "// WIP commits and a later restore will silently fail."
+    },
+    {
+      "source_line": 603,
+      "text": "// See note in `remove_root_after_worktree_removal`: this may be a live"
+    },
+    {
+      "source_line": 604,
+      "text": "// or temporary project; dropping only matters in the temporary case."
+    },
+    {
+      "source_line": 610,
+      "text": "/// Undoes a successful [`persist_worktree_state`] by deleting the git ref"
+    },
+    {
+      "source_line": 611,
+      "text": "/// on the main repo and removing the DB record. Since the WIP commits are"
+    },
+    {
+      "source_line": 612,
+      "text": "/// detached (they don't move any branch), no git reset is needed \u2014 the"
+    },
+    {
+      "source_line": 613,
+      "text": "/// commits will be garbage-collected once the ref is removed."
+    },
+    {
+      "source_line": 615,
+      "text": "// Delete the git ref on main repo"
+    },
+    {
+      "source_line": 622,
+      "text": "// See note in `remove_root_after_worktree_removal`: this may be a"
+    },
+    {
+      "source_line": 623,
+      "text": "// live or temporary project; dropping only matters in the temporary"
+    },
+    {
+      "source_line": 624,
+      "text": "// case."
+    },
+    {
+      "source_line": 628,
+      "text": "// Delete the DB record"
+    },
+    {
+      "source_line": 640,
+      "text": "/// Restores a previously archived worktree back to disk from its DB record."
+    },
+    {
+      "source_line": 641,
+      "text": "///"
+    },
+    {
+      "source_line": 642,
+      "text": "/// Creates the git worktree at the original commit (the branch never moved"
+    },
+    {
+      "source_line": 643,
+      "text": "/// during archival since WIP commits are detached), switches to the branch,"
+    },
+    {
+      "source_line": 644,
+      "text": "/// then uses [`restore_archive_checkpoint`] to reconstruct the staged/"
+    },
+    {
+      "source_line": 645,
+      "text": "/// unstaged state from the WIP commit trees."
+    },
+    {
+      "source_line": 672,
+      "text": "// Create worktree at the original commit \u2014 the branch still points"
+    },
+    {
+      "source_line": 673,
+      "text": "// here because archival used detached commits."
+    },
+    {
+      "source_line": 694,
+      "text": "// Attempt to check out the branch the worktree was previously on."
+    },
+    {
+      "source_line": 701,
+      "text": "// Branch checkout succeeded. Check whether the branch has moved since"
+    },
+    {
+      "source_line": 702,
+      "text": "// we archived the worktree, by comparing HEAD to the expected SHA."
+    },
+    {
+      "source_line": 711,
+      "text": "// Branch still points at the original commit; we're all done!"
+    },
+    {
+      "source_line": 714,
+      "text": "// The branch has moved. We don't want to restore the worktree to"
+    },
+    {
+      "source_line": 715,
+      "text": "// a different filesystem state, so checkout the original commit"
+    },
+    {
+      "source_line": 716,
+      "text": "// in detached HEAD state."
+    },
+    {
+      "source_line": 753,
+      "text": "// We weren't able to check out the branch, most likely because it was deleted."
+    },
+    {
+      "source_line": 754,
+      "text": "// This is fine; users will often delete old branches! We'll try to recreate it."
+    },
+    {
+      "source_line": 774,
+      "text": "// Restore the staged/unstaged state from the WIP commit trees."
+    },
+    {
+      "source_line": 775,
+      "text": "// read-tree --reset -u applies the unstaged tree (including deletions)"
+    },
+    {
+      "source_line": 776,
+      "text": "// to the working directory, then a bare read-tree sets the index to"
+    },
+    {
+      "source_line": 777,
+      "text": "// the staged tree without touching the working directory."
+    },
+    {
+      "source_line": 794,
+      "text": "// Re-register the restored worktree as Zed-created so it can be"
+    },
+    {
+      "source_line": 795,
+      "text": "// archived again later."
+    },
+    {
+      "source_line": 822,
+      "text": "/// Deletes the git ref and DB records for a single archived worktree."
+    },
+    {
+      "source_line": 823,
+      "text": "/// Used when an archived worktree is no longer referenced by any thread."
+    },
+    {
+      "source_line": 829,
+      "text": "// Delete the git ref from the main repo"
+    },
+    {
+      "source_line": 840,
+      "text": "// See note in `remove_root_after_worktree_removal`: this may be a"
+    },
+    {
+      "source_line": 841,
+      "text": "// live or temporary project; dropping only matters in the temporary"
+    },
+    {
+      "source_line": 842,
+      "text": "// case."
+    },
+    {
+      "source_line": 846,
+      "text": "// Delete the DB records"
+    },
+    {
+      "source_line": 854,
+      "text": "/// Cleans up all archived worktree data associated with a thread being deleted."
+    },
+    {
+      "source_line": 855,
+      "text": "///"
+    },
+    {
+      "source_line": 856,
+      "text": "/// This unlinks the thread from all its archived worktrees and, for any"
+    },
+    {
+      "source_line": 857,
+      "text": "/// archived worktree that is no longer referenced by any other thread,"
+    },
+    {
+      "source_line": 858,
+      "text": "/// deletes the git ref and DB records."
+    },
+    {
+      "source_line": 915,
+      "text": "/// Collects every `Workspace` entity across all open `MultiWorkspace` windows."
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 e35f54e",
+    "compiler_revision": "e35f54e0b45fc5cfdd5300b29e91a4e329649269",
+    "compiler_unmodified": true,
+    "ownership_required": true,
+    "production": "passed: native shared build with -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused",
+    "behavior_groups": 14,
+    "behavior": {
+      "groups": 14,
+      "normal": "passed",
+      "address_sanitizer": "passed",
+      "undefined_behavior_sanitizer": "passed",
+      "asan_options": "detect_leaks=0",
+      "ubsan_options": "halt_on_error=1",
+      "tests": [
+        "test_plan_collection_remote_identity_and_managed_registry_guards",
+        "test_planning_rejects_main_unmanaged_unregistered_and_unloaded_paths",
+        "test_creation_time_verification_missing_recreated_failed_and_canceled",
+        "test_removal_waits_all_projects_keeps_temp_owner_and_forgets_registry",
+        "test_failed_git_removal_rolls_back_every_project_and_retains_registry",
+        "test_repository_live_and_temporary_local_remote_failures",
+        "test_persistence_captures_head_checkpoint_links_and_fatal_gc_ref",
+        "test_persist_link_rollback_and_early_failures",
+        "test_rollback_persist_deletes_db_even_without_repository",
+        "test_restore_existing_repairs_moved_branch_and_retains_directory_on_failure",
+        "test_restore_new_recreates_missing_branch_and_removes_only_new_failure",
+        "test_restore_warning_only_head_failures_and_no_branch",
+        "test_cleanup_thread_reference_filter_and_error_boundaries",
+        "test_native_future_cancellation_retains_owner_and_context_until_drop"
+      ],
+      "native_resource_counts": "passed: every allocated native token released exactly once; temporary projects retained through repository calls and destroyed afterward; canceled native futures retain and then release their subject and context"
+    },
+    "address_sanitizer": "passed",
+    "undefined_behavior_sanitizer": "passed",
+    "leak_detection": false,
+    "source_audit": "passed: 17 production functions and 200 exact source comment tokens",
+    "format": "passed",
+    "scope": "All source-local production decisions, async operation ordering and comments. Individual native GPUI, Git, filesystem, registry, database and SSH services use typed Host adapters; no live filesystem or repository mutation is claimed.",
+    "ownership_details": [
+      "Entity and Context are real Arc-backed owners with explicit Drop and lifetime-bound borrow accessors.",
+      "NativeFuture owns its cancellation resource and entity/context captures; await_native consumes it once.",
+      "Response and the consumed removal plan use concrete Arc-backed scope owners across fallible branches, ensuring payload destruction exactly once.",
+      "RepositoryProject owns repository and temporary supporting project as one structured result."
+    ],
+    "steps": [
+      {
+        "step": "normal_compile",
+        "command": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -path '/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules' -o /workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_threadworktreearchive5/behavior threadworktreearchive/behavior_test.v",
+        "env": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_threadworktreearchive5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 2.878,
+        "log": "build/tmp_threadworktreearchive5/normal_compile.log",
+        "diagnostic_failure": false
+      },
+      {
+        "step": "normal_run",
+        "command": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_threadworktreearchive5/behavior",
+        "env": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_threadworktreearchive5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 0.004,
+        "log": "build/tmp_threadworktreearchive5/normal_run.log",
+        "diagnostic_failure": false
+      },
+      {
+        "step": "sanitizer_compile",
+        "command": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -path '/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules' -g -cflags '-fsanitize=address,undefined -fno-omit-frame-pointer' -ldflags -fsanitize=address,undefined -o /workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_threadworktreearchive5/behavior_sanitized threadworktreearchive/behavior_test.v",
+        "env": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_threadworktreearchive5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 4.427,
+        "log": "build/tmp_threadworktreearchive5/sanitizer_compile.log",
+        "diagnostic_failure": false
+      },
+      {
+        "step": "sanitizer_run",
+        "command": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_threadworktreearchive5/behavior_sanitized",
+        "env": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_threadworktreearchive5",
+          "ASAN_OPTIONS": "detect_leaks=0",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "duration_seconds": 0.055,
+        "log": "build/tmp_threadworktreearchive5/sanitizer_run.log",
+        "diagnostic_failure": false
+      },
+      {
+        "step": "production_compile",
+        "command": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -path '/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules' -no-skip-unused -shared -o /workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_threadworktreearchive5/libthreadworktreearchive.so threadworktreearchive",
+        "env": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_threadworktreearchive5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 4.155,
+        "log": "build/tmp_threadworktreearchive5/production_compile.log",
+        "diagnostic_failure": false
+      },
+      {
+        "step": "source_audit",
+        "command": "python3 scripts/audit_top400_batch1.py ../zed-upstream --module threadworktreearchive",
+        "env": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_threadworktreearchive5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 0.082,
+        "log": "build/tmp_threadworktreearchive5/source_audit.log",
+        "diagnostic_failure": false
+      },
+      {
+        "step": "format",
+        "command": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v fmt -verify threadworktreearchive",
+        "env": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_threadworktreearchive5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 3.698,
+        "log": "build/tmp_threadworktreearchive5/format.log",
+        "diagnostic_failure": false
+      }
+    ]
+  },
+  "validated_files_sha256": {
+    "threadworktreearchive/adapters.v": "2f2d47461724e2409778df5f91a69901011db1d3f6abfcf1ab53667c2ca959bc",
+    "threadworktreearchive/behavior_test.v": "a5b04d22286d2c7adc3e8f680815295714f09c29ffa114222ce30c670e7ca8f0",
+    "threadworktreearchive/cleanup.v": "629c2cbabcaa5acfa3024576a706c9b352b708c903b959fd70207947f51f6c77",
+    "threadworktreearchive/persist.v": "aabb4bdf21c8ee00c3fd6c118863cbfa3d5a1ec62a2a996ff2d3b578f9fd9e3f",
+    "threadworktreearchive/planning.v": "ee82217ca8b83844d2e1733f8e0b4959ad5aa9787acbe143e79f804c56bb0dac",
+    "threadworktreearchive/repository.v": "f85ac13e9ee2955eb609588344fee5969628fde21e5a09fcf930c787e56e7d4f",
+    "threadworktreearchive/restore.v": "7e4da0d5321907697b7d60926b87556eaa2c98893217892936336e5e2d69fb9d",
+    "threadworktreearchive/source_comments.v": "fe8d59acbb35894d394e7208e4f0d57aaf661e19eba5d4115b820c4f1e0ff46a",
+    "threadworktreearchive/types.v": "1930016932d97e28e69ff35b3f2cda2b90e31a381199d86c78d4fa307e4d7b96",
+    "docs/threadworktreearchive_adapters.md": "d2086a0361e341188b9daee77afe54bb505091ac6fc5468d5e3068c827b41451"
+  }
+}
