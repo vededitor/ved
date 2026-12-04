@@ -256,7 +256,7 @@ pub fn (mut snapshot SyntaxSnapshot) reparse_with_ranges(buffer &BufferSnapshot,
 	snapshot.layers = shared(Layers{ entries: layers.clone() })
 	snapshot.interpolated_version = buffer.version.clone()
 	snapshot.parsed_version = buffer.version.clone()
-	$if !prod {
+	$if test || !prod {
 		snapshot.check_invariants(buffer, file_path)!
 	}
 }

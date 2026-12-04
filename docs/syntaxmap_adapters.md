@@ -149,9 +149,9 @@ V's ordinary GC semantics under `-gc none`; native owner counts are checked
 separately. Marked negative fixtures require rejection of a moved snapshot,
 an escaping resource borrow and an escaping borrow of a retained syntax layer.
 
-The source debug/test layer-order invariant is checked in non-production builds
-(`$if !prod`); production builds retain the translated checker without calling it
-automatically. Single parse-step priority uses included-content byte bounds; a
+The source debug/test layer-order invariant is checked in tests and non-production
+builds (`$if test || !prod`); production builds retain the translated checker
+without calling it automatically. Single parse-step priority uses included-content byte bounds; a
 host-expanded anchor range can be wider, as in the Rust source.
 
 The recorded run used unmodified **V 0.5.2** revision
