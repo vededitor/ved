@@ -831,15 +831,17 @@
         "name": "production",
         "command": "TMPDIR=/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_devcontainerclient5 /workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared -o /workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_devcontainerclient5/devcontainerclient.so devcontainerclient",
         "exit_code": 0,
-        "seconds": 6.856,
-        "log": "build/tmp_devcontainerclient5/final_production.log"
+        "seconds": 6.503,
+        "log": "build/tmp_devcontainerclient5/final_production.log",
+        "diagnostics": []
       },
       {
         "name": "behavior_compile",
         "command": "TMPDIR=/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_devcontainerclient5 /workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -g -o /workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_devcontainerclient5/behavior devcontainerclient/behavior_test.v",
         "exit_code": 0,
-        "seconds": 4.461,
-        "log": "build/tmp_devcontainerclient5/final_behavior_compile.log"
+        "seconds": 4.455,
+        "log": "build/tmp_devcontainerclient5/final_behavior_compile.log",
+        "diagnostics": []
       },
       {
         "name": "behavior_run",
@@ -852,21 +854,22 @@
         "name": "sanitizer_compile",
         "command": "TMPDIR=/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_devcontainerclient5 /workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -g -cflags '-fsanitize=address,undefined -fno-omit-frame-pointer' -ldflags -fsanitize=address,undefined -o /workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_devcontainerclient5/behavior_asan devcontainerclient/behavior_test.v",
         "exit_code": 0,
-        "seconds": 8.055,
-        "log": "build/tmp_devcontainerclient5/final_sanitizer_compile.log"
+        "seconds": 8.245,
+        "log": "build/tmp_devcontainerclient5/final_sanitizer_compile.log",
+        "diagnostics": []
       },
       {
         "name": "sanitizer_run",
         "command": "TMPDIR=/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_devcontainerclient5 ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 /workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_devcontainerclient5/behavior_asan",
         "exit_code": 0,
-        "seconds": 0.03,
+        "seconds": 0.024,
         "log": "build/tmp_devcontainerclient5/final_sanitizer_run.log"
       },
       {
         "name": "source_audit",
         "command": "TMPDIR=/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_devcontainerclient5 python3 scripts/audit_top400_batch1.py ../zed-upstream --module devcontainerclient",
         "exit_code": 0,
-        "seconds": 0.15,
+        "seconds": 0.089,
         "log": "build/tmp_devcontainerclient5/final_source_audit.log"
       }
     ],
@@ -879,11 +882,12 @@
         ]
       ],
       "result": "Complete production source reviewed against context, state, picker, rendering, registry, apply and dismissal implementations. No concrete local semantic omission found."
-    }
+    },
+    "clean_diagnostics": true
   },
   "validated_files_sha256": {
-    "devcontainerclient/adapters.v": "60fa3f5e40062d2e2bc6c614d6d5ac6c06084a87cf4c6cefdea84faff6a79d0f",
-    "devcontainerclient/behavior_test.v": "6b45ab94c92ab16886ca853ff3fc8c6d33e05efcd109717535545017cdb6e333",
+    "devcontainerclient/adapters.v": "af3111378e6c7cc0a756b94f8ace7d8c24bd266463ede9317f304f65fc2498a0",
+    "devcontainerclient/behavior_test.v": "83a58e94587b6bffabfffb1f89f8b02303d7e9642670b0a0b9e638206a82b3c2",
     "devcontainerclient/context.v": "37bab7deded2678ea8a9975ce1566759605d14828290d40ac02e4f1998bab992",
     "devcontainerclient/delegates.v": "f34353b0489e5173f2e248cd615ff644c15a8922d7b17a67980169c575904f43",
     "devcontainerclient/elements.v": "31ee12164880c46b3a369362273a1c8d42303278eb84e3824bc19fbae2b94d14",

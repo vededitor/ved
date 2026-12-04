@@ -96,26 +96,26 @@ pub fn (failure MissingDependency) msg() string { return 'Missing dependency: ${
 
 pub fn (failure MissingDependency) code() int { return 9001 }
 
-fn missing_native_request(resource &NativeResource, request &NativeRequest) !NativeReply {
+fn missing_native_request(_ &NativeResource, request &NativeRequest) !NativeReply {
 	return MissingDependency{ name: 'dev_container native ${request.op}' }
 }
 
-fn missing_spawn(resource &NativeResource, job Job) ! {
+fn missing_spawn(_ &NativeResource, job Job) ! {
 	defer { drop_owned(job) }
 	return error('Missing dependency: GPUI detached task scheduler')
 }
 
-fn missing_install(resource &NativeResource, action InitializeAction) ! {
+fn missing_install(_ &NativeResource, action InitializeAction) ! {
 	defer { drop_owned(action) }
 	return error('Missing dependency: App::on_action')
 }
 
-fn missing_active_workspace(resource &NativeResource, action WorkspaceAction) ! {
+fn missing_active_workspace(_ &NativeResource, action WorkspaceAction) ! {
 	defer { drop_owned(action) }
 	return error('Missing dependency: workspace::with_active_or_new_workspace')
 }
 
-fn missing_toggle_modal(resource &NativeResource, workspace Object, factory ModalFactory) ! {
+fn missing_toggle_modal(_ &NativeResource, workspace Object, factory ModalFactory) ! {
 	defer {
 		drop_owned(workspace)
 		drop_owned(factory)

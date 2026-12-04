@@ -38,7 +38,7 @@ struct FixtureCall implements Owned {
 	tree_id    u64
 }
 
-fn fixture_release(context voidptr, id u64) { fixture_dropped[int(id)]++ }
+fn fixture_release(_ voidptr, id u64) { fixture_dropped[int(id)]++ }
 
 fn fixture_resource(id u64) NativeResource {
 	fixture_created[int(id)]++
@@ -93,18 +93,18 @@ fn fixture_new() Host {
 	return new_host(Backend{ resource: fixture_resource(1), request: fixture_request, spawn: fixture_spawn, install: fixture_install, active_workspace: fixture_active_workspace, toggle_modal: fixture_toggle })
 }
 
-fn fixture_spawn(resource &NativeResource, job Job) ! { fixture_jobs << job }
+fn fixture_spawn(_ &NativeResource, job Job) ! { fixture_jobs << job }
 
-fn fixture_install(resource &NativeResource, action InitializeAction) ! {
+fn fixture_install(_ &NativeResource, action InitializeAction) ! {
 	assert action.action_name() == 'projects::InitializeDevContainer' && action.denies_unknown_fields()
 	fixture_actions << action
 }
 
-fn fixture_active_workspace(resource &NativeResource, action WorkspaceAction) ! {
+fn fixture_active_workspace(_ &NativeResource, action WorkspaceAction) ! {
 	fixture_workspace_actions << action
 }
 
-fn fixture_toggle(resource &NativeResource, workspace Object, factory ModalFactory) ! {
+fn fixture_toggle(_ &NativeResource, workspace Object, factory ModalFactory) ! {
 	defer { drop_owned(workspace) }
 	if fixture_modals.len > 0 {
 		mut old := fixture_modals.pop()
@@ -157,7 +157,7 @@ fn fixture_finish(host Host) {
 	}
 }
 
-fn fixture_request(resource &NativeResource, request &NativeRequest) !NativeReply {
+fn fixture_request(_ &NativeResource, request &NativeRequest) !NativeReply {
 	fixture_calls << FixtureCall{ op: request.op, registry: request.registry.clone(), repository: request.repository.clone(), token: request.token.clone(), digest: request.digest.clone(), path: request.path.clone(), text: request.text.clone(), flag: request.flag, tree_id: request.tree_id }
 	if request.op == .poll_operation {
 		id := request.objects[0].id()
