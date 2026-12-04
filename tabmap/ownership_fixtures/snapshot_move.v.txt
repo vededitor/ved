@@ -1,0 +1,9 @@
+module main
+import tabmap
+fn main() {
+ fold := tabmap.plain_text_snapshot('a\tb'.to_owned(),1)
+ map_value, snapshot := tabmap.TabMap.new(fold,4)
+ println(map_value.snapshot.version)
+ println(snapshot.version)
+ println(fold.len()) // ownership-error: fold moved into TabMap.new
+}

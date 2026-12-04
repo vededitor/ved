@@ -1,0 +1,8 @@
+module main
+import keydispatch
+fn main() {
+ services := keydispatch.placeholder_services()
+ tree := keydispatch.new_tree(services)
+ println(tree.len())
+ println(services.native.strong_count()) // ownership-error: services moved into tree
+}

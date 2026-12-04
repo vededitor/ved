@@ -1,0 +1,9 @@
+module main
+import agentskills
+
+fn main() {
+	proto := agentskills.ProtoSkill{name: 'sample'.to_owned(), description: 'example'}
+	skill := agentskills.skill_from_proto(proto)
+	assert skill.name == 'sample'
+	println(proto.name) // expected-error: use of moved value
+}

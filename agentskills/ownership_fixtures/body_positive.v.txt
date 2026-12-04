@@ -1,0 +1,12 @@
+module main
+import agentskills
+
+fn borrow['a](parsed &'a agentskills.ParsedContent) &'a string {
+ return parsed.body()
+}
+fn main() {
+ codec := agentskills.YamlCodec{}
+ content := '---\nname: sample\ndescription: example\n---\nbody'.to_owned()
+ parsed := agentskills.parse_skill_file_content(&content, &codec) or { panic(err) }
+ println(*borrow(&parsed))
+}

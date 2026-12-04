@@ -50,8 +50,8 @@ current compiler. This preserves the source's accepted values and errors.
 Validated using unmodified V 0.5.2, source revision
 `23a9611d80cba890032708cc9743e115eca3b13e`, with `-ownership -W -gc none
 -no-parallel -cc gcc`. The production gate also uses `-no-skip-unused -shared`.
-Four focused behavior groups exercise mount roundtrips/errors, JSONC and typed
+Five focused behavior groups exercise mount roundtrips/errors, JSONC and typed
 normalization, build/validation branches, lifecycle adapters and process-error
-semantics. `ownership_fixtures/value_move.v.txt` rejects reuse after the real
+semantics and Rust-compatible lossy UTF-8 logging. `ownership_fixtures/value_move.v.txt` rejects reuse after the real
 JSON-consuming API; `positive.v.txt` retains an explicit independent JSON copy.
 Native container execution remains dependent on the supplied runner adapter.

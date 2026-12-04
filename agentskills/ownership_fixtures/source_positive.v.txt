@@ -1,0 +1,10 @@
+module main
+import agentskills
+
+fn borrow['a](source &'a agentskills.SkillSource) &'a string {
+	return source.scope_prefix()
+}
+fn main() {
+	source := agentskills.project_source(agentskills.SkillScopeId{value: 1}, 'project'.to_owned())
+	println(borrow(&source))
+}

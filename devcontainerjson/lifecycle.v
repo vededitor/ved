@@ -54,9 +54,9 @@ pub fn (script &LifecycleScript) run(runner &CommandRunner, directory &string) !
 			return error('CommandFailed: ${name}')
 		}
 		if !output.success {
-			log.error('Command ${name} produced a non-successful output. StdErr: ${output.stderr.bytestr()}')
+			log.error('Command ${name} produced a non-successful output. StdErr: ${utf8_lossy(&output.stderr)}')
 		}
-		log.debug('Command ${name} output:\n ${output.stdout.bytestr()}')
+		log.debug('Command ${name} output:\n ${utf8_lossy(&output.stdout)}')
 	}
 }
 

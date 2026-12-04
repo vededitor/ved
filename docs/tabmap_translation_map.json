@@ -1,0 +1,742 @@
+{
+  "source": "crates/editor/src/display_map/tab_map.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "tabmap",
+  "functions": [
+    {
+      "rust_owner": "impl TabMap",
+      "rust_name": "new",
+      "source_line": 25,
+      "end_line": 33,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "TabMap.new"
+    },
+    {
+      "rust_owner": "impl TabMap",
+      "rust_name": "sync",
+      "source_line": 42,
+      "end_line": 206,
+      "test_only": false,
+      "body_comments": [
+        "// Expand each edit to include the next tab on the same line as the edit,",
+        "// and any subsequent tabs on that line that moved across the tab expansion",
+        "// boundary.",
+        "//",
+        "// This is necessary because a tab's display width depends on its column",
+        "// position: it expands to fill up to the next tab stop. When an edit",
+        "// shifts text on a line, any tab character after the edit may now render",
+        "// at a different width even though the tab byte itself wasn't touched.",
+        "// Additionally, tabs beyond `max_expansion_column` are rendered as a",
+        "// single space instead of expanding to the next tab stop. An edit that",
+        "// shifts a tab across that boundary changes its display width, so the",
+        "// edit must cover it. We scan forward from the edit end to the end of",
+        "// the line, extending the edit to include the first subsequent tab (whose",
+        "// rendered width may have changed) and the last tab that crossed the",
+        "// expansion boundary (transitioning between expanded and non-expanded).",
+        "// Combine any edits that overlap due to the expansion.",
+        "// This code relies on reusing allocations from the Vec<_> - at the time of writing .flatten() prevents them.",
+        "// Skip this edit, it's merged",
+        "// Yield the previous edit"
+      ],
+      "status": "translated",
+      "v_file": "tabmap/sync.v",
+      "v_symbol": "sync"
+    },
+    {
+      "rust_owner": "impl std::ops::Deref for TabSnapshot",
+      "rust_name": "deref",
+      "source_line": 222,
+      "end_line": 224,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "deref"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "buffer_snapshot",
+      "source_line": 229,
+      "end_line": 231,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "buffer_snapshot"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "line_len",
+      "source_line": 234,
+      "end_line": 243,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "line_len"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "text_summary",
+      "source_line": 246,
+      "end_line": 248,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "text_summary"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "text_summary_for_range",
+      "source_line": 251,
+      "end_line": 298,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "text_summary_for_range"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "chunks",
+      "source_line": 301,
+      "end_line": 342,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/chunks.v",
+      "v_symbol": "chunks"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "rows",
+      "source_line": 345,
+      "end_line": 347,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "rows"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "max_point",
+      "source_line": 365,
+      "end_line": 367,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "max_point"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "clip_point",
+      "source_line": 370,
+      "end_line": 375,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "clip_point"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "fold_point_to_tab_point",
+      "source_line": 378,
+      "end_line": 383,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "fold_point_to_tab_point"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "tab_point_cursor",
+      "source_line": 386,
+      "end_line": 396,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "tab_point_cursor"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "tab_point_to_fold_point",
+      "source_line": 399,
+      "end_line": 414,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "tab_point_to_fold_point"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "point_to_tab_point",
+      "source_line": 417,
+      "end_line": 421,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "point_to_tab_point"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "tab_point_to_point",
+      "source_line": 424,
+      "end_line": 430,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "tab_point_to_point"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "expand_tabs",
+      "source_line": 436,
+      "end_line": 472,
+      "test_only": false,
+      "body_comments": [
+        "// we only ever act on a single row at a time",
+        "// so the main difference is that other layers build a transform sumtree, and can then just run through that",
+        "// we cant quite do this here, as we need to work with the previous layer chunk to understand the tabs of the corresponding row",
+        "// we can still do forward searches for this though, we search for a row, then traverse the column up to where we need to be"
+      ],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "expand_tabs"
+    },
+    {
+      "rust_owner": "impl TabSnapshot",
+      "rust_name": "collapse_tabs",
+      "source_line": 475,
+      "end_line": 528,
+      "test_only": false,
+      "body_comments": [
+        "// Calculate how much we want to expand this tab stop (into spaces)",
+        "// Increment tab count",
+        "// The count of how many spaces we've added to this line in place of tab bytes",
+        "// The count of bytes at this point in the iteration while considering tab_count and previous expansions",
+        "// Did we expand past the search target?",
+        "// We expanded past the search target, so need to account for the offshoot",
+        "// otherwise we only want to move the cursor collapse column forward"
+      ],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "collapse_tabs"
+    },
+    {
+      "rust_owner": "impl TabPointCursor<'_>",
+      "rust_name": "reset",
+      "source_line": 546,
+      "end_line": 549,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "reset"
+    },
+    {
+      "rust_owner": "impl TabPointCursor<'_>",
+      "rust_name": "map",
+      "source_line": 552,
+      "end_line": 594,
+      "test_only": false,
+      "body_comments": [
+        "// Scanning over the rows in between is cheaper than seeking",
+        "// the fold chunks, as long as the target row is nearby."
+      ],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "map"
+    },
+    {
+      "rust_owner": "impl TabPoint",
+      "rust_name": "new",
+      "source_line": 601,
+      "end_line": 603,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/types.v",
+      "v_symbol": "TabPoint.new"
+    },
+    {
+      "rust_owner": "impl TabPoint",
+      "rust_name": "zero",
+      "source_line": 605,
+      "end_line": 607,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/types.v",
+      "v_symbol": "TabPoint.zero"
+    },
+    {
+      "rust_owner": "impl TabPoint",
+      "rust_name": "row",
+      "source_line": 609,
+      "end_line": 611,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/types.v",
+      "v_symbol": "row"
+    },
+    {
+      "rust_owner": "impl TabPoint",
+      "rust_name": "column",
+      "source_line": 613,
+      "end_line": 615,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/types.v",
+      "v_symbol": "column"
+    },
+    {
+      "rust_owner": "impl From<Point> for TabPoint",
+      "rust_name": "from",
+      "source_line": 619,
+      "end_line": 621,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/types.v",
+      "v_symbol": "TabPoint.from"
+    },
+    {
+      "rust_owner": "impl<'a> From<&'a str> for TextSummary",
+      "rust_name": "from",
+      "source_line": 637,
+      "end_line": 647,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "TextSummary.from"
+    },
+    {
+      "rust_owner": "impl<'a> std::ops::AddAssign<&'a Self> for TextSummary",
+      "rust_name": "add_assign",
+      "source_line": 652,
+      "end_line": 674,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/snapshot.v",
+      "v_symbol": "add_assign"
+    },
+    {
+      "rust_owner": "impl TabChunks<'_>",
+      "rust_name": "seek",
+      "source_line": 694,
+      "end_line": 723,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/chunks.v",
+      "v_symbol": "seek"
+    },
+    {
+      "rust_owner": "impl<'a> Iterator for TabChunks<'a>",
+      "rust_name": "next",
+      "source_line": 730,
+      "end_line": 851,
+      "test_only": false,
+      "body_comments": [
+        "// Fast path: no tabs in the remaining chunk, return it directly",
+        "// Split at the next tab position"
+      ],
+      "status": "translated",
+      "v_file": "tabmap/chunks.v",
+      "v_symbol": "next"
+    },
+    {
+      "rust_owner": "impl<'a> TabStopChunk<'a>",
+      "rust_name": "new",
+      "source_line": 874,
+      "end_line": 881,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "TabStopChunk.new"
+    },
+    {
+      "rust_owner": "impl<'a> TabStopChunk<'a>",
+      "rust_name": "has_newline_in_byte_range",
+      "source_line": 883,
+      "end_line": 886,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "has_newline_in_byte_range"
+    },
+    {
+      "rust_owner": "impl<'a> TabStopCursor<'a>",
+      "rust_name": "new",
+      "source_line": 890,
+      "end_line": 898,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "TabStopCursor.new"
+    },
+    {
+      "rust_owner": "impl<'a> TabStopCursor<'a>",
+      "rust_name": "seek_to",
+      "source_line": 900,
+      "end_line": 906,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "seek_to"
+    },
+    {
+      "rust_owner": "impl<'a> TabStopCursor<'a>",
+      "rust_name": "advance_rows",
+      "source_line": 908,
+      "end_line": 950,
+      "test_only": false,
+      "body_comments": [
+        "// `seek_forward` relies on every remaining tab being at or after the chunk position."
+      ],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "advance_rows"
+    },
+    {
+      "rust_owner": "impl<'a> TabStopCursor<'a>",
+      "rust_name": "bytes_until_next_char",
+      "source_line": 952,
+      "end_line": 962,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "bytes_until_next_char"
+    },
+    {
+      "rust_owner": "impl<'a> TabStopCursor<'a>",
+      "rust_name": "is_char_boundary",
+      "source_line": 964,
+      "end_line": 970,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "is_char_boundary"
+    },
+    {
+      "rust_owner": "impl<'a> TabStopCursor<'a>",
+      "rust_name": "seek_forward",
+      "source_line": 974,
+      "end_line": 1043,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "seek_forward"
+    },
+    {
+      "rust_owner": "impl<'a> TabStopCursor<'a>",
+      "rust_name": "byte_offset",
+      "source_line": 1045,
+      "end_line": 1047,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "byte_offset"
+    },
+    {
+      "rust_owner": "impl<'a> TabStopCursor<'a>",
+      "rust_name": "char_offset",
+      "source_line": 1049,
+      "end_line": 1051,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "char_offset"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "count_chars_in_byte_range",
+      "source_line": 1055,
+      "end_line": 1059,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "tabmap/cursor.v",
+      "v_symbol": "count_chars_in_byte_range"
+    }
+  ],
+  "comments": [
+    {
+      "text": "// Handles a tab width <= 128",
+      "line": 14
+    },
+    {
+      "text": "/// Keeps track of hard tabs in a text buffer.",
+      "line": 18
+    },
+    {
+      "text": "///",
+      "line": 19
+    },
+    {
+      "text": "/// See the [`display_map` module documentation](crate::display_map) for more information.",
+      "line": 20
+    },
+    {
+      "text": "// Expand each edit to include the next tab on the same line as the edit,",
+      "line": 77
+    },
+    {
+      "text": "// and any subsequent tabs on that line that moved across the tab expansion",
+      "line": 78
+    },
+    {
+      "text": "// boundary.",
+      "line": 79
+    },
+    {
+      "text": "//",
+      "line": 80
+    },
+    {
+      "text": "// This is necessary because a tab's display width depends on its column",
+      "line": 81
+    },
+    {
+      "text": "// position: it expands to fill up to the next tab stop. When an edit",
+      "line": 82
+    },
+    {
+      "text": "// shifts text on a line, any tab character after the edit may now render",
+      "line": 83
+    },
+    {
+      "text": "// at a different width even though the tab byte itself wasn't touched.",
+      "line": 84
+    },
+    {
+      "text": "// Additionally, tabs beyond `max_expansion_column` are rendered as a",
+      "line": 85
+    },
+    {
+      "text": "// single space instead of expanding to the next tab stop. An edit that",
+      "line": 86
+    },
+    {
+      "text": "// shifts a tab across that boundary changes its display width, so the",
+      "line": 87
+    },
+    {
+      "text": "// edit must cover it. We scan forward from the edit end to the end of",
+      "line": 88
+    },
+    {
+      "text": "// the line, extending the edit to include the first subsequent tab (whose",
+      "line": 89
+    },
+    {
+      "text": "// rendered width may have changed) and the last tab that crossed the",
+      "line": 90
+    },
+    {
+      "text": "// expansion boundary (transitioning between expanded and non-expanded).",
+      "line": 91
+    },
+    {
+      "text": "// Combine any edits that overlap due to the expansion.",
+      "line": 166
+    },
+    {
+      "text": "// This code relies on reusing allocations from the Vec<_> - at the time of writing .flatten() prevents them.",
+      "line": 169
+    },
+    {
+      "text": "// Skip this edit, it's merged",
+      "line": 176
+    },
+    {
+      "text": "// Yield the previous edit",
+      "line": 179
+    },
+    {
+      "text": "/// The maximum column up to which a tab can expand.",
+      "line": 213
+    },
+    {
+      "text": "/// Any tab after this column will not expand.",
+      "line": 214
+    },
+    {
+      "text": "/// Expands the tabs between the cursor's position and `column`. `tab_count`",
+      "line": 432
+    },
+    {
+      "text": "/// and `expanded_tab_len` carry the tabs already passed on this row, so the",
+      "line": 433
+    },
+    {
+      "text": "/// same cursor can be advanced to a later column of the row.",
+      "line": 434
+    },
+    {
+      "text": "// we only ever act on a single row at a time",
+      "line": 443
+    },
+    {
+      "text": "// so the main difference is that other layers build a transform sumtree, and can then just run through that",
+      "line": 444
+    },
+    {
+      "text": "// we cant quite do this here, as we need to work with the previous layer chunk to understand the tabs of the corresponding row",
+      "line": 445
+    },
+    {
+      "text": "// we can still do forward searches for this though, we search for a row, then traverse the column up to where we need to be",
+      "line": 446
+    },
+    {
+      "text": "// Calculate how much we want to expand this tab stop (into spaces)",
+      "line": 488
+    },
+    {
+      "text": "// Increment tab count",
+      "line": 491
+    },
+    {
+      "text": "// The count of how many spaces we've added to this line in place of tab bytes",
+      "line": 493
+    },
+    {
+      "text": "// The count of bytes at this point in the iteration while considering tab_count and previous expansions",
+      "line": 496
+    },
+    {
+      "text": "// Did we expand past the search target?",
+      "line": 499
+    },
+    {
+      "text": "// We expanded past the search target, so need to account for the offshoot",
+      "line": 502
+    },
+    {
+      "text": "// otherwise we only want to move the cursor collapse column forward",
+      "line": 513
+    },
+    {
+      "text": "/// Maps `FoldPoint`s to `TabPoint`s, reusing the scan over the fold chunks",
+      "line": 531
+    },
+    {
+      "text": "/// across calls. It is most efficient when points are supplied in",
+      "line": 532
+    },
+    {
+      "text": "/// non-decreasing order; a point before the previous one is still mapped",
+      "line": 533
+    },
+    {
+      "text": "/// correctly, at the cost of an extra seek.",
+      "line": 534
+    },
+    {
+      "text": "/// Resets the cursor to the start so it can seek backward again.",
+      "line": 546
+    },
+    {
+      "text": "// Scanning over the rows in between is cheaper than seeking",
+      "line": 561
+    },
+    {
+      "text": "// the fold chunks, as long as the target row is nearby.",
+      "line": 562
+    },
+    {
+      "text": "// region: iteration state",
+      "line": 682
+    },
+    {
+      "text": "// endregion: iteration state",
+      "line": 689
+    },
+    {
+      "text": "// Fast path: no tabs in the remaining chunk, return it directly",
+      "line": 775
+    },
+    {
+      "text": "// Split at the next tab position",
+      "line": 809
+    },
+    {
+      "text": "/// Chunk",
+      "line": 858
+    },
+    {
+      "text": "/// last tab position iterated through",
+      "line": 859
+    },
+    {
+      "text": "/// Whether a seek moved past the end of the row it started on, which only",
+      "line": 861
+    },
+    {
+      "text": "/// happens for columns beyond the end of the row.",
+      "line": 862
+    },
+    {
+      "text": "/// Moves to the start of the row that is `row_delta` rows below the current",
+      "line": 908
+    },
+    {
+      "text": "/// one, pulling at most `max_chunks` new chunks. Returns false if that row",
+      "line": 909
+    },
+    {
+      "text": "/// was not reached, in which case the cursor must be repositioned with",
+      "line": 910
+    },
+    {
+      "text": "/// `seek_to`.",
+      "line": 911
+    },
+    {
+      "text": "// `seek_forward` relies on every remaining tab being at or after the chunk position.",
+      "line": 941
+    },
+    {
+      "text": "/// distance: length to move forward while searching for the next tab stop",
+      "line": 972
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1066
+    }
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1067,
+      "end_line": 2191
+    }
+  ]
+}

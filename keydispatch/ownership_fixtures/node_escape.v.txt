@@ -1,0 +1,8 @@
+module main
+import keydispatch
+fn leak() &keydispatch.DispatchNode {
+ mut tree := keydispatch.new_tree(keydispatch.placeholder_services())
+ id := tree.push_node()
+ return tree.node(id) // ownership-error: node borrows local tree storage
+}
+fn main() { println(leak().key_listeners.len) }

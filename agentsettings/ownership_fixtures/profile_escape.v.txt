@@ -1,0 +1,7 @@
+module main
+import agentsettings
+fn leak() &string {
+	id := agentsettings.profile_id('owned'.to_owned())
+	return id.as_str() // ownership-error
+}
+fn main() { println(leak()) }

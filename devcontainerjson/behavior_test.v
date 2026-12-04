@@ -99,3 +99,16 @@ fn test_lifecycle_forms_and_command_ordering() {
 		assert false
 	}
 }
+
+fn test_native_output_uses_rust_lossy_utf8_sequences() {
+	valid := 'hello\x00 café 💛'.bytes()
+	assert utf8_lossy(&valid) == 'hello\x00 café 💛'
+	truncated := [u8(0x61), 0xe2, 0x82]
+	assert utf8_lossy(&truncated) == 'a�'
+	interrupted := [u8(0xe2), 0x82, 0x41, 0xff]
+	assert utf8_lossy(&interrupted) == '�A�'
+	overlong := [u8(0xe0), 0x80, 0xaf]
+	assert utf8_lossy(&overlong) == '���'
+	surrogate := [u8(0xed), 0xa0, 0x80]
+	assert utf8_lossy(&surrogate) == '���'
+}

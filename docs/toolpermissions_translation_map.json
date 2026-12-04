@@ -1,0 +1,676 @@
+{
+  "source": "crates/agent/src/tool_permissions.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "toolpermissions",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "check_hardcoded_security_rules",
+      "source_line": 68,
+      "end_line": 106,
+      "test_only": false,
+      "body_comments": [
+        "// Currently only terminal tool has hardcoded rules",
+        "// First: check the original input as-is (and its path-normalized form)",
+        "// Second: parse and check individual sub-commands (for chained commands)"
+      ],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "check_hardcoded_security_rules"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "matches_hardcoded_patterns",
+      "source_line": 108,
+      "end_line": 127,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "matches_hardcoded_patterns"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "expand_rm_to_single_path_commands",
+      "source_line": 129,
+      "end_line": 205,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "expand_rm_to_single_path_commands"
+    },
+    {
+      "rust_owner": "impl ToolPermissionDecision",
+      "rust_name": "from_input",
+      "source_line": 215,
+      "end_line": 365,
+      "test_only": false,
+      "body_comments": [
+        "// First, check hardcoded security rules, such as banning `rm -rf /` in terminal tool.",
+        "// These cannot be bypassed by any user settings.",
+        "// Check for invalid regex patterns before evaluating rules.",
+        "// If any patterns failed to compile, block the tool call entirely.",
+        "// No tool-specific rules, use the global default",
+        "// For the terminal tool, parse each input command to extract all sub-commands.",
+        "// This prevents shell injection attacks where a user configures an allow",
+        "// pattern like \"^ls\" and an attacker crafts \"ls && rm -rf /\".",
+        "//",
+        "// If parsing fails or the shell syntax is unsupported, always_allow is",
+        "// disabled for this command (we set allow_enabled to false to signal this).",
+        "// Our shell parser (brush-parser) only supports POSIX-like shell syntax.",
+        "// See the doc comment above for the list of compatible/incompatible shells.",
+        "// For shells with incompatible syntax, we can't reliably parse",
+        "// the command to extract sub-commands.",
+        "// If the user has configured always_allow patterns, we must deny",
+        "// because we can't safely verify the command doesn't contain",
+        "// hidden sub-commands that bypass the allow patterns.",
+        "// No always_allow rules, so we can still check deny/confirm patterns.",
+        "// Expand each input into its sub-commands and check them all together.",
+        "// If any command failed to parse, disable allow patterns for safety."
+      ],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "from_input"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "check_commands",
+      "source_line": 368,
+      "end_line": 431,
+      "test_only": false,
+      "body_comments": [
+        "// Single pass through all commands:",
+        "// - DENY: If ANY command matches a deny pattern, deny immediately (short-circuit)",
+        "// - CONFIRM: Track if ANY command matches a confirm pattern",
+        "// - ALLOW: Track if ALL commands match at least one allow pattern",
+        "// DENY: immediate return if any command matches a deny pattern",
+        "// CONFIRM: remember if any command matches a confirm pattern",
+        "// ALLOW: track if all commands match at least one allow pattern",
+        "// After processing all commands, check accumulated state"
+      ],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "check_commands"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_unconditional_allow_all",
+      "source_line": 433,
+      "end_line": 443,
+      "test_only": false,
+      "body_comments": [
+        "// `always_allow` is intentionally not checked here: when the effective default",
+        "// is already Allow and there are no deny/confirm restrictions, allow patterns",
+        "// are redundant \u2014 the user has opted into allowing everything."
+      ],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "is_unconditional_allow_all"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "check_invalid_patterns",
+      "source_line": 445,
+      "end_line": 460,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "check_invalid_patterns"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "decide_permission_from_settings",
+      "source_line": 462,
+      "end_line": 478,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "decide_permission_from_settings"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_path",
+      "source_line": 480,
+      "end_line": 510,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "normalize_path",
+      "v_files": [
+        "toolpermissions/permissions.v",
+        "toolpermissions/path_components.v"
+      ],
+      "v_symbols": [
+        "normalize_path",
+        "normalize_path_for_platform",
+        "path_components"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "decide_permission_for_paths",
+      "source_line": 512,
+      "end_line": 534,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "decide_permission_for_paths"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "decide_permission_for_path",
+      "source_line": 536,
+      "end_line": 542,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "decide_permission_for_path"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "path_matches_always_confirm",
+      "source_line": 544,
+      "end_line": 562,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "path_matches_always_confirm"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "most_restrictive",
+      "source_line": 564,
+      "end_line": 576,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_file": "toolpermissions/permissions.v",
+      "v_symbol": "most_restrictive"
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Security rules that are always enforced and cannot be overridden by any setting.",
+      "line": 19
+    },
+    {
+      "text": "/// These protect against catastrophic operations like wiping filesystems.",
+      "line": 20
+    },
+    {
+      "text": "// Flag group matches any short flags (-rf, -rfv, -v, etc.) or long flags (--recursive, --force, etc.)",
+      "line": 26
+    },
+    {
+      "text": "// This ensures extra flags like -rfv, -v -rf, --recursive --force don't bypass the rules.",
+      "line": 27
+    },
+    {
+      "text": "// Trailing flags that may appear after the path operand (GNU rm accepts flags after operands)",
+      "line": 29
+    },
+    {
+      "text": "// Recursive deletion of root - \"rm -rf /\", \"rm -rfv /\", \"rm -rf /*\", \"rm / -rf\"",
+      "line": 34
+    },
+    {
+      "text": "// Recursive deletion of home - \"rm -rf ~\" or \"rm -rf ~/\" or \"rm -rf ~/*\" or \"rm ~ -rf\" (but not ~/subdir)",
+      "line": 40
+    },
+    {
+      "text": "// Recursive deletion of home via $HOME - \"rm -rf $HOME\" or \"rm -rf ${HOME}\" or \"rm $HOME -rf\" or with /*",
+      "line": 46
+    },
+    {
+      "text": "// Recursive deletion of current directory - \"rm -rf .\" or \"rm -rf ./\" or \"rm -rf ./*\" or \"rm . -rf\"",
+      "line": 52
+    },
+    {
+      "text": "// Recursive deletion of parent directory - \"rm -rf ..\" or \"rm -rf ../\" or \"rm -rf ../*\" or \"rm .. -rf\"",
+      "line": 58
+    },
+    {
+      "text": "/// Checks if input matches any hardcoded security rules that cannot be bypassed.",
+      "line": 68
+    },
+    {
+      "text": "/// Returns a Deny decision if blocked, None otherwise.",
+      "line": 69
+    },
+    {
+      "text": "// Currently only terminal tool has hardcoded rules",
+      "line": 75
+    },
+    {
+      "text": "// First: check the original input as-is (and its path-normalized form)",
+      "line": 84
+    },
+    {
+      "text": "// Second: parse and check individual sub-commands (for chained commands)",
+      "line": 91
+    },
+    {
+      "text": "/// Checks a single command against hardcoded patterns, both as-is and with",
+      "line": 108
+    },
+    {
+      "text": "/// path arguments normalized (to catch traversal bypasses like `rm -rf /tmp/../../`",
+      "line": 109
+    },
+    {
+      "text": "/// and multi-path bypasses like `rm -rf /tmp /`).",
+      "line": 110
+    },
+    {
+      "text": "/// For rm commands, expands multi-path arguments into individual single-path",
+      "line": 129
+    },
+    {
+      "text": "/// commands with normalized paths. This catches both traversal bypasses like",
+      "line": 130
+    },
+    {
+      "text": "/// `rm -rf /tmp/../../` and multi-path bypasses like `rm -rf /tmp /`.",
+      "line": 131
+    },
+    {
+      "text": "/// Determines the permission decision for a tool invocation based on configured rules.",
+      "line": 215
+    },
+    {
+      "text": "///",
+      "line": 216
+    },
+    {
+      "text": "/// # Precedence Order (highest to lowest)",
+      "line": 217
+    },
+    {
+      "text": "///",
+      "line": 218
+    },
+    {
+      "text": "/// 1. **Hardcoded security rules** - Critical safety checks (e.g., blocking `rm -rf /`)",
+      "line": 219
+    },
+    {
+      "text": "///    that cannot be bypassed by any user settings.",
+      "line": 220
+    },
+    {
+      "text": "/// 2. **`always_deny`** - If any deny pattern matches, the tool call is blocked immediately.",
+      "line": 221
+    },
+    {
+      "text": "///    This takes precedence over `always_confirm` and `always_allow` patterns.",
+      "line": 222
+    },
+    {
+      "text": "/// 3. **`always_confirm`** - If any confirm pattern matches (and no deny matched),",
+      "line": 223
+    },
+    {
+      "text": "///    the user is prompted for confirmation.",
+      "line": 224
+    },
+    {
+      "text": "/// 4. **`always_allow`** - If any allow pattern matches (and no deny/confirm matched),",
+      "line": 225
+    },
+    {
+      "text": "///    the tool call proceeds without prompting.",
+      "line": 226
+    },
+    {
+      "text": "/// 5. **Tool-specific `default`** - If no patterns match and the tool has an explicit",
+      "line": 227
+    },
+    {
+      "text": "///    `default` configured, that mode is used.",
+      "line": 228
+    },
+    {
+      "text": "/// 6. **Global `default`** - Falls back to `tool_permissions.default` when no",
+      "line": 229
+    },
+    {
+      "text": "///    tool-specific default is set, or when the tool has no entry at all.",
+      "line": 230
+    },
+    {
+      "text": "///",
+      "line": 231
+    },
+    {
+      "text": "/// # Shell Compatibility (Terminal Tool Only)",
+      "line": 232
+    },
+    {
+      "text": "///",
+      "line": 233
+    },
+    {
+      "text": "/// For the terminal tool, commands are parsed to extract sub-commands for security.",
+      "line": 234
+    },
+    {
+      "text": "/// All currently supported `ShellKind` variants are treated as compatible because",
+      "line": 235
+    },
+    {
+      "text": "/// brush-parser can handle their command chaining syntax. If a new `ShellKind`",
+      "line": 236
+    },
+    {
+      "text": "/// variant is added that brush-parser cannot safely parse, it should be excluded",
+      "line": 237
+    },
+    {
+      "text": "/// from `ShellKind::supports_posix_chaining()`, which will cause `always_allow`",
+      "line": 238
+    },
+    {
+      "text": "/// patterns to be disabled for that shell.",
+      "line": 239
+    },
+    {
+      "text": "///",
+      "line": 240
+    },
+    {
+      "text": "/// # Pattern Matching Tips",
+      "line": 241
+    },
+    {
+      "text": "///",
+      "line": 242
+    },
+    {
+      "text": "/// Patterns are matched as regular expressions against the tool input (e.g., the command",
+      "line": 243
+    },
+    {
+      "text": "/// string for the terminal tool). Some tips for writing effective patterns:",
+      "line": 244
+    },
+    {
+      "text": "///",
+      "line": 245
+    },
+    {
+      "text": "/// - Use word boundaries (`\\b`) to avoid partial matches. For example, pattern `rm` will",
+      "line": 246
+    },
+    {
+      "text": "///   match \"storm\" and \"arms\", but `\\brm\\b` will only match the standalone word \"rm\".",
+      "line": 247
+    },
+    {
+      "text": "///   This is important for security rules where you want to block specific commands",
+      "line": 248
+    },
+    {
+      "text": "///   without accidentally blocking unrelated commands that happen to contain the same",
+      "line": 249
+    },
+    {
+      "text": "///   substring.",
+      "line": 250
+    },
+    {
+      "text": "/// - Patterns are case-insensitive by default. Set `case_sensitive: true` for exact matching.",
+      "line": 251
+    },
+    {
+      "text": "/// - Use `^` and `$` anchors to match the start/end of the input.",
+      "line": 252
+    },
+    {
+      "text": "// First, check hardcoded security rules, such as banning `rm -rf /` in terminal tool.",
+      "line": 259
+    },
+    {
+      "text": "// These cannot be bypassed by any user settings.",
+      "line": 260
+    },
+    {
+      "text": "// Check for invalid regex patterns before evaluating rules.",
+      "line": 267
+    },
+    {
+      "text": "// If any patterns failed to compile, block the tool call entirely.",
+      "line": 268
+    },
+    {
+      "text": "// No tool-specific rules, use the global default",
+      "line": 291
+    },
+    {
+      "text": "// For the terminal tool, parse each input command to extract all sub-commands.",
+      "line": 302
+    },
+    {
+      "text": "// This prevents shell injection attacks where a user configures an allow",
+      "line": 303
+    },
+    {
+      "text": "// pattern like \"^ls\" and an attacker crafts \"ls && rm -rf /\".",
+      "line": 304
+    },
+    {
+      "text": "//",
+      "line": 305
+    },
+    {
+      "text": "// If parsing fails or the shell syntax is unsupported, always_allow is",
+      "line": 306
+    },
+    {
+      "text": "// disabled for this command (we set allow_enabled to false to signal this).",
+      "line": 307
+    },
+    {
+      "text": "// Our shell parser (brush-parser) only supports POSIX-like shell syntax.",
+      "line": 309
+    },
+    {
+      "text": "// See the doc comment above for the list of compatible/incompatible shells.",
+      "line": 310
+    },
+    {
+      "text": "// For shells with incompatible syntax, we can't reliably parse",
+      "line": 312
+    },
+    {
+      "text": "// the command to extract sub-commands.",
+      "line": 313
+    },
+    {
+      "text": "// If the user has configured always_allow patterns, we must deny",
+      "line": 315
+    },
+    {
+      "text": "// because we can't safely verify the command doesn't contain",
+      "line": 316
+    },
+    {
+      "text": "// hidden sub-commands that bypass the allow patterns.",
+      "line": 317
+    },
+    {
+      "text": "// No always_allow rules, so we can still check deny/confirm patterns.",
+      "line": 326
+    },
+    {
+      "text": "// Expand each input into its sub-commands and check them all together.",
+      "line": 336
+    },
+    {
+      "text": "// If any command failed to parse, disable allow patterns for safety.",
+      "line": 348
+    },
+    {
+      "text": "/// Evaluates permission rules against a set of commands.",
+      "line": 368
+    },
+    {
+      "text": "///",
+      "line": 369
+    },
+    {
+      "text": "/// This function performs a single pass through all commands with the following logic:",
+      "line": 370
+    },
+    {
+      "text": "/// - **DENY**: If ANY command matches a deny pattern, deny immediately (short-circuit)",
+      "line": 371
+    },
+    {
+      "text": "/// - **CONFIRM**: Track if ANY command matches a confirm pattern",
+      "line": 372
+    },
+    {
+      "text": "/// - **ALLOW**: Track if ALL commands match at least one allow pattern",
+      "line": 373
+    },
+    {
+      "text": "///",
+      "line": 374
+    },
+    {
+      "text": "/// The `allow_enabled` flag controls whether allow patterns are checked. This is set",
+      "line": 375
+    },
+    {
+      "text": "/// to `false` when we can't reliably parse shell commands (e.g., parse failures or",
+      "line": 376
+    },
+    {
+      "text": "/// unsupported shell syntax), ensuring we don't auto-allow potentially dangerous commands.",
+      "line": 377
+    },
+    {
+      "text": "// Single pass through all commands:",
+      "line": 385
+    },
+    {
+      "text": "// - DENY: If ANY command matches a deny pattern, deny immediately (short-circuit)",
+      "line": 386
+    },
+    {
+      "text": "// - CONFIRM: Track if ANY command matches a confirm pattern",
+      "line": 387
+    },
+    {
+      "text": "// - ALLOW: Track if ALL commands match at least one allow pattern",
+      "line": 388
+    },
+    {
+      "text": "// DENY: immediate return if any command matches a deny pattern",
+      "line": 396
+    },
+    {
+      "text": "// CONFIRM: remember if any command matches a confirm pattern",
+      "line": 404
+    },
+    {
+      "text": "// ALLOW: track if all commands match at least one allow pattern",
+      "line": 409
+    },
+    {
+      "text": "// After processing all commands, check accumulated state",
+      "line": 415
+    },
+    {
+      "text": "// `always_allow` is intentionally not checked here: when the effective default",
+      "line": 434
+    },
+    {
+      "text": "// is already Allow and there are no deny/confirm restrictions, allow patterns",
+      "line": 435
+    },
+    {
+      "text": "// are redundant \u2014 the user has opted into allowing everything.",
+      "line": 436
+    },
+    {
+      "text": "/// Checks if the tool rules contain any invalid regex patterns.",
+      "line": 445
+    },
+    {
+      "text": "/// Returns an error message if invalid patterns are found.",
+      "line": 446
+    },
+    {
+      "text": "/// Convenience wrapper that extracts permission settings from `AgentSettings`.",
+      "line": 462
+    },
+    {
+      "text": "///",
+      "line": 463
+    },
+    {
+      "text": "/// This is the primary entry point for tools to check permissions. It extracts",
+      "line": 464
+    },
+    {
+      "text": "/// `tool_permissions` from the settings and",
+      "line": 465
+    },
+    {
+      "text": "/// delegates to [`ToolPermissionDecision::from_input`], using the system shell.",
+      "line": 466
+    },
+    {
+      "text": "/// Normalizes a path by collapsing `.` and `..` segments without touching the filesystem.",
+      "line": 480
+    },
+    {
+      "text": "/// Decides permission by checking both the raw input path and a simplified/canonicalized",
+      "line": 512
+    },
+    {
+      "text": "/// version. Returns the most restrictive decision (Deny > Confirm > Allow).",
+      "line": 513
+    },
+    {
+      "text": "/// Returns whether an `always_confirm` pattern for the tool matches the raw",
+      "line": 544
+    },
+    {
+      "text": "/// input path or its normalized form.",
+      "line": 545
+    },
+    {
+      "text": "///",
+      "line": 546
+    },
+    {
+      "text": "/// A `Confirm` decision doesn't say whether it came from such a pattern or",
+      "line": 547
+    },
+    {
+      "text": "/// from a `confirm` default, and the file edit tools treat the two differently.",
+      "line": 548
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 577
+    }
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 578,
+      "end_line": 2445
+    }
+  ]
+}

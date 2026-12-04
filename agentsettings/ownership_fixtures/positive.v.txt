@@ -1,0 +1,17 @@
+module main
+import agentsettings
+fn main() {
+	model := agentsettings.LanguageModel{provider: 'p', id: 'm'}
+	selection := agentsettings.LanguageModelSelection{provider: 'p'.to_owned(), model: 'm'.to_owned()}
+	first := agentsettings.language_model_to_selection(&model, selection.clone())
+	second := agentsettings.language_model_to_selection(&model, selection)
+	assert first.model == second.model
+	id := agentsettings.profile_id('owned'.to_owned())
+	other := id.clone()
+	assert *id.as_str() == *other.as_str()
+	pattern := '^hello$'
+	matcher := agentsettings.compiled_regex(&pattern, false) or { panic(err) }
+	retained := matcher.clone()
+	input := 'HELLO'
+	assert retained.is_match(&input)
+}

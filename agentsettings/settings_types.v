@@ -1,0 +1,46 @@
+module agentsettings
+
+pub struct AgentSettings implements IClone {
+pub mut:
+	enabled                              bool
+	button                               bool
+	dock                                 DockPosition
+	flexible                             bool
+	max_idle_retained_threads            int
+	threads_sidebar                      ThreadsSidebarSettings
+	default_width                        f32
+	default_height                       f32
+	max_content_width                    ?f32
+	default_model                        ?LanguageModelSelection
+	subagent_model                       ?LanguageModelSelection
+	inline_assistant_model               ?LanguageModelSelection
+	inline_assistant_use_streaming_tools bool
+	commit_message_model                 ?LanguageModelSelection
+	commit_message_include_project_rules bool
+	commit_message_instructions          ?string
+	thread_summary_model                 ?LanguageModelSelection
+	compaction_model                     ?LanguageModelSelection
+	inline_alternatives                  []LanguageModelSelection
+	favorite_models                      []LanguageModelSelection
+	default_profile                      AgentProfileId
+	profiles                             map[string]AgentProfileSettings
+	notify_when_agent_waiting            string
+	play_sound_when_agent_done           string
+	prevent_idle_sleep                   bool
+	single_file_review                   bool
+	model_parameters                     []LanguageModelParameters
+	auto_compact                         AutoCompactSettings
+	enable_feedback                      bool
+	expand_edit_card                     bool
+	expand_terminal_card                 bool
+	terminal_init_command                ?string
+	thinking_display                     string
+	cancel_generation_on_terminal_stop   bool
+	use_modifier_to_send                 bool
+	message_editor_min_lines             int
+	show_turn_stats                      bool
+	show_merge_conflict_indicator        bool
+	auto_generate_thread_titles          bool
+	tool_permissions                     ToolPermissions
+	sandbox_permissions                  SandboxPermissions
+}

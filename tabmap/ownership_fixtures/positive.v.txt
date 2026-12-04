@@ -1,0 +1,16 @@
+module main
+import tabmap
+fn retained_chunks() tabmap.TabChunks {
+ snapshot := tabmap.TabSnapshot{fold_snapshot:tabmap.plain_text_snapshot('a\tb'.to_owned(),1),tab_size:4}
+ return snapshot.chunks(tabmap.TabRange{start:tabmap.TabPoint.zero(),end:snapshot.max_point()})
+}
+fn main() {
+ fold := tabmap.plain_text_snapshot('a\tb'.to_owned(),1)
+ map_value, snapshot := tabmap.TabMap.new(fold.clone(),4)
+ println(map_value.snapshot.version)
+ println(snapshot.version)
+ println(fold.len())
+ mut chunks := retained_chunks()
+ chunk := chunks.next() or { panic('missing chunk') }
+ println(chunk.text_view())
+}

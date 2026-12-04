@@ -1,0 +1,7 @@
+module main
+import toolpermissions
+fn main() {
+ decision := toolpermissions.ToolPermissionDecision{kind:.deny,message:'denied'.to_owned()}
+ result := toolpermissions.most_restrictive(decision.clone(),toolpermissions.ToolPermissionDecision{kind:.allow})
+ assert result.message == decision.message
+}

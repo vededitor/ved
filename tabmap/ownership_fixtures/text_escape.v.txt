@@ -1,0 +1,7 @@
+module main
+import tabmap
+fn leak() &string {
+ chunk := tabmap.Chunk{text:'owned'.to_owned()}
+ return chunk.text_view() // ownership-error: text borrows local chunk owner
+}
+fn main() { println(leak()) }

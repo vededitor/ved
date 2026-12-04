@@ -1,0 +1,8 @@
+module main
+import toolpermissions
+fn main() {
+ decision := toolpermissions.ToolPermissionDecision{kind:.deny,message:'denied'.to_owned()}
+ result := toolpermissions.most_restrictive(decision,toolpermissions.ToolPermissionDecision{kind:.allow})
+ println(result.message)
+ println(decision.message) // expected-error: use of moved value
+}

@@ -1,0 +1,10 @@
+module main
+import keydispatch
+fn main() {
+ services := keydispatch.placeholder_services()
+ mut tree := keydispatch.new_tree(services.clone())
+ id := tree.push_node()
+ node := tree.node(id)
+ println(node.key_listeners.len)
+ println(services.native.strong_count())
+}

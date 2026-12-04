@@ -1,0 +1,10 @@
+module main
+import agentsettings
+fn main() {
+	model := agentsettings.LanguageModel{provider: 'p', id: 'm'}
+	selection := agentsettings.LanguageModelSelection{provider: 'p'.to_owned(), model: 'm'.to_owned()}
+	first := agentsettings.language_model_to_selection(&model, selection)
+	println(first.model)
+	second := agentsettings.language_model_to_selection(&model, selection) // ownership-error
+	println(second.model)
+}

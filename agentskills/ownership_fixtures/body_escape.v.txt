@@ -1,0 +1,13 @@
+module main
+import agentskills
+
+fn escape['a](codec &agentskills.YamlCodec) !&'a string {
+ content := '---\nname: sample\ndescription: example\n---\nbody'.to_owned()
+ parsed := agentskills.parse_skill_file_content(&content, codec)!
+ return parsed.body() // expected-error: cannot return
+}
+fn main() {
+ codec := agentskills.YamlCodec{}
+ body := escape(&codec) or { panic(err) }
+ println(*body)
+}
