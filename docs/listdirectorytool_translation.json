@@ -1,0 +1,228 @@
+{
+  "rank": 343,
+  "source_path": "crates/agent/src/tools/list_directory_tool.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "74fd0ea0d1a384e49bf4584a3f7bb051a5302f07",
+  "production_ranges": [
+    [
+      1,
+      329
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 56,
+      "rust": "new",
+      "file": "listdirectorytool/list_directory_tool.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "source_line": 62,
+      "rust": "list_global_skill_directory",
+      "file": "listdirectorytool/list_directory_tool.v",
+      "symbols": [
+        "list_global_skill_directory"
+      ]
+    },
+    {
+      "source_line": 99,
+      "rust": "build_directory_output",
+      "file": "listdirectorytool/list_directory_tool.v",
+      "symbols": [
+        "build_directory_output"
+      ]
+    },
+    {
+      "source_line": 176,
+      "rust": "kind",
+      "file": "listdirectorytool/list_directory_tool.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "source_line": 180,
+      "rust": "initial_title",
+      "file": "listdirectorytool/list_directory_tool.v",
+      "symbols": [
+        "initial_title"
+      ]
+    },
+    {
+      "source_line": 193,
+      "rust": "run",
+      "file": "listdirectorytool/list_directory_tool.v",
+      "symbols": [
+        "run"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 18,
+      "text": "/// Lists files and directories in a given path. Prefer the `grep` or `find_path` tools when searching the codebase."
+    },
+    {
+      "source_line": 19,
+      "text": "///"
+    },
+    {
+      "source_line": 20,
+      "text": "/// The only supported path outside the project is `~/.agents/skills` or a descendant, for global agent skills."
+    },
+    {
+      "source_line": 23,
+      "text": "/// The fully-qualified path of the directory to list in the project."
+    },
+    {
+      "source_line": 24,
+      "text": "///"
+    },
+    {
+      "source_line": 25,
+      "text": "/// This path should never be absolute, and the first component of the path should always be a root directory in a project, unless it's a global agent skill directory under `~/.agents/skills`."
+    },
+    {
+      "source_line": 26,
+      "text": "///"
+    },
+    {
+      "source_line": 27,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 28,
+      "text": "/// If the project has the following root directories:"
+    },
+    {
+      "source_line": 29,
+      "text": "///"
+    },
+    {
+      "source_line": 30,
+      "text": "/// - directory1"
+    },
+    {
+      "source_line": 31,
+      "text": "/// - directory2"
+    },
+    {
+      "source_line": 32,
+      "text": "///"
+    },
+    {
+      "source_line": 33,
+      "text": "/// You can list the contents of `directory1` by using the path `directory1`."
+    },
+    {
+      "source_line": 34,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 35,
+      "text": "///"
+    },
+    {
+      "source_line": 36,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 37,
+      "text": "/// If the project has the following root directories:"
+    },
+    {
+      "source_line": 38,
+      "text": "///"
+    },
+    {
+      "source_line": 39,
+      "text": "/// - foo"
+    },
+    {
+      "source_line": 40,
+      "text": "/// - bar"
+    },
+    {
+      "source_line": 41,
+      "text": "///"
+    },
+    {
+      "source_line": 42,
+      "text": "/// If you wanna list contents in the directory `foo/baz`, you should use the path `foo/baz`."
+    },
+    {
+      "source_line": 43,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 44,
+      "text": "///"
+    },
+    {
+      "source_line": 45,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 46,
+      "text": "/// To list a global agent skill directory, you may provide a path under `~/.agents/skills`, such as `~/.agents/skills/my-skill`."
+    },
+    {
+      "source_line": 47,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 60,
+      "text": "/// List the contents of a directory under the global skills tree, which"
+    },
+    {
+      "source_line": 61,
+      "text": "/// is outside any worktree."
+    },
+    {
+      "source_line": 127,
+      "text": "// Skip private and excluded files and directories"
+    },
+    {
+      "source_line": 206,
+      "text": "// Sometimes models will return these even though we tell it to give a path and not a glob."
+    },
+    {
+      "source_line": 207,
+      "text": "// When this happens, just list the root worktree directories."
+    },
+    {
+      "source_line": 230,
+      "text": "// Fast path: a global skill resource lives outside any worktree, so"
+    },
+    {
+      "source_line": 231,
+      "text": "// standard project-path resolution would refuse it. If the path"
+    },
+    {
+      "source_line": 232,
+      "text": "// expands and resolves under the global skills tree, list it directly."
+    },
+    {
+      "source_line": 260,
+      "text": "// Check settings exclusions synchronously"
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "license_source": "crates/agent/Cargo.toml",
+  "ownership": "The project handle uses sync.arc.Arc. run consumes the task Arc, input receiver interface and EventStream; snapshots and returned strings own storage; callbacks receive immutable references. Original transient borrowed field reads stay borrows, and collection ownership is transferred through returned values.",
+  "placeholders": "ProjectServices callbacks replace missing GPUI/project/filesystem/settings/global-skill/symlink-authorization services; default effectful callbacks return explicit errors. The host's InputSource.recv and callback execution supply asynchronous operations; run may be spawned by the host. Project entries include platform-formatted display paths and preserve snapshot iterator order.",
+  "supplemental_sources": [
+    {
+      "path": "crates/util/src/markdown.rs",
+      "source_blob": "0d7b7196d74d2692d2c13565be3085a1888f8d50",
+      "license": "Apache-2.0",
+      "symbols": [
+        "MarkdownInlineCode::fmt",
+        "count_max_consecutive_chars"
+      ]
+    }
+  ],
+  "validation_status": "awaiting upstream V ownership CI"
+}

@@ -1,0 +1,14 @@
+// expect-error: moved
+module main
+
+import listdirectorytool
+
+fn consume(input listdirectorytool.Input) {
+	println(input.path)
+}
+
+fn main() {
+	input := listdirectorytool.Input{path: 'repo'.to_owned()}
+	consume(input)
+	println(input.path)
+}

@@ -1,0 +1,17 @@
+module main
+
+import listdirectorytool
+import sync.arc
+
+fn main() {
+	input := listdirectorytool.Input{path: 'repo'.to_owned()}
+	view := &input
+	assert view.path == 'repo'
+	assert input.path == 'repo'
+	owner := arc.new(listdirectorytool.ProjectServices{})
+	other := owner.clone()
+	assert arc.ptr_eq(&owner, &other)
+	assert owner.strong_count() == 2
+	tool := listdirectorytool.new(owner)
+	assert tool.initial_title(none) == 'List directory'
+}
