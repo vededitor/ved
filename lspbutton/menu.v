@@ -272,7 +272,7 @@ pub fn (action &MenuAction) execute(window &Window, host &Host) {
 		.stop_server {
 			if action.lsp_store.len == 0 { return }
 			if store := action.lsp_store[0].upgrade() {
-				task := host.stop_servers(store.get(), []arc.Arc[Resource]{}, [LanguageServerSelector{ kind: .id, id: action.server_id }])
+				task := host.stop_servers(store.get(), []arc.Arc[lspbutton.Resource]{}, [LanguageServerSelector{ kind: .id, id: action.server_id }])
 				host.detach_and_log_error(task)
 
 				drop_owned(store)
@@ -304,7 +304,7 @@ fn (action &MenuAction) restart_server(host &Host) {
 	path_style := host.project_path_style(project.get())
 	buffer_store := host.project_buffer_store(project.get())
 	defer { drop_owned(buffer_store) }
-	mut buffers := []arc.Arc[Resource]{}
+	mut buffers := []arc.Arc[lspbutton.Resource]{}
 	if state_owner := action.weak_state[0].upgrade() {
 		state := state_owner.get()
 		{
@@ -325,8 +325,8 @@ fn (action &MenuAction) restart_server(host &Host) {
 	}
 }
 
-fn buffers_for_restart(state &LanguageServerState, server_name &string, project &Resource, buffer_store &Resource, path_style PathStyle, host &Host) []arc.Arc[Resource] {
-	mut matched := []arc.Arc[Resource]{}
+fn buffers_for_restart(state &LanguageServerState, server_name &string, project &Resource, buffer_store &Resource, path_style PathStyle, host &Host) []arc.Arc[lspbutton.Resource] {
+	mut matched := []arc.Arc[lspbutton.Resource]{}
 	for entry in state.language_servers.servers_per_buffer_abs_path {
 		// Check if this server is associated with this path.
 		mut has_server := false
@@ -342,7 +342,7 @@ fn buffers_for_restart(state &LanguageServerState, server_name &string, project 
 		}
 	}
 	if matched.len > 0 { return matched }
-	mut fallback := []arc.Arc[Resource]{}
+	mut fallback := []arc.Arc[lspbutton.Resource]{}
 	for entry in state.language_servers.servers_per_buffer_abs_path {
 		if buffer := resolve_path_buffer(&entry, project, buffer_store, path_style, host) {
 			fallback << buffer
@@ -351,7 +351,7 @@ fn buffers_for_restart(state &LanguageServerState, server_name &string, project 
 	return fallback
 }
 
-fn resolve_path_buffer(entry &PathServersEntry, project &Resource, buffer_store &Resource, path_style PathStyle, host &Host) ?arc.Arc[Resource] {
+fn resolve_path_buffer(entry &PathServersEntry, project &Resource, buffer_store &Resource, path_style PathStyle, host &Host) ?arc.Arc[lspbutton.Resource] {
 	if entry.value.worktree.len == 0 { return none }
 	worktree := entry.value.worktree[0].upgrade() or { return none }
 	defer { drop_owned(worktree) }

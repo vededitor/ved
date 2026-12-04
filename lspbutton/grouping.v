@@ -5,13 +5,13 @@ import sync.arc
 
 struct IdWorktree {
 	id       u64
-	worktree arc.Arc[Resource]
+	worktree arc.Arc[lspbutton.Resource]
 }
 
 struct NamedWorktree {
 	name      string
 	server_id u64
-	worktree  arc.Arc[Resource]
+	worktree  arc.Arc[lspbutton.Resource]
 }
 
 struct WorktreeGroup {
@@ -20,7 +20,7 @@ mut:
 	items []LspMenuItem
 }
 
-fn put_id_worktree(mut bindings []IdWorktree, id u64, worktree arc.Arc[Resource]) {
+fn put_id_worktree(mut bindings []IdWorktree, id u64, worktree arc.Arc[lspbutton.Resource]) {
 	for i, binding in bindings {
 		if binding.id == id {
 			bindings[i] = IdWorktree{ id: id, worktree: worktree }
@@ -30,7 +30,7 @@ fn put_id_worktree(mut bindings []IdWorktree, id u64, worktree arc.Arc[Resource]
 	bindings << IdWorktree{ id: id, worktree: worktree }
 }
 
-fn put_named_worktree(mut bindings []NamedWorktree, name string, id u64, worktree arc.Arc[Resource]) {
+fn put_named_worktree(mut bindings []NamedWorktree, name string, id u64, worktree arc.Arc[lspbutton.Resource]) {
 	for binding in bindings {
 		if binding.name == name && binding.server_id == id && binding.worktree.get().id == worktree.get().id {
 			return

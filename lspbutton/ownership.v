@@ -93,7 +93,7 @@ fn (cell &ProcessMemoryCell) memory_usage(pid u32, host &Host) u64 {
 	return result
 }
 
-fn (cell &StateCell) store_weak() arc.Weak[Resource] {
+fn (cell &StateCell) store_weak() arc.Weak[lspbutton.Resource] {
 	guard := cell.borrow_mut()
 	result := guard.data.lsp_store.clone()
 	drop_owned(guard)

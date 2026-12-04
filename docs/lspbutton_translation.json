@@ -279,7 +279,7 @@
     "compiler_version": "V 0.5.2 23a9611",
     "compiler_revision": "23a9611d80cba890032708cc9743e115eca3b13e",
     "ownership_required": true,
-    "status": "Full production shared-library gate and all six focused runtime tests pass with -ownership; the same six scenarios also pass AddressSanitizer, including exact final Arc/native owner counts and reentrant restart callbacks",
+    "status": "Standalone full production shared-library gate, all six normal runtime tests, all six AddressSanitizer tests, and the full ten-module native integration executable pass with -ownership on unmodified upstream V 23a9611",
     "test_count": 6,
     "asan_options": "detect_leaks=0",
     "full_production_flags": [
@@ -294,6 +294,14 @@
       "-no-parallel",
       "-no-skip-unused",
       "-shared"
-    ]
+    ],
+    "combined_integration": {
+      "source": "examples/top200_after150/main.v",
+      "no_skip_unused": true,
+      "compiled": true,
+      "executed": true,
+      "output": "Combined ownership integration passed."
+    },
+    "integration_fix": "All Arc/Weak Resource generic arguments explicitly use lspbutton.Resource to avoid unqualified orphan specializations in combined generated C; public API and behavior are unchanged."
   }
 }

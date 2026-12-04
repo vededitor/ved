@@ -3,7 +3,7 @@ module lspbutton
 
 import sync.arc
 
-pub fn new_lsp_button(workspace &arc.Arc[Resource], owner arc.Arc[Resource], popover_menu_handle arc.Arc[Resource], window &Window, host &Host) LspButton {
+pub fn new_lsp_button(workspace &arc.Arc[lspbutton.Resource], owner arc.Arc[lspbutton.Resource], popover_menu_handle arc.Arc[lspbutton.Resource], window &Window, host &Host) LspButton {
 	settings_subscription := host.observe_settings(window)
 	store := host.workspace_lsp_store(workspace.get())
 	defer { drop_owned(store) }
@@ -103,7 +103,7 @@ pub fn (mut button LspButton) on_lsp_store_event(event &LspStoreEvent, window &W
 fn register_server_for_buffer(mut state LanguageServerState, event &LspStoreEvent, host &Host) {
 	workspace := state.workspace.upgrade() or { return }
 	defer { drop_owned(workspace) }
-	mut worktrees := []arc.Weak[Resource]{}
+	mut worktrees := []arc.Weak[lspbutton.Resource]{}
 	if worktree := host.find_worktree(workspace.get(), &event.buffer_abs_path) {
 		worktrees << worktree.downgrade()
 		drop_owned(worktree)

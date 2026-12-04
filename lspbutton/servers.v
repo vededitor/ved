@@ -221,7 +221,7 @@ pub fn tooltip_for_server_binary(binary &LanguageServerBinary, path_style PathSt
 	return display
 }
 
-fn weak_resource_debug(weak &arc.Weak[Resource], kind string) string {
+fn weak_resource_debug(weak &arc.Weak[lspbutton.Resource], kind string) string {
 	if owner := weak.upgrade() {
 		id := owner.get().id
 		drop_owned(owner)

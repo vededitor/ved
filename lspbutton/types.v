@@ -146,7 +146,7 @@ pub struct EditorBuffer implements IClone {
 pub:
 	id              u64
 	is_project_file bool
-	worktree        []arc.Arc[Resource]
+	worktree        []arc.Arc[lspbutton.Resource]
 }
 
 pub struct Window implements Copy {
@@ -156,7 +156,7 @@ pub:
 
 pub struct PaneItem implements IClone {
 pub:
-	editor []arc.Arc[Resource]
+	editor []arc.Arc[lspbutton.Resource]
 }
 
 pub struct ProcessInfo implements Copy {
@@ -199,7 +199,7 @@ pub:
 pub struct ServersForPath implements IClone {
 pub mut:
 	servers  []NamedServer
-	worktree []arc.Weak[Resource]
+	worktree []arc.Weak[lspbutton.Resource]
 }
 
 pub struct PathServersEntry implements IClone {
@@ -234,7 +234,7 @@ pub mut:
 
 pub struct ActiveEditor {
 pub:
-	editor       arc.Weak[Resource]
+	editor       arc.Weak[lspbutton.Resource]
 	subscription Resource
 pub mut:
 	editor_buffers map[u64]bool
@@ -242,8 +242,8 @@ pub mut:
 
 pub struct LanguageServerState {
 pub:
-	workspace            arc.Weak[Resource]
-	lsp_store            arc.Weak[Resource]
+	workspace            arc.Weak[lspbutton.Resource]
+	lsp_store            arc.Weak[lspbutton.Resource]
 	process_memory_cache arc.Arc[ProcessMemoryCell]
 pub mut:
 	items            []LspMenuItem
@@ -310,9 +310,9 @@ pub:
 	kind        MenuActionKind
 	state       []arc.Arc[StateCell]
 	weak_state  []arc.Weak[StateCell]
-	workspace   []arc.Weak[Resource]
-	lsp_store   []arc.Weak[Resource]
-	logs        []arc.Arc[Resource]
+	workspace   []arc.Weak[lspbutton.Resource]
+	lsp_store   []arc.Weak[lspbutton.Resource]
+	logs        []arc.Arc[lspbutton.Resource]
 	server_id   u64
 	server_name string
 	message     OptionalText
@@ -349,10 +349,10 @@ pub mut:
 
 pub struct ServerSubmenu {
 pub:
-	workspace            arc.Weak[Resource]
-	lsp_store            arc.Weak[Resource]
+	workspace            arc.Weak[lspbutton.Resource]
+	lsp_store            arc.Weak[lspbutton.Resource]
 	state                arc.Weak[StateCell]
-	logs                 arc.Arc[Resource]
+	logs                 arc.Arc[lspbutton.Resource]
 	process_memory_cache arc.Arc[ProcessMemoryCell]
 	info                 ServerInfo
 	metadata             ServerMetadata
@@ -401,7 +401,7 @@ pub:
 pub struct RefreshJob {
 pub:
 	state      arc.Arc[StateCell]
-	button     arc.Weak[Resource]
+	button     arc.Weak[lspbutton.Resource]
 	generation u64
 	window     Window
 	delay_ms   u64 = menu_refresh_delay_ms
@@ -410,7 +410,7 @@ pub:
 pub struct MessageJob {
 pub:
 	create_buffer_task Resource
-	workspace          arc.Weak[Resource]
+	workspace          arc.Weak[lspbutton.Resource]
 	window             Window
 	server_name        string
 	message            string
@@ -418,9 +418,9 @@ pub:
 
 pub struct LspButton {
 pub:
-	owner               arc.Arc[Resource]
+	owner               arc.Arc[lspbutton.Resource]
 	server_state        arc.Arc[StateCell]
-	popover_menu_handle arc.Arc[Resource]
+	popover_menu_handle arc.Arc[lspbutton.Resource]
 pub mut:
 	lsp_menu           []arc.Arc[Menu]
 	lsp_menu_refresh   []Resource
@@ -470,8 +470,8 @@ pub:
 pub struct RenderPlan {
 pub:
 	hidden                                 bool
-	button                                 []arc.Weak[Resource]
-	popover_handle                         []arc.Arc[Resource]
+	button                                 []arc.Weak[lspbutton.Resource]
+	popover_handle                         []arc.Arc[lspbutton.Resource]
 	popover_id                             string = 'lsp-tool'
 	anchor_bottom_left                     bool   = true
 	button_id                              string = 'zed-lsp-tool-button'

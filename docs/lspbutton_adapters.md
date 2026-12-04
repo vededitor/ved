@@ -20,6 +20,10 @@ Source keyed maps containing owning values are represented by unique-key arrays,
 
 The menu construction API takes an exclusive `mut Menu` borrow. Its caller keeps the menu owner and moves the completed result into the native menu Arc. This expresses Rust's consumed-and-returned context-menu builder without cloning menu actions or their captured owners.
 
+## Combined-import compiler compatibility
+
+Arc/Weak generic arguments consistently spell the resource type as `lspbutton.Resource`, including empty arrays and callback return types wrapped in options/results. Current upstream V otherwise registers an unqualified `ArcInner_Resource` when this module is compiled together with other modules that also declare `Resource`; its generated C then refers to an undeclared bare `Resource`. Self-qualification preserves the existing public type and ownership semantics while removing that ambiguous generated specialization. The full ten-module native integration executable is compiled with `-ownership -no-skip-unused` and run alongside the standalone production and behavior gates.
+
 ## Typed external boundaries
 
 Every unavailable imported operation is a typed `Host` callback in `adapters.v`. Unbound operations panic with the missing API's name, or return an explicit error for a fallible operation. They do not silently report success. The required groups are:

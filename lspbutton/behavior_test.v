@@ -5,7 +5,7 @@ import sync.arc
 
 struct MockOwned {
 mut:
-	entities        []arc.Arc[Resource]
+	entities        []arc.Arc[lspbutton.Resource]
 	statuses        []NativeServerStatus
 	reentrant_state []arc.Arc[StateCell]
 	restart_name    string
@@ -42,7 +42,7 @@ __global (
 
 fn reset_fixture() {
 	mock_owned.reentrant_state = []arc.Arc[StateCell]{}
-	mock_owned.entities = []arc.Arc[Resource]{}
+	mock_owned.entities = []arc.Arc[lspbutton.Resource]{}
 	for id in [u64(1), 2, 3, 4, 10, 11, 20, 30, 31, 41, 42, 51] {
 		mock_owned.entities << arc.new(Resource{ id: id })
 	}
@@ -97,18 +97,18 @@ fn workspace_mock(_ &Resource) WorkspaceSnapshot {
 
 fn style_mock() PathStyle { return .posix }
 
-fn store_mock(_ &Resource) arc.Arc[Resource] { return mock_owned.entities[1].clone() }
+fn store_mock(_ &Resource) arc.Arc[lspbutton.Resource] { return mock_owned.entities[1].clone() }
 
 fn statuses_mock(_ &Resource) []NativeServerStatus { return mock_owned.statuses.clone() }
 
-fn logs_mock() ?arc.Arc[Resource] {
+fn logs_mock() ?arc.Arc[lspbutton.Resource] {
 	if !mock_logs_available { return none }
 	return mock_owned.entities[11].clone()
 }
 
 fn remote_mock(_ &Resource) bool { return false }
 
-fn has_logs_mock(_ &Resource, _ &LanguageServerSelector, _ &Resource, _ &arc.Weak[Resource]) bool {
+fn has_logs_mock(_ &Resource, _ &LanguageServerSelector, _ &Resource, _ &arc.Weak[lspbutton.Resource]) bool {
 	return true
 }
 
@@ -118,13 +118,13 @@ fn filename_mock(path &string, _ PathStyle) OptionalText {
 
 fn compact_mock(path &string, _ PathStyle) string { return path.clone() }
 
-fn find_worktree_mock(_ &Resource, path &string) ?arc.Arc[Resource] {
+fn find_worktree_mock(_ &Resource, path &string) ?arc.Arc[lspbutton.Resource] {
 	if path.starts_with('/alpha/') { return mock_owned.entities[4].clone() }
 	if path.starts_with('/zed/') { return mock_owned.entities[5].clone() }
 	return none
 }
 
-fn worktree_id_mock(_ &Resource, id u64) ?arc.Arc[Resource] {
+fn worktree_id_mock(_ &Resource, id u64) ?arc.Arc[lspbutton.Resource] {
 	if id == 10 { return mock_owned.entities[4].clone() }
 	if id == 11 { return mock_owned.entities[5].clone() }
 	return none
@@ -141,11 +141,13 @@ fn buffers_mock(_ &Resource) []EditorBuffer {
 
 fn excerpts_mock(_ &Resource) []u64 { return [u64(7), 8, 7] }
 
-fn project_mock(_ &Resource) arc.Arc[Resource] { return mock_owned.entities[2].clone() }
+fn project_mock(_ &Resource) arc.Arc[lspbutton.Resource] { return mock_owned.entities[2].clone() }
 
 fn project_style_mock(_ &Resource) PathStyle { return .posix }
 
-fn buffer_store_mock(_ &Resource) arc.Arc[Resource] { return mock_owned.entities[3].clone() }
+fn buffer_store_mock(_ &Resource) arc.Arc[lspbutton.Resource] {
+	return mock_owned.entities[3].clone()
+}
 
 fn strip_mock(path &string, root &string, _ PathStyle) OptionalText {
 	prefix := *root + '/'
@@ -164,7 +166,7 @@ fn project_path_mock(_ &Resource, entry u64) ?ProjectPath {
 	return ProjectPath{ worktree_id: entry / 100, path: 'a.rs' }
 }
 
-fn buffer_mock(_ &Resource, path &ProjectPath) ?arc.Arc[Resource] {
+fn buffer_mock(_ &Resource, path &ProjectPath) ?arc.Arc[lspbutton.Resource] {
 	if path.worktree_id == 10 { return mock_owned.entities[7].clone() }
 	if path.worktree_id == 11 { return mock_owned.entities[8].clone() }
 	return none
@@ -174,7 +176,7 @@ fn log_error_mock(_ &string) {
 	assert false, 'unexpected relative-path error'
 }
 
-fn restart_mock(_ &Resource, buffers []arc.Arc[Resource], selectors []LanguageServerSelector) {
+fn restart_mock(_ &Resource, buffers []arc.Arc[lspbutton.Resource], selectors []LanguageServerSelector) {
 	mock_restart_count++
 	mock_restart_buffer_count = buffers.len
 	mock_restart_first_buffer = if buffers.len > 0 { buffers[0].get().id } else { 0 }
@@ -182,7 +184,7 @@ fn restart_mock(_ &Resource, buffers []arc.Arc[Resource], selectors []LanguageSe
 	mock_owned.restart_name = selectors[0].name.clone()
 }
 
-fn stop_mock(_ &Resource, buffers []arc.Arc[Resource], selectors []LanguageServerSelector) Resource {
+fn stop_mock(_ &Resource, buffers []arc.Arc[lspbutton.Resource], selectors []LanguageServerSelector) Resource {
 	assert buffers.len == 0 && selectors.len == 1 && selectors[0].kind == .id
 	mock_stop_count++
 	mock_stop_id = selectors[0].id
@@ -210,7 +212,9 @@ fn security_mock(_ &Window) { mock_security_actions++ }
 
 fn create_buffer_mock(_ &Resource) Resource { return Resource{ id: 61 } }
 
-fn await_buffer_mock(_ &Resource) !arc.Arc[Resource] { return mock_owned.entities[7].clone() }
+fn await_buffer_mock(_ &Resource) !arc.Arc[lspbutton.Resource] {
+	return mock_owned.entities[7].clone()
+}
 
 fn insert_mock(_ &Resource, offset u64, text &string) {
 	assert offset == 0
@@ -219,7 +223,7 @@ fn insert_mock(_ &Resource, offset u64, text &string) {
 
 fn buffer_readonly_mock(_ &Resource) { mock_readonly_count++ }
 
-fn editor_mock(buffer arc.Arc[Resource], _ &Window) arc.Arc[Resource] {
+fn editor_mock(buffer arc.Arc[lspbutton.Resource], _ &Window) arc.Arc[lspbutton.Resource] {
 	assert buffer.get().id == 30
 	return mock_owned.entities[6].clone()
 }
@@ -229,7 +233,7 @@ fn editor_readonly_mock(_ &Resource, readonly bool) {
 	mock_readonly_count++
 }
 
-fn add_item_mock(workspace &Resource, editor arc.Arc[Resource], _ &Window, activate bool) ! {
+fn add_item_mock(workspace &Resource, editor arc.Arc[lspbutton.Resource], _ &Window, activate bool) ! {
 	assert workspace.id == 1 && editor.get().id == 20 && activate
 	mock_added_item_count++
 }
@@ -239,7 +243,7 @@ fn spawn_message_mock(job MessageJob) {
 	job.run(&host) or { panic(err) }
 }
 
-fn open_logs_mock(_ &Resource, workspace arc.Weak[Resource], selector LanguageServerSelector, _ &Window) {
+fn open_logs_mock(_ &Resource, workspace arc.Weak[lspbutton.Resource], selector LanguageServerSelector, _ &Window) {
 	upgraded := workspace.upgrade() or { panic('log workspace expired') }
 	drop_owned(upgraded)
 	assert selector.kind == .id && selector.id == 999
@@ -674,7 +678,7 @@ fn test_native_entity_owners_release_with_button_and_menu() {
 	assert_native_entity_counts(&mock_owned.entities)
 }
 
-fn assert_native_entity_counts(entities &[]arc.Arc[Resource]) {
+fn assert_native_entity_counts(entities &[]arc.Arc[lspbutton.Resource]) {
 	for index in 0 .. entities.len {
 		assert entities[index].strong_count() == 1, 'native entity ${entities[index].get().id} retained after button/menu drop'
 	}
