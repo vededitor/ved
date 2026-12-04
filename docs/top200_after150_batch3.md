@@ -35,3 +35,5 @@ Concurrent reservation bfc8a80 included rank165, so it was replaced with unreser
 - `vimstate` (rank191): 70 production functions, 14 comments, full ownership build, thirteen behavior groups, AddressSanitizer and exact action/task/mark persistence owner checks passed on upstream V369a192. See `docs/vimstate_translation.json`.
 
 Configuration ownership correction: `contextserverstore` now has a concrete destructor that releases every original payload in place and makes an escaping optional command borrow fail compilation. Full production, eight normal/ASan/UBSan groups, four negative ownership controls and a native positive control pass on unmodified V38400776. No compiler patches or manualfree annotations are used.
+
+- `picker` (rank168): 112 production functions, 184 comments, full ownership build, twelve behavior groups, AddressSanitizer, cancellation/reentrant callbacks and exact native/shared owner checks passed on upstream V38400776. See `docs/picker_translation.json`.

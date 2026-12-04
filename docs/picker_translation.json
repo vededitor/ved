@@ -1,0 +1,2039 @@
+{
+  "rank": 168,
+  "module": "picker",
+  "source_path": "crates/picker/src/picker.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "e96d8060b53a3df0179e818d26eee50f07bab4e6",
+  "production_ranges": [
+    [
+      1,
+      1641
+    ],
+    [
+      2116,
+      2119
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 117,
+      "rust": "default_shape_for_layout",
+      "rust_owner": "free",
+      "file": "picker/types.v",
+      "symbols": [
+        "default_shape_for_layout"
+      ]
+    },
+    {
+      "source_line": 167,
+      "rust": "name",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/adapters.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "source_line": 170,
+      "rust": "match_count",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "match_count"
+      ]
+    },
+    {
+      "source_line": 171,
+      "rust": "selected_index",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "selected_index"
+      ]
+    },
+    {
+      "source_line": 172,
+      "rust": "separators_after_indices",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "separators_after_indices"
+      ]
+    },
+    {
+      "source_line": 175,
+      "rust": "set_hovered_index",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "set_hovered_index"
+      ]
+    },
+    {
+      "source_line": 183,
+      "rust": "set_selected_index",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "set_selected_index"
+      ]
+    },
+    {
+      "source_line": 190,
+      "rust": "select_history",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "select_history"
+      ]
+    },
+    {
+      "source_line": 201,
+      "rust": "can_select",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "can_select"
+      ]
+    },
+    {
+      "source_line": 209,
+      "rust": "select_on_hover",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "select_on_hover"
+      ]
+    },
+    {
+      "source_line": 213,
+      "rust": "selected_index_changed",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "selected_index_changed"
+      ]
+    },
+    {
+      "source_line": 222,
+      "rust": "placeholder_text",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "placeholder_text"
+      ]
+    },
+    {
+      "source_line": 223,
+      "rust": "no_matches_text",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "no_matches_text"
+      ]
+    },
+    {
+      "source_line": 226,
+      "rust": "update_matches",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "update_matches"
+      ]
+    },
+    {
+      "source_line": 233,
+      "rust": "finalize_update_matches",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "finalize_update_matches"
+      ]
+    },
+    {
+      "source_line": 247,
+      "rust": "confirm_update_query",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "confirm_update_query"
+      ]
+    },
+    {
+      "source_line": 255,
+      "rust": "confirm",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "confirm"
+      ]
+    },
+    {
+      "source_line": 256,
+      "rust": "supports_multi_select",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "supports_multi_select"
+      ]
+    },
+    {
+      "source_line": 262,
+      "rust": "is_item_selected",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "is_item_selected"
+      ]
+    },
+    {
+      "source_line": 266,
+      "rust": "toggle_item_selected",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "toggle_item_selected"
+      ]
+    },
+    {
+      "source_line": 276,
+      "rust": "selected_item_count",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "selected_item_count"
+      ]
+    },
+    {
+      "source_line": 280,
+      "rust": "clear_selection",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "clear_selection"
+      ]
+    },
+    {
+      "source_line": 282,
+      "rust": "confirm_multi",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "confirm_multi"
+      ]
+    },
+    {
+      "source_line": 291,
+      "rust": "confirm_input",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "confirm_input"
+      ]
+    },
+    {
+      "source_line": 300,
+      "rust": "dismissed",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "dismissed"
+      ]
+    },
+    {
+      "source_line": 301,
+      "rust": "should_dismiss",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "should_dismiss"
+      ]
+    },
+    {
+      "source_line": 304,
+      "rust": "confirm_completion",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "confirm_completion"
+      ]
+    },
+    {
+      "source_line": 312,
+      "rust": "select_child",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "select_child"
+      ]
+    },
+    {
+      "source_line": 323,
+      "rust": "select_parent",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "select_parent"
+      ]
+    },
+    {
+      "source_line": 334,
+      "rust": "editor_position",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "editor_position"
+      ]
+    },
+    {
+      "source_line": 338,
+      "rust": "has_another_open_menu",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "has_another_open_menu"
+      ]
+    },
+    {
+      "source_line": 345,
+      "rust": "searchbar_trailer",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "searchbar_trailer"
+      ]
+    },
+    {
+      "source_line": 356,
+      "rust": "render_editor",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "render_editor"
+      ]
+    },
+    {
+      "source_line": 369,
+      "rust": "try_get_preview_data_for_match",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "try_get_preview_data_for_match"
+      ]
+    },
+    {
+      "source_line": 373,
+      "rust": "preview_layout_changed",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "preview_layout_changed"
+      ]
+    },
+    {
+      "source_line": 377,
+      "rust": "render_match",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "render_match"
+      ]
+    },
+    {
+      "source_line": 385,
+      "rust": "render_match_with_checkbox",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "render_match_with_checkbox"
+      ]
+    },
+    {
+      "source_line": 396,
+      "rust": "render_header",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "render_header"
+      ]
+    },
+    {
+      "source_line": 404,
+      "rust": "render_footer",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "render_footer"
+      ]
+    },
+    {
+      "source_line": 416,
+      "rust": "actions_menu",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "actions_menu"
+      ]
+    },
+    {
+      "source_line": 425,
+      "rust": "documentation_aside",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "documentation_aside"
+      ]
+    },
+    {
+      "source_line": 433,
+      "rust": "documentation_aside_index",
+      "rust_owner": "pub trait PickerDelegate: Sized + 'static",
+      "file": "picker/delegate.v",
+      "symbols": [
+        "documentation_aside_index"
+      ]
+    },
+    {
+      "source_line": 442,
+      "rust": "focus_handle",
+      "rust_owner": "impl<D: PickerDelegate> Focusable for Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "source_line": 457,
+      "rust": "uniform_list",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "uniform_list"
+      ]
+    },
+    {
+      "source_line": 471,
+      "rust": "uniform_list_with_preview",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "uniform_list_with_preview"
+      ]
+    },
+    {
+      "source_line": 497,
+      "rust": "list_with_preview",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "list_with_preview"
+      ]
+    },
+    {
+      "source_line": 525,
+      "rust": "list_with_preview_and_query_editor",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "list_with_preview_and_query_editor"
+      ]
+    },
+    {
+      "source_line": 551,
+      "rust": "nonsearchable_uniform_list",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "nonsearchable_uniform_list"
+      ]
+    },
+    {
+      "source_line": 563,
+      "rust": "nonsearchable_list",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "nonsearchable_list"
+      ]
+    },
+    {
+      "source_line": 572,
+      "rust": "list",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "list"
+      ]
+    },
+    {
+      "source_line": 586,
+      "rust": "new",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "new_picker"
+      ]
+    },
+    {
+      "source_line": 662,
+      "rust": "create_element_container",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "create_element_container"
+      ]
+    },
+    {
+      "source_line": 673,
+      "rust": "initial_width",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "initial_width"
+      ]
+    },
+    {
+      "source_line": 695,
+      "rust": "max_height",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "max_height"
+      ]
+    },
+    {
+      "source_line": 708,
+      "rust": "live_shape_is_hidden_default",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "live_shape_uses_hidden_default"
+      ]
+    },
+    {
+      "source_line": 719,
+      "rust": "fill_height",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "fill_height"
+      ]
+    },
+    {
+      "source_line": 727,
+      "rust": "show_scrollbar",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "show_scrollbar"
+      ]
+    },
+    {
+      "source_line": 732,
+      "rust": "reopenable",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "reopenable"
+      ]
+    },
+    {
+      "source_line": 750,
+      "rust": "embedded",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "embedded"
+      ]
+    },
+    {
+      "source_line": 758,
+      "rust": "popover",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "popover"
+      ]
+    },
+    {
+      "source_line": 766,
+      "rust": "set_popover",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "set_popover"
+      ]
+    },
+    {
+      "source_line": 770,
+      "rust": "resizable",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "resizable"
+      ]
+    },
+    {
+      "source_line": 780,
+      "rust": "draws_own_container",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "draws_own_container"
+      ]
+    },
+    {
+      "source_line": 789,
+      "rust": "is_resizable",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "is_resizable"
+      ]
+    },
+    {
+      "source_line": 794,
+      "rust": "list_measure_all",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "list_measure_all"
+      ]
+    },
+    {
+      "source_line": 804,
+      "rust": "focus",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/picker.v",
+      "symbols": [
+        "focus"
+      ]
+    },
+    {
+      "source_line": 808,
+      "rust": "set_hovered_index",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "set_hovered_index"
+      ]
+    },
+    {
+      "source_line": 830,
+      "rust": "set_selected_index",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "set_selected_index"
+      ]
+    },
+    {
+      "source_line": 898,
+      "rust": "select_next",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "select_next"
+      ]
+    },
+    {
+      "source_line": 921,
+      "rust": "editor_move_up",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "editor_move_up"
+      ]
+    },
+    {
+      "source_line": 925,
+      "rust": "select_previous",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "select_previous"
+      ]
+    },
+    {
+      "source_line": 948,
+      "rust": "editor_move_down",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "editor_move_down"
+      ]
+    },
+    {
+      "source_line": 952,
+      "rust": "select_first",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "select_first"
+      ]
+    },
+    {
+      "source_line": 965,
+      "rust": "select_last",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "select_last"
+      ]
+    },
+    {
+      "source_line": 973,
+      "rust": "cycle_selection",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "cycle_selection"
+      ]
+    },
+    {
+      "source_line": 981,
+      "rust": "cancel",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "cancel"
+      ]
+    },
+    {
+      "source_line": 990,
+      "rust": "toggle_multi_select",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "toggle_multi_select"
+      ]
+    },
+    {
+      "source_line": 1007,
+      "rust": "multi_select_next",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "multi_select_next"
+      ]
+    },
+    {
+      "source_line": 1026,
+      "rust": "confirm",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "confirm"
+      ]
+    },
+    {
+      "source_line": 1042,
+      "rust": "secondary_confirm",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "secondary_confirm"
+      ]
+    },
+    {
+      "source_line": 1062,
+      "rust": "confirm_input",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "confirm_input"
+      ]
+    },
+    {
+      "source_line": 1066,
+      "rust": "confirm_completion",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "confirm_completion"
+      ]
+    },
+    {
+      "source_line": 1078,
+      "rust": "select_child",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "select_child"
+      ]
+    },
+    {
+      "source_line": 1086,
+      "rust": "select_parent",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "select_parent"
+      ]
+    },
+    {
+      "source_line": 1099,
+      "rust": "set_preview_right",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "set_preview_right"
+      ]
+    },
+    {
+      "source_line": 1108,
+      "rust": "set_preview_below",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "set_preview_below"
+      ]
+    },
+    {
+      "source_line": 1117,
+      "rust": "set_preview_hidden",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "set_preview_hidden"
+      ]
+    },
+    {
+      "source_line": 1126,
+      "rust": "toggle_actions_menu",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "toggle_actions_menu"
+      ]
+    },
+    {
+      "source_line": 1135,
+      "rust": "handle_click",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "handle_click"
+      ]
+    },
+    {
+      "source_line": 1157,
+      "rust": "do_confirm",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/selection.v",
+      "symbols": [
+        "do_confirm"
+      ]
+    },
+    {
+      "source_line": 1169,
+      "rust": "on_input_editor_event",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "on_editor_event"
+      ]
+    },
+    {
+      "source_line": 1196,
+      "rust": "on_empty_head_blur",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "on_empty_head_blur"
+      ]
+    },
+    {
+      "source_line": 1205,
+      "rust": "refresh_placeholder",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "refresh_placeholder"
+      ]
+    },
+    {
+      "source_line": 1217,
+      "rust": "refresh",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "refresh"
+      ]
+    },
+    {
+      "source_line": 1222,
+      "rust": "update_matches",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "update_matches"
+      ]
+    },
+    {
+      "source_line": 1226,
+      "rust": "update_matches_with_options",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "update_matches_with_options"
+      ],
+      "additional_targets": [
+        {
+          "file": "picker/matching.v",
+          "symbols": [
+            "poll",
+            "take_delegate_task",
+            "cancel_pending_updates",
+            "cancel_tasks"
+          ]
+        },
+        {
+          "file": "picker/ownership.v",
+          "symbols": [
+            "drop",
+            "new_match_job"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1264,
+      "rust": "matches_updated",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "matches_updated"
+      ]
+    },
+    {
+      "source_line": 1303,
+      "rust": "update_preview",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "update_preview"
+      ]
+    },
+    {
+      "source_line": 1312,
+      "rust": "query",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "query"
+      ]
+    },
+    {
+      "source_line": 1319,
+      "rust": "set_query",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "set_query"
+      ]
+    },
+    {
+      "source_line": 1326,
+      "rust": "select_query",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "select_query"
+      ]
+    },
+    {
+      "source_line": 1334,
+      "rust": "scroll_to_item_index",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "scroll_to_item_index"
+      ]
+    },
+    {
+      "source_line": 1343,
+      "rust": "is_scrolled_to_end",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/matching.v",
+      "symbols": [
+        "is_scrolled_to_end"
+      ]
+    },
+    {
+      "source_line": 1350,
+      "rust": "render_element",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/elements.v",
+      "symbols": [
+        "render_element"
+      ],
+      "additional_targets": [
+        {
+          "file": "picker/elements.v",
+          "symbols": [
+            "dispatch",
+            "render_tooltip",
+            "binding"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1495,
+      "rust": "render_multi_select_indicator",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/elements.v",
+      "symbols": [
+        "render_multi_select_indicator"
+      ]
+    },
+    {
+      "source_line": 1512,
+      "rust": "render_element_container",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/elements.v",
+      "symbols": [
+        "render_element_container"
+      ],
+      "additional_targets": [
+        {
+          "file": "picker/elements.v",
+          "symbols": [
+            "dispatch"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1560,
+      "rust": "preview_layout",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/preview.v",
+      "symbols": [
+        "preview_layout"
+      ]
+    },
+    {
+      "source_line": 1563,
+      "rust": "is_auto_vertical",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/preview.v",
+      "symbols": [
+        "is_auto_vertical"
+      ]
+    },
+    {
+      "source_line": 1569,
+      "rust": "preview_layout_rendered",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/preview.v",
+      "symbols": [
+        "rendered_preview_layout"
+      ]
+    },
+    {
+      "source_line": 1597,
+      "rust": "toggle_preview",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/preview.v",
+      "symbols": [
+        "toggle_preview"
+      ]
+    },
+    {
+      "source_line": 1601,
+      "rust": "toggle_preview_visible",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/preview.v",
+      "symbols": [
+        "toggle_preview_visible"
+      ]
+    },
+    {
+      "source_line": 1609,
+      "rust": "set_preview_layout",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/preview.v",
+      "symbols": [
+        "set_preview_layout"
+      ]
+    }
+  ],
+  "feature_only_functions": [
+    {
+      "source_line": 1551,
+      "rust": "logical_scroll_top_index",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/preview.v",
+      "symbols": [
+        "logical_scroll_top_index"
+      ]
+    },
+    {
+      "source_line": 1587,
+      "rust": "results_width",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "file": "picker/preview.v",
+      "symbols": [
+        "results_width"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 67,
+      "text": "/// Confirms the selected completion in the picker."
+    },
+    {
+      "source_line": 69,
+      "text": "/// Toggles the preview between hidden and visible."
+    },
+    {
+      "source_line": 71,
+      "text": "/// Shows the preview to the right of the results."
+    },
+    {
+      "source_line": 73,
+      "text": "/// Shows the preview below the results."
+    },
+    {
+      "source_line": 75,
+      "text": "/// Hides the preview."
+    },
+    {
+      "source_line": 77,
+      "text": "/// Opens the footer's actions menu."
+    },
+    {
+      "source_line": 79,
+      "text": "/// Toggles multi-select mode, in which clicking items adds them to"
+    },
+    {
+      "source_line": 80,
+      "text": "/// the selection instead of opening them"
+    },
+    {
+      "source_line": 82,
+      "text": "/// Toggles the current item in the multi-selection and advances to"
+    },
+    {
+      "source_line": 83,
+      "text": "/// the next item, starting multi-select mode if it isn't already"
+    },
+    {
+      "source_line": 84,
+      "text": "/// active"
+    },
+    {
+      "source_line": 89,
+      "text": "/// ConfirmInput is an alternative editor action which - instead of selecting active picker entry - treats pickers editor input literally,"
+    },
+    {
+      "source_line": 90,
+      "text": "/// performing some kind of action on it."
+    },
+    {
+      "source_line": 105,
+      "text": "/// A self-contained modal: draws its own elevated background and dismisses"
+    },
+    {
+      "source_line": 106,
+      "text": "/// when it loses focus. May optionally be resized (persisting its size);"
+    },
+    {
+      "source_line": 107,
+      "text": "/// resizing only makes sense for modals."
+    },
+    {
+      "source_line": 109,
+      "text": "/// A popover attached to a menu/trigger: draws its own elevated background"
+    },
+    {
+      "source_line": 110,
+      "text": "/// and dismisses when it loses focus, but is never resizable."
+    },
+    {
+      "source_line": 112,
+      "text": "/// Embedded inside a larger container (e.g. another modal) that provides its"
+    },
+    {
+      "source_line": 113,
+      "text": "/// own chrome and handles dismissal."
+    },
+    {
+      "source_line": 117,
+      "text": "/// The default size for a given preview layout. With the preview hidden the"
+    },
+    {
+      "source_line": 118,
+      "text": "/// picker uses its standard size; showing a preview expands it to the larger"
+    },
+    {
+      "source_line": 119,
+      "text": "/// \"telescope\" size so the results pane isn't cramped beside the preview."
+    },
+    {
+      "source_line": 136,
+      "text": "/// The size the picker opens at (and resets to). Defaults depend on whether"
+    },
+    {
+      "source_line": 137,
+      "text": "/// the picker has a preview; see [`Picker::initial_width`] / [`Picker::max_height`]."
+    },
+    {
+      "source_line": 140,
+      "text": "/// An external control to display a scrollbar in the `Picker`."
+    },
+    {
+      "source_line": 142,
+      "text": "/// How the picker is presented, which controls its chrome and behavior."
+    },
+    {
+      "source_line": 144,
+      "text": "/// Bounds tracking for the picker container (for aside positioning)"
+    },
+    {
+      "source_line": 146,
+      "text": "/// Bounds tracking for items (for aside positioning) - maps item index to bounds"
+    },
+    {
+      "source_line": 149,
+      "text": "/// Handle for the default footer's Actions popover menu. Used to keep the"
+    },
+    {
+      "source_line": 150,
+      "text": "/// picker open while that menu has focus."
+    },
+    {
+      "source_line": 158,
+      "text": "/// Render the editor at the start of the picker. Usually the top"
+    },
+    {
+      "source_line": 160,
+      "text": "/// Render the editor at the end of the picker. Usually the bottom"
+    },
+    {
+      "source_line": 167,
+      "text": "/// Name of the picker, this is the key for serialization. We could use the"
+    },
+    {
+      "source_line": 168,
+      "text": "/// typename of the delegate but then a rename would break persistence."
+    },
+    {
+      "source_line": 190,
+      "text": "/// Called before the picker handles `SelectPrevious` or `SelectNext`. Return `Some(query)` to"
+    },
+    {
+      "source_line": 191,
+      "text": "/// set a new query and prevent the default selection behavior."
+    },
+    {
+      "source_line": 213,
+      "text": "// Allows binding some optional effect to when the selection changes."
+    },
+    {
+      "source_line": 233,
+      "text": "// Delegates that support this method (e.g. the CommandPalette) can chose to block on any background"
+    },
+    {
+      "source_line": 234,
+      "text": "// work for up to `duration` to try and get a result synchronously."
+    },
+    {
+      "source_line": 235,
+      "text": "// This avoids a flash of an empty command-palette on cmd-shift-p, and lets workspace::SendKeystrokes"
+    },
+    {
+      "source_line": 236,
+      "text": "// mostly work when dismissing a palette."
+    },
+    {
+      "source_line": 247,
+      "text": "/// Override if you want to have <enter> update the query instead of confirming."
+    },
+    {
+      "source_line": 256,
+      "text": "/// Whether this delegate supports selecting multiple items at once. When"
+    },
+    {
+      "source_line": 257,
+      "text": "/// `true`, the delegate owns the multi-selection state; the picker only"
+    },
+    {
+      "source_line": 258,
+      "text": "/// drives the generic UX (toggle action, indicator, click routing)."
+    },
+    {
+      "source_line": 262,
+      "text": "/// Whether the item at `ix` is part of the current multi-selection."
+    },
+    {
+      "source_line": 266,
+      "text": "/// Toggle whether the item at `ix` is part of the multi-selection. Items"
+    },
+    {
+      "source_line": 267,
+      "text": "/// that cannot participate in multi-selection (e.g. non-file entries)"
+    },
+    {
+      "source_line": 268,
+      "text": "/// should leave the selection unchanged."
+    },
+    {
+      "source_line": 276,
+      "text": "/// Number of items currently in the multi-selection."
+    },
+    {
+      "source_line": 280,
+      "text": "/// Clear the multi-selection."
+    },
+    {
+      "source_line": 282,
+      "text": "/// Open every item in the multi-selection. Called on confirm when the"
+    },
+    {
+      "source_line": 283,
+      "text": "/// selection is non-empty; implementations should clear the selection."
+    },
+    {
+      "source_line": 291,
+      "text": "/// Instead of interacting with currently selected entry, treats editor input literally,"
+    },
+    {
+      "source_line": 292,
+      "text": "/// performing some kind of action on it."
+    },
+    {
+      "source_line": 312,
+      "text": "/// Called when `SelectChild` fires (e.g. shift-right-arrow). Return `Some(query)`"
+    },
+    {
+      "source_line": 313,
+      "text": "/// to step into the currently selected item (e.g. a directory); the picker"
+    },
+    {
+      "source_line": 314,
+      "text": "/// will set the query and refresh matches."
+    },
+    {
+      "source_line": 323,
+      "text": "/// Called when `SelectParent` fires (e.g. shift-left-arrow). Return `Some(query)`"
+    },
+    {
+      "source_line": 324,
+      "text": "/// to step back to the parent; the picker will set the query and refresh"
+    },
+    {
+      "source_line": 325,
+      "text": "/// matches."
+    },
+    {
+      "source_line": 338,
+      "text": "/// Prevent closing the modal on clicking in a popover menu that portrudes out"
+    },
+    {
+      "source_line": 339,
+      "text": "/// This is already set by the Actions menu from the picker, this is here to"
+    },
+    {
+      "source_line": 340,
+      "text": "/// support extra menus added by the delegate."
+    },
+    {
+      "source_line": 345,
+      "text": "/// An optional control rendered at the trailing edge of the search bar, e.g."
+    },
+    {
+      "source_line": 346,
+      "text": "/// a filter toggle. Returning `Some` is the easy way to add such a control;"
+    },
+    {
+      "source_line": 347,
+      "text": "/// for full control over the search bar, override [`Self::render_editor`]."
+    },
+    {
+      "source_line": 356,
+      "text": "/// Overrides the search bar entirely. Most delegates should return `None`"
+    },
+    {
+      "source_line": 357,
+      "text": "/// to get the picker-rendered default (which includes"
+    },
+    {
+      "source_line": 358,
+      "text": "/// [`Self::searchbar_trailer`] and the multi-select toggle); override for"
+    },
+    {
+      "source_line": 359,
+      "text": "/// full control over the search bar."
+    },
+    {
+      "source_line": 373,
+      "text": "/// Called on the delegate when opening a preview to the side. Delegates can"
+    },
+    {
+      "source_line": 374,
+      "text": "/// then change how much space they use for rendering the match"
+    },
+    {
+      "source_line": 404,
+      "text": "/// Overrides the picker's footer."
+    },
+    {
+      "source_line": 405,
+      "text": "///"
+    },
+    {
+      "source_line": 406,
+      "text": "/// Note there normally isn't a footer unless this is set or the picker has"
+    },
+    {
+      "source_line": 407,
+      "text": "/// a preview. If the picker has a preview add actions to it using picker_actions."
+    },
+    {
+      "source_line": 416,
+      "text": "/// Make this non-empty to have an `Actions` menu show up in the footer"
+    },
+    {
+      "source_line": 433,
+      "text": "/// Returns the index of the item whose documentation aside should be shown."
+    },
+    {
+      "source_line": 434,
+      "text": "/// This is used to position the aside relative to that item."
+    },
+    {
+      "source_line": 435,
+      "text": "/// Typically this is the hovered item, not necessarily the selected item."
+    },
+    {
+      "source_line": 457,
+      "text": "/// A picker, which displays its matches using `gpui::uniform_list`, all matches should have the same height."
+    },
+    {
+      "source_line": 458,
+      "text": "/// The picker allows the user to perform search items by text."
+    },
+    {
+      "source_line": 459,
+      "text": "/// If `PickerDelegate::render_match` can return items with different heights, use `Picker::list`."
+    },
+    {
+      "source_line": 471,
+      "text": "/// A picker similar to [`uniform_list()`](Self::uniform_list) however this picker has a"
+    },
+    {
+      "source_line": 472,
+      "text": "/// preview window where it shows extra information."
+    },
+    {
+      "source_line": 497,
+      "text": "/// A picker similar to [`list()`](Self::list) (variable-height rows) but with"
+    },
+    {
+      "source_line": 498,
+      "text": "/// a preview window. Use this instead of [`uniform_list_with_preview()`](Self::uniform_list_with_preview)"
+    },
+    {
+      "source_line": 499,
+      "text": "/// when [`PickerDelegate::render_match`] can return rows of different heights"
+    },
+    {
+      "source_line": 500,
+      "text": "/// (e.g. section headers and separators interleaved with matches)."
+    },
+    {
+      "source_line": 551,
+      "text": "/// A picker, which displays its matches using `gpui::uniform_list`, all matches should have the same height."
+    },
+    {
+      "source_line": 552,
+      "text": "/// If `PickerDelegate::render_match` can return items with different heights, use `Picker::list`."
+    },
+    {
+      "source_line": 563,
+      "text": "/// A picker, which displays its matches using `gpui::list`, matches can have different heights."
+    },
+    {
+      "source_line": 564,
+      "text": "/// The picker allows the user to perform search items by text."
+    },
+    {
+      "source_line": 565,
+      "text": "/// If `PickerDelegate::render_match` only returns items with the same height, use `Picker::uniform_list` as its implementation is optimized for that."
+    },
+    {
+      "source_line": 572,
+      "text": "/// A picker, which displays its matches using `gpui::list`, matches can have different heights."
+    },
+    {
+      "source_line": 573,
+      "text": "/// The picker allows the user to perform search items by text."
+    },
+    {
+      "source_line": 574,
+      "text": "/// If `PickerDelegate::render_match` only returns items with the same height, use `Picker::uniform_list` as its implementation is optimized for that."
+    },
+    {
+      "source_line": 606,
+      "text": "// Every picker opens at the standard \"simple\" size: a fixed width and a"
+    },
+    {
+      "source_line": 607,
+      "text": "// standard max height it shrinks below when there's little content."
+    },
+    {
+      "source_line": 608,
+      "text": "// Showing a preview expands it to the larger \"telescope\" size (see"
+    },
+    {
+      "source_line": 609,
+      "text": "// `default_shape_for_layout`)."
+    },
+    {
+      "source_line": 616,
+      "text": "// For a plain picker the whole-picker minimum is just its opening width,"
+    },
+    {
+      "source_line": 617,
+      "text": "// so it can't be resized/clamped narrower than it opens. Preview pickers"
+    },
+    {
+      "source_line": 618,
+      "text": "// keep the standard per-pane minimums."
+    },
+    {
+      "source_line": 648,
+      "text": "// give delegate the initial preview layout"
+    },
+    {
+      "source_line": 656,
+      "text": "// give the delegate 4ms to render the first set of suggestions."
+    },
+    {
+      "source_line": 673,
+      "text": "/// Overrides the width the picker opens at (and resets to). Plain pickers"
+    },
+    {
+      "source_line": 674,
+      "text": "/// default to [`DEFAULT_MODAL_WIDTH`]; only call this for pickers that need a"
+    },
+    {
+      "source_line": 675,
+      "text": "/// different width (e.g. narrow popover selectors)."
+    },
+    {
+      "source_line": 676,
+      "text": "///"
+    },
+    {
+      "source_line": 677,
+      "text": "/// For a plain (no-preview) picker the opening width is also its minimum, so"
+    },
+    {
+      "source_line": 678,
+      "text": "/// it can't be resized or clamped narrower than it opens."
+    },
+    {
+      "source_line": 685,
+      "text": "// A plain picker's whole-picker minimum tracks its opening width. Preview"
+    },
+    {
+      "source_line": 686,
+      "text": "// pickers keep the standard per-pane minimums."
+    },
+    {
+      "source_line": 695,
+      "text": "/// Overrides the picker's max height. Plain pickers default to"
+    },
+    {
+      "source_line": 696,
+      "text": "/// [`DEFAULT_MODAL_MAX_HEIGHT`] and shrink below it to fit their content;"
+    },
+    {
+      "source_line": 697,
+      "text": "/// only call this for pickers that want a different cap (e.g. the outline"
+    },
+    {
+      "source_line": 698,
+      "text": "/// view, which is taller)."
+    },
+    {
+      "source_line": 708,
+      "text": "/// Whether the live shape still reflects the hidden-layout default, i.e. it"
+    },
+    {
+      "source_line": 709,
+      "text": "/// was not restored from a persisted size and currently opens with no"
+    },
+    {
+      "source_line": 710,
+      "text": "/// preview. Only then may `initial_width`/`max_height` push their"
+    },
+    {
+      "source_line": 711,
+      "text": "/// hidden/no-preview defaults onto it; a picker reopened in a preview layout"
+    },
+    {
+      "source_line": 712,
+      "text": "/// keeps the larger telescope default, which those (smaller) no-preview"
+    },
+    {
+      "source_line": 713,
+      "text": "/// values must not shrink."
+    },
+    {
+      "source_line": 719,
+      "text": "/// Whether the picker fills its full height (preview visible) or shrinks to"
+    },
+    {
+      "source_line": 720,
+      "text": "/// fit its content, treating the height as a maximum (no preview visible)."
+    },
+    {
+      "source_line": 732,
+      "text": "/// Controls whether a modal hosting this picker can be revealed again with"
+    },
+    {
+      "source_line": 733,
+      "text": "/// `workspace::ReopenLastPicker` after it's dismissed. Defaults to `true`;"
+    },
+    {
+      "source_line": 734,
+      "text": "/// pass `false` to exclude this picker. As a builder, this only takes effect"
+    },
+    {
+      "source_line": 735,
+      "text": "/// while constructing the picker, before it's opened."
+    },
+    {
+      "source_line": 750,
+      "text": "/// Presents the picker as embedded inside a larger container that provides"
+    },
+    {
+      "source_line": 751,
+      "text": "/// its own chrome and dismissal, rather than the default self-contained"
+    },
+    {
+      "source_line": 752,
+      "text": "/// modal. Use [`popover`](Self::popover) instead for menu-attached pickers."
+    },
+    {
+      "source_line": 758,
+      "text": "/// Presents the picker as a popover surface: it draws its own elevated"
+    },
+    {
+      "source_line": 759,
+      "text": "/// background (like a modal) but is not resizable. Use this for pickers"
+    },
+    {
+      "source_line": 760,
+      "text": "/// shown inside a menu/popover."
+    },
+    {
+      "source_line": 770,
+      "text": "/// Controls whether the user can drag to resize the picker (and whether its"
+    },
+    {
+      "source_line": 771,
+      "text": "/// size is persisted). Only applies to modal pickers; no-op otherwise."
+    },
+    {
+      "source_line": 772,
+      "text": "/// Defaults to `true` for pickers with a preview and `false` otherwise."
+    },
+    {
+      "source_line": 780,
+      "text": "/// Whether the picker draws its own elevated background and dismisses on"
+    },
+    {
+      "source_line": 781,
+      "text": "/// blur (modals and popovers, but not embedded pickers)."
+    },
+    {
+      "source_line": 789,
+      "text": "/// Whether the picker can be resized (only ever true for modals)."
+    },
+    {
+      "source_line": 830,
+      "text": "/// Handles the selecting an index, and passing the change to the delegate."
+    },
+    {
+      "source_line": 831,
+      "text": "/// If `fallback_direction` is set to `None`, the index will not be selected"
+    },
+    {
+      "source_line": 832,
+      "text": "/// if the element at that index cannot be selected."
+    },
+    {
+      "source_line": 833,
+      "text": "/// If `fallback_direction` is set to"
+    },
+    {
+      "source_line": 834,
+      "text": "/// `Some(..)`, the next selectable element will be selected in the"
+    },
+    {
+      "source_line": 835,
+      "text": "/// specified direction (Down or Up), cycling through all elements until"
+    },
+    {
+      "source_line": 836,
+      "text": "/// finding one that can be selected or returning if there are no selectable elements."
+    },
+    {
+      "source_line": 837,
+      "text": "/// If `scroll_to_index` is true, the new selected index will be scrolled into"
+    },
+    {
+      "source_line": 838,
+      "text": "/// view."
+    },
+    {
+      "source_line": 839,
+      "text": "///"
+    },
+    {
+      "source_line": 840,
+      "text": "/// If some effect is bound to `selected_index_changed`, it will be executed."
+    },
+    {
+      "source_line": 873,
+      "text": "// There is no item that can be selected"
+    },
+    {
+      "source_line": 1013,
+      "text": "// Propagate so `tab` retains its other meanings (e.g."
+    },
+    {
+      "source_line": 1014,
+      "text": "// `ConfirmCompletion`) in pickers without multi-select."
+    },
+    {
+      "source_line": 1184,
+      "text": "// Opening a footer/search-bar menu blurs the editor; don't"
+    },
+    {
+      "source_line": 1185,
+      "text": "// dismiss the picker while such a menu is open/focused."
+    },
+    {
+      "source_line": 1236,
+      "text": "// This struct ensures that we can synchronously drop the task returned by the"
+    },
+    {
+      "source_line": 1237,
+      "text": "// delegate's `update_matches` method and the task that the picker is spawning."
+    },
+    {
+      "source_line": 1238,
+      "text": "// If we simply capture the delegate's task into the picker's task, when the picker's"
+    },
+    {
+      "source_line": 1239,
+      "text": "// task gets synchronously dropped, the delegate's task would keep running until"
+    },
+    {
+      "source_line": 1240,
+      "text": "// the picker's task has a chance of being scheduled, because dropping a task happens"
+    },
+    {
+      "source_line": 1241,
+      "text": "// asynchronously."
+    },
+    {
+      "source_line": 1326,
+      "text": "/// Selects the entire query, so the next keystroke replaces it (and a single"
+    },
+    {
+      "source_line": 1327,
+      "text": "/// backspace clears it). Matches the buffer search bar's seeded-query behavior."
+    },
+    {
+      "source_line": 1433,
+      "text": "// As of this writing, GPUI intercepts `ctrl-[mouse-event]`s on macOS"
+    },
+    {
+      "source_line": 1434,
+      "text": "// and produces right mouse button events. This matches platforms norms"
+    },
+    {
+      "source_line": 1435,
+      "text": "// but means that UIs which depend on holding ctrl down (such as the tab"
+    },
+    {
+      "source_line": 1436,
+      "text": "// switcher) can't be clicked on. Hence, this handler."
+    },
+    {
+      "source_line": 1440,
+      "text": "// We specifically want to use the platform key here, as"
+    },
+    {
+      "source_line": 1441,
+      "text": "// ctrl will already be held down for the tab switcher."
+    },
+    {
+      "source_line": 1459,
+      "text": "// Headers and separators cannot be part of the"
+    },
+    {
+      "source_line": 1460,
+      "text": "// selection, so they get no indicator."
+    },
+    {
+      "source_line": 1505,
+      "text": "// Don't let the row's click handler also toggle the item."
+    },
+    {
+      "source_line": 1513,
+      "text": "// When the picker shrinks to fit its content, the list infers its size"
+    },
+    {
+      "source_line": 1514,
+      "text": "// from its items. When it fills its full height (preview visible), the"
+    },
+    {
+      "source_line": 1515,
+      "text": "// list fills the available space."
+    },
+    {
+      "source_line": 1569,
+      "text": "/// To check whether we're rendering vertically instead of"
+    },
+    {
+      "source_line": 1570,
+      "text": "/// horizontally due to the auto override"
+    },
+    {
+      "source_line": 1625,
+      "text": "// Restore the size the user last left this layout at, or fall back to the"
+    },
+    {
+      "source_line": 1626,
+      "text": "// layout's default (simple when hidden, larger when a preview is shown)."
+    }
+  ],
+  "excluded_inline_tests": [
+    [
+      1642,
+      2115
+    ]
+  ],
+  "closure_coverage": [
+    {
+      "source_lines": [
+        603,
+        613,
+        631,
+        724,
+        1561,
+        1615,
+        1630
+      ],
+      "description": "Optional preview/layout projections, default shape fallbacks, and fill-height branches in picker.v / preview.v."
+    },
+    {
+      "source_lines": [
+        1244,
+        1245,
+        1254
+      ],
+      "file": "picker/matching.v",
+      "symbols": [
+        "poll",
+        "take_delegate_task",
+        "matches_updated"
+      ],
+      "description": "Resumable weak-entity task, synchronous ownership transfer, awaited completion, and deferred confirm."
+    },
+    {
+      "source_lines": [
+        1385,
+        1386,
+        1387,
+        1389,
+        1390,
+        1415,
+        1418,
+        1425,
+        1426,
+        1430,
+        1439,
+        1445,
+        1446,
+        1453,
+        1461,
+        1486,
+        1504,
+        1526,
+        1528,
+        1539
+      ],
+      "file": "picker/elements.v",
+      "symbols": [
+        "render_element",
+        "render_tooltip",
+        "dispatch",
+        "render_multi_select_indicator",
+        "render_element_container"
+      ],
+      "description": "Every local row style/map/when, tooltip, bounds canvas, no-op paint, mouse/hover/checkbox handler, and virtual-list processor."
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "38400776d4062c7669a5a63dcb5d789ce25c0f0a",
+    "compiler_version": "V 0.5.2 3840077",
+    "compiler_path": "build/toolchain/v_final_batch3/v_ownership",
+    "compiler_unmodified": true,
+    "ownership": true,
+    "focused_behavior_groups": 12,
+    "normal_behavior_passed": true,
+    "address_sanitizer_passed": true,
+    "address_sanitizer_options": "detect_leaks=0",
+    "production_all_bodies_native_shared_passed": true,
+    "source_function_comment_audit_passed": true,
+    "environment": {
+      "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_native3"
+    },
+    "gates": [
+      {
+        "name": "normal_compile",
+        "argv": [
+          "build/toolchain/v_final_batch3/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-g",
+          "-keepc",
+          "-o",
+          "build/picker_behavior",
+          "picker/behavior_test.v"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 4.228,
+        "log": "build/picker_normal_compile.log"
+      },
+      {
+        "name": "normal_run",
+        "argv": [
+          "timeout",
+          "50s",
+          "build/picker_behavior"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.003,
+        "log": "build/picker_normal_run.log"
+      },
+      {
+        "name": "asan_compile",
+        "argv": [
+          "build/toolchain/v_final_batch3/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-g",
+          "-keepc",
+          "-cflags",
+          "-fsanitize=address -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address",
+          "-o",
+          "build/picker_asan",
+          "picker/behavior_test.v"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 5.335,
+        "log": "build/picker_asan_compile.log"
+      },
+      {
+        "name": "asan_run",
+        "argv": [
+          "env",
+          "ASAN_OPTIONS=detect_leaks=0",
+          "timeout",
+          "50s",
+          "build/picker_asan"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.013,
+        "log": "build/picker_asan_run.log"
+      },
+      {
+        "name": "production_shared",
+        "argv": [
+          "build/toolchain/v_final_batch3/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "build/picker.so",
+          "picker"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 4.848,
+        "log": "build/picker_production_shared.log"
+      },
+      {
+        "name": "source_audit",
+        "argv": [
+          "python3",
+          "scripts/audit_top200_after150_batch3.py",
+          "../zed-upstream",
+          "--module",
+          "picker"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.122,
+        "log": "build/picker_source_audit.log"
+      }
+    ],
+    "ownership_regressions": [
+      "Synchronous cancellation of unstarted and suspended delegate tasks; retained cancelled delivery tokens cannot retain a task.",
+      "One strong picker owner during queued weak callbacks and row/list rendering; weak upgrade fails after final release.",
+      "Fallback and custom checkbox-owned request payloads release callback contexts; native/delegate callback requests are explicitly destroyed.",
+      "All sixteen native handles return to baseline and then release once; delegate/backend and task/runner resource leases each release once.",
+      "Shared placeholder text returns to its baseline after head setup and refresh; preview update payloads carry retained typed owners across the native adapter.",
+      "Borrowed set_query and select_history strings remain reusable by their caller."
+    ]
+  },
+  "validated_files_sha256": {
+    "picker/adapters.v": "11dc29b66f420d042639775f2d03790d5c7f1b6e22606fd35e586b42def2d7e5",
+    "picker/behavior_test.v": "1aa2e13c4d23e9a0d2d4a0f80bda4d799e46f0b2794689bf460ce2da5c7e793c",
+    "picker/delegate.v": "4e0042ab32e7553770838bebe5d43288e0ef539499d739b2ad254550ee1867ad",
+    "picker/elements.v": "23d69b270ba8c3cd41c2f09814c402818ad2e263e9a029cc753551ecb6900df4",
+    "picker/matching.v": "706ee6a495d393bfb955669ccbfdb158743daedf38e056a058896df053435ebc",
+    "picker/ownership.v": "2bf9ea2ba75c7b7e55c8e47617e2fd199cf9fe6705671b66937a2ed0e9690824",
+    "picker/picker.v": "19662d86a32ed715f324d82870d7072dc1cad77e4084d0c7fdb0149202c0bc56",
+    "picker/preview.v": "2ede53d69c46da34c87d43c36fc1599e461cac8ca33bd6eb3bf13e8b04d27213",
+    "picker/selection.v": "da82c69fcf753ee75f7980d1e1a4f547d1a41ad5dbb86c55a88e585e119ddce2",
+    "picker/source_comments.v": "7b5ea85d2b082d5775812edb5dc22708785a48b8a3c2aed7f076cc5e7f11e629",
+    "picker/types.v": "f30b20b7c723c8d280f8def8324a09ec8fde7823355889b36548439f8d735f3b",
+    "docs/picker_adapters.md": "772471e99fc0a584022b37d175832d162d4b0737f28663e87f5bec30d8f774af"
+  }
+}
