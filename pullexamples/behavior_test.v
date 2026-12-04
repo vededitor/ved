@@ -27,6 +27,8 @@ __global progress_names = []string{}
 __global released_runtimes = 0
 __global gzip_calls = 0
 __global env_missing = false
+__global track_prompt_owners = false
+__global prompt_owners = []arc.Weak[string]{}
 
 fn fixture_release(_ u64) { released_runtimes++ }
 
@@ -72,7 +74,9 @@ fn fixture_input(_ u64, value &chatcompletion.JsonValue) !PromptInput {
 	if 'bad' in fields { return error('invalid prompt input') }
 	path := if v := fields['path'] { v.as_string() or { 'a.v' } } else { 'a.v' }
 	text := if v := fields['text'] { v.as_string() or { 'old\n' } } else { 'old\n' }
-	return PromptInput{ cursor_path: arc.new(path), cursor_excerpt: arc.new(text.clone()), cursor_offset_in_excerpt: 1, excerpt_ranges: ExcerptRanges{ editable_350: ByteRange{0, text.len} }, events: [chatcompletion.JsonValue{ text: '"edit"' }], serialized: value.clone() }
+	result := PromptInput{ cursor_path: arc.new(path), cursor_excerpt: arc.new(text.clone()), cursor_offset_in_excerpt: 1, excerpt_ranges: ExcerptRanges{ editable_350: ByteRange{0, text.len} }, events: [chatcompletion.JsonValue{ text: '"edit"' }], serialized: value.clone() }
+	if track_prompt_owners { prompt_owners << result.cursor_excerpt.downgrade() }
+	return result
 }
 
 fn fixture_spec(_ u64, value &chatcompletion.JsonValue) !ExampleSpec {
@@ -118,6 +122,11 @@ fn fixture_runtime() Runtime {
 	released_runtimes = 0
 	gzip_calls = 0
 	env_missing = false
+	track_prompt_owners = false
+	for prompt_owners.len > 0 {
+		weak := prompt_owners.pop()
+		drop_owned(weak)
+	}
 	return new_runtime(1, RuntimeApi{ unicode_lowercase: fixture_lowercase, release: fixture_release, send: fixture_send, wait: fixture_wait, environment: fixture_env, gunzip: fixture_gunzip, start_progress: fixture_progress, substatus: fixture_substatus, info: fixture_info, warn: fixture_warn, decode_prompt_input: fixture_input, decode_example_spec: fixture_spec, example_from_markdown: fixture_markdown, parse_format: fixture_format, excerpt_range_for_format: fixture_range, write_event: fixture_event, unified_diff_with_offsets: fixture_diff, default_provider: fixture_provider })
 }
 
@@ -480,4 +489,27 @@ fn test_nested_prompt_arc_clone_and_drop() {
 	weak := keeper.downgrade()
 	drop_owned(keeper)
 	assert weak.upgrade() == none
+}
+
+fn test_query_aggregation_releases_each_prompt_owner() {
+	runtime := fixture_runtime()
+	track_prompt_owners = true
+	first := '{"code":"090001","statementHandle":"h","data":[["a","d","t",{}]],"resultSetMetaData":{"rowType":[{"name":"request_id"},{"name":"device_id"},{"name":"time"},{"name":"input"}],"partitionInfo":[{},{}]}}'
+	second := '{"code":"090001","data":[["b","d","t",{}]]}'
+	queue(first, 200)
+	queue(second, 200)
+	queue(first, 200)
+	queue(second, 200)
+	dates := ['first', 'second']
+	examples := fetch_requested_examples_after(&runtime, &dates, none, 0, none) or { panic(err) }
+	assert examples.len == 4 && prompt_owners.len == 4
+	for index := 0; index < prompt_owners.len; index++ {
+		owner := prompt_owners[index].upgrade() or { panic('live prompt') }
+		assert owner.strong_count() == 2
+		drop_owned(owner)
+	}
+	drop_owned(examples)
+	for index := 0; index < prompt_owners.len; index++ {
+		assert prompt_owners[index].upgrade() == none
+	}
 }

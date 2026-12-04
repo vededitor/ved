@@ -558,10 +558,10 @@
   },
   "validation": {
     "status": "passed",
-    "compiler": "V 0.5.2 ec332e4",
-    "compiler_revision": "ec332e490be962418b1a9fabb43b1f763f8171a1",
+    "compiler": "V 0.5.2 8720624",
+    "compiler_revision": "872062401080747fab42125f2c7c1867e331ec78",
     "compiler_unmodified": true,
-    "compiler_path": "build/toolchain/v/v_ownership",
+    "compiler_path": "../zed-batch2-check/build/toolchain/v/v_ownership",
     "private_tmpdir": "build/tmp_root2",
     "production_flags": [
       "-ownership",
@@ -577,7 +577,7 @@
       "-shared"
     ],
     "production_passed": true,
-    "behavior_cases": 16,
+    "behavior_cases": 17,
     "behavior_passed": true,
     "asan_passed": true,
     "ubsan_passed": true,
@@ -590,13 +590,14 @@
     "sql_text_audit_passed": true,
     "native_runtime_release_count_passed": true,
     "nested_prompt_arc_release_counts_passed": true,
-    "notes": "All production declarations are compiled with -no-skip-unused. Sixteen deterministic behavior groups include exact integer decoding, all query kinds, polling/retries/continuations, row builders, UTF-8 diagnostics, Unicode tag adapter dispatch, and actual Arc counts. Native external services are typed adapters. No global leak-free claim."
+    "notes": "All production declarations are compiled with -no-skip-unused. Seventeen deterministic behavior groups include exact integer decoding, all query kinds, polling/retries/continuations, row builders, UTF-8 diagnostics, Unicode tag adapter dispatch, and actual Arc counts. Native external services are typed adapters. No global leak-free claim. Multi-partition and multi-input aggregation verifies exactly one returned prompt owner and Weak expiration after output destruction; loop temporaries are explicitly released.",
+    "query_aggregation_owner_counts_passed": true
   },
   "validated_files_sha256": {
-    "pullexamples/behavior_test.v": "b823a497a51ed1ac3ce99d87fb9d3a9f1e2f6725218775b9a4bc708bdffdc9a3",
+    "pullexamples/behavior_test.v": "655a311aa12b39ffbc17e2908d1cae05a9b670f008f9d7787d77ea407ca45218",
     "pullexamples/build.v": "e13c2357c696da891fd9e027fd3512d46fb5339760a99ef7cdb8507f9010df01",
     "pullexamples/http.v": "519e2829be0cbf660a16590dd815e8219ae8e4509f92945bad77c8b5e419bbd9",
-    "pullexamples/queries.v": "2b2a193a61ccb4488e5e831923be351399be27677289446b22049f9bfac7c957",
+    "pullexamples/queries.v": "5ac7fe3b13338721e51b2b6de04478161f9f5a5537d7b5c345ec7fe0f3583491",
     "pullexamples/rows.v": "bc8c321208611d710dcb4547ef9c0f2f92966fbf3f439b076798d052f40b1a56",
     "pullexamples/source_comments.v": "459275e5b3dc81647fd77d400c6ba1e77334ab59ce764db0c00e948524520733",
     "pullexamples/sql/accepted.sql": "5d6e8103c4344fb641795b9d47e96f5371671fdb77dc08aed60b7c9e860a4f2b",

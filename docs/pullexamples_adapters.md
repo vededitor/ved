@@ -61,6 +61,12 @@ than inside an error-propagation branch, which avoids another generated double
 cleanup. These are source-level ownership adaptations; the compiler is not
 modified.
 
+Aggregation borrows indexed examples for explicit clones and drops each
+consumed temporary batch. This avoids retained implicit loop clones and
+omitted loop-local cleanup in current upstream output. A multi-input,
+multi-partition regression uses real Weak handles to verify that each prompt
+excerpt has exactly one returned owner and disappears when its examples drop.
+
 ## Typed external dependencies
 
 `RuntimeApi` contains only imported services: HTTP send/body completion,

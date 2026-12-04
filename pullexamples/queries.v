@@ -168,7 +168,8 @@ pub fn fetch_examples_with_query(runtime &Runtime, step u64, statement &string, 
 		mut rows_fetched := response.data.len
 		mut timed_out := false
 		first := parse_response(runtime, &response, &indices)!
-		for example in first { parsed_examples << example.clone() }
+		for index := 0; index < first.len; index++ { parsed_examples << first[index].clone() }
+		drop_owned(first)
 		mut continuation := last_continuation_timestamp_from_response(&response, &indices)
 		if partition_count > 1 {
 			handle := response.statement_handle or { return error('response has multiple partitions but no statementHandle') }
@@ -182,7 +183,10 @@ pub fn fetch_examples_with_query(runtime &Runtime, step u64, statement &string, 
 					return err
 				}
 				examples := parse_response(runtime, &part, &indices)!
-				for example in examples { parsed_examples << example.clone() }
+				for index := 0; index < examples.len; index++ {
+					parsed_examples << examples[index].clone()
+				}
+				drop_owned(examples)
 				rows_fetched += part.data.len
 				if stamp := last_continuation_timestamp_from_response(&part, &indices) {
 					continuation = stamp
@@ -253,7 +257,8 @@ fn fetch_simple(runtime &Runtime, kind QueryKind, timestamps &[]string, limit ?u
 	mut all_examples := []Example{}
 	for stamp in timestamps {
 		examples := fetch_one(runtime, kind, stamp, false, none, limit, offset, minimum)!
-		for example in examples { all_examples << example.clone() }
+		for index := 0; index < examples.len; index++ { all_examples << examples[index].clone() }
+		drop_owned(examples)
 	}
 	return all_examples
 }
@@ -262,7 +267,8 @@ pub fn fetch_rejected_examples_after(runtime &Runtime, inputs &[]RejectedInput, 
 	mut all_examples := []Example{}
 	for input in inputs {
 		examples := fetch_one(runtime, .rejected, &input.timestamp, input.explicit, none, limit, offset, minimum)!
-		for example in examples { all_examples << example.clone() }
+		for index := 0; index < examples.len; index++ { all_examples << examples[index].clone() }
+		drop_owned(examples)
 	}
 	return all_examples
 }
@@ -287,7 +293,8 @@ pub fn fetch_rated_examples_after(runtime &Runtime, inputs &[]RatedInput, limit 
 	mut all_examples := []Example{}
 	for input in inputs {
 		examples := fetch_one(runtime, .rated, &input.timestamp, false, input.rating, limit, offset, none)!
-		for example in examples { all_examples << example.clone() }
+		for index := 0; index < examples.len; index++ { all_examples << examples[index].clone() }
+		drop_owned(examples)
 	}
 	return all_examples
 }
