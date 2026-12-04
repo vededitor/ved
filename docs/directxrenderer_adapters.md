@@ -57,7 +57,7 @@ installation moves its stored objects with `pop`, preserving unique owners.
 
 `Annotation['a]` contains explicit lifetime-bound borrows and calls EndEvent
 from `Drop`. Its constructor's narrow unsafe aggregate initialization does not
-erase those lifetime types. `RawShaderBytes.as_bytes['a]` and
+erase those lifetime types. `RawShaderBytes` has a concrete destructor that releases its byte array and retained native blob; this also makes the owner-bound byte loan explicit to the compiler. `RawShaderBytes.as_bytes['a]` and
 `StructuredBuffer.label['a]` return borrows tied to their owners. Shader byte
 storage and native shader blobs remain alive for the duration of those borrows.
 

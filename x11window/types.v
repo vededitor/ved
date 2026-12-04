@@ -337,24 +337,40 @@ pub:
 }
 
 pub struct RawWindow['a] {
-pub:
 	connection &'a Resource
-	screen_id  int
-	window_id  u32
-	visual_id  u32
+pub:
+	screen_id int
+	window_id u32
+	visual_id u32
 }
 
 pub struct WindowHandle['a] {
-pub:
 	connection &'a Resource
-	window_id  u32
-	visual_id  ?u32
+pub:
+	window_id u32
+	visual_id ?u32
 }
 
 pub struct DisplayHandle['a] {
-pub:
 	connection &'a Resource
-	screen_id  i32
+pub:
+	screen_id i32
+}
+
+// Keep native connection borrows behind lifetime-bound accessors. Adapters may
+// copy a native pointer value, but the V Resource reference stays scoped to its view.
+pub fn borrow_raw_window['a](connection &'a Resource, screen_id int, window_id u32, visual_id u32) RawWindow['a] {
+	return unsafe { RawWindow{ connection: connection, screen_id: screen_id, window_id: window_id, visual_id: visual_id } }
+}
+
+pub fn (raw &'a RawWindow['a]) connection_resource['a]() &'a Resource { return raw.connection }
+
+pub fn (handle &'a WindowHandle['a]) connection_resource['a]() &'a Resource {
+	return handle.connection
+}
+
+pub fn (handle &'a DisplayHandle['a]) connection_resource['a]() &'a Resource {
+	return handle.connection
 }
 
 pub fn (raw &'a RawWindow['a]) window_handle['a](host &Host) !WindowHandle['a] {

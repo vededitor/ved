@@ -145,3 +145,7 @@ WM focus/maximize/urgency; geometry and synchronization; input/IME reentry;
 GPU recovery and atlas/display sharing; decorations/insets; platform commands;
 accessibility; and canceled close jobs with native destruction errors. Every
 group checks exact creation and release counts for each native token.
+
+## Native handle borrow API
+
+Native connection references in `RawWindow`, `WindowHandle` and `DisplayHandle` are private. External adapters construct a raw view with `borrow_raw_window` and read its borrowed resource through `connection_resource`; each operation carries an explicit apostrophe lifetime. The constructor stores the caller-bound reference in a narrow unsafe aggregate initialization, without erasing its lifetime or extending the native resource lifetime. This avoids exposing nested reference fields directly to callers. The ownership harness separately checks the actual mutex guard boundary through `WindowView.state` and runs valid native-handle controls with exact release counts.

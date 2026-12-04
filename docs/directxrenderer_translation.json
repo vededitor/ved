@@ -911,7 +911,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_directxrenderer4"
         },
         "exit_code": 0,
-        "duration_seconds": 3.763,
+        "duration_seconds": 4.461,
         "log": "build/tmp_directxrenderer4/normal_compile.log",
         "diagnostic_failure": false
       },
@@ -922,7 +922,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_directxrenderer4"
         },
         "exit_code": 0,
-        "duration_seconds": 0.013,
+        "duration_seconds": 0.016,
         "log": "build/tmp_directxrenderer4/normal_run.log",
         "diagnostic_failure": false
       },
@@ -933,7 +933,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_directxrenderer4"
         },
         "exit_code": 0,
-        "duration_seconds": 8.093,
+        "duration_seconds": 8.614,
         "log": "build/tmp_directxrenderer4/sanitizer_compile.log",
         "diagnostic_failure": false
       },
@@ -946,7 +946,7 @@
           "UBSAN_OPTIONS": "halt_on_error=1"
         },
         "exit_code": 0,
-        "duration_seconds": 0.067,
+        "duration_seconds": 0.418,
         "log": "build/tmp_directxrenderer4/sanitizer_run.log",
         "diagnostic_failure": false
       },
@@ -957,7 +957,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_directxrenderer4"
         },
         "exit_code": 0,
-        "duration_seconds": 5.632,
+        "duration_seconds": 7.486,
         "log": "build/tmp_directxrenderer4/production_compile.log",
         "diagnostic_failure": false
       },
@@ -968,7 +968,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_directxrenderer4"
         },
         "exit_code": 0,
-        "duration_seconds": 0.1,
+        "duration_seconds": 0.089,
         "log": "build/tmp_directxrenderer4/source_audit.log",
         "diagnostic_failure": false
       },
@@ -979,13 +979,22 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_directxrenderer4"
         },
         "exit_code": 0,
-        "duration_seconds": 0.109,
+        "duration_seconds": 3.647,
         "log": "build/tmp_directxrenderer4/format.log",
         "diagnostic_failure": false
       }
     ],
     "peer_review": "Independent Rust/V review checked draw order, descriptor values, shader assets, recovery and readback. Three discovered binding/error-order/overflow differences corrected and regression assertions passed.",
-    "scope": "All source-local behavior with typed Win32/Direct3D/DXGI/DirectWrite/DirectComposition/GPUI dependency adapters. Linux fixtures do not claim live Windows graphics integration."
+    "scope": "All source-local behavior with typed Win32/Direct3D/DXGI/DirectWrite/DirectComposition/GPUI dependency adapters. Linux fixtures do not claim live Windows graphics integration.",
+    "compiler_adaptations": [
+      "RawShaderBytes has a concrete real destructor for its byte buffer and native blobs. This preserves the byte loan at the public as_bytes boundary and the compiler rejects returning it from a completed owner scope."
+    ],
+    "ownership_checks": {
+      "resource_move": "rejected as expected",
+      "borrow_boundary": "rejected as expected",
+      "valid_native_control": "passed",
+      "log_report": "build/top200_after150_batch4/ownership/focused_results_x11window__macosplatform__directxrenderer.json"
+    }
   },
   "validated_files_sha256": {
     "directxrenderer/assets/LICENSE-APACHE": "752daf2fb234ca4a1fa372c073fe127f44b7b90fd2529ae44273a64f9d53da7a",
@@ -999,9 +1008,9 @@
     "directxrenderer/readback.v": "76e4494a50c1e770384aa9e708838e1b4dc42eba7b8d68cca55100f246518bc0",
     "directxrenderer/renderer.v": "7c38289dd6e36a882d11869fffe997f34b8a057e5be43f505818611144a18d69",
     "directxrenderer/resources.v": "af008f5946ddffe74937c8bc48176736f84563376ff62d39b65c8dca3addd799",
-    "directxrenderer/shaders.v": "1e5258f468c2fb4a83ea0695553c4c6b14e1b84f2a99554060ad2d9219be0a09",
+    "directxrenderer/shaders.v": "965e1e1397f656783a5d483ede7fa6b0038cd36fbd84235ca199c9baee586914",
     "directxrenderer/source_comments.v": "dc216d94cf4f5406b03634b3d6f84e788a2899edb3da7497a8c60643106532df",
     "directxrenderer/types.v": "0b28327ea021943638202ae5a7e83a3dea73210d54ba1bd518104f6956a339de",
-    "docs/directxrenderer_adapters.md": "0d4097d39d8dc8b8bb32ac81e6f85089f93d7da068d8e2eaf5fc7ba771fcf45a"
+    "docs/directxrenderer_adapters.md": "1b45ce8ea78311441a559a292056125dd0c01b21bfff5825546ed830e5e71343"
   }
 }

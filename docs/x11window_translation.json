@@ -1145,8 +1145,8 @@
   ],
   "validation": {
     "status": "passed",
-    "compiler_version": "V 0.5.2 de1134a",
-    "compiler_revision": "de1134a66e7d7711fc84a2994bfddd7ec6f03044",
+    "compiler_version": "V 0.5.2 cde07bd",
+    "compiler_revision": "cde07bd9550fcda976bfb6519b31d46bb051a4da",
     "compiler_unmodified": true,
     "ownership_required": true,
     "production": "passed: native shared build with -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused",
@@ -1185,7 +1185,8 @@
       "DisplayOwner implements a real Drop that directly releases its Arc[Display]; Display directly releases its native Resource. This ensures the generic Arc destruction specialization is present in focused builds and fixes observed retained native display tokens.",
       "Native owning state and callback payloads use ordinary Arc allocations and final-address private mutexes, with lifetime-bound guards and explicit guard cleanup before reentrant callbacks.",
       "Optional owners use zero-or-one move slots; callbacks, request payloads and queued jobs move whole owners and avoid partially moved struct fields.",
-      "The fixture copies WM hint values through a by-value helper because a borrowed nested array projection was rejected as a move despite its Copy declaration."
+      "The fixture copies WM hint values through a by-value helper because a borrowed nested array projection was rejected as a move despite its Copy declaration.",
+      "Native connection fields are private; public borrow_raw_window and connection_resource APIs preserve explicit lifetimes without exposing nested borrowed fields. The narrow constructor initialization retains its declared caller lifetime."
     ],
     "steps": [
       {
@@ -1195,18 +1196,20 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_x11window4"
         },
         "exit_code": 0,
-        "duration_seconds": 4.051,
-        "log": "build/tmp_x11window4/normal_compile.log"
+        "duration_seconds": 4.373,
+        "log": "build/tmp_x11window4/normal_compile.log",
+        "diagnostic_failure": false
       },
       {
         "step": "normal_run",
-        "command": "timeout 45s /workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_x11window4/behavior",
+        "command": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_x11window4/behavior",
         "env": {
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_x11window4"
         },
         "exit_code": 0,
-        "duration_seconds": 0.008,
-        "log": "build/tmp_x11window4/normal_run.log"
+        "duration_seconds": 0.006,
+        "log": "build/tmp_x11window4/normal_run.log",
+        "diagnostic_failure": false
       },
       {
         "step": "sanitizer_compile",
@@ -1215,20 +1218,22 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_x11window4"
         },
         "exit_code": 0,
-        "duration_seconds": 7.798,
-        "log": "build/tmp_x11window4/sanitizer_compile.log"
+        "duration_seconds": 8.155,
+        "log": "build/tmp_x11window4/sanitizer_compile.log",
+        "diagnostic_failure": false
       },
       {
         "step": "sanitizer_run",
-        "command": "timeout 45s /workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_x11window4/behavior_sanitized",
+        "command": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_x11window4/behavior_sanitized",
         "env": {
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_x11window4",
           "ASAN_OPTIONS": "detect_leaks=0",
           "UBSAN_OPTIONS": "halt_on_error=1"
         },
         "exit_code": 0,
-        "duration_seconds": 0.065,
-        "log": "build/tmp_x11window4/sanitizer_run.log"
+        "duration_seconds": 0.147,
+        "log": "build/tmp_x11window4/sanitizer_run.log",
+        "diagnostic_failure": false
       },
       {
         "step": "production_compile",
@@ -1237,8 +1242,9 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_x11window4"
         },
         "exit_code": 0,
-        "duration_seconds": 5.593,
-        "log": "build/tmp_x11window4/production_compile.log"
+        "duration_seconds": 6.973,
+        "log": "build/tmp_x11window4/production_compile.log",
+        "diagnostic_failure": false
       },
       {
         "step": "source_audit",
@@ -1247,8 +1253,9 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_x11window4"
         },
         "exit_code": 0,
-        "duration_seconds": 0.152,
-        "log": "build/tmp_x11window4/source_audit.log"
+        "duration_seconds": 0.187,
+        "log": "build/tmp_x11window4/source_audit.log",
+        "diagnostic_failure": false
       },
       {
         "step": "format",
@@ -1257,11 +1264,18 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_x11window4"
         },
         "exit_code": 0,
-        "duration_seconds": 3.961,
-        "log": "build/tmp_x11window4/format.log"
+        "duration_seconds": 3.609,
+        "log": "build/tmp_x11window4/format.log",
+        "diagnostic_failure": false
       }
     ],
-    "scope": "All source-local production logic, callbacks, request construction and comments. Imported X11/GPUI/Wgpu/accessibility and scheduler services remain typed native adapters; no live display server or GPU integration is claimed."
+    "scope": "All source-local production logic, callbacks, request construction and comments. Imported X11/GPUI/Wgpu/accessibility and scheduler services remain typed native adapters; no live display server or GPU integration is claimed.",
+    "ownership_checks": {
+      "resource_move": "rejected as expected",
+      "borrow_boundary": "rejected as expected",
+      "valid_native_control": "passed",
+      "log_report": "build/top200_after150_batch4/ownership/focused_results_x11window__macosplatform__directxrenderer.json"
+    }
   },
   "validated_files_sha256": {
     "x11window/adapters.v": "66e5a7377021d5e809c43f6cbdc4a922c7179faff39ed623176ca4f8727fd207",
@@ -1273,8 +1287,8 @@
     "x11window/properties.v": "32dfedf25cfe55b384c187b0bc2f4ab140c13a21be85fbf0491876bf8f317c45",
     "x11window/rendering.v": "991851811e7b536ea706238169a864a6bae5979e33222fcc5c6a389cfc12e126",
     "x11window/source_comments.v": "bf5152c5a218644a25fdf0e0c312461facd1126d0b3229824a586a4b050838d6",
-    "x11window/types.v": "60dbc5d7648d40152e6746592abeab21da9e7ca66be4dfa01a19f535ad42ffec",
+    "x11window/types.v": "58460b951de6e75b3760a1903df6cc3f9f9a876c16a452f2beb986c134d0611b",
     "x11window/window.v": "02b84911a3c3ddc30a156b5a5ef22ea3765457aaa2c42e165a1e06fa45120706",
-    "docs/x11window_adapters.md": "cec4d047ed7277c9d617a482a8a2803ec6d56fcaf126ea1088d84ec49c7cb230"
+    "docs/x11window_adapters.md": "3345882fc24a0df3de6092368850d72def62d04ea1d43c59c8255c042471bea3"
   }
 }

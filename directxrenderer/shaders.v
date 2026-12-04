@@ -3,9 +3,27 @@ module directxrenderer
 
 import sync.arc
 
-pub struct RawShaderBytes implements Owned {
+pub struct RawShaderBytes implements Owned, Drop {
 	bytes []u8
 	blob  []arc.Arc[directxrenderer.NativeHandle]
+mut:
+	released bool
+}
+
+// A concrete destructor keeps the byte borrow tied to this owner and releases
+// both its owned byte storage and any retained native compilation blob.
+fn release_shader_bytes(mut values []u8) { drop_owned(values) }
+
+fn release_shader_blobs(mut values []arc.Arc[directxrenderer.NativeHandle]) { drop_owned(values) }
+
+@[markused]
+fn (mut shader RawShaderBytes) drop() {
+	if shader.released { return }
+	shader.released = true
+	mut bytes := unsafe { &shader.bytes }
+	release_shader_bytes(mut bytes)
+	mut blob := unsafe { &shader.blob }
+	release_shader_blobs(mut blob)
 }
 
 pub fn (module_id ShaderModule) as_str() string {
