@@ -1,0 +1,8 @@
+import themeschema
+fn consume(overrides themeschema.SyntaxOverrides) { println(overrides.entries.len) }
+fn main() {
+    style := themeschema.ThemeStyleContent{}
+    overrides := themeschema.syntax_overrides(&style)
+    consume(overrides)
+    println(overrides.entries.len) // expected: use of moved value
+}

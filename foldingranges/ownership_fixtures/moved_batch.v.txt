@@ -1,0 +1,7 @@
+import foldingranges
+fn consume(batch foldingranges.TaskBatch) {}
+fn main() {
+	batch := foldingranges.TaskBatch{}
+	consume(batch)
+	println(batch.tasks.len) // expected: use of moved value
+}

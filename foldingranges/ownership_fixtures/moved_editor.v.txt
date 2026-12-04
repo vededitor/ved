@@ -1,0 +1,7 @@
+import foldingranges
+fn consume(editor foldingranges.Editor) {}
+fn main() {
+	editor := foldingranges.new_editor(1)
+	consume(editor)
+	println(editor.id()) // expected: use of moved value
+}

@@ -1,0 +1,7 @@
+import themeschema
+fn consume(style themeschema.ThemeStyleContent) { println(style.syntax.len) }
+fn main() {
+    style := themeschema.ThemeStyleContent{}
+    consume(style)
+    println(style.syntax.len) // expected: use of moved value
+}

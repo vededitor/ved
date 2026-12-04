@@ -1,0 +1,6 @@
+import foldingranges
+fn escaped() &foldingranges.EditorHandle {
+	editor := foldingranges.new_editor(1)
+	return editor.handle() // expected: cannot return reference to local storage
+}
+fn main() { println(escaped().id) }

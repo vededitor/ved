@@ -1,0 +1,103 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "validator_sha256": "5c700e13450f61eaa1b36b8c99d79d01b32167abb2d9320f5058fc69787dcabc",
+  "compiler": {
+    "version": "V 0.5.2 bad3f65",
+    "revision": "bad3f65fc0ab2d9702967f16ee2c678564bf67c3",
+    "upstream_modified": false,
+    "executable_sha256": "2b0ca435884dfac275d84d08f3f919c2283131f5b7f98c3e1fd7814c8e030522",
+    "ownership_executable_sha256": "d3e3076bc3c717453ff51bf6d7a8a2f34ac215e1fd927552d43a2be6c1818d12"
+  },
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "flags": [
+    "-ownership",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 345,
+        "module": "themeschema",
+        "source_path": "crates/theme_settings/src/schema.rs",
+        "source_blob": "d8c753f81c2143c503e5aa1927ee32d9f1d70c59",
+        "production_functions": 6,
+        "production_comment_tokens": 3,
+        "passed": true
+      }
+    ],
+    "production_functions": 6,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "modules": [
+    {
+      "rank": 345,
+      "module": "themeschema",
+      "source_path": "crates/theme_settings/src/schema.rs",
+      "source_blob": "d8c753f81c2143c503e5aa1927ee32d9f1d70c59",
+      "production_functions": 6,
+      "production_comment_tokens": 3,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "themeschema/behavior_test.v",
+          "behavior_groups": 8,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "themeschema/ownership_fixtures/moved_overrides.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch2/themeschema_moved_overrides.v:7:13: error: use of moved value: `overrides`; move occurs because `overrides` has type `themeschema.SyntaxOverrides`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "themeschema/ownership_fixtures/moved_style.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch2/themeschema_moved_style.v:6:13: error: use of moved value: `style`; move occurs because `style` has type `themeschema.ThemeStyleContent`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "behavior_groups": 8
+    }
+  ],
+  "fingerprints": {
+    "themeschema/LICENSE-APACHE": "752daf2fb234ca4a1fa372c073fe127f44b7b90fd2529ae44273a64f9d53da7a",
+    "themeschema/behavior_test.v": "8e1f54603ac252c85a304ae6c8edffaeaaeeebb187845dcc17768e756e9d20e3",
+    "themeschema/color.v": "00c44a5a5c20ab7253297f2f0f1728a6b32adfe0101e36a93e4c0b15573f9fb4",
+    "themeschema/color_fields.v": "a40079712e390cde110a5826a3d02689afb27f05772b9de8f45171257cbe0572",
+    "themeschema/ownership_fixtures/moved_overrides.v.txt": "3324b6d662b72b0246d4fc8b385a3d8fe67d44387750f30b6ee0553810496338",
+    "themeschema/ownership_fixtures/moved_style.v.txt": "5059a4135bdad7a9bf206caea7cb3d8ccc053f0303bdb9fb7220feedf88da163",
+    "themeschema/refinement.v": "d57f0a2e251ed5b82de53d53dfa7b07d81e36ce1dc4a5b4e1c61f8544b67ec7d",
+    "themeschema/source_comments.v": "13cd6855d0d874e6f13aacbcc478ab50ab4564180dbe729ad4921921667847d7",
+    "themeschema/syntax.v": "686d6c75d4eed33cec4ea748167e6fda8d68435264d40f43f6e3c07e03d17275"
+  },
+  "behavior_groups": 8,
+  "ownership_rejections": 2,
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "elapsed_seconds": 35.674
+}

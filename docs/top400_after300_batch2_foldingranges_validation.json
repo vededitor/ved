@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "validator_sha256": "5c700e13450f61eaa1b36b8c99d79d01b32167abb2d9320f5058fc69787dcabc",
+  "compiler": {
+    "version": "V 0.5.2 bad3f65",
+    "revision": "bad3f65fc0ab2d9702967f16ee2c678564bf67c3",
+    "upstream_modified": false,
+    "executable_sha256": "2b0ca435884dfac275d84d08f3f919c2283131f5b7f98c3e1fd7814c8e030522",
+    "ownership_executable_sha256": "d3e3076bc3c717453ff51bf6d7a8a2f34ac215e1fd927552d43a2be6c1818d12"
+  },
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "flags": [
+    "-ownership",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 316,
+        "module": "foldingranges",
+        "source_path": "crates/editor/src/folding_ranges.rs",
+        "source_blob": "e9e245b3c0fb4915d3efa546c132e125e372bd73",
+        "production_functions": 3,
+        "production_comment_tokens": 3,
+        "passed": true
+      }
+    ],
+    "production_functions": 3,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "modules": [
+    {
+      "rank": 316,
+      "module": "foldingranges",
+      "source_path": "crates/editor/src/folding_ranges.rs",
+      "source_blob": "e9e245b3c0fb4915d3efa546c132e125e372bd73",
+      "production_functions": 3,
+      "production_comment_tokens": 3,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "foldingranges/behavior_test.v",
+          "behavior_groups": 10,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "foldingranges/ownership_fixtures/borrow_escape.v.txt",
+          "line": 4,
+          "diagnostic": "build/top400_after300_batch2/foldingranges_borrow_escape.v:4:9: error: cannot return a reference to local storage `editor`",
+          "passed": true
+        },
+        {
+          "fixture": "foldingranges/ownership_fixtures/moved_batch.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch2/foldingranges_moved_batch.v:6:10: error: use of moved value: `batch`; move occurs because `batch` has type `foldingranges.TaskBatch`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "foldingranges/ownership_fixtures/moved_editor.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch2/foldingranges_moved_editor.v:6:10: error: use of moved value: `editor`; move occurs because `editor` has type `foldingranges.Editor`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "behavior_groups": 10
+    }
+  ],
+  "fingerprints": {
+    "foldingranges/behavior_test.v": "4bad21f4f30e4f608b66f97260ad4e860f9a5ae77649c7499052d800c73ed7dd",
+    "foldingranges/folding.v": "814726f1bb7832471f892ca9940a44b63fb158a701b00e44b4dfcb04ba0299ee",
+    "foldingranges/ownership_fixtures/borrow_escape.v.txt": "15844a7a1696b37133b0c59b3a5a34896cabce418c8d6c2ef3d622cebb26ed73",
+    "foldingranges/ownership_fixtures/moved_batch.v.txt": "145a5b4057cf4839e395ad279e617aec976baaf03ec226f141ef2cdf45ca0fd3",
+    "foldingranges/ownership_fixtures/moved_editor.v.txt": "c7d141110b339a1f5d302238d0e280edcd1c78afe223a765b78ab1d01c2503a6",
+    "foldingranges/source_comments.v": "b0461b86506baa6e33d8516e6d20ac5306edbfb8b18c36d09053b314076fa692",
+    "foldingranges/types.v": "699adae711577b0ee00105301cf4c50d06d6af8ed129d64bf83e90d73dd443eb"
+  },
+  "behavior_groups": 10,
+  "ownership_rejections": 3,
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "elapsed_seconds": 59.358,
+  "receipt_scope": "Foldingranges result extracted from a two-module validator run; elapsed_seconds is the complete original run.",
+  "original_report_sha256": "2b548709ccce02723cd34ef5af19d67030024749068270f38426a4189c2f747e"
+}
