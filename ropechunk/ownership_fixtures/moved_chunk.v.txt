@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import ropechunk
+fn consume(value ropechunk.Chunk) { _ = value }
+fn main() {
+	text := 'owned'
+	chunk := ropechunk.new_chunk(&text)
+	consume(chunk)
+	println(*chunk.text()) // expected: use of moved value
+}

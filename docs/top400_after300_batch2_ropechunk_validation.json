@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "validator_sha256": "5c700e13450f61eaa1b36b8c99d79d01b32167abb2d9320f5058fc69787dcabc",
+  "compiler": {
+    "version": "V 0.5.2 bad3f65",
+    "revision": "bad3f65fc0ab2d9702967f16ee2c678564bf67c3",
+    "upstream_modified": false,
+    "executable_sha256": "2b0ca435884dfac275d84d08f3f919c2283131f5b7f98c3e1fd7814c8e030522",
+    "ownership_executable_sha256": "d3e3076bc3c717453ff51bf6d7a8a2f34ac215e1fd927552d43a2be6c1818d12"
+  },
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "flags": [
+    "-ownership",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 344,
+        "module": "ropechunk",
+        "source_path": "crates/rope/src/chunk.rs",
+        "source_blob": "961bfbe4c8786ef9052b8d0008af7d804ad2e548",
+        "production_functions": 49,
+        "production_comment_tokens": 30,
+        "passed": true
+      }
+    ],
+    "production_functions": 49,
+    "production_comment_tokens": 30,
+    "passed": true
+  },
+  "modules": [
+    {
+      "rank": 344,
+      "module": "ropechunk",
+      "source_path": "crates/rope/src/chunk.rs",
+      "source_blob": "961bfbe4c8786ef9052b8d0008af7d804ad2e548",
+      "production_functions": 49,
+      "production_comment_tokens": 30,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "ropechunk/behavior_test.v",
+          "behavior_groups": 11,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "ropechunk/ownership_fixtures/escaped_slice.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch2/ropechunk_escaped_slice.v:8:9: error: cannot return a reference to local storage `local`",
+          "passed": true
+        },
+        {
+          "fixture": "ropechunk/ownership_fixtures/escaped_split.v.txt",
+          "line": 10,
+          "diagnostic": "build/top400_after300_batch2/ropechunk_escaped_split.v:10:9: error: cannot return a reference to local storage `local`",
+          "passed": true
+        },
+        {
+          "fixture": "ropechunk/ownership_fixtures/escaped_text.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch2/ropechunk_escaped_text.v:8:9: error: cannot return a reference to local storage `local`",
+          "passed": true
+        },
+        {
+          "fixture": "ropechunk/ownership_fixtures/moved_chunk.v.txt",
+          "line": 9,
+          "diagnostic": "build/top400_after300_batch2/ropechunk_moved_chunk.v:9:11: error: use of moved value: `chunk`; move occurs because `chunk` has type `ropechunk.Chunk`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "ropechunk/ownership_fixtures/moved_tabs.v.txt",
+          "line": 10,
+          "diagnostic": "build/top400_after300_batch2/ropechunk_moved_tabs.v:10:6: error: use of moved value: `tabs`; move occurs because `tabs` has type `ropechunk.Tabs`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "behavior_groups": 11
+    }
+  ],
+  "fingerprints": {
+    "ropechunk/adapters.v": "a50bae5ca4d8d0d25d1f660c2238f919e4757aec6d9e8368c943e64106d1d9e2",
+    "ropechunk/behavior_test.v": "42ff78add2065565e5aefb36ced3e02da2886825a3e68d8552dbc5e237a40206",
+    "ropechunk/chunk.v": "c195521ac96616e2fc48e144ea0b39a516837f10db5c7c62c2b569142e4c4912",
+    "ropechunk/ownership_fixtures/escaped_slice.v.txt": "90149c75a8476cc0825eb8d25f98653768c4f822a3b7edb135218d72440e9aaa",
+    "ropechunk/ownership_fixtures/escaped_split.v.txt": "8145a9af2197edb5484532d2114d1746fd739ef3154db6063bb6db142745052b",
+    "ropechunk/ownership_fixtures/escaped_text.v.txt": "f0f2c8a4f0cf9641be845c17d66b49a18e4abfb7fe8f05695adcee9d36a91814",
+    "ropechunk/ownership_fixtures/moved_chunk.v.txt": "2b6be34141bba61b476d721b273bf03f47a2593d34e0d307d1da21dc19678035",
+    "ropechunk/ownership_fixtures/moved_tabs.v.txt": "dcf4f2ddf024909c164310559d3eceb5bdf93c71f838f2cde61fb07bf2f9afb8",
+    "ropechunk/select.v": "9107fcd16d489c0db0a1cc067e5d2fe5792e75f1d6e40a0f65fd01af684c6a05",
+    "ropechunk/slice.v": "c6d162a73756c795f75434b3114a0028e10c208d11932b76664688fbc9091b67",
+    "ropechunk/source_comments.v": "efbe2ea050ff7e722bc7575148c040a5f77e86e1fbe540ee9ae622c3f62cd15b",
+    "ropechunk/types.v": "e62a638c5feb908bd4582507ac622e010c64eca3088efd882c34c1c9b06ca853"
+  },
+  "behavior_groups": 11,
+  "ownership_rejections": 5,
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "elapsed_seconds": 32.722
+}

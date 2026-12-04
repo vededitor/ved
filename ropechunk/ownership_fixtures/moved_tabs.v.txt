@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import ropechunk
+fn consume(value ropechunk.Tabs) { _ = value }
+fn main() {
+	text := 'a\tb'
+	chunk := ropechunk.new_chunk(&text)
+	mut tabs := chunk.as_slice().tabs()
+	consume(tabs)
+	_ = tabs.next() // expected: use of moved value
+}

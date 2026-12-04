@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import ropechunk
+fn escaped['a](fallback &'a ropechunk.Chunk) ropechunk.ChunkSlice['a] {
+	_ = fallback
+	text := 'owned'
+	local := ropechunk.new_chunk(&text)
+	return local.slice(ropechunk.ByteRange{end: 2}) // expected: cannot return a reference to local storage
+}
+fn main() {
+	text := 'caller'
+	caller := ropechunk.new_chunk(&text)
+	view := escaped(&caller)
+	println(*view.text())
+}
