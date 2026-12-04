@@ -58,6 +58,8 @@ def validate(module: str, compiler: str, env: dict[str, str], sanitize: bool) ->
     env = dict(env, TMPDIR=str(temporary))
     flags = ["-ownership", "-W", "-gc", "none", "-no-parallel", "-cc", "gcc",
              "-path", f"{ROOT}|@vlib|@vmodules"]
+    sanitizers = ["-cflags", "-fsanitize=address,undefined -fno-omit-frame-pointer",
+                  "-ldflags", "-fsanitize=address,undefined"] if sanitize else []
     result = {"module": module, "fingerprint": fingerprint(module), "production": {},
               "behavior": [], "ownership": [], "passed": True}
     command = [compiler, *flags, "-no-skip-unused", "-shared", "-o",
@@ -72,8 +74,6 @@ def validate(module: str, compiler: str, env: dict[str, str], sanitize: bool) ->
     tests = sorted((ROOT / module).glob("*_test.v"))
     for source in tests:
         binary = destination / source.stem
-        sanitizers = ["-cflags", "-fsanitize=address,undefined -fno-omit-frame-pointer",
-                      "-ldflags", "-fsanitize=address,undefined"] if sanitize else []
         command = [compiler, *flags, *sanitizers, "-o", str(binary), str(source)]
         code, output = run_command(command, destination / f"{source.stem}_compile.log", env)
         item = {"file": str(source.relative_to(ROOT)), "compile_exit_code": code,
@@ -118,6 +118,18 @@ def validate(module: str, compiler: str, env: dict[str, str], sanitize: bool) ->
         else:
             positives += 1
             item["passed"] = code == 0
+            # A successful ownership check alone cannot detect invalid C or
+            # premature cleanup. Exercise the positive control natively too.
+            if item["passed"]:
+                binary = destination / f"{target.stem}_positive"
+                native = [compiler, *flags, *sanitizers, "-o", str(binary), str(target)]
+                code, output = run_command(native, destination / f"{target.stem}_native_compile.log", env)
+                item.update(native_compile_exit_code=code, native_sanitizers=sanitize,
+                            native_command=native, passed=code == 0)
+                if item["passed"]:
+                    code, output = run_command([str(binary)], destination / f"{target.stem}_native_run.log", env)
+                    item.update(native_run_exit_code=code,
+                                passed=code == 0 and not RUNTIME_FAILURE.search(output))
         result["ownership"].append(item)
         print(f"OWNERSHIP_{'PASS' if item['passed'] else 'FAIL'} {module} {fixture.name}", flush=True)
         if not item["passed"]:

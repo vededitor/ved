@@ -1,0 +1,10 @@
+module main
+import splitcommit
+fn seeded(_ &splitcommit.NativeState, _ ?u64) !u64 { return 1 }
+fn consume(value splitcommit.RandomSource) { drop_owned(value) }
+fn main() {
+	engine := splitcommit.new_engine(0, fn (_ u64) {}, splitcommit.SiblingApi{new_rng: seeded})
+	mut rng := engine.random_source(u64(1)) or { panic(err) }
+	consume(rng)
+	_ := splitcommit.sample_split_point(&engine, &splitcommit.Patch{}, mut rng) or { panic(err) } // expected-error: use of moved value
+}

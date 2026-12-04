@@ -1,0 +1,15 @@
+module main
+import splitcommit
+fn seeded(_ &splitcommit.NativeState, _ ?u64) !u64 { return 1 }
+fn retained(parent splitcommit.Engine) !splitcommit.RandomSource { return parent.random_source(u64(1)) }
+fn main() {
+	engine := splitcommit.new_engine(0, fn (_ u64) {}, splitcommit.SiblingApi{new_rng: seeded})
+	mut rng := retained(engine.clone()) or { panic(err) }
+	assert engine.state.strong_count() == 2
+	assert splitcommit.sample_split_point(&engine, &splitcommit.Patch{}, mut rng) or { panic(err) } == 0
+	borrow := engine.state.get()
+	assert borrow.handle == 0
+	data := splitcommit.SplitCommit{source_patch: 'owned source'.to_owned(), target_patch: 'owned target'.to_owned()}
+	copy := data.clone()
+	assert data.source_patch == copy.source_patch
+}

@@ -1,0 +1,7 @@
+module main
+import splitcommit
+fn leak() &splitcommit.NativeState {
+	engine := splitcommit.placeholder_engine()
+	return engine.state.get() // expected-error: cannot return a reference to local storage
+}
+fn main() { println(leak().handle) }
