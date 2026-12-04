@@ -3,6 +3,121 @@ module keymapfile
 
 import sync.arc
 
+fn retained_add_operation_scope() KeybindUpdateOperation {
+	context := 'Editor'.to_owned()
+	name := 'requires'.to_owned()
+	arguments := '{"value":1}'.to_owned()
+	keys := [Keystroke{canonical: 'ctrl-a'.to_owned(), platform_text: 'ctrl-a'.to_owned()},
+		Keystroke{canonical: 'ctrl-b'.to_owned(), platform_text: 'ctrl-b'.to_owned()}]
+	return add_operation(KeybindUpdateTarget{context: &context, has_context: true,
+		keystrokes: &keys, action_name: &name, action_arguments: &arguments,
+		has_action_arguments: true})
+}
+
+fn retained_replace_operation_scope() KeybindUpdateOperation {
+	old_context := 'Editor'.to_owned()
+	new_context := 'Workspace'.to_owned()
+	old_name := 'copy'.to_owned()
+	new_name := 'requires'.to_owned()
+	old_arguments := '{"old":true}'.to_owned()
+	new_arguments := '{"new":2}'.to_owned()
+	old_keys := [Keystroke{canonical: 'ctrl-a'.to_owned(), platform_text: 'ctrl-a'.to_owned()}]
+	new_keys := [Keystroke{canonical: 'ctrl-b'.to_owned(), platform_text: 'ctrl-b'.to_owned()},
+		Keystroke{canonical: 'ctrl-c'.to_owned(), platform_text: 'ctrl-c'.to_owned()}]
+	return replace_operation(KeybindUpdateTarget{context: &new_context, has_context: true,
+		keystrokes: &new_keys, action_name: &new_name, action_arguments: &new_arguments,
+		has_action_arguments: true}, KeybindUpdateTarget{context: &old_context, has_context: true,
+		keystrokes: &old_keys, action_name: &old_name, action_arguments: &old_arguments,
+		has_action_arguments: true}, .user)
+}
+
+fn retained_remove_operation_scope() KeybindUpdateOperation {
+	context := 'Editor'.to_owned()
+	name := 'copy'.to_owned()
+	arguments := '{"mode":"old"}'.to_owned()
+	keys := [Keystroke{canonical: 'ctrl-a'.to_owned(), platform_text: 'ctrl-a'.to_owned()}]
+	return remove_operation(KeybindUpdateTarget{context: &context, has_context: true,
+		keystrokes: &keys, action_name: &name, action_arguments: &arguments,
+		has_action_arguments: true}, .user)
+}
+
+fn test_add_operation_owns_inputs_after_source_scope() {
+	host := fixture_host()
+	aliases := map[string]string{}
+	operation := retained_add_operation_scope()
+	copy := operation.clone()
+	assert operation.source.keystrokes[0].canonical == 'ctrl-a'
+	assert operation.source.keystrokes[1].platform_text == 'ctrl-b'
+	assert operation.source.action_arguments == '{"value":1}'
+	telemetry := operation.generate_telemetry(.linux, &host)
+	assert telemetry.new_binding.contains('requires')
+	assert telemetry.new_binding.contains('{"value":1}')
+	assert telemetry.new_binding.contains('ctrl-a ctrl-b')
+	updated := update_keybinding(operation, '[]'.to_owned(), 2, &host, &aliases, .linux)!
+	assert copy.source.action_name == 'requires'
+	assert copy.source.keystrokes[1].platform_text == 'ctrl-b'
+	updated_copy := update_keybinding(copy, '[]'.to_owned(), 2, &host, &aliases, .linux)!
+	assert updated_copy == updated
+	file := parse(&updated)!
+	assert file.section_entries[0].context == 'Editor'
+	assert file.section_entries[0].binding_entries[0].keystrokes == 'ctrl-a ctrl-b'
+	assert file.section_entries[0].binding_entries[0].action.str() == '["requires",{"value":1}]'
+}
+
+fn test_replace_operation_owns_inputs_after_source_scope() {
+	host := fixture_host()
+	aliases := map[string]string{}
+	operation := retained_replace_operation_scope()
+	assert operation.source.context == 'Workspace'
+	assert operation.target.action_arguments == '{"old":true}'
+	assert operation.from.keystrokes[0].canonical == 'ctrl-a'
+	telemetry := operation.generate_telemetry(.linux, &host)
+	assert telemetry.new_binding.contains('{"new":2}')
+	assert telemetry.removed_binding.contains('{"old":true}')
+	content := '[{"context":"Editor","bindings":{"ctrl-a":["copy",{"old":true}]}}]'.to_owned()
+	updated := update_keybinding(operation, content, 2, &host, &aliases, .linux)!
+	file := parse(&updated)!
+	assert file.section_entries.len == 1
+	assert file.section_entries[0].context == 'Workspace'
+	assert file.section_entries[0].binding_entries[0].keystrokes == 'ctrl-b ctrl-c'
+	assert file.section_entries[0].binding_entries[0].action.str() == '["requires",{"new":2}]'
+}
+
+fn test_remove_operation_owns_inputs_after_source_scope() {
+	host := fixture_host()
+	aliases := map[string]string{}
+	operation := retained_remove_operation_scope()
+	assert operation.target.context == 'Editor'
+	assert operation.target.keystrokes[0].platform_text == 'ctrl-a'
+	telemetry := operation.generate_telemetry(.linux, &host)
+	assert telemetry.new_binding == 'null'
+	assert telemetry.removed_binding.contains('{"mode":"old"}')
+	content := '[{"context":"Editor","bindings":{"ctrl-a":["copy",{"mode":"old"}],"ctrl-z":"paste"}}]'.to_owned()
+	updated := update_keybinding(operation, content, 2, &host, &aliases, .linux)!
+	file := parse(&updated)!
+	assert file.section_entries[0].binding_entries.len == 1
+	assert file.section_entries[0].binding_entries[0].keystrokes == 'ctrl-z'
+}
+
+fn retained_binding_location_scope() ?BindingLocation {
+	host := fixture_host()
+	aliases := map[string]string{}
+	content := '[{"context":"Editor","bindings":{"ctrl-a":"copy"}}]'.to_owned()
+	file := parse(&content) or { panic(err) }
+	target := OwnedKeybindUpdateTarget{context: 'Editor'.to_owned(), has_context: true,
+		action_name: 'copy'.to_owned(),
+		keystrokes: [Keystroke{canonical: 'ctrl-a'.to_owned(), platform_text: 'ctrl-a'.to_owned()}]}
+	action := target.action_value() or { panic(err) }
+	return find_binding(&file, &target, &action, &host, &aliases, .linux)
+}
+
+fn test_binding_location_owns_key_after_parsed_source_scope() {
+	location := retained_binding_location_scope() or { panic('binding not found') }
+	assert location.index == 0
+	assert location.kind == .binding
+	assert location.keystrokes_str == 'ctrl-a'
+}
+
 fn fixture_host() Host {
 	return Host{ build_action: fixture_action, parse_predicate: fixture_context, load_binding: fixture_binding, parse_keystrokes: fixture_keystrokes, unparse_keystroke: fixture_unparse, replace_json: fixture_replace, append_json: fixture_append, action_name_schema: fixture_action_names, registered_actions: fixture_inventory, action_inventory: fixture_inventory }
 }

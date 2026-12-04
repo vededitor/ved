@@ -70,8 +70,22 @@ owning arrays: unwrapping a borrowed optional Arc caused the compiler to drop an
 unretained alias. Array projections borrow explicitly, and cloned bindings retain
 additional strong references; sanitizer and reference-count checks cover this
 adaptation. `KeybindUpdateTarget['a]` borrows its context, keystrokes,
-action name and arguments for the caller's lifetime. Its update operation stores
-those borrowed targets and only returns owning text.
+action name and arguments for synchronous use. A named target binding retains a
+compiler-checked source loan. Inline construction of Add, Replace and Remove
+operations, however, let source strings move while the returned operation still
+stored their borrowed targets. The historical probes and compiler outcomes are
+recorded in `keymap_file_retained_operation_probes.json`.
+
+All operation constructors now create independent `OwnedKeybindUpdateTarget`
+snapshots for the stored source, target and from slots. These snapshots own their
+context, action name, action arguments, and deep-cloned keystroke array, including
+each keystroke's strings. `KeybindUpdateOperation` has no lifetime parameter;
+`update_keybinding` consumes it, and its explicit `clone` method makes independent
+snapshots. Telemetry and target formatting borrow their owned receiver only for
+the call. Their ordinary helper implementations ensure automatic cleanup on the
+unmodified compiler. Three regressions execute Add, Replace and Remove after all
+input scopes have exited, using nonempty arguments and keystrokes; the Add case
+also uses an operation clone after the original is consumed.
 
 The public `sections()` and `bindings()` accessors return a named-lifetime
 reference to their complete owner. Callers inspect `section_entries` or
@@ -79,26 +93,32 @@ reference to their complete owner. Callers inspect `section_entries` or
 the current compiler accepted a moved owner when only a returned reference to
 its array projection remained live. Borrowing the complete owner makes both
 use-after-move and escaping-local-view probes fail at the intended diagnostics.
-The private binding-location view is only used while its parsed keymap remains
-in scope.
+The binding-location search helpers now return an owned key string alongside
+their scalar section index and binding kind. Their original call sites keep the
+parsed keymap in scope, and the owned snapshot also remains valid after that
+scope exits, as checked by an additional regression.
 
 `parse_action_value` returns a copyable validated shape selector. The caller
 borrows names and input directly from its existing JSON owner inside the same
-function. The compiler accepted references returned through the former Result
+function. The private `action_name_ref` and `action_input_ref` helpers are used
+only in immediate comparisons, serialization, cloning and synchronous native
+build calls while that JSON owner remains alive. The compiler accepted references returned through the former Result
 view, so no such reference is exposed by this API. This retains source borrowing
 without creating escaping views or allocating duplicate action inputs.
 
 The consumed `KeymapLoadTask.wait()` receiver forwards to the ordinary
 `wait_keymap_load` function. This ensures automatic destruction of its Arc owner
-on the pinned compiler; a direct method body left that owner alive in a runtime
+on the compiler observed during validation; a direct method body left that owner alive in a runtime
 strong-count regression. No compiler changes, ownership suppression, raw pointer
 escape, manual free, or unsafe block is used.
 
 ## Validation
 
-Run `V_COMPILER=/path/to/v bash scripts/test_keymap_file.sh`. It compiles every
+Refresh the latest unmodified upstream V compiler with
+`bash scripts/update_v.sh`, then run
+`V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/test_keymap_file.sh`. It compiles every
 production declaration with `-ownership -W -gc none -no-skip-unused -shared`,
-compiles and executes the test file directly, and runs four negative ownership
+compiles and executes the test file directly, and runs five negative ownership
 fixtures plus a positive clone/borrow control. Direct test compilation avoids
 rebuilding V's unrelated `vtest` utility under ownership mode.
 
@@ -107,7 +127,12 @@ Regenerate the source audit with
 The focused tests cover JSONC order/shapes, partial-load precedence/errors,
 sequence errors/clones, default suppression, alias/duplicate/context edits,
 schema exclusions/deprecations, filesystem owner release/fallback, duplicate
-validator registration, and JSON numeric/duplicate-field behavior. The optional
-AddressSanitizer invocation recorded in the validation JSON checks invalid
+validator registration, JSON numeric/duplicate-field behavior, and retained
+operation/location lifetimes. Run
+`V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/sanitize_keymap_file.sh`
+for the same suite under AddressSanitizer. It checks invalid
 memory access and frees with leak detection disabled; it does not claim complete
 V standard-library allocation reclamation under `-gc none`.
+
+Recorded compiler revisions describe observed validation snapshots. They are
+not required toolchain pins; future checks should refresh and use current V.

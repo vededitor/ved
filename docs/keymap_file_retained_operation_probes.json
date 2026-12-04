@@ -1,0 +1,54 @@
+{
+  "compiler": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+  "phase": "before stored operation targets became owned snapshots",
+  "flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-path",
+    "/workspace/scratch/dabdcefc2137/zed.v|@vlib|@vmodules",
+    "-check"
+  ],
+  "original_operation_type": "KeybindUpdateOperation['a] stores source, target and from as KeybindUpdateTarget['a], with borrowed context/name/arguments strings and a borrowed keystroke array.",
+  "probes": [
+    {
+      "operation": "add",
+      "source": "import keymapfile\nfn consume(text string) { println(text) }\nfn main() {\n name := 'copy'.to_owned()\n context := 'Editor'.to_owned()\n args := '{\"mode\":true}'.to_owned()\n keys := [keymapfile.Keystroke{canonical: 'ctrl-c'.to_owned(), platform_text: 'ctrl-c'.to_owned()}]\n operation := keymapfile.add_operation(keymapfile.KeybindUpdateTarget{context: &context, keystrokes: &keys, action_name: &name, action_arguments: &args})\n consume(name) // this should reject a retained borrowed operation\n println(*operation.source.action_name)\n}\n",
+      "exit_code": 0,
+      "diagnostics": ""
+    },
+    {
+      "operation": "replace",
+      "source": "import keymapfile\nfn consume(text string) { println(text) }\nfn main() {\n name := 'copy'.to_owned()\n context := 'Editor'.to_owned()\n args := '{\"mode\":true}'.to_owned()\n keys := [keymapfile.Keystroke{canonical: 'ctrl-c'.to_owned(), platform_text: 'ctrl-c'.to_owned()}]\n operation := keymapfile.replace_operation(keymapfile.KeybindUpdateTarget{context: &context, keystrokes: &keys, action_name: &name, action_arguments: &args}, keymapfile.KeybindUpdateTarget{context: &context, keystrokes: &keys, action_name: &name, action_arguments: &args}, .user)\n consume(name) // this should reject a retained borrowed operation\n println(*operation.source.action_name)\n}\n",
+      "exit_code": 0,
+      "diagnostics": ""
+    },
+    {
+      "operation": "remove",
+      "source": "import keymapfile\nfn consume(text string) { println(text) }\nfn main() {\n name := 'copy'.to_owned()\n context := 'Editor'.to_owned()\n args := '{\"mode\":true}'.to_owned()\n keys := [keymapfile.Keystroke{canonical: 'ctrl-c'.to_owned(), platform_text: 'ctrl-c'.to_owned()}]\n operation := keymapfile.remove_operation(keymapfile.KeybindUpdateTarget{context: &context, keystrokes: &keys, action_name: &name, action_arguments: &args}, .user)\n consume(name) // this should reject a retained borrowed operation\n println(*operation.source.action_name)\n}\n",
+      "exit_code": 0,
+      "diagnostics": ""
+    }
+  ],
+  "resolution": "All Add/Replace/Remove operations now retain independent OwnedKeybindUpdateTarget strings and deeply cloned keystrokes, with no lifetime parameter. The direct borrowed input target API remains synchronous and compiler-checked when held as a named value.",
+  "verification": {
+    "behavior_groups": 14,
+    "source_scope_exit_operations": [
+      "add",
+      "replace",
+      "remove"
+    ],
+    "nonempty_arguments_and_keystrokes": true,
+    "operation_clone_after_original_consumed": true,
+    "binding_location_after_keymap_scope": true,
+    "negative_ownership_fixtures": 5,
+    "address_sanitizer": "passed with leak detection disabled"
+  }
+}

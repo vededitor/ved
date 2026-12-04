@@ -1,5 +1,5 @@
 {
-  "compiler": "/workspace/scratch/dabdcefc2137/v/v",
+  "compiler": "/workspace/scratch/dabdcefc2137/zed-publish/build/toolchain/v/v",
   "flags": [
     "-ownership",
     "-W",
@@ -9,7 +9,9 @@
     "gcc",
     "-cflags",
     "-pipe",
+    "-nocache",
     "-no-parallel",
+    "-no-skip-unused",
     "-path",
     "/workspace/scratch/dabdcefc2137/zed.v|@vlib|@vmodules"
   ],
@@ -41,6 +43,13 @@
       "expected_line": 9,
       "expected_diagnostic": "cannot move .*borrowed",
       "source_sha256": "40c99694b84b44ebda8b0f2a82186b5a01637312a80756c47f819a2dbbc7a1f7"
+    },
+    {
+      "fixture": "move_owned_operation",
+      "rejected": true,
+      "expected_line": 10,
+      "expected_diagnostic": "use of moved value",
+      "source_sha256": "69de8ef483f6c1d4ef76ae82b4c1b7723062f053149fa8891a8049993709fec5"
     },
     {
       "fixture": "positive_clone_borrow",

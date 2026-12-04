@@ -193,12 +193,13 @@ pub enum BindingKind {
 	unbind
 }
 
-// The location borrows its key text from the parsed keymap, just as Rust does.
-pub struct BindingLocation['a] {
+// A location owns its key snapshot. It never retains an unchecked projection
+// into the parsed keymap's binding array.
+pub struct BindingLocation implements Owned {
 pub:
 	index          int
 	kind           BindingKind
-	keystrokes_str &'a string
+	keystrokes_str string
 }
 
 // Optional source strings use a presence bit alongside a borrow. Even absent
@@ -213,18 +214,30 @@ pub:
 	has_action_arguments bool
 }
 
+// Operations can outlive the synchronous borrowed target supplied to their
+// constructors. Each stored slot therefore owns independent strings and keys.
+pub struct OwnedKeybindUpdateTarget implements IClone {
+pub:
+	context              string
+	has_context          bool
+	keystrokes           []Keystroke
+	action_name          string
+	action_arguments     string
+	has_action_arguments bool
+}
+
 pub enum UpdateKind {
 	add
 	replace
 	remove
 }
 
-pub struct KeybindUpdateOperation['a] {
+pub struct KeybindUpdateOperation implements Owned {
 pub:
 	kind                  UpdateKind
-	source                KeybindUpdateTarget['a]
-	target                KeybindUpdateTarget['a]
-	from                  KeybindUpdateTarget['a]
+	source                OwnedKeybindUpdateTarget
+	target                OwnedKeybindUpdateTarget
+	from                  OwnedKeybindUpdateTarget
 	has_from              bool
 	target_keybind_source KeybindSource = .defaults
 }

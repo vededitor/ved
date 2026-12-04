@@ -36,7 +36,9 @@
     "commit": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
     "version": "V 0.5.2 bd8add2",
     "modified": false,
-    "ownership_document_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190"
+    "ownership_document_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190",
+    "validation_executable": "/workspace/scratch/dabdcefc2137/zed-publish/build/toolchain/v/v",
+    "policy": "Latest unmodified upstream V refreshed with scripts/update_v.sh; this revision is an observed validation snapshot, not a required toolchain pin."
   },
   "production_build": {
     "flags": [
@@ -48,16 +50,22 @@
       "gcc",
       "-cflags",
       "-pipe",
+      "-nocache",
       "-no-parallel",
       "-no-skip-unused",
       "-shared"
     ],
-    "all_declarations_compiled": true
+    "all_declarations_compiled": true,
+    "diagnostics": []
   },
   "behavior": {
     "test_file": "keymapfile/keymap_file_test.v",
-    "passed": 10,
+    "passed": 14,
     "groups": [
+      "add_operation_owns_inputs_after_source_scope",
+      "replace_operation_owns_inputs_after_source_scope",
+      "remove_operation_owns_inputs_after_source_scope",
+      "binding_location_owns_key_after_parsed_source_scope",
       "jsonc_and_ordered_keymap_sections",
       "partial_loading_precedence_and_error_classes",
       "action_shapes_sequences_and_deep_clone",
@@ -68,10 +76,11 @@
       "validator_registration_replaces_duplicate_action_type",
       "json_number_equivalence_and_typed_duplicate_fields",
       "shared_predicate_retains_owner_across_multiple_bindings"
-    ]
+    ],
+    "diagnostics": []
   },
   "ownership": {
-    "negative_fixtures": 4,
+    "negative_fixtures": 5,
     "positive_control_compiled_and_executed": true,
     "intended_error_lines_verified": true,
     "record": "keymap_file_ownership_validation.json"
@@ -80,20 +89,27 @@
     "compiled": true,
     "executed": true,
     "passed": true,
-    "test_groups": 10,
-    "cflags": "-pipe -fsanitize=address -fno-omit-frame-pointer",
-    "ldflags": "-fsanitize=address",
-    "environment": "ASAN_OPTIONS=detect_leaks=0",
-    "scope": "Invalid memory access and frees; native owners additionally checked through Arc identity and strong counts. No claim of full allocator leak freedom."
+    "test_groups": 14,
+    "cflags": "-pipe -fsanitize=address -fno-omit-frame-pointer -fno-pie",
+    "ldflags": "-fsanitize=address -no-pie",
+    "environment": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+    "scope": "Invalid memory access and frees; native owners additionally checked through Arc identity and strong counts. No claim of full allocator leak freedom.",
+    "diagnostics": [],
+    "script": "scripts/sanitize_keymap_file.sh"
   },
   "adaptations": [
     "Public section/binding borrows return the complete owner rather than array projections.",
     "Action-shape validation returns a scalar and retains all name/input loans inside the caller.",
     "Owning wait and load methods forward into free-function bodies for automatic cleanup.",
-    "Optional Arc predicates and validators use zero/one-element owning arrays to avoid an unretained borrowed-option projection."
+    "Optional Arc predicates and validators use zero/one-element owning arrays to avoid an unretained borrowed-option projection.",
+    "All operation constructors snapshot context/name/argument strings and deep-clone nested keystroke arrays into owned targets. Returned operations have no lifetime parameter; explicit clone produces independent snapshots.",
+    "BindingLocation owns its returned key string instead of retaining an array-element projection. A source-scope-exit test verifies the snapshot after the parsed keymap is released.",
+    "Borrowed and owned target formatting share ordinary helper functions, and telemetry/operation cloning forward into free functions for automatic cleanup on the unmodified compiler."
   ],
   "commands": [
-    "V_COMPILER=/path/to/v bash scripts/test_keymap_file.sh",
+    "bash scripts/update_v.sh",
+    "V_COMPILER=\"$PWD/build/toolchain/v/v\" bash scripts/test_keymap_file.sh",
+    "V_COMPILER=\"$PWD/build/toolchain/v/v\" bash scripts/sanitize_keymap_file.sh",
     "python3 scripts/record_keymap_file_translation.py /path/to/zed/crates/settings/src/keymap_file.rs"
   ],
   "remaining_boundaries": [
@@ -101,5 +117,19 @@
     "Comment-preserving settings_json edit primitives",
     "Live filesystem and SettingsAssets loading",
     "Native registered action schemas and settings_content ActionName schema construction"
-  ]
+  ],
+  "retained_operation_audit": {
+    "historical_probes": "keymap_file_retained_operation_probes.json",
+    "inline_add_replace_remove_source_move": "accepted by the compiler before the owned-snapshot adaptation",
+    "source_scope_exit_regressions": [
+      "add_operation_owns_inputs_after_source_scope",
+      "replace_operation_owns_inputs_after_source_scope",
+      "remove_operation_owns_inputs_after_source_scope",
+      "binding_location_owns_key_after_parsed_source_scope"
+    ],
+    "explicit_operation_clone": "remains valid after original operation consumption",
+    "direct_target_borrow_rejection": "still verified",
+    "owned_operation_move_rejection": "verified at intended line",
+    "private_json_projections": "used synchronously in callers while original JSON owners remain live; never stored in returned aggregates"
+  }
 }

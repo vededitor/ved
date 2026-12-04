@@ -486,7 +486,8 @@
       "rust_name": "generate_telemetry",
       "status": "translated",
       "v_symbols": [
-        "KeybindUpdateOperation.generate_telemetry"
+        "KeybindUpdateOperation.generate_telemetry",
+        "operation_telemetry"
       ],
       "v_files": [
         "keymapfile/update.v"
@@ -499,7 +500,10 @@
       "rust_name": "add",
       "status": "translated",
       "v_symbols": [
-        "add_operation"
+        "add_operation",
+        "replace_operation",
+        "remove_operation",
+        "snapshot_update_target"
       ],
       "v_files": [
         "keymapfile/update.v"
@@ -512,7 +516,9 @@
       "rust_name": "action_value",
       "status": "translated",
       "v_symbols": [
-        "KeybindUpdateTarget.action_value"
+        "KeybindUpdateTarget.action_value",
+        "OwnedKeybindUpdateTarget.action_value",
+        "target_action_value"
       ],
       "v_files": [
         "keymapfile/update.v"
@@ -525,7 +531,9 @@
       "rust_name": "keystrokes_unparsed",
       "status": "translated",
       "v_symbols": [
-        "KeybindUpdateTarget.keystrokes_unparsed"
+        "KeybindUpdateTarget.keystrokes_unparsed",
+        "OwnedKeybindUpdateTarget.keystrokes_unparsed",
+        "target_keystrokes_unparsed"
       ],
       "v_files": [
         "keymapfile/update.v"
@@ -538,7 +546,9 @@
       "rust_name": "telemetry_string",
       "status": "translated",
       "v_symbols": [
-        "KeybindUpdateTarget.telemetry_string"
+        "KeybindUpdateTarget.telemetry_string",
+        "OwnedKeybindUpdateTarget.telemetry_string",
+        "target_telemetry_string"
       ],
       "v_files": [
         "keymapfile/update.v"
@@ -1430,7 +1440,9 @@
       "rust_name": "serde_json::json!",
       "status": "translated",
       "v_symbols": [
-        "KeybindUpdateTarget.action_value"
+        "KeybindUpdateTarget.action_value",
+        "OwnedKeybindUpdateTarget.action_value",
+        "target_action_value"
       ],
       "v_files": [
         "keymapfile/update.v"
@@ -1441,7 +1453,9 @@
       "rust_name": "format!",
       "status": "translated",
       "v_symbols": [
-        "KeybindUpdateTarget.telemetry_string"
+        "KeybindUpdateTarget.telemetry_string",
+        "OwnedKeybindUpdateTarget.telemetry_string",
+        "target_telemetry_string"
       ],
       "v_files": [
         "keymapfile/update.v"
@@ -1508,7 +1522,7 @@
       "source_line": 38,
       "source_parameters": "||",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
         "register_validators"
       ],
@@ -1520,7 +1534,7 @@
       "source_line": 121,
       "source_parameters": "|v|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
         "KeymapAction.str"
       ],
@@ -1532,7 +1546,7 @@
       "source_line": 724,
       "source_parameters": "|(name, _)|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
         "generate_json_schema"
       ],
@@ -1544,7 +1558,7 @@
       "source_line": 1078,
       "source_parameters": "|from|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
         "update_keybinding"
       ],
@@ -1556,7 +1570,7 @@
       "source_line": 1152,
       "source_parameters": "|action|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
         "find_binding"
       ],
@@ -1568,7 +1582,7 @@
       "source_line": 1166,
       "source_parameters": "|action|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
         "find_binding"
       ],
@@ -1580,7 +1594,7 @@
       "source_line": 1189,
       "source_parameters": "|source|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
         "find_binding_in_entries"
       ],
@@ -1592,7 +1606,7 @@
       "source_line": 1205,
       "source_parameters": "|(a, b)|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
         "find_binding_in_entries"
       ],
@@ -1604,9 +1618,10 @@
       "source_line": 1336,
       "source_parameters": "|binding|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
-        "KeybindUpdateOperation.generate_telemetry"
+        "KeybindUpdateOperation.generate_telemetry",
+        "operation_telemetry"
       ],
       "v_files": [
         "keymapfile/update.v"
@@ -1616,9 +1631,10 @@
       "source_line": 1339,
       "source_parameters": "|binding|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
-        "KeybindUpdateOperation.generate_telemetry"
+        "KeybindUpdateOperation.generate_telemetry",
+        "operation_telemetry"
       ],
       "v_files": [
         "keymapfile/update.v"
@@ -1628,7 +1644,7 @@
       "source_line": 1485,
       "source_parameters": "|(index, action)|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
         "build_sequence"
       ],
@@ -1640,7 +1656,7 @@
       "source_line": 1529,
       "source_parameters": "|other|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
         "Action.partial_eq"
       ],
@@ -1652,7 +1668,7 @@
       "source_line": 1535,
       "source_parameters": "|(a, b)|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
         "Action.partial_eq"
       ],
@@ -1664,7 +1680,7 @@
       "source_line": 1543,
       "source_parameters": "|action|",
       "status": "translated",
-      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
       "v_symbols": [
         "Action.boxed_clone"
       ],
@@ -1676,8 +1692,15 @@
   "derives": [
     {
       "source_line": 58,
+      "rust_derives": [
+        "Debug",
+        "Deserialize",
+        "Default",
+        "Clone",
+        "JsonSchema"
+      ],
       "status": "translated",
-      "adaptation": "V enum copying/ordering and explicit IClone cover scalar and owning data; parse implements typed serde wrappers; root_keymap_schema implements the transparent array and section schemas. Action descriptors expose native dynamic equality/clone through typed Host hooks.",
+      "adaptation": "KeymapFile owns its ordered section array with IClone deep cloning. parse supplies transparent-array deserialization; KeymapFile{} supplies the empty default; root_keymap_schema supplies the array schema; V compiler-generated str supplies diagnostic formatting.",
       "v_symbols": [
         "parse"
       ],
@@ -1687,8 +1710,15 @@
     },
     {
       "source_line": 63,
+      "rust_derives": [
+        "Debug",
+        "Deserialize",
+        "Default",
+        "Clone",
+        "JsonSchema"
+      ],
       "status": "translated",
-      "adaptation": "V enum copying/ordering and explicit IClone cover scalar and owning data; parse implements typed serde wrappers; root_keymap_schema implements the transparent array and section schemas. Action descriptors expose native dynamic equality/clone through typed Host hooks.",
+      "adaptation": "KeymapSection owns context, ordered binding/unbinding entries and unrecognized field names; IClone deep-clones these fields. parse supplies typed permissive deserialization and explicit defaults, and root_keymap_schema supplies its field schema. V compiler-generated str supplies diagnostic formatting.",
       "v_symbols": [
         "parse"
       ],
@@ -1698,8 +1728,14 @@
     },
     {
       "source_line": 112,
+      "rust_derives": [
+        "Debug",
+        "Deserialize",
+        "Default",
+        "Clone"
+      ],
       "status": "translated",
-      "adaptation": "V enum copying/ordering and explicit IClone cover scalar and owning data; parse implements typed serde wrappers; root_keymap_schema implements the transparent array and section schemas. Action descriptors expose native dynamic equality/clone through typed Host hooks.",
+      "adaptation": "KeymapAction owns its JsonValue and IClone deep-clones the recursive tree. parse supplies transparent action-value decoding, the default JsonValue is null, and the explicit str implementation preserves the source Display behavior. V diagnostic formatting replaces derived Debug.",
       "v_symbols": [
         "KeymapSection.bindings"
       ],
@@ -1709,8 +1745,14 @@
     },
     {
       "source_line": 143,
+      "rust_derives": [
+        "Debug",
+        "Deserialize",
+        "Default",
+        "Clone"
+      ],
       "status": "translated",
-      "adaptation": "V enum copying/ordering and explicit IClone cover scalar and owning data; parse implements typed serde wrappers; root_keymap_schema implements the transparent array and section schemas. Action descriptors expose native dynamic equality/clone through typed Host hooks.",
+      "adaptation": "UnbindTargetAction owns its JsonValue and IClone deep-clones the recursive tree. parse supplies transparent value decoding, the default JsonValue is null, and V compiler-generated str supplies diagnostic formatting.",
       "v_symbols": [
         "keymap_action_json_schema"
       ],
@@ -1720,8 +1762,11 @@
     },
     {
       "source_line": 157,
+      "rust_derives": [
+        "Debug"
+      ],
       "status": "translated",
-      "adaptation": "V enum copying/ordering and explicit IClone cover scalar and owning data; parse implements typed serde wrappers; root_keymap_schema implements the transparent array and section schemas. Action descriptors expose native dynamic equality/clone through typed Host hooks.",
+      "adaptation": "KeymapFileLoadResult uses a LoadStatus discriminant plus owned bindings/error fields. V compiler-generated str supplies diagnostic formatting of the represented result.",
       "v_symbols": [
         "unbind_target_json_schema"
       ],
@@ -1731,8 +1776,12 @@
     },
     {
       "source_line": 1259,
+      "rust_derives": [
+        "Copy",
+        "Clone"
+      ],
       "status": "translated",
-      "adaptation": "V enum copying/ordering and explicit IClone cover scalar and owning data; parse implements typed serde wrappers; root_keymap_schema implements the transparent array and section schemas. Action descriptors expose native dynamic equality/clone through typed Host hooks.",
+      "adaptation": "BindingKind is a scalar V enum and retains ordinary value copying. Its key_path method preserves the binding/unbind distinction without retaining storage.",
       "v_symbols": [
         "update_keybinding"
       ],
@@ -1742,10 +1791,19 @@
     },
     {
       "source_line": 1291,
+      "rust_derives": [
+        "Clone",
+        "Debug"
+      ],
       "status": "translated",
-      "adaptation": "V enum copying/ordering and explicit IClone cover scalar and owning data; parse implements typed serde wrappers; root_keymap_schema implements the transparent array and section schemas. Action descriptors expose native dynamic equality/clone through typed Host hooks.",
+      "adaptation": "KeybindUpdateOperation owns every stored target snapshot. Its explicit clone method deep-clones source, target and from, preserving kind, presence bits and keybind source. V compiler-generated str supplies diagnostic formatting. This replaces the unsafe returned borrowed aggregate, whose inline construction failed to retain input loans on the compiler observed during validation.",
       "v_symbols": [
-        "BindingLocation.is_only_entry_in_section"
+        "add_operation",
+        "replace_operation",
+        "remove_operation",
+        "snapshot_update_target",
+        "KeybindUpdateOperation.clone",
+        "clone_update_operation"
       ],
       "v_files": [
         "keymapfile/update.v"
@@ -1753,10 +1811,17 @@
     },
     {
       "source_line": 1358,
+      "rust_derives": [
+        "Debug",
+        "Clone"
+      ],
       "status": "translated",
-      "adaptation": "V enum copying/ordering and explicit IClone cover scalar and owning data; parse implements typed serde wrappers; root_keymap_schema implements the transparent array and section schemas. Action descriptors expose native dynamic equality/clone through typed Host hooks.",
+      "adaptation": "KeybindUpdateTarget keeps named-lifetime reference fields for synchronous reads; named target bindings retain compiler-checked source loans. Operation constructors call snapshot_update_target to copy all strings and deep-clone the keystroke array into OwnedKeybindUpdateTarget. Stored snapshots implement IClone. V compiler-generated str supplies diagnostic formatting.",
       "v_symbols": [
-        "add_operation"
+        "add_operation",
+        "replace_operation",
+        "remove_operation",
+        "snapshot_update_target"
       ],
       "v_files": [
         "keymapfile/update.v"
@@ -1764,10 +1829,22 @@
     },
     {
       "source_line": 1407,
+      "rust_derives": [
+        "Clone",
+        "Copy",
+        "Default",
+        "PartialEq",
+        "Eq",
+        "PartialOrd",
+        "Ord",
+        "Debug"
+      ],
       "status": "translated",
-      "adaptation": "V enum copying/ordering and explicit IClone cover scalar and owning data; parse implements typed serde wrappers; root_keymap_schema implements the transparent array and section schemas. Action descriptors expose native dynamic equality/clone through typed Host hooks.",
+      "adaptation": "KeybindSource is a scalar V enum in the Rust declaration/discriminant order, so copying and scalar equality/order use V enum semantics. Operation storage explicitly initializes its source field to .defaults, corresponding to the source default variant. name/meta/source_from_meta preserve the named and numeric mappings; V compiler-generated str supplies diagnostic formatting.",
       "v_symbols": [
-        "KeybindUpdateTarget.telemetry_string"
+        "KeybindUpdateTarget.telemetry_string",
+        "OwnedKeybindUpdateTarget.telemetry_string",
+        "target_telemetry_string"
       ],
       "v_files": [
         "keymapfile/update.v"
@@ -1775,7 +1852,7 @@
     }
   ],
   "async_blocks": [],
-  "ownership_adaptations": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget and BindingLocation preserve explicit named lifetimes, and parse_action_value returns a copyable shape selector while name/input borrows stay inside the caller. Non-consuming methods use &; mutation uses mut. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
+  "ownership_adaptations": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
   "integration_boundaries": [
     "GPUI action building, validation and keybinding/keystroke/predicate platform semantics",
     "SettingsAssets and filesystem loading",

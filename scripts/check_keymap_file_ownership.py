@@ -5,7 +5,7 @@ import hashlib,json,os,re,subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/'build/keymap_file/ownership';BUILD.mkdir(parents=True,exist_ok=True)
 V=os.environ.get('V_COMPILER','v')
-FLAGS=['-ownership','-W','-gc','none','-cc','gcc','-cflags','-pipe','-no-parallel','-path',str(ROOT)+'|@vlib|@vmodules']
+FLAGS=['-ownership','-W','-gc','none','-cc','gcc','-cflags','-pipe','-nocache','-no-parallel','-no-skip-unused','-path',str(ROOT)+'|@vlib|@vmodules']
 CASES={
 'use_after_move':("""import keymapfile
 fn consume(value keymapfile.KeymapFile) { println(value.section_entries.len) }
@@ -46,6 +46,18 @@ fn main() {
  println(*target.action_name)
 }
 """,r'cannot move .*borrowed'),
+'move_owned_operation':("""import keymapfile
+fn consume(operation keymapfile.KeybindUpdateOperation) { assert operation.kind == .add }
+fn main() {
+ name := 'copy'.to_owned()
+ context := 'Editor'.to_owned()
+ args := '{"mode":true}'.to_owned()
+ keys := [keymapfile.Keystroke{canonical:'ctrl-c'.to_owned(),platform_text:'ctrl-c'.to_owned()}]
+ operation := keymapfile.add_operation(keymapfile.KeybindUpdateTarget{context: &context, has_context:true, keystrokes: &keys, action_name: &name, action_arguments: &args, has_action_arguments:true})
+ consume(operation)
+ println(operation.source.action_name)
+}
+""",'use of moved value'),
 'positive_clone_borrow':("""import keymapfile
 fn consume(value keymapfile.KeymapFile) { assert value.section_entries.len == 1 }
 fn main() {
@@ -61,7 +73,7 @@ fn main() {
 }
 """,None),
 }
-ERROR_LINES={'use_after_move':' println(file.section_entries.len)', 'move_borrowed_keymap':' consume(file)', 'escape_sections':' return file.sections()', 'move_update_target_name':' consume(name)'}
+ERROR_LINES={'use_after_move':' println(file.section_entries.len)', 'move_borrowed_keymap':' consume(file)', 'escape_sections':' return file.sections()', 'move_update_target_name':' consume(name)', 'move_owned_operation':' println(operation.source.action_name)'}
 results=[]
 for name,(source,expected) in CASES.items():
  if expected: source=source.replace(ERROR_LINES[name], ERROR_LINES[name]+' // expected ownership error')
@@ -79,6 +91,7 @@ for name,(source,expected) in CASES.items():
   assert run.returncode==0,(name,run.stdout)
   executed=subprocess.run([str(binary)],cwd=ROOT,text=True,capture_output=True,timeout=30)
   assert executed.returncode==0,(name,executed.stdout,executed.stderr)
+  assert not re.search(r'double[ -]free|double .*free|AddressSanitizer|runtime error:',executed.stdout+executed.stderr,re.I),(name,executed.stdout,executed.stderr)
   results.append({'fixture':name,'compiled':True,'executed':True})
  print(name+': passed')
 (ROOT/'docs/keymap_file_ownership_validation.json').write_text(json.dumps({'compiler':V,'flags':FLAGS,'fixtures':results},indent=2)+'\n')

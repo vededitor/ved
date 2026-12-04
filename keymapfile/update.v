@@ -2,10 +2,18 @@
 module keymapfile
 
 pub fn (target &KeybindUpdateTarget['a]) action_value['a]() !JsonValue {
-	if *target.action_name == no_action_name { return json_null() }
-	name := json_string(target.action_name.clone())
-	if target.has_action_arguments && target.action_arguments.len > 0 {
-		args := parse_json(target.action_arguments, false) or { return error('Failed to parse action arguments as JSON: ${err.msg()}') }
+	return target_action_value(target.action_name, target.action_arguments, target.has_action_arguments)
+}
+
+pub fn (target &OwnedKeybindUpdateTarget) action_value() !JsonValue {
+	return target_action_value(&target.action_name, &target.action_arguments, target.has_action_arguments)
+}
+
+fn target_action_value(action_name &string, action_arguments &string, has_action_arguments bool) !JsonValue {
+	if *action_name == no_action_name { return json_null() }
+	name := json_string(action_name.clone())
+	if has_action_arguments && action_arguments.len > 0 {
+		args := parse_json(action_arguments, false) or { return error('Failed to parse action arguments as JSON: ${err.msg()}') }
 		return json_array([name, args])
 	}
 	return name
@@ -21,25 +29,55 @@ pub fn (target &KeybindUpdateTarget['a]) action_value['a]() !JsonValue {
 // by default on Windows.
 // END keymap_file adapted
 pub fn (target &KeybindUpdateTarget['a]) keystrokes_unparsed['a](os OperatingSystem, cx &Host) string {
+	return target_keystrokes_unparsed(target.keystrokes, os, cx)
+}
+
+pub fn (target &OwnedKeybindUpdateTarget) keystrokes_unparsed(os OperatingSystem, cx &Host) string {
+	return target_keystrokes_unparsed(&target.keystrokes, os, cx)
+}
+
+fn target_keystrokes_unparsed(keystrokes &[]Keystroke, os OperatingSystem, cx &Host) string {
 	mut parts := []string{}
-	for stroke in *target.keystrokes { parts << cx.unparse_keystroke(&stroke, os) }
+	for stroke in *keystrokes { parts << cx.unparse_keystroke(&stroke, os) }
 	// KeybindingKeystroke::unparse includes Windows key-position behavior, e.g.
 	// ctrl-shift-4 instead of ctrl-$; inner Keystroke::unparse is not substituted.
 	return parts.join(' ')
 }
 
 pub fn (target &KeybindUpdateTarget['a]) telemetry_string['a](os OperatingSystem, cx &Host) string {
-	context := if target.has_context { target.context.clone() } else { 'global'.to_owned() }
-	arguments_text := if target.has_action_arguments {
-		target.action_arguments.clone()
+	return target_telemetry_string(target.context, target.has_context, target.keystrokes,
+		target.action_name, target.action_arguments, target.has_action_arguments, os, cx)
+}
+
+pub fn (target &OwnedKeybindUpdateTarget) telemetry_string(os OperatingSystem, cx &Host) string {
+	return target_telemetry_string(&target.context, target.has_context, &target.keystrokes,
+		&target.action_name, &target.action_arguments, target.has_action_arguments, os, cx)
+}
+
+fn target_telemetry_string(context_text &string, has_context bool, keystrokes &[]Keystroke,
+	action_name &string, action_arguments &string, has_action_arguments bool, os OperatingSystem, cx &Host) string {
+	context := if has_context { context_text.clone() } else { 'global'.to_owned() }
+	arguments_text := if has_action_arguments {
+		action_arguments.clone()
 	} else {
 		'none'.to_owned()
 	}
-	return 'action_name: ${*target.action_name}, context: ${context}, action_arguments: ${arguments_text}, keystrokes: ${target.keystrokes_unparsed(os, cx)}'
+	return 'action_name: ${*action_name}, context: ${context}, action_arguments: ${arguments_text}, keystrokes: ${target_keystrokes_unparsed(keystrokes, os, cx)}'
 }
 
-pub fn add_operation['a](source KeybindUpdateTarget['a]) KeybindUpdateOperation['a] {
-	return KeybindUpdateOperation['a]{ kind: .add, source: source, target: source, from: source }
+fn snapshot_update_target['a](target &KeybindUpdateTarget['a]) OwnedKeybindUpdateTarget {
+	return OwnedKeybindUpdateTarget{
+		context: target.context.clone()
+		has_context: target.has_context
+		keystrokes: target.keystrokes.clone()
+		action_name: target.action_name.clone()
+		action_arguments: target.action_arguments.clone()
+		has_action_arguments: target.has_action_arguments
+	}
+}
+
+pub fn add_operation['a](source KeybindUpdateTarget['a]) KeybindUpdateOperation {
+	return KeybindUpdateOperation{ kind: .add, source: snapshot_update_target(&source), target: snapshot_update_target(&source), from: snapshot_update_target(&source) }
 }
 
 // BEGIN keymap_file adapted L1294
@@ -48,12 +86,27 @@ pub fn add_operation['a](source KeybindUpdateTarget['a]) KeybindUpdateOperation[
 // BEGIN keymap_file adapted L1296
 // Describes the keybind to remove
 // END keymap_file adapted
-pub fn replace_operation['a](source KeybindUpdateTarget['a], target KeybindUpdateTarget['a], target_source KeybindSource) KeybindUpdateOperation['a] {
-	return KeybindUpdateOperation['a]{ kind: .replace, source: source, target: target, from: target, target_keybind_source: target_source }
+pub fn replace_operation['a](source KeybindUpdateTarget['a], target KeybindUpdateTarget['a], target_source KeybindSource) KeybindUpdateOperation {
+	return KeybindUpdateOperation{ kind: .replace, source: snapshot_update_target(&source), target: snapshot_update_target(&target), from: snapshot_update_target(&target), target_keybind_source: target_source }
 }
 
-pub fn remove_operation['a](target KeybindUpdateTarget['a], target_source KeybindSource) KeybindUpdateOperation['a] {
-	return KeybindUpdateOperation['a]{ kind: .remove, source: target, target: target, from: target, target_keybind_source: target_source }
+pub fn remove_operation['a](target KeybindUpdateTarget['a], target_source KeybindSource) KeybindUpdateOperation {
+	return KeybindUpdateOperation{ kind: .remove, source: snapshot_update_target(&target), target: snapshot_update_target(&target), from: snapshot_update_target(&target), target_keybind_source: target_source }
+}
+
+pub fn (operation &KeybindUpdateOperation) clone() KeybindUpdateOperation {
+	return clone_update_operation(operation)
+}
+
+fn clone_update_operation(operation &KeybindUpdateOperation) KeybindUpdateOperation {
+	return KeybindUpdateOperation{
+		kind: operation.kind
+		source: operation.source.clone()
+		target: operation.target.clone()
+		from: operation.from.clone()
+		has_from: operation.has_from
+		target_keybind_source: operation.target_keybind_source
+	}
 }
 
 // BEGIN keymap_file adapted L1315
@@ -65,7 +118,11 @@ pub fn remove_operation['a](target KeybindUpdateTarget['a], target_source Keybin
 // BEGIN keymap_file adapted L1319
 // The source of the keybinding
 // END keymap_file adapted
-pub fn (operation &KeybindUpdateOperation['a]) generate_telemetry['a](os OperatingSystem, cx &Host) Telemetry {
+pub fn (operation &KeybindUpdateOperation) generate_telemetry(os OperatingSystem, cx &Host) Telemetry {
+	return operation_telemetry(operation, os, cx)
+}
+
+fn operation_telemetry(operation &KeybindUpdateOperation, os OperatingSystem, cx &Host) Telemetry {
 	new_binding := if operation.kind == .remove {
 		'null'.to_owned()
 	} else {
@@ -88,7 +145,7 @@ pub fn (kind BindingKind) key_path() string {
 	return if kind == .binding { 'bindings' } else { 'unbind' }
 }
 
-pub fn (location &BindingLocation['a]) is_only_entry_in_section['a](keymap &KeymapFile) bool {
+pub fn (location &BindingLocation) is_only_entry_in_section(keymap &KeymapFile) bool {
 	section := &keymap.section_entries[location.index]
 	return section.binding_entries.len + section.unbindings.len == 1
 }
@@ -128,9 +185,9 @@ fn contexts_equal(left &string, right &string, cx &Host) bool {
 	return left_valid == right_valid && (!left_valid || left_predicate.canonical == right_predicate.canonical)
 }
 
-fn find_binding['a, 'b](keymap &'b KeymapFile, target &KeybindUpdateTarget['a], target_action &JsonValue, cx &Host, deprecated_aliases &map[string]string, os OperatingSystem) ?BindingLocation['b] {
+fn find_binding(keymap &KeymapFile, target &OwnedKeybindUpdateTarget, target_action &JsonValue, cx &Host, deprecated_aliases &map[string]string, os OperatingSystem) ?BindingLocation {
 	empty := ''.to_owned()
-	context := if target.has_context { target.context } else { &empty }
+	context := if target.has_context { &target.context } else { &empty }
 	for index in 0 .. keymap.section_entries.len {
 		section := &keymap.section_entries[index]
 		if !contexts_equal(&section.context, context, cx) { continue }
@@ -144,14 +201,14 @@ fn find_binding['a, 'b](keymap &'b KeymapFile, target &KeybindUpdateTarget['a], 
 	return none
 }
 
-fn find_binding_in_entries['a, 'b](entries &'b []BindingEntry, kind BindingKind, index int, target &KeybindUpdateTarget['a], target_action &JsonValue, cx &Host, deprecated_aliases &map[string]string, os OperatingSystem) ?BindingLocation['b] {
+fn find_binding_in_entries(entries &[]BindingEntry, kind BindingKind, index int, target &OwnedKeybindUpdateTarget, target_action &JsonValue, cx &Host, deprecated_aliases &map[string]string, os OperatingSystem) ?BindingLocation {
 	for i in 0 .. entries.len {
 		entry := &(*entries)[i]
 		keystrokes := cx.parse_keystrokes(&entry.keystrokes, os) or { continue }
 		if keystrokes.len != target.keystrokes.len { continue }
 		mut matches := true
 		for j in 0 .. keystrokes.len {
-			if !cx.should_match(&keystrokes[j], &(*target.keystrokes)[j]) {
+			if !cx.should_match(&keystrokes[j], &target.keystrokes[j]) {
 				matches = false
 				break
 			}
@@ -159,7 +216,7 @@ fn find_binding_in_entries['a, 'b](entries &'b []BindingEntry, kind BindingKind,
 		if !matches || !action_value_matches_target(&entry.action, target_action, deprecated_aliases) {
 			continue
 		}
-		return BindingLocation['b]{ index: index, kind: kind, keystrokes_str: &entry.keystrokes }
+		return BindingLocation{ index: index, kind: kind, keystrokes_str: entry.keystrokes.clone() }
 	}
 	return none
 }
@@ -171,13 +228,13 @@ fn apply_text_edit(contents string, edit TextEdit) !string {
 	return contents[..edit.start] + edit.replacement + contents[edit.end..]
 }
 
-fn replace_binding['a](contents string, location &BindingLocation['a], value &JsonValue, has_value bool, new_key &string, has_new_key bool, tab_size int, cx &Host) !string {
+fn replace_binding(contents string, location &BindingLocation, value &JsonValue, has_value bool, new_key &string, has_new_key bool, tab_size int, cx &Host) !string {
 	path := [location.kind.key_path(), location.keystrokes_str.clone()]
 	edit := cx.replace_json(&contents, &path, value, has_value, new_key, has_new_key, location.index, tab_size)!
 	return apply_text_edit(contents, edit)
 }
 
-fn append_binding['a](contents string, target &KeybindUpdateTarget['a], unbind bool, use_key_equivalents bool, tab_size int, os OperatingSystem, cx &Host) !string {
+fn append_binding(contents string, target &OwnedKeybindUpdateTarget, unbind bool, use_key_equivalents bool, tab_size int, os OperatingSystem, cx &Host) !string {
 	mut value := json_object()
 	if target.has_context { value.put('context', json_string(target.context.clone())) }
 	if use_key_equivalents { value.put('use_key_equivalents', json_bool(true)) }
@@ -236,13 +293,13 @@ fn append_binding['a](contents string, target &KeybindUpdateTarget['a], unbind b
 // BEGIN keymap_file adapted L1035
 // new binding with the updated context.
 // END keymap_file adapted
-pub fn update_keybinding['a](operation KeybindUpdateOperation['a], keymap_contents string, tab_size int, cx &Host, deprecated_aliases &map[string]string, os OperatingSystem) !string {
+pub fn update_keybinding(operation KeybindUpdateOperation, keymap_contents string, tab_size int, cx &Host, deprecated_aliases &map[string]string, os OperatingSystem) !string {
 	mut contents := keymap_contents
 	mut kind := operation.kind
 	mut has_from := operation.has_from
-	mut from := operation.from
-	source := operation.source
-	target := operation.target
+	mut from := operation.from.clone()
+	source := operation.source.clone()
+	target := operation.target.clone()
 	mut suppression_unbind := false
 	// Editing a default creates a user binding. Suppress its original key only
 	// when the keys changed; removing a default always writes an unbind entry.
@@ -250,7 +307,7 @@ pub fn update_keybinding['a](operation KeybindUpdateOperation['a], keymap_conten
 		suppression_unbind = target.keystrokes_unparsed(os, cx) != source.keystrokes_unparsed(os, cx)
 		kind = .add
 		has_from = true
-		from = target
+		from = target.clone()
 	} else if kind == .remove && operation.target_keybind_source != .user {
 		suppression_unbind = true
 	}
@@ -273,7 +330,7 @@ pub fn update_keybinding['a](operation KeybindUpdateOperation['a], keymap_conten
 		source_action := source.action_value() or { return error('Failed to generate source action JSON value: ${err.msg()}') }
 		if location := find_binding(&keymap, &target, &target_action, cx, deprecated_aliases, os) {
 			new_key := source.keystrokes_unparsed(os, cx)
-			if target.has_context == source.has_context && (!target.has_context || *target.context == *source.context) {
+			if target.has_context == source.has_context && (!target.has_context || target.context == source.context) {
 				return replace_binding(contents, &location, &source_action, true, &new_key, true, tab_size, cx)
 			} else if location.is_only_entry_in_section(&keymap) {
 				contents = replace_binding(contents, &location, &source_action, true, &new_key, true, tab_size, cx)!
@@ -285,14 +342,14 @@ pub fn update_keybinding['a](operation KeybindUpdateOperation['a], keymap_conten
 				contents = replace_binding(contents, &location, &null, false, &empty, false, tab_size, cx)!
 				kind = .add
 				has_from = true
-				from = target
+				from = target.clone()
 			}
 		} else {
 			message := 'Failed to find keybinding to update `${target.keystrokes_unparsed(os, cx)} -> ${target_action.str()}` creating new binding for `${source.keystrokes_unparsed(os, cx)} -> ${source_action.str()}` instead'
 			cx.log_warning(&message)
 			kind = .add
 			has_from = true
-			from = target
+			from = target.clone()
 		}
 	}
 	if kind == .add {
