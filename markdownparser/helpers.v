@@ -60,7 +60,7 @@ pub fn build_heading_slugs(source &string, events &[]SpannedEvent, host &ParserH
 				count := slug_counts[base_slug]
 				mut slug := if count == 0 { base_slug.clone() } else { '${base_slug}-${count}' }
 				slug_counts[base_slug] = count + 1
-				for slug in slugs {
+				for (slug in slugs) {
 					if next_count := slug_counts[base_slug] {
 						if next_count >= max_duplicate_heading_slugs {
 							slug = ''
