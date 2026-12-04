@@ -156,14 +156,6 @@ pub fn downcast_any[T](agent AnyAgent) ?TypedAgent[T] {
 	return TypedAgent[T]{ handle: agent.handle }
 }
 
-fn release_strings(mut values []string) {
-	for values.len > 0 {
-		value := values.pop()
-		drop_owned(value)
-	}
-	unsafe { values.free() }
-}
-
 fn release_texts(mut values []SharedText) {
 	for values.len > 0 {
 		mut value := values.pop()
