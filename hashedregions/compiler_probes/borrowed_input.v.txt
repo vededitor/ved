@@ -1,0 +1,11 @@
+// Current unmodified V accepts this aggregate-owner move.
+// Retained as a limitation probe; runtime Arc guards protect the data.
+import hashedregions
+import zetaprompt
+fn main() {
+	input := zetaprompt.Zeta2PromptInput{cursor_path: zetaprompt.shared_text('main.v'), cursor_excerpt: zetaprompt.shared_text('a'), related_files: [zetaprompt.RelatedFile{path: zetaprompt.shared_text('main.v'), excerpts: [zetaprompt.RelatedExcerpt{text: zetaprompt.shared_text('a')}]}]}
+	snippets := hashedregions.merge_contiguous_snippets(&input, hashedregions.build_marker_table(&input)) or { panic(err) }
+	moved := input
+	println(snippets.values[0].text())
+	println(moved.cursor_offset_in_excerpt)
+}

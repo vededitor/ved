@@ -1,0 +1,10 @@
+// Current unmodified V accepts this aggregate-owner move.
+// Retained as a limitation probe; runtime Arc guards protect the data.
+import hashedregions
+fn main() {
+	table := [hashedregions.SnippetMarkers{markers: [hashedregions.Marker{id: 'a'.to_owned()}]}]
+	view := hashedregions.marker_table_for_excerpt(&table, 0, 0) or { panic('missing') }
+	moved := table
+	println(view.markers().len)
+	println(moved.len)
+}

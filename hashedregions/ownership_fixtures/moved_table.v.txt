@@ -1,0 +1,10 @@
+// expect-error: use of moved value: `table`
+import hashedregions
+import zetaprompt
+fn main() {
+	input := zetaprompt.Zeta2PromptInput{cursor_path: zetaprompt.shared_text('main.v'), cursor_excerpt: zetaprompt.shared_text('a'), related_files: []zetaprompt.RelatedFile{}}
+	table := hashedregions.build_marker_table(&input)
+	snippets := hashedregions.merge_contiguous_snippets(&input, table) or { panic(err) }
+	println(table.len)
+	println(snippets.values.len)
+}

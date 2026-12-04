@@ -1,0 +1,12 @@
+// expect-error: cannot return a reference to local storage
+import hashedregions
+fn escaped['a](fallback &'a []hashedregions.SnippetMarkers) hashedregions.MarkerView['a] {
+	_ = fallback
+	table := [hashedregions.SnippetMarkers{markers: [hashedregions.Marker{id: 'alive'.to_owned()}]}]
+	return hashedregions.marker_table_for_excerpt(&table, 0, 0) or { panic('missing') }
+}
+fn main() {
+	fallback := []hashedregions.SnippetMarkers{}
+	view := escaped(&fallback)
+	println(view.markers().len)
+}

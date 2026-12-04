@@ -1,0 +1,12 @@
+// expect-error: cannot return a reference to local storage
+import hashedregions
+import zetaprompt
+fn escaped['a](fallback &'a zetaprompt.Zeta2PromptInput) hashedregions.ParseSnippets['a] {
+	local := zetaprompt.Zeta2PromptInput{cursor_path: zetaprompt.shared_text('main.v'), cursor_excerpt: zetaprompt.shared_text('a'), related_files: [zetaprompt.RelatedFile{path: zetaprompt.shared_text('main.v'), excerpts: [zetaprompt.RelatedExcerpt{text: zetaprompt.shared_text('a')}]}]}
+	return hashedregions.merge_contiguous_snippets(&local, hashedregions.build_marker_table(&local)) or { panic(err) }
+}
+fn main() {
+	fallback := zetaprompt.Zeta2PromptInput{cursor_path: zetaprompt.shared_text('x'), cursor_excerpt: zetaprompt.shared_text('x')}
+	snippets := escaped(&fallback)
+	println(snippets.values[0].text())
+}

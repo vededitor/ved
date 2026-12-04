@@ -1,0 +1,19 @@
+import hashedregions
+import zetaprompt
+fn inspect(table &[]hashedregions.SnippetMarkers) {
+	view := hashedregions.marker_table_for_excerpt(table, 0, 0) or { panic('missing') }
+	assert view.markers().len == 2
+}
+fn main() {
+	input := zetaprompt.Zeta2PromptInput{cursor_path: zetaprompt.shared_text('main.v'), cursor_excerpt: zetaprompt.shared_text('a'), related_files: [zetaprompt.RelatedFile{path: zetaprompt.shared_text('main.v'), excerpts: [zetaprompt.RelatedExcerpt{text: zetaprompt.shared_text('a')}]}]}
+	table := hashedregions.build_marker_table(&input)
+	inspect(&table)
+	copy := table.clone()
+	snippets := hashedregions.merge_contiguous_snippets(&input, table) or { panic(err) }
+	assert snippets.values.len == 1 && *snippets.values[0].text() == 'a'
+	assert copy[0].markers.len == 2
+	id := 'aaaa'
+	tag := hashedregions.marker_tag(&id)
+	cloned := tag.clone()
+	assert tag == cloned && tag == '<|marker_aaaa|>'
+}
