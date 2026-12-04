@@ -1,0 +1,33 @@
+name: Sandbox ownership
+on:
+  push:
+    branches: [main, codex/port-107-sandbox-20261204]
+    paths:
+      - 'sandbox/**'
+      - 'scripts/*sandbox*'
+      - 'docs/sandbox_*'
+      - '.github/workflows/ownership-sandbox.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build latest unmodified V
+        run: bash scripts/update_v.sh
+      - name: Audit pinned production source and comments
+        run: |
+          mkdir -p build/upstream/crates/sandbox/src
+          curl --fail --location --silent --show-error https://raw.githubusercontent.com/zed-industries/zed/1ee5d079e0c70319134f3579db345be210b808bb/crates/sandbox/src/sandbox.rs -o build/upstream/crates/sandbox/src/sandbox.rs
+          python3 scripts/audit_ranks_107_109.py build/upstream --module sandbox
+      - name: Compile ownership and native code
+        run: bash scripts/validate_sandbox.sh
+      - name: Check public moves and borrowed lifetimes
+        run: python3 scripts/check_sandbox_ownership.py
+      - name: Address-sanitize native ownership regressions
+        run: bash scripts/sanitize_sandbox.sh

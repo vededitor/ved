@@ -1,0 +1,10 @@
+module main
+
+import sandbox
+
+fn main() {
+	policy := sandbox.SandboxPolicy{}
+	owner := sandbox.new_sandbox(policy, .macos, sandbox.NativeHost{}) or { panic(err) }
+	println(policy.network.mode)
+	owner.drop_on_current_thread()
+}

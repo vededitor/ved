@@ -1,0 +1,16 @@
+module main
+
+import sandbox
+
+fn leak() &string {
+	location := sandbox.captured_location(sandbox.CapturedLocation{
+		platform: .macos
+		raw_path: '/alias'
+		canonical_path: '/captured'.to_owned()
+	})
+	return location.canonical_path()
+}
+
+fn main() {
+	println(leak())
+}

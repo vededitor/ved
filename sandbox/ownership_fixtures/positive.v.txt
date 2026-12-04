@@ -1,0 +1,15 @@
+module main
+
+import sandbox
+
+fn main() {
+	location := sandbox.new_sandbox_filesystem_location('/inside'.to_owned())
+	assert *location.as_path() == '/inside'
+	path := location.into_path_buf()
+	assert path == '/inside'
+	policy := sandbox.SandboxPolicy{}
+	retained := policy.clone()
+	owner := sandbox.new_sandbox(policy, .macos, sandbox.NativeHost{}) or { panic(err) }
+	assert retained.network.mode == .blocked
+	owner.drop_on_current_thread()
+}

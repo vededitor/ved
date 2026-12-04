@@ -1,0 +1,133 @@
+{
+  "module": "sandbox",
+  "rank": 107,
+  "source": {
+    "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "path": "crates/sandbox/src/sandbox.rs",
+    "git_blob": "4d8d73cabf4d9b4f5ecddbbb67596e4dc967c06a"
+  },
+  "compiler": {
+    "version": "V 0.5.2 bd8add2",
+    "revision": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+    "upstream_repository": "https://github.com/vlang/v",
+    "unmodified": true,
+    "ownership_mode": true
+  },
+  "execution": {
+    "environment": "local Linux x86_64 native GCC",
+    "date": "2026-12-04",
+    "github_actions_executed": false
+  },
+  "source_audit": {
+    "command": "python3 scripts/audit_ranks_107_109.py /path/to/pinned/zed --module sandbox",
+    "exit_code": 0,
+    "production_bodies": 52,
+    "production_comments": 355,
+    "production_sections": [
+      [
+        1,
+        1487
+      ],
+      [
+        2217,
+        2347
+      ]
+    ],
+    "pinned_blob_verified": true
+  },
+  "native": {
+    "script": "scripts/validate_sandbox.sh",
+    "exit_code": 0,
+    "ownership_check": true,
+    "shared_library_compiled": true,
+    "test_files": 4,
+    "behavior_test_groups": 24,
+    "flags": [
+      "-ownership",
+      "-W",
+      "-enable-globals",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused"
+    ],
+    "default_dead_code_elimination_lifecycle_compile_and_run": true,
+    "note": "The default-DCE lifecycle command was executed separately with exit 0, then appended unchanged to the validation script."
+  },
+  "ownership_fixtures": [
+    {
+      "fixture": "capture_borrow_escape",
+      "outcome": "rejected_with_expected_ownership_diagnostic"
+    },
+    {
+      "fixture": "path_borrow_escape",
+      "outcome": "rejected_with_expected_ownership_diagnostic"
+    },
+    {
+      "fixture": "policy_move",
+      "outcome": "rejected_with_expected_ownership_diagnostic"
+    },
+    {
+      "fixture": "positive",
+      "outcome": "compiled_and_ran"
+    },
+    {
+      "fixture": "resource_move",
+      "outcome": "rejected_with_expected_ownership_diagnostic"
+    },
+    {
+      "fixture": "sandbox_move",
+      "outcome": "rejected_with_expected_ownership_diagnostic"
+    }
+  ],
+  "positive_fixture": {
+    "native_compile_and_run": true,
+    "default_dead_code_elimination": true,
+    "runtime_output_rechecked_for_memory_diagnostics": true
+  },
+  "sanitizer": {
+    "script": "scripts/sanitize_sandbox.sh",
+    "exit_code": 0,
+    "address_sanitizer": true,
+    "test_files": 4,
+    "behavior_test_groups": 24,
+    "options": "detect_leaks=0:abort_on_error=1",
+    "leak_detection": false,
+    "leak_detection_reason": "V standard-library values retain GC semantics and test globals remain live at exit. Native-resource destruction is separately checked with exact release counts.",
+    "memory_diagnostics": []
+  },
+  "output_guard": {
+    "pattern": "double[^\\n]*free|AddressSanitizer|runtime error:",
+    "case_insensitive": true,
+    "existing_final_logs_clean": true,
+    "persisted_in_native_sanitizer_and_positive_fixture_scripts": true,
+    "reason": "V may print a guarded double-free diagnostic while returning exit code zero."
+  },
+  "ownership_adaptations": [
+    "Clone vectors of Arc-owned captures before consuming the source policy: avoids conditional field-move cleanup aliasing in the current V C backend while retaining captured identities.",
+    "Custom Drop implementations reset all owning fields in place, explicitly releasing retained child handles and data.",
+    "Consuming sandbox teardown and grant discard explicitly dispatch owner.drop() so custom destructors remain reachable with default dead-code elimination; empty/default state makes later cleanup idempotent.",
+    "Concrete Drop owners and apostrophe lifetime accessors enforce captured-location and protected-filename borrow lifetimes.",
+    "Read-only iteration borrows Arc-bearing elements explicitly; retained copies use deliberate Arc clones.",
+    "Native Path.components/PathBuf.push projection handles Windows verbatim/UNC prefixes while the component filtering, creation, rollback and discard loops remain translated V logic.",
+    "Filesystem normalization compares captured canonical/raw component paths; Linux overlap validation separately follows pinned descriptor ancestry."
+  ],
+  "limitations": [
+    "Real OS sandbox, HTTP proxy, pinned filesystem descriptors, subprocess and platform path operations require the typed external NativeHost adapters. Default unavailable adapters do not claim enforcement.",
+    "Behavior regressions exercise deterministic native adapter contracts; live Linux, macOS and Windows enforcement integration has not been executed.",
+    "AddressSanitizer leak detection is disabled as documented; successful checks establish memory-access safety and explicit native resource lifecycle behavior for tested paths, not global leak freedom.",
+    "GitHub Actions workflow is provided, but these recorded successful checks were executed locally."
+  ],
+  "log_sha256": {
+    "build/sandbox/final_native.log": "2553539c36664d79cc129c7a8a1bdcbfa842176dbf7d04057eae4bc0413345e0",
+    "build/sandbox/final_sanitizer.log": "811bf3b4ee8cd7e311f797e89a1d1277e47754c2c2045a4c0f29ffa0eb53f989",
+    "build/sandbox/final_ownership.log": "46b41722805342619c4ec24c7bd5fa95e5eebd51e21a89f2236aef8c62f25111",
+    "build/sandbox/default_lifecycle_compile.log": "6c7562e970c9174d0dd1d0babdcd781777a979061c061a85e3881bd4fd215f5f",
+    "build/sandbox/ownership/positive.run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,10 @@
+module main
+
+import sandbox
+
+fn main() {
+	mut owner := sandbox.new_sandbox(sandbox.SandboxPolicy{}, .macos, sandbox.NativeHost{}) or { panic(err) }
+	owner.drop_on_current_thread()
+	command := sandbox.CommandAndArgs{program: '/bin/echo'}
+	owner.wrap(&command) or { panic(err) }
+}

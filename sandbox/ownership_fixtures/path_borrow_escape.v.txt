@@ -1,0 +1,12 @@
+module main
+
+import sandbox
+
+fn leak() &string {
+	location := sandbox.new_sandbox_filesystem_location('/inside'.to_owned())
+	return location.as_path()
+}
+
+fn main() {
+	println(leak())
+}

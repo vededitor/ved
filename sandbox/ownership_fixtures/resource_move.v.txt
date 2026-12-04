@@ -1,0 +1,11 @@
+module main
+
+import sandbox
+
+fn consume(resource sandbox.NativeResource) {}
+
+fn main() {
+	resource := sandbox.NativeResource{}
+	consume(resource)
+	consume(resource)
+}
