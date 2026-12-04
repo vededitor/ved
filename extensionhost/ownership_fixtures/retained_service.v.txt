@@ -1,0 +1,16 @@
+module main
+import extensionhost
+fn retained() extensionhost.Service {
+ owner := extensionhost.service(extensionhost.ServiceResource{kind: 'filesystem'.repeat(3),state:'retained service'.repeat(3)})
+ return owner.clone()
+}
+fn main() {
+ mut owner := retained()
+ assert owner.resource().state=='retained service'.repeat(3)
+ copy := owner.clone()
+ owner.drop()
+ assert copy.resource().kind=='filesystem'.repeat(3)
+ request := extensionhost.NativeRequest{path:'original'.repeat(3)}
+ second := request.clone()
+ assert request.path==second.path
+}

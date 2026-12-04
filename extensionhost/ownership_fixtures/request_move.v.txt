@@ -1,0 +1,11 @@
+module main
+import extensionhost
+fn consume(request extensionhost.NativeRequest) int {
+ value := request
+ return value.path.len
+}
+fn main() {
+ request := extensionhost.NativeRequest{path: 'real-owned-path'.repeat(3)}
+ assert consume(request)>0
+ println(request.path) // expected-error: use of moved value
+}

@@ -1,0 +1,7 @@
+module main
+import extensionhost
+fn escape() &string {
+ manifest := extensionhost.Manifest{id: 'heap-owned-identifier'.repeat(3)}
+ return manifest.identifier() // expected-error: cannot return
+}
+fn main() { println(*escape()) }

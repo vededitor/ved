@@ -1,0 +1,846 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "9ad9237484414a88c11a0a6bf731ed9849967dd6",
+  "rank": 120,
+  "source_path": "crates/extension_host/src/extension_host.rs",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "remote_sync_retry_delay",
+      "source_line": 85,
+      "end_line": 88,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/index.v",
+      "v_symbol": "remote_sync_retry_delay",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "with_remote_sync_timeout",
+      "source_line": 90,
+      "end_line": 103,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/executor.v",
+      "v_symbol": "with_remote_sync_timeout",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "schema_version_range",
+      "source_line": 129,
+      "end_line": 132,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/index.v",
+      "v_symbol": "schema_version_range",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_version_compatible",
+      "source_line": 134,
+      "end_line": 155,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/index.v",
+      "v_symbol": "is_version_compatible",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionIndex",
+      "rust_name": "extensions_to_sync_to_remote",
+      "source_line": 231,
+      "end_line": 241,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/index.v",
+      "v_symbol": "extensions_to_sync_to_remote",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl RemoteSyncExtensions",
+      "rust_name": "insert_extension_and_language_dependencies",
+      "source_line": 248,
+      "end_line": 272,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/index.v",
+      "v_symbol": "insert_extension_and_language_dependencies",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl RemoteSyncExtensions",
+      "rust_name": "into_entries",
+      "source_line": 274,
+      "end_line": 276,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/index.v",
+      "v_symbol": "into_entries",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl RemoteSyncExtensions",
+      "rust_name": "contains",
+      "source_line": 278,
+      "end_line": 280,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/index.v",
+      "v_symbol": "contains",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 320,
+      "end_line": 357,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "init",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "try_global",
+      "source_line": 360,
+      "end_line": 363,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "try_global",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "global",
+      "source_line": 365,
+      "end_line": 367,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "global",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "new",
+      "source_line": 369,
+      "end_line": 538,
+      "test_only": false,
+      "body_comments": [
+        "// The extensions store maintains an index file, which contains a complete",
+        "// list of the installed extensions and the resources that they provide.",
+        "// This index is loaded synchronously on startup.",
+        "// Normally, there is no need to rebuild the index. But if the index file",
+        "// is invalid or is out-of-date according to the filesystem mtimes, then",
+        "// it must be asynchronously rebuilt.",
+        "// Immediately load all of the extensions in the initial manifest. If the",
+        "// index needs to be rebuild, then enqueue",
+        "// Perform all extension loading in a single task to ensure that we",
+        "// never attempt to simultaneously load/unload extensions from multiple",
+        "// parallel tasks.",
+        "// Watch the installed extensions directory for changes. Whenever changes are",
+        "// detected, rebuild the extension index, and load/unload any extensions that",
+        "// have been added, removed, or modified."
+      ],
+      "status": "translated",
+      "v_files": [
+        "extensionhost/store.v"
+      ],
+      "v_symbols": [
+        "new_store",
+        "poll_reload",
+        "poll_watch",
+        "poll"
+      ]
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "reload",
+      "source_line": 540,
+      "end_line": 555,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "reload",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "extensions_dir",
+      "source_line": 557,
+      "end_line": 559,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "extensions_dir",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "outstanding_operations",
+      "source_line": 561,
+      "end_line": 563,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "outstanding_operations",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "installed_extensions",
+      "source_line": 565,
+      "end_line": 567,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "installed_extensions",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "extension_status",
+      "source_line": 569,
+      "end_line": 581,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "extension_status",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "is_dev_extension",
+      "source_line": 583,
+      "end_line": 588,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "is_dev_extension",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "dev_extensions",
+      "source_line": 590,
+      "end_line": 595,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "dev_extensions",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "extension_manifest_for_id",
+      "source_line": 597,
+      "end_line": 602,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "extension_manifest_for_id",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "extension_themes",
+      "source_line": 604,
+      "end_line": 613,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "extension_themes",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "path_to_extension_theme",
+      "source_line": 615,
+      "end_line": 625,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "path_to_extension_theme",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "extension_icon_themes",
+      "source_line": 627,
+      "end_line": 642,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "extension_icon_themes",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "path_to_extension_icon_theme",
+      "source_line": 644,
+      "end_line": 659,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/store.v",
+      "v_symbol": "path_to_extension_icon_theme",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "fetch_extensions",
+      "source_line": 661,
+      "end_line": 685,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "fetch_extensions",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "fetch_extensions_with_update_available",
+      "source_line": 687,
+      "end_line": 732,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "fetch_extensions_with_update_available",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "fetch_extension_versions",
+      "source_line": 734,
+      "end_line": 740,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "fetch_extension_versions",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "auto_install_extensions",
+      "source_line": 742,
+      "end_line": 776,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "auto_install_extensions",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "check_for_updates",
+      "source_line": 778,
+      "end_line": 782,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "check_for_updates",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "upgrade_extensions",
+      "source_line": 784,
+      "end_line": 811,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "upgrade_extensions",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "fetch_extensions_from_api",
+      "source_line": 813,
+      "end_line": 849,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "fetch_extensions_from_api",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "install_extension",
+      "source_line": 851,
+      "end_line": 859,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "install_extension",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "install_or_upgrade_extension_at_endpoint",
+      "source_line": 861,
+      "end_line": 973,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "install_or_upgrade_extension_at_endpoint",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "install_latest_extension",
+      "source_line": 975,
+      "end_line": 1007,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "install_latest_extension",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "upgrade_extension",
+      "source_line": 1009,
+      "end_line": 1016,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "upgrade_extension",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "install_or_upgrade_extension",
+      "source_line": 1018,
+      "end_line": 1038,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "install_or_upgrade_extension",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "uninstall_extension",
+      "source_line": 1040,
+      "end_line": 1117,
+      "test_only": false,
+      "body_comments": [
+        "// There's a race between wasm extension fully stopping and the directory removal.",
+        "// On Windows, it's impossible to remove a directory that has a process running in it."
+      ],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "uninstall_extension",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "install_dev_extension",
+      "source_line": 1119,
+      "end_line": 1218,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "install_dev_extension",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "rebuild_dev_extension",
+      "source_line": 1220,
+      "end_line": 1254,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/operations.v",
+      "v_symbol": "rebuild_dev_extension",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "extensions_updated",
+      "source_line": 1263,
+      "end_line": 1752,
+      "test_only": false,
+      "body_comments": [
+        "// Determine which extensions need to be loaded and unloaded, based",
+        "// on the changes to the manifest and the extensions that we know have been",
+        "// modified.",
+        "// Rejected re-additions are shadowed by a native language whose rules must survive.",
+        "// Load semantic token rules if present in the language directory.",
+        "// Register semantic token rules for newly loaded extension languages."
+      ],
+      "status": "translated",
+      "v_files": [
+        "extensionhost/updates.v",
+        "extensionhost/executor.v"
+      ],
+      "v_symbols": [
+        "extensions_updated",
+        "start_group",
+        "finish_group"
+      ]
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "rebuild_extension_index",
+      "source_line": 1754,
+      "end_line": 1802,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/loading.v",
+      "v_symbol": "rebuild_extension_index",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "add_extension_to_index",
+      "source_line": 1804,
+      "end_line": 1952,
+      "test_only": false,
+      "body_comments": [
+        "// TODO: distinguish dev extensions more explicitly, by the absence",
+        "// of a checksum file that we'll create when downloading normal extensions."
+      ],
+      "v_file": "extensionhost/loading.v",
+      "v_symbol": "add_extension_to_index",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "prepare_remote_extension",
+      "source_line": 1954,
+      "end_line": 2031,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/loading.v",
+      "v_symbol": "prepare_remote_extension",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "sync_remote_clients",
+      "source_line": 2033,
+      "end_line": 2040,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/remote.v",
+      "v_symbol": "sync_remote_clients",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "reconcile_remote_client",
+      "source_line": 2042,
+      "end_line": 2115,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/remote.v",
+      "status": "translated",
+      "v_symbols": [
+        "reconcile_remote_client",
+        "prepare_reconciliation",
+        "poll_remotes"
+      ]
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "sync_extensions_to_remote",
+      "source_line": 2117,
+      "end_line": 2199,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/remote.v",
+      "v_symbol": "sync_extensions_to_remote",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "prepare_dev_extension_payload",
+      "source_line": 2201,
+      "end_line": 2223,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/remote.v",
+      "v_symbol": "prepare_dev_extension_payload",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "install_extension_on_remote",
+      "source_line": 2225,
+      "end_line": 2258,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/remote.v",
+      "v_symbol": "install_extension_on_remote",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "upload_extension_to_remote",
+      "source_line": 2260,
+      "end_line": 2328,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/remote.v",
+      "v_symbol": "upload_extension_to_remote",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ExtensionStore",
+      "rust_name": "register_remote_client",
+      "source_line": 2330,
+      "end_line": 2370,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/remote.v",
+      "v_symbol": "register_remote_client",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "load_plugin_language",
+      "source_line": 2373,
+      "end_line": 2412,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/loading.v",
+      "v_symbol": "load_plugin_language",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover_query_files",
+      "source_line": 2414,
+      "end_line": 2429,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/loading.v",
+      "v_symbol": "discover_query_files",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "load_plugin_queries",
+      "source_line": 2431,
+      "end_line": 2449,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "extensionhost/loading.v",
+      "v_symbol": "load_plugin_queries",
+      "status": "translated"
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Extensions that should no longer be loaded or downloaded.",
+      "line": 105
+    },
+    {
+      "text": "///",
+      "line": 106
+    },
+    {
+      "text": "/// These snippets should no longer be downloaded or loaded, because their",
+      "line": 107
+    },
+    {
+      "text": "/// functionality has been integrated into the core editor.",
+      "line": 108
+    },
+    {
+      "text": "// ACP",
+      "line": 116
+    },
+    {
+      "text": "/// Returns the [`SchemaVersion`] range that is compatible with this version of Zed.",
+      "line": 129
+    },
+    {
+      "text": "/// Returns whether the given extension version is compatible with this version of Zed.",
+      "line": 134
+    },
+    {
+      "text": "/// Reloads all installed extensions.",
+      "line": 315
+    },
+    {
+      "text": "// The extensions store maintains an index file, which contains a complete",
+      "line": 416
+    },
+    {
+      "text": "// list of the installed extensions and the resources that they provide.",
+      "line": 417
+    },
+    {
+      "text": "// This index is loaded synchronously on startup.",
+      "line": 418
+    },
+    {
+      "text": "// Normally, there is no need to rebuild the index. But if the index file",
+      "line": 428
+    },
+    {
+      "text": "// is invalid or is out-of-date according to the filesystem mtimes, then",
+      "line": 429
+    },
+    {
+      "text": "// it must be asynchronously rebuilt.",
+      "line": 430
+    },
+    {
+      "text": "// Immediately load all of the extensions in the initial manifest. If the",
+      "line": 447
+    },
+    {
+      "text": "// index needs to be rebuild, then enqueue",
+      "line": 448
+    },
+    {
+      "text": "// Perform all extension loading in a single task to ensure that we",
+      "line": 472
+    },
+    {
+      "text": "// never attempt to simultaneously load/unload extensions from multiple",
+      "line": 473
+    },
+    {
+      "text": "// parallel tasks.",
+      "line": 474
+    },
+    {
+      "text": "// Watch the installed extensions directory for changes. Whenever changes are",
+      "line": 511
+    },
+    {
+      "text": "// detected, rebuild the extension index, and load/unload any extensions that",
+      "line": 512
+    },
+    {
+      "text": "// have been added, removed, or modified.",
+      "line": 513
+    },
+    {
+      "text": "/// Returns the status of the extension, where outstanding operations take",
+      "line": 569
+    },
+    {
+      "text": "/// precedence over the installed state.",
+      "line": 570
+    },
+    {
+      "text": "/// Returns the names of themes provided by extensions.",
+      "line": 604
+    },
+    {
+      "text": "/// Returns the path to the theme file within an extension, if there is an",
+      "line": 615
+    },
+    {
+      "text": "/// extension that provides the theme.",
+      "line": 616
+    },
+    {
+      "text": "/// Returns the names of icon themes provided by extensions.",
+      "line": 627
+    },
+    {
+      "text": "/// Returns the path to the icon theme file within an extension, if there is",
+      "line": 644
+    },
+    {
+      "text": "/// an extension that provides the icon theme.",
+      "line": 645
+    },
+    {
+      "text": "/// Installs any extensions that should be included with Zed by default.",
+      "line": 742
+    },
+    {
+      "text": "///",
+      "line": 743
+    },
+    {
+      "text": "/// This can be used to make certain functionality provided by extensions",
+      "line": 744
+    },
+    {
+      "text": "/// available out-of-the-box.",
+      "line": 745
+    },
+    {
+      "text": "// There's a race between wasm extension fully stopping and the directory removal.",
+      "line": 1079
+    },
+    {
+      "text": "// On Windows, it's impossible to remove a directory that has a process running in it.",
+      "line": 1080
+    },
+    {
+      "text": "/// Updates the set of installed extensions.",
+      "line": 1256
+    },
+    {
+      "text": "///",
+      "line": 1257
+    },
+    {
+      "text": "/// First, this unloads any themes, languages, or grammars that are",
+      "line": 1258
+    },
+    {
+      "text": "/// no longer in the manifest, or whose files have changed on disk.",
+      "line": 1259
+    },
+    {
+      "text": "/// Then it loads any themes, languages, or grammars that are newly",
+      "line": 1260
+    },
+    {
+      "text": "/// added to the manifest, or whose files have changed on disk.",
+      "line": 1261
+    },
+    {
+      "text": "// Determine which extensions need to be loaded and unloaded, based",
+      "line": 1277
+    },
+    {
+      "text": "// on the changes to the manifest and the extensions that we know have been",
+      "line": 1278
+    },
+    {
+      "text": "// modified.",
+      "line": 1279
+    },
+    {
+      "text": "// Rejected re-additions are shadowed by a native language whose rules must survive.",
+      "line": 1560
+    },
+    {
+      "text": "// Load semantic token rules if present in the language directory.",
+      "line": 1629
+    },
+    {
+      "text": "// Register semantic token rules for newly loaded extension languages.",
+      "line": 1648
+    },
+    {
+      "text": "// TODO: distinguish dev extensions more explicitly, by the absence",
+      "line": 1813
+    },
+    {
+      "text": "// of a checksum file that we'll create when downloading normal extensions.",
+      "line": 1814
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 2449
+    }
+  ],
+  "excluded_inline_test_modules": []
+}
