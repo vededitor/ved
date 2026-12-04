@@ -193,3 +193,12 @@ fn test_no_edits_legacy_roundtrip_and_boundary_mapping() {
 	assert map_boundary_offset(9, 10, 14, 3, 2) == 13
 	assert map_boundary_offset(5, 10, 14, 3, 2) == 6
 }
+
+fn test_boundary_mapping_uses_unsigned_native_intermediate() {
+	if sizeof(uint) < 8 { return }
+	// These are coordinates only: no multi-gigabyte allocation is needed.
+	// The product is 14e18, above i64::MAX and within native u64::MAX.
+	old_rel := int(u64(3_500_000_000))
+	span_len := int(u64(4_000_000_000))
+	assert map_boundary_offset(old_rel, span_len, span_len, 0, 0) == old_rel
+}

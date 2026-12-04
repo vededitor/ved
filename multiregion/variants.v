@@ -55,7 +55,9 @@ fn map_boundary_offset(old_rel int, old_span_len int, new_span_len int, span_com
 	proportion := if old_changed_len == 0 {
 		new_changed_len
 	} else {
-		int(i64(old_rel - span_common_prefix) * i64(new_changed_len) / i64(old_changed_len))
+		// Rust multiplies native unsigned usize values. The product can exceed
+		// the signed index range even when both spans and the quotient fit it.
+		int(uint(old_rel - span_common_prefix) * uint(new_changed_len) / uint(old_changed_len))
 	}
 	return span_common_prefix + proportion
 }
