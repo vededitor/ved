@@ -1,0 +1,45 @@
+{
+  "compiler_repository": "https://github.com/vlang/v",
+  "compiler_version": "V 0.5.2 23293ee",
+  "compiler_revision": "23293ee891d89a0355bf73c5c7255b38773e0be7",
+  "compiler_unmodified": true,
+  "ownership_document_url": "https://github.com/vlang/v/blob/master/doc/ownership.md",
+  "ownership_document_tested_url": "https://github.com/vlang/v/blob/23293ee891d89a0355bf73c5c7255b38773e0be7/doc/ownership.md",
+  "ownership_document_blob": "42cf38146d33891b9186f8207150b1a1f8a9ec37",
+  "host_system": "Linux",
+  "host_machine": "x86_64",
+  "c_compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "compiler_front_door": "build/toolchain/v/v -ownership (upstream V3 ownership implementation)",
+  "production_flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-cc",
+    "gcc",
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "ownership_flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-cc",
+    "gcc",
+    "-check"
+  ],
+  "sanitizer_compile_flags": [
+    "-cflags",
+    "-fsanitize=address,undefined -fno-omit-frame-pointer",
+    "-ldflags",
+    "-fsanitize=address,undefined"
+  ],
+  "sanitizer_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:abort_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "compiler_policy": "Revision records executed validation, not a pin. Refresh latest unmodified upstream with bash scripts/update_v.sh for new work. No compiler source patch or downgrade was applied."
+}
