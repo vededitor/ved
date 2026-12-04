@@ -1,0 +1,288 @@
+{
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source": "crates/acp_thread/src/mention.rs",
+  "comments": [
+    {
+      "marker": "RUST_COMMENT_001_L40",
+      "source_line": 40,
+      "text": "/// Deprecated: kept so threads from before rules became skills still",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_002_L41",
+      "source_line": 41,
+      "text": "/// deserialize. `id` (an opaque `prompt_store::PromptId`) is preserved",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_003_L42",
+      "source_line": 42,
+      "text": "/// verbatim so re-saved threads stay loadable by older Zed versions.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_004_L158",
+      "source_line": 158,
+      "text": "// Deprecated: parses legacy rule mentions.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_005_L286",
+      "source_line": 286,
+      "text": "/// Parses a hyperlink target from agent-authored Markdown.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_006_L287",
+      "source_line": 287,
+      "text": "///",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_007_L288",
+      "source_line": 288,
+      "text": "/// Unlike [`MentionUri::parse`] — which stays strict so canonical mention",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_008_L289",
+      "source_line": 289,
+      "text": "/// URIs round-trip verbatim — bare path targets are normalized first:",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_009_L290",
+      "source_line": 290,
+      "text": "/// percent escapes are decoded (see [`decode_path_escapes`]) and",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_010_L291",
+      "source_line": 291,
+      "text": "/// Windows-compatible spellings like `/C:/foo` or `/c/foo` become native",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_011_L292",
+      "source_line": 292,
+      "text": "/// paths (see [`to_native_windows_path`]).",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_012_L301",
+      "source_line": 301,
+      "text": "/// Returns the literal (un-decoded) interpretation of a bare-path",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_013_L302",
+      "source_line": 302,
+      "text": "/// hyperlink target, for files whose names literally contain an escape",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_014_L303",
+      "source_line": 303,
+      "text": "/// sequence (e.g. `a%20b.rs`). Returns `None` when this wouldn't differ",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_015_L304",
+      "source_line": 304,
+      "text": "/// from [`MentionUri::parse_hyperlink`], including for URLs, whose",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_016_L305",
+      "source_line": 305,
+      "text": "/// escapes are unambiguous.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_017_L315",
+      "source_line": 315,
+      "text": "/// The absolute path this mention refers to, if it refers to one.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_018_L373",
+      "source_line": 373,
+      "text": "/// Returns a label for this mention at the given disambiguation `detail`",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_019_L374",
+      "source_line": 374,
+      "text": "/// level. `detail == 0` is the base name returned by [`Self::name`]; higher",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_020_L375",
+      "source_line": 375,
+      "text": "/// levels include progressively more context (e.g. additional parent path",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_021_L376",
+      "source_line": 376,
+      "text": "/// components for files, or the source for skills) until a fixed point is",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_022_L377",
+      "source_line": 377,
+      "text": "/// reached. Intended to be driven by [`util::disambiguate::compute_disambiguation_details`].",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_023_L386",
+      "source_line": 386,
+      "text": "// Must match `SkillSource::display_label()` in agent_skills.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_024_L594",
+      "source_line": 594,
+      "text": "// Match the buffer's line ending normalization, so the link's length matches the inserted text.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_025_L613",
+      "source_line": 613,
+      "text": "// Also handle L10-20 or L10-L20 format",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_026_L616",
+      "source_line": 616,
+      "text": "// Single line number like L1872 - treat as a range of one line",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_027_L634",
+      "source_line": 634,
+      "text": "/// Returns the mention target as a bare absolute path (not a URL), with the",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_028_L635",
+      "source_line": 635,
+      "text": "/// backticks agents sometimes add stripped.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_029_L655",
+      "source_line": 655,
+      "text": "/// Like [`parse_absolute_path`], but normalizes hyperlink spellings first.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_030_L711",
+      "source_line": 711,
+      "text": "/// Decodes percent escapes in a path, leaving separator escapes (`%2F`,",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_031_L712",
+      "source_line": 712,
+      "text": "/// `%5C`) encoded so decoding can't change which directories the path",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_032_L713",
+      "source_line": 713,
+      "text": "/// traverses. Invalid sequences and non-UTF-8 results leave the input",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_033_L714",
+      "source_line": 714,
+      "text": "/// unchanged. Returns `Cow::Owned` iff decoding changed the input",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_034_L715",
+      "source_line": 715,
+      "text": "/// (`parse_hyperlink_literal` relies on this).",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_035_L756",
+      "source_line": 756,
+      "text": "/// Converts Windows-compatible path spellings into a native Windows path,",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_036_L757",
+      "source_line": 757,
+      "text": "/// normalizing separators to backslashes and drive letters to uppercase so",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_037_L758",
+      "source_line": 758,
+      "text": "/// parsed paths compare equal to worktree paths. Returns `None` when the",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_038_L759",
+      "source_line": 759,
+      "text": "/// input needs no changes.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_039_L770",
+      "source_line": 770,
+      "text": "// URL-style path with a leading slash before the drive: `/C:/foo`.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_040_L779",
+      "source_line": 779,
+      "text": "// MSYS/Git Bash style: `/c/foo`. Lowercase-only, since that's what",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_041_L780",
+      "source_line": 780,
+      "text": "// those shells emit and uppercase risks misreading real directories.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_042_L789",
+      "source_line": 789,
+      "text": "// A native path with a drive prefix: uppercase the drive and normalize",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_043_L790",
+      "source_line": 790,
+      "text": "// separators, e.g. `c:/foo` or `c:\\foo`.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_044_L816",
+      "source_line": 816,
+      "text": "/// Placeholder rule `id` for legacy mentions missing one, shaped so older Zed",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_045_L817",
+      "source_line": 817,
+      "text": "/// versions can still deserialize it as a `prompt_store::PromptId`.",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_046_L853",
+      "source_line": 853,
+      "text": "/// Formats a 0-based, inclusive line range as a 1-based path suffix: `:5` for a",
+      "v_file": "acpmention/source_comments.v"
+    },
+    {
+      "marker": "RUST_COMMENT_047_L854",
+      "source_line": 854,
+      "text": "/// single line or `:5-9` for a span. Used for `path:line` mentions in text.",
+      "v_file": "acpmention/source_comments.v"
+    }
+  ]
+}

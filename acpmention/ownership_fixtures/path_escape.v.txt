@@ -1,0 +1,8 @@
+module main
+import acpmention
+fn leak() &string {
+    text := '/tmp/owned.rs'.to_owned()
+    mention := acpmention.parse(&text, .posix) or { panic(err) }
+    return mention.abs_path() or { panic('missing path') }
+}
+fn main() { println(leak()) }

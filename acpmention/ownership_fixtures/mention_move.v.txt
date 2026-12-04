@@ -1,0 +1,9 @@
+module main
+import acpmention
+fn consume(value acpmention.MentionUri) { println(value.name()) }
+fn main() {
+    text := '/tmp/owned.rs'.to_owned()
+    mention := acpmention.parse(&text, .posix) or { panic(err) }
+    consume(mention)
+    println(mention.name())
+}

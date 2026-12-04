@@ -1,0 +1,452 @@
+{
+  "file": "crates/acp_thread/src/mention.rs",
+  "production_last_line": 1815,
+  "functions": [
+    {
+      "rust_owner": "impl MentionUri",
+      "rust_name": "parse",
+      "source_line": 81,
+      "end_line": 284,
+      "test_only": false,
+      "body_comments": [
+        "// Deprecated: parses legacy rule mentions."
+      ]
+    },
+    {
+      "rust_owner": "impl MentionUri",
+      "rust_name": "parse_hyperlink",
+      "source_line": 286,
+      "end_line": 299,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MentionUri",
+      "rust_name": "parse_hyperlink_literal",
+      "source_line": 301,
+      "end_line": 313,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MentionUri",
+      "rust_name": "abs_path",
+      "source_line": 315,
+      "end_line": 334,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MentionUri",
+      "rust_name": "name",
+      "source_line": 336,
+      "end_line": 371,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MentionUri",
+      "rust_name": "disambiguated_name",
+      "source_line": 373,
+      "end_line": 397,
+      "test_only": false,
+      "body_comments": [
+        "// Must match `SkillSource::display_label()` in agent_skills."
+      ]
+    },
+    {
+      "rust_owner": "impl MentionUri",
+      "rust_name": "tooltip_text",
+      "source_line": 399,
+      "end_line": 435,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MentionUri",
+      "rust_name": "icon_path",
+      "source_line": 437,
+      "end_line": 456,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MentionUri",
+      "rust_name": "as_link",
+      "source_line": 458,
+      "end_line": 460,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MentionUri",
+      "rust_name": "to_uri",
+      "source_line": 462,
+      "end_line": 587,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl fmt::Display for MentionLink<'_>",
+      "rust_name": "fmt",
+      "source_line": 593,
+      "end_line": 598,
+      "test_only": false,
+      "body_comments": [
+        "// Match the buffer's line ending normalization, so the link's length matches the inserted text."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_line_range",
+      "source_line": 607,
+      "end_line": 632,
+      "test_only": false,
+      "body_comments": [
+        "// Also handle L10-20 or L10-L20 format",
+        "// Single line number like L1872 - treat as a range of one line"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "bare_path_target",
+      "source_line": 634,
+      "end_line": 642,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "split_path_fragment",
+      "source_line": 644,
+      "end_line": 648,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_absolute_path",
+      "source_line": 650,
+      "end_line": 653,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_hyperlink_path",
+      "source_line": 655,
+      "end_line": 664,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "absolute_path_mention",
+      "source_line": 666,
+      "end_line": 691,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_path_mention",
+      "source_line": 693,
+      "end_line": 709,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "decode_path_escapes",
+      "source_line": 711,
+      "end_line": 754,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "hex_digit",
+      "source_line": 717,
+      "end_line": 724,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_native_windows_path",
+      "source_line": 756,
+      "end_line": 810,
+      "test_only": false,
+      "body_comments": [
+        "// URL-style path with a leading slash before the drive: `/C:/foo`.",
+        "// MSYS/Git Bash style: `/c/foo`. Lowercase-only, since that's what",
+        "// those shells emit and uppercase risks misreading real directories.",
+        "// A native path with a drive prefix: uppercase the drive and normalize",
+        "// separators, e.g. `c:/foo` or `c:\\foo`."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_drive",
+      "source_line": 761,
+      "end_line": 767,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "default_include_errors",
+      "source_line": 812,
+      "end_line": 814,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "default_deprecated_rule_id",
+      "source_line": 816,
+      "end_line": 820,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "query_param",
+      "source_line": 822,
+      "end_line": 825,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "single_query_param",
+      "source_line": 827,
+      "end_line": 840,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "selection_name",
+      "source_line": 842,
+      "end_line": 851,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "line_range_suffix",
+      "source_line": 853,
+      "end_line": 863,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Deprecated: kept so threads from before rules became skills still",
+      "line": 40
+    },
+    {
+      "text": "/// deserialize. `id` (an opaque `prompt_store::PromptId`) is preserved",
+      "line": 41
+    },
+    {
+      "text": "/// verbatim so re-saved threads stay loadable by older Zed versions.",
+      "line": 42
+    },
+    {
+      "text": "// Deprecated: parses legacy rule mentions.",
+      "line": 158
+    },
+    {
+      "text": "/// Parses a hyperlink target from agent-authored Markdown.",
+      "line": 286
+    },
+    {
+      "text": "///",
+      "line": 287
+    },
+    {
+      "text": "/// Unlike [`MentionUri::parse`] — which stays strict so canonical mention",
+      "line": 288
+    },
+    {
+      "text": "/// URIs round-trip verbatim — bare path targets are normalized first:",
+      "line": 289
+    },
+    {
+      "text": "/// percent escapes are decoded (see [`decode_path_escapes`]) and",
+      "line": 290
+    },
+    {
+      "text": "/// Windows-compatible spellings like `/C:/foo` or `/c/foo` become native",
+      "line": 291
+    },
+    {
+      "text": "/// paths (see [`to_native_windows_path`]).",
+      "line": 292
+    },
+    {
+      "text": "/// Returns the literal (un-decoded) interpretation of a bare-path",
+      "line": 301
+    },
+    {
+      "text": "/// hyperlink target, for files whose names literally contain an escape",
+      "line": 302
+    },
+    {
+      "text": "/// sequence (e.g. `a%20b.rs`). Returns `None` when this wouldn't differ",
+      "line": 303
+    },
+    {
+      "text": "/// from [`MentionUri::parse_hyperlink`], including for URLs, whose",
+      "line": 304
+    },
+    {
+      "text": "/// escapes are unambiguous.",
+      "line": 305
+    },
+    {
+      "text": "/// The absolute path this mention refers to, if it refers to one.",
+      "line": 315
+    },
+    {
+      "text": "/// Returns a label for this mention at the given disambiguation `detail`",
+      "line": 373
+    },
+    {
+      "text": "/// level. `detail == 0` is the base name returned by [`Self::name`]; higher",
+      "line": 374
+    },
+    {
+      "text": "/// levels include progressively more context (e.g. additional parent path",
+      "line": 375
+    },
+    {
+      "text": "/// components for files, or the source for skills) until a fixed point is",
+      "line": 376
+    },
+    {
+      "text": "/// reached. Intended to be driven by [`util::disambiguate::compute_disambiguation_details`].",
+      "line": 377
+    },
+    {
+      "text": "// Must match `SkillSource::display_label()` in agent_skills.",
+      "line": 386
+    },
+    {
+      "text": "// Match the buffer's line ending normalization, so the link's length matches the inserted text.",
+      "line": 594
+    },
+    {
+      "text": "// Also handle L10-20 or L10-L20 format",
+      "line": 613
+    },
+    {
+      "text": "// Single line number like L1872 - treat as a range of one line",
+      "line": 616
+    },
+    {
+      "text": "/// Returns the mention target as a bare absolute path (not a URL), with the",
+      "line": 634
+    },
+    {
+      "text": "/// backticks agents sometimes add stripped.",
+      "line": 635
+    },
+    {
+      "text": "/// Like [`parse_absolute_path`], but normalizes hyperlink spellings first.",
+      "line": 655
+    },
+    {
+      "text": "/// Decodes percent escapes in a path, leaving separator escapes (`%2F`,",
+      "line": 711
+    },
+    {
+      "text": "/// `%5C`) encoded so decoding can't change which directories the path",
+      "line": 712
+    },
+    {
+      "text": "/// traverses. Invalid sequences and non-UTF-8 results leave the input",
+      "line": 713
+    },
+    {
+      "text": "/// unchanged. Returns `Cow::Owned` iff decoding changed the input",
+      "line": 714
+    },
+    {
+      "text": "/// (`parse_hyperlink_literal` relies on this).",
+      "line": 715
+    },
+    {
+      "text": "/// Converts Windows-compatible path spellings into a native Windows path,",
+      "line": 756
+    },
+    {
+      "text": "/// normalizing separators to backslashes and drive letters to uppercase so",
+      "line": 757
+    },
+    {
+      "text": "/// parsed paths compare equal to worktree paths. Returns `None` when the",
+      "line": 758
+    },
+    {
+      "text": "/// input needs no changes.",
+      "line": 759
+    },
+    {
+      "text": "// URL-style path with a leading slash before the drive: `/C:/foo`.",
+      "line": 770
+    },
+    {
+      "text": "// MSYS/Git Bash style: `/c/foo`. Lowercase-only, since that's what",
+      "line": 779
+    },
+    {
+      "text": "// those shells emit and uppercase risks misreading real directories.",
+      "line": 780
+    },
+    {
+      "text": "// A native path with a drive prefix: uppercase the drive and normalize",
+      "line": 789
+    },
+    {
+      "text": "// separators, e.g. `c:/foo` or `c:\\foo`.",
+      "line": 790
+    },
+    {
+      "text": "/// Placeholder rule `id` for legacy mentions missing one, shaped so older Zed",
+      "line": 816
+    },
+    {
+      "text": "/// versions can still deserialize it as a `prompt_store::PromptId`.",
+      "line": 817
+    },
+    {
+      "text": "/// Formats a 0-based, inclusive line range as a 1-based path suffix: `:5` for a",
+      "line": 853
+    },
+    {
+      "text": "/// single line or `:5-9` for a span. Used for `path:line` mentions in text.",
+      "line": 854
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 864
+    }
+  ],
+  "production_lines": 864,
+  "production_bytes": 33282,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 865,
+      "end_line": 1815
+    }
+  ]
+}

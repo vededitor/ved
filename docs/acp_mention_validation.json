@@ -1,0 +1,54 @@
+{
+  "module": "acpmention",
+  "rank": 192,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_version": "V 0.5.2",
+  "compiler_revision": "94e0969dbedad6922644123ceaf18ee55919e719",
+  "compiler_modified": false,
+  "ownership": true,
+  "gc": "none",
+  "production_all_declarations": {
+    "passed": true,
+    "flags": [
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ]
+  },
+  "behavior": {
+    "passed": true,
+    "groups": 6,
+    "address_sanitizer": true,
+    "leak_detection": false,
+    "cleanup_diagnostics": false
+  },
+  "source_coverage": {
+    "production_bodies": 28,
+    "comments": 47,
+    "passed": true
+  },
+  "negative_ownership_fixtures": {
+    "executed": [
+      "mention_move",
+      "path_escape"
+    ],
+    "passed": true,
+    "positive_controls_passed": true,
+    "diagnostic": "cannot return a reference to local storage `mention`",
+    "gate": "scripts/check_top200_batch_ownership.py"
+  },
+  "compiler_adaptations": [
+    "Use a single result owner in file URI, Zed URI and Windows path branches to avoid duplicate cleanup emitted for nested early returns. No compiler modification or disabled ownership.",
+    "MentionUri is a real Drop owner: explicitly free all seven owned string fields. This preserves field cleanup and makes the current V compiler reject borrowed-path escape from a local owner."
+  ],
+  "limitations": [
+    "Native FileIcons, icon asset paths and project path suffix can be provided through typed host callbacks. Leak detection disabled because standard-library sharing is not freed under -gc none."
+  ]
+}
