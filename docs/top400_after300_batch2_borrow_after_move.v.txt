@@ -1,0 +1,16 @@
+// Known upstream checker gap at V bad3f65. Compile only; do not execute.
+import themeschema
+
+fn consume(style themeschema.ThemeStyleContent) {
+    println(style.syntax.len)
+    drop_owned(style)
+}
+
+fn main() {
+    style := themeschema.ThemeStyleContent{
+        syntax: {'sample': themeschema.HighlightStyleContent{color: '#fff'}}
+    }
+    consume(style)
+    // Rust rejects this borrow of a consumed owner; this V revision accepts it.
+    println(themeschema.syntax_overrides(&style).entries.len)
+}
