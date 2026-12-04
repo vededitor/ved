@@ -1,0 +1,853 @@
+{
+  "rank": 156,
+  "module": "hangdetector",
+  "source_path": "crates/gpui/src/profiler/hang.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "16ef408783cbbf41e74da061670856f1303e1de2",
+  "production_ranges": [
+    [
+      1,
+      652
+    ]
+  ],
+  "excluded": "Trailing #[cfg(test)] mod tests",
+  "functions": [
+    {
+      "source_line": 72,
+      "rust": "observe",
+      "file": "hangdetector/activity.v",
+      "symbols": [
+        "observe"
+      ]
+    },
+    {
+      "source_line": 94,
+      "rust": "was_active_during",
+      "file": "hangdetector/activity.v",
+      "symbols": [
+        "was_active_during"
+      ]
+    },
+    {
+      "source_line": 101,
+      "rust": "take",
+      "file": "hangdetector/activity.v",
+      "symbols": [
+        "take"
+      ]
+    },
+    {
+      "source_line": 175,
+      "rust": "as_str",
+      "file": "hangdetector/types.v",
+      "symbols": [
+        "as_str"
+      ]
+    },
+    {
+      "source_line": 189,
+      "rust": "new",
+      "file": "hangdetector/detect.v",
+      "symbols": [
+        "new_detector"
+      ]
+    },
+    {
+      "source_line": 206,
+      "rust": "take_active_time",
+      "file": "hangdetector/detect.v",
+      "symbols": [
+        "take_active_time"
+      ]
+    },
+    {
+      "source_line": 212,
+      "rust": "first_present_at",
+      "file": "hangdetector/detect.v",
+      "symbols": [
+        "first_present_at"
+      ]
+    },
+    {
+      "source_line": 218,
+      "rust": "poll",
+      "file": "hangdetector/detect.v",
+      "symbols": [
+        "poll"
+      ]
+    },
+    {
+      "source_line": 403,
+      "rust": "as_millis",
+      "file": "hangdetector/serialize.v",
+      "symbols": [
+        "as_millis"
+      ]
+    },
+    {
+      "source_line": 412,
+      "rust": "convert",
+      "file": "hangdetector/serialize.v",
+      "symbols": [
+        "convert_incident"
+      ]
+    },
+    {
+      "source_line": 491,
+      "rust": "nesting_depth",
+      "file": "hangdetector/serialize.v",
+      "symbols": [
+        "nesting_depth"
+      ]
+    },
+    {
+      "source_line": 503,
+      "rust": "convert",
+      "file": "hangdetector/serialize.v",
+      "symbols": [
+        "convert_contributor"
+      ]
+    },
+    {
+      "source_line": 578,
+      "rust": "active_window",
+      "file": "hangdetector/detect.v",
+      "symbols": [
+        "active_window"
+      ]
+    },
+    {
+      "source_line": 599,
+      "rust": "detect",
+      "file": "hangdetector/detect.v",
+      "symbols": [
+        "detect"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "! Post-hoc detection of foreground hangs from the journal's event stream."
+    },
+    {
+      "source_line": 2,
+      "text": "!"
+    },
+    {
+      "source_line": 3,
+      "text": "! A hang is any single piece of foreground work \u2014 a task poll, an action"
+    },
+    {
+      "source_line": 4,
+      "text": "! handler, an input dispatch, a window draw, or platform presentation \u2014 that"
+    },
+    {
+      "source_line": 5,
+      "text": "! blocked the foreground thread for at least a threshold duration. An"
+    },
+    {
+      "source_line": 6,
+      "text": "! interval whose total foreground spend reached the frame budget also"
+    },
+    {
+      "source_line": 7,
+      "text": "! counts, even when no single event crossed the threshold: many small"
+    },
+    {
+      "source_line": 8,
+      "text": "! pieces of work can drop a frame \u2014 or starve a headless app \u2014 as"
+    },
+    {
+      "source_line": 9,
+      "text": "! thoroughly as one long stall. [`HangDetector`] drains the journal and"
+    },
+    {
+      "source_line": 10,
+      "text": "! reports each completed activity interval containing hangs as a"
+    },
+    {
+      "source_line": 11,
+      "text": "! [`HangIncident`]."
+    },
+    {
+      "source_line": 25,
+      "text": "/ Version of the power/visibility-aware measurement rules."
+    },
+    {
+      "source_line": 34,
+      "text": "/ Detects foreground hangs by polling the journal."
+    },
+    {
+      "source_line": 35,
+      "text": "/"
+    },
+    {
+      "source_line": 36,
+      "text": "/ Detection is post-hoc: a hang is reported once an explicit presentation,"
+    },
+    {
+      "source_line": 37,
+      "text": "/ completed frame skip, or foreground-idle boundary completes its interval."
+    },
+    {
+      "source_line": 38,
+      "text": "/ Work that never yields back to the foreground is not observed until it does."
+    },
+    {
+      "source_line": 48,
+      "text": "/ The user counts as actively using the app for this long after deliberate"
+    },
+    {
+      "source_line": 49,
+      "text": "/ input."
+    },
+    {
+      "source_line": 52,
+      "text": "/ Input that doesn't show the user is using the app: platforms deliver"
+    },
+    {
+      "source_line": 53,
+      "text": "/ pointer movement to background windows the pointer merely passes over."
+    },
+    {
+      "source_line": 56,
+      "text": "/ Accumulates the time the user was actively using the app: within"
+    },
+    {
+      "source_line": 57,
+      "text": "/ [`ACTIVE_USE_WINDOW`] of deliberate input, excluding stretches interrupted"
+    },
+    {
+      "source_line": 58,
+      "text": "/ by a system suspend."
+    },
+    {
+      "source_line": 61,
+      "text": "/ End times of recent deliberate input, oldest first, for"
+    },
+    {
+      "source_line": 62,
+      "text": "/ [`Self::was_active_during`]."
+    },
+    {
+      "source_line": 91,
+      "text": "/ Whether the user was actively using the app at some point from"
+    },
+    {
+      "source_line": 92,
+      "text": "/ `start` to `end`: deliberate input during that span or within"
+    },
+    {
+      "source_line": 93,
+      "text": "/ [`ACTIVE_USE_WINDOW`] before it."
+    },
+    {
+      "source_line": 102,
+      "text": " Incidents are judged soon after they end; inputs older than this"
+    },
+    {
+      "source_line": 103,
+      "text": " can't be within the active window of anything still being sealed."
+    },
+    {
+      "source_line": 132,
+      "text": "/ One sealed interval that contained at least one hang."
+    },
+    {
+      "source_line": 135,
+      "text": "/ The interval the hangs occurred in, including all non-hang foreground"
+    },
+    {
+      "source_line": 136,
+      "text": "/ work recorded alongside them."
+    },
+    {
+      "source_line": 138,
+      "text": "/ Which detection rule qualified the interval."
+    },
+    {
+      "source_line": 140,
+      "text": "/ The events that caused the incident, longest first: those at least as"
+    },
+    {
+      "source_line": 141,
+      "text": "/ long as the threshold or the frame budget for [`HangTrigger::Threshold`]"
+    },
+    {
+      "source_line": 142,
+      "text": "/ and [`HangTrigger::BlockingWork`], and those overlapping the late frame's"
+    },
+    {
+      "source_line": 143,
+      "text": "/ work for [`HangTrigger::LateFrame`]."
+    },
+    {
+      "source_line": 145,
+      "text": "/ Whether the user was actively using the app during the incident (see"
+    },
+    {
+      "source_line": 146,
+      "text": "/ [`HangDetector::take_active_time`]), so rates per active hour can count"
+    },
+    {
+      "source_line": 147,
+      "text": "/ only incidents that happened during it."
+    },
+    {
+      "source_line": 151,
+      "text": "/ The detection rule that qualified an interval as a [`HangIncident`]."
+    },
+    {
+      "source_line": 152,
+      "text": "/"
+    },
+    {
+      "source_line": 153,
+      "text": "/ Recorded explicitly so consumers can separate the two classes without"
+    },
+    {
+      "source_line": 154,
+      "text": "/ re-deriving them from `stall_ms`, which stops working whenever the"
+    },
+    {
+      "source_line": 155,
+      "text": "/ detector's thresholds change."
+    },
+    {
+      "source_line": 159,
+      "text": "/ A single event blocked the foreground for at least the hang threshold."
+    },
+    {
+      "source_line": 161,
+      "text": "/ The interval presented a frame whose work exceeded its budget (see"
+    },
+    {
+      "source_line": 162,
+      "text": "/ [`FrameTiming::is_late`](crate::profiler::FrameTiming::is_late))."
+    },
+    {
+      "source_line": 164,
+      "text": "/ The interval presented no frame whose work could be measured, but a"
+    },
+    {
+      "source_line": 165,
+      "text": "/ single event blocked the foreground for at least the frame budget,"
+    },
+    {
+      "source_line": 166,
+      "text": "/ long enough to delay a frame."
+    },
+    {
+      "source_line": 171,
+      "text": "/ Every trigger."
+    },
+    {
+      "source_line": 174,
+      "text": "/ The trigger's serialized name, e.g. `\"late_frame\"`."
+    },
+    {
+      "source_line": 185,
+      "text": "/ Creates a detector reporting single events at or above `threshold`,"
+    },
+    {
+      "source_line": 186,
+      "text": "/ late frames, and blocking work of at least `frame_budget` (see"
+    },
+    {
+      "source_line": 187,
+      "text": "/ [`HangIncident::detect`])."
+    },
+    {
+      "source_line": 188,
+      "text": "/ Only events recorded from this point on are observed."
+    },
+    {
+      "source_line": 200,
+      "text": "/ The time since the previous call that the user was actively using"
+    },
+    {
+      "source_line": 201,
+      "text": "/ the app, as of the journal entries polled so far: within"
+    },
+    {
+      "source_line": 202,
+      "text": "/ [`ACTIVE_USE_WINDOW`] of deliberate input, such as key presses, clicks,"
+    },
+    {
+      "source_line": 203,
+      "text": "/ and scrolling, excluding polls that observed a system"
+    },
+    {
+      "source_line": 204,
+      "text": "/ suspend. Capped at `max_elapsed`, so time this thread spent suspended"
+    },
+    {
+      "source_line": 205,
+      "text": "/ isn't counted."
+    },
+    {
+      "source_line": 210,
+      "text": "/ When the first newly drawn frame observed by this detector finished"
+    },
+    {
+      "source_line": 211,
+      "text": "/ platform submission. `None` until a presentation boundary is observed."
+    },
+    {
+      "source_line": 216,
+      "text": "/ Drains newly recorded events and returns the incidents sealed since"
+    },
+    {
+      "source_line": 217,
+      "text": "/ the previous poll."
+    },
+    {
+      "source_line": 245,
+      "text": "/ A [`HangIncident`] in a telemetry-friendly form: timestamps and durations"
+    },
+    {
+      "source_line": 246,
+      "text": "/ in fractional milliseconds since app startup (microsecond precision),"
+    },
+    {
+      "source_line": 247,
+      "text": "/ locations as plain data, contributor count capped by the converter."
+    },
+    {
+      "source_line": 250,
+      "text": "/ Identifies the rules used to exclude interrupted measurements."
+    },
+    {
+      "source_line": 252,
+      "text": "/ `\"startup\"` when the active window began before the first observed"
+    },
+    {
+      "source_line": 253,
+      "text": "/ newly drawn frame finished platform submission (see"
+    },
+    {
+      "source_line": 254,
+      "text": "/ [`HangDetector::first_present_at`]), otherwise `\"steady\"`."
+    },
+    {
+      "source_line": 256,
+      "text": "/ `\"threshold\"`, `\"late_frame\"`, or `\"blocking_work\"` (see"
+    },
+    {
+      "source_line": 257,
+      "text": "/ [`HangTrigger`])."
+    },
+    {
+      "source_line": 259,
+      "text": "/ See [`HangIncident::during_active_use`]."
+    },
+    {
+      "source_line": 261,
+      "text": "/ When the incident's active window started, in milliseconds since app"
+    },
+    {
+      "source_line": 262,
+      "text": "/ startup: the sealing frame's first invalidation, or the earliest"
+    },
+    {
+      "source_line": 263,
+      "text": "/ contributor's start when nothing was pending a repaint. Foreground"
+    },
+    {
+      "source_line": 264,
+      "text": "/ idle time between the previous frame and the cause is excluded."
+    },
+    {
+      "source_line": 266,
+      "text": "/ Length of the active window in milliseconds: from the cause to the"
+    },
+    {
+      "source_line": 267,
+      "text": "/ seal. Exceeds `stall_ms` when several stalls piled up on one frame."
+    },
+    {
+      "source_line": 269,
+      "text": "/ The longest single block of foreground work, in milliseconds: the"
+    },
+    {
+      "source_line": 270,
+      "text": "/ best estimate of the freeze a user perceived. Below the hang"
+    },
+    {
+      "source_line": 271,
+      "text": "/ threshold (possibly zero) when the frame budget alone triggered the"
+    },
+    {
+      "source_line": 272,
+      "text": "/ incident."
+    },
+    {
+      "source_line": 274,
+      "text": "/ For presentation-sealed incidents, how long the submitted frame had"
+    },
+    {
+      "source_line": 275,
+      "text": "/ been dirty, in milliseconds."
+    },
+    {
+      "source_line": 277,
+      "text": "/ What closed the incident: `\"present\"`, `\"frame_skipped\"`, `\"idle\"`, or"
+    },
+    {
+      "source_line": 278,
+      "text": "/ `\"power_transition\"`. This labels the boundary, not the hang's cause \u2014"
+    },
+    {
+      "source_line": 279,
+      "text": "/ the cause is the first contributor."
+    },
+    {
+      "source_line": 281,
+      "text": "/ Fraction of the active window the foreground spent working,"
+    },
+    {
+      "source_line": 282,
+      "text": "/ `0.0..=1.0`. Low values with a high `dirty_to_present_ms` indicate"
+    },
+    {
+      "source_line": 283,
+      "text": "/ throttling or scheduling delay rather than application work."
+    },
+    {
+      "source_line": 285,
+      "text": "/ Total events recorded in the interval (before the contributor cap)."
+    },
+    {
+      "source_line": 287,
+      "text": "/ Count of task polls below the journal's floor."
+    },
+    {
+      "source_line": 289,
+      "text": "/ Total duration of task polls below the journal's floor, in milliseconds."
+    },
+    {
+      "source_line": 291,
+      "text": "/ Events lost to caps or ring overwrites."
+    },
+    {
+      "source_line": 293,
+      "text": "/ Whether one or more journal entries were unavailable in the interval."
+    },
+    {
+      "source_line": 294,
+      "text": "/ Threshold-qualified contributors remain valid, but cumulative budget"
+    },
+    {
+      "source_line": 295,
+      "text": "/ conclusions and boundary attribution are not trusted across the gap."
+    },
+    {
+      "source_line": 297,
+      "text": "/ The incident's contributors (see [`HangIncident::contributors`]) in"
+    },
+    {
+      "source_line": 298,
+      "text": "/ start order. The cap keeps the longest ones; `stall_ms` is always"
+    },
+    {
+      "source_line": 299,
+      "text": "/ among them."
+    },
+    {
+      "source_line": 301,
+      "text": "/ Contributors elided by the cap."
+    },
+    {
+      "source_line": 305,
+      "text": "/ One hang contributor in serialized form."
+    },
+    {
+      "source_line": 306,
+      "text": "/"
+    },
+    {
+      "source_line": 307,
+      "text": "/ Foreground work nests: an input dispatch can synchronously draw a window,"
+    },
+    {
+      "source_line": 308,
+      "text": "/ a draw can poll a task. `depth` expresses that containment \u2014 a depth-1"
+    },
+    {
+      "source_line": 309,
+      "text": "/ event's time is already inside some depth-0 event's duration, so summing"
+    },
+    {
+      "source_line": 310,
+      "text": "/ sibling durations across depths double-counts."
+    },
+    {
+      "source_line": 314,
+      "text": "/ A foreground task poll."
+    },
+    {
+      "source_line": 316,
+      "text": "/ Where the task was spawned."
+    },
+    {
+      "source_line": 318,
+      "text": "/ When the poll started, in milliseconds since app startup."
+    },
+    {
+      "source_line": 320,
+      "text": "/ How long the poll blocked the foreground, in milliseconds."
+    },
+    {
+      "source_line": 322,
+      "text": "/ How many other events in the interval contain this one."
+    },
+    {
+      "source_line": 325,
+      "text": "/ An action handler."
+    },
+    {
+      "source_line": 327,
+      "text": "/ The action's name."
+    },
+    {
+      "source_line": 329,
+      "text": "/ When the handler started, in milliseconds since app startup."
+    },
+    {
+      "source_line": 331,
+      "text": "/ How long the handler ran, in milliseconds."
+    },
+    {
+      "source_line": 333,
+      "text": "/ How many other events in the interval contain this one."
+    },
+    {
+      "source_line": 336,
+      "text": "/ A platform input dispatch."
+    },
+    {
+      "source_line": 338,
+      "text": "/ The platform input variant dispatched, e.g. `\"key_down\"`."
+    },
+    {
+      "source_line": 339,
+      "text": "/ Named `input_kind` because `kind` is this enum's serde tag."
+    },
+    {
+      "source_line": 341,
+      "text": "/ When the dispatch started, in milliseconds since app startup."
+    },
+    {
+      "source_line": 343,
+      "text": "/ How long the dispatch ran, in milliseconds."
+    },
+    {
+      "source_line": 345,
+      "text": "/ Whether handling the input invalidated a window."
+    },
+    {
+      "source_line": 347,
+      "text": "/ How many other events in the interval contain this one."
+    },
+    {
+      "source_line": 350,
+      "text": "/ A window draw."
+    },
+    {
+      "source_line": 352,
+      "text": "/ The window that was drawn."
+    },
+    {
+      "source_line": 354,
+      "text": "/ When the draw started, in milliseconds since app startup."
+    },
+    {
+      "source_line": 356,
+      "text": "/ How long the draw took, in milliseconds."
+    },
+    {
+      "source_line": 358,
+      "text": "/ Time from the frame's first invalidation to the end of its draw,"
+    },
+    {
+      "source_line": 359,
+      "text": "/ in milliseconds."
+    },
+    {
+      "source_line": 361,
+      "text": "/ Invalidations coalesced into the frame."
+    },
+    {
+      "source_line": 363,
+      "text": "/ Time spent rendering views and requesting layout, in milliseconds."
+    },
+    {
+      "source_line": 365,
+      "text": "/ Time spent computing layout and prepainting, in milliseconds."
+    },
+    {
+      "source_line": 367,
+      "text": "/ Time spent painting, in milliseconds."
+    },
+    {
+      "source_line": 369,
+      "text": "/ How many other events in the interval contain this one."
+    },
+    {
+      "source_line": 372,
+      "text": "/ One phase of drawing a view whose own work took at least"
+    },
+    {
+      "source_line": 373,
+      "text": "/ [`crate::profiler::VIEW_TIMING_FLOOR`]."
+    },
+    {
+      "source_line": 375,
+      "text": "/ The view's type name."
+    },
+    {
+      "source_line": 377,
+      "text": "/ The draw phase: `\"request_layout\"`, `\"prepaint\"`, or `\"paint\"`."
+    },
+    {
+      "source_line": 379,
+      "text": "/ When the phase started, in milliseconds since app startup."
+    },
+    {
+      "source_line": 381,
+      "text": "/ How long the phase took, including nested views, in milliseconds."
+    },
+    {
+      "source_line": 383,
+      "text": "/ How long the phase took excluding nested views, in milliseconds."
+    },
+    {
+      "source_line": 385,
+      "text": "/ How many other events in the interval contain this one."
+    },
+    {
+      "source_line": 388,
+      "text": "/ Work spent submitting a frame to the platform."
+    },
+    {
+      "source_line": 390,
+      "text": "/ The window whose frame was submitted."
+    },
+    {
+      "source_line": 392,
+      "text": "/ When submission began, in milliseconds since app startup."
+    },
+    {
+      "source_line": 394,
+      "text": "/ How long platform submission took, in milliseconds."
+    },
+    {
+      "source_line": 396,
+      "text": "/ How many other events in the interval contain this one."
+    },
+    {
+      "source_line": 401,
+      "text": "/ Milliseconds with microsecond precision: keeps `dbg!`/JSON output short"
+    },
+    {
+      "source_line": 402,
+      "text": "/ (`115.954` rather than `115.95400000000001` or `115954`)."
+    },
+    {
+      "source_line": 408,
+      "text": "/ Converts an incident, keeping at most `max_contributors` contributors."
+    },
+    {
+      "source_line": 409,
+      "text": "/ `first_present_at` is the end of the first observed newly drawn frame's"
+    },
+    {
+      "source_line": 410,
+      "text": "/ platform submission (typically [`HangDetector::first_present_at`]);"
+    },
+    {
+      "source_line": 411,
+      "text": "/ incidents whose active window begins before it are tagged `\"startup\"`."
+    },
+    {
+      "source_line": 488,
+      "text": "/ How many events in `events` strictly contain `event`'s span. Events with"
+    },
+    {
+      "source_line": 489,
+      "text": "/ identical spans don't count as containing each other, so `event`'s own"
+    },
+    {
+      "source_line": 490,
+      "text": "/ presence in `events` contributes nothing."
+    },
+    {
+      "source_line": 553,
+      "text": " The sealer folds these out of snapshot events; a contributor"
+    },
+    {
+      "source_line": 554,
+      "text": " can therefore never be one, but serialize defensively as an"
+    },
+    {
+      "source_line": 555,
+      "text": " unnamed poll spanning the flush rather than panicking."
+    },
+    {
+      "source_line": 572,
+      "text": "/ The incident's reporting window: from its earliest cause \u2014 the"
+    },
+    {
+      "source_line": 573,
+      "text": "/ sealing frame's first invalidation, or the earliest contributor's"
+    },
+    {
+      "source_line": 574,
+      "text": "/ start when no repaint was pending \u2014 to the seal. This trims"
+    },
+    {
+      "source_line": 575,
+      "text": "/ foreground-idle time between the previous frame and the cause, and"
+    },
+    {
+      "source_line": 576,
+      "text": "/ may begin before the underlying snapshot when a contributor was"
+    },
+    {
+      "source_line": 577,
+      "text": "/ already running at the previous seal."
+    },
+    {
+      "source_line": 594,
+      "text": "/ Returns an incident when the snapshot contains an event that blocked"
+    },
+    {
+      "source_line": 595,
+      "text": "/ the foreground for `threshold` or longer; otherwise when the interval"
+    },
+    {
+      "source_line": 596,
+      "text": "/ presented a late frame, unless the journal lost events; otherwise, when"
+    },
+    {
+      "source_line": 597,
+      "text": "/ no presented frame's work could be measured, when an event blocked the"
+    },
+    {
+      "source_line": 598,
+      "text": "/ foreground for `frame_budget` or longer. See [`HangTrigger`]."
+    }
+  ],
+  "validation": {
+    "compiler_version": "V 0.5.2 94e0969",
+    "compiler_revision": "94e0969dbedad6922644123ceaf18ee55919e719",
+    "ownership_required": true,
+    "status": "passed",
+    "production_shared_library": true,
+    "behavior_groups": 6,
+    "address_sanitizer": true,
+    "undefined_behavior_sanitizer": true,
+    "leak_detection": false
+  }
+}
