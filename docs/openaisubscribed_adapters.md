@@ -108,13 +108,19 @@ allocations relative to Rust moves while preserving values and lifetime rules.
 
 ## Validation
 
-The source audit checks 47 function mappings and all 63 comment entries. Eleven
+The source audit checks 47 function mappings and all 63 comment entries. Twelve
 behavior groups cover models/request filtering, headers/form encoding, stable
 catalog ordering, strict JWT decoding/claim precedence, PKCE/callback state,
 refresh status classification, load generations, shared refresh completion,
 sign-out races, persistence/fatal/transient failures, cancellation boundaries,
 background catalog timeouts and stale results, compaction collection, missing
-adapters, and shared future results surviving entity destruction.
+adapters, and shared future results surviving entity destruction. Exact release counters
+verify that both completed and pending retained tasks release one native operation
+when State closes and both captured services when the final waiter closes.
+Custom destructors release the actual Arc fields and owned array fields directly;
+completed/cancelled coroutine frames close idempotently. This avoids the current
+compiler cloning a field projection passed to `drop_owned` instead of destroying
+its original allocation. Immutable strings are freed only by their real owner.
 
 All-declaration native validation uses unmodified V 0.5.2 revision
 `369a19248be1d70ae9f36d0c5473496f9df6024f`, with

@@ -490,3 +490,65 @@ fn fixture_mono_clock() u64 { return 0 }
 fn fixture_mono_wait() u64 { return 5001 }
 
 fn fixture_mono_timeout() u64 { return 65002 }
+
+#include "@VMODROOT/openaisubscribed/lifetime_counters.h"
+
+fn C.zed_v_openaisubscribed_count_reset()
+fn C.zed_v_openaisubscribed_count_release(int)
+fn C.zed_v_openaisubscribed_count_get(int) int
+
+fn release_scope_service(resource &ServiceResource) {
+	assert resource.fixture == 'service'
+	unsafe { C.zed_v_openaisubscribed_count_release(0) }
+}
+
+fn release_scope_operation(resource &Resource) {
+	assert resource.fixture == 'operation' || resource.fixture == 'pending'
+	unsafe { C.zed_v_openaisubscribed_count_release(1) }
+}
+
+fn release_scope_build(request HttpRequest) !HttpRequest { return request }
+
+fn release_scope_begin(_ &ServiceResource, _ OperationRequest) !Operation {
+	return new_operation(Resource{ fixture: 'operation'.to_owned(), release: release_scope_operation, poll: release_scope_poll })
+}
+
+fn release_scope_pending(_ &ServiceResource, _ OperationRequest) !Operation {
+	return new_operation(Resource{ fixture: 'pending'.to_owned(), release: release_scope_operation, poll: release_scope_poll })
+}
+
+fn release_scope_poll(resource &Resource, _ int) OperationValue {
+	return OperationValue{ status: if resource.fixture == 'pending' { .pending } else { .ready } }
+}
+
+fn release_scope_retained_task(pending bool) SharedTask {
+	client := new_client(ServiceResource{ fixture: 'service'.to_owned(), release: release_scope_service }, release_scope_build, release_scope_begin)
+	provider := new_credentials_provider(ServiceResource{ fixture: 'service'.to_owned(), release: release_scope_service }, if pending {
+		release_scope_pending
+	} else {
+		release_scope_begin
+	})
+	mut state := new_state(client, provider)
+	task := state.load_task() or { panic('initial load task') }
+	state.poll(&Host{})
+	return task
+}
+
+fn release_scope_task(pending bool) {
+	task := release_scope_retained_task(pending)
+	result := task.result() or { panic('completed or entity-dropped result') }
+	assert result.failed == pending
+	assert unsafe { C.zed_v_openaisubscribed_count_get(0) } == 0
+	assert unsafe { C.zed_v_openaisubscribed_count_get(1) } == 1
+}
+
+fn test_exact_service_and_operation_release_after_retained_task() {
+	unsafe { C.zed_v_openaisubscribed_count_reset() }
+	release_scope_task(false)
+	assert unsafe { C.zed_v_openaisubscribed_count_get(0) } == 2
+	assert unsafe { C.zed_v_openaisubscribed_count_get(1) } == 1
+	unsafe { C.zed_v_openaisubscribed_count_reset() }
+	release_scope_task(true)
+	assert unsafe { C.zed_v_openaisubscribed_count_get(0) } == 2
+	assert unsafe { C.zed_v_openaisubscribed_count_get(1) } == 1
+}

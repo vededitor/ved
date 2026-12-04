@@ -1,0 +1,8 @@
+module main
+import llamacpp
+fn main(){
+	name:='model'
+	request:=llamacpp.LanguageModelRequest{stop:['owned'.to_owned()]}
+	_=llamacpp.build_llama_cpp_request(&name,false,llamacpp.LiveCapabilities{},request) or {panic(err)}
+	println(request.stop) // expected-error: use of moved value
+}

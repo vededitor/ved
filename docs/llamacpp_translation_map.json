@@ -1,0 +1,943 @@
+{
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "09f4824619b0f07447b65ae580fcdbbd26e3d26c",
+  "rank": 118,
+  "source_path": "crates/language_models/src/provider/llama_cpp.rs",
+  "functions": [
+    {
+      "rust_owner": "impl State",
+      "rust_name": "is_authenticated",
+      "source_line": 87,
+      "end_line": 89,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/state.v",
+      "v_symbol": "is_authenticated",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "set_api_key",
+      "source_line": 91,
+      "end_line": 113,
+      "test_only": false,
+      "body_comments": [
+        "// Drop the event stream so it reconnects with the new key (re-fetch",
+        "// below restarts it)."
+      ],
+      "v_file": "llamacpp/state.v",
+      "v_symbol": "set_api_key",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "authenticate",
+      "source_line": 115,
+      "end_line": 156,
+      "test_only": false,
+      "body_comments": [
+        "// A refused connection means the server isn't running yet, not an error."
+      ],
+      "v_file": "llamacpp/state.v",
+      "v_symbol": "authenticate",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "fetch_models",
+      "source_line": 158,
+      "end_line": 255,
+      "test_only": false,
+      "body_comments": [
+        "// Models the server reports as loading, used below to prune stale",
+        "// progress labels by reconciling against the live listing (a preempted",
+        "// load or missed SSE event can skip the terminal event).",
+        "// Router mode: metadata comes from `/v1/models`. We probe",
+        "// `/props` only for loaded models so listing never triggers a",
+        "// load; unloaded models use the listing's hints and overrides.",
+        "// Single-model mode: one `/props` call describes the loaded model.",
+        "// Drop progress labels for models no longer loading, so a stale",
+        "// \"Loading \u2026\" can't stick after a preempted load or missed event.",
+        "// Router mode loads models on demand: subscribe so capabilities",
+        "// self-correct as they load/unload. Start it once (events trigger",
+        "// re-discovery, not a re-spawn); single-model mode needs no stream."
+      ],
+      "v_file": "llamacpp/state.v",
+      "v_symbol": "fetch_models",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "start_model_event_stream",
+      "source_line": 257,
+      "end_line": 338,
+      "test_only": false,
+      "body_comments": [
+        "// Loading-progress tick: record it for the selector (no",
+        "// re-discovery). `cx.notify()` drives `ProviderStateChanged`.",
+        "// Terminal load/unload (or list change): drop the",
+        "// progress label and re-discover to refresh capabilities.",
+        "// Endpoint missing (older build) or connection failed; retry after a backoff."
+      ],
+      "v_file": "llamacpp/state.v",
+      "v_symbol": "start_model_event_stream",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "start_fetch_models",
+      "source_line": 340,
+      "end_line": 363,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/state.v",
+      "v_symbol": "start_fetch_models",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "restart_fetch_models_task",
+      "source_line": 365,
+      "end_line": 369,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/state.v",
+      "v_symbol": "restart_fetch_models_task",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LiveCapabilities",
+      "rust_name": "of",
+      "source_line": 384,
+      "end_line": 390,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/types.v",
+      "v_symbol": "live_capabilities_of",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_recover",
+      "source_line": 400,
+      "end_line": 404,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/cells.v",
+      "v_symbol": "read_recover",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_recover",
+      "source_line": 406,
+      "end_line": 410,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/cells.v",
+      "v_symbol": "write_recover",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compute_effective_models",
+      "source_line": 412,
+      "end_line": 434,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/models_requests.v",
+      "v_symbol": "compute_effective_models",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sync_capability_cells",
+      "source_line": 436,
+      "end_line": 443,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/models_requests.v",
+      "v_symbol": "sync_capability_cells",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "model_from_entry",
+      "source_line": 445,
+      "end_line": 471,
+      "test_only": false,
+      "body_comments": [
+        "// Trust `/props` when present. Without it, assume tools for an unloaded model",
+        "// (re-discovery corrects on load) but not for a loaded model whose probe failed."
+      ],
+      "v_file": "llamacpp/models_requests.v",
+      "v_symbol": "model_from_entry",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "display_name_for",
+      "source_line": 473,
+      "end_line": 477,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/models_requests.v",
+      "v_symbol": "display_name_for",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "telemetry_id_for",
+      "source_line": 479,
+      "end_line": 481,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/models_requests.v",
+      "v_symbol": "telemetry_id_for",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LlamaCppLanguageModelProvider",
+      "rust_name": "new",
+      "source_line": 484,
+      "end_line": 550,
+      "test_only": false,
+      "body_comments": [
+        "// Drop the event stream so it reconnects against",
+        "// the new URL (re-auth below restarts it).",
+        "// Discover eagerly so a running server is picked up without opening settings."
+      ],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "new_provider",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LlamaCppLanguageModelProvider",
+      "rust_name": "settings",
+      "source_line": 552,
+      "end_line": 554,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "settings",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LlamaCppLanguageModelProvider",
+      "rust_name": "api_url",
+      "source_line": 556,
+      "end_line": 563,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "api_url",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LlamaCppLanguageModelProvider",
+      "rust_name": "has_custom_url",
+      "source_line": 565,
+      "end_line": 567,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "has_custom_url",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LlamaCppLanguageModelProvider",
+      "rust_name": "llama_cpp_models",
+      "source_line": 569,
+      "end_line": 575,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "llama_cpp_models",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LlamaCppLanguageModelProvider",
+      "rust_name": "capabilities",
+      "source_line": 577,
+      "end_line": 583,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "capabilities",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LlamaCppLanguageModelProvider",
+      "rust_name": "create_language_model",
+      "source_line": 585,
+      "end_line": 617,
+      "test_only": false,
+      "body_comments": [
+        "// Surface load progress in the display name so it shows wherever the",
+        "// model is named, without provider-agnostic UI changes. The agent",
+        "// rebuilds the name on `ProviderStateChanged`, which our ticks emit."
+      ],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "create_language_model",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LlamaCppLanguageModelProvider",
+      "rust_name": "config",
+      "source_line": 619,
+      "end_line": 632,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "config",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LlamaCppLanguageModelProvider",
+      "rust_name": "stream_llama_cpp_request",
+      "source_line": 634,
+      "end_line": 665,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "stream_llama_cpp_request",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LanguageModelProviderState for LlamaCppLanguageModelProvider",
+      "rust_name": "observable_entity",
+      "source_line": 671,
+      "end_line": 673,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "observable_entity",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for LlamaCppLanguageModelProvider",
+      "rust_name": "id",
+      "source_line": 677,
+      "end_line": 679,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "id",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for LlamaCppLanguageModelProvider",
+      "rust_name": "name",
+      "source_line": 681,
+      "end_line": 683,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "name",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for LlamaCppLanguageModelProvider",
+      "rust_name": "icon",
+      "source_line": 685,
+      "end_line": 687,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "icon",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for LlamaCppLanguageModelProvider",
+      "rust_name": "default_model",
+      "source_line": 689,
+      "end_line": 693,
+      "test_only": false,
+      "body_comments": [
+        "// No default model: in router mode it could trigger an expensive load of",
+        "// an unloaded model on a constrained machine."
+      ],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "default_model",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for LlamaCppLanguageModelProvider",
+      "rust_name": "default_fast_model",
+      "source_line": 695,
+      "end_line": 698,
+      "test_only": false,
+      "body_comments": [
+        "// See explanation for default_model."
+      ],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "default_fast_model",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for LlamaCppLanguageModelProvider",
+      "rust_name": "provided_models",
+      "source_line": 700,
+      "end_line": 711,
+      "test_only": false,
+      "body_comments": [
+        "// Refresh the shared capability map so open conversations pick up settings changes."
+      ],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "provided_models",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for LlamaCppLanguageModelProvider",
+      "rust_name": "is_authenticated",
+      "source_line": 713,
+      "end_line": 715,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "is_authenticated",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for LlamaCppLanguageModelProvider",
+      "rust_name": "authenticate",
+      "source_line": 717,
+      "end_line": 719,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "authenticate",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for LlamaCppLanguageModelProvider",
+      "rust_name": "refresh_models",
+      "source_line": 721,
+      "end_line": 724,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "refresh_models",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for LlamaCppLanguageModelProvider",
+      "rust_name": "settings_view",
+      "source_line": 726,
+      "end_line": 737,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "settings_view",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl LanguageModelClient for LlamaCppLanguageModelProvider",
+      "rust_name": "stream_completion",
+      "source_line": 741,
+      "end_line": 768,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/provider.v",
+      "v_symbol": "stream_completion",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_llama_cpp_request",
+      "source_line": 771,
+      "end_line": 950,
+      "test_only": false,
+      "body_comments": [
+        "// Only send `tool_choice` with actual tools; some OpenAI-compatible servers",
+        "// reject it otherwise.",
+        "// Without an explicit limit, preserve the server's `n_predict` default.",
+        "// llama.cpp models often ship recommended sampler settings, so override",
+        "// temperature only when the request sets one."
+      ],
+      "v_file": "llamacpp/models_requests.v",
+      "v_symbol": "build_llama_cpp_request",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "add_message_content_part",
+      "source_line": 952,
+      "end_line": 990,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/models_requests.v",
+      "v_symbol": "add_message_content_part",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "append_reasoning_content",
+      "source_line": 992,
+      "end_line": 1000,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/models_requests.v",
+      "v_symbol": "append_reasoning_content",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "merge_settings_into_models",
+      "source_line": 1002,
+      "end_line": 1038,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/models_requests.v",
+      "v_symbol": "merge_settings_into_models",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "new",
+      "source_line": 1048,
+      "end_line": 1077,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "new_configuration_view",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "retry_connection",
+      "source_line": 1079,
+      "end_line": 1094,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "retry_connection",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "save_api_key",
+      "source_line": 1096,
+      "end_line": 1113,
+      "test_only": false,
+      "body_comments": [
+        "// A URL change can cause the editor to be shown again."
+      ],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "save_api_key",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "reset_api_key",
+      "source_line": 1115,
+      "end_line": 1128,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "reset_api_key",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "save_api_url",
+      "source_line": 1130,
+      "end_line": 1144,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "save_api_url",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "reset_api_url",
+      "source_line": 1146,
+      "end_line": 1160,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "reset_api_url",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "save_context_window",
+      "source_line": 1162,
+      "end_line": 1194,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "save_context_window",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "reset_context_window",
+      "source_line": 1196,
+      "end_line": 1210,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "reset_context_window",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "render_instructions",
+      "source_line": 1212,
+      "end_line": 1251,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "render_instructions",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "render_api_key_editor",
+      "source_line": 1253,
+      "end_line": 1288,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "render_api_key_editor",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "render_context_window_editor",
+      "source_line": 1290,
+      "end_line": 1337,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "render_context_window_editor",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "render_api_url_editor",
+      "source_line": 1339,
+      "end_line": 1375,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "render_api_url_editor",
+      "status": "translated"
+    },
+    {
+      "rust_owner": "impl Render for ConfigurationView",
+      "rust_name": "render",
+      "source_line": 1379,
+      "end_line": 1499,
+      "test_only": false,
+      "body_comments": [],
+      "v_file": "llamacpp/view.v",
+      "v_symbol": "render",
+      "status": "translated"
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// How long to wait before reconnecting to `/models/sse` after the stream ends.",
+      "line": 44
+    },
+    {
+      "text": "/// Context length assumed for an unloaded router model (it can't be probed",
+      "line": 47
+    },
+    {
+      "text": "/// without loading it). Generous so early messages work; re-discovery refines",
+      "line": 48
+    },
+    {
+      "text": "/// it once the model loads.",
+      "line": 49
+    },
+    {
+      "text": "/// Live capabilities shared with [`State`] (see [`LiveCapabilities`]).",
+      "line": 64
+    },
+    {
+      "text": "/// Live model-load progress shared with [`State`] (see [`LoadingProgress`]).",
+      "line": 66
+    },
+    {
+      "text": "/// Router-mode task on `/models/sse`; re-runs discovery as models load/unload.",
+      "line": 78
+    },
+    {
+      "text": "/// Same `Arc` as the provider's; re-discovery keeps these cells in sync.",
+      "line": 80
+    },
+    {
+      "text": "/// Same `Arc` as the provider's; the event stream updates it as a model loads.",
+      "line": 82
+    },
+    {
+      "text": "// Drop the event stream so it reconnects with the new key (re-fetch",
+      "line": 103
+    },
+    {
+      "text": "// below restarts it).",
+      "line": 104
+    },
+    {
+      "text": "// A refused connection means the server isn't running yet, not an error.",
+      "line": 140
+    },
+    {
+      "text": "// Models the server reports as loading, used below to prune stale",
+      "line": 176
+    },
+    {
+      "text": "// progress labels by reconciling against the live listing (a preempted",
+      "line": 177
+    },
+    {
+      "text": "// load or missed SSE event can skip the terminal event).",
+      "line": 178
+    },
+    {
+      "text": "// Router mode: metadata comes from `/v1/models`. We probe",
+      "line": 186
+    },
+    {
+      "text": "// `/props` only for loaded models so listing never triggers a",
+      "line": 187
+    },
+    {
+      "text": "// load; unloaded models use the listing's hints and overrides.",
+      "line": 188
+    },
+    {
+      "text": "// Single-model mode: one `/props` call describes the loaded model.",
+      "line": 216
+    },
+    {
+      "text": "// Drop progress labels for models no longer loading, so a stale",
+      "line": 239
+    },
+    {
+      "text": "// \"Loading \u2026\" can't stick after a preempted load or missed event.",
+      "line": 240
+    },
+    {
+      "text": "// Router mode loads models on demand: subscribe so capabilities",
+      "line": 242
+    },
+    {
+      "text": "// self-correct as they load/unload. Start it once (events trigger",
+      "line": 243
+    },
+    {
+      "text": "// re-discovery, not a re-spawn); single-model mode needs no stream.",
+      "line": 244
+    },
+    {
+      "text": "/// Subscribes to `/models/sse` and re-runs discovery as models load, unload,",
+      "line": 257
+    },
+    {
+      "text": "/// or the list changes, so capabilities stay current. Reconnects if the stream",
+      "line": 258
+    },
+    {
+      "text": "/// drops; on builds without `/models/sse` the refresh is simply skipped.",
+      "line": 259
+    },
+    {
+      "text": "// Loading-progress tick: record it for the selector (no",
+      "line": 295
+    },
+    {
+      "text": "// re-discovery). `cx.notify()` drives `ProviderStateChanged`.",
+      "line": 296
+    },
+    {
+      "text": "// Terminal load/unload (or list change): drop the",
+      "line": 314
+    },
+    {
+      "text": "// progress label and re-discover to refresh capabilities.",
+      "line": 315
+    },
+    {
+      "text": "// Endpoint missing (older build) or connection failed; retry after a backoff.",
+      "line": 327
+    },
+    {
+      "text": "/// Capabilities that only become known once a router model loads. Re-discovery",
+      "line": 372
+    },
+    {
+      "text": "/// updates them in a shared map, which each request reads when it is bound, so",
+      "line": 373
+    },
+    {
+      "text": "/// a request uses the model's real values as soon as it has loaded. Image",
+      "line": 374
+    },
+    {
+      "text": "/// support is available from `/v1/models` hints, so it is not tracked here.",
+      "line": 375
+    },
+    {
+      "text": "/// Live capabilities keyed by model name, shared by the provider and its state.",
+      "line": 393
+    },
+    {
+      "text": "/// Model name \u2192 load-status label (e.g. `\"Loading weights 42%\"`) while a router",
+      "line": 396
+    },
+    {
+      "text": "/// model loads, shared so the model selector can show progress. Absent once loaded.",
+      "line": 397
+    },
+    {
+      "text": "/// Locks for reading, recovering instead of panicking on a poisoned lock. The",
+      "line": 400
+    },
+    {
+      "text": "/// critical sections are infallible map ops, so poisoning is unreachable anyway.",
+      "line": 401
+    },
+    {
+      "text": "/// Locks for writing; see [`read_recover`].",
+      "line": 406
+    },
+    {
+      "text": "/// The exact set of models `provided_models` exposes: discovery merged with the",
+      "line": 412
+    },
+    {
+      "text": "/// `available_models` and `context_window` overrides. Shared with re-discovery.",
+      "line": 413
+    },
+    {
+      "text": "/// Updates the shared capability map from the effective models, so requests",
+      "line": 436
+    },
+    {
+      "text": "/// for a model held by an open conversation observe the new values.",
+      "line": 437
+    },
+    {
+      "text": "/// Builds a model from a `/v1/models` entry, refined by `/props` when the model",
+      "line": 445
+    },
+    {
+      "text": "/// is loaded. An unloaded router model can't be probed, so we assume optimistic",
+      "line": 446
+    },
+    {
+      "text": "/// capabilities and let re-discovery refine them on load.",
+      "line": 447
+    },
+    {
+      "text": "// Trust `/props` when present. Without it, assume tools for an unloaded model",
+      "line": 454
+    },
+    {
+      "text": "// (re-discovery corrects on load) but not for a loaded model whose probe failed.",
+      "line": 455
+    },
+    {
+      "text": "/// Friendly display name from a model id, which is often a `.gguf` file path.",
+      "line": 473
+    },
+    {
+      "text": "// Drop the event stream so it reconnects against",
+      "line": 516
+    },
+    {
+      "text": "// the new URL (re-auth below restarts it).",
+      "line": 517
+    },
+    {
+      "text": "// Discover eagerly so a running server is picked up without opening settings.",
+      "line": 546
+    },
+    {
+      "text": "/// Every model this provider offers, keyed by id; see [`compute_effective_models`].",
+      "line": 569
+    },
+    {
+      "text": "/// The model's live capabilities, or `model`'s own if the map lacks it.",
+      "line": 577
+    },
+    {
+      "text": "// Surface load progress in the display name so it shows wherever the",
+      "line": 592
+    },
+    {
+      "text": "// model is named, without provider-agnostic UI changes. The agent",
+      "line": 593
+    },
+    {
+      "text": "// rebuilds the name on `ProviderStateChanged`, which our ticks emit.",
+      "line": 594
+    },
+    {
+      "text": "/// The current configuration of `model` and its live capabilities, if",
+      "line": 619
+    },
+    {
+      "text": "/// this provider still offers it.",
+      "line": 620
+    },
+    {
+      "text": "// No default model: in router mode it could trigger an expensive load of",
+      "line": 690
+    },
+    {
+      "text": "// an unloaded model on a constrained machine.",
+      "line": 691
+    },
+    {
+      "text": "// See explanation for default_model.",
+      "line": 696
+    },
+    {
+      "text": "// Refresh the shared capability map so open conversations pick up settings changes.",
+      "line": 703
+    },
+    {
+      "text": "// Only send `tool_choice` with actual tools; some OpenAI-compatible servers",
+      "line": 918
+    },
+    {
+      "text": "// reject it otherwise.",
+      "line": 919
+    },
+    {
+      "text": "// Without an explicit limit, preserve the server's `n_predict` default.",
+      "line": 934
+    },
+    {
+      "text": "// llama.cpp models often ship recommended sampler settings, so override",
+      "line": 941
+    },
+    {
+      "text": "// temperature only when the request sets one.",
+      "line": 942
+    },
+    {
+      "text": "// A URL change can cause the editor to be shown again.",
+      "line": 1102
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1501
+    }
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1502,
+      "end_line": 2292
+    }
+  ]
+}

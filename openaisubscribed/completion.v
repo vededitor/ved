@@ -66,7 +66,7 @@ fn no_stream_release(_ &StreamResource) {}
 
 pub fn (mut resource StreamResource) drop() {
 	resource.release(&resource)
-	drop_owned(resource.fixture)
+	unsafe { resource.fixture.free() }
 }
 
 fn unavailable_ready(_ &StreamResource, _ int) OpeningPoll {

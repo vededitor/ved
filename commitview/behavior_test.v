@@ -3,6 +3,46 @@ module commitview
 
 import sync.arc
 
+struct SharedReleaseCount {
+mut:
+	released int
+}
+
+struct SharedReleaseProbe implements Owned, IClone, Drop {
+mut:
+	count arc.Arc[SharedReleaseCount]
+}
+
+fn (mut probe SharedReleaseProbe) drop() {
+	mut count := unsafe { probe.count.get() }
+	count.released++
+	probe.count.drop()
+}
+
+fn shared_payload_scope(count &arc.Arc[SharedReleaseCount]) {
+	mut first := share(SharedReleaseProbe{ count: count.clone() })
+	mut retained := first.clone()
+	assert first.inner.strong_count() == 2
+	first.drop()
+	assert count.get().released == 0
+	assert retained.inner.strong_count() == 1
+	retained.drop()
+}
+
+fn test_shared_payload_releases_once_after_last_owner() {
+	count := arc.new(SharedReleaseCount{})
+	shared_payload_scope(&count)
+	assert count.get().released == 1
+	assert count.strong_count() == 1
+	mut original := share(Repository{ id: 2 })
+	mut retained := original.clone()
+	original.replace(Repository{ id: 3 })
+	assert retained.snapshot().id == 3
+	original.drop()
+	assert retained.snapshot().id == 3
+	retained.drop()
+}
+
 fn fixture_project() Project {
 	return Project{
 		id:                  1

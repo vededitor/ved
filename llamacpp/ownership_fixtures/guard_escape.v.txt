@@ -1,0 +1,8 @@
+module main
+import llamacpp
+fn escape() &map[string]int {
+	cell:=llamacpp.shared_cell({'owned'.to_owned():1})
+	guard:=llamacpp.read_recover(&cell)
+	return guard.get() // expected-error: cannot return a reference to local storage
+}
+fn main(){_=escape()}

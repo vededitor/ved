@@ -1,0 +1,12 @@
+module main
+import llamacpp
+fn retained() llamacpp.SharedCell[map[string]int]{cell:=llamacpp.shared_cell({'owned'.to_owned():1});return cell.clone()}
+fn main(){
+	name:='model'
+	request:=llamacpp.LanguageModelRequest{stop:['owned'.to_owned()]}
+	_=llamacpp.build_llama_cpp_request(&name,false,llamacpp.LiveCapabilities{},request.clone()) or {panic(err)}
+	assert request.stop==['owned']
+	cell:=retained()
+	guard:=llamacpp.read_recover(&cell)
+	assert (*guard.get())['owned']==1
+}

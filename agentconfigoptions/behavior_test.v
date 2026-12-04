@@ -1,6 +1,7 @@
 // vtest vflags: -ownership
 module agentconfigoptions
 
+import strconv
 import sync.arc
 
 fn choices(id string, category Category, values []string, current string) SessionConfigOption {
@@ -57,13 +58,27 @@ fn test_toolbar_partition_and_read_only_order() {
 }
 
 fn test_favorites_groups_and_stale_values() {
-	option := SessionConfigOption{ config_id: 'grouped', kind: .select, options: SelectOptions{ kind: .grouped, groups: [SelectGroup{ name: 'Group', options: [
-		SelectValue{ value: 'a', name: 'Alpha', description: 'long description' },
-		SelectValue{ value: 'b', name: 'Beta' },
-	] }] }, current_value: 'b' }
-	mut runtime := Runtime{ options: [option], favorites: {
-		'grouped': ['b']
-	} }
+	option := SessionConfigOption{
+		config_id:     'grouped'
+		kind:          .select
+		options:       SelectOptions{
+			kind:   .grouped
+			groups: [SelectGroup{
+				name:    'Group'
+				options: [
+					SelectValue{ value: 'a', name: 'Alpha', description: 'long description' },
+					SelectValue{ value: 'b', name: 'Beta' },
+				]
+			}]
+		}
+		current_value: 'b'
+	}
+	mut runtime := Runtime{
+		options:   [option]
+		favorites: {
+			'grouped': ['b']
+		}
+	}
 	mut picker := new_picker_delegate(fixture_backend(), 'grouped'.to_owned(), mut runtime)
 	assert picker.filtered_entries.len == 5
 	assert picker.filtered_entries[0].title == 'Favorites'
@@ -104,12 +119,15 @@ fn test_default_uses_authoritative_response_and_errors() {
 }
 
 fn test_cycle_selection_priority_and_boolean_fallback() {
-	mut runtime := Runtime{ options: [
-		SessionConfigOption{ config_id: 'boolean', category: .model, kind: .boolean },
-		choices('model', .model, ['a', 'b', 'c'], 'b'),
-	], favorites: {
-		'model': ['a', 'c']
-	} }
+	mut runtime := Runtime{
+		options:   [
+			SessionConfigOption{ config_id: 'boolean', category: .model, kind: .boolean },
+			choices('model', .model, ['a', 'b', 'c'], 'b'),
+		]
+		favorites: {
+			'model': ['a', 'c']
+		}
+	}
 	mut view := new_view(fixture_backend(), mut runtime)
 	id := 'model'
 	assert view.next_value_for_config(&id, true, &runtime)?.id == 'a'
@@ -123,12 +141,14 @@ fn test_cycle_selection_priority_and_boolean_fallback() {
 }
 
 fn test_rebuild_render_controls_and_live_overflow() {
-	mut runtime := Runtime{ options: [
-		SessionConfigOption{ config_id: 'speed', name: 'Fast', category: .speed, kind: .boolean },
-		choices('thought', .thought_level, ['low'], 'low'),
-		choices('model', .model, ['one'], 'one'),
-		choices('overflow', .other, ['x'], 'x'),
-	] }
+	mut runtime := Runtime{
+		options: [
+			SessionConfigOption{ config_id: 'speed', name: 'Fast', category: .speed, kind: .boolean },
+			choices('thought', .thought_level, ['low'], 'low'),
+			choices('model', .model, ['one'], 'one'),
+			choices('overflow', .other, ['x'], 'x'),
+		]
+	}
 	mut view := new_view(fixture_backend(), mut runtime)
 	assert view.response_controls(&runtime).len == 2
 	assert view.render_view(&runtime).children.len == 2
@@ -171,6 +191,16 @@ fn test_grapheme_truncation_and_missing_adapters() {
 	overflow := full + '👨‍👩‍👧‍👦'
 	assert truncate_value_name(&full) == full
 	assert truncate_value_name(&overflow) == full + '…'
+	// Unicode 17 additions were separate clusters under installed PCRE2 Unicode 16.
+	for mark in [rune(0x1add), rune(0x11b61)] {
+		prefix := 'x'.repeat(31) + 'a' + mark.str()
+		value := prefix + 'z'
+		assert truncate_value_name(&prefix) == prefix
+		assert truncate_value_name(&value) == prefix + '…'
+	}
+	// Preserve source-owned results after both complete and truncated inputs drop.
+	assert truncate_owned_label(full.clone()) == full
+	assert truncate_owned_label(overflow.clone()) == full + '…'
 	mut runtime := Runtime{}
 	if _ := set_config_option_and_default(backend(Backend{}), 'x'.to_owned(), ConfigValue{}, mut runtime) {
 		assert false
@@ -182,4 +212,32 @@ fn test_grapheme_truncation_and_missing_adapters() {
 	if _ := fuzzy_search_options(options, &query, &owner) {
 		assert false
 	}
+}
+
+fn truncate_owned_label(value string) string {
+	return truncate_value_name(&value)
+}
+
+fn test_pinned_unicode17_grapheme_vectors() {
+	// Independent expected boundaries from the exact dependency's official
+	// Unicode 17 TEST_SAME and extended-mode TEST_DIFF vectors.
+	fixture := $embed_file('unicode_data/grapheme_cases.txt').to_string()
+	mut count := 0
+	for record in fixture.split_into_lines() {
+		if record.len == 0 { continue }
+		parts := record.split('|')
+		mut text := ''.to_owned()
+		for codepoint in parts[0].split(' ') {
+			value := strconv.parse_uint(codepoint, 16, 32) or { panic(err) }
+			text += rune(value).str()
+		}
+		assert grapheme_prefix_end(&text, 0) == 0
+		endings := parts[1].split(' ')
+		for index, ending in endings {
+			assert grapheme_prefix_end(&text, index + 1) == ending.int(), record
+		}
+		assert grapheme_prefix_end(&text, endings.len + 1) == text.len, record
+		count++
+	}
+	assert count == 766
 }

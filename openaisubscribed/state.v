@@ -63,8 +63,9 @@ enum JobPhase {
 	fatal_delete
 }
 
-struct StateJob implements Owned {
+struct StateJob implements Owned, Drop {
 mut:
+	closed        bool
 	task          SharedTask
 	phase         JobPhase
 	generation    u64
@@ -117,21 +118,21 @@ mut:
 }
 
 pub fn (mut state State) drop() {
-	for job in state.jobs {
-		job.task.complete(TaskOutcome{ failed: true, error: 'GPUI State entity was dropped' })
+	for index in 0 .. state.jobs.len {
+		state.jobs[index].task.complete(TaskOutcome{ failed: true, error: 'GPUI State entity was dropped' })
 	}
-	drop_owned(state.credentials)
-	drop_owned(state.http_client)
-	drop_owned(state.credentials_provider)
-	drop_owned(state.client_version)
-	drop_owned(state.models)
-	drop_owned(state.sign_in_task)
-	drop_owned(state.refresh_tasks)
-	drop_owned(state.load_tasks)
-	drop_owned(state.auth_errors)
-	drop_owned(state.catalog_errors)
-	drop_owned(state.jobs)
-	drop_owned(state.detached)
+	state.credentials = []CodexCredentials{}
+	state.http_client.resource.drop()
+	state.credentials_provider.resource.drop()
+	unsafe { state.client_version.free() }
+	state.models = []ChatGptModel{}
+	state.sign_in_task = []SharedTask{}
+	state.refresh_tasks = []SharedTask{}
+	state.load_tasks = []SharedTask{}
+	state.auth_errors = []arc.Arc[string]{}
+	state.catalog_errors = []arc.Arc[string]{}
+	state.jobs = []StateJob{}
+	state.detached = map[u64]bool{}
 }
 
 pub fn new_state(client Client, provider CredentialsProvider) State {
@@ -262,10 +263,14 @@ pub fn (mut state State) poll(host &Host) {
 	mut pending := []StateJob{}
 	for _ in 0 .. count {
 		mut job := state.jobs.pop_left()
-		if job.task.capture.strong_count() == 1 && !state.detached[job.task.id()] { continue }
+		if job.task.capture.strong_count() == 1 && !state.detached[job.task.id()] {
+			job.drop()
+			continue
+		}
 		step := state.advance_job(mut job, host)
 		if step.done {
 			job.task.complete(step.outcome.clone())
+			job.drop()
 		} else {
 			pending << job
 		}
@@ -565,9 +570,9 @@ fn new_capture(id u64, kind TaskKind, client Client, provider CredentialsProvide
 
 fn (mut capture TaskCapture) drop() {
 	capture.mutex.destroy()
-	drop_owned(capture.client)
-	drop_owned(capture.credentials_provider)
-	drop_owned(capture.result)
+	capture.client.resource.drop()
+	capture.credentials_provider.resource.drop()
+	capture.result = []TaskOutcome{}
 }
 
 fn (task &SharedTask) complete(outcome TaskOutcome) {
@@ -594,4 +599,20 @@ fn (mut state State) cancel_unshared_jobs() {
 			state.jobs.delete(index)
 		}
 	}
+}
+
+// V's current ownership lowering can omit the cleanup of popped coroutine
+// frames. Explicit completion/cancellation closes this real owner idempotently.
+@[markused]
+fn (mut job StateJob) drop() {
+	if job.closed { return }
+	job.closed = true
+	job.task.capture.drop()
+	job.io = []Operation{}
+	job.tokens = []TokenJob{}
+	job.oauth = []OAuthJob{}
+	job.catalog = []CatalogJob{}
+	job.waiting = []SharedTask{}
+	job.credentials = []CodexCredentials{}
+	job.error = ''
 }

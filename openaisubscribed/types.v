@@ -24,15 +24,16 @@ pub:
 	access_token  string
 	refresh_token string
 	expires_at_ms u64
-	account_id    ?string
-	email_values  []string
+pub mut:
+	account_id   ?string
+	email_values []string
 }
 
 pub fn (mut credentials CodexCredentials) drop() {
-	drop_owned(credentials.access_token)
-	drop_owned(credentials.refresh_token)
-	drop_owned(credentials.account_id)
-	drop_owned(credentials.email_values)
+	unsafe { credentials.access_token.free() }
+	unsafe { credentials.refresh_token.free() }
+	credentials.account_id = none
+	credentials.email_values = []string{}
 }
 
 pub fn (credentials &CodexCredentials) is_expired(now u64) bool {
@@ -79,9 +80,9 @@ pub:
 }
 
 pub fn (mut model ChatGptModel) drop() {
-	drop_owned(model.identifier)
-	drop_owned(model.name)
-	drop_owned(model.efforts)
+	unsafe { model.identifier.free() }
+	unsafe { model.name.free() }
+	unsafe { model.efforts.free() }
 }
 
 pub enum ModelVisibility {
@@ -322,7 +323,7 @@ pub:
 
 pub fn (mut resource Resource) drop() {
 	resource.release(&resource)
-	drop_owned(resource.fixture)
+	unsafe { resource.fixture.free() }
 }
 
 fn no_resource_release(_ &Resource) {}
@@ -359,7 +360,7 @@ fn no_service_release(_ &ServiceResource) {}
 
 pub fn (mut resource ServiceResource) drop() {
 	resource.release(&resource)
-	drop_owned(resource.fixture)
+	unsafe { resource.fixture.free() }
 }
 
 pub struct Client implements IClone {
