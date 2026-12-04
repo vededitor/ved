@@ -4,7 +4,8 @@ module typescriptlang
 import json2
 
 fn fields(raw &string) map[string]string {
-	parsed := json2.decode[json2.Any](*raw, strict: false) or { return map[string]string{} }
+	cleaned := jsonc_clean(raw) or { return map[string]string{} }
+	parsed := json2.decode[json2.Any](cleaned, strict: true) or { return map[string]string{} }
 	mut values := map[string]string{}
 	if parsed is map[string]json2.Any {
 		for key, val in parsed { values[key] = json2.encode(val) }
@@ -36,7 +37,8 @@ fn manager(raw &string) Text {
 // Supplemental implementation of the sibling PackageJsonData constructor and
 // merge. These data-only operations are kept local until languages integrates.
 pub fn package_data(path &string, raw &string) !PackageData {
-	_ = json2.decode[map[string]json2.Any](*raw, strict: false)!
+	cleaned := jsonc_clean(raw)!
+	_ = json2.decode[map[string]json2.Any](cleaned, strict: true)!
 	values := fields(raw)
 	mut result := PackageData{}
 	mut engine := ''

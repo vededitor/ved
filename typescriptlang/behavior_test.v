@@ -77,7 +77,7 @@ fn test_context_cache_and_templates() {
 
 fn test_package_merge_and_framework_tasks() {
 	path := '/root/pkg/package.json'
-	raw := '{"devEngines":{"packageManager":[{"name":"unknown"},{"name":"bun@1"}]},"dependencies":{"vitest":"1","mocha":"1","jasmine":"1","@types/bun":"1"},"scripts":{"test":"ok"}}'
+	raw := '{/* package metadata */"devEngines":{"packageManager":[{"name":"unknown"},{"name":"bun@1"}]},"dependencies":{"vitest":"1","mocha":"1","jasmine":"1","@types/bun":"1"},"scripts":{"test":"ok",},}'
 	data := package_data(&path, &raw) or { panic(err) }
 	assert data.package_manager.value == 'bun'
 	mut tasks := []TaskTemplate{}

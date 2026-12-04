@@ -19,7 +19,8 @@ interior-mutability conversion is contained in `package_json_data`; all reads
 and writes hold the cell's mutex, and the final Arc owner explicitly destroys cached entries,
 the mutex, and its heap allocation. The initialized mutex stays at a stable
 address while the Arc moves between tasks. Cached data is cloned while the read lock remains held.
-Native I/O runs outside that lock. mtime matching, ancestor ordering, nearest
+Native I/O runs outside that lock. JSONC normalization retains quoted strings and supports comments/trailing commas.
+mtime matching, ancestor ordering, nearest
 package precedence, lexical script deduplication and lockfile fallback retain
 the Rust behavior. The synchronous host boundary executes the same operations
 in source order. The editor may schedule the consuming tasks on its executor;
