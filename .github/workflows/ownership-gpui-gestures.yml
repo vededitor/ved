@@ -1,0 +1,44 @@
+name: GPUI gestures ownership
+
+on:
+  push:
+    branches: [main, codex/port-109-gestures-20261204]
+    paths:
+      - 'gpuigestures/**'
+      - 'docs/gpui_gestures_*'
+      - 'scripts/*gpui_gestures*'
+      - 'scripts/audit_ranks_107_109.py'
+      - '.github/workflows/ownership-gpui-gestures.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: gpui-gestures-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned production source
+        run: |
+          mkdir -p build/upstream/crates/gpui/src
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/zed-industries/zed/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/gestures.rs -o build/upstream/crates/gpui/src/gestures.rs
+      - name: Audit every production body and source comment
+        run: python3 scripts/audit_ranks_107_109.py build/upstream --module gpuigestures
+      - name: Build latest unmodified upstream V
+        run: bash scripts/update_v.sh
+      - name: Compile and exercise gesture translation with ownership
+        run: bash scripts/validate_gpui_gestures.sh
+      - name: Preserve validation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpui-gestures-validation
+          path: build/gpui_gestures/

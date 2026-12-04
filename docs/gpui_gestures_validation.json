@@ -1,0 +1,95 @@
+{
+  "verified_at_utc": "2026-12-04T01:03:53.035453+00:00",
+  "method": "Local execution using latest unmodified upstream V after scratch storage recovered",
+  "compiler": {
+    "version": "V 0.5.2 bd8add2",
+    "revision": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+    "source_clean": true,
+    "refresh_command": "bash scripts/update_v.sh",
+    "patched": false
+  },
+  "source": {
+    "rank": 109,
+    "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "path": "crates/gpui/src/gestures.rs",
+    "git_blob": "665da3dd0e51ba3edef60e1ec0e22f5645c4fafc"
+  },
+  "audit": {
+    "command": "python3 scripts/audit_ranks_107_109.py ../upstream --module gpuigestures",
+    "exit_code": 0,
+    "production_bodies": 36,
+    "excluded_test_helpers": 2,
+    "production_comments": 221
+  },
+  "native_validation": {
+    "command": "V_COMPILER=/path/to/latest/v bash scripts/validate_gpui_gestures.sh",
+    "exit_code": 0,
+    "ownership_check": true,
+    "shared_library": true,
+    "all_functions_enabled": true,
+    "gc": "none",
+    "c_compiler": "gcc",
+    "behavior_groups": 21,
+    "behavior_tests": [
+      "test_scroll_axis_locks_unlocks_and_timeout_boundary",
+      "test_tap_slop_and_multi_tap_limits",
+      "test_pan_includes_slop_and_preserves_initial_axis",
+      "test_prediction_totals_converge_after_a_stopped_release",
+      "test_predictions_cannot_reverse_a_forward_or_stationary_touch",
+      "test_fling_overshoot_is_absorbed_and_ticking_finishes",
+      "test_caught_fling_chooses_its_own_axis_without_slop_or_tap",
+      "test_caught_fling_without_motion_does_not_tap",
+      "test_long_press_offer_claim_and_cancellation_match_touch_identity",
+      "test_unclaimed_long_press_can_tap_or_pan",
+      "test_claimed_drag_bypasses_scroll_and_emits_all_phases",
+      "test_unrelated_touches_cannot_resolve_pending_touch",
+      "test_velocity_tracks_acceleration_and_stops_after_a_gap",
+      "test_quadratic_degeneracy_and_two_sample_endpoint_fallback",
+      "test_both_physics_have_bounded_increasing_closed_form_curves",
+      "test_momentum_total_is_independent_of_tick_frequency",
+      "test_native_event_and_platform_defaults",
+      "test_cancelled_pan_and_drag_and_completed_long_press",
+      "test_unoffered_claims_and_declined_drag_keep_pending_choices",
+      "test_completed_id_cannot_claim_new_touch_and_timer_saturates",
+      "test_fling_speed_ceiling_and_axis_lock_apply_before_momentum"
+    ],
+    "ownership_negative_fixtures": 5,
+    "ownership_positive_fixtures": 1
+  },
+  "sanitizers": {
+    "address": true,
+    "undefined_behavior": true,
+    "exit_code": 0,
+    "diagnostics": [],
+    "leak_detection": false,
+    "leak_detection_reason": "V standard-library allocation lifetime is outside this port; no leak-freedom claim is made"
+  },
+  "artifacts": {
+    "libgpuigestures.so": {
+      "bytes": 1068336,
+      "sha256": "ebf5f5708e2003c70984711a20fe03a85b775a043cbda1d207ff9ca8c27065fe"
+    },
+    "behavior": {
+      "bytes": 1216368,
+      "sha256": "933ef7302e48f6e7adbdfecff0eef1a2243871be12f48f39d01a2813d2308fdc"
+    },
+    "behavior_sanitized": {
+      "bytes": 6919608,
+      "sha256": "c69db6b9e4e461c1e8d00a38255adf08b0ee32c1bf55709cd45f05e7fd12efb4"
+    }
+  },
+  "v_source_sha256": {
+    "gpuigestures/gestures_test.v": "84abc82e97dbd578c3e4833f51d27f24c55e7187c69990a047b6bd0b2747dc2a",
+    "gpuigestures/physics.v": "090bb58bdaf8a255a8539d89194b480991a46d82cb36588a70a65ce6f58e8d09",
+    "gpuigestures/recognizer.v": "808a73efd2e34b99800ae66f284effec1b406eddae2adf75e983e56bcd84f3bd",
+    "gpuigestures/scroll.v": "8d326542ea9097b6acfb611d3a8bf2ff7dd52e0073c67e10b36ec73f49579af5",
+    "gpuigestures/source_comments.v": "66064fc3dfaa64b69c15132c9bd6be5eaf7e4c8935c4be80053757111c3a0b2b",
+    "gpuigestures/types.v": "94316f8f8232b2fe0e35e14615f1e1885e9cd56d718fdd9bd6e30e099cd8b4a0",
+    "gpuigestures/velocity.v": "1308fd81597dee850b72eca9f9a24acfa7ac3ee70f24c474ac92507650ae84ea"
+  },
+  "limits": [
+    "Native GPUI window delivery, listeners, platform input and scheduler integration use the typed adapters described in gpui_gestures_adapters.md.",
+    "Times use V signed 64-bit nanoseconds; invalid or overflowing physics durations are rejected.",
+    "This validates the focused gesture module, not the complete Zed GUI."
+  ]
+}

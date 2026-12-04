@@ -1,0 +1,1252 @@
+{
+  "file": "crates/gpui/src/gestures.rs",
+  "production_last_line": 2331,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "dominant_axis",
+      "source_line": 24,
+      "end_line": 30,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "lock_delta_to_axis",
+      "source_line": 32,
+      "end_line": 37,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "movements_oppose",
+      "source_line": 39,
+      "end_line": 41,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OngoingScroll",
+      "rust_name": "filter",
+      "source_line": 51,
+      "end_line": 57,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OngoingScroll",
+      "rust_name": "filter_at",
+      "source_line": 59,
+      "end_line": 103,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for GestureTuning",
+      "rust_name": "default",
+      "source_line": 129,
+      "end_line": 138,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ScrollPhysics",
+      "rust_name": "ios",
+      "source_line": 172,
+      "end_line": 177,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ScrollPhysics",
+      "rust_name": "android",
+      "source_line": 179,
+      "end_line": 190,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ScrollPhysics",
+      "rust_name": "fling_duration",
+      "source_line": 192,
+      "end_line": 215,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ScrollPhysics",
+      "rust_name": "fling_distance",
+      "source_line": 217,
+      "end_line": 246,
+      "test_only": false,
+      "body_comments": [
+        "// ∫₀ᵗ v₀·kᵐˢ dms, with speed converted to pixels per",
+        "// millisecond."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "deceleration_rate",
+      "source_line": 263,
+      "end_line": 266,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "physical_coefficient",
+      "source_line": 297,
+      "end_line": 302,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "deceleration",
+      "source_line": 304,
+      "end_line": 309,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "distance_coefficient",
+      "source_line": 311,
+      "end_line": 325,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "bezier_time_and_position",
+      "source_line": 328,
+      "end_line": 335,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "spline_position_samples",
+      "source_line": 338,
+      "end_line": 340,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl InputEvent for TouchDragEvent",
+      "rust_name": "to_platform_input",
+      "source_line": 393,
+      "end_line": 395,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl InputEvent for BackGestureEvent",
+      "rust_name": "to_platform_input",
+      "source_line": 436,
+      "end_line": 438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for LongPressEvent",
+      "rust_name": "default",
+      "source_line": 455,
+      "end_line": 461,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl InputEvent for LongPressEvent",
+      "rust_name": "to_platform_input",
+      "source_line": 466,
+      "end_line": 468,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait PlatformGestures",
+      "rust_name": "tuning",
+      "source_line": 478,
+      "end_line": 481,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait PlatformGestures",
+      "rust_name": "native_recognizers",
+      "source_line": 483,
+      "end_line": 486,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TouchGestureRecognizer",
+      "rust_name": "new",
+      "source_line": 617,
+      "end_line": 624,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TouchGestureRecognizer",
+      "rust_name": "handle_event",
+      "source_line": 626,
+      "end_line": 631,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TouchGestureRecognizer",
+      "rust_name": "handle_event_at",
+      "source_line": 633,
+      "end_line": 941,
+      "test_only": false,
+      "body_comments": [
+        "// A touch that catches a fling is a drag from the",
+        "// first pixel: waiting out the slop would freeze the",
+        "// content mid-scroll and then jump. It can also never",
+        "// be a tap; releasing it just leaves the content",
+        "// stopped, as on Android and iOS. Which way it pans",
+        "// is its own to decide: a finger that stops a",
+        "// sideways fling and moves up scrolls up.",
+        "// Carry the full movement so far into the first scroll",
+        "// step: the content catches up to the finger instead",
+        "// of losing the slop distance.",
+        "// The first movement picks the axis; from here on this",
+        "// is an ordinary pan, so let the pan arm emit it.",
+        "// Prediction error must not reverse content while the raw",
+        "// touch still advances. Fall back to the raw position so a",
+        "// real finger reversal remains responsive.",
+        "// Never moved: the content it stopped stays where it is.",
+        "// The release deliberately contributes no velocity",
+        "// sample: it usually repeats the last movement's position",
+        "// with a later timestamp, which would dilute the",
+        "// estimate. But a release long after the last movement",
+        "// means the finger had already stopped, so nothing",
+        "// flings.",
+        "// Prediction may have left the content ahead of",
+        "// the raw release position. Emitting that",
+        "// correction here would visibly snap the content",
+        "// backwards just as the fling launches, so fold",
+        "// it into the fling instead: start the curve",
+        "// already advanced by the overshoot, keeping the",
+        "// total travel exact while staying monotonic."
+      ]
+    },
+    {
+      "rust_owner": "impl TouchGestureRecognizer",
+      "rust_name": "pending_long_press",
+      "source_line": 943,
+      "end_line": 954,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TouchGestureRecognizer",
+      "rust_name": "offer_long_press",
+      "source_line": 956,
+      "end_line": 974,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TouchGestureRecognizer",
+      "rust_name": "resolve_long_press",
+      "source_line": 976,
+      "end_line": 989,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TouchGestureRecognizer",
+      "rust_name": "offer_touch_drag",
+      "source_line": 991,
+      "end_line": 1009,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TouchGestureRecognizer",
+      "rust_name": "resolve_touch_drag",
+      "source_line": 1011,
+      "end_line": 1024,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TouchGestureRecognizer",
+      "rust_name": "has_momentum",
+      "source_line": 1026,
+      "end_line": 1028,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TouchGestureRecognizer",
+      "rust_name": "tick_momentum",
+      "source_line": 1030,
+      "end_line": 1035,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TouchGestureRecognizer",
+      "rust_name": "tick_momentum_at",
+      "source_line": 1037,
+      "end_line": 1067,
+      "test_only": false,
+      "body_comments": [
+        "// Prediction overshoot can start momentum ahead of its curve. Hold",
+        "// that position until the curve catches up instead of stepping back."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "scroll_event",
+      "source_line": 1070,
+      "end_line": 1082,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl VelocityTracker",
+      "rust_name": "push",
+      "source_line": 1091,
+      "end_line": 1096,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl VelocityTracker",
+      "rust_name": "latest_sample_time",
+      "source_line": 1098,
+      "end_line": 1100,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl VelocityTracker",
+      "rust_name": "velocity",
+      "source_line": 1102,
+      "end_line": 1150,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "quadratic_velocity_at_newest",
+      "source_line": 1153,
+      "end_line": 1183,
+      "test_only": false,
+      "body_comments": [
+        "// Cramer's rule on the 3×3 normal equations, solved for the linear",
+        "// coefficient only."
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "text": "//! Touch gesture recognition vocabulary.",
+      "line": 1
+    },
+    {
+      "text": "//!",
+      "line": 2
+    },
+    {
+      "text": "//! GPUI recognizes gestures from raw [`TouchEvent`](crate::TouchEvent)s using",
+      "line": 3
+    },
+    {
+      "text": "//! a portable recognizer. Taps synthesize mouse presses and releases so",
+      "line": 4
+    },
+    {
+      "text": "//! existing click listeners and text selection work on mobile. Pans produce",
+      "line": 5
+    },
+    {
+      "text": "//! [`ScrollEvent`](crate::ScrollEvent)s, including post-release",
+      "line": 6
+    },
+    {
+      "text": "//! momentum. Long presses and touch drags can be claimed by element listeners.",
+      "line": 7
+    },
+    {
+      "text": "/// Tracks the dominant axis across the events in a scroll gesture.",
+      "line": 43
+    },
+    {
+      "text": "/// Filters the given delta to the dominant axis of the current scroll gesture.",
+      "line": 51
+    },
+    {
+      "text": "///",
+      "line": 52
+    },
+    {
+      "text": "/// Gestures are delimited by their touch phase when available, with a timeout",
+      "line": 53
+    },
+    {
+      "text": "/// fallback for platforms that only emit [`TouchPhase::Moved`].",
+      "line": 54
+    },
+    {
+      "text": "/// Feel constants consumed by gesture recognizers. Provided on a best-effort",
+      "line": 106
+    },
+    {
+      "text": "/// basis, depending on each platform's support, defaulting to GPUI's own",
+      "line": 107
+    },
+    {
+      "text": "/// (iOS flavored) values",
+      "line": 108
+    },
+    {
+      "text": "/// Distance a touch may travel before it stops being a potential tap and",
+      "line": 111
+    },
+    {
+      "text": "/// becomes a pan/drag.",
+      "line": 112
+    },
+    {
+      "text": "/// Maximum interval between taps for them to accumulate a tap count.",
+      "line": 114
+    },
+    {
+      "text": "/// Maximum distance between taps for them to accumulate a tap count.",
+      "line": 116
+    },
+    {
+      "text": "/// How long a touch must remain within [`Self::touch_slop`] to be",
+      "line": 118
+    },
+    {
+      "text": "/// recognized as a long press.",
+      "line": 119
+    },
+    {
+      "text": "/// How scroll momentum decelerates after a fling.",
+      "line": 121
+    },
+    {
+      "text": "/// Minimum release velocity, in pixels per second, required to start",
+      "line": 123
+    },
+    {
+      "text": "/// scroll momentum.",
+      "line": 124
+    },
+    {
+      "text": "/// How free scrolling decelerates after a fling.",
+      "line": 141
+    },
+    {
+      "text": "///",
+      "line": 142
+    },
+    {
+      "text": "/// This models deceleration only. Boundary behavior — bouncing, edge glow,",
+      "line": 143
+    },
+    {
+      "text": "/// clamping — is the scroll container's policy: the container is the one that",
+      "line": 144
+    },
+    {
+      "text": "/// knows its extents.",
+      "line": 145
+    },
+    {
+      "text": "/// Exponential velocity decay, the `UIScrollView` model:",
+      "line": 148
+    },
+    {
+      "text": "/// `velocity(t) = v₀ · decay_per_msᵐˢ`.",
+      "line": 149
+    },
+    {
+      "text": "/// Per-millisecond velocity decay factor. `UIScrollView`'s normal",
+      "line": 151
+    },
+    {
+      "text": "/// deceleration rate is `0.998`.",
+      "line": 152
+    },
+    {
+      "text": "/// The friction spline of Android's `OverScroller`: fling duration and",
+      "line": 155
+    },
+    {
+      "text": "/// distance follow a logarithmic deceleration law, and progress along",
+      "line": 156
+    },
+    {
+      "text": "/// the fling follows a cubic-Bezier ease-out curve. Transcribed from",
+      "line": 157
+    },
+    {
+      "text": "/// AOSP's `SplineOverScroller` (Apache-2.0).",
+      "line": 158
+    },
+    {
+      "text": "/// The scroll friction coefficient;",
+      "line": 160
+    },
+    {
+      "text": "/// `ViewConfiguration.getScrollFriction()` is `0.015` on Android.",
+      "line": 161
+    },
+    {
+      "text": "/// Pixels per physical inch of the display, in the coordinate space",
+      "line": 163
+    },
+    {
+      "text": "/// the fling runs in. Android folds display density into its",
+      "line": 164
+    },
+    {
+      "text": "/// deceleration coefficient, so the same finger speed flings",
+      "line": 165
+    },
+    {
+      "text": "/// further in pixels on a denser screen.",
+      "line": 166
+    },
+    {
+      "text": "/// iOS scroll feel: `UIScrollView`'s normal deceleration rate.",
+      "line": 172
+    },
+    {
+      "text": "/// Android scroll feel: `OverScroller` with stock friction, at Android's",
+      "line": 179
+    },
+    {
+      "text": "/// nominal density of 160 density-independent pixels per inch — the",
+      "line": 180
+    },
+    {
+      "text": "/// right pairing when fling distances are in logical pixels. Platforms",
+      "line": 181
+    },
+    {
+      "text": "/// that fling in physical pixels, or know the display's true density in",
+      "line": 182
+    },
+    {
+      "text": "/// their logical space, should construct",
+      "line": 183
+    },
+    {
+      "text": "/// [`ScrollPhysics::FrictionSpline`] directly.",
+      "line": 184
+    },
+    {
+      "text": "/// How long a fling released at `speed` pixels per second coasts before",
+      "line": 192
+    },
+    {
+      "text": "/// it stops.",
+      "line": 193
+    },
+    {
+      "text": "/// Distance traveled `elapsed` into a fling released at `speed` pixels",
+      "line": 217
+    },
+    {
+      "text": "/// per second, in pixels along the fling direction. Evaluated in closed",
+      "line": 218
+    },
+    {
+      "text": "/// form so the trajectory is independent of tick timing.",
+      "line": 219
+    },
+    {
+      "text": "// ∫₀ᵗ v₀·kᵐˢ dms, with speed converted to pixels per",
+      "line": 228
+    },
+    {
+      "text": "// millisecond.",
+      "line": 229
+    },
+    {
+      "text": "/// The fling model of Android's `OverScroller.SplineOverScroller`,",
+      "line": 249
+    },
+    {
+      "text": "/// transcribed from AOSP (Apache-2.0). `SPLINE_TIME`, which AOSP uses for",
+      "line": 250
+    },
+    {
+      "text": "/// programmatic scroll animations rather than flings, is intentionally not",
+      "line": 251
+    },
+    {
+      "text": "/// transcribed.",
+      "line": 252
+    },
+    {
+      "text": "/// Android's `DECELERATION_RATE`: `ln(0.78) / ln(0.9)`.",
+      "line": 263
+    },
+    {
+      "text": "/// `SPLINE_POSITION` from AOSP's static initializer: fractional fling",
+      "line": 268
+    },
+    {
+      "text": "/// distance sampled at 100 evenly spaced fractions of the fling",
+      "line": 269
+    },
+    {
+      "text": "/// duration, from a cubic Bezier with control points shaped by",
+      "line": 270
+    },
+    {
+      "text": "/// `INFLEXION` and the start/end tensions.",
+      "line": 271
+    },
+    {
+      "text": "/// `SensorManager.GRAVITY_EARTH · 39.37 in/m · ppi · 0.84`, AOSP's",
+      "line": 297
+    },
+    {
+      "text": "/// `mPhysicalCoeff`: gravity expressed in pixels, times an empirical",
+      "line": 298
+    },
+    {
+      "text": "/// \"look and feel\" tuning factor.",
+      "line": 299
+    },
+    {
+      "text": "/// AOSP's `getSplineDeceleration`.",
+      "line": 304
+    },
+    {
+      "text": "/// Fraction of the total fling distance covered at fraction `time` of",
+      "line": 311
+    },
+    {
+      "text": "/// the fling duration: table lookup plus linear interpolation, as in",
+      "line": 312
+    },
+    {
+      "text": "/// `SplineOverScroller.update`.",
+      "line": 313
+    },
+    {
+      "text": "/// The set of gesture kinds that participate in recognition.",
+      "line": 343
+    },
+    {
+      "text": "///",
+      "line": 344
+    },
+    {
+      "text": "/// Used by [`PlatformGestures::native_recognizers`] to declare which gestures",
+      "line": 345
+    },
+    {
+      "text": "/// the platform recognizes natively rather than leaving to gpui core's",
+      "line": 346
+    },
+    {
+      "text": "/// portable recognizers.",
+      "line": 347
+    },
+    {
+      "text": "/// Tap (and multi-tap), synthesized as mouse presses by the portable recognizer.",
+      "line": 350
+    },
+    {
+      "text": "/// Long press, surfaced as [`LongPressEvent`].",
+      "line": 352
+    },
+    {
+      "text": "/// Pan/scroll (including fling momentum), surfaced as",
+      "line": 354
+    },
+    {
+      "text": "/// [`ScrollEvent`](crate::ScrollEvent)s.",
+      "line": 355
+    },
+    {
+      "text": "/// Pinch to zoom, surfaced as [`PinchEvent`](crate::PinchEvent)s.",
+      "line": 357
+    },
+    {
+      "text": "/// No gestures; gpui core's portable recognizers handle everything.",
+      "line": 362
+    },
+    {
+      "text": "/// All gesture kinds.",
+      "line": 370
+    },
+    {
+      "text": "/// A direct touch drag claimed by an element before touch input becomes a tap,",
+      "line": 379
+    },
+    {
+      "text": "/// long press, or scrolling gesture.",
+      "line": 380
+    },
+    {
+      "text": "/// The phase of the touch drag.",
+      "line": 383
+    },
+    {
+      "text": "/// The position where the touch started.",
+      "line": 385
+    },
+    {
+      "text": "/// The touch's current position.",
+      "line": 387
+    },
+    {
+      "text": "/// A back-navigation gesture, such as the iOS swipe from the leading screen",
+      "line": 400
+    },
+    {
+      "text": "/// edge.",
+      "line": 401
+    },
+    {
+      "text": "///",
+      "line": 402
+    },
+    {
+      "text": "/// Elements receive it through",
+      "line": 403
+    },
+    {
+      "text": "/// [`InteractiveElement::on_back_gesture`](crate::InteractiveElement::on_back_gesture).",
+      "line": 404
+    },
+    {
+      "text": "/// The innermost element under [`Self::start_position`] claims the whole",
+      "line": 405
+    },
+    {
+      "text": "/// gesture when it starts; the platform cancels the gesture if no element does.",
+      "line": 406
+    },
+    {
+      "text": "/// Every phase is delivered at the start position, so the claiming element",
+      "line": 407
+    },
+    {
+      "text": "/// should stay in place while it animates its contents.",
+      "line": 408
+    },
+    {
+      "text": "/// The phase of the gesture.",
+      "line": 411
+    },
+    {
+      "text": "/// Where the gesture started.",
+      "line": 413
+    },
+    {
+      "text": "/// How far the gesture has travelled toward going back, from 0 to 1.",
+      "line": 415
+    },
+    {
+      "text": "/// The phase of a [`BackGestureEvent`].",
+      "line": 419
+    },
+    {
+      "text": "/// The gesture began. Claiming it here routes the remaining phases to the",
+      "line": 422
+    },
+    {
+      "text": "/// same element.",
+      "line": 423
+    },
+    {
+      "text": "/// The gesture moved; [`BackGestureEvent::progress`] changed.",
+      "line": 426
+    },
+    {
+      "text": "/// The gesture ended and the platform decided to go back.",
+      "line": 428
+    },
+    {
+      "text": "/// The gesture ended without going back.",
+      "line": 430
+    },
+    {
+      "text": "/// A phased long-press gesture recognized from a touch.",
+      "line": 443
+    },
+    {
+      "text": "/// The phase of the long press.",
+      "line": 446
+    },
+    {
+      "text": "/// The position where the touch started.",
+      "line": 448
+    },
+    {
+      "text": "/// The touch's current position.",
+      "line": 450
+    },
+    {
+      "text": "/// Platform gesture recognition services.",
+      "line": 473
+    },
+    {
+      "text": "///",
+      "line": 474
+    },
+    {
+      "text": "/// If your mobile platform supports native gesture recognition, use this",
+      "line": 475
+    },
+    {
+      "text": "/// to share it with GPUI.",
+      "line": 476
+    },
+    {
+      "text": "/// Feel constants for the portable recognizers on this platform.",
+      "line": 478
+    },
+    {
+      "text": "/// The gesture kinds this platform recognizes natively.",
+      "line": 483
+    },
+    {
+      "text": "/// A no-op [`PlatformGestures`] implementation: no native recognizers and",
+      "line": 489
+    },
+    {
+      "text": "/// default tuning. Suitable for desktop platforms and tests.",
+      "line": 490
+    },
+    {
+      "text": "/// Ceiling on recognized fling velocity, in pixels per second (matches",
+      "line": 495
+    },
+    {
+      "text": "/// Flutter's `kMaxFlingVelocity`).",
+      "line": 496
+    },
+    {
+      "text": "/// Momentum below this speed, in pixels per second, is imperceptible. The",
+      "line": 499
+    },
+    {
+      "text": "/// exponential model, which never mathematically stops, treats reaching this",
+      "line": 500
+    },
+    {
+      "text": "/// speed as the end of the fling. (The friction spline has a finite duration",
+      "line": 501
+    },
+    {
+      "text": "/// of its own.)",
+      "line": 502
+    },
+    {
+      "text": "/// How far back the release-velocity estimate looks. Samples older than this",
+      "line": 505
+    },
+    {
+      "text": "/// reflect an earlier part of the gesture, not the speed at release.",
+      "line": 506
+    },
+    {
+      "text": "/// A pause between samples longer than this means the finger stopped:",
+      "line": 509
+    },
+    {
+      "text": "/// anything before the pause describes an earlier motion, not the release",
+      "line": 510
+    },
+    {
+      "text": "/// (Flutter's `kAssumePointerMoveStoppedMilliseconds`). Touch hardware",
+      "line": 511
+    },
+    {
+      "text": "/// reports movement every 8–16ms while the finger is in motion.",
+      "line": 512
+    },
+    {
+      "text": "/// The portable recognizer behind raw touch input: it watches the",
+      "line": 517
+    },
+    {
+      "text": "/// [`TouchEvent`] stream for one touch at a time and resolves it into either",
+      "line": 518
+    },
+    {
+      "text": "/// a tap or a pan, following the competition model described in the module",
+      "line": 519
+    },
+    {
+      "text": "/// docs. Pans continue into post-release momentum when the touch lifts at",
+      "line": 520
+    },
+    {
+      "text": "/// speed; the window drives that phase through [`Self::tick_momentum`].",
+      "line": 521
+    },
+    {
+      "text": "///",
+      "line": 522
+    },
+    {
+      "text": "/// Taps are currently surfaced as synthesized mouse presses rather than",
+      "line": 523
+    },
+    {
+      "text": "/// [`ClickEvent::Touch`](crate::ClickEvent), which keeps every existing",
+      "line": 524
+    },
+    {
+      "text": "/// mouse-driven behavior (click listeners, caret placement, double-tap",
+      "line": 525
+    },
+    {
+      "text": "/// selection) working before elements grow a direct tap-delivery path.",
+      "line": 526
+    },
+    {
+      "text": "/// Pinch recognition is not implemented yet, and additional touches are ignored",
+      "line": 527
+    },
+    {
+      "text": "/// while one is being recognized.",
+      "line": 528
+    },
+    {
+      "text": "/// A semantic event recognized from raw touches, ready to dispatch through",
+      "line": 536
+    },
+    {
+      "text": "/// the window's existing input paths.",
+      "line": 537
+    },
+    {
+      "text": "/// One step of a pan (or of its post-release momentum), delivered to",
+      "line": 540
+    },
+    {
+      "text": "/// scroll listeners at the pan's starting position.",
+      "line": 541
+    },
+    {
+      "text": "/// A recognized tap, delivered as a synthesized mouse press and release.",
+      "line": 543
+    },
+    {
+      "text": "/// The touch is still within `touch_slop` of where it started: it can",
+      "line": 554
+    },
+    {
+      "text": "/// still resolve into either a tap or a pan.",
+      "line": 555
+    },
+    {
+      "text": "/// The touch exceeded `touch_slop`: it is a pan until it ends, and its",
+      "line": 562
+    },
+    {
+      "text": "/// movement flows out as scroll events.",
+      "line": 563
+    },
+    {
+      "text": "/// The touch caught a fling: it is a pan from its first pixel, and can",
+      "line": 568
+    },
+    {
+      "text": "/// never be a tap, but its axis is its own — decided by its first",
+      "line": 569
+    },
+    {
+      "text": "/// movement, not inherited from the fling it stopped.",
+      "line": 570
+    },
+    {
+      "text": "/// The latest raw position reported for this touch.",
+      "line": 579
+    },
+    {
+      "text": "/// The position pan output has scrolled to so far. While panning this",
+      "line": 581
+    },
+    {
+      "text": "/// may run ahead of the raw touch by the event's predicted position;",
+      "line": 582
+    },
+    {
+      "text": "/// the release event targets the raw position again, so the total",
+      "line": 583
+    },
+    {
+      "text": "/// scrolled distance always converges to the finger's actual travel.",
+      "line": 584
+    },
+    {
+      "text": "/// Retained across stationary samples so prediction corrections cannot",
+      "line": 586
+    },
+    {
+      "text": "/// reverse a pan when integer browser coordinates repeat.",
+      "line": 587
+    },
+    {
+      "text": "/// One fling in progress. The trajectory is a closed-form curve of elapsed",
+      "line": 598
+    },
+    {
+      "text": "/// time — each tick evaluates it and emits the increment — so the fling is",
+      "line": 599
+    },
+    {
+      "text": "/// exactly frame-rate independent: a stalled frame simply resumes further",
+      "line": 600
+    },
+    {
+      "text": "/// along the same curve.",
+      "line": 601
+    },
+    {
+      "text": "/// Where the pan started; synthesized scroll events keep hit-testing",
+      "line": 603
+    },
+    {
+      "text": "/// there so momentum stays with the container the gesture began on.",
+      "line": 604
+    },
+    {
+      "text": "/// Unit vector of the release velocity.",
+      "line": 606
+    },
+    {
+      "text": "/// Release speed in pixels per second.",
+      "line": 608
+    },
+    {
+      "text": "/// Distance already emitted along `direction`, in pixels.",
+      "line": 612
+    },
+    {
+      "text": "// A touch that catches a fling is a drag from the",
+      "line": 663
+    },
+    {
+      "text": "// first pixel: waiting out the slop would freeze the",
+      "line": 664
+    },
+    {
+      "text": "// content mid-scroll and then jump. It can also never",
+      "line": 665
+    },
+    {
+      "text": "// be a tap; releasing it just leaves the content",
+      "line": 666
+    },
+    {
+      "text": "// stopped, as on Android and iOS. Which way it pans",
+      "line": 667
+    },
+    {
+      "text": "// is its own to decide: a finger that stops a",
+      "line": 668
+    },
+    {
+      "text": "// sideways fling and moves up scrolls up.",
+      "line": 669
+    },
+    {
+      "text": "// Carry the full movement so far into the first scroll",
+      "line": 697
+    },
+    {
+      "text": "// step: the content catches up to the finger instead",
+      "line": 698
+    },
+    {
+      "text": "// of losing the slop distance.",
+      "line": 699
+    },
+    {
+      "text": "// The first movement picks the axis; from here on this",
+      "line": 732
+    },
+    {
+      "text": "// is an ordinary pan, so let the pan arm emit it.",
+      "line": 733
+    },
+    {
+      "text": "// Prediction error must not reverse content while the raw",
+      "line": 750
+    },
+    {
+      "text": "// touch still advances. Fall back to the raw position so a",
+      "line": 751
+    },
+    {
+      "text": "// real finger reversal remains responsive.",
+      "line": 752
+    },
+    {
+      "text": "// Never moved: the content it stopped stays where it is.",
+      "line": 824
+    },
+    {
+      "text": "// The release deliberately contributes no velocity",
+      "line": 832
+    },
+    {
+      "text": "// sample: it usually repeats the last movement's position",
+      "line": 833
+    },
+    {
+      "text": "// with a later timestamp, which would dilute the",
+      "line": 834
+    },
+    {
+      "text": "// estimate. But a release long after the last movement",
+      "line": 835
+    },
+    {
+      "text": "// means the finger had already stopped, so nothing",
+      "line": 836
+    },
+    {
+      "text": "// flings.",
+      "line": 837
+    },
+    {
+      "text": "// Prediction may have left the content ahead of",
+      "line": 864
+    },
+    {
+      "text": "// the raw release position. Emitting that",
+      "line": 865
+    },
+    {
+      "text": "// correction here would visibly snap the content",
+      "line": 866
+    },
+    {
+      "text": "// backwards just as the fling launches, so fold",
+      "line": 867
+    },
+    {
+      "text": "// it into the fling instead: start the curve",
+      "line": 868
+    },
+    {
+      "text": "// already advanced by the overshoot, keeping the",
+      "line": 869
+    },
+    {
+      "text": "// total travel exact while staying monotonic.",
+      "line": 870
+    },
+    {
+      "text": "/// Advances post-fling momentum by one frame, returning the scroll step",
+      "line": 1030
+    },
+    {
+      "text": "/// to dispatch, or `None` when no momentum is in progress. The final step",
+      "line": 1031
+    },
+    {
+      "text": "/// carries [`TouchPhase::Ended`] to close the synthetic scroll stream.",
+      "line": 1032
+    },
+    {
+      "text": "// Prediction overshoot can start momentum ahead of its curve. Hold",
+      "line": 1044
+    },
+    {
+      "text": "// that position until the curve catches up instead of stepping back.",
+      "line": 1045
+    },
+    {
+      "text": "/// Estimates the velocity a touch had at its newest sample.",
+      "line": 1084
+    },
+    {
+      "text": "/// The velocity at the newest sample, in pixels per second.",
+      "line": 1102
+    },
+    {
+      "text": "///",
+      "line": 1103
+    },
+    {
+      "text": "/// Fits a second-degree polynomial by least squares over the trailing",
+      "line": 1104
+    },
+    {
+      "text": "/// [`VELOCITY_WINDOW`] and takes its derivative at the newest sample,",
+      "line": 1105
+    },
+    {
+      "text": "/// like Flutter's `VelocityTracker` and Android's `lsq2` strategy. An",
+      "line": 1106
+    },
+    {
+      "text": "/// endpoint difference over the same window would report the window's",
+      "line": 1107
+    },
+    {
+      "text": "/// *average* speed, which for a flick — still accelerating at lift-off —",
+      "line": 1108
+    },
+    {
+      "text": "/// is roughly half the speed the finger actually had at release.",
+      "line": 1109
+    },
+    {
+      "text": "/// Least-squares fit of `value = a0 + a1·t + a2·t²` returning `a1`: the",
+      "line": 1153
+    },
+    {
+      "text": "/// fitted curve's velocity at `t = 0`, which callers place at the newest",
+      "line": 1154
+    },
+    {
+      "text": "/// sample. `None` when the samples are too degenerate to fit (all",
+      "line": 1155
+    },
+    {
+      "text": "/// simultaneous, for example).",
+      "line": 1156
+    },
+    {
+      "text": "// Cramer's rule on the 3×3 normal equations, solved for the linear",
+      "line": 1171
+    },
+    {
+      "text": "// coefficient only.",
+      "line": 1172
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1184
+    }
+  ],
+  "production_lines": 1184,
+  "production_bytes": 48498,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1185,
+      "end_line": 2331
+    }
+  ]
+}

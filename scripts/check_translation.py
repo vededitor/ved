@@ -598,5 +598,7 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('elicitation','elicitation','elicitation.rs',4,2537,minimum_macros=48,production_sections=[{'start_line':1,'end_line':409},{'start_line':1395,'end_line':2537}]),
         check('editoreditprediction','editor_edit_prediction_translation_map.json','editor_edit_prediction_source_inventory.json',expected_production_count=60),
         check_ranked_comments_and_macros('editoreditprediction','editor_edit_prediction','edit_prediction.rs',26,2612,minimum_macros=15),
+        check('gpuigestures','gpui_gestures_translation_map.json','gpui_gestures_source_inventory.json',expected_production_count=36),
+        check_ranked_comments_and_macros('gpuigestures','gpui_gestures','gestures.rs',221,1184),
     ]
     sys.exit(0 if all(results) else 1)

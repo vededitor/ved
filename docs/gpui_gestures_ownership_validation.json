@@ -1,0 +1,77 @@
+{
+  "fixtures": [
+    {
+      "fixture": "event_move",
+      "rejected": true,
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "sha256": "c65fd67d664cb2966e5949b33787c8b3f0c752f4b0356397e77ef1169e30a75e",
+      "diagnostics": [
+        "build/gpui_gestures/ownership/event_move.v:6:9: error: use of moved value: `event`; move occurs because `event` has type `gpuigestures.TouchDragEvent`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ]
+    },
+    {
+      "fixture": "recognizer_move",
+      "rejected": true,
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "sha256": "5ac1889cffe384148bc2e6203241aab65cfead9f18ea10449a47f271158a4a53",
+      "diagnostics": [
+        "build/gpui_gestures/ownership/recognizer_move.v:6:10: error: use of moved value: `owner`; move occurs because `owner` has type `gpuigestures.TouchGestureRecognizer`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ]
+    },
+    {
+      "fixture": "borrowed_recognizer_move",
+      "rejected": true,
+      "expected_line": 6,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "sha256": "7d079c1bf2ad67e24c906c6697a85b1e49f31b59db1f831be7c9b019fb189320",
+      "diagnostics": [
+        "build/gpui_gestures/ownership/borrowed_recognizer_move.v:6:10: error: cannot move `owner` because it is borrowed by `borrowed`"
+      ]
+    },
+    {
+      "fixture": "borrowed_recognizer_reassignment",
+      "rejected": true,
+      "expected_line": 5,
+      "expected_diagnostic": "cannot assign .*borrowed",
+      "sha256": "e37762aab009d7e591d93d120d7047ec20a972c92fc93c21f61a3052a486cd07",
+      "diagnostics": [
+        "build/gpui_gestures/ownership/borrowed_recognizer_reassignment.v:5:118: error: cannot assign to `owner` because it is borrowed by `borrowed`"
+      ]
+    },
+    {
+      "fixture": "tracker_move",
+      "rejected": true,
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "sha256": "db621d20d076e74fa3f0f105949e28e12737af7240aa7ae58d1a33ba8e9a3d36",
+      "diagnostics": [
+        "build/gpui_gestures/ownership/tracker_move.v:7:9: error: use of moved value: `tracker`; move occurs because `tracker` has type `gpuigestures.VelocityTracker`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ]
+    },
+    {
+      "fixture": "positive_borrow_mutation_and_transfer",
+      "compiled": true,
+      "executed": true,
+      "diagnostics": []
+    }
+  ],
+  "compiler_version": "V 0.5.2 bd8add2",
+  "compiler_revision": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+  "flags_template": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-path",
+    "$REPO_ROOT|@vlib|@vmodules"
+  ]
+}
