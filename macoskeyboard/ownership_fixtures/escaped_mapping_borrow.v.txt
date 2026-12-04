@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+module main
+import macoskeyboard
+fn leak() &map[rune]rune {
+    id := 'com.apple.keylayout.German'
+    mapper := macoskeyboard.new_mapper(&id)
+    return mapper.get_key_equivalents() or { panic('missing map') } // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().len) }

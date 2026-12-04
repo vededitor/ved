@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+module main
+import macoskeyboard
+fn main() {
+    id := 'com.apple.keylayout.German'
+    mapper := macoskeyboard.new_mapper(&id)
+    input := macoskeyboard.Keystroke{key: '['.to_owned()}
+    mapped := mapper.map_key_equivalent(input, true)
+    println(mapped.inner.key)
+    println(input.key) // expected: use of moved value
+}

@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+module main
+import macoskeyboard
+fn main() {
+    mut api := macoskeyboard.UnboundNativeKeyboardApi{}
+    source := macoskeyboard.NativeInputSource{token: 1}
+    api.release(source)
+    api.release(source) // expected: use of moved value
+}

@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "validator_sha256": "5c700e13450f61eaa1b36b8c99d79d01b32167abb2d9320f5058fc69787dcabc",
+  "compiler": {
+    "version": "V 0.5.2 bad3f65",
+    "revision": "bad3f65fc0ab2d9702967f16ee2c678564bf67c3",
+    "upstream_modified": false,
+    "executable_sha256": "2b0ca435884dfac275d84d08f3f919c2283131f5b7f98c3e1fd7814c8e030522",
+    "ownership_executable_sha256": "d3e3076bc3c717453ff51bf6d7a8a2f34ac215e1fd927552d43a2be6c1818d12"
+  },
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "flags": [
+    "-ownership",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 374,
+        "module": "macoskeyboard",
+        "source_path": "crates/gpui_macos/src/keyboard.rs",
+        "source_blob": "bc43acc6846940163d228f3319f729e468a8dee4",
+        "production_functions": 7,
+        "production_comment_tokens": 24,
+        "passed": true
+      }
+    ],
+    "production_functions": 7,
+    "production_comment_tokens": 24,
+    "passed": true
+  },
+  "modules": [
+    {
+      "rank": 374,
+      "module": "macoskeyboard",
+      "source_path": "crates/gpui_macos/src/keyboard.rs",
+      "source_blob": "bc43acc6846940163d228f3319f729e468a8dee4",
+      "production_functions": 7,
+      "production_comment_tokens": 24,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "macoskeyboard/behavior_test.v",
+          "behavior_groups": 6,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "macoskeyboard/ownership_fixtures/escaped_layout_borrow.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch2/macoskeyboard_escaped_layout_borrow.v:7:12: error: cannot return a reference to local storage `layout`",
+          "passed": true
+        },
+        {
+          "fixture": "macoskeyboard/ownership_fixtures/escaped_mapping_borrow.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch2/macoskeyboard_escaped_mapping_borrow.v:7:12: error: cannot return a reference to local storage `mapper`",
+          "passed": true
+        },
+        {
+          "fixture": "macoskeyboard/ownership_fixtures/moved_keystroke.v.txt",
+          "line": 10,
+          "diagnostic": "build/top400_after300_batch2/macoskeyboard_moved_keystroke.v:10:13: error: use of moved value: `input.key`; move occurs because `input.key` has type `string`, which does not implement `Copy`; value moved into function `macoskeyboard.MacKeyboardMapper.map_key_equivalent`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "macoskeyboard/ownership_fixtures/moved_native_retain.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch2/macoskeyboard_moved_native_retain.v:8:17: error: use of moved value: `source`; move occurs because `source` has type `macoskeyboard.NativeInputSource`, which does not implement `Copy`; value moved into function `macoskeyboard.UnboundNativeKeyboardApi.release`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "behavior_groups": 6
+    }
+  ],
+  "fingerprints": {
+    "macoskeyboard/adapters.v": "db00d18ca74f75c58daacb63b19a21ddbc8219dce8c46f6cea2bf6aed98b3840",
+    "macoskeyboard/audit_tables.py": "5a6527babb85efb2abd95ef8bc53a322a176ac69e9dbb10c24732452b84658b4",
+    "macoskeyboard/behavior_test.v": "534981b80a9a57ca7c7cca6941906f99fab60ead9cb562ee96776c7c1172952c",
+    "macoskeyboard/key_equivalents.tsv": "3ea466c5f6df3bfb227bc33af51c8320960bb789c6f221bb09fb702edb036b53",
+    "macoskeyboard/key_equivalents.v": "7ef7245dc2b013a146defe4d8932e038734848bc6e1cea07097dd5e8e74a382a",
+    "macoskeyboard/keyboard.v": "c54735f9152bd33a85fcf408484fc8561c8573df6c133b18d4b9e622e2304604",
+    "macoskeyboard/ownership_fixtures/escaped_layout_borrow.v.txt": "cadeaffabf5d0a9302bf17f536af0d61f7c07312287de1c93dafc564a17b05cc",
+    "macoskeyboard/ownership_fixtures/escaped_mapping_borrow.v.txt": "1522090972bf2b7060f1dbb882b9e86721e2a3d978b31306a178db4c8c408736",
+    "macoskeyboard/ownership_fixtures/moved_keystroke.v.txt": "91ec8a1917f2097d0f7bbbb2ab27e9586970cc33b9bab438d3ac718930b1a475",
+    "macoskeyboard/ownership_fixtures/moved_native_retain.v.txt": "09184e6d79e924744b51d12e335c6e2fddb673184ca0d25b9ba45916e6d8a798",
+    "macoskeyboard/source_comments.v": "c7c08688bb4960da2ce06d3a0faecfd6b6447dcfa081152937e0f48380fe3bd6"
+  },
+  "behavior_groups": 6,
+  "ownership_rejections": 4,
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "elapsed_seconds": 54.955
+}

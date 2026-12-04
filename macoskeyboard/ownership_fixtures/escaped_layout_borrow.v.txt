@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+module main
+import macoskeyboard
+fn leak() &string {
+    mut api := macoskeyboard.UnboundNativeKeyboardApi{}
+    layout := macoskeyboard.new_layout(mut api)
+    return layout.id() // expected: cannot return a reference to local storage
+}
+fn main() { println(*leak()) }
