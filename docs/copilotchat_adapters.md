@@ -62,7 +62,10 @@ The scheduler must queue the job for execution after `enqueue_auth` returns.
 The mutex is initialized only after its Arc payload has reached its final
 address. Scoped unsafe code is restricted to this interior-mutability boundary.
 Captured authentication records have idempotent `Drop` implementations that
-release all fields. Streams receive the entire owned HTTP response, avoiding a
+release an owned Arc payload directly. The ordinary payload receives recursive
+destruction of every token, configuration string and native owner. This avoids
+cloning a borrowed field inside `drop_owned`; the public authentication-details
+accessors return lifetime-bound borrows of that payload. Streams receive the entire owned HTTP response, avoiding a
 partial move of its native body owner; dropping a stream releases that response
 exactly once. The source's explicitly shared errors retain Arc-backed strings.
 

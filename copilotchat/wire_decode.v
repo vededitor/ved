@@ -87,9 +87,19 @@ pub fn deserialize_request(text &string) !Request {
 		}
 	}
 	temperature := required(&fields, 'temperature')!
-	return Request{ n: unsigned(&fields, 'n', false)!, stream: boolean(&fields, 'stream', false)!, temperature: json2.decode[f32](temperature.text.clone(),
-		strict: true
-	)!, model: text_field(&fields, 'model')!, messages: messages, max_tokens: (optional_unsigned(&fields, 'max_tokens')!).value, tools: tools, tool_choice: choice, thinking_budget: (optional_u32(&fields, 'thinking_budget')!).value }
+	return Request{
+		n:               unsigned(&fields, 'n', false)!
+		stream:          boolean(&fields, 'stream', false)!
+		temperature:     json2.decode[f32](temperature.text.clone(),
+			strict: true
+		)!
+		model:           text_field(&fields, 'model')!
+		messages:        messages
+		max_tokens:      (optional_unsigned(&fields, 'max_tokens')!).value
+		tools:           tools
+		tool_choice:     choice
+		thinking_budget: (optional_u32(&fields, 'thinking_budget')!).value
+	}
 }
 
 fn (tier &ModelContextTier) to_json() string {

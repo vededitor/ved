@@ -28,13 +28,16 @@ __global (
 )
 
 __global (
- test_change_during_discovery bool
- test_change_targets []arc.Weak[copilotchat.ChatCell]
+	test_change_during_discovery bool
+	test_change_targets          []arc.Weak[copilotchat.ChatCell]
 )
 
 fn reset_fixture() {
- for test_change_targets.len > 0 { weak := test_change_targets.pop(); drop_owned(weak) }
- test_change_during_discovery = false
+	for test_change_targets.len > 0 {
+		weak := test_change_targets.pop()
+		drop_owned(weak)
+	}
+	test_change_during_discovery = false
 	for test_jobs.len > 0 {
 		job := test_jobs.pop()
 		drop_owned(job)
@@ -113,12 +116,12 @@ fn poll_token(_ &Resource, _ &Configuration, flow &DeviceFlow) !string {
 fn send_request(_ &Resource, request HttpRequest) !HttpResponse {
 	is_graphql := request.url.ends_with('/graphql')
 	is_models := request.url.ends_with('/models')
- if is_graphql && test_change_during_discovery {
-  test_change_during_discovery = false
-  owner := test_change_targets[0].upgrade() or { panic('test owner released') }
-  set_configuration(&owner, Configuration{enterprise_uri: 'changed.test'}) or { panic(err) }
-  drop_owned(owner)
- }
+	if is_graphql && test_change_during_discovery {
+		test_change_during_discovery = false
+		owner := test_change_targets[0].upgrade() or { panic('test owner released') }
+		set_configuration(&owner, Configuration{ enterprise_uri: 'changed.test' }) or { panic(err) }
+		drop_owned(owner)
+	}
 	test_requests << request
 	if is_graphql && test_graphql_error { return error('discovery unavailable') }
 	test_next_id++
@@ -256,8 +259,16 @@ fn test_auth_initial_loading_sign_in_out_and_exact_owners() {
 		drop_owned(view)
 	}
 	details := get_auth_details(&owner) or { panic(err) }
-	assert details.endpoint == 'https://discovered.test'
+	assert *details.endpoint() == 'https://discovered.test'
+	details_weak := details.data.downgrade()
 	drop_owned(details)
+	assert details_weak.upgrade() == none
+	drop_owned(details_weak)
+	captured := owner.get().snapshot()
+	snapshot_weak := captured.data.downgrade()
+	drop_owned(captured)
+	assert snapshot_weak.upgrade() == none
+	drop_owned(snapshot_weak)
 	sign_in(&owner) or { panic(err) }
 	assert test_jobs.len == 0
 	task := sign_out(&owner) or { panic(err) }
@@ -270,7 +281,9 @@ fn test_auth_initial_loading_sign_in_out_and_exact_owners() {
 	assert weak.upgrade() == none
 	assert test_releases[1] == 1
 	assert test_releases[2] == 1
-	for id := u64(101); id <= test_next_id; id++ { assert test_releases[id] == 1 }
+	for id := u64(101); id <= test_next_id; id++ {
+		assert test_releases[id] == 1
+	}
 	drop_owned(weak)
 }
 
@@ -284,8 +297,8 @@ fn test_configuration_cancellation_fallback_and_errors() {
 	assert owner.get().is_authenticated()
 	assert owner.get().status().kind == .authorized
 	details := get_auth_details(&owner) or { panic(err) }
-	assert details.token == 'from-env'
-	assert details.endpoint == default_api_endpoint
+	assert *details.token() == 'from-env'
+	assert *details.endpoint() == default_api_endpoint
 	drop_owned(details)
 	set_configuration(&owner, Configuration{ enterprise_uri: 'https://enterprise.test' }) or { panic(err) }
 	assert !owner.get().is_authenticated()
@@ -375,18 +388,18 @@ fn test_messages_prefixes_and_error_categories() {
 }
 
 fn test_cancelled_discovery_cannot_cache_stale_endpoint() {
- reset_fixture()
- test_env[copilot_oauth_env_var] = 'env'
- owner := chat_owner()
- test_change_targets << owner.downgrade()
- test_change_during_discovery = true
- next_job()
- assert owner.get().status().kind == .starting
- captured := owner.get().snapshot()
- assert !captured.endpoint.present
- drop_owned(captured)
- next_job()
- assert owner.get().status().kind == .signed_out
- drop_owned(owner)
- assert test_releases[1] == 1 && test_releases[2] == 1
+	reset_fixture()
+	test_env[copilot_oauth_env_var] = 'env'
+	owner := chat_owner()
+	test_change_targets << owner.downgrade()
+	test_change_during_discovery = true
+	next_job()
+	assert owner.get().status().kind == .starting
+	captured := owner.get().snapshot()
+	assert !captured.data.get().endpoint.present
+	drop_owned(captured)
+	next_job()
+	assert owner.get().status().kind == .signed_out
+	drop_owned(owner)
+	assert test_releases[1] == 1 && test_releases[2] == 1
 }

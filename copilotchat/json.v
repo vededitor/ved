@@ -167,13 +167,24 @@ pub fn deserialize_model(value &chatcompletion.JsonValue) !Model {
 			else { .unknown }
 		}
 	}
-	return Model{ billing: decode_billing(&billing)!, capabilities: decode_capabilities(&capabilities)!, model_id: text_field(&fields, 'id')!, name: text_field(&fields, 'name')!, policy: policy, model_vendor: match vendor {
-		'OpenAI', 'Azure OpenAI' { .openai }
-		'Google' { .google }
-		'Anthropic' { .anthropic }
-		'xAI' { .xai }
-		else { .unknown }
-	}, is_chat_default: boolean(&fields, 'is_chat_default', false)!, is_chat_fallback: boolean(&fields, 'is_chat_fallback', false)!, model_picker_enabled: boolean(&fields, 'model_picker_enabled', false)!, supported_endpoints: endpoints }
+	return Model{
+		billing:              decode_billing(&billing)!
+		capabilities:         decode_capabilities(&capabilities)!
+		model_id:             text_field(&fields, 'id')!
+		name:                 text_field(&fields, 'name')!
+		policy:               policy
+		model_vendor:         match vendor {
+			'OpenAI', 'Azure OpenAI' { .openai }
+			'Google' { .google }
+			'Anthropic' { .anthropic }
+			'xAI' { .xai }
+			else { .unknown }
+		}
+		is_chat_default:      boolean(&fields, 'is_chat_default', false)!
+		is_chat_fallback:     boolean(&fields, 'is_chat_fallback', false)!
+		model_picker_enabled: boolean(&fields, 'model_picker_enabled', false)!
+		supported_endpoints:  endpoints
+	}
 }
 
 pub fn deserialize_models_skip_errors(value &chatcompletion.JsonValue, host &Host) ![]Model {

@@ -28,10 +28,15 @@ fn graphql_endpoint(text &string) !string {
 }
 
 pub fn discover_api_endpoint(token &string, configuration &Configuration, client &arc.Arc[copilotchat.Resource], host &Host) !string {
-	request := HttpRequest{ method: 'POST', url: configuration.graphql_url(), headers: {
-		'Authorization': 'Bearer ${*token}'
-		'Content-Type':  'application/json'
-	}, body: '{"query":"query { viewer { copilotEndpoints { api } } }"}' }
+	request := HttpRequest{
+		method:  'POST'
+		url:     configuration.graphql_url()
+		headers: {
+			'Authorization': 'Bearer ${*token}'
+			'Content-Type':  'application/json'
+		}
+		body:    '{"query":"query { viewer { copilotEndpoints { api } } }"}'
+	}
 	response := host.send(client.get(), request)!
 	defer { drop_owned(response) }
 	if !success(response.status) {

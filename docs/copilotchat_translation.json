@@ -617,7 +617,7 @@
     "compiler_modified": false,
     "production_ownership_shared": "passed",
     "behavior_groups": 7,
-    "behavior": "7 groups passed with ownership, ASan and UBSan",
+    "behavior": "7 groups passed with ownership; the same 7 groups passed with ASan and UBSan",
     "address_sanitizer": "passed",
     "undefined_behavior_sanitizer": "passed",
     "leak_detection": false,
@@ -641,19 +641,21 @@
       "chat event filters, vision headers and response owner cleanup",
       "messages event prefixes and typed error categories",
       "cancel during endpoint discovery blocks stale cache writes"
-    ]
+    ],
+    "allocation_cleanup": "passed: captured data uses an ordinary Arc payload with direct Arc.drop; Weak regressions prove payload destruction at final owner release",
+    "native_owner_counts": "passed: client, credentials, response bodies and queued cancellation handles are released exactly once"
   },
   "validated_files_sha256": {
     "copilotchat/adapters.v": "577389a41dc84b207c2c65388e714d2f37db5c13f177fded847a677162b54737",
-    "copilotchat/auth.v": "1534983e491b82c3d5d9782223c9f64f0e893c4ffae659882c587c54dbe1d262",
-    "copilotchat/behavior_test.v": "b272ca1353aba5d82905aeb22cfeebc4bf7c532f092ae6ffacac2abb78bd1e17",
+    "copilotchat/auth.v": "9f33ddf88a2197e44af4d21aa449105ab16b2e9f9002c19cc0e4cbc202538127",
+    "copilotchat/behavior_test.v": "22d63d57eb0326ee2347ce038449cb54953e96e75d4fd1b4cc474608fe572209",
     "copilotchat/configuration.v": "ca736c2077d15577040b589d6b0cc0cc16fb23b4ec2cb90ffeaa32b5199dcaba",
-    "copilotchat/json.v": "6b200c4ae4119fc89f76f71ef6362654bd0f1f7b486e309e3abb1e22869f635a",
+    "copilotchat/json.v": "5a32a5d836cf094391e6edc0669f3dc61a3519384ca716fb023ee2f366ab1776",
     "copilotchat/models.v": "4096a2d63155dfbd7388f103f7489bf766fbe5f863bb9115e0d021ff05d3e918",
     "copilotchat/ownership.v": "47b0d988691935d281eb80cbf0f06609f46679316cac47799a12d01137aae470",
     "copilotchat/source_comments.v": "4dfca8b387b006a45610045e83f99beb34d604f80f8fd61d4bd7b18485cb90ac",
-    "copilotchat/transport.v": "52721b82e3da6255d9ebc2b32d4f6b48a98c8a39ed3141567e51e76ada02cf98",
+    "copilotchat/transport.v": "1ca06501a15c65d68d8d0a4ecb131cca5b6f7849b27ab1b5b638710da7e1a09d",
     "copilotchat/wire.v": "a513c72f2a9dc1b249a04f69454f2bb46b5f3525dc145254b3d253f49f9b4cbf",
-    "copilotchat/wire_decode.v": "c4b99cfc73300aad092c67d7a1fb430bb7a00042f2df3eb0ded7740c9c5fe817"
+    "copilotchat/wire_decode.v": "81a16aec412b4fef3e6271a0ff26079dec1800e2f26b9da0325c528a83dfe9dd"
   }
 }

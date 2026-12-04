@@ -45,10 +45,7 @@ mut:
 	sign_in_task         []AuthTask
 }
 
-struct Snapshot implements Owned, Drop {
-mut:
-	released bool
-
+struct SnapshotData implements Owned {
 	token                OptionalText
 	endpoint             OptionalText
 	configuration        Configuration
@@ -56,20 +53,22 @@ mut:
 	credentials_provider arc.Arc[copilotchat.Resource]
 }
 
+struct Snapshot implements Owned, Drop {
+	data arc.Arc[copilotchat.SnapshotData]
+mut:
+	released bool
+}
+
 @[markused]
 fn (mut captured Snapshot) drop() {
 	if captured.released { return }
 	captured.released = true
-	captured.client.drop()
-	captured.credentials_provider.drop()
-	drop_owned(captured.token)
-	drop_owned(captured.endpoint)
-	drop_owned(captured.configuration)
+	captured.data.drop()
 }
 
 fn (cell &ChatCell) snapshot() Snapshot {
 	guard := cell.borrow_mut()
-	result := Snapshot{ token: guard.data.oauth_token.clone(), endpoint: guard.data.api_endpoint.clone(), configuration: guard.data.configuration.clone(), client: guard.data.client.clone(), credentials_provider: guard.data.credentials_provider.clone() }
+	result := Snapshot{ data: arc.new(SnapshotData{ token: guard.data.oauth_token.clone(), endpoint: guard.data.api_endpoint.clone(), configuration: guard.data.configuration.clone(), client: guard.data.client.clone(), credentials_provider: guard.data.credentials_provider.clone() }) }
 	drop_owned(guard)
 	return result
 }
@@ -203,8 +202,8 @@ fn (job &AuthJob) execute() ! {
 	job.checkpoint()!
 	if job.kind == .sign_out {
 		captured := &job.captures[0]
-		url := captured.configuration.credentials_url()
-		job.host.delete_credentials(captured.credentials_provider.get(), &url) or { return error('deleting Copilot agent credentials from the keychain: ${err.msg()}') }
+		url := captured.data.get().configuration.credentials_url()
+		job.host.delete_credentials(captured.data.get().credentials_provider.get(), &url) or { return error('deleting Copilot agent credentials from the keychain: ${err.msg()}') }
 		job.checkpoint()!
 		return
 	}
@@ -225,9 +224,9 @@ fn (job &AuthJob) execute() ! {
 
 fn (job &AuthJob) load(captured &Snapshot, use_environment bool) ! {
 	mut token := OptionalText{}
-	if use_environment && captured.token.present {
-		token = captured.token.clone()
-	} else if value := load_stored_token(&captured.credentials_provider, &captured.configuration, &job.host) {
+	if use_environment && captured.data.get().token.present {
+		token = captured.data.get().token.clone()
+	} else if value := load_stored_token(&captured.data.get().credentials_provider, &captured.data.get().configuration, &job.host) {
 		token = OptionalText{ present: true, text: value }
 	}
 	job.checkpoint()!
@@ -236,13 +235,15 @@ fn (job &AuthJob) load(captured &Snapshot, use_environment bool) ! {
 	mut current := false
 	{
 		mut guard := owner.get().borrow_mut()
-		if guard.data.configuration == captured.configuration {
+		if guard.data.configuration == captured.data.get().configuration {
 			guard.data.oauth_token = token.clone()
-			guard.data.status = Status{ kind: if token.present {
-				StatusKind.authorized
-			} else {
-				StatusKind.signed_out
-			} }
+			guard.data.status = Status{
+				kind: if token.present {
+					StatusKind.authorized
+				} else {
+					StatusKind.signed_out
+				}
+			}
 			current = true
 		}
 		drop_owned(guard)
@@ -258,7 +259,7 @@ fn (job &AuthJob) load(captured &Snapshot, use_environment bool) ! {
 
 fn (job &AuthJob) sign_in_flow() ! {
 	captured := &job.captures[0]
-	device := job.host.request_device_code(captured.client.get(), &captured.configuration)!
+	device := job.host.request_device_code(captured.data.get().client.get(), &captured.data.get().configuration)!
 	job.checkpoint()!
 	{
 		owner := job.target.upgrade() or { return error('Copilot Chat entity was released') }
@@ -270,12 +271,12 @@ fn (job &AuthJob) sign_in_flow() ! {
 		job.host.notify(owner.get().id)
 		drop_owned(owner)
 	}
-	token := job.host.poll_access_token(captured.client.get(), &captured.configuration, &device)!
+	token := job.host.poll_access_token(captured.data.get().client.get(), &captured.data.get().configuration, &device)!
 	job.checkpoint()!
-	url := captured.configuration.credentials_url()
+	url := captured.data.get().configuration.credentials_url()
 	username := 'Bearer'
 	bytes := token.bytes()
-	job.host.write_credentials(captured.credentials_provider.get(), &url, &username, &bytes) or { return error('writing Copilot agent credentials to the keychain: ${err.msg()}') }
+	job.host.write_credentials(captured.data.get().credentials_provider.get(), &url, &username, &bytes) or { return error('writing Copilot agent credentials to the keychain: ${err.msg()}') }
 	job.checkpoint()!
 	{
 		owner := job.target.upgrade() or { return error('Copilot Chat entity was released') }
@@ -370,13 +371,13 @@ fn update_models(target &arc.Weak[copilotchat.ChatCell], host &Host, control &ar
 	captured := owner.get().snapshot()
 	drop_owned(owner)
 	defer { drop_owned(captured) }
-	if !captured.token.present {
+	if !captured.data.get().token.present {
 		return error('OAuth token is missing while updating Copilot Chat models')
 	}
 	checks := [control.clone()]
-	endpoint := resolve_api_endpoint_checked(target, &captured.token.text, &captured.configuration, &captured.client, host, &checks)!
+	endpoint := resolve_api_endpoint_checked(target, &captured.data.get().token.text, &captured.data.get().configuration, &captured.data.get().client, host, &checks)!
 	task_checkpoint(control)!
-	models := get_models(captured.configuration.models_url(&endpoint), captured.token.text.clone(), captured.client.clone(), host)!
+	models := get_models(captured.data.get().configuration.models_url(&endpoint), captured.data.get().token.text.clone(), captured.data.get().client.clone(), host)!
 	task_checkpoint(control)!
 	receiver := target.upgrade() or { return error('Copilot Chat entity was released') }
 	{
@@ -413,12 +414,15 @@ fn resolve_api_endpoint_checked(target &arc.Weak[copilotchat.ChatCell], token &s
 	return endpoint
 }
 
-pub struct AuthDetails implements Owned, Drop {
-pub:
+struct AuthDetailsData implements Owned {
 	client        arc.Arc[copilotchat.Resource]
 	token         string
 	endpoint      string
 	configuration Configuration
+}
+
+pub struct AuthDetails implements Owned, Drop {
+	data arc.Arc[copilotchat.AuthDetailsData]
 mut:
 	released bool
 }
@@ -427,43 +431,52 @@ mut:
 fn (mut details AuthDetails) drop() {
 	if details.released { return }
 	details.released = true
-	details.client.drop()
-	drop_owned(details.token)
-	drop_owned(details.endpoint)
-	drop_owned(details.configuration)
+	details.data.drop()
+}
+
+pub fn (details &'a AuthDetails) client['a]() &'a arc.Arc[copilotchat.Resource] {
+	return &details.data.get().client
+}
+
+pub fn (details &'a AuthDetails) token['a]() &'a string { return &details.data.get().token }
+
+pub fn (details &'a AuthDetails) endpoint['a]() &'a string { return &details.data.get().endpoint }
+
+pub fn (details &'a AuthDetails) configuration['a]() &'a Configuration {
+	return &details.data.get().configuration
 }
 
 pub fn get_auth_details(owner &arc.Arc[copilotchat.ChatCell]) !AuthDetails {
 	captured := owner.get().snapshot()
 	defer { drop_owned(captured) }
-	if !captured.token.present { return error('No OAuth token available') }
-	mut endpoint := captured.endpoint.text.clone()
-	if !captured.endpoint.present {
+	if !captured.data.get().token.present { return error('No OAuth token available') }
+	mut endpoint := captured.data.get().endpoint.text.clone()
+	if !captured.data.get().endpoint.present {
 		weak := owner.downgrade()
-		endpoint = resolve_api_endpoint(&weak, &captured.token.text, &captured.configuration, &captured.client, &owner.get().host)!
+		endpoint = resolve_api_endpoint(&weak, &captured.data.get().token.text, &captured.data.get().configuration, &captured.data.get().client, &owner.get().host)!
 		drop_owned(weak)
 	}
-	return AuthDetails{ client: captured.client.clone(), token: captured.token.text.clone(), endpoint: endpoint, configuration: captured.configuration.clone() }
+	return AuthDetails{ data: arc.new(AuthDetailsData{ client: captured.data.get().client.clone(), token: captured.data.get().token.text.clone(), endpoint: endpoint, configuration: captured.data.get().configuration.clone() }) }
 }
 
 pub fn stream_completion(owner arc.Arc[copilotchat.ChatCell], request Request, location ChatLocation, initiated bool) !CompletionStream {
 	defer { drop_owned(owner) }
 	details := get_auth_details(&owner)!
 	defer { drop_owned(details) }
-	return stream_chat_completion(details.client.clone(), details.token.clone(), details.configuration.chat_completions_url(&details.endpoint), request, initiated, location, &owner.get().host)!
+	return stream_chat_completion(details.client().clone(), details.token().clone(), details.configuration().chat_completions_url(details.endpoint()), request, initiated, location, &owner.get().host)!
 }
 
 pub fn stream_response(owner arc.Arc[copilotchat.ChatCell], request chatcompletion.JsonValue, location ChatLocation, initiated bool) !ExternalStream {
 	defer { drop_owned(owner) }
 	details := get_auth_details(&owner)!
 	defer { drop_owned(details) }
-	url := details.configuration.responses_url(&details.endpoint)
-	return owner.get().host.response_stream(details.client.get(), &details.token, &url, request, initiated, location)!
+	url := details.configuration().responses_url(details.endpoint())
+	return owner.get().host.response_stream(details.client().get(), details.token(), &url, request, initiated, location)!
 }
 
 pub fn stream_messages_for_chat(owner arc.Arc[copilotchat.ChatCell], body string, location ChatLocation, initiated bool, beta ?string) !MessagesStream {
 	defer { drop_owned(owner) }
 	details := get_auth_details(&owner)!
 	defer { drop_owned(details) }
-	return stream_messages(details.client.clone(), details.token.clone(), details.configuration.messages_url(&details.endpoint), body, initiated, location, beta, &owner.get().host)!
+	return stream_messages(details.client().clone(), details.token().clone(), details.configuration().messages_url(details.endpoint()), body, initiated, location, beta, &owner.get().host)!
 }
