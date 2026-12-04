@@ -1,0 +1,235 @@
+{
+  "rank": 250,
+  "source_path": "crates/agent/src/tools/write_file_tool.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "619168930026116246d37645b0246ae1e8b48697",
+  "production_ranges": [
+    [
+      1,
+      263
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 69,
+      "rust": "new",
+      "file": "writefiletool/write_file_tool.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "source_line": 85,
+      "rust": "process_streaming_writes",
+      "file": "writefiletool/write_file_tool.v",
+      "symbols": [
+        "process_streaming_writes"
+      ]
+    },
+    {
+      "source_line": 208,
+      "rust": "supports_input_streaming",
+      "file": "writefiletool/write_file_tool.v",
+      "symbols": [
+        "supports_input_streaming"
+      ]
+    },
+    {
+      "source_line": 212,
+      "rust": "kind",
+      "file": "writefiletool/write_file_tool.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "source_line": 216,
+      "rust": "initial_title",
+      "file": "writefiletool/write_file_tool.v",
+      "symbols": [
+        "initial_title"
+      ]
+    },
+    {
+      "source_line": 236,
+      "rust": "run",
+      "file": "writefiletool/write_file_tool.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "source_line": 253,
+      "rust": "replay",
+      "file": "writefiletool/write_file_tool.v",
+      "symbols": [
+        "replay"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 20,
+      "text": "/// This is a tool for creating a new file or overwriting an existing file with completely new contents."
+    },
+    {
+      "source_line": 21,
+      "text": "///"
+    },
+    {
+      "source_line": 22,
+      "text": "/// To make granular edits to an existing file, prefer the `edit_file` tool instead."
+    },
+    {
+      "source_line": 23,
+      "text": "///"
+    },
+    {
+      "source_line": 24,
+      "text": "/// Before using this tool, verify the directory path is correct (only applicable when creating new files). Use the `list_directory` tool to verify the parent directory exists and is the correct location"
+    },
+    {
+      "source_line": 25,
+      "text": "///"
+    },
+    {
+      "source_line": 26,
+      "text": "/// The only supported path outside the project is `~/.agents/skills` or a descendant, for global agent skills."
+    },
+    {
+      "source_line": 29,
+      "text": "/// The full path of the file to create or overwrite in the project."
+    },
+    {
+      "source_line": 30,
+      "text": "///"
+    },
+    {
+      "source_line": 31,
+      "text": "/// WARNING: When specifying which file path need changing, you MUST start each path with one of the project's root directories, unless it's a global agent skill under `~/.agents/skills`."
+    },
+    {
+      "source_line": 32,
+      "text": "///"
+    },
+    {
+      "source_line": 33,
+      "text": "/// The following examples assume we have two root directories in the project:"
+    },
+    {
+      "source_line": 34,
+      "text": "/// - /a/b/backend"
+    },
+    {
+      "source_line": 35,
+      "text": "/// - /c/d/frontend"
+    },
+    {
+      "source_line": 36,
+      "text": "///"
+    },
+    {
+      "source_line": 37,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 38,
+      "text": "/// `backend/src/main.rs`"
+    },
+    {
+      "source_line": 39,
+      "text": "///"
+    },
+    {
+      "source_line": 40,
+      "text": "/// Notice how the file path starts with `backend`. Without that, the path would be ambiguous and the call would fail!"
+    },
+    {
+      "source_line": 41,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 42,
+      "text": "///"
+    },
+    {
+      "source_line": 43,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 44,
+      "text": "/// `frontend/db.js`"
+    },
+    {
+      "source_line": 45,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 46,
+      "text": "///"
+    },
+    {
+      "source_line": 47,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 48,
+      "text": "/// To create or overwrite a global agent skill file, you may provide a path under `~/.agents/skills`, such as `~/.agents/skills/my-skill/SKILL.md`."
+    },
+    {
+      "source_line": 49,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 52,
+      "text": "/// The entire content for the file."
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "license_source": "crates/agent/Cargo.toml",
+  "ownership": "Actual sync.arc.Arc owners represent the session context and shared GPUI handles, while the thread handle is Weak. Native EditSession is a non-copyable Drop owner released exactly once on all success/failure/cancellation paths. run consumes its task Arc, input receiver, and event stream. Transient path/content/title parameters are immutable borrows; stable-path history explicitly clones the Rust-owned strings.",
+  "placeholders": "InputSource.select_next is the missing asynchronous select(input.next,cancelled_by_user) leaf. SessionServices provides missing edit-session create/process/finalize/finish/replay native operations. Missing operations return explicit errors. The host may spawn run; no input buffering substitutes for the cancellation race.",
+  "supplemental_sources": [
+    {
+      "path": "crates/agent/src/tools/edit_session.rs",
+      "source_blob": "7637e815544b081a8bcbc1449eaccf60cfba957f",
+      "symbols": [
+        "initial_title_from_partial_path"
+      ],
+      "license": "GPL-3.0-or-later"
+    }
+  ],
+  "validation_status": "passed",
+  "validation": {
+    "compiler_version": "V 0.5.2 d2f35cf",
+    "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
+    "compiler_modified": false,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache"
+    ],
+    "all_production_declarations": {
+      "passed": true,
+      "additional_flags": [
+        "-no-skip-unused",
+        "-shared"
+      ]
+    },
+    "behavior_test_functions": 5,
+    "behavior_tests_passed": true,
+    "ownership_negative_fixtures": 1,
+    "ownership_positive_fixtures": 1,
+    "ownership_fixtures_passed": true,
+    "source_and_comment_audit_passed": true
+  },
+  "compiler_adaptations": [
+    "json2.decode replaces the removed json module.",
+    "The optional borrowed content callback is represented by a presence bool plus &string, preserving None versus Some(empty), because the unmodified compiler generates an incompatible C type for a bare none argument to a ?&string function-pointer parameter."
+  ]
+}

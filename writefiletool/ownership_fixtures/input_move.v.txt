@@ -1,0 +1,15 @@
+// expect-error: moved
+module main
+
+import writefiletool
+
+fn consume(input writefiletool.Input) {
+	println(input.path)
+}
+
+fn main() {
+	input := writefiletool.Input{path: 'repo/a'.to_owned(), content: 'body'.to_owned()}
+	consume(input)
+	println(input.content)
+}
+

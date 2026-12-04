@@ -30,29 +30,29 @@ mut:
 pub struct RootEntry {
 pub:
 	present bool = true
-	is_dir bool
+	is_dir  bool
 	display string
 }
 
 pub struct SkillEntry {
 pub:
 	display string
-	is_dir bool
+	is_dir  bool
 }
 
 pub struct ProjectPath {
 pub:
-	worktree_id u64
-	path string
+	worktree_id      u64
+	path             string
 	canonical_target ?string
 }
 
 pub struct Entry {
 pub:
-	path string
-	parent string
+	path    string
+	parent  string
 	display string
-	is_dir bool
+	is_dir  bool
 }
 
 pub struct Snapshot {
@@ -62,7 +62,7 @@ pub:
 
 pub struct SettingsFlags {
 pub:
-	excluded bool
+	excluded     bool
 	private_path bool
 }
 
@@ -71,15 +71,15 @@ pub:
 // Callbacks can capture shared owners for asynchronous host state.
 pub struct ProjectServices {
 pub:
-	root_entries fn () ![]RootEntry = missing_roots
-	resolve_global_skill fn (&string) ?string = no_global_skill
-	list_global_skill fn (&string) ![]SkillEntry = missing_skill_directory
-	canonical_roots fn () ![]string = missing_canonical_roots
-	resolve_project_path fn (&string, &[]string) !ProjectPath = missing_project_path
-	snapshot fn (u64) !Snapshot = missing_snapshot
-	global_settings fn (&string) !SettingsFlags = missing_global_settings
-	worktree_settings fn (u64, &string) !SettingsFlags = missing_worktree_settings
-	authorize_symlink fn (&string, &string, &string, &EventStream) ! = missing_authorization
+	root_entries         fn () ![]RootEntry                             = missing_roots
+	resolve_global_skill fn (&string) ?string                           = no_global_skill
+	list_global_skill    fn (&string) ![]SkillEntry                     = missing_skill_directory
+	canonical_roots      fn () ![]string                                = missing_canonical_roots
+	resolve_project_path fn (&string, &[]string) !ProjectPath           = missing_project_path
+	snapshot             fn (u64) !Snapshot                             = missing_snapshot
+	global_settings      fn (&string) !SettingsFlags                    = missing_global_settings
+	worktree_settings    fn (u64, &string) !SettingsFlags               = missing_worktree_settings
+	authorize_symlink    fn (&string, &string, &string, &EventStream) ! = missing_authorization
 }
 
 pub struct ListDirectoryTool {
@@ -88,7 +88,7 @@ pub:
 }
 
 pub fn new(project arc.Arc[ProjectServices]) ListDirectoryTool {
-	return ListDirectoryTool{project: project}
+	return ListDirectoryTool{ project: project }
 }
 
 pub fn kind() ToolKind {
@@ -240,9 +240,9 @@ fn markdown_inline_code(path &string) string {
 	mut current := 0
 	mut longest := 0
 	for ch in path.runes() {
-		is_space := ch in [rune(0x09), 0x0a, 0x0b, 0x0c, 0x0d, 0x20, 0x85, 0xa0,
-			0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007,
-			0x2008, 0x2009, 0x200a, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000]
+		is_space := ch in [rune(0x09), 0x0a, 0x0b, 0x0c, 0x0d, 0x20, 0x85, 0xa0, 0x1680, 0x2000,
+			0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200a, 0x2028,
+			0x2029, 0x202f, 0x205f, 0x3000]
 		if is_space {
 			chars << rune(0x20)
 			current = 0
@@ -265,34 +265,46 @@ fn markdown_inline_code(path &string) string {
 	}
 	fence := '`'.repeat(longest + 1)
 	space := if text.starts_with('`') || text.ends_with('`')
-		|| (text.starts_with(' ') && text.ends_with(' ')) { ' ' } else { '' }
+		|| (text.starts_with(' ') && text.ends_with(' ')) {
+		' '
+	} else {
+		''
+	}
 	return fence + space + text + space + fence
 }
 
 fn missing_roots() ![]RootEntry {
 	return error('project.worktrees is not connected')
 }
+
 fn no_global_skill(_ &string) ?string {
 	return none
 }
+
 fn missing_skill_directory(_ &string) ![]SkillEntry {
 	return error('GlobalSkillFiles.list_directory is not connected')
 }
+
 fn missing_canonical_roots() ![]string {
 	return error('canonicalize_worktree_roots is not connected')
 }
+
 fn missing_project_path(_ &string, _ &[]string) !ProjectPath {
 	return error('resolve_project_path is not connected')
 }
+
 fn missing_snapshot(_ u64) !Snapshot {
 	return error('project.worktree_for_id/snapshot is not connected')
 }
+
 fn missing_global_settings(_ &string) !SettingsFlags {
 	return error('WorktreeSettings.get_global is not connected')
 }
+
 fn missing_worktree_settings(_ u64, _ &string) !SettingsFlags {
 	return error('WorktreeSettings.get is not connected')
 }
+
 fn missing_authorization(_ &string, _ &string, _ &string, _ &EventStream) ! {
 	return error('authorize_symlink_access is not connected')
 }

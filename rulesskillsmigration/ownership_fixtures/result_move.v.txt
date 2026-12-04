@@ -1,0 +1,14 @@
+// expect-error: moved
+module main
+
+import rulesskillsmigration
+
+fn consume(result rulesskillsmigration.MigrationResult) {
+	println(result.skill_names.len)
+}
+
+fn main() {
+	result := rulesskillsmigration.MigrationResult{skill_names: ['Rule'.to_owned()]}
+	consume(result)
+	println(result.is_empty())
+}

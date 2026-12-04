@@ -21,4 +21,4 @@ v -ownership -enable-globals -no-parallel -cc gcc -gc none -no-skip-unused -shar
 v -ownership -enable-globals -no-parallel -cc gcc -gc none test listdirectorytool
 ```
 
-The behavior suite covers root and global-skill branches, sorting versus snapshot order, filtering, symlink denial, input failure, empty formatting, markdown titles and missing adapter errors. Ownership fixtures reject reuse after consuming an input and positively verify shared Arc identity and immutable borrowing. Compilation is pending CI and is not claimed by this document.
+The behavior suite covers root and global-skill branches, sorting versus snapshot order, filtering, symlink denial, input failure, empty formatting, markdown titles and missing adapter errors. Ownership fixtures reject reuse after consuming an input and positively verify shared Arc identity and immutable borrowing. All production declarations, 5 behavior test functions, the negative ownership fixture and the positive control passed with unmodified V 0.5.2 d2f35cf, source revision `d2f35cf92381fa807eb2fb89546d975ba4397d34`. Source/function/comment audit also passed.

@@ -1,0 +1,22 @@
+module main
+
+import writefiletool
+import sync.arc
+
+fn main() {
+	input := writefiletool.Input{path: 'repo/a'.to_owned(), content: 'body'.to_owned()}
+	view := &input
+	assert view.content == 'body'
+	assert input.path == 'repo/a'
+	project := arc.new(writefiletool.Project{id: 1})
+	other := project.clone()
+	assert arc.ptr_eq(&project, &other)
+	thread_owner := arc.new(writefiletool.ThreadState{id: 2})
+	weak := thread_owner.downgrade()
+	tool := writefiletool.new(project, weak, arc.new(writefiletool.ActionLog{id: 3}),
+		arc.new(writefiletool.LanguageRegistry{id: 4}), writefiletool.SessionServices{})
+	assert tool.session_context.get().project.strong_count() == 2
+	strong := tool.session_context.get().thread.upgrade() or { panic('weak owner disappeared') }
+	assert strong.get().id == 2
+}
+

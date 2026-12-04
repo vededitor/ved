@@ -1,0 +1,16 @@
+module main
+
+import rulesskillsmigration
+import sync.arc
+
+fn main() {
+	result := rulesskillsmigration.MigrationResult{skill_names: ['Rule'.to_owned()]}
+	view := &result
+	assert !view.is_empty()
+	copy := result.clone()
+	assert result.skill_names == copy.skill_names
+	owner := arc.new(rulesskillsmigration.FsServices{})
+	other := owner.clone()
+	assert arc.ptr_eq(&owner, &other)
+	assert owner.strong_count() == 2
+}

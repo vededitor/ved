@@ -1,0 +1,851 @@
+{
+  "rank": 375,
+  "source_path": "crates/prompt_store/src/rules_to_skills_migration.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "9bc6086558ff14b25c853a852cf4237f4ece44b6",
+  "production_ranges": [
+    [
+      1,
+      620
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 97,
+      "rust": "is_empty",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "is_empty"
+      ]
+    },
+    {
+      "source_line": 107,
+      "rust": "migration_result",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "migration_result"
+      ]
+    },
+    {
+      "source_line": 123,
+      "rust": "migration_done",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "migration_done"
+      ]
+    },
+    {
+      "source_line": 154,
+      "rust": "migrate_rules_to_skills_if_needed",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "migrate_rules_to_skills_if_needed"
+      ]
+    },
+    {
+      "source_line": 174,
+      "rust": "rerun_rules_to_skills_migration",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "rerun_rules_to_skills_migration"
+      ]
+    },
+    {
+      "source_line": 182,
+      "rust": "spawn_rules_to_skills_migration",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "spawn_rules_to_skills_migration"
+      ]
+    },
+    {
+      "source_line": 190,
+      "rust": "run_rules_to_skills_migration",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "run_rules_to_skills_migration"
+      ]
+    },
+    {
+      "source_line": 267,
+      "rust": "is_customized_builtin_body",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "is_customized_builtin_body"
+      ]
+    },
+    {
+      "source_line": 275,
+      "rust": "migrate_non_default_rules_to_skills",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "migrate_non_default_rules_to_skills"
+      ]
+    },
+    {
+      "source_line": 330,
+      "rust": "migrate_default_rules_to_agents_md",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "migrate_default_rules_to_agents_md"
+      ]
+    },
+    {
+      "source_line": 396,
+      "rust": "load_rule_body",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "load_rule_body"
+      ]
+    },
+    {
+      "source_line": 416,
+      "rust": "append_default_rules_to_agents_md",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "append_default_rules_to_agents_md"
+      ]
+    },
+    {
+      "source_line": 471,
+      "rust": "format_default_rules_section",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "format_default_rules_section"
+      ]
+    },
+    {
+      "source_line": 485,
+      "rust": "mark_migration_done",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "mark_migration_done"
+      ]
+    },
+    {
+      "source_line": 492,
+      "rust": "write_migration_result",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "write_migration_result"
+      ]
+    },
+    {
+      "source_line": 519,
+      "rust": "write_migrated_skill",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "write_migrated_skill"
+      ]
+    },
+    {
+      "source_line": 558,
+      "rust": "existing_skill_contents",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "existing_skill_contents"
+      ]
+    },
+    {
+      "source_line": 578,
+      "rust": "format_skill_file",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "format_skill_file"
+      ]
+    },
+    {
+      "source_line": 598,
+      "rust": "pick_available_skill_dir",
+      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "symbols": [
+        "pick_available_skill_dir"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! One-time migration from Rules (stored in the user's `PromptStore`"
+    },
+    {
+      "source_line": 2,
+      "text": "//! LMDB database) to two destinations:"
+    },
+    {
+      "source_line": 3,
+      "text": "//!"
+    },
+    {
+      "source_line": 4,
+      "text": "//! * **Non-Default Rules \u2192 global Agent Skills** under"
+    },
+    {
+      "source_line": 5,
+      "text": "//!   `~/.agents/skills/<slug>/SKILL.md`. Non-Default Rules were only ever"
+    },
+    {
+      "source_line": 6,
+      "text": "//!   included in a conversation when the user explicitly invoked them by"
+    },
+    {
+      "source_line": 7,
+      "text": "//!   name, which maps cleanly onto Skills with"
+    },
+    {
+      "source_line": 8,
+      "text": "//!   `disable-model-invocation: true` (slash-only, never auto-suggested"
+    },
+    {
+      "source_line": 9,
+      "text": "//!   to the model). See [`migrate_non_default_rules_to_skills`]."
+    },
+    {
+      "source_line": 10,
+      "text": "//!"
+    },
+    {
+      "source_line": 11,
+      "text": "//! * **Default Rules \u2192 global AGENTS.md** at the platform-appropriate"
+    },
+    {
+      "source_line": 12,
+      "text": "//!   path (see [`paths::agents_file`]). Default Rules were auto-included"
+    },
+    {
+      "source_line": 13,
+      "text": "//!   in every conversation; the global AGENTS.md is loaded into the"
+    },
+    {
+      "source_line": 14,
+      "text": "//!   system prompt of every conversation, so the migration target"
+    },
+    {
+      "source_line": 15,
+      "text": "//!   preserves the behavior. Each rule is appended under an `## H2`"
+    },
+    {
+      "source_line": 16,
+      "text": "//!   heading containing the rule's title. See"
+    },
+    {
+      "source_line": 17,
+      "text": "//!   [`migrate_default_rules_to_agents_md`]."
+    },
+    {
+      "source_line": 18,
+      "text": "//!"
+    },
+    {
+      "source_line": 19,
+      "text": "//!   **Customized built-in prompts** (currently just"
+    },
+    {
+      "source_line": 20,
+      "text": "//!   [`BuiltInPrompt::CommitMessage`]) are treated the same as Default"
+    },
+    {
+      "source_line": 21,
+      "text": "//!   user Rules \u2014 if the user has edited the body away from the"
+    },
+    {
+      "source_line": 22,
+      "text": "//!   built-in's `default_content()`, the edited body is appended to"
+    },
+    {
+      "source_line": 23,
+      "text": "//!   AGENTS.md ahead of any user Default Rules. Uncustomized built-ins"
+    },
+    {
+      "source_line": 24,
+      "text": "//!   (still using Zed's shipped default content) are skipped so we don't"
+    },
+    {
+      "source_line": 25,
+      "text": "//!   pollute AGENTS.md with text the user never wrote."
+    },
+    {
+      "source_line": 26,
+      "text": "//!"
+    },
+    {
+      "source_line": 27,
+      "text": "//! Both migrations are gated by a single global \"migration already ran\""
+    },
+    {
+      "source_line": 28,
+      "text": "//! flag persisted in [`GlobalKeyValueStore`] \u2014 keyed by"
+    },
+    {
+      "source_line": 29,
+      "text": "//! [`MIGRATION_DONE_KEY`], so a shared home directory only gets"
+    },
+    {
+      "source_line": 30,
+      "text": "//! populated once per machine even across release channels."
+    },
+    {
+      "source_line": 31,
+      "text": "//!"
+    },
+    {
+      "source_line": 32,
+      "text": "//! The migration is intentionally non-destructive: rule rows in the LMDB"
+    },
+    {
+      "source_line": 33,
+      "text": "//! database are left in place after the migration. That way users can"
+    },
+    {
+      "source_line": 34,
+      "text": "//! still see and edit their Rules via the existing UI, and a user who"
+    },
+    {
+      "source_line": 35,
+      "text": "//! downgrades to a Zed build without skills support won't lose anything."
+    },
+    {
+      "source_line": 56,
+      "text": "/// Global KVP flag: set to `\"1\"` once the migration has been considered"
+    },
+    {
+      "source_line": 57,
+      "text": "/// for this machine, regardless of whether any rules were actually"
+    },
+    {
+      "source_line": 58,
+      "text": "/// migrated. Used to short-circuit the migration on every subsequent"
+    },
+    {
+      "source_line": 59,
+      "text": "/// launch."
+    },
+    {
+      "source_line": 62,
+      "text": "/// Global KVP key for the JSON-serialized [`MigrationResult`] produced by"
+    },
+    {
+      "source_line": 63,
+      "text": "/// the most recent migration run \u2014 the lists of source-Rule titles that"
+    },
+    {
+      "source_line": 64,
+      "text": "/// were migrated to each destination. The skills announcement toast"
+    },
+    {
+      "source_line": 65,
+      "text": "/// reads this to decide whether to mention the migration in its copy."
+    },
+    {
+      "source_line": 68,
+      "text": "/// A persistent record of what the rules-to-skills migration actually"
+    },
+    {
+      "source_line": 69,
+      "text": "/// migrated. Persisted in [`GlobalKeyValueStore`] under"
+    },
+    {
+      "source_line": 70,
+      "text": "/// [`MIGRATION_RESULT_KEY`] and read back by the skills announcement"
+    },
+    {
+      "source_line": 71,
+      "text": "/// toast so it can tailor its copy to users who actually had Rules to"
+    },
+    {
+      "source_line": 72,
+      "text": "/// migrate."
+    },
+    {
+      "source_line": 73,
+      "text": "///"
+    },
+    {
+      "source_line": 74,
+      "text": "/// All three lists hold the *original* user-facing Rule titles, not the"
+    },
+    {
+      "source_line": 75,
+      "text": "/// derived skill slug or any other transformed identifier \u2014 those are"
+    },
+    {
+      "source_line": 76,
+      "text": "/// what users would recognize."
+    },
+    {
+      "source_line": 79,
+      "text": "/// Non-Default Rules that were turned into global Skills under"
+    },
+    {
+      "source_line": 80,
+      "text": "/// `~/.agents/skills/`."
+    },
+    {
+      "source_line": 83,
+      "text": "/// Default Rules that were appended to the global AGENTS.md."
+    },
+    {
+      "source_line": 86,
+      "text": "/// Customized built-in prompts whose edited bodies were appended to"
+    },
+    {
+      "source_line": 87,
+      "text": "/// the top of the global AGENTS.md."
+    },
+    {
+      "source_line": 93,
+      "text": "/// `true` if the migration didn't actually move any Rule anywhere \u2014"
+    },
+    {
+      "source_line": 94,
+      "text": "/// i.e. the user had no Rules of any kind to migrate. The skills"
+    },
+    {
+      "source_line": 95,
+      "text": "/// announcement toast uses this to omit the migration-flavored"
+    },
+    {
+      "source_line": 96,
+      "text": "/// bullet for users who never had any Rules."
+    },
+    {
+      "source_line": 104,
+      "text": "/// Read the most recently persisted [`MigrationResult`], if any. Returns"
+    },
+    {
+      "source_line": 105,
+      "text": "/// `None` when the migration hasn't run on this machine yet or the"
+    },
+    {
+      "source_line": 106,
+      "text": "/// persisted blob couldn't be parsed."
+    },
+    {
+      "source_line": 115,
+      "text": "/// Placeholder description written into the YAML frontmatter of migrated"
+    },
+    {
+      "source_line": 116,
+      "text": "/// skills. Migrated skills are model-disabled, so the model never sees"
+    },
+    {
+      "source_line": 117,
+      "text": "/// this string \u2014 it exists only because the SKILL.md schema requires a"
+    },
+    {
+      "source_line": 118,
+      "text": "/// non-empty `description`."
+    },
+    {
+      "source_line": 121,
+      "text": "/// Returns `true` if a previous launch has already completed the"
+    },
+    {
+      "source_line": 122,
+      "text": "/// rules-to-skills migration check."
+    },
+    {
+      "source_line": 131,
+      "text": "/// Process-lifetime guard ensuring the migration task is spawned at most"
+    },
+    {
+      "source_line": 132,
+      "text": "/// once per process. The KVP-backed [`migration_done`] flag handles the"
+    },
+    {
+      "source_line": 133,
+      "text": "/// across-launch idempotency, but it isn't enough on its own: this"
+    },
+    {
+      "source_line": 134,
+      "text": "/// function is wired to `cx.on_flags_ready`, which is implemented via"
+    },
+    {
+      "source_line": 135,
+      "text": "/// `observe_global::<FeatureFlagStore>` and therefore fires every time"
+    },
+    {
+      "source_line": 136,
+      "text": "/// the flag store mutates. At startup that can happen several times in"
+    },
+    {
+      "source_line": 137,
+      "text": "/// rapid succession (window construction, settings observers touching"
+    },
+    {
+      "source_line": 138,
+      "text": "/// globals, etc.). Without this guard, each of those firings would see"
+    },
+    {
+      "source_line": 139,
+      "text": "/// `migration_done() == false` (because the first in-flight spawn hasn't"
+    },
+    {
+      "source_line": 140,
+      "text": "/// written the KVP yet), spawn its own task, and the tasks would race \u2014"
+    },
+    {
+      "source_line": 141,
+      "text": "/// each one calling `pick_available_skill_dir` and dutifully picking the"
+    },
+    {
+      "source_line": 142,
+      "text": "/// next free `-N` suffix because its sibling task already created the"
+    },
+    {
+      "source_line": 143,
+      "text": "/// previous one. The visible result is N duplicate `<rule>-2`,"
+    },
+    {
+      "source_line": 144,
+      "text": "/// `<rule>-3`, \u2026 directories per rule, where N is the number of times"
+    },
+    {
+      "source_line": 145,
+      "text": "/// the callback fired before the first spawn finished writing"
+    },
+    {
+      "source_line": 146,
+      "text": "/// `MIGRATION_DONE_KEY`."
+    },
+    {
+      "source_line": 149,
+      "text": "/// Migrate non-Default user rules to global Skills, if not already done."
+    },
+    {
+      "source_line": 150,
+      "text": "///"
+    },
+    {
+      "source_line": 151,
+      "text": "/// Safe to call on every startup \u2014 short-circuits immediately when the"
+    },
+    {
+      "source_line": 152,
+      "text": "/// migration has already run or when another invocation in this process"
+    },
+    {
+      "source_line": 153,
+      "text": "/// has already started it."
+    },
+    {
+      "source_line": 159,
+      "text": "// Atomically claim the right to spawn the migration task. If another"
+    },
+    {
+      "source_line": 160,
+      "text": "// invocation has already claimed it, we bail without spawning a"
+    },
+    {
+      "source_line": 161,
+      "text": "// second one \u2014 see the doc comment on `MIGRATION_TASK_SPAWNED` for"
+    },
+    {
+      "source_line": 162,
+      "text": "// why the KVP-backed check above isn't sufficient on its own."
+    },
+    {
+      "source_line": 202,
+      "text": "// Snapshot the (id, title) pairs for every user rule, split by"
+    },
+    {
+      "source_line": 203,
+      "text": "// whether it's a Default rule or not. BuiltIn prompts (e.g. the"
+    },
+    {
+      "source_line": 204,
+      "text": "// commit-message prompt) are excluded \u2014 they're not user-facing"
+    },
+    {
+      "source_line": 205,
+      "text": "// \"Rules\" in the agent sense."
+    },
+    {
+      "source_line": 246,
+      "text": "// Persist the result BEFORE the done flag: if we crash between"
+    },
+    {
+      "source_line": 247,
+      "text": "// these two writes the next launch will see `done == false` and"
+    },
+    {
+      "source_line": 248,
+      "text": "// re-run, picking up the same (deterministic) result. The AGENTS.md"
+    },
+    {
+      "source_line": 249,
+      "text": "// append path is idempotent, so a retry won't duplicate entries that"
+    },
+    {
+      "source_line": 250,
+      "text": "// were already written before the crash."
+    },
+    {
+      "source_line": 262,
+      "text": "/// Returns `true` if `body` (the result of `PromptStore::load` for the"
+    },
+    {
+      "source_line": 263,
+      "text": "/// given built-in) differs from the built-in's shipped `default_content`."
+    },
+    {
+      "source_line": 264,
+      "text": "/// Customization detection is done by trimmed-string comparison so that"
+    },
+    {
+      "source_line": 265,
+      "text": "/// whitespace-only differences (e.g. trailing newlines) don't count as a"
+    },
+    {
+      "source_line": 266,
+      "text": "/// customization."
+    },
+    {
+      "source_line": 271,
+      "text": "/// Convert every non-Default user rule into a global Agent Skill on disk."
+    },
+    {
+      "source_line": 272,
+      "text": "/// Returns the titles of rules that were successfully migrated (i.e. the"
+    },
+    {
+      "source_line": 273,
+      "text": "/// ones the user will recognize when the announcement modal lists"
+    },
+    {
+      "source_line": 274,
+      "text": "/// \"these Rules have been migrated to Skills\")."
+    },
+    {
+      "source_line": 317,
+      "text": "/// Append all auto-included Rules to the global `AGENTS.md`, creating it"
+    },
+    {
+      "source_line": 318,
+      "text": "/// if necessary. Each rule lands under an `## H2` heading containing its"
+    },
+    {
+      "source_line": 319,
+      "text": "/// title, with the rule body underneath."
+    },
+    {
+      "source_line": 320,
+      "text": "///"
+    },
+    {
+      "source_line": 321,
+      "text": "/// The appended block contains, in order:"
+    },
+    {
+      "source_line": 322,
+      "text": "///"
+    },
+    {
+      "source_line": 323,
+      "text": "/// 1. Each [`BuiltInPrompt`] the user has customized (uncustomized"
+    },
+    {
+      "source_line": 324,
+      "text": "///    built-ins are skipped so we don't write Zed's shipped default text"
+    },
+    {
+      "source_line": 325,
+      "text": "///    into the user's personal AGENTS.md)."
+    },
+    {
+      "source_line": 326,
+      "text": "/// 2. Each user Default Rule, in the order given."
+    },
+    {
+      "source_line": 327,
+      "text": "///"
+    },
+    {
+      "source_line": 328,
+      "text": "/// Returns `(default_user_rule_titles, customized_builtin_titles)` of"
+    },
+    {
+      "source_line": 329,
+      "text": "/// what actually got appended, for the announcement modal to surface."
+    },
+    {
+      "source_line": 339,
+      "text": "// Customized built-ins come first."
+    },
+    {
+      "source_line": 352,
+      "text": "// Then user Default Rules."
+    },
+    {
+      "source_line": 373,
+      "text": "// Treat a write failure as \"nothing was actually migrated\" so the"
+    },
+    {
+      "source_line": 374,
+      "text": "// announcement modal doesn't lie about what's in AGENTS.md."
+    },
+    {
+      "source_line": 412,
+      "text": "/// Build the markdown text to append for the given (title, body) rules"
+    },
+    {
+      "source_line": 413,
+      "text": "/// and write it to `agents_md_path`, preserving any existing AGENTS.md"
+    },
+    {
+      "source_line": 414,
+      "text": "/// content above the appended block. Returns the indices of rules that"
+    },
+    {
+      "source_line": 415,
+      "text": "/// were actually appended; entries already present verbatim are skipped."
+    },
+    {
+      "source_line": 425,
+      "text": "// `fs.load` errors when the file is missing OR unreadable; treat both"
+    },
+    {
+      "source_line": 426,
+      "text": "// as \"no existing content\" so the file gets (re-)created from the"
+    },
+    {
+      "source_line": 427,
+      "text": "// migrated text."
+    },
+    {
+      "source_line": 468,
+      "text": "/// Build the markdown text representing the migrated Default Rules block."
+    },
+    {
+      "source_line": 469,
+      "text": "/// Each rule contributes an `## H2` heading followed by its body, with"
+    },
+    {
+      "source_line": 470,
+      "text": "/// rules separated by blank lines."
+    },
+    {
+      "source_line": 506,
+      "text": "/// Write a single migrated rule to disk as `<skills_dir>/<name>/SKILL.md`."
+    },
+    {
+      "source_line": 507,
+      "text": "///"
+    },
+    {
+      "source_line": 508,
+      "text": "/// Three cases:"
+    },
+    {
+      "source_line": 509,
+      "text": "///"
+    },
+    {
+      "source_line": 510,
+      "text": "/// 1. Any existing skill file already matches the content we'd write, or"
+    },
+    {
+      "source_line": 511,
+      "text": "///    already has the same instruction body as this rule. Skip silently;"
+    },
+    {
+      "source_line": 512,
+      "text": "///    don't create a duplicate skill."
+    },
+    {
+      "source_line": 513,
+      "text": "/// 2. `<skills_dir>/<slug>/` doesn't exist \u2014 happy path. Create it and"
+    },
+    {
+      "source_line": 514,
+      "text": "///    write the SKILL.md there."
+    },
+    {
+      "source_line": 515,
+      "text": "/// 3. `<skills_dir>/<slug>/` exists with *different* content (a real"
+    },
+    {
+      "source_line": 516,
+      "text": "///    name collision or a hand-edited skill we shouldn't touch). Pick"
+    },
+    {
+      "source_line": 517,
+      "text": "///    the first free `<slug>-2`, `<slug>-3`, \u2026 and write there with the"
+    },
+    {
+      "source_line": 518,
+      "text": "///    suffixed name baked into the SKILL.md frontmatter."
+    },
+    {
+      "source_line": 531,
+      "text": "// Cases 2 and 3: find a free directory (the primary if free,"
+    },
+    {
+      "source_line": 532,
+      "text": "// otherwise a `-N` suffix) and write the SKILL.md there."
+    },
+    {
+      "source_line": 577,
+      "text": "/// Build the SKILL.md file contents for a migrated rule."
+    },
+    {
+      "source_line": 592,
+      "text": "/// Cap on how many suffixed variants we'll try before giving up. In"
+    },
+    {
+      "source_line": 593,
+      "text": "/// practice nobody has more than a handful of rules with the same slug;"
+    },
+    {
+      "source_line": 594,
+      "text": "/// the cap exists purely to bound the worst case if a user has somehow"
+    },
+    {
+      "source_line": 595,
+      "text": "/// filled `~/.agents/skills/` with thousands of `name-N` directories."
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "license_source": "crates/prompt_store/Cargo.toml",
+  "ownership": "Real Arc owners move into native V spawned tasks; borrowed service references remain bounded by their owners. A process-wide atomic CAS provides the one-task guard. Metadata, rule vectors, result strings and dedup maps own their storage; only explicit Rust clones create independent owned copies. Callbacks borrow path, text and byte-array arguments.",
+  "placeholders": "FsServices, KvpServices, PromptStoreServices, load_prompt_store and parse_skill_body are typed sibling/native adapters; defaults report unavailable operations. is_dir returns false as the native predicate does on an unavailable directory. Existing-skill body parsing must be connected to agent_skills' complete YAML parser. Native V threads implement GPUI task scheduling and require thread-safe adapters.",
+  "supplemental_sources": [
+    {
+      "path": "crates/agent_skills/agent_skills.rs",
+      "source_blob": "db204d261cb397f81247bfd60060e9fe93e39672",
+      "symbols": [
+        "slugify_skill_name"
+      ],
+      "license": "GPL-3.0-or-later"
+    }
+  ],
+  "validation_status": "passed",
+  "validation": {
+    "compiler_version": "V 0.5.2 d2f35cf",
+    "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
+    "compiler_modified": false,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache"
+    ],
+    "all_production_declarations": {
+      "passed": true,
+      "additional_flags": [
+        "-no-skip-unused",
+        "-shared"
+      ]
+    },
+    "behavior_test_functions": 8,
+    "behavior_tests_passed": true,
+    "ownership_negative_fixtures": 1,
+    "ownership_positive_fixtures": 1,
+    "ownership_fixtures_passed": true,
+    "source_and_comment_audit_passed": true
+  }
+}
