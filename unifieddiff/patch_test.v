@@ -119,3 +119,23 @@ fn test_unicode_whitespace_in_hunk_range_tokens() {
 	location := parsed.location or { panic('expected Unicode-separated ranges') }
 	assert location.start_line_old == 1 && location.start_line_new == 2
 }
+
+fn test_hunk_header_unsigned_integer_signs_and_bounds() {
+	for header in ['@@ -+1,1 +1,1 @@', '@@ -1,+1 +1,1 @@', '@@ -1,1 ++1,+1 @@',
+		'@@ -+0001,+01 ++0001,+01 @@'] {
+		parsed := parse_diff_line(&header)
+		assert parsed.kind == .hunk_header
+		location := parsed.location or { panic('expected signed unsigned ranges') }
+		assert location == HunkLocation{ count_old: 1, count_new: 1 }
+	}
+	boundary := '@@ -+0,+0 ++4294967295,+4294967295 @@'
+	parsed := parse_diff_line(&boundary)
+	location := parsed.location or { panic('expected u32 boundary ranges') }
+	assert location == HunkLocation{ start_line_new: 4294967294, count_new: 4294967295 }
+	for number in ['', '+', '++1', '-1', '+-1', '4294967296', '+4294967296', '1_0', '1.0'] {
+		for header in ['@@ -${number},1 +1,1 @@', '@@ -1,${number} +1,1 @@', '@@ -1,1 +${number},1 @@',
+			'@@ -1,1 +1,${number} @@'] {
+			assert parse_diff_line(&header).kind == .garbage
+		}
+	}
+}

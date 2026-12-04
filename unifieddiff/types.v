@@ -144,7 +144,9 @@ pub fn try_parse_diff_line(line &string) ?DiffLine {
 }
 
 fn parse_u32(text &string) ?u32 {
-	value := strconv.parse_uint(*text, 10, 32) or { return none }
+	// Rust's unsigned FromStr permits one leading plus, unlike V's parse_uint.
+	start := if text.starts_with('+') { 1 } else { 0 }
+	value := strconv.parse_uint(text[start..], 10, 32) or { return none }
 	return u32(value)
 }
 

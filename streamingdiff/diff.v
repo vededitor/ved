@@ -66,13 +66,24 @@ fn (matrix &Matrix) str() string {
 	mut result := '\n'
 	for i in 0 .. matrix.rows {
 		for j in 0 .. matrix.cols {
-			value := matrix.get(i, j).str()
+			value := rust_display_float(matrix.get(i, j))
 			if value.len < 5 { result += ' '.repeat(5 - value.len) }
 			result += value
 		}
 		result += '\n'
 	}
 	return result
+}
+
+// Rust's default f64 Display uses shortest decimal notation, even when the
+// magnitude would make V's str() select scientific notation. Upstream strlong()
+// expands the shortest decimal digits; only its integral `.0` suffix differs.
+fn rust_display_float(value f64) string {
+	if math.is_nan(value) { return 'NaN' }
+	if math.is_inf(value, 1) { return 'inf' }
+	if math.is_inf(value, -1) { return '-inf' }
+	decimal := value.strlong()
+	return if decimal.ends_with('.0') { decimal[..decimal.len - 2] } else { decimal.clone() }
 }
 
 pub enum OperationKind {
