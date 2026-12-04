@@ -1424,7 +1424,7 @@
     "leak_detection": false,
     "native_owner_counts": "passed: every tracked native resource and callback capture releases exactly once; includes constructor/error unwind, text/device objects, window/userdata weak lifetimes, platform shutdown, vsync workers, queued/cancelled/detached jobs, credential buffers, dialog results, and power-request UTF-16 backing storage.",
     "weak_lifetimes": "passed: native userdata owns only WeakInner; cancelled tasks release their strong jobs and make queued WeakJob upgrades fail; vsync workers use weak window registries and preserve the source stop flag behavior.",
-    "source_audit": "passed: all 113 production functions and 92 exact Rust comment tokens across source lines 1–1933; only trailing inline test module lines 1934–2060 excluded.",
+    "source_audit": "passed: all 113 production functions and 92 exact Rust comment tokens across source lines 1\u20131933; only trailing inline test module lines 1934\u20132060 excluded.",
     "peer_review": "Foreground timeout, queue wake race, and GPU recovery reviewed against pinned Rust; corrected registry native-operation scopes to hold real RwMutex read guards, with a focused regression proving concurrent readers remain permitted and writers are excluded until scope exit.",
     "tests": [
       "utf16_restart_quoting_and_credential_decoding",
@@ -1595,5 +1595,19 @@
     "windowsplatform/tasks.v": "0183392f1eac16125ed69593413047eb5e31c075ca370991502d2d89cfa187b6",
     "windowsplatform/types.v": "638c202a822a2ca6db7be47a55eb77f5560d9b48f3a56286df285b3f6eed115b",
     "docs/windowsplatform_adapters.md": "9d7355f7ad8394b0eeb3cfe6b81f1f701e0e97d26255f0a82248d23e198c1074"
+  },
+  "final_batch_validation": {
+    "report": "docs/top200_after150_batch4_validation.json",
+    "compiler_version": "V 0.5.2 cde07bd",
+    "compiler_revision": "cde07bd9550fcda976bfb6519b31d46bb051a4da",
+    "compiler_unmodified": true,
+    "production_passed": true,
+    "normal_behavior_groups": 17,
+    "address_sanitizer_groups": 17,
+    "undefined_behavior_sanitizer_groups": 17,
+    "frozen_hashes_verified": true,
+    "combined_imports_passed": true,
+    "ownership_rejections": 2,
+    "valid_native_owner_control_passed": true
   }
 }
