@@ -23,9 +23,19 @@ for module in codelens projectdiff markdownparser macosseatbelt vimvisual; do
     # This permits incremental commits while the five source ports are prepared.
     [[ -d "$module" ]] || continue
     if "$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o "build/ranks_151_155/lib${module}.so" "$module"; then
-        if compgen -G "$module/*_test.v" > /dev/null; then
-            "$V_COMPILER" "${flags[@]}" test "$module" || status=1
-        fi
+        for test_file in "$module"/*_test.v; do
+            [[ -f "$test_file" ]] || continue
+            test_name="$(basename "$test_file" .v)"
+            test_binary="build/ranks_151_155/${module}_${test_name}"
+            # Compile the test executable directly. Running v test with
+            # -ownership also bootstraps upstream vtest under ownership,
+            # which is unrelated to the module being checked.
+            if "$V_COMPILER" "${flags[@]}" -o "$test_binary" "$test_file"; then
+                "$test_binary" || status=1
+            else
+                status=1
+            fi
+        done
     else
         status=1
     fi

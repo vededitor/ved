@@ -25,7 +25,12 @@ pub:
 	object_target_mode fn (Object, Mode, bool) Mode = missing_object_mode
 	object_range fn (&Snapshot, Object, Selection, bool, ?int) ?DisplayRange = missing_object_range
 	object_expands_both fn (Object) bool = missing_expands
-	select fn (mut Editor, []Selection, bool) = model_select
+	// Native selection collection handles pending selections, canonical order and merging.
+	newest_selection fn (&Editor) ?Selection = missing_newest_selection
+	oldest_selection fn (&Editor) ?Selection = missing_oldest_selection
+	first_selection fn (&Editor, &[]Selection) ?Selection = missing_first_selection
+	select fn (mut Editor, []Selection, bool) = missing_select
+	sync_vim_settings fn (mut Vim) = missing_sync_settings
 	reverse_selections fn (mut Editor) = missing_reverse_selections
 	split_selection_lines fn (mut Editor) = missing_split
 	switch_mode fn (mut Vim, Mode, bool) = missing_switch
@@ -63,7 +68,7 @@ pub:
 	newest_offsets fn (&Editor) OffsetRange = missing_offsets
 	select_offsets fn (mut Editor, OffsetRange) = missing_select_offsets
 	set_collapse_matches fn (mut Editor, bool) = model_collapse_matches
-	clear_operator fn (mut Vim) = model_clear_operator
+	clear_operator fn (mut Vim) = missing_clear_operator
 	stop_replaying fn (mut Vim) = missing_stop_replaying
 	stop_recording fn (mut Vim) = missing_stop_recording
 	substitute fn (mut Vim, ?int, bool) = missing_substitute
@@ -73,14 +78,11 @@ pub:
 
 fn model_snapshot(editor &Editor) Snapshot { return editor.snapshot.clone() }
 fn model_layout(editor &Editor) TextLayoutDetails { return editor.layout.clone() }
-fn model_select(mut editor Editor, selections []Selection, no_scroll bool) {
-	editor.selections = selections
-	editor.no_scroll = no_scroll
-}
+fn missing_select(mut _ Editor, _ []Selection, _ bool) { panic('vimvisual: implement native selection canonicalization and pending state') }
 fn model_clip(mut editor Editor, clip bool) { editor.clip_at_line_ends = clip }
 fn model_line_mode(mut editor Editor, mode bool) { editor.line_mode = mode }
 fn model_collapse_matches(mut editor Editor, collapse bool) { editor.collapse_matches = collapse }
-fn model_clear_operator(mut vim Vim) { vim.operators.clear() }
+fn missing_clear_operator(mut _ Vim) { panic('vimvisual: implement native operator/count/forced-motion/register/jump-UI cleanup and settings sync') }
 fn default_log_error(message &string) { eprintln(*message) }
 fn missing_motion(_ &Snapshot, _ Motion, _ DisplayPoint, _ SelectionGoal, _ ?int, _ &TextLayoutDetails) ?MoveResult { panic('vimvisual: implement Host.motion_move') }
 fn missing_movement(_ &Snapshot, _ Movement, _ DisplayPoint) DisplayPoint { panic('vimvisual: implement Host.movement') }
@@ -135,3 +137,8 @@ fn missing_register(_ Action) { panic('vimvisual: implement Host.register_action
 fn missing_adjusted(_ &Editor, _ &Snapshot) []Selection { panic('vimvisual: implement Host.adjusted_selections') }
 
 fn missing_reverse_selections(mut _ Editor) { panic('vimvisual: implement native selection-ID reversal') }
+
+fn missing_newest_selection(_ &Editor) ?Selection { panic('vimvisual: implement native newest selection including pending selection') }
+fn missing_oldest_selection(_ &Editor) ?Selection { panic('vimvisual: implement native oldest disjoint selection or pending fallback') }
+fn missing_first_selection(_ &Editor, _ &[]Selection) ?Selection { panic('vimvisual: implement native first anchor after selection transformation') }
+fn missing_sync_settings(mut _ Vim) { panic('vimvisual: implement Vim.sync_vim_settings') }

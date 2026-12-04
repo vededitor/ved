@@ -65,7 +65,7 @@ pub fn (mut vim Vim) visual_delete(line_mode bool, host &Host) ?u64 {
 			selection.collapse_to(position, selection.goal)
 		}
 		if vim.mode == .visual_block && collapsed.len > 0 {
-			first := collapsed[0]
+			first := host.first_selection(&vim.editor, &collapsed) or { panic('native selection collection is empty') }
 			host.select(mut vim.editor, [first], false)
 		} else {
 			host.select(mut vim.editor, collapsed, false)

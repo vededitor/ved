@@ -53,6 +53,10 @@ fn fixture_clip(_ &Snapshot, point DisplayPoint, _ Bias) DisplayPoint {
 }
 fn basic_host() Host {
 	return Host{
+		select: fixture_select
+		newest_selection: fixture_newest
+		oldest_selection: fixture_oldest
+		first_selection: fixture_first
 		reverse_selections: fixture_reverse_selections
 		to_point: fixture_to_point
 		to_display: fixture_to_display
@@ -234,4 +238,21 @@ fn fixture_reverse_selections(mut editor Editor) {
 	for mut selection in selections { selection.id = editor.new_selection_id() }
 	selections.sort(a.start.row < b.start.row)
 	editor.selections = selections
+}
+
+fn fixture_select(mut editor Editor, selections []Selection, no_scroll bool) {
+	mut ordered := selections
+	ordered.sort(a.start.row < b.start.row || (a.start.row == b.start.row && a.start.column < b.start.column))
+	editor.selections = ordered
+	editor.no_scroll = no_scroll
+}
+fn fixture_newest(editor &Editor) ?Selection { return editor.newest() }
+fn fixture_oldest(editor &Editor) ?Selection { return editor.oldest() }
+fn fixture_first(_ &Editor, selections &[]Selection) ?Selection {
+	if selections.len == 0 { return none }
+	mut first := selections[0]
+	for selection in selections {
+		if display_lt(selection.start, first.start) { first = selection }
+	}
+	return first
 }

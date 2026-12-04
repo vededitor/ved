@@ -41,8 +41,8 @@ pub fn (mut vim Vim) visual_motion(motion Motion, times ?int, host &Host) {
 
 pub fn (mut vim Vim) visual_block_motion(preserve_goal bool, mover Mover, host &Host) {
 	if !vim.editor.available { return }
-	newest := vim.editor.newest() or { return }
-	oldest := vim.editor.oldest() or { return }
+	newest := host.newest_selection(&vim.editor) or { return }
+	oldest := host.oldest_selection(&vim.editor) or { return }
 	layout := host.layout(&vim.editor)
 	snapshot := host.snapshot(&vim.editor)
 	mut head := newest.head()
@@ -125,6 +125,7 @@ pub fn (mut vim Vim) visual_object(object Object, count ?int, host &Host) {
 	operator := vim.active_operator() or { return }
 	if operator.kind != .object { return }
 	_ := vim.pop_operator() or { return }
+	host.sync_vim_settings(mut vim)
 	current_mode := vim.mode
 	target_mode := host.object_target_mode(object, current_mode, operator.around)
 	if target_mode != current_mode { host.switch_mode(mut vim, target_mode, true) }
