@@ -16,6 +16,7 @@ pub enum Mode {
 	visual_line
 	visual_block
 }
+
 pub enum Bias {
 	left
 	right
@@ -83,6 +84,14 @@ pub:
 pub type ObjectExpansion = fn (snapshot &Snapshot, selection Selection, around bool) Selection
 pub type MotionExpansion = fn (snapshot &Snapshot, selection Selection, times ?int, forced bool) Selection
 
+// These synchronous boundaries replace VimGlobals.read_register and
+// Vim.copy_selections_content. The reader sees the editor at the source call
+// site; the copy adapter sees the original text and selections before editing.
+// Returned registers are owned snapshots, so a subsequent visual copy may
+// replace the source register without changing the text being pasted.
+pub type RegisterReader = fn (vim &Vim, selected ?rune, mut editor Editor) ?Register
+pub type SelectionCopier = fn (mut vim Vim, mut editor Editor, mode Mode)
+
 pub struct Object {
 pub:
 	expand_selection ObjectExpansion = missing_object_expansion
@@ -101,39 +110,41 @@ fn missing_motion_expansion(snapshot &Snapshot, selection Selection, times ?int,
 	panic('vimpaste: install the sibling Motion.expand_selection adapter')
 }
 
-// Editor boundary with executable flat-buffer editing. Native transaction,
-// block-indentation and clipboard calls are retained as typed requests.
+// Editor boundary with executable flat-buffer editing. Native transaction and
+// block-indentation calls are retained as typed requests. Clipboard effects are
+// executed synchronously through SelectionCopier before the buffer is changed.
 pub struct Editor {
 pub mut:
-	text                  string
-	selections            []Selection
-	read_only             bool
-	clip_at_line_ends      bool = true
-	auto_indent_on_paste   bool
-	block_indent_requested bool
+	text                    string
+	selections              []Selection
+	read_only               bool
+	clip_at_line_ends       bool = true
+	auto_indent_on_paste    bool
+	block_indent_requested  bool
 	original_indent_columns []?int
-	applied_edits         []TextEdit
-	transactions          int
-	clipboard_copy_modes  []Mode
-	no_scroll_changes     int
+	applied_edits           []TextEdit
+	transactions            int
+	no_scroll_changes       int
 }
 
 pub struct Vim {
 pub mut:
-	mode                 Mode = .normal
-	temp_mode            bool
-	helix_mode           bool
-	selected_register    ?rune
-	count                ?int
-	forced_motion        bool
-	registers            map[rune]Register
-	status_label         string
-	start_marks          []Anchor
-	end_marks            []Anchor
-	recorded_actions     int
-	visual_mark_stores   int
-	recording_stopped    bool
-	mode_switches        int
+	mode               Mode = .normal
+	temp_mode          bool
+	helix_mode         bool
+	selected_register  ?rune
+	count              ?int
+	forced_motion      bool
+	registers          map[rune]Register
+	register_reader    RegisterReader  = read_memory_register
+	selection_copier   SelectionCopier = missing_selection_copier
+	status_label       string
+	start_marks        []Anchor
+	end_marks          []Anchor
+	recorded_actions   int
+	visual_mark_stores int
+	recording_stopped  bool
+	mode_switches      int
 }
 
 // Mutable receivers preserve Rust's exclusive &mut borrows. Register copies
@@ -155,21 +166,23 @@ fn (mut self Vim) paste_in_editor(action &Paste, count int, mut editor Editor) {
 	editor.clip_at_line_ends = false
 	selected_register := self.selected_register
 	self.selected_register = none
-	register := self.read_register(selected_register) or { return }
+	register := self.read_register(selected_register, mut editor) or { return }
 	mut clipboard_selections := []ClipboardSelection{}
 	if register.clipboard_selections.len > 1 && self.mode != .visual_line {
 		clipboard_selections = register.clipboard_selections.clone()
 	}
 	if !action.preserve_clipboard && is_visual(self.mode) {
-		editor.clipboard_copy_modes << self.mode
+		copy_selections := self.selection_copier
+		mode := self.mode
+		copy_selections(mut self, mut editor, mode)
 	}
-	snapshot := Snapshot{text: editor.text.clone()}
+	snapshot := Snapshot{ text: editor.text.clone() }
 	current_selections := editor.selections.clone()
 	if current_selections.len == 0 { return }
 	// Vim block-register pastes extend onto subsequent rows even without cursors.
 	mut selections_to_process := []SelectionTarget{}
 	for selection in current_selections {
-		selections_to_process << SelectionTarget{selection: selection, preserve: true}
+		selections_to_process << SelectionTarget{ selection: selection, preserve: true }
 	}
 	if clipboard_selections.len > 0 {
 		mut left := current_selections[0].start.column
@@ -178,14 +191,16 @@ fn (mut self Vim) paste_in_editor(action &Paste, count int, mut editor Editor) {
 		}
 		mut row := current_selections[current_selections.len - 1].end.row + 1
 		for selections_to_process.len < clipboard_selections.len {
-			cursor := snapshot.clip_point(Point{row: row, column: left})
-			selections_to_process << SelectionTarget{selection: Selection{start: cursor, end: cursor}}
+			cursor := snapshot.clip_point(Point{ row: row, column: left })
+			selections_to_process << SelectionTarget{ selection: Selection{ start: cursor, end: cursor } }
 			row++
 		}
 	}
 	first_selection_indent_column := if clipboard_selections.len > 0 {
 		?int(clipboard_selections[0].first_line_indent)
-	} else { ?int(none) }
+	} else {
+		?int(none)
+	}
 	before := action.before || self.mode == .visual_line
 	mut edits := []TextEdit{}
 	mut new_selections := []CursorTarget{}
@@ -202,7 +217,11 @@ fn (mut self Vim) paste_in_editor(action &Paste, count int, mut editor Editor) {
 				clipboard_selection := clipboard_selections[index]
 				end_offset := start_offset + clipboard_selection.len
 				to_insert = register.text[start_offset..end_offset]
-				start_offset = if clipboard_selection.is_entire_line { end_offset } else { end_offset + 1 }
+				start_offset = if clipboard_selection.is_entire_line {
+					end_offset
+				} else {
+					end_offset + 1
+				}
 				original_indent_column = clipboard_selection.first_line_indent
 			}
 		} else {
@@ -235,8 +254,10 @@ fn (mut self Vim) paste_in_editor(action &Paste, count int, mut editor Editor) {
 			}
 		} else {
 			if line_mode {
-				display_start = if before { Point{row: selection.start.row} } else {
-					Point{row: selection.start.row, column: snapshot.line_len(selection.start.row)}
+				display_start = if before {
+					Point{ row: selection.start.row }
+				} else {
+					Point{ row: selection.start.row, column: snapshot.line_len(selection.start.row) }
 				}
 			} else if !before {
 				display_start = snapshot.saturating_right(selection.start)
@@ -246,24 +267,28 @@ fn (mut self Vim) paste_in_editor(action &Paste, count int, mut editor Editor) {
 		start := snapshot.point_to_offset(display_start)
 		end := snapshot.point_to_offset(display_end)
 		anchor := if is_multiline || self.mode == .visual_line {
-			Anchor{offset: start, bias: .left}
+			Anchor{ offset: start, bias: .left }
 		} else {
-			Anchor{offset: end, bias: .right}
+			Anchor{ offset: end, bias: .right }
 		}
 		if target.preserve {
-			new_selections << CursorTarget{anchor: anchor, line_mode: line_mode, is_multiline: is_multiline}
+			new_selections << CursorTarget{ anchor: anchor, line_mode: line_mode, is_multiline: is_multiline }
 		}
-		edits << TextEdit{start: start, end: end, text: to_insert.repeat(count)}
+		edits << TextEdit{ start: start, end: end, text: to_insert.repeat(count) }
 		original_indent_columns << original_indent_column
 	}
 	// anchor_before(start) remains before inserted text for the '[' mark.
 	mut mark_start_anchors := []Anchor{}
 	mut paste_text_last_character_offsets := []int{}
 	for edit in edits {
-		mark_start_anchors << Anchor{offset: edit.start, bias: .left}
+		mark_start_anchors << Anchor{ offset: edit.start, bias: .left }
 		mut end := edit.text.len
 		if end > 0 && edit.text[end - 1] == u8(10) { end-- }
-		paste_text_last_character_offsets << if end == 0 { 0 } else { previous_boundary(&edit.text, end) }
+		paste_text_last_character_offsets << if end == 0 {
+			0
+		} else {
+			previous_boundary(&edit.text, end)
+		}
 	}
 	editor.apply_edits(edits, original_indent_columns, editor.auto_indent_on_paste)
 	// Set '[' and ']' marks to the pasted range after resolving old anchors.
@@ -271,24 +296,26 @@ fn (mut self Vim) paste_in_editor(action &Paste, count int, mut editor Editor) {
 	mut end_marks := []Anchor{}
 	for index, anchor in mark_start_anchors {
 		start := editor.resolve_anchor(anchor)
-		start_marks << Anchor{offset: start + mark_start_adjustments[index], bias: .left}
-		end_marks << Anchor{offset: start + paste_text_last_character_offsets[index], bias: .right}
+		start_marks << Anchor{ offset: start + mark_start_adjustments[index], bias: .left }
+		end_marks << Anchor{ offset: start + paste_text_last_character_offsets[index], bias: .right }
 	}
 	self.start_marks = start_marks
 	self.end_marks = end_marks
 	// Linewise pastes land at the first nonblank on the inserted line.
 	// Characterwise pastes land on the last character, or the first for multiline.
-	after := Snapshot{text: editor.text.clone()}
+	after := Snapshot{ text: editor.text.clone() }
 	mut cursors := []Selection{}
 	for target in new_selections {
 		mut cursor := after.offset_to_point(editor.resolve_anchor(target.anchor))
 		if target.line_mode {
-			if !before { cursor = after.clip_point(Point{row: cursor.row + 1, column: cursor.column}) }
+			if !before {
+				cursor = after.clip_point(Point{ row: cursor.row + 1, column: cursor.column })
+			}
 			cursor = after.indented_line_beginning(cursor)
 		} else if !target.is_multiline && !self.temp_mode {
 			cursor = after.saturating_left(cursor)
 		}
-		cursors << Selection{start: cursor, end: cursor}
+		cursors << Selection{ start: cursor, end: cursor }
 		if self.mode == .visual_block { break }
 	}
 	editor.selections = cursors
@@ -300,14 +327,14 @@ pub fn (mut self Vim) replace_with_register_object(object Object, around bool, m
 	self.selected_register = none
 	editor.transactions++
 	editor.clip_at_line_ends = false
-	snapshot := Snapshot{text: editor.text.clone()}
+	snapshot := Snapshot{ text: editor.text.clone() }
 	mut expanded := []Selection{}
 	for selection in editor.selections {
 		expanded << object.expand_selection(&snapshot, selection, around)
 	}
 	editor.selections = expanded
 	editor.no_scroll_changes++
-	register := self.read_register(selected_register) or { return }
+	register := self.read_register(selected_register, mut editor) or { return }
 	editor.insert(&register.text)
 	editor.clip_at_line_ends = true
 	editor.collapse_to_start()
@@ -319,33 +346,50 @@ pub fn (mut self Vim) replace_with_register_motion(motion Motion, times ?int, fo
 	self.selected_register = none
 	editor.transactions++
 	editor.clip_at_line_ends = false
-	snapshot := Snapshot{text: editor.text.clone()}
+	snapshot := Snapshot{ text: editor.text.clone() }
 	mut expanded := []Selection{}
 	for selection in editor.selections {
 		expanded << motion.expand_selection(&snapshot, selection, times, forced_motion)
 	}
 	editor.selections = expanded
 	editor.no_scroll_changes++
-	register := self.read_register(selected_register) or { return }
+	register := self.read_register(selected_register, mut editor) or { return }
 	editor.insert(&register.text)
 	editor.clip_at_line_ends = true
 	editor.collapse_to_start()
 }
 
-fn (mut self Vim) read_register(selected ?rune) ?Register {
-	key := selected or { rune(34) }
-	if register := self.registers[key] {
-		if register.text.len > 0 { return register.clone() }
+fn (mut self Vim) read_register(selected ?rune, mut editor Editor) ?Register {
+	read := self.register_reader
+	if register := read(self, selected, mut editor) {
+		if register.text.len > 0 { return register }
 	}
+	key := selected or { rune(34) }
 	self.status_label = 'Nothing in register ' + key.str()
 	return none
 }
 
-fn is_visual(mode Mode) bool { return mode == .visual || mode == .visual_line || mode == .visual_block }
+// The standalone adapter reads the explicitly supplied in-memory registers.
+// Native integration installs RegisterReader for system/primary clipboards,
+// filename registers and VimGlobals settings instead of precomputing them.
+fn read_memory_register(vim &Vim, selected ?rune, mut editor Editor) ?Register {
+	key := selected or { rune(34) }
+	if register := vim.registers[key] { return register.clone() }
+	return none
+}
+
+fn missing_selection_copier(mut vim Vim, mut editor Editor, mode Mode) {
+	panic('vimpaste: install the sibling Vim.copy_selections_content adapter before visual paste')
+}
+
+fn is_visual(mode Mode) bool {
+	return mode == .visual || mode == .visual_line || mode == .visual_block
+}
+
 fn min_int(a int, b int) int { return if a < b { a } else { b } }
+
 fn previous_boundary(text &string, end int) int {
 	mut offset := end - 1
 	for offset > 0 && ((*text)[offset] & u8(0xc0)) == u8(0x80) { offset-- }
 	return offset
 }
-

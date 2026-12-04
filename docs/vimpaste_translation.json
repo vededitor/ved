@@ -109,8 +109,8 @@
   "ownership": {
     "mode": "v -ownership",
     "mutable": "Vim and Editor are exclusively borrowed through mut parameters. Paste actions and snapshots are read through immutable borrows.",
-    "owners": "Register clones preserve stored registers; edit strings and arrays move into Editor. Vim maps, marks and Editor snapshots are inferred owning aggregates.",
-    "callbacks": "Object and motion expansion function pointers borrow immutable snapshots and return copyable selections; no borrowed snapshot escapes."
+    "owners": "Register clones preserve the source register snapshot through visual-copy side effects. Vim maps and marks and Editor snapshots are inferred owning aggregates. The flat adapter sorts copyable index records, then stores independent owned edit records with matching indentation metadata.",
+    "callbacks": "Object and motion hooks borrow snapshots. RegisterReader borrows Vim and exclusively borrows the current Editor, returning an owned Register; SelectionCopier exclusively borrows Vim and Editor synchronously before text changes. No borrowed selection, register text or snapshot escapes. Native register replacement cannot invalidate the already-owned paste snapshot."
   },
   "placeholders": [
     {
@@ -124,9 +124,9 @@
       "contract": "Records the exact auto-indent branch and per-edit original indent columns; default flat-buffer adapter applies text without language-specific indentation. Native host must execute that request before resolving its native anchors."
     },
     {
-      "type": "Editor.clipboard_copy_modes",
+      "type": "Vim.selection_copier: SelectionCopier",
       "source": "Vim.copy_selections_content",
-      "contract": "Records the source's visual clipboard-copy request and mode; native register/clipboard service must consume it."
+      "contract": "Synchronous typed callback receives exclusive Vim and Editor borrows and the original visual mode before snapshots/edits. The selected paste register has already been taken. Install the sibling copy_selections_content implementation to copy original selected content and perform native unnamed/small-delete/numbered/system-clipboard effects. The default raises an explicit missing-adapter error; a mode-only event is no longer emitted."
     },
     {
       "type": "Object/Motion",
@@ -137,6 +137,11 @@
       "type": "Vim action/mode/mark counters",
       "source": "GPUI context recording, visual mark storage, set_mark, switch_mode",
       "contract": "Captures requested action ordering and mark offsets for the native host; no GUI side effects are pretended."
+    },
+    {
+      "type": "Vim.register_reader: RegisterReader",
+      "source": "VimGlobals.read_register",
+      "contract": "Synchronous typed callback receives the selected register and the current Editor, after object/motion expansion where applicable, and returns an independent owned Register. The standalone default clones explicitly supplied memory registers. Native integration installs system/primary clipboard policy, filename/special-register resolution, and global Vim settings at this boundary."
     }
   ],
   "license": "GPL-3.0-or-later",
@@ -158,8 +163,15 @@
     ],
     "source_audit": true,
     "all_production_declarations": true,
-    "behavior_groups": 7,
+    "behavior_groups": 10,
     "negative_ownership": 1,
     "positive_ownership": 1
-  }
+  },
+  "behavior_regressions": [
+    "Visual line copy callback sees original text/selections, updates native register state before replacement, and cannot change the already-owned paste text.",
+    "Visual character replacement preserves the selected named register and yank register while the native copy adapter updates unnamed/small-delete registers; the next normal paste reads the changed unnamed register.",
+    "preserve_clipboard bypasses the copy hook, including when that hook is uninstalled.",
+    "Native register readers observe current object/motion-expanded selections.",
+    "Two and thirty-two block fragments clipped to one EOF insertion point keep source order and indentation metadata; the right-biased cursor resolves after the entire insertion batch."
+  ]
 }
