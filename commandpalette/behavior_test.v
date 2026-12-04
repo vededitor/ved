@@ -41,6 +41,7 @@ mut:
 	invocations         []InvocationSlot
 	detached            []Task
 	events              []string
+	trace               []string
 	logs                []string
 	recent              []string
 	usage               []UsageEntry
@@ -125,6 +126,7 @@ fn make_test_action(name string, key string) Action {
 }
 
 fn clone_action(source &Resource) Resource {
+	fx.trace << 'clone'
 	resource := native()
 	action_keys[int(resource.id)] = action_keys[int(source.id)].clone()
 	return resource
@@ -160,6 +162,7 @@ fn reset(name string) {
 	fx.invocations = []InvocationSlot{}
 	fx.detached = []Task{}
 	fx.events = []string{}
+	fx.trace = []string{}
 	fx.logs = []string{}
 	fx.recent = []string{}
 	fx.usage = []UsageEntry{}
@@ -318,6 +321,7 @@ fn alias_mock(_ &Resource, query &string) ?string {
 fn history_enabled_mock(_ &Resource) bool { return fx.history_enabled }
 
 fn usage_mock(_ &Resource) ![]UsageEntry {
+	fx.trace << 'usage'
 	fx.read_usage++
 	if fx.db_fail { return error('usage failed') }
 	return fx.usage.clone()
@@ -329,9 +333,13 @@ fn recent_mock(_ &Resource) ![]string {
 	return fx.recent.clone()
 }
 
-fn link_mock(_ &Resource, query &string) bool { return query.starts_with('zed://') }
+fn link_mock(_ &Resource, query &string) bool {
+	fx.trace << 'link'
+	return query.starts_with('zed://')
+}
 
 fn intercept_mock(_ &Resource, _ &string, workspace WeakEntity) []Resource {
+	fx.trace << 'intercept'
 	drop_owned(workspace)
 	mut result := []Resource{}
 	if fx.interceptor_enabled { result << native() }
@@ -649,7 +657,9 @@ fn test_alias_interception_duplicate_replacement_and_exclusive() {
 		fx.intercept_name = 'intercepted'
 		palette := palette_fixture(&host)
 		picker := palette.picker()
+		fx.trace = []string{}
 		task := picker.update_matches('alias')
+		assert fx.trace == ['intercept', 'link', 'clone', 'clone', 'usage']
 		run_next_background()
 		assert run_next_receiver()
 		assert fx.last_query == 'a '

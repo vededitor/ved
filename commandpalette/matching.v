@@ -64,13 +64,15 @@ pub fn (picker &Picker) update_matches(query string) Task {
 	actual := h.command_alias(&h.native, &query) or { query.clone() }
 	guard := picker.owner.get().borrow_mut()
 	workspace := guard.data.workspace.clone()
-	commands := clone_commands(&guard.data.all_commands)
 	drop_owned(guard)
 	interceptors := h.intercept(&h.native, &actual, workspace)
 	mut pipe := channel()
 	sender := pipe.senders.pop()
 	receiver := pipe.receivers.pop()
 	is_link := h.is_zed_link(&h.native, &actual)
+	snapshot := picker.owner.get().borrow_mut()
+	commands := clone_commands(&snapshot.data.all_commands)
+	drop_owned(snapshot)
 	usage := picker.command_usage()
 	background_control := new_control()
 	background := BackgroundJob{ owner: arc.new(BackgroundData{ host: host.clone(), control: background_control.clone(), usage: usage, query: normalize_action_query(&actual), query_for_link: actual.clone(), is_link: is_link, interceptors: interceptors, sender: sender, commands: commands }) }

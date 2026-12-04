@@ -467,7 +467,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_commandpalette5"
         },
         "exit_code": 0,
-        "duration_seconds": 3.878,
+        "duration_seconds": 3.728,
         "log": "build/tmp_commandpalette5/normal_compile.log",
         "passed": true
       },
@@ -478,7 +478,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_commandpalette5"
         },
         "exit_code": 0,
-        "duration_seconds": 0.215,
+        "duration_seconds": 0.22,
         "log": "build/tmp_commandpalette5/normal_run.log",
         "passed": true
       },
@@ -489,7 +489,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_commandpalette5"
         },
         "exit_code": 0,
-        "duration_seconds": 5.232,
+        "duration_seconds": 5.131,
         "log": "build/tmp_commandpalette5/production_compile.log",
         "passed": true
       },
@@ -500,7 +500,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_commandpalette5"
         },
         "exit_code": 0,
-        "duration_seconds": 5.586,
+        "duration_seconds": 5.587,
         "log": "build/tmp_commandpalette5/sanitizer_compile.log",
         "passed": true
       },
@@ -513,7 +513,7 @@
           "UBSAN_OPTIONS": "halt_on_error=1"
         },
         "exit_code": 0,
-        "duration_seconds": 1.13,
+        "duration_seconds": 1.017,
         "log": "build/tmp_commandpalette5/sanitizer_run.log",
         "passed": true
       },
@@ -524,7 +524,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_commandpalette5"
         },
         "exit_code": 0,
-        "duration_seconds": 1.879,
+        "duration_seconds": 1.873,
         "log": "build/tmp_commandpalette5/positive_compile.log",
         "passed": true
       },
@@ -546,7 +546,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_commandpalette5"
         },
         "exit_code": 1,
-        "duration_seconds": 0.974,
+        "duration_seconds": 0.874,
         "log": "build/tmp_commandpalette5/moved_rejection.log",
         "passed": true
       },
@@ -557,7 +557,7 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_commandpalette5"
         },
         "exit_code": 1,
-        "duration_seconds": 0.818,
+        "duration_seconds": 0.869,
         "log": "build/tmp_commandpalette5/escape_rejection.log",
         "passed": true
       },
@@ -579,20 +579,26 @@
           "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_commandpalette5"
         },
         "exit_code": 0,
-        "duration_seconds": 3.537,
+        "duration_seconds": 3.632,
         "log": "build/tmp_commandpalette5/format.log",
         "passed": true
       }
-    ]
+    ],
+    "peer_review": "passed: all 37 source functions reviewed independently; corrected interception/link/boxed-action-clone order and added an exact callback-order regression",
+    "independent_source_review": {
+      "source_functions_reviewed": 37,
+      "result": "One observable callback-order mismatch was found, corrected, and covered by a regression. No further concrete local behavior gap found.",
+      "correction": "update_matches starts interception, creates the channel and parses the link before cloning boxed command actions and obtaining command usage."
+    }
   },
   "validated_files_sha256": {
     "commandpalette/adapters.v": "8dafd3d3e4f0614ac6fa2f6920aedb6a03dea15b9443ac7aadeaf690732940ee",
-    "commandpalette/behavior_test.v": "43a95923c8306f0318089a1c603bfa3d76c0437e3b30b4ec1df669d9418349a0",
+    "commandpalette/behavior_test.v": "ad8bb056153670fde40095bf37d5e9e628036d5fa62bff10471e7deb84715a97",
     "commandpalette/channel.v": "b104eeaed1e2b28db81a617e51b03ddf61f41983e24a56b7010284ba7bb6d6ba",
     "commandpalette/confirm.v": "0b755521b88d1f82e88c3c70bb802a741da1d787ff1f8a497076c3dac157408d",
     "commandpalette/history.v": "f2fa3b1f46969d28cf5ddb78e7126159cfa7ed72d931f03c50ae4fe6055d407a",
     "commandpalette/jobs.v": "2fd223c2641fe07cbda20e794e9894cc1940855f3e65d12c8d75be6474285e92",
-    "commandpalette/matching.v": "bec90cfa00ee2ae275fe2dcea2b5ae7248a4b9102df61108b8c90a3295630818",
+    "commandpalette/matching.v": "eaf92c9ee01f7c46319262a911ad9fbbfc3d2caa858f956a4ec191c0ad1eb4a8",
     "commandpalette/model.v": "325f7e6646b4fdd2dff5baf5b157bfc7a806d3c02e1aa9448bba7df683eb154d",
     "commandpalette/names.v": "53094717955b9a91c94905be750d95d9efa0f0b48b2aebfd44ec9b19151f7ede",
     "commandpalette/ownership.v": "f3011072ad862aa81c26e2ce899d58ca99723887ed78efe7b1348cda98d5d69d",
