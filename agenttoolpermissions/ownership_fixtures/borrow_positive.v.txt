@@ -1,0 +1,82 @@
+// Positive imported ownership control: borrowed display identity, shared native
+// path identity, exactly-once native release, and captured-owner destruction.
+module main
+
+import agenttoolpermissions
+import sync.arc
+
+struct CountRelease implements Drop, agenttoolpermissions.NativeRelease {
+mut:
+	releases arc.Atomic[int]
+	drops arc.Atomic[int]
+	capture arc.Arc[string]
+}
+
+@[markused]
+fn (mut context CountRelease) release(id u64) {
+	assert id == 17 && *context.capture.get() == 'native capture'
+	context.releases.add(1)
+}
+
+@[markused]
+fn (mut context CountRelease) drop() {
+	context.drops.add(1)
+	context.capture.drop()
+	context.releases.drop()
+	context.drops.drop()
+}
+
+fn consume_escape['a](display &'a agenttoolpermissions.DisplayPath, target agenttoolpermissions.Path) {
+	escape := agenttoolpermissions.symlink_escape(display, target)
+	assert escape.display() == display.text()
+	assert escape.display().str == display.text().str
+	assert *escape.display() == 'borrowed display'
+	assert display.strong_count() == 2
+	assert escape.canonical_target.id() == 17
+	assert escape.canonical_target.lease.strong_count() == 2
+}
+
+fn owner_scope(display &agenttoolpermissions.DisplayPath, releases &arc.Atomic[int], drops &arc.Atomic[int]) (arc.Weak[agenttoolpermissions.NativeHandle], arc.Weak[string]) {
+	capture := arc.new('native capture'.to_owned())
+	capture_weak := capture.downgrade()
+	handle := agenttoolpermissions.native_handle(17, CountRelease{ releases: releases.clone(), drops: drops.clone(), capture: capture })
+	handle_weak := handle.downgrade()
+	path := agenttoolpermissions.Path{ lease: handle }
+	cloned := path.clone()
+	assert path.lease.strong_count() == 2 && cloned.id() == path.id()
+	consume_escape(display, cloned)
+	assert path.lease.strong_count() == 1
+	assert display.strong_count() == 1
+	assert releases.load() == 0 && drops.load() == 0
+	if mut captured := capture_weak.upgrade() {
+		assert *captured.get() == 'native capture'
+		captured.drop()
+	} else {
+		panic('capture expired while its native path was alive')
+	}
+	return handle_weak, capture_weak
+}
+
+fn display_scope(releases &arc.Atomic[int], drops &arc.Atomic[int]) arc.Weak[agenttoolpermissions.DisplayStorage] {
+	text := 'borrowed display'.to_owned()
+	original_bytes := text.str
+	display := agenttoolpermissions.display_path(text)
+	assert display.text().str == original_bytes
+	assert display.strong_count() == 1
+	display_weak := display.downgrade()
+	handle_weak, capture_weak := owner_scope(&display, releases, drops)
+	assert handle_weak.upgrade() == none
+	assert capture_weak.upgrade() == none
+	assert display.strong_count() == 1
+	assert display.text().str == original_bytes
+	assert *display.text() == 'borrowed display'
+	return display_weak
+}
+
+fn main() {
+	releases := arc.new_atomic(0)
+	drops := arc.new_atomic(0)
+	display_weak := display_scope(&releases, &drops)
+	assert display_weak.upgrade() == none
+	assert releases.load() == 1 && drops.load() == 1
+}

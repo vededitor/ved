@@ -331,7 +331,8 @@
     "Private generic with_resolved is specialized to its two actual source callers: ensure the owned resolved state, then clone the selected entity. Deferred text moves out of its one-slot owner exactly once.",
     "The nested parsing/build/update future in PendingDiff.finalize is an equivalent sequential owned FinalizeJob state machine; cancellation releases its native waits and captures.",
     "Native PathBuf and encoding of parsed optional paths use owned UTF-8 strings plus explicit presence flags, preserving the distinction between a missing path and an empty path.",
-    "Line-ending normalization follows the pinned text.rs regex \\r\\n|\\r, verified against the same Zed revision; no extra base-text copy occurs for already normalized shared text."
+    "Line-ending normalization follows the pinned text.rs regex \\r\\n|\\r, verified against the same Zed revision; no extra base-text copy occurs for already normalized shared text.",
+    "The native language-load logger is named Host.report_language_load_error. Unmodified V 5f62b50 misgenerated ACP Host.log_error calls when the unrelated vimrepeat Host.log_error function field was linked; the distinct adapter method name preserves the same logging behavior and avoids that cross-module collision."
   ],
   "validation": {
     "status": "passed",
@@ -354,6 +355,17 @@
       "-shared"
     ],
     "command": "V_COMPILER=\"$PWD/build/toolchain/v/v\" python3 scripts/validate_top400_batch3.py --module acpthreadiff",
-    "address_undefined_sanitizers": "passed; ASAN_OPTIONS=detect_leaks=0; exact native release/Weak expiry/capture counts remain enabled"
+    "address_undefined_sanitizers": "passed; ASAN_OPTIONS=detect_leaks=0; exact native release/Weak expiry/capture counts remain enabled",
+    "cross_module_logger_integration": {
+      "passed": true,
+      "imports": [
+        "acpthreadiff",
+        "vimrepeat"
+      ],
+      "all_production_declarations": true,
+      "compiler_unmodified": true,
+      "before": "Both language-load error branches failed C compilation with Host* in place of the string argument.",
+      "after": "Distinct report_language_load_error adapter method compiles and the reduced executable runs."
+    }
   }
 }

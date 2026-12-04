@@ -148,7 +148,7 @@ fn (mut h MockHost) deliver_finalization(receiver arc.Weak[NativeHandle], comple
 
 fn (mut h MockHost) notify_diff() { h.notifications++ }
 
-fn (mut h MockHost) log_error(message string) { h.logs << message }
+fn (mut h MockHost) report_language_load_error(message string) { h.logs << message }
 
 fn (mut h MockHost) patch_preview(_ &SourceDiff) string { return 'raw patch'.to_owned() }
 

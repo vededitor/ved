@@ -1,0 +1,12 @@
+// expect-error: cannot return a reference to local storage `display`
+module main
+
+import agenttoolpermissions
+import sync.arc
+
+fn escaped['a](project &arc.Arc[agenttoolpermissions.NativeHandle], roots &[]agenttoolpermissions.Path, mut host agenttoolpermissions.Host) ?agenttoolpermissions.SymlinkEscape['a] {
+	display := agenttoolpermissions.display_path('local display'.to_owned())
+	return agenttoolpermissions.detect_symlink_escape(project, &display, roots, mut host)
+}
+
+fn main() {}

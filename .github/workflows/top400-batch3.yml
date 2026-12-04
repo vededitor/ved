@@ -13,6 +13,9 @@ on:
       - 'eslintadapter/**'
       - 'filecontent/**'
       - 'agenttoolpermissions/**'
+      - 'zetaprompt/**'
+      - 'unifieddiff/**'
+      - 'reorderpatch/**'
       - 'examples/top400_batch3/**'
       - 'docs/multiregion_translation.json'
       - 'docs/vimsurround_translation.json'
@@ -26,6 +29,8 @@ on:
       - 'docs/agenttoolpermissions_translation.json'
       - 'docs/top400_batch3_selection.json'
       - 'scripts/validate_top400_batch3.py'
+      - 'scripts/source_inventory.py'
+      - 'scripts/update_v.sh'
       - '.github/workflows/top400-batch3.yml'
   workflow_dispatch:
 permissions:
@@ -47,7 +52,7 @@ jobs:
           mkdir -p build/tmp
           bash scripts/update_v.sh
       - name: Audit sources and compile with ownership
-        run: python3 scripts/validate_top400_batch3.py --jobs 3
+        run: python3 scripts/validate_top400_batch3.py --require-complete --jobs 3
       - name: Retain exact compiler diagnostics and validation report
         if: always()
         uses: actions/upload-artifact@v4

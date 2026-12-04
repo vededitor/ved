@@ -1,0 +1,16 @@
+// expect-error: use of moved value: `path`
+module main
+
+import agenttoolpermissions
+
+struct NoRelease implements Drop, agenttoolpermissions.NativeRelease {}
+fn (mut context NoRelease) release(_ u64) {}
+fn (mut context NoRelease) drop() {}
+
+fn consume(path agenttoolpermissions.Path) { assert path.id() == 17 }
+
+fn main() {
+	path := agenttoolpermissions.Path{ lease: agenttoolpermissions.native_handle(17, NoRelease{}) }
+	consume(path)
+	println(path.id())
+}

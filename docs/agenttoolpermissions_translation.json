@@ -1,0 +1,917 @@
+{
+  "rank": 390,
+  "source_path": "crates/agent/src/tools/tool_permissions.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "0c0098c30bf1715f10b33fe05890ab62a5fd98dc",
+  "source_bytes": 37045,
+  "production_ranges": [
+    [
+      1,
+      693
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "license_source": "crates/agent/Cargo.toml",
+  "functions": [
+    {
+      "source_line": 45,
+      "rust": "canonicalize_worktree_roots",
+      "file": "agenttoolpermissions/sensitivity.v",
+      "symbols": [
+        "canonicalize_worktree_roots"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpermissions/sensitivity.v",
+          "symbols": [
+            "CanonicalRootsTask.poll",
+            "CanonicalRootsTask.take_roots"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 67,
+      "rust": "is_within_any_worktree",
+      "file": "agenttoolpermissions/resolution.v",
+      "symbols": [
+        "is_within_any_worktree"
+      ]
+    },
+    {
+      "source_line": 77,
+      "rust": "global_skill_settings_kind",
+      "file": "agenttoolpermissions/resolution.v",
+      "symbols": [
+        "global_skill_settings_kind"
+      ]
+    },
+    {
+      "source_line": 107,
+      "rust": "sensitive_settings_kind",
+      "file": "agenttoolpermissions/sensitivity.v",
+      "symbols": [
+        "sensitive_settings_kind"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpermissions/sensitivity.v",
+          "symbols": [
+            "SensitiveSettingsTask.poll",
+            "SensitiveSettingsTask.finish"
+          ]
+        },
+        {
+          "file": "agenttoolpermissions/resolution.v",
+          "symbols": [
+            "is_local_settings"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 187,
+      "rust": "resolve_project_path",
+      "file": "agenttoolpermissions/resolution.v",
+      "symbols": [
+        "resolve_project_path"
+      ]
+    },
+    {
+      "source_line": 273,
+      "rust": "authorize_symlink_access",
+      "file": "agenttoolpermissions/authorization.v",
+      "symbols": [
+        "authorize_symlink_access"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpermissions/authorization.v",
+          "symbols": [
+            "AuthorizationTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 294,
+      "rust": "authorize_with_sensitive_settings",
+      "file": "agenttoolpermissions/authorization.v",
+      "symbols": [
+        "authorize_with_sensitive_settings"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpermissions/authorization.v",
+          "symbols": [
+            "AuthorizationTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 323,
+      "rust": "authorize_symlink_escapes",
+      "file": "agenttoolpermissions/authorization.v",
+      "symbols": [
+        "authorize_symlink_escapes"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpermissions/authorization.v",
+          "symbols": [
+            "AuthorizationTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 355,
+      "rust": "detect_symlink_escape",
+      "file": "agenttoolpermissions/resolution.v",
+      "symbols": [
+        "detect_symlink_escape"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpermissions/types.v",
+          "symbols": [
+            "symlink_escape",
+            "SymlinkEscape.display"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 376,
+      "rust": "collect_symlink_escapes",
+      "file": "agenttoolpermissions/resolution.v",
+      "symbols": [
+        "collect_symlink_escapes"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpermissions/types.v",
+          "symbols": [
+            "symlink_escapes",
+            "SymlinkEscapes.len",
+            "SymlinkEscapes.get"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 416,
+      "rust": "authorize_file_edit",
+      "file": "agenttoolpermissions/authorization.v",
+      "symbols": [
+        "authorize_file_edit"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpermissions/authorization.v",
+          "symbols": [
+            "FileEditWork.poll",
+            "FileEditWork.resolve_symlinks",
+            "FileEditWork.start_symlink",
+            "FileEditWork.new_context",
+            "try_resolve"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 640,
+      "rust": "authorize_dirty_buffer",
+      "file": "agenttoolpermissions/dirty_buffer.v",
+      "symbols": [
+        "authorize_dirty_buffer"
+      ],
+      "additional_targets": [
+        {
+          "file": "agenttoolpermissions/dirty_buffer.v",
+          "symbols": [
+            "DirtyBufferTask.poll"
+          ]
+        }
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 24,
+      "text": "/// Result of resolving a path within the project with symlink safety checks."
+    },
+    {
+      "source_line": 25,
+      "text": "///"
+    },
+    {
+      "source_line": 26,
+      "text": "/// See [`resolve_project_path`]."
+    },
+    {
+      "source_line": 29,
+      "text": "/// The path resolves to a location safely within the project boundaries."
+    },
+    {
+      "source_line": 31,
+      "text": "/// The path resolves through a symlink to a location outside the project."
+    },
+    {
+      "source_line": 32,
+      "text": "/// Agent tools should prompt the user before proceeding with access."
+    },
+    {
+      "source_line": 34,
+      "text": "/// The project-relative path (before symlink resolution)."
+    },
+    {
+      "source_line": 36,
+      "text": "/// The canonical (real) filesystem path the symlink points to."
+    },
+    {
+      "source_line": 41,
+      "text": "/// Asynchronously canonicalizes the absolute paths of all worktrees in a"
+    },
+    {
+      "source_line": 42,
+      "text": "/// project using the provided `Fs`. The returned paths can be passed to"
+    },
+    {
+      "source_line": 43,
+      "text": "/// [`resolve_project_path`] and related helpers so that they don't need to"
+    },
+    {
+      "source_line": 44,
+      "text": "/// perform blocking filesystem I/O themselves."
+    },
+    {
+      "source_line": 73,
+      "text": "/// The kind for a path that resolved into the project's global skills. Only"
+    },
+    {
+      "source_line": 74,
+      "text": "/// the machine the skills are on can resolve a path into them, so"
+    },
+    {
+      "source_line": 75,
+      "text": "/// [`sensitive_settings_kind`], which looks on this machine, can miss a remote"
+    },
+    {
+      "source_line": 76,
+      "text": "/// one."
+    },
+    {
+      "source_line": 83,
+      "text": "/// Returns the kind of sensitive settings or agent skills location this path targets, if any:"
+    },
+    {
+      "source_line": 84,
+      "text": "/// either inside a `.zed/` local-settings directory, inside `.agents/skills/`, or inside"
+    },
+    {
+      "source_line": 85,
+      "text": "/// the global config dir."
+    },
+    {
+      "source_line": 86,
+      "text": "///"
+    },
+    {
+      "source_line": 87,
+      "text": "/// `canonical_worktree_roots` should be the result of"
+    },
+    {
+      "source_line": 88,
+      "text": "/// [`canonicalize_worktree_roots`]; it's used to re-check the local"
+    },
+    {
+      "source_line": 89,
+      "text": "/// `.zed/` and `.agents/skills/` protections against the canonical form"
+    },
+    {
+      "source_line": 90,
+      "text": "/// of `path`, which catches two classes of bypass that the raw-component"
+    },
+    {
+      "source_line": 91,
+      "text": "/// scan misses:"
+    },
+    {
+      "source_line": 92,
+      "text": "///"
+    },
+    {
+      "source_line": 93,
+      "text": "///   1. `..` traversal, e.g. `.agents/foo/../skills/SKILL.md`. The raw"
+    },
+    {
+      "source_line": 94,
+      "text": "///      components are `[.agents, foo, .., skills, SKILL.md]`, so the"
+    },
+    {
+      "source_line": 95,
+      "text": "///      consecutive-pair match in [`is_agents_skills_path`] fails."
+    },
+    {
+      "source_line": 96,
+      "text": "///   2. Intra-project symlinks, e.g. a symlink `safe -> .zed` followed"
+    },
+    {
+      "source_line": 97,
+      "text": "///      by `safe/settings.json`. `resolve_project_path` correctly classes"
+    },
+    {
+      "source_line": 98,
+      "text": "///      this as *not* a symlink escape (it stays inside the project), so"
+    },
+    {
+      "source_line": 99,
+      "text": "///      the raw-path check is our only line of defense and it doesn't see"
+    },
+    {
+      "source_line": 100,
+      "text": "///      `.zed` either."
+    },
+    {
+      "source_line": 101,
+      "text": "///"
+    },
+    {
+      "source_line": 102,
+      "text": "/// After canonicalizing we strip the matching worktree root before"
+    },
+    {
+      "source_line": 103,
+      "text": "/// re-scanning components, so that a worktree literally rooted at a path"
+    },
+    {
+      "source_line": 104,
+      "text": "/// like `~/projects/.zed/foo` doesn't classify every file inside it as"
+    },
+    {
+      "source_line": 105,
+      "text": "/// `.zed/` local-settings — only files that have `.zed` (or"
+    },
+    {
+      "source_line": 106,
+      "text": "/// `.agents/skills`) inside the worktree are flagged."
+    },
+    {
+      "source_line": 114,
+      "text": "// Fast path: scan the raw path components before any I/O. Covers the"
+    },
+    {
+      "source_line": 115,
+      "text": "// common case where the agent passes a path that literally contains"
+    },
+    {
+      "source_line": 116,
+      "text": "// `.zed/` or `.agents/skills/`."
+    },
+    {
+      "source_line": 128,
+      "text": "// Re-check the local protections against the canonical path,"
+    },
+    {
+      "source_line": 129,
+      "text": "// restricted to within the project's worktrees, to catch `..`"
+    },
+    {
+      "source_line": 130,
+      "text": "// and intra-project-symlink bypasses (see doc comment above)."
+    },
+    {
+      "source_line": 145,
+      "text": "// The canonical path can only live inside one worktree, so"
+    },
+    {
+      "source_line": 146,
+      "text": "// stop after the first match."
+    },
+    {
+      "source_line": 168,
+      "text": "/// Resolves a path within the project, checking for symlink escapes."
+    },
+    {
+      "source_line": 169,
+      "text": "///"
+    },
+    {
+      "source_line": 170,
+      "text": "/// This is the primary entry point for agent tools that need to resolve a"
+    },
+    {
+      "source_line": 171,
+      "text": "/// user-provided path string into a validated `ProjectPath`. It combines"
+    },
+    {
+      "source_line": 172,
+      "text": "/// path lookup (`find_project_path`) with symlink safety verification."
+    },
+    {
+      "source_line": 173,
+      "text": "///"
+    },
+    {
+      "source_line": 174,
+      "text": "/// `canonical_worktree_roots` should be obtained from"
+    },
+    {
+      "source_line": 175,
+      "text": "/// [`canonicalize_worktree_roots`] before calling this function so that no"
+    },
+    {
+      "source_line": 176,
+      "text": "/// blocking I/O is needed here."
+    },
+    {
+      "source_line": 177,
+      "text": "///"
+    },
+    {
+      "source_line": 178,
+      "text": "/// # Returns"
+    },
+    {
+      "source_line": 179,
+      "text": "///"
+    },
+    {
+      "source_line": 180,
+      "text": "/// - `Ok(ResolvedProjectPath::Safe(project_path))` — the path resolves to a"
+    },
+    {
+      "source_line": 181,
+      "text": "///   location within the project boundaries."
+    },
+    {
+      "source_line": 182,
+      "text": "/// - `Ok(ResolvedProjectPath::SymlinkEscape { .. })` — the path resolves"
+    },
+    {
+      "source_line": 183,
+      "text": "///   through a symlink to a location outside the project. Agent tools should"
+    },
+    {
+      "source_line": 184,
+      "text": "///   prompt the user before proceeding."
+    },
+    {
+      "source_line": 185,
+      "text": "/// - `Err(..)` — the path could not be found in the project or could not be"
+    },
+    {
+      "source_line": 186,
+      "text": "///   verified. The error message is suitable for returning to the model."
+    },
+    {
+      "source_line": 203,
+      "text": "// Fast path: if the entry exists in the snapshot and is not marked"
+    },
+    {
+      "source_line": 204,
+      "text": "// external, we know it's safe (the background scanner already verified)."
+    },
+    {
+      "source_line": 210,
+      "text": "// Entry is external (set by the worktree scanner when a symlink's"
+    },
+    {
+      "source_line": 211,
+      "text": "// canonical target is outside the worktree root). Return the"
+    },
+    {
+      "source_line": 212,
+      "text": "// canonical path if the entry has one, otherwise fall through to"
+    },
+    {
+      "source_line": 213,
+      "text": "// filesystem-level canonicalization."
+    },
+    {
+      "source_line": 226,
+      "text": "// For missing/create-mode paths (or external descendants without their own"
+    },
+    {
+      "source_line": 227,
+      "text": "// canonical_path), resolve symlink safety through snapshot metadata rather"
+    },
+    {
+      "source_line": 228,
+      "text": "// than std::fs canonicalization. This keeps behavior correct for non-local"
+    },
+    {
+      "source_line": 229,
+      "text": "// worktrees and in-memory fs backends."
+    },
+    {
+      "source_line": 269,
+      "text": "/// Prompts the user for permission when a path resolves through a symlink to a"
+    },
+    {
+      "source_line": 270,
+      "text": "/// location outside the project. This check is an additional gate after"
+    },
+    {
+      "source_line": 271,
+      "text": "/// settings-based deny decisions: even if a tool is configured as \"always allow,\""
+    },
+    {
+      "source_line": 272,
+      "text": "/// a symlink escape still requires explicit user approval."
+    },
+    {
+      "source_line": 317,
+      "text": "/// Creates a single authorization prompt for multiple symlink escapes."
+    },
+    {
+      "source_line": 318,
+      "text": "/// Each escape is a `(display_path, canonical_target)` pair."
+    },
+    {
+      "source_line": 319,
+      "text": "///"
+    },
+    {
+      "source_line": 320,
+      "text": "/// Accepts `&[(&str, PathBuf)]` to match the natural return type of"
+    },
+    {
+      "source_line": 321,
+      "text": "/// [`detect_symlink_escape`], avoiding intermediate owned-to-borrowed"
+    },
+    {
+      "source_line": 322,
+      "text": "/// conversions at call sites."
+    },
+    {
+      "source_line": 353,
+      "text": "/// Collects symlink escape info for a path without creating an authorization task."
+    },
+    {
+      "source_line": 354,
+      "text": "/// Returns `Some((display_path, canonical_target))` if the path escapes via symlink."
+    },
+    {
+      "source_line": 369,
+      "text": "/// Collects symlink escape info for two paths (source and destination) and"
+    },
+    {
+      "source_line": 370,
+      "text": "/// returns any escapes found. This deduplicates the common pattern used by"
+    },
+    {
+      "source_line": 371,
+      "text": "/// tools that operate on two paths (copy, move)."
+    },
+    {
+      "source_line": 372,
+      "text": "///"
+    },
+    {
+      "source_line": 373,
+      "text": "/// Returns a `Vec` of `(display_path, canonical_target)` pairs for paths"
+    },
+    {
+      "source_line": 374,
+      "text": "/// that escape the project via symlink. The returned vec borrows the display"
+    },
+    {
+      "source_line": 375,
+      "text": "/// paths from the input strings."
+    },
+    {
+      "source_line": 396,
+      "text": "/// Checks authorization for file edits, handling symlink escapes and"
+    },
+    {
+      "source_line": 397,
+      "text": "/// sensitive settings paths."
+    },
+    {
+      "source_line": 398,
+      "text": "///"
+    },
+    {
+      "source_line": 399,
+      "text": "/// # Authorization precedence"
+    },
+    {
+      "source_line": 400,
+      "text": "///"
+    },
+    {
+      "source_line": 401,
+      "text": "/// When a symlink escape is detected, the symlink authorization prompt"
+    },
+    {
+      "source_line": 402,
+      "text": "/// *replaces* (rather than supplements) the normal tool-permission prompt."
+    },
+    {
+      "source_line": 403,
+      "text": "/// This is intentional: the symlink prompt already requires explicit user"
+    },
+    {
+      "source_line": 404,
+      "text": "/// approval and displays the canonical target, which provides strictly more"
+    },
+    {
+      "source_line": 405,
+      "text": "/// security-relevant information than the generic tool confirmation. Requiring"
+    },
+    {
+      "source_line": 406,
+      "text": "/// two sequential prompts for the same operation would degrade UX without"
+    },
+    {
+      "source_line": 407,
+      "text": "/// meaningfully improving security, since the user must already approve the"
+    },
+    {
+      "source_line": 408,
+      "text": "/// more specific symlink-escape prompt."
+    },
+    {
+      "source_line": 409,
+      "text": "///"
+    },
+    {
+      "source_line": 410,
+      "text": "/// # Edits inside the project"
+    },
+    {
+      "source_line": 411,
+      "text": "///"
+    },
+    {
+      "source_line": 412,
+      "text": "/// A `confirm` default deliberately doesn't prompt for edits inside the"
+    },
+    {
+      "source_line": 413,
+      "text": "/// project, because those are reviewed after the fact. An `always_confirm`"
+    },
+    {
+      "source_line": 414,
+      "text": "/// pattern is an explicit request to prompt for a path, so it prompts inside"
+    },
+    {
+      "source_line": 415,
+      "text": "/// the project too."
+    },
+    {
+      "source_line": 440,
+      "text": "// The raw-path sensitivity checks are synchronous (pure path inspection)."
+    },
+    {
+      "source_line": 441,
+      "text": "// We still have to spawn anyway to resolve symlink escapes against the"
+    },
+    {
+      "source_line": 442,
+      "text": "// worktree, but we can short-circuit straight to the appropriate"
+    },
+    {
+      "source_line": 443,
+      "text": "// SensitiveSettingsKind on these fast paths and skip the async"
+    },
+    {
+      "source_line": 444,
+      "text": "// `sensitive_settings_kind` canonicalization step below."
+    },
+    {
+      "source_line": 452,
+      "text": "// Resolve the path and check for symlink escapes."
+    },
+    {
+      "source_line": 481,
+      "text": "// Create-mode paths may not resolve yet, so also inspect the parent path"
+    },
+    {
+      "source_line": 482,
+      "text": "// for symlink escapes before applying settings-based allow decisions."
+    },
+    {
+      "source_line": 509,
+      "text": "// Check sensitive settings asynchronously. Short-circuit on the"
+    },
+    {
+      "source_line": 510,
+      "text": "// raw-path fast paths to skip the canonicalization in"
+    },
+    {
+      "source_line": 511,
+      "text": "// `sensitive_settings_kind`; the slow path still runs for paths"
+    },
+    {
+      "source_line": 512,
+      "text": "// that don't trivially look sensitive, so `..` traversal and"
+    },
+    {
+      "source_line": 513,
+      "text": "// intra-project-symlink bypasses are still caught there."
+    },
+    {
+      "source_line": 579,
+      "text": "// Settings are not consulted again here because they are only"
+    },
+    {
+      "source_line": 580,
+      "text": "// evaluated against the raw path, which can miss a pattern that"
+    },
+    {
+      "source_line": 581,
+      "text": "// matched the normalized one."
+    },
+    {
+      "source_line": 609,
+      "text": "/// The user's choice when prompted about how to handle unsaved changes"
+    },
+    {
+      "source_line": 610,
+      "text": "/// in a buffer that the agent wants to edit or overwrite."
+    },
+    {
+      "source_line": 613,
+      "text": "/// Save the buffer's pending edits to disk, then proceed."
+    },
+    {
+      "source_line": 614,
+      "text": "/// (Edit-mode prompt only.)"
+    },
+    {
+      "source_line": 616,
+      "text": "/// Discard the buffer's pending edits (reload from disk), then proceed."
+    },
+    {
+      "source_line": 618,
+      "text": "/// Keep the buffer's pending edits and cancel the agent's operation."
+    },
+    {
+      "source_line": 619,
+      "text": "/// (Overwrite-mode prompt only.)"
+    },
+    {
+      "source_line": 623,
+      "text": "/// Which prompt to show when the agent encounters a dirty buffer."
+    },
+    {
+      "source_line": 626,
+      "text": "/// The agent wants to apply targeted edits on top of the current"
+    },
+    {
+      "source_line": 627,
+      "text": "/// content. Offers Save (persist edits, then edit on top) vs Discard"
+    },
+    {
+      "source_line": 628,
+      "text": "/// (revert to disk, then edit)."
+    },
+    {
+      "source_line": 630,
+      "text": "/// The agent wants to overwrite the file's entire contents. Offers"
+    },
+    {
+      "source_line": 631,
+      "text": "/// Keep (cancel the overwrite to preserve the user's work) vs"
+    },
+    {
+      "source_line": 632,
+      "text": "/// Discard (reload from disk and let the agent overwrite)."
+    },
+    {
+      "source_line": 636,
+      "text": "/// Prompts the user about how to handle a dirty buffer that the agent"
+    },
+    {
+      "source_line": 637,
+      "text": "/// wants to edit or overwrite. Returns the chosen action; the caller is"
+    },
+    {
+      "source_line": 638,
+      "text": "/// responsible for actually performing the corresponding side effect"
+    },
+    {
+      "source_line": 639,
+      "text": "/// (save / reload / cancel) before continuing."
+    }
+  ],
+  "ownership": {
+    "mode": "v -ownership",
+    "native_owners": "Path retains immutable native Path/PathBuf identity behind Arc[NativeHandle]; display strings are requested separately and never used in place of native filesystem paths. Project, Fs, worktree snapshot, event stream, settings, permission context and async wait identities have owning native handles with explicit release callbacks. Path/ProjectPath clones retain immutable native data without copying or conflating native path encodings.",
+    "async_captures": "FileEditWork owns copied tool/title strings, a retained Path, the cloned Weak thread and event-stream Arc. The thread is upgraded only for synchronous project/Fs capture, then immediately released; strong project/Fs owners survive all awaits. CanonicalRootsTask and SensitiveSettingsTask retain their path/root/Fs inputs across suspended polls. All native start methods consume the handles they must retain.",
+    "cancellation": "AuthorizationTask, FileEditWork, CanonicalRootsTask, SensitiveSettingsTask and DirtyBufferTask have explicit idempotent Drop implementations. Outstanding native wait leases are released on cancellation, completion and error; the Host must cancel pending native work and destroy its captured owners when a wait lease is released. NativeRelease explicitly destroys its boxed capture after releasing the native identity.",
+    "borrows": "Synchronous inspection borrows Project/Path/root arrays and the Host exclusively. DisplayPath moves the original string into stable Arc storage without cloning bytes. SymlinkEscape and SymlinkEscapes retain explicit lifetime views and private never-read origin references, plus same-storage Arc guards; canonical targets remain independent native Path owners. The collection preserves both source/destination origins and views even when empty. No mutable GPUI or Host borrow is stored across polls.",
+    "display_storage": "display_path consumes an owned string into DisplayStorage. text/display accessors borrow that same string. External aggregate construction is prohibited with noinit; callers use symlink_escape and symlink_escapes. Retained Arc guards make display views safe if the current compiler misses an aggregate owner move. Private origin fields are initialized through a reference-returning helper for strict scope checks and never dereferenced. Immutable storage keeps the original byte identity; exact strong counts and final Weak expiry test its release.",
+    "compiler_limitations": "The current upstream ownership compiler does not reject every move/drop of an owner whose loan is embedded in an aggregate. Such owner-move probes are recorded as unsupported static rejection cases and covered by same-storage retention/runtime regressions. They are not counted as passing negative ownership fixtures. Constructor/API local-scope escape checks and noinit controls are separate strict compiler fixtures; the final module gate verifies their exact rejection diagnostics. This does not claim complete aggregate owner-move rejection."
+  },
+  "placeholders": [
+    {
+      "type": "Host native path operations / Path",
+      "source": "std::path::{Path, PathBuf}, util::paths, paths and project::ProjectPath",
+      "contract": "Opaque handles retain exact native path data, including non-UTF-8 OS paths. Host operations implement native component boundaries, starts_with, strip_prefix, parent/ancestor iteration, join, display conversion and case-insensitive component comparison. Project lookup and worktree snapshots preserve the native worktree/project-relative path distinction. The translated resolver itself performs all scanner metadata and ancestor-fallback decisions."
+    },
+    {
+      "type": "Host canonicalization operations",
+      "source": "fs::Fs and agent_skills::{canonical_global_skills_dir, canonicalize_with_ancestors, is_agents_skills_path}",
+      "contract": "Canonicalization starts consume an Fs Arc and owned Path; global-skills canonicalization consumes the Fs Arc. The returned lease retains the asynchronous operation. PathPoll has ready=false while pending and zero/one owned result when ready. Zero results preserve canonicalize failure or helper None; canonical root failure falls back to the original absolute worktree path in translated code."
+    },
+    {
+      "type": "Host settings/thread/global-skill services",
+      "source": "agent_settings::AgentSettings, decide_permission_for_path, path_matches_always_confirm, Thread/Project, GlobalSkillFiles, util::markdown::MarkdownInlineCode",
+      "contract": "Host supplies sibling settings decisions, pure path-pattern checks, exact markdown inline-code formatting, synchronous thread-to-project/Fs capture, and project-specific remote/global-skill resolution. Denial ordering, symlink precedence, local/canonical sensitivity ordering, remote-skills fallback and final authorization policy remain translated in FileEditWork."
+    },
+    {
+      "type": "Host permission and scheduling services / AuthorizationWork",
+      "source": "ToolCallEventStream, ToolPermissionContext, GPUI Task/spawn and ACP permission schema",
+      "contract": "Host constructs the sibling permission context, adds the agent-skills tag, starts normal or always-prompt authorization, presents dirty-buffer decision options, and schedules an owning AuthorizationWork. The spawned work must be polled with an exclusively borrowed Host and destroyed on completion, error or cancellation. Native wait leases retain consumed event/context/path owners until released. Exact prompt titles, option IDs/labels/kinds, response mapping and unexpected-option errors are implemented in this module."
+    }
+  ],
+  "adaptations": [
+    "Rust async bodies are explicit owning state machines. poll returns pending without retaining a mutable host/UI borrow; additional_targets map their continuation logic to each source function.",
+    "ResolvedProjectPath uses a discriminator and a zero/one canonical-target owner array; PathPoll and resolution-attempt carriers similarly avoid nesting unsupported owning Option/Result combinations. Their constructors and Host contracts enforce the original Rust variants.",
+    "Native path and external service adapters preserve platform-specific path semantics and original I/O identity. They do not replace the assigned resolution, sensitivity, authorization or decision algorithms.",
+    "Rust borrowed display strings use a consuming DisplayPath owner to transfer the original bytes into stable shared storage. Each escape retains explicit origin/view references and a same-storage guard; SymlinkEscapes wraps both source/destination origins/views and owned elements so collection lifetimes and empty collections remain explicit. Operational reads use guarded storage and never dereference the origin markers. This does not clone display text or change canonical target identity.",
+    "Strict lifetime-constructor and actual detect/collect API scope-escape fixtures are distinct from known unsupported aggregate owner-move rejection probes. The latter are safe through immutable retained storage and verified at runtime; they are not reported as compiler-rejected cases."
+  ],
+  "validation": {
+    "status": "passed",
+    "source_identity_checked": true,
+    "production_functions": 12,
+    "comment_tokens": 150,
+    "compiler_revision": "5f62b5079ebf2dea05773c4f9a606dced7345d60",
+    "imported_positive_control": {
+      "passed": true,
+      "default_reachability": true,
+      "checks": [
+        "original display byte identity after ownership transfer",
+        "display Arc strong counts and final Weak expiry",
+        "native Path Arc identity and strong counts",
+        "exactly one native release and capture destructor",
+        "final NativeHandle and captured-string Weak expiry"
+      ]
+    },
+    "strict_ownership_controls": {
+      "status": "passed",
+      "negative_fixtures": [
+        "path_move.v.txt",
+        "display_escape.v.txt",
+        "detect_display_escape.v.txt",
+        "collect_display_escape.v.txt",
+        "display_construction.v.txt"
+      ],
+      "positive_fixtures": [
+        "borrow_positive.v.txt"
+      ],
+      "negative_count": 5,
+      "positive_count": 1,
+      "default_reachability": true,
+      "diagnostics": {
+        "collect_display_escape.v.txt": "cannot return a reference to local storage `source`",
+        "detect_display_escape.v.txt": "cannot return a reference to local storage `display`",
+        "display_construction.v.txt": "struct `agenttoolpermissions.SymlinkEscape` is declared with a `@[noinit]` attribute",
+        "display_escape.v.txt": "cannot return a reference to local storage `display`",
+        "path_move.v.txt": "use of moved value: `path`"
+      }
+    },
+    "unsupported_static_rejection_probes": {
+      "aggregate_display_owner_move": "Current compiler accepts this aggregate-loan owner move; same-storage Arc guards preserve byte identity and lifetime. Runtime tests check a single escape, a populated collection and an empty collection. This is not an expected-diagnostic control."
+    },
+    "independent_source_fidelity_review": "No concrete material branch or capture-lifetime gap found during independent read-only review. Native boundary contracts remain integration obligations.",
+    "command": "V_COMPILER=$PWD/build/toolchain/v/v python3 scripts/validate_top400_batch3.py --module agenttoolpermissions",
+    "compiler_version": "V 0.5.2 5f62b50",
+    "compiler_source_unmodified": true,
+    "source_and_comment_audit_passed": true,
+    "all_production_declarations": true,
+    "behavior_groups": 27,
+    "behavior_tests_passed": true,
+    "negative_ownership_fixtures": 5,
+    "positive_ownership_fixtures": 1,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-nocache"
+    ],
+    "production_additional_flags": [
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "file_digests_match_final_gate": true,
+    "address_undefined_sanitizers": {
+      "passed": true,
+      "final_layout": true,
+      "behavior_groups": 27,
+      "asan_options": "detect_leaks=0",
+      "run_exit": 0,
+      "note": "Final-layout AddressSanitizer and UndefinedBehaviorSanitizer compile/run passed. Runtime assertions check exact byte identity, native release/Arc counts and final Weak expiry, including after aggregate owner moves permitted by the current compiler."
+    }
+  }
+}

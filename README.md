@@ -4,6 +4,14 @@ V translations using ownership mode for the production code in **213 of the firs
 
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
 
+## Ten more top400 ownership translations, ranks 220–390
+
+This parallel batch adds `multiregion`, `vimsurround`, `greptool`, `hashedregions`, `acpthreadiff`, `gotoline`, `vimrepeat`, `eslintadapter`, `filecontent`, and `agenttoolpermissions`: **200 production functions and 595 exact source comment tokens** from ten previously untranslated files at pinned Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`. Completed modules were pushed incrementally to `main`.
+
+The complete local gate passed with unmodified **V 0.5.2 5f62b50**, revision `5f62b5079ebf2dea05773c4f9a606dced7345d60`: every production declaration under `-ownership -no-skip-unused`, **166 behavior groups**, **25 intended ownership rejections**, **10 positive controls**, and a combined ten-module executable. Moves, lifetime-bound borrows, real Arc/Weak captures, owning task payloads and explicit Drop cleanup preserve ownership. Documented compiler borrow-tracking gaps are covered by retained text/display owners, an owned marker snapshot, and the file reader's exclusive runtime lease guard. Missing services have typed integration contracts.
+
+See the [source-by-source report](docs/top400_batch3_validation.md), [validation results and fingerprints](docs/top400_batch3_validation.json), and [selection manifest](docs/top400_batch3_selection.json). Reproduce with `python3 scripts/validate_top400_batch3.py --require-complete --jobs 3` after refreshing the compiler through `scripts/update_v.sh`.
+
 ## Ten selected top400 ownership translations, ranks 238–375
 
 This parallel batch adds `emmetext`, `writefiletool`, `vimpaste`, `outlinepicker`, `gpuianimation`, `gpuikeymap`, `cursoranimation`, `listdirectorytool`, `jsxautoclose`, and `rulesskillsmigration`: **164 production functions and 391 exact source comment tokens** from ten previously untranslated files at pinned Zed revision `1ee5d079e0c70319134f3579db345be210b808bb`. Completed modules were pushed incrementally to `main`.

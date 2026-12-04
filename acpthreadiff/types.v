@@ -203,7 +203,7 @@ mut:
 	deliver_pending_update(receiver arc.Weak[NativeHandle], completion PendingCompletion) !
 	deliver_finalization(receiver arc.Weak[NativeHandle], completion FinalizeCompletion) !
 	notify_diff()
-	log_error(message string)
+	report_language_load_error(message string)
 	patch_preview(source &SourceDiff) string
 	create_markdown(text string, registry &arc.Arc[NativeHandle]) arc.Arc[NativeHandle]
 	default_multibuffer_title() string

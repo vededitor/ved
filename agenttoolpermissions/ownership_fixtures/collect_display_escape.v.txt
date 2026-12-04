@@ -1,0 +1,13 @@
+// expect-error: cannot return a reference to local storage `source`
+module main
+
+import agenttoolpermissions
+import sync.arc
+
+fn escaped['a](project &arc.Arc[agenttoolpermissions.NativeHandle], roots &[]agenttoolpermissions.Path, mut host agenttoolpermissions.Host) agenttoolpermissions.SymlinkEscapes['a] {
+	source := agenttoolpermissions.display_path('local source'.to_owned())
+	destination := agenttoolpermissions.display_path('local destination'.to_owned())
+	return agenttoolpermissions.collect_symlink_escapes(project, &source, &destination, roots, mut host)
+}
+
+fn main() {}

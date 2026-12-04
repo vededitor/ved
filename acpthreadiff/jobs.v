@@ -43,7 +43,7 @@ fn (mut job HunkJob) poll(mut host Host) !bool {
 			}
 			1 {
 				mut loaded := host.poll_language(job.waits[0].get().id) or {
-					host.log_error(err.msg())
+					host.report_language_load_error(err.msg())
 					LanguagePoll{ ready: true }
 				}
 				if !loaded.ready { return false }
@@ -316,7 +316,7 @@ fn (mut job BuildFinalizedJob) poll(mut host Host) !bool {
 			}
 			1 {
 				loaded := host.poll_language(job.waits[0].get().id) or {
-					host.log_error(err.msg())
+					host.report_language_load_error(err.msg())
 					LanguagePoll{ ready: true }
 				}
 				if !loaded.ready { return false }

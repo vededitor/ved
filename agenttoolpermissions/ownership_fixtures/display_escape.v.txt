@@ -1,0 +1,19 @@
+// expect-error: cannot return a reference to local storage `display`
+module main
+
+import agenttoolpermissions
+
+struct NoRelease implements Drop, agenttoolpermissions.NativeRelease {}
+fn (mut context NoRelease) release(_ u64) {}
+fn (mut context NoRelease) drop() {}
+
+fn escaped['a](target agenttoolpermissions.Path) agenttoolpermissions.SymlinkEscape['a] {
+	display := agenttoolpermissions.display_path('local display'.to_owned())
+	return agenttoolpermissions.symlink_escape(&display, target)
+}
+
+fn main() {
+	target := agenttoolpermissions.Path{ lease: agenttoolpermissions.native_handle(17, NoRelease{}) }
+	value := escaped(target)
+	println(*value.display())
+}
