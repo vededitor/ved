@@ -148,6 +148,8 @@ pub struct MarkdownTagEnd {
 pub:
 	kind TagKind
 	level int = 1
+	quote_kind ?BlockQuoteKind
+	list_ordered bool
 	metadata_kind MetadataBlockKind
 }
 

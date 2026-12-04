@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module codelens
 
-import json
+import json2
 import sync.arc
 
 pub fn try_handle_client_command(action &CodeAction, mut editor Editor, workspace &arc.Arc[NativeResource], host &Host) bool {
@@ -59,7 +59,7 @@ pub fn complete_scheduled_task(completion TaskCompletion, status RunnableTaskSta
 
 pub fn try_show_references(arguments &[]string, action &CodeAction, mut editor Editor, host &Host) bool {
 	if arguments.len < 3 { return false }
-	locations := json.decode([]Location, arguments[2]) or { return false }
+	locations := json2.decode[[]Location](arguments[2]) or { return false }
 	if locations.len == 0 { return false }
 	entry := host.navigation_entry(&editor, host.newest_selection_head(&editor))
 	mut links := []HoverLink{cap: locations.len}
