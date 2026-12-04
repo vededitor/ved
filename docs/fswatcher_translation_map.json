@@ -1,0 +1,1450 @@
+{
+  "source": "crates/fs/src/fs_watcher.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "fswatcher",
+  "functions": [
+    {
+      "rust_owner": "impl OsWatcherKind",
+      "rust_name": "is_recursive",
+      "source_line": 32,
+      "end_line": 36,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "is_recursive",
+      "v_files": [
+        "fswatcher/os_watcher.v",
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "watch",
+      "source_line": 39,
+      "end_line": 107,
+      "test_only": false,
+      "body_comments": [
+        "// Check if path is a symlink and follow the target parent",
+        "// Check if symlink target is relative path, if so make it absolute",
+        "// Skipped for poll watchers: PollWatcher::watch() recursively scans",
+        "// at registration, blocking on large virtual filesystem mounts"
+      ],
+      "status": "translated",
+      "v_symbol": "watch",
+      "v_files": [
+        "fswatcher/fs_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl FsWatcher",
+      "rust_name": "new",
+      "source_line": 127,
+      "end_line": 145,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "new_fs_watcher",
+      "v_files": [
+        "fswatcher/fs_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl FsWatcher",
+      "rust_name": "add_existing_path",
+      "source_line": 147,
+      "end_line": 180,
+      "test_only": false,
+      "body_comments": [
+        "// Registration was skipped (e.g. the native watch-limit cooldown",
+        "// is active). Retry in the background rather than silently leaving",
+        "// the path unwatched forever."
+      ],
+      "status": "translated",
+      "v_symbol": "add_existing_path",
+      "v_files": [
+        "fswatcher/fs_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl FsWatcher",
+      "rust_name": "add_pending_path",
+      "source_line": 182,
+      "end_line": 200,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "add_pending_path",
+      "v_files": [
+        "fswatcher/fs_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Drop for FsWatcher",
+      "rust_name": "drop",
+      "source_line": 204,
+      "end_line": 216,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "drop",
+      "v_files": [
+        "fswatcher/adapters.v",
+        "fswatcher/adapters.v",
+        "fswatcher/os_watcher.v",
+        "fswatcher/fs_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Watcher for FsWatcher",
+      "rust_name": "add",
+      "source_line": 220,
+      "end_line": 247,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "add",
+      "v_files": [
+        "fswatcher/os_watcher.v",
+        "fswatcher/fs_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Watcher for FsWatcher",
+      "rust_name": "remove",
+      "source_line": 249,
+      "end_line": 264,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "remove",
+      "v_files": [
+        "fswatcher/watch_paths.v",
+        "fswatcher/os_watcher.v",
+        "fswatcher/fs_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "path_covered_by_recursive_registration",
+      "source_line": 267,
+      "end_line": 284,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "path_covered_by_recursive_registration",
+      "v_files": [
+        "fswatcher/fs_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "requires_poll_watcher",
+      "source_line": 286,
+      "end_line": 315,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "requires_poll_watcher",
+      "v_files": [
+        "fswatcher/system.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "register_existing_path",
+      "source_line": 317,
+      "end_line": 358,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "register_existing_path",
+      "v_files": [
+        "fswatcher/fs_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "detect_requires_poll_watcher_linux",
+      "source_line": 361,
+      "end_line": 411,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "detect_requires_poll_watcher_linux",
+      "v_files": [
+        "fswatcher/system.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_virtiofs",
+      "source_line": 414,
+      "end_line": 442,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "is_virtiofs",
+      "v_files": [
+        "fswatcher/system.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_wsl_drvfs_path",
+      "source_line": 445,
+      "end_line": 466,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "is_wsl_drvfs_path",
+      "v_files": [
+        "fswatcher/system.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "case_insensitive_path",
+      "source_line": 471,
+      "end_line": 481,
+      "test_only": false,
+      "body_comments": [
+        "// `pathconf(_PC_CASE_SENSITIVE)` returns 1 (sensitive), 0 (insensitive), or -1",
+        "// on error; default errors to insensitive (the APFS/HFS+ default).",
+        "// SAFETY: We just initialized c_path, so it's a valid pointer"
+      ],
+      "status": "translated",
+      "v_symbol": "case_insensitive_path_macos",
+      "v_files": [
+        "fswatcher/system.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "case_insensitive_path",
+      "source_line": 484,
+      "end_line": 506,
+      "test_only": false,
+      "body_comments": [
+        "// use std::os::unix::ffi::OsStrExt as _;",
+        "// // Only ext4/f2fs casefold (`+F`) dirs are insensitive, reported by `statx` via",
+        "// // STATX_ATTR_CASEFOLD; any failure (e.g. pre-4.11 ENOSYS) means case-sensitive.",
+        "// const STATX_ATTR_CASEFOLD: u64 = 0x0000_2000;",
+        "// let Ok(c_path) = std::ffi::CString::new(path.as_os_str().as_bytes()) else {",
+        "//     return false;",
+        "// };",
+        "// let mut buf = std::mem::MaybeUninit::<libc::statx>::zeroed();",
+        "// // SAFETY: c_path is still valid, buffer has been zeroed",
+        "// if unsafe { libc::statx(libc::AT_FDCWD, c_path.as_ptr(), 0, 0, buf.as_mut_ptr()) } != 0 {",
+        "//     return false;",
+        "// }",
+        "// // SAFETY: libc statx initialized this buffer, otherwise we would've returned on a error",
+        "// // in that function call",
+        "// let buf = unsafe { buf.assume_init() };",
+        "// buf.stx_attributes_mask & STATX_ATTR_CASEFOLD != 0",
+        "//     && buf.stx_attributes & STATX_ATTR_CASEFOLD != 0"
+      ],
+      "status": "translated",
+      "v_symbol": "case_insensitive_path_linux",
+      "v_files": [
+        "fswatcher/system.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "case_insensitive_path",
+      "source_line": 509,
+      "end_line": 514,
+      "test_only": false,
+      "body_comments": [
+        "// todo(windows): Windows defaults to case in sensitive, but",
+        "// they can mark specific directories as case sensitive. Mainly",
+        "// for WSL use cases"
+      ],
+      "status": "translated",
+      "v_symbol": "case_insensitive_path_windows",
+      "v_files": [
+        "fswatcher/system.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "case_insensitive_path",
+      "source_line": 517,
+      "end_line": 520,
+      "test_only": false,
+      "body_comments": [
+        "// Other BSDs default to case-sensitive local filesystems."
+      ],
+      "status": "translated",
+      "v_symbol": "case_insensitive_path_other",
+      "v_files": [
+        "fswatcher/system.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "path_is_under",
+      "source_line": 522,
+      "end_line": 532,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "path_is_under",
+      "v_files": [
+        "fswatcher/paths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatchKey",
+      "rust_name": "exact",
+      "source_line": 554,
+      "end_line": 556,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "exact",
+      "v_files": [
+        "fswatcher/paths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatchKey",
+      "rust_name": "folded",
+      "source_line": 558,
+      "end_line": 560,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "folded",
+      "v_files": [
+        "fswatcher/paths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatchKey",
+      "rust_name": "folded_path",
+      "source_line": 562,
+      "end_line": 583,
+      "test_only": false,
+      "body_comments": [
+        "// Event ancestors omit trailing separators, even when registration paths include them.",
+        "// macOS (APFS/HFS+) compares names normalization-insensitively (NFC vs",
+        "// NFD), and FSEvents can report NFD while a config/LSP supplies NFC, so",
+        "// normalize before folding case. Windows (NTFS) and Linux are",
+        "// normalization-sensitive, so there we only fold case."
+      ],
+      "status": "translated",
+      "v_symbol": "folded_path",
+      "v_files": [
+        "fswatcher/paths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatchKey",
+      "rust_name": "for_registration",
+      "source_line": 585,
+      "end_line": 591,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "for_registration",
+      "v_files": [
+        "fswatcher/paths.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "poll_path_until_created",
+      "source_line": 594,
+      "end_line": 692,
+      "test_only": false,
+      "body_comments": [
+        "// Probe case sensitivity now that the path exists, rather than at add",
+        "// time when it didn't."
+      ],
+      "status": "translated",
+      "v_symbol": "poll_path_until_created",
+      "v_files": [
+        "fswatcher/polling.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "enqueue_path_events",
+      "source_line": 694,
+      "end_line": 712,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "enqueue_path_events",
+      "v_files": [
+        "fswatcher/events.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_notify_event",
+      "source_line": 714,
+      "end_line": 757,
+      "test_only": false,
+      "body_comments": [
+        "// A rescan event names the subtrees that lost sync (FSEvents",
+        "// `MustScanSubDirs`); only a pathless one (inotify queue overflow) means",
+        "// the whole watched root is suspect."
+      ],
+      "status": "translated",
+      "v_symbol": "push_notify_event",
+      "v_files": [
+        "fswatcher/events.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "coalesce_pending_rescans",
+      "source_line": 759,
+      "end_line": 803,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "coalesce_pending_rescans",
+      "v_files": [
+        "fswatcher/events.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "path_depth",
+      "source_line": 805,
+      "end_line": 807,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "path_depth",
+      "v_files": [
+        "fswatcher/paths.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_covered_rescan",
+      "source_line": 809,
+      "end_line": 811,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "is_covered_rescan",
+      "v_files": [
+        "fswatcher/events.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatchPaths",
+      "rust_name": "insert",
+      "source_line": 851,
+      "end_line": 862,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "insert",
+      "v_files": [
+        "fswatcher/watch_paths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatchPaths",
+      "rust_name": "remove",
+      "source_line": 864,
+      "end_line": 880,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "remove",
+      "v_files": [
+        "fswatcher/watch_paths.v",
+        "fswatcher/os_watcher.v",
+        "fswatcher/fs_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatchPaths",
+      "rust_name": "contains",
+      "source_line": 882,
+      "end_line": 884,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "contains",
+      "v_files": [
+        "fswatcher/watch_paths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatchPaths",
+      "rust_name": "get_mut",
+      "source_line": 886,
+      "end_line": 888,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "get_mut",
+      "v_files": [
+        "fswatcher/watch_paths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatchPaths",
+      "rust_name": "covering_ancestor",
+      "source_line": 890,
+      "end_line": 906,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "covering_ancestor",
+      "v_files": [
+        "fswatcher/watch_paths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatchPaths",
+      "rust_name": "covered_by_mut",
+      "source_line": 908,
+      "end_line": 913,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "covered_by_mut",
+      "v_files": [
+        "fswatcher/watch_paths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatchPaths",
+      "rust_name": "watcher_ids_covering",
+      "source_line": 915,
+      "end_line": 946,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "watcher_ids_covering",
+      "v_files": [
+        "fswatcher/watch_paths.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "ancestors_at_depths",
+      "source_line": 949,
+      "end_line": 966,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "ancestors_at_depths",
+      "v_files": [
+        "fswatcher/paths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatcherState",
+      "rust_name": "is_native_watch_limit_cooldown_active",
+      "source_line": 976,
+      "end_line": 979,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "is_native_watch_limit_cooldown_active",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WatcherState",
+      "rust_name": "start_native_watch_limit_cooldown",
+      "source_line": 981,
+      "end_line": 990,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "start_native_watch_limit_cooldown",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "pub(crate) trait WatchBackend: Send",
+      "rust_name": "watch",
+      "source_line": 994,
+      "end_line": 994,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true,
+      "status": "translated",
+      "v_symbol": "backend_watch",
+      "v_files": [
+        "fswatcher/adapters.v"
+      ]
+    },
+    {
+      "rust_owner": "pub(crate) trait WatchBackend: Send",
+      "rust_name": "unwatch",
+      "source_line": 995,
+      "end_line": 995,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true,
+      "status": "translated",
+      "v_symbol": "backend_unwatch",
+      "v_files": [
+        "fswatcher/adapters.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: notify::Watcher + Send> WatchBackend for T",
+      "rust_name": "watch",
+      "source_line": 999,
+      "end_line": 1001,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "backend_watch",
+      "v_files": [
+        "fswatcher/adapters.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: notify::Watcher + Send> WatchBackend for T",
+      "rust_name": "unwatch",
+      "source_line": 1003,
+      "end_line": 1005,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "backend_unwatch",
+      "v_files": [
+        "fswatcher/adapters.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "new",
+      "source_line": 1025,
+      "end_line": 1029,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "new_os_watcher",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "with_backend",
+      "source_line": 1031,
+      "end_line": 1065,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "with_backend",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "event_sink",
+      "source_line": 1067,
+      "end_line": 1088,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "event_sink",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "is_recursive",
+      "source_line": 1090,
+      "end_line": 1092,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "is_recursive",
+      "v_files": [
+        "fswatcher/os_watcher.v",
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "add",
+      "source_line": 1095,
+      "end_line": 1172,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "add",
+      "v_files": [
+        "fswatcher/os_watcher.v",
+        "fswatcher/fs_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "rewatch_if_stale",
+      "source_line": 1174,
+      "end_line": 1194,
+      "test_only": false,
+      "body_comments": [
+        "// A renamed directory's watch survives under the old path; unwatch it",
+        "// so the backend won't skip installation as a duplicate."
+      ],
+      "status": "translated",
+      "v_symbol": "rewatch_if_stale",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "remove",
+      "source_line": 1216,
+      "end_line": 1251,
+      "test_only": false,
+      "body_comments": [
+        "// A retained watch stopped at its shallowest covered registration,",
+        "// so only that registration leaving can unblock its release."
+      ],
+      "status": "translated",
+      "v_symbol": "remove",
+      "v_files": [
+        "fswatcher/watch_paths.v",
+        "fswatcher/os_watcher.v",
+        "fswatcher/fs_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "release_watch",
+      "source_line": 1253,
+      "end_line": 1308,
+      "test_only": false,
+      "body_comments": [
+        "// Exclude this watch from coverage checks while it stays installed.",
+        "// Forget the watch even if unwatching fails: notify can report failure",
+        "// after dropping the watch (FSEvents restarts its stream afterwards), so",
+        "// a later registration of this path must install a fresh watch."
+      ],
+      "status": "translated",
+      "v_symbol": "release_watch",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "watch_replacement",
+      "source_line": 1310,
+      "end_line": 1326,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "watch_replacement",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "watch",
+      "source_line": 1328,
+      "end_line": 1361,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "watch_backend",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "unwatch",
+      "source_line": 1363,
+      "end_line": 1395,
+      "test_only": false,
+      "body_comments": [
+        "// inotify auto-removes a watch when its directory is deleted, so a",
+        "// later unwatch races that and fails with a benign error. Either way",
+        "// the path is no longer watched, which is all we wanted."
+      ],
+      "status": "translated",
+      "v_symbol": "unwatch_backend",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "ensure_backend",
+      "source_line": 1397,
+      "end_line": 1431,
+      "test_only": false,
+      "body_comments": [
+        "// The lock is held across creation: with a check-then-insert under two",
+        "// separate lock acquisitions, concurrent callers could each create a",
+        "// watcher and the loser's insert would silently drop the winner's",
+        "// watcher along with every path registered on it.",
+        "// CORE excludes Access events, which Zed discards anyway. Without this,",
+        "// the default mask subscribes to inotify OPEN/CLOSE_* on Linux, so every",
+        "// file read in a watched directory would queue events, increasing the",
+        "// risk of queue overflows (and thus full rescans) under read-heavy",
+        "// workloads like grep or language server indexing."
+      ],
+      "status": "translated",
+      "v_symbol": "ensure_backend",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OsWatcher",
+      "rust_name": "record_backend_error",
+      "source_line": 1433,
+      "end_line": 1443,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "record_backend_error",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dispatch",
+      "source_line": 1446,
+      "end_line": 1527,
+      "test_only": false,
+      "body_comments": [
+        "// Invalidate before callbacks can trigger a scan.",
+        "// Overflow may have dropped removal events.",
+        "// Descendant watches follow the directory without their own rename events."
+      ],
+      "status": "translated",
+      "v_symbol": "dispatch",
+      "v_files": [
+        "fswatcher/dispatch.v",
+        "fswatcher/dispatch.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dispatch_batch",
+      "source_line": 1529,
+      "end_line": 1566,
+      "test_only": false,
+      "body_comments": [
+        "// A single backend overflow can enqueue many pathless rescan markers, each",
+        "// of which rescans every watched root, so one covers the entire",
+        "// drained batch. Rescans that name paths only cover those subtrees and are",
+        "// all dispatched; ordinary events still run.",
+        "// The backend can keep producing events faster than we dispatch them, so",
+        "// don't wait for an empty queue before giving other tasks a turn.",
+        "// Log writes can block, so keep them off the native watcher reader."
+      ],
+      "status": "translated",
+      "v_symbol": "dispatch_batch",
+      "v_files": [
+        "fswatcher/dispatch.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "enqueue",
+      "source_line": 1568,
+      "end_line": 1585,
+      "test_only": false,
+      "body_comments": [
+        "// A failed send only happens once the dispatch thread has shut down, at",
+        "// which point there's nothing left to dispatch to."
+      ],
+      "status": "translated",
+      "v_symbol": "enqueue",
+      "v_files": [
+        "fswatcher/os_watcher.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_max_files_watch_error",
+      "source_line": 1587,
+      "end_line": 1591,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "is_max_files_watch_error",
+      "v_files": [
+        "fswatcher/events.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "poll_interval",
+      "source_line": 1611,
+      "end_line": 1613,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbol": "poll_interval",
+      "v_files": [
+        "fswatcher/system.v"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Poll watches and native macOS/Windows watches cover their whole subtree;",
+      "line": 32
+    },
+    {
+      "text": "/// native Linux (inotify) watches cover one directory.",
+      "line": 33
+    },
+    {
+      "text": "// Check if path is a symlink and follow the target parent",
+      "line": 66
+    },
+    {
+      "text": "// Check if symlink target is relative path, if so make it absolute",
+      "line": 69
+    },
+    {
+      "text": "// Skipped for poll watchers: PollWatcher::watch() recursively scans",
+      "line": 79
+    },
+    {
+      "text": "// at registration, blocking on large virtual filesystem mounts",
+      "line": 80
+    },
+    {
+      "text": "// Registration was skipped (e.g. the native watch-limit cooldown",
+      "line": 172
+    },
+    {
+      "text": "// is active). Retry in the background rather than silently leaving",
+      "line": 173
+    },
+    {
+      "text": "// the path unwatched forever.",
+      "line": 174
+    },
+    {
+      "text": "/// Whether a recursive registration on a strict ancestor of `path` already covers",
+      "line": 267
+    },
+    {
+      "text": "/// it. Both key spellings are probed so a folded registration still matches; only",
+      "line": 268
+    },
+    {
+      "text": "/// poll watches and native macOS/Windows watches are recursive.",
+      "line": 269
+    },
+    {
+      "text": "/// Detect whether a path requires polling instead of native file watching.",
+      "line": 286
+    },
+    {
+      "text": "///",
+      "line": 287
+    },
+    {
+      "text": "/// Returns `true` for filesystem types where inotify/FSEvents/ReadDirectoryChanges",
+      "line": 288
+    },
+    {
+      "text": "/// silently fail to deliver events: 9P (WSL drvfs), NFS, CIFS/SMB, FUSE (sshfs), etc.",
+      "line": 289
+    },
+    {
+      "text": "///",
+      "line": 290
+    },
+    {
+      "text": "/// Can be overridden with the `ZED_FILE_WATCHER_MODE` environment variable:",
+      "line": 291
+    },
+    {
+      "text": "/// - `native` \u2014 always use native OS watcher",
+      "line": 292
+    },
+    {
+      "text": "/// - `poll` \u2014 always use polling",
+      "line": 293
+    },
+    {
+      "text": "/// - `auto` (default) \u2014 auto-detect based on filesystem type",
+      "line": 294
+    },
+    {
+      "text": "/// Whether the volume backing `path` does case-insensitive name lookups, used to",
+      "line": 468
+    },
+    {
+      "text": "/// pick exact vs. folded matching.",
+      "line": 469
+    },
+    {
+      "text": "// `pathconf(_PC_CASE_SENSITIVE)` returns 1 (sensitive), 0 (insensitive), or -1",
+      "line": 474
+    },
+    {
+      "text": "// on error; default errors to insensitive (the APFS/HFS+ default).",
+      "line": 475
+    },
+    {
+      "text": "// SAFETY: We just initialized c_path, so it's a valid pointer",
+      "line": 479
+    },
+    {
+      "text": "// use std::os::unix::ffi::OsStrExt as _;",
+      "line": 485
+    },
+    {
+      "text": "// // Only ext4/f2fs casefold (`+F`) dirs are insensitive, reported by `statx` via",
+      "line": 487
+    },
+    {
+      "text": "// // STATX_ATTR_CASEFOLD; any failure (e.g. pre-4.11 ENOSYS) means case-sensitive.",
+      "line": 488
+    },
+    {
+      "text": "// const STATX_ATTR_CASEFOLD: u64 = 0x0000_2000;",
+      "line": 489
+    },
+    {
+      "text": "// let Ok(c_path) = std::ffi::CString::new(path.as_os_str().as_bytes()) else {",
+      "line": 490
+    },
+    {
+      "text": "//     return false;",
+      "line": 491
+    },
+    {
+      "text": "// };",
+      "line": 492
+    },
+    {
+      "text": "// let mut buf = std::mem::MaybeUninit::<libc::statx>::zeroed();",
+      "line": 493
+    },
+    {
+      "text": "// // SAFETY: c_path is still valid, buffer has been zeroed",
+      "line": 495
+    },
+    {
+      "text": "// if unsafe { libc::statx(libc::AT_FDCWD, c_path.as_ptr(), 0, 0, buf.as_mut_ptr()) } != 0 {",
+      "line": 496
+    },
+    {
+      "text": "//     return false;",
+      "line": 497
+    },
+    {
+      "text": "// }",
+      "line": 498
+    },
+    {
+      "text": "// // SAFETY: libc statx initialized this buffer, otherwise we would've returned on a error",
+      "line": 500
+    },
+    {
+      "text": "// // in that function call",
+      "line": 501
+    },
+    {
+      "text": "// let buf = unsafe { buf.assume_init() };",
+      "line": 502
+    },
+    {
+      "text": "// buf.stx_attributes_mask & STATX_ATTR_CASEFOLD != 0",
+      "line": 503
+    },
+    {
+      "text": "//     && buf.stx_attributes & STATX_ATTR_CASEFOLD != 0",
+      "line": 504
+    },
+    {
+      "text": "// todo(windows): Windows defaults to case in sensitive, but",
+      "line": 510
+    },
+    {
+      "text": "// they can mark specific directories as case sensitive. Mainly",
+      "line": 511
+    },
+    {
+      "text": "// for WSL use cases",
+      "line": 512
+    },
+    {
+      "text": "// Other BSDs default to case-sensitive local filesystems.",
+      "line": 518
+    },
+    {
+      "text": "/// Whether `path` is `root` or sits beneath it, folding case on case-insensitive",
+      "line": 522
+    },
+    {
+      "text": "/// volumes so a differently-cased spelling still matches.",
+      "line": 523
+    },
+    {
+      "text": "/// Lookup key for a watch path, shared by add, remove, and dispatch so they all",
+      "line": 534
+    },
+    {
+      "text": "/// agree on whether two spellings denote the same directory.",
+      "line": 535
+    },
+    {
+      "text": "///",
+      "line": 536
+    },
+    {
+      "text": "/// On case-sensitive volumes the exact (sanitized) path is the key, so genuinely",
+      "line": 537
+    },
+    {
+      "text": "/// distinct directories stay distinct. On case-insensitive volumes the folded",
+      "line": 538
+    },
+    {
+      "text": "/// (lowercased) spelling is the key, so any casing of a directory collides.",
+      "line": 539
+    },
+    {
+      "text": "///",
+      "line": 540
+    },
+    {
+      "text": "/// The two variants are distinct map keys, so a case-sensitive registration can",
+      "line": 541
+    },
+    {
+      "text": "/// never be hit by a folded lookup (or vice versa); dispatch can therefore probe",
+      "line": 542
+    },
+    {
+      "text": "/// both forms of an event path without risking a cross-rule false match.",
+      "line": 543
+    },
+    {
+      "text": "///",
+      "line": 544
+    },
+    {
+      "text": "/// Folded keys use path-component spelling so separators and `.` components",
+      "line": 545
+    },
+    {
+      "text": "/// agree with exact path equality. macOS also normalizes Unicode before folding.",
+      "line": 546
+    },
+    {
+      "text": "// Event ancestors omit trailing separators, even when registration paths include them.",
+      "line": 563
+    },
+    {
+      "text": "// macOS (APFS/HFS+) compares names normalization-insensitively (NFC vs",
+      "line": 566
+    },
+    {
+      "text": "// NFD), and FSEvents can report NFD while a config/LSP supplies NFC, so",
+      "line": 567
+    },
+    {
+      "text": "// normalize before folding case. Windows (NTFS) and Linux are",
+      "line": 568
+    },
+    {
+      "text": "// normalization-sensitive, so there we only fold case.",
+      "line": 569
+    },
+    {
+      "text": "// Probe case sensitivity now that the path exists, rather than at add",
+      "line": 616
+    },
+    {
+      "text": "// time when it didn't.",
+      "line": 617
+    },
+    {
+      "text": "// A rescan event names the subtrees that lost sync (FSEvents",
+      "line": 741
+    },
+    {
+      "text": "// `MustScanSubDirs`); only a pathless one (inotify queue overflow) means",
+      "line": 742
+    },
+    {
+      "text": "// the whole watched root is suspect.",
+      "line": 743
+    },
+    {
+      "text": "/// Empty while a backend watch is retained for covered descendants that",
+      "line": 823
+    },
+    {
+      "text": "/// could not get their own backend watch.",
+      "line": 824
+    },
+    {
+      "text": "/// Has its own backend watch. On recursive backends, that watch also",
+      "line": 831
+    },
+    {
+      "text": "/// serves the descendant registrations listed here by [`path_depth`] and",
+      "line": 832
+    },
+    {
+      "text": "/// key, so promotion proceeds shallowest first without re-sorting.",
+      "line": 833
+    },
+    {
+      "text": "/// Served by the recursive backend watch of this ancestor registration.",
+      "line": 837
+    },
+    {
+      "text": "/// The registered watch paths for one backend, keyed by [`WatchKey`] so that",
+      "line": 841
+    },
+    {
+      "text": "/// add (dedup), remove, and dispatch share a single notion of path identity.",
+      "line": 842
+    },
+    {
+      "text": "/// The nearest strict ancestor whose recursive backend watch covers `path`.",
+      "line": 890
+    },
+    {
+      "text": "/// Only poll watches and native macOS/Windows watches are recursive.",
+      "line": 891
+    },
+    {
+      "text": "/// Collects the watcher ids of every registration whose directory is an",
+      "line": 915
+    },
+    {
+      "text": "/// ancestor of (or equal to) `path`. Both exact and folded keys are probed,",
+      "line": 916
+    },
+    {
+      "text": "/// so a real-cased event path matches a folded registration and vice versa.",
+      "line": 917
+    },
+    {
+      "text": "// Hold state across backend mutations. Callbacks don't acquire state or",
+      "line": 1013
+    },
+    {
+      "text": "// invert the lock order.",
+      "line": 1014
+    },
+    {
+      "text": "// Closing the event channel can wake the dispatch task. Keep its scheduler",
+      "line": 1019
+    },
+    {
+      "text": "// alive through channel and task teardown, even when our owner drops first.",
+      "line": 1020
+    },
+    {
+      "text": "/// Watches with notify's backend of `kind`, created lazily on first use so",
+      "line": 1025
+    },
+    {
+      "text": "/// that a failure to start it can be reported by `ensure_backend`.",
+      "line": 1026
+    },
+    {
+      "text": "/// Watches with the given backend in place of notify's; `event_sink` is how",
+      "line": 1031
+    },
+    {
+      "text": "/// that backend reports events, standing in for notify's `EventHandler`.",
+      "line": 1032
+    },
+    {
+      "text": "/// The callback a substitute backend uses to report events, standing",
+      "line": 1067
+    },
+    {
+      "text": "/// in for the `EventHandler` notify would have been constructed with.",
+      "line": 1068
+    },
+    {
+      "text": "// A renamed directory's watch survives under the old path; unwatch it",
+      "line": 1188
+    },
+    {
+      "text": "// so the backend won't skip installation as a duplicate.",
+      "line": 1189
+    },
+    {
+      "text": "// A retained watch stopped at its shallowest covered registration,",
+      "line": 1242
+    },
+    {
+      "text": "// so only that registration leaving can unblock its release.",
+      "line": 1243
+    },
+    {
+      "text": "/// Unwatches the unused backend watch at `key` once every registration it",
+      "line": 1253
+    },
+    {
+      "text": "/// covers is served by another watch.",
+      "line": 1254
+    },
+    {
+      "text": "///",
+      "line": 1255
+    },
+    {
+      "text": "/// Replacements are installed shallowest first, so one can cover deeper",
+      "line": 1256
+    },
+    {
+      "text": "/// registrations. If one cannot be installed, the watch is retained for",
+      "line": 1257
+    },
+    {
+      "text": "/// the registrations still covered by it, and is reconsidered when the one",
+      "line": 1258
+    },
+    {
+      "text": "/// that could not be promoted is removed.",
+      "line": 1259
+    },
+    {
+      "text": "// Exclude this watch from coverage checks while it stays installed.",
+      "line": 1261
+    },
+    {
+      "text": "// Forget the watch even if unwatching fails: notify can report failure",
+      "line": 1304
+    },
+    {
+      "text": "// after dropping the watch (FSEvents restarts its stream afterwards), so",
+      "line": 1305
+    },
+    {
+      "text": "// a later registration of this path must install a fresh watch.",
+      "line": 1306
+    },
+    {
+      "text": "// inotify auto-removes a watch when its directory is deleted, so a",
+      "line": 1387
+    },
+    {
+      "text": "// later unwatch races that and fails with a benign error. Either way",
+      "line": 1388
+    },
+    {
+      "text": "// the path is no longer watched, which is all we wanted.",
+      "line": 1389
+    },
+    {
+      "text": "// The lock is held across creation: with a check-then-insert under two",
+      "line": 1398
+    },
+    {
+      "text": "// separate lock acquisitions, concurrent callers could each create a",
+      "line": 1399
+    },
+    {
+      "text": "// watcher and the loser's insert would silently drop the winner's",
+      "line": 1400
+    },
+    {
+      "text": "// watcher along with every path registered on it.",
+      "line": 1401
+    },
+    {
+      "text": "// CORE excludes Access events, which Zed discards anyway. Without this,",
+      "line": 1406
+    },
+    {
+      "text": "// the default mask subscribes to inotify OPEN/CLOSE_* on Linux, so every",
+      "line": 1407
+    },
+    {
+      "text": "// file read in a watched directory would queue events, increasing the",
+      "line": 1408
+    },
+    {
+      "text": "// risk of queue overflows (and thus full rescans) under read-heavy",
+      "line": 1409
+    },
+    {
+      "text": "// workloads like grep or language server indexing.",
+      "line": 1410
+    },
+    {
+      "text": "// Invalidate before callbacks can trigger a scan.",
+      "line": 1463
+    },
+    {
+      "text": "// Overflow may have dropped removal events.",
+      "line": 1465
+    },
+    {
+      "text": "// Descendant watches follow the directory without their own rename events.",
+      "line": 1485
+    },
+    {
+      "text": "// A single backend overflow can enqueue many pathless rescan markers, each",
+      "line": 1536
+    },
+    {
+      "text": "// of which rescans every watched root, so one covers the entire",
+      "line": 1537
+    },
+    {
+      "text": "// drained batch. Rescans that name paths only cover those subtrees and are",
+      "line": 1538
+    },
+    {
+      "text": "// all dispatched; ordinary events still run.",
+      "line": 1539
+    },
+    {
+      "text": "// The backend can keep producing events faster than we dispatch them, so",
+      "line": 1542
+    },
+    {
+      "text": "// don't wait for an empty queue before giving other tasks a turn.",
+      "line": 1543
+    },
+    {
+      "text": "// Log writes can block, so keep them off the native watcher reader.",
+      "line": 1558
+    },
+    {
+      "text": "// A failed send only happens once the dispatch thread has shut down, at",
+      "line": 1582
+    },
+    {
+      "text": "// which point there's nothing left to dispatch to.",
+      "line": 1583
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1614
+    }
+  ]
+}

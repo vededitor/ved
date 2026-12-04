@@ -1,0 +1,8 @@
+module main
+import fswatcher
+fn main() {
+ original := fswatcher.new_pending_events(fswatcher.placeholder_signal_channel(),fswatcher.PathRules{})
+ cloned := original.clone()
+ assert original.take().len == 0
+ assert cloned.take().len == 0
+}

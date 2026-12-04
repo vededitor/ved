@@ -1,0 +1,8 @@
+module main
+import fswatcher
+fn main() {
+ original := fswatcher.new_pending_events(fswatcher.placeholder_signal_channel(),fswatcher.PathRules{})
+ moved := original
+ assert moved.take().len == 0
+ assert original.take().len == 0 // expected-error: use of moved value
+}

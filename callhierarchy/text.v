@@ -2,34 +2,11 @@ module callhierarchy
 
 import encoding.utf8
 
-#flag -lpcre2-8
-#define PCRE2_CODE_UNIT_WIDTH 8
-#include <pcre2.h>
-
-fn C.pcre2_compile_8(&u8, uint, u32, &int, &uint, voidptr) voidptr
-fn C.pcre2_match_data_create_from_pattern_8(voidptr, voidptr) voidptr
-fn C.pcre2_match_8(voidptr, &u8, uint, uint, u32, voidptr, voidptr) int
-fn C.pcre2_code_free_8(voidptr)
-fn C.pcre2_match_data_free_8(voidptr)
-
 // Rust char::is_alphanumeric uses the Alphabetic property plus all number
 // categories, including Other_Alphabetic marks; Unicode category L alone does not.
+// The local table matches the pinned Rust toolchain's Unicode 18.0.0 properties.
 pub fn is_word(ch rune) bool {
-	if ch == `_` || (ch >= `a` && ch <= `z`) || (ch >= `A` && ch <= `Z`) || (ch >= `0` && ch <= `9`) {
-		return true
-	}
-	if ch < 128 { return false }
-	pattern := r'\A[\p{Alphabetic}\p{N}]\z'
-	mut error_code := 0
-	mut error_offset := uint(0)
-	code := C.pcre2_compile_8(pattern.str, uint(pattern.len), u32(0x00080000 | 0x00020000), &error_code, &error_offset, unsafe { nil })
-	if code == unsafe { nil } { panic('PCRE2 Unicode character properties unavailable') }
-	defer { C.pcre2_code_free_8(code) }
-	data := C.pcre2_match_data_create_from_pattern_8(code, unsafe { nil })
-	if data == unsafe { nil } { panic('PCRE2 allocation failed') }
-	defer { C.pcre2_match_data_free_8(data) }
-	text := ch.str()
-	return C.pcre2_match_8(code, text.str, uint(text.len), 0, 0, data, unsafe { nil }) >= 0
+	return ch == `_` || rust_is_alphanumeric(ch)
 }
 
 pub fn trim_unicode(text &string) string {

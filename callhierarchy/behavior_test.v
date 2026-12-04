@@ -19,10 +19,13 @@ fn fixture_prepare(request PrepareRequest) ![]CallHierarchyItem {
 fn fixture_fetch(request CallsRequest) ![]RawCall {
 	if request.item.name == 'root' {
 		return [
-			RawCall{ item: fixture_item('child'.to_owned(), 'fn child(x: i32) -> bool'), sites: [
-				Location{ buffer: request.item.buffer.clone(), range: ByteRange{ start: 24, end: 28 } },
-				Location{ buffer: request.item.buffer.clone(), range: ByteRange{ start: 12, end: 16 } },
-			] },
+			RawCall{
+				item:  fixture_item('child'.to_owned(), 'fn child(x: i32) -> bool')
+				sites: [
+					Location{ buffer: request.item.buffer.clone(), range: ByteRange{ start: 24, end: 28 } },
+					Location{ buffer: request.item.buffer.clone(), range: ByteRange{ start: 12, end: 16 } },
+				]
+			},
 			RawCall{ item: fixture_item('other'.to_owned(), none) },
 		]
 	}
@@ -91,6 +94,17 @@ fn test_unicode_boundaries_and_multiline_signatures() {
 	candidates := 'runner _run αrun runβ run()'
 	assert find_symbol_name(&candidates, &name)? == candidates.len - 5
 	assert is_word(`א`) && is_word(`٣`) && is_word(`\u0345`) && !is_word(`-`)
+	assert is_word(`_`)
+	// Both codepoints are Alphabetic in the pinned Rust Unicode 18 table and
+	// were missed by the former installed PCRE2 Unicode 16 classifier.
+	for character in [rune(0x16ea0), rune(0x3d000)] {
+		assert is_word(character)
+		newer_candidates := '${character}run run${character} run()'
+		assert find_symbol_name(&newer_candidates, &name)? == newer_candidates.len - 5
+		indented := '${character}\n    next'
+		assert collapse_whitespace(&indented) == '${character} next'
+	}
+	assert !is_word(rune(0x10ffff)) && !is_word(rune(-1))
 	bad := CodeLabel{ text: 'α(x)', filter_range: ByteRange{ end: 1 } }
 	assert detail_from_label_suffix(&bad) == none
 	good := CodeLabel{ text: 'α(x)', filter_range: ByteRange{ end: 2 } }
