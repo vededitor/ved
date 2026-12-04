@@ -1,0 +1,41 @@
+name: Ownership ports 151–155
+
+on:
+  push:
+    branches: [main, port/ranks-151-155-ownership]
+    paths:
+      - '.github/workflows/ownership-ranks-151-155.yml'
+      - 'codelens/**'
+      - 'projectdiff/**'
+      - 'markdownparser/**'
+      - 'macosseatbelt/**'
+      - 'vimvisual/**'
+      - 'examples/ranks_151_155/**'
+      - 'scripts/build_ranks_151_155.sh'
+      - 'scripts/check_ranks_151_155_ownership.py'
+      - 'scripts/update_v.sh'
+      - 'docs/ranks_151_155/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+    steps:
+      - name: Check out the submitted commit
+        uses: actions/checkout@v4
+      - name: Build the latest unmodified upstream V
+        run: bash scripts/update_v.sh
+      - name: Record compiler and ownership documentation revisions
+        run: |
+          "$V_COMPILER" -version
+          git -C build/toolchain/v rev-parse HEAD
+          git -C build/toolchain/v rev-parse HEAD:doc/ownership.md
+          test -z "$(git -C build/toolchain/v status --porcelain --untracked-files=no)"
+      - name: Compile all present production declarations and run focused regressions
+        run: bash scripts/build_ranks_151_155.sh
