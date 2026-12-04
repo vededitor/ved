@@ -1,0 +1,425 @@
+{
+  "source": "crates/gpui/src/text_system/line_wrapper.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_sha256": "fe3bc784da49ccbebafed2caab8552d88253eafd5a10602451ce0e869cbc8b78",
+  "production_functions": 18,
+  "functions": [
+    {
+      "rust_owner": "impl Default for CharWidthCache",
+      "rust_name": "default",
+      "source_line": 45,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "char_width_cache_default",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl LineWrapper",
+      "rust_name": "new",
+      "source_line": 57,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "new",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl LineWrapper",
+      "rust_name": "into_char_widths",
+      "source_line": 72,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "into_char_widths",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl LineWrapper",
+      "rust_name": "wrap_line",
+      "source_line": 76,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "wrap_line",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl LineWrapper",
+      "rust_name": "should_truncate_line",
+      "source_line": 237,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "should_truncate_line",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl LineWrapper",
+      "rust_name": "should_truncate_line_middle",
+      "source_line": 289,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "should_truncate_line_middle",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl LineWrapper",
+      "rust_name": "truncate_line",
+      "source_line": 346,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "truncate_line",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl LineWrapper",
+      "rust_name": "truncate_wrapped_line",
+      "source_line": 400,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "truncate_wrapped_line",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl LineWrapper",
+      "rust_name": "break_indices",
+      "source_line": 543,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "break_indices",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl LineWrapper",
+      "rust_name": "width_for_char",
+      "source_line": 550,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "width_for_char",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "width_for_char",
+      "source_line": 562,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "width_for_char",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_runs_after_truncation",
+      "source_line": 586,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "update_runs_after_truncation",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_runs_after_middle_truncation",
+      "source_line": 622,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "update_runs_after_middle_truncation",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl<'a> LineFragment<'a>",
+      "rust_name": "text",
+      "source_line": 700,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "text_fragment",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl<'a> LineFragment<'a>",
+      "rust_name": "element",
+      "source_line": 705,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "element_fragment",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl<'a> LineFragment<'a>",
+      "rust_name": "wrap_boundary_candidates",
+      "source_line": 710,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "wrap_boundary_candidates",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl WrapBoundaryCandidate",
+      "rust_name": "len_utf8",
+      "source_line": 734,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "len_utf8",
+      "translation": "implemented"
+    },
+    {
+      "rust_owner": "impl Boundary",
+      "rust_name": "new",
+      "source_line": 752,
+      "v_file": "linewrapper/line_wrapper.v",
+      "v_symbol": "boundary_new",
+      "translation": "implemented"
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Determines whether to truncate text from the start or end.",
+      "line": 6
+    },
+    {
+      "text": "/// Truncate text from the start.",
+      "line": 9
+    },
+    {
+      "text": "/// Truncate text from the end.",
+      "line": 11
+    },
+    {
+      "text": "/// Truncate text from the middle, preserving the start and end.",
+      "line": 13
+    },
+    {
+      "text": "/// Controls how soft-wrapped continuation lines are indented.",
+      "line": 17
+    },
+    {
+      "text": "/// No indent - continuation lines start at column 0.",
+      "line": 20
+    },
+    {
+      "text": "/// Match the original line's leading whitespace.",
+      "line": 22
+    },
+    {
+      "text": "/// Add N extra columns of indent (in space-character widths).",
+      "line": 25
+    },
+    {
+      "text": "/// The GPUI line wrapper, used to wrap lines of text to a given width.",
+      "line": 29
+    },
+    {
+      "text": "/// Cached character widths for one font and size.",
+      "line": 38
+    },
+    {
+      "text": "/// The maximum indent that can be applied to a line.",
+      "line": 54
+    },
+    {
+      "text": "/// Wrap a line of text to the given width with this wrapper's font and font size.",
+      "line": 76
+    },
+    {
+      "text": "// This placeholder keeps inline elements attached to adjacent words",
+      "line": 103
+    },
+    {
+      "text": "// Compute base indentation from the first non-whitespace character on the line",
+      "line": 177
+    },
+    {
+      "text": "// and retain it for all subsequent wrap rows. If the line begins with leading",
+      "line": 178
+    },
+    {
+      "text": "// whitespace that wraps before any non-whitespace character (or is all whitespace),",
+      "line": 179
+    },
+    {
+      "text": "// base_indent remains None so continuation rows within the leading whitespace",
+      "line": 180
+    },
+    {
+      "text": "// do not receive ExtraColumns indentation and degrade into cascading short rows.",
+      "line": 181
+    },
+    {
+      "text": "// Reserve headroom for any carried suffix from an earlier word boundary",
+      "line": 198
+    },
+    {
+      "text": "// (and at least 2 columns for a full-width character) so the continuation",
+      "line": 199
+    },
+    {
+      "text": "// line does not immediately exceed wrap width.",
+      "line": 200
+    },
+    {
+      "text": "// An oversized grapheme stays intact, even if it exceeds the line width.",
+      "line": 218
+    },
+    {
+      "text": "/// Determines if a line should be truncated based on its width.",
+      "line": 237
+    },
+    {
+      "text": "///",
+      "line": 238
+    },
+    {
+      "text": "/// Returns the truncation index in `line`.",
+      "line": 239
+    },
+    {
+      "text": "/// Truncate a line of text to the given width with this wrapper's font and font size.",
+      "line": 346
+    },
+    {
+      "text": "/// Truncate text to fit within a given number of wrapped lines.",
+      "line": 400
+    },
+    {
+      "text": "///",
+      "line": 401
+    },
+    {
+      "text": "/// Unlike `truncate_line` which treats the text as a flat width budget",
+      "line": 402
+    },
+    {
+      "text": "/// (`width * max_lines`), this method accounts for word-boundary wrapping:",
+      "line": 403
+    },
+    {
+      "text": "/// it walks through characters once, tracking wrap boundaries and the",
+      "line": 404
+    },
+    {
+      "text": "/// truncation point simultaneously. When text overflows on the last",
+      "line": 405
+    },
+    {
+      "text": "/// allowed line, it truncates there and appends the affix.",
+      "line": 406
+    },
+    {
+      "text": "///",
+      "line": 407
+    },
+    {
+      "text": "/// For `max_lines == 1`, this delegates to `truncate_line`.",
+      "line": 408
+    },
+    {
+      "text": "// Consume boundaries on newlines too, so skipping an empty line does not",
+      "line": 447
+    },
+    {
+      "text": "// leave the iterator stuck before subsequent text.",
+      "line": 448
+    },
+    {
+      "text": "// Newline on the last allowed line with real content",
+      "line": 452
+    },
+    {
+      "text": "// below. Truncate here.",
+      "line": 453
+    },
+    {
+      "text": "// Newline before the last line: it consumes a line.",
+      "line": 467
+    },
+    {
+      "text": "// Before the last line: replicate wrap_line's boundary logic.",
+      "line": 493
+    },
+    {
+      "text": "// On the last line: track the furthest point where the affix",
+      "line": 516
+    },
+    {
+      "text": "// still fits, and stop as soon as the line overflows.",
+      "line": 517
+    },
+    {
+      "text": "// Text fits within max_lines without truncation.",
+      "line": 538
+    },
+    {
+      "text": "/// The byte offsets in `text` at which a line break is allowed.",
+      "line": 543
+    },
+    {
+      "text": "// Front segment [0, front_end_ix) + ellipsis: walk forward until the run",
+      "line": 631
+    },
+    {
+      "text": "// that straddles or ends at front_end_ix, then extend that run's length",
+      "line": 632
+    },
+    {
+      "text": "// to include the ellipsis.",
+      "line": 633
+    },
+    {
+      "text": "// front_end_ix landed exactly on a run boundary; append ellipsis to",
+      "line": 651
+    },
+    {
+      "text": "// the last front run (or, if the front is empty, to the first back run).",
+      "line": 652
+    },
+    {
+      "text": "// Back segment [back_start_ix, original.len()): skip runs entirely in the",
+      "line": 662
+    },
+    {
+      "text": "// removed middle, keep the rest.",
+      "line": 663
+    },
+    {
+      "text": "// Run straddles back_start_ix; keep only the tail.",
+      "line": 669
+    },
+    {
+      "text": "/// A fragment of a line that can be wrapped.",
+      "line": 683
+    },
+    {
+      "text": "/// A text fragment consisting of characters.",
+      "line": 685
+    },
+    {
+      "text": "/// The text content of the fragment.",
+      "line": 687
+    },
+    {
+      "text": "/// A non-text element with a fixed width.",
+      "line": 690
+    },
+    {
+      "text": "/// The width of the element in pixels.",
+      "line": 692
+    },
+    {
+      "text": "/// The UTF-8 encoded length of the element.",
+      "line": 694
+    },
+    {
+      "text": "/// Creates a new text fragment from the given text.",
+      "line": 700
+    },
+    {
+      "text": "/// Creates a new non-text element with the given width and UTF-8 encoded length.",
+      "line": 705
+    },
+    {
+      "text": "/// A boundary between two lines of text.",
+      "line": 742
+    },
+    {
+      "text": "/// The index of the last character in a line",
+      "line": 745
+    },
+    {
+      "text": "/// The indent of the next line.",
+      "line": 747
+    }
+  ],
+  "external_placeholders": [
+    "TextSystem.layout_width callback",
+    "ICU LineSegmenter.segment_str callback",
+    "UnicodeSegmentation.grapheme_indices callback",
+    "TextRun style payload represented by external style handle"
+  ],
+  "ownership": [
+    "LineWrapper owns its cache/text buffer and a sync.arc.Arc[TextSystem].",
+    "LineFragment lifetime borrows caller string; Truncation lifetime borrows unchanged TextRun slice.",
+    "into_char_widths consumes wrapper; mut receiver borrows mutable state; truncated run arrays clone borrowed runs."
+  ],
+  "lowerings": [
+    "wrap_line materializes the Rust iterator into an owned array of boundaries, preserving order and all wrap/indent decisions.",
+    "SharedString inputs/results use owned UTF-8 strings in this standalone adapter; immutable input is consumed or returned and no borrowed bytes escape."
+  ]
+}
