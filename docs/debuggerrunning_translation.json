@@ -1,0 +1,843 @@
+{
+  "rank": 166,
+  "module": "debuggerrunning",
+  "source_path": "crates/debugger_ui/src/session/running.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "1ddcb324cb50f429b6693d52bb74f9c6de84bffc",
+  "production_ranges": [
+    [
+      1,
+      1692
+    ],
+    [
+      1702,
+      1727
+    ],
+    [
+      1737,
+      2074
+    ]
+  ],
+  "excluded_ranges": [
+    {
+      "range": [
+        1693,
+        1696
+      ],
+      "reason": "cfg(test) console accessor"
+    },
+    {
+      "range": [
+        1698,
+        1701
+      ],
+      "reason": "cfg(test) module_list accessor"
+    },
+    {
+      "range": [
+        1728,
+        1731
+      ],
+      "reason": "cfg(test) variable_list accessor"
+    },
+    {
+      "range": [
+        1733,
+        1736
+      ],
+      "reason": "cfg(test) serialized_layout accessor"
+    },
+    {
+      "range": [
+        2075,
+        2169
+      ],
+      "reason": "trailing inline Rust tests"
+    }
+  ],
+  "functions": [
+    {
+      "source_line": 95,
+      "rust": "thread_id",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "thread_id"
+      ]
+    },
+    {
+      "source_line": 99,
+      "rust": "active_pane",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "active_pane"
+      ]
+    },
+    {
+      "source_line": 105,
+      "rust": "render",
+      "rust_owner": "impl Render for RunningState",
+      "file": "debuggerrunning/render.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "source_line": 163,
+      "rust": "new",
+      "rust_owner": "impl SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "new_subview"
+      ]
+    },
+    {
+      "source_line": 183,
+      "rust": "stack_frame_list",
+      "rust_owner": "impl SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "stack_frame_subview",
+        "render_control_actions"
+      ]
+    },
+    {
+      "source_line": 210,
+      "rust": "console",
+      "rust_owner": "impl SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "console_subview",
+        "console_indicator"
+      ]
+    },
+    {
+      "source_line": 235,
+      "rust": "breakpoint_list",
+      "rust_owner": "impl SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "breakpoint_subview",
+        "render_control_actions"
+      ]
+    },
+    {
+      "source_line": 262,
+      "rust": "view_kind",
+      "rust_owner": "impl SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "view_kind"
+      ]
+    },
+    {
+      "source_line": 265,
+      "rust": "with_indicator",
+      "rust_owner": "impl SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "with_indicator"
+      ]
+    },
+    {
+      "source_line": 268,
+      "rust": "with_actions",
+      "rust_owner": "impl SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "with_actions"
+      ]
+    },
+    {
+      "source_line": 275,
+      "rust": "set_host_pane",
+      "rust_owner": "impl SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "set_host_pane"
+      ]
+    },
+    {
+      "source_line": 280,
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "source_line": 288,
+      "rust": "tab_content_text",
+      "rust_owner": "impl Item for SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "tab_content_text"
+      ]
+    },
+    {
+      "source_line": 294,
+      "rust": "tab_tooltip_text",
+      "rust_owner": "impl Item for SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "tab_tooltip_text"
+      ]
+    },
+    {
+      "source_line": 298,
+      "rust": "tab_content",
+      "rust_owner": "impl Item for SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "tab_content"
+      ]
+    },
+    {
+      "source_line": 321,
+      "rust": "handle_drop",
+      "rust_owner": "impl Item for SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "handle_drop",
+        "run",
+        "apply"
+      ]
+    },
+    {
+      "source_line": 383,
+      "rust": "as_searchable",
+      "rust_owner": "impl Item for SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "as_searchable"
+      ]
+    },
+    {
+      "source_line": 398,
+      "rust": "render",
+      "rust_owner": "impl Render for SubView",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "render",
+        "on_hover"
+      ]
+    },
+    {
+      "source_line": 422,
+      "rust": "render",
+      "rust_owner": "impl Render for DraggedTabPreview",
+      "file": "debuggerrunning/render.v",
+      "symbols": [
+        "render_dragged_tab_preview"
+      ]
+    },
+    {
+      "source_line": 441,
+      "rust": "render_debugger_tab",
+      "rust_owner": "free",
+      "file": "debuggerrunning/render.v",
+      "symbols": [
+        "render_debugger_tab",
+        "handle_pane_action",
+        "preview"
+      ]
+    },
+    {
+      "source_line": 515,
+      "rust": "render_debugger_tab_bar",
+      "rust_owner": "free",
+      "file": "debuggerrunning/render.v",
+      "symbols": [
+        "render_debugger_tab_bar",
+        "handle_pane_action"
+      ]
+    },
+    {
+      "source_line": 629,
+      "rust": "new_debugger_pane",
+      "rust_owner": "free",
+      "file": "debuggerrunning/render.v",
+      "symbols": [
+        "new_debugger_pane",
+        "can_drop",
+        "can_split",
+        "render_tab_bar"
+      ]
+    },
+    {
+      "source_line": 707,
+      "rust": "empty",
+      "rust_owner": "impl DebugTerminal",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "empty_terminal",
+        "on_focus"
+      ]
+    },
+    {
+      "source_line": 724,
+      "rust": "render",
+      "rust_owner": "impl gpui::Render for DebugTerminal",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "source_line": 733,
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for DebugTerminal",
+      "file": "debuggerrunning/subview.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "source_line": 739,
+      "rust": "substitute_variables_in_config",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/config.v",
+      "symbols": [
+        "substitute_variables_in_config"
+      ]
+    },
+    {
+      "source_line": 767,
+      "rust": "contains_substring",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/config.v",
+      "symbols": [
+        "contains_substring"
+      ]
+    },
+    {
+      "source_line": 780,
+      "rust": "substitute_process_id_in_config",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/config.v",
+      "symbols": [
+        "substitute_process_id_in_config",
+        "replace_process_id"
+      ]
+    },
+    {
+      "source_line": 801,
+      "rust": "relativize_paths",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/config.v",
+      "symbols": [
+        "relativize_paths"
+      ]
+    },
+    {
+      "source_line": 831,
+      "rust": "new",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "new_running",
+        "on_app_quit",
+        "on_module_changed",
+        "on_session_event",
+        "on_focus_out",
+        "on_session_state",
+        "run"
+      ]
+    },
+    {
+      "source_line": 1042,
+      "rust": "remove_pane_item",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "remove_pane_item"
+      ]
+    },
+    {
+      "source_line": 1065,
+      "rust": "has_pane_at_position",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "has_pane_at_position"
+      ]
+    },
+    {
+      "source_line": 1069,
+      "rust": "resolve_scenario",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/jobs.v",
+      "symbols": [
+        "resolve_scenario",
+        "run",
+        "resolve_scenario_body",
+        "validate_request",
+        "run_build_terminal",
+        "resolve_templates"
+      ],
+      "additional_targets": [
+        {
+          "file": "debuggerrunning/panes.v",
+          "symbols": [
+            "apply"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1305,
+      "rust": "handle_run_in_terminal",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/jobs.v",
+      "symbols": [
+        "handle_run_in_terminal",
+        "terminal_spec",
+        "run",
+        "run_terminal_body"
+      ],
+      "additional_targets": [
+        {
+          "file": "debuggerrunning/panes.v",
+          "symbols": [
+            "apply"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1417,
+      "rust": "create_sub_view",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "create_sub_view"
+      ]
+    },
+    {
+      "source_line": 1490,
+      "rust": "ensure_pane_item",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "ensure_pane_item"
+      ]
+    },
+    {
+      "source_line": 1507,
+      "rust": "refresh_terminal_toolbars",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "refresh_terminal_toolbars"
+      ]
+    },
+    {
+      "source_line": 1527,
+      "rust": "add_pane_item",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "add_pane_item"
+      ]
+    },
+    {
+      "source_line": 1548,
+      "rust": "pane_items_status",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "pane_items_status"
+      ]
+    },
+    {
+      "source_line": 1568,
+      "rust": "serialize_layout",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "serialize_layout",
+        "serialization_input",
+        "run",
+        "apply"
+      ]
+    },
+    {
+      "source_line": 1609,
+      "rust": "handle_pane_event",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "handle_pane_event"
+      ]
+    },
+    {
+      "source_line": 1637,
+      "rust": "activate_pane_in_direction",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "activate_pane_in_direction"
+      ]
+    },
+    {
+      "source_line": 1660,
+      "rust": "go_to_selected_stack_frame",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "go_to_selected_stack_frame"
+      ]
+    },
+    {
+      "source_line": 1673,
+      "rust": "has_open_context_menu",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "has_open_context_menu"
+      ]
+    },
+    {
+      "source_line": 1677,
+      "rust": "session",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "session"
+      ]
+    },
+    {
+      "source_line": 1681,
+      "rust": "session_id",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "session_id"
+      ]
+    },
+    {
+      "source_line": 1685,
+      "rust": "selected_stack_frame_id",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "selected_stack_frame_id"
+      ]
+    },
+    {
+      "source_line": 1689,
+      "rust": "stack_frame_list",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "stack_frame_list"
+      ]
+    },
+    {
+      "source_line": 1703,
+      "rust": "activate_item",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "activate_item"
+      ]
+    },
+    {
+      "source_line": 1738,
+      "rust": "capabilities",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "capabilities"
+      ]
+    },
+    {
+      "source_line": 1742,
+      "rust": "select_current_thread",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "select_current_thread"
+      ]
+    },
+    {
+      "source_line": 1760,
+      "rust": "selected_thread_id",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "selected_thread_id"
+      ]
+    },
+    {
+      "source_line": 1764,
+      "rust": "thread_status",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "thread_status"
+      ]
+    },
+    {
+      "source_line": 1769,
+      "rust": "select_thread",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "select_thread"
+      ]
+    },
+    {
+      "source_line": 1785,
+      "rust": "continue_program",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "continue_program",
+        "thread_command"
+      ]
+    },
+    {
+      "source_line": 1795,
+      "rust": "continue_thread",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "continue_thread",
+        "thread_command"
+      ]
+    },
+    {
+      "source_line": 1805,
+      "rust": "step_over",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "step_over",
+        "thread_command"
+      ]
+    },
+    {
+      "source_line": 1817,
+      "rust": "step_in",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "step_in",
+        "thread_command"
+      ]
+    },
+    {
+      "source_line": 1829,
+      "rust": "step_out",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "step_out",
+        "thread_command"
+      ]
+    },
+    {
+      "source_line": 1841,
+      "rust": "step_back",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "step_back",
+        "thread_command"
+      ]
+    },
+    {
+      "source_line": 1853,
+      "rust": "rerun_session",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "rerun_session"
+      ]
+    },
+    {
+      "source_line": 1881,
+      "rust": "restart_session",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "restart_session"
+      ]
+    },
+    {
+      "source_line": 1887,
+      "rust": "pause_thread",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "pause_thread",
+        "thread_command"
+      ]
+    },
+    {
+      "source_line": 1897,
+      "rust": "shutdown",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "shutdown",
+        "clear_active_position"
+      ]
+    },
+    {
+      "source_line": 1927,
+      "rust": "stop_thread",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "stop_thread",
+        "clear_active_position"
+      ]
+    },
+    {
+      "source_line": 1949,
+      "rust": "detach_client",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "detach_client"
+      ]
+    },
+    {
+      "source_line": 1955,
+      "rust": "toggle_ignore_breakpoints",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "toggle_ignore_breakpoints"
+      ]
+    },
+    {
+      "source_line": 1961,
+      "rust": "default_pane_layout",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "default_pane_layout",
+        "insert_pane_subscription"
+      ]
+    },
+    {
+      "source_line": 2064,
+      "rust": "invert_axies",
+      "rust_owner": "impl RunningState",
+      "file": "debuggerrunning/panes.v",
+      "symbols": [
+        "invert_axies"
+      ]
+    },
+    {
+      "source_line": 2071,
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for RunningState",
+      "file": "debuggerrunning/state.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 288,
+      "text": "/// This is used to serialize debugger pane layouts"
+    },
+    {
+      "source_line": 289,
+      "text": "/// A SharedString gets converted to a enum and back during serialization/deserialization."
+    },
+    {
+      "source_line": 345,
+      "text": "// Source pane may be the one currently updated, so defer the move."
+    },
+    {
+      "source_line": 739,
+      "text": "// todo(debugger) move this to util and make it so you pass a closure to it that converts a string"
+    },
+    {
+      "source_line": 755,
+      "text": "// Some built-in zed tasks wrap their arguments in quotes as they might contain spaces."
+    },
+    {
+      "source_line": 817,
+      "text": "// Some built-in zed tasks wrap their arguments in quotes as they might contain spaces."
+    },
+    {
+      "source_line": 1340,
+      "text": "// Handle special case for NodeJS debug adapter"
+    },
+    {
+      "source_line": 1341,
+      "text": "// If the Node binary path is provided (possibly with arguments like --experimental-network-inspection),"
+    },
+    {
+      "source_line": 1342,
+      "text": "// we set the command to None"
+    },
+    {
+      "source_line": 1343,
+      "text": "// This prevents the NodeJS REPL from appearing, which is not the desired behavior"
+    },
+    {
+      "source_line": 1344,
+      "text": "// The expected usage is for users to provide their own Node command, e.g., `node test.js`"
+    },
+    {
+      "source_line": 1345,
+      "text": "// This allows the NodeJS debug client to attach correctly"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 369a192",
+    "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+    "compiler_unmodified": true,
+    "ownership_required": true,
+    "production": "-ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared passed",
+    "behavior": {
+      "groups": 9,
+      "normal": "passed",
+      "address_sanitizer": "passed",
+      "asan_options": "detect_leaks=0",
+      "scope": [
+        "recursive config/path/process transforms",
+        "Node inspector environment/command/title branches",
+        "default pane layout, thread selection, commands and borrowed handles",
+        "deferred split avoids reading the updating source pane and releases captures",
+        "coalesced layout persistence and task handle destruction",
+        "process selection, invalid config, build locator and remote shell behavior",
+        "terminal response success/errors and strong running capture release",
+        "rendered tabs, indicator branches and exact captured resource counts",
+        "rerun option consumption and quit terminal retention"
+      ]
+    },
+    "source_audit": "passed: 70 functions, 12 real comment tokens",
+    "format": "passed",
+    "diff_check": "passed",
+    "compiler_adaptations": [
+      "Optional async payloads use an owning zero-or-one data array, so a ready error carries no native owners.",
+      "Native array elements with potentially escaping host return types are cloned into a local immutable owner before borrowing.",
+      "Fixture reset replaces fields individually because whole-global replacement emitted an unqualified global in generated C. No compiler changes."
+    ]
+  },
+  "validated_files_sha256": {
+    "debuggerrunning/adapters.v": "280f7dcae2705b4c264666583d0e6fd9ee76af303338fe2d7bd50cbf759da47c",
+    "debuggerrunning/behavior_test.v": "90271c1631d9c8c1b6087aba1a397c615ac238c50989d539566b1006921a14f0",
+    "debuggerrunning/config.v": "359aa95d28e8f4d4f1f617c0b663a8ecf3be56a02c257d78edd3940e2ba7931c",
+    "debuggerrunning/jobs.v": "7334876648c2e8dd23fa0d7bdaa9194f62ddf901129c7f1aaa4a0715899ec90d",
+    "debuggerrunning/panes.v": "fe11dc414f5bf5f11efab5425bff747b864615aa6c973ee5cd492e0133464bbf",
+    "debuggerrunning/render.v": "f6c5c928ff878481665baaa8a37cf17475f35ea0231ddd4aa8bd9924782553dd",
+    "debuggerrunning/source_comments.v": "5564590fcd2308b97e4124f2e420e1e47cbdd4769874bbb6cb1776b2719843a8",
+    "debuggerrunning/state.v": "7a8b899911ada2053f099774c6dcd00e314039f9168927a3d5b4cf1676674876",
+    "debuggerrunning/subview.v": "827a89cbbcecc06d1ec29d1642a227b9300830eb7da2109ed2e824ac258295eb",
+    "debuggerrunning/types.v": "9ca169effd5388eaccb26bf1b78d88100e1a69108f4ccfb012924d115ee2ba25",
+    "docs/debuggerrunning_adapters.md": "9739b27182ba77b747125778738cef1226845fc2df338ee88fbd972fa5b472d9"
+  }
+}
