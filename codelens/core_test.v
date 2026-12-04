@@ -77,10 +77,12 @@ fn test_pending_refresh_retains_old_block_then_resolved_empty_replaces_title() {
 	first_id := editor.state.blocks[1][0].block_id
 	editor.apply_lens_actions_for_buffer(1, {u64(3): action_at(7, '', false)}, &snapshot, &host)
 	assert editor.state.blocks[1][0].block_id == first_id
-	title := displayed_title(&editor.state.blocks[1][0].line.items[0]) or { panic('old title disappeared') }
+	pending_line := editor.state.blocks[1][0].line.clone()
+	title := displayed_title(&pending_line.items[0]) or { panic('old title disappeared') }
 	assert *title.get() == '2 references'
 	editor.apply_lens_actions_for_buffer(1, {u64(3): action_at(7, '', true)}, &snapshot, &host)
-	fallback := displayed_title(&editor.state.blocks[1][0].line.items[0]) or { panic('missing fallback') }
+	resolved_line := editor.state.blocks[1][0].line.clone()
+	fallback := displayed_title(&resolved_line.items[0]) or { panic('missing fallback') }
 	assert *fallback.get() == '0 references'
 	assert editor.state.blocks[1][0].block_id == first_id
 	editor.clear_code_lenses(&host)
@@ -97,7 +99,7 @@ fn test_same_range_lenses_keep_distinct_id_order() {
 		u64(9): action_at(7, 'nine', false)
 		u64(2): action_at(7, 'two', false)
 	}, &snapshot, &host)
-	line := &editor.state.blocks[1][0].line
+	line := editor.state.blocks[1][0].line.clone()
 	assert line.items.len == 2
 	first := displayed_title(&line.items[0]) or { panic('first') }
 	second := displayed_title(&line.items[1]) or { panic('second') }

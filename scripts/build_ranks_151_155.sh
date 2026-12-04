@@ -22,21 +22,32 @@ fi
 for module in codelens projectdiff markdownparser macosseatbelt vimvisual; do
     # This permits incremental commits while the five source ports are prepared.
     [[ -d "$module" ]] || continue
+    module_status=0
     if "$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o "build/ranks_151_155/lib${module}.so" "$module"; then
+        printf 'PORT_PRODUCTION_PASS %s\n' "$module"
         for test_file in "$module"/*_test.v; do
             [[ -f "$test_file" ]] || continue
             test_name="$(basename "$test_file" .v)"
             test_binary="build/ranks_151_155/${module}_${test_name}"
-            # Compile the test executable directly. Running v test with
-            # -ownership also bootstraps upstream vtest under ownership,
-            # which is unrelated to the module being checked.
+            # Compile test executables directly, keeping ownership checks on
+            # program code without bootstrapping upstream vtest in that mode.
             if "$V_COMPILER" "${flags[@]}" -o "$test_binary" "$test_file"; then
-                "$test_binary" || status=1
+                if "$test_binary"; then
+                    printf 'PORT_TEST_PASS %s %s\n' "$module" "$test_name"
+                else
+                    module_status=1
+                fi
             else
-                status=1
+                module_status=1
             fi
         done
     else
+        module_status=1
+    fi
+    if [[ "$module_status" == 0 ]]; then
+        printf 'PORT_MODULE_PASS %s\n' "$module"
+    else
+        printf 'PORT_MODULE_FAIL %s\n' "$module"
         status=1
     fi
 done
