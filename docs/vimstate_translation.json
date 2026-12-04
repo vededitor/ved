@@ -1,0 +1,805 @@
+{
+  "rank": 191,
+  "module": "vimstate",
+  "source_path": "crates/vim/src/state.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "b450ba4dedbaf3e2d01aecccea163ca31dc3a5ca",
+  "production_ranges": [
+    [
+      1,
+      1948
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 57,
+      "rust": "fmt",
+      "rust_owner": "impl Display for Mode",
+      "file": "vimstate/modes.v",
+      "symbols": [
+        "display"
+      ]
+    },
+    {
+      "source_line": 72,
+      "rust": "is_visual",
+      "rust_owner": "impl Mode",
+      "file": "vimstate/modes.v",
+      "symbols": [
+        "is_visual"
+      ]
+    },
+    {
+      "source_line": 79,
+      "rust": "is_helix",
+      "rust_owner": "impl Mode",
+      "file": "vimstate/modes.v",
+      "symbols": [
+        "is_helix"
+      ]
+    },
+    {
+      "source_line": 83,
+      "rust": "has_selection",
+      "rust_owner": "impl Mode",
+      "file": "vimstate/modes.v",
+      "symbols": [
+        "has_selection"
+      ]
+    },
+    {
+      "source_line": 88,
+      "rust": "is_normal",
+      "rust_owner": "impl Mode",
+      "file": "vimstate/modes.v",
+      "symbols": [
+        "is_normal"
+      ]
+    },
+    {
+      "source_line": 216,
+      "rust": "from",
+      "rust_owner": "impl From<Register> for ClipboardItem",
+      "file": "vimstate/registers.v",
+      "symbols": [
+        "register_to_clipboard"
+      ]
+    },
+    {
+      "source_line": 226,
+      "rust": "from",
+      "rust_owner": "impl From<ClipboardItem> for Register",
+      "file": "vimstate/registers.v",
+      "symbols": [
+        "register_from_clipboard"
+      ]
+    },
+    {
+      "source_line": 241,
+      "rust": "from",
+      "rust_owner": "impl From<String> for Register",
+      "file": "vimstate/registers.v",
+      "symbols": [
+        "register_from_string"
+      ]
+    },
+    {
+      "source_line": 317,
+      "rust": "new",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "new_marks_state",
+        "on_buffer_added"
+      ]
+    },
+    {
+      "source_line": 341,
+      "rust": "workspace_id",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "workspace_id"
+      ]
+    },
+    {
+      "source_line": 348,
+      "rust": "project",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "project"
+      ]
+    },
+    {
+      "source_line": 354,
+      "rust": "load",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "load",
+        "run"
+      ]
+    },
+    {
+      "source_line": 374,
+      "rust": "loaded",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "loaded"
+      ]
+    },
+    {
+      "source_line": 415,
+      "rust": "on_buffer_loaded",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "on_buffer_loaded"
+      ]
+    },
+    {
+      "source_line": 446,
+      "rust": "serialize_buffer_marks",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "serialize_buffer_marks"
+      ]
+    },
+    {
+      "source_line": 510,
+      "rust": "is_global_mark",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "is_global_mark"
+      ]
+    },
+    {
+      "source_line": 516,
+      "rust": "rename_buffer",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "rename_buffer"
+      ]
+    },
+    {
+      "source_line": 544,
+      "rust": "path_for_buffer",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "path_for_buffer"
+      ]
+    },
+    {
+      "source_line": 551,
+      "rust": "points_at",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "points_at"
+      ]
+    },
+    {
+      "source_line": 568,
+      "rust": "watch_buffer",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "watch_buffer",
+        "on_buffer_event",
+        "on_buffer_release"
+      ]
+    },
+    {
+      "source_line": 605,
+      "rust": "set_mark",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "set_mark"
+      ]
+    },
+    {
+      "source_line": 659,
+      "rust": "get_mark",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "get_mark",
+        "append_mark"
+      ]
+    },
+    {
+      "source_line": 696,
+      "rust": "delete_mark",
+      "rust_owner": "impl MarksState",
+      "file": "vimstate/marks.v",
+      "symbols": [
+        "delete_mark"
+      ]
+    },
+    {
+      "source_line": 757,
+      "rust": "register",
+      "rust_owner": "impl VimGlobals",
+      "file": "vimstate/globals.v",
+      "symbols": [
+        "register",
+        "on_keystroke",
+        "on_new_workspace",
+        "on_settings"
+      ]
+    },
+    {
+      "source_line": 823,
+      "rust": "register_workspace",
+      "rust_owner": "impl VimGlobals",
+      "file": "vimstate/globals.v",
+      "symbols": [
+        "register_workspace",
+        "on_workspace_release"
+      ]
+    },
+    {
+      "source_line": 834,
+      "rust": "write_registers",
+      "rust_owner": "impl VimGlobals",
+      "file": "vimstate/registers.v",
+      "symbols": [
+        "write_registers"
+      ]
+    },
+    {
+      "source_line": 909,
+      "rust": "read_register",
+      "rust_owner": "impl VimGlobals",
+      "file": "vimstate/registers.v",
+      "symbols": [
+        "read_register"
+      ]
+    },
+    {
+      "source_line": 959,
+      "rust": "system_clipboard_is_newer",
+      "rust_owner": "impl VimGlobals",
+      "file": "vimstate/registers.v",
+      "symbols": [
+        "system_clipboard_is_newer"
+      ]
+    },
+    {
+      "source_line": 969,
+      "rust": "observe_action",
+      "rust_owner": "impl VimGlobals",
+      "file": "vimstate/registers.v",
+      "symbols": [
+        "observe_action",
+        "finish_dot_if_needed"
+      ]
+    },
+    {
+      "source_line": 992,
+      "rust": "observe_insertion",
+      "rust_owner": "impl VimGlobals",
+      "file": "vimstate/registers.v",
+      "symbols": [
+        "observe_insertion"
+      ]
+    },
+    {
+      "source_line": 1020,
+      "rust": "focused_vim",
+      "rust_owner": "impl VimGlobals",
+      "file": "vimstate/registers.v",
+      "symbols": [
+        "focused_vim"
+      ]
+    },
+    {
+      "source_line": 1026,
+      "rust": "globals",
+      "rust_owner": "impl Vim",
+      "file": "vimstate/globals.v",
+      "symbols": [
+        "globals"
+      ]
+    },
+    {
+      "source_line": 1030,
+      "rust": "update_globals",
+      "rust_owner": "impl Vim",
+      "file": "vimstate/globals.v",
+      "symbols": [
+        "update_globals"
+      ]
+    },
+    {
+      "source_line": 1048,
+      "rust": "clone",
+      "rust_owner": "impl Clone for ReplayableAction",
+      "file": "vimstate/types.v",
+      "symbols": [
+        "clone"
+      ]
+    },
+    {
+      "source_line": 1076,
+      "rust": "id",
+      "rust_owner": "impl Operator",
+      "file": "vimstate/modes.v",
+      "symbols": [
+        "id"
+      ]
+    },
+    {
+      "source_line": 1125,
+      "rust": "status",
+      "rust_owner": "impl Operator",
+      "file": "vimstate/modes.v",
+      "symbols": [
+        "status"
+      ]
+    },
+    {
+      "source_line": 1126,
+      "rust": "make_visible",
+      "rust_owner": "impl Operator",
+      "file": "vimstate/modes.v",
+      "symbols": [
+        "make_visible"
+      ]
+    },
+    {
+      "source_line": 1159,
+      "rust": "is_waiting",
+      "rust_owner": "impl Operator",
+      "file": "vimstate/modes.v",
+      "symbols": [
+        "is_waiting"
+      ]
+    },
+    {
+      "source_line": 1207,
+      "rust": "starts_dot_recording",
+      "rust_owner": "impl Operator",
+      "file": "vimstate/modes.v",
+      "symbols": [
+        "starts_dot_recording"
+      ]
+    },
+    {
+      "source_line": 1268,
+      "rust": "name",
+      "rust_owner": "impl PickerDelegate for RegistersViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "registers_delegate_name"
+      ]
+    },
+    {
+      "source_line": 1272,
+      "rust": "match_count",
+      "rust_owner": "impl PickerDelegate for RegistersViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "match_count"
+      ]
+    },
+    {
+      "source_line": 1276,
+      "rust": "selected_index",
+      "rust_owner": "impl PickerDelegate for RegistersViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "selected_index"
+      ]
+    },
+    {
+      "source_line": 1280,
+      "rust": "set_selected_index",
+      "rust_owner": "impl PickerDelegate for RegistersViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "set_selected_index"
+      ]
+    },
+    {
+      "source_line": 1285,
+      "rust": "placeholder_text",
+      "rust_owner": "impl PickerDelegate for RegistersViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "placeholder_text"
+      ]
+    },
+    {
+      "source_line": 1289,
+      "rust": "update_matches",
+      "rust_owner": "impl PickerDelegate for RegistersViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "update_matches"
+      ]
+    },
+    {
+      "source_line": 1298,
+      "rust": "confirm",
+      "rust_owner": "impl PickerDelegate for RegistersViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "confirm"
+      ]
+    },
+    {
+      "source_line": 1300,
+      "rust": "dismissed",
+      "rust_owner": "impl PickerDelegate for RegistersViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "dismissed"
+      ]
+    },
+    {
+      "source_line": 1302,
+      "rust": "render_match",
+      "rust_owner": "impl PickerDelegate for RegistersViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "render_match",
+        "append_render_match"
+      ]
+    },
+    {
+      "source_line": 1380,
+      "rust": "register",
+      "rust_owner": "impl RegistersView",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "register_registers_view"
+      ]
+    },
+    {
+      "source_line": 1386,
+      "rust": "toggle",
+      "rust_owner": "impl RegistersView",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "toggle_registers_view"
+      ]
+    },
+    {
+      "source_line": 1395,
+      "rust": "new",
+      "rust_owner": "impl RegistersView",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "new_registers_view"
+      ]
+    },
+    {
+      "source_line": 1451,
+      "rust": "from_chunks",
+      "rust_owner": "impl MarksMatchInfo",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "marks_info_from_chunks"
+      ]
+    },
+    {
+      "source_line": 1484,
+      "rust": "name",
+      "rust_owner": "impl PickerDelegate for MarksViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "marks_delegate_name"
+      ]
+    },
+    {
+      "source_line": 1488,
+      "rust": "match_count",
+      "rust_owner": "impl PickerDelegate for MarksViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "match_count"
+      ]
+    },
+    {
+      "source_line": 1492,
+      "rust": "selected_index",
+      "rust_owner": "impl PickerDelegate for MarksViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "selected_index"
+      ]
+    },
+    {
+      "source_line": 1496,
+      "rust": "set_selected_index",
+      "rust_owner": "impl PickerDelegate for MarksViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "set_selected_index"
+      ]
+    },
+    {
+      "source_line": 1501,
+      "rust": "placeholder_text",
+      "rust_owner": "impl PickerDelegate for MarksViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "placeholder_text"
+      ]
+    },
+    {
+      "source_line": 1505,
+      "rust": "update_matches",
+      "rust_owner": "impl PickerDelegate for MarksViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "update_matches",
+        "collect_matches",
+        "append_matches",
+        "run",
+        "prepare_marks_matches",
+        "apply"
+      ]
+    },
+    {
+      "source_line": 1671,
+      "rust": "confirm",
+      "rust_owner": "impl PickerDelegate for MarksViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "confirm"
+      ]
+    },
+    {
+      "source_line": 1697,
+      "rust": "dismissed",
+      "rust_owner": "impl PickerDelegate for MarksViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "dismissed"
+      ]
+    },
+    {
+      "source_line": 1699,
+      "rust": "render_match",
+      "rust_owner": "impl PickerDelegate for MarksViewDelegate",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "render_match",
+        "append_render_match"
+      ]
+    },
+    {
+      "source_line": 1777,
+      "rust": "register",
+      "rust_owner": "impl MarksView",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "register_marks_view"
+      ]
+    },
+    {
+      "source_line": 1783,
+      "rust": "toggle",
+      "rust_owner": "impl MarksView",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "toggle_marks_view"
+      ]
+    },
+    {
+      "source_line": 1790,
+      "rust": "new",
+      "rust_owner": "impl MarksView",
+      "file": "vimstate/views.v",
+      "symbols": [
+        "new_marks_view"
+      ]
+    },
+    {
+      "source_line": 1842,
+      "rust": "set_marks",
+      "rust_owner": "impl VimDb",
+      "file": "vimstate/database.v",
+      "symbols": [
+        "set_marks"
+      ]
+    },
+    {
+      "source_line": 1870,
+      "rust": "get_marks",
+      "rust_owner": "impl VimDb",
+      "file": "vimstate/database.v",
+      "symbols": [
+        "get_marks"
+      ]
+    },
+    {
+      "source_line": 1892,
+      "rust": "delete_mark",
+      "rust_owner": "impl VimDb",
+      "file": "vimstate/database.v",
+      "symbols": [
+        "delete_mark"
+      ]
+    },
+    {
+      "source_line": 1907,
+      "rust": "set_global_mark_path",
+      "rust_owner": "impl VimDb",
+      "file": "vimstate/database.v",
+      "symbols": [
+        "set_global_mark_path"
+      ]
+    },
+    {
+      "source_line": 1925,
+      "rust": "get_global_marks_paths",
+      "rust_owner": "impl VimDb",
+      "file": "vimstate/database.v",
+      "symbols": [
+        "get_global_marks_paths"
+      ]
+    },
+    {
+      "source_line": 1935,
+      "rust": "delete_global_marks_path",
+      "rust_owner": "impl VimDb",
+      "file": "vimstate/database.v",
+      "symbols": [
+        "delete_global_marks_path"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 83,
+      "text": "/// `HelixNormal` qualifies because its cursor is itself a one-character selection."
+    },
+    {
+      "source_line": 117,
+      "text": "// Typically no need to configure this as `SendKeystrokes` can be used - see #23088."
+    },
+    {
+      "source_line": 122,
+      "text": "/// Represents whether the opening bracket was used for the target"
+    },
+    {
+      "source_line": 123,
+      "text": "/// object."
+    },
+    {
+      "source_line": 125,
+      "text": "/// Computed anchors for the opening and closing bracket characters,"
+    },
+    {
+      "source_line": 256,
+      "text": "/// pre_count is the number before an operator is specified (3 in 3d2d)"
+    },
+    {
+      "source_line": 258,
+      "text": "/// post_count is the number after an operator is specified (2 in 3d2d)"
+    },
+    {
+      "source_line": 269,
+      "text": "/// The register being written to by the active `q{register}` macro"
+    },
+    {
+      "source_line": 270,
+      "text": "/// recording."
+    },
+    {
+      "source_line": 272,
+      "text": "/// The register that was selected at the start of the current"
+    },
+    {
+      "source_line": 273,
+      "text": "/// dot-recording, for example, `\"ap`."
+    },
+    {
+      "source_line": 275,
+      "text": "/// The register from the last completed dot-recording. Used when replaying"
+    },
+    {
+      "source_line": 276,
+      "text": "/// with `.`."
+    },
+    {
+      "source_line": 847,
+      "text": "// not clear how to support appending to registers with multiple cursors"
+    }
+  ],
+  "declarations": [
+    {
+      "source_line": 43,
+      "rust": "Mode Serialize/Deserialize derives",
+      "file": "vimstate/modes.v",
+      "symbols": [
+        "serialized_name",
+        "mode_from_serialized"
+      ]
+    },
+    {
+      "source_line": 1807,
+      "rust": "Domain for VimDb / db::static_connection!",
+      "file": "vimstate/database.v",
+      "symbols": [
+        "register_database"
+      ],
+      "constants": [
+        "database_name",
+        "migration_marks",
+        "migration_global_paths"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 369a192",
+    "compiler_revision": "369a19248be1d70ae9f36d0c5473496f9df6024f",
+    "compiler_unmodified": true,
+    "ownership_required": true,
+    "production": "passed: -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared",
+    "behavior": {
+      "groups": 13,
+      "normal": "passed",
+      "address_sanitizer": "passed",
+      "asan_options": "detect_leaks=0",
+      "scope": [
+        "all mode labels, Serde tags, operator status and ownership-related recording policy",
+        "clipboard first-string conversion and Some(empty) metadata retention",
+        "register append, reserved registers, primary selection, rotation and clipboard stamps",
+        "boxed action clone counts, moved dot recordings, macro differences, Arc insertion text and focus upgrades",
+        "five global observers, settings transitions, workspace registration/release and borrowed global updates",
+        "local/file mark lookup, rename migration, deletion branches and exact subscription destruction",
+        "unchanged serialization suppression, delta jobs and exact path Arc counts",
+        "background loading releases the state before database reads, clips restored points, and selects the first valid worktree",
+        "bound SQL, point-pair JSON, malformed-row filtering and query/lease cleanup",
+        "register modal ordering, UTF-8 byte cutoff, invisible-character ranges and typography",
+        "mark deduplication, sorting, content/title/path render plans and exact syntax-style Arc release",
+        "owned workspace task captures, cancellation, weak picker/workspace behavior and conditional dismissal",
+        "expired loads and database captures released on write-lease, preparation and execution errors"
+      ]
+    },
+    "commands": {
+      "production": "TMPDIR=\"$PWD/build/tmp_ui3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared -path \"$PWD|@vlib|@vmodules\" -o build/libvimstate.so vimstate",
+      "normal_build": "TMPDIR=\"$PWD/build/tmp_ui3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -path \"$PWD|@vlib|@vmodules\" -o build/vimstate_behavior vimstate/behavior_test.v",
+      "normal_run": "build/vimstate_behavior",
+      "asan_build": "TMPDIR=\"$PWD/build/tmp_ui3\" build/toolchain/v/v_ownership -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -g -cflags '-fsanitize=address -fno-omit-frame-pointer' -ldflags '-fsanitize=address' -path \"$PWD|@vlib|@vmodules\" -o build/vimstate_behavior_asan vimstate/behavior_test.v",
+      "asan_run": "ASAN_OPTIONS=detect_leaks=0 build/vimstate_behavior_asan",
+      "source_audit": "python3 scripts/audit_top200_after150_batch3.py ../zed-upstream --module vimstate",
+      "format": "TMPDIR=\"$PWD/build/tmp_ui3\" build/toolchain/v/v fmt -verify vimstate",
+      "diff_check": "git diff --check -- vimstate docs/vimstate_adapters.md docs/vimstate_translation.json"
+    },
+    "source_audit": "passed: 70 functions, 14 real comment tokens",
+    "format": "passed",
+    "diff_check": "passed",
+    "compiler_adaptations": [
+      "Borrowed output-builder helpers return owning mark/render/match arrays without cloning result arrays.",
+      "Dot-recording extraction moves actions through pop/reverse; direct borrowed-field assignment had generated an extra boxed-action clone.",
+      "Explicit path-argument cleanup covers early SQLite errors as well as query execution errors.",
+      "Native arrays with potentially escaping host results are read through named immutable locals; Arc and Weak generic arguments are self-qualified."
+    ]
+  },
+  "validated_files_sha256": {
+    "vimstate/adapters.v": "8f51a80274bb73addc04d32c4490a26b10e8f56bc6c601e749e4e2e4d9e6075d",
+    "vimstate/behavior_test.v": "88ddce9117257d95f7ef398e15987f76241df09f5e3166c9d3304106521c945d",
+    "vimstate/database.v": "0389ad0584d685236fcdc2496fb20265fe4c5a84dee48226e74baa8d38b52c52",
+    "vimstate/globals.v": "dd11687da64afb540fe680879350e0d49a2317d2095fd2a110cdd4776bd42061",
+    "vimstate/marks.v": "4d41e552a05a798081148841d838b16e5298c7e66dd9eb48c06a0b4c487bbb1a",
+    "vimstate/modes.v": "7ea6ad52b618072f129e8d4d4d3a40ab69df0424bad312bf93cb89f9b07ad3fa",
+    "vimstate/registers.v": "4d9ffeea701a019fc5201b45fa85c22d9d6d1cd4442a41a542f5eeafdb668d71",
+    "vimstate/source_comments.v": "8b167b32e9553d727188880c79680c350530c875ec46c0234c0f52ab214680c4",
+    "vimstate/types.v": "53d2a497e83d41baf2163bfcbc21fd3598f1a0d6f88f1b0e597924f7fb04ad73",
+    "vimstate/views.v": "8af1e3f5b5d56370fd9aef78db1711c29b550f201ee053a8060b218ae27af252",
+    "docs/vimstate_adapters.md": "42ccdcdb4899508d2bd40a85876e5979af483a684f03fd9f7013d910a2d59b53"
+  }
+}
