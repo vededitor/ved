@@ -37,3 +37,7 @@ Concurrent reservation bfc8a80 included rank165, so it was replaced with unreser
 Configuration ownership correction: `contextserverstore` now has a concrete destructor that releases every original payload in place and makes an escaping optional command borrow fail compilation. Full production, eight normal/ASan/UBSan groups, four negative ownership controls and a native positive control pass on unmodified V38400776. No compiler patches or manualfree annotations are used.
 
 - `picker` (rank168): 112 production functions, 184 comments, full ownership build, twelve behavior groups, AddressSanitizer, cancellation/reentrant callbacks and exact native/shared owner checks passed on upstream V38400776. See `docs/picker_translation.json`.
+
+- `callroom` (rank187): 66 production functions, 28 comments, full ownership build, thirteen behavior groups, ASan/UBSan, reconnect/cancellation/media behavior and exact native owner checks passed on upstream V38400776. See `docs/callroom_translation.json`.
+
+All ten selected sources are translated and individually validated. The final whole-batch integration gate is in progress on newer unmodified upstream V92c61446.

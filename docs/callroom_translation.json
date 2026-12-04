@@ -1,0 +1,814 @@
+{
+  "rank": 187,
+  "module": "callroom",
+  "source_path": "crates/call/src/call_impl/room.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a1c779b0a0a399a34852435a377f016800b35c58",
+  "production_ranges": [
+    [
+      1,
+      1865
+    ]
+  ],
+  "conditional_source": "The cfg(test/test-support) body of check_invariants is preserved under -d callroom_test_support; the function itself remains in production. Linux Wayland logic is compiled and exposed through its native adapter on every host.",
+  "functions": [
+    {
+      "source_line": 102,
+      "rust": "channel_id",
+      "file": "callroom/room.v",
+      "symbols": [
+        "channel_id"
+      ]
+    },
+    {
+      "source_line": 106,
+      "rust": "is_sharing_project",
+      "file": "callroom/room.v",
+      "symbols": [
+        "is_sharing_project"
+      ]
+    },
+    {
+      "source_line": 110,
+      "rust": "is_connected",
+      "file": "callroom/room.v",
+      "symbols": [
+        "is_connected"
+      ]
+    },
+    {
+      "source_line": 118,
+      "rust": "new",
+      "file": "callroom/room.v",
+      "symbols": [
+        "new_room"
+      ]
+    },
+    {
+      "source_line": 173,
+      "rust": "create",
+      "file": "callroom/jobs.v",
+      "symbols": [
+        "create",
+        "create_room"
+      ]
+    },
+    {
+      "source_line": 222,
+      "rust": "join_channel",
+      "file": "callroom/jobs.v",
+      "symbols": [
+        "join_channel"
+      ],
+      "additional_targets": [
+        {
+          "file": "callroom/jobs.v",
+          "symbols": [
+            "execute"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 240,
+      "rust": "join",
+      "file": "callroom/jobs.v",
+      "symbols": [
+        "join"
+      ],
+      "additional_targets": [
+        {
+          "file": "callroom/jobs.v",
+          "symbols": [
+            "execute"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 254,
+      "rust": "released",
+      "file": "callroom/room.v",
+      "symbols": [
+        "released"
+      ]
+    },
+    {
+      "source_line": 260,
+      "rust": "app_will_quit",
+      "file": "callroom/room.v",
+      "symbols": [
+        "app_will_quit"
+      ]
+    },
+    {
+      "source_line": 277,
+      "rust": "mute_on_join",
+      "file": "callroom/room.v",
+      "symbols": [
+        "mute_on_join"
+      ]
+    },
+    {
+      "source_line": 281,
+      "rust": "from_join_response",
+      "file": "callroom/jobs.v",
+      "symbols": [
+        "from_join_response"
+      ]
+    },
+    {
+      "source_line": 306,
+      "rust": "should_leave",
+      "file": "callroom/room.v",
+      "symbols": [
+        "should_leave"
+      ]
+    },
+    {
+      "source_line": 314,
+      "rust": "leave",
+      "file": "callroom/room.v",
+      "symbols": [
+        "leave"
+      ]
+    },
+    {
+      "source_line": 320,
+      "rust": "leave_internal",
+      "file": "callroom/room.v",
+      "symbols": [
+        "leave_internal",
+        "leave_state"
+      ]
+    },
+    {
+      "source_line": 337,
+      "rust": "clear_state",
+      "file": "callroom/room.v",
+      "symbols": [
+        "clear_state",
+        "clear_state_data",
+        "drain_state",
+        "close_projects"
+      ]
+    },
+    {
+      "source_line": 365,
+      "rust": "emit_video_track_unsubscribed_events",
+      "file": "callroom/room.v",
+      "symbols": [
+        "emit_video_track_unsubscribed_events"
+      ]
+    },
+    {
+      "source_line": 373,
+      "rust": "maintain_connection",
+      "file": "callroom/connection.v",
+      "symbols": [
+        "maintain_connection",
+        "reconnect",
+        "next_status",
+        "child_before"
+      ]
+    },
+    {
+      "source_line": 450,
+      "rust": "rejoin",
+      "file": "callroom/connection.v",
+      "symbols": [
+        "rejoin",
+        "collect_rejoin",
+        "complete_rejoin"
+      ]
+    },
+    {
+      "source_line": 538,
+      "rust": "id",
+      "file": "callroom/room.v",
+      "symbols": [
+        "id"
+      ]
+    },
+    {
+      "source_line": 542,
+      "rust": "room_id",
+      "file": "callroom/room.v",
+      "symbols": [
+        "room_id"
+      ],
+      "additional_targets": [
+        {
+          "file": "callroom/jobs.v",
+          "symbols": [
+            "execute"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 552,
+      "rust": "get_stats",
+      "file": "callroom/room.v",
+      "symbols": [
+        "get_stats"
+      ],
+      "additional_targets": [
+        {
+          "file": "callroom/jobs.v",
+          "symbols": [
+            "execute"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 563,
+      "rust": "input_lag",
+      "file": "callroom/room.v",
+      "symbols": [
+        "input_lag"
+      ]
+    },
+    {
+      "source_line": 577,
+      "rust": "diagnostics",
+      "file": "callroom/room.v",
+      "symbols": [
+        "diagnostics"
+      ]
+    },
+    {
+      "source_line": 581,
+      "rust": "connection_quality",
+      "file": "callroom/room.v",
+      "symbols": [
+        "connection_quality"
+      ]
+    },
+    {
+      "source_line": 588,
+      "rust": "status",
+      "file": "callroom/room.v",
+      "symbols": [
+        "status"
+      ]
+    },
+    {
+      "source_line": 592,
+      "rust": "local_participant",
+      "file": "callroom/room.v",
+      "symbols": [
+        "local_participant"
+      ]
+    },
+    {
+      "source_line": 596,
+      "rust": "local_participant_user",
+      "file": "callroom/room.v",
+      "symbols": [
+        "local_participant_user"
+      ]
+    },
+    {
+      "source_line": 600,
+      "rust": "remote_participants",
+      "file": "callroom/room.v",
+      "symbols": [
+        "remote_participants"
+      ]
+    },
+    {
+      "source_line": 604,
+      "rust": "remote_participant_for_peer_id",
+      "file": "callroom/room.v",
+      "symbols": [
+        "remote_participant_for_peer_id"
+      ]
+    },
+    {
+      "source_line": 610,
+      "rust": "role_for_user",
+      "file": "callroom/room.v",
+      "symbols": [
+        "role_for_user"
+      ]
+    },
+    {
+      "source_line": 616,
+      "rust": "local_participant_is_guest",
+      "file": "callroom/room.v",
+      "symbols": [
+        "local_participant_is_guest"
+      ]
+    },
+    {
+      "source_line": 620,
+      "rust": "set_participant_role",
+      "file": "callroom/room.v",
+      "symbols": [
+        "set_participant_role"
+      ],
+      "additional_targets": [
+        {
+          "file": "callroom/jobs.v",
+          "symbols": [
+            "execute"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 641,
+      "rust": "pending_participants",
+      "file": "callroom/room.v",
+      "symbols": [
+        "pending_participants"
+      ]
+    },
+    {
+      "source_line": 645,
+      "rust": "followers_for",
+      "file": "callroom/room.v",
+      "symbols": [
+        "followers_for"
+      ]
+    },
+    {
+      "source_line": 651,
+      "rust": "most_active_project",
+      "file": "callroom/room.v",
+      "symbols": [
+        "most_active_project",
+        "ensure_count"
+      ]
+    },
+    {
+      "source_line": 688,
+      "rust": "handle_room_updated",
+      "file": "callroom/participants.v",
+      "symbols": [
+        "handle_room_updated"
+      ]
+    },
+    {
+      "source_line": 697,
+      "rust": "apply_room_update",
+      "file": "callroom/participants.v",
+      "symbols": [
+        "apply_room_update"
+      ]
+    },
+    {
+      "source_line": 710,
+      "rust": "room_update_completed",
+      "file": "callroom/room.v",
+      "symbols": [
+        "room_update_completed"
+      ],
+      "additional_targets": [
+        {
+          "file": "callroom/jobs.v",
+          "symbols": [
+            "execute"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 721,
+      "rust": "start_room_connection",
+      "file": "callroom/participants.v",
+      "symbols": [
+        "start_room_connection",
+        "fetch_users",
+        "complete_room_update",
+        "apply_fetched_users",
+        "apply_local_participant",
+        "update_remote_participant",
+        "remove_departed_participants",
+        "update_followers"
+      ]
+    },
+    {
+      "source_line": 985,
+      "rust": "livekit_room_updated",
+      "file": "callroom/events.v",
+      "symbols": [
+        "livekit_room_updated",
+        "update_live_event",
+        "track_subscribed",
+        "track_unsubscribed",
+        "active_speakers_changed",
+        "track_muted",
+        "local_track_unpublished"
+      ]
+    },
+    {
+      "source_line": 1138,
+      "rust": "check_invariants",
+      "file": "callroom/participants.v",
+      "symbols": [
+        "check_invariants"
+      ]
+    },
+    {
+      "source_line": 1161,
+      "rust": "call",
+      "file": "callroom/projects.v",
+      "symbols": [
+        "call",
+        "complete_call"
+      ]
+    },
+    {
+      "source_line": 1194,
+      "rust": "join_project",
+      "file": "callroom/projects.v",
+      "symbols": [
+        "join_project",
+        "complete_join_project"
+      ]
+    },
+    {
+      "source_line": 1222,
+      "rust": "share_project",
+      "file": "callroom/projects.v",
+      "symbols": [
+        "share_project",
+        "complete_share_project"
+      ]
+    },
+    {
+      "source_line": 1263,
+      "rust": "unshare_project",
+      "file": "callroom/projects.v",
+      "symbols": [
+        "unshare_project"
+      ]
+    },
+    {
+      "source_line": 1282,
+      "rust": "set_location",
+      "file": "callroom/projects.v",
+      "symbols": [
+        "set_location",
+        "location_for"
+      ]
+    },
+    {
+      "source_line": 1323,
+      "rust": "is_sharing_screen",
+      "file": "callroom/media.v",
+      "symbols": [
+        "is_sharing_screen"
+      ]
+    },
+    {
+      "source_line": 1329,
+      "rust": "shared_screen_id",
+      "file": "callroom/media.v",
+      "symbols": [
+        "shared_screen_id"
+      ]
+    },
+    {
+      "source_line": 1338,
+      "rust": "is_muted",
+      "file": "callroom/media.v",
+      "symbols": [
+        "is_muted"
+      ]
+    },
+    {
+      "source_line": 1346,
+      "rust": "muted_by_user",
+      "file": "callroom/media.v",
+      "symbols": [
+        "muted_by_user"
+      ]
+    },
+    {
+      "source_line": 1352,
+      "rust": "is_speaking",
+      "file": "callroom/media.v",
+      "symbols": [
+        "is_speaking"
+      ]
+    },
+    {
+      "source_line": 1358,
+      "rust": "is_deafened",
+      "file": "callroom/media.v",
+      "symbols": [
+        "is_deafened"
+      ]
+    },
+    {
+      "source_line": 1362,
+      "rust": "can_use_microphone",
+      "file": "callroom/media.v",
+      "symbols": [
+        "can_use_microphone"
+      ]
+    },
+    {
+      "source_line": 1371,
+      "rust": "can_share_projects",
+      "file": "callroom/media.v",
+      "symbols": [
+        "can_share_projects"
+      ]
+    },
+    {
+      "source_line": 1380,
+      "rust": "share_microphone",
+      "file": "callroom/media.v",
+      "symbols": [
+        "share_microphone",
+        "publish_media"
+      ]
+    },
+    {
+      "source_line": 1455,
+      "rust": "share_screen",
+      "file": "callroom/media.v",
+      "symbols": [
+        "share_screen",
+        "publish_media"
+      ]
+    },
+    {
+      "source_line": 1528,
+      "rust": "share_screen_wayland",
+      "file": "callroom/media.v",
+      "symbols": [
+        "share_screen_wayland",
+        "publish_media",
+        "watch_wayland"
+      ]
+    },
+    {
+      "source_line": 1605,
+      "rust": "toggle_mute",
+      "file": "callroom/media.v",
+      "symbols": [
+        "toggle_mute"
+      ]
+    },
+    {
+      "source_line": 1631,
+      "rust": "toggle_deafen",
+      "file": "callroom/media.v",
+      "symbols": [
+        "toggle_deafen"
+      ]
+    },
+    {
+      "source_line": 1647,
+      "rust": "unshare_screen",
+      "file": "callroom/media.v",
+      "symbols": [
+        "unshare_screen"
+      ]
+    },
+    {
+      "source_line": 1681,
+      "rust": "set_deafened",
+      "file": "callroom/media.v",
+      "symbols": [
+        "set_deafened"
+      ]
+    },
+    {
+      "source_line": 1697,
+      "rust": "set_mute",
+      "file": "callroom/media.v",
+      "symbols": [
+        "set_mute"
+      ]
+    },
+    {
+      "source_line": 1733,
+      "rust": "spawn_room_connection",
+      "file": "callroom/jobs.v",
+      "symbols": [
+        "spawn_room_connection",
+        "complete_connection",
+        "handle_live_events"
+      ]
+    },
+    {
+      "source_line": 1808,
+      "rust": "stop_publishing",
+      "file": "callroom/media.v",
+      "symbols": [
+        "stop_publishing",
+        "unpublish"
+      ]
+    },
+    {
+      "source_line": 1858,
+      "rust": "is_offline",
+      "file": "callroom/types.v",
+      "symbols": [
+        "is_offline"
+      ]
+    },
+    {
+      "source_line": 1862,
+      "rust": "is_online",
+      "file": "callroom/types.v",
+      "symbols": [
+        "is_online"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 382,
+      "text": "// Even if we're initially connected, any future change of the status means we momentarily disconnected."
+    },
+    {
+      "source_line": 393,
+      "text": "// Wait for client to re-establish a connection to the server."
+    },
+    {
+      "source_line": 427,
+      "text": "// If we successfully joined the room, go back around the loop"
+    },
+    {
+      "source_line": 428,
+      "text": "// waiting for future connection status changes."
+    },
+    {
+      "source_line": 440,
+      "text": "// The client failed to re-establish a connection to the server"
+    },
+    {
+      "source_line": 441,
+      "text": "// or an error occurred while trying to re-join the room. Either way"
+    },
+    {
+      "source_line": 442,
+      "text": "// we leave the room and return an error."
+    },
+    {
+      "source_line": 651,
+      "text": "/// Returns the most 'active' projects, defined as most people in the project"
+    },
+    {
+      "source_line": 722,
+      "text": "// Filter ourselves out from the room's participants."
+    },
+    {
+      "source_line": 877,
+      "text": "// When joining a room start_room_connection gets"
+    },
+    {
+      "source_line": 878,
+      "text": "// called but we have already played the join sound."
+    },
+    {
+      "source_line": 879,
+      "text": "// Dont play extra sounds over that."
+    },
+    {
+      "source_line": 883,
+      "text": "// Do not play join sound in large meetings"
+    },
+    {
+      "source_line": 1247,
+      "text": "// If the user's location is in this project, it changes from UnsharedProject to SharedProject."
+    },
+    {
+      "source_line": 1607,
+      "text": "// When unmuting, undeafen if the user was deafened before."
+    },
+    {
+      "source_line": 1633,
+      "text": "// When deafening, mute the microphone if it was not already muted."
+    },
+    {
+      "source_line": 1634,
+      "text": "// When un-deafening, unmute the microphone, unless it was explicitly muted."
+    },
+    {
+      "source_line": 1772,
+      "text": "// Always open the microphone track on join, even when"
+    },
+    {
+      "source_line": 1773,
+      "text": "// `muted_by_user` is set. Note that the microphone will still"
+    },
+    {
+      "source_line": 1774,
+      "text": "// be muted, as it is still gated in `share_microphone` by"
+    },
+    {
+      "source_line": 1775,
+      "text": "// `muted_by_user`. For users that have `mute_on_join` enabled,"
+    },
+    {
+      "source_line": 1776,
+      "text": "// this moves the Bluetooth profile switch (A2DP -> HFP) (which"
+    },
+    {
+      "source_line": 1777,
+      "text": "// can cause 1-2 seconds of audio silence on some Bluetooth"
+    },
+    {
+      "source_line": 1778,
+      "text": "// headphones) from first unmute to channel join, where"
+    },
+    {
+      "source_line": 1779,
+      "text": "// instability is expected."
+    },
+    {
+      "source_line": 1796,
+      "text": "/// Shared atomic storing the most recent input lag measurement in microseconds."
+    },
+    {
+      "source_line": 1797,
+      "text": "/// Written by the audio capture/transmit pipeline, read here for diagnostics."
+    },
+    {
+      "source_line": 1799,
+      "text": "/// Tracks whether we're currently in a muted state due to auto-mute from deafening or manual mute performed by user."
+    }
+  ],
+  "validation": {
+    "compiler": "V 0.5.2",
+    "compiler_revision": "38400776d4062c7669a5a63dcb5d789ce25c0f0a",
+    "compiler_modified": false,
+    "production_ownership_shared": "passed",
+    "behavior_groups": 13,
+    "behavior": "13 groups passed with ownership: six lifecycle/state/event groups and seven media groups; the same 13 groups passed with ASan and UBSan",
+    "address_sanitizer": "passed",
+    "undefined_behavior_sanitizer": "passed",
+    "leak_detection": false,
+    "native_owner_counts": "passed: every allocated native token releases exactly once after each fixture scope, including clients, user stores/users, projects, queued tasks, subscriptions, request futures, SDK rooms/event streams, publications, playback/capture streams, diagnostics, lag sources, and Wayland failure receivers",
+    "weak_lifetimes": "passed: final room owners cannot be upgraded; completion receivers retain only their watch; replacing participant updates cancels the older queued task and its two user-request owners; cancelled successful media publication retains its publication until detached unpublish completes",
+    "source_audit": "passed: 66 production functions and 28 exact Rust comment tokens",
+    "flags": [
+      "-ownership",
+      "-nocache",
+      "-W",
+      "-gc none",
+      "-enable-globals",
+      "-cc gcc",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "sanitizer_flags": [
+      "-fsanitize=address,undefined",
+      "ASAN_OPTIONS=detect_leaks=0",
+      "UBSAN_OPTIONS=halt_on_error=1"
+    ],
+    "tests": [
+      "test_room_constructor_borrowed_queries_watch_and_exact_release",
+      "test_participant_join_diff_roles_followers_and_lookup_failure",
+      "test_native_events_audio_video_identity_and_disconnect",
+      "test_project_requests_location_call_failure_and_join_factories",
+      "test_connection_publication_diagnostics_and_stats_owner_lifetimes",
+      "test_reconnect_retries_rejoin_metadata_and_deadline",
+      "test_media_predicates_roles_and_immediate_errors",
+      "test_media_microphone_publish_muting_and_capture_cleanup",
+      "test_media_microphone_failure_and_canceled_success_unpublish",
+      "test_media_screen_success_pending_cancel_and_canceled_sound_order",
+      "test_media_wayland_failure_watcher_and_closed_receiver",
+      "test_media_mute_deafen_audio_only_and_explicit_mute_rules",
+      "test_media_stop_publishing_drains_tracks_logs_errors_and_keeps_pending_lag"
+    ],
+    "logs": [
+      "build/tmp_async3/callroom_final_production_shared.log",
+      "build/tmp_async3/callroom_behavior_compile.log",
+      "build/tmp_async3/callroom_behavior_run.log",
+      "build/tmp_async3/callroom_behavior_asan_compile.log",
+      "build/tmp_async3/callroom_behavior_asan_run.log",
+      "build/callroom_media_test_compile.log",
+      "build/callroom_media_test_run.log",
+      "build/tmp_async3/callroom_media_asan_ubsan_compile.log",
+      "build/tmp_async3/callroom_media_asan_ubsan_run.log",
+      "build/tmp_async3/callroom_source_audit.json"
+    ]
+  },
+  "validated_files_sha256": {
+    "callroom/adapters.v": "77059bdbdcfd9e5eac97d93a69a6b156e7ac138b1b1699355998b3831305a9d8",
+    "callroom/behavior_test.v": "45830fea344db048a83c7ea688eea3e34e46d23d7a86166b86f376ab3ae30dc2",
+    "callroom/connection.v": "fbf7673a7bb416adac127434429c41d853dad2b0161e93e3c9aabb1f89ad6be2",
+    "callroom/events.v": "57d7264921652027e875728487082c04a4df63c47a7b8aee45256c9ecec6d68d",
+    "callroom/jobs.v": "369f284bea0bab6045e1da4f1c00c814b01286413e1254862d817f3bbbce1e81",
+    "callroom/media.v": "c476059ec249bd670db9f041a48ccd8b38bc4e652d785ab3ba168e5195f02ed9",
+    "callroom/media_test.v": "8708dfd88bdc5038569d4875d4cf582dc4511cfd915be092f2d9074279b501af",
+    "callroom/ownership.v": "8842e9560d61f8e9cd5b9dd48645fcb8f50cda5e5d5dea4e91d5a640d13386b5",
+    "callroom/participants.v": "f741a1ef1157fb7733b257d06d729152c074f154ccc7e5e10024790db343661d",
+    "callroom/projects.v": "e2dae02002c28ab2ce10cc599a47a1e698bafc841a118059cbdd5d8982c1ad02",
+    "callroom/room.v": "e594150645de2d4b15eae31f4b452f4603ffaaac18262f1a492a389bcdc5dbd8",
+    "callroom/source_comments.v": "d3fc95b0fda72cb660a9add72797f92e343e2e85daf3c0d55de2697f698ee221",
+    "callroom/types.v": "e1f927b4bd1f1e12e586aa63dfe8034145d5fec9bbae4918a1ecf1a096d512db",
+    "docs/callroom_adapters.md": "c106d3c33b28ec79bc3d081600595f26ceceb9ea743a24d4d1033f1cfc99d23b"
+  }
+}
