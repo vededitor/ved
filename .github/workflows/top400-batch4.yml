@@ -1,0 +1,60 @@
+name: Top400 batch 4 ownership
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'keystrokeinput/**'
+      - 'docs/keystrokeinput_translation.json'
+      - 'documentsymbols/**'
+      - 'docs/documentsymbols_translation.json'
+      - 'tasksui/**'
+      - 'docs/tasksui_translation.json'
+      - 'remoteconnections/**'
+      - 'docs/remoteconnections_translation.json'
+      - 'devcontainerdocker/**'
+      - 'docs/devcontainerdocker_translation.json'
+      - 'taskmodal/**'
+      - 'docs/taskmodal_translation.json'
+      - 'lspcommandselector/**'
+      - 'docs/lspcommandselector_translation.json'
+      - 'anthropicprovider/**'
+      - 'docs/anthropicprovider_translation.json'
+      - 'editordiagnostics/**'
+      - 'docs/editordiagnostics_translation.json'
+      - 'textdiffview/**'
+      - 'docs/textdiffview_translation.json'
+      - 'examples/top400_batch4/**'
+      - 'docs/top400_batch4_selection.json'
+      - 'scripts/validate_top400_batch4.py'
+      - 'scripts/source_inventory.py'
+      - 'scripts/update_v.sh'
+      - '.github/workflows/top400-batch4.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: top400-batch4-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+      TMPDIR: ${{ github.workspace }}/build/tmp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build latest unmodified V
+        run: |
+          mkdir -p build/tmp
+          bash scripts/update_v.sh
+      - name: Audit available sources and compile with ownership
+        run: python3 scripts/validate_top400_batch4.py --jobs 3
+      - name: Retain exact compiler diagnostics and validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: top400-batch4-validation
+          path: |
+            build/top400_batch4/**/*.log
+            build/top400_batch4/validation.json
