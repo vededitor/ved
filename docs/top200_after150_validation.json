@@ -1,0 +1,481 @@
+{
+  "validated_source_commit": "a25adea5b346707a125f22a0ecd369e07189f504",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.2 23a9611",
+    "revision": "23a9611d80cba890032708cc9743e115eca3b13e",
+    "source_modified": false,
+    "ownership_enabled": true
+  },
+  "scope": {
+    "ranked_sources": 10,
+    "first_150_excluded": true,
+    "inline_rust_tests_excluded": "As specified by top 200.txt; focused V behavior suites are included",
+    "production_functions": 209,
+    "production_comment_lines": 742
+  },
+  "production_flags": [
+    "-ownership",
+    "-nocache",
+    "-W",
+    "-gc",
+    "none",
+    "-enable-globals",
+    "-cc",
+    "gcc",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "modules": [
+    {
+      "rank": 156,
+      "module": "hangdetector",
+      "source_path": "crates/gpui/src/profiler/hang.rs",
+      "source_blob": "16ef408783cbbf41e74da061670856f1303e1de2",
+      "production_functions": 14,
+      "production_comment_lines": 178,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 6,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_active_time_ignores_passive_input_caps_and_suspension",
+        "test_threshold_wins_across_gaps_and_duration_order_is_stable",
+        "test_late_frame_overlap_requires_a_continuous_journal",
+        "test_serialization_caps_longest_contributors_but_orders_by_start",
+        "test_presented_empty_window_and_defensive_small_poll_serialization",
+        "test_detector_polls_real_journal_without_replaying_entries"
+      ],
+      "asan": "passed",
+      "ubsan": "passed",
+      "sanitizer_compiler": "94e0969dbedad6922644123ceaf18ee55919e719",
+      "sanitizer_detect_leaks": false,
+      "v_file_sha256": {
+        "hangdetector/activity.v": "b4043a1bac83daf2c6472e4a27a317a9386a9516ebd1722867e3328e455a2ca5",
+        "hangdetector/behavior_test.v": "1a443e83d8f2ee9ce51580e3e672ac7315574cfd514b8f7a82a4508937a5080b",
+        "hangdetector/detect.v": "bade925f64f47b8579fcbabe7cb496e0f5b2a3dc9c37e4381e19e26a5f7d063d",
+        "hangdetector/serialize.v": "e92aee6fb7dd18d3fc16d3f6fdecec63c6860f268e68d153e4b26c276f534e21",
+        "hangdetector/source_comments.v": "1b6eb54743aa2957afe9ce6a4bd000631ba5e169dbfb8c0c8e119892e9b0ef6c",
+        "hangdetector/types.v": "fd27c965fc8c7a7a5fc544c9dcb4b65ef574a966acd79fc5b802b5aa7694cac5"
+      },
+      "source_map": "docs/hangdetector_translation.json",
+      "adapter_guide": "docs/hangdetector_adapters.md"
+    },
+    {
+      "rank": 159,
+      "module": "bracketcolorization",
+      "source_path": "crates/editor/src/bracket_colorization.rs",
+      "source_blob": "fddf9ca40b36ea516556141c6e2bb5354633a043",
+      "production_functions": 11,
+      "production_comment_lines": 3,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 4,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_color_adjustment_preserves_alpha_and_nearest_valid_lightness",
+        "test_reorder_uses_swap_remove_and_last_equal_candidate",
+        "test_bracket_ranges_clip_context_skip_failed_pair_and_cache_chunks",
+        "test_repeated_prepare_preserves_editors_shared_palette"
+      ],
+      "asan": "not run",
+      "ubsan": "not run",
+      "sanitizer_compiler": null,
+      "sanitizer_detect_leaks": null,
+      "v_file_sha256": {
+        "bracketcolorization/adapters.v": "e9cf55727ac2bfd34d0eee3385a3e359b675f4f6f33f707f0d248bde34b815b8",
+        "bracketcolorization/behavior_test.v": "c3056e6527ee4932b36776818d4738942434481fd0f7ac61300346b2a3489626",
+        "bracketcolorization/colors.v": "893e71d5da7debee2ea8cdb25032081201acebebc0085cae2133747766738c41",
+        "bracketcolorization/ranges.v": "921cbb1962c33199de7231ec63e764f794bee2886574e5a59a0853fbdbc10813",
+        "bracketcolorization/source_comments.v": "9578d8757914ab724998ca612748d1bcd34b7f7b8f6803baa8f1c88a2d505a9d",
+        "bracketcolorization/types.v": "f50e8ae67916a9413fadb92ce1a2fa1f6f24e1e95bcd0ea46e516860d7c107dd"
+      },
+      "source_map": "docs/bracketcolorization_translation.json",
+      "adapter_guide": "docs/bracketcolorization_adapters.md"
+    },
+    {
+      "rank": 167,
+      "module": "copilotmodel",
+      "source_path": "crates/copilot_chat/src/model.rs",
+      "source_blob": "15ed0bf10a5b02d97beae3d25612b627361455c9",
+      "production_functions": 15,
+      "production_comment_lines": 14,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 8,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_budget_intent_and_model_description",
+        "test_chat_merges_roles_and_orders_tool_outputs",
+        "test_responses_keep_raw_tool_arguments_and_omit_assistant_images",
+        "test_chat_stream_accumulates_arguments_and_retains_reasoning",
+        "test_response_mapper_avoids_duplicate_tool_stop_and_handles_errors",
+        "test_reasoning_metadata_deduplicates_and_replaces_by_id",
+        "test_reasoning_replay_preserves_early_return_on_existing_id",
+        "test_stream_retains_shared_handles_and_releases_permit_with_stream"
+      ],
+      "asan": "passed",
+      "ubsan": "not run",
+      "sanitizer_compiler": "94e0969dbedad6922644123ceaf18ee55919e719",
+      "sanitizer_detect_leaks": false,
+      "v_file_sha256": {
+        "copilotmodel/behavior_test.v": "fb4f3aada0d0aea7126e17f3561f7e4f076604457c805a710bad370c4430d84e",
+        "copilotmodel/events.v": "883cc46e47a2f94c710de182d50d7fac89515f47fb8c5876f749803ac225f302",
+        "copilotmodel/model.v": "7d78d2849c5cda287193aa8abfb848cd90bba862e5279305d421a66f2bc2f560",
+        "copilotmodel/requests.v": "07bd92e2071b63af1c9d0d2d52d3adbc3e29352448686f435f7f88363c2a0415",
+        "copilotmodel/source_comments.v": "f68e0c1900ff69f98d75738b7ca6150084eda0ec94a0660c0c35a1d2f144cd3f",
+        "copilotmodel/types.v": "ae417be3399382a7600f1d6c4aafe1f52d8f9a44295efeab8d983d25825be496"
+      },
+      "source_map": "docs/copilotmodel_translation.json",
+      "adapter_guide": "docs/copilotmodel_adapters.md"
+    },
+    {
+      "rank": 177,
+      "module": "mermaid",
+      "source_path": "crates/markdown/src/mermaid.rs",
+      "source_blob": "aebe2d77d958d74028729103a48191ad4d24c987",
+      "production_functions": 26,
+      "production_comment_lines": 72,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 5,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_info_supported_types_and_extraction",
+        "test_cache_render_fallback_and_rerasterize",
+        "test_zoom_callbacks_and_copy_timer",
+        "test_dropping_cached_task_cancels_queued_render",
+        "test_render_cell_releases_nested_image_and_svg_owners"
+      ],
+      "asan": "passed",
+      "ubsan": "not run",
+      "sanitizer_compiler": "23a9611d80cba890032708cc9743e115eca3b13e",
+      "sanitizer_detect_leaks": false,
+      "v_file_sha256": {
+        "mermaid/behavior_test.v": "0fe978152d8f77d58cd4f53436573f34a512698ad1560f20e3de4224faf7ef1c",
+        "mermaid/mermaid.v": "34791c147a991c4e30662992732210e87b9756dac07106f3c84bc4e927235e4a",
+        "mermaid/ownership.v": "2d89276974e7a958c0c8bf0aa959e1bf5c6cf65bd3678f5e00030eaf0f028c60",
+        "mermaid/source_comments.v": "3e078da8b144bba6bf4e30c53e1b849dd54166dfab21e832d628b29ddcba92e0"
+      },
+      "source_map": "docs/mermaid_translation.json",
+      "adapter_guide": "docs/mermaid_adapters.md"
+    },
+    {
+      "rank": 184,
+      "module": "chatcompletion",
+      "source_path": "crates/language_model_core/src/chat_completion.rs",
+      "source_blob": "1da2524b2f222c2629c1ed7c9abc7541238eed7d",
+      "production_functions": 17,
+      "production_comment_lines": 99,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 14,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_lenient_wire_and_error_precedence",
+        "test_generic_provider_error_round_trip",
+        "test_usage_cache_saturation_and_event_order",
+        "test_content_variants_reasoning_precedence_and_round_trip",
+        "test_refusal_is_retained_until_a_finish_reason",
+        "test_reasoning_merges_by_index_then_id_and_returns_owned_snapshots",
+        "test_parallel_tools_with_reused_index_and_late_identity",
+        "test_ambiguous_identity_discards_all_calls_and_stays_failed",
+        "test_empty_arguments_and_invalid_final_json",
+        "test_lazy_stream_keeps_state_across_errors",
+        "test_json_numbers_retain_exact_lexemes_at_every_depth",
+        "test_wire_numbers_keep_integer_boundaries_and_reject_float_indices",
+        "test_reasoning_indices_above_float_precision_do_not_merge",
+        "test_json_validation_retains_string_escapes_and_rejects_bad_structure"
+      ],
+      "asan": "passed",
+      "ubsan": "passed",
+      "sanitizer_compiler": "94e0969dbedad6922644123ceaf18ee55919e719",
+      "sanitizer_detect_leaks": false,
+      "v_file_sha256": {
+        "chatcompletion/accumulators.v": "39c4b35c8b3359fec4f004f4a903483e2de443907f1f6012db9423de717efda3",
+        "chatcompletion/behavior_test.v": "46278e607af1ce1da475ae100da3863e049069bfd6d5acb4161ed0410726ff37",
+        "chatcompletion/deserialize.v": "3a9ba1017d4068e90dd4ca28e09887716e5b04268f5cff1dc2f2bedc921d7d66",
+        "chatcompletion/json_value.v": "9e425a2b13289a299169b210ee3b394577e116820ccb22de0a80b38c844079c8",
+        "chatcompletion/mapper.v": "3afce33cba25a35a42b15dc7fc493784804c643df57b83ba0b4c4adf53adc35b",
+        "chatcompletion/serialize.v": "af038136346c14bf9a3d76486492bce0f6e8084e12ba11a62de3d07a701cc5ac",
+        "chatcompletion/source_comments.v": "f1c011740dc8fa9d174e154e706d1701106853e24e0a8d8bf22914be37be770f",
+        "chatcompletion/types.v": "ac1ebed9f6920d2e3e65c8c1a6a91ba49f6a79610babd189342b2fe94fd39e8a"
+      },
+      "source_map": "docs/chatcompletion_translation.json",
+      "adapter_guide": "docs/chatcompletion_adapters.md"
+    },
+    {
+      "rank": 186,
+      "module": "lspbutton",
+      "source_path": "crates/language_tools/src/lsp_button.rs",
+      "source_blob": "d339bd6a8b8cac5c080c4be30d26329dbdb7393f",
+      "production_functions": 24,
+      "production_comment_lines": 7,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 6,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_process_cache_ttl_cycles_and_shared_owner_cleanup",
+        "test_server_restart_removal_and_status_rules",
+        "test_grouping_active_worktree_menu_and_arc_lifetimes",
+        "test_refresh_events_editor_subscriptions_and_render",
+        "test_server_actions_restart_fallback_and_message_buffer",
+        "test_native_entity_owners_release_with_button_and_menu"
+      ],
+      "asan": "passed",
+      "ubsan": "not run",
+      "sanitizer_compiler": "23a9611d80cba890032708cc9743e115eca3b13e",
+      "sanitizer_detect_leaks": false,
+      "v_file_sha256": {
+        "lspbutton/adapters.v": "2824a5700c2aa4a55ba5c6d1c1f91c95f99c6b22fe0a572d382d27d2d8656047",
+        "lspbutton/behavior_test.v": "8bffbd5cb690fb0dfb57b8a5055f76538315f4b3ef2125e798028824a4319155",
+        "lspbutton/button.v": "f5dd2e8c0be0564457c6037c8573ee222e5d7f5ecc35a13642db560ac79b242a",
+        "lspbutton/grouping.v": "2c70c6689e9b372ed85a0910952358650fc9cd42c7ad5c3039e58f788908fd58",
+        "lspbutton/menu.v": "ba9e2108873eb7a3b183d78fc6b2dd2c2cba7861a224003c7bae1e48bb4a178e",
+        "lspbutton/ownership.v": "4e6c6f5a1ade03db5a6a877f94c34c0b442eccb5edeebda1427335bf94d37b6f",
+        "lspbutton/servers.v": "711d699fc9a53365f0d538720d704d26a44bfeaf48a42548c3ab3957309fc648",
+        "lspbutton/source_comments.v": "aa4d0f3eeefefd14bbe621faafb00e2c3ca177a8964eb647c7970221de00c7ac",
+        "lspbutton/types.v": "7718ea39bbc73a8167e4bb78c54f3c3dd96e4a9ffdb93afc2beff7b3a602e8e8"
+      },
+      "source_map": "docs/lspbutton_translation.json",
+      "adapter_guide": "docs/lspbutton_adapters.md"
+    },
+    {
+      "rank": 190,
+      "module": "worktreeservice",
+      "source_path": "crates/git_ui_core/src/worktree_service.rs",
+      "source_blob": "419f00802e44e8c2e953c3a9b4b603d1174f7716",
+      "production_functions": 31,
+      "production_comment_lines": 99,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 9,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_branch_options_and_component_classification",
+        "test_deduplicated_creation_and_collision_guard",
+        "test_rollback_awaits_all_and_reports_filesystem_cleanup_failure",
+        "test_file_remapping_uses_deepest_root_and_active_last",
+        "test_foreground_background_and_switch_opening_rules",
+        "test_background_creation_task_consolidation_and_fetch_retry",
+        "test_dropped_task_cancels_queued_job",
+        "test_cancellation_during_archival_does_not_open_workspace",
+        "test_creation_cell_releases_its_nested_workspace_owner"
+      ],
+      "asan": "passed",
+      "ubsan": "not run",
+      "sanitizer_compiler": "23a9611d80cba890032708cc9743e115eca3b13e",
+      "sanitizer_detect_leaks": false,
+      "v_file_sha256": {
+        "worktreeservice/behavior_test.v": "96a18d6f8d47f7fbd613149e5d3913a7c96b6657022992f253e843ece24905ab",
+        "worktreeservice/missing_host.v": "20bc1e4efc9a44f887bd36e776a28b10babaa2e90d53490c463b6d872b45bbcb",
+        "worktreeservice/ownership.v": "5d06cde5373458774cf2a27e897f0b4541f980f042d17fc29b4faf9bf1e4c4c8",
+        "worktreeservice/source_comments.v": "c9364781fac9968a5083e4bd34e5a9eb2aee9862959b5d1616a70c00d4a19d55",
+        "worktreeservice/toast.v": "6c2ff4373d60eaf597783bbb4dec1250217b82ee1172bba4132dae12dceb24b3",
+        "worktreeservice/types.v": "a1ba24c2c6b4746f27fe04526053b1d0037846d5438e4ec7829326b600bce736",
+        "worktreeservice/worktree_service.v": "2e62317c083d3076a29992632a69b4196ac6930de9a3f34dfa097853278463c7"
+      },
+      "source_map": "docs/worktreeservice_translation.json",
+      "adapter_guide": "docs/worktreeservice_adapters.md"
+    },
+    {
+      "rank": 197,
+      "module": "projectsettings",
+      "source_path": "crates/project/src/project_settings.rs",
+      "source_blob": "382f110ece31930c027b3f38f403d4cdd4db3810",
+      "production_functions": 39,
+      "production_comment_lines": 212,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 7,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_trust_queue_editorconfig_exemption_and_replay",
+        "test_collab_bypass_and_invalid_outside_paths",
+        "test_local_path_classification_and_removal",
+        "test_snapshot_sharing_and_user_settings_deduplication",
+        "test_context_settings_severity_and_defaults",
+        "test_from_settings_normalizes_optional_defaults_and_interval_floor",
+        "test_context_server_json_preserves_numbers_and_rejects_invalid_required_fields"
+      ],
+      "asan": "passed",
+      "ubsan": "passed",
+      "sanitizer_compiler": "23a9611d80cba890032708cc9743e115eca3b13e",
+      "sanitizer_detect_leaks": false,
+      "v_file_sha256": {
+        "projectsettings/behavior_test.v": "1062b1015557931aa195511eee2be36d343a31f39ec7d493ff36b17ec380216c",
+        "projectsettings/observer.v": "7add3687c5212fd27b429b128edf8e2b68c6623b7e931dcf0904caf356aaf5aa",
+        "projectsettings/source_comments.v": "320cde542759a6196094481c47c8b6c7909fd664d7895e37791010ea49dbafa9",
+        "projectsettings/types.v": "36d8183735a72e148ef90ef0df1cd3dcff8392e80ab390fb6c748d992690184f"
+      },
+      "source_map": "docs/projectsettings_translation.json",
+      "adapter_guide": "docs/projectsettings_adapters.md"
+    },
+    {
+      "rank": 198,
+      "module": "pendingkeystrokes",
+      "source_path": "crates/which_key/src/pending_keystrokes_indicator.rs",
+      "source_blob": "be145fddf5482e80cd03896c084e318624098b54",
+      "production_functions": 14,
+      "production_comment_lines": 8,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 2,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_hover_timer_keyboard_persistence_and_render_state_lifetimes",
+        "test_settings_disable_popover_and_hide_status_item"
+      ],
+      "asan": "not run",
+      "ubsan": "not run",
+      "sanitizer_compiler": null,
+      "sanitizer_detect_leaks": null,
+      "v_file_sha256": {
+        "pendingkeystrokes/adapters.v": "7078126e533bbf0bb81ab2cfd0677cb563a3c5bcd11dbe7849ec0c84ec31a352",
+        "pendingkeystrokes/behavior_test.v": "bdcbe302f2e46332226efe19dac12a78ea589e3db98614afb230f1a46239a34c",
+        "pendingkeystrokes/render.v": "694031e707d9e02150663111885894b63f61db23ac1ef7e245586431e83b7ac9",
+        "pendingkeystrokes/source_comments.v": "cb0c8cbe1c1e1d6125687105fda2439889789ce7010d33e81a241df07be799cd",
+        "pendingkeystrokes/state.v": "16670446eac7ebf4bf9a16ece46d333ea6fac0fddf7922700bca83a3582d77f7",
+        "pendingkeystrokes/types.v": "449ca5da403b79dd3c900e16243d9e94864543d49b9dc16454a13d6ae0da0aa8"
+      },
+      "source_map": "docs/pendingkeystrokes_translation.json",
+      "adapter_guide": "docs/pendingkeystrokes_adapters.md"
+    },
+    {
+      "rank": 200,
+      "module": "promptformat",
+      "source_path": "crates/edit_prediction_cli/src/format_prompt.rs",
+      "source_blob": "4a647946b07c03f91ba801f6372bb39d9ecd61b2",
+      "production_functions": 18,
+      "production_comment_lines": 50,
+      "passed": true,
+      "production_shared_library": "passed",
+      "behavior_groups": 6,
+      "behavior_status": "passed",
+      "behavior_cases": [
+        "test_fences_with_embedded_shorter_fence",
+        "test_editable_region_uses_last_markers_and_removes_one_newline",
+        "test_cursor_excerpt_fallback_and_exact_byte_offsets",
+        "test_history_line_budget_and_no_edit_results",
+        "test_jumps_budget_prefers_order_but_renders_file_order",
+        "test_zeta_format_keeps_prompt_inputs_and_ignores_invalid_rejected_output"
+      ],
+      "asan": "passed",
+      "ubsan": "not run",
+      "sanitizer_compiler": "94e0969dbedad6922644123ceaf18ee55919e719",
+      "sanitizer_detect_leaks": false,
+      "v_file_sha256": {
+        "promptformat/behavior_test.v": "17c076f6460ced7c10590158da24c6b2ce92ce2723215f688c805e50b1ec1767",
+        "promptformat/extract.v": "8e472fe9ee6acdbd1aa1ea936e589c5e6c1aeab967c76707a5aecd9bc5d02adc",
+        "promptformat/jumps.v": "78e63624ba910e48a1892bf1a122e928712d1bf75434cae33d606ac2c6140a8a",
+        "promptformat/source_comments.v": "c407b25882f5326242d901af36ca19d81e0970083856fa55ecb8e5bb238e0e37",
+        "promptformat/teacher.v": "921864df1d1cbd0dd44c62f023b78948df750515c42154fed59e5e2d4a770972",
+        "promptformat/types.v": "007a7485a97b51964b02003c849c278b6d27387bb492643ccadfbb9703545aa2"
+      },
+      "source_map": "docs/promptformat_translation.json",
+      "adapter_guide": "docs/promptformat_adapters.md"
+    }
+  ],
+  "totals": {
+    "production_modules_passed": 10,
+    "behavior_groups_passed": 67,
+    "asan_groups_passed": 61,
+    "ubsan_groups_passed": 27,
+    "source_audits_passed": 10,
+    "ownership_rejections_passed": 3
+  },
+  "combined_native": {
+    "source": "examples/top200_after150/main.v",
+    "status": "passed",
+    "every_imported_production_body_compiled": true,
+    "output": "Combined ownership integration passed.",
+    "flags": [
+      "-ownership",
+      "-nocache",
+      "-W",
+      "-gc",
+      "none",
+      "-enable-globals",
+      "-cc",
+      "gcc",
+      "-no-parallel",
+      "-no-skip-unused"
+    ]
+  },
+  "ownership_rejections": {
+    "status": "passed",
+    "script": "scripts/check_top200_after150_ownership.py",
+    "cases": [
+      "chat_json_move",
+      "bracket_result_move",
+      "chat_borrow_escape"
+    ],
+    "unrelated_diagnostics_accepted": false
+  },
+  "source_audit": {
+    "status": "passed",
+    "script": "scripts/audit_top200_after150.py",
+    "checks": [
+      "rank is after 150",
+      "exact ranked source path",
+      "pinned source revision and Git blob",
+      "complete production function mapping",
+      "mapped V symbols exist",
+      "complete production comment mapping and preserved text"
+    ]
+  },
+  "publication_commits": [
+    {
+      "sha": "95ec531b79b7642d2348c4dca4eba47215fcf922",
+      "purpose": "Rank 159 bracket colorization"
+    },
+    {
+      "sha": "8f934b94bdf24808a0e84e44be821bbfa8f6a32d",
+      "purpose": "Ranks 184 and 198 chat completion and pending keystrokes"
+    },
+    {
+      "sha": "b82be552afbddec838a4b9efa0ac5a3a67a94c9e",
+      "purpose": "Rank 200 prompt formatting"
+    },
+    {
+      "sha": "67be48e3b34ed7ebf2dca7e5608d3d9b9f817e5c",
+      "purpose": "Ranks 156 and 177 hang detection and Mermaid"
+    },
+    {
+      "sha": "f830033321023dd8dd4247c8743593815d832ced",
+      "purpose": "Ranks 167 and 197 Copilot model and project settings"
+    },
+    {
+      "sha": "a88c406dbeceb874be9c85d4411c1576c6ecb31c",
+      "purpose": "Exact JSON numbers and strict context-server decoding"
+    },
+    {
+      "sha": "aec5b93f658479f09748f4e2c57eb4af0a39c63e",
+      "purpose": "Rank 190 worktree service"
+    },
+    {
+      "sha": "2d9ca1f82100783d808bf6f8247871e95720a718",
+      "purpose": "Nested Mermaid and worktree owner release"
+    },
+    {
+      "sha": "056fe5342f1d997b0dcefad832772f43755a3118",
+      "purpose": "Strict HTTP context-server headers and timeout tokens"
+    },
+    {
+      "sha": "54e3d9ac49d96efab01669e64dddda8dd69e79e8",
+      "purpose": "Rank 186 language-server button"
+    },
+    {
+      "sha": "a25adea5b346707a125f22a0ecd369e07189f504",
+      "purpose": "Qualified LSP owner types for combined native compilation"
+    }
+  ],
+  "validation_limits": [
+    "Native GPUI, OS/process, filesystem, provider and missing sibling services are typed adapter boundaries. Behavior fixtures supply those services.",
+    "Sanitizer runs disable leak detection; exact retained-owner counters additionally check selected resource lifetimes. No global leak-free claim is made.",
+    "The normal production and behavior gates use compiler 23a9611. Sanitizer compiler revisions are recorded per module; four initial suites used 94e0969.",
+    "Repository-wide coverage is a source count. This validation report covers only the ten selected modules."
+  ]
+}

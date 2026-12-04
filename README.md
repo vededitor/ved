@@ -1,8 +1,43 @@
 # Zed source files in V
 
-V translations using ownership mode for the production code in **128 Zed Rust source files: ranks 1–100, 102–109, 151–156, 159, 161, 173–174, 177–179, 181, 184–185, 192–193, 198 and 200 by on-disk byte size**. The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
+The [reviewed coverage snapshot](docs/top200_after150_coverage.json) records V ownership translations for **141 Zed Rust source files: ranks 1–100, 102–109, 114, 122, 135–137, 144, 147, 150–156, 159, 161, 163, 167, 173–174, 177–179, 181, 184–186, 190, 192–193, 197–198, 200 by on-disk byte size**. The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
 
-[top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. **128 of 200 files are translated (64.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+[top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The reviewed snapshot covers **141 of 200 files (70.5% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+
+## Ownership translations after rank 150
+
+This batch covers ten sources from the pinned Zed revision
+`1ee5d079e0c70319134f3579db345be210b808bb`, with the first 150 ranks excluded.
+The [batch report](docs/top200_after150_batch.md) links the source mappings,
+ownership and adapter contracts, and validation records.
+
+| Rank | V module |
+| ---: | --- |
+| 156 | [`hangdetector`](hangdetector) |
+| 159 | [`bracketcolorization`](bracketcolorization) |
+| 167 | [`copilotmodel`](copilotmodel) |
+| 177 | [`mermaid`](mermaid) |
+| 184 | [`chatcompletion`](chatcompletion) |
+| 186 | [`lspbutton`](lspbutton) |
+| 190 | [`worktreeservice`](worktreeservice) |
+| 197 | [`projectsettings`](projectsettings) |
+| 198 | [`pendingkeystrokes`](pendingkeystrokes) |
+| 200 | [`promptformat`](promptformat) |
+
+Run the [production and behavior build script](scripts/build_top200_after150.sh)
+with `bash scripts/build_top200_after150.sh`. It refreshes upstream V when
+`V_COMPILER` is unset, compiles with `-ownership`, executes the focused suites,
+and runs the [ownership rejection checks](scripts/check_top200_after150_ownership.py).
+Run the [source audit](scripts/audit_top200_after150.py) with
+`python3 scripts/audit_top200_after150.py /path/to/pinned/zed` to verify source
+identity, production function coverage, and preserved comments.
+
+Ranks **167, 186, 190 and 197** add four unique Rust sources to the historical
+[128-source coverage ledger](docs/top200_batch_161_200/coverage.json).
+Concurrent publications add ranks **114, 122, 135–137, 144, 147, 150 and 163**.
+The [coverage snapshot](docs/top200_after150_coverage.json) records the resulting
+**141 unique sources** at the reviewed commit. Rank 200 is counted once across
+its two V modules. Validation in this batch report covers the ten modules above.
 
 ## Ten selected translations from ranks 161–200
 
@@ -68,16 +103,18 @@ requires each rejection to occur at the marked source line for its intended
 reason. Results are written to `build/top200_batch/` and
 `build/top200_batch_ownership/`.
 
-Five additional sources were published concurrently: rank **156**
+At this earlier batch's publication, five additional sources had been
+published concurrently: rank **156**
 ([`hangdetector`](docs/hangdetector_adapters.md)), rank **159**
 ([`bracketcolorization`](docs/bracketcolorization_adapters.md)), rank **177**
 ([`mermaid`](docs/mermaid_adapters.md)), rank **184**
 ([`chatcompletion`](docs/chatcompletion_adapters.md)), and rank **198**
-([`pendingkeystrokes`](docs/pendingkeystrokes_adapters.md)). They are included in
-the **128-source** total and have separate module validation records. The
-[coverage ledger](docs/top200_batch_161_200/coverage.json) lists every counted
-rank and the reviewed remote revision. A concurrently published `promptformat`
-module also translates rank 200; that source is counted once.
+([`pendingkeystrokes`](docs/pendingkeystrokes_adapters.md)). They were included in
+that **128-source historical snapshot** and have separate module validation
+records. The [coverage ledger](docs/top200_batch_161_200/coverage.json) preserves
+the counted ranks and reviewed remote revision for that snapshot. A concurrently
+published `promptformat` module also translated rank 200; that source was counted
+once. The current total above includes the four later sources.
 
 ## Translations of ranks 151–155
 
