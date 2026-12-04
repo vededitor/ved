@@ -1,0 +1,1737 @@
+{
+  "rank": 210,
+  "module": "workspacedock",
+  "source_path": "crates/workspace/src/dock.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "aba52db7a237c33f96f0c0448971d81b80d195b8",
+  "production_ranges": [
+    [
+      1,
+      1595
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 37,
+      "rust": "persistent_name",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "missing_panel_name"
+      ]
+    },
+    {
+      "source_line": 38,
+      "rust": "panel_key",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "missing_panel_key"
+      ]
+    },
+    {
+      "source_line": 39,
+      "rust": "activation_focus_handle",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "activation_focus_handle"
+      ]
+    },
+    {
+      "source_line": 47,
+      "rust": "position",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "missing_panel_position"
+      ]
+    },
+    {
+      "source_line": 48,
+      "rust": "position_is_valid",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "missing_valid_position"
+      ]
+    },
+    {
+      "source_line": 49,
+      "rust": "set_position",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "missing_set_position"
+      ]
+    },
+    {
+      "source_line": 50,
+      "rust": "default_size",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "missing_default_size"
+      ]
+    },
+    {
+      "source_line": 51,
+      "rust": "min_size",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_min_size"
+      ]
+    },
+    {
+      "source_line": 54,
+      "rust": "initial_size_state",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_initial_size_state"
+      ]
+    },
+    {
+      "source_line": 57,
+      "rust": "size_state_changed",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_size_state_changed"
+      ]
+    },
+    {
+      "source_line": 58,
+      "rust": "supports_flexible_size",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_supports_flexible"
+      ]
+    },
+    {
+      "source_line": 61,
+      "rust": "has_flexible_size",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_has_flexible"
+      ]
+    },
+    {
+      "source_line": 64,
+      "rust": "set_flexible_size",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_set_flexible"
+      ]
+    },
+    {
+      "source_line": 71,
+      "rust": "icon",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "missing_icon"
+      ]
+    },
+    {
+      "source_line": 72,
+      "rust": "icon_tooltip",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "missing_icon_tooltip"
+      ]
+    },
+    {
+      "source_line": 73,
+      "rust": "toggle_action",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "missing_toggle_action"
+      ]
+    },
+    {
+      "source_line": 74,
+      "rust": "icon_label",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_icon_label"
+      ]
+    },
+    {
+      "source_line": 77,
+      "rust": "is_zoomed",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_is_zoomed"
+      ]
+    },
+    {
+      "source_line": 80,
+      "rust": "starts_open",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_starts_open"
+      ]
+    },
+    {
+      "source_line": 83,
+      "rust": "set_zoomed",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_set_zoomed"
+      ]
+    },
+    {
+      "source_line": 84,
+      "rust": "set_active",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_set_active"
+      ]
+    },
+    {
+      "source_line": 85,
+      "rust": "pane",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_pane"
+      ]
+    },
+    {
+      "source_line": 88,
+      "rust": "remote_id",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_remote_id"
+      ]
+    },
+    {
+      "source_line": 91,
+      "rust": "activation_priority",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "missing_priority"
+      ]
+    },
+    {
+      "source_line": 92,
+      "rust": "enabled",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_enabled"
+      ]
+    },
+    {
+      "source_line": 95,
+      "rust": "hide_button_setting",
+      "rust_owner": "pub trait Panel: Focusable + EventEmitter<PanelEvent> + Render + Sized",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_hide_button_setting"
+      ]
+    },
+    {
+      "source_line": 104,
+      "rust": "panel_id",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "panel_id"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 105,
+      "rust": "persistent_name",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "persistent_name"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 106,
+      "rust": "panel_key",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "panel_key"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 107,
+      "rust": "position",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "position"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 108,
+      "rust": "position_is_valid",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "position_is_valid"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 109,
+      "rust": "set_position",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "set_position"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 110,
+      "rust": "is_zoomed",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "is_zoomed"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 111,
+      "rust": "set_zoomed",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "set_zoomed"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 112,
+      "rust": "set_active",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "set_active"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 113,
+      "rust": "remote_id",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "remote_id"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 114,
+      "rust": "pane",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "pane"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 115,
+      "rust": "default_size",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_size"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 116,
+      "rust": "min_size",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "min_size"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 117,
+      "rust": "initial_size_state",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "initial_size_state"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 118,
+      "rust": "size_state_changed",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "size_state_changed"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 119,
+      "rust": "supports_flexible_size",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "supports_flexible_size"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 120,
+      "rust": "has_flexible_size",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "has_flexible_size"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 121,
+      "rust": "set_flexible_size",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "set_flexible_size"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 122,
+      "rust": "icon",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "icon"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 123,
+      "rust": "icon_tooltip",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "icon_tooltip"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 124,
+      "rust": "toggle_action",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "toggle_action"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 125,
+      "rust": "icon_label",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "icon_label"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 126,
+      "rust": "panel_focus_handle",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "panel_focus_handle"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 127,
+      "rust": "activation_focus_handle",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "activation_focus_handle"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 129,
+      "rust": "to_any",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "to_any"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 130,
+      "rust": "activation_priority",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "activation_priority"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 131,
+      "rust": "enabled",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "enabled"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 132,
+      "rust": "hide_button_setting",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "hide_button_setting"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 133,
+      "rust": "move_to_next_position",
+      "rust_owner": "pub trait PanelHandle: Send + Sync",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "move_to_next_position"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 154,
+      "rust": "panel_id",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "panel_id"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 158,
+      "rust": "persistent_name",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "persistent_name"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 162,
+      "rust": "panel_key",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "panel_key"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 166,
+      "rust": "position",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "position"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 170,
+      "rust": "position_is_valid",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "position_is_valid"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 174,
+      "rust": "set_position",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "set_position"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 178,
+      "rust": "is_zoomed",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "is_zoomed"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 182,
+      "rust": "set_zoomed",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "set_zoomed"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 186,
+      "rust": "set_active",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "set_active"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 190,
+      "rust": "pane",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "pane"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 194,
+      "rust": "remote_id",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "remote_id"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 198,
+      "rust": "default_size",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "default_size"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 202,
+      "rust": "min_size",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "min_size"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 206,
+      "rust": "initial_size_state",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "initial_size_state"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 210,
+      "rust": "size_state_changed",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "size_state_changed"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 214,
+      "rust": "supports_flexible_size",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "supports_flexible_size"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 218,
+      "rust": "has_flexible_size",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "has_flexible_size"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 222,
+      "rust": "set_flexible_size",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "set_flexible_size"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 226,
+      "rust": "icon",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "icon"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 230,
+      "rust": "icon_tooltip",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "icon_tooltip"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 234,
+      "rust": "toggle_action",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "toggle_action"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 238,
+      "rust": "icon_label",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "icon_label"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 242,
+      "rust": "to_any",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "to_any"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 246,
+      "rust": "panel_focus_handle",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "panel_focus_handle"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 250,
+      "rust": "activation_focus_handle",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "activation_focus_handle"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 254,
+      "rust": "activation_priority",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "activation_priority"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 258,
+      "rust": "enabled",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "enabled"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 262,
+      "rust": "hide_button_setting",
+      "rust_owner": "impl<T> PanelHandle for Entity<T>\nwhere\n    T: Panel,",
+      "file": "workspacedock/panel.v",
+      "symbols": [
+        "hide_button_setting"
+      ],
+      "v_receiver": "PanelHandle"
+    },
+    {
+      "source_line": 268,
+      "rust": "from",
+      "rust_owner": "impl From<&dyn PanelHandle> for AnyView",
+      "file": "workspacedock/ownership.v",
+      "symbols": [
+        "any_view_from_panel"
+      ]
+    },
+    {
+      "source_line": 294,
+      "rust": "pending",
+      "rust_owner": "impl DockRestoreState",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "pending"
+      ]
+    },
+    {
+      "source_line": 301,
+      "rust": "discard_pending",
+      "rust_owner": "impl DockRestoreState",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "discard_pending"
+      ]
+    },
+    {
+      "source_line": 309,
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "source_line": 322,
+      "rust": "from",
+      "rust_owner": "impl From<settings::DockPosition> for DockPosition",
+      "file": "workspacedock/types.v",
+      "symbols": [
+        "dock_position_from_settings"
+      ]
+    },
+    {
+      "source_line": 332,
+      "rust": "into",
+      "rust_owner": "impl Into<settings::DockPosition> for DockPosition",
+      "file": "workspacedock/types.v",
+      "symbols": [
+        "into_settings"
+      ]
+    },
+    {
+      "source_line": 342,
+      "rust": "from",
+      "rust_owner": "impl From<TerminalDockPosition> for DockPosition",
+      "file": "workspacedock/types.v",
+      "symbols": [
+        "dock_position_from_terminal"
+      ]
+    },
+    {
+      "source_line": 352,
+      "rust": "label",
+      "rust_owner": "impl DockPosition",
+      "file": "workspacedock/types.v",
+      "symbols": [
+        "label"
+      ]
+    },
+    {
+      "source_line": 360,
+      "rust": "axis",
+      "rust_owner": "impl DockPosition",
+      "file": "workspacedock/types.v",
+      "symbols": [
+        "axis"
+      ]
+    },
+    {
+      "source_line": 388,
+      "rust": "panel_uses_flexible_width",
+      "rust_owner": "free",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "panel_uses_flexible_width"
+      ]
+    },
+    {
+      "source_line": 397,
+      "rust": "resize_panel_entry",
+      "rust_owner": "free",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "resize_panel_entry"
+      ]
+    },
+    {
+      "source_line": 417,
+      "rust": "new",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "new_dock",
+        "new_dock_state"
+      ],
+      "additional_targets": [
+        {
+          "file": "workspacedock/events.v",
+          "symbols": [
+            "on_focus",
+            "on_focus_in",
+            "on_observed"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 499,
+      "rust": "position",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "position"
+      ]
+    },
+    {
+      "source_line": 503,
+      "rust": "is_open",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "is_open"
+      ]
+    },
+    {
+      "source_line": 507,
+      "rust": "resizable",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "resizable"
+      ]
+    },
+    {
+      "source_line": 511,
+      "rust": "panel",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "panel"
+      ]
+    },
+    {
+      "source_line": 517,
+      "rust": "panel_index_for_type",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "panel_index_for_type"
+      ]
+    },
+    {
+      "source_line": 523,
+      "rust": "panel_index_for_persistent_name",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "panel_index_for_persistent_name"
+      ]
+    },
+    {
+      "source_line": 529,
+      "rust": "panel_index_for_proto_id",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "panel_index_for_proto_id"
+      ]
+    },
+    {
+      "source_line": 535,
+      "rust": "panel_for_id",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "panel_for_id"
+      ]
+    },
+    {
+      "source_line": 542,
+      "rust": "first_enabled_panel_idx",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "first_enabled_panel_idx"
+      ]
+    },
+    {
+      "source_line": 554,
+      "rust": "active_panel_entry",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "active_panel_entry"
+      ]
+    },
+    {
+      "source_line": 559,
+      "rust": "active_panel_entry_mut",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "active_panel_entry_mut"
+      ]
+    },
+    {
+      "source_line": 564,
+      "rust": "active_panel_index",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "active_panel_index"
+      ]
+    },
+    {
+      "source_line": 568,
+      "rust": "set_open",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "set_open"
+      ]
+    },
+    {
+      "source_line": 575,
+      "rust": "set_open_internal",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "set_open_internal"
+      ]
+    },
+    {
+      "source_line": 586,
+      "rust": "set_panel_zoomed",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "set_panel_zoomed"
+      ]
+    },
+    {
+      "source_line": 611,
+      "rust": "zoom_out",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "zoom_out"
+      ]
+    },
+    {
+      "source_line": 619,
+      "rust": "add_panel",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "add_panel"
+      ],
+      "additional_targets": [
+        {
+          "file": "workspacedock/events.v",
+          "symbols": [
+            "on_panel_position_changed",
+            "move_panel_to",
+            "on_panel_default_size_changed",
+            "on_panel_event"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 818,
+      "rust": "restore_serialized_state",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "restore_serialized_state"
+      ]
+    },
+    {
+      "source_line": 842,
+      "rust": "replay_pending_serialized_state",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "replay_pending_serialized_state"
+      ]
+    },
+    {
+      "source_line": 859,
+      "rust": "apply_serialized_state",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "apply_serialized_state"
+      ]
+    },
+    {
+      "source_line": 881,
+      "rust": "finish_restoration",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "finish_restoration"
+      ]
+    },
+    {
+      "source_line": 885,
+      "rust": "remove_panel",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "remove_panel"
+      ]
+    },
+    {
+      "source_line": 918,
+      "rust": "panels_len",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "panels_len"
+      ]
+    },
+    {
+      "source_line": 922,
+      "rust": "activate_panel",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "activate_panel"
+      ]
+    },
+    {
+      "source_line": 929,
+      "rust": "activate_panel_internal",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "activate_panel_internal"
+      ]
+    },
+    {
+      "source_line": 949,
+      "rust": "visible_panel",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "visible_panel"
+      ]
+    },
+    {
+      "source_line": 954,
+      "rust": "active_panel",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "active_panel"
+      ]
+    },
+    {
+      "source_line": 959,
+      "rust": "visible_entry",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "visible_entry"
+      ]
+    },
+    {
+      "source_line": 967,
+      "rust": "zoomed_panel",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "zoomed_panel"
+      ]
+    },
+    {
+      "source_line": 976,
+      "rust": "panel_button_focus_handle",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "panel_button_focus_handle"
+      ]
+    },
+    {
+      "source_line": 984,
+      "rust": "active_panel_size",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "active_panel_size"
+      ]
+    },
+    {
+      "source_line": 992,
+      "rust": "stored_panel_size",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "stored_panel_size"
+      ]
+    },
+    {
+      "source_line": 1009,
+      "rust": "stored_panel_size_state",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "stored_panel_size_state"
+      ]
+    },
+    {
+      "source_line": 1016,
+      "rust": "stored_active_panel_size",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "stored_active_panel_size"
+      ]
+    },
+    {
+      "source_line": 1029,
+      "rust": "set_panel_size_state",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "set_panel_size_state"
+      ]
+    },
+    {
+      "source_line": 1048,
+      "rust": "toggle_panel_flexible_size",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "toggle_panel_flexible_size"
+      ]
+    },
+    {
+      "source_line": 1086,
+      "rust": "resize_active_panel",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "resize_active_panel"
+      ]
+    },
+    {
+      "source_line": 1110,
+      "rust": "resize_panel_sizes",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "resize_panel_sizes"
+      ]
+    },
+    {
+      "source_line": 1126,
+      "rust": "reset_panel_sizes",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "reset_panel_sizes"
+      ]
+    },
+    {
+      "source_line": 1136,
+      "rust": "reset_active_panel_size",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "reset_active_panel_size"
+      ]
+    },
+    {
+      "source_line": 1141,
+      "rust": "reset_all_panel_sizes",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "reset_all_panel_sizes"
+      ]
+    },
+    {
+      "source_line": 1151,
+      "rust": "should_resize_all_panels",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "should_resize_all_panels"
+      ]
+    },
+    {
+      "source_line": 1157,
+      "rust": "resize_all_panels",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "resize_all_panels"
+      ]
+    },
+    {
+      "source_line": 1204,
+      "rust": "toggle_action",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "toggle_action"
+      ]
+    },
+    {
+      "source_line": 1212,
+      "rust": "dispatch_context",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "dispatch_context"
+      ]
+    },
+    {
+      "source_line": 1219,
+      "rust": "clamp_panel_size",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "clamp_panel_size"
+      ]
+    },
+    {
+      "source_line": 1243,
+      "rust": "load_persisted_size_state",
+      "rust_owner": "impl Dock",
+      "file": "workspacedock/dock.v",
+      "symbols": [
+        "load_persisted_size_state"
+      ]
+    },
+    {
+      "source_line": 1263,
+      "rust": "render",
+      "rust_owner": "impl Render for Dock",
+      "file": "workspacedock/render.v",
+      "symbols": [
+        "render"
+      ],
+      "v_receiver": "Dock",
+      "additional_targets": [
+        {
+          "file": "workspacedock/events.v",
+          "symbols": [
+            "dispatch"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1372,
+      "rust": "new",
+      "rust_owner": "impl PanelButtons",
+      "file": "workspacedock/render.v",
+      "symbols": [
+        "new_panel_buttons"
+      ]
+    },
+    {
+      "source_line": 1383,
+      "rust": "render",
+      "rust_owner": "impl Render for PanelButtons",
+      "file": "workspacedock/render.v",
+      "symbols": [
+        "render"
+      ],
+      "v_receiver": "PanelButtons",
+      "additional_targets": [
+        {
+          "file": "workspacedock/render.v",
+          "symbols": [
+            "trigger",
+            "click",
+            "open_menu",
+            "select",
+            "parse_badge"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1580,
+      "rust": "set_active_pane_item",
+      "rust_owner": "impl StatusItemView for PanelButtons",
+      "file": "workspacedock/render.v",
+      "symbols": [
+        "set_active_pane_item"
+      ],
+      "v_receiver": "PanelButtons"
+    },
+    {
+      "source_line": 1589,
+      "rust": "hide_setting",
+      "rust_owner": "impl StatusItemView for PanelButtons",
+      "file": "workspacedock/render.v",
+      "symbols": [
+        "hide_setting"
+      ],
+      "v_receiver": "PanelButtons"
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 39,
+      "text": "/// The `Focusable::focus_handle` root identifies the panel's subtree for containment checks"
+    },
+    {
+      "source_line": 40,
+      "text": "/// and must be tracked by the panel's root element. This method returns the handle that should"
+    },
+    {
+      "source_line": 41,
+      "text": "/// receive focus when the panel is activated, such as a filter, commit, or message editor; it"
+    },
+    {
+      "source_line": 42,
+      "text": "/// must be a focus-tree descendant of the root or containment checks such as Zen-mode auto-close"
+    },
+    {
+      "source_line": 43,
+      "text": "/// and toggle-focus will misbehave."
+    },
+    {
+      "source_line": 95,
+      "text": "/// Returns metadata describing how to hide this panel's button from the"
+    },
+    {
+      "source_line": 96,
+      "text": "/// status bar by writing to user settings. Implementors should return"
+    },
+    {
+      "source_line": 97,
+      "text": "/// `None` if the panel button cannot be hidden through settings."
+    },
+    {
+      "source_line": 127,
+      "text": "/// See `Panel::activation_focus_handle`."
+    },
+    {
+      "source_line": 273,
+      "text": "/// A container with a fixed [`DockPosition`] adjacent to a certain widown edge."
+    },
+    {
+      "source_line": 274,
+      "text": "/// Can contain multiple panels and show/hide itself with all contents."
+    },
+    {
+      "source_line": 673,
+      "text": "// Panel was already moved from this dock"
+    },
+    {
+      "source_line": 976,
+      "text": "/// Panel buttons focus this before dispatching their action. A zoomed panel isn't rendered"
+    },
+    {
+      "source_line": 977,
+      "text": "/// inside its dock, so the dock's own handle would be outside the frame and the action dropped."
+    },
+    {
+      "source_line": 1110,
+      "text": "/// Resizes the active panel and, when this dock is included in"
+    },
+    {
+      "source_line": 1111,
+      "text": "/// `resize_all_panels_in_dock`, all panels using the same sizing mode."
+    },
+    {
+      "source_line": 1126,
+      "text": "/// Resets the active panel and, when this dock is included in"
+    },
+    {
+      "source_line": 1127,
+      "text": "/// `resize_all_panels_in_dock`, all panels using the same sizing mode."
+    },
+    {
+      "source_line": 1336,
+      "text": "// Width and height are always set on the workspace wrapper in"
+    },
+    {
+      "source_line": 1337,
+      "text": "// render_dock, so fill whatever space the wrapper provides."
+    },
+    {
+      "source_line": 1526,
+      "text": "// Include active state in element ID to invalidate the cached"
+    },
+    {
+      "source_line": 1527,
+      "text": "// tooltip when panel state changes (e.g., via keyboard shortcut)"
+    },
+    {
+      "source_line": 1586,
+      "text": "// Nothing to do, panel buttons don't depend on the active center item"
+    },
+    {
+      "source_line": 1590,
+      "text": "// Panel buttons are hidden on a per-panel basis through each panel"
+    },
+    {
+      "source_line": 1591,
+      "text": "// button's own context menu."
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 e35f54e",
+    "compiler_revision": "e35f54e0b45fc5cfdd5300b29e91a4e329649269",
+    "compiler_unmodified": true,
+    "ownership_required": true,
+    "production": "passed: ownership-enabled full no-skip-unused shared build",
+    "behavior_groups": 13,
+    "tests": [
+      "test_panel_defaults_position_cycle_and_borrows",
+      "test_ordering_selection_lookup_and_removal",
+      "test_pending_restoration_late_panels_and_user_cancellation",
+      "test_focus_zoom_activation_close_and_workspace_observers",
+      "test_resize_round_clamp_reset_toggle_and_deferred_persistence",
+      "test_resize_all_respects_mode_and_axis",
+      "test_panel_migration_preserves_same_axis_and_resets_cross_axis",
+      "test_settings_subscription_resolves_target_dock",
+      "test_persisted_json_legacy_flex_missing_and_failure_paths",
+      "test_dock_render_geometry_focus_context_and_resize_events",
+      "test_button_order_cached_tooltips_badges_actions_and_menus",
+      "test_badge_parse_and_empty_status_bar",
+      "test_detached_weak_callbacks_and_deferred_jobs_after_owner_drop"
+    ],
+    "normal_behavior": "passed",
+    "address_sanitizer": "passed",
+    "undefined_behavior_sanitizer": "passed",
+    "leak_detection": false,
+    "native_owner_counts": "All native-memory fixture allocations release exactly once in every group; detached listener dispatch returns the Dock Arc to its original count, and expired weak callbacks/jobs cannot resurrect owners.",
+    "source_audit": "passed: 147 production functions/trait declarations and 25 exact Rust comment tokens",
+    "steps": [
+      {
+        "name": "format",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v",
+          "fmt",
+          "-w",
+          "workspacedock"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_workspacedock5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 5.538,
+        "log": "build/tmp_workspacedock5/format.log",
+        "passed": true
+      },
+      {
+        "name": "production",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-no-skip-unused",
+          "-shared",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_workspacedock5/workspacedock.so",
+          "workspacedock"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_workspacedock5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 8.787,
+        "log": "build/tmp_workspacedock5/production.log",
+        "passed": true
+      },
+      {
+        "name": "normal_compile",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_workspacedock5/behavior",
+          "workspacedock/behavior_test.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_workspacedock5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 5.681,
+        "log": "build/tmp_workspacedock5/normal_compile.log",
+        "passed": true
+      },
+      {
+        "name": "normal_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_workspacedock5/behavior"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_workspacedock5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 0.011,
+        "log": "build/tmp_workspacedock5/normal_run.log",
+        "passed": true
+      },
+      {
+        "name": "sanitizer_compile",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-o",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_workspacedock5/behavior_sanitized",
+          "workspacedock/behavior_test.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_workspacedock5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 11.13,
+        "log": "build/tmp_workspacedock5/sanitizer_compile.log",
+        "passed": true
+      },
+      {
+        "name": "sanitizer_run",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_workspacedock5/behavior_sanitized"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_workspacedock5",
+          "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+        },
+        "exit_code": 0,
+        "duration_seconds": 0.01,
+        "log": "build/tmp_workspacedock5/sanitizer_run.log",
+        "passed": true
+      },
+      {
+        "name": "source_audit",
+        "command": [
+          "python3",
+          "scripts/audit_top400_batch1.py",
+          "../zed-upstream",
+          "--module",
+          "workspacedock"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_workspacedock5"
+        },
+        "exit_code": 0,
+        "duration_seconds": 0.118,
+        "log": "build/tmp_workspacedock5/source_audit.log",
+        "passed": true
+      }
+    ],
+    "scope": "Complete local production logic; typed GPUI, panel, workspace and database adapters; no live GUI/database integration claimed."
+  },
+  "validated_files_sha256": {
+    "workspacedock/adapters.v": "1f822311ad2fd64c2fb160d99a61e197420badbaaf8017cb4ce872d08b15716c",
+    "workspacedock/behavior_test.v": "4054d8c5d127ee537dd4c8d312ed0cd48e6b875209e50cfc971d0a76ceb13f4f",
+    "workspacedock/dock.v": "07304f765c8a379313e7f388b4c2d5c82abdf4f2d04d13c1b7f08119850fa6a5",
+    "workspacedock/events.v": "47d4bc8192d02e39a639eff35f6861f70dcb16239571d8b0d1d061b041532909",
+    "workspacedock/ownership.v": "99d875a139edb0b7b523ebbb26a47f41a3304f6dee1b0b1d7806cb7f4360046d",
+    "workspacedock/panel.v": "5d415e9bf5946833b7325af196ba76b04055e578ebd6f7fa9a3f84655f38779e",
+    "workspacedock/render.v": "3ed3f623ced7140aed4066e442975369d09179f6155999a5a0c8e31e04cfcd42",
+    "workspacedock/source_comments.v": "5a8d0656eb3d96e6d5d0df3bdb72a3f52b4dab2fd908eb4a5dcf6b3c75783c91",
+    "workspacedock/types.v": "9c46d5e6c4ec7f8347e7565ae0501b391fb8d1107c816a303bd250ec05ac62b4",
+    "docs/workspacedock_adapters.md": "d33fb8d4123e806e142524c3b5359e9bb5aa5b8ee11c0beb13395616a7e09371"
+  }
+}
