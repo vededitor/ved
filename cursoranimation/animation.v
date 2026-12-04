@@ -6,6 +6,11 @@ module cursoranimation
 
 import math
 
+#include <math.h>
+
+fn C.expf(f32) f32
+fn C.hypotf(f32, f32) f32
+
 const max_frame_duration = u64(33_000_000)
 const spring_reset_epsilon = f32(0.001)
 const spring_active_epsilon = f32(0.01)
@@ -90,7 +95,7 @@ struct AnimationPoint {
 }
 
 fn (p AnimationPoint) length() f32 {
-	return f32(math.hypot(f64(p.x), f64(p.y)))
+	return C.hypotf(p.x, p.y)
 }
 
 fn (p AnimationPoint) normalized() AnimationPoint {
@@ -159,7 +164,7 @@ fn (mut spring DampedSpringAnimation) update(elapsed_seconds f32, animation_leng
 	angular_frequency := f32(4.0) / animation_length
 	initial_position := spring.position
 	combined_velocity := spring.position * angular_frequency + spring.velocity
-	decay := f32(math.exp(f64(-angular_frequency * elapsed_seconds)))
+	decay := C.expf(-angular_frequency * elapsed_seconds)
 	spring.position = (initial_position + combined_velocity * elapsed_seconds) * decay
 	spring.velocity = decay * (-initial_position * angular_frequency -
 		combined_velocity * elapsed_seconds * angular_frequency + combined_velocity)
@@ -541,8 +546,11 @@ pub fn animated_corners_overlap_target(target_bounds Bounds, corners &[4]Point) 
 		max_y = f32_max(max_y, corner.y)
 	}
 	// GPUI Bounds::intersects uses strict overlap; touching edges are disjoint.
-	return min_x < target_bounds.origin.x + target_bounds.width && max_x > target_bounds.origin.x
-		&& min_y < target_bounds.origin.y + target_bounds.height && max_y > target_bounds.origin.y
+	// Preserve the f32 subtraction/addition of GPUI Bounds::from_corners.
+	width := max_x - min_x
+	height := max_y - min_y
+	return min_x < target_bounds.origin.x + target_bounds.width && min_x + width > target_bounds.origin.x
+		&& min_y < target_bounds.origin.y + target_bounds.height && min_y + height > target_bounds.origin.y
 }
 
 fn f32_min(a f32, b f32) f32 {

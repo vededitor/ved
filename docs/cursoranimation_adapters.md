@@ -10,7 +10,7 @@ The implementation retains the damped spring equations, corner direction ranking
 short-jump and leading-corner timing, maximum trail distance, checked and capped
 frame time, viewport scroll translation, layout-change resets, strict overlap,
 and independent snapshots when the newest selection changes. Geometry and
-alignment calculations use f32; stable sorting preserves equal-direction order.
+alignment calculations use f32, including native expf/hypotf operations; stable sorting preserves equal-direction order. Bounds intersection retains the GPUI subtraction/addition order.
 
 ## Ownership and host adapters
 
@@ -30,9 +30,10 @@ and no production algorithm is replaced by a placeholder.
 The latest unmodified V compiler at validation time was V 0.5.2,
 `d2f35cf92381fa807eb2fb89546d975ba4397d34`. Every production declaration compiles
 with `-ownership -enable-globals -no-parallel -cc gcc -gc none -no-skip-unused`.
-Eight behavioral regression groups pass, including closed-form spring values,
+Eleven behavioral regression groups pass, including closed-form spring values,
 convergence, scroll and layout transitions, invalid input, snapshot independence,
-frame-time limits, signed-zero ordering and strict bounds intersection. A moved
+frame-time limits, signed-zero ordering, strict bounds intersection, active-scroll
+momentum, short-retarget momentum and retention of existing newest-selection state. A moved
 state is rejected by the compiler; the positive clone and borrow control runs.
 
 From the repository root, run:

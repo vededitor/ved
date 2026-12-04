@@ -55,6 +55,42 @@ fn test_viewport_scroll_translates_without_starting_animation() {
 	assert !state.active
 }
 
+fn test_active_scroll_translates_corners_without_changing_momentum() {
+	mut state := new_state()
+	view := viewport()
+	_ = state.update(LogicalCursorPosition{5, 0}, Bounds{Point{0, 100}, 2, 20}, view, 0)
+	_ = state.update(LogicalCursorPosition{5, 8}, Bounds{Point{80, 100}, 2, 20}, view, 0)
+	_ = state.update(LogicalCursorPosition{5, 8}, Bounds{Point{80, 100}, 2, 20}, view, 16_000_000)
+	assert state.active
+	before := state.clone()
+	assert before.corners[0].horizontal_animation.velocity != 0
+	scrolled := CursorViewport{ ...view, scroll_position: DoublePoint{0, 1}, scroll_pixel_position: DoublePoint{0, 20} }
+	_ = state.update(LogicalCursorPosition{5, 8}, Bounds{Point{80, 80}, 2, 20}, scrolled, 16_000_000)
+	assert state.active
+	for index, corner in state.corners {
+		assert corner.current_position.x == before.corners[index].current_position.x
+		assert corner.current_position.y == before.corners[index].current_position.y - 20
+		assert corner.target_position.y == before.corners[index].target_position.y - 20
+		assert corner.horizontal_animation.velocity == before.corners[index].horizontal_animation.velocity
+		assert corner.vertical_animation.velocity == before.corners[index].vertical_animation.velocity
+	}
+}
+
+fn test_short_retarget_preserves_existing_momentum() {
+	mut state := new_state()
+	view := viewport()
+	_ = state.update(LogicalCursorPosition{}, Bounds{Point{}, 2, 20}, view, 0)
+	_ = state.update(LogicalCursorPosition{0, 2}, Bounds{Point{20, 0}, 2, 20}, view, 0)
+	_ = state.update(LogicalCursorPosition{0, 2}, Bounds{Point{20, 0}, 2, 20}, view, 16_000_000)
+	before := state.clone()
+	assert before.corners[0].horizontal_animation.velocity != 0
+	_ = state.update(LogicalCursorPosition{0, 3}, Bounds{Point{22, 0}, 2, 20}, view, 16_000_000)
+	for index, corner in state.corners {
+		assert corner.animation_length <= animation_reset_threshold_seconds
+		assert corner.horizontal_animation.velocity == before.corners[index].horizontal_animation.velocity
+	}
+}
+
 fn test_layout_change_and_invalid_geometry_reset_animation() {
 	mut state := new_state()
 	view := viewport()
@@ -96,6 +132,18 @@ fn test_mouse_selection_inherits_an_independent_snapshot() {
 	assert 2 !in states.states && 3 in states.states
 	states.clear()
 	assert states.states.len == 0 && states.newest_state == none
+}
+
+fn test_existing_newest_selection_keeps_its_own_state() {
+	mut states := new_states()
+	view := viewport()
+	states.reconcile_newest_selection(u64(1))
+	_ = states.update(1, LogicalCursorPosition{}, Bounds{Point{}, 2, 20}, view, 0)
+	states.capture_newest_state()
+	_ = states.update(2, LogicalCursorPosition{0, 8}, Bounds{Point{80, 0}, 2, 20}, view, 0)
+	states.reconcile_newest_selection(u64(2))
+	assert states.states[2].corners[0].current_position == AnimationPoint{80, 0}
+	assert states.states[1].corners[0].current_position == AnimationPoint{}
 }
 
 fn test_geometry_changes_without_cursor_motion_snap() {
