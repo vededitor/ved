@@ -11,6 +11,10 @@ on:
       - '.github/workflows/ownership-gpui-gestures.yml'
   workflow_dispatch:
 
+concurrency:
+  group: gpui-gestures-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
