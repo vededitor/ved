@@ -1,0 +1,371 @@
+{
+  "rank": 327,
+  "source_path": "crates/gpui/src/keymap.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a7a321161843eae92539070c773800c9824f709b",
+  "production_ranges": [
+    [
+      1,
+      339
+    ]
+  ],
+  "license": "Apache-2.0",
+  "functions": [
+    {
+      "source_line": 29,
+      "rust": "disabled_binding_matches_context",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "disabled_binding_matches_context"
+      ]
+    },
+    {
+      "source_line": 40,
+      "rust": "binding_is_unbound",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "binding_is_unbound"
+      ]
+    },
+    {
+      "source_line": 51,
+      "rust": "new",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "new_keymap"
+      ]
+    },
+    {
+      "source_line": 58,
+      "rust": "version",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "version"
+      ]
+    },
+    {
+      "source_line": 63,
+      "rust": "add_bindings",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "add_bindings"
+      ]
+    },
+    {
+      "source_line": 81,
+      "rust": "clear",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "clear"
+      ]
+    },
+    {
+      "source_line": 89,
+      "rust": "bindings",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "bindings"
+      ]
+    },
+    {
+      "source_line": 95,
+      "rust": "bindings_for_action",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "bindings_for_action"
+      ]
+    },
+    {
+      "source_line": 138,
+      "rust": "all_bindings_for_input",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "all_bindings_for_input"
+      ]
+    },
+    {
+      "source_line": 165,
+      "rust": "bindings_for_input",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "bindings_for_input"
+      ]
+    },
+    {
+      "source_line": 192,
+      "rust": "resolve_bindings_for_input",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "resolve_bindings_for_input"
+      ]
+    },
+    {
+      "source_line": 274,
+      "rust": "binding_enabled",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "binding_enabled"
+      ]
+    },
+    {
+      "source_line": 285,
+      "rust": "possible_next_bindings_for_input",
+      "file": "gpuikeymap/keymap.v",
+      "symbols": [
+        "possible_next_bindings_for_input"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 11,
+      "text": "/// An opaque identifier of which version of the keymap is currently active."
+    },
+    {
+      "source_line": 12,
+      "text": "/// The keymap's version is changed whenever bindings are added or removed."
+    },
+    {
+      "source_line": 16,
+      "text": "/// A collection of key bindings for the user's application."
+    },
+    {
+      "source_line": 25,
+      "text": "/// Index of a binding within a keymap."
+    },
+    {
+      "source_line": 50,
+      "text": "/// Create a new keymap with the given bindings."
+    },
+    {
+      "source_line": 57,
+      "text": "/// Get the current version of the keymap."
+    },
+    {
+      "source_line": 62,
+      "text": "/// Add more bindings to the keymap."
+    },
+    {
+      "source_line": 80,
+      "text": "/// Reset this keymap to its initial state."
+    },
+    {
+      "source_line": 88,
+      "text": "/// Iterate over all bindings, in the order they were added."
+    },
+    {
+      "source_line": 93,
+      "text": "/// Iterate over all bindings for the given action, in the order they were added. For display,"
+    },
+    {
+      "source_line": 94,
+      "text": "/// the last binding should take precedence."
+    },
+    {
+      "source_line": 136,
+      "text": "/// Returns all bindings that might match the input without checking context. The bindings"
+    },
+    {
+      "source_line": 137,
+      "text": "/// returned in precedence order (reverse of the order they were added to the keymap)."
+    },
+    {
+      "source_line": 150,
+      "text": "/// Returns a list of bindings that match the given input, and a boolean indicating whether or"
+    },
+    {
+      "source_line": 151,
+      "text": "/// not more bindings might match if the input was longer. Bindings are returned in precedence"
+    },
+    {
+      "source_line": 152,
+      "text": "/// order (higher precedence first, reverse of the order they were added to the keymap)."
+    },
+    {
+      "source_line": 153,
+      "text": "///"
+    },
+    {
+      "source_line": 154,
+      "text": "/// Precedence is defined by the depth in the tree (matches on the Editor take precedence over"
+    },
+    {
+      "source_line": 155,
+      "text": "/// matches on the Pane, then the Workspace, etc.). Bindings with no context are treated as the"
+    },
+    {
+      "source_line": 156,
+      "text": "/// same as the deepest context."
+    },
+    {
+      "source_line": 157,
+      "text": "///"
+    },
+    {
+      "source_line": 158,
+      "text": "/// In the case of multiple bindings at the same depth, the ones added to the keymap later take"
+    },
+    {
+      "source_line": 159,
+      "text": "/// precedence. User bindings are added after built-in bindings so that they take precedence."
+    },
+    {
+      "source_line": 160,
+      "text": "///"
+    },
+    {
+      "source_line": 161,
+      "text": "/// If a binding has been disabled with `\"x\": null` it will not be returned. Disabled bindings"
+    },
+    {
+      "source_line": 162,
+      "text": "/// are evaluated with the same precedence rules so you can disable a rule in a given context"
+    },
+    {
+      "source_line": 163,
+      "text": "/// only. A disabled binding only suppresses bindings from sources with equal or weaker"
+    },
+    {
+      "source_line": 164,
+      "text": "/// precedence: a base keymap null hides default bindings, but user bindings still apply."
+    },
+    {
+      "source_line": 184,
+      "text": "/// Same as `bindings_for_input`, but only looks at `keymap_bindings` instead of the whole"
+    },
+    {
+      "source_line": 185,
+      "text": "/// keymap, and returns each binding with its keymap index."
+    },
+    {
+      "source_line": 186,
+      "text": "///"
+    },
+    {
+      "source_line": 187,
+      "text": "/// `keymap_bindings` must be in reverse keymap order and include every binding that could"
+    },
+    {
+      "source_line": 188,
+      "text": "/// match `input`. For example, leaving out a `null` binding would make the binding it disables"
+    },
+    {
+      "source_line": 189,
+      "text": "/// look like it wins. `bindings_for_input` passes the whole keymap, which always meets this but"
+    },
+    {
+      "source_line": 190,
+      "text": "/// goes through every binding on every call. Passing a pre-filtered list is cheaper when"
+    },
+    {
+      "source_line": 191,
+      "text": "/// resolving many inputs against it."
+    },
+    {
+      "source_line": 223,
+      "text": "// A `NoAction` binding suppresses out-ranked bindings from sources with"
+    },
+    {
+      "source_line": 224,
+      "text": "// equal or weaker precedence, while bindings from stronger sources (a"
+    },
+    {
+      "source_line": 225,
+      "text": "// smaller meta, e.g. a user binding vs a base keymap null) still apply."
+    },
+    {
+      "source_line": 226,
+      "text": "// Bindings without a meta are treated as user bindings."
+    },
+    {
+      "source_line": 272,
+      "text": "/// Check if the given binding is enabled, given a certain key context."
+    },
+    {
+      "source_line": 273,
+      "text": "/// Returns the deepest depth at which the binding matches, or None if it doesn't match."
+    },
+    {
+      "source_line": 282,
+      "text": "/// Find the bindings that can follow the current input sequence, in precedence order. Only"
+    },
+    {
+      "source_line": 283,
+      "text": "/// includes bindings that dispatch would run for their full keystrokes, so bindings disabled"
+    },
+    {
+      "source_line": 284,
+      "text": "/// with `null` or `Unbind` are left out."
+    },
+    {
+      "source_line": 290,
+      "text": "// Keeps `null` and `Unbind` bindings, which can disable candidates."
+    },
+    {
+      "source_line": 308,
+      "text": "// Use the typed input rather than the binding's own keystrokes. A typed keystroke"
+    },
+    {
+      "source_line": 309,
+      "text": "// can match through its physical key, like `alt-s`, or the character it produced,"
+    },
+    {
+      "source_line": 310,
+      "text": "// like `\u00df`."
+    }
+  ],
+  "ownership": {
+    "bindings": "Keymap owns its Vec/map translations; adding a batch consumes the array. Queries borrow the keymap. An explicit Drop implementation releases entries and index storage and anchors returned references to the map lifetime.",
+    "borrows": "bindings() returns a lifetime-bound slice. bindings_for_action() returns owned indices plus an explicit-lifetime borrow of the keymap; binding references cannot outlive it.",
+    "clones": "Returned KeyBinding clones duplicate action payload and strokes but clone the shared Arc context predicate and optional action_input string, preserving Rust Rc/SharedString identity. Smart-cast reads borrow optional Arc fields directly without extracting owning aliases.",
+    "typed_input": "Chord resolution builds arrays of borrowed Keystroke references, preserving the original typed physical/logical representation."
+  },
+  "placeholders": [
+    {
+      "symbol": "KeymapAdapters.should_match",
+      "contract": "Missing Keystroke.should_match; required typed callback, otherwise panics."
+    },
+    {
+      "symbol": "KeymapAdapters.action_equal",
+      "contract": "Missing Action.partial_eq; required typed callback, otherwise panics."
+    },
+    {
+      "symbol": "KeymapAdapters.predicate_depth / predicate_superset",
+      "contract": "Missing KeyBindingContextPredicate methods; required typed callbacks, otherwise panic."
+    },
+    {
+      "symbol": "Action / Keystroke / KeyContext / ContextPredicate",
+      "contract": "Typed native identity/payload carriers; native bridge must preserve full canonical state and enum/type identities."
+    }
+  ],
+  "adaptations": [
+    "Rust action-binding iterator is materialized as owned scalar indices and borrowed bindings; order and binding identity are retained.",
+    "Rust Rc predicates use atomic Arc with the same shared object lifetime.",
+    "Pending sequence HashSet uses collision-free structural length-prefixed keys, retaining expected hash lookup complexity."
+  ],
+  "validation": {
+    "status": "passed locally with latest unmodified upstream V",
+    "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-no-parallel",
+      "-cc gcc",
+      "-gc none",
+      "-nocache"
+    ],
+    "production_build": "all declarations compiled with -no-skip-unused -shared",
+    "source_audit": {
+      "functions": 13,
+      "comments": 49
+    },
+    "behavior_groups": 11,
+    "negative_fixtures": 2,
+    "positive_fixtures": 1,
+    "ownership_rejections": [
+      "use of moved value",
+      "cannot return a reference to local storage"
+    ],
+    "sanitizers": "AddressSanitizer and UndefinedBehaviorSanitizer behavior test run; leak detection disabled"
+  }
+}

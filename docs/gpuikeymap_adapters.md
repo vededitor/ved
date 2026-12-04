@@ -1,0 +1,15 @@
+# GPUI keymap translation
+
+Rank 327 translates all 13 production functions of `crates/gpui/src/keymap.rs` at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`. GPUI's Apache-2.0 license is retained. The inline Rust tests are outside the production selection. All 49 exact production comment tokens remain in `source_comments.v`, alongside implementation comments adapted to V.
+
+The keymap implements action indexing, version changes, null/Unbind display filtering, context depth and reverse insertion precedence, metadata-based source priority, pending chord cancellation, and possible-next dispatch simulation. It retains the originally typed keys when completing candidate chords; using only a binding's own prefix would change physical/logical matching.
+
+Bindings and indices are owned. Immutable methods borrow the map; public binding views use explicit apostrophe lifetimes. Returned owned bindings clone action and keystroke values while sharing the predicate and optional `action_input` via `sync.arc`, translating Rust's immutable `Rc` without deep-copying the predicate. Internal completed inputs borrow keystrokes rather than cloning their strings. Optional shared fields are read directly through smart casts, preserving their owners; regression assertions check shared allocation identity and exact strong counts. The map explicitly drops its entries and indices, and borrowed binding views cannot escape that owner.
+
+Missing sibling services are four typed callbacks on `KeymapAdapters`: key equivalence, action equality, predicate depth, and predicate superset. Their defaults panic with a precise missing-adapter message. A native bridge must supply canonical identity/payload carriers and callbacks; no successful native dispatch is simulated by a placeholder. Core keymap logic is implemented here.
+
+Action queries materialize scalar indices instead of exposing a lazy Rust iterator. The referenced bindings remain borrowed and ordered. Pending structural keystroke sequences use a collision-free length-prefixed hash key rather than a quadratic array search.
+
+Eleven focused behavior groups cover ordering, versions, null source metadata, targeted Unbind, context depth, shared predicate ownership, pending cancellation, typed-prefix preservation, final predicate release, shared action-input metadata through every returned-binding route, and repeated context filtering without consuming the predicate. Two ownership rejection fixtures cover a moved keymap and escaping borrowed bindings; a positive control checks borrowed reuse.
+
+Validation passed locally with unmodified upstream V revision `d2f35cf92381fa807eb2fb89546d975ba4397d34`: exact source/function/comment audit; every production declaration compiled with `-ownership -enable-globals -no-parallel -cc gcc -gc none -nocache -no-skip-unused -shared`; all eleven behavior groups; both expected ownership rejections; and the positive compile/run control. The behavior tests also ran with AddressSanitizer and UndefinedBehaviorSanitizer, with leak detection disabled. Native integration still requires the four external callbacks described above.

@@ -1,0 +1,13 @@
+module main
+import gpuikeymap
+fn read_version(keymap &gpuikeymap.Keymap) u64 {
+	return keymap.version().value
+}
+fn main() {
+	mut keymap := gpuikeymap.new_keymap([]gpuikeymap.KeyBinding{}, gpuikeymap.KeymapAdapters{})
+	assert read_version(&keymap) == 1
+	assert keymap.version().value == 1
+	keymap.clear()
+	assert keymap.version().value == 2
+}
+

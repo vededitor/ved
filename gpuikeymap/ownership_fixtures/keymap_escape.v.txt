@@ -1,0 +1,14 @@
+// expect-error: cannot return a reference to local storage
+module main
+import gpuikeymap
+fn leak() &[]gpuikeymap.KeyBinding {
+	keymap := gpuikeymap.new_keymap([gpuikeymap.KeyBinding{
+		action: gpuikeymap.Action{name: 'owned'.to_owned()}
+		keystrokes: [gpuikeymap.Keystroke{key: 'x'.to_owned()}]
+	}], gpuikeymap.KeymapAdapters{})
+	return keymap.bindings()
+}
+fn main() {
+	println(leak().len)
+}
+
