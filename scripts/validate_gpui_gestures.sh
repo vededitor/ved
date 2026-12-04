@@ -12,6 +12,15 @@ run_logged() {
         return 1
     fi
     cat "$log"
+    # V can guard a second free and still exit zero; treat that as a failure.
+    python3 - "$log" <<'PY'
+from pathlib import Path
+import re
+import sys
+text = Path(sys.argv[1]).read_text()
+if re.search(r'double[^\n]*free|AddressSanitizer|runtime error:', text, re.I):
+    raise SystemExit('Memory diagnostic in ' + sys.argv[1])
+PY
 }
 "$V_COMPILER" -version
 git -C "$(dirname "$V_COMPILER")" rev-parse HEAD || true

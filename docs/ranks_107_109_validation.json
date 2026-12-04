@@ -1,0 +1,234 @@
+{
+  "verified_at_utc": "2026-12-04 01:35:17 UTC",
+  "scope": "Three production-source ports selected from top 200.txt, ranks 107–109; inline Rust test modules and two guarded GPUI test helpers are excluded by the pinned inventories.",
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "target_repository": "https://github.com/vlang/zed.v",
+  "compiler": {
+    "version": "V 0.5.2 bd8add2",
+    "revision": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+    "unmodified": true,
+    "ownership_enabled": true,
+    "provenance": "docs/ranks_107_109_toolchain.json",
+    "purpose": "Observed latest-upstream validation; not a toolchain pin."
+  },
+  "execution": {
+    "environment": "local Linux x86_64, GCC, -gc none",
+    "github_actions_success_claimed": false,
+    "parallel_implementation": true,
+    "serial_main_publication": true
+  },
+  "totals": {
+    "production_bodies": 123,
+    "production_comments": 612,
+    "behavior_groups": 59,
+    "ownership_rejection_fixtures": 13,
+    "ownership_positive_fixtures": 3
+  },
+  "modules": {
+    "sandbox": {
+      "rank": 107,
+      "production_bodies": 52,
+      "production_comments": 355,
+      "behavior_groups": 24,
+      "ownership_rejection_fixtures": 5,
+      "ownership_positive_fixtures": 1,
+      "validation_record": "docs/sandbox_validation.json",
+      "validation_record_sha256": "795f0b8829d537ee47b30104f9f06fd1da15575152e86722911f94c4f21a111e"
+    },
+    "rustlang": {
+      "rank": 108,
+      "production_bodies": 35,
+      "production_comments": 36,
+      "behavior_groups": 14,
+      "ownership_rejection_fixtures": 3,
+      "ownership_positive_fixtures": 1,
+      "validation_record": "docs/rust_language_validation.json",
+      "validation_record_sha256": "570d7ef55192587863172ea8cd58bb767b3968b6e281f20d3da16aab2bfa39fc"
+    },
+    "gpuigestures": {
+      "rank": 109,
+      "production_bodies": 36,
+      "production_comments": 221,
+      "behavior_groups": 21,
+      "ownership_rejection_fixtures": 5,
+      "ownership_positive_fixtures": 1,
+      "validation_record": "docs/gpui_gestures_validation.json",
+      "validation_record_sha256": "1f7c366a3fbab125c81b2f2d206cc95e894667279dc68a35d25d20723e0ed468"
+    }
+  },
+  "passed": {
+    "exact_pinned_source_audit": true,
+    "repository_registered_translation_map_audit": true,
+    "per_module_ownership_checker": true,
+    "per_module_native_shared_library_all_declarations": true,
+    "all_focused_behavior_groups": true,
+    "all_ownership_fixtures": true,
+    "combined_native_executable": true,
+    "combined_address_and_undefined_behavior_sanitizers": true,
+    "guarded_memory_diagnostic_scan": true
+  },
+  "sanitizer_scope": {
+    "address": [
+      "sandbox: 24 groups",
+      "rustlang: 14 groups and retained-value positive fixture",
+      "gpuigestures: 21 groups",
+      "combined example"
+    ],
+    "undefined_behavior": [
+      "rustlang: 14 groups and retained-value positive fixture",
+      "gpuigestures: 21 groups",
+      "combined example"
+    ],
+    "leak_detection": false,
+    "resource_lifetimes": "Sandbox explicitly asserts native release counts, retained proxy/validator/Seatbelt resources, background/synchronous teardown and default dead-code elimination.",
+    "no_global_leak_freedom_claim": true
+  },
+  "combined": {
+    "example": "examples/ranks_107_109/main.v",
+    "command": "V_COMPILER=/path/to/latest/v bash scripts/test_ranks_107_109_combined.sh --sanitizers",
+    "exit_code": 0,
+    "all_imported_declarations_compiled": true,
+    "flags": [
+      "-ownership",
+      "-W",
+      "-gc",
+      "none",
+      "-enable-globals",
+      "-cc",
+      "gcc",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused"
+    ],
+    "exercised": [
+      "Borrowed protected filename tied to owner",
+      "Arc-captured location surviving original owner scope",
+      "Owned package name surviving its borrowed input scope",
+      "Gesture scroll-axis filtering"
+    ],
+    "artifacts": {
+      "combined": {
+        "bytes": 2059392,
+        "sha256": "45009f2db1cfa32ac03e1bcbc3c111ee188272cfe14659b00353a61e68f9b6fd"
+      },
+      "combined_sanitized": {
+        "bytes": 13204296,
+        "sha256": "60a2b752a8d73486d4dd2862cb372396c5933da723f7caeadaa1d7be0f88a324"
+      }
+    }
+  },
+  "reproducible_batch_command": "V_COMPILER=/path/to/latest/v bash scripts/test_ranks_107_109.sh",
+  "batch_runner_note": "The batch runner collects the individually executed focused gates and the executed combined gate. Gates were run in separate worktrees during parallel development; this record does not claim a second redundant execution of the whole batch wrapper.",
+  "audit_commands": [
+    "python3 scripts/audit_ranks_107_109.py /path/to/pinned/zed",
+    "python3 scripts/check_translation.py"
+  ],
+  "main_publication_commits": [
+    {
+      "rank": 109,
+      "commit": "9a2cfa77a7f1660f8f6884aa8c4e464b81ed1a90",
+      "tree": "d87f14be7bb621d32eb3cd79b316af711778683f",
+      "local_commit": "611adb1"
+    },
+    {
+      "rank": 108,
+      "commit": "7dcfac4952a0722bcd91389a0ddd5f7ee5000351",
+      "tree": "6076183fb382ca162593bc2a2aa58a9bb04b7ac4",
+      "local_commit": "f7d7d2a"
+    },
+    {
+      "rank": 107,
+      "commit": "a33eb29a605694857e7fd72e6bcb4927d4991e50",
+      "tree": "12c92063109556c1ed848a6de2f77c6047edc620",
+      "local_commit": "a8d05af",
+      "preserved_concurrent_main": "6ba5c4ab7a1771781be5d021443a6dd727996bdf"
+    },
+    {
+      "rank": 108,
+      "kind": "review_fixes",
+      "commit": "0472a0fef7befb5aeeeaa4a7a563ec54e6d2db7d",
+      "tree": "a3f234b2e4a6f872ec99eaedb6968da45c8a2038",
+      "local_commit": "f77ac5c"
+    }
+  ],
+  "review_corrections": [
+    "Normalize sandbox locations using captured canonical/raw paths while retaining pinned descriptor ancestry for Linux overlap enforcement.",
+    "Use exact typed native path components for Windows verbatim/UNC directory creation.",
+    "Retain Rust completion/symbol labels when grammar highlighting is absent; preserve the distinct highlight-id failure branches.",
+    "Use typed native path semantics for manifest roots and Cargo metadata path comparisons while keeping source-local loops in V."
+  ],
+  "ownership_adaptations": [
+    "Owning V values and consuming APIs represent Rust moves; borrowing uses references, mut receivers and explicit apostrophe lifetimes where references escape.",
+    "Real sync.arc owners retain captured native identities and language Host delegates.",
+    "NativeResource and custom destructors explicitly destroy owned child resources; consuming teardown retains correct behavior under default dead-code elimination.",
+    "Sandbox constructor clones vectors of Arc owners to avoid current conditional field-move cleanup aliasing while retaining the original native identities.",
+    "The package-name parser returns an owned substring because current returned-slice caller loan tracking did not reliably reject dangling references.",
+    "Small helper scopes avoid duplicate cleanup emitted for two nested-return shapes by the current V C backend; no compiler patch or ownership-diagnostic suppression is used."
+  ],
+  "limitations": [
+    "Native OS sandbox enforcement, proxy, descriptors, subprocesses, language grammar/snippet/LSP/downloader and GPUI event integration remain typed external adapter requirements.",
+    "Windows and macOS paths are exercised through deterministic contracts on Linux; live native integration on those operating systems was not executed.",
+    "ASan leak detection is disabled as documented in each module record; successful sanitizer runs cover the executed paths.",
+    "The recorded baseline repository-wide ownership suite already had two unrelated rejected-escape expectation failures. These three focused ports do not repair or conceal those baseline failures.",
+    "Concurrent ranks 151–155 commits were preserved; their validation claims are governed by their separate record and are outside this batch."
+  ],
+  "prior_repository_baseline": {
+    "commit": "7e56275845fef9c33b79003eb41b903d032a98ca",
+    "workflow_run": "https://github.com/vlang/zed.v/actions/runs/47235046048",
+    "application": "passed",
+    "translation_inventory": "passed",
+    "existing_module_checks_and_native_tests": "passed",
+    "ownership_suite": "5 of 7 rejection fixtures passed",
+    "pre_existing_failures": [
+      "multibuffer_snapshot_escape.v.txt: compiler accepted invalid escape",
+      "projectpanel_state_escape.v.txt: compiler accepted invalid escape"
+    ],
+    "toolchain": "V 0.5.2 bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365"
+  },
+  "v_source_sha256": {
+    "sandbox/behavior_test.v": "f28c162ad39a29fb73acdf9d922bf0a0a4679596f5a2ea4940cac9f6c97c895a",
+    "sandbox/grant.v": "d7e0ca24b9d63c20fac0d0776f3e5d129c0aa0180e55687a9709c08c98430e0f",
+    "sandbox/grant_behavior_test.v": "bb91c398094c958413723f70268f51374b8e78c62a95f22912fdb1543d17a085",
+    "sandbox/native.v": "6b4dd492f92d41239e2a44bdf406e9a23674e66d54c2e80d0d2b33b2a327a406",
+    "sandbox/network.v": "27e7df632646380afab41061bd5c28b6297576bcb15577ff26cc2063db2a1f7c",
+    "sandbox/normalization_behavior_test.v": "b40a5d346491886c7eeee4a1a09f8277c6eddd038aa8c6a6cb5d27d700097c34",
+    "sandbox/policy.v": "a3f4195682d238505f35d669f1706be7c4f14efddd336163dbaaa569354dbb1d",
+    "sandbox/runtime.v": "421db7d68e49e924fee1964a448e0c214998cc4953a4dc9ed491a3b9c53a0062",
+    "sandbox/runtime_behavior_test.v": "fa297257a0b6736e6dc27f36eb3487e300a169e7e694ff175e1177408e05230a",
+    "sandbox/source_comments.v": "7f04f3d8162f1e7b287503aa03fa34820af1757fd689782f733103f4f9b98ea4",
+    "sandbox/types.v": "b3e40cc79a5cc9534a6e15a53a044245daad7a54d338fdd9513e6b6f8e115ffe",
+    "rustlang/installer.v": "16e36397758f0545a4694b02877087ab9468a6d513663e59d2d049914fa95e8c",
+    "rustlang/json.v": "2a98977d556a88786bc0a8cecfe22ca8bd80056a6d116d53ab090f0fb9a3f6b7",
+    "rustlang/labels.v": "4f074666fb2a512233ab1a5b8a72acf0b5e82ce2ba8652b9e2d6aa45e296eaf5",
+    "rustlang/rust_language_test.v": "8c264405157f94a349abe3eed26095a2eb11bec6a7f43a164ca5661e345a6388",
+    "rustlang/source_comments.v": "f3138e64e2a406bc39fb785d0ecfd8339ba7c29d5bb43a9abe8e12ce6e6fd5ba",
+    "rustlang/tasks.v": "88532c3b8e3035c4e309e3ca4c56bfad88e0952a6b37a0777bf7fefdfb741c15",
+    "rustlang/types.v": "28ed4e5dd6b6530cef8fe372694a4bf823ef5b0cd2817bb884e3b78eb0eb94bd",
+    "gpuigestures/gestures_test.v": "84abc82e97dbd578c3e4833f51d27f24c55e7187c69990a047b6bd0b2747dc2a",
+    "gpuigestures/physics.v": "090bb58bdaf8a255a8539d89194b480991a46d82cb36588a70a65ce6f58e8d09",
+    "gpuigestures/recognizer.v": "808a73efd2e34b99800ae66f284effec1b406eddae2adf75e983e56bcd84f3bd",
+    "gpuigestures/scroll.v": "8d326542ea9097b6acfb611d3a8bf2ff7dd52e0073c67e10b36ec73f49579af5",
+    "gpuigestures/source_comments.v": "66064fc3dfaa64b69c15132c9bd6be5eaf7e4c8935c4be80053757111c3a0b2b",
+    "gpuigestures/types.v": "94316f8f8232b2fe0e35e14615f1e1885e9cd56d718fdd9bd6e30e099cd8b4a0",
+    "gpuigestures/velocity.v": "1308fd81597dee850b72eca9f9a24acfa7ac3ee70f24c474ac92507650ae84ea"
+  },
+  "evidence_logs": {
+    "build/ranks_107_109_source_audit.log": {
+      "sha256": "99c17895bec747c1021fc6b78e03da4f7c472c4c0d61b08e92ef12b1985aab2e",
+      "bytes": 602
+    },
+    "build/ranks_107_109_mapping_audit.log": {
+      "sha256": "731d6e8c98d0b1b3ae80b78051d5823ae85a38a81e98d0d62414d3a0951c5d08",
+      "bytes": 18273
+    },
+    "build/ranks_107_109/combined_runtime.log": {
+      "sha256": "197d24e380aafe4880723c5229464e0f7dbafee235937d9b89767f131e4647e0",
+      "bytes": 73
+    },
+    "build/ranks_107_109/combined_sanitized_runtime.log": {
+      "sha256": "197d24e380aafe4880723c5229464e0f7dbafee235937d9b89767f131e4647e0",
+      "bytes": 73
+    }
+  }
+}

@@ -88,7 +88,19 @@ Validation used the latest unmodified upstream V, `bd8add2a9f4aafe06f3fa2e1d6d0c
 
 **Rank 109 — `gpuigestures`.** Scroll-axis filtering, touch gesture recognition, velocity estimation, and iOS/Android fling physics. The exact-source audit covers 36 production bodies and 221 preserved and V-adapted comments. See the [ownership and adapter guide](docs/gpui_gestures_adapters.md) and [executed validation record](docs/gpui_gestures_validation.json). Run `V_COMPILER=/path/to/latest/v bash scripts/validate_gpui_gestures.sh`.
 
-These ports are validated with the latest unmodified upstream V and `-ownership`. Their focused scripts compile every production declaration to native code, execute behavior checks, and test ownership boundaries. Source inventories and comments can be rechecked with `python3 scripts/audit_ranks_107_109.py /path/to/pinned/zed`. Missing native services are represented by typed adapters.
+Together these three ports cover **123 production function bodies and 612 preserved and V-adapted comments**. Validation on the latest unmodified upstream V, `bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365`, passed **59 behavior groups, 13 ownership rejection fixtures, and three positive ownership fixtures**. Every production declaration compiled to native code with `-ownership -W -gc none -no-skip-unused`. All three focused suites passed AddressSanitizer; the language and gesture suites also passed UndefinedBehaviorSanitizer. Leak detection was disabled as documented in the individual records, with native resource release counts checked explicitly in the sandbox suite.
+
+The [combined executable](examples/ranks_107_109/main.v) links all three modules and exercises retained owners and borrowed views. Its native and ASan/UBSan runs passed. The [batch validation record](docs/ranks_107_109_validation.json) records the executed gates, publication commits, compiler adaptations, and the two unrelated failures observed in the pre-existing repository-wide ownership baseline. [Toolchain provenance](docs/ranks_107_109_toolchain.json) records the compiler and ownership-document revisions; it is not a compiler pin. These results were executed locally. Native OS enforcement, language services and GPUI integration require the documented typed adapters.
+
+To reproduce the focused gates and combined executable:
+
+```sh
+mkdir -p build/tmp
+TMPDIR="$PWD/build/tmp" bash scripts/update_v.sh
+export V_COMPILER="$PWD/build/toolchain/v/v"
+bash scripts/test_ranks_107_109.sh
+python3 scripts/audit_ranks_107_109.py /path/to/pinned/zed
+```
 
 ## Translation coverage
 

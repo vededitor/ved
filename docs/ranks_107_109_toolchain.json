@@ -1,0 +1,64 @@
+{
+  "purpose": "Provenance of observed validation, not a compiler pin. Refresh latest unmodified upstream V with scripts/update_v.sh for new builds.",
+  "v_repository": "https://github.com/vlang/v",
+  "v_source_commit": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+  "v_version": "V 0.5.2 bd8add2",
+  "compiler_source_clean": true,
+  "compiler_patches": [],
+  "ownership_compiler": "v_ownership",
+  "v_binary_sha256": "5b5c7bdf6a9c4871cdddc54d34c4afc80f9e73caae6fb3cbd09c8790da29ebd9",
+  "ownership_binary_sha256": "d10cebbe05d67ea330e027bd13c7b1980798aaf1039b4035200125a21e9b4b0e",
+  "bootstrap_repository": "https://github.com/vlang/vc",
+  "bootstrap_commit": "232d3ca81d02a640cb849a1f64167edb6c28fe4a",
+  "bootstrap_vc_sha256": "b2bdbcb304a5f8d88d2841abb1ecca165314cd8cfdf5513e6e9b6aa9f2848cd4",
+  "tccbin_repository": "https://github.com/vlang/tccbin",
+  "tccbin_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+  "ownership_document_url": "https://github.com/vlang/v/blob/bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365/doc/ownership.md",
+  "ownership_document_git_blob": "42cf38146d33891b9186f8207150b1a1f8a9ec37",
+  "ownership_document_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190",
+  "c_compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_ranks": [
+    107,
+    108,
+    109
+  ],
+  "production_flags": [
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "sandbox_additional_flag": "-enable-globals",
+  "refresh_command": "bash scripts/update_v.sh",
+  "ownership_build_command": "TMPDIR=/path/to/writable/tmp ./v -no-parallel -gc none -cc tcc -d ownership -o v_ownership cmd/v",
+  "verification_environment": {
+    "platform": "Linux",
+    "architecture": "x86_64",
+    "native_backend": "C",
+    "gc": "none"
+  },
+  "sanitizers": {
+    "address": [
+      "sandbox",
+      "rustlang",
+      "gpuigestures",
+      "combined_example"
+    ],
+    "undefined_behavior": [
+      "rustlang",
+      "gpuigestures",
+      "combined_example"
+    ],
+    "leak_detection": false,
+    "scope": "See each port validation record for executed commands and final results."
+  }
+}
