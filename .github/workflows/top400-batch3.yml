@@ -1,0 +1,58 @@
+name: Top400 batch 3 ownership
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'multiregion/**'
+      - 'vimsurround/**'
+      - 'greptool/**'
+      - 'hashedregions/**'
+      - 'acpthreadiff/**'
+      - 'gotoline/**'
+      - 'vimrepeat/**'
+      - 'eslintadapter/**'
+      - 'filecontent/**'
+      - 'agenttoolpermissions/**'
+      - 'examples/top400_batch3/**'
+      - 'docs/multiregion_translation.json'
+      - 'docs/vimsurround_translation.json'
+      - 'docs/greptool_translation.json'
+      - 'docs/hashedregions_translation.json'
+      - 'docs/acpthreadiff_translation.json'
+      - 'docs/gotoline_translation.json'
+      - 'docs/vimrepeat_translation.json'
+      - 'docs/eslintadapter_translation.json'
+      - 'docs/filecontent_translation.json'
+      - 'docs/agenttoolpermissions_translation.json'
+      - 'docs/top400_batch3_selection.json'
+      - 'scripts/validate_top400_batch3.py'
+      - '.github/workflows/top400-batch3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: top400-batch3-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+      TMPDIR: ${{ github.workspace }}/build/tmp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build latest unmodified V
+        run: |
+          mkdir -p build/tmp
+          bash scripts/update_v.sh
+      - name: Audit sources and compile with ownership
+        run: python3 scripts/validate_top400_batch3.py --jobs 3
+      - name: Retain exact compiler diagnostics and validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: top400-batch3-validation
+          path: |
+            build/top400_batch3/**/*.log
+            build/top400_batch3/validation.json
