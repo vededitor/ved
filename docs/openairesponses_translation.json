@@ -1,0 +1,470 @@
+{
+  "rank": 207,
+  "module": "openairesponses",
+  "source_path": "crates/open_ai/src/responses.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "802c7e31b105f09f71651d6cc24d97f0806c05bc",
+  "production_ranges": [
+    [
+      1,
+      1107
+    ]
+  ],
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1108,
+      "end_line": 1858
+    }
+  ],
+  "functions": [
+    {
+      "source_line": 53,
+      "rust": "into_count_tokens_request",
+      "file": "openairesponses/input.v",
+      "symbols": [
+        "into_count_tokens_request"
+      ]
+    },
+    {
+      "source_line": 65,
+      "rust": "into_compact_request",
+      "file": "openairesponses/input.v",
+      "symbols": [
+        "into_compact_request"
+      ]
+    },
+    {
+      "source_line": 119,
+      "rust": "into_compacted_context",
+      "file": "openairesponses/input.v",
+      "symbols": [
+        "into_compacted_context"
+      ]
+    },
+    {
+      "source_line": 129,
+      "rust": "provider_compaction_state_from_items",
+      "file": "openairesponses/input.v",
+      "symbols": [
+        "provider_compaction_state_from_items"
+      ]
+    },
+    {
+      "source_line": 151,
+      "rust": "provider_compaction_items",
+      "file": "openairesponses/input.v",
+      "symbols": [
+        "provider_compaction_items"
+      ]
+    },
+    {
+      "source_line": 174,
+      "rust": "validate_compaction_items",
+      "file": "openairesponses/input.v",
+      "symbols": [
+        "validate_compaction_items"
+      ]
+    },
+    {
+      "source_line": 209,
+      "rust": "new",
+      "file": "openairesponses/input.v",
+      "symbols": [
+        "new_response_input"
+      ]
+    },
+    {
+      "source_line": 217,
+      "rust": "is_empty",
+      "file": "openairesponses/input.v",
+      "symbols": [
+        "is_empty"
+      ]
+    },
+    {
+      "source_line": 223,
+      "rust": "with_leading_item",
+      "file": "openairesponses/input.v",
+      "symbols": [
+        "with_leading_item"
+      ]
+    },
+    {
+      "source_line": 228,
+      "rust": "push",
+      "file": "openairesponses/input.v",
+      "symbols": [
+        "push"
+      ]
+    },
+    {
+      "source_line": 234,
+      "rust": "serialize",
+      "file": "openairesponses/input.v",
+      "symbols": [
+        "to_json"
+      ]
+    },
+    {
+      "source_line": 461,
+      "rust": "into_response_error",
+      "file": "openairesponses/decode_response.v",
+      "symbols": [
+        "into_response_error"
+      ]
+    },
+    {
+      "source_line": 789,
+      "rust": "compact_response",
+      "file": "openairesponses/transport.v",
+      "symbols": [
+        "compact_response",
+        "poll",
+        "decode_success"
+      ]
+    },
+    {
+      "source_line": 809,
+      "rust": "count_input_tokens",
+      "file": "openairesponses/transport.v",
+      "symbols": [
+        "count_input_tokens",
+        "poll",
+        "decode_success"
+      ]
+    },
+    {
+      "source_line": 835,
+      "rust": "send_response_request",
+      "file": "openairesponses/transport.v",
+      "symbols": [
+        "send_response_request",
+        "start",
+        "poll",
+        "decode_success"
+      ]
+    },
+    {
+      "source_line": 883,
+      "rust": "stream_response",
+      "file": "openairesponses/transport.v",
+      "symbols": [
+        "stream_response",
+        "poll",
+        "decode_success",
+        "next"
+      ]
+    },
+    {
+      "source_line": 1104,
+      "rust": "decode_stream_event",
+      "file": "openairesponses/events.v",
+      "symbols": [
+        "decode_stream_event"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 76,
+      "text": "/// Structured input for counting, including images and tool definitions."
+    },
+    {
+      "source_line": 129,
+      "text": "/// Packages a canonical replacement window into opaque provider state owned by"
+    },
+    {
+      "source_line": 130,
+      "text": "/// `owner`."
+    },
+    {
+      "source_line": 131,
+      "text": "///"
+    },
+    {
+      "source_line": 132,
+      "text": "/// Several backends speak the OpenAI Responses protocol (OpenAI itself, Zed"
+    },
+    {
+      "source_line": 133,
+      "text": "/// Cloud's OpenAI models, OpenAI-compatible endpoints, and others), but their"
+    },
+    {
+      "source_line": 134,
+      "text": "/// encrypted compaction items are not interchangeable: only the backend that"
+    },
+    {
+      "source_line": 135,
+      "text": "/// produced an item can decrypt it. The owner recorded here is what"
+    },
+    {
+      "source_line": 136,
+      "text": "/// [`provider_compaction_items`] later compares against, so it must identify"
+    },
+    {
+      "source_line": 137,
+      "text": "/// the backend whose infrastructure produced the items, not merely the wire"
+    },
+    {
+      "source_line": 138,
+      "text": "/// protocol."
+    },
+    {
+      "source_line": 151,
+      "text": "/// Recovers the canonical replacement window from `state` if it is owned by"
+    },
+    {
+      "source_line": 152,
+      "text": "/// `owner`, or `None` when the state belongs to a different backend and the"
+    },
+    {
+      "source_line": 153,
+      "text": "/// caller should fall back to replaying the full transcript."
+    },
+    {
+      "source_line": 256,
+      "text": "/// Server-side context management configuration."
+    },
+    {
+      "source_line": 257,
+      "text": "///"
+    },
+    {
+      "source_line": 258,
+      "text": "/// <https://developers.openai.com/api/docs/guides/compaction>"
+    },
+    {
+      "source_line": 436,
+      "text": "/// Payload of the top-level `error` SSE event from the Responses API."
+    },
+    {
+      "source_line": 437,
+      "text": "///"
+    },
+    {
+      "source_line": 438,
+      "text": "/// OpenAI's spec documents the error fields as being at the top level of the"
+    },
+    {
+      "source_line": 439,
+      "text": "/// event, but in practice the API often nests them under an `error` object."
+    },
+    {
+      "source_line": 708,
+      "text": "/// Deserialization-only catch-all; must never be serialized back to the API."
+    },
+    {
+      "source_line": 809,
+      "text": "/// Counts structured input, including images and tools, without generating output."
+    },
+    {
+      "source_line": 1048,
+      "text": "// No synthesized deltas; the `OutputItemDone`"
+    },
+    {
+      "source_line": 1049,
+      "text": "// event pushed below carries the full item."
+    }
+  ],
+  "derived_wire_logic": {
+    "types": "All source-local request, input, output, usage, compaction and stream-event wire types are represented in types.v. The serde-derived tag/default/optional/skip behavior is executable in serialize.v, decode_input.v, decode_response.v and events.v.",
+    "asynchronous_continuations": [
+      "ResponseTask.start",
+      "ResponseTask.poll",
+      "ResponseTask.decode_success",
+      "ResponseStream.next"
+    ],
+    "nonstreaming_event_synthesis": [
+      "events.v:synthesize_events",
+      "events.v:append_synthetic_item"
+    ]
+  },
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "e35f54e0b45fc5cfdd5300b29e91a4e329649269",
+    "compiler_source_modified": false,
+    "ownership_required": true,
+    "behavior_groups": 12,
+    "tests": [
+      "test_request_serialization_preserves_input_order_and_omission_rules",
+      "test_consuming_conversions_and_real_arc_weak_lifetimes",
+      "test_provider_compaction_ownership_formats_and_exact_numbers",
+      "test_serde_tagged_inputs_defaults_unknown_outputs_and_strict_numbers",
+      "test_generic_error_precedence_and_consumed_sse_discriminator",
+      "test_stream_event_variants_optional_indices_and_strict_required_fields",
+      "test_nonstreaming_synthesis_order_and_shared_compaction_clones",
+      "test_count_and_compact_http_requests_headers_pending_states_and_cleanup",
+      "test_http_failure_categories_headers_and_host_fallback",
+      "test_cancellation_drops_unpolled_send_and_read_captures",
+      "test_stream_line_filters_error_recovery_owned_provider_and_body_lifetime",
+      "test_nonstreaming_response_completion_errors_and_abandoned_stream_cleanup"
+    ],
+    "compiler": "V 0.5.2 e35f54e",
+    "compiler_path": "build/toolchain/v/v_ownership",
+    "production_ownership_shared": "passed: all production bodies compiled with -ownership -nocache -W -gc none -enable-globals -cc gcc -no-parallel -no-skip-unused -shared",
+    "behavior": "All12 focused groups passed normally and under AddressSanitizer plus UndefinedBehaviorSanitizer.",
+    "address_sanitizer": "passed",
+    "undefined_behavior_sanitizer": "passed",
+    "leak_detection": false,
+    "native_owner_counts": "passed: each native client, pending send, response/stream body and native error cause releases exactly once across success, builder/send/read failures, cancellation and abandoned streams.",
+    "shared_owner_counts": "passed: consuming request conversions retain one real Arc owner; cloned synthetic compaction events share the source Arc; weak upgrades fail after the final captured/event owner is dropped.",
+    "cleanup_diagnostics": "No double string.free(), sanitizer or undefined-behavior diagnostic occurs in the final passing logs.",
+    "source_audit": "passed:17 production functions and25 exact comment tokens in lines1\u20131107.",
+    "ownership_representation": "Explicit lifetime-bound async input borrows; request payload moves; actual Arc/Weak compaction data; zero-or-one owned slots and pop extraction; concrete Drop boundaries for recursive boxed errors and implicit task/client cleanup.",
+    "source_hashes_unchanged": true,
+    "proof": "build/tmp_openairesponses5/final_validation.json",
+    "steps": [
+      {
+        "name": "production",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-no-skip-unused",
+          "-shared",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "build/tmp_openairesponses5/libopenairesponses.so",
+          "openairesponses"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_openairesponses5"
+        },
+        "exit_code": 0,
+        "log": "build/tmp_openairesponses5/production_compile.log",
+        "passed": true
+      },
+      {
+        "name": "normal_compile",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "build/tmp_openairesponses5/behavior",
+          "openairesponses/behavior_test.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_openairesponses5"
+        },
+        "exit_code": 0,
+        "log": "build/tmp_openairesponses5/behavior_compile.log",
+        "passed": true
+      },
+      {
+        "name": "normal_run",
+        "command": [
+          "build/tmp_openairesponses5/behavior"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_openairesponses5"
+        },
+        "exit_code": 0,
+        "log": "build/tmp_openairesponses5/behavior_run.log",
+        "passed": true,
+        "executed_groups": 12
+      },
+      {
+        "name": "asan_compile",
+        "command": [
+          "/workspace/scratch/9a8e74b0ef5c/zed.v/build/toolchain/v/v_ownership",
+          "-ownership",
+          "-nocache",
+          "-W",
+          "-gc",
+          "none",
+          "-enable-globals",
+          "-cc",
+          "gcc",
+          "-no-parallel",
+          "-g",
+          "-cflags",
+          "-fsanitize=address,undefined -fno-omit-frame-pointer",
+          "-ldflags",
+          "-fsanitize=address,undefined",
+          "-path",
+          "/workspace/scratch/9a8e74b0ef5c/zed.v|@vlib|@vmodules",
+          "-o",
+          "build/tmp_openairesponses5/behavior_asan",
+          "openairesponses/behavior_test.v"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_openairesponses5"
+        },
+        "exit_code": 0,
+        "log": "build/tmp_openairesponses5/asan_compile.log",
+        "passed": true
+      },
+      {
+        "name": "asan_run",
+        "command": [
+          "build/tmp_openairesponses5/behavior_asan"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_openairesponses5",
+          "ASAN_OPTIONS": "detect_leaks=0",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "exit_code": 0,
+        "log": "build/tmp_openairesponses5/asan_run.log",
+        "passed": true,
+        "executed_groups": 12
+      },
+      {
+        "name": "source_audit",
+        "command": [
+          "python3",
+          "scripts/audit_top400_batch1.py",
+          "../zed-upstream",
+          "--module",
+          "openairesponses"
+        ],
+        "environment": {
+          "TMPDIR": "/workspace/scratch/9a8e74b0ef5c/zed.v/build/tmp_openairesponses5"
+        },
+        "exit_code": 0,
+        "log": "build/tmp_openairesponses5/audit.log",
+        "passed": true
+      }
+    ],
+    "resolved_validation_findings": [
+      "Temporary optional string wrappers now transfer strings with pop from owned slots, preserving moves rather than returning partially extracted fields.",
+      "The native error fixture exposed a recursive interface cleanup omission; a concrete SendFailure Drop boundary destroys its actual cause vector.",
+      "Retained diagnostics clone the borrowed IError message so the diagnostic and error cause do not share string ownership.",
+      "The exact-number JsonValue adapter is local: full no-skip compilation no longer traverses a legacy chatcompletion optional-array C generation failure. No compiler or unrelated module was changed."
+    ]
+  },
+  "validated_files_sha256": {
+    "openairesponses/adapters.v": "d2a509a345032be30b2d455d449604862f5d64e20cbae74861ed394fe2f9890b",
+    "openairesponses/behavior_test.v": "b2fcad1fb008e9868a7a505689cb2bef3e45082fc289b7365609957f0b877a4e",
+    "openairesponses/decode_input.v": "4f5a4a8ecb2aa01721c527c84afa075c62ea9c3b24bf9f875c98a7ec7c5f235f",
+    "openairesponses/decode_response.v": "7e4a33713fa424ef33c4fad296ef96bb95ed4f9e44a6a6631e41e0feeb5a694c",
+    "openairesponses/events.v": "2a0d75ea4e3ab265e1061fc1f90edb4dd1d251a27038e49136a9ae1a7d3dbffd",
+    "openairesponses/input.v": "a7a1002942790f502c2151c482b03f4e451787c869797beb78d4eaffbd9d3076",
+    "openairesponses/json.v": "ac434ad340537522a5dc8315c2045dcd9d75b0b2daf1f7b0cb3aa70320bdc433",
+    "openairesponses/json_value.v": "73bb7009921faad8de2f7c47f094c5ea4db46325c5bc0ef2c9fa6fd92b3144e4",
+    "openairesponses/ownership.v": "65c735020cb52742d2b3956af476d85bcc40e3ab4a28ce1306ceb951d1ee0546",
+    "openairesponses/serialize.v": "162a7922fffe4dd31530bc999be1f6a120279a8549c4596721ad2bf469d45310",
+    "openairesponses/source_comments.v": "d36077f54defb6f8fd4689b2be9a3546fccc6519528b2eee8d451af9476f2fdd",
+    "openairesponses/transport.v": "0867505112051b11eed9a6e5fd722ba8403b7df62d9f4d8656e9fb658264fc85",
+    "openairesponses/types.v": "b6a01eee4178409de76d3979bd6c21fab31df3847e7435f454ba113490faff1e",
+    "docs/openairesponses_adapters.md": "2234adda46ad9eb8010ca886f3e9a80589839d064c5433da58f2c500f35456b4"
+  }
+}
