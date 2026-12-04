@@ -1,0 +1,24 @@
+# Third ten-file ownership batch after rank 150
+
+Status: translation and ownership validation in progress. All ten selected
+sources were absent from the completed-source ledger at main revision
+`76d1344c366f5e48d50cd64b6773c304f3f9264c`. Ranks1–150 are excluded.
+
+Pinned Zed source: `1ee5d079e0c70319134f3579db345be210b808bb`. New builds use
+current unmodified upstream V with ownership enabled; this selection record
+does not claim completed implementation or passing validation.
+
+| Rank | Rust source | V module |
+| ---: | --- | --- |
+| 157 | `crates/sum_tree/src/sum_tree.rs` | `sumtree` |
+| 160 | `crates/project/src/context_server_store.rs` | `contextserverstore` |
+| 162 | `crates/gpui_windows/src/direct_write.rs` | `directwrite` |
+| 166 | `crates/debugger_ui/src/session/running.rs` | `debuggerrunning` |
+| 168 | `crates/picker/src/picker.rs` | `picker` |
+| 176 | `crates/project/src/buffer_store.rs` | `bufferstore` |
+| 182 | `crates/gpui_apple/src/metal_renderer.rs` | `metalrenderer` |
+| 187 | `crates/call/src/call_impl/room.rs` | `callroom` |
+| 189 | `crates/gpui_windows/src/events.rs` | `windowsevents` |
+| 191 | `crates/vim/src/state.rs` | `vimstate` |
+
+Concurrent reservation bfc8a80 included rank165, so it was replaced with unreserved rank157 before implementation.
