@@ -65,10 +65,10 @@ runtime owner dies; unavailable instances share their owned error text through
 an Arc. All concrete Arc generic arguments are module qualified for combined
 module compilation on current upstream V.
 
-Eight behavior cases exercise semver/discovery errors, cutoff/requirement
+Nine behavior cases exercise semver/discovery errors, cutoff/requirement
 selection, command/proxy/environment construction, package executables,
 installation revalidation, retry versus unsuccessful-exit behavior, watched
-options/cache invalidation, and exact nested HTTP Arc release. Validation uses
+options/cache invalidation, exact nested HTTP Arc release, and Rust-compatible lossy UTF-8 replacement. Validation uses
 unmodified V 0.5.2 at `ec332e490be962418b1a9fabb43b1f763f8171a1` with
 `-ownership -nocache -no-parallel -W`; the manifest records the full production
 and AddressSanitizer commands and outcomes.

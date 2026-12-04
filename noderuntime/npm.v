@@ -3,7 +3,6 @@ module noderuntime
 import json2
 import encoding.utf8
 
-fn lossy_utf8(bytes &[]u8) string { return bytes.bytestr().runes().string() }
 fn unicode_trim(text &string) string {
 	runes := text.runes()
 	mut first := 0; mut last := runes.len

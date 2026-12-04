@@ -194,3 +194,14 @@ fn test_runtime_clones_release_the_owned_state_and_http_lease() {
 }
 
 fn (host &TestHost) current_options() OptionsValue { return OptionsValue{value: if value := host.options { value.clone() } else { none }} }
+
+fn test_lossy_utf8_uses_rust_maximal_invalid_prefixes() {
+	truncated := [u8(0xe2), 0x82]
+	overlong := [u8(0xf0), 0x80, 0x80, 0x80]
+	interrupted := [u8(0xe2), 0x82, `a`]
+	valid := 'β🙂'.bytes()
+	assert lossy_utf8(&truncated) == '�'
+	assert lossy_utf8(&overlong) == '����'
+	assert lossy_utf8(&interrupted) == '�a'
+	assert lossy_utf8(&valid) == 'β🙂'
+}

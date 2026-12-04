@@ -835,21 +835,29 @@
     "private_tmpdir": "build/tmp_languages2",
     "production_command": "TMPDIR=$PWD/build/tmp_languages2 build/toolchain/v/v_ownership -ownership -nocache -no-parallel -W -no-skip-unused -shared -o build/noderuntime.so noderuntime",
     "production_passed": true,
-    "behavior_cases": 8,
+    "behavior_cases": 9,
     "behavior_command": "TMPDIR=$PWD/build/tmp_languages2 build/toolchain/v/v_ownership -ownership -nocache -no-parallel -W -o build/noderuntime_behavior noderuntime/behavior_test.v && build/noderuntime_behavior",
     "asan_command": "TMPDIR=$PWD/build/tmp_languages2 build/toolchain/v/v_ownership -ownership -nocache -no-parallel -W -gc none -cc gcc -g -cflags '-fsanitize=address -fno-omit-frame-pointer' -ldflags '-fsanitize=address' -o build/noderuntime_asan noderuntime/behavior_test.v && ASAN_OPTIONS=detect_leaks=0 build/noderuntime_asan",
     "asan_passed": true,
-    "ownership_notes": "Ordinary owned Arc cell payload; private lifetime guard with explicit idempotent Drop. Exact nested HTTP Arc count regression 1 -> 2 -> 2 -> 1. Flat optional PATH bindings avoid duplicated guard cleanup in current upstream C output."
+    "ownership_notes": "Ordinary owned Arc cell payload; private lifetime guard with explicit idempotent Drop. Exact nested HTTP Arc count regression 1 -> 2 -> 2 -> 1. Flat optional PATH bindings avoid duplicated guard cleanup in current upstream C output.",
+    "behavior_passed": true,
+    "utf8_lossy_regressions": [
+      "truncated e2 82 is one replacement",
+      "overlong f0 80 80 80 is four replacements",
+      "interrupted valid prefix",
+      "valid multibyte and astral characters"
+    ]
   },
   "validated_files_sha256": {
-    "noderuntime/behavior_test.v": "ac6548880905bea28de1ab0f7d3eedb214f206fce5add3cb9809706794cd8318",
+    "noderuntime/behavior_test.v": "13649f52f50db7f6f994887f3bac974dd0a9ec791ec2beae57a376459662f0db",
     "noderuntime/missing_host.v": "09851d8b58e11e12d44cf2ad32832b0995e00cf5d02425d52e86d0eb566e9110",
     "noderuntime/node_runtime.v": "410704fa55e417d244a8dc416e66910a6a81cbad53e1e8bc33e47c2882f97da7",
-    "noderuntime/npm.v": "b4702f032ce3a9dedb935b4607b125034afbde21baa89f8ac94e234ae1781a41",
+    "noderuntime/npm.v": "c4495ff1da8f87758c1c0bfababd42919aaf5b89f42071dcec235720c47b4896",
     "noderuntime/ownership.v": "572e2b213811b6acb59b4a6242144230071b2b481259bc5d0841b3d6a9215a03",
     "noderuntime/runtime.v": "d6f4d10fe07bb2764a89df6c0b25c91ecfe2cf334d8598bae92677a6f754b29d",
     "noderuntime/source_comments.v": "d7f8bbb4c39da1fcc1a64d5340b182cebab1463d5920eb9f472b78f65c3b4c0e",
     "noderuntime/types.v": "0922f5119cb5fe75e9a7133499dd85cdd9c60ac8da501c661c948926996a1d3f",
+    "noderuntime/utf8.v": "383a209a72fe47d1b792ed95f3a3812747b30055314f513e5a33c205ba931342",
     "noderuntime/version.v": "b1a5a76fb8b00b339a5e0ae68e2d3be241bb5f9709ef944a75cc1e1e52f84bef"
   }
 }

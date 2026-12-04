@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import textwrap
 
 from source_inventory import inventory
 
@@ -71,6 +72,16 @@ def audit(source_root: Path, chosen: set[str]) -> dict:
         for line, comment in comments:
             for text in comment.splitlines():
                 assert text.strip() in corpus, (module, "missing translated comment", line, text)
+        if module == "pullexamples":
+            rust = raw.decode()
+            assert len(spec["sql_statements"]) == 6
+            for kind, sql_record in spec["sql_statements"].items():
+                start = rust.index(f"pub async fn fetch_{kind}_examples_after")
+                match = re.search(r'let statement = indoc! \{r#"(.*?)"#\};', rust[start:], re.S)
+                expected_sql = textwrap.dedent(match[1]).lstrip("\n")
+                actual_sql = (ROOT / sql_record["file"]).read_text()
+                assert actual_sql == expected_sql, (module, "SQL changed", kind)
+                assert hashlib.sha256(actual_sql.encode()).hexdigest() == sql_record["sha256"]
         results.append({
             "rank": rank, "module": module, "source_path": spec["source_path"],
             "source_blob": blob, "production_functions": len(entries),
