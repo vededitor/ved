@@ -118,12 +118,20 @@ def record(path):
     for match in re.finditer(r'\basync\s+(?:move\s+)?\{',masked):
         line=line_at(match.start());f=owner(line)
         asyncs.append({'source_line':line,'status':'translated','ownership':OWNERSHIP,**targets(MAP[f['source_line']])})
+    async_closures=[]
+    for match in re.finditer(r'\basync\s+(?:move\s+)?\|',masked):
+        line=line_at(match.start())
+        matches=[closure for closure in closures if closure['source_line']==line]
+        assert len(matches)==1,(line,matches)
+        async_closures.append(dict(matches[0]))
+    assert [entry['source_line'] for entry in async_closures]==[140,334,1175,1354,1820,1999,2016,2082,2266]
+    assert not re.search(r'\basync\s+fn\b',masked)
     derives=[]
     for match in re.finditer(r'#\[derive\(([^]]*)\)\]',masked):
         line=line_at(match.start());rust_owner,symbols,adaptation=DERIVES[line]
         derives.append({'source_line':line,'rust_owner':rust_owner,'rust_derives':[name.strip() for name in match[1].split(',')],'status':'translated','adaptation':adaptation,**targets(symbols)})
     assert [entry['source_line'] for entry in derives]==list(DERIVES)
-    write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':'filefinder','functions':functions,'macros':macros,'closures':closures,'async_blocks':asyncs,'derives':derives,'ownership_adaptations':{'mode':'unmodified V -ownership','contracts':OWNERSHIP,'external_services':'NativeApi isolates Project/Workspace/GPUI/fuzzy_nucleo/ChannelStore/filesystem/Unicode services. MissingNativeApi reports missing runtime operations; source control flow lives in this module. RenderedMatch and FinderRender own exact render decisions for a GPUI renderer.'}})
+    write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':'filefinder','functions':functions,'macros':macros,'closures':closures,'async_blocks':asyncs,'async_closures':async_closures,'async_functions':[],'derives':derives,'ownership_adaptations':{'mode':'unmodified V -ownership','contracts':OWNERSHIP,'external_services':'NativeApi isolates Project/Workspace/GPUI/fuzzy_nucleo/ChannelStore/filesystem/Unicode services. MissingNativeApi reports missing runtime operations; source control flow lives in this module. RenderedMatch and FinderRender own exact render decisions for a GPUI renderer.'}})
     for target in (ROOT/'filefinder').glob('*.v'):
         if target.name=='source_comments.v':continue
         value=re.sub(r'^// BEGIN file_finder adapted L\d+\n.*?^// END file_finder adapted\n','',target.read_text(),flags=re.M|re.S)
@@ -159,9 +167,9 @@ def record(path):
         comments.append({'source_line':line,'text':c['text'],'marker':marker,'v_file':'filefinder/source_comments.v','translated_v_file':filename,'translated_comment':adapted,'implementation_symbols':[symbol]})
     (ROOT/'filefinder/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
     write('comment_preservation',{'source':SOURCE,'comments':comments})
-    write('upstream',{'rank':103,'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}','git_blob':BLOB,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'lines':raw.count(b'\n'),'production_bytes':inv['production_bytes'],'production_sections':inv['production_sections'],'production_functions':86,'interface_declarations':0,'production_comments':83,'production_macros':len(macros),'production_derives':len(derives),'closures':len(closures),'separate_async_blocks':len(asyncs),'excluded_test_helpers':0,'excluded_inline_test_modules':[],'excluded_test_modules':['crates/file_finder/src/file_finder_tests.rs','crates/file_finder/src/multi_select_tests.rs'],'license':'GPL-3.0-or-later','license_source':'crates/file_finder/Cargo.toml','helper_dependencies':['existing utilpaths module: std::path components','settings_content/src/settings_content.rs: ModalWidthContent::to_pixels conversion, same pinned revision']})
+    write('upstream',{'rank':103,'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}','git_blob':BLOB,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'lines':raw.count(b'\n'),'production_bytes':inv['production_bytes'],'production_sections':inv['production_sections'],'production_functions':86,'interface_declarations':0,'production_comments':83,'production_macros':len(macros),'production_derives':len(derives),'closures':len(closures),'separate_async_blocks':len(asyncs),'async_closures':len(async_closures),'async_functions':0,'excluded_test_helpers':0,'excluded_inline_test_modules':[],'excluded_test_modules':['crates/file_finder/src/file_finder_tests.rs','crates/file_finder/src/multi_select_tests.rs'],'license':'GPL-3.0-or-later','license_source':'crates/file_finder/Cargo.toml','helper_dependencies':['existing utilpaths module: std::path components','settings_content/src/settings_content.rs: ModalWidthContent::to_pixels conversion, same pinned revision']})
     assert check('filefinder','file_finder_translation_map.json','file_finder_source_inventory.json',86)
-    print(f'Recorded rank 103: 86 functions, 83 comments, {len(macros)} macros, {len(closures)} closures, {len(derives)} derives, {len(asyncs)} async blocks.')
+    print(f'Recorded rank 103: 86 functions, 83 comments, {len(macros)} macros, {len(closures)} closures, {len(derives)} derives, {len(asyncs)} async blocks, {len(async_closures)} async closures, 0 async functions.')
 
 if __name__=='__main__':
     if len(sys.argv)!=2:raise SystemExit('usage: record_file_finder_translation.py /path/to/file_finder.rs')

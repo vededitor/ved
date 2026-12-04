@@ -1,0 +1,8 @@
+import editoreditprediction as prediction
+fn consume(editor prediction.Editor) { println(editor.selection_count) }
+fn main() {
+ editor := prediction.new_editor(prediction.MultiBufferSnapshot{}, prediction.NativeResource{})
+ loan := &editor
+ consume(editor) // expected ownership error
+ println(loan.selection_count)
+}

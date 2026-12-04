@@ -74,8 +74,18 @@ def record(path):
   symbols=mapping_for_line(line)
   if line==1291:symbols=['add_operation','replace_operation','remove_operation','snapshot_update_target','KeybindUpdateOperation.clone','clone_update_operation']
   derives.append({'source_line':line,'rust_derives':[trait.strip() for trait in m[1].split(',')],'status':'translated','adaptation':DERIVE_ADAPTATIONS[line],**targets(symbols)})
+ async_functions=[]
+ for m in re.finditer(r'\basync\s+fn\s+(\w+)',masked):
+  line=line_at(m.start())
+  matches=[function for function in functions if function['source_line']==line]
+  assert len(matches)==1,(line,matches)
+  row=dict(matches[0]);row['ownership']=OWNERSHIP
+  assert row['rust_name']==m[1]
+  async_functions.append(row)
+ assert [entry['source_line'] for entry in async_functions]==[871]
+ assert not re.search(r'\basync\s+(?:move\s+)?(?:\{|\|)',masked)
  write('source_inventory',inv)
- write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':'keymapfile','functions':functions,'macros':macros,'closures':closures,'derives':derives,'async_blocks':[],'ownership_adaptations':OWNERSHIP,'integration_boundaries':['GPUI action building, validation and keybinding/keystroke/predicate platform semantics','SettingsAssets and filesystem loading','settings_json comment-preserving replace/append primitives','settings_content ActionName schema generation; registered action schemas include resolved definition data']})
+ write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':'keymapfile','functions':functions,'macros':macros,'closures':closures,'derives':derives,'async_blocks':[],'async_closures':[],'async_functions':async_functions,'ownership_adaptations':OWNERSHIP,'integration_boundaries':['GPUI action building, validation and keybinding/keystroke/predicate platform semantics','SettingsAssets and filesystem loading','settings_json comment-preserving replace/append primitives','settings_content ActionName schema generation; registered action schemas include resolved definition data']})
  for file in (ROOT/'keymapfile').glob('*.v'):
   if file.name=='source_comments.v':continue
   text=re.sub(r'^// BEGIN keymap_file adapted L\d+\n.*?^// END keymap_file adapted\n','',file.read_text(),flags=re.M|re.S)
@@ -102,7 +112,7 @@ def record(path):
   comments.append({'source_line':line,'text':c['text'],'marker':marker,'v_file':'keymapfile/source_comments.v','translated_v_file':filename,'translated_comment':adapted,'implementation_symbols':[symbol]})
  (ROOT/'keymapfile/source_comments.v').write_text('\n'.join(ledger).rstrip()+'\n')
  write('comment_preservation',{'source':SOURCE,'comments':comments})
- write('upstream',{'rank':104,'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}','git_blob':blob,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'lines':raw.count(b'\n'),'production_bytes':inv['production_bytes'],'production_sections':inv['production_sections'],'production_functions':54,'interface_declarations':2,'production_comments':98,'production_macros':len(macros),'closures':len(closures),'derives':len(derives),'excluded_test_helpers':2,'excluded_inline_test_modules':inv['excluded_inline_test_modules'],'license':'GPL-3.0-or-later','license_source':'crates/settings/Cargo.toml'})
+ write('upstream',{'rank':104,'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}','git_blob':blob,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'lines':raw.count(b'\n'),'production_bytes':inv['production_bytes'],'production_sections':inv['production_sections'],'production_functions':54,'interface_declarations':2,'production_comments':98,'production_macros':len(macros),'closures':len(closures),'derives':len(derives),'separate_async_blocks':0,'async_closures':0,'async_functions':len(async_functions),'excluded_test_helpers':2,'excluded_inline_test_modules':inv['excluded_inline_test_modules'],'license':'GPL-3.0-or-later','license_source':'crates/settings/Cargo.toml'})
  assert check('keymapfile','keymap_file_translation_map.json','keymap_file_source_inventory.json',56)
- print(f'Rank104: 54 function bodies, 2 interface declarations, 98 comments, {len(macros)} macros, {len(closures)} closures and {len(derives)} derives recorded.')
+ print(f'Rank104: 54 function bodies, 2 interface declarations, 98 comments, {len(macros)} macros, {len(closures)} closures, {len(derives)} derives, 0 async blocks, 0 async closures and {len(async_functions)} async function recorded.')
 if __name__=='__main__':record(Path(sys.argv[1]))

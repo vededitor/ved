@@ -1,0 +1,12 @@
+module main
+import editoreditprediction as prediction
+fn build_tree() prediction.RenderNode {
+	return prediction.RenderNode{text: 'parent'.to_owned(), children: [prediction.RenderNode{text: 'child'.to_owned()}]}
+}
+fn main() {
+	original := build_tree()
+	cloned := original.clone()
+	moved := original
+	assert moved.text == 'parent' && moved.children[0].text == 'child'
+	assert cloned.text == 'parent' && cloned.children[0].text == 'child'
+}

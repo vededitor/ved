@@ -1,0 +1,122 @@
+{
+  "module": "editoreditprediction",
+  "rank": 106,
+  "date": "2026-12-04",
+  "compiler": "/workspace/scratch/dabdcefc2137/zed-publish/build/toolchain/v/v",
+  "compiler_version": "V 0.5.2 bd8add2",
+  "compiler_revision": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+  "compiler_unmodified": true,
+  "compiler_refreshed_with": "bash scripts/update_v.sh (root refreshed managed checkout before final validation)",
+  "flags": [
+    "-nocache",
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-no-parallel",
+    "-no-skip-unused"
+  ],
+  "shared_all_declarations": {
+    "passed": true,
+    "extra_flags": [
+      "-shared"
+    ],
+    "output": "build/editor_edit_prediction/libeditoreditprediction.so"
+  },
+  "behavior": {
+    "passed": true,
+    "group_count": 24,
+    "suites": {
+      "core": [
+        "test_core_styles_and_mapped_highlight_input",
+        "test_core_unicode_partial_text_and_inclusive_line",
+        "test_core_keybind_precedence_fallback_and_modifier_gating",
+        "test_core_settings_and_refresh_gates",
+        "test_core_visibility_inlays_diff_jump_and_invalid_mapping",
+        "test_core_far_jump_and_inclusive_invalidation_bounds",
+        "test_core_ime_selection_and_menu_precedence",
+        "test_core_stale_shared_payload_lifecycle",
+        "test_core_partial_acceptance_unicode_and_fallback",
+        "test_core_full_acceptance_tracks_anchor_and_records_transaction",
+        "test_core_jump_preview_restore_and_partial_selection_rules",
+        "test_core_cursor_preview_multiline_and_single_deletion",
+        "test_core_pending_task_owns_workspace_and_releases_on_cancel_or_completion",
+        "test_core_subscription_weak_target_and_provider_owner_cleanup",
+        "test_core_native_snapshot_and_settings_owners_release_once",
+        "test_core_native_filename_and_debug_path_adapters"
+      ],
+      "render": [
+        "test_render_edit_classification_and_fallback_utf8",
+        "test_render_first_line_unicode_whitespace_and_highlight_ranges",
+        "test_render_keybindings_missing_actions_and_provider_icons",
+        "test_render_cursor_compact_loading_stale_and_preview",
+        "test_render_modifier_and_eager_geometry",
+        "test_render_diff_placement_mask_and_no_fit",
+        "test_render_main_dispatch_and_external_jump",
+        "test_render_tree_retains_native_style_after_source_scope"
+      ]
+    }
+  },
+  "ownership": {
+    "passed": true,
+    "negative_fixtures": 7,
+    "positive_controls": 2,
+    "exact_source_line_diagnostics": true,
+    "record": "docs/editor_edit_prediction_ownership_validation.json"
+  },
+  "address_sanitizer": {
+    "passed": true,
+    "behavior_groups": 24,
+    "cflags": "-pipe -fsanitize=address -fno-omit-frame-pointer",
+    "ldflags": "-fsanitize=address",
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    "runtime_double_free_diagnostic_checked": true,
+    "resource_lifetimes_independently_asserted": [
+      "shared prediction text active/stale/cleared transitions",
+      "provider snapshots retained across editor scope",
+      "weak observer target expires and provider Arc releases",
+      "pending open task workspace/native future cancellation and completion",
+      "native buffer/settings snapshot owners release exactly once",
+      "deferred render tree retains and finally releases native style owners"
+    ]
+  },
+  "source_audit": {
+    "passed": true,
+    "production_bodies": 60,
+    "excluded_test_helpers": 1,
+    "comments": 26,
+    "macros": 15,
+    "closures": 89,
+    "derives": 2,
+    "async_blocks": 0,
+    "async_closures": 1
+  },
+  "commands": [
+    "V_COMPILER=/workspace/scratch/dabdcefc2137/zed-publish/build/toolchain/v/v bash scripts/test_editor_edit_prediction.sh",
+    "V_COMPILER=/workspace/scratch/dabdcefc2137/zed-publish/build/toolchain/v/v bash scripts/sanitize_editor_edit_prediction.sh",
+    "python3 scripts/audit_ranks_102_106.py ../zed-source --module editoreditprediction"
+  ],
+  "toolchain_adaptations": [
+    "Supported -nocache reparses sources because the stock warm module cache serialized Arc.get named-lifetime method without its closing brace in arc.vh; ownership remains enabled.",
+    "Owning callback results are consumed by free helpers; fresh ?Arc provider result and or-unwrapped positions avoid observed cleanup-inference gaps without compiler changes."
+  ],
+  "source_sha256": {
+    "editoreditprediction/acceptance.v": "55a15b9378e76efb30a0f5b5e438f4e6abd6b43247ae8898003bac05c2ae367c",
+    "editoreditprediction/adapters.v": "5e614abb803d0aeec46b8d89c71fd15be6724a46a4f762e3bcce787e36fdf0a2",
+    "editoreditprediction/core_test.v": "227966fe88ee69e428773e452054a9354b9c87a0862db863e483166b8d9bde11",
+    "editoreditprediction/keybind.v": "70bb58165ffaa68932384191b68d71012f48e2ef3f51add4a76b35fecc590986",
+    "editoreditprediction/render.v": "cb772629ad18a5360c7276eaaae32dd98412c8400f4bb6b8cf8f28a3a3d91892",
+    "editoreditprediction/render_test.v": "87ff2cec8e485370b09327ca3634198fd21ac13d3cf57fd1d4b92bec47c105e9",
+    "editoreditprediction/source_comments.v": "c9e4f477a44e7d82f55193394ddf2e1b8677f48544b99ae3274ab17c8267ee1b",
+    "editoreditprediction/state.v": "a58e2e6a839034a5832212687152972125bd753fe937071ba8a37b7cb178274a",
+    "editoreditprediction/tasks.v": "aa9ea6607f558477ccff6d412007e0c3934bda2ed58b996f0befb985bcd98c36",
+    "editoreditprediction/types.v": "6181a869bed248779e892b8a86b7254eda033e453441d5b7fb164887146d611b",
+    "editoreditprediction/visibility.v": "5f5b604a1989506246c51b660ab03f54a97f2b15941880e93e8f1c88ad65cc26"
+  }
+}

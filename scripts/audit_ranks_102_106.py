@@ -17,7 +17,7 @@ def record(stem,suffix): return json.loads((ROOT/'docs'/f'{stem}_{suffix}.json')
 def audit(source_root,selected=None):
  selected=selected or [p[1] for p in PORTS if (ROOT/p[1]).is_dir()]
  assert selected,'No rank 102–106 port is present'
- ranking=(ROOT/'top 200.txt').read_text(); totals={'bodies':0,'declarations':0,'comments':0}
+ ranking=(ROOT/'top 200.txt').read_text(); totals={key:0 for key in ('bodies','declarations','comments','macros','closures','derives','async_blocks','async_closures','async_functions')}
  for rank,module,stem,relative,blob,bodies,traits,comments in PORTS:
   if module not in selected: continue
   path=source_root/relative;raw=path.read_bytes()
@@ -40,7 +40,7 @@ def audit(source_root,selected=None):
   assert check(module,stem+'_translation_map.json',stem+'_source_inventory.json',bodies+traits)
   mapping=record(stem,'translation_map');declared=declarations(module)
   assert (mapping['commit'],mapping['source'],mapping['module'])==(COMMIT,relative,module)
-  for group in ('functions','macros','closures','async_blocks'):
+  for group in ('functions','macros','closures','async_blocks','async_closures','async_functions'):
    for entry in mapping.get(group,[]):
     if entry.get('status')=='excluded_test':
      assert group=='functions' and any(f['source_line']==entry['source_line'] and f['test_only'] for f in actual['functions'])
@@ -64,6 +64,12 @@ def audit(source_root,selected=None):
   assert all(d.get('adaptation') or d.get('v_symbols') for d in mapping.get('derives',[]))
   asyncs=[line_at(m.start()) for m in re.finditer(r'\basync\s+(?:move\s+)?\{',masked)]
   assert asyncs==[a['source_line'] for a in mapping.get('async_blocks',[])],(module,'async coverage')
+  async_closures=[line_at(m.start()) for m in re.finditer(r'\basync\s+(?:move\s+)?(?=\|)',masked)]
+  assert async_closures==[a['source_line'] for a in mapping.get('async_closures',[])],(module,'async closure coverage')
+  async_functions=[line_at(m.start()) for m in re.finditer(r'\basync\s+fn\b',masked)]
+  assert async_functions==[a['source_line'] for a in mapping.get('async_functions',[])],(module,'async function coverage')
+  for group in ('async_blocks','async_closures','async_functions'):
+   assert all(entry.get('ownership') or entry.get('adaptation') for entry in mapping.get(group,[])),(module,group,'ownership adaptation missing')
   ledger=record(stem,'comment_preservation')
   assert [(c['line'],c['text']) for c in actual['comments']]==[(c['source_line'],c['text']) for c in ledger['comments']]
   for c in ledger['comments']:
@@ -72,7 +78,8 @@ def audit(source_root,selected=None):
    assert c['translated_v_file']!=c['v_file'] and c['translated_comment'] in (ROOT/c['translated_v_file']).read_text(),(module,c['marker'],'adapted comment')
    assert all(s in declared for s in c['implementation_symbols'])
   totals['bodies']+=bodies;totals['declarations']+=traits;totals['comments']+=comments
-  print(f'rank {rank}: {bodies} bodies, {traits} declarations, {comments} comments, {len(macros)} macros, {len(closures)} closures, {len(derives)} derives, {len(asyncs)} async blocks')
+  for key,items in (('macros',macros),('closures',closures),('derives',derives),('async_blocks',asyncs),('async_closures',async_closures),('async_functions',async_functions)):totals[key]+=len(items)
+  print(f'rank {rank}: {bodies} bodies, {traits} declarations, {comments} comments, {len(macros)} macros, {len(closures)} closures, {len(derives)} derives, {len(asyncs)} async blocks, {len(async_closures)} async closures, {len(async_functions)} async functions')
  return totals
 if __name__=='__main__':
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('source_root',type=Path)

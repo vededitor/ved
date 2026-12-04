@@ -1,0 +1,7 @@
+import editoreditprediction as prediction
+fn consume(editor prediction.Editor) { assert editor.settings.enabled == false }
+fn main() {
+ editor := prediction.new_editor(prediction.MultiBufferSnapshot{}, prediction.NativeResource{})
+ consume(editor)
+ println(editor.settings.enabled) // expected ownership error
+}

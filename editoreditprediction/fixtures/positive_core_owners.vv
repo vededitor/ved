@@ -1,0 +1,24 @@
+import editoreditprediction as prediction
+import sync.arc
+fn retain_provider(owner &arc.Arc[prediction.Provider]) arc.Arc[prediction.Provider] {
+ mut editor := prediction.new_editor(prediction.MultiBufferSnapshot{}, prediction.NativeResource{})
+ editor.providers = [owner.clone()]
+ retained := editor.edit_prediction_provider() or { panic('missing provider') }
+ return retained
+}
+fn consume_prediction(state prediction.PredictionState) { assert state.completion.edits[0].text.get().clone() == 'owned text' }
+fn exercise_text(owner &arc.Arc[string]) {
+ state := prediction.PredictionState{completion: prediction.Prediction{edits: [prediction.Edit{text: owner.clone()}]}}
+ consume_prediction(state.clone())
+ assert state.completion.edits[0].text.get().clone() == 'owned text'
+}
+fn main() {
+ $if ownership ? {} $else { panic('ownership mode required') }
+ owner := arc.new(prediction.Provider{name: 'retained provider'.to_owned()})
+ retained := retain_provider(&owner)
+ assert owner.strong_count() == 2
+ assert retained.get().name == 'retained provider'
+ text := arc.new('owned text'.to_owned())
+ exercise_text(&text)
+ assert text.strong_count() == 1
+}

@@ -5,6 +5,10 @@
 bodies and the two validator trait declarations. The two test-support helpers and
 the inline test module are excluded. The source inventory, function map and
 original/adapted comment ledger account for all 98 production-prefix comments.
+The source map separately indexes the async `load_keymap_file` function at line
+871 and its existing `KeymapLoadTask`/`wait` implementation. It is included in the
+54 production bodies. There are no explicit async blocks or async closures in
+this source's production section.
 
 ## Executed logic
 

@@ -1,0 +1,304 @@
+{
+  "source": "crates/editor/src/edit_prediction.rs",
+  "comments": [
+    {
+      "source_line": 24,
+      "text": "// TODO could be a language::Anchor?",
+      "marker": "edit_prediction.rs:L24:C001",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/types.v",
+      "translated_comment": "TODO could be a the native buffer Anchor identity?",
+      "implementation_symbols": [
+        "Editor.accept_partial_edit_prediction"
+      ]
+    },
+    {
+      "source_line": 26,
+      "text": "/// Predicted cursor position as (anchor, offset_from_anchor).",
+      "marker": "edit_prediction.rs:L26:C002",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/types.v",
+      "translated_comment": "Predicted cursor position as (anchor, offset_from_anchor).",
+      "implementation_symbols": [
+        "Editor.accept_partial_edit_prediction"
+      ]
+    },
+    {
+      "source_line": 27,
+      "text": "/// The anchor is in multibuffer coordinates; after applying edits,",
+      "marker": "edit_prediction.rs:L27:C003",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/types.v",
+      "translated_comment": "The anchor is in multibuffer coordinates; after applying edits,",
+      "implementation_symbols": [
+        "Editor.accept_partial_edit_prediction"
+      ]
+    },
+    {
+      "source_line": 28,
+      "text": "/// resolve the anchor and add the offset to get the final cursor position.",
+      "marker": "edit_prediction.rs:L28:C004",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/types.v",
+      "translated_comment": "resolve the anchor and add the offset to get the final cursor position.",
+      "implementation_symbols": [
+        "Editor.accept_partial_edit_prediction"
+      ]
+    },
+    {
+      "source_line": 34,
+      "text": "/// Move to a specific location in the active editor",
+      "marker": "edit_prediction.rs:L34:C005",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/types.v",
+      "translated_comment": "Move to a specific location in the active editor",
+      "implementation_symbols": [
+        "Editor.accept_partial_edit_prediction"
+      ]
+    },
+    {
+      "source_line": 39,
+      "text": "/// Move to a specific location in a different editor (not the active one)",
+      "marker": "edit_prediction.rs:L39:C006",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/types.v",
+      "translated_comment": "Move to a specific location in a different editor (not the active one)",
+      "implementation_symbols": [
+        "Editor.accept_partial_edit_prediction"
+      ]
+    },
+    {
+      "source_line": 68,
+      "text": "/// Modifier is not pressed",
+      "marker": "edit_prediction.rs:L68:C007",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/types.v",
+      "translated_comment": "Inactive preview: the modifier is not pressed.",
+      "implementation_symbols": [
+        "PredictionPreview.released_too_fast"
+      ]
+    },
+    {
+      "source_line": 70,
+      "text": "/// Modifier pressed",
+      "marker": "edit_prediction.rs:L70:C008",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/types.v",
+      "translated_comment": "Active preview: the modifier is pressed.",
+      "implementation_symbols": [
+        "PredictionPreview.released_too_fast"
+      ]
+    },
+    {
+      "source_line": 400,
+      "text": "// Highlight and request scroll",
+      "marker": "edit_prediction.rs:L400:C009",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/acceptance.v",
+      "translated_comment": "Highlight and request scroll",
+      "implementation_symbols": [
+        "Editor.accept_partial_edit_prediction",
+        "accept_partial_impl",
+        "partial_insertion_text"
+      ]
+    },
+    {
+      "source_line": 449,
+      "text": "// Compute fallback cursor position BEFORE applying the edit,",
+      "marker": "edit_prediction.rs:L449:C010",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/acceptance.v",
+      "translated_comment": "Compute fallback cursor position BEFORE applying the edit,",
+      "implementation_symbols": [
+        "Editor.accept_partial_edit_prediction",
+        "accept_partial_impl",
+        "partial_insertion_text"
+      ]
+    },
+    {
+      "source_line": 450,
+      "text": "// so the anchor tracks through the edit correctly",
+      "marker": "edit_prediction.rs:L450:C011",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/acceptance.v",
+      "translated_comment": "so the anchor tracks through the edit correctly",
+      "implementation_symbols": [
+        "Editor.accept_partial_edit_prediction",
+        "accept_partial_impl",
+        "partial_insertion_text"
+      ]
+    },
+    {
+      "source_line": 467,
+      "text": "// Resolve cursor position after the edit is applied",
+      "marker": "edit_prediction.rs:L467:C012",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/acceptance.v",
+      "translated_comment": "Resolve cursor position after the edit is applied",
+      "implementation_symbols": [
+        "Editor.accept_partial_edit_prediction",
+        "accept_partial_impl",
+        "partial_insertion_text"
+      ]
+    },
+    {
+      "source_line": 469,
+      "text": "// The anchor tracks through the edit, then we add the offset",
+      "marker": "edit_prediction.rs:L469:C013",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/acceptance.v",
+      "translated_comment": "The anchor tracks through the edit, then we add the offset",
+      "implementation_symbols": [
+        "Editor.accept_partial_edit_prediction",
+        "accept_partial_impl",
+        "partial_insertion_text"
+      ]
+    },
+    {
+      "source_line": 609,
+      "text": "/// Returns true when we're displaying the edit prediction popover below the cursor",
+      "marker": "edit_prediction.rs:L609:C014",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/state.v",
+      "translated_comment": "Returns true when we're displaying the edit prediction popover below the cursor",
+      "implementation_symbols": [
+        "Editor.edit_prediction_visible_in_cursor_popover"
+      ]
+    },
+    {
+      "source_line": 610,
+      "text": "/// like we are not previewing and the LSP autocomplete menu is visible",
+      "marker": "edit_prediction.rs:L610:C015",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/state.v",
+      "translated_comment": "like we are not previewing and the LSP autocomplete menu is visible",
+      "implementation_symbols": [
+        "Editor.edit_prediction_visible_in_cursor_popover"
+      ]
+    },
+    {
+      "source_line": 611,
+      "text": "/// or we are in `when_holding_modifier` mode.",
+      "marker": "edit_prediction.rs:L611:C016",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/state.v",
+      "translated_comment": "or we are in `preview_requires_modifier` mode.",
+      "implementation_symbols": [
+        "Editor.edit_prediction_visible_in_cursor_popover"
+      ]
+    },
+    {
+      "source_line": 829,
+      "text": "// Check project-level disable_ai setting for the current buffer",
+      "marker": "edit_prediction.rs:L829:C017",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/visibility.v",
+      "translated_comment": "Check project-level disable_ai setting for the current buffer",
+      "implementation_symbols": [
+        "Editor.update_visible_edit_prediction",
+        "update_visible_impl"
+      ]
+    },
+    {
+      "source_line": 1267,
+      "text": "// TODO [zeta2] custom icon for external jump?",
+      "marker": "edit_prediction.rs:L1267:C018",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/render.v",
+      "translated_comment": "TODO [zeta2] custom icon for external jump?",
+      "implementation_symbols": [
+        "Editor.render_edit_prediction_cursor_popover",
+        "Editor.render_compact_cursor_popover",
+        "cursor_keycell"
+      ]
+    },
+    {
+      "source_line": 1999,
+      "text": "// Fallback for providers without edit_preview",
+      "marker": "edit_prediction.rs:L1999:C019",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/render.v",
+      "translated_comment": "Fallback for providers without edit_preview",
+      "implementation_symbols": [
+        "Editor.render_edit_prediction_diff_popover"
+      ]
+    },
+    {
+      "source_line": 2030,
+      "text": "// Workaround: For some reason, there's a gap if we don't do this",
+      "marker": "edit_prediction.rs:L2030:C020",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/render.v",
+      "translated_comment": "Workaround: For some reason, there's a gap if we don't do this",
+      "implementation_symbols": [
+        "Editor.render_edit_prediction_diff_popover"
+      ]
+    },
+    {
+      "source_line": 2112,
+      "text": "// Place the edit popover adjacent to the edit if there is a location",
+      "marker": "edit_prediction.rs:L2112:C021",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/render.v",
+      "translated_comment": "Place the edit popover adjacent to the edit if there is a location",
+      "implementation_symbols": [
+        "Editor.render_edit_prediction_diff_popover"
+      ]
+    },
+    {
+      "source_line": 2113,
+      "text": "// available that is onscreen and does not obscure the cursor. Otherwise,",
+      "marker": "edit_prediction.rs:L2113:C022",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/render.v",
+      "translated_comment": "available that is onscreen and does not obscure the cursor. Otherwise,",
+      "implementation_symbols": [
+        "Editor.render_edit_prediction_diff_popover"
+      ]
+    },
+    {
+      "source_line": 2114,
+      "text": "// place it adjacent to the cursor.",
+      "marker": "edit_prediction.rs:L2114:C023",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/render.v",
+      "translated_comment": "place it adjacent to the cursor.",
+      "implementation_symbols": [
+        "Editor.render_edit_prediction_diff_popover"
+      ]
+    },
+    {
+      "source_line": 2146,
+      "text": "// Do not return an element, since it will already be drawn due to defer_draw.",
+      "marker": "edit_prediction.rs:L2146:C024",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/render.v",
+      "translated_comment": "Return no popover because the consumed draw plan has already been scheduled by RenderHost.defer_draw.",
+      "implementation_symbols": [
+        "Editor.render_edit_prediction_diff_popover"
+      ]
+    },
+    {
+      "source_line": 2560,
+      "text": "// Fallback for providers that don't provide edit_preview (like Copilot)",
+      "marker": "edit_prediction.rs:L2560:C025",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/render.v",
+      "translated_comment": "Fallback for providers that don't provide edit_preview (like Copilot)",
+      "implementation_symbols": [
+        "edit_prediction_fallback_text"
+      ]
+    },
+    {
+      "source_line": 2561,
+      "text": "// Just show the raw edit text with basic styling",
+      "marker": "edit_prediction.rs:L2561:C026",
+      "v_file": "editoreditprediction/source_comments.v",
+      "translated_v_file": "editoreditprediction/render.v",
+      "translated_comment": "Just show the raw edit text with basic styling",
+      "implementation_symbols": [
+        "edit_prediction_fallback_text"
+      ]
+    }
+  ]
+}

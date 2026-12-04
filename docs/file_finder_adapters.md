@@ -4,8 +4,10 @@ This module translates all 86 production function bodies and all 83 production
 comments in `crates/file_finder/src/file_finder.rs` at
 `1ee5d079e0c70319134f3579db345be210b808bb`. The source has no inline test body;
 its two separate test modules are excluded. The function map also records the
-20 macro sites, 138 closure sites, seven derive sites and seven explicit async
-blocks. The derive ledger distinguishes generated cloning/defaults/diagnostic
+20 macro sites, 138 closure sites, seven derive sites, seven explicit async
+blocks and nine async closures. The async closures are also indexed separately
+with their existing owned task/capture mappings; they are included in the 138
+closure total. This source has no async function declaration. The derive ledger distinguishes generated cloning/defaults/diagnostic
 formatting, explicit equality and ordering, and unused private Rust traits.
 
 ## Local behavior

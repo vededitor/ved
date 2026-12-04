@@ -1,0 +1,8 @@
+import editoreditprediction as prediction
+import sync.arc
+fn main() {
+ text := arc.new('predicted text'.to_owned())
+ edit := prediction.Edit{text: text}
+ println(text.get()) // expected ownership error
+ println(edit.text.get())
+}

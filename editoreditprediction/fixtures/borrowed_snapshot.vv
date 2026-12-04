@@ -1,0 +1,8 @@
+import editoreditprediction as prediction
+fn consume(snapshot prediction.MultiBufferSnapshot) { println(snapshot.len) }
+fn main() {
+ snapshot := prediction.MultiBufferSnapshot{buffers: [prediction.BufferSnapshot{text: 'source'.to_owned()}]}
+ loan := &snapshot
+ consume(snapshot) // expected ownership error
+ println(loan.buffers[0].text)
+}

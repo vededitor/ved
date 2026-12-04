@@ -32,7 +32,10 @@ logic compile and run independently without pretending those dependencies are co
 
 ## Ownership
 
-Build with unmodified V `bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365` and `-ownership`.
+Validation used the latest unmodified upstream V at that time,
+`bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365`, with `-ownership`. For new builds,
+refresh the latest compiler with `bash scripts/update_v.sh` and use the resulting
+`build/toolchain/v/v`; the recorded revision is validation provenance, not a pin.
 Read operations borrow `&` parameters and mutation uses `mut`. Constructors consume their owning
 inputs. Inlay text, chunk slices, highlight arrays, and returned edit arrays have real V ownership.
 Immutable buffer/tree snapshots and renderer captures use `sync.arc.Arc`, not numeric reference

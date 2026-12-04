@@ -45,5 +45,16 @@
     "TMPDIR=/path/to/writable/tmp make local=1",
     "TMPDIR=/path/to/writable/tmp ./v -no-parallel -gc none -cc tcc -d ownership -o v_ownership cmd/v"
   ],
-  "scope": "Ranks 102\u2013106 only; rank 101 belongs to another session. Native integration operations remain typed adapter boundaries."
+  "scope": "Ranks 102\u2013106 only; rank 101 belongs to another session. Native integration operations remain typed adapter boundaries.",
+  "purpose": "Provenance of observed validation, not a compiler pin. New builds refresh the latest upstream V using scripts/update_v.sh.",
+  "latest_refresh": {
+    "script": "scripts/update_v.sh",
+    "source_commit": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+    "bootstrap_commit": "a78389c70c60a8640aae8f32d308cdb20e291213",
+    "tccbin_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+    "version": "V 0.5.2 bd8add2",
+    "compiler_patches": [],
+    "ordinary_driver_sha256": "cbe6d2fd2e5ad535da2d9679d160df125cf28a1abfd0c8fd3d804d22070dc752",
+    "ownership_selection": "The ordinary unmodified driver selects its ownership compiler automatically."
+  }
 }

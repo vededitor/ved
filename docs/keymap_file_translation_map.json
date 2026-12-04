@@ -1852,6 +1852,25 @@
     }
   ],
   "async_blocks": [],
+  "async_closures": [],
+  "async_functions": [
+    {
+      "source_line": 871,
+      "end_line": 883,
+      "rust_owner": "impl KeymapFile",
+      "rust_name": "load_keymap_file",
+      "status": "translated",
+      "v_symbols": [
+        "load_keymap_file",
+        "KeymapLoadTask.wait",
+        "wait_keymap_load"
+      ],
+      "v_files": [
+        "keymapfile/adapters.v"
+      ],
+      "ownership": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions."
+    }
+  ],
   "ownership_adaptations": "Owning JSON trees, action descriptors, bindings, schema generators and outputs move. Rust shared context predicates become sync.arc.Arc; validator and filesystem registries retain real Arc owners. KeybindUpdateTarget keeps named-lifetime borrows only for synchronous input. Returned KeybindUpdateOperation values own independent OwnedKeybindUpdateTarget snapshots of all context/name/argument strings and nested keystrokes, because inline borrowed aggregate constructors did not retain source-owner loans on the compiler. Explicit operation clone deep-clones those targets; update consumes the operation. BindingLocation owns its returned key string instead of a projection into a parsed-keymap array. parse_action_value returns a copyable shape selector while private name/input borrows stay bounded by their caller-owned JSON. Non-consuming methods use &; mutation uses mut. Formatting and consumed operation bodies use ordinary helper functions for ownership cleanup. Independent snapshots use explicit clone/IClone. No compiler modifications, unsafe blocks or ownership suppressions.",
   "integration_boundaries": [
     "GPUI action building, validation and keybinding/keystroke/predicate platform semantics",

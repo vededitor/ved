@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-04",
+  "scope": {
+    "selected_ranks": [
+      102,
+      103,
+      104,
+      105,
+      106
+    ],
+    "skipped_rank": 101,
+    "skip_reason": "Reserved by the user for another session",
+    "upstream_repository": "https://github.com/zed-industries/zed",
+    "upstream_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "ranking": "top 200.txt",
+    "selection": "Previously absent source inventories beyond the completed first 100 ranks."
+  },
+  "source_totals": {
+    "bodies": 305,
+    "declarations": 2,
+    "comments": 253,
+    "macros": 155,
+    "closures": 340,
+    "derives": 31,
+    "async_blocks": 7,
+    "async_closures": 10,
+    "async_functions": 1
+  },
+  "source_audit": {
+    "passed": true,
+    "script": "scripts/audit_ranks_102_106.py",
+    "compares": [
+      "Exact Git blobs and ranked bytes/lines",
+      "Production bodies and trait declarations",
+      "Original and adapted comments",
+      "Macro and closure sites with capture parameters",
+      "Derive sites",
+      "Async blocks, closures and functions",
+      "Source-local symbols and production/test boundaries"
+    ]
+  },
+  "toolchain": {
+    "manifest": "docs/ranks_102_106_toolchain.json",
+    "version": "V 0.5.2 bd8add2",
+    "source_revision": "bd8add2a9f4aafe06f3fa2e1d6d0cdcf48d63365",
+    "unmodified": true,
+    "refreshed_via": "scripts/update_v.sh",
+    "refresh_matched_original_source_revision": true,
+    "policy": "Use latest unmodified upstream V for future builds; this revision records the observed run.",
+    "required_mode": "-ownership",
+    "gc": "none",
+    "all_declarations": "-no-skip-unused -shared",
+    "cache": "-nocache reparses sources without changing ownership checking."
+  },
+  "modules": [
+    {
+      "rank": 102,
+      "module": "inlaymap",
+      "rust_source": "crates/editor/src/display_map/inlay_map.rs",
+      "rust_git_blob": "39b941fc12fbec1a2cb6600e5dd8fdb229f8c7b1",
+      "production_bodies": 57,
+      "interface_declarations": 0,
+      "comments": 42,
+      "macros": 5,
+      "closures": 17,
+      "derives": 7,
+      "async_blocks": 0,
+      "async_closures": 0,
+      "async_functions": 0,
+      "all_declarations_compiled": true,
+      "behavior_groups_passed": 10,
+      "ownership_negative_fixtures_passed": 4,
+      "ownership_positive_controls_passed": 2,
+      "address_sanitizer_passed": true,
+      "validation_record": "docs/inlay_map_validation.json",
+      "ownership_record": "docs/inlay_map_ownership_validation.json",
+      "test_script": "scripts/test_inlay_map.sh",
+      "sanitizer_script": "scripts/sanitize_inlay_map.sh",
+      "v_source_sha256": {
+        "inlaymap/behavior_test.v": "d7d41b09130bea3a561d8d25110083390567baeeb52562821ad0931bf412f350",
+        "inlaymap/buffer_adapter.v": "d824af91e1c2720bf6e31053a67d80e4298a422ec768613d8c47cec70365b2bd",
+        "inlaymap/chunks.v": "ac6d9ab7c5db089b536bd0fbd3cee3d2f4b40cf1cddccd341a80837f80b7087c",
+        "inlaymap/cursor.v": "c774f9c064542b12e6612b1fc6f60f4b40bb6a1bc74c1712837667bb1ec8764b",
+        "inlaymap/map.v": "468c2640f15d540501b5ee0d16284da3f4cdc0284b0ff370672464e8c0c06397",
+        "inlaymap/snapshot.v": "f5a76e0926e32d5b8f7d47754325c4c6948fad99b78b8453af71a61f3b0dac7a",
+        "inlaymap/source_comments.v": "025dc31b49816e5ccb83e171fcae999acee0b31cf9d19dde33ed7cf24b4c5677",
+        "inlaymap/types.v": "89774cbcb767255a955fd7982c13ff1a85bf4ec4282c4cbfb53fba13a192a3e1"
+      }
+    },
+    {
+      "rank": 103,
+      "module": "filefinder",
+      "rust_source": "crates/file_finder/src/file_finder.rs",
+      "rust_git_blob": "bf936b5872248401e1dc2ff092a4bea1263a547a",
+      "production_bodies": 86,
+      "interface_declarations": 0,
+      "comments": 83,
+      "macros": 20,
+      "closures": 138,
+      "derives": 7,
+      "async_blocks": 7,
+      "async_closures": 9,
+      "async_functions": 0,
+      "all_declarations_compiled": true,
+      "behavior_groups_passed": 22,
+      "ownership_negative_fixtures_passed": 4,
+      "ownership_positive_controls_passed": 1,
+      "address_sanitizer_passed": true,
+      "validation_record": "docs/file_finder_validation.json",
+      "ownership_record": "docs/file_finder_ownership_validation.json",
+      "test_script": "scripts/test_file_finder.sh",
+      "sanitizer_script": "scripts/sanitize_file_finder.sh",
+      "v_source_sha256": {
+        "filefinder/delegate.v": "f8116ae5e0c3c8d5dacf93bd1cce42deaa7a92ee5737e3e179401c363b13fcde",
+        "filefinder/file_finder_test.v": "93627b25c197cebbeca619ad326723b38dcfdce66b1ad0e54bc9a7db63f8f0c8",
+        "filefinder/finder.v": "95b5a59c87d6d18473eb70ba76aa0ccc87ed338f9913c6d471e54e59a4cd613d",
+        "filefinder/matches.v": "572812a1ea0ef98af7bc8ecc68032529562e2d6238f4a7bd2da43a665082180d",
+        "filefinder/query.v": "ebf0bcaa8e5d2dd5b44d717adb3be0067a916ba0190401265f0ac3d0f556724c",
+        "filefinder/render.v": "b89d5cf05b9c569dbf3416b612d662f168e12eac7a69286bc84d0c908abf1512",
+        "filefinder/source_comments.v": "0c17340480ba94293dd48c9052c16546c21b58b04811ba20b767f2c3dff98ce3",
+        "filefinder/types.v": "474438c6e4fed1f6ac300ff04192eea9e46ef91c89522702a2e92535c021644a",
+        "filefinder/workflows.v": "254082f335435377a443b74fb9c7f8f274ddaa474f588c40ff2f202cac3c79c9"
+      }
+    },
+    {
+      "rank": 104,
+      "module": "keymapfile",
+      "rust_source": "crates/settings/src/keymap_file.rs",
+      "rust_git_blob": "bf504afa610894fd8b4b0dce52882f9235ddc7fc",
+      "production_bodies": 54,
+      "interface_declarations": 2,
+      "comments": 98,
+      "macros": 67,
+      "closures": 14,
+      "derives": 9,
+      "async_blocks": 0,
+      "async_closures": 0,
+      "async_functions": 1,
+      "all_declarations_compiled": true,
+      "behavior_groups_passed": 14,
+      "ownership_negative_fixtures_passed": 5,
+      "ownership_positive_controls_passed": 1,
+      "address_sanitizer_passed": true,
+      "validation_record": "docs/keymap_file_validation.json",
+      "ownership_record": "docs/keymap_file_ownership_validation.json",
+      "test_script": "scripts/test_keymap_file.sh",
+      "sanitizer_script": "scripts/sanitize_keymap_file.sh",
+      "v_source_sha256": {
+        "keymapfile/adapters.v": "7ea99728c5d0de24a4859cdf01481de84a7ed22e94797b88e8e1ea14f87d66e9",
+        "keymapfile/json.v": "fdb718d82ed96bc5e76f552155fddff9acaf27bd88591184453c304e2ecee2bd",
+        "keymapfile/keymap_file_test.v": "1df6e7d929825b1009774092ed1ec66c3f09110f7fabbf622c8b97bd5add7fb6",
+        "keymapfile/load.v": "77d7adeb6cf4f9dc64d06c2a630b989d3e1566eff7ee055633b5ed555bf03194",
+        "keymapfile/schema.v": "6c153689e7e0d98b2438e74d646b037897f47b1654398e35cca7b171fcb2e2f6",
+        "keymapfile/sequence.v": "622964eb8a4d7a968671df52a9f501bf0c23d2a18544fdc51e325ad3e0b15982",
+        "keymapfile/source_comments.v": "e36e3c72dc05fc4595123aa5bb780bcbb7111fc1e347e398e1fb461bfdd272a1",
+        "keymapfile/types.v": "a98ea1f06953b2cad92df0ec87ea208958be0d48414d50be02797fc9921e8c38",
+        "keymapfile/update.v": "1de8a749bc7b5fed45bd911afa40995219cfeabf5ec55b7762980661f3571782"
+      }
+    },
+    {
+      "rank": 105,
+      "module": "elicitation",
+      "rust_source": "crates/agent_ui/src/conversation_view/elicitation.rs",
+      "rust_git_blob": "c28f68e8bcf499fc6c93cde3268af012aa823c5b",
+      "production_bodies": 48,
+      "interface_declarations": 0,
+      "comments": 4,
+      "macros": 48,
+      "closures": 82,
+      "derives": 6,
+      "async_blocks": 0,
+      "async_closures": 0,
+      "async_functions": 0,
+      "all_declarations_compiled": true,
+      "behavior_groups_passed": 7,
+      "ownership_negative_fixtures_passed": 5,
+      "ownership_positive_controls_passed": 1,
+      "address_sanitizer_passed": true,
+      "validation_record": "docs/elicitation_validation.json",
+      "ownership_record": "docs/elicitation_ownership_validation.json",
+      "test_script": "scripts/test_elicitation.sh",
+      "sanitizer_script": "scripts/sanitize_elicitation.sh",
+      "v_source_sha256": {
+        "elicitation/elicitation_test.v": "712d1bd9b863ecfef49f3bd69000d5a0507137e0f070e5ca81cce7fb0390d1fa",
+        "elicitation/form.v": "26bafff9df799a5b70b8fe603a5ede88bd4594b8f0887fbca57eeab0508ecf22",
+        "elicitation/preview.v": "f0f15fd6fff40d7e683aa84f69e99d8d43ce583357d06b9098a373794bd4afa2",
+        "elicitation/render.v": "acdc74b1bf0ab0eb1bfa0963b83f943b591d4a67d73c8fe47477e781b231cd20",
+        "elicitation/source_comments.v": "27229baa3fc09f969d6f86a1cfdb8bc8e8eac719e3020a2bd8f96c2b828debf4",
+        "elicitation/types.v": "655c6a69be317d4b77a86819418047d1bee766704ab7505ed268f51c2b32c2f4",
+        "elicitation/validation.v": "cfa9dd9c3e24ad5b9bf472808d0aa6b1d53baa92567829e2bdbeb9183290f584"
+      }
+    },
+    {
+      "rank": 106,
+      "module": "editoreditprediction",
+      "rust_source": "crates/editor/src/edit_prediction.rs",
+      "rust_git_blob": "c30facdfe226c89bceaf222a47f1b77373b330a0",
+      "production_bodies": 60,
+      "interface_declarations": 0,
+      "comments": 26,
+      "macros": 15,
+      "closures": 89,
+      "derives": 2,
+      "async_blocks": 0,
+      "async_closures": 1,
+      "async_functions": 0,
+      "all_declarations_compiled": true,
+      "behavior_groups_passed": 24,
+      "ownership_negative_fixtures_passed": 7,
+      "ownership_positive_controls_passed": 2,
+      "address_sanitizer_passed": true,
+      "validation_record": "docs/editor_edit_prediction_validation.json",
+      "ownership_record": "docs/editor_edit_prediction_ownership_validation.json",
+      "test_script": "scripts/test_editor_edit_prediction.sh",
+      "sanitizer_script": "scripts/sanitize_editor_edit_prediction.sh",
+      "v_source_sha256": {
+        "editoreditprediction/acceptance.v": "55a15b9378e76efb30a0f5b5e438f4e6abd6b43247ae8898003bac05c2ae367c",
+        "editoreditprediction/adapters.v": "5e614abb803d0aeec46b8d89c71fd15be6724a46a4f762e3bcce787e36fdf0a2",
+        "editoreditprediction/core_test.v": "227966fe88ee69e428773e452054a9354b9c87a0862db863e483166b8d9bde11",
+        "editoreditprediction/keybind.v": "70bb58165ffaa68932384191b68d71012f48e2ef3f51add4a76b35fecc590986",
+        "editoreditprediction/render.v": "cb772629ad18a5360c7276eaaae32dd98412c8400f4bb6b8cf8f28a3a3d91892",
+        "editoreditprediction/render_test.v": "87ff2cec8e485370b09327ca3634198fd21ac13d3cf57fd1d4b92bec47c105e9",
+        "editoreditprediction/source_comments.v": "c9e4f477a44e7d82f55193394ddf2e1b8677f48544b99ae3274ab17c8267ee1b",
+        "editoreditprediction/state.v": "a58e2e6a839034a5832212687152972125bd753fe937071ba8a37b7cb178274a",
+        "editoreditprediction/tasks.v": "aa9ea6607f558477ccff6d412007e0c3934bda2ed58b996f0befb985bcd98c36",
+        "editoreditprediction/types.v": "6181a869bed248779e892b8a86b7254eda033e453441d5b7fb164887146d611b",
+        "editoreditprediction/visibility.v": "5f5b604a1989506246c51b660ab03f54a97f2b15941880e93e8f1c88ad65cc26"
+      }
+    }
+  ],
+  "totals": {
+    "behavior_groups_passed": 77,
+    "ownership_negative_fixtures_passed": 25,
+    "ownership_positive_controls_passed": 7,
+    "sanitized_modules": 5
+  },
+  "combined_program": {
+    "compiled_and_executed": true,
+    "freshly_refreshed_driver": true,
+    "script": "scripts/test_ranks_102_106_combined.sh",
+    "source": "examples/ranks_102_106/main.v",
+    "source_sha256": "bdfc717a357cd8bc3d46253ff4ab8a842249f742cad9b00fc76cb5d29dfba9ca",
+    "all_imported_declarations_compiled": true,
+    "output": "Ranks 102–106: all five modules linked and exercised with V ownership"
+  },
+  "repository_inventory": {
+    "passed": true,
+    "script": "scripts/check_translation.py",
+    "source_inventories": 105
+  },
+  "batch_runner": {
+    "script": "scripts/test_ranks_102_106.sh",
+    "optional_sanitizers": "--sanitizers",
+    "validation": "Shell syntax checked; each invoked focused command and the combined program were executed separately."
+  },
+  "incremental_commits_before_this_record": [
+    {
+      "rank": 104,
+      "commit": "66defe1aa4ce92e296ebb0a6bbab2b13d6e4a835"
+    },
+    {
+      "rank": 102,
+      "commit": "b4808c36f6097bf3d222b63b609a6b8b138bcdab"
+    },
+    {
+      "rank": 105,
+      "commit": "eaa053ad92521ef20a56c02342ce4535ea968b74"
+    },
+    {
+      "rank": 103,
+      "commit": "8c1d59fa22ab95f7f62e6fea18c701bb492d889a"
+    },
+    {
+      "rank": 104,
+      "commit": "8cf5fc164558e9b4479fbbeeb15747999c882d78",
+      "purpose": "Retained operation and binding-location ownership repair"
+    }
+  ],
+  "integration_limits": [
+    "Typed native adapters still connect GPUI, editor/project/filesystem/settings services and platform primitives.",
+    "Returned views use owned snapshots where the current compiler does not enforce retained aggregate or projected-field loans.",
+    "AddressSanitizer leak detection was disabled; exact native-owner lifecycle checks are recorded separately.",
+    "These focused results cover the five selected ports and their combined executable; repository-wide application and unrelated port CI results are outside this record."
+  ]
+}

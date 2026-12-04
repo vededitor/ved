@@ -1,0 +1,7 @@
+import editoreditprediction as prediction
+import sync.arc
+fn main() {
+ task := prediction.OpenEditorTask{workspace: arc.new(prediction.NativeResource{}), error_text: 'ready error'.to_owned()}
+ task.wait() or {}
+ println(task.target.row) // expected ownership error
+}

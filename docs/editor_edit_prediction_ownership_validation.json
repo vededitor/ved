@@ -1,0 +1,80 @@
+{
+  "compiler": "/workspace/scratch/dabdcefc2137/zed-publish/build/toolchain/v/v",
+  "flags": [
+    "-nocache",
+    "-ownership",
+    "-W",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/dabdcefc2137/zed.v|@vlib|@vmodules"
+  ],
+  "fixtures": [
+    {
+      "fixture": "moved_editor",
+      "rejected": true,
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value: `editor`",
+      "source_sha256": "95788ae2015ca502c91c197a34ac01a0efff15e79fce72cfaa0ca4e86dc4d393"
+    },
+    {
+      "fixture": "borrowed_snapshot",
+      "rejected": true,
+      "expected_line": 6,
+      "expected_diagnostic": "cannot move .*snapshot.*borrowed",
+      "source_sha256": "54062e9e5245453dcae729c79089afab8b97dd7630e873e86dae1f74065e35f5"
+    },
+    {
+      "fixture": "moved_prediction_text",
+      "rejected": true,
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value: `text`",
+      "source_sha256": "c887c75598a91c6b7c378b2eca59f13f5c326b70d2390960dc54740cf241ee66"
+    },
+    {
+      "fixture": "consumed_open_task",
+      "rejected": true,
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value: `task`",
+      "source_sha256": "82f9d59c506207925a1b507f05f4cf6d936e6e1686815c431ac808ebaa9af4e8"
+    },
+    {
+      "fixture": "borrowed_editor",
+      "rejected": true,
+      "expected_line": 6,
+      "expected_diagnostic": "cannot move .*editor.*borrowed",
+      "source_sha256": "19f3596040beab3212c5de526820b94570abc00705f908292dca61bd338952e3"
+    },
+    {
+      "fixture": "moved_render_node",
+      "rejected": true,
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value: `original`",
+      "source_sha256": "f15aa31112f23edb7047764041fafa042ba89ccac44dc6be29496630160c2760"
+    },
+    {
+      "fixture": "borrowed_render_node",
+      "rejected": true,
+      "expected_line": 6,
+      "expected_diagnostic": "cannot move .*original.*borrowed",
+      "source_sha256": "9a3ba7f19c77fb3a4634644c05e15809e9b696df0b805a31301dd886eb228c35"
+    },
+    {
+      "fixture": "positive_core_owners",
+      "compiled": true,
+      "executed": true,
+      "source_sha256": "f948473cd44080d7ab8cc862c3db4dab4e0465bd0d1434bcc74dcec6ddd556c9"
+    },
+    {
+      "fixture": "positive_render_tree",
+      "compiled": true,
+      "executed": true,
+      "source_sha256": "278cd38592e033469369a892ebe8246f36df0cfa61ce8929d17df3d662e09678"
+    }
+  ]
+}
