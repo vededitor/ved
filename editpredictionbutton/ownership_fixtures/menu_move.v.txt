@@ -1,0 +1,8 @@
+module main
+import editpredictionbutton
+fn consume(item editpredictionbutton.MenuItem) int { return item.title.len }
+fn main() {
+ item := editpredictionbutton.MenuItem{title:'captured menu label'.repeat(4)}
+ _ = consume(item)
+ println(item.label()) // expected-error: use of moved value
+}

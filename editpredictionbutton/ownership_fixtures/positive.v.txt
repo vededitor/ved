@@ -1,0 +1,17 @@
+module main
+import editpredictionbutton
+fn retained() editpredictionbutton.MenuItem {
+ value := editpredictionbutton.MenuItem{title:'owned label'.repeat(8)}
+ return value.clone()
+}
+fn main() {
+ item := retained()
+ title := item.label().clone()
+ assert title == 'owned label'.repeat(8)
+ host := editpredictionbutton.backend(editpredictionbutton.Backend{})
+ owner := editpredictionbutton.project(editpredictionbutton.Project{id:1})
+ mut runtime := editpredictionbutton.Runtime{}
+ button := editpredictionbutton.new_button(host.clone(), &owner, mut runtime)
+ assert host.strong_count() == 2
+ assert !button.render(&runtime).hidden || runtime.errors.len > 0
+}

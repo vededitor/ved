@@ -1,0 +1,9 @@
+module main
+import editpredictionbutton
+fn escaped() &string {
+ owner := editpredictionbutton.project(editpredictionbutton.Project{id:1})
+ mut runtime := editpredictionbutton.Runtime{}
+ button := editpredictionbutton.new_button(editpredictionbutton.backend(editpredictionbutton.Backend{name:'service'.repeat(8)}), &owner, mut runtime)
+ return button.service_name() // expected-error: cannot return
+}
+fn main() { _ = escaped() }
