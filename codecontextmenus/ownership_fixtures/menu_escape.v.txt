@@ -1,0 +1,10 @@
+module main
+import codecontextmenus as cm
+fn escape() &string {
+ host:=cm.completion_host(cm.CompletionHost{})
+ editor:=cm.action_handle(cm.ActionResource{kind:'editor'.clone()})
+ mut menu:=cm.new_completions_menu(cm.MenuInit{host:host,buffer:editor.clone(),editor:editor.downgrade()}) or {panic(err)}
+ defer{menu.drop()}
+ return menu.service_name() // expected-error: cannot return
+}
+fn main(){println(escape())}

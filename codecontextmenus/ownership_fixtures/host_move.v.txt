@@ -1,0 +1,9 @@
+module main
+import codecontextmenus as cm
+fn main(){
+ host:=cm.completion_host(cm.CompletionHost{})
+ editor:=cm.action_handle(cm.ActionResource{kind:'editor'.clone()})
+ mut menu:=cm.new_completions_menu(cm.MenuInit{host:host,buffer:editor.clone(),editor:editor.downgrade()}) or {panic(err)}
+ defer{menu.drop()}
+ println(host.strong_count()) // expected-error: use of moved value
+}

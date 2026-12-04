@@ -1,0 +1,24 @@
+module main
+import codecontextmenus as cm
+import sync.arc
+fn new_scroll(_ &cm.ActionResource,aside bool)!cm.ScrollHandle{
+ return cm.scroll_handle(cm.action_handle(cm.ActionResource{kind:if aside{'aside'.clone()}else{'list'.clone()}}),cm.ScrollData{})
+}
+fn scope(host &arc.Arc[cm.CompletionHost],buffer &cm.ActionHandle){
+ mut menu:=cm.new_completions_menu(cm.MenuInit{host:host.clone(),buffer:buffer.clone(),editor:buffer.downgrade()}) or {panic(err)}
+ defer{menu.drop()}
+ assert host.strong_count()==2
+ assert buffer.strong_count()==2
+ mut cancel:=menu.cancel_filter.clone()
+ defer{cancel.drop()}
+ assert !cancel.cancelled()
+ menu.drop()
+ assert cancel.cancelled()
+}
+fn main(){
+ host:=cm.completion_host(cm.CompletionHost{new_scroll:new_scroll})
+ buffer:=cm.action_handle(cm.ActionResource{kind:'buffer'.clone()})
+ scope(&host,&buffer)
+ assert host.strong_count()==1
+ assert buffer.strong_count()==1
+}
