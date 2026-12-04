@@ -45,6 +45,52 @@ struct ContextRange {
 	symbols  []Symbol
 }
 
+// Rust's Map<IntoIter<_>>::Peekable owns only the next mapped item. Keep the
+// same one-item lookahead: native symbol/ancestor queries happen when next or
+// peek first reaches an offset, including the extra result at a page boundary.
+struct ContextRanges {
+mut:
+	next_index int
+	peeked []ContextRange
+}
+
+fn (mut ranges ContextRanges) next(offsets &[]OffsetRange, snapshot &Snapshot, input &Input) ?ContextRange {
+	if ranges.peeked.len > 0 { return ranges.peeked.pop() }
+	if ranges.next_index >= offsets.len { return none }
+	index := ranges.next_index
+	ranges.next_index++
+	return make_context_range(&(*offsets)[index], snapshot, input)
+}
+
+fn (mut ranges ContextRanges) peek_start(offsets &[]OffsetRange, snapshot &Snapshot, input &Input) ?u32 {
+	if ranges.peeked.len == 0 {
+		next := ranges.next(offsets, snapshot, input) or { return none }
+		ranges.peeked << next
+	}
+	return u32(ranges.peeked[0].range.start.row)
+}
+
+fn make_context_range(offsets &OffsetRange, snapshot &Snapshot, input &Input) ContextRange {
+	matched := PointRange{ start: snapshot.point(offsets.start), end: snapshot.point(offsets.end) }
+	full_lines := PointRange{ start: Point{ row: matched.start.row }, end: Point{ row: matched.end.row, column: snapshot.line_len(matched.end.row) } }
+	symbols := snapshot.symbols_containing(snapshot.id, matched.start)
+	if ancestor_offsets := snapshot.syntax_ancestor(snapshot.id, full_lines) {
+		ancestor := PointRange{ start: snapshot.point(ancestor_offsets.start), end: snapshot.point(ancestor_offsets.end) }
+		end_row := umin(ancestor.end.row, saturating_add(ancestor.start.row, input.max_ancestor_lines))
+		capped := PointRange{ start: Point{ row: ancestor.start.row }, end: Point{ row: end_row, column: snapshot.line_len(end_row) } }
+		if contains_inclusive(capped, full_lines) {
+			return ContextRange{ range: capped, ancestor: ancestor, symbols: symbols }
+		}
+	}
+	start_row := if matched.start.row > input.context_lines {
+		matched.start.row - input.context_lines
+	} else {
+		u32(0)
+	}
+	end_row := umin(snapshot.point(snapshot.text.len).row, saturating_add(matched.end.row, input.context_lines))
+	return ContextRange{ range: PointRange{ start: Point{ row: start_row }, end: Point{ row: end_row, column: snapshot.line_len(end_row) } }, symbols: symbols }
+}
+
 // The caller may schedule this owning continuation on its GPUI executor.
 // recv, select_next and changed suspend in the corresponding native adapters.
 pub fn run(tool arc.Arc[GrepTool], input_source InputSource, event_stream EventStream) !string {
@@ -146,35 +192,11 @@ fn process_buffer(result &BufferMatches, input &Input, services &ProjectServices
 		metadata.parse_status.changed(metadata.parse_status.id)!
 	}
 	snapshot := result.buffer.get().services.snapshot(result.buffer.get().id)
-	mut ranges := []ContextRange{}
-	for offsets in result.ranges {
-		matched := PointRange{ start: snapshot.point(offsets.start), end: snapshot.point(offsets.end) }
-		full_lines := PointRange{ start: Point{ row: matched.start.row }, end: Point{ row: matched.end.row, column: snapshot.line_len(matched.end.row) } }
-		symbols := snapshot.symbols_containing(snapshot.id, matched.start)
-		if ancestor_offsets := snapshot.syntax_ancestor(snapshot.id, full_lines) {
-			ancestor := PointRange{ start: snapshot.point(ancestor_offsets.start), end: snapshot.point(ancestor_offsets.end) }
-			end_row := umin(ancestor.end.row, saturating_add(ancestor.start.row, input.max_ancestor_lines))
-			capped := PointRange{ start: Point{ row: ancestor.start.row }, end: Point{ row: end_row, column: snapshot.line_len(end_row) } }
-			if contains_inclusive(capped, full_lines) {
-				ranges << ContextRange{ range: capped, ancestor: ancestor, symbols: symbols }
-				continue
-			}
-		}
-		start_row := if matched.start.row > input.context_lines {
-			matched.start.row - input.context_lines
-		} else {
-			u32(0)
-		}
-		end_row := umin(snapshot.point(snapshot.text.len).row, saturating_add(matched.end.row, input.context_lines))
-		ranges << ContextRange{ range: PointRange{ start: Point{ row: start_row }, end: Point{ row: end_row, column: snapshot.line_len(end_row) } }, symbols: symbols }
-	}
-	context_ranges := ranges
-	mut ix := 0
+	mut ranges := ContextRanges{}
 	mut file_header_written := false
-	for ix < context_ranges.len {
-		current_ix := ix
-		mut range := copy_bounds(&context_ranges[ix])
-		ix++
+	for {
+		current := ranges.next(&result.ranges, &snapshot, input) or { break }
+		mut range := copy_bounds(&current)
 		if state.skips_remaining > 0 {
 			state.skips_remaining--
 			continue
@@ -184,12 +206,12 @@ fn process_buffer(result &BufferMatches, input &Input, services &ProjectServices
 			state.has_more_matches = true
 			return true
 		}
-		for ix < context_ranges.len && range.end.row >= context_start_row(&context_ranges[ix]) {
-			next := copy_bounds(&context_ranges[ix])
-			range.end = next.end
-			ix++
+		for {
+			next_start := ranges.peek_start(&result.ranges, &snapshot, input) or { break }
+			if range.end.row < next_start { break }
+			next := ranges.next(&result.ranges, &snapshot, input) or { panic('peeked context disappeared') }
+			range.end = copy_bounds(&next).end
 		}
-		current := &context_ranges[current_ix]
 		if !file_header_written {
 			state.output += '\n## Matches in ${file.full_path}\n'
 			file_header_written = true
@@ -232,8 +254,6 @@ fn copy_bounds(context &ContextRange) PointRange {
 		end:   Point{ row: u32(context.range.end.row), column: u32(context.range.end.column) }
 	}
 }
-
-fn context_start_row(context &ContextRange) u32 { return u32(context.range.start.row) }
 
 fn umin(a u32, b u32) u32 { return if a < b { a } else { b } }
 

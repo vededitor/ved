@@ -306,17 +306,18 @@
         "-shared"
       ]
     },
-    "behavior_test_functions": 11,
+    "behavior_test_functions": 13,
     "behavior_tests_passed": true,
     "ownership_negative_fixtures": 1,
     "ownership_positive_fixtures": 1,
     "ownership_fixtures_passed": true,
-    "source_and_comment_audit_passed": true
+    "source_and_comment_audit_passed": true,
+    "lazy_context_pagination_calls": true
   },
   "compiler_adaptations": [
     "Native Arc owners have concrete Drop methods and explicit Arc.drop release points; search/result carriers destroy their dynamic payloads at the original Rust scopes.",
     "The test SearchSource destructor uses markused so its dynamically dispatched Drop specialization remains reachable under ordinary compilation.",
-    "Nested copyable point fields are copied through borrowed accessor helpers to avoid the compiler treating an indexed owning ContextRange as moved.",
+    "Nested copyable point fields are copied through borrowed accessor helpers. ContextRanges owns at most one mapped lookahead item, preserving Rust Peekable evaluation order and bounded context/symbol queries when pagination terminates.",
     "Custom destructors explicitly free their uniquely owned drained array buffers and snapshot text; V custom Drop does not implicitly release all fields. These narrowly scoped frees occur only after the final borrow and dynamic payload destruction."
   ]
 }

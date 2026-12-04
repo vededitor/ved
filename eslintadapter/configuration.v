@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module eslintadapter
 
-import os
 import json2
 import time
 
@@ -14,94 +13,24 @@ pub:
 }
 
 pub fn ancestor_directories(worktree_root &string, requested_file ?string) []string {
+	return ancestor_directories_for(worktree_root, requested_file, native_path_flavor())
+}
+
+fn ancestor_directories_for(worktree_root &string, requested_file ?string, flavor PathFlavor) []string {
 	mut start := worktree_root.clone()
 	if file := requested_file {
-		if path_starts_with(&file, worktree_root) {
-			start = parent_path(&file) or { worktree_root.clone() }
+		if path_starts_with_for(&file, worktree_root, flavor) {
+			start = parent_path_for(&file, flavor) or { worktree_root.clone() }
 		}
 	}
 	mut directories := []string{}
 	mut current := start
-	for path_starts_with(&current, worktree_root) {
+	for path_starts_with_for(&current, worktree_root, flavor) {
 		directories << current.clone()
-		next := parent_path(&current) or { break }
+		next := parent_path_for(&current, flavor) or { break }
 		current = next
 	}
 	return directories
-}
-
-fn path_components(path &string) []string {
-	normalized := normalize_path_separators(path)
-	mut result := []string{}
-	for component in normalized.split(os.path_separator) {
-		if component.len > 0 && component != '.' {
-			result << component.clone()
-		}
-	}
-	return result
-}
-
-fn path_starts_with(path &string, prefix &string) bool {
-	if os.is_abs_path(*path) != os.is_abs_path(*prefix) { return false }
-	parts := path_components(path)
-	start := path_components(prefix)
-	if start.len > parts.len { return false }
-	for i, part in start {
-		if parts[i] != part { return false }
-	}
-	return true
-}
-
-fn parent_path(path &string) ?string {
-    normalized := normalize_path_separators(path)
-    mut end := normalized.len
-    separator := os.path_separator[0]
-    for end > 0 && normalized[end - 1] == separator { end-- }
-    if end == 0 { return none }
-    $if windows {
-        if end == 2 && normalized[1] == 58 { return none }
-    }
-    for i := end - 1; i >= 0; i-- {
-        if normalized[i] == separator {
-            if i == 0 { return normalized[..1] }
-            $if windows {
-                if i == 2 && normalized[1] == 58 { return normalized[..3] }
-            }
-            return normalized[..i]
-        }
-    }
-    return ''.to_owned()
-}
-
-// Rust Path::join is lexical: parent components are retained, never resolved.
-fn path_join(base &string, components ...string) string {
-    mut joined := base.clone()
-    for component in components {
-        if component.len == 0 { continue }
-        $if windows {
-            if component.len >= 2 && component[1] == 58 {
-                joined = component.clone()
-                continue
-            }
-            if component.starts_with('\\') || component.starts_with('/') {
-                if joined.len >= 2 && joined[1] == 58 {
-                    joined = joined[..2] + component
-                } else { joined = component.clone() }
-                continue
-            }
-        } $else {
-            if component.starts_with('/') { joined = component.clone(); continue }
-        }
-        if joined.len > 0 && !joined.ends_with(os.path_separator) { joined += os.path_separator }
-        joined += component
-    }
-    return joined
-}
-
-fn path_file_name(path &string) string {
-    parts := path_components(path)
-    if parts.len > 0 { return parts.last().clone() }
-    return path.clone()
 }
 
 pub fn flat_config_file_names(version ?Version) []string {

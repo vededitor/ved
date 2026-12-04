@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module eslintadapter
 
-import os
 import json2
 
 pub struct LegacyDirectoryItem {
@@ -31,6 +30,11 @@ pub type ResultWorkingDirectory = ModeItem | DirectoryItem
 enum SelectionKind { absent mode directory }
 
 pub fn determine_working_directory(uri Uri, working_directories []WorkingDirectory, workspace_folder_path string, glob_host &LspDelegate) ?ResultWorkingDirectory {
+	return determine_working_directory_for(uri, working_directories, workspace_folder_path, glob_host, native_path_flavor())
+}
+
+fn determine_working_directory_for(uri Uri, working_directories []WorkingDirectory, workspace_folder_path string, glob_host &LspDelegate, flavor PathFlavor) ?ResultWorkingDirectory {
+	separator := path_separator_for(flavor)
 	source_file_path := uri_file_path(&uri)
 	mut selected_kind := SelectionKind.absent
     mut selected_mode := ModeEnum.auto
@@ -41,17 +45,17 @@ pub fn determine_working_directory(uri Uri, working_directories []WorkingDirecto
 		mut pattern := ?string(none)
 		mut no_cwd := false
 		match item {
-			string { directory = normalize_path_separators(&item) }
+			string { directory = normalize_separators_for(&item, flavor) }
 			LegacyDirectoryItem {
-				directory = normalize_path_separators(&item.directory)
+				directory = normalize_separators_for(&item.directory, flavor)
 				no_cwd = !item.change_process_cwd
 			}
 			DirectoryItem {
-				directory = normalize_path_separators(&item.directory)
+				directory = normalize_separators_for(&item.directory, flavor)
 				no_cwd = item.not_cwd or { false }
 			}
 			PatternItem {
-				pattern = normalize_path_separators(&item.pattern)
+				pattern = normalize_separators_for(&item.pattern, flavor)
 				no_cwd = item.not_cwd or { false }
 			}
 			ModeItem {
@@ -65,14 +69,14 @@ pub fn determine_working_directory(uri Uri, working_directories []WorkingDirecto
 		if uri.scheme == 'file' {
 			if file := clone_optional_string(&source_file_path) {
 				if dir := directory {
-					mut value := if os.is_abs_path(dir) { dir.clone() } else { path_join(&workspace_folder_path, dir) }
-					if !value.ends_with(os.path_separator) { value += os.path_separator }
-					if path_starts_with(&file, &value) { item_value = value }
+					mut value := if path_is_absolute_for(&dir, flavor) { dir.clone() } else { path_join_for(&workspace_folder_path, &dir, flavor) }
+					if !value.ends_with(separator) { value += separator }
+					if path_starts_with_for(&file, &value, flavor) { item_value = value }
 				} else if glob := pattern {
 					if glob.len > 0 {
-						mut value := if os.is_abs_path(glob) { glob.clone() } else { path_join(&workspace_folder_path, glob) }
-						if !value.ends_with(os.path_separator) { value += os.path_separator }
-						item_value = match_glob_pattern(&value, &file, glob_host)
+						mut value := if path_is_absolute_for(&glob, flavor) { glob.clone() } else { path_join_for(&workspace_folder_path, &glob, flavor) }
+						if !value.ends_with(separator) { value += separator }
+						item_value = match_glob_pattern_for(&value, &file, glob_host, flavor)
 					}
 				}
 			}
@@ -95,14 +99,19 @@ pub fn determine_working_directory(uri Uri, working_directories []WorkingDirecto
 }
 
 pub fn match_glob_pattern(pattern &string, file_path &string, host &LspDelegate) ?string {
+	return match_glob_pattern_for(pattern, file_path, host, native_path_flavor())
+}
+
+fn match_glob_pattern_for(pattern &string, file_path &string, host &LspDelegate, flavor PathFlavor) ?string {
+	separator := path_separator_for(flavor)
 	mut glob := new_glob_owner(host.compile_glob_literal_separator(pattern) or { return none })
 	defer { glob.drop() }
 	mut current := file_path.clone()
 	mut matched := ?string(none)
 	for {
-		parent := parent_path(&current) or { break }
+		parent := parent_path_for(&current, flavor) or { break }
 		mut prefix := parent.clone()
-		if !prefix.ends_with(os.path_separator) { prefix += os.path_separator }
+		if !prefix.ends_with(separator) { prefix += separator }
 		if glob.matchers[0].is_match(&prefix) { matched = prefix }
 		current = parent
 	}

@@ -227,6 +227,99 @@ fn fixture_version() GitHubLspBinaryVersion {
 	return GitHubLspBinaryVersion{ name: '3.0.24'.to_owned(), url: 'https://fixture.invalid'.to_owned() }
 }
 
+fn test_windows_rooted_working_directories_and_patterns_keep_workspace_prefix() {
+	state := arc.new(TestState{
+		glob_matches: {
+			r'C:\packages\*\': [r'C:\packages\ui\']
+		}
+	})
+	host := LspDelegate(TestHost{ state: state.clone() })
+	root := r'C:\repo'
+	directory := chosen_directory(determine_working_directory_for(
+		Uri{ scheme: 'file', file_path: r'C:\packages\a.ts' },
+		[WorkingDirectory(r'\packages'.to_owned())], root.clone(), &host, .windows))
+	assert directory.directory == r'C:\packages\' && directory.not_cwd == ?bool(false)
+	pattern := chosen_directory(determine_working_directory_for(
+		Uri{ scheme: 'file', file_path: r'C:\packages\ui\src\a.ts' },
+		[WorkingDirectory(PatternItem{ pattern: r'\packages\*'.to_owned(), not_cwd: true })],
+		root.clone(), &host, .windows))
+	assert pattern.directory == r'C:\packages\ui\' && pattern.not_cwd == ?bool(true)
+	assert state.get().glob_compiles.load() == 1 && state.get().glob_drops.load() == 1
+	unc := chosen_directory(determine_working_directory_for(
+		Uri{ scheme: 'file', file_path: r'\\server\share\packages\a.ts' },
+		[WorkingDirectory(r'\packages'.to_owned())], r'\\server\share\repo'.to_owned(), &host, .windows))
+	assert unc.directory == r'\\server\share\packages\'
+	root_only := r'\packages'
+	assert !path_is_absolute_for(&root_only, .windows)
+	assert path_is_absolute_for(&root, .windows)
+}
+
+fn test_windows_drive_prefix_case_and_normal_components_follow_rust_paths() {
+	root := r'C:\repo'
+	file := r'c:\repo\pkg\a.ts'
+	assert path_starts_with_for(&file, &root, .windows)
+	assert ancestor_directories_for(&root, file.clone(), .windows) == [r'c:\repo\pkg', r'c:\repo']
+	case_distinct := r'C:\Repo'
+	assert !path_starts_with_for(&file, &case_distinct, .windows)
+	bare_drive := r'C:'
+	assert path_starts_with_for(&file, &bare_drive, .windows)
+	other_drive := r'D:\repo'
+	assert !path_starts_with_for(&file, &other_drive, .windows)
+	state := arc.new(TestState{})
+	host := LspDelegate(TestHost{ state: state.clone() })
+	chosen := chosen_directory(determine_working_directory_for(
+		Uri{ scheme: 'file', file_path: file.clone() },
+		[WorkingDirectory(r'C:\repo\pkg'.to_owned())], root.clone(), &host, .windows))
+	assert chosen.directory == r'C:\repo\pkg\'
+	verbatim := r'\\?\c:\repo\a.ts'
+	verbatim_root := r'\\?\C:\repo'
+	assert path_starts_with_for(&verbatim, &verbatim_root, .windows)
+	assert !path_starts_with_for(&verbatim, &root, .windows)
+}
+
+fn test_path_components_keep_root_parent_and_verbatim_boundaries() {
+	verbatim_drive := r'\\?\C:'.to_owned()
+	verbatim_unc := r'\\?\UNC\server\share'.to_owned()
+	verbatim_unc_root := r'\\?\UNC\server\share\'.to_owned()
+	empty_component := ''.to_owned()
+	assert path_is_absolute_for(&verbatim_drive, .windows)
+	assert lexical_path(&verbatim_drive, .windows).parts.len == 1
+	assert lexical_path(&verbatim_unc, .windows).parts.len == 1
+	assert lexical_path(&verbatim_unc_root, .windows).parts.len == 2
+	assert path_starts_with_for(&verbatim_unc_root, &verbatim_unc, .windows)
+	assert !path_starts_with_for(&verbatim_unc, &verbatim_unc_root, .windows)
+	assert path_join_for(&verbatim_drive, &empty_component, .windows) == r'\\?\C:\'
+	verbatim_empty_share := r'\\?\UNC\server\'.to_owned()
+	assert lexical_path(&verbatim_empty_share, .windows).parts.len == 2
+	verbatim_unc_slash := r'\\?\UNC/server\share'.to_owned()
+	assert path_starts_with_for(&verbatim_unc_slash, &verbatim_unc, .windows)
+	drive_dot := r'C:.\file.ts'.to_owned()
+	drive_plain := r'C:file.ts'.to_owned()
+	assert path_starts_with_for(&drive_dot, &drive_plain, .windows)
+	assert parent_path_for(&drive_dot, .windows) or { panic('missing drive-relative parent') } == r'C:.'
+	unc_root := r'\\server\share'
+	assert parent_path_for(&unc_root, .windows) == none
+	drive_root := r'C:\'
+	assert parent_path_for(&drive_root, .windows) == none
+	root := '/repo'
+	text := '/repo/./package/a.ts'
+	assert ancestor_directories_for(&root, text.clone(), .unix) == ['/repo/./package', '/repo']
+	child := '../other'
+	assert path_join_for(&root, &child, .unix) == '/repo/../other'
+	bare_drive := r'C:'
+	name := 'relative'
+	assert path_join_for(&bare_drive, &name, .windows) == r'C:relative'
+	base := r'C:\repo'
+	unc_child := r'\\server\share\file'
+	assert path_join_for(&base, &unc_child, .windows) == unc_child
+	verbatim := r'\\?\c:\root\one'
+	parent_child := r'..\two'
+	assert path_join_for(&verbatim, &parent_child, .windows) == r'\\?\c:\root\two'
+	with_current := r'\\?\C:\root\.\a'
+	without_current := r'\\?\C:\root\a'
+	assert !path_starts_with_for(&with_current, &without_current, .windows)
+}
+
 fn json_field(value &json2.Any, key string) json2.Any {
 	if value is map[string]json2.Any {
 		child := value[key] or { panic('missing field ' + key) }

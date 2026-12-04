@@ -175,12 +175,14 @@ fn metadata_fixture(id u64) Metadata {
 	return Metadata{ file: file, parse_status: ParseWatch{ id: id, is_idle: idle_fixture, changed: changed_fixture, release: watch_release_fixture } }
 }
 
-fn ancestor_fixture(id u64, _ PointRange) ?OffsetRange {
-	if range := ancestors[id] { return range }
+fn ancestor_fixture(id u64, range PointRange) ?OffsetRange {
+	calls << 'ancestor:${id}:${range.start.row}'
+	if ancestor := ancestors[id] { return ancestor }
 	return none
 }
 
-fn symbols_fixture(id u64, _ Point) []Symbol {
+fn symbols_fixture(id u64, point Point) []Symbol {
+	calls << 'symbols:${id}:${point.row}'
 	if id == 1 { return [Symbol{ text: 'outer'.to_owned() }, Symbol{ text: 'inner'.to_owned() }] }
 	return []Symbol{}
 }
@@ -332,6 +334,58 @@ fn test_pagination_stops_after_one_extra_match_and_drops_unread_buffers() {
 	assert 'metadata:21' in calls && 'metadata:22' !in calls
 	assert buffer_releases == 22
 	assert search_releases == 1
+	assert_captures_released()
+}
+
+fn test_same_buffer_pagination_maps_only_consumed_and_one_peeked_range() {
+	for offset in [u32(0), 3] {
+		reset_fixture()
+		mut text := ''.to_owned()
+		mut ranges := []OffsetRange{}
+		for _ in 0 .. 30 {
+			ranges << OffsetRange{ start: text.len, end: text.len + 3 }
+			text += 'hit\nspacer\n'
+		}
+		texts[2] = text
+		queued << buffer_fixture(2, ranges)
+		result := execute_fixture(Input{ regex: 'hit'.to_owned(), offset: offset, context_lines: 0 }) or { panic(err) }
+		assert result.starts_with('Showing matches ${offset + 1}-${offset + 20}')
+		mapped := int(offset) + 21
+		assert calls.filter(it.starts_with('symbols:2:')).len == mapped
+		assert calls.filter(it.starts_with('ancestor:2:')).len == mapped
+		queries := calls.filter(it.starts_with('symbols:2:') || it.starts_with('ancestor:2:'))
+		for index in 0 .. mapped {
+			assert queries[index * 2] == 'symbols:2:${index * 2}'
+			assert queries[index * 2 + 1] == 'ancestor:2:${index * 2}'
+		}
+		assert posted_locations.len == 20
+		assert watch_releases == 1 && snapshot_releases == 1 && buffer_releases == 1
+		assert_captures_released()
+	}
+}
+
+fn test_merged_context_peek_is_cached_and_pagination_drops_unread_ranges() {
+	reset_fixture()
+	mut text := ''.to_owned()
+	mut ranges := []OffsetRange{}
+	for _ in 0 .. 30 {
+		ranges << OffsetRange{ start: text.len, end: text.len + 3 }
+		ranges << OffsetRange{ start: text.len + 4, end: text.len + 7 }
+		text += 'hit\nhit\nx\nx\nx\n'
+	}
+	texts[2] = text
+	queued << buffer_fixture(2, ranges)
+	result := execute_fixture(Input{ regex: 'hit'.to_owned(), context_lines: 1 }) or { panic(err) }
+	assert result.starts_with('Showing matches 1-20')
+	assert result.contains('### L1-3') && result.contains('### L95-98')
+	// Twenty merged pairs plus the first item of pair 21. The already-peeked
+	// item is consumed once before the page check; its partner is never mapped.
+	assert calls.filter(it.starts_with('symbols:2:')).len == 41
+	assert calls.filter(it.starts_with('ancestor:2:')).len == 41
+	assert calls.filter(it == 'symbols:2:100').len == 1
+	assert 'symbols:2:101' !in calls && 'ancestor:2:101' !in calls
+	assert posted_locations.len == 20
+	assert watch_releases == 1 && snapshot_releases == 1 && buffer_releases == 1
 	assert_captures_released()
 }
 

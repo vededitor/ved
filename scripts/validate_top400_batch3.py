@@ -29,6 +29,13 @@ def run(command, log, environment=None):
     log.parent.mkdir(parents=True, exist_ok=True)
     log.write_text(result.stdout)
     print(result.stdout, end="", flush=True)
+    # Upstream string.free() reports a repeated destruction and returns rather
+    # than terminating the process. A zero exit status must not hide that error.
+    plain = re.sub(r"\x1b\[[0-9;]*m", "", result.stdout)
+    repeated_free = re.search(r"double (?:string|array|map)\.free\(\) detected", plain)
+    if result.returncode == 0 and repeated_free:
+        print("Validation failed: runtime reported repeated destruction.", flush=True)
+        return 1, result.stdout
     return result.returncode, result.stdout
 
 def audit(row, revision):

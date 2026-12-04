@@ -248,7 +248,7 @@
   "adaptations": [
     "Async Rust futures are owning V continuation values executed by a native scheduler via run(); each external await operation is represented by its typed host completion call.",
     "Rust Result<Option<T>> uses a Result containing an optional-value record because V cannot nest !? return types.",
-    "Rust Path joins retain lexical parent components; bounded ancestors and starts_with compare path components. Windows separators and platform asset selection use native compile-time branches.",
+    "Rust Path joins and component comparisons are implemented lexically for the native platform, including separate roots/prefixes, disk-prefix case normalization, UNC/verbatim prefixes, dot components and parent boundaries. Windows root-only settings are relative and join onto the workspace prefix. Pure platform-specific cores permit Windows branch regressions on Unix hosts.",
     "Serde untagged working-directory variant precedence, optional booleans, invalid-value fallback, mode ordering, longest matching directory and first-wins length ties are preserved.",
     "Detached native continuations retain a cloned shared delegate handle and settings service; path iterators materialize independently owned path strings. Typed borrows remain local to each invocation. Explicit owned return acquisition and native-resource carriers account for current upstream ownership inference limits."
   ],
@@ -258,7 +258,7 @@
     "compiler_revision": "5f62b5079ebf2dea05773c4f9a606dced7345d60",
     "source_audit": true,
     "all_production_declarations": true,
-    "behavior_groups": 14,
+    "behavior_groups": 17,
     "negative_ownership": 4,
     "positive_ownership": 1,
     "shared_owner_runtime_counts": true,
@@ -280,7 +280,8 @@
       "behavior_groups": 14,
       "asan_options": "detect_leaks=0",
       "ubsan_options": "halt_on_error=1",
-      "note": "Native resource ownership is checked with exact drop/Arc counts and Weak expiry; upstream standard-library allocation leak checking is disabled."
-    }
+      "note": "The original 14 behavior groups passed sanitizers before the path correction; the revised 17-group ownership gate passed afterward. Native resource ownership is checked with exact drop/Arc counts and Weak expiry; upstream standard-library allocation leak checking is disabled."
+    },
+    "windows_path_components": true
   }
 }
