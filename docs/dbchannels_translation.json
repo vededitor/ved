@@ -1,0 +1,457 @@
+{
+  "module": "dbchannels",
+  "rank": 368,
+  "source_path": "crates/collab/src/db/queries/channels.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "d54b4f6df1b73c945d5f65bc23580471694d88cf",
+  "production_ranges": [
+    [
+      1,
+      1113
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "create_channel",
+      "rust_owner": "impl Database",
+      "source_line": 43,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.create_channel"
+      ],
+      "additional_targets": [
+        {
+          "file": "dbchannels/channels.v",
+          "symbols": [
+            "create_channel_in_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "join_channel",
+      "rust_owner": "impl Database",
+      "source_line": 111,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.join_channel"
+      ],
+      "additional_targets": [
+        {
+          "file": "dbchannels/channels.v",
+          "symbols": [
+            "join_channel_in_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "set_channel_visibility",
+      "rust_owner": "impl Database",
+      "source_line": 186,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.set_channel_visibility"
+      ],
+      "additional_targets": [
+        {
+          "file": "dbchannels/channels.v",
+          "symbols": [
+            "set_channel_visibility_in_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "delete_channel",
+      "rust_owner": "impl Database",
+      "source_line": 245,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.delete_channel"
+      ],
+      "additional_targets": [
+        {
+          "file": "dbchannels/channels.v",
+          "symbols": [
+            "delete_channel_in_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "invite_channel_member",
+      "rust_owner": "impl Database",
+      "source_line": 285,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.invite_channel_member"
+      ],
+      "additional_targets": [
+        {
+          "file": "dbchannels/channels.v",
+          "symbols": [
+            "invite_channel_member_in_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "sanitize_channel_name",
+      "rust_owner": "impl Database",
+      "source_line": 336,
+      "file": "dbchannels/channels.v",
+      "symbols": [
+        "sanitize_channel_name"
+      ]
+    },
+    {
+      "rust": "rename_channel",
+      "rust_owner": "impl Database",
+      "source_line": 344,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.rename_channel"
+      ],
+      "additional_targets": [
+        {
+          "file": "dbchannels/channels.v",
+          "symbols": [
+            "rename_channel_in_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "respond_to_channel_invite",
+      "rust_owner": "impl Database",
+      "source_line": 367,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.respond_to_channel_invite"
+      ],
+      "additional_targets": [
+        {
+          "file": "dbchannels/channels.v",
+          "symbols": [
+            "respond_to_channel_invite_in_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "calculate_membership_updated",
+      "rust_owner": "impl Database",
+      "source_line": 440,
+      "file": "dbchannels/channels.v",
+      "symbols": [
+        "calculate_membership_updated"
+      ]
+    },
+    {
+      "rust": "remove_channel_member",
+      "rust_owner": "impl Database",
+      "source_line": 465,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.remove_channel_member"
+      ],
+      "additional_targets": [
+        {
+          "file": "dbchannels/channels.v",
+          "symbols": [
+            "remove_channel_member_in_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "get_channels_for_user",
+      "rust_owner": "impl Database",
+      "source_line": 513,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.get_channels_for_user"
+      ]
+    },
+    {
+      "rust": "get_user_channels",
+      "rust_owner": "impl Database",
+      "source_line": 519,
+      "file": "dbchannels/queries.v",
+      "symbols": [
+        "get_user_channels"
+      ]
+    },
+    {
+      "rust": "set_channel_member_role",
+      "rust_owner": "impl Database",
+      "source_line": 646,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.set_channel_member_role"
+      ],
+      "additional_targets": [
+        {
+          "file": "dbchannels/queries.v",
+          "symbols": [
+            "set_channel_member_role_in_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "check_user_is_channel_admin",
+      "rust_owner": "impl Database",
+      "source_line": 732,
+      "file": "dbchannels/queries.v",
+      "symbols": [
+        "check_user_is_channel_admin"
+      ]
+    },
+    {
+      "rust": "check_user_is_channel_member",
+      "rust_owner": "impl Database",
+      "source_line": 752,
+      "file": "dbchannels/queries.v",
+      "symbols": [
+        "check_user_is_channel_member"
+      ]
+    },
+    {
+      "rust": "check_user_is_channel_participant",
+      "rust_owner": "impl Database",
+      "source_line": 771,
+      "file": "dbchannels/queries.v",
+      "symbols": [
+        "check_user_is_channel_participant"
+      ]
+    },
+    {
+      "rust": "pending_invite_for_channel",
+      "rust_owner": "impl Database",
+      "source_line": 790,
+      "file": "dbchannels/queries.v",
+      "symbols": [
+        "pending_invite_for_channel"
+      ]
+    },
+    {
+      "rust": "channel_role_for_user",
+      "rust_owner": "impl Database",
+      "source_line": 807,
+      "file": "dbchannels/queries.v",
+      "symbols": [
+        "channel_role_for_user"
+      ]
+    },
+    {
+      "rust": "get_channel_descendants_excluding_self",
+      "rust_owner": "impl Database",
+      "source_line": 835,
+      "file": "dbchannels/queries.v",
+      "symbols": [
+        "get_channel_descendants_excluding_self"
+      ]
+    },
+    {
+      "rust": "get_channel",
+      "rust_owner": "impl Database",
+      "source_line": 858,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.get_channel"
+      ]
+    },
+    {
+      "rust": "get_channel_internal",
+      "rust_owner": "impl Database",
+      "source_line": 870,
+      "file": "dbchannels/queries.v",
+      "symbols": [
+        "get_channel_internal"
+      ]
+    },
+    {
+      "rust": "get_or_create_channel_room",
+      "rust_owner": "impl Database",
+      "source_line": 881,
+      "file": "dbchannels/queries.v",
+      "symbols": [
+        "get_or_create_channel_room"
+      ]
+    },
+    {
+      "rust": "move_channel",
+      "rust_owner": "impl Database",
+      "source_line": 909,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.move_channel"
+      ],
+      "additional_targets": [
+        {
+          "file": "dbchannels/queries.v",
+          "symbols": [
+            "move_channel_in_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "reorder_channel",
+      "rust_owner": "impl Database",
+      "source_line": 978,
+      "file": "dbchannels/work.v",
+      "symbols": [
+        "Database.reorder_channel"
+      ],
+      "additional_targets": [
+        {
+          "file": "dbchannels/queries.v",
+          "symbols": [
+            "reorder_channel_in_transaction"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "max_order",
+      "rust_owner": "free",
+      "source_line": 1096,
+      "file": "dbchannels/queries.v",
+      "symbols": [
+        "max_order"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 43,
+      "text": "/// Creates a new channel."
+    },
+    {
+      "source_line": 66,
+      "text": "// Find the maximum channel_order among siblings to set the new channel at the end"
+    },
+    {
+      "source_line": 111,
+      "text": "/// Adds a user to the specified channel."
+    },
+    {
+      "source_line": 129,
+      "text": "// note, this may be a parent channel"
+    },
+    {
+      "source_line": 186,
+      "text": "/// Sets the visibility of the given channel."
+    },
+    {
+      "source_line": 245,
+      "text": "/// Deletes the channel with the specified ID."
+    },
+    {
+      "source_line": 285,
+      "text": "/// Invites a user to a channel as a member."
+    },
+    {
+      "source_line": 344,
+      "text": "/// Renames the specified channel."
+    },
+    {
+      "source_line": 367,
+      "text": "/// accept or decline an invite to join a channel"
+    },
+    {
+      "source_line": 465,
+      "text": "/// Removes a channel member."
+    },
+    {
+      "source_line": 513,
+      "text": "/// Returns all channels for the user with the given ID."
+    },
+    {
+      "source_line": 519,
+      "text": "/// Returns all channels for the user with the given ID that are descendants"
+    },
+    {
+      "source_line": 520,
+      "text": "/// of the specified ancestor channel."
+    },
+    {
+      "source_line": 646,
+      "text": "/// Sets the role for the specified channel member."
+    },
+    {
+      "source_line": 687,
+      "text": "/// Returns the channel memberships for the users with the specified IDs."
+    },
+    {
+      "source_line": 707,
+      "text": "/// Returns the members for the given channel."
+    },
+    {
+      "source_line": 732,
+      "text": "/// Returns whether the given user is an admin in the specified channel."
+    },
+    {
+      "source_line": 752,
+      "text": "/// Returns whether the given user is a member of the specified channel."
+    },
+    {
+      "source_line": 771,
+      "text": "/// Returns whether the given user is a participant in the specified channel."
+    },
+    {
+      "source_line": 790,
+      "text": "/// Returns a user's pending invite for the given channel, if one exists."
+    },
+    {
+      "source_line": 807,
+      "text": "/// Returns the role for a user in the given channel."
+    },
+    {
+      "source_line": 835,
+      "text": "// Get the descendants of the given set if channels, ordered by their"
+    },
+    {
+      "source_line": 836,
+      "text": "// path."
+    },
+    {
+      "source_line": 858,
+      "text": "/// Returns the channel with the given ID."
+    },
+    {
+      "source_line": 909,
+      "text": "/// Move a channel from one parent to another"
+    },
+    {
+      "source_line": 999,
+      "text": "// Check if user is admin of the channel"
+    },
+    {
+      "source_line": 1003,
+      "text": "// Find the sibling channel to swap with"
+    },
+    {
+      "source_line": 1011,
+      "text": "// Find channel with highest order less than current"
+    },
+    {
+      "source_line": 1028,
+      "text": "// Find channel with lowest order greater than current"
+    },
+    {
+      "source_line": 1053,
+      "text": "// No sibling to swap with"
+    }
+  ],
+  "status": "completed",
+  "external_placeholders": [
+    "Host async scheduler and transaction lifecycle",
+    "Host parameterized SQL executor and typed row decoding",
+    "Host notifications, room join, observed buffer versions, nanoid"
+  ],
+  "ownership": "Work, Task, Transaction and Query are owned; borrowed transaction and channel parameters do not move; query parameters and responses have independent owned storage; executor owns each Work until completion or cancellation."
+}

@@ -1,0 +1,9 @@
+module main
+import dbchannels
+fn consume(channel dbchannels.Channel) {}
+fn main() {
+ channel := dbchannels.Channel{name: 'owned'.to_owned()}
+ borrowed := &channel
+ consume(channel) // expected: cannot move
+ println(borrowed.name)
+}

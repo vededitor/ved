@@ -1,0 +1,11 @@
+module main
+import dbchannels
+fn main() {
+ name := ' #channel '.to_owned()
+ assert dbchannels.sanitize_channel_name(&name)! == 'channel'
+ assert name == ' #channel '
+ channel := dbchannels.Channel{id: 2, parent_path: '1/'.to_owned()}
+ other := channel.clone()
+ assert channel.root_id() == 1
+ assert other.path() == '1/2/'
+}

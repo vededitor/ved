@@ -1,0 +1,8 @@
+module main
+import dbchannels
+fn consume(query dbchannels.Query) {}
+fn main() {
+ query := dbchannels.Query{sql: 'SELECT 1'.to_owned()}
+ consume(query)
+ consume(query) // expected: use of moved value
+}

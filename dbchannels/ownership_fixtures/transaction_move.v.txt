@@ -1,0 +1,8 @@
+module main
+import dbchannels
+fn consume(tx dbchannels.Transaction) {}
+fn main() {
+ tx := dbchannels.Transaction{id: 1}
+ consume(tx)
+ consume(tx) // expected: use of moved value
+}
