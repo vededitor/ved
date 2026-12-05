@@ -1,0 +1,31 @@
+# Image viewer bridge contracts
+
+Source: `crates/image_viewer/src/image_viewer.rs` at `1ee5d079e0c70319134f3579db345be210b808bb`, rank 313. The map includes all 56 production functions and 13 comment tokens. Production ranges include the database module after the inline Rust tests. `persistence.v` retains the table migration, strict table schema, composite primary key, unique item ID, cascading foreign key, insert/replace and select queries with their parameter ordering.
+
+## Local behavior
+
+The port executes image warming, pending/displayed-image replacement and atlas/asset cleanup; zoom clamping, pointer-centered pan correction, fit calculation, wheel/drag/pinch behavior; image layout/checkerboard geometry and frame mouse-up registration; title/item events; all tab/icon/breadcrumb/split behavior; complete root and toolbar render trees; zoom editor setup, sanitation, keyboard filtering, commit/cancel, observation and weak callback expiry. Native image data, frames, focus handles, editors, subscriptions, projects, database connections and requests have actual Arc owners. Capture rules preserve the source: an image-content element owns its image-view entity, toolbar view selection is weak, toolbar editor render nodes own cloned editors, and event listeners/observations retain weak receivers.
+
+`ImageView.identity` and toolbar identity are weak context identities for the native GPUI entity registry. The registry owns the corresponding V state. `Host.mutate_view` is the imported `Entity::update` trampoline: it must look up the supplied entity and invoke the provided **V `ViewMutation.apply` method** on that entity's `ImageView` inside the native update context. The mutation method contains the actual source-local behavior. Image event and toolbar event handlers similarly receive the corresponding V state from the native registry; they execute their own V continuations. They are not callbacks delegating translation logic back to Rust.
+
+## Required native imports
+
+`Host` is a required interface, with no default implementations. It covers unavailable GPUI entity/window/subscription primitives, native image/atlas loading, imported ImageItem/Project/File/git/theme/settings APIs, the editor primitives, workspace registration, worktree/image-opening futures and SQLite query execution. `ImageSnapshot` and `Settings` are owned read snapshots with explicit cleanup. Native optional owners are represented by zero-or-one arrays to make taking/moving ownership visible. Native `get_render_image` and `use_render_image` return zero or one render-image owner. Snapshot file paths use owned byte arrays so database BLOBs and non-UTF-8 OS paths are not collapsed into UTF-8 strings. Path compaction, joining, display and icon lookup remain imported path operations.
+
+Native rendering consumes the full `Node` tree, named style properties, native owners and typed event bindings. `BindingEvent` preserves action/click/scroll/pinch/left-middle-right-button registration, and `ViewMutation` carries actual input values. The global mouse-up listener is bubble-only. Native `prepaint_root` preserves full bounds and the element's derived pixel geometry. `ReleaseHandler.run` performs the original on-release cleanup of the current image item. The host invokes that registered callback in the release context, then releases its detached subscription/callback owners. `DisplayedImage.release` separately preserves source atlas-before-asset cleanup when replacing a displayed image.
+
+`ProjectItemVisitor` supplies the single native image-item entity to the imported project-item visitor. Ready split results are returned immediately as an owned entity because the original uses `Task::ready`. The clone resets drag/container/loading/display state and retains image size, pan, zoom, project and image-item owners.
+
+## Owned asynchronous continuations
+
+`DeserializeTask.poll` executes database lookup → find/create worktree → open image → window-context update → new ImageView, with pending, ready and error states at the original await boundaries. Worktree/path/project owners survive suspension. The imported `enter_window` returns an owning update-context guard, or the native closed-window error; allocation/construction executes only while that guard is live. Native request results do not execute local continuations. The task preserves the `No image path found` and `Path not found` error contexts. Completion releases captured project/database/worktree/path owners while retaining only the produced view result or error message.
+
+`SaveTask` owns the database and path, logs before starting the original save query and awaits the native request. `cleanup` supplies the original `delete_unloaded_items` arguments. Native requests own an Arc handle and cancellation callback, cancel exactly once when dropped pending, and release the handle after completion. Their diagnostic atomic counters are themselves explicitly dropped. The host must own its copies of query parameters across native suspension. A completed request has `pending=false` before its owner is released.
+
+## Validation
+
+Regressions cover pointer-centered zoom, zero-sized fit/NaN behavior, wheel line conversion and modifiers, drag/pinch, pending/same-render/same-source/new-source cleanup, first-layout fit and checkerboard geometry, global mouse-up phases, metadata/git/title events, release callbacks, git/icon/breadcrumb/split branches, editor sanitation/width/keys/commit/cancel, retained editor render owners, weak expiry, database BLOBs and SQL schema, pending/error/closed-window continuations, cancellation and whole-resource-graph release counts. Negative fixtures exercise moving the actual content-element owner and an escaping native lease borrow; an imported positive control verifies valid clone/borrow and fit calculation.
+
+## Numeric fidelity review
+
+The zoom editor retains Rust Unicode White_Space trimming, optional leading plus, ASCII decimal syntax, and the complete u32 range check. Its displayed percentage uses Rust saturating float-to-i32 conversion after rounding, including NaN to zero and infinities to the signed limits. Regression groups exercise the actual commit and render flows as well as these boundary values.

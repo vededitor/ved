@@ -1,0 +1,11 @@
+module main
+import imageviewer
+import sync.arc
+fn release_native(_ u64) {}
+fn main() {
+ owner := imageviewer.new_entity(1, release_native, arc.new_atomic(0))
+ content := imageviewer.new_image_content(owner.clone())
+ assert content.id() == none
+ assert owner.lease().id == 1
+ assert imageviewer.compute_fit_to_view_zoom(imageviewer.Bounds{size:imageviewer.Size{width:100,height:50}},imageviewer.ImageSize{width:200,height:100}) == 0.5
+}
