@@ -182,8 +182,8 @@
       "files": 3466,
       "physical_lines": 1042907,
       "bytes": 35199545,
-      "code_lines": 843575,
-      "comment_only_lines": 90802,
+      "code_lines": 843573,
+      "comment_only_lines": 90804,
       "blank_lines": 108530
     },
     "categories": {
@@ -191,8 +191,8 @@
         "files": 2695,
         "physical_lines": 779752,
         "bytes": 25416480,
-        "code_lines": 684083,
-        "comment_only_lines": 28085,
+        "code_lines": 684081,
+        "comment_only_lines": 28087,
         "blank_lines": 67584
       },
       "tests": {
@@ -220,7 +220,7 @@
         "blank_lines": 628
       }
     },
-    "ownership_fixture_text_files": 908
+    "tracked_v_text_fixture_probe_files": 908
   },
   "primary_source_coverage": {
     "top400": {
@@ -771,7 +771,8 @@
     "physical_lines": "len(committed Git blob bytes.splitlines()); comments, blanks and inline tests included; each tracked path counted separately.",
     "lexical_lines": "Estimates partition physical lines into blank (original line.strip empty), code (nonwhitespace remains after removing comment spans), or comment-only. Mixed code/comment lines count as code. Strings, including multiline string content, count as code. No AST or conditional compilation is evaluated.",
     "rust_lexical_method": "Existing source_inventory.mask_rust comment spans, including nested block comments and string/character/raw-string skipping. Only comments are removed for this metric; string tokens are retained.",
-    "v_lexical_method": "Small scanner in this script handles //, nested /* */, quoted/raw-quoted/backtick strings, escapes, ${} interpolation, and apostrophe lifetimes. It is a lexical estimate, not a compiler tokenizer.",
+    "v_lexical_method": "Small scanner handles //, nested /* */, quoted/raw-quoted/backtick strings, escapes, ${} interpolation, reference lifetimes, and mixed lifetime/type argument lists attached to names. Quoted array elements and quoted generic-looking indices remain strings. It is a lexical estimate, not a compiler tokenizer.",
+    "tracked_v_text_fixture_probe_files": "Every tracked path ending .v.txt, including ownership fixtures, compiler probes, and other behavioral fixtures; excluded from the tracked .v line totals.",
     "rust_path_filter": "rank_rust_sources.excluded(): case-insensitive components test/tests/fixture/fixtures/test_data/test-data; stems test/tests/test_support, prefixes test_/tests_, suffixes _test/_tests/_test_support. Additionally exclude case-sensitive components generated/gen/target and filenames ending _generated.rs or .generated.rs.",
     "recognized_production_lines": "measure_source_coverage.recognized_module_scope removes recognized inline modules guarded by cfg(test), cfg(feature = \"test-support\"), cfg(any(test, feature = \"test-support\")), or cfg(all(test,...)). Counts normalized LF characters. Standalone test-only items and unrecognized cfg forms remain; approximate production scope.",
     "target_categories": "Precedence: *_test.v or directory test/tests => tests; examples/ => examples; comments.v or *_comments.v => comment_archives; any docs/scripts/tools/build/fixtures/fixture component => tooling_support; other tracked .v => production_and_adapters.",
@@ -784,8 +785,8 @@
     "source_tree_listing_sha256": "a22306d3c5e76dab562378927a3bcbc64592c4c12826741a808e38dd698f20c4",
     "unique_rust_blobs": 2066,
     "script_sha256": {
-      "measure_translation_progress.py": "17a7de5107577f6984b72d9a4b6af8f9b74886b70ee1a0d8e8fad5d7446dbaa6",
-      "audit_top400_coverage.py": "6396d700f8e85629e69f5c0044ced7c39a6960ec24c7b6e86e850c716a3c02e8",
+      "measure_translation_progress.py": "96782ca5fbdafc3f6351bc8e3cdbece04906a0183cc8fe4d25c476679f07f94b",
+      "audit_top400_coverage.py": "b052c5cbed199bbbbe0b084650bc8c92b30c14f0c2da3193c9589e46b40ee8a6",
       "measure_source_coverage.py": "ba4c6591d4bc868edbc72904a3ddf1ecf25efdfa537b43701e6e604d37684611",
       "rank_rust_sources.py": "cbdd49fc06d60784f3b37faca3e14f03a828df2620fd286a0eb22fae992c1763",
       "source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86"

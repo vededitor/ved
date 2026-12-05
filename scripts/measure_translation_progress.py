@@ -18,12 +18,66 @@ from source_inventory import mask_rust
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_REVISION = '1ee5d079e0c70319134f3579db345be210b808bb'
+V_IDENTIFIER = re.compile(r'[A-Za-z_][A-Za-z_0-9]*')
+V_LIFETIME_NAME = re.compile(r"'[A-Za-z_][A-Za-z_0-9]*")
+V_LIFETIME_BOUNDARY = re.compile(r"'[A-Za-z_][A-Za-z_0-9]*(?=[\s,\]])")
+
+
+def v_generic_lifetimes(text, opening):
+    """Recognize a complete type-argument list, never a comma in an array string.
+
+    The caller establishes that `[` follows a name or a completed type. A
+    closing string quote rejects the candidate list, so `map['a, T']` remains
+    a quoted index while `Guard['a, T]` contains a lifetime token.
+    """
+    lifetimes = {}
+    endings = [']']
+    i = opening + 1
+    while i < len(text):
+        if text[i].isspace():
+            i += 1; continue
+        if text.startswith('//', i):
+            end = text.find('\n', i)
+            i = len(text) if end < 0 else end
+            continue
+        if text.startswith('/*', i):
+            depth = 1; i += 2
+            while i < len(text) and depth:
+                if text.startswith('/*', i): depth += 1; i += 2
+                elif text.startswith('*/', i): depth -= 1; i += 2
+                else: i += 1
+            continue
+        if text[i] == "'":
+            name = V_LIFETIME_NAME.match(text, i)
+            if not name: return {}
+            end = i + len(name[0])
+            if end < len(text) and text[end] == "'": return {}
+            lifetimes[i] = end
+            i = end; continue
+        if text[i] in '[(':
+            endings.append(']' if text[i] == '[' else ')')
+        elif text[i] in '])':
+            if text[i] != endings.pop(): return {}
+            if not endings:
+                after = i + 1
+                while after < len(text) and text[after].isspace(): after += 1
+                return {} if after < len(text) and text[after] == "'" else lifetimes
+        elif not (text[i].isalnum() or text[i] in '_.,&?!*|'):
+            return {}
+        i += 1
+    return {}
 
 
 def v_comment_spans(text):
     """Small lexical scanner: quotes/raw quotes/backticks, interpolation, nested comments."""
     spans = []
     stack = [('code', '', False, 0)]
+    brackets = []
+    previous_token = ''
+    non_type_keywords = {'as', 'assert', 'break', 'const', 'continue', 'defer',
+                         'else', 'for', 'if', 'in', 'is', 'match', 'mut', 'none',
+                         'or', 'pub', 'return', 'select', 'shared', 'spawn',
+                         'true', 'false', 'unsafe'}
     i = 0
     while i < len(text):
         kind, quote, raw, depth = stack[-1]
@@ -31,7 +85,7 @@ def v_comment_spans(text):
             if not raw and text[i] == '\\':
                 i += 2
             elif text[i] == quote:
-                stack.pop(); i += 1
+                stack.pop(); previous_token = '<literal>'; i += 1
             elif not raw and quote != '`' and text.startswith('${', i):
                 stack.append(('interpolation', '', False, 1)); i += 2
             else:
@@ -50,22 +104,35 @@ def v_comment_spans(text):
                 else: i += 1
             spans.append((start, i)); continue
         if text[i] in "'\"`":
-            # Ownership lifetime names are identifiers, not unterminated strings.
-            lifetime = text[i] == "'" and re.match(r"'[A-Za-z_][A-Za-z_0-9]*(?=[\s,\]])", text[i:])
+            # A generic lifetime must belong to a complete argument list after
+            # a type/function name. A bare `[` or comma does not establish one.
+            lifetime = text[i] == "'" and V_LIFETIME_BOUNDARY.match(text, i)
             previous = ''
             if lifetime:
                 cursor = i - 1
                 while cursor >= 0 and text[cursor].isspace(): cursor -= 1
                 previous = text[cursor] if cursor >= 0 else ''
-            if lifetime and (previous == '&' or (previous in ['[', ','] and re.match(r"\s*(?:\]|,\s*')", text[i+len(lifetime[0]):]))):
+            if lifetime and (previous == '&' or (brackets and i in brackets[-1])):
+                previous_token = lifetime[0]
                 i += len(lifetime[0]); continue
             raw = i > 0 and text[i-1] == 'r' and (i < 2 or not (text[i-2].isalnum() or text[i-2] == '_'))
             stack.append(('string', text[i], raw, 0)); i += 1; continue
+        if text[i] == '[':
+            typed = (V_IDENTIFIER.fullmatch(previous_token)
+                     and previous_token not in non_type_keywords) or previous_token == ']'
+            brackets.append(v_generic_lifetimes(text, i) if typed else {})
+        elif text[i] == ']' and brackets:
+            brackets.pop()
+        name = V_IDENTIFIER.match(text, i)
+        if name:
+            previous_token = name[0]
+            i += len(name[0]); continue
         if kind == 'interpolation':
             if text[i] == '{': stack[-1] = (kind, quote, raw, depth + 1)
             elif text[i] == '}':
                 if depth == 1: stack.pop()
                 else: stack[-1] = (kind, quote, raw, depth - 1)
+        if not text[i].isspace(): previous_token = text[i]
         i += 1
     return spans
 
@@ -185,7 +252,7 @@ def measure(source_root, revision):
                 'excluded_generated_paths': sorted(generated_paths),
             },
             'target': {'all_tracked_v': sum_counts(list(target_groups.values())), 'categories': target_groups,
-                       'ownership_fixture_text_files': sum(path.endswith('.v.txt') for path in snapshot.entries)},
+                       'tracked_v_text_fixture_probe_files': sum(path.endswith('.v.txt') for path in snapshot.entries)},
             'primary_source_coverage': {
                 'top400': scopes,
                 'direct_primary_maps_outside_top400': {'candidate_records': 0, 'accepted_unique_source_paths': 0},
@@ -197,7 +264,8 @@ def measure(source_root, revision):
                 'physical_lines': 'len(committed Git blob bytes.splitlines()); comments, blanks and inline tests included; each tracked path counted separately.',
                 'lexical_lines': 'Estimates partition physical lines into blank (original line.strip empty), code (nonwhitespace remains after removing comment spans), or comment-only. Mixed code/comment lines count as code. Strings, including multiline string content, count as code. No AST or conditional compilation is evaluated.',
                 'rust_lexical_method': 'Existing source_inventory.mask_rust comment spans, including nested block comments and string/character/raw-string skipping. Only comments are removed for this metric; string tokens are retained.',
-                'v_lexical_method': 'Small scanner in this script handles //, nested /* */, quoted/raw-quoted/backtick strings, escapes, ${} interpolation, and apostrophe lifetimes. It is a lexical estimate, not a compiler tokenizer.',
+                'v_lexical_method': 'Small scanner handles //, nested /* */, quoted/raw-quoted/backtick strings, escapes, ${} interpolation, reference lifetimes, and mixed lifetime/type argument lists attached to names. Quoted array elements and quoted generic-looking indices remain strings. It is a lexical estimate, not a compiler tokenizer.',
+                'tracked_v_text_fixture_probe_files': 'Every tracked path ending .v.txt, including ownership fixtures, compiler probes, and other behavioral fixtures; excluded from the tracked .v line totals.',
                 'rust_path_filter': 'rank_rust_sources.excluded(): case-insensitive components test/tests/fixture/fixtures/test_data/test-data; stems test/tests/test_support, prefixes test_/tests_, suffixes _test/_tests/_test_support. Additionally exclude case-sensitive components generated/gen/target and filenames ending _generated.rs or .generated.rs.',
                 'recognized_production_lines': 'measure_source_coverage.recognized_module_scope removes recognized inline modules guarded by cfg(test), cfg(feature = "test-support"), cfg(any(test, feature = "test-support")), or cfg(all(test,...)). Counts normalized LF characters. Standalone test-only items and unrecognized cfg forms remain; approximate production scope.',
                 'target_categories': 'Precedence: *_test.v or directory test/tests => tests; examples/ => examples; comments.v or *_comments.v => comment_archives; any docs/scripts/tools/build/fixtures/fixture component => tooling_support; other tracked .v => production_and_adapters.',
@@ -232,7 +300,7 @@ def markdown(report, title, output_path, markdown_path):
     for name, row in rows:
         lines.append(f"| {name} | {row['files']:,} | {row['physical_lines']:,} | {row['code_lines']:,} | {row['comment_only_lines']:,} | {row['blank_lines']:,} |")
     lines += ['', 'Physical counts are exact committed Git-blob line counts. Code/comment/blank partitions are lexical estimates: blank original lines remain blank, nonblank lines containing any non-comment text count as code, and remaining lines count as comment-only. Mixed code/comment lines count as code; strings remain code. The JSON documents the scanners and exact category rules.', '',
-              f"Ownership fixtures stored as `.v.txt` are excluded from `.v` totals: {report['target']['ownership_fixture_text_files']:,} tracked files.", '',
+              f"Tracked V text fixtures/probes (`.v.txt`) are excluded from `.v` totals: {report['target']['tracked_v_text_fixture_probe_files']:,} files. These include ownership checks, compiler probes, and other behavioral fixtures.", '',
               '## Published primary-source coverage', '',
               '| Scope | Covered Rust files | File share | Full-file Rust line share | Inline-test-excluded line share |',
               '|---|---:|---:|---:|---:|']
@@ -271,6 +339,29 @@ fn borrow(x &'a string) &'a string { return x } // end
     assert (v['code_lines'], v['comment_only_lines'], v['blank_lines']) == (3, 1, 1)
     multiline = lexical_lines(b"value := 'line\n// literal\nend'\n// comment\n", 'v')
     assert (multiline['code_lines'], multiline['comment_only_lines']) == (3, 1)
+    mixed = lexical_lines(b"""struct Guard['a, T] {
+// lifetime and type arguments
+value &'a T
+}
+fn borrow['a, 'b, T](value &'a T) &'b T { return value }
+// following declaration
+""", 'v')
+    assert (mixed['code_lines'], mixed['comment_only_lines']) == (4, 2)
+    quoted_arrays = lexical_lines(b"""values := ['a, T', 'a]', '][', 'x]']
+// after quoted array
+for value in ['a,\n// literal string content\nT', 'a]'] {
+// inside loop
+}
+indexed := values['a, T']
+// after quoted index
+""", 'v')
+    assert (quoted_arrays['code_lines'], quoted_arrays['comment_only_lines']) == (6, 3)
+    expression = lexical_lines(b"""value := Guard['a, T]{text: ']'}
+// after generic expression
+values := ["a[", 'x, y', `]`, 'x]']
+// after mixed quoted literals
+""", 'v')
+    assert (expression['code_lines'], expression['comment_only_lines']) == (2, 2)
 
 
 def main():

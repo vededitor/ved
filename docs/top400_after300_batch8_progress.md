@@ -8,15 +8,15 @@ Rust: `1ee5d079e0c70319134f3579db345be210b808bb`. V: `fe5516033422535c1bac22f6ef
 |---|---:|---:|---:|---:|---:|
 | All tracked Rust | 2,073 | 1,887,166 | 1,638,960 | 80,008 | 168,198 |
 | Rust after test/fixture/support/generated path filter | 1,921 | 1,592,589 | 1,381,178 | 71,236 | 140,175 |
-| All tracked V | 3,466 | 1,042,907 | 843,575 | 90,802 | 108,530 |
-| V: production and adapters | 2,695 | 779,752 | 684,083 | 28,085 | 67,584 |
+| All tracked V | 3,466 | 1,042,907 | 843,573 | 90,804 | 108,530 |
+| V: production and adapters | 2,695 | 779,752 | 684,081 | 28,087 | 67,584 |
 | V: tests | 375 | 167,227 | 152,433 | 776 | 14,018 |
 | V: comment archives | 299 | 88,605 | 538 | 61,767 | 26,300 |
 | V: examples | 97 | 7,323 | 6,521 | 174 | 628 |
 
 Physical counts are exact committed Git-blob line counts. Code/comment/blank partitions are lexical estimates: blank original lines remain blank, nonblank lines containing any non-comment text count as code, and remaining lines count as comment-only. Mixed code/comment lines count as code; strings remain code. The JSON documents the scanners and exact category rules.
 
-Ownership fixtures stored as `.v.txt` are excluded from `.v` totals: 908 tracked files.
+Tracked V text fixtures/probes (`.v.txt`) are excluded from `.v` totals: 908 files. These include ownership checks, compiler probes, and other behavioral fixtures.
 
 ## Published primary-source coverage
 
@@ -49,6 +49,7 @@ V production/adapters include supporting translations and compileable placeholde
 ```sh
 python3 scripts/measure_translation_progress.py ../zed-source \
   --target-revision fe5516033422535c1bac22f6ef7864b0cd203ebb \
+  --title 'Translation progress before after-300 batch eight' \
   --output docs/top400_after300_batch8_progress.json \
   --markdown docs/top400_after300_batch8_progress.md
 ```
