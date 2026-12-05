@@ -1,0 +1,319 @@
+{
+  "rank": 270,
+  "source_path": "crates/rpc/src/peer.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "0de26d165d0f527832da508e282ab54d9b6a5601",
+  "production_ranges": [
+    [
+      1,
+      742
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 37,
+      "rust": "from",
+      "file": "rpcpeer/types.v",
+      "symbols": [
+        "to_peer_id"
+      ]
+    },
+    {
+      "source_line": 46,
+      "rust": "from",
+      "file": "rpcpeer/types.v",
+      "symbols": [
+        "from_peer_id"
+      ]
+    },
+    {
+      "source_line": 55,
+      "rust": "fmt",
+      "file": "rpcpeer/types.v",
+      "symbols": [
+        "str"
+      ]
+    },
+    {
+      "source_line": 97,
+      "rust": "new",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "source_line": 105,
+      "rust": "epoch",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "epoch"
+      ]
+    },
+    {
+      "source_line": 109,
+      "rust": "add_connection",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "add_connection"
+      ],
+      "additional_targets": [
+        {
+          "file": "rpcpeer/io.v",
+          "symbols": [
+            "poll",
+            "finish",
+            "drop"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 271,
+      "rust": "disconnect",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "disconnect"
+      ]
+    },
+    {
+      "source_line": 281,
+      "rust": "teardown",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "teardown"
+      ]
+    },
+    {
+      "source_line": 286,
+      "rust": "request",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "request"
+      ]
+    },
+    {
+      "source_line": 295,
+      "rust": "request_envelope",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "request_envelope"
+      ]
+    },
+    {
+      "source_line": 303,
+      "rust": "forward_request",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "forward_request"
+      ]
+    },
+    {
+      "source_line": 313,
+      "rust": "request_internal",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "request_internal"
+      ]
+    },
+    {
+      "source_line": 339,
+      "rust": "request_dynamic",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "request_dynamic"
+      ]
+    },
+    {
+      "source_line": 373,
+      "rust": "request_stream",
+      "file": "rpcpeer/streams.v",
+      "symbols": [
+        "request_stream"
+      ]
+    },
+    {
+      "source_line": 392,
+      "rust": "request_stream_dynamic",
+      "file": "rpcpeer/streams.v",
+      "symbols": [
+        "request_stream_dynamic"
+      ]
+    },
+    {
+      "source_line": 470,
+      "rust": "send",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "send"
+      ]
+    },
+    {
+      "source_line": 481,
+      "rust": "send_dynamic",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "send_dynamic"
+      ]
+    },
+    {
+      "source_line": 489,
+      "rust": "forward_send",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "forward_send"
+      ]
+    },
+    {
+      "source_line": 509,
+      "rust": "respond",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "respond"
+      ]
+    },
+    {
+      "source_line": 528,
+      "rust": "end_stream",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "end_stream"
+      ]
+    },
+    {
+      "source_line": 546,
+      "rust": "respond_with_error",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "respond_with_error"
+      ]
+    },
+    {
+      "source_line": 565,
+      "rust": "respond_with_unhandled_message",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "respond_with_unhandled_message"
+      ]
+    },
+    {
+      "source_line": 589,
+      "rust": "register_connection",
+      "file": "rpcpeer/streams.v",
+      "symbols": [
+        "register_connection"
+      ],
+      "additional_targets": [
+        {
+          "file": "rpcpeer/streams.v",
+          "symbols": [
+            "next"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 716,
+      "rust": "connection_state",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "connection_state"
+      ]
+    },
+    {
+      "source_line": 733,
+      "rust": "serialize",
+      "file": "rpcpeer/peer.v",
+      "symbols": [
+        "serialize"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 123,
+      "text": "// For outgoing messages, use an unbounded channel so that application code"
+    },
+    {
+      "source_line": 124,
+      "text": "// can always send messages without yielding. For incoming messages, use a"
+    },
+    {
+      "source_line": 125,
+      "text": "// bounded channel so that other peers will receive backpressure if they send"
+    },
+    {
+      "source_line": 126,
+      "text": "// messages faster than this peer can process them."
+    },
+    {
+      "source_line": 168,
+      "text": "// Send messages on this frequency so the connection isn't closed."
+    },
+    {
+      "source_line": 172,
+      "text": "// Disconnect if we don't receive messages at least this frequently."
+    },
+    {
+      "source_line": 285,
+      "text": "/// Make a request and wait for a response."
+    },
+    {
+      "source_line": 334,
+      "text": "/// Make a request and wait for a response."
+    },
+    {
+      "source_line": 335,
+      "text": "///"
+    },
+    {
+      "source_line": 336,
+      "text": "/// The caller must make sure to deserialize the response into the request's"
+    },
+    {
+      "source_line": 337,
+      "text": "/// response type. This interface is only useful in trait objects, where"
+    },
+    {
+      "source_line": 338,
+      "text": "/// generics can't be used. If you have a concrete type, use `request`."
+    },
+    {
+      "source_line": 353,
+      "text": "// requesting to forward the response on the oneshot tx"
+    },
+    {
+      "source_line": 354,
+      "text": "// when it's envelope.id matches the one for the request we are about to send"
+    },
+    {
+      "source_line": 358,
+      "text": "// request that the message is send at some point in the future"
+    },
+    {
+      "source_line": 364,
+      "text": "// wait for reception"
+    },
+    {
+      "source_line": 442,
+      "text": "// Remove the transmitting end of the response channel to end the stream."
+    },
+    {
+      "source_line": 452,
+      "text": "// Remove the transmitting end of the response channel to end the stream."
+    },
+    {
+      "source_line": 673,
+      "text": "// The consumer has gone away, so drop the bookkeeping"
+    },
+    {
+      "source_line": 674,
+      "text": "// for this stream rather than letting it accumulate"
+    },
+    {
+      "source_line": 675,
+      "text": "// every subsequent message until a terminal frame."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+module main
+import rpcpeer
+import sync.arc
+fn owners() arc.Weak[rpcpeer.PeerData] {
+	peer := rpcpeer.new(42)
+	other := peer.clone()
+	assert arc.ptr_eq(&peer.owner, &other.owner)
+	assert peer.owner.strong_count() == 2
+	assert other.epoch() == 42
+	return peer.owner.downgrade()
+}
+fn main() {
+	weak := owners()
+	assert weak.upgrade() == none
+}

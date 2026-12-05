@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import rpcpeer
+fn escape() &rpcpeer.PeerData {
+	peer := rpcpeer.new(3)
+	return peer.owner.get()
+}
+fn main() { println(escape()) }

@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `peer`
+module main
+import rpcpeer
+fn consume(peer rpcpeer.Peer) u32 { return peer.epoch() }
+fn main() {
+	peer := rpcpeer.new(3)
+	assert consume(peer) == 3
+	assert consume(peer) == 3
+}
