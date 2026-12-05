@@ -1,0 +1,31 @@
+import elementcore
+import sync.arc
+struct Lease implements Drop { counter arc.Atomic[int] }
+fn (mut lease Lease) drop() { lease.counter.add(1); lease.counter.drop() }
+struct Id { lease Lease }
+fn (_ &Id) equals(other &elementcore.IdValue) bool { return other is Id }
+fn (_ &Id) display() string { return 'retained'.to_owned() }
+fn (_ &Id) debug() string { return 'retained'.to_owned() }
+fn (_ &Id) fx_hash(seed u64) u64 { return seed + 1 }
+fn retained(counter &arc.Atomic[int]) {
+ mut ids := [elementcore.element_id(Id{lease: Lease{counter: counter.clone()}})]
+ mut path := elementcore.global_element_id(&ids)
+ mut retained_path := path.clone()
+ drop_owned(ids.pop())
+ assert counter.load() == 0
+ path.drop()
+ assert retained_path.str() == 'retained' && counter.load() == 0
+ retained_path.drop()
+}
+fn main() {
+ counter := arc.new_atomic(0)
+ retained(&counter)
+ assert counter.load() == 1
+ mut state := elementcore.unit_state()
+ assert state.downcast_mut(elementcore.type_key[elementcore.UnitState]()) != none
+ state.drop()
+ original := elementcore.into_any(elementcore.Empty{})
+ mut moved := original.into_any()
+ assert moved.downcast_mut(elementcore.type_key[elementcore.Empty]()) != none
+ moved.drop()
+}

@@ -1,0 +1,6 @@
+import elementcore
+fn invalid['a]() ?elementcore.AnyElementBorrow['a] {
+ mut owned := elementcore.into_any(elementcore.Empty{})
+ return owned.downcast_mut(elementcore.type_key[elementcore.Empty]()) // expected: cannot return a reference to local storage `owned`
+}
+fn main() { _ := invalid() }

@@ -1,0 +1,7 @@
+import elementcore
+fn invalid() &elementcore.ElementState {
+ owned := elementcore.unit_state()
+ view := owned.downcast_mut(elementcore.type_key[elementcore.UnitState]()) or { panic('missing') }
+ return view.value() // expected: cannot return a reference to local storage `view`
+}
+fn main() { _ := invalid() }

@@ -1,0 +1,7 @@
+import elementcore
+fn main() {
+ element := elementcore.into_any(elementcore.Empty{})
+ mut moved := element.into_any()
+ assert element.phase() == .start // expected: use of moved value: `element`
+ moved.drop()
+}

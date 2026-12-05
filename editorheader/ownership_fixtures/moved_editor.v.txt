@@ -1,0 +1,10 @@
+module main
+import editorheader
+import sync.arc
+fn release_native(_ u64) {}
+fn main() {
+ owner := editorheader.new_entity(1, release_native, arc.new_atomic(0))
+ moved := owner
+ println(owner.id()) // expected: use of moved value
+ println(moved.id())
+}

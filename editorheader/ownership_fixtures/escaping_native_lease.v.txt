@@ -1,0 +1,9 @@
+module main
+import editorheader
+import sync.arc
+fn release_native(_ u64) {}
+fn escape() &editorheader.NativeLease {
+ owner := editorheader.new_entity(1, release_native, arc.new_atomic(0))
+ return owner.lease() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().id) }

@@ -1,0 +1,14 @@
+module main
+import editorheader
+import sync.arc
+fn release_native(_ u64) {}
+fn main() {
+ owner := editorheader.new_entity(1, release_native, arc.new_atomic(0))
+ clone := owner.clone()
+ weak := owner.downgrade()
+ assert owner.lease().id == 1
+ assert clone.id() == 1
+ mut upgraded := weak.upgrade() or { panic('live owner') }
+ upgraded.release()
+ assert editorheader.file_status_label_color(editorheader.FileStatus{modified:true}) == .modified
+}

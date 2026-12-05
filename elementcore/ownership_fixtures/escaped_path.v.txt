@@ -1,0 +1,6 @@
+import elementcore
+fn invalid() &[]elementcore.ElementId {
+ id := elementcore.default_global_element_id()
+ return id.deref() // expected: cannot return a reference to local storage `id`
+}
+fn main() { println(invalid().len) }
