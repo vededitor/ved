@@ -1,0 +1,8 @@
+module main
+import x11clipboard
+fn consume(value x11clipboard.ClipboardData){drop_owned(value)}
+fn main(){
+ value:=x11clipboard.ClipboardData{bytes:[u8(1)],format:9}
+ consume(value)
+ println(value.bytes.len) // expected: use of moved value
+}

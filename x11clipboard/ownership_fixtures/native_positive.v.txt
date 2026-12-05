@@ -1,0 +1,14 @@
+module main
+import x11clipboard
+fn release_native(_ u64) {}
+fn main(){
+ mut value:=x11clipboard.native_handle(7,release_native)
+ mut cloned:=value.clone()
+ weak:=value.downgrade()
+ assert value.lease().id==7
+ value.drop()
+ assert cloned.id()==7
+ cloned.drop()
+ if mut upgraded:=weak.upgrade(){upgraded.drop();assert false}
+ assert x11clipboard.parse_formats(&[u8(1),2,3,4,255])==[u32(0x04030201)]
+}

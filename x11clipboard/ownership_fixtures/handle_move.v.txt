@@ -1,0 +1,9 @@
+module main
+import x11clipboard
+fn release_native(_ u64) {}
+fn consume(value x11clipboard.NativeHandle) {mut owned:=value;owned.drop()}
+fn main(){
+ value:=x11clipboard.native_handle(7,release_native)
+ consume(value)
+ println(value.id()) // expected: use of moved value
+}
