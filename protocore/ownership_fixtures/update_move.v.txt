@@ -1,0 +1,8 @@
+module main
+import protocore
+fn main() {
+ update := protocore.UpdateWorktree{root_name:'owned'.to_owned()}
+ mut chunks := protocore.split_worktree_update(update)
+ _ = chunks.next()
+ println(update.root_name) // expected: use of moved value
+}

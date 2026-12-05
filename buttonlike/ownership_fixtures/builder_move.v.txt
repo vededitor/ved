@@ -1,0 +1,8 @@
+module main
+import buttonlike
+fn main() {
+ button := buttonlike.new_button(buttonlike.element_id('move'))
+ styled := button.style(buttonlike.ButtonStyle{kind:.filled})
+ println(button.id().key()) // expected: use of moved value
+ println(styled.id().key())
+}

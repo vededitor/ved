@@ -1,0 +1,7 @@
+module main
+import buttonlike
+fn bad() &buttonlike.ElementId {
+ button := buttonlike.new_button(buttonlike.element_id('local'))
+ return button.id() // expected: cannot return a reference to local storage
+}
+fn main() { println(bad().key()) }

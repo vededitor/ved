@@ -1,0 +1,13 @@
+module main
+import buttonlike
+fn retained_id() buttonlike.ElementId {
+ button := buttonlike.new_button(buttonlike.element_id('retained'))
+ return button.id().clone()
+}
+fn main() {
+ id := retained_id()
+ assert id.debug_text() == 'Name("retained")'
+ theme := buttonlike.Theme{}
+ node := buttonlike.new_button(id).on_click(buttonlike.no_op_callback()).render(&theme)
+ assert node.listeners.len == 2
+}

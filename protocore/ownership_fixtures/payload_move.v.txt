@@ -1,0 +1,8 @@
+module main
+import protocore
+fn main() {
+ payload := protocore.new_payload(.m_get_hover,protocore.MessageBody{encoded:[u8(1)]})
+ envelope := payload.into_envelope(1,none,none)
+ assert envelope.id == 1
+ println(payload.body.strong_count()) // expected: use of moved value
+}

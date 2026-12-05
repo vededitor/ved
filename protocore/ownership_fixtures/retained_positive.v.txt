@@ -1,0 +1,16 @@
+module main
+import protocore
+fn retained() protocore.BufferVersionView {
+ payload := protocore.new_payload(.m_get_hover,protocore.MessageBody{version:[protocore.VectorClockEntry{replica_id:2,timestamp:3}]})
+ return payload.buffer_version() or { panic('missing') }
+}
+fn main() {
+ view := retained()
+ assert view.get().version[0].timestamp == 3
+ nonce := protocore.Nonce{upper_half:1,lower_half:2}
+ value := protocore.nonce_to_u128(nonce)
+ assert value.high == nonce.upper_half && value.low == nonce.lower_half
+ mut chunks := protocore.split_repository_update(protocore.UpdateRepository{abs_path:'/owned'.to_owned()})
+ chunk := chunks.next() or {panic('missing')}
+ assert chunk.abs_path == '/owned' && chunk.is_last_update
+}

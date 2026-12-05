@@ -1,0 +1,8 @@
+module main
+import protocore
+fn escape() &protocore.MessageBody {
+ payload := protocore.new_payload(.m_get_hover,protocore.MessageBody{version:[protocore.VectorClockEntry{timestamp:1}]})
+ view := payload.buffer_version() or { panic('missing') }
+ return view.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().version.len) }
