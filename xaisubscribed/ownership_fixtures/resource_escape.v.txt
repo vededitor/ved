@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import xaisubscribed
+fn release(_ u64){}
+fn escape() &xaisubscribed.Resource {
+ owner:=xaisubscribed.resource(42,release)
+ return owner.get()
+}
+fn main(){_=escape()}

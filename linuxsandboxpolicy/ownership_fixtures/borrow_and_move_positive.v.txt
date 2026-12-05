@@ -1,0 +1,14 @@
+module main
+import linuxsandboxpolicy as policy
+fn consume(rule policy.FsRule) { assert rule.path.matches(rule.path.as_str()) }
+fn main() {
+	pattern := policy.new_path_pattern('/a/**/tail'.to_owned()) or { panic(err) }
+	path := '/a/b/tail/child'.to_owned()
+	assert pattern.matches(&path)
+	assert *pattern.as_str() == '/a/**/tail'
+	rule := policy.new_fs_rule('/owned'.to_owned()) or { panic(err) }
+	consume(rule.with_read(policy.access_allow()))
+	text := 'tcp/[::1]:443'.to_owned()
+	net_rule := policy.parse_net_rule(&text, policy.access_deny()) or { panic(err) }
+	assert net_rule.ports.contains(443) && !net_rule.udp
+}

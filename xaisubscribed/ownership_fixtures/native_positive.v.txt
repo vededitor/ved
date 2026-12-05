@@ -1,0 +1,21 @@
+module main
+import xaisubscribed
+import sync.arc
+__global released int
+fn release(id u64){assert id==42;released++}
+fn capture_scope() arc.Weak[xaisubscribed.Resource]{
+ mut owner:=xaisubscribed.resource(42,release)
+ weak:=owner.downgrade()
+ mut flow:=xaisubscribed.do_oauth_flow(owner.clone())
+ assert owner.strong_count()==2
+ flow.drop()
+ assert owner.strong_count()==1
+ owner.drop()
+ return weak
+}
+fn main(){
+ weak:=capture_scope()
+ assert weak.upgrade()==none && released==1
+ verifier:='dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'
+ assert xaisubscribed.pkce_challenge(&verifier)=='E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM'
+}

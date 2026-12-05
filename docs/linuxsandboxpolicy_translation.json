@@ -1,0 +1,1080 @@
+{
+  "rank": 260,
+  "source_path": "crates/sandbox_linux/src/policy.rs",
+  "source_blob": "51a2ad8a1f4577da499d18b1bcdf5da6f7f729eb",
+  "production_ranges": [
+    [
+      1,
+      1090
+    ]
+  ],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 54,
+      "rust": "unrestricted",
+      "owner": "impl SandboxPolicy",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "unrestricted"
+      ]
+    },
+    {
+      "source_line": 85,
+      "rust": "new",
+      "owner": "impl FsRule",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "new_fs_rule"
+      ]
+    },
+    {
+      "source_line": 94,
+      "rust": "connect",
+      "owner": "impl FsRule",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "with_connect"
+      ]
+    },
+    {
+      "source_line": 99,
+      "rust": "read",
+      "owner": "impl FsRule",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "with_read"
+      ]
+    },
+    {
+      "source_line": 104,
+      "rust": "write",
+      "owner": "impl FsRule",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "with_write"
+      ]
+    },
+    {
+      "source_line": 127,
+      "rust": "new",
+      "owner": "impl NetRule",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "new_net_rule"
+      ]
+    },
+    {
+      "source_line": 140,
+      "rust": "reaching_local_network",
+      "owner": "impl NetRule",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "reaching_local_network"
+      ]
+    },
+    {
+      "source_line": 145,
+      "rust": "ports",
+      "owner": "impl NetRule",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "with_ports"
+      ]
+    },
+    {
+      "source_line": 150,
+      "rust": "tcp_only",
+      "owner": "impl NetRule",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "tcp_only"
+      ]
+    },
+    {
+      "source_line": 155,
+      "rust": "udp_only",
+      "owner": "impl NetRule",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "udp_only"
+      ]
+    },
+    {
+      "source_line": 167,
+      "rust": "parse",
+      "owner": "impl NetRule",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "parse_net_rule"
+      ]
+    },
+    {
+      "source_line": 239,
+      "rust": "matches",
+      "owner": "impl NetTarget",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "matches"
+      ]
+    },
+    {
+      "source_line": 252,
+      "rust": "matches_domain",
+      "owner": "impl NetTarget",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "matches_domain"
+      ]
+    },
+    {
+      "source_line": 271,
+      "rust": "new",
+      "owner": "impl DomainPattern",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "new_domain_pattern"
+      ]
+    },
+    {
+      "source_line": 286,
+      "rust": "as_str",
+      "owner": "impl DomainPattern",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "as_str"
+      ]
+    },
+    {
+      "source_line": 291,
+      "rust": "matches",
+      "owner": "impl DomainPattern",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "matches"
+      ]
+    },
+    {
+      "source_line": 302,
+      "rust": "normalize_domain",
+      "owner": "free",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "normalize_domain"
+      ]
+    },
+    {
+      "source_line": 309,
+      "rust": "try_from",
+      "owner": "impl TryFrom<String> for DomainPattern",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "domain_pattern_try_from"
+      ]
+    },
+    {
+      "source_line": 315,
+      "rust": "from",
+      "owner": "impl From<DomainPattern> for String",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "domain_pattern_into_string"
+      ]
+    },
+    {
+      "source_line": 330,
+      "rust": "new",
+      "owner": "impl IpNet",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "new_ip_net"
+      ]
+    },
+    {
+      "source_line": 342,
+      "rust": "contains",
+      "owner": "impl IpNet",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "contains"
+      ]
+    },
+    {
+      "source_line": 348,
+      "rust": "mask",
+      "owner": "free",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "mask"
+      ]
+    },
+    {
+      "source_line": 364,
+      "rust": "from_str",
+      "owner": "impl FromStr for IpNet",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "parse_ip_net"
+      ]
+    },
+    {
+      "source_line": 385,
+      "rust": "fmt",
+      "owner": "impl fmt::Display for IpNet",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "str"
+      ]
+    },
+    {
+      "source_line": 393,
+      "rust": "try_from",
+      "owner": "impl TryFrom<String> for IpNet",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "ip_net_try_from"
+      ]
+    },
+    {
+      "source_line": 399,
+      "rust": "from",
+      "owner": "impl From<IpNet> for String",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "ip_net_into_string"
+      ]
+    },
+    {
+      "source_line": 411,
+      "rust": "single",
+      "owner": "impl PortSet",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "single_port"
+      ]
+    },
+    {
+      "source_line": 415,
+      "rust": "contains",
+      "owner": "impl PortSet",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "contains"
+      ]
+    },
+    {
+      "source_line": 433,
+      "rust": "of",
+      "owner": "impl AddressClass",
+      "file": "linuxsandboxpolicy/network.v",
+      "symbols": [
+        "address_class"
+      ]
+    },
+    {
+      "source_line": 490,
+      "rust": "new",
+      "owner": "impl Handler",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "new_handler"
+      ]
+    },
+    {
+      "source_line": 496,
+      "rust": "fmt",
+      "owner": "impl fmt::Debug for Handler",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "debug"
+      ]
+    },
+    {
+      "source_line": 532,
+      "rust": "fmt",
+      "owner": "impl fmt::Display for NetHost",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "str"
+      ]
+    },
+    {
+      "source_line": 569,
+      "rust": "allow",
+      "owner": "impl Decision",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "allow_decision"
+      ]
+    },
+    {
+      "source_line": 576,
+      "rust": "deny",
+      "owner": "impl Decision",
+      "file": "linuxsandboxpolicy/types.v",
+      "symbols": [
+        "deny_decision"
+      ]
+    },
+    {
+      "source_line": 607,
+      "rust": "sets",
+      "owner": "impl WireFsRule",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "sets"
+      ]
+    },
+    {
+      "source_line": 627,
+      "rust": "covers",
+      "owner": "impl WireNetRule",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "covers"
+      ]
+    },
+    {
+      "source_line": 655,
+      "rust": "add",
+      "owner": "impl WirePolicy",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "add"
+      ]
+    },
+    {
+      "source_line": 662,
+      "rust": "access",
+      "owner": "impl WirePolicy",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "access"
+      ]
+    },
+    {
+      "source_line": 680,
+      "rust": "name_reaches_local_network",
+      "owner": "impl WirePolicy",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "name_reaches_local_network"
+      ]
+    },
+    {
+      "source_line": 692,
+      "rust": "name_verdict",
+      "owner": "impl WirePolicy",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "name_verdict"
+      ]
+    },
+    {
+      "source_line": 716,
+      "rust": "udp_may_allow",
+      "owner": "impl WirePolicy",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "udp_may_allow"
+      ]
+    },
+    {
+      "source_line": 724,
+      "rust": "udp_ports",
+      "owner": "impl WirePolicy",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "udp_ports"
+      ]
+    },
+    {
+      "source_line": 743,
+      "rust": "fs_access",
+      "owner": "impl WirePolicy",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "fs_access"
+      ]
+    },
+    {
+      "source_line": 759,
+      "rust": "same_beneath",
+      "owner": "impl WirePolicy",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "same_beneath"
+      ]
+    },
+    {
+      "source_line": 768,
+      "rust": "widens",
+      "owner": "impl WirePolicy",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "widens"
+      ]
+    },
+    {
+      "source_line": 775,
+      "rust": "to_wire",
+      "owner": "impl Rule",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "to_wire"
+      ]
+    },
+    {
+      "source_line": 784,
+      "rust": "to_wire",
+      "owner": "impl Access",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "to_wire"
+      ]
+    },
+    {
+      "source_line": 794,
+      "rust": "to_wire",
+      "owner": "impl NetRule",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "to_wire"
+      ]
+    },
+    {
+      "source_line": 807,
+      "rust": "to_wire",
+      "owner": "impl FsRule",
+      "file": "linuxsandboxpolicy/wire.v",
+      "symbols": [
+        "to_wire"
+      ]
+    },
+    {
+      "source_line": 838,
+      "rust": "matches",
+      "owner": "impl Segment",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "matches"
+      ]
+    },
+    {
+      "source_line": 856,
+      "rust": "next",
+      "owner": "impl<'a> Iterator for MatchingComponents<'a>",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "next"
+      ]
+    },
+    {
+      "source_line": 871,
+      "rust": "matching_components",
+      "owner": "free",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "matching_components"
+      ]
+    },
+    {
+      "source_line": 905,
+      "rust": "new",
+      "owner": "impl PathPattern",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "new_path_pattern"
+      ]
+    },
+    {
+      "source_line": 928,
+      "rust": "literal",
+      "owner": "impl PathPattern",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "literal_path"
+      ]
+    },
+    {
+      "source_line": 938,
+      "rust": "root",
+      "owner": "impl PathPattern",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "root_pattern"
+      ]
+    },
+    {
+      "source_line": 945,
+      "rust": "as_str",
+      "owner": "impl PathPattern",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "as_str"
+      ]
+    },
+    {
+      "source_line": 951,
+      "rust": "matches",
+      "owner": "impl PathPattern",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "matches"
+      ]
+    },
+    {
+      "source_line": 957,
+      "rust": "matches_components",
+      "owner": "impl PathPattern",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "matches_components"
+      ]
+    },
+    {
+      "source_line": 991,
+      "rust": "state_after",
+      "owner": "impl PathPattern",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "state_after"
+      ]
+    },
+    {
+      "source_line": 1038,
+      "rust": "closure",
+      "owner": "impl PathPattern",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "closure"
+      ]
+    },
+    {
+      "source_line": 1054,
+      "rust": "try_from",
+      "owner": "impl TryFrom<String> for PathPattern",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "path_pattern_try_from"
+      ]
+    },
+    {
+      "source_line": 1060,
+      "rust": "from",
+      "owner": "impl From<PathPattern> for String",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "path_pattern_into_string"
+      ]
+    },
+    {
+      "source_line": 1065,
+      "rust": "wildcard_matches",
+      "owner": "free",
+      "file": "linuxsandboxpolicy/path.v",
+      "symbols": [
+        "wildcard_matches"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Policy types."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! [`SandboxPolicy`] is what callers write: rules can carry [`Handler`]s,"
+    },
+    {
+      "source_line": 4,
+      "text": "//! which are closures in the caller's process. [`WirePolicy`] is what the"
+    },
+    {
+      "source_line": 5,
+      "text": "//! supervisor enforces: the same rules with each handler replaced by an id"
+    },
+    {
+      "source_line": 6,
+      "text": "//! the caller keeps a table of."
+    },
+    {
+      "source_line": 22,
+      "text": "/// What a sandbox may do."
+    },
+    {
+      "source_line": 23,
+      "text": "///"
+    },
+    {
+      "source_line": 24,
+      "text": "/// Each resource has its own ordered rule list. Within a list, for each"
+    },
+    {
+      "source_line": 25,
+      "text": "/// permission, the last rule that matches and sets that permission decides;"
+    },
+    {
+      "source_line": 26,
+      "text": "/// a permission no matching rule sets is denied. Order between lists means"
+    },
+    {
+      "source_line": 27,
+      "text": "/// nothing."
+    },
+    {
+      "source_line": 30,
+      "text": "/// Filesystem access, by host path."
+    },
+    {
+      "source_line": 31,
+      "text": "///"
+    },
+    {
+      "source_line": 32,
+      "text": "/// - Read means opening a file for its contents. Listing directories,"
+    },
+    {
+      "source_line": 33,
+      "text": "///   `stat`, `readlink` and `execve` are never restricted."
+    },
+    {
+      "source_line": 34,
+      "text": "/// - Write means any modification: creating, deleting, renaming,"
+    },
+    {
+      "source_line": 35,
+      "text": "///   linking, opening for writing, `chmod`, `truncate`, timestamps,"
+    },
+    {
+      "source_line": 36,
+      "text": "///   binding a unix socket."
+    },
+    {
+      "source_line": 37,
+      "text": "/// - Connect means connecting to a unix socket. Abstract sockets (which"
+    },
+    {
+      "source_line": 38,
+      "text": "///   have no path) are local to the execution and always allowed."
+    },
+    {
+      "source_line": 39,
+      "text": "///"
+    },
+    {
+      "source_line": 40,
+      "text": "/// Every permission matches paths the same way."
+    },
+    {
+      "source_line": 42,
+      "text": "/// Outgoing network access, by destination: TCP connections and UDP"
+    },
+    {
+      "source_line": 43,
+      "text": "/// flows leaving the execution. Processes of one execution can always"
+    },
+    {
+      "source_line": 44,
+      "text": "/// reach each other over loopback."
+    },
+    {
+      "source_line": 45,
+      "text": "///"
+    },
+    {
+      "source_line": 46,
+      "text": "/// DNS queries are answered by the sandbox itself; names no rule could"
+    },
+    {
+      "source_line": 47,
+      "text": "/// allow don't resolve."
+    },
+    {
+      "source_line": 52,
+      "text": "/// Every path readable, writable and connectable, every destination"
+    },
+    {
+      "source_line": 53,
+      "text": "/// reachable."
+    },
+    {
+      "source_line": 67,
+      "text": "/// A rule of any resource kind, for handlers that add rules"
+    },
+    {
+      "source_line": 68,
+      "text": "/// ([`Decision::remember`])."
+    },
+    {
+      "source_line": 78,
+      "text": "/// `None`: this rule has no opinion, and earlier rules still apply."
+    },
+    {
+      "source_line": 110,
+      "text": "/// Whether connections to `target` on `ports` may be made."
+    },
+    {
+      "source_line": 118,
+      "text": "/// Whether a name this rule allows may resolve to a local-network"
+    },
+    {
+      "source_line": 119,
+      "text": "/// address. Without it, such an address needs a rule of its own, so a"
+    },
+    {
+      "source_line": 120,
+      "text": "/// granted name can't be pointed at the local network (DNS rebinding)."
+    },
+    {
+      "source_line": 121,
+      "text": "/// Loopback addresses need a rule of their own either way."
+    },
+    {
+      "source_line": 126,
+      "text": "/// A rule for every port, over both TCP and UDP."
+    },
+    {
+      "source_line": 138,
+      "text": "/// Lets names this rule allows resolve to local-network addresses, for a"
+    },
+    {
+      "source_line": 139,
+      "text": "/// host the user knows is on their network."
+    },
+    {
+      "source_line": 160,
+      "text": "/// A rule from a destination written `[tcp/|udp/]TARGET[:PORTS]`, for"
+    },
+    {
+      "source_line": 161,
+      "text": "/// command lines and text fields:"
+    },
+    {
+      "source_line": 162,
+      "text": "/// - TARGET is `*` (anything), `loopback`, `local` (the local network),"
+    },
+    {
+      "source_line": 163,
+      "text": "///   an IP address or CIDR block (IPv6 in brackets when followed by"
+    },
+    {
+      "source_line": 164,
+      "text": "///   ports), or a domain (`*.example.com` for its subdomains);"
+    },
+    {
+      "source_line": 165,
+      "text": "/// - PORTS is `*` (the default) or a list like `80,443,8000-8999`;"
+    },
+    {
+      "source_line": 166,
+      "text": "/// - without a protocol prefix, the rule covers TCP and UDP."
+    },
+    {
+      "source_line": 183,
+      "text": "// A bare IPv6 address or block."
+    },
+    {
+      "source_line": 223,
+      "text": "/// Where a connection goes. A connection to a name (resolved through the"
+    },
+    {
+      "source_line": 224,
+      "text": "/// sandbox's DNS) only matches [`NetTarget::Domain`] and [`NetTarget::Any`];"
+    },
+    {
+      "source_line": 225,
+      "text": "/// a connection to a literal address matches the others."
+    },
+    {
+      "source_line": 231,
+      "text": "/// Services on the host: `127.0.0.0/8`, `::1` and the unspecified"
+    },
+    {
+      "source_line": 232,
+      "text": "/// addresses."
+    },
+    {
+      "source_line": 234,
+      "text": "/// Private, link-local, carrier-grade NAT and multicast addresses."
+    },
+    {
+      "source_line": 261,
+      "text": "/// A host name (`example.com`), or every subdomain of one (`*.example.com`,"
+    },
+    {
+      "source_line": 262,
+      "text": "/// which doesn't match `example.com` itself). Case-insensitive."
+    },
+    {
+      "source_line": 266,
+      "text": "/// Lowercase, without a trailing dot."
+    },
+    {
+      "source_line": 290,
+      "text": "/// Whether `name` (normalized) matches."
+    },
+    {
+      "source_line": 301,
+      "text": "/// Lowercase, without a trailing dot: how names are compared."
+    },
+    {
+      "source_line": 320,
+      "text": "/// A block of addresses in CIDR notation (`10.0.0.0/8`, `fd00::/8`), or a"
+    },
+    {
+      "source_line": 321,
+      "text": "/// single address."
+    },
+    {
+      "source_line": 423,
+      "text": "/// The kind of address a connection goes to, as [`NetTarget::Loopback`]"
+    },
+    {
+      "source_line": 424,
+      "text": "/// and [`NetTarget::LocalNetwork`] classify it."
+    },
+    {
+      "source_line": 471,
+      "text": "/// Defer the decision to `Handler`, each time. The syscall blocks until"
+    },
+    {
+      "source_line": 472,
+      "text": "/// it responds."
+    },
+    {
+      "source_line": 476,
+      "text": "/// Decides requests for access that a rule set to [`Access::Ask`]."
+    },
+    {
+      "source_line": 477,
+      "text": "///"
+    },
+    {
+      "source_line": 478,
+      "text": "/// Called on a background thread shared by every sandbox in the context, so"
+    },
+    {
+      "source_line": 479,
+      "text": "/// it must return promptly: answer through the [`Responder`], from any"
+    },
+    {
+      "source_line": 480,
+      "text": "/// thread, whenever the decision is made. A panicking handler denies."
+    },
+    {
+      "source_line": 481,
+      "text": "///"
+    },
+    {
+      "source_line": 482,
+      "text": "/// Requests to one handler in one sandbox are asked one at a time. While one"
+    },
+    {
+      "source_line": 483,
+      "text": "/// is open, an identical request shares its decision, and other requests"
+    },
+    {
+      "source_line": 484,
+      "text": "/// wait and are then re-checked against the policy (including any rules the"
+    },
+    {
+      "source_line": 485,
+      "text": "/// decision remembered) before being asked."
+    },
+    {
+      "source_line": 501,
+      "text": "/// What one blocked syscall needs. A single decision covers all of it."
+    },
+    {
+      "source_line": 505,
+      "text": "/// The thread that made the syscall."
+    },
+    {
+      "source_line": 516,
+      "text": "/// A TCP connection, or the first datagram of a UDP flow."
+    },
+    {
+      "source_line": 526,
+      "text": "/// The name the command looked up (lowercase, no trailing dot)."
+    },
+    {
+      "source_line": 550,
+      "text": "/// Connecting to a unix socket."
+    },
+    {
+      "source_line": 558,
+      "text": "/// A handler's answer."
+    },
+    {
+      "source_line": 562,
+      "text": "/// Rules appended to the sandbox's live policy before the syscall is"
+    },
+    {
+      "source_line": 563,
+      "text": "/// answered, so later requests they cover don't ask again. They last"
+    },
+    {
+      "source_line": 564,
+      "text": "/// until the sandbox is dropped or its policy is replaced."
+    },
+    {
+      "source_line": 605,
+      "text": "/// The only way to get at a rule's access: every permission is then"
+    },
+    {
+      "source_line": 606,
+      "text": "/// decided by the same path matching ([`WirePolicy::fs_access`])."
+    },
+    {
+      "source_line": 636,
+      "text": "/// Whether a name could be connected to, by any port and protocol."
+    },
+    {
+      "source_line": 640,
+      "text": "/// Only after asking."
+    },
+    {
+      "source_line": 645,
+      "text": "/// At most this many UDP ports get relay sockets up front."
+    },
+    {
+      "source_line": 678,
+      "text": "/// Whether `name` may reach a local-network address it resolves to on"
+    },
+    {
+      "source_line": 679,
+      "text": "/// `port`: the rule that decides the name allows it, and says so."
+    },
+    {
+      "source_line": 689,
+      "text": "/// Approximate: an `Allow` for some ports that a later `Deny` shadows"
+    },
+    {
+      "source_line": 690,
+      "text": "/// still counts. Only a `Deny` covering every port and protocol hides"
+    },
+    {
+      "source_line": 691,
+      "text": "/// the rules before it."
+    },
+    {
+      "source_line": 715,
+      "text": "/// Whether some rule might allow UDP to `port` (ignoring shadowing)."
+    },
+    {
+      "source_line": 722,
+      "text": "/// The ports that rules naming explicit UDP ports might allow, so they"
+    },
+    {
+      "source_line": 723,
+      "text": "/// can be relayed before anything connects to them."
+    },
+    {
+      "source_line": 756,
+      "text": "/// Whether every rule about `permission` treats paths beneath `a` exactly"
+    },
+    {
+      "source_line": 757,
+      "text": "/// as it treats the same relative paths beneath `b`. If so, moving a"
+    },
+    {
+      "source_line": 758,
+      "text": "/// directory from `a` to `b` can't change `permission` for anything in it."
+    },
+    {
+      "source_line": 766,
+      "text": "/// Whether giving the object at `from` the additional or new name `to`"
+    },
+    {
+      "source_line": 767,
+      "text": "/// would let `permission` reach it where it previously couldn't."
+    },
+    {
+      "source_line": 819,
+      "text": "/// An absolute host path pattern. A pattern matches a path and everything"
+    },
+    {
+      "source_line": 820,
+      "text": "/// beneath it. Components may contain `*` (any run of characters other than"
+    },
+    {
+      "source_line": 821,
+      "text": "/// `/`) and `?` (one character), and a whole component of `**` matches any"
+    },
+    {
+      "source_line": 822,
+      "text": "/// number of components."
+    },
+    {
+      "source_line": 867,
+      "text": "/// Validate the whole path before a pattern can return early: `/a` must not"
+    },
+    {
+      "source_line": 868,
+      "text": "/// match `/a/../secret`. Cache typical paths on the stack so each rule needn't"
+    },
+    {
+      "source_line": 869,
+      "text": "/// split them again. Deep paths use a borrowed iterator, not a heap allocation"
+    },
+    {
+      "source_line": 870,
+      "text": "/// or a depth limit."
+    },
+    {
+      "source_line": 895,
+      "text": "/// Where matching stands after consuming some leading path components."
+    },
+    {
+      "source_line": 898,
+      "text": "/// The components so far match, so everything beneath them does too."
+    },
+    {
+      "source_line": 900,
+      "text": "/// Segment positions that could still lead to a match (empty: none can)."
+    },
+    {
+      "source_line": 927,
+      "text": "/// A pattern matching exactly `path` and everything beneath it."
+    },
+    {
+      "source_line": 949,
+      "text": "/// Whether `path` (absolute and normalized) is matched by this pattern or"
+    },
+    {
+      "source_line": 950,
+      "text": "/// lies beneath a match."
+    },
+    {
+      "source_line": 959,
+      "text": "// Only the latest `**` needs a bookmark. Earlier ones can stop as"
+    },
+    {
+      "source_line": 960,
+      "text": "// soon as their suffix reaches this one: extending an earlier `**`"
+    },
+    {
+      "source_line": 961,
+      "text": "// can't match anything the later one couldn't consume instead."
+    },
+    {
+      "source_line": 965,
+      "text": "// A matched pattern also covers every descendant."
+    },
+    {
+      "source_line": 1036,
+      "text": "/// Add the positions reachable without consuming a component (`**` may"
+    },
+    {
+      "source_line": 1037,
+      "text": "/// match zero components)."
+    }
+  ]
+}

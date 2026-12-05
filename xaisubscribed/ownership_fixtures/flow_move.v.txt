@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import xaisubscribed
+fn release(_ u64){}
+fn consume(flow xaisubscribed.OAuthFlow){drop_owned(flow)}
+fn main(){
+ flow:=xaisubscribed.do_oauth_flow(xaisubscribed.resource(1,release))
+ consume(flow)
+ consume(flow)
+}

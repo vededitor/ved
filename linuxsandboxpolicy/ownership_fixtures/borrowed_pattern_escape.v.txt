@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import linuxsandboxpolicy as policy
+@[markused]
+fn escape['a]() &'a string {
+	pattern := policy.new_path_pattern('/owned'.to_owned()) or { panic(err) }
+	return pattern.as_str()
+}
+fn main() { println(*escape()) }

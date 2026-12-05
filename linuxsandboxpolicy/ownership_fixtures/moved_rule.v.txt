@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import linuxsandboxpolicy as policy
+fn consume(rule policy.FsRule) {}
+fn main() {
+	rule := policy.new_fs_rule('/owned'.to_owned()) or { panic(err) }
+	consume(rule)
+	consume(rule)
+}
