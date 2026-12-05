@@ -1,0 +1,32 @@
+// Positive control: explicit shared owners, borrowed views, a weak callback,
+// and a unique future that owns its path after the guard is cancelled.
+module main
+import autoupdate as a
+__global (released int queued int)
+fn release(id u64) {assert id>0;released++}
+fn enqueue(id u64,task a.UnmountTask) {assert id==2;queued++;drop_owned(task)}
+fn take(file a.NativeFile) a.NativeFile {return file}
+fn main() {
+ owner:=a.new_handle(1,.client,release)
+ weak:=owner.downgrade()
+ other:=owner.clone()
+ assert owner.strong_count()==2
+ assert other.native().id==1
+ drop_owned(owner)
+ strong:=weak.upgrade() or {panic('owner expired')}
+ assert strong.id()==1
+ drop_owned(strong)
+ drop_owned(other)
+ assert weak.upgrade()==none
+ drop_owned(weak)
+ executor:=a.new_executor(a.new_handle(2,.executor,release),enqueue)
+ guard:=a.new_unmounter('/mounted'.to_owned(),&executor)
+ drop_owned(guard)
+ assert queued==1
+ drop_owned(executor)
+ file:=take(a.new_file('/download'.to_owned(),a.NativeLease{3,release}))
+ path:=file.path()
+ assert *path=='/download'
+ drop_owned(file)
+ assert released==3
+}

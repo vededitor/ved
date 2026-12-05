@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage `owner`
+module main
+import autoupdate as a
+fn release(id u64) {}
+fn leak['a]() &'a a.NativeHandle {
+ owner:=a.new_handle(1,.client,release)
+ return owner.native()
+}
+fn main() {println(leak().id)}

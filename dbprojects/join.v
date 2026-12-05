@@ -52,10 +52,10 @@ pub fn join_project_internal(project ProjectRow, user_id i64, committer_name ?st
   statuses := host.query(tx,Query{sql:'SELECT * FROM project_repository_statuses WHERE project_id = $1 AND repository_id = $2 AND is_deleted = FALSE',parameters:[number(project.id),number(row.id)],stream:true})!
   mut updated_statuses := []StatusEntry{}
   for status_index in 0 .. statuses.statuses.len {updated_statuses << host.db_status_to_proto(&statuses.statuses[status_index])!}
-  conflicts := if encoded := row.current_merge_conflicts {json2.decode_standard[[]string](encoded)!} else {[]string{}}
+  conflicts := if encoded := row.current_merge_conflicts {json2.decode_standard[[]string](encoded,strict:true)!} else {[]string{}}
   branch := decode_optional_payload(row.branch_summary,.branch_summary,&host)!
   head := decode_optional_payload(row.head_commit_details,.head_commit_details,&host)!
-  entry_ids := json2.decode_standard[[]u64](row.entry_ids) or {return error("failed to deserialize repository's entry ids: ${err}")}
+  entry_ids := json2.decode_standard[[]u64](row.entry_ids,strict:true) or {return error("failed to deserialize repository's entry ids: ${err}")}
   if legacy_id := row.legacy_worktree_id {
    if target := worktree_index(&worktrees,u64(legacy_id)) {
     worktrees[target].legacy_repository_entries[u64(row.id)] = LegacyRepositoryEntry{repository_id:u64(row.id),updated_statuses:updated_statuses,current_merge_conflicts:conflicts,branch_summary:branch}
@@ -93,6 +93,6 @@ pub fn join_project_internal(project ProjectRow, user_id i64, committer_name ?st
   row := &final_collaborators[index]
   projected << ProjectCollaborator{row.connection(),row.user_id,row.replica_id,row.is_host,row.committer_name,row.committer_email}
  }
- features := json2.decode_standard[[]string](project.features) or {[]string{}}
+ features := json2.decode_standard[[]string](project.features,strict:true) or {[]string{}}
  return JoinedProject{Project{id:project.id,role:role,collaborators:projected,worktrees:worktrees,repositories:repositories,language_servers:language_servers,path_style:if project.windows_paths {.windows} else {.unix},features:features},replica_id}
 }

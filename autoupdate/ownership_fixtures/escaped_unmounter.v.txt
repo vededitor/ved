@@ -1,0 +1,10 @@
+// expect-error: cannot return a reference to local storage `executor`
+module main
+import autoupdate as a
+fn release(id u64) {}
+fn enqueue(id u64,task a.UnmountTask) {drop_owned(task)}
+fn leak['a]() a.MacOsUnmounter['a] {
+ executor:=a.new_executor(a.new_handle(1,.executor,release),enqueue)
+ return a.new_unmounter('/mounted'.to_owned(),&executor)
+}
+fn main() {guard:=leak();drop_owned(guard)}

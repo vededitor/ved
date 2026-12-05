@@ -434,5 +434,6 @@
     "Custom destructors release native owners directly and replace mutable owned fields with empty values, avoiding borrowed-field cloning by drop_owned on this compiler.",
     "Concrete LockHandle destructors instantiate Arc native-lock teardown.",
     "A consuming Work.run scope defers work destruction around a borrowed execution helper; a transaction scope defers destruction so propagated query/commit failures invoke rollback. Native counters and weak ownership tests cover these paths."
-  ]
+  ],
+  "json_type_parity": "All locally decoded serde arrays use json2.decode_standard(strict:true); string IDs, fractional/negative unsigned IDs, null elements and non-array shapes reject and roll back. Malformed features retain the source default-to-empty fallback."
 }

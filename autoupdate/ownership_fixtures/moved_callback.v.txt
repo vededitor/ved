@@ -1,0 +1,12 @@
+// expect-error: use of moved value: `callback`
+module main
+import autoupdate as a
+fn release(id u64) {}
+fn progress(id u64,value ?f32) {}
+fn take(callback a.ProgressCallback) a.ProgressCallback {return callback}
+fn main() {
+ callback:=a.progress_callback(a.NativeLease{1,release},progress)
+ moved:=take(callback)
+ drop_owned(moved)
+ drop_owned(callback)
+}

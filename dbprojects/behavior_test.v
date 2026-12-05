@@ -53,7 +53,7 @@ fn (_ &TestHost) decode_payload(kind PayloadKind, value &string) !ProtoPayload {
  return ProtoPayload{kind,value.clone()}
 }
 fn (_ &TestHost) decode_payloads(kind PayloadKind, value &string) ![]ProtoPayload {
- decoded := json2.decode_standard[[]string](*value)!
+ decoded := json2.decode_standard[[]string](*value,strict:true)!
  mut result := []ProtoPayload{}
  for item in decoded {result << ProtoPayload{kind,json2.encode(item)}}
  return result
@@ -270,16 +270,19 @@ fn test_join_reconstructs_sorted_worktrees_legacy_and_modern_repositories() {
 }
 fn test_join_strict_repository_json_errors_rollback() {
  database := db()
- before := rollbacks_finished
- mut host := TestHost{steps:join_steps('invalid')}
- database.join_project(5,ConnectionId{12,20},40,none,none).run(mut host) or {
-  assert err.msg().contains("failed to deserialize repository's entry ids")
-  assert host.commit_calls == 0
-  assert rollbacks_finished == before + 1
-  return
+ for encoded in ['invalid','["7"]','[1.5]','[-1]','[null]','{}'] {
+  before := rollbacks_finished
+  mut host := TestHost{steps:join_steps(encoded.clone())}
+  database.join_project(5,ConnectionId{12,20},40,none,none).run(mut host) or {
+   assert err.msg().contains("failed to deserialize repository's entry ids")
+   assert host.commit_calls == 0
+   assert rollbacks_finished == before + 1
+   continue
+  }
+  assert false, 'accepted invalid repository entry IDs: ' + encoded
  }
- assert false
 }
+
 fn test_unshare_leave_and_host_checks() {
  database := db()
  mut host := TestHost{steps:[guest_step(),host_step(),Step{needle:'DELETE FROM project_collaborators',rows:Rows{affected:1}},host_step(),Step{needle:'FROM project_collaborators',rows:Rows{collaborators:[Collaborator{connection_id:11,connection_server_id:21}]}},empty_step('DELETE FROM followers'),host_step()]}
