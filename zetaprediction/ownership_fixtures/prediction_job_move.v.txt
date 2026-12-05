@@ -1,0 +1,7 @@
+module main
+import zetaprediction
+fn consume_twice(job zetaprediction.PredictionJob, mut host zetaprediction.BackgroundHost) {
+ _ = job.run_background(mut host)
+ _ = job.run_background(mut host) // expected: use of moved value: `job`
+}
+fn main() {}

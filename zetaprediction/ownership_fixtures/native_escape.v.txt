@@ -1,0 +1,10 @@
+module main
+import zetaprediction
+struct FixtureRelease implements Drop {}
+fn (mut _ FixtureRelease) release(_ u64) {}
+fn (mut _ FixtureRelease) drop() {}
+fn invalid() &zetaprediction.NativeHandle {
+ owner := zetaprediction.native_handle(1, FixtureRelease{})
+ return owner.get() // expected: cannot return a reference to local storage `owner`
+}
+fn main() { println(invalid().id) }

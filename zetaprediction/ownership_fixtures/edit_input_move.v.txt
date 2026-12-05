@@ -1,0 +1,12 @@
+module main
+import zetaprediction
+struct FixtureDiff {}
+fn (mut _ FixtureDiff) text_diff(_ &string, _ &string) []zetaprediction.RawEdit { return []zetaprediction.RawEdit{} }
+fn main() {
+ original_text := 'owned'.to_owned()
+ replacement_text := 'new'
+ snapshot := zetaprediction.Snapshot{id: 1, text: original_text.clone()}
+ mut adapter := FixtureDiff{}
+ _ = zetaprediction.compute_edits(original_text, &replacement_text, 0, &snapshot, mut adapter)
+ println(original_text) // expected: use of moved value: `original_text`
+}

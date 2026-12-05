@@ -1,0 +1,26 @@
+module main
+import zetaprediction
+struct FixtureRelease implements Drop {}
+fn (mut _ FixtureRelease) release(_ u64) {}
+fn (mut _ FixtureRelease) drop() {}
+struct FixtureDiff {}
+fn (mut _ FixtureDiff) text_diff(before &string, after &string) []zetaprediction.RawEdit {
+ return [zetaprediction.RawEdit{range: zetaprediction.ByteRange{end: before.len}, text: after.clone()}]
+}
+fn main() {
+ mut owner := zetaprediction.native_handle(1, FixtureRelease{})
+ weak := owner.downgrade()
+ mut retained := owner.clone()
+ owner.drop()
+ assert retained.get().id == 1
+ retained.drop()
+ assert weak.upgrade() == none
+ original_text := 'one'.to_owned()
+ replacement_text := 'two'
+ snapshot := zetaprediction.Snapshot{id: 7, text: original_text.clone()}
+ mut adapter := FixtureDiff{}
+ edits := zetaprediction.compute_edits(original_text.clone(), &replacement_text, 0, &snapshot, mut adapter)
+ assert original_text == 'one'
+ assert edits.len == 1 && *edits[0].text.get() == 'two'
+ assert edits[0].range.start.snapshot_id == 7 && edits[0].range.start.offset == 0 && edits[0].range.end.offset == 3
+}

@@ -1,0 +1,160 @@
+{
+  "rank": 364,
+  "module": "zetaprediction",
+  "source_path": "crates/edit_prediction/src/zeta.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "78dcd9eb60194e0023fdabb027d4c174a0e9f190",
+  "production_ranges": [
+    [
+      1,
+      983
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 41,
+      "rust": "request_prediction_with_zeta",
+      "file": "zetaprediction/request.v",
+      "symbols": [
+        "request_prediction_with_zeta",
+        "run_background",
+        "execute_request",
+        "dispatch_v3",
+        "execute_v4",
+        "emit_request_debug",
+        "compute_model_output_edits",
+        "terminated_text"
+      ],
+      "additional_targets": [
+        {
+          "file": "zetaprediction/completion.v",
+          "symbols": [
+            "finish",
+            "build_for_resolved",
+            "fallback_build",
+            "run",
+            "finish_pending_response"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 632,
+      "rust": "handle_api_response",
+      "file": "zetaprediction/completion.v",
+      "symbols": [
+        "handle_api_response"
+      ]
+    },
+    {
+      "source_line": 668,
+      "rust": "primary_message",
+      "file": "zetaprediction/types.v",
+      "symbols": [
+        "primary_message"
+      ]
+    },
+    {
+      "source_line": 671,
+      "rust": "severity",
+      "file": "zetaprediction/types.v",
+      "symbols": [
+        "severity"
+      ]
+    },
+    {
+      "source_line": 674,
+      "rust": "primary_action",
+      "file": "zetaprediction/types.v",
+      "symbols": [
+        "primary_action"
+      ]
+    },
+    {
+      "source_line": 704,
+      "rust": "active_buffer_diagnostics",
+      "file": "zetaprediction/prompt.v",
+      "symbols": [
+        "active_buffer_diagnostics"
+      ]
+    },
+    {
+      "source_line": 787,
+      "rust": "zeta2_prompt_input",
+      "file": "zetaprediction/prompt.v",
+      "symbols": [
+        "zeta2_prompt_input"
+      ]
+    },
+    {
+      "source_line": 841,
+      "rust": "edit_prediction_accepted",
+      "file": "zetaprediction/accept.v",
+      "symbols": [
+        "edit_prediction_accepted",
+        "perform_accept",
+        "run",
+        "build_request"
+      ]
+    },
+    {
+      "source_line": 885,
+      "rust": "compute_edits",
+      "file": "zetaprediction/edits.v",
+      "symbols": [
+        "compute_edits"
+      ]
+    },
+    {
+      "source_line": 894,
+      "rust": "compute_edits_and_cursor_position",
+      "file": "zetaprediction/edits.v",
+      "symbols": [
+        "compute_edits_and_cursor_position"
+      ]
+    },
+    {
+      "source_line": 978,
+      "rust": "common_prefix",
+      "file": "zetaprediction/edits.v",
+      "symbols": [
+        "common_prefix"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 906,
+      "text": "// Delta represents the cumulative change in byte count from all preceding edits."
+    },
+    {
+      "source_line": 907,
+      "text": "// new_offset = old_offset + delta, so old_offset = new_offset - delta"
+    },
+    {
+      "source_line": 915,
+      "text": "// Compute cursor position if it falls within or before this edit."
+    },
+    {
+      "source_line": 938,
+      "text": "// Compute the edit with prefix/suffix trimming."
+    }
+  ],
+  "ownership": {
+    "jobs": "PredictionJob, RequestCompletion, SettledJob, and AcceptJob transfer their owned captures between required native executor stages. ModelInput owns snapshot, buffer/project, debug channel and task handles; store references retained across asynchronous work are actual Weak handles.",
+    "shared_inputs": "Prompt/event/text ownership uses actual sync.arc.Arc values. Related files move through an owning Drop container and into the prompt. NativeHandle invokes its native release callback at the last strong-owner drop.",
+    "edits": "compute_edits consumes old_text and borrows new_text/snapshot. Edit replacement strings are Arc-owned; anchor tuples identify byte offsets and bias in the captured source snapshot, requiring native resolution against that exact snapshot."
+  },
+  "validation": {
+    "status": "covered_by_batch_gate",
+    "report": "docs/top400_after300_batch4_validation.json",
+    "compiler_revision": "03b6396996becea6f8a2d9fbce698aa978dcd54c",
+    "behavior_suites": [
+      "zetaprediction/pure_test.v",
+      "zetaprediction/pipeline_test.v"
+    ],
+    "negative_fixtures": 3,
+    "positive_fixtures": 1
+  }
+}
