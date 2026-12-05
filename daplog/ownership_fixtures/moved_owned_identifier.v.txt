@@ -1,0 +1,12 @@
+module main
+import daplog
+import sync.arc
+fn release_native(_ u64) {}
+fn main() {
+ owner:=daplog.new_entity(1,release_native,arc.new_atomic(0))
+ id:=daplog.OwnedIdentifier{session_id:1,project:owner.downgrade()}
+ moved:=id
+ duplicate:=id.clone() // expected: use of moved value
+ println(duplicate.session_id)
+ println(moved.session_id)
+}

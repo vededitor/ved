@@ -1,0 +1,15 @@
+module main
+import daplog
+import sync.arc
+fn release_native(_ u64) {}
+fn native(id u64) daplog.Entity { return daplog.new_entity(id,release_native,arc.new_atomic(0)) }
+fn escape() &[]string {
+ owner:=native(1)
+ project:=native(2)
+ weak:=project.downgrade()
+ store:=daplog.LogStore{identity:owner.downgrade(),rpc_tx:native(3),adapter_log_tx:native(4),projects:[daplog.ProjectState{project:weak.clone(),debug_sessions:[daplog.new_debug_adapter_state(7,'adapter','session',true)]}]}
+ id:=daplog.identifier(7,&weak)
+ view:=store.rpc_messages_for_session(&id) or { panic('lines') }
+ return view.values() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().len) }

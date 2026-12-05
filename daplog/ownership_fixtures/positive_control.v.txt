@@ -1,0 +1,19 @@
+module main
+import daplog
+import sync.arc
+fn release_native(_ u64) {}
+fn main() {
+ owner:=daplog.new_entity(1,release_native,arc.new_atomic(0))
+ weak:=owner.downgrade()
+ borrowed:=daplog.identifier(1,&weak)
+ owned:=borrowed.to_owned()
+ assert owned.session_id==1 && owned.project.id==owner.id()
+ store:=daplog.LogStore{identity:owner.downgrade(),rpc_tx:owner.clone(),adapter_log_tx:owner.clone(),projects:[daplog.ProjectState{project:weak.clone(),debug_sessions:[daplog.new_debug_adapter_state(1,'adapter','session',true)]}]}
+ view:=store.get_debug_adapter_state(&borrowed) or { panic('state') }
+ assert view.value().id==1
+ messages:=daplog.new_rpc_messages()
+ assert messages.messages.len==0
+ assert daplog.MessageKind.receive.label()=='// Receive'
+ lines:=['one','two']
+ assert daplog.log_contents(&lines)=='one\ntwo\n'
+}
