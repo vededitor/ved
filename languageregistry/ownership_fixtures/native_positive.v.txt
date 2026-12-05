@@ -1,0 +1,20 @@
+module main
+import languageregistry
+import sync.arc
+struct NativeCounter implements Drop { count arc.Atomic[int] }
+fn (mut value NativeCounter) drop() {value.count.add(1)}
+fn main() {
+ outcome:=languageregistry.rejected(3)
+ assert outcome.registrations().len==3
+ assert outcome.registrations().len==3
+ count:=arc.new_atomic(0)
+ mut owner:=languageregistry.resource(42,NativeCounter{count:count.clone()})
+ mut other:=owner.clone()
+ weak:=owner.downgrade()
+ assert owner.strong_count()==2
+ owner.drop()
+ assert count.load()==0
+ other.drop()
+ assert count.load()==1
+ assert weak.upgrade()==none
+}

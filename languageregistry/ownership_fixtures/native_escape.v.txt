@@ -1,0 +1,10 @@
+// expect-error: cannot return a reference to local storage
+module main
+import languageregistry
+struct Native implements Drop {}
+fn (mut value Native) drop() {}
+fn leak['a]() &'a languageregistry.Resource {
+ owner:=languageregistry.resource(1,Native{})
+ return owner.get()
+}
+fn main() {println(leak().id)}

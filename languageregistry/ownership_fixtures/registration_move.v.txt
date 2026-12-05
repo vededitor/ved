@@ -1,0 +1,12 @@
+// expect-error: use of moved value: `registration`
+module main
+import languageregistry
+struct Native implements Drop {}
+fn (mut value Native) drop() {}
+fn consume(value languageregistry.LanguageRegistration) {assert value.name.len>0}
+fn main() {
+ owner:=languageregistry.resource(1,Native{})
+ registration:=languageregistry.LanguageRegistration{name:'owned'.to_owned(),matcher:owner.clone(),loader:owner}
+ consume(registration)
+ consume(registration)
+}
