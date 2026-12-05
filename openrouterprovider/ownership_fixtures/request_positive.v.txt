@@ -1,0 +1,9 @@
+module main
+import openrouterprovider
+fn main() {
+ request := openrouterprovider.LanguageModelRequest{stop:['done'.to_owned()]}
+ model := openrouterprovider.Model{name:'model'.to_owned()}
+ wire := openrouterprovider.into_open_router(request,&model,none)!
+ assert wire.stop[0]=='done'
+ assert model.name=='model'
+}

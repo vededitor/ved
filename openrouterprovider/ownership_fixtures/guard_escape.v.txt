@@ -1,0 +1,10 @@
+// expect-error: cannot return a reference to local storage
+module main
+import openrouterprovider
+struct Data { text string }
+fn escape() &Data {
+ owner := openrouterprovider.shared_cell(Data{text:'owned'.to_owned()})
+ guard := openrouterprovider.read_recover(&owner)
+ return guard.get()
+}
+fn main() { _ = escape() }

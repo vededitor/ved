@@ -89,6 +89,10 @@ pub fn tool_use_id_from_string(value string) LanguageModelToolUseId {
 	return LanguageModelToolUseId{ value: shared_string(value) }
 }
 
+pub fn tool_use_id_from_arc(value arc.Arc[string]) LanguageModelToolUseId {
+	return LanguageModelToolUseId{ value: shared_from_arc(value) }
+}
+
 pub fn (value &LanguageModelProviderId) str() string { return value.value.str() }
 
 pub fn (value &LanguageModelProviderName) str() string { return value.value.str() }

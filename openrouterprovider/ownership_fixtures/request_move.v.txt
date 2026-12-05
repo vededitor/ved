@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `request`
+module main
+import openrouterprovider
+fn consume(request openrouterprovider.LanguageModelRequest) {}
+fn main() {
+ request := openrouterprovider.LanguageModelRequest{stop:['done'.to_owned()]}
+ consume(request)
+ consume(request)
+}

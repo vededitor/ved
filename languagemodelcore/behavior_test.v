@@ -6,6 +6,12 @@ import sync.arc
 fn test_http_classification_and_raw_rejection() {
 	literal_1 := 'prompt is too long: 123 tokens'
 	assert category_from_http_status(400, &literal_1).tokens? == 123
+	positive := 'prompt is too long: +123 tokens'
+	assert category_from_http_status(400, &positive).tokens? == 123
+	for invalid in ['prompt is too long: + tokens', 'prompt is too long: -1 tokens',
+		'prompt is too long: ++2 tokens'] {
+		assert category_from_http_status(400, &invalid).tokens == none
+	}
 	literal_2 := 'Your input exceeds the context window'
 	assert category_from_http_status(400, &literal_2).kind == .prompt_too_large
 	literal_3 := '{"error":{"code":"invalid_encrypted_content"}}'
@@ -136,6 +142,8 @@ fn test_shared_ids_clone_and_weak_expiry() {
 	assert id.str() == 'id' && value.strong_count() == 2
 	copy := id.clone()
 	assert copy.str() == 'id' && value.strong_count() == 3
+	tool := tool_use_id_from_arc(value.clone())
+	assert tool.str() == 'id' && value.strong_count() == 4
 	weak := temporary_id()
 	assert weak.upgrade() == none
 }

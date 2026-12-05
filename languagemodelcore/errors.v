@@ -68,7 +68,9 @@ pub fn (failure &LanguageModelCompletionError) msg() string {
 		.http_send { 'error sending HTTP request to ${failure.host} for ${failure.provider}' }
 		.deserialize_response { 'error deserializing ${failure.provider} API response' }
 		.stream_ended_unexpectedly { 'stream from ${failure.provider} ended unexpectedly' }
-		.model_unavailable { '${failure.provider} no longer offers the model ${failure.model_name}' }
+		.model_unavailable {
+			'${failure.provider} no longer offers the model ${failure.model_name}'
+		}
 	}
 }
 
@@ -81,7 +83,8 @@ fn parse_prompt_too_long(message &string) ?u64 {
 	if !message.starts_with(prefix) { return none }
 	rest := (*message)[prefix.len..]
 	end := rest.index(' tokens') or { return none }
-	number := rest[..end]
+	parsed := rest[..end]
+	number := if parsed.starts_with('+') { parsed[1..] } else { parsed.clone() }
 	if number.len == 0 || number.bytes().any(!it.is_digit()) { return none }
 	return strconv.parse_uint(number, 10, 64) or { return none }
 }
@@ -269,7 +272,9 @@ pub fn from_completion_request_status(status CompletionRequestStatus, provider s
 		.queued {
 			return CompletionEventOption{ event: LanguageModelCompletionEvent{ kind: .queued, position: status.position } }
 		}
-		.started { return CompletionEventOption{ event: LanguageModelCompletionEvent{ kind: .started } } }
+		.started {
+			return CompletionEventOption{ event: LanguageModelCompletionEvent{ kind: .started } }
+		}
 		.keep_alive, .unknown, .stream_ended { return CompletionEventOption{} }
 		.failed {
 			return from_cloud_failure(provider, status.code.clone(), status.message.clone(), status.retry_after)
