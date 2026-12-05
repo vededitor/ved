@@ -10,6 +10,7 @@ fn (_ &BoundedTime) checked_add_epoch(seconds u64, nanos u32) ?SystemTime {
 
 struct ProbeCodec {
 	fail bool
+	size u64 = 1
 }
 
 fn (codec &ProbeCodec) decode(buffer &[]u8) !Envelope {
@@ -22,7 +23,7 @@ fn (codec &ProbeCodec) encode(envelope &Envelope, mut buffer []u8) ! {
 	buffer << u8(envelope.id)
 }
 
-fn (_ &ProbeCodec) encoded_len(_ &Envelope) uint { return 1 }
+fn (codec &ProbeCodec) encoded_len(_ &Envelope) u64 { return codec.size }
 
 fn test_timestamp_normalization_and_pre_epoch_clamping() {
 	adapter := BoundedTime{}
@@ -114,6 +115,8 @@ fn test_codec_calls_preserve_append_and_error_behavior() {
 	bytes := [u8(41)]
 	envelope := decode_from_slice(&bytes, &codec) or { panic(err) }
 	assert envelope.id == 41 && envelope.encoded_size(&codec) == 1
+	large := ProbeCodec{ size: u64(4294967296) + 17 }
+	assert envelope.encoded_size(&large) == u64(4294967313)
 	mut output := [u8(99)]
 	envelope.encode_to_buffer(mut output, &codec) or { panic(err) }
 	assert output == [u8(99), 41]

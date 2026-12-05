@@ -1,0 +1,10 @@
+module main
+import uitoggle
+import buttonlike
+fn main() {
+ theme := buttonlike.Theme{}
+ control := uitoggle.new_switch(buttonlike.element_id('consume'), .selected).on_click(buttonlike.no_op_callback())
+ first := control.render(&theme)
+ second := control.render(&theme) // expected: use of moved value
+ assert first.listeners.len == 1 && second.listeners.len == 1
+}

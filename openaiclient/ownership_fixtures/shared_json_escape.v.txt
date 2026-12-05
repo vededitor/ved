@@ -1,0 +1,8 @@
+module main
+import openaiclient
+fn escape() &openaiclient.JsonValue {
+ raw:='{"owned":true}'
+ value:=openaiclient.shared_json(openaiclient.json_value(&raw) or {panic(err)})
+ return value.borrow() // expected: cannot return a reference to local storage
+}
+fn main() {println(escape().to_json())}

@@ -1,0 +1,1274 @@
+{
+  "rank": 385,
+  "module": "projectundo",
+  "source_path": "crates/project_panel/src/undo.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "e325fb46cb2235b2de8f8955a9b38fde27264422",
+  "production_ranges": [
+    [
+      1,
+      1007
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 171,
+      "rust": "execute",
+      "file": "projectundo/operations.v",
+      "symbols": [
+        "execute"
+      ]
+    },
+    {
+      "source_line": 214,
+      "rust": "execute_confirmed",
+      "file": "projectundo/operations.v",
+      "symbols": [
+        "execute_confirmed"
+      ]
+    },
+    {
+      "source_line": 260,
+      "rust": "trash_paths",
+      "file": "projectundo/operations.v",
+      "symbols": [
+        "trash_paths"
+      ]
+    },
+    {
+      "source_line": 285,
+      "rust": "to_inverse",
+      "file": "projectundo/operations.v",
+      "symbols": [
+        "to_inverse"
+      ]
+    },
+    {
+      "source_line": 309,
+      "rust": "missing_parent_dirs",
+      "file": "projectundo/operations.v",
+      "symbols": [
+        "missing_parent_dirs"
+      ]
+    },
+    {
+      "source_line": 359,
+      "rust": "new",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "new_manager"
+      ]
+    },
+    {
+      "source_line": 381,
+      "rust": "undo",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "undo"
+      ]
+    },
+    {
+      "source_line": 386,
+      "rust": "redo",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "redo"
+      ]
+    },
+    {
+      "source_line": 391,
+      "rust": "record",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "record"
+      ]
+    },
+    {
+      "source_line": 407,
+      "rust": "can_undo",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "can_undo"
+      ]
+    },
+    {
+      "source_line": 412,
+      "rust": "can_redo",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "can_redo"
+      ]
+    },
+    {
+      "source_line": 432,
+      "rust": "error_title",
+      "file": "projectundo/types.v",
+      "symbols": [
+        "error_title"
+      ]
+    },
+    {
+      "source_line": 443,
+      "rust": "project_path_display",
+      "file": "projectundo/operations.v",
+      "symbols": [
+        "project_path_display"
+      ]
+    },
+    {
+      "source_line": 454,
+      "rust": "already_exists_error",
+      "file": "projectundo/types.v",
+      "symbols": [
+        "already_exists_error"
+      ]
+    },
+    {
+      "source_line": 467,
+      "rust": "manage_undo_and_redo",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "manage_undo_and_redo"
+      ]
+    },
+    {
+      "source_line": 506,
+      "rust": "new",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "new_inner"
+      ]
+    },
+    {
+      "source_line": 514,
+      "rust": "new_with_limit",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "new_inner_with_limit"
+      ]
+    },
+    {
+      "source_line": 532,
+      "rust": "can_undo",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "can_undo"
+      ]
+    },
+    {
+      "source_line": 536,
+      "rust": "can_redo",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "can_redo"
+      ]
+    },
+    {
+      "source_line": 540,
+      "rust": "undo",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "undo"
+      ]
+    },
+    {
+      "source_line": 594,
+      "rust": "redo",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "redo"
+      ]
+    },
+    {
+      "source_line": 615,
+      "rust": "record",
+      "file": "projectundo/history.v",
+      "symbols": [
+        "record"
+      ]
+    },
+    {
+      "source_line": 640,
+      "rust": "rename",
+      "file": "projectundo/filesystem.v",
+      "symbols": [
+        "rename"
+      ]
+    },
+    {
+      "source_line": 694,
+      "rust": "create_dir",
+      "file": "projectundo/filesystem.v",
+      "symbols": [
+        "create_dir"
+      ]
+    },
+    {
+      "source_line": 717,
+      "rust": "remove_dir",
+      "file": "projectundo/filesystem.v",
+      "symbols": [
+        "remove_dir"
+      ]
+    },
+    {
+      "source_line": 750,
+      "rust": "trash",
+      "file": "projectundo/filesystem.v",
+      "symbols": [
+        "trash"
+      ]
+    },
+    {
+      "source_line": 780,
+      "rust": "trash_without_confirmation",
+      "file": "projectundo/filesystem.v",
+      "symbols": [
+        "trash_without_confirmation"
+      ]
+    },
+    {
+      "source_line": 817,
+      "rust": "restore",
+      "file": "projectundo/filesystem.v",
+      "symbols": [
+        "restore"
+      ]
+    },
+    {
+      "source_line": 871,
+      "rust": "show_error",
+      "file": "projectundo/filesystem.v",
+      "symbols": [
+        "show_error"
+      ]
+    },
+    {
+      "source_line": 901,
+      "rust": "confirm_trash",
+      "file": "projectundo/filesystem.v",
+      "symbols": [
+        "confirm_trash"
+      ]
+    },
+    {
+      "source_line": 947,
+      "rust": "confirm_batch_trash",
+      "file": "projectundo/filesystem.v",
+      "symbols": [
+        "confirm_batch_trash"
+      ]
+    },
+    {
+      "source_line": 978,
+      "rust": "trash_prompt",
+      "file": "projectundo/filesystem.v",
+      "symbols": [
+        "trash_prompt"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! # Undo Manager"
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! ## Operations and Results"
+    },
+    {
+      "source_line": 4,
+      "text": "//!"
+    },
+    {
+      "source_line": 5,
+      "text": "//! Undo and Redo actions execute an operation against the filesystem, producing"
+    },
+    {
+      "source_line": 6,
+      "text": "//! a result that is recorded back into the history in place of the original"
+    },
+    {
+      "source_line": 7,
+      "text": "//! entry. Each result is the semantic inverse of its paired operation, so the"
+    },
+    {
+      "source_line": 8,
+      "text": "//! cycle can repeat for continued undo and redo."
+    },
+    {
+      "source_line": 9,
+      "text": "//!"
+    },
+    {
+      "source_line": 10,
+      "text": "//!  Operations                            Results"
+    },
+    {
+      "source_line": 11,
+      "text": "//!  \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500  \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "source_line": 12,
+      "text": "//!  Create(ProjectPath)               \u2192  Created(ProjectPath)"
+    },
+    {
+      "source_line": 13,
+      "text": "//!  Trash(ProjectPath)                \u2192  Trashed(WorktreeId, TrashId)"
+    },
+    {
+      "source_line": 14,
+      "text": "//!  Rename(ProjectPath, ProjectPath)  \u2192  Renamed(ProjectPath, ProjectPath)"
+    },
+    {
+      "source_line": 15,
+      "text": "//!  Restore(WorktreeId, TrashId)      \u2192  Restored(ProjectPath)"
+    },
+    {
+      "source_line": 16,
+      "text": "//!  Batch(Vec<Operation>)             \u2192  Batch(Vec<Result>)"
+    },
+    {
+      "source_line": 17,
+      "text": "//!"
+    },
+    {
+      "source_line": 18,
+      "text": "//!"
+    },
+    {
+      "source_line": 19,
+      "text": "//! ## History and Cursor"
+    },
+    {
+      "source_line": 20,
+      "text": "//!"
+    },
+    {
+      "source_line": 21,
+      "text": "//! The undo manager maintains an operation history with a cursor position (\u2191)."
+    },
+    {
+      "source_line": 22,
+      "text": "//! Recording an operation appends it to the history and advances the cursor to"
+    },
+    {
+      "source_line": 23,
+      "text": "//! the end. The cursor separates past entries (left of \u2191) from future entries"
+    },
+    {
+      "source_line": 24,
+      "text": "//! (right of \u2191)."
+    },
+    {
+      "source_line": 25,
+      "text": "//!"
+    },
+    {
+      "source_line": 26,
+      "text": "//! \u2500 **Undo**: Takes the history entry just *before* \u2191, executes its inverse,"
+    },
+    {
+      "source_line": 27,
+      "text": "//!   records the result back in its place, and moves \u2191 one step to the left."
+    },
+    {
+      "source_line": 28,
+      "text": "//! \u2500 **Redo**: Takes the history entry just *at* \u2191, executes its inverse,"
+    },
+    {
+      "source_line": 29,
+      "text": "//!   records the result back in its place, and advances \u2191 one step to the right."
+    },
+    {
+      "source_line": 30,
+      "text": "//!"
+    },
+    {
+      "source_line": 31,
+      "text": "//!"
+    },
+    {
+      "source_line": 32,
+      "text": "//! ## Example"
+    },
+    {
+      "source_line": 33,
+      "text": "//!"
+    },
+    {
+      "source_line": 34,
+      "text": "//! User Operation  Create(src/main.rs)"
+    },
+    {
+      "source_line": 35,
+      "text": "//! History"
+    },
+    {
+      "source_line": 36,
+      "text": "//! \t0 Created(src/main.rs)"
+    },
+    {
+      "source_line": 37,
+      "text": "//!     1 +++cursor+++"
+    },
+    {
+      "source_line": 38,
+      "text": "//!"
+    },
+    {
+      "source_line": 39,
+      "text": "//! User Operation  Rename(README.md, readme.md)"
+    },
+    {
+      "source_line": 40,
+      "text": "//! History"
+    },
+    {
+      "source_line": 41,
+      "text": "//! \t0 Created(src/main.rs)"
+    },
+    {
+      "source_line": 42,
+      "text": "//! \t1 Renamed(README.md, readme.md)"
+    },
+    {
+      "source_line": 43,
+      "text": "//!     2 +++cursor+++"
+    },
+    {
+      "source_line": 44,
+      "text": "//!"
+    },
+    {
+      "source_line": 45,
+      "text": "//! User Operation  Create(CONTRIBUTING.md)"
+    },
+    {
+      "source_line": 46,
+      "text": "//! History"
+    },
+    {
+      "source_line": 47,
+      "text": "//! \t0 Created(src/main.rs)"
+    },
+    {
+      "source_line": 48,
+      "text": "//!     1 Renamed(README.md, readme.md)"
+    },
+    {
+      "source_line": 49,
+      "text": "//! \t2 Created(CONTRIBUTING.md) \u2500\u2500\u2510"
+    },
+    {
+      "source_line": 50,
+      "text": "//!     3 +++cursor+++               \u2502(before the cursor)"
+    },
+    {
+      "source_line": 51,
+      "text": "//!                                  \u2502"
+    },
+    {
+      "source_line": 52,
+      "text": "//!   \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510"
+    },
+    {
+      "source_line": 53,
+      "text": "//!     Redoing will take the result at the cursor position, convert that into the"
+    },
+    {
+      "source_line": 54,
+      "text": "//!     operation that can revert that result, execute that operation and replace"
+    },
+    {
+      "source_line": 55,
+      "text": "//!     the result in the history with the new result, obtained from running the"
+    },
+    {
+      "source_line": 56,
+      "text": "//!     inverse operation, advancing the cursor position."
+    },
+    {
+      "source_line": 57,
+      "text": "//!   \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518"
+    },
+    {
+      "source_line": 58,
+      "text": "//!                                  \u2502"
+    },
+    {
+      "source_line": 59,
+      "text": "//!                                  \u2502"
+    },
+    {
+      "source_line": 60,
+      "text": "//! User Operation  Undo             v"
+    },
+    {
+      "source_line": 61,
+      "text": "//! Execute         Created(CONTRIBUTING.md) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500> Trash(CONTRIBUTING.md)"
+    },
+    {
+      "source_line": 62,
+      "text": "//! Record          Trashed(WorktreeId(1), TrashId(1))"
+    },
+    {
+      "source_line": 63,
+      "text": "//! History"
+    },
+    {
+      "source_line": 64,
+      "text": "//! \t0 Created(src/main.rs)"
+    },
+    {
+      "source_line": 65,
+      "text": "//! \t1 Renamed(README.md, readme.md) \u2500\u2500\u2500\u2500\u2500\u2510"
+    },
+    {
+      "source_line": 66,
+      "text": "//!     2 +++cursor+++                       \u2502(before the cursor)"
+    },
+    {
+      "source_line": 67,
+      "text": "//! \t2 Trashed(WorktreeId(1), TrashId(1)) \u2502"
+    },
+    {
+      "source_line": 68,
+      "text": "//!                                          \u2502"
+    },
+    {
+      "source_line": 69,
+      "text": "//! User Operation  Undo                     v"
+    },
+    {
+      "source_line": 70,
+      "text": "//! Execute         Renamed(README.md, readme.md) \u2500\u2500\u2500> Rename(readme.md, README.md)"
+    },
+    {
+      "source_line": 71,
+      "text": "//! Record          Renamed(readme.md, README.md)"
+    },
+    {
+      "source_line": 72,
+      "text": "//! History"
+    },
+    {
+      "source_line": 73,
+      "text": "//! \t0 Created(src/main.rs)"
+    },
+    {
+      "source_line": 74,
+      "text": "//!     1 +++cursor+++"
+    },
+    {
+      "source_line": 75,
+      "text": "//! \t1 Renamed(readme.md, README.md) \u2500\u2500\u2500\u2500\u2500\u2510 (at the cursor)"
+    },
+    {
+      "source_line": 76,
+      "text": "//! \t2 Trashed(WorktreeId(1), TrashId(1)) \u2502"
+    },
+    {
+      "source_line": 77,
+      "text": "//!                                          \u2502"
+    },
+    {
+      "source_line": 78,
+      "text": "//!   \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510"
+    },
+    {
+      "source_line": 79,
+      "text": "//!     Redoing will take the result at the cursor position, convert that into the"
+    },
+    {
+      "source_line": 80,
+      "text": "//!     operation that can revert that result, execute that operation and replace"
+    },
+    {
+      "source_line": 81,
+      "text": "//!     the result in the history with the new result, obtained from running the"
+    },
+    {
+      "source_line": 82,
+      "text": "//!     inverse operation, advancing the cursor position."
+    },
+    {
+      "source_line": 83,
+      "text": "//!   \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518"
+    },
+    {
+      "source_line": 84,
+      "text": "//!                                         \u2502"
+    },
+    {
+      "source_line": 85,
+      "text": "//!                                         \u2502"
+    },
+    {
+      "source_line": 86,
+      "text": "//! User Operation  Redo                    v"
+    },
+    {
+      "source_line": 87,
+      "text": "//! Execute         Renamed(readme.md, README.md) \u2500\u2500\u2500> Rename(README.md, readme.md)"
+    },
+    {
+      "source_line": 88,
+      "text": "//! Record          Renamed(README.md, readme.md)"
+    },
+    {
+      "source_line": 89,
+      "text": "//! History"
+    },
+    {
+      "source_line": 90,
+      "text": "//! \t0 Created(src/main.rs)"
+    },
+    {
+      "source_line": 91,
+      "text": "//! \t1 Renamed(README.md, readme.md)"
+    },
+    {
+      "source_line": 92,
+      "text": "//!     2 +++cursor+++"
+    },
+    {
+      "source_line": 93,
+      "text": "//! \t2 Trashed(WorktreeId(1), TrashId(1)) \u2500\u2510 (at the cursor)"
+    },
+    {
+      "source_line": 94,
+      "text": "//!                                 \u2502"
+    },
+    {
+      "source_line": 95,
+      "text": "//! User Operation  Redo            v"
+    },
+    {
+      "source_line": 96,
+      "text": "//! Execute         Trashed(WorktreeId(1), TrashId(1)) \u2500> Restore(WorktreeId(1), TrashId(1))"
+    },
+    {
+      "source_line": 97,
+      "text": "//! Record          Restored(ProjectPath)"
+    },
+    {
+      "source_line": 98,
+      "text": "//! History"
+    },
+    {
+      "source_line": 99,
+      "text": "//! \t0 Created(src/main.rs)"
+    },
+    {
+      "source_line": 100,
+      "text": "//! \t1 Renamed(README.md, readme.md)"
+    },
+    {
+      "source_line": 101,
+      "text": "//! \t2 Restored(ProjectPath)"
+    },
+    {
+      "source_line": 102,
+      "text": "//!     2 +++cursor+++"
+    },
+    {
+      "source_line": 104,
+      "text": "//!"
+    },
+    {
+      "source_line": 105,
+      "text": "//! create A;                                                      A"
+    },
+    {
+      "source_line": 106,
+      "text": "//! rename A -> B;                                                 B"
+    },
+    {
+      "source_line": 107,
+      "text": "//! undo (rename B -> A)       (takes 10s for some reason)         B (still b cause it's hanging for 10s)"
+    },
+    {
+      "source_line": 108,
+      "text": "//! remove B                                                       _"
+    },
+    {
+      "source_line": 109,
+      "text": "//! create B                                                       B"
+    },
+    {
+      "source_line": 110,
+      "text": "//! put important content in B                                     B"
+    },
+    {
+      "source_line": 111,
+      "text": "//! undo manger renames (does not hang)                            A"
+    },
+    {
+      "source_line": 112,
+      "text": "//! remove A                                                       _"
+    },
+    {
+      "source_line": 113,
+      "text": "//! user sad"
+    },
+    {
+      "source_line": 115,
+      "text": "//!"
+    },
+    {
+      "source_line": 116,
+      "text": "//! create A;                                                      A"
+    },
+    {
+      "source_line": 117,
+      "text": "//! rename A -> B;                                                 B"
+    },
+    {
+      "source_line": 118,
+      "text": "//! undo (rename B -> A)       (takes 10s for some reason)         B (still b cause it's hanging for 10s)"
+    },
+    {
+      "source_line": 119,
+      "text": "//! create C                                                       B"
+    },
+    {
+      "source_line": 120,
+      "text": "//! -- src/c.rs"
+    },
+    {
+      "source_line": 121,
+      "text": "//!    --"
+    },
+    {
+      "source_line": 123,
+      "text": "//!"
+    },
+    {
+      "source_line": 124,
+      "text": "//! create docs/files/ directory                                   docs/files/"
+    },
+    {
+      "source_line": 125,
+      "text": "//! create docs/files/a.txt                                        docs/files/"
+    },
+    {
+      "source_line": 126,
+      "text": "//! undo (rename B -> A)       (takes 10s for some reason)         B (still b cause it's hanging for 10s)"
+    },
+    {
+      "source_line": 127,
+      "text": "//! create C                                                       B"
+    },
+    {
+      "source_line": 128,
+      "text": "//! -- src/c.rs"
+    },
+    {
+      "source_line": 129,
+      "text": "//!    --"
+    },
+    {
+      "source_line": 131,
+      "text": "//! List of \"tainted files\" that the user may not operate on"
+    },
+    {
+      "source_line": 161,
+      "text": "/// Creates an empty directory, idempotently."
+    },
+    {
+      "source_line": 162,
+      "text": "/// Meant to only be used when decomposing a [`Self::Rename`] that has to"
+    },
+    {
+      "source_line": 163,
+      "text": "/// create parent directories."
+    },
+    {
+      "source_line": 165,
+      "text": "/// Removes a directory, but only if it is empty."
+    },
+    {
+      "source_line": 166,
+      "text": "/// Meant to only be used when decomposing a [`Self::Rename`]."
+    },
+    {
+      "source_line": 171,
+      "text": "/// Attempts to execute the operation, returning an `Err` if the operation"
+    },
+    {
+      "source_line": 172,
+      "text": "/// failed to execute or `Ok(None)` if the operation was cancelled by the"
+    },
+    {
+      "source_line": 173,
+      "text": "/// user, for example, cancelling trashing a file with unsaved edits."
+    },
+    {
+      "source_line": 214,
+      "text": "/// Same as [`Self::execute`], but assumes the operation has already been"
+    },
+    {
+      "source_line": 215,
+      "text": "/// confirmed in order to avoid showing confirmation modals to the user."
+    },
+    {
+      "source_line": 216,
+      "text": "///"
+    },
+    {
+      "source_line": 217,
+      "text": "/// Useful in scenarios where undoing a batch of operations would lead to"
+    },
+    {
+      "source_line": 218,
+      "text": "/// multiple files being trashed, in which case we only ask the user once"
+    },
+    {
+      "source_line": 219,
+      "text": "/// whether they'd like to trash the files, and then execute each trash"
+    },
+    {
+      "source_line": 220,
+      "text": "/// operation without confirming each file one by one."
+    },
+    {
+      "source_line": 293,
+      "text": "// When inverting a batch of operations, we reverse the order of"
+    },
+    {
+      "source_line": 294,
+      "text": "// operations to handle dependencies between them. For example, if a"
+    },
+    {
+      "source_line": 295,
+      "text": "// batch contains the following order of operations:"
+    },
+    {
+      "source_line": 296,
+      "text": "//"
+    },
+    {
+      "source_line": 297,
+      "text": "// 1. Create `src/`"
+    },
+    {
+      "source_line": 298,
+      "text": "// 2. Create `src/main.rs`"
+    },
+    {
+      "source_line": 299,
+      "text": "//"
+    },
+    {
+      "source_line": 300,
+      "text": "// If we first tried to revert the directory creation, it would fail"
+    },
+    {
+      "source_line": 301,
+      "text": "// because there's still files inside the directory."
+    },
+    {
+      "source_line": 309,
+      "text": "/// Returns the parent directories of `path` that do not yet exist in the given"
+    },
+    {
+      "source_line": 310,
+      "text": "/// worktree and would therefore be created when an entry is placed at `path`,"
+    },
+    {
+      "source_line": 311,
+      "text": "/// ordered from the deepest to the shallowest."
+    },
+    {
+      "source_line": 334,
+      "text": "// Imagine pressing undo 10000+ times?!"
+    },
+    {
+      "source_line": 342,
+      "text": "/// Maximum number of operations to keep on the undo history."
+    },
+    {
+      "source_line": 349,
+      "text": "/// pls arc this"
+    },
+    {
+      "source_line": 392,
+      "text": "// In a collab session, undoing or redoing can send `TrashProjectEntry`"
+    },
+    {
+      "source_line": 393,
+      "text": "// or `RestoreProjectEntry`, for example, undoing a create or undoing a"
+    },
+    {
+      "source_line": 394,
+      "text": "// trash."
+    },
+    {
+      "source_line": 395,
+      "text": "// Since older hosts can't decode those messages, which would"
+    },
+    {
+      "source_line": 396,
+      "text": "// silently never complete, besides disabling the `Undo`/`Redo` actions"
+    },
+    {
+      "source_line": 397,
+      "text": "// for collab, we also avoid recording history here so there's nothing"
+    },
+    {
+      "source_line": 398,
+      "text": "// that could later trigger those messages."
+    },
+    {
+      "source_line": 407,
+      "text": "/// just for the UI, an undo may still fail if there are concurrent file"
+    },
+    {
+      "source_line": 408,
+      "text": "/// operations happening."
+    },
+    {
+      "source_line": 412,
+      "text": "/// just for the UI, an undo may still fail if there are concurrent file"
+    },
+    {
+      "source_line": 413,
+      "text": "/// operations happening."
+    },
+    {
+      "source_line": 470,
+      "text": "// project panel got closed"
+    },
+    {
+      "source_line": 545,
+      "text": "// Undo failure:"
+    },
+    {
+      "source_line": 546,
+      "text": "//"
+    },
+    {
+      "source_line": 547,
+      "text": "// History"
+    },
+    {
+      "source_line": 548,
+      "text": "// \t0 Created(src/main.rs)"
+    },
+    {
+      "source_line": 549,
+      "text": "// \t1 Renamed(README.md, readme.md) \u2500\u2510"
+    },
+    {
+      "source_line": 550,
+      "text": "//     2 +++cursor+++                \u2502(before the cursor)"
+    },
+    {
+      "source_line": 551,
+      "text": "// \t2 Trashed(WorktreeId(1), TrashId(1)) \u2502"
+    },
+    {
+      "source_line": 552,
+      "text": "//                                   \u2502"
+    },
+    {
+      "source_line": 553,
+      "text": "// User Operation  Undo              v"
+    },
+    {
+      "source_line": 554,
+      "text": "// Failed execute  Renamed(README.md, readme.md) \u2500\u2500\u2500> Rename(readme.md, README.md)"
+    },
+    {
+      "source_line": 555,
+      "text": "// Record nothing"
+    },
+    {
+      "source_line": 556,
+      "text": "// History"
+    },
+    {
+      "source_line": 557,
+      "text": "// \t0 Created(src/main.rs)"
+    },
+    {
+      "source_line": 558,
+      "text": "//     1 +++cursor+++"
+    },
+    {
+      "source_line": 559,
+      "text": "// \t1 Trashed(WorktreeId(1), TrashId(1)) ---------"
+    },
+    {
+      "source_line": 560,
+      "text": "//                                             |(at the cursor)"
+    },
+    {
+      "source_line": 561,
+      "text": "// User Operation  Redo                        v"
+    },
+    {
+      "source_line": 562,
+      "text": "// Execute         Trashed(WorktreeId(1), TrashId(1)) \u2500> Restore(WorktreeId(1), TrashId(1))"
+    },
+    {
+      "source_line": 563,
+      "text": "// Record          Restored(ProjectPath)"
+    },
+    {
+      "source_line": 564,
+      "text": "// History"
+    },
+    {
+      "source_line": 565,
+      "text": "// \t0 Created(src/main.rs)"
+    },
+    {
+      "source_line": 566,
+      "text": "// \t1 Restored(ProjectPath)"
+    },
+    {
+      "source_line": 567,
+      "text": "//  1 +++cursor+++"
+    },
+    {
+      "source_line": 569,
+      "text": "// We always want to move the cursor back regardless of whether undoing"
+    },
+    {
+      "source_line": 570,
+      "text": "// succeeds or fails, otherwise the cursor could end up pointing to a"
+    },
+    {
+      "source_line": 571,
+      "text": "// position outside of the history, as we remove the change before the"
+    },
+    {
+      "source_line": 572,
+      "text": "// cursor, in case undo fails."
+    },
+    {
+      "source_line": 573,
+      "text": "// see docs above"
+    },
+    {
+      "source_line": 574,
+      "text": "// take a step back into the past"
+    },
+    {
+      "source_line": 576,
+      "text": "// If undoing fails, the user would be in a stuck state from which"
+    },
+    {
+      "source_line": 577,
+      "text": "// manual intervention would likely be needed in order to undo. As such,"
+    },
+    {
+      "source_line": 578,
+      "text": "// we remove the change from the `history` even before attempting to"
+    },
+    {
+      "source_line": 579,
+      "text": "// execute its inversion."
+    },
+    {
+      "source_line": 599,
+      "text": "// If redoing fails, the user would be in a stuck state from which"
+    },
+    {
+      "source_line": 600,
+      "text": "// manual intervention would likely be needed in order to redo. As such,"
+    },
+    {
+      "source_line": 601,
+      "text": "// we remove the change from the `history` even before attempting to"
+    },
+    {
+      "source_line": 602,
+      "text": "// execute its inversion."
+    },
+    {
+      "source_line": 615,
+      "text": "/// Passed in changes will always be performed as a single step"
+    },
+    {
+      "source_line": 623,
+      "text": "// When recording a new change, discard any changes that could still be"
+    },
+    {
+      "source_line": 624,
+      "text": "// redone."
+    },
+    {
+      "source_line": 629,
+      "text": "// Ensure that the number of recorded changes does not exceed the"
+    },
+    {
+      "source_line": 630,
+      "text": "// maximum amount of tracked changes."
+    },
+    {
+      "source_line": 660,
+      "text": "// Since the Project Panel's rename operation is used for both renaming"
+    },
+    {
+      "source_line": 661,
+      "text": "// and moving files and directories, we'll assume that, if both paths"
+    },
+    {
+      "source_line": 662,
+      "text": "// share the parent folder, then it was a simple rename, otherwise it"
+    },
+    {
+      "source_line": 663,
+      "text": "// was a move."
+    },
+    {
+      "source_line": 694,
+      "text": "/// Creates an empty directory at `path`, doing nothing if it already"
+    },
+    {
+      "source_line": 695,
+      "text": "/// exists."
+    },
+    {
+      "source_line": 717,
+      "text": "/// Removes the directory at `path`, but only if it still exists and is"
+    },
+    {
+      "source_line": 718,
+      "text": "/// empty; otherwise it is left in place."
+    },
+    {
+      "source_line": 750,
+      "text": "/// Trashes the specified `project_path` after prompting the user for"
+    },
+    {
+      "source_line": 751,
+      "text": "/// confirmation. If the path has unsaved changes, the prompt also lets the"
+    },
+    {
+      "source_line": 752,
+      "text": "/// user save or discard them."
+    },
+    {
+      "source_line": 753,
+      "text": "///"
+    },
+    {
+      "source_line": 754,
+      "text": "/// Returns `Ok(None)` if the user cancels the operation."
+    },
+    {
+      "source_line": 780,
+      "text": "/// Same as [`Self::trash`] but proceeds without confirming if the user"
+    },
+    {
+      "source_line": 781,
+      "text": "/// wishes to trash the file."
+    },
+    {
+      "source_line": 871,
+      "text": "/// Displays a notification with the provided `title` and `error`. The"
+    },
+    {
+      "source_line": 872,
+      "text": "/// `error` is rendered as markdown, so file names wrapped in backticks show"
+    },
+    {
+      "source_line": 873,
+      "text": "/// up as inline code."
+    },
+    {
+      "source_line": 901,
+      "text": "/// Prompts the user to confirm whether they really want to trash the file."
+    },
+    {
+      "source_line": 902,
+      "text": "/// In the case the file has unsaved changes, the prompt will ask whether"
+    },
+    {
+      "source_line": 903,
+      "text": "/// the user wants to save or discard these changes."
+    },
+    {
+      "source_line": 904,
+      "text": "///"
+    },
+    {
+      "source_line": 905,
+      "text": "/// Returns `true` if the user confirmed they want to trash the file,"
+    },
+    {
+      "source_line": 906,
+      "text": "/// `false` otherwise."
+    },
+    {
+      "source_line": 947,
+      "text": "/// Prompts the user to confirm whether they really want to trash all of the"
+    },
+    {
+      "source_line": 948,
+      "text": "/// provided `trash_paths`."
+    },
+    {
+      "source_line": 949,
+      "text": "///"
+    },
+    {
+      "source_line": 950,
+      "text": "/// Meant to be used when executing a batch of operations that will lead to"
+    },
+    {
+      "source_line": 951,
+      "text": "/// one or more paths being trashed."
+    },
+    {
+      "source_line": 952,
+      "text": "///"
+    },
+    {
+      "source_line": 953,
+      "text": "/// Returns `true` if the user confirmed they want to trash the files,"
+    },
+    {
+      "source_line": 954,
+      "text": "/// `false` otherwise."
+    },
+    {
+      "source_line": 978,
+      "text": "/// Prompts the user to confirm whether they actually want to trash the"
+    },
+    {
+      "source_line": 979,
+      "text": "/// file."
+    },
+    {
+      "source_line": 980,
+      "text": "///"
+    },
+    {
+      "source_line": 981,
+      "text": "/// Returns `true` if the user confirms, `false` otherwise."
+    }
+  ],
+  "ownership": {
+    "operations": "Change and Operation consume owned recursive payloads. ProjectPath retention uses actual Arc clones; accessors return owners rather than escaping plain field references.",
+    "worker": "A single consuming worker owns history and receiver. Workspace and panel are actual Weak handles. Manager clones share atomic flags and duplicate the native sender endpoint. Explicit worker cleanup releases all captures at channel closure."
+  },
+  "validation": {
+    "status": "covered_by_batch_gate",
+    "report": "docs/top400_after300_batch4_validation.json",
+    "compiler_revision": "03b6396996becea6f8a2d9fbce698aa978dcd54c",
+    "behavior_groups": 20,
+    "negative_fixtures": 2,
+    "positive_fixtures": 1
+  }
+}

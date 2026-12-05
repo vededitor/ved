@@ -1,0 +1,13 @@
+module main
+import uitoggle
+import buttonlike
+fn retained() buttonlike.Node {
+ theme := buttonlike.Theme{}
+ return uitoggle.new_switch(buttonlike.element_id('owned'), .selected).tab_index(1).on_click(buttonlike.no_op_callback()).render(&theme)
+}
+fn main() {
+ plan := retained()
+ assert plan.listeners.len == 1
+ assert plan.children[0].listeners.len == 1
+ assert plan.ids[0].debug_text() == 'Name("owned")'
+}

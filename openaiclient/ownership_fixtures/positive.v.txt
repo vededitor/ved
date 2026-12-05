@@ -1,0 +1,13 @@
+module main
+import openaiclient
+fn consume(request openaiclient.Request) {assert request.model=='m'}
+fn main() {
+ raw:='{"owned":true}'
+ value:=openaiclient.shared_json(openaiclient.json_value(&raw) or {panic(err)})
+ assert value.borrow().to_json()==raw
+ content:=openaiclient.content_from_parts([openaiclient.MessagePart{text:'hello'}])
+ assert content.borrowed_parts().len==0
+ request:=openaiclient.Request{model:'m'}
+ assert (request.encode_json() or {panic(err)}).contains('"model":"m"')
+ consume(request)
+}

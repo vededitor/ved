@@ -1,0 +1,10 @@
+module main
+import uitoggle
+import buttonlike
+fn main() {
+ checkbox := uitoggle.new_checkbox(buttonlike.element_id('move'), .selected)
+ filled := checkbox.fill()
+ theme := buttonlike.Theme{}
+ _ = checkbox.render(&theme) // expected: use of moved value
+ _ = filled.render(&theme)
+}

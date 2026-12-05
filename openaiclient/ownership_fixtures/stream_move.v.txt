@@ -1,0 +1,8 @@
+module main
+import openaiclient
+fn consume(value openaiclient.ChatCompletionStream) {drop_owned(value)}
+fn main() {
+ stream:=openaiclient.ChatCompletionStream{}
+ consume(stream)
+ println(stream) // expected: use of moved value
+}

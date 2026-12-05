@@ -9,7 +9,7 @@ pub fn (envelope &Envelope) encode_to_buffer(mut buffer []u8, codec &EnvelopeCod
 	codec.encode(envelope, mut buffer)!
 }
 
-pub fn (envelope &Envelope) encoded_size(codec &EnvelopeCodec) uint {
+pub fn (envelope &Envelope) encoded_size(codec &EnvelopeCodec) u64 {
 	return codec.encoded_len(envelope)
 }
 

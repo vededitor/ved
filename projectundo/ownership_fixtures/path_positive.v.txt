@@ -1,0 +1,15 @@
+module main
+import projectundo
+import sync.arc
+fn retained_path() arc.Arc[projectundo.ProjectPath] {
+ change:=projectundo.created_change(projectundo.project_path(1,'owned'))
+ return change.path(0)
+}
+fn main(){
+ mut retained:=retained_path()
+ weak:=retained.downgrade()
+ assert retained.get().path=='owned'
+ assert retained.strong_count()==1
+ retained.drop()
+ assert weak.upgrade()==none
+}

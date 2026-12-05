@@ -140,7 +140,7 @@ pub:
 pub interface EnvelopeCodec {
 	decode(buffer &[]u8) !Envelope
 	encode(envelope &Envelope, mut buffer []u8) !
-	encoded_len(envelope &Envelope) uint
+	encoded_len(envelope &Envelope) u64
 }
 
 pub struct GitUpstream implements IClone {

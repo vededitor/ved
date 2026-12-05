@@ -1,0 +1,8 @@
+module main
+import projectundo
+fn main(){
+ change:=projectundo.created_change(projectundo.project_path(1,'owned'))
+ operation:=change.to_inverse()
+ println(change.kind) // expected: use of moved value: `change`
+ println(operation.kind)
+}

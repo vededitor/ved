@@ -1,0 +1,8 @@
+module main
+import openaiclient
+fn consume(value openaiclient.Request) {assert value.model.len>0}
+fn main() {
+ request:=openaiclient.Request{model:'owned'}
+ consume(request)
+ println(request.model) // expected: use of moved value
+}

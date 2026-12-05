@@ -1,0 +1,8 @@
+module main
+import projectundo
+fn invalid() &projectundo.ProjectPath {
+ change:=projectundo.created_change(projectundo.project_path(1,'owned'))
+ retained:=change.path(0)
+ return retained.get() // expected: cannot return a reference to local storage `retained`
+}
+fn main(){println(invalid().path)}
