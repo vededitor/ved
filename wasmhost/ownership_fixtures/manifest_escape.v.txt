@@ -1,0 +1,9 @@
+module main
+import wasmhost
+import wasmhostv080 as api
+fn release_native(_ u64) {}
+fn escape['a]() &'a api.NativeLease {
+ manifest := wasmhost.ExtensionManifest{native:api.handle(1,.state,release_native),id:'extension'.clone()}
+ return manifest.native.lease() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().id) }

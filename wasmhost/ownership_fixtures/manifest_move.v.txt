@@ -1,0 +1,10 @@
+module main
+import wasmhost
+import wasmhostv080 as api
+fn release_native(_ u64) {}
+fn main() {
+ manifest := wasmhost.ExtensionManifest{native:api.handle(1,.state,release_native),id:'extension'.clone(),name:'Example'.clone(),version:'1.0.0'.clone()}
+ moved := manifest
+ println(manifest.id) // expected: use of moved value
+ println(moved.id)
+}

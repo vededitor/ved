@@ -1,0 +1,14 @@
+module main
+import wasmhost
+import wasmhostv080 as api
+fn release_native(_ u64) {}
+fn main() {
+ manifest := wasmhost.ExtensionManifest{native:api.handle(1,.state,release_native),id:'extension'.clone(),name:'Example'.clone(),version:'1.0.0'.clone()}
+ copy := manifest.clone()
+ assert manifest.native.lease().id == copy.native.id()
+ section := [u8(0),1,0,8,0,255]
+ version := wasmhost.parse_wasm_extension_version_custom_section(&section) or { panic('invalid version') }
+ assert version.major == 1 && version.minor == 8 && version.patch == 255
+ assert wasmhost.compilation_cache_weight(10,20) == 30
+ assert wasmhost.compilation_cache_weight(u64(0xffffffffffffffff),1) == u32(0xffffffff)
+}

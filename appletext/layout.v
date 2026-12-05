@@ -41,7 +41,8 @@ pub fn (mut converter StringIndexConverter['a]) advance_to_utf16_ix['a](target i
 // We cannot reuse current index converter, as it can only seek forward. Restart the search.
 fn (mut state AppleTextSystemState) layout_line(text &string, font_size f32, font_runs &[]FontRun) LineLayout {
 	assert utf8.validate_str(*text), 'text must be valid UTF-8'
-	attributed := state.backends[0].new_attributed_string()
+	mut attributed := state.backends[0].new_attributed_string()
+	defer { attributed.release() }
 	mut ascent := f32(0)
 	mut descent := f32(0)
 	mut offset := 0
@@ -67,7 +68,13 @@ fn (mut state AppleTextSystemState) layout_line(text &string, font_size f32, fon
 		state.backends[0].set_font_attribute(&attributed, Utf16Range{ start: start, len: length }, font, size)
 		if length > 0 { break_ligature = !break_ligature }
 	}
-	line := state.backends[0].shape_line(&attributed)
+	mut lines := [state.backends[0].shape_line(&attributed)]
+	defer { lines = []NativeLine{} }
+	return state.collect_shaped_line(&lines, text, font_size, ascent, descent)
+}
+
+fn (mut state AppleTextSystemState) collect_shaped_line(lines &[]NativeLine, text &string, font_size f32, ascent f32, descent f32) LineLayout {
+	line := &(*lines)[0]
 	mut runs := []ShapedRun{cap: line.runs.len}
 	mut converter := new_string_index_converter(text)
 	for i in 0 .. line.runs.len {

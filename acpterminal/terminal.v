@@ -434,7 +434,8 @@ fn (mut value Terminal) release_sandbox() {
 pub fn transform_exit_status(status OsExitStatus, host Host) (i64, ?string) {
 	if host.platform() == .unix {
 		if signal := status.signal {
-			name := host.signal_name(signal) or { 'Signal ${signal}' }
+			fallback := 'Signal ${signal}'
+			name := host.signal_name(signal) or { fallback }
 			code := status.exit_code or { 1 }
 			return i64(code), name
 		}

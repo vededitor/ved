@@ -47,6 +47,7 @@ mut:
 	runs                  []RunSpec
 	drop_initial_bom      bool
 	fail_embedded         bool
+	fail_load             bool
 	preference_calls      int
 }
 
@@ -170,6 +171,7 @@ fn fixture_metrics() Metrics {
 fn (backend &TestBackend) load_font(handle &FontHandle) !FontFace {
 	state := backend.state.get()
 	rlock state.value {
+		if state.value.fail_load { return error('font loading failed') }
 		for i in 0 .. state.value.specs.len {
 			if state.value.specs[i].id != handle.owner.id() { continue }
 			spec := &state.value.specs[i]
@@ -378,6 +380,25 @@ fn test_family_filters_duplicates_and_reloads_for_feature_keys() {
 		assert state.value.applied[6].fallbacks?.families == ['Fallback']
 		assert state.value.applied[11].fallbacks?.families == ['Fallback']
 	}
+	// Each family load releases all six input handles and the four rejected faces.
+	assert backend.released.load() == 2 * (1 + 2 + 3 + 4 + 5 + 6 + 2 + 3 + 5 + 6)
+}
+
+fn test_family_load_error_releases_current_and_unprocessed_handles() {
+	backend := new_backend()
+	state := backend.state.get()
+	lock state.value {
+		state.value.specs = [FaceSpec{ id: 10 }, FaceSpec{ id: 20 }, FaceSpec{ id: 30 }]
+		state.value.fail_load = true
+	}
+	system := new_apple_text_system(backend.clone())
+	font := Font{ family: 'Failure' }
+	if _ := system.font_id(&font) {
+		assert false
+	} else {
+		assert err.msg() == 'font loading failed'
+	}
+	assert backend.released.load() == 10 + 20 + 30
 }
 
 fn test_memory_family_and_lenient_descriptor_enumeration() {
@@ -560,7 +581,11 @@ fn test_layout_utf16_ranges_nudges_reverse_indices_and_emoji() {
 	text := 'A🙂é'
 	font_runs := [FontRun{ font_id: id, len: 1 }, FontRun{ font_id: id, len: 0 },
 		FontRun{ font_id: id, len: 4 }, FontRun{ font_id: id, len: 2 }]
+	before_shaping := backend.released.load()
 	line := system.layout_line(&text, 10, &font_runs)
+	// Two cached-font run owners, the line, and the attributed string are transient.
+	// The emoji run's font remains owned by the newly inserted font-cache entry.
+	assert backend.released.load() - before_shaping == 5000 * 2 + 5001 + 4000
 	assert line.len == 7 && line.width == 42.5 && line.ascent == 8 && line.descent == 2
 	assert line.runs.len == 2 && line.runs[0].glyphs.len == 4
 	assert line.runs[0].glyphs.map(it.index) == [5, 1, 0, 5]
@@ -589,7 +614,9 @@ fn test_ignored_bom_does_not_toggle_ligature_break_size() {
 	id := system.font_id(&font)!
 	text := '\ufeffX'
 	runs := [FontRun{ font_id: id, len: 3 }, FontRun{ font_id: id, len: 1 }]
+	before_shaping := backend.released.load()
 	_ = system.layout_line(&text, 11, &runs)
+	assert backend.released.load() - before_shaping == 5001 + 4000
 	rlock state.value {
 		assert state.value.attribute_calls[0].range.len == 0 && state.value.attribute_calls[1].size == 11
 	}

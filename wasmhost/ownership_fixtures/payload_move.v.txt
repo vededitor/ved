@@ -1,0 +1,8 @@
+module main
+import wasmhost
+fn main() {
+ payload := wasmhost.WasmPayload{custom:true,name:'zed:api-version'.clone(),data:[u8(0),0,0,8,0,0]}
+ moved := payload
+ println(payload.data.len) // expected: use of moved value
+ println(moved.name)
+}

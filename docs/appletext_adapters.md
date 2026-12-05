@@ -64,3 +64,9 @@ cached-native-font branch, plus exact native release totals for successful and
 missing-descriptor enumeration. These checks caught omitted cleanup in the
 current compiler's early-return and nested-lock paths; no compiler changes are
 used.
+
+The same guards cover the currently loaded font handle, unprocessed handles on
+load failure, attributed strings, shaped native lines, and glyph-run fonts.
+Exact release totals verify both family reloads, an early font-load error,
+normal shaping with cached and newly cached fonts, and an empty shaped line.
+Only newly cached fonts remain live after shaping, as required by the source.

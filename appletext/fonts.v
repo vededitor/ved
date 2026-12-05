@@ -51,16 +51,26 @@ fn (mut state AppleTextSystemState) load_family(name &string, features &FontFeat
 	family := concrete_family(name)
 	preferences := FontKey{ fallbacks: fallbacks }
 	mut handles := state.backends[0].select_memory_family(&state.memory_source[0], &family) or { state.backends[0].select_system_family(&state.system_source[0], &family)! }
+	defer { handles = []FontHandle{} }
 	mut ids := []FontId{}
 	mut seen := []string{}
 	for handles.len > 0 {
-		input := handles.pop_left()
-		loaded := state.backends[0].load_font(&input)!
 		fallback := preferences.fallbacks_copy()
-		font := state.backends[0].apply_features(loaded, features, fallback)!
+		font := load_family_face(handles.pop_left(), &state.backends[0], features, fallback)!
 		if id := state.register_family_font(font, &family, mut seen) { ids << id }
 	}
 	return ids
+}
+
+fn load_family_face(handle FontHandle, backend &Backend, features &FontFeatures, fallbacks ?FontFallbacks) !FontFace {
+	mut owners := [handle]
+	defer { owners = []FontHandle{} }
+	loaded := load_guarded_font(&owners, backend)!
+	return backend.apply_features(loaded, features, fallbacks)
+}
+
+fn load_guarded_font(owners &[]FontHandle, backend &Backend) !FontFace {
+	return backend.load_font(&(*owners)[0])
 }
 
 fn (key &FontKey) fallbacks_copy() ?FontFallbacks {

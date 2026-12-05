@@ -1,0 +1,9 @@
+module main
+import wasmhost
+fn duplicate(task wasmhost.LoadExtensionTask) {
+ mut moved := task
+ mut again := task // expected: use of moved value
+ moved.poll()
+ again.poll()
+}
+fn main() {}
