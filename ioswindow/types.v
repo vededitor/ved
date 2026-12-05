@@ -327,6 +327,7 @@ pub fn (mut objects NativeObjects) drop() {
 		mut value := objects.values.pop()
 		value.drop()
 	}
+	objects.values = []NativeHandle{}
 }
 
 pub fn (objects &NativeObjects) len() int { return objects.values.len }
@@ -396,6 +397,7 @@ pub fn (mut handlers InputHandlers) drop() {
 		mut handler := handlers.values.pop()
 		handler.drop()
 	}
+	handlers.values = []InputHandler{}
 }
 
 pub fn (handlers &InputHandlers) len() int { return handlers.values.len }

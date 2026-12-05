@@ -22,6 +22,10 @@ implementation. Resource-bearing adapter state belongs to that runtime lease.
 The interface implementation is the typed API dispatch table, not a replacement
 for native ownership.
 
+Custom destructors also reset their drained arrays, cached maps and owned display
+text. Under the ownership compiler, an explicit `Drop` body must dispose of
+these fields itself; popping the native owners alone retains container capacity.
+
 `connect` returns one owned connection and X setup roots. `create_window` receives
 all local window flags: inherited depth/class/visual, 1×1 dimensions, zero border,
 property-change and structure-notify subscription. Property writes are REPLACE;

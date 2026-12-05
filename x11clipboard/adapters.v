@@ -54,6 +54,7 @@ mut:
 fn (mut host Host) drop() {
 	lock host.names {
 		host.names.names.clear()
+		host.names.names = map[string]string{}
 	}
 	host.native.drop()
 }
@@ -106,9 +107,9 @@ mut:
 
 struct Inner implements Owned, Drop {
 pub:
-	display string
-	atoms   Atoms
+	atoms Atoms
 mut:
+	display         string
 	host            arc.Arc[Host] @[required]
 	server          XContext      @[required]
 	changes         []NativeHandle
@@ -121,11 +122,14 @@ fn (mut inner Inner) drop() {
 		for mut selection in inner.data.selections { selection.data = []ClipboardData{} }
 		inner.data.selections = []Selection{}
 		inner.data.atom_names.clear()
+		inner.data.atom_names = map[u32]string{}
 	}
 	for inner.changes.len > 0 {
 		mut signal := inner.changes.pop()
 		signal.drop()
 	}
+	inner.changes = []NativeHandle{}
+	inner.display = ''
 	inner.handover_signal.drop()
 	inner.server.drop()
 	inner.host.drop()

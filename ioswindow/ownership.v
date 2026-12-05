@@ -23,6 +23,7 @@ fn (mut state EnvironmentState) drop() {
 			mut current := state.data.current.pop()
 			current.drop()
 		}
+		state.data.current = []arc.Weak[PlatformState]{}
 	}
 	state.native.drop()
 }
@@ -60,6 +61,7 @@ fn (mut platform PlatformState) drop() {
 			mut window := platform.data.windows.pop()
 			window.drop()
 		}
+		platform.data.windows = []WindowReference{}
 	}
 	platform.native.drop()
 	platform.environment.drop()
@@ -126,6 +128,8 @@ pub fn (mut reference WindowReference) drop() {
 		mut item := reference.identities.pop()
 		item.drop()
 	}
+	reference.references = []arc.Weak[WindowState]{}
+	reference.identities = []arc.Arc[WindowIdentity]{}
 }
 
 pub fn (reference &WindowReference) same(other &WindowReference) bool {
@@ -205,24 +209,28 @@ fn (mut state WindowState) drop() {
 				mut stored_callback := slot.values.pop()
 				stored_callback.drop()
 			}
+			slot.values = []Callback{}
 		}
 		state.callbacks.slots = []CallbackSlot{}
 		for state.callbacks.handlers.len > 0 {
 			mut handler := state.callbacks.handlers.pop()
 			handler.drop()
 		}
+		state.callbacks.handlers = []InputHandler{}
 	}
 	lock state.renderer {
 		for state.renderer.renderers.len > 0 {
 			mut renderer := state.renderer.renderers.pop()
 			renderer.drop()
 		}
+		state.renderer.renderers = []NativeHandle{}
 	}
 	lock state.data {
 		for state.data.observers.len > 0 {
 			mut observer := state.data.observers.pop()
 			observer.drop()
 		}
+		state.data.observers = []NativeHandle{}
 	}
 	state.text_input_view.drop()
 	state.view.drop()
@@ -281,6 +289,7 @@ pub fn (mut window IosWindow) drop() {
 		close_window(&pin)
 		pin.drop()
 	}
+	window.states = []WindowPin{}
 }
 
 fn register_platform(platform &PlatformState, pin &WindowPin) {

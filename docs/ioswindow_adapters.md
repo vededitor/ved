@@ -57,6 +57,9 @@ Clones retain the same native lease; `NativeWeak` does not retain it. A
 `lease['a]` borrow cannot outlive the handle. `NativeObjects` owns argument or
 result collections and drains them explicitly on Drop. This also makes temporary
 retains used by UIKit calls reviewable and deterministic under `-gc none`.
+The custom destructors reset drained arrays after releasing their elements,
+including callback, renderer, observer and weak-reference storage. This frees
+the owned container capacity as well as releasing the native owners.
 
 `IosWindow` owns a strong `WindowPin`; native objects hold `WindowReference`,
 which contains a real weak state allocation. An additional reference-counted

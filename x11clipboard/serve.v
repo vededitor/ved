@@ -98,6 +98,7 @@ pub fn (mut task ServerTask) drop() {
 		}
 		owner.drop()
 	}
+	task.contexts = []arc.Arc[Inner]{}
 }
 
 fn handover_finished(inner &Inner) {

@@ -36,6 +36,8 @@ fn (mut state ProcessState) drop() {
 			mut item := state.data.handovers.pop()
 			item.drop()
 		}
+		state.data.global = []GlobalClipboard{}
+		state.data.handovers = []NativeHandle{}
 	}
 	state.host.drop()
 }
@@ -186,6 +188,8 @@ pub fn (mut task HandoverTask) drop() {
 		mut context := task.contexts.pop()
 		context.drop()
 	}
+	task.globals = []GlobalClipboard{}
+	task.contexts = []arc.Arc[Inner]{}
 }
 
 pub fn shut_down(task HandoverTask) {
