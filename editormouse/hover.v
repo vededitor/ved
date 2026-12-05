@@ -106,7 +106,7 @@ pub fn mouse_moved(mut editor Editor, event &MouseMoveEvent, position_map &Posit
 	}
 	if text_hovered {
 		hint := position_map.geometry.inlay_hint_glyph_for_position(event.position)
-		issue(mut editor, Action{ kind: .update_hovered_link, point: point, hint: hint, mouse: event.position, has_mouse: true, modifiers: event.modifiers }, position_map)
+		issue(mut editor, Action{ kind: .update_hovered_link, point: point, hint: copy_optional_hint(&hint), mouse: event.position, has_mouse: true, modifiers: event.modifiers }, position_map)
 		if hint == none && point.valid {
 			anchor := position_map.geometry.display_point_to_anchor(valid, .left)
 			issue(mut editor, Action{ kind: .hover_at, anchor: anchor, mouse: event.position, has_mouse: true }, position_map)

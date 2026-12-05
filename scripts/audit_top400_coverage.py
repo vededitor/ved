@@ -122,7 +122,7 @@ def stats(rows, first, last):
             "covered_ranks": covered, "remaining_ranks": [rank for rank in range(first, last + 1) if rank not in covered]}
 
 
-def inventory(snapshot):
+def inventory(snapshot, selection_path=SELECTION):
     ranking_data = snapshot.read("top400.txt")
     rows = []
     for line in ranking_data.decode().splitlines():
@@ -155,7 +155,7 @@ def inventory(snapshot):
     baseline_sources = {row["source_path"] for row in baseline["covered_sources"]}
     if baseline["source_revision"] != SOURCE_REVISION:
         raise RuntimeError("Unexpected historical baseline revision")
-    selection = snapshot.json(SELECTION)
+    selection = snapshot.json(selection_path)
     metadata_paths = sorted(path for path in snapshot.entries if path.startswith("docs/") and path.endswith(".json"))
     manifests = [path for path in metadata_paths if path.endswith(("/source_manifest.json", "_selection.json"))]
     manifest_claims = {}
@@ -283,7 +283,8 @@ def inventory(snapshot):
         "coverage": {"top200": stats(covered, 1, 200), "top400": stats(covered, 1, 400),
                      "first150": stats(covered, 1, 150), "ranks151_to200": stats(covered, 151, 200),
                      "ranks201_to400": stats(covered, 201, 400), "ranks150_to400": stats(covered, 150, 400)},
-        "batch_selection": {**snapshot.provenance(SELECTION), "minimum_rank": selection["minimum_rank"],
+        "batch_selection": {**snapshot.provenance(selection_path), "minimum_rank": selection["minimum_rank"],
+                            **({"maximum_rank": selection["maximum_rank"]} if "maximum_rank" in selection else {}),
                             "selected_source_count": len(selection_rows),
                             "published_source_count": sum(row["published_primary_translation"] for row in selection_rows),
                             "modules": selection_rows},
@@ -313,12 +314,14 @@ def inventory(snapshot):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", default="HEAD", help="Repository commit to inspect (default: current HEAD)")
+    parser.add_argument("--selection", default=SELECTION,
+                        help="Committed batch selection manifest to report (default: first top400 batch)")
     parser.add_argument("--output", type=Path, help="Write full JSON here and print a concise summary")
     args = parser.parse_args()
     snapshot = None
     try:
         snapshot = Snapshot(args.revision)
-        result = inventory(snapshot)
+        result = inventory(snapshot, args.selection)
         text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)

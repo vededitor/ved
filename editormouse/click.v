@@ -3,6 +3,29 @@ module editormouse
 
 import math
 
+// Rust's optional display glyph and resolved hint identifiers are value data.
+// Copy their complete metadata before a consuming imported call or action.
+fn copy_hint(glyph &HintGlyph) HintGlyph {
+	mut buffer_id := ?u64(none)
+	if id := glyph.buffer_id { buffer_id = id }
+	return HintGlyph{
+		buffer_id: buffer_id
+		hint_id:   glyph.hint_id
+		position:  Anchor{
+			buffer_id: glyph.position.buffer_id
+			offset:    glyph.position.offset
+			row:       glyph.position.row
+			column:    glyph.position.column
+		}
+		offset:    glyph.offset
+	}
+}
+
+fn copy_optional_hint(hint ?&HintGlyph) ?HintGlyph {
+	if glyph := hint { return copy_hint(glyph) }
+	return none
+}
+
 fn float_row(value f64) u32 {
 	if math.is_nan(value) || value <= 0 { return 0 }
 	if value >= f64(u32(0xffffffff)) { return u32(0xffffffff) }
@@ -36,7 +59,7 @@ pub fn mouse_left_down(mut editor Editor, event &MouseDownEvent, position_map &P
 	} else {
 		?HintGlyph(none)
 	}
-	if !event.modifiers.modified() && editor.services.inlay_command_contains(position_map, hint) {
+	if !event.modifiers.modified() && editor.services.inlay_command_contains(position_map, copy_optional_hint(&hint)) {
 		cx.stop_propagation()
 		return
 	}
@@ -44,7 +67,7 @@ pub fn mouse_left_down(mut editor Editor, event &MouseDownEvent, position_map &P
 	if clicks == 2 && double_selects && !modifiers.modified() {
 		if glyph := hint {
 			if _ := glyph.buffer_id {
-				resolved := editor.services.hint_is_resolved(glyph)
+				resolved := editor.services.hint_is_resolved(copy_hint(&glyph))
 				accepting := editor.services.apply_hint_edits(glyph)
 				if accepting && resolved {
 					cx.stop_propagation()

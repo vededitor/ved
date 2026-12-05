@@ -126,8 +126,8 @@ pub fn (mut engine TaffyLayoutEngine) acquire_node(scope u64, style &Style, rem_
 		if node.stretched || !node.style.matches(style, rem_size, scale) {
 			node.style = new_layout_style(style, rem_size, scale)
 			node.stretched = false
-			engine.cache.nodes[u64(id)] = node
 			taffy_style := node.style.to_taffy()
+			engine.cache.nodes[u64(id)] = node
 			if engine.tree.nodes[u64(id)].style != taffy_style {
 				engine.tree.set_style(id, taffy_style)
 			}
