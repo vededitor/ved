@@ -67,6 +67,7 @@ mut:
 	panic_message     ?string
 	bad_screen        bool
 	atom_name_queries int
+	atom_names        map[u32]string
 }
 
 struct MockApi {}
@@ -101,6 +102,7 @@ fn reset_fixture() {
 		f.data.panic_message = none
 		f.data.bad_screen = false
 		f.data.atom_name_queries = 0
+		f.data.atom_names.clear()
 	}
 }
 
@@ -281,6 +283,7 @@ fn (api &MockApi) get_atom_name(runtime &NativeHandle, connection &NativeHandle,
 	f := fixture.get()
 	lock f.data {
 		f.data.atom_name_queries++
+		if name := f.data.atom_names[atom] { return name.bytes() }
 	}
 	return 'atom-${atom}'.bytes()
 }
@@ -601,6 +604,15 @@ fn test_fallback_unsupported_empty_and_fatal_conversions() {
 	assert result.bytes.bytestr() == 'ok'
 	f := fixture.get()
 	lock f.data {
+		f.data.plans << ReadPlan{ target: a.targets, events: [Event{ kind: .selection_notify, property: 0, target: a.targets }] }
+	}
+	queue_plan(a.utf8_string, a.utf8_string, 'plain'.bytes())
+	plain := inner.read(&formats, .clipboard) or { panic(err) }
+	assert plain.bytes.bytestr() == 'plain'
+	rlock f.data {
+		assert 'Clipboard TARGETS query failed with ContentNotAvailable - "The clipboard contents were not available in the requested format or the clipboard is empty."' in f.data.logs
+	}
+	lock f.data {
 		f.data.plans << ReadPlan{ target: a.targets, failure: 'targets unavailable' }
 		f.data.plans << ReadPlan{ target: a.utf8_string, events: [Event{ kind: .selection_notify, property: 0, target: a.utf8_string }] }
 		f.data.plans << ReadPlan{ target: a.text, failure: 'connection lost' }
@@ -609,6 +621,9 @@ fn test_fallback_unsupported_empty_and_fatal_conversions() {
 		assert false
 	} else {
 		assert err.msg().contains('connection lost')
+	}
+	rlock f.data {
+		assert 'Clipboard TARGETS query failed with Unknown { .. } - "Unknown error while interacting with the clipboard: targets unavailable"' in f.data.logs
 	}
 	finish_process(mut clipboard, mut process)
 }
@@ -679,14 +694,18 @@ fn test_read_notify_rejections_ignored_events_and_timeout() {
 	ignored := inner.handle_read_selection_notify(&reader, a.text, mut progress, Event{ property: 24, target: a.text, selection: 999 }) or { panic(err) }
 	assert ignored.kind == .event_not_recognized
 	assert !inner.handle_read_property_notify(&reader, a.text, mut progress, Event{ atom: 24, state: .deleted }) or { panic(err) }
+	f := fixture.get()
+	lock f.data {
+		f.data.events << Event{ kind: .other, debug_text: 'Unknown([33, 0, 7, 0, 99, 0, 0, 0])'.to_owned() }
+	}
 	if _ := inner.read_single(&reader, .clipboard, a.text) {
 		assert false
 	} else {
 		assert err.code() == int(ErrorKind.content_not_available)
 	}
-	f := fixture.get()
 	rlock f.data {
 		assert f.data.clock == 4000
+		assert 'An unexpected event arrived while reading the clipboard: Unknown([33, 0, 7, 0, 99, 0, 0, 0])' in f.data.logs
 	}
 	reader.drop()
 	finish_process(mut clipboard, mut process)
@@ -849,6 +868,15 @@ fn test_owner_errors_error_formatting_and_atom_cache() {
 	assert unknown('problem'.to_owned()).debug() == 'Unknown { .. } - "Unknown error while interacting with the clipboard: problem"'
 	assert ClipboardError{ kind: .content_not_available }.msg().contains('clipboard is empty')
 	assert ClipboardError{ kind: .conversion_failure }.debug().starts_with('ConversionFailure -')
+	lock f.data {
+		f.data.atom_names[mock_atoms().utf8_string] = 'quote"\\\n\0é\u0301\u00a0\u200d\ue000\u0378ﾞ界'.to_owned()
+	}
+	clipboard.set_text('payload', .clipboard, WaitConfig{}) or { panic(err) }
+	item := clipboard.get_any(.clipboard) or { panic(err) }
+	assert item.text == 'payload'
+	rlock f.data {
+		assert 'read clipboard as format "quote\\"\\\\\\n\\0é\\u{301}\\u{a0}\\u{200d}\\u{e000}\\u{378}ﾞ界"' in f.data.logs
+	}
 	finish_process(mut clipboard, mut process)
 }
 

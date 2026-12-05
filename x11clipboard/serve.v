@@ -3,7 +3,7 @@ module x11clipboard
 
 import sync.arc
 
-fn (inner &Inner) handle_selection_request(event Event) ! {
+fn (inner &Inner) handle_selection_request(event &Event) ! {
 	kind := inner.kind_of(event.selection) or {
 		inner.log(.warning, 'Received a selection request to a selection other than the CLIPBOARD, PRIMARY or SECONDARY. This is unexpected.')
 		return
@@ -146,7 +146,7 @@ pub fn (mut task ServerTask) step(event Event) !bool {
 		}
 		.selection_request {
 			inner.log(.trace, 'SelectionRequest - selection is: ${inner.atom_name(event.selection)}, target is ${inner.atom_name(event.target)}')
-			inner.handle_selection_request(event) or { return into_unknown(err) }
+			inner.handle_selection_request(&event) or { return into_unknown(err) }
 			mut finish := false
 			rlock inner.data {
 				if inner.data.handover == .in_progress && event.target != inner.atoms.targets {

@@ -1,10 +1,10 @@
 {
   "status": "passed",
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
-  "validator_sha256": "7ad7b99ac41f4f45bbc6589b7dfa780d5cd531f2feb0f5193b9d0203ce69321f",
+  "validator_sha256": "8a52512b19f57f847eb3eb451733fded837e094328535f260ab011b034805461",
   "execution_model": "fresh_execution",
   "validation_input_fingerprints": {
-    "scripts/validate_top400_after300_batch9.py": "7ad7b99ac41f4f45bbc6589b7dfa780d5cd531f2feb0f5193b9d0203ce69321f",
+    "scripts/validate_top400_after300_batch9.py": "8a52512b19f57f847eb3eb451733fded837e094328535f260ab011b034805461",
     "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
     "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
     "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
@@ -163,6 +163,19 @@
         }
       ],
       "local_dependency_fingerprints": {},
+      "test_flags": [
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused"
+      ],
       "ownership_positive_controls": [
         {
           "fixture": "x11clipboard/ownership_fixtures/native_positive.v.txt",
@@ -174,16 +187,18 @@
   ],
   "fingerprints": {
     "x11clipboard/adapters.v": "3d4a10622d6eafa28345a769c081a19d53f387cdf3112a68c1c06a92abd40ff7",
-    "x11clipboard/clipboard.v": "f3e5ffdb07f17af2c866bb167a0d9deeac254482eef3f27017c931c878c03b67",
-    "x11clipboard/clipboard_test.v": "bf31dffa6a48d56efe3cbbd8c97fe49dd1dda5aa65400c730ed746a022abaebc",
+    "x11clipboard/clipboard.v": "620b283b4148e9f674bf32e1b8df2b78dc598233841ec61382019d9b319ba0e2",
+    "x11clipboard/clipboard_test.v": "bac35815b082913a4a0b14d0bbfb42a1f2ab391983bdc41349178f653ae402f6",
+    "x11clipboard/debug_unicode.v": "b84ae53e539584f5fd6867bd9cff0508b2ad458c4fddb6f1f90dbede19288dbf",
+    "x11clipboard/diagnostics.v": "4a684e9fe1a0b145550b075f7c8a7c2f21da2789c4d097297f4ac2f081a70e61",
     "x11clipboard/ownership_fixtures/data_move.v.txt": "7b5a7095960b1bab137d49858c8df9cdfc1bf202b4a8cf7d9385553892f1ad1a",
     "x11clipboard/ownership_fixtures/handle_move.v.txt": "6c89625a252f7fbf76ee18438266c6944c6bdf713b4ff3673ab13d059ca7d590",
     "x11clipboard/ownership_fixtures/lease_escape.v.txt": "f16319efb343178544d251f7c7ea6cd49e56fddbdd7bd44fb3b55f376f79c01a",
     "x11clipboard/ownership_fixtures/native_positive.v.txt": "20d9cff9e0821122780533800149c9a198fcff2781280b6c631bbf6a5581ff50",
-    "x11clipboard/read.v": "ebebdfa73254251540e193888ef5f21f51075830d8b8ddadaf922711f4c99679",
-    "x11clipboard/serve.v": "cd8a70f5dcc9c87635edc054bef7b1a1b9dd292a239267961b81c9410b314fd0",
+    "x11clipboard/read.v": "c6ee394fc060f27429b8e6e4aa95594a8405500de9d9a28ddccc7fed65aa814f",
+    "x11clipboard/serve.v": "47df84d5f35b5d80e431631e82bf3c1fbf4bfbcd5b98cf2a23de25e80db6726c",
     "x11clipboard/source_comments.v": "645edb887266a6d0b5532bb2434a7e7faeeb6db4fcb9d476a39423dfdc9e02d2",
-    "x11clipboard/types.v": "c5668f05aa43fb30509d066a8c167846a6f593f459d54c2ecb650812664805c5"
+    "x11clipboard/types.v": "36db1b3f4fbd2c3e265713d12006b56dd776ef0219dc5e980950c8ab3004fcd4"
   },
   "behavior_groups": 14,
   "ownership_rejections": 3,
@@ -192,5 +207,5 @@
     "enabled": true,
     "leak_detection": false
   },
-  "elapsed_seconds": 25.418
+  "elapsed_seconds": 25.051
 }

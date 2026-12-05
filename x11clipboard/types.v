@@ -207,7 +207,7 @@ pub enum PropertyState {
 	deleted
 }
 
-pub struct Event implements Copy {
+pub struct Event implements Owned, IClone {
 pub:
 	kind      EventKind
 	requestor u32
@@ -219,6 +219,9 @@ pub:
 	window    u32
 	atom      u32
 	state     PropertyState
+	// The native x11rb Event Debug value includes fields outside this local
+	// protocol carrier. Keep its owned rendering intact for unexpected events.
+	debug_text string
 }
 
 pub struct PropertyReply implements Owned {
@@ -280,7 +283,7 @@ pub enum LogLevel {
 	error
 }
 
-pub struct EventPoll implements Copy {
+pub struct EventPoll implements Owned {
 pub:
 	present bool
 	event   Event

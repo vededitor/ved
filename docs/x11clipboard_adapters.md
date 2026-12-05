@@ -30,6 +30,16 @@ type, and use the no-event mask. A `PropertyReply` preserves the X reply's
 format, type, item count and bytes. `atoms` interns the full source atom inventory,
 including all nine image MIME formats and the two case-sensitive UTF-8 MIME atoms.
 
+Every incoming `Event` also owns `debug_text`, the native x11rb event's complete
+Debug rendering. `poll_event` and `wait_event` preserve that rendering when
+projecting the protocol fields; the unexpected-event diagnostic must not reduce
+it to a numeric event kind or invent fields absent from the carrier. Events and
+their poll results are owning values because this rendering can outlive the
+native poll call. TARGETS errors retain `ClipboardError.debug()` formatting, and
+atom-name diagnostics use Rust string-Debug quoting and Unicode escaping. The
+Unicode table is reused from the repository's Rust-derived formatter data at
+`gpuiprofiler/debug_unicode.v`, with its MIT provenance and license retained.
+
 `spawn_server` takes an owned `ServerTask` and starts `run_server` on the named
 Clipboard worker. Its `Inner` owner must remain in the task for the entire worker
 lifetime, including while waiting for an X event. `spawn_handover` takes an owned

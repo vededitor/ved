@@ -42,7 +42,8 @@ fn (inner &Inner) read(formats &[]u32, selection ClipboardKind) !ClipboardData {
 			inner.log(.trace, 'Unexpected clipboard TARGETS format ${inner.atom_name(result.format)}')
 		}
 	} else {
-		inner.log(.trace, 'Clipboard TARGETS query failed with ${err.msg()}')
+		debug := if err is ClipboardError { err.debug() } else { err.msg() }
+		inner.log(.trace, 'Clipboard TARGETS query failed with ${debug}')
 	}
 	if format := preferred {
 		data := inner.read_single(&reader, selection, format)!
@@ -119,7 +120,7 @@ fn (inner &Inner) read_single(reader &XContext, selection ClipboardKind, target_
 				}
 			}
 			else {
-				inner.log(.trace, 'An unexpected event arrived while reading the clipboard: ${int(event.kind)}')
+				inner.log(.trace, 'An unexpected event arrived while reading the clipboard: ${event.debug_text}')
 			}
 		}
 	}

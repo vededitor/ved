@@ -126,7 +126,8 @@ pub fn (clipboard &Clipboard) get_any(selection ClipboardKind) !ClipboardItem {
 	format_atoms << [inner.atoms.utf8_string, inner.atoms.utf8_mime_0, inner.atoms.utf8_mime_1,
 		inner.atoms.string_atom, inner.atoms.text, inner.atoms.text_mime_unknown]
 	result := inner.read(&format_atoms, selection)!
-	inner.log(.trace, 'read clipboard as format ${inner.atom_name(result.format)}')
+	atom_name := inner.atom_name(result.format)
+	inner.log(.trace, 'read clipboard as format ${rust_debug_string(&atom_name)}')
 	for format in image_formats {
 		if result.format == clipboard.image_format_atom(format) {
 			h := inner.host.get()
