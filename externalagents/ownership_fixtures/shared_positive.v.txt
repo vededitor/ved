@@ -1,0 +1,19 @@
+module main
+import externalagents
+fn release(_ u64) {}
+fn retained() externalagents.Entity {
+	owner := externalagents.entity(externalagents.NativeLease{id: 1, release: release})
+	second := owner.clone()
+	row := externalagents.KeyValueRow{key: owner, value: externalagents.entity(externalagents.NativeLease{id: 2, release: release})}
+	assert row.key.id() == 1
+	return second
+}
+fn expired() externalagents.WeakEntity {
+	owner := externalagents.entity(externalagents.NativeLease{id: 3, release: release})
+	return owner.downgrade()
+}
+fn main() {
+	owner := retained()
+	assert owner.borrowed_resource().id == 1
+	assert expired().upgrade() == none
+}

@@ -1,0 +1,9 @@
+module main
+import externalagents
+fn release(_ u64) {}
+fn main() {
+	owner := externalagents.entity(externalagents.NativeLease{id: 1, release: release})
+	row := externalagents.KeyValueRow{key: owner, value: externalagents.entity(externalagents.NativeLease{id: 2, release: release})}
+	println(row.key.id())
+	println(owner.id()) // expected: use of moved value
+}

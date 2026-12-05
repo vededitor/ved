@@ -1,0 +1,8 @@
+module main
+import externalagents
+fn release(_ u64) {}
+fn escape() &externalagents.NativeLease {
+	owner := externalagents.entity(externalagents.NativeLease{id: 1, release: release})
+	return owner.borrowed_resource() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().id) }
