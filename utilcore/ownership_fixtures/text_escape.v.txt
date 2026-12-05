@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import utilcore
+fn escaped['a]() &'a string {
+ owner:=utilcore.text('ownership'.to_owned())
+ return utilcore.truncate(owner.view(),3)
+}
+fn main() {println(*escaped())}

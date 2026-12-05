@@ -1,0 +1,30 @@
+module main
+import googleaiclient as google
+__global native_drops int
+struct Native implements Drop {}
+fn (mut native Native) build_request(request google.HttpRequest) !google.HttpRequest { return request }
+fn (mut native Native) start_send(request google.HttpRequest) google.ResponseFuture { drop_owned(request); return Pending{} }
+@[markused]
+fn (mut native Native) drop() { native_drops++ }
+struct Pending implements Drop {}
+fn (mut pending Pending) wait() !google.HttpResponse { return error('not sent by this ownership control') }
+@[markused]
+fn (mut pending Pending) drop() {}
+fn main() {
+	mut owner := google.client(Native{})
+	weak := owner.downgrade()
+	mut second := owner.clone()
+	assert owner.strong_count() == 2 && second.strong_count() == 2
+	assert weak.is_alive() && owner.strong_count() == 2
+	owner.drop()
+	assert weak.is_alive() && second.strong_count() == 1 && native_drops == 0
+	second.drop()
+	assert !weak.is_alive() && native_drops == 1
+	second.drop()
+	assert native_drops == 1
+	text := google.some_text('owned scalar'.clone())
+	borrowed := text.borrow() or { panic('missing') }
+	assert *borrowed == 'owned scalar'
+	model := 'gemini-4-neon'
+	assert google.supports_long_decode(&model)
+}

@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import projectsemantics
+fn escape() &projectsemantics.ServerSemanticTokens {
+	owner := projectsemantics.server_tokens(projectsemantics.from_full([u32(0), 0, 1, 0, 0], 'one'))
+	return owner.get()
+}
+fn main() { println(escape().data.len) }

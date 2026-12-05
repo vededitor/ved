@@ -1,0 +1,9 @@
+module main
+import utilcore
+fn main() {
+ owner:=utilcore.text('ownership'.to_owned())
+ prefix:=utilcore.truncate(owner.view(),3)
+ assert *prefix=='own'
+ parsed:=utilcore.from_numeric_prefixed_str(owner.view())
+ assert *parsed.suffix=='ownership'
+}

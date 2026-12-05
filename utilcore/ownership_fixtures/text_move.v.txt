@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import utilcore
+fn main() {
+ owner:=utilcore.text('owned'.to_owned())
+ moved:=owner
+ println(*moved.view())
+ println(*owner.view())
+}

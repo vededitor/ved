@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import projectsemantics
+fn consume(value projectsemantics.ServerTokens) int { return value.get().data.len }
+fn main() {
+	owner := projectsemantics.server_tokens(projectsemantics.from_full([u32(0), 0, 1, 0, 0], 'one'))
+	assert consume(owner) == 5
+	assert consume(owner) == 5
+}

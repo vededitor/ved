@@ -1,0 +1,19 @@
+module main
+import projectsemantics
+fn main() {
+	mut owner := projectsemantics.server_tokens(projectsemantics.from_full([u32(1), 2, 3, 4, 5], 'one'))
+	mut snapshot := owner.clone()
+	assert owner.strong_count() == 2
+	mut iter := snapshot.get().tokens()
+	token := iter.next() or { panic('token') }
+	assert token.line == 1 && token.start == 2 && token.length == 3
+	assert token.token_type.value == 4 && token.token_modifiers == 5
+	assert iter.next() == none
+	edits := [projectsemantics.SemanticTokensEdit{start: 2, delete_count: 1, data: [u32(8)]}]
+	owner.apply_delta(&edits, 'two')
+	assert owner.get().data[2] == 8
+	assert snapshot.get().data[2] == 3
+	assert owner.strong_count() == 1 && snapshot.strong_count() == 1
+	owner.drop()
+	snapshot.drop()
+}

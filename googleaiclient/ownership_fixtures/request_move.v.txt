@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import googleaiclient
+fn consume(request googleaiclient.GenerateContentRequest) { drop_owned(request) }
+fn main() {
+	request := googleaiclient.GenerateContentRequest{ model: googleaiclient.ModelName{ model_id: 'gemini-4-carbon' } }
+	consume(request)
+	println(request.model.model_id)
+}

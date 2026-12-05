@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import googleaiclient
+fn consume(stream googleaiclient.ResponseStream) { drop_owned(stream) }
+fn main() {
+	mut stream := googleaiclient.ResponseStream{}
+	consume(stream)
+	stream.drop()
+}
