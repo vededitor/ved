@@ -1,0 +1,7 @@
+// expect-error: cannot return a reference to local storage
+import gpuistyle
+fn leak['a]() ?&'a gpuistyle.TextStyleRefinement {
+	style := gpuistyle.Style{text: gpuistyle.TextStyleRefinement{font_weight:700}}
+	return style.text_style()
+}
+fn main() { _ := leak() }

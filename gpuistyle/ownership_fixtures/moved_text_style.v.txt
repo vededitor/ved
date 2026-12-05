@@ -1,0 +1,8 @@
+// expect-error: use of moved value
+import gpuistyle
+fn main() {
+	style := gpuistyle.default_text_style()
+	styled := style.highlight(gpuistyle.HighlightStyle{font_weight: 700})
+	println(styled.font_weight)
+	println(style.font_weight)
+}

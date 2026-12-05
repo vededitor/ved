@@ -1,0 +1,7 @@
+import gpuistyle
+fn main() {
+	style := gpuistyle.default_text_style()
+	font := style.font()
+	assert font.family.len() > 0
+	assert style.line_height_in_pixels(16) == 26
+}

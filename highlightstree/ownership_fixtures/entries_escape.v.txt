@@ -1,0 +1,11 @@
+// expect-error: cannot return a reference to local storage
+module main
+import highlightstree
+import sync.arc
+fn escape() &[]highlightstree.HighlightEntry {
+	workspace := arc.new(highlightstree.Workspace{})
+	mut app := highlightstree.App{}
+	view := highlightstree.new_view(workspace.downgrade(), none, arc.new(highlightstree.SyntaxTheme{}), 1, 0, mut app)
+	return view.entries()
+}
+fn main() { println(escape().len) }

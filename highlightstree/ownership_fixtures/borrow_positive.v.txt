@@ -1,0 +1,8 @@
+module main
+import highlightstree
+fn label(value &highlightstree.HighlightCategory) string { return value.label() }
+fn main() {
+	category := highlightstree.HighlightCategory{kind: .text, key: 'selection'.to_owned()}
+	assert label(&category) == 'text: selection'
+	assert category.label() == 'text: selection'
+}

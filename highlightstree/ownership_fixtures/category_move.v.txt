@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import highlightstree
+fn consume(value highlightstree.HighlightCategory) string { return value.label() }
+fn main() {
+	category := highlightstree.HighlightCategory{kind: .text, key: 'selection'.to_owned()}
+	println(consume(category))
+	println(category.label())
+}
