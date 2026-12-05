@@ -1,0 +1,7 @@
+module main
+import windowspsec
+fn escape() windowspsec.SpecTable {
+ bytes := [u8(0), 1, 2, 3]
+ return windowspsec.follow(&bytes, 0) // expected: cannot return a reference to local storage
+}
+fn main() { println(escape()) }

@@ -1,0 +1,16 @@
+module main
+import windowspsec
+fn release_native(_ u64) {}
+fn main() {
+ mut owner := windowspsec.owned_handle(7, release_native)
+ observer := owner.downgrade()
+ assert owner.native().id == 7
+ owner.drop()
+ assert observer.upgrade() == none
+ paths := windowspsec.PolicyPaths{}
+ policy := windowspsec.encode_spec(&paths, windowspsec.NetworkAccess{kind: .all})!
+ view := windowspsec.verified_root(&policy)!
+ assert view.read_write_paths()!.len == 0
+ text := windowspsec.encode_base64(&policy)
+ assert windowspsec.decode_base64(&text)! == policy
+}

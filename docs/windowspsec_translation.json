@@ -1,0 +1,596 @@
+{
+  "module": "windowspsec",
+  "rank": 362,
+  "status": "completed",
+  "source_path": "crates/sandbox/src/windows_psec.rs",
+  "source_blob": "06020bc1bdc19f0ec64af9415b64f5f9e90371f4",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      723
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "build_spec",
+      "rust_owner": "free",
+      "source_line": 69,
+      "file": "windowspsec/policy.v",
+      "symbols": [
+        "build_spec"
+      ]
+    },
+    {
+      "rust": "policy_paths",
+      "rust_owner": "free",
+      "source_line": 84,
+      "file": "windowspsec/policy.v",
+      "symbols": [
+        "policy_paths"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowspsec/policy.v",
+          "symbols": [
+            "canonical_paths",
+            "is_within",
+            "retain_visible"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "encode_spec",
+      "rust_owner": "free",
+      "source_line": 143,
+      "file": "windowspsec/flatbuffer.v",
+      "symbols": [
+        "encode_spec"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowspsec/flatbuffer.v",
+          "symbols": [
+            "FlatBuilder.table",
+            "FlatBuilder.path_vector",
+            "FlatBuilder.string_value",
+            "FlatBuilder.number",
+            "FlatBuilder.offset"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "wrap_invocation",
+      "rust_owner": "free",
+      "source_line": 252,
+      "file": "windowspsec/launcher.v",
+      "symbols": [
+        "wrap_invocation"
+      ]
+    },
+    {
+      "rust": "set_launcher_path",
+      "rust_owner": "free",
+      "source_line": 274,
+      "file": "windowspsec/exports.v",
+      "symbols": [
+        "set_launcher_path"
+      ]
+    },
+    {
+      "rust": "launcher_path",
+      "rust_owner": "free",
+      "source_line": 282,
+      "file": "windowspsec/exports.v",
+      "symbols": [
+        "launcher_path"
+      ]
+    },
+    {
+      "rust": "check_available",
+      "rust_owner": "free",
+      "source_line": 294,
+      "file": "windowspsec/exports.v",
+      "symbols": [
+        "check_available"
+      ]
+    },
+    {
+      "rust": "check_version_supported",
+      "rust_owner": "free",
+      "source_line": 300,
+      "file": "windowspsec/exports.v",
+      "symbols": [
+        "check_version_supported"
+      ]
+    },
+    {
+      "rust": "run_launcher_if_invoked",
+      "rust_owner": "free",
+      "source_line": 308,
+      "file": "windowspsec/launcher.v",
+      "symbols": [
+        "run_launcher_if_invoked"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowspsec/launcher.v",
+          "symbols": [
+            "launcher_exit_code"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "run_launcher",
+      "rust_owner": "free",
+      "source_line": 327,
+      "file": "windowspsec/launcher.v",
+      "symbols": [
+        "run_launcher"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowspsec/launcher.v",
+          "symbols": [
+            "create_pinned_environment",
+            "run_child",
+            "trim_start",
+            "decode_base64"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "ignore_console_control",
+      "rust_owner": "free",
+      "source_line": 340,
+      "file": "windowspsec/launcher.v",
+      "symbols": [
+        "ignore_console_control"
+      ]
+    },
+    {
+      "rust": "follow",
+      "rust_owner": "impl<'a> flatbuffers::Follow<'a> for SpecTable<'a>",
+      "source_line": 476,
+      "file": "windowspsec/flatbuffer.v",
+      "symbols": [
+        "follow"
+      ]
+    },
+    {
+      "rust": "run_verifier",
+      "rust_owner": "impl flatbuffers::Verifiable for SpecTable<'_>",
+      "source_line": 482,
+      "file": "windowspsec/flatbuffer.v",
+      "symbols": [
+        "run_verifier"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowspsec/flatbuffer.v",
+          "symbols": [
+            "SpecTable.read_write_paths",
+            "table_field",
+            "read_string",
+            "read_offset",
+            "verified_root"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "pin_read_write_folders",
+      "rust_owner": "free",
+      "source_line": 494,
+      "file": "windowspsec/launcher.v",
+      "symbols": [
+        "pin_read_write_folders"
+      ]
+    },
+    {
+      "rust": "pin_folder",
+      "rust_owner": "free",
+      "source_line": 504,
+      "file": "windowspsec/launcher.v",
+      "symbols": [
+        "pin_folder"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowspsec/launcher.v",
+          "symbols": [
+            "first_handle",
+            "take_handles"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "current_job_limits",
+      "rust_owner": "free",
+      "source_line": 548,
+      "file": "windowspsec/policy.v",
+      "symbols": [
+        "current_job_limits"
+      ]
+    },
+    {
+      "rust": "fixed_drive_roots",
+      "rust_owner": "free",
+      "source_line": 564,
+      "file": "windowspsec/policy.v",
+      "symbols": [
+        "fixed_drive_roots"
+      ]
+    },
+    {
+      "rust": "top_level_directories",
+      "rust_owner": "free",
+      "source_line": 577,
+      "file": "windowspsec/policy.v",
+      "symbols": [
+        "top_level_directories"
+      ]
+    },
+    {
+      "rust": "wide",
+      "rust_owner": "free",
+      "source_line": 606,
+      "file": "windowspsec/policy.v",
+      "symbols": [
+        "wide"
+      ]
+    },
+    {
+      "rust": "exports",
+      "rust_owner": "free",
+      "source_line": 632,
+      "file": "windowspsec/exports.v",
+      "symbols": [
+        "exports"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowspsec/exports.v",
+          "symbols": [
+            "load_exports"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "supports_version",
+      "rust_owner": "impl Exports",
+      "source_line": 668,
+      "file": "windowspsec/exports.v",
+      "symbols": [
+        "Exports.supports_version"
+      ]
+    },
+    {
+      "rust": "support_flags",
+      "rust_owner": "impl Exports",
+      "source_line": 681,
+      "file": "windowspsec/exports.v",
+      "symbols": [
+        "Exports.support_flags"
+      ]
+    },
+    {
+      "rust": "supports_fs_deny",
+      "rust_owner": "free",
+      "source_line": 693,
+      "file": "windowspsec/exports.v",
+      "symbols": [
+        "supports_fs_deny"
+      ]
+    },
+    {
+      "rust": "create",
+      "rust_owner": "impl SecurityEnvironment",
+      "source_line": 705,
+      "file": "windowspsec/exports.v",
+      "symbols": [
+        "create_environment"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for SecurityEnvironment",
+      "source_line": 717,
+      "file": "windowspsec/types.v",
+      "symbols": [
+        "SecurityEnvironment.drop"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Native Windows sandbox built on the Process Security Environment (PSEC) API."
+    },
+    {
+      "source_line": 51,
+      "text": "/// Argv flag that makes the Zed CLI act as the PSEC launcher."
+    },
+    {
+      "source_line": 54,
+      "text": "/// Vtable offset of the spec's `fs_read_write` field, which the launcher also"
+    },
+    {
+      "source_line": 55,
+      "text": "/// reads back to pin the granted folders."
+    },
+    {
+      "source_line": 58,
+      "text": "/// The network access a PSEC-sandboxed command gets."
+    },
+    {
+      "source_line": 61,
+      "text": "/// All network access blocked."
+    },
+    {
+      "source_line": 63,
+      "text": "/// Only `127.0.0.1:<port>`, the in-process HTTP/HTTPS proxy."
+    },
+    {
+      "source_line": 65,
+      "text": "/// All outbound network access allowed."
+    },
+    {
+      "source_line": 69,
+      "text": "/// Turn the crate's filesystem/network intent into a PSEC 1.0 policy."
+    },
+    {
+      "source_line": 76,
+      "text": "/// The paths a PSEC policy grants or denies."
+    },
+    {
+      "source_line": 84,
+      "text": "/// The paths that enforce `fs`. In PSEC the most specific path wins."
+    },
+    {
+      "source_line": 102,
+      "text": "// A read-write grant on a volume root doesn't apply to anything inside it."
+    },
+    {
+      "source_line": 110,
+      "text": "// Reads are allowed everywhere. Like Bubblewrap, PSEC can only protect a path"
+    },
+    {
+      "source_line": 111,
+      "text": "// that exists when the environment is created."
+    },
+    {
+      "source_line": 122,
+      "text": "// A path allowing reads gets the access the rest of the policy gives it."
+    },
+    {
+      "source_line": 131,
+      "text": "// A grant inside a denied path would override the deny, unless a path allowing"
+    },
+    {
+      "source_line": 132,
+      "text": "// reads covers it."
+    },
+    {
+      "source_line": 143,
+      "text": "/// Encode a PSEC 1.0 policy FlatBuffer."
+    },
+    {
+      "source_line": 144,
+      "text": "///"
+    },
+    {
+      "source_line": 145,
+      "text": "/// The layout follows the PSEC FlatBuffers schema:"
+    },
+    {
+      "source_line": 146,
+      "text": "/// <https://github.com/microsoft/mxc/blob/main/external/windows-sdk/ProcessSecurityEnvironment.fbs>."
+    },
+    {
+      "source_line": 148,
+      "text": "// Vtable offsets (`4 + 2 * field index`) and enum values from the schema."
+    },
+    {
+      "source_line": 164,
+      "text": "// Child objects must be finished before the table that refers to them is started."
+    },
+    {
+      "source_line": 179,
+      "text": "// Reaching a loopback listener in another process needs both of these."
+    },
+    {
+      "source_line": 181,
+      "text": "// Without `networkLoopback`, PSEC blocks every loopback connection,"
+    },
+    {
+      "source_line": 182,
+      "text": "// whatever the egress policy says."
+    },
+    {
+      "source_line": 189,
+      "text": "// With a proxy set, PSEC only allows connections to the proxy's address and"
+    },
+    {
+      "source_line": 190,
+      "text": "// port. A proxy without a package identity also needs a peer name, which can"
+    },
+    {
+      "source_line": 191,
+      "text": "// be anything."
+    },
+    {
+      "source_line": 224,
+      "text": "// The inline `SchemaVersion { major: 1, minor: 0 }` struct: two"
+    },
+    {
+      "source_line": 225,
+      "text": "// little-endian `uint16`s, written as one `u32`."
+    },
+    {
+      "source_line": 230,
+      "text": "// Block access to the clipboard, which can hold secrets."
+    },
+    {
+      "source_line": 252,
+      "text": "/// Wrap `program args` so it runs through the launcher under `spec`."
+    },
+    {
+      "source_line": 271,
+      "text": "/// The launcher an embedding application named with [`set_launcher_path`]."
+    },
+    {
+      "source_line": 274,
+      "text": "/// Use `path` as the launcher instead of the Zed CLI, for an application that"
+    },
+    {
+      "source_line": 275,
+      "text": "/// embeds this crate and ships its own console program. That program must call"
+    },
+    {
+      "source_line": 276,
+      "text": "/// [`run_launcher_if_invoked`] first thing in `main`. Only the first call has"
+    },
+    {
+      "source_line": 277,
+      "text": "/// any effect."
+    },
+    {
+      "source_line": 286,
+      "text": "// The launcher has to itself be a console-subsystem program, so it's implemented"
+    },
+    {
+      "source_line": 287,
+      "text": "// in the CLI executable."
+    },
+    {
+      "source_line": 308,
+      "text": "/// If this process was started as the launcher, run the sandboxed command and"
+    },
+    {
+      "source_line": 309,
+      "text": "/// exit with its exit code. Returns normally otherwise."
+    },
+    {
+      "source_line": 327,
+      "text": "/// Run the command after `<launcher> <flag> <spec> ` under the encoded spec."
+    },
+    {
+      "source_line": 340,
+      "text": "// Ctrl+C reaches every process attached to the console."
+    },
+    {
+      "source_line": 341,
+      "text": "// The launcher shouldn't exit on Ctrl+C so that it can report its exit code to Zed."
+    },
+    {
+      "source_line": 348,
+      "text": "// Disable Windows Error Reporting inside the sandbox, since it doesn't complete properly there."
+    },
+    {
+      "source_line": 351,
+      "text": "// PSEC resolves each read-write path when the environment is created."
+    },
+    {
+      "source_line": 352,
+      "text": "// To make sure a path approved by the user hasn't since become a junction to somewhere else,"
+    },
+    {
+      "source_line": 353,
+      "text": "// we open each folder (without sharing DELETE access, so it can't be renamed) and check it still"
+    },
+    {
+      "source_line": 354,
+      "text": "// resolves to the same path. The handles stay open until the environment exists."
+    },
+    {
+      "source_line": 359,
+      "text": "// PSEC launch doesn't copy standard handles into the child by default, so pass them explicitly."
+    },
+    {
+      "source_line": 374,
+      "text": "// The sizing call always fails with `ERROR_INSUFFICIENT_BUFFER`; it only reports `size`."
+    },
+    {
+      "source_line": 386,
+      "text": "// `ProcThreadAttributeSecurityEnvironment` (35)."
+    },
+    {
+      "source_line": 428,
+      "text": "// To launch a packaged (MSIX) app with PSEC, the child process needs to break away from any job that's present."
+    },
+    {
+      "source_line": 429,
+      "text": "// The job might not allow breakaway; we'll only try if it's allowed."
+    },
+    {
+      "source_line": 430,
+      "text": "// https://github.com/microsoft/mxc/issues/1754"
+    },
+    {
+      "source_line": 436,
+      "text": "// A PSEC launch builds a fresh environment unless it's given one, which would"
+    },
+    {
+      "source_line": 437,
+      "text": "// drop everything Zed set for the command, such as the proxy variables. PSEC"
+    },
+    {
+      "source_line": 438,
+      "text": "// still replaces `TEMP`, `TMP` and `LOCALAPPDATA` with the sandbox's own."
+    },
+    {
+      "source_line": 470,
+      "text": "/// The spec's root table, which [`flatbuffers::root`] verifies before reading."
+    },
+    {
+      "source_line": 504,
+      "text": "/// Open `path` so that neither it nor any folder above it can be renamed or"
+    },
+    {
+      "source_line": 505,
+      "text": "/// deleted while the handle is open, then check that it still names itself."
+    },
+    {
+      "source_line": 548,
+      "text": "/// The limit flags of the job containing this process, or `None` outside a job."
+    },
+    {
+      "source_line": 590,
+      "text": "// Junctions such as `C:\\Documents and Settings` report as symlinks and"
+    },
+    {
+      "source_line": 591,
+      "text": "// are skipped; their targets are granted directly."
+    },
+    {
+      "source_line": 624,
+      "text": "/// The `processmodel.dll` exports, which only exist on recent Windows builds."
+    },
+    {
+      "source_line": 669,
+      "text": "// Builds that predate the version query only implement 1.0."
+    },
+    {
+      "source_line": 693,
+      "text": "/// Whether this Windows build can deny access to paths (`fs_deny`)."
+    },
+    {
+      "source_line": 701,
+      "text": "/// An open `HPROCESS_SECURITY_ENVIRONMENT`, closed on drop."
+    }
+  ],
+  "ownership": "Exclusive Owned/Drop native handles, lifetimed borrowed FlatBuffer views, first-writer-wins synchronized process caches, idempotent release guards, required native release callbacks. No ownership compiler modifications.",
+  "adapter_documentation": "docs/windowspsec_adapters.md",
+  "validation": {
+    "command": "V_COMPILER=build/toolchain/v/v_ownership python3 scripts/validate_top400_after300_batch9.py ../zed-source --module windowspsec --sanitizers",
+    "compiler_revision": "4399ee9ac51b7d200bcb90e54b2765259e325021",
+    "scope": "Production compile, 19 behavior groups with ASAN/UBSAN, three ownership rejection fixtures, imported positive control. Native Windows API is an explicit required adapter."
+  }
+}

@@ -1,0 +1,9 @@
+module main
+import windowspsec
+fn release_native(_ u64) {}
+fn main() {
+ owner := windowspsec.owned_handle(1, release_native)
+ moved := owner
+ println(owner.id()) // expected: use of moved value: `owner`
+ println(moved.id())
+}

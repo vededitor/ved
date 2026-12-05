@@ -151,10 +151,15 @@ def main():
         run([str(compiler), *FLAGS, '-shared', '-o', str(library), module], module + '_production')
         library.unlink()
         result['production_compile'] = 'passed'
+        # The Vim and web native callback fixtures need explicit test-only
+        # globals. Production/combined builds retain FLAGS and ownership is never
+        # disabled. Record this override in each module receipt.
+        test_flags = [*FLAGS, *(['-enable-globals'] if module in ['vimrepeat', 'webwindow'] else [])]
+        result['test_flags'] = test_flags
         for test in tests:
             label = module + '_' + test.stem
             executable = build / label
-            run([str(compiler), *FLAGS, '-o', str(executable), str(test)], label + '_compile')
+            run([str(compiler), *test_flags, '-o', str(executable), str(test)], label + '_compile')
             run([str(executable)], label + '_run')
             executable.unlink()
             test_result = dict(file=str(test.relative_to(ROOT)),
@@ -163,7 +168,7 @@ def main():
             assert test_result['behavior_groups'] > 0, (test, 'no behavior groups executed')
             if args.sanitizers:
                 sanitized = build / (label + '_sanitized')
-                run([str(compiler), *FLAGS, '-cflags', '-fsanitize=address,undefined -fno-omit-frame-pointer',
+                run([str(compiler), *test_flags, '-cflags', '-fsanitize=address,undefined -fno-omit-frame-pointer',
                      '-ldflags', '-fsanitize=address,undefined', '-o', str(sanitized), str(test)], label + '_sanitizers_compile')
                 run([str(sanitized)], label + '_sanitizers_run')
                 sanitized.unlink()
@@ -176,7 +181,7 @@ def main():
             target.write_text(code)
             executable = build / label
             if 'positive' in fixture.name:
-                run([str(compiler), *FLAGS, '-o', str(executable), str(target)], label + '_compile')
+                run([str(compiler), *test_flags, '-o', str(executable), str(target)], label + '_compile')
                 run([str(executable)], label + '_run')
                 executable.unlink()
                 result.setdefault('ownership_positive_controls', []).append(dict(fixture=str(fixture.relative_to(ROOT)), passed=True))
@@ -185,7 +190,7 @@ def main():
                       for n, line in enumerate(code.splitlines(), 1) if 'expected:' in line]
             assert len(marked) == 1, (fixture, 'one expected diagnostic marker is required')
             expected_line, expected = marked[0]
-            exit_code, output = run([str(compiler), *FLAGS, '-o', str(executable), str(target)], label, reject=True)
+            exit_code, output = run([str(compiler), *test_flags, '-o', str(executable), str(target)], label, reject=True)
             diagnostic = expected
             clean_output = re.sub(r'\x1b\[[0-9;]*m', '', output)
             filenames = [str(target), str(target.relative_to(ROOT))]
