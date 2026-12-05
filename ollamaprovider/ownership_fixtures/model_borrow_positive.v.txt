@@ -1,0 +1,13 @@
+module main
+import ollamaprovider
+fn main() {
+	model := ollamaprovider.Model{ name: 'local'.to_owned(), max_tokens: 4096, supports_thinking: true }
+	assert ollamaprovider.ollama_supports_thinking(&model)
+	assert ollamaprovider.ollama_supports_disabling_thinking(&model)
+	converted := ollamaprovider.language_model(&model)
+	assert converted.id == 'local'
+	assert model.name == 'local'
+	request := ollamaprovider.LanguageModelRequest{ stop: ['END'.to_owned()] }
+	wire := ollamaprovider.to_ollama_request(&model, request) or { panic(err) }
+	assert wire.options.num_ctx == 4096
+}

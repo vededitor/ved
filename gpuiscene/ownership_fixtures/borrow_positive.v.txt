@@ -1,0 +1,8 @@
+import gpuiscene
+fn main() {
+	mut scene := gpuiscene.new_scene()
+	scene.finish()
+	mut batches := scene.batches()
+	assert batches.next() == none
+	assert scene.len() == 0
+}

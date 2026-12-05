@@ -1,0 +1,7 @@
+// expect-error: cannot return a reference to local storage
+import gpuiscene
+fn leak['a]() gpuiscene.BatchIterator['a] {
+	scene := gpuiscene.new_scene()
+	return scene.batches()
+}
+fn main() { mut batches := leak(); _ = batches.next() }

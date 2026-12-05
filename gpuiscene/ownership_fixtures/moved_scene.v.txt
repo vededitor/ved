@@ -1,0 +1,8 @@
+// expect-error: use of moved value
+import gpuiscene
+fn consume(scene gpuiscene.Scene) { assert scene.len() == 0 }
+fn main() {
+	scene := gpuiscene.new_scene()
+	consume(scene)
+	println(scene.len())
+}

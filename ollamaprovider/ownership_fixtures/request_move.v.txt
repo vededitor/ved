@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import ollamaprovider
+fn consume(request ollamaprovider.LanguageModelRequest) { println(request.messages.len) }
+fn main() {
+	request := ollamaprovider.LanguageModelRequest{ stop: ['END'.to_owned()] }
+	consume(request)
+	consume(request)
+}

@@ -1,0 +1,799 @@
+{
+  "rank": 276,
+  "source_path": "crates/gpui/src/scene.rs",
+  "source_blob": "cccc92489295ac175a66fe1c70d728a43e973f49",
+  "production_ranges": [
+    [
+      1,
+      1313
+    ]
+  ],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "gpuiscene",
+  "license": "Apache-2.0",
+  "functions": [
+    {
+      "source_line": 29,
+      "rust": "from",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "padded_bool"
+      ]
+    },
+    {
+      "source_line": 36,
+      "rust": "as_bool",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "as_bool"
+      ]
+    },
+    {
+      "source_line": 72,
+      "rust": "clear",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "clear"
+      ]
+    },
+    {
+      "source_line": 91,
+      "rust": "insert_animated_sprite",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "insert_animated_sprite"
+      ]
+    },
+    {
+      "source_line": 106,
+      "rust": "animation_frame_interval",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "animation_frame_interval"
+      ]
+    },
+    {
+      "source_line": 120,
+      "rust": "advance_animations",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "advance_animations"
+      ]
+    },
+    {
+      "source_line": 131,
+      "rust": "len",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "len"
+      ]
+    },
+    {
+      "source_line": 135,
+      "rust": "push_layer",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "push_layer"
+      ]
+    },
+    {
+      "source_line": 147,
+      "rust": "pop_layer",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "pop_layer"
+      ]
+    },
+    {
+      "source_line": 157,
+      "rust": "insert_layer",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "insert_layer"
+      ]
+    },
+    {
+      "source_line": 182,
+      "rust": "insert_layer_around_native_views",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "insert_layer_around_native_views"
+      ]
+    },
+    {
+      "source_line": 199,
+      "rust": "insert_layer_part",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "insert_layer_part"
+      ]
+    },
+    {
+      "source_line": 220,
+      "rust": "insert_primitive",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "insert_primitive"
+      ]
+    },
+    {
+      "source_line": 225,
+      "rust": "try_insert_primitive",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "try_insert_primitive"
+      ]
+    },
+    {
+      "source_line": 255,
+      "rust": "push_primitive",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "push_primitive"
+      ]
+    },
+    {
+      "source_line": 286,
+      "rust": "replay",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "replay"
+      ]
+    },
+    {
+      "source_line": 306,
+      "rust": "finish",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "finish"
+      ]
+    },
+    {
+      "source_line": 343,
+      "rust": "keep_first_painted_native_views",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "keep_first_painted_native_views"
+      ]
+    },
+    {
+      "source_line": 372,
+      "rust": "batches",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "batches"
+      ]
+    },
+    {
+      "source_line": 400,
+      "rust": "sort_in_place",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "sort_in_place"
+      ]
+    },
+    {
+      "source_line": 437,
+      "rust": "quad_depth_scale",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "quad_depth_scale"
+      ]
+    },
+    {
+      "source_line": 443,
+      "rust": "quad_depth",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "quad_depth"
+      ]
+    },
+    {
+      "source_line": 475,
+      "rust": "max_shared_kind",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "max_shared_kind"
+      ]
+    },
+    {
+      "source_line": 507,
+      "rust": "kind",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "source_line": 521,
+      "rust": "bounds",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "bounds"
+      ]
+    },
+    {
+      "source_line": 535,
+      "rust": "transformation",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "transformation"
+      ]
+    },
+    {
+      "source_line": 543,
+      "rust": "clipped_bounds",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "clipped_bounds"
+      ]
+    },
+    {
+      "source_line": 549,
+      "rust": "content_mask",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "content_mask"
+      ]
+    },
+    {
+      "source_line": 595,
+      "rust": "next",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "next"
+      ]
+    },
+    {
+      "source_line": 830,
+      "rust": "label",
+      "file": "gpuiscene/scene.v",
+      "symbols": [
+        "label"
+      ]
+    },
+    {
+      "source_line": 878,
+      "rust": "from",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "quad_primitive"
+      ]
+    },
+    {
+      "source_line": 897,
+      "rust": "from",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "underline_primitive"
+      ]
+    },
+    {
+      "source_line": 919,
+      "rust": "from",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "shadow_primitive"
+      ]
+    },
+    {
+      "source_line": 950,
+      "rust": "unit",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "unit_matrix"
+      ]
+    },
+    {
+      "source_line": 958,
+      "rust": "translate",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "translate"
+      ]
+    },
+    {
+      "source_line": 966,
+      "rust": "rotate",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "rotate"
+      ]
+    },
+    {
+      "source_line": 977,
+      "rust": "scale",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "scale"
+      ]
+    },
+    {
+      "source_line": 988,
+      "rust": "compose",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "compose"
+      ]
+    },
+    {
+      "source_line": 1020,
+      "rust": "transform_bounds",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "transform_bounds"
+      ]
+    },
+    {
+      "source_line": 1045,
+      "rust": "apply",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "apply"
+      ]
+    },
+    {
+      "source_line": 1058,
+      "rust": "default",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "default_matrix"
+      ]
+    },
+    {
+      "source_line": 1090,
+      "rust": "default",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "no_animation"
+      ]
+    },
+    {
+      "source_line": 1107,
+      "rust": "new",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "new_sprite_animation"
+      ]
+    },
+    {
+      "source_line": 1123,
+      "rust": "from",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "monochrome_primitive"
+      ]
+    },
+    {
+      "source_line": 1142,
+      "rust": "from",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "subpixel_primitive"
+      ]
+    },
+    {
+      "source_line": 1162,
+      "rust": "from",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "polychrome_primitive"
+      ]
+    },
+    {
+      "source_line": 1178,
+      "rust": "from",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "surface_primitive"
+      ]
+    },
+    {
+      "source_line": 1206,
+      "rust": "from",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "native_view_primitive"
+      ]
+    },
+    {
+      "source_line": 1262,
+      "rust": "new",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "new_painted_path"
+      ]
+    },
+    {
+      "source_line": 1286,
+      "rust": "tile_count",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "tile_count"
+      ]
+    },
+    {
+      "source_line": 1290,
+      "rust": "append_to",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "append_to"
+      ]
+    },
+    {
+      "source_line": 1309,
+      "rust": "from",
+      "file": "gpuiscene/types.v",
+      "symbols": [
+        "path_primitive"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "// todo(\"windows\"): remove"
+    },
+    {
+      "source_line": 20,
+      "text": "/// A boolean stored as a `u32` so that GPU-facing structs contain no"
+    },
+    {
+      "source_line": 21,
+      "text": "/// compiler-inserted padding bytes, which would be undefined behavior to"
+    },
+    {
+      "source_line": 22,
+      "text": "/// reinterpret as `&[u8]` when writing instance buffers. Guaranteed to be"
+    },
+    {
+      "source_line": 23,
+      "text": "/// `0` or `1` by construction; shaders read it as a `u32`/`uint`."
+    },
+    {
+      "source_line": 35,
+      "text": "/// The wrapped boolean."
+    },
+    {
+      "source_line": 46,
+      "text": "/// Whether a native view was painted in the layer, which then can't be"
+    },
+    {
+      "source_line": 47,
+      "text": "/// drawn as one: what was painted after the view has to cover it."
+    },
+    {
+      "source_line": 89,
+      "text": "/// Inserts a sprite that [`Self::advance_animations`] keeps moving. The"
+    },
+    {
+      "source_line": 90,
+      "text": "/// sprite's color is taken as its color before the animation's alpha."
+    },
+    {
+      "source_line": 103,
+      "text": "/// How long the window may wait between presents of this scene while only"
+    },
+    {
+      "source_line": 104,
+      "text": "/// its animations need a frame: `None` when nothing in it animates, and"
+    },
+    {
+      "source_line": 105,
+      "text": "/// zero when an animation wants every frame."
+    },
+    {
+      "source_line": 118,
+      "text": "/// Moves every animated sprite to its pose at `elapsed` time on the app's"
+    },
+    {
+      "source_line": 119,
+      "text": "/// synced animation clock, without the scene being rebuilt."
+    },
+    {
+      "source_line": 176,
+      "text": "/// Inserts a layer that a native view was painted in."
+    },
+    {
+      "source_line": 177,
+      "text": "///"
+    },
+    {
+      "source_line": 178,
+      "text": "/// A layer's primitives share one place in the drawing order, where they"
+    },
+    {
+      "source_line": 179,
+      "text": "/// are drawn by kind and not in the order they were painted. A native"
+    },
+    {
+      "source_line": 180,
+      "text": "/// view erases what is drawn before it, so the layer is inserted in parts:"
+    },
+    {
+      "source_line": 181,
+      "text": "/// what was painted before each view, the view, and what was painted after."
+    },
+    {
+      "source_line": 224,
+      "text": "/// Returns whether the primitive was kept, rather than clipped away."
+    },
+    {
+      "source_line": 290,
+      "text": "// Animation ids index the scene they were inserted into."
+    },
+    {
+      "source_line": 327,
+      "text": "// Sorting moved the sprites, so animations learn where theirs ended up."
+    },
+    {
+      "source_line": 337,
+      "text": "/// Drops every occurrence of a native view but the one painted first,"
+    },
+    {
+      "source_line": 338,
+      "text": "/// because a platform view can only be in one place."
+    },
+    {
+      "source_line": 339,
+      "text": "///"
+    },
+    {
+      "source_line": 340,
+      "text": "/// That is the occurrence whose hitbox takes the view's mouse input. It"
+    },
+    {
+      "source_line": 341,
+      "text": "/// isn't always the first in the drawing order, which depends on what each"
+    },
+    {
+      "source_line": 342,
+      "text": "/// occurrence overlaps."
+    },
+    {
+      "source_line": 396,
+      "text": "/// Sorts small `(key, index)` pairs instead of the primitives themselves, then moves each"
+    },
+    {
+      "source_line": 397,
+      "text": "/// primitive into place once. Primitives are large, so a comparison sort that shuffles them"
+    },
+    {
+      "source_line": 398,
+      "text": "/// directly spends most of its time copying. Ties keep insertion order, as `sort_by_key`"
+    },
+    {
+      "source_line": 399,
+      "text": "/// does, because the index is part of what is sorted."
+    },
+    {
+      "source_line": 415,
+      "text": "// `keys[target].1` is the source index for `target`. Follow each cycle of that"
+    },
+    {
+      "source_line": 416,
+      "text": "// permutation, marking visited slots by pointing them at themselves."
+    },
+    {
+      "source_line": 436,
+      "text": "/// The depth step between consecutive quads in a frame with `quad_count` quads."
+    },
+    {
+      "source_line": 442,
+      "text": "/// Maps a quad's index in [`Scene::quads`] to depth, with greater values closer."
+    },
+    {
+      "source_line": 469,
+      "text": "/// We guarantee that overlapping primitives are drawn in paint order."
+    },
+    {
+      "source_line": 470,
+      "text": "/// But, to improve GPU draw batching, the renderer sorts primitives that"
+    },
+    {
+      "source_line": 471,
+      "text": "/// share a draw order by kind, then by atlas texture, and only then in"
+    },
+    {
+      "source_line": 472,
+      "text": "/// paint order. So, a primitive can only share the draw order of the"
+    },
+    {
+      "source_line": 473,
+      "text": "/// topmost primitive it overlaps if that primitive's kind is at most the"
+    },
+    {
+      "source_line": 474,
+      "text": "/// one returned here. Otherwise, it needs a new draw order."
+    },
+    {
+      "source_line": 888,
+      "text": "// align to 8 bytes"
+    },
+    {
+      "source_line": 915,
+      "text": "// align to 8 bytes"
+    },
+    {
+      "source_line": 924,
+      "text": "/// The style of a border."
+    },
+    {
+      "source_line": 928,
+      "text": "/// A solid border."
+    },
+    {
+      "source_line": 931,
+      "text": "/// A dashed border."
+    },
+    {
+      "source_line": 935,
+      "text": "/// A data type representing a 2 dimensional transformation that can be applied to an element."
+    },
+    {
+      "source_line": 939,
+      "text": "/// 2x2 matrix containing rotation and scale,"
+    },
+    {
+      "source_line": 940,
+      "text": "/// stored row-major"
+    },
+    {
+      "source_line": 942,
+      "text": "/// translation vector"
+    },
+    {
+      "source_line": 949,
+      "text": "/// The unit matrix, has no effect."
+    },
+    {
+      "source_line": 957,
+      "text": "/// Move the origin by a given point"
+    },
+    {
+      "source_line": 965,
+      "text": "/// Clockwise rotation in radians around the origin"
+    },
+    {
+      "source_line": 976,
+      "text": "/// Scale around the origin"
+    },
+    {
+      "source_line": 984,
+      "text": "/// Perform matrix multiplication with another transformation"
+    },
+    {
+      "source_line": 985,
+      "text": "/// to produce a new transformation that is the result of"
+    },
+    {
+      "source_line": 986,
+      "text": "/// applying both transformations: first, `other`, then `self`."
+    },
+    {
+      "source_line": 992,
+      "text": "// Perform matrix multiplication"
+    },
+    {
+      "source_line": 1019,
+      "text": "/// The smallest bounds that contain `bounds` once it is transformed."
+    },
+    {
+      "source_line": 1044,
+      "text": "/// Apply transformation to a point, mainly useful for debugging"
+    },
+    {
+      "source_line": 1076,
+      "text": "/// Refers to an animation of the scene a sprite is inserted into."
+    },
+    {
+      "source_line": 1077,
+      "text": "///"
+    },
+    {
+      "source_line": 1078,
+      "text": "/// A single `u32` so it fits the sprite's existing padding and leaves the"
+    },
+    {
+      "source_line": 1079,
+      "text": "/// instance layout unchanged on every backend; renderers ignore it."
+    },
+    {
+      "source_line": 1085,
+      "text": "/// No animation."
+    },
+    {
+      "source_line": 1095,
+      "text": "/// A [`TimedTransformation`] the window applies to a sprite right before"
+    },
+    {
+      "source_line": 1096,
+      "text": "/// every present, so the scene can be presented again without being redrawn."
+    },
+    {
+      "source_line": 1133,
+      "text": "// align to 8 bytes"
+    },
+    {
+      "source_line": 1183,
+      "text": "/// Where a platform view shows through the scene."
+    },
+    {
+      "source_line": 1184,
+      "text": "///"
+    },
+    {
+      "source_line": 1185,
+      "text": "/// The view sits beneath the window's rendered content, so the renderer"
+    },
+    {
+      "source_line": 1186,
+      "text": "/// erases everything painted earlier within these bounds, and everything"
+    },
+    {
+      "source_line": 1187,
+      "text": "/// painted later covers the view. The view is therefore treated as opaque."
+    },
+    {
+      "source_line": 1190,
+      "text": "/// The view's position among the scene's other primitives."
+    },
+    {
+      "source_line": 1192,
+      "text": "/// The view these bounds belong to."
+    },
+    {
+      "source_line": 1194,
+      "text": "/// The hitbox that decides whether a mouse position reaches the view."
+    },
+    {
+      "source_line": 1196,
+      "text": "/// Where the view is laid out, before clipping."
+    },
+    {
+      "source_line": 1198,
+      "text": "/// The clip applied to the view."
+    },
+    {
+      "source_line": 1200,
+      "text": "/// The color to show where the view has not caught up with these bounds,"
+    },
+    {
+      "source_line": 1201,
+      "text": "/// or a transparent color for none."
+    },
+    {
+      "source_line": 1220,
+      "text": "// align to 8 bytes"
+    },
+    {
+      "source_line": 1227,
+      "text": "/// The path's bounds, in device pixels."
+    },
+    {
+      "source_line": 1232,
+      "text": "// align to 8 bytes"
+    },
+    {
+      "source_line": 1261,
+      "text": "/// Bins `path` into tiles, to be filled with `color` within `content_mask`."
+    }
+  ],
+  "status": "completed",
+  "dependencies": [
+    "boundstree.BoundsTree is the existing translated spatial ordering tree.",
+    "PathSource is the required external tessellation contract.",
+    "TimedTransformation supplies inline value data and typed pose callback for the external animation evaluator.",
+    "SurfaceImage retains native image resources through Arc and releases the native handle exactly once."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "7fc5ca674a0125a474fe0ad675900eb31a481c76",
+    "report": "docs/gpuiscene_validation.json"
+  },
+  "ownership_notes": [
+    "PrimitiveOwner explicitly consumes sums so borrowed match projection clones are released. Rejected primitives use a separate consuming scope because current V otherwise treats a later field move as active on the early return.",
+    "Optional native images use zero/one Arc arrays to avoid current borrowed Option[Arc] extraction cleanup bugs.",
+    "Paths retain shared tile identity. Scene operations and sorted primitive storage each retain their own explicit shared owners; clear and clipped rejection release native handles exactly once."
+  ]
+}
