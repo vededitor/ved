@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `connection`
+module main
+import dockertransport
+fn consume(connection dockertransport.DockerExecConnection) { assert connection.shell().len > 0 }
+fn main() {
+ connection := dockertransport.DockerExecConnection{ options: dockertransport.DockerConnectionOptions{ container_id: 'owned'.to_owned() } }
+ consume(connection)
+ consume(connection)
+}

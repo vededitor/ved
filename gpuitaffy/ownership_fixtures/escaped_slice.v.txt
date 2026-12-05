@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference
+module main
+import gpuitaffy
+fn escaped() &[]gpuitaffy.LayoutId {
+	ids := [gpuitaffy.LayoutId(1)]
+	return gpuitaffy.to_taffy_slice(&ids)
+}
+fn main() { println(escaped()) }

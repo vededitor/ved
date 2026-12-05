@@ -1,0 +1,23 @@
+module main
+import dockertransport
+import sync.arc
+struct NativeCounter implements Drop { counter arc.Atomic[int] }
+fn (mut value NativeCounter) drop() { value.counter.add(1) }
+fn main() {
+ connection := dockertransport.DockerExecConnection{ options: dockertransport.DockerConnectionOptions{ container_id: 'owned'.to_owned() } }
+ assert connection.connection_options().container_id == 'owned'
+ assert connection.connection_options().container_id == 'owned'
+ cloned := connection.clone()
+ assert cloned.connection_options().container_id == 'owned'
+ counter := arc.new_atomic(0)
+ mut owner := dockertransport.resource(42, NativeCounter{ counter: counter.clone() })
+ mut other := owner.clone()
+ weak := owner.downgrade()
+ assert owner.strong_count() == 2
+ owner.drop()
+ assert counter.load() == 0
+ assert other.get().id == 42
+ other.drop()
+ assert counter.load() == 1
+ assert weak.upgrade() == none
+}

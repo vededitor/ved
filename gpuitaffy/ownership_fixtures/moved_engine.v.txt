@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import gpuitaffy
+fn consume(engine gpuitaffy.TaffyLayoutEngine) { assert engine.tree.nodes.len == 0 }
+fn main() {
+	engine := gpuitaffy.new_engine()
+	consume(engine)
+	println(engine.tree.nodes.len)
+}

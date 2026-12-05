@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `command`
+module main
+import dockertransport
+fn consume(command dockertransport.RemoteCommand) { assert command.program.len > 0 }
+fn main() {
+ command := dockertransport.RemoteCommand{ program: 'owned'.to_owned() }
+ consume(command)
+ consume(command)
+}

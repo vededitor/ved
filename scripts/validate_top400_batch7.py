@@ -110,9 +110,11 @@ def validate(row, revision, compiler):
     try:
         result["audit"] = audit(row, revision)
         print(f"{module}: source and comment audit passed", flush=True)
-        flags = [compiler, "-ownership", "-enable-globals", "-no-parallel", "-cc", "gcc",
+        flags = [compiler, "-ownership", "-no-skip-unused", "-enable-globals", "-no-parallel", "-cc", "gcc",
                  "-gc", "none", "-nocache", "-path", f"{ROOT}|@vlib|@vmodules"]
-        code, _ = run(flags + ["-no-skip-unused", "-shared", "-o", out / f"lib{module}.so", module], out / "build.log", environment)
+        # Keep imported generic destructors reachable in behavior and ownership
+        # fixtures too; latest V can otherwise omit a required native drop.
+        code, _ = run(flags + ["-shared", "-o", out / f"lib{module}.so", module], out / "build.log", environment)
         result["checks"].append({"name": "all_production_declarations", "passed": code == 0})
         if code:
             return result

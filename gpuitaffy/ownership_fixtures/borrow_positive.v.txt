@@ -1,0 +1,12 @@
+module main
+import gpuitaffy
+fn main() {
+	mut engine := gpuitaffy.new_engine()
+	style := gpuitaffy.Style{}
+	children := []gpuitaffy.LayoutId{}
+	id := engine.request_layout(1, &style, 16, 1, &children)
+	ids := [id]
+	view := gpuitaffy.to_taffy_slice(&ids)
+	assert (*view)[0] == id
+	assert engine.tree.nodes.len == 1
+}
