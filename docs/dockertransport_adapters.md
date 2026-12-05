@@ -72,7 +72,7 @@ No pointer/ID is used in place of the owner. The positive imported fixture check
 shared counts, final native destruction, Weak expiry and repeated connection
 borrows; two negative fixtures reject reuse of consumed connections and commands.
 
-Validation uses latest unmodified V 0.5.3 `c3eb07b214707c70793bfcede8198059c8bb599b`
+Initial focused validation used unmodified V 0.5.3 `c3eb07b214707c70793bfcede8198059c8bb599b`
 with `-ownership -gc none -no-skip-unused`. Exact results are recorded by the
 batch7 validator under `build/top400_batch7/dockertransport/validation.json`.
 
@@ -84,3 +84,7 @@ priority on timeout, process-exit priority, waiting for copy completion, and
 cleanup of all four native owners. The remote binary path retains an actual
 `Arc[RelPath]`; a clone-count regression verifies shared identity. Upload and
 directory worker `run` methods consume the worker, preserving one-shot futures.
+
+The final batch receipt records the subsequent complete focused-gate rerun on
+unmodified V `7fc5ca674a0125a474fe0ad675900eb31a481c76`. The earlier sanitizer
+result retains its original compiler revision in the batch report.

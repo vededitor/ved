@@ -1,0 +1,585 @@
+{
+  "module": "projectsearchcore",
+  "rank": 295,
+  "source_path": "crates/project/src/project_search.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "5e2e9d1bd2f6e513b249a242e31df0201c66059c",
+  "production_ranges": [
+    [
+      1,
+      1199
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "results",
+      "rust_owner": "impl SearchResultsHandle",
+      "source_line": 78,
+      "file": "projectsearchcore/search.v",
+      "symbols": [
+        "results"
+      ]
+    },
+    {
+      "rust": "matching_buffers",
+      "rust_owner": "impl SearchResultsHandle",
+      "source_line": 84,
+      "file": "projectsearchcore/search.v",
+      "symbols": [
+        "matching_buffers"
+      ]
+    },
+    {
+      "rust": "local",
+      "rust_owner": "impl Search",
+      "source_line": 116,
+      "file": "projectsearchcore/search.v",
+      "symbols": [
+        "local"
+      ]
+    },
+    {
+      "rust": "remote",
+      "rust_owner": "impl Search",
+      "source_line": 136,
+      "file": "projectsearchcore/search.v",
+      "symbols": [
+        "remote"
+      ]
+    },
+    {
+      "rust": "open_buffers_only",
+      "rust_owner": "impl Search",
+      "source_line": 153,
+      "file": "projectsearchcore/search.v",
+      "symbols": [
+        "open_buffers_only"
+      ]
+    },
+    {
+      "rust": "into_handle",
+      "rust_owner": "impl Search",
+      "source_line": 170,
+      "file": "projectsearchcore/search.v",
+      "symbols": [
+        "into_handle"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/search.v",
+          "symbols": [
+            "SearchTrigger.start",
+            "build_search_run",
+            "SearchRun.poll"
+          ]
+        },
+        {
+          "file": "projectsearchcore/results.v",
+          "symbols": [
+            "RemoteTask.poll",
+            "RemoteTask.drop"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "provide_search_paths",
+      "rust_owner": "impl Search",
+      "source_line": 445,
+      "file": "projectsearchcore/stages.v",
+      "symbols": [
+        "provide_search_paths"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/stages.v",
+          "symbols": [
+            "ProvidePathsTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "maintain_sorted_search_results",
+      "rust_owner": "impl Search",
+      "source_line": 532,
+      "file": "projectsearchcore/stages.v",
+      "symbols": [
+        "maintain_sorted_search_results"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/stages.v",
+          "symbols": [
+            "SortedPathsTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "open_buffers",
+      "rust_owner": "impl Search",
+      "source_line": 559,
+      "file": "projectsearchcore/stages.v",
+      "symbols": [
+        "open_buffers"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/stages.v",
+          "symbols": [
+            "OpenBuffersTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "grab_buffer_snapshots",
+      "rust_owner": "impl Search",
+      "source_line": 610,
+      "file": "projectsearchcore/results.v",
+      "symbols": [
+        "grab_buffer_snapshots"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/results.v",
+          "symbols": [
+            "SnapshotTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "ensure_matched_ranges_are_reported_in_order",
+      "rust_owner": "impl Search",
+      "source_line": 636,
+      "file": "projectsearchcore/results.v",
+      "symbols": [
+        "ensure_matched_ranges_are_reported_in_order"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/results.v",
+          "symbols": [
+            "OrderedMatchesTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "all_loaded_buffers",
+      "rust_owner": "impl Search",
+      "source_line": 665,
+      "file": "projectsearchcore/paths.v",
+      "symbols": [
+        "all_loaded_buffers"
+      ]
+    },
+    {
+      "rust": "path_key_sort_key",
+      "rust_owner": "free",
+      "source_line": 700,
+      "file": "projectsearchcore/paths.v",
+      "symbols": [
+        "path_key_sort_key"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl Worker",
+      "source_line": 725,
+      "file": "projectsearchcore/worker.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "rust": "handle_find_all_matches",
+      "rust_owner": "impl RequestHandler<'_>",
+      "source_line": 802,
+      "file": "projectsearchcore/worker.v",
+      "symbols": [
+        "handle_find_all_matches"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/worker.v",
+          "symbols": [
+            "FullMatchTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "handle_find_first_match",
+      "rust_owner": "impl RequestHandler<'_>",
+      "source_line": 832,
+      "file": "projectsearchcore/worker.v",
+      "symbols": [
+        "handle_find_first_match"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/worker.v",
+          "symbols": [
+            "FirstMatchTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "detect_in_decoded_file",
+      "rust_owner": "impl RequestHandler<'_>",
+      "source_line": 889,
+      "file": "projectsearchcore/worker.v",
+      "symbols": [
+        "detect_in_decoded_file"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/worker.v",
+          "symbols": [
+            "FirstMatchTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "handle_scan_path",
+      "rust_owner": "impl RequestHandler<'_>",
+      "source_line": 908,
+      "file": "projectsearchcore/worker.v",
+      "symbols": [
+        "handle_scan_path"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/worker.v",
+          "symbols": [
+            "ScanPathTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "is_utf8_prefix",
+      "rust_owner": "free",
+      "source_line": 970,
+      "file": "projectsearchcore/paths.v",
+      "symbols": [
+        "is_utf8_prefix"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl PathInclusionMatcher",
+      "source_line": 1006,
+      "file": "projectsearchcore/paths.v",
+      "symbols": [
+        "new_path_inclusion_matcher"
+      ]
+    },
+    {
+      "rust": "should_scan_gitignored_dir",
+      "rust_owner": "impl PathInclusionMatcher",
+      "source_line": 1022,
+      "file": "projectsearchcore/paths.v",
+      "symbols": [
+        "should_scan_gitignored_dir"
+      ]
+    },
+    {
+      "rust": "path_is_definitely_excluded",
+      "rust_owner": "impl PathInclusionMatcher",
+      "source_line": 1081,
+      "file": "projectsearchcore/paths.v",
+      "symbols": [
+        "path_is_definitely_excluded"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<T: 'static + Send> AdaptiveBatcher<T>",
+      "source_line": 1114,
+      "file": "projectsearchcore/batcher.v",
+      "symbols": [
+        "new_adaptive_batcher"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/batcher.v",
+          "symbols": [
+            "prepare_adaptive_batcher",
+            "BatchTask.poll",
+            "adaptive_delay_ms"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "push",
+      "rust_owner": "impl<T: 'static + Send> AdaptiveBatcher<T>",
+      "source_line": 1191,
+      "file": "projectsearchcore/batcher.v",
+      "symbols": [
+        "push"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/batcher.v",
+          "symbols": [
+            "PushItem.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "flush",
+      "rust_owner": "impl<T: 'static + Send> AdaptiveBatcher<T>",
+      "source_line": 1195,
+      "file": "projectsearchcore/batcher.v",
+      "symbols": [
+        "flush"
+      ],
+      "additional_targets": [
+        {
+          "file": "projectsearchcore/batcher.v",
+          "symbols": [
+            "BatchFlush.poll"
+          ]
+        }
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 46,
+      "text": "/// Represents search setup, before it is actually kicked off with Search::into_results"
+    },
+    {
+      "source_line": 48,
+      "text": "/// Search for candidates by inspecting file contents on file system, avoiding loading the buffer unless we know that a given file contains a match."
+    },
+    {
+      "source_line": 53,
+      "text": "/// Query remote host for candidates. As of writing, the host runs a local search in \"buffers with matches only\" mode."
+    },
+    {
+      "source_line": 59,
+      "text": "/// Run search against a known set of candidates. Even when working with a remote host, this won't round-trip to host."
+    },
+    {
+      "source_line": 63,
+      "text": "/// Represents results of project search and allows one to either obtain match positions OR"
+    },
+    {
+      "source_line": 64,
+      "text": "/// just the handles to buffers that may match the search. Grabbing the handles is cheaper than obtaining full match positions, because in that case we'll look for"
+    },
+    {
+      "source_line": 65,
+      "text": "/// at most one match in each file."
+    },
+    {
+      "source_line": 99,
+      "text": "/// Start off with all paths in project and filter them based on:"
+    },
+    {
+      "source_line": 100,
+      "text": "/// - Include filters"
+    },
+    {
+      "source_line": 101,
+      "text": "/// - Exclude filters"
+    },
+    {
+      "source_line": 102,
+      "text": "/// - Only open buffers"
+    },
+    {
+      "source_line": 103,
+      "text": "/// - Scan ignored files"
+    },
+    {
+      "source_line": 104,
+      "text": "/// Put another way: filter out files that can't match (without looking at file contents)"
+    },
+    {
+      "source_line": 106,
+      "text": "/// After that, if the buffer is not yet loaded, we'll figure out if it contains at least one match"
+    },
+    {
+      "source_line": 107,
+      "text": "/// based on disk contents of a buffer. This step is not performed for buffers we already have in memory."
+    },
+    {
+      "source_line": 168,
+      "text": "/// Prepares a project search run. The resulting [`SearchResultsHandle`] has to be used to specify whether you're interested in matching buffers"
+    },
+    {
+      "source_line": 169,
+      "text": "/// or full search results."
+    },
+    {
+      "source_line": 396,
+      "text": "// The caller of `into_handle` decides whether they're interested in all matches (files that matched + all matching ranges) or"
+    },
+    {
+      "source_line": 397,
+      "text": "// just the files. *They are using the same stream as the guts of the project search do*."
+    },
+    {
+      "source_line": 398,
+      "text": "// This means that we cannot grab values off of that stream unless it's strictly needed for making a progress in project search."
+    },
+    {
+      "source_line": 399,
+      "text": "//"
+    },
+    {
+      "source_line": 400,
+      "text": "// Grabbing buffer snapshots is only necessary when we're looking for all matches. If the caller decided that they're not interested"
+    },
+    {
+      "source_line": 401,
+      "text": "// in all matches, running that task unconditionally would hinder caller's ability to observe all matching file paths."
+    },
+    {
+      "source_line": 475,
+      "text": "// Pre-fetch all of the ignored directories as they're going to be searched."
+    },
+    {
+      "source_line": 541,
+      "text": "// This file did not produce a match, hence skip it."
+    },
+    {
+      "source_line": 558,
+      "text": "/// Background workers cannot open buffers by themselves, hence main thread will do it on their behalf."
+    },
+    {
+      "source_line": 719,
+      "text": "/// Ok, we're back in background: run full scan & find all matches in a given buffer snapshot."
+    },
+    {
+      "source_line": 720,
+      "text": "/// Then, when you're done, share them via the channel you were given."
+    },
+    {
+      "source_line": 747,
+      "text": "// WorkerA: grabs a request for \"find all matches in file/a\" <- takes 5 minutes"
+    },
+    {
+      "source_line": 748,
+      "text": "// right after: WorkerB: grabs a request for \"find all matches in file/b\" <- takes 5 seconds"
+    },
+    {
+      "source_line": 760,
+      "text": "// Whenever we notice that some step of a pipeline is closed, we don't want to close subsequent"
+    },
+    {
+      "source_line": 761,
+      "text": "// steps straight away. Another worker might be about to produce a value that will"
+    },
+    {
+      "source_line": 762,
+      "text": "// be pushed there, thus we'll replace current worker's pipe with a dummy one."
+    },
+    {
+      "source_line": 763,
+      "text": "// That way, we'll only ever close a next-stage channel when ALL workers do so."
+    },
+    {
+      "source_line": 780,
+      "text": "// If we're the last worker to notice that this is not producing values, close the upstream."
+    },
+    {
+      "source_line": 877,
+      "text": "// Yes, we should scan the whole file."
+    },
+    {
+      "source_line": 996,
+      "text": "/// This struct encapsulates the logic to decide whether a given gitignored directory should be"
+    },
+    {
+      "source_line": 997,
+      "text": "/// scanned based on include/exclude patterns of a search query (as include/exclude parameters may match paths inside it)."
+    },
+    {
+      "source_line": 998,
+      "text": "/// It is kind-of doing an inverse of glob. Given a glob pattern like `src/**/` and a parent path like `src`, we need to decide whether the parent"
+    },
+    {
+      "source_line": 999,
+      "text": "/// may contain glob hits."
+    },
+    {
+      "source_line": 1008,
+      "text": "// To do an inverse glob match, we split each glob into it's prefix and the glob part."
+    },
+    {
+      "source_line": 1009,
+      "text": "// For example, `src/**/*.rs` becomes `src/` and `**/*.rs`. The glob part gets dropped."
+    },
+    {
+      "source_line": 1010,
+      "text": "// Then, when checking whether a given directory should be scanned, we check whether it is a non-empty substring of any glob prefix."
+    },
+    {
+      "source_line": 1043,
+      "text": "// 3. Check Exclusions (Pruning)"
+    },
+    {
+      "source_line": 1044,
+      "text": "// If the current path is a child of an excluded path, we stop."
+    },
+    {
+      "source_line": 1051,
+      "text": "// 4. Check Inclusions (Traversal)"
+    },
+    {
+      "source_line": 1056,
+      "text": "// We scan if the current path is a descendant of an include prefix"
+    },
+    {
+      "source_line": 1057,
+      "text": "// OR if the current path is an ancestor of an include prefix (we need to go deeper to find it)."
+    },
+    {
+      "source_line": 1073,
+      "text": "// Logic:"
+    },
+    {
+      "source_line": 1074,
+      "text": "// 1. entry_matches_prefix: We are inside the target zone (e.g. glob: src/, current: src/lib/). Keep scanning."
+    },
+    {
+      "source_line": 1075,
+      "text": "// 2. prefix_matches_entry: We are above the target zone (e.g. glob: src/foo/, current: src/). Keep scanning to reach foo."
+    },
+    {
+      "source_line": 1104,
+      "text": "/// Adaptive batcher that starts eager (small batches) and grows batch size"
+    },
+    {
+      "source_line": 1105,
+      "text": "/// when items arrive quickly, reducing RPC overhead while preserving low latency"
+    },
+    {
+      "source_line": 1106,
+      "text": "/// for slow streams."
+    },
+    {
+      "source_line": 1137,
+      "text": "// Chosen arbitrarily based on some experimentation with plots."
+    },
+    {
+      "source_line": 1150,
+      "text": "// Items channel closed - send any remaining batch before exiting"
+    },
+    {
+      "source_line": 1172,
+      "text": "// Drain any remaining items before exiting"
+    }
+  ]
+}

@@ -96,7 +96,7 @@ source function is replaced with a placeholder.
 
 ## Validation
 
-The focused gate uses unmodified V 0.5.3
+Initial focused validation used unmodified V 0.5.3
 `c3eb07b214707c70793bfcede8198059c8bb599b`, with `-ownership -gc none
 -no-skip-unused`. It checks exact pinned function/comment coverage, all
 production declarations, behavior groups, intended move/escape rejections and
@@ -109,3 +109,7 @@ the imported derive and path adapters above.
 V_COMPILER="$PWD/build/toolchain/v/v" \
   python3 scripts/validate_top400_batch7.py --module agentcontent
 ```
+
+The final batch receipt records the subsequent complete focused-gate rerun on
+unmodified V `7fc5ca674a0125a474fe0ad675900eb31a481c76`. The earlier sanitizer
+result retains its original compiler revision in the batch report.

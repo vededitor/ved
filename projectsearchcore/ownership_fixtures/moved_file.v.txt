@@ -1,0 +1,12 @@
+// expect-error: use of moved value
+module main
+import projectsearchcore
+struct Reader { mut: bytes []u8 }
+fn (mut reader Reader) read_prefix(limit int) ![]u8 { return reader.bytes.clone() }
+fn (mut reader Reader) rewind() ! {}
+fn consume(file projectsearchcore.ReadFile) {}
+fn main() {
+	file := projectsearchcore.ReadFile{backend:Reader{bytes:[u8(1),2]}}
+	consume(file)
+	println(file.backend)
+}

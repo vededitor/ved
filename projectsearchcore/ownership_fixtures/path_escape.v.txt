@@ -1,0 +1,7 @@
+// expect-error: cannot return a reference
+module main
+import projectsearchcore
+fn rejected['a](path projectsearchcore.PathHandle) &'a projectsearchcore.NativePath {
+	return path.native()
+}
+fn main() {}

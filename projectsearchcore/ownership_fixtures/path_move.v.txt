@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import projectsearchcore
+fn consume(path projectsearchcore.PathHandle) { drop_owned(path) }
+fn rejected(path projectsearchcore.PathHandle) {
+	consume(path)
+	println(path.is_absolute())
+}
+fn main() {}

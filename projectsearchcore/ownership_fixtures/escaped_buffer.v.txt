@@ -1,0 +1,10 @@
+// expect-error: cannot return a reference
+module main
+import projectsearchcore
+struct Native { name string }
+fn (native &Native) resource_marker() {}
+fn escape() &projectsearchcore.ResourceOwner {
+	buffer := projectsearchcore.buffer(Native{name:'native'.to_owned()},1,2)
+	return buffer.owner.get()
+}
+fn main() { println(escape()) }

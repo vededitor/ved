@@ -1,0 +1,21 @@
+module main
+import projectsearchcore
+__global native_drops int
+struct Native implements Drop { name string }
+fn (native &Native) resource_marker() {}
+fn (mut native Native) drop() { native_drops++ }
+struct Signal {}
+fn (signal &Signal) wake() {}
+fn transfer() {
+	buffer := projectsearchcore.buffer(Native{name:'native'.to_owned()},1,2)
+	sender, receiver := projectsearchcore.channel[projectsearchcore.Buffer](1)
+	wake := projectsearchcore.waker(Signal{})
+	mut pending := [buffer]
+	assert sender.try_send(mut pending,&wake) == .ready
+	assert pending.len == 0
+	mut received := receiver.poll(&wake)
+	assert received.state == .ready
+	owner := received.values.pop()
+	assert owner.entity_id == 1 && owner.remote_id == 2
+}
+fn main() { transfer(); assert native_drops == 1 }
