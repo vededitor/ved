@@ -43,7 +43,8 @@ pub fn (mut task OpenTask) poll(mut host Host) !bool {
 	if !task.updates[0].poll(mut host) { return false }
 	mut update := task.updates.pop()
 	update.drop()
-	capture := task.captures.pop()
+	mut capture := task.captures.pop()
+	defer { capture.drop() }
 	task.done = true
 	mut workspace := capture.workspace.upgrade() or { return error('workspace is closed') }
 	defer { workspace.drop() }
@@ -209,9 +210,11 @@ pub fn (mut task RecalculateTask) poll(mut host Host) bool {
 					.pending { return false }
 					.changed, .closed {
 						// The source ignores the inner recv result and restarts the timer.
-						// Yield after each restart rather than spinning on a closed receiver.
+						// Requeue before yielding so the replacement timer is polled even
+						// when receiving the ready watch value registered no wakeup.
 						release_handles(mut task.timers)
 						task.timers << host.start_timer(recalculate_diff_debounce_ms)
+						host.wake_current_task()
 						return false
 					}
 				}

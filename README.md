@@ -4,6 +4,16 @@ V translations using ownership mode for the production code in **213 of the firs
 
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
 
+## Ten more top400 ownership translations, ranks 235–395
+
+This parallel batch adds `keystrokeinput`, `documentsymbols`, `tasksui`, `remoteconnections`, `devcontainerdocker`, `taskmodal`, `lspcommandselector`, `anthropicprovider`, `editordiagnostics`, and `textdiffview` from ten previously untranslated primary sources. The complete maps cover **226 production functions and trait declarations and 139 exact source comment tokens**, including the Anthropic production code after its inline test module. Completed translations were pushed incrementally to `main`.
+
+Unmodified **V 0.5.2 03b6396**, revision `03b6396996becea6f8a2d9fbce698aa978dcd54c`, passed the complete `-ownership -gc none` gate: all production declarations, **189 behavior groups**, **18 intended ownership rejections**, **10 imported positive controls**, and a combined executable linking all ten modules with `-no-skip-unused`. Per-module ASan/UBSan runs passed on the separately recorded compiler revision `929a437`; leak detection was disabled, while native release counts and Weak-expiry assertions remained enabled.
+
+Moves, explicit lifetimes, Arc/Weak identities, owning asynchronous captures and concrete destructors translate ownership. Regressions cover temporary guard cleanup, task cancellation, captured native owners, and debounce wake registration. Required typed adapters define the missing native and sibling services. This validates the ten translations and their combined executable; live service integration and the complete editor remain outside this batch.
+
+See the [source-by-source report](docs/top400_batch4_validation.md), [validation results and exact file fingerprints](docs/top400_batch4_validation.json), and [completed selection manifest](docs/top400_batch4_selection.json). Reproduce with `python3 scripts/validate_top400_batch4.py --require-complete --jobs 3` after building the latest compiler through `scripts/update_v.sh`.
+
 ## Third ten-file translation batch after rank 300
 
 This batch adds `projectcontent`, `copilotpredictiondelegate`, `googlecompletion`, `compliancechecks`, `mistralprovider`, `bufferdiagnostics`, `clienttelemetry`, `modelselector`, `uniformlist` and `watcherdebug` from previously untranslated ranks 309, 318, 324, 349, 354, 376, 384, 387, 393 and 399. All **217 production functions and 630 source comment tokens** are mapped and preserved. Ranks 1–300 are outside this batch.

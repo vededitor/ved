@@ -1,0 +1,14 @@
+// expect-error: use of moved value: `operation`
+module main
+import anthropicprovider
+
+struct NativeCount implements anthropicprovider.Future[anthropicprovider.CountedTokens], Drop {}
+fn (mut value NativeCount) poll() anthropicprovider.Poll[anthropicprovider.CountedTokens] { return anthropicprovider.ready[anthropicprovider.CountedTokens](anthropicprovider.CountedTokens{ value: 7 }) }
+@[markused]
+fn (mut value NativeCount) drop() {}
+fn consume(operation anthropicprovider.Job[anthropicprovider.CountedTokens]) { drop_owned(operation) }
+fn main() {
+	mut operation := anthropicprovider.job[anthropicprovider.CountedTokens](NativeCount{})
+	consume(operation)
+	operation.poll()
+}

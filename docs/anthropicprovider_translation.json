@@ -1,0 +1,428 @@
+{
+  "rank": 348,
+  "source_path": "crates/language_models/src/provider/anthropic.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "163466ad48a69f8f7641458f725e1b5fdcdf40c2",
+  "production_ranges": [
+    [
+      1,
+      633
+    ],
+    [
+      1027,
+      1081
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 62,
+      "rust": "is_authenticated",
+      "file": "anthropicprovider/state.v",
+      "symbols": [
+        "State.is_authenticated"
+      ]
+    },
+    {
+      "source_line": 66,
+      "rust": "set_api_key",
+      "file": "anthropicprovider/state.v",
+      "symbols": [
+        "State.set_api_key",
+        "AuthTask.poll"
+      ]
+    },
+    {
+      "source_line": 88,
+      "rust": "authenticate",
+      "file": "anthropicprovider/state.v",
+      "symbols": [
+        "State.authenticate",
+        "AuthTask.poll"
+      ]
+    },
+    {
+      "source_line": 108,
+      "rust": "fetch_models",
+      "file": "anthropicprovider/state.v",
+      "symbols": [
+        "State.fetch_models",
+        "FetchModelsTask.poll"
+      ]
+    },
+    {
+      "source_line": 137,
+      "rust": "restart_fetch_models_task",
+      "file": "anthropicprovider/state.v",
+      "symbols": [
+        "State.restart_fetch_models_task",
+        "StateHandle.poll_fetch_models",
+        "record_fetch_result"
+      ]
+    },
+    {
+      "source_line": 153,
+      "rust": "new",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "new_provider"
+      ],
+      "additional_targets": [
+        {
+          "file": "anthropicprovider/state.v",
+          "symbols": [
+            "SettingsObserver.changed"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 199,
+      "rust": "anthropic_models",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.anthropic_models"
+      ]
+    },
+    {
+      "source_line": 221,
+      "rust": "offered_model",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.offered_model"
+      ]
+    },
+    {
+      "source_line": 226,
+      "rust": "config",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.config"
+      ]
+    },
+    {
+      "source_line": 236,
+      "rust": "stream_anthropic_request",
+      "file": "anthropicprovider/requests.v",
+      "symbols": [
+        "Provider.stream_anthropic_request",
+        "StreamRequestTask.poll"
+      ]
+    },
+    {
+      "source_line": 279,
+      "rust": "settings",
+      "file": "anthropicprovider/models.v",
+      "symbols": [
+        "settings"
+      ]
+    },
+    {
+      "source_line": 283,
+      "rust": "api_url",
+      "file": "anthropicprovider/models.v",
+      "symbols": [
+        "api_url"
+      ]
+    },
+    {
+      "source_line": 296,
+      "rust": "observable_entity",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.observable_entity"
+      ]
+    },
+    {
+      "source_line": 302,
+      "rust": "id",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.id"
+      ]
+    },
+    {
+      "source_line": 306,
+      "rust": "name",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.name"
+      ]
+    },
+    {
+      "source_line": 310,
+      "rust": "icon",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.icon"
+      ]
+    },
+    {
+      "source_line": 314,
+      "rust": "default_model",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.default_model"
+      ]
+    },
+    {
+      "source_line": 324,
+      "rust": "default_fast_model",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.default_fast_model"
+      ]
+    },
+    {
+      "source_line": 330,
+      "rust": "recommended_models",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.recommended_models"
+      ]
+    },
+    {
+      "source_line": 338,
+      "rust": "provided_models",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.provided_models"
+      ]
+    },
+    {
+      "source_line": 345,
+      "rust": "is_authenticated",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.is_authenticated"
+      ]
+    },
+    {
+      "source_line": 349,
+      "rust": "authenticate",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.authenticate"
+      ]
+    },
+    {
+      "source_line": 353,
+      "rust": "refresh_models",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.refresh_models"
+      ]
+    },
+    {
+      "source_line": 361,
+      "rust": "settings_view",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.settings_view"
+      ]
+    },
+    {
+      "source_line": 371,
+      "rust": "set_api_key",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.set_api_key"
+      ]
+    },
+    {
+      "source_line": 376,
+      "rust": "fast_mode_confirmation",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.fast_mode_confirmation"
+      ]
+    },
+    {
+      "source_line": 389,
+      "rust": "stream_completion",
+      "file": "anthropicprovider/requests.v",
+      "symbols": [
+        "Provider.stream_completion",
+        "CompletionTask.poll"
+      ]
+    },
+    {
+      "source_line": 436,
+      "rust": "count_input_tokens",
+      "file": "anthropicprovider/requests.v",
+      "symbols": [
+        "Provider.count_input_tokens",
+        "CountTask.poll"
+      ]
+    },
+    {
+      "source_line": 492,
+      "rust": "compact",
+      "file": "anthropicprovider/requests.v",
+      "symbols": [
+        "Provider.compact",
+        "CompactionTask.poll"
+      ]
+    },
+    {
+      "source_line": 541,
+      "rust": "api_key",
+      "file": "anthropicprovider/provider.v",
+      "symbols": [
+        "Provider.api_key"
+      ]
+    },
+    {
+      "source_line": 553,
+      "rust": "pick_preferred_model",
+      "file": "anthropicprovider/models.v",
+      "symbols": [
+        "pick_preferred_model"
+      ]
+    },
+    {
+      "source_line": 570,
+      "rust": "available_model_to_anthropic_model",
+      "file": "anthropicprovider/models.v",
+      "symbols": [
+        "available_model_to_anthropic_model"
+      ]
+    },
+    {
+      "source_line": 1028,
+      "rust": "language_model",
+      "file": "anthropicprovider/models.v",
+      "symbols": [
+        "language_model"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 34,
+      "text": "/// Extend Zed's list of Anthropic models."
+    },
+    {
+      "source_line": 36,
+      "text": "/// User-configured headers added to every Anthropic request."
+    },
+    {
+      "source_line": 197,
+      "text": "/// Every model this provider offers, keyed by id: the fetched list, with"
+    },
+    {
+      "source_line": 198,
+      "text": "/// settings entries added or overriding fetched ones."
+    },
+    {
+      "source_line": 202,
+      "text": "// Models reported by Anthropic's `/v1/models` endpoint are the"
+    },
+    {
+      "source_line": 203,
+      "text": "// primary source. The list will be empty until authentication has"
+    },
+    {
+      "source_line": 204,
+      "text": "// succeeded and the first fetch completes."
+    },
+    {
+      "source_line": 209,
+      "text": "// User-defined `available_models` from settings can either add"
+    },
+    {
+      "source_line": 210,
+      "text": "// entirely new entries or override fields on a fetched model with"
+    },
+    {
+      "source_line": 211,
+      "text": "// the same id (e.g. enable Fast mode or set a tool override)."
+    },
+    {
+      "source_line": 220,
+      "text": "/// Describes the offered model with `id`."
+    },
+    {
+      "source_line": 225,
+      "text": "/// The current configuration of `model`, if this provider still offers it."
+    },
+    {
+      "source_line": 316,
+      "text": "// Pick the highest-version Sonnet we know about; otherwise the first"
+    },
+    {
+      "source_line": 317,
+      "text": "// Claude model returned. Returning `None` until the fetch completes"
+    },
+    {
+      "source_line": 318,
+      "text": "// matches the Ollama provider's behavior."
+    },
+    {
+      "source_line": 549,
+      "text": "/// Pick the model from `models` whose id starts with the earliest matching"
+    },
+    {
+      "source_line": 550,
+      "text": "/// prefix in `preferred_prefixes`. Within a single prefix bucket the model"
+    },
+    {
+      "source_line": 551,
+      "text": "/// with the lexicographically greatest id wins, which roughly corresponds to"
+    },
+    {
+      "source_line": 552,
+      "text": "/// the highest version since Anthropic ids embed dated suffixes."
+    },
+    {
+      "source_line": 569,
+      "text": "/// Convert a settings-defined `available_models` entry into an `anthropic::Model`."
+    }
+  ],
+  "ownership": {
+    "mode": "Latest unmodified V -ownership with -gc none; owned values, explicit synchronous borrows, Arc/Weak handles, Copy scalar records, and IClone data records.",
+    "state": "Provider owns HTTP and rate-limiter Arcs plus a strong StateHandle. State owns credential/HTTP Arcs, native ApiKeyStore and the replaceable fetch task. Async callbacks retain StateWeak. StateCell has an atomic exclusive actor guard; no guarded pointer or reference crosses an await. Successful Weak upgrades are explicitly released.",
+    "futures": "Owned pollable AuthTask, FetchModelsTask, StreamRequestTask, CompletionTask, CountTask and CompactionTask retain requests, native futures and other captures across pending polls. Drop cancels native futures and releases captures. Scheduler adapters consume detached work only after the state guard is released.",
+    "rate_limits": "CompletionStream owns both its event stream and the acquired permit until consumer destruction. Count and compact use run permits, retained until completion/error/cancellation; compaction retains its permit while collecting the response stream.",
+    "data": "Model and settings clones preserve Rust Clone semantics. Config extraction and native HTTP handoff use additional owned immutable copies to avoid current compiler partial-field-move cleanup defects. Native request bodies, tools, streams, permits and jobs are moved without cloning.",
+    "cleanup": "Explicit Drop implementations drain noncopyable one-slot carriers. Builtin array free lowers through original stored values; optional strings are freed through their stored field rather than dropping a borrowed clone. Explicit scope cleanup releases upgraded state guards and intermediate poll carriers.",
+    "compile_time_controls": [
+      "ownership_fixtures/payload_move.v.txt rejects reuse of a consumed native payload",
+      "ownership_fixtures/job_move.v.txt rejects polling a consumed native job"
+    ],
+    "runtime_control": "ownership_fixtures/native_positive.v.txt imports a concrete native Future implementation and proves exact capture destructor counts plus final Weak expiry. Behavior tests separately cover state updates, cancellation, stream/permit transfer and compaction-result ownership."
+  },
+  "placeholders": {
+    "Runtime": "Required typed boundary for GPUI scheduling/settings, native model services, unavailable errors, HTTP endpoints, request conversion, rate-limit acquisition, event mapping/background streams and compaction collection. It has no production success stub.",
+    "ApiKeyStore": "Missing language_model::ApiKeyState and credentials-provider state machine. Native implementation owns its credential/environment storage and returns owned futures; supplied StateIdentity is weak.",
+    "ModelServices": "Missing sibling Anthropic model capabilities/request IDs/beta headers and language_model constructor defaults. They are required methods, not model-name approximations.",
+    "NativeOwner": "Required owning destructor for opaque HTTP clients, credentials, rate limiters, executors, request bodies, tools, event payloads, compaction context and usage.",
+    "Future_EventStream": "Native pending/ready/failure and stream protocols. Concrete implementation structs with custom Drop are required because the current compiler mishandles imported generic implementation destructors (documented by the remoteconnections batch4 probe).",
+    "Failure": "Typed error category, ordinary message, provider identity and optional native alternate-Display message preserve completion/authentication errors and fetch error formatting."
+  },
+  "validation": {
+    "compiler_version": "V 0.5.2 03b6396",
+    "compiler_revision": "03b6396996becea6f8a2d9fbce698aa978dcd54c",
+    "compiler_modified": false,
+    "command": "V_COMPILER=\"$PWD/build/toolchain/v/v\" python3 scripts/validate_top400_batch4.py --module anthropicprovider",
+    "status": "passed",
+    "all_production_declarations": true,
+    "behavior_groups": 28,
+    "negative_ownership_fixtures": 2,
+    "positive_ownership_fixtures": 1,
+    "asan_ubsan": "passed same 28 behavior groups; ASAN_OPTIONS=detect_leaks=0; exact native Drop and Weak-expiry assertions enabled",
+    "report": "build/top400_batch4/anthropicprovider/validation.json",
+    "sanitizer_log": "build/top400_batch4/anthropicprovider/asan_run.log",
+    "sanitizer_compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "final_batch_report": "docs/top400_batch4_validation.json"
+  },
+  "limitations": [
+    "Native Zed/GPUI/HTTP adapters are explicit integration boundaries; live Anthropic networking and the full application are not implemented or tested here.",
+    "The V scheduler boundary uses owned resumable jobs instead of Rust async syntax; the native host must wake/poll and cancel these jobs according to its executor.",
+    "Current compiler cleanup gaps required explicit owner release and additional immutable clones. Source choices and exact native capture release are covered by behavioral regressions; compiler source was not patched.",
+    "Current V generic native implementation destructor dispatch is unreliable across module imports. Use concrete native Future/NativeOwner/EventStream implementations or a concrete facade, as the positive imported fixture does.",
+    "Allocation profile differs: settings are owned snapshots; config lookup clones the selected Model instead of removing it; metadata copied at native HTTP handoff; drained model arrays use a new container without cloning owned elements.",
+    "V 929a437 emitted undefined Poll_ap__CountedTokens for the imported positive fixture using an ap alias. The unchanged typed interfaces pass when qualified with the canonical anthropicprovider module name."
+  ],
+  "validation_status": "passed"
+}

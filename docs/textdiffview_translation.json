@@ -230,12 +230,12 @@
   ],
   "license": "GPL-3.0-or-later",
   "license_source": "crates/git_ui/Cargo.toml",
-  "ownership": "Native entity identities use Arc, subscriptions and pending workspace updates use Weak, and open/update/recalculate suspension states own their entities, snapshots, base text, timers and native operation leases. Their Drop implementations release pending work. No caller or UI borrow crosses a suspension.",
-  "placeholders": "Host requires the missing native buffer/snapshot/diff/GPUI/editor/workspace/watch/timer services. All selection expansion, clipboard construction sequencing, rebasing, title construction, debounce control flow and item delegation are implemented locally. The adapter must retain consumed tasks and native values and register readiness for pending poll operations.",
+  "ownership": "Native entity identities use Arc, subscriptions and pending workspace updates use Weak, and open/update/recalculate suspension states own their entities, snapshots, base text, timers and native operation leases. Their Drop implementations release pending work. No caller or UI borrow crosses a suspension. Popped open captures and temporary RHS owners have explicit scoped destruction. Restarted debounce work requests an explicit executor wake before returning pending.",
+  "placeholders": "Host requires the missing native buffer/snapshot/diff/GPUI/editor/workspace/watch/timer services. All selection expansion, clipboard construction sequencing, rebasing, title construction, debounce control flow and item delegation are implemented locally. The adapter must retain consumed tasks and native values and register readiness for pending poll operations. Host.wake_current_task must preserve a wake requested during an active poll and requeue the job after pending; pending timer polls must register readiness.",
   "validation_status": "passed",
   "validation": {
-    "compiler_version": "V 0.5.2 929a437",
-    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "compiler_version": "V 0.5.2 03b6396",
+    "compiler_revision": "03b6396996becea6f8a2d9fbce698aa978dcd54c",
     "compiler_modified": false,
     "flags": [
       "-ownership",
@@ -254,13 +254,25 @@
         "-shared"
       ]
     },
-    "behavior_test_functions": 17,
+    "behavior_test_functions": 21,
     "behavior_tests_passed": true,
     "ownership_negative_fixtures": 2,
     "ownership_positive_fixtures": 1,
     "ownership_fixtures_passed": true,
     "source_and_comment_audit_passed": true,
     "asan_ubsan_passed": true,
-    "asan_options": "detect_leaks=0"
-  }
+    "asan_options": "detect_leaks=0",
+    "sanitizer_compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "status": "passed",
+    "behavior_groups": 21,
+    "negative_ownership_fixtures": 2,
+    "positive_ownership_fixtures": 1,
+    "final_batch_report": "docs/top400_batch4_validation.json"
+  },
+  "compiler_adaptations": [
+    "Explicit defer/drop closes the popped OpenCapture on success and workspace-expiry exits, including original entity captures cloned into the installed view/job.",
+    "Explicit RHS Arc destruction releases the native owner obtained for navigation-history delegation.",
+    "Native fixture owners retain consumed clipboard/editor-construction captures and explicitly dispose owned arguments not retained by the observable adapter.",
+    "Restarting the debounce timer explicitly wakes the current task before yielding, permitting normal poll-time timer wake registration and avoiding a lost-wakeup stall."
+  ]
 }

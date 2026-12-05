@@ -1,0 +1,42 @@
+module main
+import anthropicprovider
+import sync.arc
+
+struct NativeCount implements anthropicprovider.Future[anthropicprovider.CountedTokens], Drop {
+	capture arc.Arc[int]
+	drops arc.Atomic[int]
+mut:
+	polled bool
+}
+fn (mut value NativeCount) poll() anthropicprovider.Poll[anthropicprovider.CountedTokens] {
+	assert *value.capture.get() == 42
+	if !value.polled { value.polled = true; return anthropicprovider.pending[anthropicprovider.CountedTokens]() }
+	return anthropicprovider.ready[anthropicprovider.CountedTokens](anthropicprovider.CountedTokens{ value: 7 })
+}
+@[markused]
+fn (mut value NativeCount) drop() { value.capture.drop(); value.drops.add(1); value.drops.drop() }
+struct NativeCapture implements anthropicprovider.NativeOwner, Drop {
+	capture arc.Arc[int]
+	drops arc.Atomic[int]
+}
+@[markused]
+fn (mut value NativeCapture) drop() { value.capture.drop(); value.drops.add(1); value.drops.drop() }
+fn main() {
+	drops := arc.new_atomic(0)
+	mut marker := arc.new(42)
+	weak := marker.downgrade()
+	mut operation := anthropicprovider.job[anthropicprovider.CountedTokens](NativeCount{ capture: marker.clone(), drops: drops.clone() })
+	mut resource := anthropicprovider.resource(1, NativeCapture{ capture: marker.clone(), drops: drops.clone() })
+	resource_weak := resource.downgrade()
+	marker.drop()
+	assert operation.poll().state == .pending
+	mut result := operation.poll()
+	assert result.state == .ready && result.take().value == 7
+	drop_owned(operation)
+	assert drops.load() == 1
+	mut retained := weak.upgrade() or { panic('resource still owns capture') }
+	assert *retained.get() == 42; retained.drop()
+	resource.drop()
+	assert drops.load() == 2
+	assert weak.upgrade() == none && resource_weak.upgrade() == none
+}

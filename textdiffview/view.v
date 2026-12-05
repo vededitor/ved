@@ -139,7 +139,8 @@ pub fn (view &TextDiffView) active_project_path(mut host Host) ?ProjectPath {
 }
 
 pub fn (mut view TextDiffView) set_nav_history(history arc.Arc[NativeHandle], mut host Host) {
-	rhs := host.rhs_editor(view.diff_editor.get().id)
+	mut rhs := host.rhs_editor(view.diff_editor.get().id)
+	defer { rhs.drop() }
 	host.set_editor_nav_history(rhs.get().id, history)
 }
 

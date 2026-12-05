@@ -1,0 +1,13 @@
+// expect-error: use of moved value: `body`
+module main
+import anthropicprovider
+
+struct Capture implements anthropicprovider.NativeOwner, Drop {}
+@[markused]
+fn (mut capture Capture) drop() {}
+fn consume(body anthropicprovider.NativePayload) { drop_owned(body) }
+fn main() {
+	body := anthropicprovider.payload(Capture{})
+	consume(body)
+	drop_owned(body)
+}

@@ -255,6 +255,9 @@ mut:
 	spawn_recalculate(task RecalculateTask) arc.Arc[NativeHandle]
 	start_timer(milliseconds u64) arc.Arc[NativeHandle]
 	poll_timer(timer_id u64) bool
+	// Schedule another poll of the current task even if it returns pending.
+	// The scheduler must not discard this wake while the task is still polling.
+	wake_current_task()
 	focus_handle(editor_id u64) arc.Arc[NativeHandle]
 	editor_item_events(event &NativeHandle, mut sink ItemEventSink)
 	deactivate_editor(editor_id u64)

@@ -22,6 +22,42 @@ fn (mut release CounterRelease) release(_ u64) { release.count.add(1) }
 @[markused]
 fn (mut release CounterRelease) drop() { release.count.drop() }
 
+enum TrackedOwner {
+	source_editor
+	source_buffer
+	clipboard
+	diff
+	splittable
+	rhs
+}
+
+struct OwnerProbe implements Drop {
+	kind     TrackedOwner
+	weak     arc.Weak[NativeHandle]
+	releases arc.Atomic[int]
+}
+
+@[markused]
+fn (mut probe OwnerProbe) drop() {
+	probe.weak.drop()
+	probe.releases.drop()
+}
+
+struct OwnedRelease implements NativeRelease, Drop {
+mut:
+	owners   []arc.Arc[NativeHandle]
+	releases arc.Atomic[int]
+}
+
+fn (mut release OwnedRelease) release(_ u64) { release.releases.add(1) }
+
+@[markused]
+fn (mut release OwnedRelease) drop() {
+	release_handles(mut release.owners)
+	release.releases.drop()
+	unsafe { release.owners.free() }
+}
+
 struct UpdateRelease implements Drop, NativeRelease {
 mut:
 	owners []arc.Arc[NativeHandle]
@@ -40,6 +76,7 @@ fn (mut release UpdateRelease) drop() {
 }
 
 struct JobBox implements Drop {
+	wake arc.Atomic[bool]
 mut:
 	tasks []RecalculateTask
 }
@@ -51,6 +88,7 @@ fn (mut box JobBox) drop() {
 		task.drop()
 	}
 	unsafe { box.tasks.free() }
+	box.wake.drop()
 }
 
 struct JobRelease implements Drop, NativeRelease {
@@ -69,6 +107,7 @@ fn (mut release JobRelease) drop() {
 
 struct MockHost {
 mut:
+	probes           []OwnerProbe
 	next_id          u64            = 100
 	texts            map[u64]string = {
 		u64(2): 'one\ntwo\nthree\n'.to_owned()
@@ -118,6 +157,8 @@ mut:
 	timer_ready      bool
 	timers           []u64
 	timer_polls      int
+	timer_registered bool
+	requeue_requests int
 	timer_releases   arc.Atomic[int] = arc.new_atomic(0)
 	logs             []string
 	delegations      []string
@@ -129,9 +170,38 @@ fn (mut host MockHost) next() u64 {
 	return host.next_id
 }
 
+fn (mut host MockHost) tracked_owner(kind TrackedOwner, id u64, owners []arc.Arc[NativeHandle]) arc.Arc[NativeHandle] {
+	releases := arc.new_atomic(0)
+	value := native_handle(id, OwnedRelease{ owners: owners, releases: releases.clone() })
+	host.probes << OwnerProbe{ kind: kind, weak: value.downgrade(), releases: releases }
+	return value
+}
+
+fn (host &MockHost) owner_alive(kind TrackedOwner) bool {
+	mut found := false
+	for index in 0 .. host.probes.len {
+		if host.probes[index].kind == kind {
+			found = true
+			mut value := host.probes[index].weak.upgrade() or { continue }
+			value.drop()
+			return true
+		}
+	}
+	assert found
+	return false
+}
+
+fn (host &MockHost) owner_releases(kind TrackedOwner) int {
+	mut count := 0
+	for index in 0 .. host.probes.len {
+		if host.probes[index].kind == kind { count += host.probes[index].releases.load() }
+	}
+	return count
+}
+
 fn (mut host MockHost) newest_buffer_selection(_ u64) ?SelectionData {
 	if !host.has_selection { return none }
-	return SelectionData{ buffer: handle(2), range: host.selection, max_point: host.max_point }
+	return SelectionData{ buffer: host.tracked_owner(.source_buffer, 2, []arc.Arc[NativeHandle]{}), range: host.selection, max_point: host.max_point }
 }
 
 fn (mut host MockHost) buffer_range_in_multibuffer(_ u64, _ u64, range PointRange) ?PointRange {
@@ -174,7 +244,7 @@ fn (mut host MockHost) new_local_buffer(text string) arc.Arc[NativeHandle] {
 	id := host.next()
 	host.texts[id] = text
 	host.clipboard_id = id
-	return handle(id)
+	return host.tracked_owner(.clipboard, id, []arc.Arc[NativeHandle]{})
 }
 
 fn (mut host MockHost) buffer_language(_ u64) ?arc.Arc[NativeHandle] {
@@ -188,11 +258,17 @@ fn (mut host MockHost) buffer_language_registry(_ u64) ?arc.Arc[NativeHandle] {
 }
 
 fn (mut host MockHost) set_language_registry(_ u64, registry arc.Arc[NativeHandle]) {
+	defer { drop_owned(registry) }
 	host.registries << registry.get().id
 }
 
 fn (mut host MockHost) set_language(_ u64, language ?arc.Arc[NativeHandle]) {
-	if value := language { host.languages << value.get().id } else { host.languages << u64(0) }
+	if mut value := language {
+		defer { value.drop() }
+		host.languages << value.get().id
+	} else {
+		host.languages << u64(0)
+	}
 }
 
 fn (mut host MockHost) edit_buffer(id u64, range OffsetRange, text string) {
@@ -208,7 +284,7 @@ fn (mut host MockHost) set_capability(id u64, capability Capability) {
 fn (mut host MockHost) new_diff(source &NativeHandle, clipboard arc.Arc[NativeHandle]) arc.Arc[NativeHandle] {
 	assert host.snapshots[source.id] == 'one\ntwo\nthree\n'
 	assert clipboard.get().id == host.clipboard_id
-	return handle(host.next())
+	return host.tracked_owner(.diff, host.next(), [clipboard])
 }
 
 fn (mut host MockHost) set_restore_operations(id u64) { host.restores << id }
@@ -227,7 +303,10 @@ fn (mut host MockHost) poll_diff_update(_ u64) UpdatePoll {
 	return UpdatePoll{ ready: true, updates: [handle(host.next())] }
 }
 
-fn (mut host MockHost) set_diff_snapshot(_ u64, _ arc.Arc[NativeHandle]) { host.snapshot_sets++ }
+fn (mut host MockHost) set_diff_snapshot(_ u64, update arc.Arc[NativeHandle]) {
+	host.snapshot_sets++
+	drop_owned(update)
+}
 
 fn (mut _ MockHost) workspace_project(_ u64) arc.Arc[NativeHandle] { return handle(4) }
 
@@ -249,18 +328,19 @@ fn (mut host MockHost) new_multibuffer(capability Capability) arc.Arc[NativeHand
 	return handle(host.next())
 }
 
-fn (mut host MockHost) set_excerpts(_ u64, _ arc.Arc[NativeHandle], ranges []PointRange, context u32) {
+fn (mut host MockHost) set_excerpts(_ u64, buffer arc.Arc[NativeHandle], ranges []PointRange, context u32) {
+	defer { drop_owned(buffer) }
 	host.excerpt_ranges = ranges
 	host.context_lines = context
 }
 
-fn (mut _ MockHost) add_diff(_ u64, _ arc.Arc[NativeHandle]) {}
+fn (mut _ MockHost) add_diff(_ u64, diff arc.Arc[NativeHandle]) { drop_owned(diff) }
 
 fn (mut host MockHost) diff_view_style() DiffStyle { return host.style }
 
-fn (mut host MockHost) new_splittable_editor(style DiffStyle, _ arc.Arc[NativeHandle], _ arc.Arc[NativeHandle], _ arc.Arc[NativeHandle]) arc.Arc[NativeHandle] {
+fn (mut host MockHost) new_splittable_editor(style DiffStyle, multibuffer arc.Arc[NativeHandle], project arc.Arc[NativeHandle], workspace arc.Arc[NativeHandle]) arc.Arc[NativeHandle] {
 	assert style == host.style
-	return handle(host.next())
+	return host.tracked_owner(.splittable, host.next(), [multibuffer, project, workspace])
 }
 
 fn (mut host MockHost) set_hidden_unstaged_renderer(id u64) { host.hidden_renderers << id }
@@ -309,7 +389,7 @@ fn (mut host MockHost) singleton_compact_file_path(_ u64) ?string {
 fn (mut _ MockHost) default_multibuffer_title() string { return 'untitled'.to_owned() }
 
 fn (mut host MockHost) spawn_recalculate(task RecalculateTask) arc.Arc[NativeHandle] {
-	box := arc.new(JobBox{ tasks: [task] })
+	box := arc.new(JobBox{ tasks: [task], wake: arc.new_atomic(true) })
 	host.jobs << box.downgrade()
 	return native_handle(host.next(), JobRelease{ box: box, count: host.job_releases.clone() })
 }
@@ -317,6 +397,7 @@ fn (mut host MockHost) spawn_recalculate(task RecalculateTask) arc.Arc[NativeHan
 fn (mut host MockHost) poll_job() bool {
 	mut owner := host.jobs[0].upgrade() or { return true }
 	mut box := unsafe { owner.get() }
+	box.wake.store(false)
 	if box.tasks.len == 0 {
 		owner.drop()
 		return true
@@ -330,15 +411,44 @@ fn (mut host MockHost) poll_job() bool {
 	return ready
 }
 
+fn (mut host MockHost) wake_job() {
+	mut owner := host.jobs[0].upgrade() or { return }
+	defer { owner.drop() }
+	owner.get().wake.store(true)
+}
+
+fn (mut host MockHost) wake_current_task() {
+	host.requeue_requests++
+	host.wake_job()
+}
+
+fn (mut host MockHost) poll_woken_job() ?bool {
+	mut owner := host.jobs[0].upgrade() or { return none }
+	if !owner.get().wake.load() {
+		owner.drop()
+		return none
+	}
+	owner.drop()
+	return host.poll_job()
+}
+
+fn (mut host MockHost) deliver_timer_wakeup() {
+	assert host.timer_registered
+	host.timer_ready = true
+	host.wake_job()
+}
+
 fn (mut host MockHost) start_timer(milliseconds u64) arc.Arc[NativeHandle] {
 	assert milliseconds == 250
 	id := host.next()
 	host.timers << id
+	host.timer_registered = false
 	return native_handle(id, CounterRelease{ count: host.timer_releases.clone() })
 }
 
 fn (mut host MockHost) poll_timer(_ u64) bool {
 	host.timer_polls++
+	if !host.timer_ready { host.timer_registered = true }
 	return host.timer_ready
 }
 
@@ -356,7 +466,7 @@ fn (mut host MockHost) deactivate_editor(id u64) { host.delegations << 'deactiva
 
 fn (mut host MockHost) rhs_editor(id u64) arc.Arc[NativeHandle] {
 	host.delegations << 'rhs:${id}'
-	return handle(900)
+	return host.tracked_owner(.rhs, 900, []arc.Arc[NativeHandle]{})
 }
 
 fn (mut host MockHost) for_each_project_item(id u64, mut visitor ProjectItemVisitor) {
@@ -371,6 +481,7 @@ fn (mut host MockHost) active_project_path(id u64) ?ProjectPath {
 }
 
 fn (mut host MockHost) set_editor_nav_history(id u64, history arc.Arc[NativeHandle]) {
+	defer { drop_owned(history) }
 	host.delegations << 'history:${id}:${history.get().id}'
 }
 
@@ -505,6 +616,63 @@ fn test_open_holds_only_weak_workspace_during_await() {
 	assert host.update_releases.load() == 1 && host.update_texts[0].upgrade() == none
 }
 
+fn open_tracked_data(workspace &arc.Arc[NativeHandle], mut host MockHost) OpenTask {
+	data := DiffClipboardData{ editor: host.tracked_owner(.source_editor, 1, []arc.Arc[NativeHandle]{}), clipboard_text: 'clipboard'.to_owned() }
+	return open(&data, workspace, mut host) or { panic('open') }
+}
+
+fn test_successful_open_releases_original_capture_after_view_and_job_destruction() {
+	mut host := MockHost{ update_ready: false }
+	workspace := handle(3)
+	mut task := open_tracked_data(&workspace, mut host)
+	assert !(task.poll(mut host) or { panic(err) })
+	for kind in [TrackedOwner.source_editor, .source_buffer, .clipboard, .diff] {
+		assert host.owner_alive(kind)
+		assert host.owner_releases(kind) == 0
+	}
+	host.update_ready = true
+	assert task.poll(mut host) or { panic(err) }
+	assert !host.owner_alive(.source_editor) && host.owner_releases(.source_editor) == 1
+	for kind in [TrackedOwner.source_buffer, .clipboard, .diff] {
+		assert host.owner_alive(kind)
+	}
+	mut view := host.views.pop()
+	view.drop()
+	assert host.job_releases.load() == 1 && host.jobs[0].upgrade() == none
+	for kind in [TrackedOwner.source_editor, .source_buffer, .clipboard, .diff] {
+		assert !host.owner_alive(kind)
+		assert host.owner_releases(kind) == 1
+	}
+	task.drop()
+	for kind in [TrackedOwner.source_editor, .source_buffer, .clipboard, .diff] {
+		assert host.owner_releases(kind) == 1
+	}
+}
+
+fn test_workspace_closed_open_releases_every_popped_capture() {
+	mut host := MockHost{ update_ready: false }
+	mut workspace := handle(3)
+	mut task := open_tracked_data(&workspace, mut host)
+	assert !(task.poll(mut host) or { panic(err) })
+	workspace.drop()
+	host.update_ready = true
+	mut failed := false
+	task.poll(mut host) or {
+		assert err.msg() == 'workspace is closed'
+		failed = true
+		false
+	}
+	assert failed && host.views.len == 0
+	for kind in [TrackedOwner.source_editor, .source_buffer, .clipboard, .diff] {
+		assert !host.owner_alive(kind)
+		assert host.owner_releases(kind) == 1
+	}
+	task.drop()
+	for kind in [TrackedOwner.source_editor, .source_buffer, .clipboard, .diff] {
+		assert host.owner_releases(kind) == 1
+	}
+}
+
 fn test_build_clipboard_buffer_replaces_only_requested_bytes() {
 	mut host := MockHost{}
 	source := handle(2)
@@ -567,9 +735,31 @@ fn test_debounce_restarts_timer_and_keeps_inner_closed_receive_semantics() {
 	assert host.timers.len == 2 && host.timer_releases.load() == 1
 	assert !host.poll_job()
 	assert host.timers.len == 3 && host.timer_releases.load() == 2
+	assert host.requeue_requests == 2
 	assert !host.poll_job() && host.update_count == 0
 	view.drop()
 	assert host.timer_releases.load() == 3 && host.job_releases.load() == 1
+	assert host.jobs[0].upgrade() == none
+}
+
+fn test_restarted_timer_is_repolled_through_a_real_scheduler_wakeup() {
+	mut host := MockHost{ watch_values: [.changed, .changed, .pending], update_ready: false }
+	identity := handle(50)
+	mut view := make_view(&identity, mut host)
+	assert !(host.poll_woken_job() or { panic('initial job was not scheduled') })
+	assert host.timers.len == 2 && host.timer_polls == 1
+	assert host.requeue_requests == 1 && !host.timer_registered
+	// The ready receive has no future wake registered; the translated restart
+	// explicitly schedules this second poll, which registers the replacement.
+	assert !(host.poll_woken_job() or { panic('restart wake was lost') })
+	assert host.timer_polls == 2 && host.timer_registered
+	assert host.poll_woken_job() == none
+	host.deliver_timer_wakeup()
+	assert !(host.poll_woken_job() or { panic('timer wake was lost') })
+	assert host.update_count == 1 && host.watch_index == 3
+	assert host.logs == ['start recalculating']
+	view.drop()
+	assert host.job_releases.load() == 1 && host.update_releases.load() == 1
 	assert host.jobs[0].upgrade() == none
 }
 
@@ -661,4 +851,15 @@ fn test_item_delegates_preserve_rhs_navigation_and_splittable_save() {
 	assert 'history:900:44' in host.delegations
 	assert 'navigate:${editor_id}:45' in host.delegations && 'save:${editor_id}:4' in host.delegations
 	assert 'workspace:${editor_id}:46' in host.delegations && 'deactivate:${editor_id}' in host.delegations
+}
+
+fn test_navigation_history_releases_its_temporary_rhs_native_owner() {
+	mut host := MockHost{}
+	identity := handle(50)
+	mut view := make_view(&identity, mut host)
+	view.set_nav_history(handle(44), mut host)
+	assert 'history:900:44' in host.delegations
+	assert !host.owner_alive(.rhs) && host.owner_releases(.rhs) == 1
+	view.drop()
+	assert host.owner_releases(.rhs) == 1
 }

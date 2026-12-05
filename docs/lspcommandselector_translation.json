@@ -225,8 +225,8 @@
   "placeholders": "Host supplies only missing GPUI, workspace/project/editor/LSP, serde_json streaming deserializer and fuzzy matcher services. DTO fields fully preserve render properties. Task await methods are native suspension points, not successful defaults. Native ExecuteSource errors must preserve anyhow alternate-display error chains; the JSON service must collect the complete value stream or return an error. Filtering, ordering, collection, argument fallback, UI state transitions and completion handling remain implemented in this module.",
   "validation_status": "passed",
   "validation": {
-    "compiler_version": "V 0.5.2 929a437",
-    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "compiler_version": "V 0.5.2 03b6396",
+    "compiler_revision": "03b6396996becea6f8a2d9fbce698aa978dcd54c",
     "compiler_modified": false,
     "flags": [
       "-ownership",
@@ -252,7 +252,13 @@
     "ownership_fixtures_passed": true,
     "source_and_comment_audit_passed": true,
     "asan_ubsan_passed": true,
-    "asan_options": "detect_leaks=0"
+    "asan_options": "detect_leaks=0",
+    "sanitizer_compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "status": "passed",
+    "behavior_groups": 12,
+    "negative_ownership_fixtures": 1,
+    "positive_ownership_fixtures": 1,
+    "final_batch_report": "docs/top400_batch4_validation.json"
   },
   "compiler_adaptations": [
     "Native closures are represented by owning interfaces requiring explicit Drop. Final Arc release invokes release and then destroys the environment.",

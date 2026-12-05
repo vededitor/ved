@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'gpuianimation/**'
+      - 'tasktemplate/**'
       - 'keystrokeinput/**'
       - 'docs/keystrokeinput_translation.json'
       - 'documentsymbols/**'
@@ -48,8 +50,8 @@ jobs:
         run: |
           mkdir -p build/tmp
           bash scripts/update_v.sh
-      - name: Audit available sources and compile with ownership
-        run: python3 scripts/validate_top400_batch4.py --jobs 3
+      - name: Audit all ten sources and compile with ownership
+        run: python3 scripts/validate_top400_batch4.py --require-complete --jobs 3
       - name: Retain exact compiler diagnostics and validation report
         if: always()
         uses: actions/upload-artifact@v4
