@@ -1,0 +1,76 @@
+module main
+
+import agentdb
+import languagemodelcore
+import sync.arc
+
+__global released int
+
+fn release(id u64) {
+	assert id >= 1 && id <= 5
+	released++
+}
+
+fn connection_scope() arc.Weak[agentdb.NativeConnection] {
+	owner := agentdb.native_connection(1, release)
+	copy := owner.clone()
+	assert copy.get().id == 1
+	assert owner.strong_count() == 2
+	return owner.downgrade()
+}
+
+fn executor_scope() arc.Weak[agentdb.NativeExecutor] {
+	owner := agentdb.native_executor(2, release)
+	copy := owner.clone()
+	assert copy.get().id == 2
+	assert owner.strong_count() == 2
+	return owner.downgrade()
+}
+
+fn task_scope() arc.Weak[agentdb.NativeTask] {
+	owner := agentdb.native_task(3, release)
+	copy := owner.clone()
+	assert copy.get().id == 3
+	assert owner.strong_count() == 2
+	return owner.downgrade()
+}
+
+fn statement_scope() {
+	statement := agentdb.statement(4, release)
+	guard := agentdb.connection_guard(5, release)
+	assert statement.id == 4 && guard.id == 5
+}
+
+fn shared_thread_scope() arc.Weak[string] {
+	title := languagemodelcore.shared_string('saved'.to_owned())
+	weak := title.downgrade()
+	saved := agentdb.DbThread{
+		title: title
+		messages: [arc.new(agentdb.DbMessage{ role: .user, user_id: 'user'.to_owned() })]
+		profile: 'coding'.to_owned()
+	}
+	shared := agentdb.shared_thread_from_db(&saved)
+	copy := shared.clone()
+	assert saved.title.strong_count() == 3
+	assert saved.messages[0].strong_count() == 3
+	imported := copy.to_db_thread()
+	assert imported.title.str() == '🔗 saved'
+	assert imported.profile == none
+	assert saved.title.strong_count() == 2
+	assert imported.messages[0].get().user_id == 'user'
+	return weak
+}
+
+fn main() {
+	connection := connection_scope()
+	executor := executor_scope()
+	task := task_scope()
+	assert connection.upgrade() == none
+	assert executor.upgrade() == none
+	assert task.upgrade() == none
+	assert released == 3
+	statement_scope()
+	assert released == 5
+	title := shared_thread_scope()
+	assert title.upgrade() == none
+}

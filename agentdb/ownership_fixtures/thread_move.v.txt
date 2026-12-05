@@ -1,0 +1,15 @@
+// expect-error: use of moved value: `saved`
+module main
+
+import agentdb
+import languagemodelcore
+
+fn consume(saved agentdb.DbThread) {
+	assert saved.title.str() == 'owned'
+}
+
+fn main() {
+	saved := agentdb.DbThread{ title: languagemodelcore.shared_string('owned'.to_owned()) }
+	consume(saved)
+	consume(saved)
+}

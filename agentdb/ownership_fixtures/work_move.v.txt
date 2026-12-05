@@ -1,0 +1,14 @@
+// expect-error: use of moved value: `work`
+module main
+
+import agentdb
+
+fn schedule(work agentdb.DatabaseWork) {
+	assert work.kind == .delete_all
+}
+
+fn main() {
+	work := agentdb.DatabaseWork{ kind: .delete_all }
+	schedule(work)
+	schedule(work)
+}

@@ -1,0 +1,381 @@
+{
+  "rank": 251,
+  "source_path": "crates/agent/src/db.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "5514da553e54be9ffaf29419d65d2bb6a48a3d2e",
+  "production_ranges": [
+    [
+      1,
+      839
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 44,
+      "rust": "from",
+      "file": "agentdb/types.v",
+      "symbols": [
+        "session_info_from_metadata"
+      ]
+    },
+    {
+      "source_line": 150,
+      "rust": "from_db_thread",
+      "file": "agentdb/thread.v",
+      "symbols": [
+        "shared_thread_from_db"
+      ]
+    },
+    {
+      "source_line": 160,
+      "rust": "to_db_thread",
+      "file": "agentdb/thread.v",
+      "symbols": [
+        "to_db_thread"
+      ]
+    },
+    {
+      "source_line": 184,
+      "rust": "to_bytes",
+      "file": "agentdb/thread.v",
+      "symbols": [
+        "to_bytes"
+      ]
+    },
+    {
+      "source_line": 191,
+      "rust": "from_bytes",
+      "file": "agentdb/thread.v",
+      "symbols": [
+        "shared_thread_from_bytes"
+      ]
+    },
+    {
+      "source_line": 200,
+      "rust": "to_markdown",
+      "file": "agentdb/thread.v",
+      "symbols": [
+        "to_markdown"
+      ]
+    },
+    {
+      "source_line": 204,
+      "rust": "from_json",
+      "file": "agentdb/thread.v",
+      "symbols": [
+        "thread_from_json"
+      ]
+    },
+    {
+      "source_line": 219,
+      "rust": "upgrade_from_agent_1",
+      "file": "agentdb/thread.v",
+      "symbols": [
+        "upgrade_from_agent_1"
+      ]
+    },
+    {
+      "source_line": 382,
+      "rust": "bind",
+      "file": "agentdb/thread.v",
+      "symbols": [
+        "bind"
+      ]
+    },
+    {
+      "source_line": 392,
+      "rust": "column",
+      "file": "agentdb/thread.v",
+      "symbols": [
+        "data_type_column"
+      ]
+    },
+    {
+      "source_line": 423,
+      "rust": "connect",
+      "file": "agentdb/database.v",
+      "symbols": [
+        "connect"
+      ]
+    },
+    {
+      "source_line": 444,
+      "rust": "new",
+      "file": "agentdb/database.v",
+      "symbols": [
+        "new_database",
+        "open_connection",
+        "execute_sql",
+        "create_threads_table"
+      ]
+    },
+    {
+      "source_line": 527,
+      "rust": "save_thread_sync",
+      "file": "agentdb/database.v",
+      "symbols": [
+        "save_thread_sync"
+      ]
+    },
+    {
+      "source_line": 610,
+      "rust": "list_threads",
+      "file": "agentdb/database.v",
+      "symbols": [
+        "list_threads",
+        "run_database_work",
+        "list_threads_sync"
+      ]
+    },
+    {
+      "source_line": 667,
+      "rust": "load_thread",
+      "file": "agentdb/database.v",
+      "symbols": [
+        "load_thread",
+        "run_database_work",
+        "load_thread_sync"
+      ]
+    },
+    {
+      "source_line": 685,
+      "rust": "save_thread",
+      "file": "agentdb/database.v",
+      "symbols": [
+        "save_thread",
+        "run_database_work"
+      ]
+    },
+    {
+      "source_line": 717,
+      "rust": "deserialize_thread",
+      "file": "agentdb/database.v",
+      "symbols": [
+        "deserialize_thread"
+      ]
+    },
+    {
+      "source_line": 728,
+      "rust": "sandboxed_terminal_temp_dir",
+      "file": "agentdb/database.v",
+      "symbols": [
+        "sandboxed_terminal_temp_dir"
+      ]
+    },
+    {
+      "source_line": 738,
+      "rust": "remove_sandboxed_terminal_temp_dir",
+      "file": "agentdb/database.v",
+      "symbols": [
+        "remove_sandboxed_terminal_temp_dir"
+      ]
+    },
+    {
+      "source_line": 751,
+      "rust": "delete_thread",
+      "file": "agentdb/database.v",
+      "symbols": [
+        "delete_thread",
+        "run_database_work",
+        "delete_thread_rows"
+      ]
+    },
+    {
+      "source_line": 804,
+      "rust": "delete_threads",
+      "file": "agentdb/database.v",
+      "symbols": [
+        "delete_threads",
+        "run_database_work",
+        "delete_all_rows"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 38,
+      "text": "/// The workspace folder paths this thread was created against, sorted"
+    },
+    {
+      "source_line": 39,
+      "text": "/// lexicographically. Used for grouping threads by project in the sidebar."
+    },
+    {
+      "source_line": 91,
+      "text": "/// Sandbox escalations the user approved \"for the rest of this thread\"."
+    },
+    {
+      "source_line": 92,
+      "text": "/// Persisted so reopening a thread keeps its grants. See"
+    },
+    {
+      "source_line": 93,
+      "text": "/// [`crate::sandboxing::ThreadSandboxGrants`]."
+    },
+    {
+      "source_line": 98,
+      "text": "/// Serialized form of the sandbox permissions the user granted \"for the rest of"
+    },
+    {
+      "source_line": 99,
+      "text": "/// this thread\" (the \"Allow for this thread\" prompt option). Stored inside the"
+    },
+    {
+      "source_line": 100,
+      "text": "/// thread blob; round-trips with [`crate::sandboxing::ThreadSandboxGrants`]."
+    },
+    {
+      "source_line": 103,
+      "text": "/// Paths granted write access, each paired with the canonical"
+    },
+    {
+      "source_line": 104,
+      "text": "/// (symlink-resolved) target established when the grant was approved; each"
+    },
+    {
+      "source_line": 105,
+      "text": "/// covers its whole subtree. Legacy rows stored a bare path string per"
+    },
+    {
+      "source_line": 106,
+      "text": "/// entry, which still deserializes (as a grant with no resolved canonical)"
+    },
+    {
+      "source_line": 107,
+      "text": "/// via [`settings::GrantedWritePath`]'s string-or-object format."
+    },
+    {
+      "source_line": 110,
+      "text": "/// Host patterns granted network access, in canonical string form (e.g."
+    },
+    {
+      "source_line": 111,
+      "text": "/// `github.com`, `*.npmjs.org`). Parsed back into patterns on load."
+    },
+    {
+      "source_line": 114,
+      "text": "/// Whether arbitrary-host network access was granted."
+    },
+    {
+      "source_line": 117,
+      "text": "/// Whether unrestricted filesystem writes (the broad escape hatch) were"
+    },
+    {
+      "source_line": 118,
+      "text": "/// granted."
+    },
+    {
+      "source_line": 122,
+      "text": "/// Whether the model-requested fully-unsandboxed escape was granted."
+    },
+    {
+      "source_line": 125,
+      "text": "/// Whether running commands unsandboxed was allowed because the OS sandbox"
+    },
+    {
+      "source_line": 126,
+      "text": "/// could not be created (the fallback prompt's \"for this thread\" option)."
+    },
+    {
+      "source_line": 229,
+      "text": "// Convert segments to content"
+    },
+    {
+      "source_line": 239,
+      "text": "// User messages don't have thinking segments, but handle gracefully"
+    },
+    {
+      "source_line": 245,
+      "text": "// User messages don't have redacted thinking, skip."
+    },
+    {
+      "source_line": 250,
+      "text": "// If no content was added, add context as text if available"
+    },
+    {
+      "source_line": 259,
+      "text": "// MessageId from old format can't be meaningfully converted, so generate a new one"
+    },
+    {
+      "source_line": 267,
+      "text": "// Convert segments to content"
+    },
+    {
+      "source_line": 287,
+      "text": "// Convert tool uses"
+    },
+    {
+      "source_line": 306,
+      "text": "// Convert tool results"
+    },
+    {
+      "source_line": 337,
+      "text": "// Skip system messages as they're not supported in the new format"
+    },
+    {
+      "source_line": 406,
+      "text": "/// In production, saves take real time (serialization, zstd, disk I/O) while"
+    },
+    {
+      "source_line": 407,
+      "text": "/// the user keeps typing, so new save requests routinely arrive mid-write."
+    },
+    {
+      "source_line": 408,
+      "text": "/// The test executor completes writes instantly, so tests use this gate to"
+    },
+    {
+      "source_line": 409,
+      "text": "/// hold a write in flight and interleave more save requests with it."
+    },
+    {
+      "source_line": 448,
+      "text": "// rust stores the name of the test on the current thread."
+    },
+    {
+      "source_line": 449,
+      "text": "// We use this to automatically create a database that will"
+    },
+    {
+      "source_line": 450,
+      "text": "// be shared within the test (for the test_retrieve_old_thread)"
+    },
+    {
+      "source_line": 451,
+      "text": "// but not with concurrent tests."
+    },
+    {
+      "source_line": 502,
+      "text": "// The columns added above are stored after the `data` blob, so reading"
+    },
+    {
+      "source_line": 503,
+      "text": "// them from the table walks every thread's overflow pages. This index"
+    },
+    {
+      "source_line": 504,
+      "text": "// covers `LIST_THREADS_QUERY`, so listing threads never touches the blobs."
+    },
+    {
+      "source_line": 577,
+      "text": "// Use the thread's updated_at as created_at for new threads."
+    },
+    {
+      "source_line": 578,
+      "text": "// This ensures the creation time reflects when the thread was conceptually"
+    },
+    {
+      "source_line": 579,
+      "text": "// created, not when it was saved to the database."
+    },
+    {
+      "source_line": 763,
+      "text": "// Collect target thread together with all of its transitive"
+    },
+    {
+      "source_line": 764,
+      "text": "// subagent threads"
+    }
+  ]
+}
