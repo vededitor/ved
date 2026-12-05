@@ -47,7 +47,7 @@ def mask_rust(text):
     return ''.join(chars),comments
 
 
-def inventory(path, include_production_suffix=False, include_const_fns=False, classify_nested_test_cfg=False, include_qualified_fns=False):
+def inventory(path, include_production_suffix=False, include_const_fns=False, classify_nested_test_cfg=False, include_qualified_fns=False, classify_test_attributes=False):
     original=Path(path).read_text()
     marker=re.search(r'^#\[cfg\(test\)\]\s*\n(?:pub(?:\([^)]*\))?\s+)?mod tests\b', original, re.M)
     production=original if include_production_suffix else (original[:marker.start()] if marker else original)
@@ -61,6 +61,7 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
     # Its helper methods inherit the module's cfg even without their own attr.
     test_modules=[]
     test_module_spans=[]
+    test_function_spans=[]
     test_cfg=r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\))\)\]\s*$'
     if classify_nested_test_cfg:
         # A cfg guard still applies when another item attribute follows it,
@@ -114,10 +115,19 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
         line=production.count('\n',0,match.start())+1
         while line<=len(production.splitlines()) and not production.splitlines()[line-1].strip():line+=1
         prefix=production[max(0,match.start()-120):match.start()]
-        test_only=owner_record[1] or bool(re.search(test_cfg,prefix)) or any(a<match.start()<b for a,b in test_modules)
+        test_attribute=None
+        if classify_test_attributes:
+            test_attribute=re.search(r'#\[(?:test|(?:\w+::)+test)(?:\([^\]]*\))?\](?:\s*#\[[^\n]*\])*\s*$',prefix)
+        test_only=owner_record[1] or bool(re.search(test_cfg,prefix)) or bool(test_attribute) or any(a<match.start()<b for a,b in test_modules)
+        if test_attribute and not any(a<match.start()<b for a,b in test_modules):
+            span_end=end+1
+            if span_end<len(production) and production[span_end]=='\n':span_end+=1
+            test_function_spans.append((max(0,match.start()-120)+test_attribute.start(),span_end))
         record={'rust_owner':owner,'rust_name':name,'source_line':line,'end_line':production.count('\n',0,end)+1,'test_only':test_only,'body_comments':[] if declaration_only else [c['text'] for c in comments if begin<c['start']<end]}
         if declaration_only:record['declaration_only']=True
         records.append(record)
+    if include_production_suffix and classify_test_attributes:
+        comments=[c for c in comments if not any(a<=c['start']<b for a,b in test_function_spans)]
     for c in comments:
         c['line']=production.count('\n',0,c['start'])+1
         del c['start'];del c['end']
@@ -128,9 +138,11 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
         result['classifies_nested_test_cfg']=True
     if include_qualified_fns:
         result['includes_qualified_functions']=True
+    if classify_test_attributes:
+        result['classifies_test_attributes']=True
     if include_production_suffix:
         spans=[];cursor=0
-        for begin,end in sorted(test_module_spans):
+        for begin,end in sorted(test_module_spans+test_function_spans):
             if begin>cursor:spans.append((cursor,begin))
             cursor=max(cursor,end)
         if cursor<len(production):spans.append((cursor,len(production)))
@@ -138,6 +150,8 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
         result['production_lines']=sum(production[a:b].count('\n') for a,b in spans)
         result['production_bytes']=sum(len(production[a:b].encode()) for a,b in spans)
         result['excluded_inline_test_modules']=[{'start_line':production.count('\n',0,a)+1,'end_line':production.count('\n',0,b)} for a,b in test_module_spans]
+        if classify_test_attributes:
+            result['excluded_test_functions']=[{'start_line':production.count('\n',0,a)+1,'end_line':production.count('\n',0,b)} for a,b in test_function_spans]
     return result
 
 if __name__=='__main__':
@@ -148,5 +162,6 @@ if __name__=='__main__':
     parser.add_argument('--include-const-fns',action='store_true',help='Also record const functions without changing older inventories by default.')
     parser.add_argument('--classify-nested-test-cfg',action='store_true',help='Recognize test-required cfg(all(test, ...)) guards without changing older inventories by default.')
     parser.add_argument('--include-qualified-fns',action='store_true',help='Also record unsafe and extern-ABI functions without changing older inventories by default.')
+    parser.add_argument('--classify-test-attributes',action='store_true',help='Exclude standalone #[test] functions and their comments without changing older inventories by default.')
     args=parser.parse_args()
-    print(json.dumps(inventory(args.path,args.include_production_suffix,args.include_const_fns,args.classify_nested_test_cfg,args.include_qualified_fns),indent=2,ensure_ascii=False))
+    print(json.dumps(inventory(args.path,args.include_production_suffix,args.include_const_fns,args.classify_nested_test_cfg,args.include_qualified_fns,args.classify_test_attributes),indent=2,ensure_ascii=False))

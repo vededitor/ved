@@ -1,0 +1,27 @@
+// expect-error: cannot return a reference to local storage
+module main
+import editormovement as movement
+struct Buffer implements Owned, Drop {}
+fn (_ &Buffer) point_to_offset(_ movement.Point) u64 { return 0 }
+fn (_ &Buffer) offset_to_point(_ u64) movement.Point { return movement.Point{} }
+fn (_ &Buffer) max_row() u32 { return 0 }
+fn (_ &Buffer) line_len(_ u32) u32 { return 0 }
+fn (_ &Buffer) indent_size(_ u32) u32 { return 0 }
+fn (_ &Buffer) is_line_blank(_ u32) bool { return true }
+fn (_ &Buffer) char_classifier_at(_ movement.Point) movement.CharClassifier { return movement.char_classifier(Classifier{}) }
+fn (_ &Buffer) scope_override(_ movement.Point) ?string { return none }
+fn (_ &Buffer) bracket_ranges(_ movement.ByteRange) []movement.BracketPair { return []movement.BracketPair{} }
+fn (_ &Buffer) excerpt_containing(_ movement.PointRange) ?movement.ExcerptRange { return none }
+fn (_ &Buffer) excerpt_before(_ movement.Anchor) ?movement.ExcerptRange { return none }
+fn (mut _ Buffer) drop() {}
+struct Classifier implements Owned, Drop {}
+fn (_ &Classifier) kind(_ rune) movement.CharKind { return .word }
+fn (_ &Classifier) is_whitespace(_ rune) bool { return false }
+fn (_ &Classifier) is_punctuation(_ rune) bool { return false }
+fn (_ &Classifier) is_word(_ rune) bool { return true }
+fn (mut _ Classifier) drop() {}
+fn escape() &string {
+	buffer := movement.buffer_snapshot('borrowed'.to_owned(),Buffer{}) or { panic(err) }
+	return buffer.text()
+}
+fn main() { println(*escape()) }

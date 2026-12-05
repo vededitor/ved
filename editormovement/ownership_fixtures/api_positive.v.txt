@@ -1,0 +1,25 @@
+module main
+import editormovement
+struct Native implements Owned, Drop {}
+fn (_ &Native) identity() u64 { return 17 }
+fn (mut _ Native) drop() {}
+struct Classifier implements Owned, Drop {}
+fn (_ &Classifier) kind(ch rune) editormovement.CharKind {
+	if ch == ` ` { return .whitespace }
+	return .word
+}
+fn (_ &Classifier) is_whitespace(ch rune) bool { return ch == ` ` }
+fn (_ &Classifier) is_punctuation(_ rune) bool { return false }
+fn (_ &Classifier) is_word(_ rune) bool { return true }
+fn (mut _ Classifier) drop() {}
+fn consume(owner editormovement.NativeOwner) u64 { return owner.identity() }
+fn main() {
+	owner := editormovement.native_owner(Native{})
+	assert consume(owner.clone()) == 17
+	assert owner.strong_count() == 1
+	classifier := editormovement.char_classifier(Classifier{})
+	assert editormovement.is_subword_start(`é`, `A`, &classifier)
+	assert editormovement.is_subword_end(`a`, `-`, &classifier)
+	assert !editormovement.is_subword_boundary_end(`a`, `b`, &classifier)
+	assert consume(owner) == 17
+}

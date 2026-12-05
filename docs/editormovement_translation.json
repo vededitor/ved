@@ -1,0 +1,829 @@
+{
+  "rank": 225,
+  "module": "editormovement",
+  "source_path": "crates/editor/src/movement.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "577bb9c3abf87961c535479b2804ad757047b490",
+  "production_ranges": [
+    [
+      1,
+      1022
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 39,
+      "rust": "left",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "left"
+      ]
+    },
+    {
+      "source_line": 51,
+      "rust": "saturating_left",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "saturating_left"
+      ]
+    },
+    {
+      "source_line": 66,
+      "rust": "right",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "right"
+      ]
+    },
+    {
+      "source_line": 78,
+      "rust": "saturating_right",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "saturating_right"
+      ]
+    },
+    {
+      "source_line": 84,
+      "rust": "up",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "up"
+      ]
+    },
+    {
+      "source_line": 102,
+      "rust": "down",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "down"
+      ]
+    },
+    {
+      "source_line": 119,
+      "rust": "up_by_rows",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "up_by_rows"
+      ]
+    },
+    {
+      "source_line": 157,
+      "rust": "down_by_rows",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "down_by_rows"
+      ]
+    },
+    {
+      "source_line": 197,
+      "rust": "line_beginning",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "line_beginning"
+      ]
+    },
+    {
+      "source_line": 206,
+      "rust": "indented_line_beginning",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "indented_line_beginning"
+      ]
+    },
+    {
+      "source_line": 238,
+      "rust": "line_end",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "line_end"
+      ]
+    },
+    {
+      "source_line": 256,
+      "rust": "previous_word_start",
+      "file": "editormovement/words.v",
+      "symbols": [
+        "previous_word_start"
+      ]
+    },
+    {
+      "source_line": 284,
+      "rust": "previous_word_start_or_newline",
+      "file": "editormovement/words.v",
+      "symbols": [
+        "previous_word_start_or_newline"
+      ]
+    },
+    {
+      "source_line": 299,
+      "rust": "adjust_greedy_deletion",
+      "file": "editormovement/words.v",
+      "symbols": [
+        "adjust_greedy_deletion"
+      ]
+    },
+    {
+      "source_line": 400,
+      "rust": "previous_subword_start",
+      "file": "editormovement/words.v",
+      "symbols": [
+        "previous_subword_start"
+      ]
+    },
+    {
+      "source_line": 412,
+      "rust": "previous_subword_start_or_newline",
+      "file": "editormovement/words.v",
+      "symbols": [
+        "previous_subword_start_or_newline"
+      ]
+    },
+    {
+      "source_line": 424,
+      "rust": "is_subword_start",
+      "file": "editormovement/words.v",
+      "symbols": [
+        "is_subword_start"
+      ]
+    },
+    {
+      "source_line": 435,
+      "rust": "next_word_end",
+      "file": "editormovement/words.v",
+      "symbols": [
+        "next_word_end"
+      ]
+    },
+    {
+      "source_line": 462,
+      "rust": "next_word_end_or_newline",
+      "file": "editormovement/words.v",
+      "symbols": [
+        "next_word_end_or_newline"
+      ]
+    },
+    {
+      "source_line": 481,
+      "rust": "next_subword_end",
+      "file": "editormovement/words.v",
+      "symbols": [
+        "next_subword_end"
+      ]
+    },
+    {
+      "source_line": 493,
+      "rust": "next_subword_end_or_newline",
+      "file": "editormovement/words.v",
+      "symbols": [
+        "next_subword_end_or_newline"
+      ]
+    },
+    {
+      "source_line": 510,
+      "rust": "is_subword_end",
+      "file": "editormovement/words.v",
+      "symbols": [
+        "is_subword_end"
+      ]
+    },
+    {
+      "source_line": 518,
+      "rust": "is_subword_boundary_end",
+      "file": "editormovement/words.v",
+      "symbols": [
+        "is_subword_boundary_end"
+      ]
+    },
+    {
+      "source_line": 527,
+      "rust": "start_of_paragraph",
+      "file": "editormovement/paragraphs.v",
+      "symbols": [
+        "start_of_paragraph"
+      ]
+    },
+    {
+      "source_line": 556,
+      "rust": "end_of_paragraph",
+      "file": "editormovement/paragraphs.v",
+      "symbols": [
+        "end_of_paragraph"
+      ]
+    },
+    {
+      "source_line": 593,
+      "rust": "is_comment_paragraph_line",
+      "file": "editormovement/paragraphs.v",
+      "symbols": [
+        "is_comment_paragraph_line"
+      ]
+    },
+    {
+      "source_line": 628,
+      "rust": "comment_paragraph",
+      "file": "editormovement/paragraphs.v",
+      "symbols": [
+        "comment_paragraph"
+      ]
+    },
+    {
+      "source_line": 676,
+      "rust": "start_of_excerpt",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "start_of_excerpt"
+      ]
+    },
+    {
+      "source_line": 712,
+      "rust": "end_of_excerpt",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "end_of_excerpt"
+      ]
+    },
+    {
+      "source_line": 763,
+      "rust": "find_preceding_boundary_point",
+      "file": "editormovement/boundaries.v",
+      "symbols": [
+        "find_preceding_boundary_point"
+      ]
+    },
+    {
+      "source_line": 793,
+      "rust": "find_preceding_boundary_display_point",
+      "file": "editormovement/boundaries.v",
+      "symbols": [
+        "find_preceding_boundary_display_point"
+      ]
+    },
+    {
+      "source_line": 813,
+      "rust": "find_boundary_point",
+      "file": "editormovement/boundaries.v",
+      "symbols": [
+        "find_boundary_point"
+      ]
+    },
+    {
+      "source_line": 846,
+      "rust": "find_preceding_boundary_trail",
+      "file": "editormovement/boundaries.v",
+      "symbols": [
+        "find_preceding_boundary_trail"
+      ]
+    },
+    {
+      "source_line": 894,
+      "rust": "find_boundary_trail",
+      "file": "editormovement/boundaries.v",
+      "symbols": [
+        "find_boundary_trail"
+      ]
+    },
+    {
+      "source_line": 943,
+      "rust": "find_boundary",
+      "file": "editormovement/boundaries.v",
+      "symbols": [
+        "find_boundary"
+      ]
+    },
+    {
+      "source_line": 952,
+      "rust": "find_boundary_exclusive",
+      "file": "editormovement/boundaries.v",
+      "symbols": [
+        "find_boundary_exclusive"
+      ]
+    },
+    {
+      "source_line": 964,
+      "rust": "chars_after",
+      "file": "editormovement/types.v",
+      "symbols": [
+        "chars_after"
+      ]
+    },
+    {
+      "source_line": 978,
+      "rust": "chars_before",
+      "file": "editormovement/types.v",
+      "symbols": [
+        "chars_before"
+      ]
+    },
+    {
+      "source_line": 997,
+      "rust": "split_display_range_by_lines",
+      "file": "editormovement/positions.v",
+      "symbols": [
+        "split_display_range_by_lines"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Movement module contains helper functions for calculating intended position"
+    },
+    {
+      "source_line": 2,
+      "text": "//! in editor given a given motion (e.g. it handles converting a \"move left\" command into coordinates in editor). It is exposed mostly for use by vim crate."
+    },
+    {
+      "source_line": 17,
+      "text": "/// Defines search strategy for items in `movement` module."
+    },
+    {
+      "source_line": 18,
+      "text": "/// `FindRange::SingeLine` only looks for a match on a single line at a time, whereas"
+    },
+    {
+      "source_line": 19,
+      "text": "/// `FindRange::MultiLine` keeps going until the end of a string."
+    },
+    {
+      "source_line": 26,
+      "text": "/// TextLayoutDetails encompasses everything we need to move vertically"
+    },
+    {
+      "source_line": 27,
+      "text": "/// taking into account variable width characters."
+    },
+    {
+      "source_line": 37,
+      "text": "/// Returns a column to the left of the current point, wrapping"
+    },
+    {
+      "source_line": 38,
+      "text": "/// to the previous line if that point is at the start of line."
+    },
+    {
+      "source_line": 49,
+      "text": "/// Returns a column to the left of the current point, doing nothing if"
+    },
+    {
+      "source_line": 50,
+      "text": "/// that point is already at the start of line."
+    },
+    {
+      "source_line": 55,
+      "text": "// If the current sofr_wrap mode is used, the column corresponding to the display is 0,"
+    },
+    {
+      "source_line": 56,
+      "text": "//  which does not necessarily mean that the actual beginning of a paragraph"
+    },
+    {
+      "source_line": 64,
+      "text": "/// Returns a column to the right of the current point, wrapping"
+    },
+    {
+      "source_line": 65,
+      "text": "/// to the next line if that point is at the end of line."
+    },
+    {
+      "source_line": 76,
+      "text": "/// Returns a column to the right of the current point, not performing any wrapping"
+    },
+    {
+      "source_line": 77,
+      "text": "/// if that point is already at the end of line."
+    },
+    {
+      "source_line": 83,
+      "text": "/// Returns a display point for the preceding displayed line (which might be a soft-wrapped line)."
+    },
+    {
+      "source_line": 101,
+      "text": "/// Returns a display point for the next displayed line (which might be a soft-wrapped line)."
+    },
+    {
+      "source_line": 192,
+      "text": "/// Returns a position of the start of line."
+    },
+    {
+      "source_line": 193,
+      "text": "///"
+    },
+    {
+      "source_line": 194,
+      "text": "/// It's always going to be the start of a logical line."
+    },
+    {
+      "source_line": 195,
+      "text": "/// If you want to stop at last indented position or soft boundaries,"
+    },
+    {
+      "source_line": 196,
+      "text": "/// use [`indented_line_beginning`] instead."
+    },
+    {
+      "source_line": 201,
+      "text": "/// Returns the last indented position or the start of a given line."
+    },
+    {
+      "source_line": 202,
+      "text": "///"
+    },
+    {
+      "source_line": 203,
+      "text": "/// If `stop_at_soft_boundaries` is true, the returned [`DisplayPoint`] is that of a"
+    },
+    {
+      "source_line": 204,
+      "text": "/// displayed line (e.g. if there's soft wrap it's gonna be returned),"
+    },
+    {
+      "source_line": 205,
+      "text": "/// otherwise it's always going to be a start of a logical line."
+    },
+    {
+      "source_line": 233,
+      "text": "/// Returns a position of the end of line."
+    },
+    {
+      "source_line": 234,
+      "text": "///"
+    },
+    {
+      "source_line": 235,
+      "text": "/// If `stop_at_soft_boundaries` is true, the returned position is that of the"
+    },
+    {
+      "source_line": 236,
+      "text": "/// displayed line (e.g. it could actually be in the middle of a text line if that line is soft-wrapped)."
+    },
+    {
+      "source_line": 237,
+      "text": "/// Otherwise it's always going to be the end of a logical line."
+    },
+    {
+      "source_line": 254,
+      "text": "/// Returns a position of the previous word boundary, where a word character is defined as either"
+    },
+    {
+      "source_line": 255,
+      "text": "/// uppercase letter, lowercase letter, '_' character or language-specific word character (like '-' in CSS)."
+    },
+    {
+      "source_line": 282,
+      "text": "/// Returns a position of the previous word boundary, where a word character is defined as either"
+    },
+    {
+      "source_line": 283,
+      "text": "/// uppercase letter, lowercase letter, '_' character, language-specific word character (like '-' in CSS) or newline."
+    },
+    {
+      "source_line": 295,
+      "text": "/// Text movements are too greedy, making deletions too greedy too."
+    },
+    {
+      "source_line": 296,
+      "text": "/// Makes deletions more ergonomic by potentially reducing the deletion range based on its text contents:"
+    },
+    {
+      "source_line": 297,
+      "text": "/// * whitespace sequences with length >= 2 stop the deletion after removal (despite movement jumping over the word behind the whitespaces)"
+    },
+    {
+      "source_line": 298,
+      "text": "/// * brackets stop the deletion after removal (despite movement currently not accounting for these and jumping over)"
+    },
+    {
+      "source_line": 397,
+      "text": "/// Returns a position of the previous subword boundary, where a subword is defined as a run of"
+    },
+    {
+      "source_line": 398,
+      "text": "/// word characters of the same \"subkind\" - where subcharacter kinds are '_' character,"
+    },
+    {
+      "source_line": 399,
+      "text": "/// lowerspace characters and uppercase characters."
+    },
+    {
+      "source_line": 409,
+      "text": "/// Returns a position of the previous subword boundary, where a subword is defined as a run of"
+    },
+    {
+      "source_line": 410,
+      "text": "/// word characters of the same \"subkind\" - where subcharacter kinds are '_' character,"
+    },
+    {
+      "source_line": 411,
+      "text": "/// lowerspace characters and uppercase characters or newline."
+    },
+    {
+      "source_line": 433,
+      "text": "/// Returns a position of the next word boundary, where a word character is defined as either"
+    },
+    {
+      "source_line": 434,
+      "text": "/// uppercase letter, lowercase letter, '_' character or language-specific word character (like '-' in CSS)."
+    },
+    {
+      "source_line": 460,
+      "text": "/// Returns a position of the next word boundary, where a word character is defined as either"
+    },
+    {
+      "source_line": 461,
+      "text": "/// uppercase letter, lowercase letter, '_' character, language-specific word character (like '-' in CSS) or newline."
+    },
+    {
+      "source_line": 478,
+      "text": "/// Returns a position of the next subword boundary, where a subword is defined as a run of"
+    },
+    {
+      "source_line": 479,
+      "text": "/// word characters of the same \"subkind\" - where subcharacter kinds are '_' character,"
+    },
+    {
+      "source_line": 480,
+      "text": "/// lowerspace characters and uppercase characters."
+    },
+    {
+      "source_line": 490,
+      "text": "/// Returns a position of the next subword boundary, where a subword is defined as a run of"
+    },
+    {
+      "source_line": 491,
+      "text": "/// word characters of the same \"subkind\" - where subcharacter kinds are '_' character,"
+    },
+    {
+      "source_line": 492,
+      "text": "/// lowerspace characters and uppercase characters or newline."
+    },
+    {
+      "source_line": 516,
+      "text": "/// Returns true if the transition from `left` to `right` is a subword boundary,"
+    },
+    {
+      "source_line": 517,
+      "text": "/// such as case changes, underscores, or dashes. Does not include word boundaries like whitespace."
+    },
+    {
+      "source_line": 525,
+      "text": "/// Returns a position of the start of the current paragraph, where a paragraph"
+    },
+    {
+      "source_line": 526,
+      "text": "/// is defined as a run of non-blank lines."
+    },
+    {
+      "source_line": 554,
+      "text": "/// Returns a position of the end of the current paragraph, where a paragraph"
+    },
+    {
+      "source_line": 555,
+      "text": "/// is defined as a run of non-blank lines."
+    },
+    {
+      "source_line": 583,
+      "text": "/// Returns whether `row` is part of a comment paragraph: a line whose first"
+    },
+    {
+      "source_line": 584,
+      "text": "/// non-whitespace character lies within a comment scope and which contains at"
+    },
+    {
+      "source_line": 585,
+      "text": "/// least one alphanumeric character."
+    },
+    {
+      "source_line": 586,
+      "text": "///"
+    },
+    {
+      "source_line": 587,
+      "text": "/// This intentionally excludes:"
+    },
+    {
+      "source_line": 588,
+      "text": "/// - blank lines and code lines,"
+    },
+    {
+      "source_line": 589,
+      "text": "/// - end-of-line comments preceded by code (the first non-whitespace character"
+    },
+    {
+      "source_line": 590,
+      "text": "///   is then code, not a comment),"
+    },
+    {
+      "source_line": 591,
+      "text": "/// - \"blank\"/divider comment lines such as a bare `//` or `// -----` (no"
+    },
+    {
+      "source_line": 592,
+      "text": "///   alphanumeric content), which act as paragraph separators."
+    },
+    {
+      "source_line": 616,
+      "text": "/// Returns the position of the first non-whitespace character of the next or"
+    },
+    {
+      "source_line": 617,
+      "text": "/// previous comment paragraph, relative to `from`."
+    },
+    {
+      "source_line": 618,
+      "text": "///"
+    },
+    {
+      "source_line": 619,
+      "text": "/// A comment paragraph is a run of consecutive comment lines (see"
+    },
+    {
+      "source_line": 620,
+      "text": "/// [`is_comment_paragraph_line`]); paragraphs are separated by blank lines, code"
+    },
+    {
+      "source_line": 621,
+      "text": "/// lines, and blank/divider comment lines. If no such paragraph exists in the"
+    },
+    {
+      "source_line": 622,
+      "text": "/// requested direction, `from` is returned unchanged."
+    },
+    {
+      "source_line": 623,
+      "text": "///"
+    },
+    {
+      "source_line": 624,
+      "text": "/// Both directions always move to a *different* paragraph than the one the"
+    },
+    {
+      "source_line": 625,
+      "text": "/// caret is in: when the caret is inside a comment paragraph, the entire"
+    },
+    {
+      "source_line": 626,
+      "text": "/// current paragraph is skipped, so `Prev` lands on the previous paragraph's"
+    },
+    {
+      "source_line": 627,
+      "text": "/// start rather than the current paragraph's own start."
+    },
+    {
+      "source_line": 650,
+      "text": "// If the caret is within a comment paragraph, skip over the whole"
+    },
+    {
+      "source_line": 651,
+      "text": "// current paragraph so we land on the *previous* paragraph rather"
+    },
+    {
+      "source_line": 652,
+      "text": "// than stopping at the current paragraph's own start."
+    },
+    {
+      "source_line": 759,
+      "text": "/// Scans for a boundary preceding the given start point `from` until a boundary is found,"
+    },
+    {
+      "source_line": 760,
+      "text": "/// indicated by the given predicate returning true."
+    },
+    {
+      "source_line": 761,
+      "text": "/// The predicate is called with the character to the left and right of the candidate boundary location."
+    },
+    {
+      "source_line": 762,
+      "text": "/// If FindRange::SingleLine is specified and no boundary is found before the start of the current line, the start of the current line will be returned."
+    },
+    {
+      "source_line": 789,
+      "text": "/// Scans for a boundary preceding the given start point `from` until a boundary is found,"
+    },
+    {
+      "source_line": 790,
+      "text": "/// indicated by the given predicate returning true."
+    },
+    {
+      "source_line": 791,
+      "text": "/// The predicate is called with the character to the left and right of the candidate boundary location."
+    },
+    {
+      "source_line": 792,
+      "text": "/// If FindRange::SingleLine is specified and no boundary is found before the start of the current line, the start of the current line will be returned."
+    },
+    {
+      "source_line": 808,
+      "text": "/// Scans for a boundary following the given start point until a boundary is found, indicated by the"
+    },
+    {
+      "source_line": 809,
+      "text": "/// given predicate returning true. The predicate is called with the character to the left and right"
+    },
+    {
+      "source_line": 810,
+      "text": "/// of the candidate boundary location, and will be called with `\\n` characters indicating the start"
+    },
+    {
+      "source_line": 811,
+      "text": "/// or end of a line. The function supports optionally returning the point just before the boundary"
+    },
+    {
+      "source_line": 812,
+      "text": "/// is found via return_point_before_boundary."
+    },
+    {
+      "source_line": 857,
+      "text": "// Skip newlines"
+    },
+    {
+      "source_line": 868,
+      "text": "// Find the boundary"
+    },
+    {
+      "source_line": 893,
+      "text": "/// Finds the location of a boundary"
+    },
+    {
+      "source_line": 905,
+      "text": "// Skip newlines"
+    },
+    {
+      "source_line": 916,
+      "text": "// Find the boundary"
+    },
+    {
+      "source_line": 961,
+      "text": "/// Returns an iterator over the characters following a given offset in the [`DisplaySnapshot`]."
+    },
+    {
+      "source_line": 962,
+      "text": "/// The returned value also contains a range of the start/end of a returned character in"
+    },
+    {
+      "source_line": 963,
+      "text": "/// the [`DisplaySnapshot`]. The offsets are relative to the start of a buffer."
+    },
+    {
+      "source_line": 975,
+      "text": "/// Returns a reverse iterator over the characters following a given offset in the [`DisplaySnapshot`]."
+    },
+    {
+      "source_line": 976,
+      "text": "/// The returned value also contains a range of the start/end of a returned character in"
+    },
+    {
+      "source_line": 977,
+      "text": "/// the [`DisplaySnapshot`]. The offsets are relative to the start of a buffer."
+    },
+    {
+      "source_line": 991,
+      "text": "/// Returns a list of lines (represented as a [`DisplayPoint`] range) contained"
+    },
+    {
+      "source_line": 992,
+      "text": "/// within a passed range."
+    },
+    {
+      "source_line": 993,
+      "text": "///"
+    },
+    {
+      "source_line": 994,
+      "text": "/// The line ranges are **always* going to be in bounds of a requested range, which means that"
+    },
+    {
+      "source_line": 995,
+      "text": "/// the first and the last lines might not necessarily represent the"
+    },
+    {
+      "source_line": 996,
+      "text": "/// full range of a logical line (as their `.start`/`.end` values are clipped to those of a passed in range)."
+    },
+    {
+      "source_line": 1004,
+      "text": "// Loop over all the covered rows until the one containing the range end"
+    },
+    {
+      "source_line": 1017,
+      "text": "// Add the final range from the start of the last end to the original range end."
+    }
+  ],
+  "validation": {
+    "compiler_version": "V 0.5.2 1bb7dc1",
+    "compiler_revision": "1bb7dc1e0159a18ec032dca0f11efe6f75504382",
+    "compiler_source_unmodified": true,
+    "production_flags": [
+      "-ownership",
+      "-gc none",
+      "-no-skip-unused"
+    ],
+    "behavior_groups": 10,
+    "negative_ownership_fixtures": 2,
+    "positive_ownership_fixtures": 1,
+    "receipt": "build/top400_batch6/editormovement/validation.json",
+    "passed": true
+  }
+}

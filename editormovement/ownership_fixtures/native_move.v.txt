@@ -1,0 +1,12 @@
+// expect-error: use of moved value
+module main
+import editormovement
+struct Native implements Owned, Drop {}
+fn (_ &Native) identity() u64 { return 17 }
+fn (mut _ Native) drop() {}
+fn consume(value editormovement.NativeOwner) u64 { return value.identity() }
+fn main() {
+	owner := editormovement.native_owner(Native{})
+	assert consume(owner) == 17
+	assert consume(owner) == 17
+}
