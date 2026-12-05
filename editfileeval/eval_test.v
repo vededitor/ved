@@ -382,6 +382,8 @@ fn test_line_helpers_follow_rust_crlf_and_final_terminator_rules() {
 	assert lines(&input, 8, 9) == ''
 	last := 'standalone\r'
 	assert lines(&last, 0, 1) == 'standalone\r'
+	unicode := '\u2003\n\u00a0\u3000\nkept\n\u200b'
+	assert strip_empty_lines(&unicode) == 'kept\n\u200b'
 }
 
 fn test_setup_order_default_models_and_all_provider_authentication() {

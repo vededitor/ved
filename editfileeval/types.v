@@ -6,6 +6,9 @@ import editfiletool as edit
 import wasmhostv080 as api
 import sync.arc
 
+// Rust str::trim follows Unicode White_Space, including non-ASCII separators.
+const eval_rust_whitespace = '\t\n\v\f\r \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000'
+
 pub enum Role {
 	system
 	user
@@ -330,7 +333,7 @@ pub fn lines(input &string, start int, end int) string {
 pub fn strip_empty_lines(text &string) string {
 	values := source_lines(text)
 	mut selected := []string{}
-	for value in values { if value.trim_space().len > 0 { selected << value } }
+	for value in values { if value.trim(eval_rust_whitespace).len > 0 { selected << value } }
 	return selected.join('\n')
 }
 

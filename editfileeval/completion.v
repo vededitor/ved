@@ -77,7 +77,7 @@ pub fn (mut task ExtractionTask) poll(mut host Host) api.NativePoll[edit.Input] 
 			.end {
 				task.done = true
 				task.streams = []
-				trimmed := task.streamed_text.trim_space()
+				trimmed := task.streamed_text.trim(eval_rust_whitespace)
 				text_suffix := if trimmed.len == 0 { '' } else { '\nStreamed text:\n${trimmed}' }
 				stop_suffix := if reason := task.stop_reason {
 					'\nStop reason: ${reason}'
