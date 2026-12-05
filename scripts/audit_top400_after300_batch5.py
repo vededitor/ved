@@ -12,6 +12,64 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION = '1ee5d079e0c70319134f3579db345be210b808bb'
 
 
+def declared_symbols(text):
+    """Read V declaration names without matching text in comments or strings."""
+    out, index = [], 0
+    while index < len(text):
+        if text.startswith('//', index):
+            end = text.find('\n', index)
+            index = len(text) if end < 0 else end
+        elif text.startswith('/*', index):
+            depth = 1
+            index += 2
+            while index < len(text) and depth:
+                if text.startswith('/*', index):
+                    depth += 1
+                    index += 2
+                elif text.startswith('*/', index):
+                    depth -= 1
+                    index += 2
+                else:
+                    if text[index] == '\n':
+                        out.append('\n')
+                    index += 1
+        elif text[index] in "\"'`":
+            quote = text[index]
+            previous = text[:index].rstrip()[-1:]
+            lifetime = re.match(r"'[A-Za-z_]\w*(?=\s)", text[index:]) if previous == '&' else (
+                re.match(r"'[A-Za-z_]\w*(?=\s*[,\]])", text[index:]) if previous in ['[', ','] else None)
+            if quote == "'" and lifetime:
+                out.append(lifetime.group(0))
+                index += len(lifetime.group(0))
+                continue
+            index += 1
+            while index < len(text):
+                if text[index] == '\\':
+                    index += 2
+                elif text[index] == quote:
+                    index += 1
+                    break
+                else:
+                    if text[index] == '\n':
+                        out.append('\n')
+                    index += 1
+            out.append(' ')
+        else:
+            out.append(text[index])
+            index += 1
+    code = ''.join(out)
+    symbols = set()
+    for match in re.finditer(r'^\s*(?:pub\s+)?fn\s+(?:\(([^)]*)\)\s*)?([A-Za-z_]\w*)(?=\[|\s*\()', code, re.M):
+        receiver, name = match.groups()
+        if receiver:
+            owner = re.search(r"(?:&(?:'\w+\s+)?)?([A-Za-z_]\w*)(?:\[[^]]*\])?\s*$", receiver)
+            assert owner, ('unrecognized receiver', receiver)
+            symbols.add(owner.group(1) + '.' + name)
+        else:
+            symbols.add(name)
+    return symbols
+
+
 def standalone_test(lines, source_line):
     index = source_line - 2
     while index >= 0 and not lines[index].strip():
@@ -31,6 +89,8 @@ def audit(source_root, selected):
         r'^\s*(\d+)\s+\d+\s+\d+\s+(\S+)$', (ROOT / 'top400.txt').read_text(), re.M)}
     rows = []
     assert len(manifest['modules']) == 10
+    for key in ['rank', 'module', 'source_path']:
+        assert len({row[key] for row in manifest['modules']}) == 10, ('duplicate selection', key)
     for row in manifest['modules']:
         module, rank = row['module'], row['rank']
         if selected and module not in selected:
@@ -45,6 +105,9 @@ def audit(source_root, selected):
         blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
         assert blob == spec['source_blob'] == row['source_blob'], (module, 'source identity')
         actual = inventory(source, True, True, True, True)
+        required_ranges = [[section['start_line'], section['end_line']]
+                           for section in actual['production_sections']]
+        assert spec['production_ranges'] == required_ranges, (module, 'incomplete production ranges')
         lines = raw.decode().splitlines()
         expected = {(f['source_line'], f['rust_name']) for f in actual['functions']
                     if not f['test_only'] and not standalone_test(lines, f['source_line'])}
@@ -58,11 +121,12 @@ def audit(source_root, selected):
             for target in [entry, *entry.get('additional_targets', [])]:
                 path = ROOT / target['file']
                 assert path.is_file() and not path.name.endswith('_test.v')
-                text = path.read_text()
+                assert path.suffix == '.v' and path.parent == ROOT / module, (module, 'target outside production module', path)
+                symbols = declared_symbols(path.read_text())
                 for symbol in target['symbols']:
-                    name = symbol.rsplit('.', 1)[-1]
-                    pattern = r'\bfn\s+(?:\([^)]*\)\s*)?' + re.escape(name) + r'(?:\[|\s*\()'
-                    assert re.search(pattern, text), (module, 'missing function', symbol)
+                    present = symbol in symbols or ('.' not in symbol and
+                              any(found.rsplit('.', 1)[-1] == symbol for found in symbols))
+                    assert present, (module, 'missing declaration or receiver', symbol)
         comments = {(c['line'], c['text']) for c in actual['comments'] if c['line'] in coverage}
         recorded = {(c['source_line'], c['text']) for c in spec['comments']}
         assert comments == recorded, (module, 'comment inventory', comments - recorded, recorded - comments)

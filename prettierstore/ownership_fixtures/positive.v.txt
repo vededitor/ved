@@ -1,0 +1,19 @@
+import prettierstore
+import sync.arc
+fn release(_ u64) {}
+fn shared_scope(counter arc.Atomic[int]) prettierstore.WeakEntity {
+ owner := prettierstore.new_entity(7, release, counter)
+ clone := owner.clone()
+ assert clone.id() == 7
+ return clone.downgrade()
+}
+fn main() {
+ counter := arc.new_atomic(0)
+ weak := shared_scope(counter.clone())
+ assert weak.upgrade() == none
+ assert counter.load() == 1
+ settings := prettierstore.LanguageSettings{formatters: [.auto], prettier_plugins: ['plugin']}
+ plugins := prettierstore.prettier_plugins_for_language(&settings) or { panic('missing plugins') }
+ assert *plugins.values() == ['plugin']
+ assert prettierstore.default_prettier().instance() == none
+}

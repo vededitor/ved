@@ -1,0 +1,237 @@
+{
+  "module": "prettierstore",
+  "rank": 361,
+  "source_path": "crates/project/src/prettier_store.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a5a32ff52b47078e57e6cc0c4850a9659e32ba01",
+  "production_ranges": [
+    [
+      1,
+      965
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl PrettierStore",
+      "source_line": 57,
+      "file": "prettierstore/store.v",
+      "symbols": [
+        "new_store"
+      ]
+    },
+    {
+      "rust": "remove_worktree",
+      "rust_owner": "impl PrettierStore",
+      "source_line": 76,
+      "file": "prettierstore/store.v",
+      "symbols": [
+        "PrettierStore.remove_worktree"
+      ],
+      "additional_targets": [
+        {
+          "file": "prettierstore/jobs.v",
+          "symbols": [
+            "RemovalJob.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "prettier_instance_for_buffer",
+      "rust_owner": "impl PrettierStore",
+      "source_line": 107,
+      "file": "prettierstore/selection.v",
+      "symbols": [
+        "PrettierStore.prettier_instance_for_buffer",
+        "SelectionTask.poll",
+        "SelectionTask.poll_orphaned"
+      ]
+    },
+    {
+      "rust": "prettier_ignore_for_buffer",
+      "rust_owner": "impl PrettierStore",
+      "source_line": 220,
+      "file": "prettierstore/selection.v",
+      "symbols": [
+        "PrettierStore.prettier_ignore_for_buffer",
+        "IgnoreTask.poll",
+        "IgnoreTask.poll_orphaned"
+      ]
+    },
+    {
+      "rust": "start_prettier",
+      "rust_owner": "impl PrettierStore",
+      "source_line": 278,
+      "file": "prettierstore/store.v",
+      "symbols": [
+        "start_prettier",
+        "PrettierTask.poll_result",
+        "StartObserver.completed",
+        "StartObserver.completed_orphaned"
+      ]
+    },
+    {
+      "rust": "start_default_prettier",
+      "rust_owner": "impl PrettierStore",
+      "source_line": 317,
+      "file": "prettierstore/selection.v",
+      "symbols": [
+        "start_default_prettier",
+        "DefaultStartTask.poll",
+        "DefaultStartTask.poll_orphaned"
+      ]
+    },
+    {
+      "rust": "register_new_prettier",
+      "rust_owner": "impl PrettierStore",
+      "source_line": 397,
+      "file": "prettierstore/store.v",
+      "symbols": [
+        "register_new_prettier"
+      ]
+    },
+    {
+      "rust": "update_prettier_settings",
+      "rust_owner": "impl PrettierStore",
+      "source_line": 455,
+      "file": "prettierstore/jobs.v",
+      "symbols": [
+        "PrettierStore.update_prettier_settings",
+        "CacheClearJob.poll"
+      ]
+    },
+    {
+      "rust": "install_default_prettier",
+      "rust_owner": "impl PrettierStore",
+      "source_line": 539,
+      "file": "prettierstore/jobs.v",
+      "symbols": [
+        "PrettierStore.install_default_prettier",
+        "InstallationJob.poll",
+        "InstallationJob.poll_orphaned"
+      ]
+    },
+    {
+      "rust": "prettier_plugins_for_language",
+      "rust_owner": "free",
+      "source_line": 701,
+      "file": "prettierstore/store.v",
+      "symbols": [
+        "prettier_plugins_for_language"
+      ],
+      "additional_targets": [
+        {
+          "file": "prettierstore/types.v",
+          "symbols": [
+            "PluginsView.values"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "format_with_prettier",
+      "rust_owner": "free",
+      "source_line": 711,
+      "file": "prettierstore/format.v",
+      "symbols": [
+        "format_with_prettier",
+        "FormatTask.poll",
+        "FormatTask.poll_orphaned"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for DefaultPrettier",
+      "source_line": 814,
+      "file": "prettierstore/store.v",
+      "symbols": [
+        "default_prettier"
+      ]
+    },
+    {
+      "rust": "instance",
+      "rust_owner": "impl DefaultPrettier",
+      "source_line": 827,
+      "file": "prettierstore/store.v",
+      "symbols": [
+        "DefaultPrettier.instance"
+      ],
+      "additional_targets": [
+        {
+          "file": "prettierstore/types.v",
+          "symbols": [
+            "InstanceView.value"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "prettier_task",
+      "rust_owner": "impl DefaultPrettier",
+      "source_line": 835,
+      "file": "prettierstore/selection.v",
+      "symbols": [
+        "DefaultPrettier.prettier_task",
+        "AcquisitionTask.poll"
+      ]
+    },
+    {
+      "rust": "prettier_task",
+      "rust_owner": "impl PrettierInstance",
+      "source_line": 853,
+      "file": "prettierstore/selection.v",
+      "symbols": [
+        "PrettierInstance.prettier_task"
+      ]
+    },
+    {
+      "rust": "server",
+      "rust_owner": "impl PrettierInstance",
+      "source_line": 898,
+      "file": "prettierstore/store.v",
+      "symbols": [
+        "PrettierInstance.server",
+        "ServerTask.poll"
+      ]
+    },
+    {
+      "rust": "install_prettier_packages",
+      "rust_owner": "free",
+      "source_line": 903,
+      "file": "prettierstore/filesystem.v",
+      "symbols": [
+        "install_prettier_packages",
+        "PackageTask.poll"
+      ]
+    },
+    {
+      "rust": "save_prettier_server_file",
+      "rust_owner": "free",
+      "source_line": 939,
+      "file": "prettierstore/filesystem.v",
+      "symbols": [
+        "save_prettier_server_file",
+        "SaveTask.poll"
+      ]
+    },
+    {
+      "rust": "should_write_prettier_server_file",
+      "rust_owner": "free",
+      "source_line": 956,
+      "file": "prettierstore/filesystem.v",
+      "symbols": [
+        "should_write_prettier_server_file",
+        "ShouldWriteTask.poll"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 659,
+      "text": "// Save the server file last, so the reinstall need could be determined by the absence of the file."
+    }
+  ],
+  "ownership": "Arc/Weak native resources and shared startup tasks; owned pollable continuations with orphaned-store entrypoints; native request Drop cancellation; lifetime-bound PluginsView and InstanceView with real owned reference-slot Drop; explicit scoped temporary release.",
+  "adapters": "docs/prettierstore_adapters.md"
+}

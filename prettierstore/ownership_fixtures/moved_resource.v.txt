@@ -1,0 +1,9 @@
+import prettierstore
+import sync.arc
+fn release(_ u64) {}
+fn consume(value prettierstore.Entity) { assert value.id() == 1 }
+fn main() {
+ owner := prettierstore.new_entity(1, release, arc.new_atomic(0))
+ consume(owner)
+ println(owner.id()) // expected: use of moved value
+}

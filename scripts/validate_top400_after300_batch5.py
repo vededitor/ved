@@ -57,8 +57,11 @@ def main():
     compiler = Path(configured).resolve()
     if compiler.name != 'v_ownership':
         raise SystemExit('Set V_COMPILER to the explicitly built upstream v_ownership executable. The regular v launcher delegates to a separate cached checker whose identity this report cannot establish.')
-    version = subprocess.check_output([str(compiler.parent / 'v'), 'version'], text=True, env=env).strip()
+    version = subprocess.check_output([str(compiler), 'version'], text=True, env=env).strip()
+    launcher_version = subprocess.check_output([str(compiler.parent / 'v'), 'version'], text=True, env=env).strip()
     revision = subprocess.check_output(['git', '-C', str(compiler.parent), 'rev-parse', 'HEAD'], text=True).strip()
+    assert version == launcher_version, 'ownership executable and launcher versions differ; rebuild both'
+    assert revision[:7] in version, 'compiler version does not identify the checked-out upstream revision'
     subprocess.run(['git', '-C', str(compiler.parent), 'diff', '--quiet'], check=True)
     subprocess.run(['git', '-C', str(compiler.parent), 'diff', '--cached', '--quiet'], check=True)
     selection = selection_identity()
@@ -75,7 +78,7 @@ def main():
     report = dict(status='in_progress', source_revision=source_audit['source_revision'],
                   validator_sha256=digest(__file__), execution_model='fresh_execution',
                   validation_input_fingerprints=input_fingerprints, selection_identity=selection,
-                  compiler=dict(version=version, revision=revision, upstream_modified=False,
+                  compiler=dict(version=version, launcher_version=launcher_version, revision=revision, upstream_modified=False,
                       entrypoint=compiler.name,
                       executable_sha256=hashlib.sha256(compiler.read_bytes()).hexdigest(),
                       ownership_executable_sha256=hashlib.sha256((compiler.parent / 'v_ownership').read_bytes()).hexdigest()),
@@ -127,6 +130,11 @@ def main():
 
     for source_row in rows:
         module = source_row['module']
+        tests = sorted((ROOT / module).glob('*_test.v'))
+        fixtures = sorted((ROOT / module / 'ownership_fixtures').glob('*.v.txt'))
+        assert tests, (module, 'at least one behavior file is required')
+        assert sum('positive' not in path.name for path in fixtures) >= 2, (module, 'at least two ownership rejections are required')
+        assert any('positive' in path.name for path in fixtures), (module, 'an imported positive ownership control is required')
         current = initial_sources[module]
         dependencies = {name: initial_sources[name] for name in dependency_names[module] if name != module}
         result = dict(source_row, production_compile='pending', tests=[], ownership_rejections=[],
@@ -136,7 +144,7 @@ def main():
         run([str(compiler), *FLAGS, '-shared', '-o', str(library), module], module + '_production')
         library.unlink()
         result['production_compile'] = 'passed'
-        for test in sorted((ROOT / module).glob('*_test.v')):
+        for test in tests:
             label = module + '_' + test.stem
             executable = build / label
             run([str(compiler), *FLAGS, '-o', str(executable), str(test)], label + '_compile')
@@ -145,6 +153,7 @@ def main():
             test_result = dict(file=str(test.relative_to(ROOT)),
                                behavior_groups=len(re.findall(r'^fn test_\w+\(', test.read_text(), re.M)),
                                compile='passed', run='passed')
+            assert test_result['behavior_groups'] > 0, (test, 'no behavior groups executed')
             if args.sanitizers:
                 sanitized = build / (label + '_sanitized')
                 run([str(compiler), *FLAGS, '-cflags', '-fsanitize=address,undefined -fno-omit-frame-pointer',
@@ -153,7 +162,7 @@ def main():
                 sanitized.unlink()
                 test_result['asan_ubsan'] = 'passed'
             result['tests'].append(test_result)
-        for fixture in sorted((ROOT / module / 'ownership_fixtures').glob('*.v.txt')):
+        for fixture in fixtures:
             label = module + '_' + fixture.name.removesuffix('.v.txt')
             code = fixture.read_text()
             target = build / (label + '.v')

@@ -1,0 +1,8 @@
+import prettierstore
+fn escape() &prettierstore.PrettierInstance {
+ mut value := prettierstore.default_prettier()
+ value.installed = true
+ view := value.instance() or { panic('missing instance') }
+ return view.value() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().attempt) }

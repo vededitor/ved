@@ -1,0 +1,6 @@
+import prettierstore
+fn escape['a]() prettierstore.PluginsView['a] {
+ settings := prettierstore.LanguageSettings{formatters: [.prettier], prettier_plugins: ['plugin']}
+ return prettierstore.prettier_plugins_for_language(&settings) or { panic('missing plugins') } // expected: cannot return a reference to local storage
+}
+fn main() { view := escape(); println(*view.values()) }
