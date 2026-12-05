@@ -1,0 +1,19 @@
+module main
+
+import webwindow
+
+fn release(_ u64) {}
+fn consume(handle webwindow.NativeHandle) { assert handle.id() == 7 }
+
+fn main() {
+    handle := webwindow.native_handle(7, release)
+    weak := handle.downgrade()
+    cloned := handle.clone()
+    assert handle.owner_count() == 2
+    consume(cloned)
+    assert handle.owner_count() == 1
+    assert handle.borrow().id == 7
+    consume(handle)
+    assert weak.upgrade() == none
+    assert webwindow.browser_window_controls().fullscreen
+}

@@ -1,0 +1,12 @@
+module main
+
+import webwindow
+
+fn release(_ u64) {}
+
+fn leak() &webwindow.NativeLease {
+    handle := webwindow.native_handle(7, release)
+    return handle.borrow() // expected: cannot return a reference to local storage
+}
+
+fn main() { println(leak().id) }

@@ -1,0 +1,1343 @@
+{
+  "module": "webwindow",
+  "rank": 371,
+  "status": "completed",
+  "source_path": "crates/gpui_web/src/window.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "dd5aba33982304cada3df4c808c68e10f720d40f",
+  "source_sha256": "a6fff7fec2774c6cfcc56d6f8d2e99456e05f829d95e4905e1bfcaea2e1214de",
+  "production_ranges": [
+    [
+      1,
+      1054
+    ]
+  ],
+  "license": "Apache-2.0",
+  "functions": [
+    {
+      "rust": "prepare_canvas",
+      "rust_owner": "impl WebWindow",
+      "source_line": 107,
+      "file": "webwindow/window.v",
+      "symbols": [
+        "prepare_canvas"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl WebWindow",
+      "source_line": 144,
+      "file": "webwindow/window.v",
+      "symbols": [
+        "new_window"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/types.v",
+          "symbols": [
+            "native_handle",
+            "native_callback",
+            "NativeLease.drop",
+            "WindowInner.drop",
+            "NativeHandle.drop",
+            "release_native_owner",
+            "native_handle_with_owners"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "create_resize_observer_closure",
+      "rust_owner": "impl WebWindow",
+      "source_line": 280,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "create_resize_observer_closure"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/window.v",
+          "symbols": [
+            "WindowRef.resize_observed",
+            "rust_u32"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "sample_viewport",
+      "rust_owner": "impl WebWindowInner",
+      "source_line": 400,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "WindowRef.sample_viewport"
+      ]
+    },
+    {
+      "rust": "notify_viewport_changed",
+      "rust_owner": "impl WebWindowInner",
+      "source_line": 414,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "WindowRef.notify_viewport_changed"
+      ]
+    },
+    {
+      "rust": "refresh_active_status",
+      "rust_owner": "impl WebWindowInner",
+      "source_line": 421,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "WindowRef.refresh_active_status"
+      ]
+    },
+    {
+      "rust": "with_callback",
+      "rust_owner": "impl WebWindowInner",
+      "source_line": 431,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "WindowRef.with_callback"
+      ]
+    },
+    {
+      "rust": "create_raf_closure",
+      "rust_owner": "impl WebWindowInner",
+      "source_line": 449,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "WindowRef.create_raf_closure",
+        "WindowRef.raf_fired",
+        "invoke_native_callback",
+        "WindowClosure.invoke",
+        "WindowClosure.invoke_on",
+        "invoke_upgraded"
+      ]
+    },
+    {
+      "rust": "wake_frame_loop",
+      "rust_owner": "impl WebWindowInner",
+      "source_line": 477,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "WindowRef.wake_frame_loop"
+      ]
+    },
+    {
+      "rust": "observe_canvas",
+      "rust_owner": "impl WebWindowInner",
+      "source_line": 488,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "WindowRef.observe_canvas"
+      ]
+    },
+    {
+      "rust": "watch_dpr_changes",
+      "rust_owner": "impl WebWindowInner",
+      "source_line": 499,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "WindowRef.watch_dpr_changes",
+        "WindowRef.dpr_changed"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/window.v",
+          "symbols": [
+            "display_number_f64"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "register_visibility_change",
+      "rust_owner": "impl WebWindowInner",
+      "source_line": 525,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "WindowRef.register_visibility_change",
+        "WindowRef.visibility_changed"
+      ]
+    },
+    {
+      "rust": "register_fullscreen_change",
+      "rust_owner": "impl WebWindowInner",
+      "source_line": 549,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "WindowRef.register_fullscreen_change",
+        "WindowRef.fullscreen_changed"
+      ]
+    },
+    {
+      "rust": "with_input_handler",
+      "rust_owner": "impl WebWindowInner",
+      "source_line": 569,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "WindowRef.with_input_handler",
+        "WindowRef.invoke_input_handler"
+      ]
+    },
+    {
+      "rust": "register_appearance_change",
+      "rust_owner": "impl WebWindowInner",
+      "source_line": 579,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "WindowRef.register_appearance_change"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for WebWindow",
+      "source_line": 600,
+      "file": "webwindow/window.v",
+      "symbols": [
+        "WebWindow.drop"
+      ]
+    },
+    {
+      "rust": "current_appearance",
+      "rust_owner": "free",
+      "source_line": 634,
+      "file": "webwindow/window.v",
+      "symbols": [
+        "current_appearance"
+      ]
+    },
+    {
+      "rust": "document_visibility",
+      "rust_owner": "free",
+      "source_line": 649,
+      "file": "webwindow/window.v",
+      "symbols": [
+        "document_visibility"
+      ]
+    },
+    {
+      "rust": "document_is_active",
+      "rust_owner": "free",
+      "source_line": 665,
+      "file": "webwindow/window.v",
+      "symbols": [
+        "document_is_active"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for MqlHandle",
+      "source_line": 679,
+      "file": "webwindow/callbacks.v",
+      "symbols": [
+        "MqlHandle.drop"
+      ]
+    },
+    {
+      "rust": "check_device_pixel_support",
+      "rust_owner": "free",
+      "source_line": 686,
+      "file": "webwindow/window.v",
+      "symbols": [
+        "check_device_pixel_support"
+      ]
+    },
+    {
+      "rust": "window_handle",
+      "rust_owner": "impl raw_window_handle::HasWindowHandle for WebWindow",
+      "source_line": 703,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.window_handle"
+      ]
+    },
+    {
+      "rust": "display_handle",
+      "rust_owner": "impl raw_window_handle::HasDisplayHandle for WebWindow",
+      "source_line": 714,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.display_handle"
+      ]
+    },
+    {
+      "rust": "bounds",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 722,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.bounds"
+      ]
+    },
+    {
+      "rust": "is_maximized",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 726,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.is_maximized"
+      ]
+    },
+    {
+      "rust": "window_bounds",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 730,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.window_bounds"
+      ]
+    },
+    {
+      "rust": "content_size",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 734,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.content_size"
+      ]
+    },
+    {
+      "rust": "resize",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 738,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.resize"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/window.v",
+          "symbols": [
+            "display_number_f32"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "scale_factor",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 749,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.scale_factor"
+      ]
+    },
+    {
+      "rust": "appearance",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 753,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.appearance"
+      ]
+    },
+    {
+      "rust": "display",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 757,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.display"
+      ]
+    },
+    {
+      "rust": "mouse_position",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 761,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.mouse_position"
+      ]
+    },
+    {
+      "rust": "modifiers",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 765,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.modifiers"
+      ]
+    },
+    {
+      "rust": "capslock",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 769,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.capslock"
+      ]
+    },
+    {
+      "rust": "set_input_handler",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 773,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.set_input_handler",
+        "WindowRef.set_input_handler"
+      ]
+    },
+    {
+      "rust": "take_input_handler",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 777,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.take_input_handler"
+      ]
+    },
+    {
+      "rust": "set_text_input_configuration",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 781,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.set_text_input_configuration"
+      ]
+    },
+    {
+      "rust": "show_soft_keyboard",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 785,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.show_soft_keyboard"
+      ]
+    },
+    {
+      "rust": "hide_soft_keyboard",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 789,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.hide_soft_keyboard",
+        "WindowRef.restore_keyboard_receiver",
+        "WindowRef.set_focus_status_suppressed"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "invoke_upgraded"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "visual_viewport_bounds",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 824,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.visual_viewport_bounds"
+      ]
+    },
+    {
+      "rust": "prepare_frame",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 828,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.prepare_frame"
+      ]
+    },
+    {
+      "rust": "on_visual_viewport_changed",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 832,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_visual_viewport_changed"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "WindowRef.set_callback"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "insets",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 836,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.insets"
+      ]
+    },
+    {
+      "rust": "text_input_state_changed",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 840,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.text_input_state_changed"
+      ]
+    },
+    {
+      "rust": "prompt",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 868,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.prompt"
+      ]
+    },
+    {
+      "rust": "activate",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 878,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.activate"
+      ]
+    },
+    {
+      "rust": "is_active",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 882,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.is_active"
+      ]
+    },
+    {
+      "rust": "visibility",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 886,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.visibility"
+      ]
+    },
+    {
+      "rust": "is_hovered",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 890,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.is_hovered"
+      ]
+    },
+    {
+      "rust": "background_appearance",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 894,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.background_appearance"
+      ]
+    },
+    {
+      "rust": "set_title",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 898,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.set_title"
+      ]
+    },
+    {
+      "rust": "set_background_appearance",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 905,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.set_background_appearance"
+      ]
+    },
+    {
+      "rust": "minimize",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 907,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.minimize"
+      ]
+    },
+    {
+      "rust": "zoom",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 911,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.zoom"
+      ]
+    },
+    {
+      "rust": "toggle_fullscreen",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 915,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.toggle_fullscreen"
+      ]
+    },
+    {
+      "rust": "is_fullscreen",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 930,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.is_fullscreen"
+      ]
+    },
+    {
+      "rust": "frame_waker",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 934,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.frame_waker"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "FrameWaker.wake",
+            "wake_upgraded"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_request_frame",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 947,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_request_frame"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "WindowRef.set_callback"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_input",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 951,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_input"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "WindowRef.set_callback"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_active_status_change",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 955,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_active_status_change"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "WindowRef.set_callback"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_visibility_change",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 959,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_visibility_change"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "WindowRef.set_callback"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_hover_status_change",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 963,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_hover_status_change"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "WindowRef.set_callback"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_resize",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 967,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_resize"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "WindowRef.set_callback"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_moved",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 971,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_moved"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "WindowRef.set_callback"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_display_changed",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 975,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_display_changed"
+      ]
+    },
+    {
+      "rust": "on_should_close",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 978,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_should_close"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "WindowRef.set_callback"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_close",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 982,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_close"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "WindowRef.set_callback"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_hit_test_window_control",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 986,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_hit_test_window_control"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "WindowRef.set_callback"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_appearance_changed",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 990,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.on_appearance_changed"
+      ],
+      "additional_targets": [
+        {
+          "file": "webwindow/callbacks.v",
+          "symbols": [
+            "WindowRef.set_callback"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "draw",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 994,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.draw",
+        "WindowRef.draw"
+      ]
+    },
+    {
+      "rust": "sprite_atlas",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 1012,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.sprite_atlas"
+      ]
+    },
+    {
+      "rust": "is_subpixel_rendering_supported",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 1016,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.is_subpixel_rendering_supported"
+      ]
+    },
+    {
+      "rust": "gpu_specs",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 1024,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.gpu_specs"
+      ]
+    },
+    {
+      "rust": "update_ime_position",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 1028,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.update_ime_position"
+      ]
+    },
+    {
+      "rust": "request_decorations",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 1030,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.request_decorations"
+      ]
+    },
+    {
+      "rust": "show_window_menu",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 1032,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.show_window_menu"
+      ]
+    },
+    {
+      "rust": "start_window_move",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 1034,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.start_window_move"
+      ]
+    },
+    {
+      "rust": "start_window_resize",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 1036,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.start_window_resize"
+      ]
+    },
+    {
+      "rust": "window_decorations",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 1038,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.window_decorations"
+      ]
+    },
+    {
+      "rust": "set_app_id",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 1042,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.set_app_id"
+      ]
+    },
+    {
+      "rust": "window_controls",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 1044,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.window_controls",
+        "browser_window_controls"
+      ]
+    },
+    {
+      "rust": "set_client_inset",
+      "rust_owner": "impl PlatformWindow for WebWindow",
+      "source_line": 1053,
+      "file": "webwindow/platform.v",
+      "symbols": [
+        "WebWindow.set_client_inset"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 70,
+      "file": "webwindow/types.v",
+      "text": "/// Set while the hidden input is refocused to show or hide the keyboard."
+    },
+    {
+      "source_line": 71,
+      "file": "webwindow/types.v",
+      "text": "/// That is a keyboard-visibility hint, not a real activity change;"
+    },
+    {
+      "source_line": 72,
+      "file": "webwindow/types.v",
+      "text": "/// letting the focus/blur listeners report it would re-enter GPUI"
+    },
+    {
+      "source_line": 73,
+      "file": "webwindow/types.v",
+      "text": "/// synchronously from inside an input dispatch, and a `RefCell`"
+    },
+    {
+      "source_line": 74,
+      "file": "webwindow/types.v",
+      "text": "/// double-borrow panic on wasm never unwinds, wedging the app."
+    },
+    {
+      "source_line": 76,
+      "file": "webwindow/types.v",
+      "text": "/// The visual viewport height when the current pointer gesture began."
+    },
+    {
+      "source_line": 77,
+      "file": "webwindow/types.v",
+      "text": "/// A mid-gesture change means the software keyboard opened or closed and"
+    },
+    {
+      "source_line": 78,
+      "file": "webwindow/types.v",
+      "text": "/// reflowed the layout, so the release position no longer refers to what"
+    },
+    {
+      "source_line": 79,
+      "file": "webwindow/types.v",
+      "text": "/// the user aimed at."
+    },
+    {
+      "source_line": 81,
+      "file": "webwindow/types.v",
+      "text": "/// A touch that may still resolve into a tap: its pointer id and starting"
+    },
+    {
+      "source_line": 82,
+      "file": "webwindow/types.v",
+      "text": "/// position, cleared once it travels beyond touch slop. Virtual keyboard"
+    },
+    {
+      "source_line": 83,
+      "file": "webwindow/types.v",
+      "text": "/// and IME focus may only change when a touch release completes a tap;"
+    },
+    {
+      "source_line": 84,
+      "file": "webwindow/types.v",
+      "text": "/// pans must leave them untouched, or scrolling over editable content"
+    },
+    {
+      "source_line": 85,
+      "file": "webwindow/types.v",
+      "text": "/// flickers the keyboard and drags the caret around."
+    },
+    {
+      "source_line": 304,
+      "file": "webwindow/window.v",
+      "text": "// Safari fallback: use contentRect (always CSS px)."
+    },
+    {
+      "source_line": 324,
+      "file": "webwindow/window.v",
+      "text": "// Skip rendering to a zero-size canvas (e.g. display:none)."
+    },
+    {
+      "source_line": 331,
+      "file": "webwindow/window.v",
+      "text": "// Still fire the callback so GPUI knows the window is gone."
+    },
+    {
+      "source_line": 343,
+      "file": "webwindow/window.v",
+      "text": "// Recompute the logical size from the clamped physical size so"
+    },
+    {
+      "source_line": 344,
+      "file": "webwindow/window.v",
+      "text": "// that scale_factor still maps GPUI's logical bounds exactly onto"
+    },
+    {
+      "source_line": 345,
+      "file": "webwindow/window.v",
+      "text": "// the surface; otherwise clamping would silently distort the"
+    },
+    {
+      "source_line": 346,
+      "file": "webwindow/window.v",
+      "text": "// effective scale."
+    },
+    {
+      "source_line": 380,
+      "file": "webwindow/window.v",
+      "text": "// ResizeObserver runs after layout but before the browser paints."
+    },
+    {
+      "source_line": 381,
+      "file": "webwindow/window.v",
+      "text": "// Render synchronously here so the newly resized CSS canvas is"
+    },
+    {
+      "source_line": 382,
+      "file": "webwindow/window.v",
+      "text": "// never presented with its previous backing image stretched into"
+    },
+    {
+      "source_line": 383,
+      "file": "webwindow/window.v",
+      "text": "// the new viewport dimensions."
+    },
+    {
+      "source_line": 431,
+      "file": "webwindow/callbacks.v",
+      "text": "/// Invokes a registered callback with take/call/restore semantics."
+    },
+    {
+      "source_line": 432,
+      "file": "webwindow/callbacks.v",
+      "text": "///"
+    },
+    {
+      "source_line": 433,
+      "file": "webwindow/callbacks.v",
+      "text": "/// The callback is removed from the slot for the duration of the call, so"
+    },
+    {
+      "source_line": 434,
+      "file": "webwindow/callbacks.v",
+      "text": "/// the `RefCell` is not borrowed while user code runs: a callback that"
+    },
+    {
+      "source_line": 435,
+      "file": "webwindow/callbacks.v",
+      "text": "/// re-enters the platform window (dispatching input, registering"
+    },
+    {
+      "source_line": 436,
+      "file": "webwindow/callbacks.v",
+      "text": "/// handlers) would otherwise panic with a `BorrowMutError`. A re-entrant"
+    },
+    {
+      "source_line": 437,
+      "file": "webwindow/callbacks.v",
+      "text": "/// invocation of the same callback finds the slot empty and is a no-op."
+    },
+    {
+      "source_line": 452,
+      "file": "webwindow/callbacks.v",
+      "text": "// The request that fired is no longer pending; clear it before"
+    },
+    {
+      "source_line": 453,
+      "file": "webwindow/callbacks.v",
+      "text": "// running the frame so wakeups issued while the frame executes"
+    },
+    {
+      "source_line": 454,
+      "file": "webwindow/callbacks.v",
+      "text": "// (e.g. views invalidated during draw) schedule the next request"
+    },
+    {
+      "source_line": 455,
+      "file": "webwindow/callbacks.v",
+      "text": "// instead of being swallowed."
+    },
+    {
+      "source_line": 549,
+      "file": "webwindow/callbacks.v",
+      "text": "/// Tracks `fullscreenchange` instead of toggling a local flag: the user"
+    },
+    {
+      "source_line": 550,
+      "file": "webwindow/callbacks.v",
+      "text": "/// can exit fullscreen with Esc, and `requestFullscreen` can be rejected,"
+    },
+    {
+      "source_line": 551,
+      "file": "webwindow/callbacks.v",
+      "text": "/// so the document is the only reliable source of truth."
+    },
+    {
+      "source_line": 601,
+      "file": "webwindow/window.v",
+      "text": "// Cancel the pending requestAnimationFrame callback before"
+    },
+    {
+      "source_line": 602,
+      "file": "webwindow/window.v",
+      "text": "// `_raf_closure` is freed, and disconnect the resize observer before"
+    },
+    {
+      "source_line": 603,
+      "file": "webwindow/window.v",
+      "text": "// `_resize_observer_closure` is freed; a late invocation of either"
+    },
+    {
+      "source_line": 604,
+      "file": "webwindow/window.v",
+      "text": "// would throw \"closure invoked after being dropped\"."
+    },
+    {
+      "source_line": 611,
+      "file": "webwindow/window.v",
+      "text": "// A frame waker that outlives this window must not re-schedule the"
+    },
+    {
+      "source_line": 612,
+      "file": "webwindow/window.v",
+      "text": "// freed closure; without a stored function, `wake_frame_loop` no-ops."
+    },
+    {
+      "source_line": 621,
+      "file": "webwindow/window.v",
+      "text": "// The DPR media-query closure captures an `Rc<WebWindowInner>` and is"
+    },
+    {
+      "source_line": 622,
+      "file": "webwindow/window.v",
+      "text": "// stored inside the inner itself, forming a reference cycle; take it"
+    },
+    {
+      "source_line": 623,
+      "file": "webwindow/window.v",
+      "text": "// out so the inner can actually be freed."
+    },
+    {
+      "source_line": 649,
+      "file": "webwindow/window.v",
+      "text": "/// The Page Visibility API: `hidden` when the tab is in the background or the"
+    },
+    {
+      "source_line": 650,
+      "file": "webwindow/window.v",
+      "text": "/// browser window is minimized. A missing document reads as visible."
+    },
+    {
+      "source_line": 686,
+      "file": "webwindow/window.v",
+      "text": "// Safari does not support `devicePixelContentBoxSize`, so detect whether it's available."
+    },
+    {
+      "source_line": 794,
+      "file": "webwindow/platform.v",
+      "text": "// Restart the browser input session without a software keyboard, but"
+    },
+    {
+      "source_line": 795,
+      "file": "webwindow/platform.v",
+      "text": "// keep receiving hardware keys that can move the caret back into an"
+    },
+    {
+      "source_line": 796,
+      "file": "webwindow/platform.v",
+      "text": "// editable region. GPUI focus, not this DOM element, owns their target."
+    },
+    {
+      "source_line": 800,
+      "file": "webwindow/platform.v",
+      "text": "// Chrome can coalesce a same-task blur/focus and leave the keyboard"
+    },
+    {
+      "source_line": 801,
+      "file": "webwindow/platform.v",
+      "text": "// visible. Restore the hardware-key receiver after this task instead."
+    },
+    {
+      "source_line": 841,
+      "file": "webwindow/platform.v",
+      "text": "// React to editability transitions, not each frame: manually dismissing"
+    },
+    {
+      "source_line": 842,
+      "file": "webwindow/platform.v",
+      "text": "// the keyboard must remain effective until another editing gesture."
+    },
+    {
+      "source_line": 843,
+      "file": "webwindow/platform.v",
+      "text": "// On desktop, the DOM input remains the keyboard event receiver even"
+    },
+    {
+      "source_line": 844,
+      "file": "webwindow/platform.v",
+      "text": "// when GPUI focuses a read-only surface. Blurring it would also disable"
+    },
+    {
+      "source_line": 845,
+      "file": "webwindow/platform.v",
+      "text": "// hardware shortcuts, unlike a native window."
+    },
+    {
+      "source_line": 920,
+      "file": "webwindow/platform.v",
+      "text": "// `is_fullscreen` is updated by the `fullscreenchange` listener once"
+    },
+    {
+      "source_line": 921,
+      "file": "webwindow/platform.v",
+      "text": "// the transition actually happens (or not, if the request fails)."
+    },
+    {
+      "source_line": 935,
+      "file": "webwindow/platform.v",
+      "text": "// Hold the inner window weakly: the waker is stored in the window's"
+    },
+    {
+      "source_line": 936,
+      "file": "webwindow/platform.v",
+      "text": "// invalidator, and `callbacks.request_frame` captures a clone of that"
+    },
+    {
+      "source_line": 937,
+      "file": "webwindow/platform.v",
+      "text": "// invalidator, so a strong reference here would form a cycle and leak"
+    },
+    {
+      "source_line": 938,
+      "file": "webwindow/platform.v",
+      "text": "// the window on close."
+    },
+    {
+      "source_line": 975,
+      "file": "webwindow/platform.v",
+      "text": "// The browser is the only display, and it never changes."
+    }
+  ],
+  "ownership": {
+    "native": "NativeHandle/NativeLease use real Arc/Weak with explicit destruction of native captures and nested resource owners. WindowRef translates Rc<WebWindowInner>; private shared locks translate RefCell/Cell access. Named Arc release and explicit consuming operation/configuration helpers ensure native destruction at opaque function-pointer borrowing boundaries.",
+    "callbacks": "Callback slots are taken before invocation and restored afterwards, preserving empty-slot reentrancy and replacement destruction. Browser callbacks own WindowClosure captures; weak callbacks/wakers upgrade into consuming helpers.",
+    "drop": "WebWindow cancels RAF, clears its stored function, disconnects observers, breaks the DPR self-cycle, removes DOM inputs, clears active-window state and marks lifecycle closed before releasing owning fields.",
+    "borrows": "WindowHandle and NativeHandle.borrow use explicit apostrophe lifetimes; borrowed raw/native views cannot outlive their owners."
+  },
+  "placeholders": [
+    {
+      "symbol": "Host",
+      "contract": "Stateless typed DOM/JS/WGPU/IME/sibling event entry points. Missing hooks panic. NativeHandle represents a leased native object; empty handles represent absent optional native objects. make_closure/listen and renderer construction must retain consumed captures/resources until native destruction. Error messages must preserve the original native JsValue Debug or anyhow alternate/full-chain formatting before returning IError.msg()."
+    }
+  ],
+  "adaptations": [
+    "Always-Some display and frame-waker results return owning NativeHandle/FrameWaker values directly.",
+    "Generic with_callback is specialized to its local result cases (unit, dispatch result, bool, optional window control area). Missing-module PlatformInputHandler generic operation results cross a typed owning NativeHandle result with an explicit present discriminator.",
+    "One-slot owning arrays represent optional native owners; callbacks are explicit typed capture values instead of raw V captured closures.",
+    "CSS and DPR floating-point numbers use shortest ordinary decimal text with trailing .0 removed to preserve Rust Display formatting.",
+    "Native Arc arrays are drained through an explicit named Arc.drop helper; direct generic drop_owned(array.pop()) emitted no payload drop on the validated compiler. Borrowed native Host calls have explicit owning cleanup at the source scope boundary.",
+    "Test-only native registries require -enable-globals. Production and combined import builds do not use that flag; ownership checking stays enabled."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "4399ee9ac51b7d200bcb90e54b2765259e325021",
+    "compiler_version": "V 0.5.3 4399ee9",
+    "behavior_groups": 21,
+    "ownership_negative_fixtures": 3,
+    "ownership_positive_controls": 1,
+    "receipt": "build/webwindow_validation.json",
+    "command": "V_COMPILER=$PWD/build/toolchain/v/v_ownership python3 scripts/validate_top400_after300_batch9.py ../zed-source --module webwindow --sanitizers --output build/webwindow_validation.json",
+    "production_compile": "passed",
+    "ownership": true,
+    "asan_ubsan": "passed",
+    "source_functions": 82,
+    "source_comment_tokens": 68,
+    "flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused",
+      "-enable-globals"
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "webwindow/ownership_fixtures/native_borrow_move.v.txt",
+        "line": 11,
+        "diagnostic": "cannot move `handle` because it is borrowed by `borrowed`"
+      },
+      {
+        "fixture": "webwindow/ownership_fixtures/native_escape.v.txt",
+        "line": 9,
+        "diagnostic": "cannot return a reference to local storage `handle`"
+      },
+      {
+        "fixture": "webwindow/ownership_fixtures/native_move.v.txt",
+        "line": 11,
+        "diagnostic": "use of moved value: `handle`; move occurs because `handle` has type `webwindow.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      }
+    ]
+  }
+}

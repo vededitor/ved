@@ -1,0 +1,13 @@
+module main
+
+import webwindow
+
+fn release(_ u64) {}
+fn consume(handle webwindow.NativeHandle) { assert handle.id() == 7 }
+
+fn main() {
+    handle := webwindow.native_handle(7, release)
+    borrowed := &handle
+    consume(handle) // expected: cannot move `handle` because it is borrowed
+    println(borrowed.id())
+}
