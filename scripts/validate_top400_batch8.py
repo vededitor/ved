@@ -104,13 +104,18 @@ def audit(row, revision):
             assert text.strip() in corpus, (module, "missing source comment", line)
     return {"functions": len(entries), "comments": len(comments), "source_blob": blob}
 
-def validate(row, revision, compiler):
+SANITIZER_FLAGS = ["-g", "-cflags", "-fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie",
+                   "-ldflags", "-fsanitize=address,undefined -no-pie"]
+
+def validate(row, revision, compiler, sanitizers=False):
     module = row["module"]
     out = OUT / module
     out.mkdir(parents=True, exist_ok=True)
     module_temp = out / "tmp"
     module_temp.mkdir(parents=True, exist_ok=True)
     environment = dict(os.environ, TMPDIR=str(module_temp))
+    sanitized_environment = dict(environment, ASAN_OPTIONS="detect_leaks=0:halt_on_error=1",
+                                 UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1")
     result = {"module": module, "rank": row["rank"], "passed": False, "checks": []}
     try:
         result["audit"] = audit(row, revision)
@@ -133,6 +138,16 @@ def validate(row, revision, compiler):
             if code == 0:
                 code, _ = run([executable], out / f"{test.stem}_run.log", environment)
             result["checks"].append({"name": test.name, "passed": code == 0})
+            if sanitizers and code == 0:
+                executable = out / (test.stem + "_sanitized")
+                code, _ = run(flags + SANITIZER_FLAGS + ["-o", executable, test],
+                              out / f"{test.stem}_sanitized_compile.log", sanitized_environment)
+                if code == 0:
+                    code, _ = run([executable], out / f"{test.stem}_sanitized_run.log", sanitized_environment)
+                result["checks"].append({"name": test.name + ":asan_ubsan", "passed": code == 0})
+                if code == 0:
+                    result["sanitized_behavior_groups"] = result.get("sanitized_behavior_groups", 0) + len(
+                        re.findall(r"(?m)^fn test_\w+\(", test.read_text()))
         fixtures = sorted((ROOT / module / "ownership_fixtures").glob("*.v.txt"))
         assert fixtures, (module, "missing ownership fixtures")
         result["positive_ownership_fixtures"] = sum(
@@ -156,6 +171,15 @@ def validate(row, revision, compiler):
                 # Match an actual error, never a marker echoed in source context.
                 passed = code != 0 and expected_error(output, expected[1])
             result["checks"].append({"name": fixture.name, "passed": passed})
+            if sanitizers and fixture.name.endswith("_positive.v.txt") and passed:
+                executable = source.with_name(source.stem + "_sanitized")
+                code, _ = run(flags + SANITIZER_FLAGS + ["-o", executable, source],
+                              out / f"{source.stem}_sanitized_compile.log", sanitized_environment)
+                if code == 0:
+                    code, _ = run([executable], out / f"{source.stem}_sanitized_run.log", sanitized_environment)
+                result["checks"].append({"name": fixture.name + ":asan_ubsan", "passed": code == 0})
+                if code == 0:
+                    result["sanitized_positive_ownership_fixtures"] = result.get("sanitized_positive_ownership_fixtures", 0) + 1
         result["passed"] = all(check["passed"] for check in result["checks"])
     except Exception as exc:
         result["error"] = repr(exc)
@@ -166,6 +190,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module", action="append", default=[])
     parser.add_argument("--require-complete", action="store_true")
+    parser.add_argument("--sanitizers", action="store_true",
+                        help="also run behavior tests, positive ownership controls and the combined executable under ASAN/UBSAN")
     parser.add_argument("--jobs", type=int, default=1,
                         help="independent module checks after serial compiler bootstrap (1-4)")
     args = parser.parse_args()
@@ -206,6 +232,8 @@ def main():
     report = {"compiler_version": version, "compiler_revision": revision,
               "compiler_source_unmodified": compiler_clean,
               "parallel_module_jobs": args.jobs,
+              "sanitizers": {"enabled": args.sanitizers, "leak_detection": False,
+                             "native_release_assertions_enabled": True},
               "source_revision": manifest["source_revision"],
               "modules": [], "pending": []}
     if not compiler_clean:
@@ -224,7 +252,7 @@ def main():
         selected.append(row)
 
     def validate_and_record(row):
-        module_result = validate(row, manifest["source_revision"], compiler)
+        module_result = validate(row, manifest["source_revision"], compiler, args.sanitizers)
         module_result["compiler_version"] = version
         module_result["compiler_revision"] = revision
         module_result["files_sha256"] = {
@@ -257,6 +285,16 @@ def main():
                               "native_adapters_invoked": False,
                               "passed": linked and code == 0}
         report["passed"] = report["passed"] and report["combined"]["passed"]
+        if args.sanitizers and report["combined"]["passed"]:
+            sanitized = combined / "smoke_sanitized"
+            sanitized_flags = flags[:-3] + SANITIZER_FLAGS + ["-o", sanitized, ROOT / "examples/top400_batch8"]
+            environment = dict(os.environ, ASAN_OPTIONS="detect_leaks=0:halt_on_error=1",
+                               UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1")
+            code, _ = run(sanitized_flags, combined / "sanitized_build.log", environment)
+            if code == 0:
+                code, _ = run([sanitized], combined / "sanitized_run.log", environment)
+            report["combined"]["asan_ubsan_passed"] = code == 0
+            report["passed"] = report["passed"] and code == 0
     report["totals"] = {
         "modules": len(report["modules"]),
         "production_functions": sum(m.get("audit", {}).get("functions", 0) for m in report["modules"]),
@@ -264,6 +302,8 @@ def main():
         "behavior_groups": sum(m.get("behavior_groups", 0) for m in report["modules"]),
         "negative_ownership_fixtures": sum(m.get("negative_ownership_fixtures", 0) for m in report["modules"]),
         "positive_ownership_fixtures": sum(m.get("positive_ownership_fixtures", 0) for m in report["modules"]),
+        "sanitized_behavior_groups": sum(m.get("sanitized_behavior_groups", 0) for m in report["modules"]),
+        "sanitized_positive_ownership_fixtures": sum(m.get("sanitized_positive_ownership_fixtures", 0) for m in report["modules"]),
     }
     (OUT / "validation.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2), flush=True)

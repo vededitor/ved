@@ -1,0 +1,9 @@
+import gpuitext
+import gpuistyle
+fn main() {
+	text := gpuitext.new_text(1, gpuistyle.shared_string('hello'.to_owned()))
+	assert text.text().len() == 5
+	assert text.id() == ?gpuitext.ElementId(1)
+	copy := text.clone()
+	assert copy.text().str() == 'hello'
+}

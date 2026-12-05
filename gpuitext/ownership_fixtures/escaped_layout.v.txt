@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+import gpuitext
+import gpuistyle
+fn leak['a]() &'a gpuitext.TextLayout {
+	text := gpuitext.new_styled_text(gpuistyle.shared_string('hello'.to_owned()))
+	return text.layout()
+}
+fn main() { println(leak().strong_count()) }

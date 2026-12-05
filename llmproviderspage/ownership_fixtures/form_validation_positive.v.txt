@@ -1,0 +1,10 @@
+module main
+import llmproviderspage
+fn main() {
+	values := llmproviderspage.LlmProviderFormValues{ provider_name: 'New'.to_owned(), api_url: 'url'.to_owned(), api_key: 'key'.to_owned(), models: [llmproviderspage.ModelValues{ name: 'model'.to_owned(), max_tokens: '100', max_output_tokens: '10', max_completion_tokens: '20' }] }
+	providers := []llmproviderspage.Provider{}
+	first := llmproviderspage.validate_llm_provider_form(&values, &providers) or { panic(err) }
+	second := llmproviderspage.validate_llm_provider_form(&values, &providers) or { panic(err) }
+	assert first.provider_name == second.provider_name
+	assert values.provider_name == 'New'
+}

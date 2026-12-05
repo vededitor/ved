@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import llmproviderspage
+fn release(_ u64) {}
+fn escape() &llmproviderspage.Resource {
+	owner := llmproviderspage.resource(1, release)
+	return owner.get()
+}
+fn main() {}

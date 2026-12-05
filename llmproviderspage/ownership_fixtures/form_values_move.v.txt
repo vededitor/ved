@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import llmproviderspage
+fn consume(values llmproviderspage.LlmProviderFormValues) { println(values.provider_name) }
+fn main() {
+	values := llmproviderspage.LlmProviderFormValues{ provider_name: 'Custom'.to_owned() }
+	consume(values)
+	consume(values)
+}
