@@ -1,0 +1,12 @@
+module main
+import breakpointstore
+fn main() {
+ text := 'owned'.to_owned()
+ value := breakpointstore.new_log(&text)
+ copy := value.clone()
+ assert value.message[0].str() == copy.message[0].str()
+ owner := breakpointstore.shared_text('path'.to_owned())
+ view := owner.text()
+ assert *view == 'path'
+ assert breakpointstore.BreakpointState.enabled.to_int() == 0
+}

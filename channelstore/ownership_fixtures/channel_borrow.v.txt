@@ -1,0 +1,9 @@
+module main
+import channelstore
+fn consume(channel channelstore.Channel) {}
+fn main() {
+ channel := channelstore.Channel{name: 'owned'.to_owned()}
+ borrowed := &channel
+ consume(channel) // expected: cannot move
+ println(borrowed.name)
+}

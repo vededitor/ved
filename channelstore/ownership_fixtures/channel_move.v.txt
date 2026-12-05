@@ -1,0 +1,8 @@
+module main
+import channelstore
+fn consume(channel channelstore.Channel) {}
+fn main() {
+ channel := channelstore.Channel{name: 'owned'.to_owned()}
+ consume(channel)
+ consume(channel) // expected: use of moved value
+}

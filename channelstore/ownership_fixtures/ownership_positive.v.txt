@@ -1,0 +1,15 @@
+module main
+import channelstore
+import sync.arc
+fn main() {
+ name := ' #name '.to_owned()
+ assert channelstore.slug(&name) == 'name'
+ assert name == ' #name '
+ channel := arc.new(channelstore.Channel{id: 2, parent_path: [u64(1)], name: name})
+ copy := channel.clone()
+ assert arc.ptr_eq(&channel, &copy)
+ assert copy.get().root_id() == 1
+ weak := channel.downgrade()
+ held := weak.upgrade() or { panic('unexpected expiration') }
+ assert held.get().id == 2
+}

@@ -1,0 +1,9 @@
+module main
+import evalcli
+import lsplogstore
+fn release_native(_ u64) {}
+fn escape() &lsplogstore.NativeLease {
+	model := evalcli.Model{provider: 'anthropic', id: 'claude', native_owner: lsplogstore.new_entity(1, release_native)}
+	return model.native() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().id) }

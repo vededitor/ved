@@ -1,0 +1,19 @@
+module main
+import evalcli
+import lsplogstore
+fn release_native(_ u64) {}
+fn main() {
+	model := evalcli.Model{provider: 'anthropic', id: 'claude', native_owner: lsplogstore.new_entity(1, release_native)}
+	other := model.clone()
+	assert model.native().id == other.native().id
+	termination := evalcli.new_termination()
+	listener := termination.clone()
+	termination.terminate()
+	assert listener.requested()
+	available := 'claude-sonnet-4-6-20260518'
+	selected := 'claude-sonnet-4-6-latest'
+	assert evalcli.anthropic_model_ids_match(&available, &selected)
+	args := ['--instruction', '--fix', '--timeout', '0']
+	parsed := evalcli.parse_args(&args)!
+	assert parsed.instruction? == '--fix' && parsed.timeout? == 0
+}

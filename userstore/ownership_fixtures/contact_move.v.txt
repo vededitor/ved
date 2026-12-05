@@ -1,0 +1,9 @@
+module main
+import userstore
+fn main() {
+	user := userstore.new_user(userstore.ProtoUser{id: 1, username: 'user'})
+	contact := userstore.own_contact(userstore.Contact{user: user})
+	moved := contact
+	println(contact.id()) // expected: use of moved value
+	println(moved.id())
+}

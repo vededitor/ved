@@ -118,10 +118,12 @@ fn test_root_creation_membership_and_commit() {
 }
 
 fn test_child_creation_appends_order_without_membership() {
-	mut h := ScriptHost{ responses: [Rows{ channels: [root_channel()] }, admin_rows(),
-		Rows{ maximum: 19 }, Rows{ channels: [child_channel()] }] }
+	mut h := ScriptHost{
+		responses: [Rows{ channels: [root_channel()] }, admin_rows(), Rows{ maximum: 19 },
+			Rows{ channels: [child_channel()] }]
+	}
 	name := 'child'
- result := create_channel_in_transaction(&name, i64(1), 9, &Transaction{}, mut h)!
+	result := create_channel_in_transaction(&name, i64(1), 9, &Transaction{}, mut h)!
 	assert result.membership == none
 	assert h.queries.len == 4
 	assert h.queries[3].parameters[2] == SqlValue('1/')
@@ -158,21 +160,25 @@ fn test_role_visibility_and_permissions() {
 	}
 	mut h := ScriptHost{ responses: [Rows{ memberships: [Membership{ role: .member }] }] }
 	channel := root_channel()
- if _ := check_user_is_channel_admin(&channel, 2, &Transaction{}, mut h) {
+	if _ := check_user_is_channel_admin(&channel, 2, &Transaction{}, mut h) {
 		assert false
 	}
 }
 
 fn test_visibility_nesting_rejects_parent_and_children() {
-	mut h := ScriptHost{ responses: [Rows{ channels: [child_channel()] }, admin_rows(),
-		Rows{ channels: [Channel{ id: 1, visibility: .members }] }] }
+	mut h := ScriptHost{
+		responses: [Rows{ channels: [child_channel()] }, admin_rows(),
+			Rows{ channels: [Channel{ id: 1, visibility: .members }] }]
+	}
 	if _ := set_channel_visibility_in_transaction(2, .public, 9, &Transaction{}, mut h) {
 		assert false
 	} else {
 		assert err.msg().contains('direction=parent')
 	}
-	mut child := ScriptHost{ responses: [Rows{ channels: [root_channel()] }, admin_rows(),
-		Rows{ channels: [child_channel()] }] }
+	mut child := ScriptHost{
+		responses: [Rows{ channels: [root_channel()] }, admin_rows(),
+			Rows{ channels: [child_channel()] }]
+	}
 	if _ := set_channel_visibility_in_transaction(1, .members, 9, &Transaction{}, mut child) {
 		assert false
 	} else {
@@ -181,8 +187,10 @@ fn test_visibility_nesting_rejects_parent_and_children() {
 }
 
 fn test_active_room_prevents_delete() {
-	mut h := ScriptHost{ responses: [Rows{ channels: [root_channel()] }, admin_rows(),
-		Rows{ channels: [child_channel()] }, Rows{ count: 1 }] }
+	mut h := ScriptHost{
+		responses: [Rows{ channels: [root_channel()] }, admin_rows(),
+			Rows{ channels: [child_channel()] }, Rows{ count: 1 }]
+	}
 	if _ := delete_channel_in_transaction(1, 9, &Transaction{}, mut h) {
 		assert false
 	} else {
@@ -214,8 +222,11 @@ fn test_reorder_root_noop_and_sibling_swap() {
 	mut root := ScriptHost{ responses: [Rows{ channels: [root_channel()] }] }
 	assert reorder_channel_in_transaction(1, .up, 9, &Transaction{}, mut root)!.len == 0
 	assert root.queries.len == 1
-	mut h := ScriptHost{ responses: [Rows{ channels: [child_channel()] }, admin_rows(),
-		Rows{ channels: [Channel{ id: 3, parent_path: '1/', channel_order: 2 }] }, Rows{}, Rows{}] }
+	mut h := ScriptHost{
+		responses: [Rows{ channels: [child_channel()] }, admin_rows(),
+			Rows{ channels: [Channel{ id: 3, parent_path: '1/', channel_order: 2 }] }, Rows{},
+			Rows{}]
+	}
 	result := reorder_channel_in_transaction(2, .up, 9, &Transaction{}, mut h)!
 	assert result[0].channel_order == 2 && result[1].channel_order == 5
 	assert h.queries[2].sql.contains('channel_order < $2')
@@ -224,15 +235,19 @@ fn test_reorder_root_noop_and_sibling_swap() {
 }
 
 fn test_move_rejects_cycle_and_other_root() {
-	mut h := ScriptHost{ responses: [Rows{ channels: [child_channel()] }, admin_rows(),
-		Rows{ channels: [Channel{ id: 3, parent_path: '1/2/' }] }] }
+	mut h := ScriptHost{
+		responses: [Rows{ channels: [child_channel()] }, admin_rows(),
+			Rows{ channels: [Channel{ id: 3, parent_path: '1/2/' }] }]
+	}
 	if _ := move_channel_in_transaction(2, 3, 9, &Transaction{}, mut h) {
 		assert false
 	} else {
 		assert err.msg() == 'CircularNesting'
 	}
-	mut other := ScriptHost{ responses: [Rows{ channels: [child_channel()] }, admin_rows(),
-		Rows{ channels: [Channel{ id: 8 }] }] }
+	mut other := ScriptHost{
+		responses: [Rows{ channels: [child_channel()] }, admin_rows(),
+			Rows{ channels: [Channel{ id: 8 }] }]
+	}
 	if _ := move_channel_in_transaction(2, 8, 9, &Transaction{}, mut other) {
 		assert false
 	} else {
@@ -253,22 +268,30 @@ fn test_descendant_query_and_empty_shortcut() {
 fn test_channel_collection_filters_visibility_and_builds_versions() {
 	mut h := ScriptHost{
 		responses: [
-			Rows{ member_channels: [
-				MemberChannel{ membership: Membership{ channel_id: 1, accepted: true, role: .guest }, channel: root_channel() },
-				MemberChannel{ membership: Membership{ channel_id: 9 }, channel: Channel{ id: 9 } },
-			] },
-			Rows{ channels: [
-				child_channel(),
-				Channel{ id: 3, parent_path: '1/', visibility: .members },
-			] },
-			Rows{ participants: [
-				Participant{ channel_id: 2, user_id: 7 },
-				Participant{ channel_id: 2, user_id: 8 },
-			] },
-			Rows{ buffers: [
-				BufferVersionRow{ id: 4, channel_id: 2, epoch: i64(3), lamport_timestamp: i64(19), replica_id: i64(5) },
-				BufferVersionRow{ id: 8, channel_id: 1 },
-			] },
+			Rows{
+				member_channels: [
+					MemberChannel{ membership: Membership{ channel_id: 1, accepted: true, role: .guest }, channel: root_channel() },
+					MemberChannel{ membership: Membership{ channel_id: 9 }, channel: Channel{ id: 9 } },
+				]
+			},
+			Rows{
+				channels: [
+					child_channel(),
+					Channel{ id: 3, parent_path: '1/', visibility: .members },
+				]
+			},
+			Rows{
+				participants: [
+					Participant{ channel_id: 2, user_id: 7 },
+					Participant{ channel_id: 2, user_id: 8 },
+				]
+			},
+			Rows{
+				buffers: [
+					BufferVersionRow{ id: 4, channel_id: 2, epoch: i64(3), lamport_timestamp: i64(19), replica_id: i64(5) },
+					BufferVersionRow{ id: 8, channel_id: 1 },
+				]
+			},
 		]
 	}
 	result := get_user_channels(7, none, true, &Transaction{}, mut h)!
@@ -277,4 +300,17 @@ fn test_channel_collection_filters_visibility_and_builds_versions() {
 	assert result.latest_buffer_versions[0].epoch == 3
 	assert result.latest_buffer_versions[0].version == [VectorClockEntry{ timestamp: 19, replica_id: 5 }]
 	assert result.latest_buffer_versions[1].epoch == 0 && result.latest_buffer_versions[1].version.len == 0
+}
+
+fn test_unicode_whitespace_is_trimmed_like_rust_str() {
+	name := '　 ###hello'
+	assert sanitize_channel_name(&name)! == 'hello'
+	whitespace := '　 ## '
+	if _ := sanitize_channel_name(&whitespace) {
+		assert false
+	} else {
+		assert err.msg() == "channel name can't be blank"
+	}
+	interior := '#　hello'
+	assert sanitize_channel_name(&interior)! == '　hello'
 }

@@ -1,0 +1,11 @@
+module main
+import userstore
+fn main() {
+	user := userstore.new_user(userstore.ProtoUser{id: 1, username: 'user'})
+	other := user.clone()
+	assert user.get().username == other.get().username
+	contact := userstore.own_contact(userstore.Contact{user: user.clone(), online: true})
+	assert contact.get().online && contact.id() == 1
+	assert userstore.RequestUsage{limit: userstore.UsageLimit{limited: 3}, amount: 3}.over_limit()
+	assert userstore.ChannelId{value: 4}.str() == '4'
+}

@@ -1,0 +1,7 @@
+module main
+import breakpointstore
+fn leak() &string {
+ owner := breakpointstore.shared_text('owned'.to_owned())
+ return owner.text() // expected: cannot return a reference to local storage
+}
+fn main() { println(*leak()) }

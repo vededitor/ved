@@ -1,0 +1,10 @@
+module main
+import breakpointstore
+fn take(value breakpointstore.Breakpoint) { assert value.is_enabled() }
+fn main() {
+ text := 'owned'.to_owned()
+ value := breakpointstore.new_log(&text)
+ view := &value
+ take(value) // expected: cannot move `value` because it is borrowed
+ println(view.message.len)
+}

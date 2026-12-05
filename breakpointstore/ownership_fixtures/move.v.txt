@@ -1,0 +1,9 @@
+module main
+import breakpointstore
+fn take(value breakpointstore.Breakpoint) { assert value.is_enabled() }
+fn main() {
+ text := 'owned'.to_owned()
+ value := breakpointstore.new_log(&text)
+ take(value)
+ println(value.message.len) // expected: use of moved value: `value`
+}

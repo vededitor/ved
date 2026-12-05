@@ -1,0 +1,8 @@
+module main
+import evalcli
+fn main() {
+	termination := evalcli.new_termination()
+	moved := termination
+	termination.terminate() // expected: use of moved value
+	println(moved.requested())
+}

@@ -1,0 +1,8 @@
+module main
+import dapstore
+fn take(value dapstore.DebugTaskDefinition) {assert value.adapter.len>0}
+fn main() {
+ value:=dapstore.DebugTaskDefinition{adapter:'debug'.to_owned()}
+ take(value)
+ println(value.adapter) // expected: use of moved value: `value.adapter`
+}

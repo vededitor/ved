@@ -1,0 +1,556 @@
+{
+  "module": "dapstore",
+  "rank": 381,
+  "source_path": "crates/project/src/debugger/dap_store.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "effc4ad317ab6bfa1200d232802bc73f51881e99",
+  "production_ranges": [
+    [
+      1,
+      1075
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "impl DapStore",
+      "source_line": 119,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "new_local",
+      "rust_owner": "impl DapStore",
+      "source_line": 134,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "new_local"
+      ]
+    },
+    {
+      "rust": "new_remote",
+      "rust_owner": "impl DapStore",
+      "source_line": 157,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "new_remote"
+      ]
+    },
+    {
+      "rust": "new_collab",
+      "rust_owner": "impl DapStore",
+      "source_line": 178,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "new_collab"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl DapStore",
+      "source_line": 195,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "new_store"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/store.v",
+          "symbols": [
+            "CleanupTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "get_debug_adapter_binary",
+      "rust_owner": "impl DapStore",
+      "source_line": 243,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.get_debug_adapter_binary"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/tasks.v",
+          "symbols": [
+            "BinaryTask.poll"
+          ]
+        },
+        {
+          "file": "dapstore/tasks.v",
+          "symbols": [
+            "adapt_remote_binary"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "debug_scenario_for_build_task",
+      "rust_owner": "impl DapStore",
+      "source_line": 423,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.debug_scenario_for_build_task"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/tasks.v",
+          "symbols": [
+            "ScenarioTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "run_debug_locator",
+      "rust_owner": "impl DapStore",
+      "source_line": 442,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.run_debug_locator"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/tasks.v",
+          "symbols": [
+            "LocatorTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "as_local",
+      "rust_owner": "impl DapStore",
+      "source_line": 494,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.as_local"
+      ]
+    },
+    {
+      "rust": "new_session",
+      "rust_owner": "impl DapStore",
+      "source_line": 501,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.new_session"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/store.v",
+          "symbols": [
+            "SessionHandler.handle"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "boot_session",
+      "rust_owner": "impl DapStore",
+      "source_line": 560,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.boot_session"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/tasks.v",
+          "symbols": [
+            "BootTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "session_by_id",
+      "rust_owner": "impl DapStore",
+      "source_line": 594,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.session_by_id"
+      ]
+    },
+    {
+      "rust": "sessions",
+      "rust_owner": "impl DapStore",
+      "source_line": 602,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.sessions"
+      ]
+    },
+    {
+      "rust": "breakpoint_store",
+      "rust_owner": "impl DapStore",
+      "source_line": 606,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.breakpoint_store"
+      ]
+    },
+    {
+      "rust": "worktree_store",
+      "rust_owner": "impl DapStore",
+      "source_line": 610,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.worktree_store"
+      ]
+    },
+    {
+      "rust": "handle_ignore_breakpoint_state",
+      "rust_owner": "impl DapStore",
+      "source_line": 615,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.handle_ignore_breakpoint_state"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/tasks.v",
+          "symbols": [
+            "IgnoreTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "delegate",
+      "rust_owner": "impl DapStore",
+      "source_line": 636,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.delegate"
+      ]
+    },
+    {
+      "rust": "resolve_inline_value_locations",
+      "rust_owner": "impl DapStore",
+      "source_line": 660,
+      "file": "dapstore/tasks.v",
+      "symbols": [
+        "DapStore.resolve_inline_value_locations"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/tasks.v",
+          "symbols": [
+            "InlineTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "format_value",
+      "rust_owner": "impl DapStore",
+      "source_line": 678,
+      "file": "dapstore/tasks.v",
+      "symbols": [
+        "format_value"
+      ]
+    },
+    {
+      "rust": "shutdown_sessions",
+      "rust_owner": "impl DapStore",
+      "source_line": 768,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.shutdown_sessions"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/tasks.v",
+          "symbols": [
+            "ShutdownTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "shutdown_session",
+      "rust_owner": "impl DapStore",
+      "source_line": 779,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.shutdown_session"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/tasks.v",
+          "symbols": [
+            "ShutdownTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "shared",
+      "rust_owner": "impl DapStore",
+      "source_line": 834,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.shared"
+      ]
+    },
+    {
+      "rust": "unshared",
+      "rust_owner": "impl DapStore",
+      "source_line": 843,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.unshared"
+      ]
+    },
+    {
+      "rust": "handle_run_debug_locator",
+      "rust_owner": "impl DapStore",
+      "source_line": 849,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapStore.handle_run_debug_locator"
+      ]
+    },
+    {
+      "rust": "handle_get_debug_adapter_binary",
+      "rust_owner": "impl DapStore",
+      "source_line": 869,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapStore.handle_get_debug_adapter_binary"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/delegate.v",
+          "symbols": [
+            "ConsoleWorker.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "handle_log_to_debug_console",
+      "rust_owner": "impl DapStore",
+      "source_line": 920,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapStore.handle_log_to_debug_console"
+      ]
+    },
+    {
+      "rust": "sync_adapter_options",
+      "rust_owner": "impl DapStore",
+      "source_line": 940,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.sync_adapter_options"
+      ]
+    },
+    {
+      "rust": "set_adapter_options",
+      "rust_owner": "impl DapStore",
+      "source_line": 963,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.set_adapter_options"
+      ]
+    },
+    {
+      "rust": "adapter_options",
+      "rust_owner": "impl DapStore",
+      "source_line": 971,
+      "file": "dapstore/store.v",
+      "symbols": [
+        "DapStore.adapter_options"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl DapAdapterDelegate",
+      "source_line": 989,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "new_delegate"
+      ]
+    },
+    {
+      "rust": "worktree_id",
+      "rust_owner": "impl dap::adapters::DapDelegate for DapAdapterDelegate",
+      "source_line": 1014,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapAdapterDelegate.worktree_id"
+      ]
+    },
+    {
+      "rust": "worktree_root_path",
+      "rust_owner": "impl dap::adapters::DapDelegate for DapAdapterDelegate",
+      "source_line": 1018,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapAdapterDelegate.worktree_root_path"
+      ]
+    },
+    {
+      "rust": "http_client",
+      "rust_owner": "impl dap::adapters::DapDelegate for DapAdapterDelegate",
+      "source_line": 1021,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapAdapterDelegate.http_client"
+      ]
+    },
+    {
+      "rust": "node_runtime",
+      "rust_owner": "impl dap::adapters::DapDelegate for DapAdapterDelegate",
+      "source_line": 1025,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapAdapterDelegate.node_runtime"
+      ]
+    },
+    {
+      "rust": "fs",
+      "rust_owner": "impl dap::adapters::DapDelegate for DapAdapterDelegate",
+      "source_line": 1029,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapAdapterDelegate.fs"
+      ]
+    },
+    {
+      "rust": "output_to_console",
+      "rust_owner": "impl dap::adapters::DapDelegate for DapAdapterDelegate",
+      "source_line": 1033,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapAdapterDelegate.output_to_console"
+      ]
+    },
+    {
+      "rust": "which",
+      "rust_owner": "impl dap::adapters::DapDelegate for DapAdapterDelegate",
+      "source_line": 1038,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapAdapterDelegate.which_unix"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/delegate.v",
+          "symbols": [
+            "WhichTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "which",
+      "rust_owner": "impl dap::adapters::DapDelegate for DapAdapterDelegate",
+      "source_line": 1045,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapAdapterDelegate.which_windows"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/delegate.v",
+          "symbols": [
+            "WhichTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "shell_env",
+      "rust_owner": "impl dap::adapters::DapDelegate for DapAdapterDelegate",
+      "source_line": 1053,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapAdapterDelegate.shell_env"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/delegate.v",
+          "symbols": [
+            "EnvTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "toolchain_store",
+      "rust_owner": "impl dap::adapters::DapDelegate for DapAdapterDelegate",
+      "source_line": 1058,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapAdapterDelegate.toolchain_store"
+      ]
+    },
+    {
+      "rust": "read_text_file",
+      "rust_owner": "impl dap::adapters::DapDelegate for DapAdapterDelegate",
+      "source_line": 1062,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapAdapterDelegate.read_text_file"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapstore/delegate.v",
+          "symbols": [
+            "ReadTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "is_headless",
+      "rust_owner": "impl dap::adapters::DapDelegate for DapAdapterDelegate",
+      "source_line": 1072,
+      "file": "dapstore/delegate.v",
+      "symbols": [
+        "DapAdapterDelegate.is_headless"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 111,
+      "text": "/// Represents best-effort serialization of adapter state during last session (e.g. watches)"
+    },
+    {
+      "source_line": 114,
+      "text": "/// Which exception breakpoints were enabled during the last session with this adapter?"
+    },
+    {
+      "source_line": 450,
+      "text": "// Pre-resolve args with existing environment."
+    },
+    {
+      "source_line": 688,
+      "text": "// If index isn't a char boundary truncate will cause a panic"
+    },
+    {
+      "source_line": 1046,
+      "text": "// On Windows, `PATH` is handled differently from Unix. Windows generally expects users to modify the `PATH` themselves,"
+    },
+    {
+      "source_line": 1047,
+      "text": "// and every program loads it directly from the system at startup."
+    },
+    {
+      "source_line": 1048,
+      "text": "// There's also no concept of a default shell on Windows, and you can't really retrieve one, so trying to get shell environment variables"
+    },
+    {
+      "source_line": 1049,
+      "text": "// from a specific directory doesn\u2019t make sense on Windows."
+    }
+  ],
+  "ownership": "Shared native entities and persisted adapter options use sync.arc. Explicit lifetime borrows expose stores and sessions; owned continuations retain asynchronous environment, adapter, locator, cleanup, boot, evaluate and shutdown work. Weak owners retain task cancellation boundaries.",
+  "integration_boundary": "Host supplies missing GPUI registry/entity APIs, Session, filesystem, remote command construction, RPC and DAP adapter primitives. Port forwarding decisions, environment precedence, session tree teardown, inline value lookup/truncation and persisted state live in V.",
+  "status": "completed"
+}

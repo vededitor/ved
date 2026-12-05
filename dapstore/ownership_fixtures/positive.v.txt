@@ -1,0 +1,9 @@
+module main
+import dapstore
+fn main(){
+ owner:=dapstore.shared_options(dapstore.PersistedAdapterOptions{exception_breakpoints:{'all':dapstore.PersistedExceptionBreakpoint{enabled:true}}})
+ copy:=owner.clone()
+ assert owner.value().exception_breakpoints['all'].enabled
+ assert copy.value().exception_breakpoints['all'].enabled
+ assert dapstore.format_value('line\nnext')==': line…'
+}

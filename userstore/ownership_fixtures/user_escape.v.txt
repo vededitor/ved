@@ -1,0 +1,7 @@
+module main
+import userstore
+fn escape() &userstore.User {
+	user := userstore.new_user(userstore.ProtoUser{id: 1, username: 'user'})
+	return user.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().username) }

@@ -1,0 +1,7 @@
+module main
+import dapstore
+fn leak() &dapstore.PersistedAdapterOptions {
+ owner:=dapstore.shared_options(dapstore.PersistedAdapterOptions{})
+ return owner.value() // expected: cannot return a reference to local storage
+}
+fn main(){println(leak().exception_breakpoints.len)}

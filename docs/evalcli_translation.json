@@ -1,0 +1,536 @@
+{
+  "module": "evalcli",
+  "rank": 388,
+  "source_path": "crates/eval_cli/src/main.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "9cf31605132a2143d997d1486021957bea5d351d",
+  "production_ranges": [
+    [
+      1,
+      545
+    ],
+    [
+      586,
+      1007
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "main",
+      "rust_owner": "free",
+      "source_line": 164,
+      "file": "evalcli/application.v",
+      "symbols": [
+        "main_entry",
+        "ApplicationTask.poll",
+        "eval_result",
+        "result_json"
+      ]
+    },
+    {
+      "rust": "openai_compatible_providers_override",
+      "rust_owner": "free",
+      "source_line": 347,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "openai_compatible_providers_override"
+      ]
+    },
+    {
+      "rust": "apply_openai_compatible_providers",
+      "rust_owner": "free",
+      "source_line": 355,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "apply_openai_compatible_providers"
+      ]
+    },
+    {
+      "rust": "anthropic_available_models_override",
+      "rust_owner": "free",
+      "source_line": 373,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "anthropic_available_models_override"
+      ]
+    },
+    {
+      "rust": "apply_anthropic_available_models",
+      "rust_owner": "free",
+      "source_line": 381,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "apply_anthropic_available_models"
+      ]
+    },
+    {
+      "rust": "read_instruction",
+      "rust_owner": "free",
+      "source_line": 391,
+      "file": "evalcli/instruction.v",
+      "symbols": [
+        "read_instruction"
+      ]
+    },
+    {
+      "rust": "read_instruction_suffix_file",
+      "rust_owner": "free",
+      "source_line": 412,
+      "file": "evalcli/instruction.v",
+      "symbols": [
+        "read_instruction_suffix_file"
+      ]
+    },
+    {
+      "rust": "wait_for_model",
+      "rust_owner": "free",
+      "source_line": 420,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "wait_for_model",
+        "ModelWait.poll"
+      ]
+    },
+    {
+      "rust": "ensure_provider_authenticated",
+      "rust_owner": "free",
+      "source_line": 450,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "ensure_provider_authenticated"
+      ]
+    },
+    {
+      "rust": "find_available_model",
+      "rust_owner": "free",
+      "source_line": 466,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "find_available_model"
+      ]
+    },
+    {
+      "rust": "model_id_matches_selected",
+      "rust_owner": "free",
+      "source_line": 486,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "model_id_matches_selected"
+      ]
+    },
+    {
+      "rust": "anthropic_model_ids_match",
+      "rust_owner": "free",
+      "source_line": 502,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "anthropic_model_ids_match"
+      ]
+    },
+    {
+      "rust": "anthropic_model_alias_base",
+      "rust_owner": "free",
+      "source_line": 509,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "anthropic_model_alias_base"
+      ]
+    },
+    {
+      "rust": "anthropic_dated_model_id_matches_base",
+      "rust_owner": "free",
+      "source_line": 516,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "anthropic_dated_model_id_matches_base"
+      ]
+    },
+    {
+      "rust": "selected_model_name",
+      "rust_owner": "free",
+      "source_line": 527,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "selected_model_name"
+      ]
+    },
+    {
+      "rust": "model_not_found_error",
+      "rust_owner": "free",
+      "source_line": 531,
+      "file": "evalcli/models.v",
+      "symbols": [
+        "model_not_found_error"
+      ]
+    },
+    {
+      "rust": "run_agent",
+      "rust_owner": "free",
+      "source_line": 587,
+      "file": "evalcli/agent.v",
+      "symbols": [
+        "run_agent",
+        "AgentRun.poll",
+        "agent_settings",
+        "collect_stats"
+      ]
+    },
+    {
+      "rust": "log_acp_thread_event",
+      "rust_owner": "free",
+      "source_line": 950,
+      "file": "evalcli/agent.v",
+      "symbols": [
+        "log_acp_thread_event",
+        "ThreadEventHandler.handle"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Headless CLI binary for running Zed's agent in evaluation/benchmark environments."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Designed to work inside containerized environments (like Harbor/termbench) where:"
+    },
+    {
+      "source_line": 4,
+      "text": "//! - The repository is already checked out at the working directory"
+    },
+    {
+      "source_line": 5,
+      "text": "//! - The model API key is provided via environment variables"
+    },
+    {
+      "source_line": 6,
+      "text": "//! - Results are written to an output directory (default: `/logs/agent/`)"
+    },
+    {
+      "source_line": 7,
+      "text": "//!"
+    },
+    {
+      "source_line": 8,
+      "text": "//! ## Usage"
+    },
+    {
+      "source_line": 9,
+      "text": "//!"
+    },
+    {
+      "source_line": 10,
+      "text": "//! ```text"
+    },
+    {
+      "source_line": 11,
+      "text": "//! eval-cli --workdir /testbed --model anthropic/claude-sonnet-4-6-latest \\"
+    },
+    {
+      "source_line": 12,
+      "text": "//!          --instruction \"Fix the bug described in...\" --timeout 600"
+    },
+    {
+      "source_line": 13,
+      "text": "//! ```"
+    },
+    {
+      "source_line": 14,
+      "text": "//!"
+    },
+    {
+      "source_line": 15,
+      "text": "//! ## Output"
+    },
+    {
+      "source_line": 16,
+      "text": "//!"
+    },
+    {
+      "source_line": 17,
+      "text": "//! Writes to `--output-dir` (default `/logs/agent/`):"
+    },
+    {
+      "source_line": 18,
+      "text": "//!   - `result.json`  \u2014 structured result with status, timing, token usage,"
+    },
+    {
+      "source_line": 19,
+      "text": "//!     step count, and tool-call counts (total and per tool)"
+    },
+    {
+      "source_line": 20,
+      "text": "//!   - `thread.md`    \u2014 full conversation as markdown"
+    },
+    {
+      "source_line": 21,
+      "text": "//!   - `thread.json`  \u2014 raw thread state as JSON"
+    },
+    {
+      "source_line": 22,
+      "text": "//!"
+    },
+    {
+      "source_line": 23,
+      "text": "//! ## Exit codes"
+    },
+    {
+      "source_line": 24,
+      "text": "//!"
+    },
+    {
+      "source_line": 25,
+      "text": "//! | Code | Meaning |"
+    },
+    {
+      "source_line": 26,
+      "text": "//! |------|---------|"
+    },
+    {
+      "source_line": 27,
+      "text": "//! | 0    | Agent finished |"
+    },
+    {
+      "source_line": 28,
+      "text": "//! | 1    | Error (model/auth/runtime failure) |"
+    },
+    {
+      "source_line": 29,
+      "text": "//! | 2    | Timeout |"
+    },
+    {
+      "source_line": 30,
+      "text": "//! | 3    | Interrupted (SIGTERM/SIGINT) |"
+    },
+    {
+      "source_line": 67,
+      "text": "/// Output current environment variables as JSON to stdout."
+    },
+    {
+      "source_line": 68,
+      "text": "/// Used internally by Zed's shell environment capture."
+    },
+    {
+      "source_line": 72,
+      "text": "/// Path to the repository working directory. Defaults to the current directory."
+    },
+    {
+      "source_line": 76,
+      "text": "/// Instruction/prompt text. If omitted, read from stdin."
+    },
+    {
+      "source_line": 80,
+      "text": "/// File containing additional instruction text appended after the task prompt."
+    },
+    {
+      "source_line": 84,
+      "text": "/// Language model to use, in `provider/model` format."
+    },
+    {
+      "source_line": 88,
+      "text": "/// Maximum wall-clock time in seconds for the agent run."
+    },
+    {
+      "source_line": 92,
+      "text": "/// Directory for output artifacts (result.json, thread.md, thread.json)."
+    },
+    {
+      "source_line": 96,
+      "text": "/// Disable staff mode (staff mode is enabled by default)."
+    },
+    {
+      "source_line": 100,
+      "text": "/// Reasoning effort level for models that support thinking (low, medium, high)."
+    },
+    {
+      "source_line": 101,
+      "text": "/// Defaults to \"high\" for thinking-capable models."
+    },
+    {
+      "source_line": 105,
+      "text": "/// Enable or disable extended thinking. Defaults to model auto-detection if omitted."
+    },
+    {
+      "source_line": 133,
+      "text": "/// Number of agent (assistant) turns, i.e. model round-trips in the agentic"
+    },
+    {
+      "source_line": 134,
+      "text": "/// loop. Reported as \"steps\" by the eval harness."
+    },
+    {
+      "source_line": 137,
+      "text": "/// Total number of tool calls across all steps."
+    },
+    {
+      "source_line": 140,
+      "text": "/// Tool calls broken down by tool name."
+    },
+    {
+      "source_line": 145,
+      "text": "/// Per-run statistics collected from the finished thread, written into"
+    },
+    {
+      "source_line": 146,
+      "text": "/// `result.json` so the post-hoc report can compute success-conditioned metrics."
+    },
+    {
+      "source_line": 206,
+      "text": "// Eval hook: enable additional feature-flag-gated tools (e.g. the LSP"
+    },
+    {
+      "source_line": 207,
+      "text": "// navigation tools behind `lsp-tool` / `rename-tool`) so experiments can"
+    },
+    {
+      "source_line": 208,
+      "text": "// measure the agent with tools that aren't yet GA. Comma-separated flag"
+    },
+    {
+      "source_line": 209,
+      "text": "// names; unset in production."
+    },
+    {
+      "source_line": 230,
+      "text": "// Each settings change below is applied in its own `cx.update` call (rather than"
+    },
+    {
+      "source_line": 231,
+      "text": "// inline in the synchronous body of `app.run`) so that GPUI flushes the resulting"
+    },
+    {
+      "source_line": 232,
+      "text": "// `NotifyGlobalObservers` effect before we move on. Without this, the"
+    },
+    {
+      "source_line": 233,
+      "text": "// openai_compatible/anthropic provider registration (driven by an"
+    },
+    {
+      "source_line": 234,
+      "text": "// `observe_global::<SettingsStore>` callback in language_models::init) wouldn't"
+    },
+    {
+      "source_line": 235,
+      "text": "// have run yet by the time we collect `auth_tasks`, so a newly-added provider's"
+    },
+    {
+      "source_line": 236,
+      "text": "// `authenticate()` would never get called and it would be permanently stuck"
+    },
+    {
+      "source_line": 237,
+      "text": "// unauthenticated."
+    },
+    {
+      "source_line": 339,
+      "text": "/// Name of the env var carrying a JSON object to merge into"
+    },
+    {
+      "source_line": 340,
+      "text": "/// `language_models.openai_compatible` user settings before model discovery, in"
+    },
+    {
+      "source_line": 341,
+      "text": "/// the same shape as Zed's `openai_compatible` settings key (provider id ->"
+    },
+    {
+      "source_line": 342,
+      "text": "/// `{ \"api_url\": ..., \"available_models\": [...] }`). Lets zed-eval route the"
+    },
+    {
+      "source_line": 343,
+      "text": "/// agent itself through an OpenAI-compatible endpoint (e.g. Baseten) that isn't"
+    },
+    {
+      "source_line": 344,
+      "text": "/// one of Zed's built-in providers, without hardcoding it into eval-cli."
+    },
+    {
+      "source_line": 364,
+      "text": "/// Name of the env var carrying a JSON array to merge into"
+    },
+    {
+      "source_line": 365,
+      "text": "/// `language_models.anthropic.available_models` user settings before model"
+    },
+    {
+      "source_line": 366,
+      "text": "/// discovery, in the same shape as Zed's `anthropic.available_models` settings"
+    },
+    {
+      "source_line": 367,
+      "text": "/// key (a list of `{ \"name\": ..., \"max_tokens\": ..., ... }` entries). Lets"
+    },
+    {
+      "source_line": 368,
+      "text": "/// zed-eval run models that exist on the Anthropic API for the configured"
+    },
+    {
+      "source_line": 369,
+      "text": "/// key (e.g. early-access-program models) but aren't returned by the live"
+    },
+    {
+      "source_line": 370,
+      "text": "/// `/v1/models` listing, without hardcoding them into eval-cli."
+    },
+    {
+      "source_line": 630,
+      "text": "// set_user_settings replaces the whole user settings buffer, so the"
+    },
+    {
+      "source_line": 631,
+      "text": "// openai_compatible/anthropic blocks applied earlier (before model"
+    },
+    {
+      "source_line": 632,
+      "text": "// discovery) have to be folded back in here, or they would be dropped"
+    },
+    {
+      "source_line": 633,
+      "text": "// by this call."
+    },
+    {
+      "source_line": 644,
+      "text": "// Disable specific tools (e.g. `fetch`/`search_web` on air-gapped"
+    },
+    {
+      "source_line": 645,
+      "text": "// benchmarks) the canonical way: via the agent profile. The model only"
+    },
+    {
+      "source_line": 646,
+      "text": "// sees a built-in tool when the active profile enables it (see"
+    },
+    {
+      "source_line": 647,
+      "text": "// Thread::enabled_tools), so we define a dedicated \"eval\" profile that"
+    },
+    {
+      "source_line": 648,
+      "text": "// mirrors the built-in \"write\" profile minus the disabled tools, and make"
+    },
+    {
+      "source_line": 649,
+      "text": "// it the default profile. A fresh profile key is NOT deep-merged against"
+    },
+    {
+      "source_line": 650,
+      "text": "// the defaults, so it can't inherit \"write\"'s tools \u2014 the full set is"
+    },
+    {
+      "source_line": 651,
+      "text": "// listed explicitly here. Keep WRITE_TOOLS in sync with the \"write\""
+    },
+    {
+      "source_line": 652,
+      "text": "// profile in assets/settings/default.json."
+    }
+  ],
+  "status": "completed"
+}

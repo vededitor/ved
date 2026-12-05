@@ -1,0 +1,9 @@
+module main
+import userstore
+fn main() {
+	user := userstore.new_user(userstore.ProtoUser{id: 1, username: 'user'})
+	moved := user
+	duplicate := user.clone() // expected: use of moved value
+	println(duplicate.id())
+	println(moved.id())
+}

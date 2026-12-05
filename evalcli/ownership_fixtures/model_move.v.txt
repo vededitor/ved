@@ -1,0 +1,11 @@
+module main
+import evalcli
+import lsplogstore
+fn release_native(_ u64) {}
+fn main() {
+	model := evalcli.Model{provider: 'anthropic', id: 'claude', native_owner: lsplogstore.new_entity(1, release_native)}
+	moved := model
+	duplicate := model.clone() // expected: use of moved value
+	println(duplicate.id)
+	println(moved.id)
+}

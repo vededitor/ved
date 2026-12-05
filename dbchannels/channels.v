@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module dbchannels
 
+import encoding.utf8
+
 /// Creates a new channel.
 pub fn create_channel_in_transaction(name &string, parent_id ?i64, admin i64, tx &Transaction, mut host Host) !CreatedChannel {
 	clean := sanitize_channel_name(name)!
@@ -13,21 +15,27 @@ pub fn create_channel_in_transaction(name &string, parent_id ?i64, admin i64, tx
 	// Find the maximum channel_order among siblings to set the new channel at the end
 	order := if parent_path.len == 0 { 0 } else { max_order(&parent_path, tx, mut host)! }
 	host.log("Creating channel '${clean}' with parent_path='${parent_path}', max_order=${order}, new_order=${order + 1}")
-	rows := host.query(tx, Query{ sql: 'INSERT INTO channels (name, visibility, parent_path, channel_order) VALUES ($1, $2, $3, $4) RETURNING *', parameters: [
-		SqlValue(clean.clone()),
-		SqlValue('members'),
-		SqlValue(parent_path.clone()),
-		SqlValue(i64(order + 1)),
-	] })!
+	rows := host.query(tx, Query{
+		sql:        'INSERT INTO channels (name, visibility, parent_path, channel_order) VALUES ($1, $2, $3, $4) RETURNING *'
+		parameters: [
+			SqlValue(clean.clone()),
+			SqlValue('members'),
+			SqlValue(parent_path.clone()),
+			SqlValue(i64(order + 1)),
+		]
+	})!
 	if rows.channels.len == 0 { return error('channel insert returned no row') }
 	channel := rows.channels[0].clone()
 	mut membership := ?Membership(none)
 	if parent_id == none {
-		members := host.query(tx, Query{ sql: 'INSERT INTO channel_members (channel_id, user_id, accepted, role) VALUES ($1, $2, TRUE, $3) RETURNING *', parameters: [
-			SqlValue(channel.id),
-			SqlValue(admin),
-			SqlValue('admin'),
-		] })!
+		members := host.query(tx, Query{
+			sql:        'INSERT INTO channel_members (channel_id, user_id, accepted, role) VALUES ($1, $2, TRUE, $3) RETURNING *'
+			parameters: [
+				SqlValue(channel.id),
+				SqlValue(admin),
+				SqlValue('admin'),
+			]
+		})!
 		if members.memberships.len == 0 { return error('membership insert returned no row') }
 		membership = members.memberships[0]
 	}
@@ -48,11 +56,14 @@ pub fn join_channel_in_transaction(channel_id i64, user_id i64, connection u64, 
 			updated = calculate_membership_updated(&channel, user_id, tx, mut host)!
 		} else if channel.visibility == .public {
 			role = Role.guest
-			host.query(tx, Query{ sql: 'INSERT INTO channel_members (channel_id, user_id, accepted, role) VALUES ($1, $2, TRUE, $3)', parameters: [
-				SqlValue(channel.root_id()),
-				SqlValue(user_id),
-				SqlValue('guest'),
-			] })!
+			host.query(tx, Query{
+				sql:        'INSERT INTO channel_members (channel_id, user_id, accepted, role) VALUES ($1, $2, TRUE, $3)'
+				parameters: [
+					SqlValue(channel.root_id()),
+					SqlValue(user_id),
+					SqlValue('guest'),
+				]
+			})!
 			updated = calculate_membership_updated(&channel, user_id, tx, mut host)!
 		}
 	}
@@ -79,10 +90,13 @@ pub fn set_channel_visibility_in_transaction(channel_id i64, visibility Visibili
 			if child.visibility == .public { return error('BadPublicNesting: direction=children') }
 		}
 	}
-	rows := host.query(tx, Query{ sql: 'UPDATE channels SET visibility = $1 WHERE id = $2 RETURNING *', parameters: [
-		SqlValue(visibility.str()),
-		SqlValue(channel_id),
-	] })!
+	rows := host.query(tx, Query{
+		sql:        'UPDATE channels SET visibility = $1 WHERE id = $2 RETURNING *'
+		parameters: [
+			SqlValue(visibility.str()),
+			SqlValue(channel_id),
+		]
+	})!
 	if rows.channels.len == 0 { return error('channel update returned no row') }
 	return rows.channels[0].clone()
 }
@@ -106,17 +120,26 @@ pub fn invite_channel_member_in_transaction(channel_id i64, invitee i64, inviter
 	channel := get_channel_internal(channel_id, tx, mut host)!
 	check_user_is_channel_admin(&channel, inviter, tx, mut host)!
 	if !channel.is_root() { return error('NotARootChannel') }
-	host.query(tx, Query{ sql: 'INSERT INTO channel_members (channel_id, user_id, accepted, role) VALUES ($1, $2, FALSE, $3)', parameters: [
-		SqlValue(channel_id),
-		SqlValue(invitee),
-		SqlValue(role.str()),
-	] })!
+	host.query(tx, Query{
+		sql:        'INSERT INTO channel_members (channel_id, user_id, accepted, role) VALUES ($1, $2, FALSE, $3)'
+		parameters: [
+			SqlValue(channel_id),
+			SqlValue(invitee),
+			SqlValue(role.str()),
+		]
+	})!
 	notifications := host.create_invitation_notification(tx, invitee, channel_id, &channel.name, inviter, true)!
 	return InviteMemberResult{ channel: channel, notifications: notifications }
 }
 
 pub fn sanitize_channel_name(name &string) !string {
-	clean := name.trim_space().trim_left('#')
+	runes := name.runes()
+	mut start := 0
+	mut end := runes.len
+	for start < end && utf8.is_space(runes[start]) { start++ }
+	for end > start && utf8.is_space(runes[end - 1]) { end-- }
+	trimmed := runes[start..end].string()
+	clean := trimmed.trim_left('#')
 	if clean.len == 0 { return error("channel name can't be blank") }
 	return clean
 }
@@ -126,10 +149,13 @@ pub fn rename_channel_in_transaction(channel_id i64, admin i64, name &string, tx
 	clean := sanitize_channel_name(name)!
 	channel := get_channel_internal(channel_id, tx, mut host)!
 	check_user_is_channel_admin(&channel, admin, tx, mut host)!
-	rows := host.query(tx, Query{ sql: 'UPDATE channels SET name = $1 WHERE id = $2 RETURNING *', parameters: [
-		SqlValue(clean),
-		SqlValue(channel_id),
-	] })!
+	rows := host.query(tx, Query{
+		sql:        'UPDATE channels SET name = $1 WHERE id = $2 RETURNING *'
+		parameters: [
+			SqlValue(clean),
+			SqlValue(channel_id),
+		]
+	})!
 	if rows.channels.len == 0 { return error('channel update returned no row') }
 	return rows.channels[0].clone()
 }
@@ -174,10 +200,13 @@ pub fn calculate_membership_updated(channel &Channel, user_id i64, tx &Transacti
 pub fn remove_channel_member_in_transaction(channel_id i64, member_id i64, admin i64, tx &Transaction, mut host Host) !RemoveChannelMemberResult {
 	channel := get_channel_internal(channel_id, tx, mut host)!
 	if member_id != admin { check_user_is_channel_admin(&channel, admin, tx, mut host)! }
-	rows := host.query(tx, Query{ sql: 'DELETE FROM channel_members WHERE channel_id = $1 AND user_id = $2', parameters: [
-		SqlValue(channel_id),
-		SqlValue(member_id),
-	] })!
+	rows := host.query(tx, Query{
+		sql:        'DELETE FROM channel_members WHERE channel_id = $1 AND user_id = $2'
+		parameters: [
+			SqlValue(channel_id),
+			SqlValue(member_id),
+		]
+	})!
 	if rows.affected == 0 { return error('no such member') }
 	updated := calculate_membership_updated(&channel, member_id, tx, mut host)!
 	notification := host.remove_invitation_notification(tx, member_id, channel_id)!

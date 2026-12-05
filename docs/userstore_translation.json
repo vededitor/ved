@@ -1,0 +1,679 @@
+{
+  "module": "userstore",
+  "rank": 333,
+  "source_path": "crates/client/src/user.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "727fd57c9ba3c7fe80340a5944b5daa6b45c8318",
+  "production_ranges": [
+    [
+      1,
+      1073
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for ChannelId",
+      "source_line": 39,
+      "file": "userstore/types.v",
+      "symbols": [
+        "ChannelId.str"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProjectId",
+      "source_line": 48,
+      "file": "userstore/types.v",
+      "symbols": [
+        "ProjectId.to_proto"
+      ]
+    },
+    {
+      "rust": "partial_cmp",
+      "rust_owner": "impl PartialOrd for User",
+      "source_line": 75,
+      "file": "userstore/types.v",
+      "symbols": [
+        "User.partial_cmp"
+      ]
+    },
+    {
+      "rust": "cmp",
+      "rust_owner": "impl Ord for User",
+      "source_line": 81,
+      "file": "userstore/types.v",
+      "symbols": [
+        "User.cmp"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for User",
+      "source_line": 87,
+      "file": "userstore/types.v",
+      "symbols": [
+        "User.equals"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl UserStore",
+      "source_line": 167,
+      "file": "userstore/store.v",
+      "symbols": [
+        "new_user_store"
+      ],
+      "additional_targets": [
+        {
+          "file": "userstore/tasks.v",
+          "symbols": [
+            "Worker.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "handle_show_contacts",
+      "rust_owner": "impl UserStore",
+      "source_line": 311,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.handle_show_contacts"
+      ]
+    },
+    {
+      "rust": "handle_update_contacts",
+      "rust_owner": "impl UserStore",
+      "source_line": 320,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.handle_update_contacts"
+      ]
+    },
+    {
+      "rust": "update_contacts",
+      "rust_owner": "impl UserStore",
+      "source_line": 333,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.update_contacts"
+      ],
+      "additional_targets": [
+        {
+          "file": "userstore/tasks.v",
+          "symbols": [
+            "UserTask.poll",
+            "UserStore.apply_contacts"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "contacts",
+      "rust_owner": "impl UserStore",
+      "source_line": 449,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.contacts"
+      ]
+    },
+    {
+      "rust": "has_contact",
+      "rust_owner": "impl UserStore",
+      "source_line": 453,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.has_contact"
+      ]
+    },
+    {
+      "rust": "incoming_contact_requests",
+      "rust_owner": "impl UserStore",
+      "source_line": 459,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.incoming_contact_requests"
+      ]
+    },
+    {
+      "rust": "outgoing_contact_requests",
+      "rust_owner": "impl UserStore",
+      "source_line": 463,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.outgoing_contact_requests"
+      ]
+    },
+    {
+      "rust": "is_contact_request_pending",
+      "rust_owner": "impl UserStore",
+      "source_line": 467,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.is_contact_request_pending"
+      ]
+    },
+    {
+      "rust": "contact_request_status",
+      "rust_owner": "impl UserStore",
+      "source_line": 471,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.contact_request_status"
+      ]
+    },
+    {
+      "rust": "request_contact",
+      "rust_owner": "impl UserStore",
+      "source_line": 495,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.request_contact"
+      ]
+    },
+    {
+      "rust": "remove_contact",
+      "rust_owner": "impl UserStore",
+      "source_line": 503,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.remove_contact"
+      ]
+    },
+    {
+      "rust": "respond_to_contact_request",
+      "rust_owner": "impl UserStore",
+      "source_line": 507,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.respond_to_contact_request"
+      ]
+    },
+    {
+      "rust": "perform_contact_request",
+      "rust_owner": "impl UserStore",
+      "source_line": 527,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.perform_contact_request"
+      ],
+      "additional_targets": [
+        {
+          "file": "userstore/tasks.v",
+          "symbols": [
+            "UserTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "clear_contacts",
+      "rust_owner": "impl UserStore",
+      "source_line": 558,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.clear_contacts"
+      ],
+      "additional_targets": [
+        {
+          "file": "userstore/tasks.v",
+          "symbols": [
+            "UserTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "get_users",
+      "rust_owner": "impl UserStore",
+      "source_line": 568,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.get_users"
+      ],
+      "additional_targets": [
+        {
+          "file": "userstore/tasks.v",
+          "symbols": [
+            "UserTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "fuzzy_search_users",
+      "rust_owner": "impl UserStore",
+      "source_line": 603,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.fuzzy_search_users"
+      ]
+    },
+    {
+      "rust": "get_cached_user",
+      "rust_owner": "impl UserStore",
+      "source_line": 611,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.get_cached_user"
+      ]
+    },
+    {
+      "rust": "get_user",
+      "rust_owner": "impl UserStore",
+      "source_line": 615,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.get_user"
+      ],
+      "additional_targets": [
+        {
+          "file": "userstore/tasks.v",
+          "symbols": [
+            "UserTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "current_user",
+      "rust_owner": "impl UserStore",
+      "source_line": 632,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.current_user"
+      ]
+    },
+    {
+      "rust": "current_organization",
+      "rust_owner": "impl UserStore",
+      "source_line": 636,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.current_organization"
+      ]
+    },
+    {
+      "rust": "set_current_organization",
+      "rust_owner": "impl UserStore",
+      "source_line": 640,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.set_current_organization"
+      ],
+      "additional_targets": [
+        {
+          "file": "userstore/tasks.v",
+          "symbols": [
+            "UserTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "organizations",
+      "rust_owner": "impl UserStore",
+      "source_line": 681,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.organizations"
+      ]
+    },
+    {
+      "rust": "plan_for_organization",
+      "rust_owner": "impl UserStore",
+      "source_line": 685,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.plan_for_organization"
+      ]
+    },
+    {
+      "rust": "current_organization_configuration",
+      "rust_owner": "impl UserStore",
+      "source_line": 689,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.current_organization_configuration"
+      ]
+    },
+    {
+      "rust": "plan",
+      "rust_owner": "impl UserStore",
+      "source_line": 720,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.plan"
+      ]
+    },
+    {
+      "rust": "current_organization_has_no_active_subscription",
+      "rust_owner": "impl UserStore",
+      "source_line": 742,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.current_organization_has_no_active_subscription"
+      ]
+    },
+    {
+      "rust": "subscription_period",
+      "rust_owner": "impl UserStore",
+      "source_line": 753,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.subscription_period"
+      ]
+    },
+    {
+      "rust": "trial_started_at",
+      "rust_owner": "impl UserStore",
+      "source_line": 765,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.trial_started_at"
+      ]
+    },
+    {
+      "rust": "account_too_young",
+      "rust_owner": "impl UserStore",
+      "source_line": 772,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.account_too_young"
+      ]
+    },
+    {
+      "rust": "has_overdue_invoices",
+      "rust_owner": "impl UserStore",
+      "source_line": 789,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.has_overdue_invoices"
+      ]
+    },
+    {
+      "rust": "edit_prediction_usage",
+      "rust_owner": "impl UserStore",
+      "source_line": 797,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.edit_prediction_usage"
+      ]
+    },
+    {
+      "rust": "edit_predictions_excluded_from_plan",
+      "rust_owner": "impl UserStore",
+      "source_line": 801,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.edit_predictions_excluded_from_plan"
+      ]
+    },
+    {
+      "rust": "update_edit_prediction_usage",
+      "rust_owner": "impl UserStore",
+      "source_line": 808,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.update_edit_prediction_usage"
+      ]
+    },
+    {
+      "rust": "clear_organizations",
+      "rust_owner": "impl UserStore",
+      "source_line": 817,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.clear_organizations"
+      ]
+    },
+    {
+      "rust": "clear_plan_and_usage",
+      "rust_owner": "impl UserStore",
+      "source_line": 822,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.clear_plan_and_usage"
+      ]
+    },
+    {
+      "rust": "update_authenticated_user",
+      "rust_owner": "impl UserStore",
+      "source_line": 827,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.update_authenticated_user"
+      ]
+    },
+    {
+      "rust": "handle_message_to_client",
+      "rust_owner": "impl UserStore",
+      "source_line": 891,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.handle_message_to_client"
+      ],
+      "additional_targets": [
+        {
+          "file": "userstore/tasks.v",
+          "symbols": [
+            "UserTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "watch_current_user",
+      "rust_owner": "impl UserStore",
+      "source_line": 921,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.watch_current_user"
+      ]
+    },
+    {
+      "rust": "load_users",
+      "rust_owner": "impl UserStore",
+      "source_line": 925,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.load_users"
+      ],
+      "additional_targets": [
+        {
+          "file": "userstore/tasks.v",
+          "symbols": [
+            "UserTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "insert",
+      "rust_owner": "impl UserStore",
+      "source_line": 943,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.insert"
+      ]
+    },
+    {
+      "rust": "set_participant_indices",
+      "rust_owner": "impl UserStore",
+      "source_line": 953,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.set_participant_indices"
+      ]
+    },
+    {
+      "rust": "participant_indices",
+      "rust_owner": "impl UserStore",
+      "source_line": 964,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.participant_indices"
+      ]
+    },
+    {
+      "rust": "participant_names",
+      "rust_owner": "impl UserStore",
+      "source_line": 968,
+      "file": "userstore/store.v",
+      "symbols": [
+        "UserStore.participant_names"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl User",
+      "source_line": 995,
+      "file": "userstore/types.v",
+      "symbols": [
+        "new_user"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl Contact",
+      "source_line": 1006,
+      "file": "userstore/tasks.v",
+      "symbols": [
+        "contact_from_proto",
+        "ContactTask.poll"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl Collaborator",
+      "source_line": 1025,
+      "file": "userstore/types.v",
+      "symbols": [
+        "collaborator_from_proto"
+      ]
+    },
+    {
+      "rust": "over_limit",
+      "rust_owner": "impl RequestUsage",
+      "source_line": 1038,
+      "file": "userstore/store.v",
+      "symbols": [
+        "RequestUsage.over_limit"
+      ]
+    },
+    {
+      "rust": "from_headers",
+      "rust_owner": "impl RequestUsage",
+      "source_line": 1045,
+      "file": "userstore/store.v",
+      "symbols": [
+        "request_usage_from_headers"
+      ]
+    },
+    {
+      "rust": "from_headers",
+      "rust_owner": "impl EditPredictionUsage",
+      "source_line": 1065,
+      "file": "userstore/store.v",
+      "symbols": [
+        "edit_prediction_usage_from_headers"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 213,
+      "text": "// If the client is dropped, the app is shutting down."
+    },
+    {
+      "source_line": 354,
+      "text": "// Users are fetched in parallel above and cached in call to get_users"
+    },
+    {
+      "source_line": 355,
+      "text": "// No need to parallelize here"
+    },
+    {
+      "source_line": 387,
+      "text": "// Remove contacts"
+    },
+    {
+      "source_line": 390,
+      "text": "// Update existing contacts and insert new ones"
+    },
+    {
+      "source_line": 402,
+      "text": "// Remove incoming contact requests"
+    },
+    {
+      "source_line": 414,
+      "text": "// Update existing incoming requests and insert new ones"
+    },
+    {
+      "source_line": 425,
+      "text": "// Remove outgoing contact requests"
+    },
+    {
+      "source_line": 428,
+      "text": "// Update existing incoming requests and insert new ones"
+    },
+    {
+      "source_line": 663,
+      "text": "// Without a system ID we have no addressable target row on the"
+    },
+    {
+      "source_line": 664,
+      "text": "// server, so the selection stays purely session-local."
+    },
+    {
+      "source_line": 772,
+      "text": "/// Returns whether the user's account is too new to use the service."
+    },
+    {
+      "source_line": 773,
+      "text": "///"
+    },
+    {
+      "source_line": 774,
+      "text": "/// This only applies when operating under the user's personal organization,"
+    },
+    {
+      "source_line": 775,
+      "text": "/// not a business organization."
+    },
+    {
+      "source_line": 789,
+      "text": "/// Returns whether the current user has overdue invoices and usage should be blocked."
+    },
+    {
+      "source_line": 801,
+      "text": "/// Returns whether the current plan doesn't include Zed's hosted edit predictions. This is"
+    },
+    {
+      "source_line": 802,
+      "text": "/// decided by plan rather than by the usage limit Cloud reports, because Cloud may still"
+    },
+    {
+      "source_line": 803,
+      "text": "/// report a nonzero Free allowance while it denies requests."
+    },
+    {
+      "source_line": 862,
+      "text": "// If we get a plan that we don't recognize, fall back to the Free plan."
+    },
+    {
+      "source_line": 879,
+      "text": "// A reload replaces the selection when the user loses access to it, for example after"
+    },
+    {
+      "source_line": 880,
+      "text": "// being removed from that organization. Listeners such as the LLM token must follow it."
+    },
+    {
+      "source_line": 881,
+      "text": "// The first load after sign-in is not a change, so it does not announce one."
+    }
+  ],
+  "status": "completed"
+}
