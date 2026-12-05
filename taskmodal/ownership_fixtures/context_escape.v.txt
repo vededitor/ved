@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage `fallback`
+module main
+import taskmodal
+fn invalid['a]() &'a taskmodal.TaskContext {
+	contexts := taskmodal.TaskContexts{}
+	fallback := taskmodal.TaskContext{task_variables: {'ZED_FILE': 'file'.to_owned()}}
+	return contexts.context(taskmodal.ContextChoice{}, &fallback)
+}
+fn main() {}

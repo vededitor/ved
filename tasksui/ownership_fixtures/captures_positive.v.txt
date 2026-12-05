@@ -1,0 +1,31 @@
+module main
+import tasksui
+import taskmodal
+import tasktemplate
+import sync.arc
+
+struct Release implements Drop, taskmodal.NativeRelease {
+mut:
+	releases arc.Atomic[int]
+}
+fn (mut context Release) release(id u64) { assert id == 8; context.releases.add(1) }
+fn (mut context Release) drop() { context.releases.drop() }
+struct Predicate implements Drop, tasksui.TaskPredicate {
+mut:
+	handle arc.Arc[taskmodal.NativeHandle]
+	capture arc.Arc[string]
+	drops arc.Atomic[int]
+}
+fn (mut predicate Predicate) test(_ &taskmodal.SourceKind, _ &tasktemplate.TaskTemplate) bool { return *predicate.capture.get() == 'capture' }
+fn (mut predicate Predicate) drop() { predicate.drops.add(1); predicate.handle.drop(); predicate.capture.drop(); predicate.drops.drop() }
+fn main() {
+	releases := arc.new_atomic(0); drops := arc.new_atomic(0)
+	mut handle := taskmodal.native_handle(8, Release{releases: releases.clone()}); weak_handle := handle.downgrade()
+	capture := arc.new('capture'.to_owned()); weak_capture := capture.downgrade()
+	mut job := tasksui.spawn_tasks_filtered(Predicate{handle: handle.clone(), capture: capture, drops: drops.clone()}, none, handle.downgrade())
+	assert handle.strong_count() == 2
+	job.drop()
+	assert handle.strong_count() == 1 && drops.load() == 1 && weak_capture.upgrade() == none
+	handle.drop()
+	assert weak_handle.upgrade() == none && releases.load() == 1
+}

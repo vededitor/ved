@@ -1,0 +1,305 @@
+{
+  "rank": 273,
+  "source_path": "crates/tasks_ui/src/modal.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "e70d1706162ff13b6af6170e1a8ca710b919d53c",
+  "production_ranges": [
+    [
+      1,
+      733
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 48,
+      "rust": "new",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "new_delegate"
+      ]
+    },
+    {
+      "source_line": 77,
+      "rust": "spawn_oneshot",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "spawn_oneshot"
+      ]
+    },
+    {
+      "source_line": 106,
+      "rust": "delete_previously_used",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "delete_previously_used"
+      ]
+    },
+    {
+      "source_line": 131,
+      "rust": "new",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "new_modal"
+      ]
+    },
+    {
+      "source_line": 170,
+      "rust": "tasks_loaded",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "tasks_loaded"
+      ]
+    },
+    {
+      "source_line": 206,
+      "rust": "render",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "source_line": 226,
+      "rust": "focus_handle",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "source_line": 238,
+      "rust": "name",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "source_line": 242,
+      "rust": "match_count",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "match_count"
+      ]
+    },
+    {
+      "source_line": 246,
+      "rust": "selected_index",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "selected_index"
+      ]
+    },
+    {
+      "source_line": 250,
+      "rust": "set_selected_index",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "set_selected_index"
+      ]
+    },
+    {
+      "source_line": 259,
+      "rust": "placeholder_text",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "placeholder_text"
+      ]
+    },
+    {
+      "source_line": 263,
+      "rust": "update_matches",
+      "file": "taskmodal/update.v",
+      "symbols": [
+        "update_matches",
+        "UpdateMatchesTask.poll",
+        "merge_candidates",
+        "MatchesCommand.apply"
+      ]
+    },
+    {
+      "source_line": 389,
+      "rust": "confirm",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "confirm"
+      ]
+    },
+    {
+      "source_line": 430,
+      "rust": "dismissed",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "dismissed"
+      ]
+    },
+    {
+      "source_line": 434,
+      "rust": "render_match",
+      "file": "taskmodal/render.v",
+      "symbols": [
+        "render_match"
+      ]
+    },
+    {
+      "source_line": 583,
+      "rust": "confirm_completion",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "confirm_completion"
+      ]
+    },
+    {
+      "source_line": 595,
+      "rust": "confirm_input",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "confirm_input"
+      ]
+    },
+    {
+      "source_line": 625,
+      "rust": "separators_after_indices",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "separators_after_indices"
+      ]
+    },
+    {
+      "source_line": 633,
+      "rust": "render_footer",
+      "file": "taskmodal/render.v",
+      "symbols": [
+        "render_footer"
+      ]
+    },
+    {
+      "source_line": 724,
+      "rust": "string_match_candidates",
+      "file": "taskmodal/modal.v",
+      "symbols": [
+        "string_match_candidates"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 25,
+      "text": "/// A modal used to spawn new tasks."
+    },
+    {
+      "source_line": 40,
+      "text": "/// Task template amendments to do before resolving the context."
+    },
+    {
+      "source_line": 43,
+      "text": "/// See [`RevealTarget`]."
+    },
+    {
+      "source_line": 113,
+      "text": "// We remove this candidate manually instead of .taking() the candidates, as we already know the index;"
+    },
+    {
+      "source_line": 114,
+      "text": "// it doesn't make sense to requery the inventory for new candidates, as that's potentially costly and more often than not it should just return back"
+    },
+    {
+      "source_line": 115,
+      "text": "// the original list without a removed entry."
+    },
+    {
+      "source_line": 187,
+      "text": "// todo(debugger): We're always adding lsp tasks here even if prefer_lsp is false"
+    },
+    {
+      "source_line": 188,
+      "text": "// We should move the filter to new_candidates instead of on current"
+    },
+    {
+      "source_line": 189,
+      "text": "// and add a test for this"
+    },
+    {
+      "source_line": 328,
+      "text": "// todo(debugger): We're always adding lsp tasks here even if prefer_lsp is false"
+    },
+    {
+      "source_line": 329,
+      "text": "// We should move the filter to new_candidates instead of on current"
+    },
+    {
+      "source_line": 330,
+      "text": "// and add a test for this"
+    }
+  ],
+  "ownership": {
+    "mode": "-ownership",
+    "lifetimes": "TaskContexts.context uses explicit apostrophe lifetimes and returns a borrowed existing context or caller fallback.",
+    "async": "The inventory lease owns the cloned TaskContexts Arc. The outer continuation captures separate LSP sources/latest anchor, owned query, Weak workspace/picker and native waits; it holds no UI mutable borrow over awaits.",
+    "callbacks": "Typed owning predicates, event handlers and commands implement explicit release, avoiding raw stored capturing functions.",
+    "values": "Original tasktemplate value types preserve all template/terminal metadata. Native Arc paths and payloads preserve exact OS data; only UI display asks for lossy string conversion.",
+    "compiler_adaptations": "A one-slot located-task owner and explicit command draining prevent incorrect cleanup of nested field moves/mutable array aliases. Idempotent command destructors release once. Scalar-only writes under exclusive wrapper borrows avoid self-spread aggregate double destruction without cloning any owned payload."
+  },
+  "placeholders": [
+    "Required Host native entity, picker, subscription, event and task scheduling operations.",
+    "Existing inventory/resolution, context selection, editor LSP tasks and fuzzy matcher services; fuzzy flags match pinned sibling smart_case=true, penalize_length=true, max_results=1000.",
+    "Language icons, Unicode lowercasing, truncate_and_trailoff, keybindings and native rendering of the complete typed row/footer/modal descriptions."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "command": "V_COMPILER=$PWD/build/toolchain/v/v python3 scripts/validate_top400_batch4.py --module taskmodal",
+    "compiler_version": "V 0.5.2 929a437",
+    "production_functions": 21,
+    "comment_tokens": 12,
+    "behavior_groups": 15,
+    "negative_ownership_fixtures": 2,
+    "positive_ownership_fixtures": 1,
+    "checks": [
+      {
+        "name": "all_production_declarations",
+        "passed": true
+      },
+      {
+        "name": "modal_test.v",
+        "passed": true
+      },
+      {
+        "name": "candidate_move.v.txt",
+        "passed": true
+      },
+      {
+        "name": "context_escape.v.txt",
+        "passed": true
+      },
+      {
+        "name": "native_positive.v.txt",
+        "passed": true
+      }
+    ],
+    "sanitizers": {
+      "status": "passed",
+      "address": true,
+      "undefined": true,
+      "exit_code": 0,
+      "asan_options": "detect_leaks=0",
+      "behavior_groups": 15
+    },
+    "files_sha256": {
+      "taskmodal/modal.v": "4f49f5b6dd90e0481f877712557001ef0a5cf8baf774c8c94054273529809d66",
+      "taskmodal/modal_test.v": "ffc7466f0d02af0f666ca06f84361fa3001ff126e6fd9a08da6b27d31c021afe",
+      "taskmodal/ownership_fixtures/candidate_move.v.txt": "8078848c65129822d0a93ca0cb6434d7f1293c937ab61618bccc705d188e2c7c",
+      "taskmodal/ownership_fixtures/context_escape.v.txt": "63e043f5bf5adabe471f88a8f6737816885698d871e81afbbd87f8631172b1ee",
+      "taskmodal/ownership_fixtures/native_positive.v.txt": "8afbd6f6a45df2dd607a51728323ea6ea96266805d25c1ca619366b3b525ffcc",
+      "taskmodal/render.v": "2d412e1998f1beded90cc77303417438d07708d1a3efb1504972481f0d8a8b73",
+      "taskmodal/source_comments.v": "95b37044d0fb7e00d25ea8feb45bf3666de0178c6b49e0a823163c056672d2f6",
+      "taskmodal/types.v": "d703e39db799004659c35f649007baa4270f4eb51db1606983e73c2745205647",
+      "taskmodal/update.v": "109920bdcb617a582b5885c765685f371c5160702dae1c7f772cdd8a4e03beec"
+    }
+  },
+  "license_source": {
+    "path": "crates/tasks_ui/Cargo.toml",
+    "blob": "0d07c9fff42f825f2eebf07c019dec4c04e51e7e"
+  }
+}

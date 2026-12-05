@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `predicate.value`
+module main
+import tasksui
+fn consume(predicate tasksui.NamedFilter) { assert predicate.value == 'name' }
+fn main() {
+	predicate := tasksui.NamedFilter{kind: .name, value: 'name'.to_owned()}
+	consume(predicate)
+	println(predicate.value)
+}

@@ -1,0 +1,34 @@
+module main
+import taskmodal
+import sync.arc
+
+struct Release implements Drop, taskmodal.NativeRelease {
+mut:
+	capture arc.Arc[string]
+	releases arc.Atomic[int]
+	drops arc.Atomic[int]
+}
+fn (mut context Release) release(id u64) { assert id == 7; context.releases.add(1) }
+fn (mut context Release) drop() { context.drops.add(1); context.capture.drop(); context.releases.drop(); context.drops.drop() }
+fn main() {
+	releases := arc.new_atomic(0); drops := arc.new_atomic(0)
+	capture := arc.new('native'.to_owned()); weak_capture := capture.downgrade()
+	mut handle := taskmodal.native_handle(7, Release{capture: capture, releases: releases.clone(), drops: drops.clone()})
+	weak_handle := handle.downgrade()
+	contexts := arc.new(taskmodal.TaskContexts{active_item: [taskmodal.ItemContext{context: taskmodal.TaskContext{cwd: [taskmodal.Path{lease: handle.clone()}], task_variables: {'ZED_FILE': 'file'.to_owned()}}}]})
+	weak_contexts := contexts.downgrade()
+	fallback := taskmodal.TaskContext{}
+	borrowed := contexts.get().context(taskmodal.ContextChoice{kind: .active_item}, &fallback)
+	assert borrowed.task_variables['ZED_FILE'] == 'file'
+	assert borrowed == &contexts.get().active_item[0].context
+	delegate := taskmodal.new_delegate(handle.clone(), contexts, none, handle.downgrade())
+	mut placeholder := delegate.placeholder_text(); weak_placeholder := placeholder.downgrade()
+	assert *placeholder.get() == 'Find a task, or run a command'
+	assert handle.strong_count() == 3
+	drop_owned(delegate)
+	assert weak_contexts.upgrade() == none && handle.strong_count() == 1
+	placeholder.drop(); assert weak_placeholder.upgrade() == none
+	handle.drop()
+	assert weak_handle.upgrade() == none && weak_capture.upgrade() == none
+	assert releases.load() == 1 && drops.load() == 1
+}

@@ -1,0 +1,217 @@
+{
+  "rank": 256,
+  "source_path": "crates/tasks_ui/src/tasks_ui.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a50f175831f3298c280fad99d1fa1a16f55fd3d9",
+  "production_ranges": [
+    [
+      1,
+      537
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 24,
+      "rust": "insert_task_json_into_editor",
+      "file": "tasksui/json_editor.v",
+      "symbols": [
+        "insert_task_json_into_editor"
+      ]
+    },
+    {
+      "source_line": 103,
+      "rust": "init",
+      "file": "tasksui/tasks.v",
+      "symbols": [
+        "init",
+        "WorkspaceObserver.on_workspace",
+        "RerunHandler.invoke",
+        "RerunTask.poll"
+      ]
+    },
+    {
+      "source_line": 185,
+      "rust": "apply_rerun_overrides",
+      "file": "tasksui/tasks.v",
+      "symbols": [
+        "apply_rerun_overrides"
+      ]
+    },
+    {
+      "source_line": 194,
+      "rust": "spawn_task_or_modal",
+      "file": "tasksui/tasks.v",
+      "symbols": [
+        "spawn_task_or_modal"
+      ]
+    },
+    {
+      "source_line": 239,
+      "rust": "toggle_modal",
+      "file": "tasksui/tasks.v",
+      "symbols": [
+        "toggle_modal",
+        "ToggleTask.poll",
+        "ModalFactory.build"
+      ]
+    },
+    {
+      "source_line": 277,
+      "rust": "spawn_tasks_filtered",
+      "file": "tasksui/tasks.v",
+      "symbols": [
+        "spawn_tasks_filtered",
+        "FilterTask.poll"
+      ]
+    },
+    {
+      "source_line": 370,
+      "rust": "task_contexts",
+      "file": "tasksui/contexts.v",
+      "symbols": [
+        "task_contexts",
+        "ContextsTask.poll",
+        "editor_location"
+      ]
+    },
+    {
+      "source_line": 491,
+      "rust": "use_project_root_for_external_item",
+      "file": "tasksui/contexts.v",
+      "symbols": [
+        "use_project_root_for_external_item"
+      ]
+    },
+    {
+      "source_line": 520,
+      "rust": "is_visible_directory",
+      "file": "tasksui/contexts.v",
+      "symbols": [
+        "is_visible_directory"
+      ]
+    },
+    {
+      "source_line": 525,
+      "rust": "worktree_context",
+      "file": "tasksui/contexts.v",
+      "symbols": [
+        "worktree_context"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 21,
+      "text": "/// Inserts `new_task` (pretty-printed JSON object text) at the end of the top-level JSON"
+    },
+    {
+      "source_line": 22,
+      "text": "/// array in the editor's buffer, creating the array if the buffer has none, and moves the"
+    },
+    {
+      "source_line": 23,
+      "text": "/// cursor to the inserted task. The edit is left unsaved so callers decide whether to persist it."
+    },
+    {
+      "source_line": 33,
+      "text": "// TODO: use \".\" anchor to only match last object"
+    },
+    {
+      "source_line": 395,
+      "text": "// Files from single-file worktrees provide no worktree context, but their editors"
+    },
+    {
+      "source_line": 396,
+      "text": "// must still provide file variables such as `ZED_FILE`."
+    },
+    {
+      "source_line": 485,
+      "text": "/// Items outside of visible directory worktrees (e.g. the global `tasks.json` opened via"
+    },
+    {
+      "source_line": 486,
+      "text": "/// `zed: open tasks`) keep their file variables, but use the visible project's root and cwd."
+    },
+    {
+      "source_line": 487,
+      "text": "/// Everything else is dropped, as it is derived from their own worktree: relative paths, its git"
+    },
+    {
+      "source_line": 488,
+      "text": "/// repository and language-specific variables built from them (e.g. Python test targets) would"
+    },
+    {
+      "source_line": 489,
+      "text": "/// point into an unrelated directory when run from the project's cwd, and its environment would"
+    },
+    {
+      "source_line": 490,
+      "text": "/// override the one the terminal loads for that cwd."
+    }
+  ],
+  "ownership": {
+    "mode": "-ownership",
+    "lifetimes": "TaskContexts.context uses explicit apostrophe lifetimes and returns a borrowed existing context or caller fallback.",
+    "async": "Owned resumable continuations retain native wait leases/captures. Weak entity upgrades occur only for synchronous UI updates, with no mutable host/entity borrow spanning awaits. Native leases cancel and release typed captures on Drop.",
+    "callbacks": "Typed owning predicates, event handlers and commands implement explicit release, avoiding raw stored capturing functions.",
+    "values": "Original tasktemplate value types preserve all template/terminal metadata. Native Arc paths and payloads preserve exact OS data; only UI display asks for lossy string conversion.",
+    "compiler_adaptations": "Native map-value borrows are scoped before removal. Exact retained context strings are filtered in place. Scalar-only writes under exclusive wrapper borrows preserve full immutable sibling task payloads without rebuilding and double-dropping them."
+  },
+  "placeholders": [
+    "Required native tree-sitter parser/query cursors and editor transaction primitives; query iteration, insertion branches and post-edit navigation are translated locally.",
+    "Native workspace/project/editor snapshots and mapping primitives, task inventory/resolution/scheduling, debugger delegation and execution of typed observers/jobs.",
+    "Native Workspace.toggle_modal owns ModalFactory; its translated build method calls taskmodal.new_modal and its destructor releases captures if unused."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "929a437f0278ec29a60348bfc04f629b09c28b30",
+    "command": "V_COMPILER=$PWD/build/toolchain/v/v python3 scripts/validate_top400_batch4.py --module tasksui",
+    "compiler_version": "V 0.5.2 929a437",
+    "production_functions": 10,
+    "comment_tokens": 12,
+    "behavior_groups": 18,
+    "negative_ownership_fixtures": 1,
+    "positive_ownership_fixtures": 1,
+    "checks": [
+      {
+        "name": "all_production_declarations",
+        "passed": true
+      },
+      {
+        "name": "tasks_test.v",
+        "passed": true
+      },
+      {
+        "name": "captures_positive.v.txt",
+        "passed": true
+      },
+      {
+        "name": "predicate_move.v.txt",
+        "passed": true
+      }
+    ],
+    "sanitizers": {
+      "status": "passed",
+      "address": true,
+      "undefined": true,
+      "exit_code": 0,
+      "asan_options": "detect_leaks=0",
+      "behavior_groups": 18
+    },
+    "files_sha256": {
+      "tasksui/contexts.v": "33239281a8fe3a6258ac90f536f66357831de8a9d390ec93d0e68b966d19ad41",
+      "tasksui/json_editor.v": "bfdb9521f74a80e147f15d4a0ca8913fa43af908e0ad3d2a1644c491a7d48928",
+      "tasksui/ownership_fixtures/captures_positive.v.txt": "dfb01cbcc6314396162260770a8ec8f4ef98d73895156107116afa18d0bebfae",
+      "tasksui/ownership_fixtures/predicate_move.v.txt": "932a3dbbb840316b6c510144538f05821d1388731cf50316ba9f1b3a80666e82",
+      "tasksui/source_comments.v": "2da627ca058c93fd196789d9eb3953af508eeb96ba81ee9c88f6a5955febf6bf",
+      "tasksui/tasks.v": "c10ca4b6ff982a8b4e7657a495ece00b68828a0642a95ff59a43246e3e0d9d4f",
+      "tasksui/tasks_test.v": "b0aa2021bfbe450d9b5d7577f8f069c0e8d0dc0adf2418e964b93a888cc448e4",
+      "tasksui/types.v": "2a7acb05c74bdbc6a5d6bcca594d387918abd03750bd1a5202a6d2e8c9ea3954"
+    }
+  },
+  "license_source": {
+    "path": "crates/tasks_ui/Cargo.toml",
+    "blob": "0d07c9fff42f825f2eebf07c019dec4c04e51e7e"
+  }
+}

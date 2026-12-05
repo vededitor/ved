@@ -1,0 +1,10 @@
+// expect-error: use of moved value: `candidate.task.value.id`
+module main
+import taskmodal
+import tasktemplate
+fn consume(candidate taskmodal.Candidate) { assert candidate.task.value.id == 'task' }
+fn main() {
+	candidate := taskmodal.Candidate{source: taskmodal.SourceKind{kind: .user_input}, task: taskmodal.ResolvedTask{value: tasktemplate.ResolvedTask{id: 'task'.to_owned()}}}
+	consume(candidate)
+	println(candidate.task.value.id)
+}
