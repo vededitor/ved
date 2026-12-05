@@ -13,7 +13,7 @@ pub:
 
 pub fn (mut lease NativeLease) drop() { lease.release(lease.id) }
 
-pub struct NativeRef implements IClone {
+pub struct NativeRef implements Owned, IClone, Drop {
 	owner arc.Arc[NativeLease] @[required]
 }
 
@@ -25,7 +25,7 @@ pub fn (value &NativeRef) id() u64 { return value.owner.get().id }
 
 pub fn (value &NativeRef) weak() arc.Weak[NativeLease] { return value.owner.downgrade() }
 
-pub struct ProfileId implements IClone {
+pub struct ProfileId implements Owned, IClone, Drop {
 	owner arc.Arc[string] @[required]
 }
 
@@ -41,7 +41,7 @@ pub fn (id &ProfileId) equals(other &ProfileId) bool {
 	return *id.owner.get() == *other.owner.get()
 }
 
-pub struct ModelSelection implements IClone {
+pub struct ModelSelection implements Owned, IClone {
 pub:
 	provider        string
 	model           string
@@ -50,7 +50,7 @@ pub:
 	speed           ?string
 }
 
-pub struct LanguageModel implements IClone {
+pub struct LanguageModel implements Owned, IClone {
 pub:
 	provider          string
 	id                string
@@ -58,7 +58,7 @@ pub:
 	default_effort    ?string
 }
 
-pub struct Profile implements IClone {
+pub struct Profile implements Owned, IClone {
 pub:
 	id   ProfileId @[required]
 	name string
@@ -66,13 +66,16 @@ pub mut:
 	default_model ?ModelSelection
 }
 
-pub struct Settings implements IClone {
+pub struct Settings implements Owned, IClone {
 pub:
 	profiles []Profile
 }
 
 pub fn (settings &Settings) profile(id &ProfileId) ?Profile {
-	for entry in settings.profiles { if entry.id.equals(id) { return entry.clone() } }
+	for index in 0 .. settings.profiles.len {
+		entry := &settings.profiles[index]
+		if entry.id.equals(id) { return entry.clone() }
+	}
 	return none
 }
 
@@ -114,8 +117,8 @@ pub fn (edit &SettingsEdit) apply(mut file SettingsFile) {
 		return
 	}
 	if !file.has_agent || !file.has_profiles { return }
-	for index, profile in file.profiles {
-		if profile.id.equals(&edit.profile_id) {
+	for index in 0 .. file.profiles.len {
+		if file.profiles[index].id.equals(&edit.profile_id) {
 			file.profiles.delete(index)
 			break
 		}
@@ -152,7 +155,7 @@ pub enum ToolPickerKind {
 	mcp
 }
 
-pub struct ToolDescription implements IClone {
+pub struct ToolDescription implements Owned, IClone {
 pub:
 	name                string
 	feature_enabled     bool
@@ -176,7 +179,7 @@ pub:
 // picker_dismissed, selected_model or toggled_favorite on the live modal.
 pub interface Host {
 mut:
-	settings() Settings
+	settings() &Settings
 	is_builtin(id &ProfileId) bool
 	new_focus() NativeRef
 	observe_settings() NativeLease
@@ -201,21 +204,21 @@ mut:
 	toggle_modal(modal ManageProfilesModal)
 }
 
-pub struct ProfileEntry implements IClone {
+pub struct ProfileEntry implements Owned, IClone {
 pub:
 	id         ProfileId @[required]
 	name       string
 	navigation NativeRef @[required]
 }
 
-pub struct ChooseProfileMode implements IClone {
+pub struct ChooseProfileMode implements Owned, IClone {
 pub:
 	builtin_profiles []ProfileEntry
 	custom_profiles  []ProfileEntry
 	add_new_profile  NativeRef @[required]
 }
 
-pub struct ViewProfileMode implements IClone {
+pub struct ViewProfileMode implements Owned, IClone {
 pub:
 	profile_id              ProfileId @[required]
 	fork_profile            NativeRef @[required]
@@ -226,7 +229,7 @@ pub:
 	cancel_item             NativeRef @[required]
 }
 
-pub struct NewProfileMode implements IClone {
+pub struct NewProfileMode implements Owned, IClone {
 pub:
 	name_editor     NativeRef @[required]
 	focus           NativeRef @[required]
@@ -260,3 +263,14 @@ pub struct ManageProfilesModal implements Owned {
 pub mut:
 	mode Mode @[required]
 }
+
+pub fn (settings &Settings) profile_name(id &ProfileId) string {
+	for index in 0 .. settings.profiles.len {
+		if settings.profiles[index].id.equals(id) { return settings.profiles[index].name.clone() }
+	}
+	return 'Unknown'
+}
+
+pub fn (mut id ProfileId) drop() { id.owner.drop() }
+
+pub fn (mut value NativeRef) drop() { value.owner.drop() }

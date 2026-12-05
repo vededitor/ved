@@ -12,7 +12,7 @@ pub enum IntentKind {
 	delete_profile
 }
 
-pub struct Intent implements IClone {
+pub struct Intent implements Owned, IClone {
 pub:
 	kind    IntentKind
 	profile ?ProfileId
@@ -96,13 +96,19 @@ pub:
 
 pub fn (node &Node) has_label(label &string) bool {
 	if node.text == *label { return true }
-	for child in node.children { if child.has_label(label) { return true } }
+	for index in 0 .. node.children.len {
+		child := &node.children[index]
+		if child.has_label(label) { return true }
+	}
 	return false
 }
 
 pub fn (node &Node) has_id(id &string) bool {
 	if node.id == *id { return true }
-	for child in node.children { if child.has_id(id) { return true } }
+	for index in 0 .. node.children.len {
+		child := &node.children[index]
+		if child.has_id(id) { return true }
+	}
 	return false
 }
 
@@ -154,10 +160,14 @@ pub fn (modal &ManageProfilesModal) render_profile(profile &ProfileEntry, mut ho
 	focused := host.contains_focused(&profile.navigation)
 	mut content := [label(profile.name.clone(), false, .normal)]
 	if focused {
-		content << Node{ kind: .horizontal, style: Style{ gap: 1 }, children: [
-			label('Customize', true, .muted),
-			key_binding(.confirm, &modal.focus, 0),
-		] }
+		content << Node{
+			kind:     .horizontal
+			style:    Style{ gap: 1 }
+			children: [
+				label('Customize', true, .muted),
+				key_binding(.confirm, &modal.focus, 0),
+			]
+		}
 	}
 	id := 'profile-${profile.id.text()}'
 	item := Node{ kind: .list_item, id: id.clone(), toggled: focused, inset: true, sparse: true, click: Intent{ kind: .view_profile, profile: profile.id.clone() }, children: content }
@@ -167,31 +177,50 @@ pub fn (modal &ManageProfilesModal) render_profile(profile &ProfileEntry, mut ho
 pub fn (modal &ManageProfilesModal) render_choose_profile(mode &ChooseProfileMode, mut host Host) Node {
 	mut children := [separator()]
 	mut navigation := []NativeRef{}
-	for profile in mode.builtin_profiles {
-		children << modal.render_profile(&profile, mut host)
+	for index in 0 .. mode.builtin_profiles.len {
+		profile := &mode.builtin_profiles[index]
+		children << modal.render_profile(profile, mut host)
 		navigation << profile.navigation.clone()
 	}
 	if mode.custom_profiles.len > 0 {
 		children << separator()
 		children << Node{ kind: .div, style: Style{ padding_left: 2, padding_bottom: 1 }, children: [label('Custom Profiles', true, .muted)] }
-		for profile in mode.custom_profiles {
-			children << modal.render_profile(&profile, mut host)
+		for index in 0 .. mode.custom_profiles.len {
+			profile := &mode.custom_profiles[index]
+			children << modal.render_profile(profile, mut host)
 			navigation << profile.navigation.clone()
 		}
 	}
 	children << separator()
 	focused := host.contains_focused(&mode.add_new_profile)
-	new_item := Node{ kind: .list_item, id: 'new-profile', toggled: focused, inset: true, sparse: true, click: Intent{ kind: .new_profile }, children: [
-		Node{ kind: .icon, icon: .plus },
-		label('Add New Profile', false, .normal),
-	] }
+	new_item := Node{
+		kind:     .list_item
+		id:       'new-profile'
+		toggled:  focused
+		inset:    true
+		sparse:   true
+		click:    Intent{ kind: .new_profile }
+		children: [
+			Node{ kind: .icon, icon: .plus },
+			label('Add New Profile', false, .normal),
+		]
+	}
 	children << Node{ kind: .div, id: 'new-profile', focus: mode.add_new_profile.clone(), confirm: Intent{ kind: .new_profile }, children: [new_item] }
 	navigation << mode.add_new_profile.clone()
 	content := Node{ kind: .vertical, style: Style{ padding_bottom: 1 }, children: children }
-	return Node{ kind: .navigable, navigation: navigation, children: [Node{ kind: .div, focus: modal.focus_handle(), style: Style{ full_size: true }, children: [
-		header('Agent Profiles', .none),
-		content,
-	] }] }
+	return Node{
+		kind:       .navigable
+		navigation: navigation
+		children:   [Node{
+			kind:     .div
+			focus:    modal.focus_handle()
+			style:    Style{ full_size: true }
+			children: [
+				header('Agent Profiles', .none),
+				content,
+			]
+		}]
+	}
 }
 
 pub fn (modal &ManageProfilesModal) render_new_profile(mode &NewProfileMode, mut host Host) Node {
@@ -199,16 +228,20 @@ pub fn (modal &ManageProfilesModal) render_new_profile(mode &NewProfileMode, mut
 	mut title := 'New Profile'
 	mut icon := Icon.plus
 	if id := mode.base_profile_id {
-		profile := settings.profile(&id)
-		name := if value := profile { value.name.clone() } else { 'Unknown' }
+		name := settings.profile_name(&id)
 		title = 'Fork ${name}'
 		icon = .scissors
 	}
-	return Node{ kind: .vertical, id: 'new-profile', focus: modal.focus_handle(), children: [
-		header(title, icon),
-		separator(),
-		Node{ kind: .horizontal, style: Style{ padding: 2 }, children: [Node{ kind: .native_view, native: mode.name_editor.clone() }] },
-	] }
+	return Node{
+		kind:     .vertical
+		id:       'new-profile'
+		focus:    modal.focus_handle()
+		children: [
+			header(title, icon),
+			separator(),
+			Node{ kind: .horizontal, style: Style{ padding: 2 }, children: [Node{ kind: .native_view, native: mode.name_editor.clone() }] },
+		]
+	}
 }
 
 fn action_row(id string, item_id string, title string, icon Icon, color ColorRole, focus &NativeRef, action Intent, disabled bool, binding ?Node, mut host Host) Node {
@@ -222,8 +255,7 @@ fn action_row(id string, item_id string, title string, icon Icon, color ColorRol
 
 pub fn (modal &ManageProfilesModal) render_view_profile(mode &ViewProfileMode, mut host Host) Node {
 	settings := host.settings()
-	profile := settings.profile(&mode.profile_id)
-	name := if value := profile { value.name.clone() } else { 'Unknown' }
+	name := settings.profile_name(&mode.profile_id)
 	icon := match mode.profile_id.text() {
 		'write' { Icon.pencil }
 		'ask' { Icon.chat }
@@ -238,24 +270,32 @@ pub fn (modal &ManageProfilesModal) render_view_profile(mode &ViewProfileMode, m
 		action_row('delete-profile', 'delete-profile', 'Delete Profile', .trash, .error, &mode.delete_profile, Intent{ kind: .delete_profile, profile: mode.profile_id.clone() }, builtin, none, mut host),
 		separator(),
 		action_row('cancel-item', 'cancel-item', 'Go Back', .arrow_left, .muted, &mode.cancel_item, Intent{ kind: .cancel }, false, key_binding(.cancel, &modal.focus, 12), mut host)]
-	return Node{ kind: .navigable, navigation: [mode.fork_profile.clone(),
-		mode.configure_default_model.clone(), mode.configure_tools.clone(),
-		mode.configure_mcps.clone(), mode.delete_profile.clone(), mode.cancel_item.clone()], children: [Node{ kind: .div, focus: modal.focus_handle(), style: Style{ full_size: true }, children: [
-		header(name, icon),
-		Node{ kind: .vertical, style: Style{ padding_bottom: 1 }, children: children },
-	] }] }
+	return Node{
+		kind:       .navigable
+		navigation: [mode.fork_profile.clone(), mode.configure_default_model.clone(),
+			mode.configure_tools.clone(), mode.configure_mcps.clone(), mode.delete_profile.clone(),
+			mode.cancel_item.clone()]
+		children:   [Node{
+			kind:     .div
+			focus:    modal.focus_handle()
+			style:    Style{ full_size: true }
+			children: [
+				header(name, icon),
+				Node{ kind: .vertical, style: Style{ padding_bottom: 1 }, children: children },
+			]
+		}]
+	}
 }
 
 pub fn (modal &ManageProfilesModal) render(mut host Host) Node {
-	settings := host.settings()
-	go_back_item := action_row('cancel-item', 'cancel-item', 'Go Back', .arrow_left, .muted, &modal.focus, Intent{ kind: .cancel }, false, key_binding(.cancel, &modal.focus, 12), mut host)
 	content := match modal.mode {
 		ChooseProfileMode { modal.render_choose_profile(&modal.mode, mut host) }
 		NewProfileMode { modal.render_new_profile(&modal.mode, mut host) }
 		ViewProfileMode { modal.render_view_profile(&modal.mode, mut host) }
 		ConfigureMode {
-			profile := settings.profile(&modal.mode.profile_id)
-			name := if value := profile { value.name.clone() } else { 'Unknown' }
+			settings := host.settings()
+			go_back_item := action_row('cancel-item', 'cancel-item', 'Go Back', .arrow_left, .muted, &modal.focus, Intent{ kind: .cancel }, false, key_binding(.cancel, &modal.focus, 12), mut host)
+			name := settings.profile_name(&modal.mode.profile_id)
 			title := match modal.mode.kind {
 				.tools { '${name} — Configure Built-in Tools' }
 				.model { '${name} — Configure Default Model' }
@@ -272,13 +312,17 @@ pub fn (modal &ManageProfilesModal) render(mut host Host) Node {
 			} else {
 				native
 			}
-			Node{ kind: .vertical, style: Style{ padding_bottom: 1 }, children: [
-				header(title, icon),
-				separator(),
-				picker,
-				separator(),
-				go_back_item,
-			] }
+			Node{
+				kind:     .vertical
+				style:    Style{ padding_bottom: 1 }
+				children: [
+					header(title, icon),
+					separator(),
+					picker,
+					separator(),
+					go_back_item,
+				]
+			}
 		}
 	}
 	return Node{ kind: .div, style: Style{ elevation: 3, width_rems: 34 }, key_context: 'ManageProfilesModal', listen_cancel: true, listen_confirm: true, capture_mouse_focus: true, dismiss_mouse_down_outside: true, children: [content] }

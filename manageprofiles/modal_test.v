@@ -7,28 +7,31 @@ fn ref_for(id u64) NativeRef { return native_ref(NativeLease{ id: id, release: i
 
 struct TestHost {
 mut:
-	settings_value   Settings
-	file             SettingsFile
-	tools            []ToolDescription
-	models           []LanguageModel
-	serial           u64 = 100
-	focused          u64
-	notifications    int
-	dismissals       int
-	telemetry_names  []string
-	telemetry_ids    []string
-	last_tools       []string
-	last_picker_kind ToolPickerKind
-	last_placeholder string
-	editor_value     string = 'Created profile'
-	favorite         bool
-	registered       bool
-	toggled          bool
-	has_panel        bool
-	create_base      ?string
+	retained_callbacks []arc.Arc[ModelPickerCallbacks]
+	retained_refs      []NativeRef
+	events             []Telemetry
+	settings_value     Settings
+	file               SettingsFile
+	tools              []ToolDescription
+	models             []LanguageModel
+	serial             u64 = 100
+	focused            u64
+	notifications      int
+	dismissals         int
+	telemetry_names    []string
+	telemetry_ids      []string
+	last_tools         []string
+	last_picker_kind   ToolPickerKind
+	last_placeholder   string
+	editor_value       string = 'Created profile'
+	favorite           bool
+	registered         bool
+	toggled            bool
+	has_panel          bool
+	create_base        ?string
 }
 
-fn (mut h TestHost) settings() Settings { return h.settings_value.clone() }
+fn (mut h TestHost) settings() &Settings { return &h.settings_value }
 
 fn (mut h TestHost) is_builtin(id &ProfileId) bool { return id.text() in ['ask', 'write'] }
 
@@ -65,7 +68,9 @@ fn (mut h TestHost) new_tool_picker(kind ToolPickerKind, _ &NativeRef, _ NativeR
 	return NativePicker{ entity: h.new_focus(), focus: h.new_focus() }
 }
 
-fn (mut h TestHost) new_model_picker(_ arc.Arc[ModelPickerCallbacks], _ NativeRef, popover bool, embedded bool) NativePicker {
+fn (mut h TestHost) new_model_picker(callbacks arc.Arc[ModelPickerCallbacks], focus NativeRef, popover bool, embedded bool) NativePicker {
+	h.retained_callbacks << callbacks
+	h.retained_refs << focus
 	assert !popover
 	assert embedded
 	return NativePicker{ entity: h.new_focus(), focus: h.new_focus() }
@@ -96,6 +101,7 @@ fn (mut h TestHost) default_profile_id() string { return 'write' }
 fn (mut h TestHost) telemetry(event Telemetry) {
 	h.telemetry_names << event.name.clone()
 	h.telemetry_ids << event.profile_id.text()
+	h.events << event
 }
 
 fn (mut h TestHost) register_manage_profiles_action() { h.registered = true }
@@ -282,4 +288,40 @@ fn retained_lifetime(counter &int) arc.Weak[NativeLease] {
 	other := owner.clone()
 	assert owner.id() == other.id()
 	return owner.weak()
+}
+
+fn test_full_modal_render_releases_profile_owners() {
+	mut passed := true
+	for stage in 0 .. 8 {
+		weak := complete_modal_lifetime(stage)
+		if mut live := weak.upgrade() {
+			eprintln('leaked stage ${stage}: ${live.strong_count() - 1}')
+			live.drop()
+			passed = false
+		}
+	}
+	assert passed
+}
+
+fn complete_modal_lifetime(stage int) arc.Weak[string] {
+	id := profile_id('custom')
+	weak := id.owner.downgrade()
+	if stage == 0 { return weak }
+	mut host := TestHost{ settings_value: Settings{ profiles: [Profile{ id: id.clone(), name: 'Custom' }] } }
+	if stage == 1 { return weak }
+	mut modal := modal_fixture(mut host)
+	if stage == 2 { return weak }
+	plan := modal.render(mut host)
+	assert plan.children.len == 1
+	if stage == 3 { return weak }
+	modal.view_profile(id.clone(), mut host)
+	if stage == 4 { return weak }
+	view := modal.render(mut host)
+	assert view.children.len == 1
+	if stage == 5 { return weak }
+	modal.configure_default_model(id.clone(), mut host)
+	if stage == 6 { return weak }
+	picker := modal.render(mut host)
+	assert picker.children.len == 1
+	return weak
 }

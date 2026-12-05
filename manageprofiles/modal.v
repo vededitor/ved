@@ -7,7 +7,8 @@ pub fn choose_profile_mode(mut host Host) ChooseProfileMode {
 	settings := host.settings()
 	mut builtin_profiles := []ProfileEntry{}
 	mut custom_profiles := []ProfileEntry{}
-	for profile in settings.profiles {
+	for index in 0 .. settings.profiles.len {
+		profile := &settings.profiles[index]
 		entry := ProfileEntry{ id: profile.id.clone(), name: profile.name.clone(), navigation: host.new_focus() }
 		if host.is_builtin(&profile.id) {
 			builtin_profiles << entry
@@ -88,16 +89,25 @@ pub fn (callbacks &ModelPickerCallbacks) selected_model(mut host Host) ?Language
 	profile := settings.profile(&callbacks.profile_id) or { return none }
 	selection := profile.default_model or { return none }
 	models := host.provider_models(&selection.provider)
-	for model in models { if model.id == selection.model { return model.clone() } }
+	for index in 0 .. models.len {
+		model := &models[index]
+		if model.id == selection.model { return model.clone() }
+	}
 	return none
 }
 
 pub fn (callbacks &ModelPickerCallbacks) select_model(model LanguageModel, mut host Host) {
-	selection := ModelSelection{ provider: model.provider.clone(), model: model.id.clone(), enable_thinking: model.supports_thinking, effort: if effort := model.default_effort {
-		?string(effort.clone())
-	} else {
-		none
-	}, speed: none }
+	selection := ModelSelection{
+		provider:        model.provider.clone()
+		model:           model.id.clone()
+		enable_thinking: model.supports_thinking
+		effort:          if effort := model.default_effort {
+			?string(effort.clone())
+		} else {
+			none
+		}
+		speed:           none
+	}
 	host.update_settings_file(callbacks.fs.clone(), SettingsEdit{ kind: .set_model, profile_id: callbacks.profile_id.clone(), model: selection })
 }
 
@@ -155,7 +165,9 @@ pub fn (mut modal ManageProfilesModal) configure_builtin_tools(id ProfileId, mut
 	has_provider := modal.active_model != none
 	provider := if model := modal.active_model { model.provider.clone() } else { '' }
 	mut tool_names := []string{}
-	for tool in host.tool_descriptions() {
+	tools := host.tool_descriptions()
+	for index in 0 .. tools.len {
+		tool := &tools[index]
 		mut supported_by_provider := true
 		if has_provider { supported_by_provider = provider in tool.supported_providers }
 		// Don't offer tools the agent can't actually use: tools gated
