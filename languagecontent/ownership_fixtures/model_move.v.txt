@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import languagecontent as l
+fn main() {
+ model := l.ollama_model_name('qwen'.to_owned())
+ owned := model.into_string()
+ println(model.as_ref())
+ println(owned)
+}

@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import languagecontent as l
+fn escape() &[]l.Formatter {
+ list := l.default_formatter_list()
+ return list.as_ref()
+}
+fn main() { println(escape().len) }

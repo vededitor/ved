@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import languagecontent as l
+fn escape() &string {
+ model := l.ollama_model_name('qwen'.to_owned())
+ return model.as_ref()
+}
+fn main() { println(escape()) }

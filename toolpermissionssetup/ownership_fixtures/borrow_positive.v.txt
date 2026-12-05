@@ -1,0 +1,19 @@
+module main
+import toolpermissionssetup
+__global ( releases int )
+fn release(_ u64) { releases++; assert releases == 1 }
+fn exercise() {
+    window := toolpermissionssetup.SettingsWindow{identity:toolpermissionssetup.resource(1,release)}
+    assert window.identity().get().id == 1
+    shared := window.identity().clone()
+    assert shared.strong_count() == 2
+    assert window.identity().get().id == 1
+}
+fn main() {
+    exercise()
+    assert releases == 1
+    text := 'before `code` after'.to_owned()
+    styled := toolpermissionssetup.render_inline_code_markdown(&text)
+    assert styled.text == 'before code after'
+    assert styled.highlights.len == 1
+}

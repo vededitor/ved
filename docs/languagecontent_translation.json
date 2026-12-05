@@ -1,0 +1,2360 @@
+{
+  "rank": 237,
+  "source_path": "crates/settings_content/src/language.rs",
+  "source_blob": "4f6f928b74157b262508955d22a73799d461a27d",
+  "module": "languagecontent",
+  "production_ranges": [
+    [
+      1,
+      1371
+    ]
+  ],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 60,
+      "rust": "merge_from",
+      "rust_owner": "impl merge_from::MergeFrom for AllLanguageSettingsContent",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "AllLanguageSettingsContent.merge_from"
+      ]
+    },
+    {
+      "source_line": 105,
+      "rust": "display_name",
+      "rust_owner": "impl EditPredictionProvider",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "EditPredictionProvider.display_name"
+      ]
+    },
+    {
+      "source_line": 315,
+      "rust": "as_ref",
+      "rust_owner": "impl AsRef<str> for OllamaModelName",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "OllamaModelName.as_ref"
+      ]
+    },
+    {
+      "source_line": 321,
+      "rust": "from",
+      "rust_owner": "impl From<String> for OllamaModelName",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "ollama_model_name"
+      ]
+    },
+    {
+      "source_line": 327,
+      "rust": "from",
+      "rust_owner": "impl From<OllamaModelName> for String",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "OllamaModelName.into_string"
+      ]
+    },
+    {
+      "source_line": 479,
+      "rust": "new",
+      "rust_owner": "impl ConfiguredLanguageServer",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "new_language_server"
+      ]
+    },
+    {
+      "source_line": 486,
+      "rust": "new_disabled",
+      "rust_owner": "impl ConfiguredLanguageServer",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "new_disabled_language_server"
+      ]
+    },
+    {
+      "source_line": 495,
+      "rust": "from",
+      "rust_owner": "impl From<&str> for ConfiguredLanguageServer",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "language_server_from_str"
+      ]
+    },
+    {
+      "source_line": 504,
+      "rust": "serialize",
+      "rust_owner": "impl Serialize for ConfiguredLanguageServer",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "ConfiguredLanguageServer.serialize"
+      ]
+    },
+    {
+      "source_line": 517,
+      "rust": "deserialize",
+      "rust_owner": "impl<'de> Deserialize<'de> for ConfiguredLanguageServer",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "deserialize_language_server"
+      ]
+    },
+    {
+      "source_line": 956,
+      "rust": "from_name",
+      "rust_owner": "impl InlayHintKind",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "inlay_hint_kind_from_name"
+      ]
+    },
+    {
+      "source_line": 965,
+      "rust": "name",
+      "rust_owner": "impl InlayHintKind",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "InlayHintKind.name"
+      ]
+    },
+    {
+      "source_line": 1156,
+      "rust": "default",
+      "rust_owner": "impl Default for FormatterList",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "default_formatter_list"
+      ]
+    },
+    {
+      "source_line": 1162,
+      "rust": "as_ref",
+      "rust_owner": "impl AsRef<[Formatter]> for FormatterList",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "FormatterList.as_ref"
+      ]
+    },
+    {
+      "source_line": 1212,
+      "rust": "from",
+      "rust_owner": "impl From<LanguageServerVariantContent> for LanguageServerFormatterSpecifier",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "specifier_from_variant"
+      ]
+    },
+    {
+      "source_line": 1223,
+      "rust": "from",
+      "rust_owner": "impl From<LanguageServerFormatterSpecifier> for LanguageServerVariantContent",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "LanguageServerFormatterSpecifier.into_variant"
+      ]
+    },
+    {
+      "source_line": 1317,
+      "rust": "into_iter",
+      "rust_owner": "impl<'a> IntoIterator for &'a FileTypeMap",
+      "file": "languagecontent/behavior.v",
+      "symbols": [
+        "FileTypeMap.into_iter"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 14,
+      "text": "/// The state of the modifier keys at some point in time"
+    },
+    {
+      "source_line": 17,
+      "text": "/// The control key"
+    },
+    {
+      "source_line": 20,
+      "text": "/// The alt key"
+    },
+    {
+      "source_line": 21,
+      "text": "/// Sometimes also known as the 'meta' key"
+    },
+    {
+      "source_line": 24,
+      "text": "/// The shift key"
+    },
+    {
+      "source_line": 27,
+      "text": "/// The command key, on macos"
+    },
+    {
+      "source_line": 28,
+      "text": "/// the windows key, on windows"
+    },
+    {
+      "source_line": 29,
+      "text": "/// the super key, on linux"
+    },
+    {
+      "source_line": 32,
+      "text": "/// The function key"
+    },
+    {
+      "source_line": 40,
+      "text": "/// The edit prediction settings."
+    },
+    {
+      "source_line": 42,
+      "text": "/// The default language settings."
+    },
+    {
+      "source_line": 45,
+      "text": "/// The settings for individual languages."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Settings for associating file extensions and filenames"
+    },
+    {
+      "source_line": 49,
+      "text": "/// with languages."
+    },
+    {
+      "source_line": 64,
+      "text": "// A user's global settings override the default global settings and"
+    },
+    {
+      "source_line": 65,
+      "text": "// all default language-specific settings."
+    },
+    {
+      "source_line": 73,
+      "text": "// A user's language-specific settings override default language-specific settings."
+    },
+    {
+      "source_line": 88,
+      "text": "/// The provider that supplies edit predictions."
+    },
+    {
+      "source_line": 118,
+      "text": "/// The contents of the edit prediction settings."
+    },
+    {
+      "source_line": 122,
+      "text": "/// Whether to show the edit prediction button in the status bar."
+    },
+    {
+      "source_line": 123,
+      "text": "///"
+    },
+    {
+      "source_line": 124,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 126,
+      "text": "/// Determines which edit prediction provider to use."
+    },
+    {
+      "source_line": 128,
+      "text": "/// Disable edit predictions for files matching these glob patterns."
+    },
+    {
+      "source_line": 129,
+      "text": "///"
+    },
+    {
+      "source_line": 130,
+      "text": "/// Use `\"...\"` to add patterns without repeating Zed's defaults. In project"
+    },
+    {
+      "source_line": 131,
+      "text": "/// settings, it extends the user or parent configuration value. Omit"
+    },
+    {
+      "source_line": 132,
+      "text": "/// `\"...\"` to replace the inherited list."
+    },
+    {
+      "source_line": 133,
+      "text": "///"
+    },
+    {
+      "source_line": 134,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 135,
+      "text": "/// {"
+    },
+    {
+      "source_line": 136,
+      "text": "///   \"edit_predictions\": {"
+    },
+    {
+      "source_line": 137,
+      "text": "///     \"disabled_globs\": [\"**/build/**\", \"...\"]"
+    },
+    {
+      "source_line": 138,
+      "text": "///   }"
+    },
+    {
+      "source_line": 139,
+      "text": "/// }"
+    },
+    {
+      "source_line": 140,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 141,
+      "text": "///"
+    },
+    {
+      "source_line": 142,
+      "text": "/// Inherited patterns are inserted at `\"...\"`, and duplicates keep their first"
+    },
+    {
+      "source_line": 143,
+      "text": "/// occurrence."
+    },
+    {
+      "source_line": 144,
+      "text": "///"
+    },
+    {
+      "source_line": 145,
+      "text": "/// Set `[]` to clear the inherited list. Omit this setting to inherit it unchanged."
+    },
+    {
+      "source_line": 146,
+      "text": "///"
+    },
+    {
+      "source_line": 147,
+      "text": "/// Relative patterns are matched against paths relative to the worktree root."
+    },
+    {
+      "source_line": 148,
+      "text": "/// Absolute patterns are matched against absolute paths. A leading `~` is"
+    },
+    {
+      "source_line": 149,
+      "text": "/// expanded to your home folder."
+    },
+    {
+      "source_line": 151,
+      "text": "/// The mode used to display edit predictions in the buffer."
+    },
+    {
+      "source_line": 152,
+      "text": "/// Provider support required."
+    },
+    {
+      "source_line": 154,
+      "text": "/// Settings specific to GitHub Copilot."
+    },
+    {
+      "source_line": 156,
+      "text": "/// Settings specific to Codestral."
+    },
+    {
+      "source_line": 158,
+      "text": "/// Settings specific to Ollama."
+    },
+    {
+      "source_line": 160,
+      "text": "/// Settings specific to using custom OpenAI-compatible servers for edit prediction."
+    },
+    {
+      "source_line": 162,
+      "text": "/// Settings specific to Zed's Edit Predictions provider."
+    },
+    {
+      "source_line": 164,
+      "text": "/// Settings specific to the Mercury Edit Predictions provider."
+    },
+    {
+      "source_line": 166,
+      "text": "/// Controls whether Zed may collect training data when using Zed's Edit Predictions."
+    },
+    {
+      "source_line": 167,
+      "text": "/// Data is only ever captured for files in projects that are detected as open source."
+    },
+    {
+      "source_line": 168,
+      "text": "///"
+    },
+    {
+      "source_line": 169,
+      "text": "/// - `\"default\"`: use the preference previously set via the status-bar toggle,"
+    },
+    {
+      "source_line": 170,
+      "text": "///   or false if no preference has been stored."
+    },
+    {
+      "source_line": 171,
+      "text": "/// - `\"yes\"`: allow data collection for files in open-source projects."
+    },
+    {
+      "source_line": 172,
+      "text": "/// - `\"no\"`: never allow data collection."
+    },
+    {
+      "source_line": 179,
+      "text": "/// Api URL to use for completions."
+    },
+    {
+      "source_line": 180,
+      "text": "///"
+    },
+    {
+      "source_line": 181,
+      "text": "/// Default: \"\""
+    },
+    {
+      "source_line": 183,
+      "text": "/// The prompt format to use for completions. Set to `\"\"` to have the format be derived from the model name."
+    },
+    {
+      "source_line": 184,
+      "text": "///"
+    },
+    {
+      "source_line": 185,
+      "text": "/// Default: \"\""
+    },
+    {
+      "source_line": 187,
+      "text": "/// The name of the model."
+    },
+    {
+      "source_line": 188,
+      "text": "///"
+    },
+    {
+      "source_line": 189,
+      "text": "/// Default: \"\""
+    },
+    {
+      "source_line": 191,
+      "text": "/// Maximum tokens to generate for FIM models and self-hosted Sweep rewrite responses."
+    },
+    {
+      "source_line": 192,
+      "text": "///"
+    },
+    {
+      "source_line": 193,
+      "text": "/// Default: 256"
+    },
+    {
+      "source_line": 195,
+      "text": "/// The debounce delay in milliseconds before automatically requesting a prediction"
+    },
+    {
+      "source_line": 196,
+      "text": "/// after typing stops. Set to 0 to request predictions immediately."
+    },
+    {
+      "source_line": 197,
+      "text": "///"
+    },
+    {
+      "source_line": 198,
+      "text": "/// Default: 0"
+    },
+    {
+      "source_line": 236,
+      "text": "/// Enterprise URI shared by Copilot Chat and edit predictions."
+    },
+    {
+      "source_line": 237,
+      "text": "///"
+    },
+    {
+      "source_line": 238,
+      "text": "/// Default: none"
+    },
+    {
+      "source_line": 245,
+      "text": "/// HTTP/HTTPS proxy to use for Copilot."
+    },
+    {
+      "source_line": 246,
+      "text": "///"
+    },
+    {
+      "source_line": 247,
+      "text": "/// Default: none"
+    },
+    {
+      "source_line": 249,
+      "text": "/// Disable certificate verification for the proxy (not recommended)."
+    },
+    {
+      "source_line": 250,
+      "text": "///"
+    },
+    {
+      "source_line": 251,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 253,
+      "text": "/// Whether the Copilot Next Edit Suggestions feature is enabled."
+    },
+    {
+      "source_line": 254,
+      "text": "///"
+    },
+    {
+      "source_line": 255,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 257,
+      "text": "/// The debounce delay in milliseconds before automatically requesting a prediction"
+    },
+    {
+      "source_line": 258,
+      "text": "/// after typing stops. Set to 0 to request predictions immediately."
+    },
+    {
+      "source_line": 259,
+      "text": "///"
+    },
+    {
+      "source_line": 260,
+      "text": "/// Default: 75"
+    },
+    {
+      "source_line": 267,
+      "text": "/// Model to use for completions."
+    },
+    {
+      "source_line": 268,
+      "text": "///"
+    },
+    {
+      "source_line": 269,
+      "text": "/// Default: \"codestral-latest\""
+    },
+    {
+      "source_line": 271,
+      "text": "/// Maximum tokens to generate."
+    },
+    {
+      "source_line": 272,
+      "text": "///"
+    },
+    {
+      "source_line": 273,
+      "text": "/// Default: 150"
+    },
+    {
+      "source_line": 275,
+      "text": "/// Api URL to use for completions."
+    },
+    {
+      "source_line": 276,
+      "text": "///"
+    },
+    {
+      "source_line": 277,
+      "text": "/// Default: \"https://codestral.mistral.ai\""
+    },
+    {
+      "source_line": 279,
+      "text": "/// The debounce delay in milliseconds before automatically requesting a prediction"
+    },
+    {
+      "source_line": 280,
+      "text": "/// after typing stops. Set to 0 to request predictions immediately."
+    },
+    {
+      "source_line": 281,
+      "text": "///"
+    },
+    {
+      "source_line": 282,
+      "text": "/// Default: 150"
+    },
+    {
+      "source_line": 286,
+      "text": "/// Settings specific to Zed's Edit Predictions provider."
+    },
+    {
+      "source_line": 290,
+      "text": "/// The debounce delay in milliseconds before automatically requesting a prediction"
+    },
+    {
+      "source_line": 291,
+      "text": "/// after typing stops. Set to 0 to request predictions immediately."
+    },
+    {
+      "source_line": 292,
+      "text": "///"
+    },
+    {
+      "source_line": 293,
+      "text": "/// Default: 0"
+    },
+    {
+      "source_line": 297,
+      "text": "/// Settings specific to the Mercury Edit Predictions provider."
+    },
+    {
+      "source_line": 301,
+      "text": "/// The debounce delay in milliseconds before automatically requesting a prediction"
+    },
+    {
+      "source_line": 302,
+      "text": "/// after typing stops. Set to 0 to request predictions immediately."
+    },
+    {
+      "source_line": 303,
+      "text": "///"
+    },
+    {
+      "source_line": 304,
+      "text": "/// Default: 0"
+    },
+    {
+      "source_line": 308,
+      "text": "/// Ollama model name for edit predictions."
+    },
+    {
+      "source_line": 335,
+      "text": "/// Model to use for completions."
+    },
+    {
+      "source_line": 336,
+      "text": "///"
+    },
+    {
+      "source_line": 337,
+      "text": "/// Default: none"
+    },
+    {
+      "source_line": 339,
+      "text": "/// Maximum tokens to generate for FIM models and self-hosted Sweep rewrite responses."
+    },
+    {
+      "source_line": 340,
+      "text": "///"
+    },
+    {
+      "source_line": 341,
+      "text": "/// Default: 256"
+    },
+    {
+      "source_line": 343,
+      "text": "/// Api URL to use for completions."
+    },
+    {
+      "source_line": 344,
+      "text": "///"
+    },
+    {
+      "source_line": 345,
+      "text": "/// Default: \"http://localhost:11434\""
+    },
+    {
+      "source_line": 348,
+      "text": "/// The prompt format to use for completions. Set to `\"\"` to have the format be derived from the model name."
+    },
+    {
+      "source_line": 349,
+      "text": "///"
+    },
+    {
+      "source_line": 350,
+      "text": "/// Default: \"\""
+    },
+    {
+      "source_line": 352,
+      "text": "/// The debounce delay in milliseconds before automatically requesting a prediction"
+    },
+    {
+      "source_line": 353,
+      "text": "/// after typing stops. Set to 0 to request predictions immediately."
+    },
+    {
+      "source_line": 354,
+      "text": "///"
+    },
+    {
+      "source_line": 355,
+      "text": "/// Default: 0"
+    },
+    {
+      "source_line": 359,
+      "text": "/// Controls whether Zed collects training data when using Zed's Edit Predictions."
+    },
+    {
+      "source_line": 376,
+      "text": "/// Use the preference previously set via the status-bar toggle, or false"
+    },
+    {
+      "source_line": 377,
+      "text": "/// if no preference has been stored."
+    },
+    {
+      "source_line": 380,
+      "text": "/// Allow Zed to collect training data from open-source projects."
+    },
+    {
+      "source_line": 382,
+      "text": "/// Never allow training data collection."
+    },
+    {
+      "source_line": 386,
+      "text": "/// The mode in which edit predictions should be displayed."
+    },
+    {
+      "source_line": 403,
+      "text": "/// If provider supports it, display inline when holding modifier key (e.g., alt)."
+    },
+    {
+      "source_line": 404,
+      "text": "/// Otherwise, eager preview is used."
+    },
+    {
+      "source_line": 407,
+      "text": "/// Display inline when there are no language server completions available."
+    },
+    {
+      "source_line": 413,
+      "text": "/// Controls the soft-wrapping behavior in the editor."
+    },
+    {
+      "source_line": 429,
+      "text": "/// Adjusts indentation based on syntax context when typing."
+    },
+    {
+      "source_line": 430,
+      "text": "/// Uses tree-sitter to analyze code structure and indent accordingly."
+    },
+    {
+      "source_line": 432,
+      "text": "/// Preserve the indentation of the current line when creating new lines,"
+    },
+    {
+      "source_line": 433,
+      "text": "/// but don't adjust based on syntax context."
+    },
+    {
+      "source_line": 435,
+      "text": "/// No automatic indentation. New lines start at column 0."
+    },
+    {
+      "source_line": 439,
+      "text": "/// Controls the soft-wrapping behavior in the editor."
+    },
+    {
+      "source_line": 455,
+      "text": "/// Prefer a single line generally, unless an overly long line is encountered."
+    },
+    {
+      "source_line": 457,
+      "text": "/// Deprecated: use None instead. Left to avoid breaking existing users' configs."
+    },
+    {
+      "source_line": 458,
+      "text": "/// Prefer a single line generally, unless an overly long line is encountered."
+    },
+    {
+      "source_line": 460,
+      "text": "/// Soft wrap lines that exceed the editor width."
+    },
+    {
+      "source_line": 462,
+      "text": "/// Soft wrap line at the preferred line length or the editor width (whichever is smaller)."
+    },
+    {
+      "source_line": 543,
+      "text": "/// Continuation lines start at column 0."
+    },
+    {
+      "source_line": 545,
+      "text": "/// Continuation lines match the original line's indentation."
+    },
+    {
+      "source_line": 548,
+      "text": "/// Continuation lines get 1 extra indent level beyond the original."
+    },
+    {
+      "source_line": 550,
+      "text": "/// Continuation lines get 2 extra indent levels beyond the original."
+    },
+    {
+      "source_line": 554,
+      "text": "/// The settings for a particular language."
+    },
+    {
+      "source_line": 558,
+      "text": "/// How many columns a tab should occupy."
+    },
+    {
+      "source_line": 559,
+      "text": "///"
+    },
+    {
+      "source_line": 560,
+      "text": "/// Default: 4"
+    },
+    {
+      "source_line": 563,
+      "text": "/// Whether to indent lines using tab characters, as opposed to multiple"
+    },
+    {
+      "source_line": 564,
+      "text": "/// spaces."
+    },
+    {
+      "source_line": 565,
+      "text": "///"
+    },
+    {
+      "source_line": 566,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 568,
+      "text": "/// How to soft-wrap long lines of text."
+    },
+    {
+      "source_line": 569,
+      "text": "///"
+    },
+    {
+      "source_line": 570,
+      "text": "/// Default: none"
+    },
+    {
+      "source_line": 572,
+      "text": "/// How to indent soft-wrapped continuation lines."
+    },
+    {
+      "source_line": 573,
+      "text": "///"
+    },
+    {
+      "source_line": 574,
+      "text": "/// Default: same"
+    },
+    {
+      "source_line": 576,
+      "text": "/// The column at which to soft-wrap lines, for buffers where soft-wrap"
+    },
+    {
+      "source_line": 577,
+      "text": "/// is enabled. The `editor::Rewrap` action also wraps to this column by"
+    },
+    {
+      "source_line": 578,
+      "text": "/// default, whether or not soft-wrap is enabled."
+    },
+    {
+      "source_line": 579,
+      "text": "///"
+    },
+    {
+      "source_line": 580,
+      "text": "/// Default: 80"
+    },
+    {
+      "source_line": 582,
+      "text": "/// Whether to show wrap guides in the editor. Setting this to true will"
+    },
+    {
+      "source_line": 583,
+      "text": "/// show a guide at the 'preferred_line_length' value if softwrap is set to"
+    },
+    {
+      "source_line": 584,
+      "text": "/// 'preferred_line_length', and will show any additional guides as specified"
+    },
+    {
+      "source_line": 585,
+      "text": "/// by the 'wrap_guides' setting."
+    },
+    {
+      "source_line": 586,
+      "text": "///"
+    },
+    {
+      "source_line": 587,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 589,
+      "text": "/// Character counts at which to show wrap guides in the editor."
+    },
+    {
+      "source_line": 590,
+      "text": "///"
+    },
+    {
+      "source_line": 591,
+      "text": "/// Default: []"
+    },
+    {
+      "source_line": 593,
+      "text": "/// Indent guide related settings."
+    },
+    {
+      "source_line": 595,
+      "text": "/// Whether or not to perform a buffer format before saving."
+    },
+    {
+      "source_line": 596,
+      "text": "///"
+    },
+    {
+      "source_line": 597,
+      "text": "/// Default: off"
+    },
+    {
+      "source_line": 599,
+      "text": "/// Whether or not to remove any trailing whitespace from lines of a buffer"
+    },
+    {
+      "source_line": 600,
+      "text": "/// before saving it."
+    },
+    {
+      "source_line": 601,
+      "text": "///"
+    },
+    {
+      "source_line": 602,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 604,
+      "text": "/// Whether or not to ensure there's a single newline at the end of a buffer"
+    },
+    {
+      "source_line": 605,
+      "text": "/// when saving it."
+    },
+    {
+      "source_line": 606,
+      "text": "///"
+    },
+    {
+      "source_line": 607,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 609,
+      "text": "/// How line endings should be handled for new files and during format and"
+    },
+    {
+      "source_line": 610,
+      "text": "/// save operations."
+    },
+    {
+      "source_line": 611,
+      "text": "///"
+    },
+    {
+      "source_line": 612,
+      "text": "/// - `detect`: Detect existing line endings and otherwise use the platform"
+    },
+    {
+      "source_line": 613,
+      "text": "///   default (`lf` on Unix, `crlf` on Windows)."
+    },
+    {
+      "source_line": 614,
+      "text": "/// - `prefer_lf`: Prefer LF for new files and files with no existing line"
+    },
+    {
+      "source_line": 615,
+      "text": "///   ending."
+    },
+    {
+      "source_line": 616,
+      "text": "/// - `prefer_crlf`: Prefer CRLF for new files and files with no existing"
+    },
+    {
+      "source_line": 617,
+      "text": "///   line ending."
+    },
+    {
+      "source_line": 618,
+      "text": "/// - `enforce_lf`: Enforce LF during format and save."
+    },
+    {
+      "source_line": 619,
+      "text": "/// - `enforce_crlf`: Enforce CRLF during format and save."
+    },
+    {
+      "source_line": 620,
+      "text": "///"
+    },
+    {
+      "source_line": 621,
+      "text": "/// The EditorConfig `end_of_line` property overrides this setting and"
+    },
+    {
+      "source_line": 622,
+      "text": "/// behaves like `enforce_lf` or `enforce_crlf`."
+    },
+    {
+      "source_line": 623,
+      "text": "///"
+    },
+    {
+      "source_line": 624,
+      "text": "/// Default: detect"
+    },
+    {
+      "source_line": 626,
+      "text": "/// How to perform a buffer format."
+    },
+    {
+      "source_line": 627,
+      "text": "///"
+    },
+    {
+      "source_line": 628,
+      "text": "/// Default: auto"
+    },
+    {
+      "source_line": 630,
+      "text": "/// Zed's Prettier integration settings."
+    },
+    {
+      "source_line": 631,
+      "text": "/// Allows to enable/disable formatting with Prettier"
+    },
+    {
+      "source_line": 632,
+      "text": "/// and configure default Prettier, used when no project-level Prettier installation is found."
+    },
+    {
+      "source_line": 633,
+      "text": "///"
+    },
+    {
+      "source_line": 634,
+      "text": "/// Default: off"
+    },
+    {
+      "source_line": 636,
+      "text": "/// Whether to automatically close JSX tags."
+    },
+    {
+      "source_line": 638,
+      "text": "/// Whether to use language servers to provide code intelligence."
+    },
+    {
+      "source_line": 639,
+      "text": "///"
+    },
+    {
+      "source_line": 640,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 642,
+      "text": "/// The list of language servers to use (or disable) for this language."
+    },
+    {
+      "source_line": 643,
+      "text": "///"
+    },
+    {
+      "source_line": 644,
+      "text": "/// This array should consist of language server IDs, as well as the following"
+    },
+    {
+      "source_line": 645,
+      "text": "/// special tokens:"
+    },
+    {
+      "source_line": 646,
+      "text": "/// - `\"!<language_server_id>\"` - A language server ID prefixed with a `!` will be disabled."
+    },
+    {
+      "source_line": 647,
+      "text": "/// - `\"...\"` - A placeholder to refer to the **rest** of the registered language servers for this language."
+    },
+    {
+      "source_line": 648,
+      "text": "///"
+    },
+    {
+      "source_line": 649,
+      "text": "/// Default: [\"...\"]"
+    },
+    {
+      "source_line": 651,
+      "text": "/// Controls how semantic tokens from language servers are used for syntax highlighting."
+    },
+    {
+      "source_line": 652,
+      "text": "///"
+    },
+    {
+      "source_line": 653,
+      "text": "/// Options:"
+    },
+    {
+      "source_line": 654,
+      "text": "/// - \"off\": Do not request semantic tokens from language servers."
+    },
+    {
+      "source_line": 655,
+      "text": "/// - \"combined\": Use LSP semantic tokens together with tree-sitter highlighting."
+    },
+    {
+      "source_line": 656,
+      "text": "/// - \"full\": Use LSP semantic tokens exclusively, replacing tree-sitter highlighting."
+    },
+    {
+      "source_line": 657,
+      "text": "///"
+    },
+    {
+      "source_line": 658,
+      "text": "/// Default: \"off\""
+    },
+    {
+      "source_line": 660,
+      "text": "/// Controls whether folding ranges from language servers are used instead of"
+    },
+    {
+      "source_line": 661,
+      "text": "/// tree-sitter and indent-based folding."
+    },
+    {
+      "source_line": 662,
+      "text": "///"
+    },
+    {
+      "source_line": 663,
+      "text": "/// Options:"
+    },
+    {
+      "source_line": 664,
+      "text": "/// - \"off\": Use tree-sitter and indent-based folding (default)."
+    },
+    {
+      "source_line": 665,
+      "text": "/// - \"on\": Use LSP folding wherever possible, falling back to tree-sitter and indent-based folding when no results were returned by the server."
+    },
+    {
+      "source_line": 666,
+      "text": "///"
+    },
+    {
+      "source_line": 667,
+      "text": "/// Default: \"off\""
+    },
+    {
+      "source_line": 669,
+      "text": "/// Controls the source of document symbols used for outlines and breadcrumbs."
+    },
+    {
+      "source_line": 670,
+      "text": "///"
+    },
+    {
+      "source_line": 671,
+      "text": "/// Options:"
+    },
+    {
+      "source_line": 672,
+      "text": "/// - \"off\": Use tree-sitter queries to compute document symbols (default)."
+    },
+    {
+      "source_line": 673,
+      "text": "/// - \"on\": Use the language server's `textDocument/documentSymbol` LSP response. When enabled, tree-sitter is not used for document symbols."
+    },
+    {
+      "source_line": 674,
+      "text": "///"
+    },
+    {
+      "source_line": 675,
+      "text": "/// Default: \"off\""
+    },
+    {
+      "source_line": 677,
+      "text": "/// Controls where the `editor::Rewrap` action is allowed for this language."
+    },
+    {
+      "source_line": 678,
+      "text": "///"
+    },
+    {
+      "source_line": 679,
+      "text": "/// Note: This setting has no effect in Vim mode, as rewrap is already"
+    },
+    {
+      "source_line": 680,
+      "text": "/// allowed everywhere."
+    },
+    {
+      "source_line": 681,
+      "text": "///"
+    },
+    {
+      "source_line": 682,
+      "text": "/// Default: \"in_comments\""
+    },
+    {
+      "source_line": 684,
+      "text": "/// Controls whether edit predictions are shown immediately (true)"
+    },
+    {
+      "source_line": 685,
+      "text": "/// or manually by triggering `editor::ShowEditPrediction` (false)."
+    },
+    {
+      "source_line": 686,
+      "text": "///"
+    },
+    {
+      "source_line": 687,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 689,
+      "text": "/// Disable edit predictions in these language scopes, such as \"comment\" and"
+    },
+    {
+      "source_line": 690,
+      "text": "/// \"string\"."
+    },
+    {
+      "source_line": 691,
+      "text": "///"
+    },
+    {
+      "source_line": 692,
+      "text": "/// Default:"
+    },
+    {
+      "source_line": 693,
+      "text": "///"
+    },
+    {
+      "source_line": 694,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 695,
+      "text": "/// {"
+    },
+    {
+      "source_line": 696,
+      "text": "///   \"edit_predictions_disabled_in\": []"
+    },
+    {
+      "source_line": 697,
+      "text": "/// }"
+    },
+    {
+      "source_line": 698,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 699,
+      "text": "///"
+    },
+    {
+      "source_line": 700,
+      "text": "/// Use `\"...\"` to add scopes without repeating the inherited list. In project"
+    },
+    {
+      "source_line": 701,
+      "text": "/// settings, it extends the user or parent configuration value. In"
+    },
+    {
+      "source_line": 702,
+      "text": "/// language-specific settings, it extends the scopes inherited by that"
+    },
+    {
+      "source_line": 703,
+      "text": "/// language. Omit `\"...\"` to replace the inherited list."
+    },
+    {
+      "source_line": 704,
+      "text": "///"
+    },
+    {
+      "source_line": 705,
+      "text": "/// ```json"
+    },
+    {
+      "source_line": 706,
+      "text": "/// {"
+    },
+    {
+      "source_line": 707,
+      "text": "///   \"edit_predictions_disabled_in\": [\"comment\"],"
+    },
+    {
+      "source_line": 708,
+      "text": "///   \"languages\": {"
+    },
+    {
+      "source_line": 709,
+      "text": "///     \"Go\": {"
+    },
+    {
+      "source_line": 710,
+      "text": "///       \"edit_predictions_disabled_in\": [\"string\", \"...\"]"
+    },
+    {
+      "source_line": 711,
+      "text": "///     }"
+    },
+    {
+      "source_line": 712,
+      "text": "///   }"
+    },
+    {
+      "source_line": 713,
+      "text": "/// }"
+    },
+    {
+      "source_line": 714,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 715,
+      "text": "///"
+    },
+    {
+      "source_line": 716,
+      "text": "/// Inherited scopes are inserted at `\"...\"`, and duplicates keep their first"
+    },
+    {
+      "source_line": 717,
+      "text": "/// occurrence."
+    },
+    {
+      "source_line": 718,
+      "text": "///"
+    },
+    {
+      "source_line": 719,
+      "text": "/// Set `[]` to clear the inherited list. Omit this setting to inherit it unchanged."
+    },
+    {
+      "source_line": 721,
+      "text": "/// Whether to show tabs and spaces in the editor."
+    },
+    {
+      "source_line": 723,
+      "text": "/// Visible characters used to render whitespace when show_whitespaces is enabled."
+    },
+    {
+      "source_line": 724,
+      "text": "///"
+    },
+    {
+      "source_line": 725,
+      "text": "/// Default: \"\u2022\" for spaces, \"\u2192\" for tabs."
+    },
+    {
+      "source_line": 727,
+      "text": "/// Whether to start a new line with a comment when a previous line is a comment as well."
+    },
+    {
+      "source_line": 728,
+      "text": "///"
+    },
+    {
+      "source_line": 729,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 731,
+      "text": "/// Whether to continue markdown lists when pressing enter."
+    },
+    {
+      "source_line": 732,
+      "text": "///"
+    },
+    {
+      "source_line": 733,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 735,
+      "text": "/// Whether to indent list items when pressing tab after a list marker."
+    },
+    {
+      "source_line": 736,
+      "text": "///"
+    },
+    {
+      "source_line": 737,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 739,
+      "text": "/// Inlay hint related settings."
+    },
+    {
+      "source_line": 741,
+      "text": "/// Whether to automatically type closing characters for you. For example,"
+    },
+    {
+      "source_line": 742,
+      "text": "/// when you type '(', Zed will automatically add a closing ')' at the correct position."
+    },
+    {
+      "source_line": 743,
+      "text": "///"
+    },
+    {
+      "source_line": 744,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 746,
+      "text": "/// Whether to automatically surround text with characters for you. For example,"
+    },
+    {
+      "source_line": 747,
+      "text": "/// when you select text and type '(', Zed will automatically surround text with ()."
+    },
+    {
+      "source_line": 748,
+      "text": "///"
+    },
+    {
+      "source_line": 749,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 751,
+      "text": "/// Controls how the editor handles the autoclosed characters."
+    },
+    {
+      "source_line": 752,
+      "text": "/// When set to `false`(default), skipping over and auto-removing of the closing characters"
+    },
+    {
+      "source_line": 753,
+      "text": "/// happen only for auto-inserted characters."
+    },
+    {
+      "source_line": 754,
+      "text": "/// Otherwise(when `true`), the closing characters are always skipped over and auto-removed"
+    },
+    {
+      "source_line": 755,
+      "text": "/// no matter how they were inserted."
+    },
+    {
+      "source_line": 756,
+      "text": "///"
+    },
+    {
+      "source_line": 757,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 759,
+      "text": "/// Whether to use additional LSP queries to format (and amend) the code after"
+    },
+    {
+      "source_line": 760,
+      "text": "/// every \"trigger\" symbol input, defined by LSP server capabilities."
+    },
+    {
+      "source_line": 761,
+      "text": "///"
+    },
+    {
+      "source_line": 762,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 764,
+      "text": "/// Which code actions to run on save before the formatter."
+    },
+    {
+      "source_line": 765,
+      "text": "/// These are not run if formatting is off."
+    },
+    {
+      "source_line": 766,
+      "text": "///"
+    },
+    {
+      "source_line": 767,
+      "text": "/// Default: {} (or {\"source.organizeImports\": true} for Go)."
+    },
+    {
+      "source_line": 769,
+      "text": "/// Whether to perform linked edits of associated ranges, if the language server supports it."
+    },
+    {
+      "source_line": 770,
+      "text": "/// For example, when editing opening <html> tag, the contents of the closing </html> tag will be edited as well."
+    },
+    {
+      "source_line": 771,
+      "text": "///"
+    },
+    {
+      "source_line": 772,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 774,
+      "text": "/// Controls automatic indentation behavior when typing."
+    },
+    {
+      "source_line": 775,
+      "text": "///"
+    },
+    {
+      "source_line": 776,
+      "text": "/// - \"syntax_aware\": Adjusts indentation based on syntax context (default)"
+    },
+    {
+      "source_line": 777,
+      "text": "/// - \"preserve_indent\": Preserves current line's indentation on new lines"
+    },
+    {
+      "source_line": 778,
+      "text": "/// - \"none\": No automatic indentation"
+    },
+    {
+      "source_line": 779,
+      "text": "///"
+    },
+    {
+      "source_line": 780,
+      "text": "/// Default: syntax_aware"
+    },
+    {
+      "source_line": 782,
+      "text": "/// Whether indentation of pasted content should be adjusted based on the context."
+    },
+    {
+      "source_line": 783,
+      "text": "///"
+    },
+    {
+      "source_line": 784,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 786,
+      "text": "/// Task configuration for this language."
+    },
+    {
+      "source_line": 787,
+      "text": "///"
+    },
+    {
+      "source_line": 788,
+      "text": "/// Default: {}"
+    },
+    {
+      "source_line": 790,
+      "text": "/// Whether to pop the completions menu while typing in an editor without"
+    },
+    {
+      "source_line": 791,
+      "text": "/// explicitly requesting it."
+    },
+    {
+      "source_line": 792,
+      "text": "///"
+    },
+    {
+      "source_line": 793,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 795,
+      "text": "/// Whether to display inline and alongside documentation for items in the"
+    },
+    {
+      "source_line": 796,
+      "text": "/// completions menu."
+    },
+    {
+      "source_line": 797,
+      "text": "///"
+    },
+    {
+      "source_line": 798,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 800,
+      "text": "/// Controls how completions are processed for this language."
+    },
+    {
+      "source_line": 802,
+      "text": "/// Preferred debuggers for this language."
+    },
+    {
+      "source_line": 803,
+      "text": "///"
+    },
+    {
+      "source_line": 804,
+      "text": "/// Default: []"
+    },
+    {
+      "source_line": 806,
+      "text": "/// Whether to enable word diff highlighting in the editor."
+    },
+    {
+      "source_line": 807,
+      "text": "///"
+    },
+    {
+      "source_line": 808,
+      "text": "/// When enabled, changed words within modified lines are highlighted"
+    },
+    {
+      "source_line": 809,
+      "text": "/// to show exactly what changed."
+    },
+    {
+      "source_line": 810,
+      "text": "///"
+    },
+    {
+      "source_line": 811,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 813,
+      "text": "/// Whether to use tree-sitter bracket queries to detect and colorize the brackets in the editor."
+    },
+    {
+      "source_line": 814,
+      "text": "///"
+    },
+    {
+      "source_line": 815,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 819,
+      "text": "/// Controls how whitespace should be displayedin the editor."
+    },
+    {
+      "source_line": 835,
+      "text": "/// Draw whitespace only for the selected text."
+    },
+    {
+      "source_line": 837,
+      "text": "/// Do not draw any tabs or spaces."
+    },
+    {
+      "source_line": 839,
+      "text": "/// Draw all invisible symbols."
+    },
+    {
+      "source_line": 841,
+      "text": "/// Draw whitespaces at boundaries only."
+    },
+    {
+      "source_line": 842,
+      "text": "///"
+    },
+    {
+      "source_line": 843,
+      "text": "/// For a whitespace to be on a boundary, any of the following conditions need to be met:"
+    },
+    {
+      "source_line": 844,
+      "text": "/// - It is a tab"
+    },
+    {
+      "source_line": 845,
+      "text": "/// - It is adjacent to an edge (start or end)"
+    },
+    {
+      "source_line": 846,
+      "text": "/// - It is adjacent to a whitespace (left or right)"
+    },
+    {
+      "source_line": 848,
+      "text": "/// Draw whitespaces only after non-whitespace characters."
+    },
+    {
+      "source_line": 859,
+      "text": "/// The behavior of `editor::Rewrap`."
+    },
+    {
+      "source_line": 875,
+      "text": "/// Only rewrap within comments."
+    },
+    {
+      "source_line": 878,
+      "text": "/// Only rewrap within the current selection(s)."
+    },
+    {
+      "source_line": 880,
+      "text": "/// Allow rewrapping anywhere."
+    },
+    {
+      "source_line": 887,
+      "text": "/// Enables or disables auto-closing of JSX tags."
+    },
+    {
+      "source_line": 891,
+      "text": "/// The settings for inlay hints."
+    },
+    {
+      "source_line": 895,
+      "text": "/// Global switch to toggle hints on and off."
+    },
+    {
+      "source_line": 896,
+      "text": "///"
+    },
+    {
+      "source_line": 897,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 899,
+      "text": "/// Global switch to toggle inline values on and off when debugging."
+    },
+    {
+      "source_line": 900,
+      "text": "///"
+    },
+    {
+      "source_line": 901,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 903,
+      "text": "/// Whether type hints should be shown."
+    },
+    {
+      "source_line": 904,
+      "text": "///"
+    },
+    {
+      "source_line": 905,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 907,
+      "text": "/// Whether parameter hints should be shown."
+    },
+    {
+      "source_line": 908,
+      "text": "///"
+    },
+    {
+      "source_line": 909,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 911,
+      "text": "/// Whether other hints should be shown."
+    },
+    {
+      "source_line": 912,
+      "text": "///"
+    },
+    {
+      "source_line": 913,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 915,
+      "text": "/// Whether to show a background for inlay hints."
+    },
+    {
+      "source_line": 916,
+      "text": "///"
+    },
+    {
+      "source_line": 917,
+      "text": "/// If set to `true`, the background will use the `hint.background` color"
+    },
+    {
+      "source_line": 918,
+      "text": "/// from the current theme."
+    },
+    {
+      "source_line": 919,
+      "text": "///"
+    },
+    {
+      "source_line": 920,
+      "text": "/// Default: false"
+    },
+    {
+      "source_line": 922,
+      "text": "/// Whether or not to debounce inlay hints updates after buffer edits."
+    },
+    {
+      "source_line": 923,
+      "text": "///"
+    },
+    {
+      "source_line": 924,
+      "text": "/// Set to 0 to disable debouncing."
+    },
+    {
+      "source_line": 925,
+      "text": "///"
+    },
+    {
+      "source_line": 926,
+      "text": "/// Default: 700"
+    },
+    {
+      "source_line": 928,
+      "text": "/// Whether or not to debounce inlay hints updates after buffer scrolls."
+    },
+    {
+      "source_line": 929,
+      "text": "///"
+    },
+    {
+      "source_line": 930,
+      "text": "/// Set to 0 to disable debouncing."
+    },
+    {
+      "source_line": 931,
+      "text": "///"
+    },
+    {
+      "source_line": 932,
+      "text": "/// Default: 50"
+    },
+    {
+      "source_line": 934,
+      "text": "/// Toggles inlay hints (hides or shows) when the user presses the modifiers specified."
+    },
+    {
+      "source_line": 935,
+      "text": "/// If only a subset of the modifiers specified is pressed, hints are not toggled."
+    },
+    {
+      "source_line": 936,
+      "text": "/// If no modifiers are specified, this is equivalent to `null`."
+    },
+    {
+      "source_line": 937,
+      "text": "///"
+    },
+    {
+      "source_line": 938,
+      "text": "/// Default: null"
+    },
+    {
+      "source_line": 942,
+      "text": "/// The kind of an inlay hint."
+    },
+    {
+      "source_line": 945,
+      "text": "/// An inlay hint for a type."
+    },
+    {
+      "source_line": 947,
+      "text": "/// An inlay hint for a parameter."
+    },
+    {
+      "source_line": 952,
+      "text": "/// Returns the [`InlayHintKind`]fromthe given name."
+    },
+    {
+      "source_line": 953,
+      "text": "///"
+    },
+    {
+      "source_line": 954,
+      "text": "/// Returns `None` if `name` does not match any of the expected"
+    },
+    {
+      "source_line": 955,
+      "text": "/// string representations."
+    },
+    {
+      "source_line": 964,
+      "text": "/// Returns the name of this [`InlayHintKind`]."
+    },
+    {
+      "source_line": 973,
+      "text": "/// Controls how completions are processed for this language."
+    },
+    {
+      "source_line": 978,
+      "text": "/// Controls how words are completed."
+    },
+    {
+      "source_line": 979,
+      "text": "/// For large documents, not all words may be fetched for completion."
+    },
+    {
+      "source_line": 980,
+      "text": "///"
+    },
+    {
+      "source_line": 981,
+      "text": "/// Default: `fallback`"
+    },
+    {
+      "source_line": 983,
+      "text": "/// How many characters has to be in the completions query to automatically show the words-based completions."
+    },
+    {
+      "source_line": 984,
+      "text": "/// Before that value, it's still possible to trigger the words-based completion manually with the corresponding editor command."
+    },
+    {
+      "source_line": 985,
+      "text": "///"
+    },
+    {
+      "source_line": 986,
+      "text": "/// Default: 3"
+    },
+    {
+      "source_line": 988,
+      "text": "/// Whether to fetch LSP completions or not."
+    },
+    {
+      "source_line": 989,
+      "text": "///"
+    },
+    {
+      "source_line": 990,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 992,
+      "text": "/// When fetching LSP completions, determines how long to wait for a response of a particular server."
+    },
+    {
+      "source_line": 993,
+      "text": "/// When set to 0, waits indefinitely."
+    },
+    {
+      "source_line": 994,
+      "text": "///"
+    },
+    {
+      "source_line": 995,
+      "text": "/// Default: 0"
+    },
+    {
+      "source_line": 997,
+      "text": "/// Controls how LSP completions are inserted."
+    },
+    {
+      "source_line": 998,
+      "text": "///"
+    },
+    {
+      "source_line": 999,
+      "text": "/// Default: \"replace_suffix\""
+    },
+    {
+      "source_line": 1018,
+      "text": "/// Replaces text before the cursor, using the `insert` range described in the LSP specification."
+    },
+    {
+      "source_line": 1020,
+      "text": "/// Replaces text before and after the cursor, using the `replace` range described in the LSP specification."
+    },
+    {
+      "source_line": 1022,
+      "text": "/// Behaves like `\"replace\"` if the text that would be replaced is a subsequence of the completion text,"
+    },
+    {
+      "source_line": 1023,
+      "text": "/// and like `\"insert\"` otherwise."
+    },
+    {
+      "source_line": 1025,
+      "text": "/// Behaves like `\"replace\"` if the text after the cursor is a suffix of the completion, and like"
+    },
+    {
+      "source_line": 1026,
+      "text": "/// `\"insert\"` otherwise."
+    },
+    {
+      "source_line": 1030,
+      "text": "/// Controls how document's words are completed."
+    },
+    {
+      "source_line": 1046,
+      "text": "/// Always fetch document's words for completions along with LSP completions."
+    },
+    {
+      "source_line": 1048,
+      "text": "/// Only if LSP response errors or times out,"
+    },
+    {
+      "source_line": 1049,
+      "text": "/// use document's words to show completions."
+    },
+    {
+      "source_line": 1051,
+      "text": "/// Never fetch or complete document's words for completions."
+    },
+    {
+      "source_line": 1052,
+      "text": "/// (Word-based completions can still be queried via a separate action)"
+    },
+    {
+      "source_line": 1056,
+      "text": "/// Allows to enable/disable formatting with Prettier"
+    },
+    {
+      "source_line": 1057,
+      "text": "/// and configure default Prettier, used when no project-level Prettier installation is found."
+    },
+    {
+      "source_line": 1058,
+      "text": "/// Prettier formatting is disabled by default."
+    },
+    {
+      "source_line": 1062,
+      "text": "/// Enables or disables formatting with Prettier for a given language."
+    },
+    {
+      "source_line": 1065,
+      "text": "/// Forces Prettier integration to use a specific parser name when formatting files with the language."
+    },
+    {
+      "source_line": 1068,
+      "text": "/// Forces Prettier integration to use specific plugins when formatting files with the language."
+    },
+    {
+      "source_line": 1069,
+      "text": "/// The default Prettier will be installed with these plugins."
+    },
+    {
+      "source_line": 1072,
+      "text": "/// Default Prettier options, in the format as in package.json section for Prettier."
+    },
+    {
+      "source_line": 1073,
+      "text": "/// If project installs Prettier via its package.json, these options will be ignored."
+    },
+    {
+      "source_line": 1078,
+      "text": "/// TODO: this should just be a bool"
+    },
+    {
+      "source_line": 1079,
+      "text": "/// Controls the behavior of formatting files when they are saved."
+    },
+    {
+      "source_line": 1095,
+      "text": "/// Files should be formatted on save."
+    },
+    {
+      "source_line": 1097,
+      "text": "/// Files should not be formatted on save."
+    },
+    {
+      "source_line": 1099,
+      "text": "/// Only lines with unstaged changes are formatted on save."
+    },
+    {
+      "source_line": 1100,
+      "text": "/// Requires source control and LSP range formatting support."
+    },
+    {
+      "source_line": 1101,
+      "text": "/// If no git diff is available or if the LSP doesn't support"
+    },
+    {
+      "source_line": 1102,
+      "text": "/// range formatting, formatting is skipped."
+    },
+    {
+      "source_line": 1104,
+      "text": "/// Only lines with unstaged changes are formatted on save."
+    },
+    {
+      "source_line": 1105,
+      "text": "/// If no git diff is available (e.g., when source control is"
+    },
+    {
+      "source_line": 1106,
+      "text": "/// unavailable) or if the LSP doesn't support range formatting,"
+    },
+    {
+      "source_line": 1107,
+      "text": "/// falls back to formatting the whole file."
+    },
+    {
+      "source_line": 1111,
+      "text": "/// Controls how line endings are normalized when a buffer is saved."
+    },
+    {
+      "source_line": 1127,
+      "text": "/// Preserve the existing line endings of the file. New files use the"
+    },
+    {
+      "source_line": 1128,
+      "text": "/// platform default line ending."
+    },
+    {
+      "source_line": 1131,
+      "text": "/// Use LF for new files and files with no existing line-ending"
+    },
+    {
+      "source_line": 1132,
+      "text": "/// convention, while preserving existing LF or CRLF files."
+    },
+    {
+      "source_line": 1135,
+      "text": "/// Use CRLF for new files and files with no existing line-ending"
+    },
+    {
+      "source_line": 1136,
+      "text": "/// convention, while preserving existing LF or CRLF files."
+    },
+    {
+      "source_line": 1139,
+      "text": "/// Normalize line endings to LF (`\\n`) during format and save."
+    },
+    {
+      "source_line": 1142,
+      "text": "/// Normalize line endings to CRLF (`\\r\\n`) during format and save."
+    },
+    {
+      "source_line": 1147,
+      "text": "/// Controls which formatters should be used when formatting code."
+    },
+    {
+      "source_line": 1170,
+      "text": "/// Controls which formatter should be used when formatting code. If there are multiple formatters, they are executed in the order of declaration."
+    },
+    {
+      "source_line": 1174,
+      "text": "/// Format files using Zed's Prettier integration (if applicable),"
+    },
+    {
+      "source_line": 1175,
+      "text": "/// or falling back to formatting via language server."
+    },
+    {
+      "source_line": 1178,
+      "text": "/// Do not format code."
+    },
+    {
+      "source_line": 1180,
+      "text": "/// Format code using Zed's Prettier integration."
+    },
+    {
+      "source_line": 1182,
+      "text": "/// Format code using an external command."
+    },
+    {
+      "source_line": 1184,
+      "text": "/// The external program to run."
+    },
+    {
+      "source_line": 1186,
+      "text": "/// The arguments to pass to the program."
+    },
+    {
+      "source_line": 1189,
+      "text": "/// Files should be formatted using a code action executed by language servers."
+    },
+    {
+      "source_line": 1191,
+      "text": "/// Format code using a language server."
+    },
+    {
+      "source_line": 1199,
+      "text": "// allow specifying language servers as \"language_server\" or {\"language_server\": {\"name\": ...}}"
+    },
+    {
+      "source_line": 1238,
+      "text": "/// Format code using a specific language server."
+    },
+    {
+      "source_line": 1242,
+      "text": "/// Format code using the current language server."
+    },
+    {
+      "source_line": 1256,
+      "text": "/// The name of the language server to format with"
+    },
+    {
+      "source_line": 1260,
+      "text": "/// The settings for indent guides."
+    },
+    {
+      "source_line": 1264,
+      "text": "/// Whether to display indent guides in the editor."
+    },
+    {
+      "source_line": 1265,
+      "text": "///"
+    },
+    {
+      "source_line": 1266,
+      "text": "/// Default: true"
+    },
+    {
+      "source_line": 1268,
+      "text": "/// The width of the indent guides in pixels, between 1 and 10."
+    },
+    {
+      "source_line": 1269,
+      "text": "///"
+    },
+    {
+      "source_line": 1270,
+      "text": "/// Default: 1"
+    },
+    {
+      "source_line": 1272,
+      "text": "/// The width of the active indent guide in pixels, between 1 and 10."
+    },
+    {
+      "source_line": 1273,
+      "text": "///"
+    },
+    {
+      "source_line": 1274,
+      "text": "/// Default: 1"
+    },
+    {
+      "source_line": 1276,
+      "text": "/// Determines how indent guides are colored."
+    },
+    {
+      "source_line": 1277,
+      "text": "///"
+    },
+    {
+      "source_line": 1278,
+      "text": "/// Default: Fixed"
+    },
+    {
+      "source_line": 1280,
+      "text": "/// Determines how indent guide backgrounds are colored."
+    },
+    {
+      "source_line": 1281,
+      "text": "///"
+    },
+    {
+      "source_line": 1282,
+      "text": "/// Default: Disabled"
+    },
+    {
+      "source_line": 1286,
+      "text": "/// The task settings for a particular language."
+    },
+    {
+      "source_line": 1290,
+      "text": "/// Extra task variables to set for a particular language."
+    },
+    {
+      "source_line": 1293,
+      "text": "/// Use LSP tasks over Zed language extension ones."
+    },
+    {
+      "source_line": 1294,
+      "text": "/// If no LSP tasks are returned due to error/timeout or regular execution,"
+    },
+    {
+      "source_line": 1295,
+      "text": "/// Zed language extension tasks will be used instead."
+    },
+    {
+      "source_line": 1296,
+      "text": "///"
+    },
+    {
+      "source_line": 1297,
+      "text": "/// Other Zed tasks will still be shown:"
+    },
+    {
+      "source_line": 1298,
+      "text": "/// * Zed task from either of the task config file"
+    },
+    {
+      "source_line": 1299,
+      "text": "/// * Zed task from history (e.g. one-off task was spawned before)"
+    },
+    {
+      "source_line": 1303,
+      "text": "/// Map from language name to settings."
+    },
+    {
+      "source_line": 1308,
+      "text": "/// Map from language name to file patterns."
+    },
+    {
+      "source_line": 1322,
+      "text": "/// Determines how indent guides are colored."
+    },
+    {
+      "source_line": 1339,
+      "text": "/// Do not render any lines for indent guides."
+    },
+    {
+      "source_line": 1341,
+      "text": "/// Use the same color for all indentation levels."
+    },
+    {
+      "source_line": 1344,
+      "text": "/// Use a different color for each indentation level."
+    },
+    {
+      "source_line": 1348,
+      "text": "/// Determines how indent guide backgrounds are colored."
+    },
+    {
+      "source_line": 1365,
+      "text": "/// Do not render any background for indent guides."
+    },
+    {
+      "source_line": 1368,
+      "text": "/// Use a different color for each indentation level."
+    }
+  ],
+  "ownership": {
+    "shared_names": "Arc<str> becomes Arc[SharedName] with native Drop and explicit clones",
+    "borrows": "Apostrophe lifetimes retain model/formatter/file-type storage owner",
+    "moves": "Consuming model and formatter conversions transfer owned string payloads",
+    "merge": "All input settings remain borrowed; replacements clone owners explicitly"
+  },
+  "sibling_contracts": [
+    "DelayMs, NonZeroU32, SplicingVec, ExtendingSet and enum domains are concrete source-compatible local types.",
+    "Serde, fallible_options and schemars expansion is implemented by local codecs, merges and schema; no whole source function is delegated."
+  ],
+  "generated_derives": {
+    "declarations": "languagecontent/types.v",
+    "field_merge": "languagecontent/merge.v",
+    "serde": "languagecontent/struct_json.v",
+    "enum_wire": "languagecontent/enum_json.v",
+    "schema": "languagecontent/schema.v"
+  }
+}

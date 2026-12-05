@@ -1,0 +1,10 @@
+// expect-error: cannot return
+module main
+import toolpermissionssetup
+import sync.arc
+fn release(_ u64) {}
+fn escaped() &arc.Arc[toolpermissionssetup.Resource] {
+    window := toolpermissionssetup.SettingsWindow{identity:toolpermissionssetup.resource(1,release)}
+    return window.identity()
+}
+fn main() { println(escaped().get().id) }

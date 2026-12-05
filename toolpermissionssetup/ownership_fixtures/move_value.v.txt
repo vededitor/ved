@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import toolpermissionssetup
+fn consume(value toolpermissionssetup.Decision) { assert value.reason.len > 0 }
+fn main() {
+    value := toolpermissionssetup.Decision{mode:.deny,reason:'owned'.to_owned()}
+    consume(value)
+    println(value.reason)
+}

@@ -1,0 +1,18 @@
+module main
+import languagecontent as l
+fn main() {
+ model := l.ollama_model_name('qwen'.to_owned())
+ assert *model.as_ref() == 'qwen'
+ copy := model.clone()
+ owned := copy.into_string()
+ assert owned == 'qwen' && *model.as_ref() == 'qwen'
+ list := l.default_formatter_list()
+ assert list.as_ref().len == 1
+ server := l.new_language_server('rust-analyzer'.to_owned())
+ cloned := server.clone()
+ assert server.name_owners() == 2 && *cloned.name() == 'rust-analyzer'
+ mut types := l.FileTypeMap{}
+ types.insert('Rust'.to_owned(), l.extending_set(['*.rs'.to_owned()]))
+ entries := types.into_iter()
+ assert (*entries)[0].name_ref().get().text == 'Rust' && (*entries)[0].patterns_ref().values == ['*.rs']
+}

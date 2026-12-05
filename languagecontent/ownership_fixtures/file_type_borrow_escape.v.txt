@@ -1,0 +1,10 @@
+// expect-error: cannot return a reference to local storage
+module main
+import languagecontent as l
+fn escape() &l.ExtendingSet {
+ mut types := l.file_type_map()
+ types.insert('Rust'.to_owned(), l.extending_set(['*.rs'.to_owned()]))
+ entries := types.into_iter()
+ return (*entries)[0].patterns_ref()
+}
+fn main() { println(escape().values) }
