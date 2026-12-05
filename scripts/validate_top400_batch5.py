@@ -45,6 +45,7 @@ def audit(row, revision):
     assert spec["source_path"] == row["source_path"]
     assert spec["source_revision"] == revision
     assert spec["source_blob"] == row["source_blob"]
+    assert spec["production_ranges"] == row["production_ranges"]
     source = OUT / "source" / row["source_path"]
     source.parent.mkdir(parents=True, exist_ok=True)
     if source.exists():
@@ -74,6 +75,7 @@ def audit(row, revision):
         else:
             raise AssertionError((module, "signature not found", function))
     entries = spec["functions"]
+    assert len(entries) == row["production_functions"], (module, "selected function count")
     recorded = {(f["source_line"], f["rust"]) for f in entries}
     assert len(recorded) == len(entries), (module, "duplicate mapping")
     assert expected == recorded, (module, "function coverage", sorted(expected-recorded), sorted(recorded-expected))
@@ -88,6 +90,7 @@ def audit(row, revision):
                 pattern = r"\bfn\s+(?:\([^)]*\)\s*)?(?:\w+\.)?" + re.escape(name) + r"(?:\[|\s*\()"
                 assert re.search(pattern, code), (module, "missing V function", symbol)
     comments = {(c["line"], c["text"]) for c in actual["comments"]}
+    assert len(comments) == row["production_comments"], (module, "selected comment count")
     recorded_comments = {(c["source_line"], c["text"]) for c in spec["comments"]}
     assert comments == recorded_comments, (module, "comment coverage", sorted(comments-recorded_comments), sorted(recorded_comments-comments))
     corpus = "\n".join(p.read_text() for p in (ROOT / module).glob("*.v") if not p.name.endswith("_test.v"))
@@ -167,6 +170,21 @@ def main():
     assert len(manifest["modules"]) == manifest["requested_source_count"]
     for key in ["module", "rank", "source_path"]:
         assert len({row[key] for row in manifest["modules"]}) == len(manifest["modules"]), ("duplicate selection", key)
+    ranking = (ROOT / manifest["ranking_file"]).read_text()
+    assert f"Source commit: {manifest['source_revision']}" in ranking
+    ranked = {
+        int(rank): (int(size), int(lines), path)
+        for rank, size, lines, path in re.findall(
+            r"(?m)^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S+)\s*$", ranking)
+    }
+    for row in manifest["modules"]:
+        assert 1 <= row["rank"] <= 300, (row["module"], "outside requested rank range")
+        assert ranked[row["rank"]] == (row["source_bytes"], row["source_lines"], row["source_path"]), (
+            row["module"], "ranking mismatch")
+    if args.require_complete:
+        assert manifest["status"] == "completed"
+        assert manifest["completed_source_count"] == manifest["requested_source_count"]
+        assert all(row["status"] == "completed" for row in manifest["modules"])
     OUT.mkdir(parents=True, exist_ok=True)
     temp = ROOT / "build/tmp"
     temp.mkdir(parents=True, exist_ok=True)

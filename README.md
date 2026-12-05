@@ -4,6 +4,16 @@ V translations using ownership mode for the production code in **213 of the firs
 
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
 
+## Ten top400 ownership translations, all within ranks 1–300
+
+This parallel batch adds `editorgitblame`, `agentdb`, `editorrunnables`, `rpcpeer`, `agentsandbox`, `prettiercore`, `iostextinput`, `reploutputs`, `openrouterprovider`, and `languagemodelcore` from ten previously untranslated primary sources. All selected ranks are at most 300 (actual range 249–296). The complete source maps cover **319 production functions or required declarations and 487 exact source comment tokens**. Completed modules were pushed incrementally to `main`.
+
+Unmodified **V 0.5.2 f0cb403** (`f0cb403042fcf845468cbe6e5d2a9af3573db761`) passed all ten complete `-ownership -gc none -no-skip-unused` production builds, **108 behavior groups**, **18 intended ownership rejections**, **10 positive controls**, and a combined executable linking every production declaration from all ten modules. Targeted AddressSanitizer runs also passed 53 behavior groups across the database, runnable, OpenRouter and RPC ports; leak detection was disabled while native release and reference-count assertions remained enabled.
+
+Moves, explicit lifetimes, real Arc/Weak owners, owned asynchronous captures and scoped native destruction preserve ownership. Required typed adapters define missing native and sibling services. The combined gate validates the translated modules; full editor and live native-service integration remain separate.
+
+See the [source-by-source report](docs/top400_batch5_validation.md), [complete receipt and file fingerprints](docs/top400_batch5_validation.json), [completed selection](docs/top400_batch5_selection.json), and [combined example](examples/top400_batch5/main.v). Reproduce with `V_COMPILER=$PWD/build/toolchain/v/v python3 scripts/validate_top400_batch5.py --require-complete --jobs 3` after refreshing the compiler with `scripts/update_v.sh`.
+
 ## Ten more top400 ownership translations, ranks 235–395
 
 This parallel batch adds `keystrokeinput`, `documentsymbols`, `tasksui`, `remoteconnections`, `devcontainerdocker`, `taskmodal`, `lspcommandselector`, `anthropicprovider`, `editordiagnostics`, and `textdiffview` from ten previously untranslated primary sources. The complete maps cover **226 production functions and trait declarations and 139 exact source comment tokens**, including the Anthropic production code after its inline test module. Completed translations were pushed incrementally to `main`.
