@@ -1,0 +1,180 @@
+// expect-error: use of moved value
+module main
+
+import zedcli
+import sync.arc
+
+#include <fcntl.h>
+#include <unistd.h>
+
+fn C.open(path &char, flags int, mode int) int
+fn C.close(fd int) int
+fn C.fcntl(fd int, cmd int, value int) int
+
+struct NativeStub {}
+
+fn (stub &NativeStub) platform() zedcli.Platform { return .linux }
+
+fn (stub &NativeStub) argv() []string { return []string{} }
+
+fn (stub &NativeStub) environment() map[string]string { return map[string]string{} }
+
+fn (stub &NativeStub) set_env(name &string, value &string) {  }
+
+fn (stub &NativeStub) current_exe() !string { return error('unused native adapter') }
+
+fn (stub &NativeStub) current_dir() ?string { return none }
+
+fn (stub &NativeStub) is_terminal(stdin bool) bool { return false }
+
+fn (stub &NativeStub) prevent_root_execution() ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) windows_sandbox_launcher() ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) canonicalize(path &string) !string { return path.clone() }
+
+fn (stub &NativeStub) join_path(base &string, name &string) string { return ''.to_owned() }
+
+fn (stub &NativeStub) parent_path(path &string) ?string { return none }
+
+fn (stub &NativeStub) file_name_utf8(path &string) ?string { return none }
+
+fn (stub &NativeStub) extension(path &string) ?string { return none }
+
+fn (stub &NativeStub) strip_prefix(path &string, root &string) !string { return error('unused native adapter') }
+
+fn (stub &NativeStub) exists(path &string) bool { return false }
+
+fn (stub &NativeStub) is_dir(path &string) bool { return false }
+
+fn (stub &NativeStub) metadata_type(path &string) !zedcli.FileType { return error('unused native adapter') }
+
+fn (stub &NativeStub) read_link(path &string) !string { return error('unused native adapter') }
+
+fn (stub &NativeStub) path_starts_with(path &string, base &string) bool { return false }
+
+fn (stub &NativeStub) walk(root &string) ![]zedcli.WalkEntry { return error('unused native adapter') }
+
+fn (stub &NativeStub) parse_path(path &string) !string { return error('unused native adapter') }
+
+fn (stub &NativeStub) positioned_path(path &string) zedcli.PositionedPath { return zedcli.PositionedPath{} }
+
+fn (stub &NativeStub) temp_dir() !zedcli.TempSpec { return error('unused native adapter') }
+
+fn (stub &NativeStub) temp_file() !zedcli.TempSpec { return error('unused native adapter') }
+
+fn (stub &NativeStub) keep_temp_dir(id u64) ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) keep_temp_file(id u64) !u64 { return error('unused native adapter') }
+
+fn (stub &NativeStub) create_dir_all(path &string) ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) write_file(path &string, content &string) ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) set_permissions(path &string, mode u32) ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) create_file(path &string) !u64 { return error('unused native adapter') }
+
+fn (stub &NativeStub) clone_file(id u64) !u64 { return error('unused native adapter') }
+
+fn (stub &NativeStub) adopt_file(fd int) !u64 { return error('unused native adapter') }
+
+fn (stub &NativeStub) close(kind zedcli.ResourceKind, id u64) { if kind == .file { assert C.close(int(id)) == 0 } }
+
+fn (stub &NativeStub) close_checked(kind zedcli.ResourceKind, id u64) ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) cancel_wait(kind zedcli.ResourceKind, id u64) {  }
+
+fn (stub &NativeStub) register_wait(kind zedcli.ResourceKind, id u64, wake &arc.Arc[zedcli.WakeSignal]) {  }
+
+fn (stub &NativeStub) command_output(command &zedcli.Command) !zedcli.CommandOutput { return error('unused native adapter') }
+
+fn (stub &NativeStub) command_status(command &zedcli.Command) !zedcli.ProcessPoll { return error('unused native adapter') }
+
+fn (stub &NativeStub) spawn(command &zedcli.Command) !u64 { return error('unused native adapter') }
+
+fn (stub &NativeStub) process_poll(id u64) !zedcli.ProcessPoll { return error('unused native adapter') }
+
+fn (stub &NativeStub) exec(command &zedcli.Command) ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) fork() !zedcli.ForkKind { return error('unused native adapter') }
+
+fn (stub &NativeStub) setsid() ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) close_standard_fds() ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) sleep_ms(milliseconds int) {  }
+
+fn (stub &NativeStub) data_dir() string { return ''.to_owned() }
+
+fn (stub &NativeStub) set_custom_data_dir(path &string) {  }
+
+fn (stub &NativeStub) channel() string { return ''.to_owned() }
+
+fn (stub &NativeStub) release_version() string { return ''.to_owned() }
+
+fn (stub &NativeStub) commit_sha() zedcli.OptionalString { return zedcli.OptionalString{} }
+
+fn (stub &NativeStub) app_identifier() string { return ''.to_owned() }
+
+fn (stub &NativeStub) force_cli_mode_env_name() string { return ''.to_owned() }
+
+fn (stub &NativeStub) parse_channel(name &string) ?zedcli.ReleaseChannel { return none }
+
+fn (stub &NativeStub) uninstall_enabled() bool { return false }
+
+fn (stub &NativeStub) uninstall_script() string { return ''.to_owned() }
+
+fn (stub &NativeStub) completions(command &zedcli.CommandSpec, shell zedcli.Shell) {  }
+
+fn (stub &NativeStub) askpass(socket &string, args &[]string, from_environment bool) {  }
+
+fn (stub &NativeStub) print_line(message &string, stderr bool) {  }
+
+fn (stub &NativeStub) style_blue(text &string) string { return ''.to_owned() }
+
+fn (stub &NativeStub) prompt_selection(prompt &string, items &[]string, default_index int) !int { return error('unused native adapter') }
+
+fn (stub &NativeStub) configure_worker_pool(threads int, stack_size int, name_prefix &string) ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) new_server() !zedcli.TempSpec { return error('unused native adapter') }
+
+fn (stub &NativeStub) poll_accept(server u64) !zedcli.HandshakePoll { return error('unused native adapter') }
+
+fn (stub &NativeStub) send_request(sender u64, request &zedcli.CliRequest) ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) poll_response(receiver u64) !zedcli.CliResponse { return error('unused native adapter') }
+
+fn (stub &NativeStub) start_copy(input u64, output u64, stdin bool) !u64 { return error('unused native adapter') }
+
+fn (stub &NativeStub) poll_copy(task u64) !zedcli.CopyPoll { return error('unused native adapter') }
+
+fn (stub &NativeStub) unix_datagram() !u64 { return error('unused native adapter') }
+
+fn (stub &NativeStub) connect_datagram(socket u64, path &string) ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) connect_address(socket u64, address &zedcli.SocketAddress) ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) send_datagram(socket u64, message &string) ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) create_mutex(name &string) !zedcli.MutexResult { return error('unused native adapter') }
+
+fn (stub &NativeStub) open_named_pipe(name &string) !u64 { return error('unused native adapter') }
+
+fn (stub &NativeStub) write_pipe(pipe u64, message &string) ! { return error('unused native adapter') }
+
+fn (stub &NativeStub) read_plist(path &string) !zedcli.InfoPlist { return error('unused native adapter') }
+
+fn (stub &NativeStub) create_cf_url(value &string, is_directory bool) !u64 { return error('unused native adapter') }
+
+fn (stub &NativeStub) create_cf_array(url u64) !u64 { return error('unused native adapter') }
+
+fn (stub &NativeStub) open_bundle(app_url u64, urls u64, dont_switch bool) int { return 0 }
+
+fn take(owner zedcli.OwnedResource) { _ = owner.raw() }
+fn main() {
+ runtime:=arc.new(zedcli.Runtime{api:NativeStub{}})
+ owner:=zedcli.own_resource(&runtime,.file,99)
+ take(owner)
+ println(owner.raw())
+}
