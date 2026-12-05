@@ -20,13 +20,28 @@ pub fn (binding &BufferBinding) invoke(event BufferEvent, mut view DiffMultibuff
 }
 
 pub fn (mut view DiffMultibuffer) register_buffer(repo_path string, path_key PathKey, status FileStatus, loaded LoadedBuffer, mut host Host) ?u64 {
+	mut owned := loaded
+	defer { owned.drop() }
+	return view.register_buffer_borrowed(repo_path, path_key, status, &owned, mut host)
+}
+
+// Reading the optional pending path must not take it out of the view. Rust
+// compares pending_scroll.as_ref(); an owning option extraction would lose a
+// request when an earlier, unrelated buffer is registered.
+fn (view &DiffMultibuffer) pending_path_matches(path &PathKey) bool {
+	if pending := view.pending_scroll { return pending == *path }
+	return false
+}
+
+fn (mut view DiffMultibuffer) register_buffer_borrowed(repo_path string, path_key PathKey, status FileStatus, loaded &LoadedBuffer, mut host Host) ?u64 {
 	diff_subscription := host.bind_buffer(BufferBinding{ kind: .diff, view: view.identity.clone(), repo_path: repo_path.clone(), path_key: path_key.clone(), file_status: status, loaded: loaded.clone() })
 	mut conflict_subscription := []native.Entity{}
 	if loaded.conflict_set.len > 0 {
 		conflict_subscription << host.bind_buffer(BufferBinding{ kind: .conflict, view: view.identity.clone(), repo_path: repo_path.clone(), path_key: path_key.clone(), file_status: status, loaded: loaded.clone() })
 	}
 	view.buffer_subscriptions[repo_path] = BufferSubscriptions{ diff: loaded.diff.clone(), display_buffer: loaded.display_buffer.clone(), diff_subscription: diff_subscription, conflict_set: loaded.conflict_set.clone(), conflict_subscription: conflict_subscription }
-	snapshot := host.buffer_snapshot(&loaded.display_buffer)
+	mut snapshot := host.buffer_snapshot(&loaded.display_buffer)
+	defer { snapshot.release() }
 	mut ranges := []PointRange{}
 	if loaded.conflict_set.len > 0 {
 		ranges = host.conflict_ranges(&loaded.conflict_set[0], &snapshot)
@@ -50,15 +65,24 @@ pub fn (mut view DiffMultibuffer) register_buffer(repo_path string, path_key Pat
 		defer { editor_focus.release() }
 		host.focus_handle(&editor_focus)
 	}
-	if pending := view.pending_scroll {
-		if pending == path_key { view.move_to_path(path_key.clone(), mut host) }
-	}
+	if view.pending_path_matches(&path_key) { view.move_to_path(path_key.clone(), mut host) }
 	return if needs_fold { ?u64(buffer_id) } else { none }
 }
 
 pub fn (mut view DiffMultibuffer) buffer_ranges_changed(repo_path string, path_key PathKey, status FileStatus, loaded LoadedBuffer, mut host Host) {
-	if host.buffer_state(&loaded.display_buffer).dirty { return }
-	_ := view.register_buffer(repo_path, path_key, status, loaded, mut host)
+	mut owned := loaded
+	defer { owned.drop() }
+	if host.buffer_state(&owned.display_buffer).dirty { return }
+	_ := view.register_buffer_borrowed(repo_path, path_key, status, &owned, mut host)
+}
+
+fn (mut snapshot BufferSnapshot) release() { snapshot.owner.release() }
+
+fn (mut snapshot Snapshot) release() { snapshot.owner.release() }
+
+fn (mut batch LoadBatch) release() {
+	batch.repo.clear()
+	batch.entries.clear()
 }
 
 pub fn refresh(view native.WeakEntity) Work { return Work{ view: view } }
@@ -82,8 +106,10 @@ fn (mut work Work) finish(message string) PollState {
 
 fn (mut work Work) prepare(mut view DiffMultibuffer, mut host Host) {
 	mut batch := host.load_buffers(&view.diff_list)
+	defer { batch.release() }
 	work.was_loading = batch.was_loading
-	snapshot := host.snapshot(&view.buffer)
+	mut snapshot := host.snapshot(&view.buffer)
+	defer { snapshot.release() }
 	mut previous := map[string]BufferPath{}
 	for path in snapshot.buffer_paths { previous[path.path.identity()] = path.clone() }
 	mut live := []string{}
@@ -104,7 +130,7 @@ fn (mut work Work) prepare(mut view DiffMultibuffer, mut host Host) {
 		}
 	}
 	mut repo_path_by_id := map[u64]string{}
-	for path, subscription in view.buffer_subscriptions {
+	for path, subscription in &view.buffer_subscriptions {
 		repo_path_by_id[host.remote_id(&subscription.display_buffer)] = path.clone()
 	}
 	for _, previous_path in previous {
@@ -118,6 +144,20 @@ fn (mut work Work) prepare(mut view DiffMultibuffer, mut host Host) {
 	for path, _ in view.buffer_subscriptions { if path !in live { obsolete << path.clone() } }
 	for path in obsolete { view.buffer_subscriptions.delete(path) }
 	work.started = true
+}
+
+// The loaded result has one owner even when a weak update is skipped. Keeping
+// it in this consuming scope releases its buffers on every exit, matching the
+// dropped Rust update closure when the view has already disappeared.
+fn (mut work Work) register_loaded(loaded LoadedBuffer, mut view DiffMultibuffer, mut host Host) {
+	mut owned := loaded
+	defer { owned.drop() }
+	mut owner := work.view.upgrade() or { return }
+	defer { owner.release() }
+	if owner.id() != view.identity.id { return }
+	if id := view.register_buffer_borrowed(work.entries[work.index].repo_path.clone(), work.entries[work.index].path_key.clone(), work.entries[work.index].status, &owned, mut host) {
+		work.buffers_to_fold << id
+	}
 }
 
 // Polling drives only the first sixteen unfinished entries. Completed results
@@ -140,15 +180,7 @@ pub fn (mut work Work) poll(mut view DiffMultibuffer, mut host Host) PollState {
 		} else {
 			assert work.entries[work.index].loaded.len == 1
 			if !host.window_available() { return work.finish('window was released') }
-			loaded := work.entries[work.index].loaded.pop()
-			if owner := work.view.upgrade() {
-				mut retained := owner
-				defer { retained.release() }
-				if retained.id() == view.identity.id {
-					id := view.register_buffer(work.entries[work.index].repo_path.clone(), work.entries[work.index].path_key.clone(), work.entries[work.index].status, loaded, mut host)
-					if buffer_id := id { work.buffers_to_fold << buffer_id }
-				}
-			}
+			work.register_loaded(work.entries[work.index].loaded.pop(), mut view, mut host)
 		}
 		work.index++
 	}

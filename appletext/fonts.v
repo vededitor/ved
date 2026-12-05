@@ -69,7 +69,20 @@ fn (key &FontKey) fallbacks_copy() ?FontFallbacks {
 }
 
 fn (mut state AppleTextSystemState) register_family_font(font FontFace, family &string, mut seen []string) ?FontId {
-	has_m := state.backends[0].glyph_for_char(&font, `m`) != none
+	mut owners := [font]
+	defer { owners = []FontFace{} }
+	postscript := state.checked_family_postscript(&owners, family, &seen) or { return none }
+	seen << postscript.clone()
+	id := FontId{ value: state.fonts.len }
+	state.font_ids_by_postscript_name[postscript] = id
+	state.postscript_names_by_font_id[id.value] = postscript.clone()
+	state.fonts << owners.pop()
+	return id
+}
+
+fn (state &AppleTextSystemState) checked_family_postscript(owners &[]FontFace, family &string, seen &[]string) ?string {
+	font := &(*owners)[0]
+	has_m := state.backends[0].glyph_for_char(font, `m`) != none
 	if !has_m && font.full_name != 'Segoe Fluent Icons' {
 		message := "font '${font.full_name}' has no 'm' character and was not loaded"
 		state.backends[0].warn(&message)
@@ -85,17 +98,12 @@ fn (mut state AppleTextSystemState) register_family_font(font FontFace, family &
 		state.backends[0].warn(&message)
 		return none
 	}
-	if postscript in seen {
+	if postscript in *seen {
 		message := 'skipping duplicate font "${font.full_name}" with PostScript name "${postscript}" in family "${*family}"'
 		state.backends[0].warn(&message)
 		return none
 	}
-	seen << postscript.clone()
-	id := FontId{ value: state.fonts.len }
-	state.font_ids_by_postscript_name[postscript] = id
-	state.postscript_names_by_font_id[id.value] = postscript.clone()
-	state.fonts << font
-	return id
+	return postscript
 }
 
 fn (state &AppleTextSystemState) advance(id FontId, glyph GlyphId) !Size {
@@ -107,11 +115,18 @@ fn (state &AppleTextSystemState) glyph_for_char(id FontId, ch rune) ?GlyphId {
 }
 
 fn (mut state AppleTextSystemState) id_for_native_font(font NativeFont) FontId {
+	mut owners := [font]
+	defer { owners = []NativeFont{} }
+	return state.lookup_native_font(&owners)
+}
+
+fn (mut state AppleTextSystemState) lookup_native_font(owners &[]NativeFont) FontId {
+	font := &(*owners)[0]
 	if id := state.font_ids_by_postscript_name[font.postscript_name] { return id }
 	id := FontId{ value: state.fonts.len }
 	state.font_ids_by_postscript_name[font.postscript_name] = id
 	state.postscript_names_by_font_id[id.value] = font.postscript_name.clone()
-	state.fonts << state.backends[0].font_from_native(&font)
+	state.fonts << state.backends[0].font_from_native(font)
 	return id
 }
 

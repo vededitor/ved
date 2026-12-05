@@ -56,19 +56,23 @@ pub fn ct_font_collection_create_matching_font_descriptors(collection &native.En
 // `wrap_under_create_rule`. We call the function directly with correct memory management.
 pub fn (system &AppleTextSystem) all_font_names() []string {
 	rlock system.state {
-		mut names := []string{}
-		collection := system.state.backends[0].all_families_collection()
-		descriptors := ct_font_collection_create_matching_font_descriptors(&collection, &system.state.backends[0]) or { return names }
-		for i in 0 .. descriptors.descriptors.len {
-			if name := family_name(&descriptors.descriptors[i], &system.state.backends[0]) {
-				names << name
-			}
-		}
-		if memory_names := system.state.backends[0].memory_families(&system.state.memory_source[0]) {
-			names << memory_names
-		}
-		return names
+		return collect_font_names(&system.state)
 	}
+}
+
+fn collect_font_names(state &AppleTextSystemState) []string {
+	mut names := []string{}
+	mut collection := state.backends[0].all_families_collection()
+	defer { collection.release() }
+	mut arrays := [ct_font_collection_create_matching_font_descriptors(&collection, &state.backends[0]) or { return names }]
+	defer { arrays = []DescriptorArray{} }
+	for i in 0 .. arrays[0].descriptors.len {
+		if name := family_name(&arrays[0].descriptors[i], &state.backends[0]) { names << name }
+	}
+	if memory_names := state.backends[0].memory_families(&state.memory_source[0]) {
+		names << memory_names
+	}
+	return names
 }
 
 fn (font &Font) key() FontKey {

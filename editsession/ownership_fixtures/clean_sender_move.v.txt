@@ -1,0 +1,11 @@
+module main
+
+import editsession
+
+fn consume(sender editsession.CleanSender) {}
+
+fn main() {
+	sender := editsession.new_clean_sender(editsession.new_clean_signal())
+	consume(sender)
+	consume(sender) // expected: use of moved value: `sender`
+}

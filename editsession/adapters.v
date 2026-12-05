@@ -127,9 +127,8 @@ pub:
 	value NativeValue = UnitValue{}
 }
 
-// Signals hold actual shared atomic ownership. Dropping the subscription cancels
-// further native callbacks. A native saved/reloaded/dirty-changed callback sets
-// this signal only once the buffer is clean, matching the source's oneshot race.
+// The receiver observes both a sent value and sender cancellation: the source
+// ignores the oneshot result when racing it against the permission prompt.
 pub struct CleanSignal implements IClone {
 mut:
 	ready arc.Atomic[bool] @[required]
@@ -141,9 +140,49 @@ pub fn (signal &CleanSignal) clone() CleanSignal {
 	return CleanSignal{ ready: signal.ready.clone() }
 }
 
-pub fn (signal &CleanSignal) resolve() { signal.ready.store(true) }
+fn (signal &CleanSignal) resolve() { signal.ready.store(true) }
 
 pub fn (signal &CleanSignal) resolved() bool { return signal.ready.load() }
+
+pub enum CleanBufferEvent {
+	saved
+	reloaded
+	dirty_changed
+	other
+}
+
+// A subscription owns the one sender. Event selection, the dirty-state guard,
+// and taking the sender exactly once are source-local callback logic.
+pub struct CleanSender implements Owned, Drop {
+mut:
+	signal    CleanSignal @[required]
+	completed bool
+}
+
+pub fn new_clean_sender(signal CleanSignal) CleanSender {
+	return CleanSender{ signal: signal }
+}
+
+pub fn (mut sender CleanSender) handle_event(event CleanBufferEvent, buffer &native.Entity, mut host Host) {
+	if event !in [.saved, .reloaded, .dirty_changed] { return }
+	if host.buffer_state(buffer).dirty { return }
+	sender.complete()
+}
+
+fn (mut sender CleanSender) complete() {
+	if sender.completed { return }
+	sender.completed = true
+	sender.signal.resolve()
+	// tx.take().send(()) consumes the sender immediately, leaving the callback's
+	// slot empty even while the subscription itself remains alive.
+	sender.signal.ready.drop()
+}
+
+fn (mut sender CleanSender) drop() {
+	// Dropping an unsent Rust oneshot sender wakes the receiver with cancellation.
+	// select_biased! treats this completion like an explicit manual resolution.
+	sender.complete()
+}
 
 // Missing GPUI, Project, ActionLog, GlobalSkillFiles and executor operations.
 // The production module compiles without native libraries; an embedding host
@@ -179,7 +218,7 @@ mut:
 	update_location(event_stream &native.Entity, path &string, line ?u32)
 	update_content(event_stream &native.Entity, content []string)
 	resolve_authorization(event_stream &native.Entity, outcome PermissionOutcome)
-	subscribe_clean(buffer &native.Entity, signal CleanSignal) native.Entity
+	subscribe_clean(buffer &native.Entity, sender CleanSender) native.Entity
 	log_error(message string)
 	log_debug(message string)
 }

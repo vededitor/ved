@@ -44,7 +44,7 @@ fn (mut task DirtyTask) poll_inner(mut host Host) !PollState {
 	}
 	context := task.context.get()
 	if task.stage == 0 {
-		task.subscriptions = [host.subscribe_clean(&task.buffer, task.signal.clone())]
+		task.subscriptions = [host.subscribe_clean(&task.buffer, new_clean_sender(task.signal.clone()))]
 		task.request = [host.begin(DirtyPromptRequest{ event_stream: task.event_stream.clone(), mode: task.mode })]
 		task.stage = 1
 	}

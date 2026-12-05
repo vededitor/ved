@@ -17,6 +17,16 @@ mut:
 	data shared RequestPayload
 }
 
+struct CleanSubscriptionPayload {
+mut:
+	senders []CleanSender
+}
+
+struct CleanSubscriptionSlot {
+mut:
+	data shared CleanSubscriptionPayload
+}
+
 struct AppliedEdit {
 	version  u64
 	start    int
@@ -47,7 +57,8 @@ mut:
 	trace                 []string
 	history               []AppliedEdit
 	decision              DirtyDecision = .save
-	signals               []CleanSignal
+	clean_subscriptions   []arc.Arc[CleanSubscriptionSlot]
+	buffer_state_reads    int
 	permissions           []PermissionOutcome
 	contents              []string
 	locations             []string
@@ -249,6 +260,7 @@ fn (mut host TestHost) buffer_snapshot(_ &native.Entity) Snapshot {
 }
 
 fn (mut host TestHost) buffer_state(_ &native.Entity) DiskState {
+	host.buffer_state_reads++
 	return DiskState{ mtime: host.mtime, dirty: host.dirty }
 }
 
@@ -352,10 +364,41 @@ fn (mut host TestHost) resolve_authorization(_ &native.Entity, outcome Permissio
 	host.permissions << outcome
 }
 
-fn (mut host TestHost) subscribe_clean(_ &native.Entity, signal CleanSignal) native.Entity {
-	host.signals << signal
+fn cancel_clean_subscription(slot &arc.Arc[CleanSubscriptionSlot]) {
+	data := slot.get()
+	lock data.data {
+		data.data.senders = []CleanSender{}
+	}
+}
+
+fn release_clean_subscription(slot &arc.Arc[CleanSubscriptionSlot], count &arc.Atomic[int]) {
+	cancel_clean_subscription(slot)
+	count.add(1)
+}
+
+fn (mut host TestHost) subscribe_clean(_ &native.Entity, sender CleanSender) native.Entity {
+	slot := arc.new(CleanSubscriptionSlot{ data: CleanSubscriptionPayload{ senders: [sender] } })
+	host.clean_subscriptions << slot.clone()
 	count := host.subscription_releases.clone()
-	return native.new_entity(70, fn [count] (_ u64) { count.add(1) })
+	return native.new_entity(70, fn [slot, count] (_ u64) {
+		release_clean_subscription(&slot, &count)
+	})
+}
+
+fn (mut host TestHost) emit_clean_event(event CleanBufferEvent) {
+	slot := host.clean_subscriptions[0].clone()
+	buffer := host.buffer[0].clone()
+	data := slot.get()
+	lock data.data {
+		if data.data.senders.len > 0 { data.data.senders[0].handle_event(event, &buffer, mut host) }
+	}
+}
+
+fn (host &TestHost) clean_sender_count() int {
+	data := host.clean_subscriptions[0].get()
+	rlock data.data {
+		return data.data.senders.len
+	}
 }
 
 fn (mut host TestHost) log_error(message string) { host.trace << 'error:' + message }
@@ -491,6 +534,9 @@ fn test_project_path_validation_and_creation() {
 	project := context.get().project.clone()
 	assert (path_fixture(.edit, '/root/file.txt', &project, mut host) or { panic(err) }).path == 'file.txt'
 	assert (path_fixture(.write, '/root/new.txt', &project, mut host) or { panic(err) }).path == 'new.txt'
+	// RelPath accepts embedded NUL bytes; pre-auth validation must not add a
+	// filesystem restriction absent from the source's relative-path conversion.
+	assert (path_fixture(.write, '/root/a\x00b', &project, mut host) or { panic(err) }).path == 'a\x00b'
 	if _ := path_fixture(.edit, '/root/missing', &project, mut host) {
 		assert false
 	} else {
@@ -552,7 +598,7 @@ fn resolve_manual_fixture(mode Mode) {
 	mut task := resolve_dirty_buffer(host.buffer[0].clone(), mode, context, fixture_entity(5, &host.entity_releases))
 	assert (task.poll(mut host) or { panic(err) }) == .pending
 	assert host.request_releases.load() == 0
-	host.signals[0].resolve()
+	host.emit_clean_event(.saved)
 	if mode == .edit {
 		assert (task.poll(mut host) or { panic(err) }) == .ready
 		assert host.permissions[0].id == 'save' && host.permissions[0].allow_once
@@ -573,14 +619,98 @@ fn test_dirty_manual_resolution_has_priority_over_ready_prompt() {
 	resolve_manual_fixture(.write)
 }
 
+fn clean_event_fixture(event CleanBufferEvent) {
+	mut host := make_host('unsaved')
+	context, thread_owner := fixture_context(&host)
+	assert thread_owner.id() == 2
+	host.delays['prompt'] = 20
+	mut task := resolve_dirty_buffer(host.buffer[0].clone(), .edit, context, fixture_entity(5, &host.entity_releases))
+	assert (task.poll(mut host) or { panic(err) }) == .pending
+	host.emit_clean_event(.other)
+	assert host.buffer_state_reads == 0 && !task.signal.resolved()
+	host.dirty = true
+	host.emit_clean_event(event)
+	assert host.buffer_state_reads == 1 && !task.signal.resolved()
+	assert (task.poll(mut host) or { panic(err) }) == .pending
+	host.dirty = false
+	host.emit_clean_event(event)
+	assert host.buffer_state_reads == 2 && task.signal.resolved()
+	// A later qualifying event must not re-send through the taken sender.
+	// Reset only the receiver's test flag to observe a second send distinctly.
+	task.signal.ready.store(false)
+	host.emit_clean_event(event)
+	assert host.buffer_state_reads == 3 && !task.signal.resolved()
+	task.signal.ready.store(true)
+	assert (task.poll(mut host) or { panic(err) }) == .ready
+	assert host.permissions.len == 1 && host.permissions[0].id == 'save'
+	assert host.clean_sender_count() == 0 && host.subscription_releases.load() == 1
+}
+
+fn test_dirty_subscription_filters_events_checks_clean_state_and_sends_once() {
+	clean_event_fixture(.saved)
+	clean_event_fixture(.reloaded)
+	clean_event_fixture(.dirty_changed)
+}
+
+fn cancelled_sender_fixture(mode Mode) {
+	mut host := make_host('unsaved')
+	host.dirty = true
+	context, thread_owner := fixture_context(&host)
+	assert thread_owner.id() == 2
+	host.delays['prompt'] = 1
+	mut task := resolve_dirty_buffer(host.buffer[0].clone(), mode, context, fixture_entity(5, &host.entity_releases))
+	assert (task.poll(mut host) or { panic(err) }) == .pending
+	assert !task.signal.resolved() && host.clean_sender_count() == 1
+	// The buffer callback can be destroyed while its subscription guard lives.
+	// Its unsent sender cancellation wins even though the prompt is now ready.
+	cancel_clean_subscription(&host.clean_subscriptions[0])
+	assert task.signal.resolved() && host.clean_sender_count() == 0
+	assert host.subscription_releases.load() == 0
+	if mode == .edit {
+		assert (task.poll(mut host) or { panic(err) }) == .ready
+		assert host.permissions[0].id == 'save' && host.permissions[0].allow_once
+	} else {
+		if _ := task.poll(mut host) {
+			assert false
+		} else {
+			assert err.msg().contains('file overwrite was cancelled to preserve them')
+		}
+		assert host.permissions[0].id == 'keep' && !host.permissions[0].allow_once
+	}
+	assert host.permissions.len == 1 && host.buffer_state_reads == 0
+	assert host.started['save'] == 0 && host.started['reload'] == 0
+	assert host.request_releases.load() == 1 && host.subscription_releases.load() == 1
+}
+
+fn test_dirty_sender_cancellation_completes_biased_receiver() {
+	cancelled_sender_fixture(.edit)
+	cancelled_sender_fixture(.write)
+}
+
+fn test_dirty_task_cancellation_drops_subscription_sender_and_prompt() {
+	mut host := make_host('unsaved')
+	context, thread_owner := fixture_context(&host)
+	assert thread_owner.id() == 2
+	host.delays['prompt'] = 1
+	mut task := resolve_dirty_buffer(host.buffer[0].clone(), .edit, context, fixture_entity(5, &host.entity_releases))
+	assert (task.poll(mut host) or { panic(err) }) == .pending
+	assert !task.signal.resolved() && host.clean_sender_count() == 1
+	task.cancel()
+	assert task.signal.resolved() && host.clean_sender_count() == 0
+	assert host.request_releases.load() == 1 && host.subscription_releases.load() == 1
+	assert (task.poll(mut host) or { panic(err) }) == .ready && host.permissions.len == 0
+	task.cancel()
+	assert host.request_releases.load() == 1 && host.subscription_releases.load() == 1
+}
+
 fn dirty_decision_fixture(decision DirtyDecision, fail bool) {
 	mut host := make_host('unsaved')
 	host.disk_text = 'disk'
 	host.dirty = true
 	host.decision = decision
+	if fail { host.failures[if decision == .save { 'save' } else { 'reload' }] = 'native failure' }
 	context, thread_owner := fixture_context(&host)
 	assert thread_owner.id() == 2
-	if fail { host.failures[if decision == .save { 'save' } else { 'reload' }] = 'native failure' }
 	mut task := resolve_dirty_buffer(host.buffer[0].clone(), .write, context, fixture_entity(5, &host.entity_releases))
 	if fail || decision == .keep {
 		if _ := task.poll(mut host) {

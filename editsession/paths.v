@@ -23,7 +23,7 @@ pub fn resolve_path(mode Mode, path &string, project &native.Entity, mut host Ho
 	entry := host.entry_for_path(project, &parent_project) or { return error("Can't create file: parent directory doesn't exist") }
 	if !entry.is_dir { return error("Can't create file: parent is not a directory") }
 	name := host.file_name(path, style) or { return error("Can't create file: invalid filename") }
-	if name.len == 0 || name in ['.', '..'] || name.contains('/') || name.contains('\x00') {
+	if name.len == 0 || name in ['.', '..'] || name.contains('/') {
 		return error("Can't create file: invalid filename")
 	}
 	joined := if parent_project.path == '' {

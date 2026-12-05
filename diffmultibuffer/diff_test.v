@@ -34,59 +34,65 @@ fn range_at(start u64, end u64) MultiRange {
 struct FakeHost {
 	Adapter
 mut:
-	preferences       Settings
-	state             BufferState
-	focus_state_value FocusState
-	bindings          []Binding
-	buffer_bindings   []BufferBinding
-	subscriptions     [][]native.Entity
-	works             []Work
-	load_entries      []LoadEntry
-	load_weaks        []native.WeakEntity
-	started           []u64
-	blocked           []u64
-	failed            []u64
-	with_conflicts    []u64
-	yield_ready       bool = true
-	yields            int
-	window_open       bool = true
-	repo_available    bool = true
-	awaiting          bool
-	loading           bool
-	worker_ready      bool = true
-	conflict_paths    []string
-	previous          []BufferPath
-	locations         map[string]MultiAnchor
-	path_lookup       map[u64]PathKey
-	files             map[u64]ProjectPath
-	primary           SelectionState
-	focused           SelectionState
-	excerpt           ?TextRange
-	excerpts          []TextRange
-	missing_anchor    bool
-	buffer_missing    bool
-	dirty_buffers     []u64
-	is_new            bool = true
-	make_nonempty     bool = true
-	added_paths       []string
-	added_ranges      [][]PointRange
-	diff_points       []PointRange
-	conflict_points   []PointRange
-	selected          []MultiRange
-	effect            ScrollEffect
-	staged            []MultiRange
-	stage_value       bool
-	restored          []native.Entity
-	restore_result    []native.Entity
-	folded            []u64
-	events            []string
-	errors            []string
-	emitted           []EditorEvent
-	remote_available  bool
-	project_path      ?string
-	status            ?FileStatus
-	items             []ProjectItem
-	next_id           u64 = 50000
+	preferences           Settings
+	state                 BufferState
+	focus_state_value     FocusState
+	bindings              []Binding
+	buffer_bindings       []BufferBinding
+	subscriptions         [][]native.Entity
+	works                 []Work
+	load_entries          []LoadEntry
+	load_weaks            []native.WeakEntity
+	loaded_weaks          []native.WeakEntity
+	repo_weaks            []native.WeakEntity
+	snapshot_weaks        []native.WeakEntity
+	buffer_snapshot_weaks []native.WeakEntity
+	subscription_weaks    []native.WeakEntity
+	yield_weaks           []native.WeakEntity
+	started               []u64
+	blocked               []u64
+	failed                []u64
+	with_conflicts        []u64
+	yield_ready           bool = true
+	yields                int
+	window_open           bool = true
+	repo_available        bool = true
+	awaiting              bool
+	loading               bool
+	worker_ready          bool = true
+	conflict_paths        []string
+	previous              []BufferPath
+	locations             map[string]MultiAnchor
+	path_lookup           map[u64]PathKey
+	files                 map[u64]ProjectPath
+	primary               SelectionState
+	focused               SelectionState
+	excerpt               ?TextRange
+	excerpts              []TextRange
+	missing_anchor        bool
+	buffer_missing        bool
+	dirty_buffers         []u64
+	is_new                bool = true
+	make_nonempty         bool = true
+	added_paths           []string
+	added_ranges          [][]PointRange
+	diff_points           []PointRange
+	conflict_points       []PointRange
+	selected              []MultiRange
+	effect                ScrollEffect
+	staged                []MultiRange
+	stage_value           bool
+	restored              []native.Entity
+	restore_result        []native.Entity
+	folded                []u64
+	events                []string
+	errors                []string
+	emitted               []EditorEvent
+	remote_available      bool
+	project_path          ?string
+	status                ?FileStatus
+	items                 []ProjectItem
+	next_id               u64 = 50000
 }
 
 fn (mut host FakeHost) next() native.Entity {
@@ -130,7 +136,9 @@ fn (mut host FakeHost) bind(binding Binding) native.Entity {
 
 fn (mut host FakeHost) bind_buffer(binding BufferBinding) native.Entity {
 	host.buffer_bindings << binding
-	return host.next()
+	subscription := host.next()
+	host.subscription_weaks << subscription.downgrade()
+	return subscription
 }
 
 fn (mut host FakeHost) join_subscriptions(subscriptions []native.Entity) native.Entity {
@@ -201,7 +209,9 @@ fn (mut host FakeHost) editor_buffer(_ &native.Entity, side Side) native.Entity 
 }
 
 fn (mut host FakeHost) snapshot(buffer &native.Entity) Snapshot {
-	return Snapshot{ owner: entity(10000 + buffer.id()), buffer_paths: host.previous.clone(), excerpts: host.excerpts.clone() }
+	owner := entity(10000 + buffer.id())
+	host.snapshot_weaks << owner.downgrade()
+	return Snapshot{ owner: owner, buffer_paths: host.previous.clone(), excerpts: host.excerpts.clone() }
 }
 
 fn (mut host FakeHost) excerpt_containing(_ &Snapshot, _ MultiRange) ?TextRange {
@@ -264,7 +274,9 @@ fn (mut host FakeHost) focus_handle(handle &native.Entity) { host.events << 'foc
 fn (mut host FakeHost) editor_focus(_ &native.Entity) native.Entity { return entity(90) }
 
 fn (mut host FakeHost) buffer_snapshot(buffer &native.Entity) BufferSnapshot {
-	return BufferSnapshot{ owner: entity(buffer.id() + 10000), remote_id: buffer.id() - 1000 }
+	owner := entity(buffer.id() + 10000)
+	host.buffer_snapshot_weaks << owner.downgrade()
+	return BufferSnapshot{ owner: owner, remote_id: buffer.id() - 1000 }
 }
 
 fn (mut host FakeHost) diff_ranges(_ &native.Entity, _ &BufferSnapshot) []PointRange {
@@ -302,7 +314,13 @@ fn (mut host FakeHost) remote_id(buffer &native.Entity) u64 { return buffer.id()
 fn (mut host FakeHost) load_buffers(_ &native.Entity) LoadBatch {
 	mut entries := []LoadEntry{}
 	for host.load_entries.len > 0 { entries << host.load_entries.pop_left() }
-	return LoadBatch{ repo: if host.repo_available { [entity(10)] } else { []native.Entity{} }, was_loading: host.awaiting, entries: entries }
+	mut repositories := []native.Entity{}
+	if host.repo_available {
+		repo := entity(10)
+		host.repo_weaks << repo.downgrade()
+		repositories << repo
+	}
+	return LoadBatch{ repo: repositories, was_loading: host.awaiting, entries: entries }
 }
 
 fn (mut host FakeHost) poll_load(load &native.Entity) LoadPoll {
@@ -310,12 +328,25 @@ fn (mut host FakeHost) poll_load(load &native.Entity) LoadPoll {
 	if id !in host.started { host.started << id }
 	if id in host.blocked { return LoadPoll{} }
 	if id in host.failed { return LoadPoll{ state: .ready, error_message: '' } }
-	return LoadPoll{ state: .ready, loaded: [load_data(id, id in host.with_conflicts)] }
+	loaded := load_data(id, id in host.with_conflicts)
+	host.remember_loaded(&loaded)
+	return LoadPoll{ state: .ready, loaded: [loaded] }
+}
+
+fn (mut host FakeHost) remember_loaded(loaded &LoadedBuffer) {
+	host.loaded_weaks << loaded.display_buffer.downgrade()
+	host.loaded_weaks << loaded.main_buffer.downgrade()
+	host.loaded_weaks << loaded.diff.downgrade()
+	for index in 0 .. loaded.conflict_set.len {
+		host.loaded_weaks << loaded.conflict_set[index].downgrade()
+	}
 }
 
 fn (mut host FakeHost) yield_now() native.Entity {
 	host.yields++
-	return host.next()
+	task := host.next()
+	host.yield_weaks << task.downgrade()
+	return task
 }
 
 fn (mut host FakeHost) poll_yield(_ &native.Entity) PollState {
@@ -514,6 +545,54 @@ fn test_register_conflict_precedence_initial_selection_folding_and_focus() {
 	assert host.added_ranges.last() == host.diff_points
 }
 
+fn test_pending_navigation_survives_unrelated_registration_and_matching_scroll() {
+	identity := entity(1)
+	workspace := entity(3)
+	mut view := make_view(&identity, &workspace)
+	view.pending_scroll = make_path_key('later')
+	target := make_path_key('later')
+	mut host := FakeHost{
+		is_new:    false
+		locations: {
+			make_path_key('later').identity(): MultiAnchor{ buffer_id: 2, token: 8 }
+		}
+	}
+	assert view.register_buffer('earlier', make_path_key('earlier'), FileStatus{}, load_data(1, false), mut host) == none
+	assert view.pending_path_matches(&target)
+	assert host.selected.len == 0
+	assert view.register_buffer('later', make_path_key('later'), FileStatus{}, load_data(2, false), mut host) == none
+	assert host.effect == .focused && host.selected[0].start.buffer_id == 2 && host.selected[0].start.token == 8
+	// Rust retains the target after this borrowed comparison. The completed
+	// refresh, or a diff-base change, is responsible for clearing it.
+	assert view.pending_path_matches(&target)
+}
+
+fn test_registered_and_dirty_input_owners_release_after_consumption() {
+	identity := entity(1)
+	workspace := entity(3)
+	mut view := make_view(&identity, &workspace)
+	mut host := FakeHost{}
+	loaded := load_data(1, true)
+	main := loaded.main_buffer.downgrade()
+	_ := view.register_buffer('a', make_path_key('a'), FileStatus{}, loaded, mut host)
+	assert !expired(&main)
+	assert expired(&host.buffer_snapshot_weaks[0])
+	host.buffer_bindings.clear()
+	view.buffer_subscriptions.clear()
+	assert expired(&main)
+	for index in 0 .. host.subscription_weaks.len {
+		assert expired(&host.subscription_weaks[index])
+	}
+	mut dirty_host := FakeHost{ dirty_buffers: [u64(1002)] }
+	dirty := load_data(2, true)
+	dirty_host.remember_loaded(&dirty)
+	view.buffer_ranges_changed('dirty', make_path_key('dirty'), FileStatus{}, dirty, mut dirty_host)
+	assert dirty_host.buffer_bindings.len == 0
+	for index in 0 .. dirty_host.loaded_weaks.len {
+		assert expired(&dirty_host.loaded_weaks[index])
+	}
+}
+
 fn test_buffer_callback_dirty_guard_base_event_and_weak_expiry() {
 	mut identity := entity(1)
 	workspace := entity(3)
@@ -594,6 +673,77 @@ fn test_refresh_loading_preserves_pending_then_clears_and_weak_cancel() {
 	host.blocked.clear()
 	for !cancelled.done { _ := cancelled.poll(mut view, mut host) }
 	assert cancelled.error_message == 'diff multibuffer was released' && host.added_paths.len == 0
+	for index in 0 .. host.loaded_weaks.len {
+		assert expired(&host.loaded_weaks[index])
+	}
+	for index in 0 .. host.yield_weaks.len {
+		assert expired(&host.yield_weaks[index])
+	}
+}
+
+fn test_refresh_releases_discarded_loaded_buffers_on_identity_mismatch() {
+	mut identity := entity(1)
+	other_identity := entity(2)
+	workspace := entity(3)
+	mut view := make_view(&identity, &workspace)
+	mut other_view := make_view(&other_identity, &workspace)
+	mut host := FakeHost{ with_conflicts: [u64(1)] }
+	add_load(mut host, 1, 'a', FileStatus{})
+	mut work := refresh(identity.downgrade())
+	assert work.poll(mut view, mut host) == .pending
+	assert work.poll(mut other_view, mut host) == .ready
+	assert work.error_message == 'diff multibuffer identity mismatch'
+	assert host.added_paths.len == 0
+	for index in 0 .. host.loaded_weaks.len {
+		assert expired(&host.loaded_weaks[index])
+	}
+	for index in 0 .. host.yield_weaks.len {
+		assert expired(&host.yield_weaks[index])
+	}
+	identity.release()
+	assert expired(&work.view)
+}
+
+fn test_refresh_removal_drops_subscription_tokens_and_prepare_guards() {
+	identity := entity(1)
+	workspace := entity(3)
+	mut view := make_view(&identity, &workspace)
+	mut host := FakeHost{ previous: [BufferPath{ path: make_path_key('old'), buffer_id: 1 }] }
+	_ := view.register_buffer('old', make_path_key('old'), FileStatus{}, load_data(1, true), mut host)
+	assert host.subscription_weaks.len == 2
+	mut work := refresh(identity.downgrade())
+	assert work.poll(mut view, mut host) == .ready
+	assert view.buffer_subscriptions.len == 0
+	for index in 0 .. host.subscription_weaks.len {
+		assert expired(&host.subscription_weaks[index])
+	}
+	for index in 0 .. host.repo_weaks.len {
+		assert expired(&host.repo_weaks[index])
+	}
+	for index in 0 .. host.snapshot_weaks.len {
+		assert expired(&host.snapshot_weaks[index])
+	}
+	for index in 0 .. host.buffer_snapshot_weaks.len {
+		assert expired(&host.buffer_snapshot_weaks[index])
+	}
+}
+
+fn test_refresh_without_repository_discards_unpolled_native_loads() {
+	identity := entity(1)
+	workspace := entity(3)
+	mut view := make_view(&identity, &workspace)
+	mut host := FakeHost{ repo_available: false }
+	add_load(mut host, 1, 'a', FileStatus{})
+	add_load(mut host, 2, 'b', FileStatus{})
+	mut work := refresh(identity.downgrade())
+	assert work.poll(mut view, mut host) == .ready
+	assert host.started.len == 0
+	for index in 0 .. host.load_weaks.len {
+		assert expired(&host.load_weaks[index])
+	}
+	for index in 0 .. host.snapshot_weaks.len {
+		assert expired(&host.snapshot_weaks[index])
+	}
 }
 
 fn test_refresh_window_failure_and_no_repository_removal() {
@@ -605,6 +755,12 @@ fn test_refresh_window_failure_and_no_repository_removal() {
 	mut work := refresh(identity.downgrade())
 	assert work.poll(mut view, mut host) == .pending
 	assert work.poll(mut view, mut host) == .ready && work.error_message == 'window was released'
+	for index in 0 .. host.loaded_weaks.len {
+		assert expired(&host.loaded_weaks[index])
+	}
+	for index in 0 .. host.yield_weaks.len {
+		assert expired(&host.yield_weaks[index])
+	}
 	host.repo_available = false
 	host.previous = [BufferPath{ path: make_path_key('old'), buffer_id: 3 }]
 	mut no_repo := refresh(identity.downgrade())

@@ -36,6 +36,12 @@ an error because the native load result uses an option, not an empty-string
 sentinel. Fold IDs are applied once after all entries. A still-loading list
 retains pending navigation for the next refresh.
 
+Pending navigation is compared through a borrowed view helper. Registering a
+different path, or successfully scrolling to the matching path, does not consume
+the optional target; only the source's completed-refresh and diff-base-change
+branches clear it. This matters when the requested file arrives after other
+ordered loads.
+
 ## Ownership and asynchronous boundaries
 
 Native GPUI entities, subscription tokens, lazy futures, and executor tasks use
@@ -54,6 +60,17 @@ when cancelled or consumed. UI upgrades are released at the end of their
 borrow scope, including pending polls and callbacks, so a completed poll
 cannot keep a closed view alive. The behavior tests check real weak expiry
 for both loads and view callbacks.
+
+The current upstream compiler can omit destruction of owned branch locals and
+some optional-return inputs. Registration therefore gives each loaded result a
+named owning scope with explicit, idempotent native release, then borrows it for
+the registration algorithm. The same owning scope consumes a yielded load even
+when its weak view is gone or mismatched, and dirty-buffer suppression releases
+its unused input. Refresh iterates subscription entries by reference,
+avoiding copied subscription owners in a map loop. Preparation explicitly
+releases repository and snapshot guards and any unpolled loads when no repository
+exists. Tests assert actual Weak expiry on these paths, in addition to sanitizer
+execution; leak-disabled ASAN alone cannot prove native resource cancellation.
 
 `branch_diff`, `multibuffer`, and `editor` return explicit lifetime-bound V
 borrows. The foreign application-borrowed diff base is represented by an owned

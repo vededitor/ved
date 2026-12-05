@@ -93,10 +93,13 @@ fn (backend &TestBackend) matching_descriptors(_ &native.Entity) ?DescriptorArra
 	rlock state.value {
 		if !state.value.descriptors_available { return none }
 	}
-	return DescriptorArray{ owner: backend.handle(2001), descriptors: [
-		FontDescriptor{ owner: backend.handle(2100) },
-		FontDescriptor{ owner: backend.handle(2101) },
-	] }
+	return DescriptorArray{
+		owner:       backend.handle(2001)
+		descriptors: [
+			FontDescriptor{ owner: backend.handle(2100) },
+			FontDescriptor{ owner: backend.handle(2101) },
+		]
+	}
 }
 
 fn (backend &TestBackend) copy_attribute(descriptor &FontDescriptor, key &string) ?NativeAttribute {
@@ -171,12 +174,19 @@ fn (backend &TestBackend) load_font(handle &FontHandle) !FontFace {
 			if state.value.specs[i].id != handle.owner.id() { continue }
 			spec := &state.value.specs[i]
 			ps := if name := spec.ps { ?string(name.clone()) } else { none }
-			return FontFace{ owner: backend.handle(spec.id), full_name: spec.full_name.clone(), postscript_name: ps, properties: FontProperties{ weight: spec.weight }, metrics: fixture_metrics(), traits_are_numbers: [
-				spec.valid_traits,
-				true,
-				true,
-				true,
-			]! }
+			return FontFace{
+				owner:              backend.handle(spec.id)
+				full_name:          spec.full_name.clone()
+				postscript_name:    ps
+				properties:         FontProperties{ weight: spec.weight }
+				metrics:            fixture_metrics()
+				traits_are_numbers: [
+					spec.valid_traits,
+					true,
+					true,
+					true,
+				]!
+			}
 		}
 	}
 	return error('font not found')
@@ -225,12 +235,18 @@ fn (backend &TestBackend) glyph_for_char(font &FontFace, _ rune) ?u32 {
 }
 
 fn (backend &TestBackend) font_from_native(font &NativeFont) FontFace {
-	return FontFace{ owner: font.owner.clone(), full_name: font.postscript_name.clone(), postscript_name: font.postscript_name.clone(), metrics: fixture_metrics(), traits_are_numbers: [
-		true,
-		true,
-		true,
-		true,
-	]! }
+	return FontFace{
+		owner:              font.owner.clone()
+		full_name:          font.postscript_name.clone()
+		postscript_name:    font.postscript_name.clone()
+		metrics:            fixture_metrics()
+		traits_are_numbers: [
+			true,
+			true,
+			true,
+			true,
+		]!
+	}
 }
 
 fn (_ &TestBackend) raster_bounds(_ &FontFace, _ u32, _ f32, scale f32, hinting HintingOptions, rasterization RasterizationOptions) !RectI {
@@ -374,7 +390,9 @@ fn test_memory_family_and_lenient_descriptor_enumeration() {
 	system := new_apple_text_system(backend.clone())
 	font := Font{ family: '.ZedMono' }
 	assert system.font_id(&font)!.value == 0
+	before_enumeration := backend.released.load()
 	assert system.all_font_names() == ['System family', 'Memory family']
+	assert backend.released.load() - before_enumeration == 2000 + 2001 + 2100 + 2101 + 3000
 	rlock state.value {
 		assert state.value.system_calls == 0 && state.value.selected_families[0] == 'Lilex'
 		assert state.value.memory_family_calls == 1
@@ -383,17 +401,66 @@ fn test_memory_family_and_lenient_descriptor_enumeration() {
 		state.value.descriptors_available = false
 	}
 	assert system.all_font_names().len == 0
+	assert backend.released.load() - before_enumeration == 2000 + 2001 + 2100 + 2101 + 3000 + 2000
 	rlock state.value {
 		assert state.value.memory_family_calls == 1
 	}
+}
+
+fn rejected_font_scope(backend &TestBackend, rejection int) native.WeakEntity {
+	system := new_apple_text_system(backend.clone())
+	owner := backend.handle(7000)
+	weak := owner.downgrade()
+	font := FontFace{
+		owner:              owner
+		full_name:          'Rejected'
+		postscript_name:    if rejection == 2 { none } else { ?string('Repeated'.clone()) }
+		traits_are_numbers: [rejection != 1, true, true, true]!
+	}
+	family := 'Family'
+	mut seen := if rejection == 3 { ['Repeated'.clone()] } else { []string{} }
+	lock system.state {
+		assert system.state.register_family_font(font, &family, mut seen) == none
+	}
+	return weak
+}
+
+fn test_rejected_font_native_owners_are_released() {
+	backend := new_backend()
+	state := backend.state.get()
+	for rejection in 0 .. 4 {
+		lock state.value {
+			state.value.specs = [FaceSpec{ id: 7000, has_m: rejection != 0 }]
+		}
+		weak := rejected_font_scope(&backend, rejection)
+		assert weak.upgrade() == none
+	}
+}
+
+fn cached_native_font_scope(backend &TestBackend) native.WeakEntity {
+	system := new_apple_text_system(backend.clone())
+	owner := backend.handle(7001)
+	weak := owner.downgrade()
+	lock system.state {
+		system.state.font_ids_by_postscript_name['Cached'] = FontId{ value: 7 }
+		assert system.state.id_for_native_font(NativeFont{ owner: owner, postscript_name: 'Cached'.clone() }).value == 7
+	}
+	return weak
+}
+
+fn test_cached_native_font_releases_unused_owned_argument() {
+	backend := new_backend()
+	weak := cached_native_font_scope(&backend)
+	assert weak.upgrade() == none
 }
 
 fn scoped_font_owners(backend &TestBackend) native.WeakEntity {
 	system := new_apple_text_system(backend.clone())
 	font := Font{ family: 'Family' }
 	id := system.font_id(&font) or { panic(err) }
-	system.add_fonts([FontBytes{ embedded: true, bytes: [u8(1), 2] }, FontBytes{ bytes: [u8(3),
-		4] }]) or { panic(err) }
+	system.add_fonts([FontBytes{ embedded: true, bytes: [u8(1), 2] }, FontBytes{
+		bytes: [u8(3), 4]
+	}]) or { panic(err) }
 	rlock system.state {
 		return system.state.fonts[id.value].owner.downgrade()
 	}
@@ -477,8 +544,12 @@ fn test_layout_utf16_ranges_nudges_reverse_indices_and_emoji() {
 	state := backend.state.get()
 	lock state.value {
 		state.value.runs = [
-			RunSpec{ ps: 'RegularPS', glyphs: [u32(1), 2, 3], positions: [Point{ x: 1 }, Point{ x: 2 },
-				Point{ x: 3 }], indices: [i64(3), 1, 0] },
+			RunSpec{
+				ps:        'RegularPS'
+				glyphs:    [u32(1), 2, 3]
+				positions: [Point{ x: 1 }, Point{ x: 2 }, Point{ x: 3 }]
+				indices:   [i64(3), 1, 0]
+			},
 			RunSpec{ ps: 'RegularPS', glyphs: [u32(4)], positions: [Point{ x: 4 }], indices: [i64(2)] },
 			RunSpec{ ps: 'AppleColorEmoji', glyphs: [u32(5)], positions: [Point{ x: 5 }], indices: [i64(1)] },
 		]

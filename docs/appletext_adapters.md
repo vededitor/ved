@@ -54,3 +54,13 @@ shape or draw real Apple fonts on a platform without that integration. Tests use
 a deterministic backend and validate cache/filter decisions, owner release,
 buffer contents and flags, Unicode layout, native attribute ownership and
 smoothing policy.
+
+Function-root cleanup guards keep rejected font faces, cached native-font
+arguments, Create-rule collections, and descriptor arrays owned until their
+last use and then release them on every return. Named borrowed helpers perform
+filtering and cache lookup; accepted font faces move out of their guard into the
+cache. Regressions verify Weak expiry for every rejected-font branch and the
+cached-native-font branch, plus exact native release totals for successful and
+missing-descriptor enumeration. These checks caught omitted cleanup in the
+current compiler's early-return and nested-lock paths; no compiler changes are
+used.

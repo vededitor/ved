@@ -8,7 +8,7 @@
     "scripts/audit_top400_after300_batch8.py": "3c4a30ae2b73522ddccbcc6392e2e47ee9cc6702d7e353deee146667a2ce4546",
     "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
     "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
-    "docs/editsession_translation.json": "a838751d915ab3e7785bd8ba5f009d2ede8ba074fe32bf450d563e8313dc2609"
+    "docs/editsession_translation.json": "7b9a403693ecaac819dab890a7cd845be066cb554011e39347c4a89e6b74f6ce"
   },
   "selection_identity": {
     "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
@@ -76,13 +76,13 @@
     ]
   },
   "compiler": {
-    "version": "V 0.5.3 7fc5ca6",
-    "launcher_version": "V 0.5.3 7fc5ca6",
-    "revision": "7fc5ca674a0125a474fe0ad675900eb31a481c76",
+    "version": "V 0.5.3 f8a0c31",
+    "launcher_version": "V 0.5.3 f8a0c31",
+    "revision": "f8a0c31a95427e9209a6d5f4c32ab5d5d9c9d08e",
     "upstream_modified": false,
     "entrypoint": "v_ownership",
-    "executable_sha256": "40cf79d71894a965965c385b4634f77f230ee0e0501675f5fe1a2f8f56df474c",
-    "ownership_executable_sha256": "40cf79d71894a965965c385b4634f77f230ee0e0501675f5fe1a2f8f56df474c"
+    "executable_sha256": "398e22e1da1181dde2a163aed15d5369046b34140c21e19fa5acf06b1c15d4b4",
+    "ownership_executable_sha256": "398e22e1da1181dde2a163aed15d5369046b34140c21e19fa5acf06b1c15d4b4"
   },
   "normalized_environment": {
     "VFLAGS": "",
@@ -142,13 +142,19 @@
       "tests": [
         {
           "file": "editsession/session_test.v",
-          "behavior_groups": 21,
+          "behavior_groups": 24,
           "compile": "passed",
           "run": "passed",
           "asan_ubsan": "passed"
         }
       ],
       "ownership_rejections": [
+        {
+          "fixture": "editsession/ownership_fixtures/clean_sender_move.v.txt",
+          "line": 10,
+          "diagnostic": "build/top400_after300_batch8/editsession_clean_sender_move.v:10:10: error: use of moved value: `sender`; move occurs because `sender` has type `editsession.CleanSender`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
         {
           "fixture": "editsession/ownership_fixtures/context_escape.v.txt",
           "line": 8,
@@ -208,31 +214,32 @@
           "passed": true
         }
       ],
-      "behavior_groups": 21
+      "behavior_groups": 24
     }
   ],
   "fingerprints": {
-    "editsession/adapters.v": "8885386688dd487104518f5939d75b5ef61fa84ad78c023c571f22d2062b9db5",
-    "editsession/dirty.v": "221b7e12ba8fc4372f102d7ff18b80dc8b224d43c557df8fbc500f7f5d0d21ef",
+    "editsession/adapters.v": "09baae4945ead614eb7452aff1480904ee7329e9466d6cc081d4744c495e0e57",
+    "editsession/dirty.v": "9da56390f23e18653d43df344ee107749949172d0c9f882472059bd698478726",
     "editsession/output.v": "7fb2b7e5d61b3862142396eefc5e3cbac82c69c52f35f4d65debb317979937b7",
+    "editsession/ownership_fixtures/clean_sender_move.v.txt": "26f63e567f17a171b439e6ebafcf01d64cb98171ea068167d0510e34c80f20f8",
     "editsession/ownership_fixtures/context_escape.v.txt": "5fdf36ce02b6f20fb02c4b2aaf4c79215109ea1a3d2734d32be001d27b8a03f0",
-    "editsession/ownership_fixtures/positive.v.txt": "7498b8acba705cb60ea603efee567489c0f0910b0f3ca5c695ea835552e7368c",
+    "editsession/ownership_fixtures/positive.v.txt": "58009ce3dcb79cff34194ba7b1df0b8d891d73fbf2cb972d419c817f572e292e",
     "editsession/ownership_fixtures/request_move.v.txt": "6ca8a7d64cda93c3be5dca770ba95d3b1cb2e7d59450e48f148994bc3d1321d3",
     "editsession/ownership_fixtures/run_move.v.txt": "cbe1fda880cb542d61ac982285f1d90f25ab3b6b2aced023f9549e7bbcf4f69a",
-    "editsession/paths.v": "c22f300ebfc0967b9614876dca20553fcf689fa22f18c81a0a35d2246736025a",
+    "editsession/paths.v": "eaab57216f0e1790916c3b7f7d8f3caec0c9511da0f0c8e7ff757e17e230ec7a",
     "editsession/pipeline.v": "736c7fad7c11e5bf4c98ca40e3cafefaf26808c60c9471251c424db5db854424",
     "editsession/reindent.v": "98d3275b24a7d4d332880a044004dc236334d2f356e42e3fdca0b6b2524ab31f",
     "editsession/session.v": "93ab225af1749fb0054c28ad27cce173495e8c45d96bd3fd7fc8844b59ecd3f4",
-    "editsession/session_test.v": "2f71dce77879e2f8746c63b0881d23bf7e78fbf4521082b1d7b1fcbc5e0f2724",
+    "editsession/session_test.v": "f97abe326a6c0f95a80a22492fa18d13d37065b921113a7c8377174afed209d7",
     "editsession/source_comments.v": "08ffe6a916402490867f6f04c5136ea14467abadf54930439e968180ee6dd057",
     "editsession/types.v": "14e3916e80f798d846abbafbe9f1541a13d07bc31de14b41e32da40ce3dca259"
   },
-  "behavior_groups": 21,
-  "ownership_rejections": 3,
+  "behavior_groups": 24,
+  "ownership_rejections": 4,
   "ownership_positive_controls": 1,
   "sanitizers": {
     "enabled": true,
     "leak_detection": false
   },
-  "elapsed_seconds": 47.949
+  "elapsed_seconds": 49.2
 }

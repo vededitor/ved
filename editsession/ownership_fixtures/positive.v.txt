@@ -3,6 +3,7 @@ import editsession
 import lsplogstore as native
 fn release_native(_ u64) {}
 fn consume(request editsession.GlobalPathRequest) { assert request.path=='/root/a' && request.project.id()==1 }
+fn cancel_sender(sender editsession.CleanSender) {}
 fn main() {
 	thread_handle := native.new_entity(2,release_native)
 	context := editsession.new_context(native.new_entity(1,release_native),thread_handle.downgrade(),native.new_entity(3,release_native),native.new_entity(4,release_native))
@@ -13,4 +14,8 @@ fn main() {
 	encoded := '{"input_path":"file","old_text":"old","new_text":"new","diff":"@@"}'
 	output := editsession.output_from_json(&encoded) or {panic(err)}
 	assert output.kind==.success && output.new_text=='new'
+	completed := editsession.new_clean_signal()
+	assert !completed.resolved()
+	cancel_sender(editsession.new_clean_sender(completed.clone()))
+	assert completed.resolved()
 }

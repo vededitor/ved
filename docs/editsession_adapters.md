@@ -39,9 +39,14 @@ path semantics; `native_path_style` is the local Rust `PathBuf` style, independe
 The global resolver enforces its imported skill allowlist before returning a
 path. Unified diff generation remains the imported language-module operation.
 
-`subscribe_clean` owns a `CleanSignal` clone and resolves it when the imported
-buffer subscription sees a clean buffer. Dirty resolution checks that signal
-before polling the prompt, preserving `select_biased!` priority. The native
+`subscribe_clean` takes the sole owned `CleanSender`, retains it for the buffer
+subscription, and forwards native events to `CleanSender.handle_event`. The V
+callback filters saved/reloaded/dirty-changed events, checks that the buffer is
+clean, and sends once. Dropping the sender also completes `CleanSignal`, matching
+the ignored cancellation result of the source's oneshot receiver. The host must
+drop the sender when its subscription or callback is destroyed. Dirty resolution
+checks the receiver before polling the prompt, preserving `select_biased!`
+priority. The native
 permission prompt supplies save/discard/keep decisions; the V module preserves
 manual-save overwrite cancellation, prompt content, permission resolution,
 and save/reload error context. Tests do not execute user prompts or disk writes.

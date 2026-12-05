@@ -236,15 +236,17 @@ pub:
 
 pub struct Snapshot {
 pub:
-	owner        native.Entity @[required]
 	buffer_paths []BufferPath
 	excerpts     []TextRange
+pub mut:
+	owner native.Entity @[required]
 }
 
 pub struct BufferSnapshot {
 pub:
-	owner     native.Entity @[required]
 	remote_id u64
+pub mut:
+	owner native.Entity @[required]
 }
 
 pub struct BufferState {
@@ -313,9 +315,9 @@ pub:
 
 pub struct LoadBatch {
 pub:
-	repo        []native.Entity
 	was_loading bool
 pub mut:
+	repo    []native.Entity
 	entries []LoadEntry
 }
 
