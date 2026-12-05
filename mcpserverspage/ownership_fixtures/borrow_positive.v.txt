@@ -1,0 +1,22 @@
+module main
+import mcpserverspage
+__global ( releases [3]int )
+fn release(id u64) { releases[id]++; assert releases[id] == 1 }
+fn exercise() {
+    window := mcpserverspage.SettingsWindow{
+        identity:mcpserverspage.resource(1,release)
+        add_server_focus:mcpserverspage.resource(2,release)
+    }
+    assert window.identity().get().id == 1
+    shared := window.identity().clone()
+    assert shared.strong_count() == 2
+    assert window.identity().get().id == 1
+}
+fn main() {
+    exercise()
+    assert releases[1] == 1
+    assert releases[2] == 1
+    blank := ''.to_owned()
+    value := mcpserverspage.parse_timeout(&blank) or { panic(err) }
+    assert value.value == none
+}

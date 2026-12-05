@@ -1,0 +1,13 @@
+// expect-error: cannot return
+module main
+import mcpserverspage
+import sync.arc
+fn release(_ u64) {}
+fn escaped() &arc.Arc[mcpserverspage.Resource] {
+    window := mcpserverspage.SettingsWindow{
+        identity:mcpserverspage.resource(1,release)
+        add_server_focus:mcpserverspage.resource(2,release)
+    }
+    return window.identity()
+}
+fn main() { println(escaped().get().id) }

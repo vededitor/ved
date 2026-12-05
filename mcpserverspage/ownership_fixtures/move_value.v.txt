@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import mcpserverspage
+fn consume(value mcpserverspage.McpServerFormValues) { assert value.name.len > 0 }
+fn main() {
+    value := mcpserverspage.McpServerFormValues{name:'owned'.to_owned()}
+    consume(value)
+    println(value.name)
+}
