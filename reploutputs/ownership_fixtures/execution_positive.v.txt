@@ -1,0 +1,9 @@
+module main
+import reploutputs
+fn main() {
+ workspace := reploutputs.entity(1, fn (_ u64) {})
+ view := reploutputs.new_execution(reploutputs.ExecutionStatus{}, workspace.downgrade())
+ assert view.outputs.len == 0
+ assert view.status.kind == .unknown
+ assert workspace.strong_count() == 1
+}

@@ -1,0 +1,11 @@
+// expect-error: use of moved value
+module main
+import iostextinput
+import sync.arc
+fn consume(position iostextinput.TextPosition) {}
+fn main() {
+ token:=arc.new(iostextinput.SessionToken{})
+ position:=iostextinput.new_text_position(3,token)
+ consume(position)
+ consume(position)
+}

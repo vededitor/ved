@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import editorgitblame
+@[markused]
+fn escape_rows['a](mut owner editorgitblame.GitBlame) editorgitblame.BlameRows['a] {
+ rows := [editorgitblame.RowInfo{buffer_id:10,buffer_row:0}]
+ return owner.blame_for_rows(&rows)
+}
+fn main() {}

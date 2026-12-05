@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import editorgitblame
+fn consume(entry editorgitblame.BlameEntry) {}
+fn main() {
+ entry:=editorgitblame.BlameEntry{sha:'owned'.to_owned(),author:'Author'.to_owned()}
+ consume(entry)
+ consume(entry)
+}

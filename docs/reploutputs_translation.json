@@ -1,0 +1,424 @@
+{
+  "rank": 287,
+  "module": "reploutputs",
+  "source_path": "crates/repl/src/outputs.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "ed6f312aeecd0a46bfd7a8c97343afac5722b316",
+  "production_ranges": [
+    [
+      1,
+      841
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 67,
+      "rust": "rank_mime_type",
+      "file": "reploutputs/outputs.v",
+      "symbols": [
+        "rank_mime_type"
+      ]
+    },
+    {
+      "source_line": 82,
+      "rust": "clipboard_content",
+      "file": "reploutputs/adapters.v",
+      "symbols": [
+        "DefaultOutputContent.clipboard_content"
+      ]
+    },
+    {
+      "source_line": 83,
+      "rust": "has_clipboard_content",
+      "file": "reploutputs/adapters.v",
+      "symbols": [
+        "DefaultOutputContent.has_clipboard_content"
+      ]
+    },
+    {
+      "source_line": 86,
+      "rust": "has_buffer_content",
+      "file": "reploutputs/adapters.v",
+      "symbols": [
+        "DefaultOutputContent.has_buffer_content"
+      ]
+    },
+    {
+      "source_line": 89,
+      "rust": "buffer_content",
+      "file": "reploutputs/adapters.v",
+      "symbols": [
+        "DefaultOutputContent.buffer_content"
+      ]
+    },
+    {
+      "source_line": 95,
+      "rust": "clipboard_content",
+      "file": "reploutputs/adapters.v",
+      "symbols": [
+        "EntityOutputContent.clipboard_content"
+      ]
+    },
+    {
+      "source_line": 99,
+      "rust": "has_clipboard_content",
+      "file": "reploutputs/adapters.v",
+      "symbols": [
+        "EntityOutputContent.has_clipboard_content"
+      ]
+    },
+    {
+      "source_line": 103,
+      "rust": "has_buffer_content",
+      "file": "reploutputs/adapters.v",
+      "symbols": [
+        "EntityOutputContent.has_buffer_content"
+      ]
+    },
+    {
+      "source_line": 107,
+      "rust": "buffer_content",
+      "file": "reploutputs/adapters.v",
+      "symbols": [
+        "EntityOutputContent.buffer_content"
+      ]
+    },
+    {
+      "source_line": 142,
+      "rust": "to_nbformat",
+      "file": "reploutputs/outputs.v",
+      "symbols": [
+        "Output.to_nbformat"
+      ]
+    },
+    {
+      "source_line": 183,
+      "rust": "render_output_controls",
+      "file": "reploutputs/outputs.v",
+      "symbols": [
+        "Output.render_output_controls"
+      ]
+    },
+    {
+      "source_line": 253,
+      "rust": "content",
+      "file": "reploutputs/outputs.v",
+      "symbols": [
+        "Output.content"
+      ]
+    },
+    {
+      "source_line": 267,
+      "rust": "render",
+      "file": "reploutputs/outputs.v",
+      "symbols": [
+        "Output.render"
+      ]
+    },
+    {
+      "source_line": 377,
+      "rust": "display_id",
+      "file": "reploutputs/outputs.v",
+      "symbols": [
+        "Output.display_id"
+      ]
+    },
+    {
+      "source_line": 391,
+      "rust": "new",
+      "file": "reploutputs/outputs.v",
+      "symbols": [
+        "new_output"
+      ]
+    },
+    {
+      "source_line": 491,
+      "rust": "new",
+      "file": "reploutputs/execution.v",
+      "symbols": [
+        "new_execution"
+      ]
+    },
+    {
+      "source_line": 504,
+      "rust": "submit_input",
+      "file": "reploutputs/execution.v",
+      "symbols": [
+        "ExecutionView.submit_input"
+      ]
+    },
+    {
+      "source_line": 524,
+      "rust": "handle_input_request",
+      "file": "reploutputs/execution.v",
+      "symbols": [
+        "ExecutionView.handle_input_request"
+      ]
+    },
+    {
+      "source_line": 554,
+      "rust": "push_message",
+      "file": "reploutputs/execution.v",
+      "symbols": [
+        "ExecutionView.push_message"
+      ]
+    },
+    {
+      "source_line": 659,
+      "rust": "update_display_data",
+      "file": "reploutputs/execution.v",
+      "symbols": [
+        "ExecutionView.update_display_data"
+      ]
+    },
+    {
+      "source_line": 684,
+      "rust": "get_small_inline_output",
+      "file": "reploutputs/execution.v",
+      "symbols": [
+        "ExecutionView.get_small_inline_output"
+      ]
+    },
+    {
+      "source_line": 711,
+      "rust": "apply_terminal_text",
+      "file": "reploutputs/execution.v",
+      "symbols": [
+        "ExecutionView.apply_terminal_text"
+      ]
+    },
+    {
+      "source_line": 751,
+      "rust": "render",
+      "file": "reploutputs/execution.v",
+      "symbols": [
+        "ExecutionView.render"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! # REPL Output Module"
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! This module provides the core functionality for handling and displaying"
+    },
+    {
+      "source_line": 4,
+      "text": "//! various types of output from Jupyter kernels."
+    },
+    {
+      "source_line": 5,
+      "text": "//!"
+    },
+    {
+      "source_line": 6,
+      "text": "//! ## Key Components"
+    },
+    {
+      "source_line": 7,
+      "text": "//!"
+    },
+    {
+      "source_line": 8,
+      "text": "//! - `OutputContent`: An enum that encapsulates different types of output content."
+    },
+    {
+      "source_line": 9,
+      "text": "//! - `ExecutionView`: Manages the display of outputs for a single execution."
+    },
+    {
+      "source_line": 10,
+      "text": "//! - `ExecutionStatus`: Represents the current status of an execution."
+    },
+    {
+      "source_line": 11,
+      "text": "//!"
+    },
+    {
+      "source_line": 12,
+      "text": "//! ## Output Types"
+    },
+    {
+      "source_line": 13,
+      "text": "//!"
+    },
+    {
+      "source_line": 14,
+      "text": "//! The module supports several output types, including:"
+    },
+    {
+      "source_line": 15,
+      "text": "//! - Plain text"
+    },
+    {
+      "source_line": 16,
+      "text": "//! - Markdown"
+    },
+    {
+      "source_line": 17,
+      "text": "//! - Images (PNG and JPEG)"
+    },
+    {
+      "source_line": 18,
+      "text": "//! - Tables"
+    },
+    {
+      "source_line": 19,
+      "text": "//! - Error messages"
+    },
+    {
+      "source_line": 20,
+      "text": "//!"
+    },
+    {
+      "source_line": 21,
+      "text": "//! ## Clipboard Support"
+    },
+    {
+      "source_line": 22,
+      "text": "//!"
+    },
+    {
+      "source_line": 23,
+      "text": "//! Most output types implement the `SupportsClipboard` trait, allowing"
+    },
+    {
+      "source_line": 24,
+      "text": "//! users to easily copy output content to the system clipboard."
+    },
+    {
+      "source_line": 25,
+      "text": "//!"
+    },
+    {
+      "source_line": 26,
+      "text": "//! ## Rendering"
+    },
+    {
+      "source_line": 27,
+      "text": "//!"
+    },
+    {
+      "source_line": 28,
+      "text": "//! The module provides rendering capabilities for each output type,"
+    },
+    {
+      "source_line": 29,
+      "text": "//! ensuring proper display within the REPL interface."
+    },
+    {
+      "source_line": 30,
+      "text": "//!"
+    },
+    {
+      "source_line": 31,
+      "text": "//! ## Jupyter Integration"
+    },
+    {
+      "source_line": 32,
+      "text": "//!"
+    },
+    {
+      "source_line": 33,
+      "text": "//! This module is designed to work with Jupyter message protocols,"
+    },
+    {
+      "source_line": 34,
+      "text": "//! interpreting and displaying various types of Jupyter output."
+    },
+    {
+      "source_line": 66,
+      "text": "/// When deciding what to render from a collection of mediatypes, we need to rank them in order of importance"
+    },
+    {
+      "source_line": 76,
+      "text": "// All other media types are not supported in Zed at this time"
+    },
+    {
+      "source_line": 441,
+      "text": "// Any other media types are not supported"
+    },
+    {
+      "source_line": 476,
+      "text": "/// An ExecutionView shows the outputs of an execution."
+    },
+    {
+      "source_line": 477,
+      "text": "/// It can hold zero or more outputs, which the user"
+    },
+    {
+      "source_line": 478,
+      "text": "/// sees as \"the output\" for a single execution."
+    },
+    {
+      "source_line": 523,
+      "text": "/// Handle an InputRequest message, storing the full message for replying"
+    },
+    {
+      "source_line": 553,
+      "text": "/// Accept a Jupyter message belonging to this execution"
+    },
+    {
+      "source_line": 574,
+      "text": "// Previous stream data will combine together, handling colors, carriage returns, etc"
+    },
+    {
+      "source_line": 608,
+      "text": "// Create a marker to clear the output after we get in a new output"
+    },
+    {
+      "source_line": 612,
+      "text": "// InputRequest is handled by handle_input_request which needs the full message"
+    },
+    {
+      "source_line": 647,
+      "text": "// Check for a clear output marker as the previous output, so we can clear it out"
+    },
+    {
+      "source_line": 682,
+      "text": "/// Check if the output is a single small plain text that can be shown inline."
+    },
+    {
+      "source_line": 683,
+      "text": "/// Returns the text if it's suitable for inline display (single line, short enough)."
+    },
+    {
+      "source_line": 685,
+      "text": "// Only consider single outputs"
+    },
+    {
+      "source_line": 692,
+      "text": "// Only Plain outputs can be inlined"
+    },
+    {
+      "source_line": 703,
+      "text": "// Must be a single line and within the configured max length"
+    },
+    {
+      "source_line": 722,
+      "text": "// Don't need to add a new output, we already have a terminal output"
+    },
+    {
+      "source_line": 723,
+      "text": "// and can just update the most recent terminal output"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 f0cb403",
+    "compiler_revision": "f0cb403042fcf845468cbe6e5d2a9af3573db761",
+    "all_production_declarations": true,
+    "behavior_groups": 9,
+    "negative_ownership_fixtures": 1,
+    "positive_ownership_fixtures": 1,
+    "address_sanitizer_behavior": "passed (detect_leaks=0)"
+  }
+}

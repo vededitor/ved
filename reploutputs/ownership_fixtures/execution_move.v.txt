@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import reploutputs
+fn take(view reploutputs.ExecutionView) {}
+fn main() {
+ workspace := reploutputs.entity(1, fn (_ u64) {})
+ view := reploutputs.new_execution(reploutputs.ExecutionStatus{}, workspace.downgrade())
+ take(view)
+ take(view)
+}

@@ -1,0 +1,9 @@
+module main
+import editorgitblame
+fn main() {
+ entry:=editorgitblame.BlameEntry{sha:'owned'.to_owned(),range:editorgitblame.RowRange{end:2}}
+ entries:=editorgitblame.build_blame_entry_sum_tree([entry],2)
+ first:=editorgitblame.entry_at(&entries,0) or {panic('row')}
+ assert first.sha=='owned'
+ assert editorgitblame.entry_at(&entries,2)==none
+}

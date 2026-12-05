@@ -1,0 +1,11 @@
+module main
+import iostextinput
+import sync.arc
+fn make_weak() arc.Weak[iostextinput.SessionToken] {
+ token:=arc.new(iostextinput.SessionToken{})
+ range:=iostextinput.new_text_range(iostextinput.Range{start:2,end:4},token)
+ start:=range.start()
+ assert start.offset==2
+ return start.session.downgrade()
+}
+fn main() { assert make_weak().upgrade()==none }
