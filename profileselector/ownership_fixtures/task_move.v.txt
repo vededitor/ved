@@ -1,0 +1,14 @@
+module main
+import profileselector as ps
+import buttonlike as ui
+import sync.arc
+struct SearchService {}
+fn (_ &SearchService) match_strings(_ &ps.CandidateSet, _ &string, _ bool, _ bool, _ u64, _ &arc.Atomic[bool], _ &ps.NativeRef) []ps.StringMatch { return []ps.StringMatch{} }
+fn release(_ u64) {}
+fn native(id u64) ps.NativeRef { return ps.native_ref(ui.NativeLease{ id: id, release: release }) }
+fn main() {
+	mut service := SearchService{}
+	job := ps.SearchTask{ request: ps.SearchRequest{ candidates: arc.new(ps.CandidateSet{}), query: 'q', background: native(1), cancel: arc.new_atomic(false) }, provider: ps.new_provider(ui.NativeLease{ id: 2, release: release }, false, false), weak_picker: native(3) }
+	_ := job.run(mut service)
+	_ := job.run(mut service) // expected: use of moved value
+}

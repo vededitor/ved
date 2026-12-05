@@ -1,0 +1,8 @@
+module main
+import profileselector
+fn main() {
+	input := profileselector.AvailableProfiles{ entries: [profileselector.AvailableProfile{ id: profileselector.profile_id('write'), name: 'Write' }] }
+	result := profileselector.candidates_from(input)
+	assert result.len == 1
+	assert input.entries.len == 1 // expected: use of moved value
+}

@@ -1,0 +1,14 @@
+module main
+import profileselector as ps
+fn retained_candidates() []ps.ProfileCandidate {
+	id := ps.profile_id('write')
+	input := ps.AvailableProfiles{ entries: [ps.AvailableProfile{ id: id.clone(), name: 'Write' }] }
+	return ps.candidates_from(input)
+}
+fn main() {
+	candidates := retained_candidates()
+	assert candidates.len == 1 && candidates[0].id.text() == 'write'
+	assert candidates[0].name == 'Write' && candidates[0].is_builtin
+	entries := ps.entries_from_candidates(&candidates)
+	assert entries.len == 1 && entries[0].kind == .profile
+}
