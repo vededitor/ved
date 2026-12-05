@@ -1,0 +1,11 @@
+// expect-error: use of moved value
+module main
+import wasmwit
+import wasmhostv080 as api
+fn release(_ u64) {}
+fn main() {
+	value := wasmwit.Extension{level: .v0_6_0, native: api.handle(1, .state, release)}
+	owner := value
+	assert owner.level == .v0_6_0
+	assert value.level == .v0_6_0
+}

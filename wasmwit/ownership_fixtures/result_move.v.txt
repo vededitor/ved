@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import wasmwit
+fn main() {
+	result := wasmwit.ResultValue[string]{values: ['owned'.to_owned()]}
+	text := wasmwit.into_wasmtime_result[string](result) or { panic(err) }
+	assert text == 'owned'
+	assert result.values.len == 1
+}

@@ -1,0 +1,14 @@
+module main
+import wasmwit
+import wasmhostv080 as api
+fn release(_ u64) {}
+fn main() {
+	owner := wasmwit.Extension{level: .v0_6_0, native: api.handle(1, .state, release)}
+	lease := owner.native_lease()
+	assert lease.id == 1
+	assert owner.level == .v0_6_0
+	result := wasmwit.ResultValue[string]{values: ['owned'.to_owned()]}
+	text := wasmwit.into_wasmtime_result[string](result) or { panic(err) }
+	assert text == 'owned'
+	assert wasmwit.is_supported_wasm_api_version(.stable, wasmwit.Version{minor: 7})
+}

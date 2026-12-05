@@ -1,0 +1,10 @@
+// expect-error: cannot return a reference to local storage
+module main
+import wasmwit
+import wasmhostv080 as api
+fn release(_ u64) {}
+fn escape() &api.NativeLease {
+	owner := wasmwit.Extension{native: api.handle(1, .state, release)}
+	return owner.native_lease()
+}
+fn main() { println(escape().id) }
