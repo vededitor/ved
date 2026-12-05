@@ -1,0 +1,17 @@
+module main
+import proxyconnection
+struct TestSocket implements Drop {}
+fn (mut _ TestSocket) duplicate() !proxyconnection.NativeSocket {return TestSocket{}}
+fn (mut _ TestSocket) set_read_timeout(_ ?u64) ! {}
+fn (mut _ TestSocket) set_nodelay(_ bool) ! {}
+fn (mut _ TestSocket) read(mut _ []u8) !int {return 0}
+fn (mut _ TestSocket) write(bytes &[]u8) !int {return bytes.len}
+fn (mut _ TestSocket) flush() ! {}
+fn (mut _ TestSocket) shutdown(_ proxyconnection.Shutdown) ! {}
+fn (mut _ TestSocket) drop() {}
+fn main(){
+ source:=proxyconnection.new_stream(.tcp,TestSocket{})
+ destination:=proxyconnection.new_stream(.tcp,TestSocket{})
+ assert proxyconnection.copy_one_way(source,destination)==0
+ println(source.kind) // expected: use of moved value: `source`
+}

@@ -1,0 +1,902 @@
+{
+  "rank": 352,
+  "module": "proxyconnection",
+  "source_path": "crates/http_proxy/src/proxy/connection.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "f2a428c60825243786c8fbcf188417c42ba3160e",
+  "production_ranges": [
+    [
+      1,
+      899
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 65,
+      "rust": "try_clone",
+      "file": "proxyconnection/types.v",
+      "symbols": [
+        "try_clone"
+      ]
+    },
+    {
+      "source_line": 73,
+      "rust": "set_read_timeout",
+      "file": "proxyconnection/types.v",
+      "symbols": [
+        "set_read_timeout"
+      ]
+    },
+    {
+      "source_line": 83,
+      "rust": "read",
+      "file": "proxyconnection/types.v",
+      "symbols": [
+        "read"
+      ]
+    },
+    {
+      "source_line": 93,
+      "rust": "write",
+      "file": "proxyconnection/types.v",
+      "symbols": [
+        "write"
+      ]
+    },
+    {
+      "source_line": 101,
+      "rust": "flush",
+      "file": "proxyconnection/types.v",
+      "symbols": [
+        "flush"
+      ]
+    },
+    {
+      "source_line": 111,
+      "rust": "shutdown",
+      "file": "proxyconnection/types.v",
+      "symbols": [
+        "shutdown"
+      ]
+    },
+    {
+      "source_line": 115,
+      "rust": "shutdown",
+      "file": "proxyconnection/types.v",
+      "symbols": [
+        "shutdown"
+      ]
+    },
+    {
+      "source_line": 125,
+      "rust": "shutdown",
+      "file": "proxyconnection/types.v",
+      "symbols": [
+        "shutdown"
+      ]
+    },
+    {
+      "source_line": 130,
+      "rust": "handle",
+      "file": "proxyconnection/connection.v",
+      "symbols": [
+        "handle"
+      ]
+    },
+    {
+      "source_line": 180,
+      "rust": "read_request_headers",
+      "file": "proxyconnection/parsing.v",
+      "symbols": [
+        "read_request_headers"
+      ]
+    },
+    {
+      "source_line": 206,
+      "rust": "find_double_crlf",
+      "file": "proxyconnection/parsing.v",
+      "symbols": [
+        "find_double_crlf"
+      ]
+    },
+    {
+      "source_line": 229,
+      "rust": "parse",
+      "file": "proxyconnection/parsing.v",
+      "symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 277,
+      "rust": "parse_authority_form",
+      "file": "proxyconnection/parsing.v",
+      "symbols": [
+        "parse_authority_form"
+      ]
+    },
+    {
+      "source_line": 301,
+      "rust": "parse_absolute_form_target",
+      "file": "proxyconnection/parsing.v",
+      "symbols": [
+        "parse_absolute_form_target"
+      ]
+    },
+    {
+      "source_line": 318,
+      "rust": "build_origin_form_request",
+      "file": "proxyconnection/parsing.v",
+      "symbols": [
+        "build_origin_form_request"
+      ]
+    },
+    {
+      "source_line": 371,
+      "rust": "parse_host_header",
+      "file": "proxyconnection/parsing.v",
+      "symbols": [
+        "parse_host_header"
+      ]
+    },
+    {
+      "source_line": 388,
+      "rust": "normalize_host",
+      "file": "proxyconnection/parsing.v",
+      "symbols": [
+        "normalize_host"
+      ]
+    },
+    {
+      "source_line": 399,
+      "rust": "is_ip_literal",
+      "file": "proxyconnection/parsing.v",
+      "symbols": [
+        "is_ip_literal"
+      ]
+    },
+    {
+      "source_line": 408,
+      "rust": "policy_denial",
+      "file": "proxyconnection/connection.v",
+      "symbols": [
+        "policy_denial"
+      ]
+    },
+    {
+      "source_line": 446,
+      "rust": "plan_route",
+      "file": "proxyconnection/connection.v",
+      "symbols": [
+        "plan_route"
+      ]
+    },
+    {
+      "source_line": 476,
+      "rust": "handle_connect",
+      "file": "proxyconnection/connection.v",
+      "symbols": [
+        "handle_connect"
+      ]
+    },
+    {
+      "source_line": 564,
+      "rust": "handle_http_forward",
+      "file": "proxyconnection/connection.v",
+      "symbols": [
+        "handle_http_forward"
+      ]
+    },
+    {
+      "source_line": 651,
+      "rust": "open_route",
+      "file": "proxyconnection/connection.v",
+      "symbols": [
+        "open_route"
+      ]
+    },
+    {
+      "source_line": 675,
+      "rust": "connect_to_any",
+      "file": "proxyconnection/connection.v",
+      "symbols": [
+        "connect_to_any"
+      ]
+    },
+    {
+      "source_line": 690,
+      "rust": "connect_via_upstream",
+      "file": "proxyconnection/connection.v",
+      "symbols": [
+        "connect_via_upstream"
+      ]
+    },
+    {
+      "source_line": 765,
+      "rust": "deny_request",
+      "file": "proxyconnection/connection.v",
+      "symbols": [
+        "deny_request"
+      ]
+    },
+    {
+      "source_line": 809,
+      "rust": "proxy_status_details",
+      "file": "proxyconnection/connection.v",
+      "symbols": [
+        "proxy_status_details"
+      ]
+    },
+    {
+      "source_line": 816,
+      "rust": "emit",
+      "file": "proxyconnection/connection.v",
+      "symbols": [
+        "emit"
+      ]
+    },
+    {
+      "source_line": 823,
+      "rust": "pump_bidir",
+      "file": "proxyconnection/pump.v",
+      "symbols": [
+        "pump_bidir"
+      ]
+    },
+    {
+      "source_line": 877,
+      "rust": "copy_one_way",
+      "file": "proxyconnection/pump.v",
+      "symbols": [
+        "copy_one_way"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Per-connection logic: parse the first request, decide allowed/denied,"
+    },
+    {
+      "source_line": 2,
+      "text": "//! either pump bytes through to the upstream or close (with an explanatory"
+    },
+    {
+      "source_line": 3,
+      "text": "//! 511 for policy denials)."
+    },
+    {
+      "source_line": 4,
+      "text": "//!"
+    },
+    {
+      "source_line": 5,
+      "text": "//! Both CONNECT and HTTP forward go through here. After the policy decision,"
+    },
+    {
+      "source_line": 6,
+      "text": "//! the TCP connection is pinned to the approved destination \u2014 directly, or"
+    },
+    {
+      "source_line": 7,
+      "text": "//! via a CONNECT tunnel through the upstream proxy \u2014 and everything becomes"
+    },
+    {
+      "source_line": 8,
+      "text": "//! opaque byte pumping. We don't parse anything else (chunked encoding,"
+    },
+    {
+      "source_line": 9,
+      "text": "//! keep-alive HTTP requests after the first, etc.); because the whole"
+    },
+    {
+      "source_line": 10,
+      "text": "//! connection can only reach the one approved host, later requests the"
+    },
+    {
+      "source_line": 11,
+      "text": "//! client sends on it cannot escape the policy decision. Per-TCP-connection"
+    },
+    {
+      "source_line": 12,
+      "text": "//! event granularity, by design."
+    },
+    {
+      "source_line": 29,
+      "text": "/// Buffer size for each direction of bidir copy. 64 KiB is the sweet spot"
+    },
+    {
+      "source_line": 30,
+      "text": "/// for most networks \u2014 large enough to keep the pipe full, small enough"
+    },
+    {
+      "source_line": 31,
+      "text": "/// not to balloon memory under many concurrent connections."
+    },
+    {
+      "source_line": 34,
+      "text": "/// Cap on request/response header bytes. The proxy runs inside the editor"
+    },
+    {
+      "source_line": 35,
+      "text": "/// process and its sole client is model-driven code \u2014 exactly the party the"
+    },
+    {
+      "source_line": 36,
+      "text": "/// sandbox distrusts \u2014 so an unbounded header read would let a malicious"
+    },
+    {
+      "source_line": 37,
+      "text": "/// command balloon the editor's memory. 64 KiB is far beyond what real HTTP"
+    },
+    {
+      "source_line": 38,
+      "text": "/// clients send."
+    },
+    {
+      "source_line": 41,
+      "text": "/// How long to wait for the client's request headers. Pooled connections"
+    },
+    {
+      "source_line": 42,
+      "text": "/// that never send a request get closed; well-behaved clients retry on a"
+    },
+    {
+      "source_line": 43,
+      "text": "/// fresh connection. Cleared before the pump phase so long-lived idle"
+    },
+    {
+      "source_line": 44,
+      "text": "/// tunnels (long polls, slow downloads) are unaffected."
+    },
+    {
+      "source_line": 47,
+      "text": "/// Timeout for outbound TCP connects (direct or to the upstream proxy),"
+    },
+    {
+      "source_line": 48,
+      "text": "/// so a black-holed destination doesn't pin a connection thread for the"
+    },
+    {
+      "source_line": 49,
+      "text": "/// OS default (~75s or more)."
+    },
+    {
+      "source_line": 52,
+      "text": "/// How long to wait for the upstream proxy's CONNECT response."
+    },
+    {
+      "source_line": 55,
+      "text": "/// Top-level entry from the listener thread. Owns the client connection"
+    },
+    {
+      "source_line": 56,
+      "text": "/// and the runtime state; emits events; never returns errors that escape"
+    },
+    {
+      "source_line": 57,
+      "text": "/// the connection (those are logged at the listener level)."
+    },
+    {
+      "source_line": 142,
+      "text": "// Read until end-of-headers (`\\r\\n\\r\\n`). The first request determines"
+    },
+    {
+      "source_line": 143,
+      "text": "// the destination for this entire TCP connection."
+    },
+    {
+      "source_line": 146,
+      "text": "// The header timeout must not apply to the pump phase. (Socket options"
+    },
+    {
+      "source_line": 147,
+      "text": "// are shared with the `try_clone` handles used by the pump.)"
+    },
+    {
+      "source_line": 154,
+      "text": "// Bytes after the request headers \u2014 the start of an HTTP request body"
+    },
+    {
+      "source_line": 155,
+      "text": "// for forwarding cases, or (for unusually eager clients) bytes pipelined"
+    },
+    {
+      "source_line": 156,
+      "text": "// ahead of the CONNECT response. Replayed to the upstream either way."
+    },
+    {
+      "source_line": 180,
+      "text": "/// Reads request headers (until `\\r\\n\\r\\n`) from the client. Returns the"
+    },
+    {
+      "source_line": 181,
+      "text": "/// full buffer (which may include some bytes after the headers) and the"
+    },
+    {
+      "source_line": 182,
+      "text": "/// offset where the headers ended. Capped at [`MAX_HEADER_BYTES`]."
+    },
+    {
+      "source_line": 193,
+      "text": "// Only scan the new bytes (plus 3 bytes of overlap for a delimiter"
+    },
+    {
+      "source_line": 194,
+      "text": "// straddling the read boundary), keeping the search linear overall."
+    },
+    {
+      "source_line": 210,
+      "text": "/// Parsed first request from the client."
+    },
+    {
+      "source_line": 220,
+      "text": "/// Request bytes (line + headers) to forward to the origin."
+    },
+    {
+      "source_line": 221,
+      "text": "/// Absolute-form requests are rewritten to origin-form (see"
+    },
+    {
+      "source_line": 222,
+      "text": "/// [`build_origin_form_request`]); origin-form requests pass"
+    },
+    {
+      "source_line": 223,
+      "text": "/// through verbatim."
+    },
+    {
+      "source_line": 256,
+      "text": "// Origin-form request: destination comes from the Host: header,"
+    },
+    {
+      "source_line": 257,
+      "text": "// and the bytes are already in the form an origin server expects,"
+    },
+    {
+      "source_line": 258,
+      "text": "// so forward them verbatim."
+    },
+    {
+      "source_line": 277,
+      "text": "/// Parse `host:port` (CONNECT authority-form). Port is required, per RFC 9112"
+    },
+    {
+      "source_line": 278,
+      "text": "/// \u00a73.2.3."
+    },
+    {
+      "source_line": 279,
+      "text": "///"
+    },
+    {
+      "source_line": 280,
+      "text": "/// The port is split off manually rather than via `Url::parse`, because `Url`"
+    },
+    {
+      "source_line": 281,
+      "text": "/// elides scheme-default ports \u2014 `host:80` parsed with an `http://` prefix"
+    },
+    {
+      "source_line": 282,
+      "text": "/// becomes indistinguishable from a missing port, and `CONNECT host:80` is"
+    },
+    {
+      "source_line": 283,
+      "text": "/// legitimate (e.g. `ws://` through a proxy). `Url` still canonicalizes the"
+    },
+    {
+      "source_line": 284,
+      "text": "/// host part (bracketed IPv6, IDN-to-punycode, lowercasing)."
+    },
+    {
+      "source_line": 301,
+      "text": "/// Parse an absolute-form HTTP request target like `http://foo.com/path`."
+    },
+    {
+      "source_line": 302,
+      "text": "/// Returns the parsed URL too, for the origin-form rewrite."
+    },
+    {
+      "source_line": 310,
+      "text": "// `port_or_known_default` covers `http://foo.com` (\u2192 80) without forcing"
+    },
+    {
+      "source_line": 311,
+      "text": "// the agent to spell it."
+    },
+    {
+      "source_line": 318,
+      "text": "/// Rewrite an absolute-form proxy request into origin-form for the origin"
+    },
+    {
+      "source_line": 319,
+      "text": "/// server."
+    },
+    {
+      "source_line": 320,
+      "text": "///"
+    },
+    {
+      "source_line": 321,
+      "text": "/// RFC 9112 \u00a73.2.2 requires origin servers to accept absolute-form, but many"
+    },
+    {
+      "source_line": 322,
+      "text": "/// real servers and frameworks don't handle it; every production proxy"
+    },
+    {
+      "source_line": 323,
+      "text": "/// rewrites, and so do we. The `Host` header is regenerated from the URL"
+    },
+    {
+      "source_line": 324,
+      "text": "/// (per the same section, a proxy must use the URI host and ignore a"
+    },
+    {
+      "source_line": 325,
+      "text": "/// mismatched `Host`), and `Proxy-*` headers \u2014 which are addressed to us and"
+    },
+    {
+      "source_line": 326,
+      "text": "/// may carry credentials (`Proxy-Authorization`) \u2014 are stripped rather than"
+    },
+    {
+      "source_line": 327,
+      "text": "/// leaked to the origin."
+    },
+    {
+      "source_line": 339,
+      "text": "// `host_str` keeps brackets on IPv6 literals, which is what the Host"
+    },
+    {
+      "source_line": 340,
+      "text": "// header wants. `url.port()` is None for scheme-default ports, matching"
+    },
+    {
+      "source_line": 341,
+      "text": "// the convention of omitting them."
+    },
+    {
+      "source_line": 345,
+      "text": "// Unreachable in practice: callers parsed the host already."
+    },
+    {
+      "source_line": 371,
+      "text": "/// Parse a `Host:` header value into `(host, port)`. Default port is 80"
+    },
+    {
+      "source_line": 372,
+      "text": "/// since this is only called for HTTP forward, never CONNECT."
+    },
+    {
+      "source_line": 388,
+      "text": "/// Normalize a hostname for allowlist matching. Strips brackets from IPv6"
+    },
+    {
+      "source_line": 389,
+      "text": "/// literals and a single trailing dot. Lowercasing happens inside the"
+    },
+    {
+      "source_line": 390,
+      "text": "/// allowlist matcher."
+    },
+    {
+      "source_line": 399,
+      "text": "/// Whether a hostname is an IP literal, per our policy."
+    },
+    {
+      "source_line": 408,
+      "text": "/// The policy check shared by CONNECT and HTTP forward: IP-literal targets"
+    },
+    {
+      "source_line": 409,
+      "text": "/// and hosts outside the allowlist are denied. Both checks are skipped when"
+    },
+    {
+      "source_line": 410,
+      "text": "/// the allowlist allows any host \u2014 that grant means unrestricted egress,"
+    },
+    {
+      "source_line": 411,
+      "text": "/// including IP literals (matching the pre-allowlist `allow_network`"
+    },
+    {
+      "source_line": 412,
+      "text": "/// behavior)."
+    },
+    {
+      "source_line": 430,
+      "text": "/// How an approved request will reach its destination."
+    },
+    {
+      "source_line": 432,
+      "text": "/// Connect directly to one of the addresses pinned when the host was"
+    },
+    {
+      "source_line": 433,
+      "text": "/// resolved and vetted."
+    },
+    {
+      "source_line": 435,
+      "text": "/// Tunnel through the upstream proxy with a CONNECT handshake."
+    },
+    {
+      "source_line": 440,
+      "text": "/// Policy denial \u2014 respond with 511."
+    },
+    {
+      "source_line": 442,
+      "text": "/// Network-level failure \u2014 close silently, per \"no proxy here\"."
+    },
+    {
+      "source_line": 446,
+      "text": "/// Decide how to reach `host:port`, resolving and vetting addresses for"
+    },
+    {
+      "source_line": 447,
+      "text": "/// direct connections."
+    },
+    {
+      "source_line": 448,
+      "text": "///"
+    },
+    {
+      "source_line": 449,
+      "text": "/// Resolution happens here, in the unsandboxed editor process, so this is"
+    },
+    {
+      "source_line": 450,
+      "text": "/// also where we keep allowlisted hostnames from smuggling the sandboxed"
+    },
+    {
+      "source_line": 451,
+      "text": "/// command onto the local machine or local network: a hostname whose DNS"
+    },
+    {
+      "source_line": 452,
+      "text": "/// points into loopback / private / link-local space (DNS rebinding) is"
+    },
+    {
+      "source_line": 453,
+      "text": "/// denied, and the connection later uses the vetted addresses rather than"
+    },
+    {
+      "source_line": 454,
+      "text": "/// re-resolving. The filter is skipped when the allowlist allows any host,"
+    },
+    {
+      "source_line": 455,
+      "text": "/// since that grant means unrestricted egress. Upstream-proxied destinations"
+    },
+    {
+      "source_line": 456,
+      "text": "/// aren't resolved locally at all \u2014 the upstream does its own resolution"
+    },
+    {
+      "source_line": 457,
+      "text": "/// inside the user's trusted network."
+    },
+    {
+      "source_line": 510,
+      "text": "// Per \"no proxy here\" \u2014 close abruptly. Client sees a connection drop."
+    },
+    {
+      "source_line": 539,
+      "text": "// Tell the client the tunnel is up, then replay anything the upstream"
+    },
+    {
+      "source_line": 540,
+      "text": "// sent past its CONNECT response and anything the client pipelined ahead"
+    },
+    {
+      "source_line": 541,
+      "text": "// of ours."
+    },
+    {
+      "source_line": 651,
+      "text": "/// Open the connection that will carry this request's bytes to the origin \u2014"
+    },
+    {
+      "source_line": 652,
+      "text": "/// a direct TCP connection to a vetted address, or a CONNECT tunnel through"
+    },
+    {
+      "source_line": 653,
+      "text": "/// the upstream proxy. Returns the stream plus any bytes the upstream sent"
+    },
+    {
+      "source_line": 654,
+      "text": "/// past its CONNECT response (rare; replayed to the client by the caller)."
+    },
+    {
+      "source_line": 655,
+      "text": "///"
+    },
+    {
+      "source_line": 656,
+      "text": "/// HTTP forward also goes through a CONNECT tunnel when chaining: handing"
+    },
+    {
+      "source_line": 657,
+      "text": "/// the upstream a routable absolute-form byte stream would let later"
+    },
+    {
+      "source_line": 658,
+      "text": "/// keep-alive requests on this connection name a different (unapproved)"
+    },
+    {
+      "source_line": 659,
+      "text": "/// host and have the upstream route them there. A tunnel pins the whole"
+    },
+    {
+      "source_line": 660,
+      "text": "/// connection to the approved `host:port` \u2014 and shares the upstream auth"
+    },
+    {
+      "source_line": 661,
+      "text": "/// handshake with the CONNECT path."
+    },
+    {
+      "source_line": 665,
+      "text": "// Connect to the addresses pinned when the host was vetted, never"
+    },
+    {
+      "source_line": 666,
+      "text": "// re-resolving `host` here \u2014 that re-resolution is exactly the"
+    },
+    {
+      "source_line": 667,
+      "text": "// DNS-rebinding window `PinnedHost` exists to close."
+    },
+    {
+      "source_line": 675,
+      "text": "/// Connect to the first address that accepts, with a per-attempt timeout."
+    },
+    {
+      "source_line": 690,
+      "text": "/// Open a TCP connection to the upstream proxy and complete a CONNECT"
+    },
+    {
+      "source_line": 691,
+      "text": "/// handshake to (host, port). Returns once the upstream has confirmed `200`,"
+    },
+    {
+      "source_line": 692,
+      "text": "/// along with any bytes it sent past its response headers."
+    },
+    {
+      "source_line": 726,
+      "text": "// Read upstream's response status line + headers (up to \\r\\n\\r\\n)."
+    },
+    {
+      "source_line": 760,
+      "text": "// Bytes past the response headers already belong to the tunnel (an"
+    },
+    {
+      "source_line": 761,
+      "text": "// origin could in principle speak first); hand them back for replay."
+    },
+    {
+      "source_line": 765,
+      "text": "/// Send a 511 response with `Via` and `Proxy-Status` headers and an"
+    },
+    {
+      "source_line": 766,
+      "text": "/// explanatory body. Closes the connection afterwards."
+    },
+    {
+      "source_line": 817,
+      "text": "// Unbounded send is sync and never blocks. Only fails if the receiver"
+    },
+    {
+      "source_line": 818,
+      "text": "// has been dropped, which we silently ignore \u2014 events are diagnostic,"
+    },
+    {
+      "source_line": 819,
+      "text": "// not load-bearing."
+    },
+    {
+      "source_line": 823,
+      "text": "/// Bidirectional byte pump."
+    },
+    {
+      "source_line": 824,
+      "text": "///"
+    },
+    {
+      "source_line": 825,
+      "text": "/// The client\u2192remote direction runs on a spawned thread; remote\u2192client runs"
+    },
+    {
+      "source_line": 826,
+      "text": "/// on the current (connection) thread, halving the thread count per"
+    },
+    {
+      "source_line": 827,
+      "text": "/// connection. Each direction reads from one socket and writes to the other"
+    },
+    {
+      "source_line": 828,
+      "text": "/// in a tight loop with a fixed-size buffer. When one direction reaches EOF"
+    },
+    {
+      "source_line": 829,
+      "text": "/// (peer closed write-half), the receiving side shuts down the other side's"
+    },
+    {
+      "source_line": 830,
+      "text": "/// write-half so the partner eventually sees EOF too. This mirrors what"
+    },
+    {
+      "source_line": 831,
+      "text": "/// `tokio::io::copy_bidirectional` does, with explicit thread join."
+    },
+    {
+      "source_line": 832,
+      "text": "///"
+    },
+    {
+      "source_line": 833,
+      "text": "/// Returns `(client\u2192remote bytes, remote\u2192client bytes)`. Errors are"
+    },
+    {
+      "source_line": 834,
+      "text": "/// swallowed \u2014 partial transfer is fine, the caller just emits whatever"
+    },
+    {
+      "source_line": 835,
+      "text": "/// totals we got."
+    },
+    {
+      "source_line": 837,
+      "text": "// Two clones per direction so each side owns the half it touches."
+    },
+    {
+      "source_line": 838,
+      "text": "// `try_clone` dups the underlying fd, so reads/writes on the two"
+    },
+    {
+      "source_line": 839,
+      "text": "// halves don't contend for the same kernel state."
+    },
+    {
+      "source_line": 864,
+      "text": "// Returning drops all stream handles, closing both sockets."
+    },
+    {
+      "source_line": 877,
+      "text": "/// Copy bytes from `from` to `to` until EOF on the read side or write"
+    },
+    {
+      "source_line": 878,
+      "text": "/// failure. Half-closes `to` for writes when done so the partner sees EOF."
+    },
+    {
+      "source_line": 893,
+      "text": "// Half-close the write side. Mirrors what tokio's copy_bidirectional"
+    },
+    {
+      "source_line": 894,
+      "text": "// does on EOF: the partner's read returns EOF eventually, completing"
+    },
+    {
+      "source_line": 895,
+      "text": "// the other direction."
+    }
+  ],
+  "ownership": {
+    "sockets": "Each Stream owns a required native socket with exactly-once Drop. try_clone duplicates the native descriptor; an Arc clone never substitutes for an FD duplicate. PumpJob and PumpJoin own their captures and handles.",
+    "runtime": "handle consumes its actual Arc RuntimeState. Routing and event methods borrow state while that owner is live; both pump directions hold separate owned socket descriptors."
+  },
+  "validation": {
+    "status": "covered_by_batch_gate",
+    "report": "docs/top400_after300_batch4_validation.json",
+    "compiler_revision": "03b6396996becea6f8a2d9fbce698aa978dcd54c",
+    "behavior_groups": 15,
+    "negative_fixtures": 2,
+    "positive_fixtures": 1
+  }
+}
