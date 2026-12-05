@@ -1,0 +1,10 @@
+module main
+import gpuitextsystem
+fn main() {
+	font := gpuitextsystem.font('owned'.to_owned())
+	bold := font.clone().bold()
+	assert bold.family == font.family
+	glyph := gpuitextsystem.new_missing_glyph('x'.to_owned(), .monospace)
+	assert *glyph.grapheme() == 'x'
+	assert glyph.font_class() == .monospace
+}

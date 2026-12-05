@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import gpuitextsystem
+fn escape() &string {
+	glyph := gpuitextsystem.new_missing_glyph('owned'.to_owned(), .monospace)
+	return glyph.grapheme()
+}
+fn main() { println(*escape()) }

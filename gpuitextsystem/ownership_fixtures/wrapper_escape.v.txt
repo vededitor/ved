@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import gpuitextsystem
+fn escape() &gpuitextsystem.LineWrapper {
+	handle := gpuitextsystem.LineWrapperHandle{}
+	return handle.deref()
+}
+fn main() { println(escape().font_size) }

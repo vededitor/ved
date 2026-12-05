@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import gpuitextsystem
+fn main() {
+	font := gpuitextsystem.font('owned'.to_owned())
+	bold := font.bold()
+	println(bold.family)
+	println(font.family)
+}
