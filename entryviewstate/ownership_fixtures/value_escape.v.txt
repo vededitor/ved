@@ -1,0 +1,16 @@
+module main
+import entryviewstate
+
+fn release(_ u64) {}
+fn escape(mut runtime entryviewstate.Runtime) &entryviewstate.Entry {
+	workspace := entryviewstate.handle(1, .workspace, release)
+	project := entryviewstate.handle(2, .project, release)
+	mut state := entryviewstate.new_entry_view_state(entryviewstate.handle(3, .state, release),
+		workspace.downgrade(), project.downgrade(), none,
+		entryviewstate.handle(4, .capabilities, release), 'agent')
+	acp_thread := entryviewstate.handle(5, .acp_thread, release)
+	state.sync_entry(0, &acp_thread, mut runtime)
+	view := state.entry(0) or { panic('runtime supplied no entry') }
+	return view.value() // expected: cannot return a reference to local storage
+}
+fn main() {}

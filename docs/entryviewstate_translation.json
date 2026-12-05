@@ -1,0 +1,473 @@
+{
+  "module": "entryviewstate",
+  "rank": 301,
+  "source_path": "crates/agent_ui/src/entry_view_state.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "3677c56baf3ea7436b4b48546d4ab2fdd2f5db10",
+  "production_ranges": [
+    [
+      1,
+      926
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "reindex_after_removal",
+      "rust_owner": "free",
+      "source_line": 32,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "reindex_after_removal"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 73,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "new_entry_view_state"
+      ]
+    },
+    {
+      "rust": "is_tool_call_expanded",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 96,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.is_tool_call_expanded"
+      ]
+    },
+    {
+      "rust": "is_tool_call_content_visible",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 100,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.is_tool_call_content_visible"
+      ]
+    },
+    {
+      "rust": "expand_tool_call",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 104,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.expand_tool_call"
+      ]
+    },
+    {
+      "rust": "collapse_tool_call",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 108,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.collapse_tool_call"
+      ]
+    },
+    {
+      "rust": "toggle_tool_call_expansion",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 112,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.toggle_tool_call_expansion"
+      ]
+    },
+    {
+      "rust": "is_session_message_card_expanded",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 118,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.is_session_message_card_expanded"
+      ]
+    },
+    {
+      "rust": "toggle_session_message_card_expansion",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 122,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.toggle_session_message_card_expansion"
+      ]
+    },
+    {
+      "rust": "is_compaction_expanded",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 129,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.is_compaction_expanded"
+      ]
+    },
+    {
+      "rust": "collapse_compaction",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 133,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.collapse_compaction"
+      ]
+    },
+    {
+      "rust": "toggle_compaction_expansion",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 137,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.toggle_compaction_expansion"
+      ]
+    },
+    {
+      "rust": "clear_auto_expand_tracking",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 143,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.clear_auto_expand_tracking"
+      ]
+    },
+    {
+      "rust": "is_auto_expanded_thinking_block",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 147,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.is_auto_expanded_thinking_block"
+      ]
+    },
+    {
+      "rust": "auto_expand_streaming_thought",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 151,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.auto_expand_streaming_thought"
+      ]
+    },
+    {
+      "rust": "toggle_thinking_block_expansion",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 192,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.toggle_thinking_block_expansion"
+      ]
+    },
+    {
+      "rust": "thinking_block_state",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 239,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.thinking_block_state"
+      ]
+    },
+    {
+      "rust": "entry",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 258,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.entry"
+      ]
+    },
+    {
+      "rust": "sync_entry",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 262,
+      "file": "entryviewstate/sync.v",
+      "symbols": [
+        "EntryViewState.sync_entry"
+      ]
+    },
+    {
+      "rust": "sync_entry_initial",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 272,
+      "file": "entryviewstate/sync.v",
+      "symbols": [
+        "EntryViewState.sync_entry_initial"
+      ]
+    },
+    {
+      "rust": "materialize_entry",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 284,
+      "file": "entryviewstate/sync.v",
+      "symbols": [
+        "EntryViewState.materialize_entry"
+      ]
+    },
+    {
+      "rust": "sync_entry_inner",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 296,
+      "file": "entryviewstate/sync.v",
+      "symbols": [
+        "EntryViewState.sync_entry_inner"
+      ],
+      "additional_targets": [
+        {
+          "file": "entryviewstate/sync.v",
+          "symbols": [
+            "EntryViewState.sync_user",
+            "EntryViewState.sync_tool"
+          ]
+        },
+        {
+          "file": "entryviewstate/callbacks.v",
+          "symbols": [
+            "MessageCallback.invoke",
+            "DiffCallback.invoke"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "set_entry",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 605,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.set_entry"
+      ]
+    },
+    {
+      "rust": "remove",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 613,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.remove"
+      ]
+    },
+    {
+      "rust": "agent_ui_font_size_changed",
+      "rust_owner": "impl EntryViewState",
+      "source_line": 642,
+      "file": "entryviewstate/state.v",
+      "symbols": [
+        "EntryViewState.agent_ui_font_size_changed"
+      ]
+    },
+    {
+      "rust": "scroll_handle_for_chunk",
+      "rust_owner": "impl AssistantMessageEntry",
+      "source_line": 694,
+      "file": "entryviewstate/entry.v",
+      "symbols": [
+        "AssistantMessageEntry.scroll_handle_for_chunk"
+      ]
+    },
+    {
+      "rust": "sync",
+      "rust_owner": "impl AssistantMessageEntry",
+      "source_line": 698,
+      "file": "entryviewstate/entry.v",
+      "symbols": [
+        "AssistantMessageEntry.sync"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Entry",
+      "source_line": 737,
+      "file": "entryviewstate/entry.v",
+      "symbols": [
+        "Entry.focus_handle"
+      ]
+    },
+    {
+      "rust": "message_editor",
+      "rust_owner": "impl Entry",
+      "source_line": 748,
+      "file": "entryviewstate/entry.v",
+      "symbols": [
+        "Entry.message_editor"
+      ]
+    },
+    {
+      "rust": "editor_for_diff",
+      "rust_owner": "impl Entry",
+      "source_line": 759,
+      "file": "entryviewstate/entry.v",
+      "symbols": [
+        "Entry.editor_for_diff"
+      ]
+    },
+    {
+      "rust": "editor_for_patch_hunk",
+      "rust_owner": "impl Entry",
+      "source_line": 766,
+      "file": "entryviewstate/entry.v",
+      "symbols": [
+        "Entry.editor_for_patch_hunk"
+      ]
+    },
+    {
+      "rust": "terminal",
+      "rust_owner": "impl Entry",
+      "source_line": 773,
+      "file": "entryviewstate/entry.v",
+      "symbols": [
+        "Entry.terminal"
+      ]
+    },
+    {
+      "rust": "scroll_handle_for_assistant_message_chunk",
+      "rust_owner": "impl Entry",
+      "source_line": 783,
+      "file": "entryviewstate/entry.v",
+      "symbols": [
+        "Entry.scroll_handle_for_assistant_message_chunk"
+      ]
+    },
+    {
+      "rust": "content_map",
+      "rust_owner": "impl Entry",
+      "source_line": 797,
+      "file": "entryviewstate/entry.v",
+      "symbols": [
+        "Entry.content_map"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for ToolCallEntry",
+      "source_line": 818,
+      "file": "entryviewstate/entry.v",
+      "symbols": [
+        "ToolCallEntry.focus_handle"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for Entry",
+      "source_line": 824,
+      "file": "entryviewstate/entry.v",
+      "symbols": [
+        "Entry.focusable_handle"
+      ]
+    },
+    {
+      "rust": "create_terminal",
+      "rust_owner": "free",
+      "source_line": 836,
+      "file": "entryviewstate/callbacks.v",
+      "symbols": [
+        "create_terminal"
+      ]
+    },
+    {
+      "rust": "create_multibuffer_diff_editor",
+      "rust_owner": "free",
+      "source_line": 876,
+      "file": "entryviewstate/callbacks.v",
+      "symbols": [
+        "create_multibuffer_diff_editor"
+      ]
+    },
+    {
+      "rust": "diff_editor_text_style_refinement",
+      "rust_owner": "free",
+      "source_line": 915,
+      "file": "entryviewstate/callbacks.v",
+      "symbols": [
+        "diff_editor_text_style_refinement"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 28,
+      "text": "/// Top padding, in rems, inside agent terminals. The tool card adds it to the"
+    },
+    {
+      "source_line": 29,
+      "text": "/// scrollable terminal's height so the number of visible rows doesn't change."
+    },
+    {
+      "source_line": 32,
+      "text": "/// Maps an entry index through the removal of `removed` (a contiguous range of"
+    },
+    {
+      "source_line": 33,
+      "text": "/// entries), returning `None` if the index referred to a removed entry."
+    },
+    {
+      "source_line": 44,
+      "text": "/// How much of a tool call's content to materialize while syncing an entry."
+    },
+    {
+      "source_line": 47,
+      "text": "/// Live updates: materialize visible content and run terminal lifecycle."
+    },
+    {
+      "source_line": 49,
+      "text": "/// Thread restore: skip content that is not visible."
+    },
+    {
+      "source_line": 51,
+      "text": "/// First view after expansion: materialize without re-running terminal"
+    },
+    {
+      "source_line": 52,
+      "text": "/// lifecycle, which would collapse the card again."
+    },
+    {
+      "source_line": 68,
+      "text": "/// Subagent cards shown for an ACP parent's outgoing session messages."
+    },
+    {
+      "source_line": 272,
+      "text": "/// Like [`Self::sync_entry`], but skips the views of tool calls that are not"
+    },
+    {
+      "source_line": 273,
+      "text": "/// visible. Used when restoring a thread's history."
+    },
+    {
+      "source_line": 284,
+      "text": "/// Materializes a tool call's diff and terminal views without running the"
+    },
+    {
+      "source_line": 285,
+      "text": "/// terminal lifecycle, which would collapse an expanded card again."
+    },
+    {
+      "source_line": 330,
+      "text": "// Read-only messages cannot hold drafts, so focus must not"
+    },
+    {
+      "source_line": 331,
+      "text": "// block new content, nor should unchanged content reset their selection."
+    },
+    {
+      "source_line": 855,
+      "text": "// GPUI can't clip children to rounded corners, so the terminal has to"
+    },
+    {
+      "source_line": 856,
+      "text": "// round its own background to avoid painting over the corners of the"
+    },
+    {
+      "source_line": 857,
+      "text": "// tool card it sits in."
+    },
+    {
+      "source_line": 858,
+      "text": "// This matches the `rounded_md`/`rounded_b_md` on that card, which GPUI"
+    },
+    {
+      "source_line": 859,
+      "text": "// doesn't expose as a value, so if the card's corner radii ever change,"
+    },
+    {
+      "source_line": 860,
+      "text": "// this also needs to be updated."
+    }
+  ],
+  "comment_file": "entryviewstate/source_comments.v"
+}

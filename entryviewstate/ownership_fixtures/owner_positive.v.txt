@@ -1,0 +1,22 @@
+module main
+import entryviewstate
+
+fn release(_ u64) {}
+fn consume(state entryviewstate.EntryViewState) {
+	owners := [state]
+	assert owners.len == 1
+}
+fn main() {
+	workspace := entryviewstate.handle(1, .workspace, release)
+	project := entryviewstate.handle(2, .project, release)
+	identity := entryviewstate.handle(3, .state, release)
+	weak := identity.downgrade()
+	mut state := entryviewstate.new_entry_view_state(identity, workspace.downgrade(),
+		project.downgrade(), none, entryviewstate.handle(4, .capabilities, release), 'agent')
+	state.expand_tool_call('example')
+	id := 'example'
+	assert state.is_tool_call_expanded(&id)
+	assert entryviewstate.reindex_after_removal(8, entryviewstate.IndexRange{start: 2, end: 5}) or {panic('missing')} == 5
+	consume(state)
+	assert weak.upgrade() == none
+}
