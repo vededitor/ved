@@ -1,0 +1,16 @@
+import divinspector
+import sync.arc
+fn release(_ u64) {}
+fn retired(counter &arc.Atomic[int]) divinspector.WeakEntity {
+ entity := divinspector.new_entity(42, release, counter.clone())
+ other := entity.clone()
+ assert entity.strong_count() == 2
+ assert other.resource().id == 42
+ return other.downgrade()
+}
+fn main() {
+ counter := arc.new_atomic(0)
+ weak := retired(&counter)
+ assert weak.upgrade() == none
+ assert counter.load() == 1
+}

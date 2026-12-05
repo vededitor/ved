@@ -1,0 +1,8 @@
+import divinspector
+import sync.arc
+fn release(_ u64) {}
+fn escaped() &divinspector.NativeResource {
+ entity := divinspector.new_entity(1, release, arc.new_atomic(0))
+ return entity.resource() // expected: cannot return a reference to local storage
+}
+fn main() { println(escaped().id) }

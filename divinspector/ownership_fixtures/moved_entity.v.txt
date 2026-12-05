@@ -1,0 +1,9 @@
+import divinspector
+import sync.arc
+fn release(_ u64) {}
+fn main() {
+ entity := divinspector.new_entity(1, release, arc.new_atomic(0))
+ moved := entity
+ println(moved.id())
+ println(entity.id()) // expected: use of moved value
+}
