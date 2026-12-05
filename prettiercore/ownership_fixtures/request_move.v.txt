@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `request`
+module main
+import prettiercore
+fn consume(request prettiercore.FormatParams) int { return request.text.len }
+fn main() {
+	request := prettiercore.FormatParams{text: 'owned text'.to_owned()}
+	assert consume(request) > 0
+	assert consume(request) > 0
+}

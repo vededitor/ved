@@ -1,0 +1,16 @@
+module main
+import prettiercore
+import sync.arc
+struct Release { count arc.Atomic[int] }
+fn (mut release Release) release(id u64) { release.count.add(1) }
+fn main() {
+	count := arc.new_atomic(0)
+	{
+		server := prettiercore.language_server(7, Release{count: count.clone()})
+		prettier := prettiercore.Prettier{directory: '/project'.to_owned(), server_owner: server}
+		other := prettier.clone()
+		assert arc.ptr_eq(prettier.server(), other.server())
+		assert *prettier.prettier_dir() == '/project'
+	}
+	assert count.load() == 1
+}

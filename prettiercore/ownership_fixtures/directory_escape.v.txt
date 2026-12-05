@@ -1,0 +1,10 @@
+// expect-error: cannot return a reference to local storage
+module main
+import prettiercore
+struct Release {}
+fn (mut release Release) release(id u64) {}
+fn escape() &string {
+	prettier := prettiercore.Prettier{directory: 'owned path'.to_owned(), server_owner: prettiercore.language_server(1, Release{})}
+	return prettier.prettier_dir()
+}
+fn main() { println(escape()) }
