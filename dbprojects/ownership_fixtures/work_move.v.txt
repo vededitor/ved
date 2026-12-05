@@ -1,0 +1,12 @@
+// expect-error: use of moved value
+module main
+import dbprojects as d
+fn release(_ u64) {}
+fn take(work d.Work) d.Work {return work}
+fn main() {
+ db := d.new_database(1,release)
+ work := db.delete_project(5)
+ moved := take(work)
+ drop_owned(moved)
+ drop_owned(work)
+}

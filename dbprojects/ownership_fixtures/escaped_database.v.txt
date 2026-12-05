@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import dbprojects as d
+fn release(_ u64) {}
+fn leak['a]() &'a d.NativeDatabase {
+ db := d.new_database(1,release)
+ return db.native()
+}
+fn main() {println(leak().id)}

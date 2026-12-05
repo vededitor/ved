@@ -1,0 +1,21 @@
+module main
+import dbprojects as d
+__global releases int
+fn release(_ u64) {releases++}
+fn pending() d.Work {
+ db := d.new_database(1,release)
+ assert db.native().id == 1
+ return db.delete_project(5)
+}
+fn hold_and_drop() {
+ work := pending()
+ assert releases == 0
+ drop_owned(work)
+}
+fn main() {
+ query := d.Query{sql:'SELECT 1'.to_owned()}
+ sql := query.statement()
+ assert *sql == 'SELECT 1'
+ hold_and_drop()
+ assert releases == 1
+}

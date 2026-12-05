@@ -1,0 +1,42 @@
+// expect-error: cannot return a reference to local storage
+module main
+import sandboxbroker
+import sync.arc
+#include <fcntl.h>
+#include <unistd.h>
+fn C.open(path &char, flags int, mode int) int
+fn C.close(fd int) int
+fn C.fcntl(fd int, command int, value int) int
+struct NativeStub {}
+fn (_ &NativeStub) close_fd(fd int) { assert C.close(fd) == 0 }
+fn (_ &NativeStub) receive(_ int) !sandboxbroker.Notification { return error('unused') }
+fn (_ &NativeStub) read_memory(_ int, _ u64, _ int) ![]u8 { return error('unused') }
+fn (_ &NativeStub) read_status_head(_ int) ?string { return none }
+fn (_ &NativeStub) still_valid(_ int, _ u64) bool { return true }
+fn (_ &NativeStub) open(_ &string, _ int, _ u32) !int { return error('unused') }
+fn (_ &NativeStub) open_at(_ int, _ &string, _ int, _ u32) !int { return error('unused') }
+fn (_ &NativeStub) read_link(_ &string) !string { return error('unused') }
+fn (_ &NativeStub) fd_path(_ int) !string { return error('unused') }
+fn (_ &NativeStub) fstat(_ int) !sandboxbroker.FileStat { return error('unused') }
+fn (_ &NativeStub) fstat_at(_ int, _ &string, _ int) !sandboxbroker.FileStat { return error('unused') }
+fn (_ &NativeStub) socket_option(_ int, _ sandboxbroker.SocketOption) !int { return error('unused') }
+fn (_ &NativeStub) unix_call(_ int, _ &[]u8, _ sandboxbroker.UnixCall) ! { return error('unused') }
+fn (_ &NativeStub) filesystem(_ &sandboxbroker.FsCall) ! { return error('unused') }
+fn (_ &NativeStub) thread_group(_ int) ?int { return none }
+fn (_ &NativeStub) process_info(_ int) ?sandboxbroker.ProcessInfo { return none }
+fn (_ &NativeStub) all_processes() []sandboxbroker.ProcessInfo { return []sandboxbroker.ProcessInfo{} }
+fn (_ &NativeStub) controlling_terminal(_ int) ?sandboxbroker.Device { return none }
+fn (_ &NativeStub) kill(_ int, _ int) {}
+fn (_ &NativeStub) add_fd(_ int, _ &sandboxbroker.AddFd) !int { return error('unused') }
+fn (_ &NativeStub) send_response(_ int, _ &sandboxbroker.NotificationResponse) ! { return error('unused') }
+fn test_fd() sandboxbroker.OwnedFd {
+ native := arc.new(sandboxbroker.Native{api: NativeStub{}})
+ raw := C.open('/dev/null'.str,0,0)
+ assert raw >= 0
+ return sandboxbroker.own_fd(&native,raw)
+}
+fn escape() &sandboxbroker.OwnedFd {
+ fd := test_fd()
+ return fd.borrowed()
+}
+fn main() { println(escape().raw()) }

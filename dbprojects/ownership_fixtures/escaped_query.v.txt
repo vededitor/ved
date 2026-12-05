@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import dbprojects as d
+fn leak['a]() &'a string {
+ query := d.Query{sql:'SELECT 1'.to_owned()}
+ return query.statement()
+}
+fn main() {println(leak())}

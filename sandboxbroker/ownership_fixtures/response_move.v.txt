@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import sandboxbroker
+fn consume(response sandboxbroker.Response) { println(response.kind) }
+fn main() {
+	response := sandboxbroker.success_response()
+	consume(response)
+	println(response.kind)
+}
