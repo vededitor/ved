@@ -1,0 +1,823 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "validator_sha256": "7f7d2944f2613293378d951e9c15296b3c0c3dfde21fb53b79005322d071c54d",
+  "execution_model": "fresh_execution",
+  "validation_input_fingerprints": {
+    "scripts/validate_top400_after300_batch6.py": "7f7d2944f2613293378d951e9c15296b3c0c3dfde21fb53b79005322d071c54d",
+    "scripts/audit_top400_after300_batch6.py": "dc7f9cffb6b71b3a72f352d50409d2486074151150330d2651ff331bb824eefd",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "docs/branchdiff_translation.json": "3d038e17da546ff22265e1f6198bb5f7f1d46d0a4c7f75581e752cc5c509bf65",
+    "docs/copilotsignin_translation.json": "bfa3b5b7df215e31f1c0ffa21ee4794ee2e72f8fa77f40f75b3095c9e74b3fde",
+    "docs/daplog_translation.json": "c90338fe0f5798dd1c14449be4752a6c03562c87e74e1b42864071c233393ebd",
+    "docs/editorheader_translation.json": "44da6c0a669aa5f2925473a87ea4fd537aa09360a068d661fdb6afbbf50c7078",
+    "docs/elementcore_translation.json": "ca1a9d94367fc133f39baaadb1e8fb101033d2226eeeafb859524cb1888791e8",
+    "docs/entryviewstate_translation.json": "6e7edf75e7309567bf5573507046696219136ff04bfb9bb54314cacc1edc66a9",
+    "docs/externalagents_translation.json": "508c5f010f268b4354ef9350d5e6f2c47bb2ae05b89b576eaa3818412b3bee09",
+    "docs/imageviewer_translation.json": "afb86601f3671b0783c83315040c0fe4ced49499a3ae8f48189c8327de485212",
+    "docs/toolchainselector_translation.json": "3c1c855ea78411b158dbf937ff0a193ddb9f2cb8c4f28110850dafcb762bf8c5",
+    "docs/wasmhostv080_translation.json": "6a2f9d4f92498ed0a6168ee76c793c7ba6e91d7c5636d574008bfa5d3e33caaf",
+    "examples/top400_after300_batch6/main.v": "513990a4ad8596df7680530184738a0cac4450ccd59797faff588f86b03bfd9d"
+  },
+  "selection_identity": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 301,
+        "module": "entryviewstate",
+        "source_path": "crates/agent_ui/src/entry_view_state.rs",
+        "source_blob": "3677c56baf3ea7436b4b48546d4ab2fdd2f5db10"
+      },
+      {
+        "rank": 311,
+        "module": "editorheader",
+        "source_path": "crates/editor/src/element/header.rs",
+        "source_blob": "5cd09185db3f0e176967214cc53af48cb06492f8"
+      },
+      {
+        "rank": 313,
+        "module": "imageviewer",
+        "source_path": "crates/image_viewer/src/image_viewer.rs",
+        "source_blob": "b757c46aa10789023accd87523d87dd126353ade"
+      },
+      {
+        "rank": 321,
+        "module": "toolchainselector",
+        "source_path": "crates/toolchain_selector/src/toolchain_selector.rs",
+        "source_blob": "0882db14eb4b7c52f8c03f166735b5a894d07cf4"
+      },
+      {
+        "rank": 322,
+        "module": "branchdiff",
+        "source_path": "crates/git_ui/src/branch_diff.rs",
+        "source_blob": "03e09e507f375871eebf232a6c7a119e03e9fa22"
+      },
+      {
+        "rank": 351,
+        "module": "wasmhostv080",
+        "source_path": "crates/extension_host/src/wasm_host/wit/since_v0_8_0.rs",
+        "source_blob": "6aad8d286767349817e15e6e8f821cce73176f6b"
+      },
+      {
+        "rank": 357,
+        "module": "externalagents",
+        "source_path": "crates/settings_ui/src/pages/external_agents_page.rs",
+        "source_blob": "e4dc52b5aa269f920030f7cf2a7d597921c93a80"
+      },
+      {
+        "rank": 360,
+        "module": "copilotsignin",
+        "source_path": "crates/copilot_ui/src/sign_in.rs",
+        "source_blob": "ea1d1388e936608b5fe13f4302d46bc7f9614711"
+      },
+      {
+        "rank": 379,
+        "module": "daplog",
+        "source_path": "crates/debugger_tools/src/dap_log.rs",
+        "source_blob": "6faecff5e32de525971d39d1460f4691654038f8"
+      },
+      {
+        "rank": 391,
+        "module": "elementcore",
+        "source_path": "crates/gpui/src/element.rs",
+        "source_blob": "2494ebd5152dc75c814dc07315fb0d71a8fb9fd0"
+      }
+    ]
+  },
+  "compiler": {
+    "version": "V 0.5.2 6d98ebd",
+    "launcher_version": "V 0.5.2 6d98ebd",
+    "revision": "6d98ebd4b2500a8a3916552cb74eeda432aeecff",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "executable_sha256": "1363275fe462f50f1343c7323468dcac1faf7297bf1bcccef121893b331e6ba3",
+    "ownership_executable_sha256": "1363275fe462f50f1343c7323468dcac1faf7297bf1bcccef121893b331e6ba3"
+  },
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 301,
+        "module": "entryviewstate",
+        "source_path": "crates/agent_ui/src/entry_view_state.rs",
+        "source_blob": "3677c56baf3ea7436b4b48546d4ab2fdd2f5db10",
+        "production_functions": 39,
+        "production_comment_tokens": 22,
+        "passed": true
+      },
+      {
+        "rank": 311,
+        "module": "editorheader",
+        "source_path": "crates/editor/src/element/header.rs",
+        "source_blob": "5cd09185db3f0e176967214cc53af48cb06492f8",
+        "production_functions": 11,
+        "production_comment_tokens": 4,
+        "passed": true
+      },
+      {
+        "rank": 313,
+        "module": "imageviewer",
+        "source_path": "crates/image_viewer/src/image_viewer.rs",
+        "source_blob": "b757c46aa10789023accd87523d87dd126353ade",
+        "production_functions": 56,
+        "production_comment_tokens": 13,
+        "passed": true
+      },
+      {
+        "rank": 321,
+        "module": "toolchainselector",
+        "source_path": "crates/toolchain_selector/src/toolchain_selector.rs",
+        "source_blob": "0882db14eb4b7c52f8c03f166735b5a894d07cf4",
+        "production_functions": 30,
+        "production_comment_tokens": 9,
+        "passed": true
+      },
+      {
+        "rank": 322,
+        "module": "branchdiff",
+        "source_path": "crates/git_ui/src/branch_diff.rs",
+        "source_blob": "03e09e507f375871eebf232a6c7a119e03e9fa22",
+        "production_functions": 49,
+        "production_comment_tokens": 5,
+        "passed": true
+      },
+      {
+        "rank": 351,
+        "module": "wasmhostv080",
+        "source_path": "crates/extension_host/src/wasm_host/wit/since_v0_8_0.rs",
+        "source_blob": "6aad8d286767349817e15e6e8f821cce73176f6b",
+        "production_functions": 73,
+        "production_comment_tokens": 4,
+        "passed": true
+      },
+      {
+        "rank": 357,
+        "module": "externalagents",
+        "source_path": "crates/settings_ui/src/pages/external_agents_page.rs",
+        "source_blob": "e4dc52b5aa269f920030f7cf2a7d597921c93a80",
+        "production_functions": 30,
+        "production_comment_tokens": 52,
+        "passed": true
+      },
+      {
+        "rank": 360,
+        "module": "copilotsignin",
+        "source_path": "crates/copilot_ui/src/sign_in.rs",
+        "source_blob": "ea1d1388e936608b5fe13f4302d46bc7f9614711",
+        "production_functions": 38,
+        "production_comment_tokens": 6,
+        "passed": true
+      },
+      {
+        "rank": 379,
+        "module": "daplog",
+        "source_path": "crates/debugger_tools/src/dap_log.rs",
+        "source_blob": "6faecff5e32de525971d39d1460f4691654038f8",
+        "production_functions": 41,
+        "production_comment_tokens": 4,
+        "passed": true
+      },
+      {
+        "rank": 391,
+        "module": "elementcore",
+        "source_path": "crates/gpui/src/element.rs",
+        "source_blob": "2494ebd5152dc75c814dc07315fb0d71a8fb9fd0",
+        "production_functions": 63,
+        "production_comment_tokens": 128,
+        "passed": true
+      }
+    ],
+    "production_functions": 430,
+    "production_comment_tokens": 247,
+    "passed": true
+  },
+  "modules": [
+    {
+      "rank": 301,
+      "module": "entryviewstate",
+      "source_path": "crates/agent_ui/src/entry_view_state.rs",
+      "source_blob": "3677c56baf3ea7436b4b48546d4ab2fdd2f5db10",
+      "production_functions": 39,
+      "production_comment_tokens": 22,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "entryviewstate/state_test.v",
+          "behavior_groups": 12,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "entryviewstate/ownership_fixtures/entry_escape.v.txt",
+          "line": 13,
+          "diagnostic": "build/top400_after300_batch6/entryviewstate_entry_escape.v:13:9: error: cannot return a reference to local storage `state`",
+          "passed": true
+        },
+        {
+          "fixture": "entryviewstate/ownership_fixtures/state_move.v.txt",
+          "line": 16,
+          "diagnostic": "build/top400_after300_batch6/entryviewstate_state_move.v:16:10: error: use of moved value: `state`; move occurs because `state` has type `entryviewstate.EntryViewState`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "entryviewstate/ownership_fixtures/value_escape.v.txt",
+          "line": 14,
+          "diagnostic": "build/top400_after300_batch6/entryviewstate_value_escape.v:14:9: error: cannot return a reference to local storage `view`",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "entryviewstate/ownership_fixtures/owner_positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 12
+    },
+    {
+      "rank": 311,
+      "module": "editorheader",
+      "source_path": "crates/editor/src/element/header.rs",
+      "source_blob": "5cd09185db3f0e176967214cc53af48cb06492f8",
+      "production_functions": 11,
+      "production_comment_tokens": 4,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "editorheader/header_test.v",
+          "behavior_groups": 12,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "editorheader/ownership_fixtures/escaping_native_lease.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch6/editorheader_escaping_native_lease.v:7:9: error: cannot return a reference to local storage `owner`",
+          "passed": true
+        },
+        {
+          "fixture": "editorheader/ownership_fixtures/moved_editor.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch6/editorheader_moved_editor.v:8:10: error: use of moved value: `owner`; move occurs because `owner` has type `editorheader.Entity`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "editorheader/ownership_fixtures/positive_control.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 12
+    },
+    {
+      "rank": 313,
+      "module": "imageviewer",
+      "source_path": "crates/image_viewer/src/image_viewer.rs",
+      "source_blob": "b757c46aa10789023accd87523d87dd126353ade",
+      "production_functions": 56,
+      "production_comment_tokens": 13,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "imageviewer/viewer_test.v",
+          "behavior_groups": 14,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "imageviewer/ownership_fixtures/escaping_image_lease.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch6/imageviewer_escaping_image_lease.v:7:9: error: cannot return a reference to local storage `owner`",
+          "passed": true
+        },
+        {
+          "fixture": "imageviewer/ownership_fixtures/moved_content_owner.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch6/imageviewer_moved_content_owner.v:8:10: error: use of moved value: `owner`; move occurs because `owner` has type `imageviewer.Entity`, which does not implement `Copy`; value moved into function `imageviewer.new_image_content`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "imageviewer/ownership_fixtures/positive_control.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 14
+    },
+    {
+      "rank": 321,
+      "module": "toolchainselector",
+      "source_path": "crates/toolchain_selector/src/toolchain_selector.rs",
+      "source_blob": "0882db14eb4b7c52f8c03f166735b5a894d07cf4",
+      "production_functions": 30,
+      "production_comment_tokens": 9,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "toolchainselector/selector_test.v",
+          "behavior_groups": 23,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "toolchainselector/ownership_fixtures/borrow_escape.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch6/toolchainselector_borrow_escape.v:6:12: error: cannot return a reference to local storage `owner`",
+          "passed": true
+        },
+        {
+          "fixture": "toolchainselector/ownership_fixtures/state_move.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch6/toolchainselector_state_move.v:8:13: error: use of moved value: `owner`; move occurs because `owner` has type `toolchainselector.Entity`, which does not implement `Copy`; value moved to `state.view`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "toolchainselector/ownership_fixtures/shared_positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 23
+    },
+    {
+      "rank": 322,
+      "module": "branchdiff",
+      "source_path": "crates/git_ui/src/branch_diff.rs",
+      "source_blob": "03e09e507f375871eebf232a6c7a119e03e9fa22",
+      "production_functions": 49,
+      "production_comment_tokens": 5,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "branchdiff/branch_test.v",
+          "behavior_groups": 15,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "branchdiff/ownership_fixtures/base_escape.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch6/branchdiff_base_escape.v:8:9: error: cannot return a reference to local storage `view`",
+          "passed": true
+        },
+        {
+          "fixture": "branchdiff/ownership_fixtures/guard_escape.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch6/branchdiff_guard_escape.v:6:9: error: cannot return a reference to local storage `guard`",
+          "passed": true
+        },
+        {
+          "fixture": "branchdiff/ownership_fixtures/item_move.v.txt",
+          "line": 9,
+          "diagnostic": "build/top400_after300_batch6/branchdiff_item_move.v:9:9: error: use of moved value: `item`; move occurs because `item` has type `branchdiff.BranchDiff`, which does not implement `Copy`; value moved to `owners[0]`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "branchdiff/ownership_fixtures/owner_positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 15
+    },
+    {
+      "rank": 351,
+      "module": "wasmhostv080",
+      "source_path": "crates/extension_host/src/wasm_host/wit/since_v0_8_0.rs",
+      "source_blob": "6aad8d286767349817e15e6e8f821cce73176f6b",
+      "production_functions": 73,
+      "production_comment_tokens": 4,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "wasmhostv080/conversion_test.v",
+          "behavior_groups": 15,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        },
+        {
+          "file": "wasmhostv080/host_test.v",
+          "behavior_groups": 24,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        },
+        {
+          "file": "wasmhostv080/runtime_test.v",
+          "behavior_groups": 7,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "wasmhostv080/ownership_fixtures/future_move.v.txt",
+          "line": 11,
+          "diagnostic": "build/top400_after300_batch6/wasmhostv080_future_move.v:11:2: error: use of moved value: `future`; move occurs because `future` has type `wasmhostv080.Job[wasmhostv080.Unit]`, which does not implement `Copy`; value moved to `tasks[0]`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "wasmhostv080/ownership_fixtures/lease_escape.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch6/wasmhostv080_lease_escape.v:6:9: error: cannot return a reference to local storage `owner`",
+          "passed": true
+        },
+        {
+          "fixture": "wasmhostv080/ownership_fixtures/native_owner_move.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch6/wasmhostv080_native_owner_move.v:8:9: error: use of moved value: `owner`; move occurs because `owner` has type `wasmhostv080.Handle`, which does not implement `Copy`; value moved to `state.native`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "wasmhostv080/ownership_fixtures/resource_move.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch6/wasmhostv080_resource_move.v:7:9: error: use of moved value: `resource`; move occurs because `resource` has type `wasmhostv080.Resource`, which does not implement `Copy`; value moved to `resources[0]`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "wasmhostv080/ownership_fixtures/native_positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 46
+    },
+    {
+      "rank": 357,
+      "module": "externalagents",
+      "source_path": "crates/settings_ui/src/pages/external_agents_page.rs",
+      "source_blob": "e4dc52b5aa269f920030f7cf2a7d597921c93a80",
+      "production_functions": 30,
+      "production_comment_tokens": 52,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "externalagents/page_test.v",
+          "behavior_groups": 12,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "externalagents/ownership_fixtures/borrow_escape.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch6/externalagents_borrow_escape.v:6:9: error: cannot return a reference to local storage `owner`",
+          "passed": true
+        },
+        {
+          "fixture": "externalagents/ownership_fixtures/editor_move.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch6/externalagents_editor_move.v:8:10: error: use of moved value: `owner`; move occurs because `owner` has type `externalagents.Entity`, which does not implement `Copy`; value moved to `row.key`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "externalagents/ownership_fixtures/shared_positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 12
+    },
+    {
+      "rank": 360,
+      "module": "copilotsignin",
+      "source_path": "crates/copilot_ui/src/sign_in.rs",
+      "source_blob": "ea1d1388e936608b5fe13f4302d46bc7f9614711",
+      "production_functions": 38,
+      "production_comment_tokens": 6,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "copilotsignin/sign_in_test.v",
+          "behavior_groups": 15,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "copilotsignin/ownership_fixtures/borrow_escape.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch6/copilotsignin_borrow_escape.v:6:9: error: cannot return a reference to local storage `owner`",
+          "passed": true
+        },
+        {
+          "fixture": "copilotsignin/ownership_fixtures/capture_move.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch6/copilotsignin_capture_move.v:8:10: error: use of moved value: `owner`; move occurs because `owner` has type `copilotsignin.Entity`, which does not implement `Copy`; value moved to `factory.model`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "copilotsignin/ownership_fixtures/shared_positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 15
+    },
+    {
+      "rank": 379,
+      "module": "daplog",
+      "source_path": "crates/debugger_tools/src/dap_log.rs",
+      "source_blob": "6faecff5e32de525971d39d1460f4691654038f8",
+      "production_functions": 41,
+      "production_comment_tokens": 4,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "daplog/log_test.v",
+          "behavior_groups": 14,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "daplog/ownership_fixtures/escaping_lines_borrow.v.txt",
+          "line": 13,
+          "diagnostic": "build/top400_after300_batch6/daplog_escaping_lines_borrow.v:13:9: error: cannot return a reference to local storage `view`",
+          "passed": true
+        },
+        {
+          "fixture": "daplog/ownership_fixtures/escaping_state_borrow.v.txt",
+          "line": 13,
+          "diagnostic": "build/top400_after300_batch6/daplog_escaping_state_borrow.v:13:9: error: cannot return a reference to local storage `view`",
+          "passed": true
+        },
+        {
+          "fixture": "daplog/ownership_fixtures/moved_owned_identifier.v.txt",
+          "line": 9,
+          "diagnostic": "build/top400_after300_batch6/daplog_moved_owned_identifier.v:9:13: error: use of moved value: `id`; move occurs because `id` has type `daplog.OwnedIdentifier`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "daplog/ownership_fixtures/positive_control.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 14
+    },
+    {
+      "rank": 391,
+      "module": "elementcore",
+      "source_path": "crates/gpui/src/element.rs",
+      "source_blob": "2494ebd5152dc75c814dc07315fb0d71a8fb9fd0",
+      "production_functions": 63,
+      "production_comment_tokens": 128,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "elementcore/behavior_test.v",
+          "behavior_groups": 13,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "elementcore/ownership_fixtures/escaped_element.v.txt",
+          "line": 4,
+          "diagnostic": "build/top400_after300_batch6/elementcore_escaped_element.v:4:9: error: cannot return a reference to local storage `owned`",
+          "passed": true
+        },
+        {
+          "fixture": "elementcore/ownership_fixtures/escaped_element_value.v.txt",
+          "line": 5,
+          "diagnostic": "build/top400_after300_batch6/elementcore_escaped_element_value.v:5:9: error: cannot return a reference to local storage `view`",
+          "passed": true
+        },
+        {
+          "fixture": "elementcore/ownership_fixtures/escaped_path.v.txt",
+          "line": 4,
+          "diagnostic": "build/top400_after300_batch6/elementcore_escaped_path.v:4:9: error: cannot return a reference to local storage `id`",
+          "passed": true
+        },
+        {
+          "fixture": "elementcore/ownership_fixtures/escaped_state.v.txt",
+          "line": 4,
+          "diagnostic": "build/top400_after300_batch6/elementcore_escaped_state.v:4:9: error: cannot return a reference to local storage `owned`",
+          "passed": true
+        },
+        {
+          "fixture": "elementcore/ownership_fixtures/escaped_state_value.v.txt",
+          "line": 5,
+          "diagnostic": "build/top400_after300_batch6/elementcore_escaped_state_value.v:5:9: error: cannot return a reference to local storage `view`",
+          "passed": true
+        },
+        {
+          "fixture": "elementcore/ownership_fixtures/moved_any.v.txt",
+          "line": 5,
+          "diagnostic": "build/top400_after300_batch6/elementcore_moved_any.v:5:9: error: use of moved value: `element`; move occurs because `element` has type `elementcore.AnyElement`, which does not implement `Copy`; value moved into function `elementcore.AnyElement.into_any`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "elementcore/ownership_fixtures/positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 13
+    }
+  ],
+  "fingerprints": {
+    "entryviewstate/adapters.v": "e3df3154038c159ba1d3357600a053e075b400c1dba7f700d7eb1ce81892de8b",
+    "entryviewstate/callbacks.v": "fd3daeb75bd10fcfa5e9e835bd52e1129fed09d73ed7c48d1663e80b064f8e4a",
+    "entryviewstate/entry.v": "397e98d29898e210722054c1659cb31261da007b5451690cf2b49a1068880ea7",
+    "entryviewstate/ownership_fixtures/entry_escape.v.txt": "812217c9fd5c54b06c7849892b8d14ea414e771c02cbffb98eef0b6fc2ddf275",
+    "entryviewstate/ownership_fixtures/owner_positive.v.txt": "a9a2356ee92c90a01a505087a15a409fe860dc5e87154a6d51898eb5f14d9e1a",
+    "entryviewstate/ownership_fixtures/state_move.v.txt": "f3dc5af041205ccd599283c2cb1ee0421295ebe6dfd068501e557fba86374a4a",
+    "entryviewstate/ownership_fixtures/value_escape.v.txt": "499d3595785cb3a29a8adbe6a63205f6c17654c24217450e8491387f336b27aa",
+    "entryviewstate/source_comments.v": "e3ca080044c37e0ba4e85118a38af272e8002d7324c6c19e4c757368f7d19557",
+    "entryviewstate/state.v": "01d82e28f668830445def1cf7b2cc1eab6e51bfcd22a45cec6c00bd8b66001ed",
+    "entryviewstate/state_test.v": "b71feaae3a29af48afa95b229a91033a6c1cfbb4cd5e1f3fedb5fdbf287c251e",
+    "entryviewstate/sync.v": "916225206316b9a2ca6f2e03ea629ffd79be38468c635574b140f81947f67d83",
+    "editorheader/header_test.v": "998d7273eff96f739a07353b8a4257608cd4d2b3dcef50950e1de7dbc0c7c8a4",
+    "editorheader/ownership_fixtures/escaping_native_lease.v.txt": "c3c98f04106a739da622d45fb4614aea0ff05824b94476ed6cc54383a58c5773",
+    "editorheader/ownership_fixtures/moved_editor.v.txt": "059b85e80f2ef76231cca0f3e03a2bf30bd7da8bb1196ad1609be7704d39b23e",
+    "editorheader/ownership_fixtures/positive_control.v.txt": "4c21188d9a3b8c857d7a63193c144a1cff14f05a991fbbfbfd8342a4047189e1",
+    "editorheader/render.v": "789c390708306690b4ec29ac21a17c0c3ccd116eca3182674151c4ce64ad61b3",
+    "editorheader/sticky.v": "06e85a2bcf665ecc2047cab843b2d9313fda52e837744542cc9b6f0d1d279e6b",
+    "editorheader/types.v": "79776f9ab1d5a9c453b604dfcd0365759ef3d705282c851f42df419204213600",
+    "imageviewer/element.v": "8d51bceec94fbce4bc9f83ddcf500707940f315c9623e053461e8b7c14a28070",
+    "imageviewer/item.v": "8a7774a5c904a574495b26cd92e1a035f092d5f30aabc931c7ac684206c3b953",
+    "imageviewer/ownership_fixtures/escaping_image_lease.v.txt": "aabf1f1d8ad4202941eabd689a786d8bf2014efcc0a624a6722177a49186ddde",
+    "imageviewer/ownership_fixtures/moved_content_owner.v.txt": "03578970bc0b95b83467992a534154e940dfe2d56c6780a13cd195cbde295af2",
+    "imageviewer/ownership_fixtures/positive_control.v.txt": "029a6249cd7365cf5b012035174b8339668aeb877c038d313668211442a86082",
+    "imageviewer/persistence.v": "7f8d7038b6606a62c5261ce7a95e93fc02a8b9ae0237d272ffa2c443d31ae6b8",
+    "imageviewer/toolbar.v": "4ac95a0e8d9680f3fcefb2ffe485d4ab1d98009831f3ecbef632def32a2ccbb2",
+    "imageviewer/types.v": "97f033e3d666b93b505e9048384ae8ff2b44a9e7f8384254d4abb46c3d983ddf",
+    "imageviewer/view.v": "415b437eea3cfcaaf65bae9a9c7a409c6483cc92e1d1e1a872d4036595e8470a",
+    "imageviewer/viewer_test.v": "9be2e707bd3ea1f13de0237843d6c3bda2c8e7b2b902c5dd2c1f085ea4fe8ded",
+    "toolchainselector/ownership_fixtures/borrow_escape.v.txt": "f06787ee3c0289acaf9eb4533fc2fc00ab264659d000875e4e3767bcd1dd6c77",
+    "toolchainselector/ownership_fixtures/shared_positive.v.txt": "7732d5c46c3dd99698a9f692e75e22833ceab09d9ab2f2860dae199fd353741c",
+    "toolchainselector/ownership_fixtures/state_move.v.txt": "eed0aaf2293f0b6e8afda2550dc000b1d82883132a3f990e5508f98417195271",
+    "toolchainselector/path_input.v": "84aac9b3601e7d52ed02f80e9a54249d48fbe3aacf83795f18c505eff8b83634",
+    "toolchainselector/persist.v": "db6dd8a5b947c2375d0d031398c309e0e98e245350e890ec50329541b1ccc5f1",
+    "toolchainselector/picker.v": "6a24a167883f9430ccd8cbbb4c6f70a1a075cda0c1c4c5c4fc75181edf9e0a89",
+    "toolchainselector/render.v": "e111be10911e00906bdb955432ac7a71fc7a39bd3c0878b60635b5504909f57e",
+    "toolchainselector/selector.v": "9d98484a707e82f7bd8ee3049a87cd41dc843a1012b3ba562413888903318037",
+    "toolchainselector/selector_test.v": "9a6a067ad0ffde2bb55c818686ad192ecb8aaa2b6699d3180809b6e6be1ddd4b",
+    "toolchainselector/types.v": "e4bc6817b9694f491b5d69efb4e156d8d7bb107df3229c2721cb32c8708490c3",
+    "branchdiff/adapters.v": "038dae0a7c849400b3addf390cd2f60b35c48dd713759bb14680a9fea22f4c5a",
+    "branchdiff/branch.v": "5a01276e58477f9b0b1671fd79ce75338a2a47bd52002106ad9edcd570d377d1",
+    "branchdiff/branch_test.v": "8a23005a9181a878a263d8bba7b9ed2935c0507c3ae94c2dbc173e31fd3ce634",
+    "branchdiff/ownership.v": "f109268834031976eb8e169c6c5d99272193737d18d7c247de87cbc4e0488113",
+    "branchdiff/ownership_fixtures/base_escape.v.txt": "2a52d255702b66670bed0f6132f0929d7f1ea58a95d592069d2a732c713bef25",
+    "branchdiff/ownership_fixtures/guard_escape.v.txt": "d338da4ad94765220a47a4419800bd134cc44fb1a05fde41d89f5643a5f6c9cb",
+    "branchdiff/ownership_fixtures/item_move.v.txt": "5ec624a888cdd044c8ec7114c7dc7f4ce57d30988e23e8f972b67e1767d5afb3",
+    "branchdiff/ownership_fixtures/owner_positive.v.txt": "0314c867a7fd5642249bcdba5f34d2e5e2c3487a4db955224b001eccb894845f",
+    "branchdiff/source_comments.v": "ff215981f66aa00907e559b122e2ea6570cb5608ff856e47224231196955f817",
+    "branchdiff/tasks.v": "8068fe4482c941ef180fae308489c1a38c36da1a7c4c2facf9b6c67d78581ff8",
+    "branchdiff/ui.v": "6de74085779760bba77bbab7f178a2747c291f6c312a326fb3705bc8b392ea5d",
+    "wasmhostv080/conversion_test.v": "13f362a7b8e72b76459df248d88df0bb4b7936b40716229ab5a999713ebb94c4",
+    "wasmhostv080/conversion_types.v": "a59d2a0d9487f1bb44117266649974a4053cdaedc6d049036615d1e516f163c3",
+    "wasmhostv080/conversions.v": "50040e6a0dcd1e460d79d4ba6b3aaad9244e6d86130cd2499055e79b4f678293",
+    "wasmhostv080/download.v": "8e37db2e266416f1046b6e3841995378fc92a96590446529489c54934a49efd3",
+    "wasmhostv080/host_calls.v": "01611a781f0604a09f6834d9cf77a763693b9d99b57e8cbf65f3de0724a9e4e2",
+    "wasmhostv080/host_test.v": "509373d4f8fb33a411c061172263d17f899658e132f983b375c0465259dd14c0",
+    "wasmhostv080/host_types.v": "d169e706e7e2814d062d1d84457b244d8785b7f40996d7a654881727edb6ac68",
+    "wasmhostv080/http.v": "3c550c0bdd5dcedd717a272515ca53b7ff42927c284acdee08bea5f21bfe3b76",
+    "wasmhostv080/ownership_fixtures/future_move.v.txt": "d7357a62b50fe07cf8e28dfaf7669abf1884f59df65f9299693892fd8a579474",
+    "wasmhostv080/ownership_fixtures/lease_escape.v.txt": "976acefc114fb6aa95767fccd1939edf189b02839cba30d301a99eb461369443",
+    "wasmhostv080/ownership_fixtures/native_owner_move.v.txt": "3d843ee0e02abf02990666b095996ccdfaff769a794cb1a00baa2efe45d8f219",
+    "wasmhostv080/ownership_fixtures/native_positive.v.txt": "b58c96eb68940017c7e397b7f75e634aca679c5ddfd2106852458ff91ac68cf9",
+    "wasmhostv080/ownership_fixtures/resource_move.v.txt": "ebb799e032f79d52049aafdb4d9536e5ac53eb0f14f0a79e99af97d68ebb94d7",
+    "wasmhostv080/runtime.v": "aef79b11895e8989dccae74e02967ac3fa49ae5e62b70dfbc8fde6a258453056",
+    "wasmhostv080/runtime_fixture.h": "7cc012e17ceb017a11b95874a7cafbe9ca646c8635245178cb3fb24c561da654",
+    "wasmhostv080/runtime_test.v": "93fe48147f6bb63750d669a32947d9e8d5ad69d2ee57edd78a44dc9cfdd1b922",
+    "wasmhostv080/settings.v": "5fde395b1cfc5744b264e1cef954aaaa883431ae7f81f8edcd87b7b4a0785b44",
+    "externalagents/form.v": "e1697e162bde16ec1bc4a4543396ab7c9710cf3e9f9541b006c4e520d1dc6376",
+    "externalagents/ownership_fixtures/borrow_escape.v.txt": "c0de697ca14877d3da2e1913d4e3c871f36f9d3c5a21880645bd833a008f49c8",
+    "externalagents/ownership_fixtures/editor_move.v.txt": "f8311cd7337c8d551f7a7277760a71f2ebbf62837452c947efc804fa4e4a4379",
+    "externalagents/ownership_fixtures/shared_positive.v.txt": "0360e8cac3ceeeca9d2c01eb957c812cf6741b25e26e822fae9c0523a714af23",
+    "externalagents/page_test.v": "95f08e6f50bbd56b41a4aa14320e6fa738e69c2c3419153acdde2143ca203eb4",
+    "externalagents/render.v": "12f4a662de1bf4ec395a33a120508013a0dc24d094f24e1594be7c8e85f3b70e",
+    "externalagents/settings_entry.v": "ab0089ba86dc1471936f1d28ad28d2c04638dd5e8cf5464e85cb5562fd8e383f",
+    "externalagents/types.v": "535f84c5d7fa2b782cb979365dbcba48070cb84bcc8882076735bf1fbba5d816",
+    "copilotsignin/flow.v": "b5927d42d3051d1f61f6e8b4fdd6b5edbfc71d9db03182a8dd0b2f0dde35e3c2",
+    "copilotsignin/ownership_fixtures/borrow_escape.v.txt": "19c31ed2ec190d461cc245bcb67153bcaf16aa682f150407d33ae4ae064a04bf",
+    "copilotsignin/ownership_fixtures/capture_move.v.txt": "6ebd924be53cf73c44d80e033d99b1949e98013cd39aa440c2421f6f5e711db2",
+    "copilotsignin/ownership_fixtures/shared_positive.v.txt": "be7611c2dad517909776a4ca39c17eb2c9796366ce316fa81c3cac56f2f20b57",
+    "copilotsignin/render.v": "342eb9ffe8c84e988bf7ae2b5d6d893a9fa1531b7da58cde10b92c4fed23a5dc",
+    "copilotsignin/sign_in_test.v": "1af3ad38f0ab212e23091e9864483bde75fad237248c675d7eec5e90f446c000",
+    "copilotsignin/types.v": "c4e289ab5d6d55b0cd24ae75be607f0ff244676a644323bbdb1607bca7eba9de",
+    "daplog/log_test.v": "1566b9d8c59c12f7bbea5a579922d395fcae78dfed061378221a6f9adcc4b493",
+    "daplog/ownership_fixtures/escaping_lines_borrow.v.txt": "1c99c25d446a8f625b36ee32696050c6f0d18a15896fb985090f08123c8fac1f",
+    "daplog/ownership_fixtures/escaping_state_borrow.v.txt": "1c33109a36d9fe3d7a402a80613efe94b4e7b46804da53e497b61eea3a6b05af",
+    "daplog/ownership_fixtures/moved_owned_identifier.v.txt": "5c49b12a652d1abb35ca155ef6fc62297a180425016bda14768dc6599e682ca4",
+    "daplog/ownership_fixtures/positive_control.v.txt": "f2ef209117eb145e8e9b2059cffbab9e7aa8ce52641675f1abb5088883e4e15e",
+    "daplog/search.v": "cea1c487aea1edc9f627147a7b6f021448bac3e75caf7683c8a89b7979378923",
+    "daplog/store.v": "c2cf54ab592390e705971de022f225612d851caf34bc5d6ee00f55638b593247",
+    "daplog/toolbar.v": "9925c509b5eab9800ca1a0dea5d2d4e3719b4de499694a0d64b523e16454c4f2",
+    "daplog/types.v": "1d8ebd439eddad77d506597dcada6c1f0506463a37bc1f8b5f59169c85737702",
+    "daplog/view.v": "a360142a53378ae9c9ea1feeb14ca0f2638acebac8fe092c8bdc65781d7e0395",
+    "elementcore/adapters.v": "0c65fa67fde42c22c78576a132eae59a6ac92dcfe2370c8181e24b4d7ef16794",
+    "elementcore/any.v": "56270a570705cad78dbeab1c4d30b0e5ac4134cb5a887f45ad3aba0f14cd58a1",
+    "elementcore/behavior_test.v": "91129537cb498e263f50ad728144e760138e9b4a6e5eda74202cb1200e4d00ca",
+    "elementcore/drawable.v": "9377f585f66b3d92c9f3b6f94d9ec949db8d195a47cb16195cfdbc2366a33a7b",
+    "elementcore/element.v": "e4a69eda1fb029b7eda120215546f1908ea55d548479b3dbd6cac9fc4458307c",
+    "elementcore/ids.v": "f49a9e59733d355ef62cae3e2874fd79893a0ce7025c9c597ee7355d31a6ae16",
+    "elementcore/ownership_fixtures/escaped_element.v.txt": "b278ed91cb42db943fb8213204620ff99c5bfc1ada8b86eeaf76e3c90a689225",
+    "elementcore/ownership_fixtures/escaped_element_value.v.txt": "ce977b67521a82baea12e2dddb8a125bd7dfafe83b8fb6ea4096ab1fd3608bf2",
+    "elementcore/ownership_fixtures/escaped_path.v.txt": "4148c3a1cfe8e60f3ab41803ff8f3d5b278cae04dd25242cded43baa52303b6d",
+    "elementcore/ownership_fixtures/escaped_state.v.txt": "2e69260e5dbb05bfe331cfc18ba83f1934ef0498c8666492edd9a950368dd1cf",
+    "elementcore/ownership_fixtures/escaped_state_value.v.txt": "37bb1bd47c01e1e48bdaea15d237b35bf7c37be929334b27669d66beeaacecf0",
+    "elementcore/ownership_fixtures/moved_any.v.txt": "56279b0c72c4a7f95757f21bdba4993b5d146ac90738abc3d1933df06caef0bb",
+    "elementcore/ownership_fixtures/positive.v.txt": "424fc690b64d5b4557ef21e8f9c037cf1fa7ac41a59f1f6d6c1831366ee441c3"
+  },
+  "combined": {
+    "file": "examples/top400_after300_batch6/main.v",
+    "compile": "passed",
+    "run": "passed",
+    "asan_ubsan": "passed"
+  },
+  "behavior_groups": 176,
+  "ownership_rejections": 29,
+  "ownership_positive_controls": 10,
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "elapsed_seconds": 333.754
+}

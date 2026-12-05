@@ -14,6 +14,29 @@ Moves, explicit lifetimes, real Arc/Weak ownership, consuming asynchronous work 
 
 See the [source-by-source report](docs/top400_batch6_validation.md), [complete execution receipt and fingerprints](docs/top400_batch6_validation.json), [completed selection](docs/top400_batch6_selection.json), and [combined example](examples/top400_batch6/main.v). Completed ports were pushed incrementally to `main`. Reproduce with `V_COMPILER=$PWD/build/toolchain/v/v python3 scripts/validate_top400_batch6.py --require-complete --jobs 3` after refreshing the compiler through `scripts/update_v.sh`.
 
+## Sixth ten-file ownership batch after rank 300
+
+This parallel batch adds `entryviewstate`, `editorheader`, `imageviewer`, `toolchainselector`, `branchdiff`, `wasmhostv080`, `externalagents`, `copilotsignin`, `daplog`, `elementcore` from ten previously untranslated sources at
+ranks **301, 311, 313, 321, 322, 351, 357, 360, 379, 391**. Ranks 1–300 were excluded. The complete maps cover
+**430 production functions**, **247 original
+comment tokens**, and **10,545 lines** in the covered production sections.
+
+The collective gate passed with unmodified **V 0.5.2 6d98ebd**
+(`6d98ebd4b2500a8a3916552cb74eeda432aeecff`): ten complete `-ownership -gc none -no-skip-unused`
+production builds, **176 behavior groups** normally and under
+**ASAN/UBSAN**, **29 intended ownership rejections**,
+**10 imported positive controls**, and the combined ten-module
+executable normally and sanitized. Moves, explicit lifetimes, real Arc/Weak
+owners, native Drop cleanup and owned asynchronous/error captures preserve
+ownership. Required typed adapters define the missing native dependencies.
+
+See the [source-by-source report](docs/top400_after300_batch6_validation.md),
+[complete receipt and fingerprints](docs/top400_after300_batch6_validation.json),
+[selection manifest](docs/top400_after300_batch6_selection.json), and
+[combined example](examples/top400_after300_batch6/main.v). The report explains the concrete
+source-review corrections, compiler workarounds and native-integration limits,
+including disabled process-wide leak scanning and separate native release tests.
+
 ## Fifth ten-file ownership batch after rank 300
 
 This parallel batch adds `manageprofiles`, `threaditem`, `cloudprovider`, `divinspector`, `quickactionbar`, `prettierstore`, `threadsearchbar`, `predictionsetup`, `memoryview`, and `activityindicator` from ten previously untranslated sources at ranks **317, 329, 336, 338, 355, 361, 389, 392, 396, and 398**. Ranks 1–300 were excluded. The complete maps cover **224 production functions and 90 original comment tokens**, spanning **9,203 source lines** in the covered production sections.
