@@ -14,6 +14,14 @@ Moves, explicit lifetimes, Arc/Weak identities, owning asynchronous captures and
 
 See the [source-by-source report](docs/top400_batch4_validation.md), [validation results and exact file fingerprints](docs/top400_batch4_validation.json), and [completed selection manifest](docs/top400_batch4_selection.json). Reproduce with `python3 scripts/validate_top400_batch4.py --require-complete --jobs 3` after building the latest compiler through `scripts/update_v.sh`.
 
+## Fourth ten-file translation batch after rank 300
+
+This parallel batch adds `openaiclient`, `pythondap`, `lmstudioprovider`, `protocore`, `proxyconnection`, `uitoggle`, `zetaprediction`, `profileselector`, `buttonlike`, and `projectundo` from previously untranslated ranks 303, 304, 310, 339, 352, 353, 364, 372, 382, and 385. The exact-source audit covers **310 function/trait mappings (296 bodies and 14 required declarations)** and preserves **656 production comment tokens**. Ranks 1–300 are outside this batch.
+
+Unmodified **V 0.5.2 03b6396** (`03b6396996becea6f8a2d9fbce698aa978dcd54c`) passed all ten complete `-ownership -gc none -no-skip-unused` production builds, **145 behavior groups** normally and under ASan/UBSan, **24 intended ownership rejections**, **10 positive controls**, and the combined executable in both modes. Moves, lifetime-bound borrows, actual Arc/Weak owners, native release/cancellation hooks, and typed adapters preserve source ownership and missing-module boundaries. Native integration contracts remain explicit.
+
+See the [batch report and reproduction commands](docs/top400_after300_batch4_validation.md), [complete execution receipt](docs/top400_after300_batch4_validation.json), [completed selection manifest](docs/top400_after300_batch4_selection.json), and [combined example](examples/top400_after300_batch4/main.v). Completed ports were pushed incrementally to main.
+
 ## Third ten-file translation batch after rank 300
 
 This batch adds `projectcontent`, `copilotpredictiondelegate`, `googlecompletion`, `compliancechecks`, `mistralprovider`, `bufferdiagnostics`, `clienttelemetry`, `modelselector`, `uniformlist` and `watcherdebug` from previously untranslated ranks 309, 318, 324, 349, 354, 376, 384, 387, 393 and 399. All **217 production functions and 630 source comment tokens** are mapped and preserved. Ranks 1–300 are outside this batch.
