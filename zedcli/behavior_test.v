@@ -1346,3 +1346,42 @@ fn (native &TestRuntime) connect_address(socket u64, address &SocketAddress) ! {
 	path := address.bytes.bytestr()
 	native.connect_datagram(socket, &path)!
 }
+
+fn (native &TestRuntime) compare_paths(left &string, right &string) int {
+	a := left.split('/').filter(it.len > 0 && it != '.')
+	b := right.split('/').filter(it.len > 0 && it != '.')
+	limit := if a.len < b.len { a.len } else { b.len }
+	for i in 0 .. limit {
+		if a[i] < b[i] { return -1 }
+		if a[i] > b[i] { return 1 }
+	}
+	return if a.len < b.len {
+		-1
+	} else if a.len > b.len {
+		1
+	} else {
+		0
+	}
+}
+
+fn test_directory_diff_order_uses_native_path_components() {
+	trace := arc.new(TestTrace{
+		data: TestData{
+			walk_entries: {
+				'/left':  [WalkEntry{ path: '/left/a.txt', regular_file: true },
+					WalkEntry{ path: '/left/a/z', regular_file: true },
+					WalkEntry{ path: '/left/b', regular_file: true }]
+				'/right': [WalkEntry{ path: '/right/a/z', regular_file: true },
+					WalkEntry{ path: '/right/b', regular_file: true },
+					WalkEntry{ path: '/right/a.txt', regular_file: true }]
+			}
+		}
+	})
+	host := make_runtime(&trace)
+	left := '/left'
+	right := '/right'
+	mut expanded := expand_directory_pair(&host, &left, &right) or { panic(err) }
+	assert expanded.pairs.map(it.left) == ['/left/a/z', '/left/a.txt', '/left/b']
+	assert expanded.temps.len == 0
+	expanded.drop()
+}

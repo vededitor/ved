@@ -308,6 +308,7 @@ pub interface RuntimeApi {
 	metadata_type(path &string) !FileType
 	read_link(path &string) !string
 	path_starts_with(path &string, base &string) bool
+	compare_paths(left &string, right &string) int
 	walk(root &string) ![]WalkEntry
 	parse_path(path &string) !string
 	positioned_path(path &string) PositionedPath

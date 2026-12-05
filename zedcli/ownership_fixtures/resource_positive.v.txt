@@ -52,6 +52,8 @@ fn (stub &NativeStub) read_link(path &string) !string { return error('unused nat
 
 fn (stub &NativeStub) path_starts_with(path &string, base &string) bool { return false }
 
+fn (stub &NativeStub) compare_paths(left &string, right &string) int { return 0 }
+
 fn (stub &NativeStub) walk(root &string) ![]zedcli.WalkEntry { return error('unused native adapter') }
 
 fn (stub &NativeStub) parse_path(path &string) !string { return error('unused native adapter') }

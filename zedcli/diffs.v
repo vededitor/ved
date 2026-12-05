@@ -29,7 +29,7 @@ pub fn expand_directory_pair(host &arc.Arc[Runtime], left &string, right &string
 	right_files := collect_files(host, right)!
 	mut relative := left_files.keys()
 	for path in right_files.keys() { if path !in left_files { relative << path.clone() } }
-	relative.sort()
+	relative = sort_native_paths(host, relative)
 	mut directories := [new_temp(host, .temp_dir, host.get().api.temp_dir()!)]
 	defer { directories = []TempResource{} }
 	mut result := DiffExpansion{}
@@ -100,4 +100,44 @@ pub fn (path &PositionedPath) display() string {
 	if line := path.line { text += ':${line}' }
 	if column := path.column { text += ':${column}' }
 	return text
+}
+
+// PathBuf::Ord compares native components, not the complete path bytes. Sorting
+// indices keeps owners in one array while the native comparator only borrows.
+fn sort_native_paths(host &arc.Arc[Runtime], paths []string) []string {
+	indices := []int{len: paths.len, init: index}
+	order := sort_path_indices(host, &paths, indices)
+	mut result := []string{cap: paths.len}
+	for index in order { result << paths[index].clone() }
+	return result
+}
+
+fn sort_path_indices(host &arc.Arc[Runtime], paths &[]string, indices []int) []int {
+	if indices.len < 2 { return indices }
+	middle := indices.len / 2
+	left := sort_path_indices(host, paths, indices[..middle].clone())
+	right := sort_path_indices(host, paths, indices[middle..].clone())
+	mut merged := []int{cap: indices.len}
+	mut l := 0
+	mut r := 0
+	for l < left.len && r < right.len {
+		left_path := paths[left[l]].clone()
+		right_path := paths[right[r]].clone()
+		if host.get().api.compare_paths(&left_path, &right_path) <= 0 {
+			merged << left[l]
+			l++
+		} else {
+			merged << right[r]
+			r++
+		}
+	}
+	for l < left.len {
+		merged << left[l]
+		l++
+	}
+	for r < right.len {
+		merged << right[r]
+		r++
+	}
+	return merged
 }
