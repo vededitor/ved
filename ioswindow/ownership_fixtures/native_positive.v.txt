@@ -1,0 +1,18 @@
+module main
+import ioswindow
+fn release_native(_ u64){}
+fn main(){
+ mut value:=ioswindow.native_handle(1,release_native)
+ mut cloned:=value.clone()
+ weak:=value.downgrade()
+ assert value.lease().id==1
+ value.drop()
+ assert cloned.id()==1
+ cloned.drop()
+ if mut upgraded:=weak.upgrade(){upgraded.drop();assert false}
+ mut handler:=ioswindow.input_handler(ioswindow.native_handle(2,release_native),8)
+ assert handler.lease().id==2
+ handler.drop()
+ reference:=ioswindow.WindowReference{}
+ assert reference.upgrade()==none
+}

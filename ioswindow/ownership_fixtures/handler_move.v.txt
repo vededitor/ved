@@ -1,0 +1,9 @@
+module main
+import ioswindow
+fn release_native(_ u64){}
+fn consume(value ioswindow.InputHandler){mut owned:=value;owned.drop()}
+fn main(){
+ value:=ioswindow.input_handler(ioswindow.native_handle(1,release_native),8)
+ consume(value)
+ println(value.focus_id) // expected: use of moved value
+}

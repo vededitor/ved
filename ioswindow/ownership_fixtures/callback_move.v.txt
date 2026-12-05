@@ -1,0 +1,10 @@
+module main
+import ioswindow
+fn release_native(_ u64){}
+fn invoke(_owner &ioswindow.NativeHandle,_window &ioswindow.WindowPin,_event &ioswindow.CallbackEvent)ioswindow.CallbackResult{return ioswindow.CallbackResult{}}
+fn consume(value ioswindow.Callback){mut owned:=value;owned.drop()}
+fn main(){
+ value:=ioswindow.callback(ioswindow.native_handle(1,release_native),invoke)
+ consume(value)
+ consume(value) // expected: use of moved value
+}
