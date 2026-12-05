@@ -1,0 +1,28 @@
+module main
+import gpuibenchcontext as g
+__global released int
+fn release(_ u64) {released++}
+fn call(owner &g.Resource,input &g.Invocation) !g.Value {
+    assert owner.id == 2 && input.entity == 7
+    return g.Value{owners:[g.handle(3,release)],number:7}
+}
+fn pending(_ &g.Resource) ?g.Value {return none}
+fn native_scope() {
+    owner:=g.handle(1,release)
+    assert owner.native().id == 1
+    weak:=owner.weak()
+    mut other:=owner.clone()
+    other.drop()
+    mut alive:=weak.upgrade() or {panic('native owner expired')}
+    alive.drop()
+    callback:=g.once(g.handle(2,release),call)
+    mut result:=callback.invoke(&g.Invocation{entity:7}) or {panic(err)}
+    assert result.number == 7 && released == 1
+    result.drop()
+    assert released == 2
+    mut future:=g.future(g.handle(4,release),pending)
+    assert future.poll() == none && released == 2
+    future.drop()
+    assert released == 3
+}
+fn main() {native_scope();assert released == 4}

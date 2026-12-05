@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import gpuibenchcontext as g
+fn release(_ u64) {}
+fn call(_ &g.Resource,_ &g.Invocation) !g.Value {return g.Value{}}
+fn main() {
+    callback := g.once(g.handle(1,release),call)
+    callback.invoke(&g.Invocation{}) or {panic(err)}
+    callback.invoke(&g.Invocation{}) or {panic(err)}
+}

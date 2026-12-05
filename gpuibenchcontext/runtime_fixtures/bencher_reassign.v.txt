@@ -1,0 +1,109 @@
+// expect-runtime-error: cannot drop or replace a Bencher while a benchmark context borrows it
+// Upstream 15f12da accepts this constructor-returned aggregate loan at compile time.
+// This executable requires the runtime guard before the leased native owner is freed.
+module main
+
+import gpuibenchcontext as g
+import sync.arc
+
+fn release(id u64) {
+    if id == 1 { panic('leased Bencher native resource released before active-loan rejection') }
+}
+fn native(id u64) g.Handle { return g.handle(id, release) }
+
+fn histogram_create(_ &g.Resource, precision int) g.Handle {
+    assert precision == 3
+    return native(40)
+}
+fn histogram_record(_ &g.Resource, _ &g.Resource, _ u64) ! { panic('unexpected histogram record') }
+fn histogram_integer(_ &g.Resource, _ &g.Resource) u64 { panic('unexpected histogram read') }
+fn histogram_mean(_ &g.Resource, _ &g.Resource) f64 { panic('unexpected histogram mean') }
+fn histogram_quantile(_ &g.Resource, _ &g.Resource, _ f64) u64 { panic('unexpected histogram quantile') }
+fn histogram_recorded(_ &g.Resource, _ &g.Resource) []g.RecordedValue { panic('unexpected histogram buckets') }
+
+fn metrics_create(_ &g.Resource) g.Handle { return native(41) }
+fn metrics_empty(_ &g.Resource, _ &g.Resource) bool { panic('unexpected metric read') }
+fn metrics_discard(_ &g.Resource, _ &g.Resource) { panic('unexpected metric discard') }
+fn metrics_record(_ &g.Resource, _ &g.Resource, _ u64) { panic('unexpected metric sample') }
+fn metrics_lines(_ &g.Resource, _ &g.Resource, _ &string) []string { panic('unexpected metric output') }
+
+fn profiler_create(_ &g.Resource) g.Handle { panic('unexpected profiler scope') }
+fn profiler_journal(_ &g.Resource, _ &g.Resource) g.Handle { panic('unexpected profiler journal') }
+fn profiler_frames(_ &g.Resource, _ &g.Resource) []g.FrameEvent { panic('unexpected frame collection') }
+fn profiler_events(_ &g.Resource, _ &g.Resource) []g.JournalEntry { panic('unexpected journal collection') }
+
+fn bencher_begin(_ &g.Resource, _ g.IterationMode) { panic('unexpected measurement begin') }
+fn bencher_next(_ &g.Resource) bool { panic('unexpected measurement iteration') }
+fn bencher_timing(_ &g.Resource) { panic('unexpected measurement timing') }
+
+struct FixtureRuntime {}
+fn (_ &FixtureRuntime) cached_dispatcher() g.Handle { panic('unexpected dispatcher construction') }
+fn (_ &FixtureRuntime) new_platform(_ g.Handle, _ g.Handle, _ []g.Handle) g.Handle { panic('unexpected platform construction') }
+fn (_ &FixtureRuntime) executors(platform &g.Handle) g.Executors {
+    assert platform.id() == 10
+    return g.Executors{background: native(20), foreground: native(21)}
+}
+fn (_ &FixtureRuntime) is_threaded(executor &g.Handle) bool {
+    assert executor.id() == 20
+    return true
+}
+fn (_ &FixtureRuntime) new_app(platform g.Handle, empty_assets bool, blocked_http bool) g.Handle {
+    assert empty_assets && blocked_http
+    // The fixture's single native token retains the platform through the app owner.
+    return platform
+}
+fn (_ &FixtureRuntime) dispatch(_ &g.Handle, _ g.AppCall) !g.Value { panic('unexpected app dispatch') }
+fn (_ &FixtureRuntime) windows(_ &g.Handle) []g.WindowState { panic('unexpected window snapshot') }
+fn (_ &FixtureRuntime) window(_ &g.Handle, _ u64) ?g.WindowState { panic('unexpected window lookup') }
+fn (_ &FixtureRuntime) simulate_frame(_ &g.Handle) bool { panic('unexpected frame dispatch') }
+fn (_ &FixtureRuntime) ready_main_count(_ &g.Handle) int { panic('unexpected foreground ready count') }
+fn (_ &FixtureRuntime) poll_main(_ &g.Handle) bool { panic('unexpected foreground poll') }
+fn (_ &FixtureRuntime) has_background_work(_ &g.Handle) bool { panic('unexpected background query') }
+fn (_ &FixtureRuntime) wait_for_work(_ &g.Handle) { panic('unexpected dispatcher wait') }
+fn (_ &FixtureRuntime) is_idle(_ &g.Handle) bool { panic('unexpected dispatcher idle query') }
+fn (_ &FixtureRuntime) cancel_pending_timers(_ &g.Handle) int { panic('unexpected timer cancellation') }
+fn (_ &FixtureRuntime) dispatcher_debug(_ &g.Handle) string { panic('unexpected dispatcher debug') }
+fn (_ &FixtureRuntime) now() g.Nanos { panic('unexpected clock read') }
+fn (_ &FixtureRuntime) spawn_completion(_ &g.Handle, _ g.CompletionWork) g.Handle { panic('unexpected completion spawn') }
+fn (_ &FixtureRuntime) poll_task(_ &g.Handle) ?g.Value { panic('unexpected task poll') }
+fn (_ &FixtureRuntime) background_spawn(_ &g.Handle, _ g.Future) g.Handle { panic('unexpected background spawn') }
+fn (_ &FixtureRuntime) simulate_resize(_ &g.Handle, _ f32, _ f32) { panic('unexpected resize') }
+fn (_ &FixtureRuntime) begin_window_update(_ &g.Handle, _ u64, _ u64, _ bool) !g.WindowUpdate { panic('unexpected window update') }
+
+fn main() {
+    histograms := g.HistogramApi{
+        context: native(30)
+        create: histogram_create
+        record: histogram_record
+        len: histogram_integer
+        max: histogram_integer
+        mean: histogram_mean
+        quantile: histogram_quantile
+        recorded: histogram_recorded
+    }
+    metrics := g.MetricsApi{
+        context: native(31)
+        create: metrics_create
+        is_empty: metrics_empty
+        discard_pending: metrics_discard
+        record_sample: metrics_record
+        lines: metrics_lines
+    }
+    profiler := g.ProfilerApi{
+        context: native(32)
+        trace_scope: profiler_create
+        frame_collector: profiler_create
+        journal_collector: profiler_journal
+        collect_frames: profiler_frames
+        collect_journal: profiler_events
+    }
+    runtime := g.RuntimeOwner{owner: native(33), api: arc.new[g.Runtime](FixtureRuntime{})}
+    bindings := g.BencherBindings{begin: bencher_begin, next: bencher_next, start_timing: bencher_timing, stop_timing: bencher_timing, finish: bencher_timing}
+    mut bencher := g.new_bencher(native(1), bindings)
+    report := g.default_bench_report(&histograms, &metrics)
+    context := g.new_bench_context_with_report(native(10), 'active context'.to_owned(), &bencher, runtime, &profiler, report)
+    // The assignment must fail in Bencher.drop, before release(1) or the later use.
+    bencher = g.new_bencher(native(2), bindings)
+    name := context.benchmark_name() or { 'unnamed context' }
+    panic('illegal reassignment unexpectedly completed while ${name} is live')
+}

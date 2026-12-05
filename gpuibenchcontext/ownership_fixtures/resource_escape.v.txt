@@ -1,0 +1,6 @@
+// expect-error: cannot return a reference to local storage
+module main
+import gpuibenchcontext as g
+fn release(_ u64) {}
+fn escape() &g.Resource {owner:=g.handle(1,release);return owner.native()}
+fn main() {}

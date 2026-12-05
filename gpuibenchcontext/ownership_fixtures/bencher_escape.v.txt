@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import gpuibenchcontext as g
+fn release(_ u64) {}
+fn escape['a](platform g.Handle, runtime g.RuntimeOwner, profiler &g.ProfilerApi, report g.BenchReport, api g.BencherBindings) g.BenchAppContext['a] {
+    bencher := g.new_bencher(g.handle(1,release),api)
+    return g.new_bench_context_with_report(platform,none,&bencher,runtime,profiler,report)
+}
+fn main() {}

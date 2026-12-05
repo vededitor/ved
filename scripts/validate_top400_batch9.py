@@ -180,6 +180,34 @@ def validate(row, revision, compiler, sanitizers=False):
                 result["checks"].append({"name": fixture.name + ":asan_ubsan", "passed": code == 0})
                 if code == 0:
                     result["sanitized_positive_ownership_fixtures"] = result.get("sanitized_positive_ownership_fixtures", 0) + 1
+        # Some returned aggregate loans are not propagated by upstream V yet.
+        # Preserve those probes as explicit runtime guard checks; they must not
+        # be counted as compile-time ownership rejections or pass via a memory
+        # error. The guard must reject destruction before native owner release.
+        runtime_fixtures = sorted((ROOT / module / "runtime_fixtures").glob("*.v.txt"))
+        result["runtime_ownership_guards"] = len(runtime_fixtures)
+        for fixture in runtime_fixtures:
+            expected = re.search(r"(?m)^// expect-runtime-error: (.+)$", fixture.read_text())
+            assert expected, (module, "missing expected runtime diagnostic", fixture.name)
+            source = out / ("runtime_" + fixture.name.removesuffix(".txt"))
+            source.write_text(fixture.read_text())
+            for sanitized in ([False, True] if sanitizers else [False]):
+                suffix = "_sanitized" if sanitized else ""
+                executable = source.with_name(source.stem + suffix)
+                active_flags = flags + (SANITIZER_FLAGS if sanitized else [])
+                active_environment = sanitized_environment if sanitized else environment
+                code, _ = run(active_flags + ["-o", executable, source],
+                              out / (source.stem + suffix + "_compile.log"), active_environment)
+                passed = code == 0
+                if passed:
+                    code, output = run([executable], out / (source.stem + suffix + "_run.log"), active_environment)
+                    memory_failure = re.search(
+                        r"ERROR: AddressSanitizer|runtime error:|double (?:string|array|map)\.free\(\) detected", output)
+                    passed = code != 0 and expected[1] in output and not memory_failure
+                result["checks"].append({"name": "runtime:" + fixture.name + (":asan_ubsan" if sanitized else ""),
+                                         "passed": bool(passed)})
+                if sanitized and passed:
+                    result["sanitized_runtime_ownership_guards"] = result.get("sanitized_runtime_ownership_guards", 0) + 1
         result["passed"] = all(check["passed"] for check in result["checks"])
     except Exception as exc:
         result["error"] = repr(exc)
@@ -315,6 +343,8 @@ def main():
         "positive_ownership_fixtures": sum(m.get("positive_ownership_fixtures", 0) for m in report["modules"]),
         "sanitized_behavior_groups": sum(m.get("sanitized_behavior_groups", 0) for m in report["modules"]),
         "sanitized_positive_ownership_fixtures": sum(m.get("sanitized_positive_ownership_fixtures", 0) for m in report["modules"]),
+        "runtime_ownership_guards": sum(m.get("runtime_ownership_guards", 0) for m in report["modules"]),
+        "sanitized_runtime_ownership_guards": sum(m.get("sanitized_runtime_ownership_guards", 0) for m in report["modules"]),
     }
     (OUT / "validation.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2), flush=True)

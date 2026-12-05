@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import gpuibenchcontext as g
+fn escape['a](window g.BenchWindowContext['a]) &'a g.BenchAppContext['a] {
+    mut local := window
+    return local.app_context()
+}
+fn main() {}
