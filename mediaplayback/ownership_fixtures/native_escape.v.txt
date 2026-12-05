@@ -1,0 +1,8 @@
+module main
+import mediaplayback
+fn release(_ u64) {}
+fn escape() &mediaplayback.NativeLease {
+ handle := mediaplayback.native_handle(1, release)
+ return handle.lease() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().id) }

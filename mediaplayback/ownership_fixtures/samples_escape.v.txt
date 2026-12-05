@@ -1,0 +1,8 @@
+module main
+import mediaplayback
+fn escape() &[]i16 {
+ frame := mediaplayback.AudioFrame{data: [i16(1)]}
+ view := frame.samples()
+ return view.values() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().len) }

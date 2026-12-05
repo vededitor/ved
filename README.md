@@ -4,6 +4,36 @@ V translations using ownership mode for the production code in **213 of the firs
 
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
 
+## Seventh ten-file ownership batch after rank 300
+
+This parallel batch adds `lsplogstore`, `daptransport`, `channelstore`, `userstore`,
+`mediaplayback`, `dbchannels`, `breakpointstore`, `dbbuffers`, `dapstore`, and
+`evalcli` from previously untranslated ranks **314, 319, 332, 333, 342, 368, 378,
+380, 381, and 388**. Ranks 1–300 were excluded. The exact-source maps cover
+**374 production functions**, **255 original comment tokens**, and **11,075
+production source lines**, including evaluator code after its inline tests.
+
+The collective gate passed with unmodified **V 0.5.3 a680a30**
+(`a680a306a558db22a8263a05a618a10e111d3f69`): all ten production builds with
+`-ownership -gc none -no-skip-unused`, **170 behavior groups** normally and under
+**ASAN/UBSAN**, **30 intended ownership rejections**, **10 imported positive
+controls**, and the combined ten-module executable normally and sanitized.
+
+Moves, explicit lifetimes, real Arc/Weak owners, native Drop cleanup and owned
+pending continuations preserve the source's ownership relationships. Cross-review
+and release tests corrected Unicode whitespace trimming, both components of
+protocol peer identity, microphone sender reservations and EOF, native capture
+awaits, and cleanup on skipped or failed video frames. Typed host adapters define
+missing native and sibling dependencies; full editor integration remains separate.
+
+See the [source-by-source report](docs/top400_after300_batch7_validation.md),
+[complete receipt and fingerprints](docs/top400_after300_batch7_validation.json),
+[completed selection](docs/top400_after300_batch7_selection.json), and
+[combined example](examples/top400_after300_batch7/main.v). The report includes
+reproduction commands and the tested workarounds for current compiler cleanup
+and borrow-checking limitations. Completed ports were pushed incrementally to
+`main` alongside the separate session working within ranks 1–300.
+
 ## Sixth ten-file ownership batch within ranks 1–300
 
 This parallel batch adds `editormovement`, `opencodeprovider`, `lsplocations`, `agentuiinit`, `linuxsandboxpolicy`, `agentthreadimport`, `xaisubscribed`, `googleaiclient`, `utilcore`, and `projectsemantics` from ten previously untranslated primary sources at ranks **225–286**. Every rank is at most 300. The complete maps cover **381 production functions or required declarations and 631 exact source comment tokens**, including all production suffixes after inline tests.

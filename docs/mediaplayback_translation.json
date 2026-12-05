@@ -1,0 +1,400 @@
+{
+  "module": "mediaplayback",
+  "rank": 342,
+  "source_path": "crates/livekit_client/src/livekit_client/playback.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "9fe89fed4540bdb2ed28ba2b8dc5f08227a6c53c",
+  "production_ranges": [
+    [
+      1,
+      1069
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl AudioStack",
+      "source_line": 50,
+      "file": "mediaplayback/audio.v",
+      "symbols": [
+        "new_audio_stack"
+      ]
+    },
+    {
+      "rust": "play_remote_audio_track",
+      "rust_owner": "impl AudioStack",
+      "source_line": 83,
+      "file": "mediaplayback/audio.v",
+      "symbols": [
+        "AudioStack.play_remote_audio_track"
+      ]
+    },
+    {
+      "rust": "start_output",
+      "rust_owner": "impl AudioStack",
+      "source_line": 129,
+      "file": "mediaplayback/audio.v",
+      "symbols": [
+        "AudioStack.start_output"
+      ]
+    },
+    {
+      "rust": "capture_local_microphone_track",
+      "rust_owner": "impl AudioStack",
+      "source_line": 154,
+      "file": "mediaplayback/audio.v",
+      "symbols": [
+        "AudioStack.capture_local_microphone_track",
+        "TransmitAudioJob.poll"
+      ],
+      "additional_targets": [
+        {
+          "file": "mediaplayback/types.v",
+          "symbols": [
+            "new_frame_channel",
+            "FrameSender.clone",
+            "FrameSender.try_send",
+            "FrameSender.drop",
+            "FrameReceiver.receive",
+            "FrameReceiver.close",
+            "FrameReceiver.is_closed",
+            "FrameReceiver.drop"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "play_output",
+      "rust_owner": "impl AudioStack",
+      "source_line": 227,
+      "file": "mediaplayback/audio.v",
+      "symbols": [
+        "OutputJob.play_output",
+        "OutputRenderer.render"
+      ]
+    },
+    {
+      "rust": "capture_input",
+      "rust_owner": "impl AudioStack",
+      "source_line": 312,
+      "file": "mediaplayback/audio.v",
+      "symbols": [
+        "CaptureInputJob.capture_input",
+        "InputRenderer.capture"
+      ]
+    },
+    {
+      "rust": "remote_playback_stats",
+      "rust_owner": "impl AudioStream",
+      "source_line": 429,
+      "file": "mediaplayback/audio.v",
+      "symbols": [
+        "AudioStream.remote_playback_stats"
+      ]
+    },
+    {
+      "rust": "capture_local_video_track",
+      "rust_owner": "free",
+      "source_line": 436,
+      "file": "mediaplayback/video.v",
+      "symbols": [
+        "capture_local_video_track",
+        "LocalVideoCaptureTask.poll",
+        "LocalVideoCaptureTask.poll_inner",
+        "LocalVideoCaptureTask.cancel",
+        "take_native_video_result",
+        "finish_video_capture",
+        "ScreenCaptureCallback.receive"
+      ]
+    },
+    {
+      "rust": "snapshot",
+      "rust_owner": "impl RemoteAudioPlaybackCounters",
+      "source_line": 495,
+      "file": "mediaplayback/types.v",
+      "symbols": [
+        "RemoteAudioPlaybackCounters.snapshot"
+      ]
+    },
+    {
+      "rust": "receive",
+      "rust_owner": "impl AudioMixerSource",
+      "source_line": 507,
+      "file": "mediaplayback/types.v",
+      "symbols": [
+        "AudioMixerSource.receive"
+      ]
+    },
+    {
+      "rust": "ssrc",
+      "rust_owner": "impl libwebrtc::native::audio_mixer::AudioMixerSource for AudioMixerSource",
+      "source_line": 537,
+      "file": "mediaplayback/types.v",
+      "symbols": [
+        "AudioMixerSource.ssrc"
+      ]
+    },
+    {
+      "rust": "preferred_sample_rate",
+      "rust_owner": "impl libwebrtc::native::audio_mixer::AudioMixerSource for AudioMixerSource",
+      "source_line": 541,
+      "file": "mediaplayback/types.v",
+      "symbols": [
+        "AudioMixerSource.preferred_sample_rate"
+      ]
+    },
+    {
+      "rust": "get_audio_frame_with_info",
+      "rust_owner": "impl libwebrtc::native::audio_mixer::AudioMixerSource for AudioMixerSource",
+      "source_line": 545,
+      "file": "mediaplayback/types.v",
+      "symbols": [
+        "AudioMixerSource.get_audio_frame_with_info"
+      ]
+    },
+    {
+      "rust": "play_remote_video_track",
+      "rust_owner": "free",
+      "source_line": 566,
+      "file": "mediaplayback/video.v",
+      "symbols": [
+        "play_remote_video_track",
+        "RemoteVideoStream.poll_next",
+        "RemoteVideoStream.process_video_poll",
+        "RemoteVideoStream.process_video_frame",
+        "discard_video_frame"
+      ]
+    },
+    {
+      "rust": "create_buffer_pool",
+      "rust_owner": "free",
+      "source_line": 605,
+      "file": "mediaplayback/video.v",
+      "symbols": [
+        "create_buffer_pool"
+      ]
+    },
+    {
+      "rust": "video_frame_buffer_from_webrtc",
+      "rust_owner": "free",
+      "source_line": 654,
+      "file": "mediaplayback/video.v",
+      "symbols": [
+        "video_frame_buffer_from_webrtc_macos"
+      ]
+    },
+    {
+      "rust": "video_frame_buffer_from_webrtc",
+      "rust_owner": "free",
+      "source_line": 735,
+      "file": "mediaplayback/video.v",
+      "symbols": [
+        "video_frame_buffer_from_webrtc"
+      ]
+    },
+    {
+      "rust": "video_frame_buffer_to_webrtc",
+      "rust_owner": "free",
+      "source_line": 776,
+      "file": "mediaplayback/video.v",
+      "symbols": [
+        "video_frame_buffer_to_webrtc_macos"
+      ]
+    },
+    {
+      "rust": "video_frame_buffer_to_webrtc",
+      "rust_owner": "free",
+      "source_line": 791,
+      "file": "mediaplayback/video.v",
+      "symbols": [
+        "video_frame_buffer_to_webrtc"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "trait DeviceChangeListenerApi: Stream<Item = ()> + Sized",
+      "source_line": 849,
+      "file": "mediaplayback/devices.v",
+      "symbols": [
+        "new_device_change_listener"
+      ]
+    },
+    {
+      "rust": "property_listener_handler_shim",
+      "rust_owner": "free",
+      "source_line": 875,
+      "file": "mediaplayback/devices.v",
+      "symbols": [
+        "property_listener_handler_shim"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "free",
+      "source_line": 887,
+      "file": "mediaplayback/devices.v",
+      "symbols": [
+        "new_core_audio_device_listener"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "free",
+      "source_line": 988,
+      "file": "mediaplayback/devices.v",
+      "symbols": [
+        "CoreAudioDefaultDeviceChangeListener.drop"
+      ]
+    },
+    {
+      "rust": "poll_next",
+      "rust_owner": "free",
+      "source_line": 1030,
+      "file": "mediaplayback/devices.v",
+      "symbols": [
+        "CoreAudioDefaultDeviceChangeListener.poll_next"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "free",
+      "source_line": 1051,
+      "file": "mediaplayback/devices.v",
+      "symbols": [
+        "new_noop_device_listener"
+      ]
+    },
+    {
+      "rust": "poll_next",
+      "rust_owner": "free",
+      "source_line": 1059,
+      "file": "mediaplayback/devices.v",
+      "symbols": [
+        "NoopOutputDeviceChangelistener.poll_next"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 51,
+      "text": "// AGC2's `adaptive_digital` is what actually levels speech toward a target;"
+    },
+    {
+      "source_line": 52,
+      "text": "// the `gain_controller2.enabled` master switch alone leaves it off, which"
+    },
+    {
+      "source_line": 53,
+      "text": "// historically meant capture was effectively unleveled. Defaults match"
+    },
+    {
+      "source_line": 54,
+      "text": "// what Chrome/Meet ship with -- in particular `max_gain_db = 50` paired"
+    },
+    {
+      "source_line": 55,
+      "text": "// with `max_output_noise_level_dbfs = -50`, which lets the AGC reach"
+    },
+    {
+      "source_line": 56,
+      "text": "// very quiet talkers while the noise-level estimator backs off before"
+    },
+    {
+      "source_line": 57,
+      "text": "// boosting amplifies the noise floor."
+    },
+    {
+      "source_line": 161,
+      "text": "// n.b. this struct's options are always ignored, noise cancellation is provided by apm."
+    },
+    {
+      "source_line": 205,
+      "text": "// TODO(audio): was legacy removed for now"
+    },
+    {
+      "source_line": 272,
+      "text": "// We need to assume output number of channels as otherwise we will"
+    },
+    {
+      "source_line": 273,
+      "text": "// crash in process_reverse_stream otherwise as livekit's audio resampler"
+    },
+    {
+      "source_line": 274,
+      "text": "// does not seem to support non-matching channel counts."
+    },
+    {
+      "source_line": 275,
+      "text": "// NOTE: you can verify this by debug printing buf.len() after this stage."
+    },
+    {
+      "source_line": 276,
+      "text": "// For 2->4 channel upmix, we should see buf.len=1920, buf we get only 960."
+    },
+    {
+      "source_line": 302,
+      "text": "// Block forever to keep the output stream alive"
+    },
+    {
+      "source_line": 401,
+      "text": "// Keep the thread alive and holding onto the `stream`"
+    },
+    {
+      "source_line": 585,
+      "text": "// when the remote stops sharing, we get an 8x8 black image."
+    },
+    {
+      "source_line": 586,
+      "text": "// In a lil bit, the unpublish will come through and close the view,"
+    },
+    {
+      "source_line": 587,
+      "text": "// but until then, don't flash black."
+    },
+    {
+      "source_line": 747,
+      "text": "// Motivation for this unsafe code is to avoid initializing the frame data, since to_argb"
+    },
+    {
+      "source_line": 748,
+      "text": "// will write all bytes anyway."
+    },
+    {
+      "source_line": 764,
+      "text": "// TODO: Unclear why providing argb_image to RgbaImage works properly."
+    },
+    {
+      "source_line": 862,
+      "text": "/// Implementation from: https://github.com/zed-industries/cpal/blob/fd8bc2fd39f1f5fdee5a0690656caff9a26d9d50/src/host/coreaudio/macos/property_listener.rs#L15"
+    },
+    {
+      "source_line": 867,
+      "text": "// Store the device ID to properly remove listeners"
+    },
+    {
+      "source_line": 894,
+      "text": "// Get the current default device ID"
+    },
+    {
+      "source_line": 896,
+      "text": "// Listen for default device changes"
+    },
+    {
+      "source_line": 912,
+      "text": "// Also listen for changes to the device configuration"
+    },
+    {
+      "source_line": 958,
+      "text": "// Listen for format changes on the device"
+    },
+    {
+      "source_line": 990,
+      "text": "// Remove the system-level property listener"
+    },
+    {
+      "source_line": 1006,
+      "text": "// Remove the device-specific property listener if we have a valid device ID"
+    }
+  ],
+  "status": "completed"
+}

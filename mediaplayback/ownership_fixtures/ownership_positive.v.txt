@@ -1,0 +1,18 @@
+module main
+import mediaplayback
+fn release(_ u64) {}
+fn consume(frame mediaplayback.AudioFrame) { assert frame.data.len == 2 }
+fn main() {
+ frame := mediaplayback.AudioFrame{data: [i16(1), 2]}
+ consume(frame.clone())
+ assert frame.samples().len() == 2
+ owner := mediaplayback.native_handle(7, release)
+ second := owner.clone()
+ assert second.id() == owner.lease().id
+ source := mediaplayback.new_audio_mixer_source(1, 200, 1)
+ source.receive(frame)
+ other := source.clone()
+ received := other.get_audio_frame_with_info(200) or { panic('missing') }
+ assert received.data == [i16(1),2]
+ assert source.diagnostics.snapshot().current_queue_depth == 0
+}

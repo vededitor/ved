@@ -1,0 +1,8 @@
+module main
+import mediaplayback
+fn consume(frame mediaplayback.AudioFrame) { assert frame.data.len == 2 }
+fn main() {
+ frame := mediaplayback.AudioFrame{data: [i16(1), 2]}
+ consume(frame)
+ consume(frame) // expected: use of moved value
+}

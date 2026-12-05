@@ -1,0 +1,881 @@
+{
+  "status": "passed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "validator_sha256": "10f63fc7829e4b7afe7b5408d09bcefba29ed966dc357d4244762e0d682dae21",
+  "execution_model": "fresh_execution",
+  "validation_input_fingerprints": {
+    "scripts/validate_top400_after300_batch7.py": "10f63fc7829e4b7afe7b5408d09bcefba29ed966dc357d4244762e0d682dae21",
+    "scripts/audit_top400_after300_batch7.py": "3af37f5cac2be89631a34a9b3bad632f5d3fde432f3e889bb0b2ca83c9a1f7ff",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "docs/breakpointstore_translation.json": "7eb3bc311b0073396136d81a0b7a3bb1b47fab2defc511705298e103a0b0ddca",
+    "docs/channelstore_translation.json": "d99a7266c363a5cd850d62715f99819614cb21d7954367328bcb1555378b12e6",
+    "docs/dapstore_translation.json": "472f84b1521863d373832b3b20e1aae6713be91e4cc2512d7697e47d56b7e3eb",
+    "docs/daptransport_translation.json": "122cd43d2e20a1a9672a41bc49f92a0c2e57623938c7b0570f66fded2666a3af",
+    "docs/dbbuffers_translation.json": "25dbb6248a2b55e84aa0aa9349abbf7792fbdf0763e11100da2fc49244816d2b",
+    "docs/dbchannels_translation.json": "eaea83c8d7aaff7b133f6452157526cfd19f5b24c9afefbe1bc39f66248f6f77",
+    "docs/evalcli_translation.json": "c1261e563a306b201dcbf33a22dd7bf7cbf8826dded9bedf0b898ad080555e1f",
+    "docs/lsplogstore_translation.json": "6e8ce0e34e16475b5d315fc4d8160a7eb4bef92cb83dd950eec4d1cd376e1661",
+    "docs/mediaplayback_translation.json": "0a8dacc28ccc6b65aec3403d3ba511ade52f69c22ffee36ca706ec3188057b22",
+    "docs/userstore_translation.json": "9a2e4765a3785daf4cfecb4836ab7a96005254914f4f5fa2ab1761396d82f168",
+    "examples/top400_after300_batch7/main.v": "b02b6dcb22240b0fe9ecefcd2d85896491ab4cd2f1e9438bba33d8d44ae2611e"
+  },
+  "selection_identity": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 314,
+        "module": "lsplogstore",
+        "source_path": "crates/project/src/lsp_store/log_store.rs",
+        "source_blob": "713dcf7b7a4fe166359fb255cdd118aa30d0596d"
+      },
+      {
+        "rank": 319,
+        "module": "daptransport",
+        "source_path": "crates/dap/src/transport.rs",
+        "source_blob": "31e28f52192bd37377198f6406a0f4a81c010254"
+      },
+      {
+        "rank": 332,
+        "module": "channelstore",
+        "source_path": "crates/channel/src/channel_store.rs",
+        "source_blob": "67903b8f1b261457303e1c6840c906fdf19bc9b7"
+      },
+      {
+        "rank": 333,
+        "module": "userstore",
+        "source_path": "crates/client/src/user.rs",
+        "source_blob": "727fd57c9ba3c7fe80340a5944b5daa6b45c8318"
+      },
+      {
+        "rank": 342,
+        "module": "mediaplayback",
+        "source_path": "crates/livekit_client/src/livekit_client/playback.rs",
+        "source_blob": "9fe89fed4540bdb2ed28ba2b8dc5f08227a6c53c"
+      },
+      {
+        "rank": 368,
+        "module": "dbchannels",
+        "source_path": "crates/collab/src/db/queries/channels.rs",
+        "source_blob": "d54b4f6df1b73c945d5f65bc23580471694d88cf"
+      },
+      {
+        "rank": 378,
+        "module": "breakpointstore",
+        "source_path": "crates/project/src/debugger/breakpoint_store.rs",
+        "source_blob": "037e7a970ee374093d3937a3d5009510a946407e"
+      },
+      {
+        "rank": 380,
+        "module": "dbbuffers",
+        "source_path": "crates/collab/src/db/queries/buffers.rs",
+        "source_blob": "616f0c5d25ae10b8d0e7c5782138a6046fbab6d8"
+      },
+      {
+        "rank": 381,
+        "module": "dapstore",
+        "source_path": "crates/project/src/debugger/dap_store.rs",
+        "source_blob": "effc4ad317ab6bfa1200d232802bc73f51881e99"
+      },
+      {
+        "rank": 388,
+        "module": "evalcli",
+        "source_path": "crates/eval_cli/src/main.rs",
+        "source_blob": "9cf31605132a2143d997d1486021957bea5d351d"
+      }
+    ]
+  },
+  "compiler": {
+    "version": "V 0.5.3 a680a30",
+    "launcher_version": "V 0.5.3 a680a30",
+    "revision": "a680a306a558db22a8263a05a618a10e111d3f69",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "executable_sha256": "75634fcf27725b389f3d4268c876f22fbfdc8c308f4bdb38bc890341d539e572",
+    "ownership_executable_sha256": "75634fcf27725b389f3d4268c876f22fbfdc8c308f4bdb38bc890341d539e572"
+  },
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "source_audit": {
+    "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "modules": [
+      {
+        "rank": 314,
+        "module": "lsplogstore",
+        "source_path": "crates/project/src/lsp_store/log_store.rs",
+        "source_blob": "713dcf7b7a4fe166359fb255cdd118aa30d0596d",
+        "production_functions": 49,
+        "production_comment_tokens": 12,
+        "passed": true
+      },
+      {
+        "rank": 319,
+        "module": "daptransport",
+        "source_path": "crates/dap/src/transport.rs",
+        "source_blob": "31e28f52192bd37377198f6406a0f4a81c010254",
+        "production_functions": 39,
+        "production_comment_tokens": 8,
+        "passed": true
+      },
+      {
+        "rank": 332,
+        "module": "channelstore",
+        "source_path": "crates/channel/src/channel_store.rs",
+        "source_blob": "67903b8f1b261457303e1c6840c906fdf19bc9b7",
+        "production_functions": 57,
+        "production_comment_tokens": 24,
+        "passed": true
+      },
+      {
+        "rank": 333,
+        "module": "userstore",
+        "source_path": "crates/client/src/user.rs",
+        "source_blob": "727fd57c9ba3c7fe80340a5944b5daa6b45c8318",
+        "production_functions": 55,
+        "production_comment_tokens": 23,
+        "passed": true
+      },
+      {
+        "rank": 342,
+        "module": "mediaplayback",
+        "source_path": "crates/livekit_client/src/livekit_client/playback.rs",
+        "source_blob": "9fe89fed4540bdb2ed28ba2b8dc5f08227a6c53c",
+        "production_functions": 26,
+        "production_comment_tokens": 30,
+        "passed": true
+      },
+      {
+        "rank": 368,
+        "module": "dbchannels",
+        "source_path": "crates/collab/src/db/queries/channels.rs",
+        "source_blob": "d54b4f6df1b73c945d5f65bc23580471694d88cf",
+        "production_functions": 25,
+        "production_comment_tokens": 30,
+        "passed": true
+      },
+      {
+        "rank": 378,
+        "module": "breakpointstore",
+        "source_path": "crates/project/src/debugger/breakpoint_store.rs",
+        "source_blob": "037e7a970ee374093d3937a3d5009510a946407e",
+        "production_functions": 38,
+        "production_comment_tokens": 14,
+        "passed": true
+      },
+      {
+        "rank": 380,
+        "module": "dbbuffers",
+        "source_path": "crates/collab/src/db/queries/buffers.rs",
+        "source_blob": "616f0c5d25ae10b8d0e7c5782138a6046fbab6d8",
+        "production_functions": 25,
+        "production_comment_tokens": 20,
+        "passed": true
+      },
+      {
+        "rank": 381,
+        "module": "dapstore",
+        "source_path": "crates/project/src/debugger/dap_store.rs",
+        "source_blob": "effc4ad317ab6bfa1200d232802bc73f51881e99",
+        "production_functions": 42,
+        "production_comment_tokens": 8,
+        "passed": true
+      },
+      {
+        "rank": 388,
+        "module": "evalcli",
+        "source_path": "crates/eval_cli/src/main.rs",
+        "source_blob": "9cf31605132a2143d997d1486021957bea5d351d",
+        "production_functions": 18,
+        "production_comment_tokens": 86,
+        "passed": true
+      }
+    ],
+    "production_functions": 374,
+    "production_comment_tokens": 255,
+    "passed": true
+  },
+  "modules": [
+    {
+      "rank": 314,
+      "module": "lsplogstore",
+      "source_path": "crates/project/src/lsp_store/log_store.rs",
+      "source_blob": "713dcf7b7a4fe166359fb255cdd118aa30d0596d",
+      "production_functions": 49,
+      "production_comment_tokens": 12,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "lsplogstore/lsplogstore_test.v",
+          "behavior_groups": 12,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "lsplogstore/ownership_fixtures/key_move.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch7/lsplogstore_key_move.v:8:15: error: use of moved value: `key`; move occurs because `key` has type `lsplogstore.LanguageServerLogKey`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "lsplogstore/ownership_fixtures/message_move.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/lsplogstore_message_move.v:7:10: error: use of moved value: `message.message`; move occurs because `message.message` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "lsplogstore/ownership_fixtures/native_escape.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch7/lsplogstore_native_escape.v:6:9: error: cannot return a reference to local storage `owner`",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "lsplogstore/ownership_fixtures/positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 12
+    },
+    {
+      "rank": 319,
+      "module": "daptransport",
+      "source_path": "crates/dap/src/transport.rs",
+      "source_blob": "31e28f52192bd37377198f6406a0f4a81c010254",
+      "production_functions": 39,
+      "production_comment_tokens": 8,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "daptransport/transport_test.v",
+          "behavior_groups": 16,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "daptransport/ownership_fixtures/borrow.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/daptransport_borrow.v:7:7: error: cannot move `value` because it is borrowed by `view`",
+          "passed": true
+        },
+        {
+          "fixture": "daptransport/ownership_fixtures/escape.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch7/daptransport_escape.v:6:9: error: cannot return a reference to local storage `owner`",
+          "passed": true
+        },
+        {
+          "fixture": "daptransport/ownership_fixtures/move.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/daptransport_move.v:7:10: error: use of moved value: `value.event`; move occurs because `value.event` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "daptransport/ownership_fixtures/positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 16
+    },
+    {
+      "rank": 332,
+      "module": "channelstore",
+      "source_path": "crates/channel/src/channel_store.rs",
+      "source_blob": "67903b8f1b261457303e1c6840c906fdf19bc9b7",
+      "production_functions": 57,
+      "production_comment_tokens": 24,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "channelstore/store_test.v",
+          "behavior_groups": 17,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "channelstore/ownership_fixtures/channel_borrow.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/channelstore_channel_borrow.v:7:10: error: cannot move `channel.name` because `channel` is borrowed by `borrowed`",
+          "passed": true
+        },
+        {
+          "fixture": "channelstore/ownership_fixtures/channel_move.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/channelstore_channel_move.v:7:10: error: use of moved value: `channel`; move occurs because `channel` has type `channelstore.Channel`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "channelstore/ownership_fixtures/request_move.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/channelstore_request_move.v:7:10: error: use of moved value: `request`; move occurs because `request` has type `channelstore.Request`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {
+        "dbbuffers": {
+          "dbbuffers/buffers.v": "e6d92dd3028495bf9b9cbe40e26a7ad9c082ee2c876aac47fee1e8250aadd15c",
+          "dbbuffers/buffers_test.v": "3f767363ad67650b3dd28ff8511574f2bc62ebd48731fba246aed6d39f965749",
+          "dbbuffers/collaborators.v": "37fa8b8e1fd92c53fb8d68cda1ef8c3e37a69002d138cf2482e0d5a0875409b0",
+          "dbbuffers/operations.v": "45ef60342d04b8b320a61fcf3437c7fb3fd4fbc5b0226a217a345822e0974491",
+          "dbbuffers/ownership_fixtures/operation_borrow.v.txt": "0b09dc64c2a40f54616ea1768b1e1ced1eb612126e21be9c580817cd302c5161",
+          "dbbuffers/ownership_fixtures/operation_move.v.txt": "5cd6571d13abc7b711fda414a6c5cf9f4a6c3db6154d4ec27effb8fed6e17d00",
+          "dbbuffers/ownership_fixtures/ownership_positive.v.txt": "4db495420979c85c934b3c3230fd1a1bab633bb315988f33dfdcbba5ef133439",
+          "dbbuffers/ownership_fixtures/work_move.v.txt": "a3c0dc11f133620d437c6f237ad879434f0af4c9471edfa9d82b6ec7a7e9ef18",
+          "dbbuffers/types.v": "d83e2044e1304e935eb559fc29b7a8d67576ee3fbea47d958661ace8ef0742f5",
+          "dbbuffers/work.v": "ac3fc78e45975df4b86c34edf0de98b3f6b015ea8b578323f3521b72dc3993ca"
+        },
+        "dbchannels": {
+          "dbchannels/channels.v": "94a13b981ad978e3152c56e82c46e3fea2ab42fb002949c9b0f7cb249c8ad14a",
+          "dbchannels/channels_test.v": "745e27d9d8419b5abf99a1910b5a93b8944ec5d10532c6408095d74812355b7d",
+          "dbchannels/ownership_fixtures/channel_borrow.v.txt": "97e278461bf4f601e8e3141df1a6bfacc1cffa20611b0a0fe32dce04be93271b",
+          "dbchannels/ownership_fixtures/ownership_positive.v.txt": "c3dfefb77b04d1c54867196fa305e295b32e605d77077dc0a261434b5ad110e9",
+          "dbchannels/ownership_fixtures/query_move.v.txt": "89ae94fbe0a30544f7ff5dceb57e34a9a85bfa23988f46d7fef527006f2b71a2",
+          "dbchannels/ownership_fixtures/transaction_move.v.txt": "910c27bab4dedd2b25b37ba81a6b219cf53c83136d8a24bbbd1dd628f701ba3b",
+          "dbchannels/queries.v": "f454d67b89cb002c2fed76bd43de3d6b41e4fa3f4cbd856b759ca15a075f815e",
+          "dbchannels/source_comments.v": "fb4e519abfda2933a0732ecac275836c58dcf2f0e6c5adab7d6585c5848cf912",
+          "dbchannels/types.v": "93229e9f82e12e64ecd84ba75a79700ae1e332bbbc2a06444a6001eb47963e41",
+          "dbchannels/work.v": "fcd7e527e079ab635e0b8097bd91f2a8802faface1456075588034e1c588dbd6"
+        }
+      },
+      "ownership_positive_controls": [
+        {
+          "fixture": "channelstore/ownership_fixtures/ownership_positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 17
+    },
+    {
+      "rank": 333,
+      "module": "userstore",
+      "source_path": "crates/client/src/user.rs",
+      "source_blob": "727fd57c9ba3c7fe80340a5944b5daa6b45c8318",
+      "production_functions": 55,
+      "production_comment_tokens": 23,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "userstore/userstore_test.v",
+          "behavior_groups": 12,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "userstore/ownership_fixtures/contact_move.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/userstore_contact_move.v:7:10: error: use of moved value: `contact`; move occurs because `contact` has type `userstore.ContactRef`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "userstore/ownership_fixtures/user_escape.v.txt",
+          "line": 5,
+          "diagnostic": "build/top400_after300_batch7/userstore_user_escape.v:5:9: error: cannot return a reference to local storage `user`",
+          "passed": true
+        },
+        {
+          "fixture": "userstore/ownership_fixtures/user_move.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch7/userstore_user_move.v:6:15: error: use of moved value: `user`; move occurs because `user` has type `userstore.UserRef`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {
+        "lsplogstore": {
+          "lsplogstore/callbacks.v": "22b55574db4c3488a3c9f8fd47251c3c5de2ef269afce4d83b59495437407e10",
+          "lsplogstore/lsplogstore_test.v": "c1339e051f56bb289b7d9a6f15f26b067f4f38f2387ab80b2c758bd754db759f",
+          "lsplogstore/ownership_fixtures/key_move.v.txt": "f7a67afe33b8f9adff1f1a75d41806389a06ceb8ea1544e8514ae70e205eee76",
+          "lsplogstore/ownership_fixtures/message_move.v.txt": "09e0fbbb91e2907005407586767e8e908fba85fccedcd1f8221a9d5495053b89",
+          "lsplogstore/ownership_fixtures/native_escape.v.txt": "47f61429b7ab6542b63a9f53a92cdbbd6479a9dddcd0e0512593df5cf6e898ca",
+          "lsplogstore/ownership_fixtures/positive.v.txt": "9717791a2f1807130982e06d51fb49c8362a3374998eb2a3535eb343f163600f",
+          "lsplogstore/rpc.v": "a6fdc40c5d388dd22f46c2ede7bdd84b5d591d1c074c38406d4df884f43f984a",
+          "lsplogstore/store.v": "6b721995e23ea38d17cf65c06cc599e8323b526c79e3d930f47d866f571ae0da",
+          "lsplogstore/types.v": "8937cf7e720ffb6181b6fef54524d295b4dabd55b46dc4f3fc61a2fe3b37ae15"
+        }
+      },
+      "ownership_positive_controls": [
+        {
+          "fixture": "userstore/ownership_fixtures/positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 12
+    },
+    {
+      "rank": 342,
+      "module": "mediaplayback",
+      "source_path": "crates/livekit_client/src/livekit_client/playback.rs",
+      "source_blob": "9fe89fed4540bdb2ed28ba2b8dc5f08227a6c53c",
+      "production_functions": 26,
+      "production_comment_tokens": 30,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "mediaplayback/playback_test.v",
+          "behavior_groups": 29,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        },
+        {
+          "file": "mediaplayback/video_async_test.v",
+          "behavior_groups": 4,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        },
+        {
+          "file": "mediaplayback/video_stream_test.v",
+          "behavior_groups": 4,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "mediaplayback/ownership_fixtures/frame_move.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/mediaplayback_frame_move.v:7:10: error: use of moved value: `frame`; move occurs because `frame` has type `mediaplayback.AudioFrame`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "mediaplayback/ownership_fixtures/native_escape.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch7/mediaplayback_native_escape.v:6:9: error: cannot return a reference to local storage `handle`",
+          "passed": true
+        },
+        {
+          "fixture": "mediaplayback/ownership_fixtures/samples_escape.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch7/mediaplayback_samples_escape.v:6:9: error: cannot return a reference to local storage `view`",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "mediaplayback/ownership_fixtures/ownership_positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 37
+    },
+    {
+      "rank": 368,
+      "module": "dbchannels",
+      "source_path": "crates/collab/src/db/queries/channels.rs",
+      "source_blob": "d54b4f6df1b73c945d5f65bc23580471694d88cf",
+      "production_functions": 25,
+      "production_comment_tokens": 30,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "dbchannels/channels_test.v",
+          "behavior_groups": 16,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "dbchannels/ownership_fixtures/channel_borrow.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/dbchannels_channel_borrow.v:7:10: error: cannot move `channel.name` because `channel` is borrowed by `borrowed`",
+          "passed": true
+        },
+        {
+          "fixture": "dbchannels/ownership_fixtures/query_move.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/dbchannels_query_move.v:7:10: error: use of moved value: `query`; move occurs because `query` has type `dbchannels.Query`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "dbchannels/ownership_fixtures/transaction_move.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/dbchannels_transaction_move.v:7:10: error: use of moved value: `tx`; move occurs because `tx` has type `dbchannels.Transaction`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "dbchannels/ownership_fixtures/ownership_positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 16
+    },
+    {
+      "rank": 378,
+      "module": "breakpointstore",
+      "source_path": "crates/project/src/debugger/breakpoint_store.rs",
+      "source_blob": "037e7a970ee374093d3937a3d5009510a946407e",
+      "production_functions": 38,
+      "production_comment_tokens": 14,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "breakpointstore/store_test.v",
+          "behavior_groups": 14,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "breakpointstore/ownership_fixtures/borrow.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch7/breakpointstore_borrow.v:8:7: error: cannot move `value` because it is borrowed by `view`",
+          "passed": true
+        },
+        {
+          "fixture": "breakpointstore/ownership_fixtures/escape.v.txt",
+          "line": 5,
+          "diagnostic": "build/top400_after300_batch7/breakpointstore_escape.v:5:9: error: cannot return a reference to local storage `owner`",
+          "passed": true
+        },
+        {
+          "fixture": "breakpointstore/ownership_fixtures/move.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch7/breakpointstore_move.v:8:10: error: use of moved value: `value`; move occurs because `value` has type `breakpointstore.Breakpoint`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "breakpointstore/ownership_fixtures/positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 14
+    },
+    {
+      "rank": 380,
+      "module": "dbbuffers",
+      "source_path": "crates/collab/src/db/queries/buffers.rs",
+      "source_blob": "616f0c5d25ae10b8d0e7c5782138a6046fbab6d8",
+      "production_functions": 25,
+      "production_comment_tokens": 20,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "dbbuffers/buffers_test.v",
+          "behavior_groups": 15,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "dbbuffers/ownership_fixtures/operation_borrow.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/dbbuffers_operation_borrow.v:7:10: error: cannot move `operation.new_text[0]` because `operation` is borrowed by `borrowed`",
+          "passed": true
+        },
+        {
+          "fixture": "dbbuffers/ownership_fixtures/operation_move.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/dbbuffers_operation_move.v:7:10: error: use of moved value: `operation`; move occurs because `operation` has type `dbbuffers.Operation`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "dbbuffers/ownership_fixtures/work_move.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/dbbuffers_work_move.v:7:10: error: use of moved value: `work`; move occurs because `work` has type `dbbuffers.Work`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {
+        "dbchannels": {
+          "dbchannels/channels.v": "94a13b981ad978e3152c56e82c46e3fea2ab42fb002949c9b0f7cb249c8ad14a",
+          "dbchannels/channels_test.v": "745e27d9d8419b5abf99a1910b5a93b8944ec5d10532c6408095d74812355b7d",
+          "dbchannels/ownership_fixtures/channel_borrow.v.txt": "97e278461bf4f601e8e3141df1a6bfacc1cffa20611b0a0fe32dce04be93271b",
+          "dbchannels/ownership_fixtures/ownership_positive.v.txt": "c3dfefb77b04d1c54867196fa305e295b32e605d77077dc0a261434b5ad110e9",
+          "dbchannels/ownership_fixtures/query_move.v.txt": "89ae94fbe0a30544f7ff5dceb57e34a9a85bfa23988f46d7fef527006f2b71a2",
+          "dbchannels/ownership_fixtures/transaction_move.v.txt": "910c27bab4dedd2b25b37ba81a6b219cf53c83136d8a24bbbd1dd628f701ba3b",
+          "dbchannels/queries.v": "f454d67b89cb002c2fed76bd43de3d6b41e4fa3f4cbd856b759ca15a075f815e",
+          "dbchannels/source_comments.v": "fb4e519abfda2933a0732ecac275836c58dcf2f0e6c5adab7d6585c5848cf912",
+          "dbchannels/types.v": "93229e9f82e12e64ecd84ba75a79700ae1e332bbbc2a06444a6001eb47963e41",
+          "dbchannels/work.v": "fcd7e527e079ab635e0b8097bd91f2a8802faface1456075588034e1c588dbd6"
+        }
+      },
+      "ownership_positive_controls": [
+        {
+          "fixture": "dbbuffers/ownership_fixtures/ownership_positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 15
+    },
+    {
+      "rank": 381,
+      "module": "dapstore",
+      "source_path": "crates/project/src/debugger/dap_store.rs",
+      "source_blob": "effc4ad317ab6bfa1200d232802bc73f51881e99",
+      "production_functions": 42,
+      "production_comment_tokens": 8,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "dapstore/store_test.v",
+          "behavior_groups": 17,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "dapstore/ownership_fixtures/borrow.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/dapstore_borrow.v:7:7: error: cannot move `value` because it is borrowed by `view`",
+          "passed": true
+        },
+        {
+          "fixture": "dapstore/ownership_fixtures/escape.v.txt",
+          "line": 5,
+          "diagnostic": "build/top400_after300_batch7/dapstore_escape.v:5:9: error: cannot return a reference to local storage `owner`",
+          "passed": true
+        },
+        {
+          "fixture": "dapstore/ownership_fixtures/move.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/dapstore_move.v:7:10: error: use of moved value: `value.adapter`; move occurs because `value.adapter` has type `string`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {},
+      "ownership_positive_controls": [
+        {
+          "fixture": "dapstore/ownership_fixtures/positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 17
+    },
+    {
+      "rank": 388,
+      "module": "evalcli",
+      "source_path": "crates/eval_cli/src/main.rs",
+      "source_blob": "9cf31605132a2143d997d1486021957bea5d351d",
+      "production_functions": 18,
+      "production_comment_tokens": 86,
+      "passed": true,
+      "production_compile": "passed",
+      "tests": [
+        {
+          "file": "evalcli/evalcli_test.v",
+          "behavior_groups": 14,
+          "compile": "passed",
+          "run": "passed",
+          "asan_ubsan": "passed"
+        }
+      ],
+      "ownership_rejections": [
+        {
+          "fixture": "evalcli/ownership_fixtures/model_escape.v.txt",
+          "line": 7,
+          "diagnostic": "build/top400_after300_batch7/evalcli_model_escape.v:7:9: error: cannot return a reference to local storage `model`",
+          "passed": true
+        },
+        {
+          "fixture": "evalcli/ownership_fixtures/model_move.v.txt",
+          "line": 8,
+          "diagnostic": "build/top400_after300_batch7/evalcli_model_move.v:8:15: error: use of moved value: `model`; move occurs because `model` has type `evalcli.Model`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+          "passed": true
+        },
+        {
+          "fixture": "evalcli/ownership_fixtures/termination_move.v.txt",
+          "line": 6,
+          "diagnostic": "build/top400_after300_batch7/evalcli_termination_move.v:6:2: error: use of moved value: `termination`; move occurs because `termination` has type `evalcli.Termination`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+          "passed": true
+        }
+      ],
+      "local_dependency_fingerprints": {
+        "lsplogstore": {
+          "lsplogstore/callbacks.v": "22b55574db4c3488a3c9f8fd47251c3c5de2ef269afce4d83b59495437407e10",
+          "lsplogstore/lsplogstore_test.v": "c1339e051f56bb289b7d9a6f15f26b067f4f38f2387ab80b2c758bd754db759f",
+          "lsplogstore/ownership_fixtures/key_move.v.txt": "f7a67afe33b8f9adff1f1a75d41806389a06ceb8ea1544e8514ae70e205eee76",
+          "lsplogstore/ownership_fixtures/message_move.v.txt": "09e0fbbb91e2907005407586767e8e908fba85fccedcd1f8221a9d5495053b89",
+          "lsplogstore/ownership_fixtures/native_escape.v.txt": "47f61429b7ab6542b63a9f53a92cdbbd6479a9dddcd0e0512593df5cf6e898ca",
+          "lsplogstore/ownership_fixtures/positive.v.txt": "9717791a2f1807130982e06d51fb49c8362a3374998eb2a3535eb343f163600f",
+          "lsplogstore/rpc.v": "a6fdc40c5d388dd22f46c2ede7bdd84b5d591d1c074c38406d4df884f43f984a",
+          "lsplogstore/store.v": "6b721995e23ea38d17cf65c06cc599e8323b526c79e3d930f47d866f571ae0da",
+          "lsplogstore/types.v": "8937cf7e720ffb6181b6fef54524d295b4dabd55b46dc4f3fc61a2fe3b37ae15"
+        }
+      },
+      "ownership_positive_controls": [
+        {
+          "fixture": "evalcli/ownership_fixtures/positive.v.txt",
+          "passed": true
+        }
+      ],
+      "behavior_groups": 14
+    }
+  ],
+  "fingerprints": {
+    "lsplogstore/callbacks.v": "22b55574db4c3488a3c9f8fd47251c3c5de2ef269afce4d83b59495437407e10",
+    "lsplogstore/lsplogstore_test.v": "c1339e051f56bb289b7d9a6f15f26b067f4f38f2387ab80b2c758bd754db759f",
+    "lsplogstore/ownership_fixtures/key_move.v.txt": "f7a67afe33b8f9adff1f1a75d41806389a06ceb8ea1544e8514ae70e205eee76",
+    "lsplogstore/ownership_fixtures/message_move.v.txt": "09e0fbbb91e2907005407586767e8e908fba85fccedcd1f8221a9d5495053b89",
+    "lsplogstore/ownership_fixtures/native_escape.v.txt": "47f61429b7ab6542b63a9f53a92cdbbd6479a9dddcd0e0512593df5cf6e898ca",
+    "lsplogstore/ownership_fixtures/positive.v.txt": "9717791a2f1807130982e06d51fb49c8362a3374998eb2a3535eb343f163600f",
+    "lsplogstore/rpc.v": "a6fdc40c5d388dd22f46c2ede7bdd84b5d591d1c074c38406d4df884f43f984a",
+    "lsplogstore/store.v": "6b721995e23ea38d17cf65c06cc599e8323b526c79e3d930f47d866f571ae0da",
+    "lsplogstore/types.v": "8937cf7e720ffb6181b6fef54524d295b4dabd55b46dc4f3fc61a2fe3b37ae15",
+    "daptransport/ownership_fixtures/borrow.v.txt": "7706b905f9e059ae22f7b20f7d7de91a2633f8626c36ab78c26b8ccdbee9c090",
+    "daptransport/ownership_fixtures/escape.v.txt": "ca8745151bf58c29c95a851f32e01802c6c83f49ef46fed38bb7176368880f32",
+    "daptransport/ownership_fixtures/move.v.txt": "45e64fc8d5fce0e588fa3353058eb341a4ecd75af9a2e14dbd74e890cbff424e",
+    "daptransport/ownership_fixtures/positive.v.txt": "172f77271ba9cad5882e9f1bc6330c02ab614be524180d7a676cf661c403abe2",
+    "daptransport/protocol.v": "228148e4fbe1c92d8298972e25184673a75b776284de85490a6eeab84c37a715",
+    "daptransport/transport.v": "eb1ed83ed0dae86575addedaa03d1626e7aa2215f6197ebcec1df7848c3f89bb",
+    "daptransport/transport_test.v": "2d63cb17bd108ed1532728f2924ba9392f814fba836af4c1ada6d69c84604619",
+    "daptransport/types.v": "fd9a13d9bc9e6bfd9b0eb31db35f5c0b836ef229fbb76b55ebd5c8488e2a25a0",
+    "channelstore/actions.v": "3448f79f43fcfe419dddbe0844c69e9f94a806be68021a6513bd34a3af101eb1",
+    "channelstore/buffers.v": "38357b9c5e5ce923f4a408a5f8f148c9cdc2577c13b901d8577bed570b901fd5",
+    "channelstore/core.v": "091343495d2a64ed87d8888802240a618d383cee11b75fc535260f16024485b6",
+    "channelstore/ownership_fixtures/channel_borrow.v.txt": "8855ae261d7d375d112fddab7705888cd5c8dcaaa84b4dc919f815975b822352",
+    "channelstore/ownership_fixtures/channel_move.v.txt": "57a1b871cc2b49cec4ad54b760934416e06957b90b6a693b8788607e62680747",
+    "channelstore/ownership_fixtures/ownership_positive.v.txt": "54d0e47c522187ee0e8d941096c28448561b52242c5a3067a7896dbec02b39e5",
+    "channelstore/ownership_fixtures/request_move.v.txt": "ea9c4a3bc4fcaa3b138ef816e5cf83aa1344969543a6fbf8084b771a368aa18a",
+    "channelstore/store_test.v": "1c6b0830add66e203300c315ebd4ce4f92a14dcfaf771f45d7396495f7dc5cd5",
+    "channelstore/types.v": "d7ac7b86e730435750514f9de5a58480ea43efa93e6c7ae44bc8e76b142e8a44",
+    "channelstore/unicode.v": "378428f69273f62e63c59c714c30f2cf09a5f49e4d6cf4e7c0f5f8822d606362",
+    "channelstore/updates.v": "182aa85aa826ac796477af6330a91a98c7ff33efb45a3d8dc9495e8cd969da82",
+    "userstore/ownership_fixtures/contact_move.v.txt": "3dea73f0cece74144dae34c813f38611d799fd1685bd9c5545fe53d96f9a0522",
+    "userstore/ownership_fixtures/positive.v.txt": "2f048a6dfb922583c75b97efb328d5017b65eaae6f3d71c903ca7aebecf0ea3a",
+    "userstore/ownership_fixtures/user_escape.v.txt": "8b253b6a6713bc9cd93b3625f5c4cdb6ceae0be0f6a50faaec2e31b29b60a16e",
+    "userstore/ownership_fixtures/user_move.v.txt": "ddfb6eeb61904ce806ed717a32db4f622ce7de5babeb66a4d125d408e4b6eb58",
+    "userstore/store.v": "417a3e25f7c47aebe812e3d843083e2736851e15a6d51cd5c872839581cbde2c",
+    "userstore/tasks.v": "c7b59ea3f5f74318e006cd84a239db0c61a47389c3f22945fae0b59ea1e4c056",
+    "userstore/types.v": "04230fbf1d97c35bb8566a6dcc6f6d622f813aaab2beaec687abd71d04084d8d",
+    "userstore/userstore_test.v": "889021d83a8c682fbd2bdcfe721f879601958d25d6743d696d997fc357ff255b",
+    "mediaplayback/audio.v": "13dd8c3fd2cd8745cceedb9ad380779d3319f78c3c57d26544f45c37d20f46c1",
+    "mediaplayback/devices.v": "bb5123dd4bfea3c2a518c3ccf4a26083920558777a067d9e65d8a449418d49a7",
+    "mediaplayback/ownership_fixtures/frame_move.v.txt": "739e82de834c88236fb2e263db522713e47bbcf5204491b19107962bab14c4c6",
+    "mediaplayback/ownership_fixtures/native_escape.v.txt": "01ae268fb7b73be8c7b4ac310dcb9bf2c6cc94e9bf130db055bbf1093a2cbe98",
+    "mediaplayback/ownership_fixtures/ownership_positive.v.txt": "51e68a47d4e06b223eaf3e38c1ef8d45fcddb533d24ec6d8428b1447f2561514",
+    "mediaplayback/ownership_fixtures/samples_escape.v.txt": "f003fcfc5cad67505d122b5c591b2a217610c979936baf4211a9399ec65f8fdf",
+    "mediaplayback/playback_test.v": "b5554e68d83d799439a759cd4ce52eeec633175556ae546c0876978f28c7fb91",
+    "mediaplayback/types.v": "a344a9babd3b0e9bc2df5f9218654d25a53dabce7e74fee23e272784b550ac03",
+    "mediaplayback/video.v": "96b193d2285454f097c2240c2a7314e49b06b77bcd7a0adc8780d3f0bca55e76",
+    "mediaplayback/video_async_test.v": "a99bdd734b776301cb8b1f4786412950dc55c67facfe0e9557ff60d73cfde0a3",
+    "mediaplayback/video_stream_test.v": "a645b88b0b6c00f80fa4e41e8a66a2c66678520ca273438779c99f6094cf3213",
+    "dbchannels/channels.v": "94a13b981ad978e3152c56e82c46e3fea2ab42fb002949c9b0f7cb249c8ad14a",
+    "dbchannels/channels_test.v": "745e27d9d8419b5abf99a1910b5a93b8944ec5d10532c6408095d74812355b7d",
+    "dbchannels/ownership_fixtures/channel_borrow.v.txt": "97e278461bf4f601e8e3141df1a6bfacc1cffa20611b0a0fe32dce04be93271b",
+    "dbchannels/ownership_fixtures/ownership_positive.v.txt": "c3dfefb77b04d1c54867196fa305e295b32e605d77077dc0a261434b5ad110e9",
+    "dbchannels/ownership_fixtures/query_move.v.txt": "89ae94fbe0a30544f7ff5dceb57e34a9a85bfa23988f46d7fef527006f2b71a2",
+    "dbchannels/ownership_fixtures/transaction_move.v.txt": "910c27bab4dedd2b25b37ba81a6b219cf53c83136d8a24bbbd1dd628f701ba3b",
+    "dbchannels/queries.v": "f454d67b89cb002c2fed76bd43de3d6b41e4fa3f4cbd856b759ca15a075f815e",
+    "dbchannels/source_comments.v": "fb4e519abfda2933a0732ecac275836c58dcf2f0e6c5adab7d6585c5848cf912",
+    "dbchannels/types.v": "93229e9f82e12e64ecd84ba75a79700ae1e332bbbc2a06444a6001eb47963e41",
+    "dbchannels/work.v": "fcd7e527e079ab635e0b8097bd91f2a8802faface1456075588034e1c588dbd6",
+    "breakpointstore/ownership_fixtures/borrow.v.txt": "5aee644ff426613577af3b108b3d4b7d4fc69a66d83adeb68220ffecb127c8c1",
+    "breakpointstore/ownership_fixtures/escape.v.txt": "e1e043ef63085d93274341262bd3561467c0327565d2c5060de8080d7f945b62",
+    "breakpointstore/ownership_fixtures/move.v.txt": "da9cdcbe48645f7088fd2b57c59921f9573c522d23b6bf7d546202d6a8f85e33",
+    "breakpointstore/ownership_fixtures/positive.v.txt": "dbc658a6cf68b5c1b7ca56527f5beefd8f0018922de53b1cd2c2ceb1ca9ad61f",
+    "breakpointstore/store.v": "2c9c8062a2ca8f541068297b47feabc5620927d1e21115aa37d3b722e8b3ea98",
+    "breakpointstore/store_test.v": "eac5aebd40c88eed485eaff7633d255594e8c740aa42bc3ab1c947dbe2c5fdd5",
+    "breakpointstore/tasks.v": "ff7cbaf611ba0f4fc952d9b7c44ab35c1a3a155b627588d5e41b2ca413544df4",
+    "breakpointstore/types.v": "639d5381999c257348fd025d16cbdaf212726c75bc07b7a88e4a55c1814def19",
+    "dbbuffers/buffers.v": "e6d92dd3028495bf9b9cbe40e26a7ad9c082ee2c876aac47fee1e8250aadd15c",
+    "dbbuffers/buffers_test.v": "3f767363ad67650b3dd28ff8511574f2bc62ebd48731fba246aed6d39f965749",
+    "dbbuffers/collaborators.v": "37fa8b8e1fd92c53fb8d68cda1ef8c3e37a69002d138cf2482e0d5a0875409b0",
+    "dbbuffers/operations.v": "45ef60342d04b8b320a61fcf3437c7fb3fd4fbc5b0226a217a345822e0974491",
+    "dbbuffers/ownership_fixtures/operation_borrow.v.txt": "0b09dc64c2a40f54616ea1768b1e1ced1eb612126e21be9c580817cd302c5161",
+    "dbbuffers/ownership_fixtures/operation_move.v.txt": "5cd6571d13abc7b711fda414a6c5cf9f4a6c3db6154d4ec27effb8fed6e17d00",
+    "dbbuffers/ownership_fixtures/ownership_positive.v.txt": "4db495420979c85c934b3c3230fd1a1bab633bb315988f33dfdcbba5ef133439",
+    "dbbuffers/ownership_fixtures/work_move.v.txt": "a3c0dc11f133620d437c6f237ad879434f0af4c9471edfa9d82b6ec7a7e9ef18",
+    "dbbuffers/types.v": "d83e2044e1304e935eb559fc29b7a8d67576ee3fbea47d958661ace8ef0742f5",
+    "dbbuffers/work.v": "ac3fc78e45975df4b86c34edf0de98b3f6b015ea8b578323f3521b72dc3993ca",
+    "dapstore/delegate.v": "a768a0ff062e7a85b694187897049a160754e727fd48e7e81359f9c47205644e",
+    "dapstore/ownership_fixtures/borrow.v.txt": "6e390e5e490670ffb395720462ccbff717af2ae17238dcc59f9cee846f065d3e",
+    "dapstore/ownership_fixtures/escape.v.txt": "785acd98945327e57d053c4400997bd450ece983ddb4eab4d611296d66b00373",
+    "dapstore/ownership_fixtures/move.v.txt": "e97915a9c888c733ab2b5a2dc1e3c0a3862cc7bf0038bc4624761bb19e5943ee",
+    "dapstore/ownership_fixtures/positive.v.txt": "9aa6ed5bfd3e334b7b8410d357189d381789b618c8907f3039b4466caaf1bc5e",
+    "dapstore/store.v": "f66dce24bc27771d6b04191706180d006d78749a9535f30dd62aa6b888ccde1f",
+    "dapstore/store_test.v": "b156661c9f48ac50a01a6a92da31d5cf4167a02d8576f2fe18b7a083f3f00c70",
+    "dapstore/tasks.v": "740c5b3bb994e2e7edae34d6003e4ef4dba817d1e1b7d11179a140c51264a246",
+    "dapstore/types.v": "0ce98e5e32cf4923c21987cbfb75480405f4ec049c9d1aa47105f5a0cb776a3b",
+    "evalcli/agent.v": "c88254c4a2f7f2aca1e3d1e951b1c2bfd142d51fc3f1aecdf1f870f60b48f1cf",
+    "evalcli/application.v": "f842de3bd9fafd3dfe811a60579552028883e3dbb6f2549b158a7dd68a8d8a2b",
+    "evalcli/evalcli_test.v": "3f53e5575a1a5ec6b3ad2bc9fc5967ed72e7db7f373b68482c800a5bab0531a5",
+    "evalcli/instruction.v": "3e64ef66b560e6b67639050148c353b29cef7d3d48a8279ab5bd31c54cda0f78",
+    "evalcli/models.v": "e569fcfa8df5cb1504351da4eeefc973fca1fb6ae33cbaec50489c996a741baa",
+    "evalcli/ownership_fixtures/model_escape.v.txt": "bd4f80b46c5cc1895f2d80fba1630818578c4b882613a7513bff80ba5bba5ef1",
+    "evalcli/ownership_fixtures/model_move.v.txt": "21745113c33d3b3c259ecb1ac1abd767a7a398de6bef6b6880cd78c7b30db47b",
+    "evalcli/ownership_fixtures/positive.v.txt": "8e7342254c0fd6359073fa8cca0e5c47b8d457684b2d6954bd83c3aa42180f11",
+    "evalcli/ownership_fixtures/termination_move.v.txt": "ff0c53c669be1a9605b8504b336156864942a47001aa36d30c91d39ef1f94fd3",
+    "evalcli/types.v": "ea3fe2f1566f2865aa9e48422c4d7439be3e0845de0de31921acbdc28df3d96c"
+  },
+  "combined": {
+    "file": "examples/top400_after300_batch7/main.v",
+    "compile": "passed",
+    "run": "passed",
+    "asan_ubsan": "passed"
+  },
+  "behavior_groups": 170,
+  "ownership_rejections": 30,
+  "ownership_positive_controls": 10,
+  "sanitizers": {
+    "enabled": true,
+    "leak_detection": false
+  },
+  "elapsed_seconds": 379.096
+}
