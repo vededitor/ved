@@ -117,7 +117,7 @@ V_COMPILER="$PWD/build/toolchain/v/v_ownership" \
 The [collective receipt](top400_after300_batch9_validation.json) contains the
 results, compiler flags and fingerprints. The [publication proof](top400_after300_batch9_publication.json)
 matches **114 validated files** to published Git blobs in
-`bbf9658f7c78ddc14c59f63f06078fc0b5e773c4`. Incremental receipts retain the actual inputs and flags used
+`914bda92847331555f58e5ff0fed73102be75ddc`. Incremental receipts retain the actual inputs and flags used
 for their earlier runs; the collective receipt validates the final sources.
 
 ## Project progress

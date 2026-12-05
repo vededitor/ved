@@ -2,8 +2,8 @@
   "status": "observed_published_primary_source_inventory",
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
   "inspected_repository": {
-    "revision": "bbf9658f7c78ddc14c59f63f06078fc0b5e773c4",
-    "tree": "b1f9f49fadaba3a69519fbc9945e73b7846b41c4",
+    "revision": "914bda92847331555f58e5ff0fed73102be75ddc",
+    "tree": "0b31136c0af0cd6fb2318fc6b738368f5c412191",
     "read_basis": "Committed Git tree/blobs only; working-tree files and uncommitted metadata are ignored"
   },
   "count_basis": "Unique pinned Rust source paths with primary production-function mappings, completion evidence, and committed V production code. Multiple maps or modules for the same Rust path count once. Reservations, auxiliary maps, and source inventories alone do not count.",
@@ -243,9 +243,9 @@
         1,
         400
       ],
-      "completed_source_count": 364,
+      "completed_source_count": 365,
       "ranked_source_count": 400,
-      "completed_percent": 91.0,
+      "completed_percent": 91.25,
       "covered_ranks": [
         1,
         2,
@@ -457,6 +457,7 @@
         221,
         225,
         230,
+        231,
         233,
         234,
         235,
@@ -633,7 +634,6 @@
         227,
         228,
         229,
-        231,
         232,
         236,
         239,
@@ -881,9 +881,9 @@
         201,
         400
       ],
-      "completed_source_count": 168,
+      "completed_source_count": 169,
       "ranked_source_count": 200,
-      "completed_percent": 84.0,
+      "completed_percent": 84.5,
       "covered_ranks": [
         201,
         202,
@@ -899,6 +899,7 @@
         221,
         225,
         230,
+        231,
         233,
         234,
         235,
@@ -1071,7 +1072,6 @@
         227,
         228,
         229,
-        231,
         232,
         236,
         239,
@@ -1094,9 +1094,9 @@
         150,
         400
       ],
-      "completed_source_count": 219,
+      "completed_source_count": 220,
       "ranked_source_count": 251,
-      "completed_percent": 87.250996,
+      "completed_percent": 87.649402,
       "covered_ranks": [
         150,
         151,
@@ -1163,6 +1163,7 @@
         221,
         225,
         230,
+        231,
         233,
         234,
         235,
@@ -1335,7 +1336,6 @@
         227,
         228,
         229,
-        231,
         232,
         236,
         239,
@@ -1435,7 +1435,7 @@
     "completed_source_count": 182,
     "reviewed_revision": "c396b47ef560991a13d78f0c52f26d181d866c2f",
     "all_covered_paths_preserved": true,
-    "newly_covered_source_count": 182,
+    "newly_covered_source_count": 183,
     "newly_covered_sources": [
       {
         "rank": 111,
@@ -1548,6 +1548,10 @@
       {
         "rank": 230,
         "source_path": "crates/language_models/src/provider/ollama.rs"
+      },
+      {
+        "rank": 231,
+        "source_path": "crates/gpui/src/app/bench_context.rs"
       },
       {
         "rank": 233,
@@ -8235,6 +8239,33 @@
       ]
     },
     {
+      "rank": 231,
+      "source_path": "crates/gpui/src/app/bench_context.rs",
+      "source_bytes": 61401,
+      "source_lines": 1614,
+      "source_blob": "5b433800d375cedded0db2f4bd3b46e45fe476c4",
+      "status": "published_primary_translation",
+      "evidence": [
+        {
+          "path": "docs/gpuibenchcontext_translation.json",
+          "git_blob": "8c0bb43d9c9b7732c2a2c2f4993c8f422a584567",
+          "sha256": "cdf8f31156d012e520646a7624ed47b9da815c9c0515d46eb679a95f67b2206d",
+          "json_pointer": "",
+          "completion_basis": "Explicit completed manifest/map and committed primary function targets",
+          "mapped_production_functions": 78,
+          "production_file_count": 6,
+          "production_paths": [
+            "gpuibenchcontext/app_context.v",
+            "gpuibenchcontext/context.v",
+            "gpuibenchcontext/measure.v",
+            "gpuibenchcontext/native.v",
+            "gpuibenchcontext/report.v",
+            "gpuibenchcontext/tracing.v"
+          ]
+        }
+      ]
+    },
+    {
       "rank": 233,
       "source_path": "crates/open_path_prompt/src/open_path_prompt.rs",
       "source_bytes": 60315,
@@ -12156,14 +12187,6 @@
       "status": "no_published_primary_translation"
     },
     {
-      "rank": 231,
-      "source_path": "crates/gpui/src/app/bench_context.rs",
-      "source_bytes": 61401,
-      "source_lines": 1614,
-      "source_blob": "5b433800d375cedded0db2f4bd3b46e45fe476c4",
-      "status": "reserved_in_progress"
-    },
-    {
       "rank": 232,
       "source_path": "crates/language_tools/src/lsp_log_view.rs",
       "source_bytes": 61264,
@@ -12295,17 +12318,6 @@
           "status": "in_progress"
         }
       ]
-    },
-    {
-      "rank": 231,
-      "source_path": "crates/gpui/src/app/bench_context.rs",
-      "evidence": [
-        {
-          "manifest": "docs/top400_batch9_selection.json",
-          "json_pointer": "/modules/2",
-          "status": "in_progress"
-        }
-      ]
     }
   ],
   "historical_reservations_superseded_by_primary_completion": [],
@@ -12395,10 +12407,10 @@
     281
   ],
   "audit": {
-    "metadata_json_files_in_committed_tree": 1266,
-    "primary_map_candidates": 373,
-    "accepted_primary_map_records": 366,
-    "unique_completed_sources": 364,
+    "metadata_json_files_in_committed_tree": 1273,
+    "primary_map_candidates": 374,
+    "accepted_primary_map_records": 367,
+    "unique_completed_sources": 365,
     "duplicate_map_records_counted_once": 2,
     "git_blob_hashes_verified": true,
     "historical_ledgers_modified": false,
