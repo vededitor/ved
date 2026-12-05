@@ -1,0 +1,8 @@
+module main
+import diffmultibuffer
+fn consume(value diffmultibuffer.PathKey) { println(value.path) }
+fn main() {
+	value := diffmultibuffer.PathKey{path: 'owned/path.rs'.to_owned()}
+	consume(value)
+	println(value.path) // expected: use of moved value: `value.path`
+}

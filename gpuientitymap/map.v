@@ -68,7 +68,8 @@ pub fn (mut entities EntityMap) insert[T](slot Slot[T], value T) Entity[T] {
 }
 
 pub fn (entities &EntityMap) assert_valid_context(entity &AnyEntity) {
-	owner := entity.entity_map.upgrade() or { panic('used a entity with the wrong context') }
+	mut owner := entity.entity_map.upgrade() or { panic('used a entity with the wrong context') }
+	defer { owner.drop() }
 	assert arc.ptr_eq(&owner, &entities.ref_counts.owner), 'used a entity with the wrong context'
 }
 
@@ -150,7 +151,7 @@ pub fn (mut entities EntityMap) restore_accessed(accessed IdSet) {
 
 // If the EntityId was allocated with `Context::reserve`,
 // the entity may not have been inserted.
-pub fn (mut entities EntityMap) take_dropped() []DroppedEntity {
+pub fn (mut entities EntityMap) take_dropped() DroppedEntities {
 	state := entities.ref_counts.owner.get()
 	mut ids := []EntityId{}
 	lock state.state {
@@ -171,7 +172,7 @@ pub fn (mut entities EntityMap) take_dropped() []DroppedEntity {
 			for i in 0 .. entities.accessed.scopes.len { entities.accessed.scopes[i].remove(id) }
 		}
 	}
-	return dropped
+	return DroppedEntities{ entries: dropped }
 }
 
 fn (entities &'a EntityMap) read_inner['a](id EntityId) ?&'a Payload {

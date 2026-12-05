@@ -133,7 +133,8 @@ pub fn (mut view DiagnosticsView) added_to_workspace(workspace native.Entity, mu
 }
 
 fn (toolbar &Toolbar) live(view &DiagnosticsView) bool {
-	owner := toolbar.view.upgrade() or { return false }
+	mut owner := toolbar.view.upgrade() or { return false }
+	defer { owner.release() }
 	return owner.id() == view.identity.id
 }
 

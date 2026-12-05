@@ -1,0 +1,8 @@
+module main
+import replsession
+fn consume(event replsession.ExecutionEvent) { assert event.text.len > 0 }
+fn main() {
+ event := replsession.ExecutionEvent{kind:.finished_small,text:'owned'.to_owned()}
+ consume(event)
+ println(event.text) // expected: use of moved value: `event.text`
+}

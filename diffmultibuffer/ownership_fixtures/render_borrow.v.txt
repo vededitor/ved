@@ -1,0 +1,9 @@
+module main
+import diffmultibuffer
+fn consume(value diffmultibuffer.RenderPlan) { println(value.text) }
+fn main() {
+	value := diffmultibuffer.RenderPlan{text: 'owned render'.to_owned()}
+	borrowed := &value.text
+	consume(value) // expected: cannot move `value` because `value.text` is borrowed by `borrowed`
+	println(borrowed)
+}

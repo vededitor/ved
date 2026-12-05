@@ -1,0 +1,8 @@
+module main
+import editorfold
+fn consume(value editorfold.Placeholder) { println(value.constrain_width) }
+fn main() {
+	value := editorfold.Placeholder{collapsed_text: 'owned fold'.to_owned()}
+	consume(value)
+	println(value.merge_adjacent) // expected: use of moved value: `value`
+}

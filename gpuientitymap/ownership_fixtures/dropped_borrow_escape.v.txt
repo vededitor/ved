@@ -1,0 +1,10 @@
+module main
+import gpuientitymap
+fn escape() &gpuientitymap.DroppedEntity {
+	mut entities := gpuientitymap.new_entity_map()
+	mut entity := entities.insert(entities.reserve[string](), 'value'.clone())
+	entity.release()
+	dropped := entities.take_dropped()
+	return dropped.at(0) // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().id) }

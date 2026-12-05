@@ -1,0 +1,13 @@
+module main
+import diffmultibuffer
+fn consume(value diffmultibuffer.PathKey) { assert value.path.len > 0 }
+fn main() {
+	path := 'src/a.rs'.to_owned()
+	value := diffmultibuffer.path_key_for(diffmultibuffer.Settings{sort_by: .name, group_by: .status}, false, &path, diffmultibuffer.FileStatus{kind: .untracked})
+	consume(value.clone())
+	assert value.path == 'a.rs/src/a.rs' && value.sort_prefix == ?u64(3)
+	plan := diffmultibuffer.RenderPlan{text: path.clone()}
+	borrowed := &plan.text
+	assert borrowed.len == 8 && plan.text == path
+	assert diffmultibuffer.tree_sort_path(&path) == '\x00src/a.rs'
+}

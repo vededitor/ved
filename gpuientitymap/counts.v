@@ -47,7 +47,8 @@ fn (mut owner SharedRefCounts) drop() {
 
 /// A dynamically typed reference to a entity, which can be downcast into a `Entity<T>`.
 fn new_any_entity(id EntityId, kind TypeId, entity_map arc.Weak[SharedRefCounts], type_name string) AnyEntity {
-	owner := entity_map.upgrade() or { panic('entity map was dropped while allocating an entity') }
+	mut owner := entity_map.upgrade() or { panic('entity map was dropped while allocating an entity') }
+	defer { owner.drop() }
 	state := owner.get()
 	mut handle_id := HandleId{}
 	lock state.state {
@@ -58,17 +59,20 @@ fn new_any_entity(id EntityId, kind TypeId, entity_map arc.Weak[SharedRefCounts]
 
 pub fn (entity &AnyEntity) clone() AnyEntity {
 	assert !entity.released, 'detected over-release of a entity'
-	mut handle_id := HandleId{}
-	if owner := entity.entity_map.upgrade() {
-		state := owner.get()
-		lock state.state {
-			index := state.state.index(entity.id) or { panic('detected over-release of a entity') }
-			assert state.state.slots[index].count != 0, 'Detected over-release of a entity.'
-			state.state.slots[index].count++
-			handle_id = state.state.leak_detector.handle_created(entity.id, none)
-		}
-	}
+	handle_id := clone_entity_count(entity)
 	return AnyEntity{ id: entity.id, kind: entity.kind, entity_map: entity.entity_map.clone(), handle_id: handle_id }
+}
+
+fn clone_entity_count(entity &AnyEntity) HandleId {
+	mut owner := entity.entity_map.upgrade() or { return HandleId{} }
+	defer { owner.drop() }
+	state := owner.get()
+	lock state.state {
+		index := state.state.index(entity.id) or { panic('detected over-release of a entity') }
+		assert state.state.slots[index].count != 0, 'Detected over-release of a entity.'
+		state.state.slots[index].count++
+		return state.state.leak_detector.handle_created(entity.id, none)
+	}
 }
 
 pub fn (mut entity AnyEntity) release() { entity.drop() }
@@ -77,19 +81,23 @@ pub fn (mut entity AnyEntity) release() { entity.drop() }
 fn (mut entity AnyEntity) drop() {
 	if entity.released { return }
 	entity.released = true
-	if owner := entity.entity_map.upgrade() {
-		state := owner.get()
-		lock state.state {
-			index := state.state.index(entity.id) or { panic('detected over-release of a handle.') }
-			assert state.state.slots[index].count != 0, 'Detected over-release of a entity.'
-			state.state.slots[index].count--
-			if state.state.slots[index].count == 0 {
-				state.state.dropped_entity_ids << entity.id
-			}
-			state.state.leak_detector.handle_released(entity.id, entity.handle_id)
-		}
-	}
+	release_entity_count(&entity)
 	entity.entity_map.drop()
+}
+
+fn release_entity_count(entity &AnyEntity) {
+	mut owner := entity.entity_map.upgrade() or { return }
+	defer { owner.drop() }
+	state := owner.get()
+	lock state.state {
+		index := state.state.index(entity.id) or { panic('detected over-release of a handle.') }
+		assert state.state.slots[index].count != 0, 'Detected over-release of a entity.'
+		state.state.slots[index].count--
+		if state.state.slots[index].count == 0 {
+			state.state.dropped_entity_ids << entity.id
+		}
+		state.state.leak_detector.handle_released(entity.id, entity.handle_id)
+	}
 }
 
 pub fn (weak &AnyWeakEntity) clone() AnyWeakEntity {
@@ -101,7 +109,8 @@ pub fn (weak &AnyWeakEntity) clone() AnyWeakEntity {
 /// Check if this weak handle can be upgraded, or if the entity has already been dropped
 pub fn (weak &AnyWeakEntity) is_upgradable() bool {
 	if weak.owners.len == 0 { return false }
-	owner := weak.owners[0].upgrade() or { return false }
+	mut owner := weak.owners[0].upgrade() or { return false }
+	defer { owner.drop() }
 	state := owner.get()
 	rlock state.state {
 		index := state.state.index(weak.id) or { return false }
@@ -113,7 +122,8 @@ pub fn (weak &AnyWeakEntity) is_upgradable() bool {
 // entity_id is in dropped_entity_ids
 pub fn (weak &AnyWeakEntity) upgrade() ?AnyEntity {
 	if weak.owners.len == 0 { return none }
-	owner := weak.owners[0].upgrade() or { return none }
+	mut owner := weak.owners[0].upgrade() or { return none }
+	defer { owner.drop() }
 	state := owner.get()
 	mut handle_id := HandleId{}
 	lock state.state {
@@ -148,7 +158,8 @@ struct EmptyEntity {}
 
 pub fn (weak &AnyWeakEntity) release_error() ?string {
 	if weak.owners.len == 0 { return none }
-	owner := weak.owners[0].upgrade() or { return none }
+	mut owner := weak.owners[0].upgrade() or { return none }
+	defer { owner.drop() }
 	state := owner.get()
 	lock state.state {
 		if message := state.state.leak_detector.take_release_error(weak.id) { return message }

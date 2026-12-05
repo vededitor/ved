@@ -1,0 +1,464 @@
+{
+  "module": "replsession",
+  "rank": 386,
+  "source_path": "crates/repl/src/session.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "2f99fd1a2107796d471509b32793bd3eb5554bc6",
+  "source_sha256": "a5ec003a18564bbb23711d26127948d0ef1ecdb73b77c10e4b86cb61ad93c4fc",
+  "production_ranges": [
+    [
+      1,
+      1027
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl EditorBlock",
+      "source_line": 71,
+      "file": "replsession/blocks.v",
+      "symbols": [
+        "new_editor_block"
+      ]
+    },
+    {
+      "rust": "handle_message",
+      "rust_owner": "impl EditorBlock",
+      "source_line": 128,
+      "file": "replsession/blocks.v",
+      "symbols": [
+        "EditorBlock.handle_message"
+      ]
+    },
+    {
+      "rust": "create_output_area_renderer",
+      "rust_owner": "impl EditorBlock",
+      "source_line": 143,
+      "file": "replsession/blocks.v",
+      "symbols": [
+        "create_output_area_renderer"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsession/blocks.v",
+          "symbols": [
+            "OutputRenderer.render",
+            "CloseBlockAction.run"
+          ]
+        },
+        {
+          "file": "replsession/types.v",
+          "symbols": [
+            "CloseButton.click"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Session",
+      "source_line": 230,
+      "file": "replsession/session.v",
+      "symbols": [
+        "new_session"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsession/session.v",
+          "symbols": [
+            "subscribe_to_editor",
+            "setup_editor_actions"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "start_kernel",
+      "rust_owner": "impl Session",
+      "source_line": 268,
+      "file": "replsession/session.v",
+      "symbols": [
+        "Session.start_kernel"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsession/session.v",
+          "symbols": [
+            "working_directory",
+            "remote_working_directory",
+            "current_project",
+            "begin_launch"
+          ]
+        },
+        {
+          "file": "replsession/tasks.v",
+          "symbols": [
+            "KernelStartTask.poll",
+            "publish_started_kernel",
+            "finish_start",
+            "mark_started",
+            "SessionUpdate.apply"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "kernel_errored",
+      "rust_owner": "impl Session",
+      "source_line": 394,
+      "file": "replsession/session.v",
+      "symbols": [
+        "Session.kernel_errored"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsession/session.v",
+          "symbols": [
+            "mark_block_errored"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "on_buffer_event",
+      "rust_owner": "impl Session",
+      "source_line": 414,
+      "file": "replsession/blocks.v",
+      "symbols": [
+        "Session.on_buffer_event"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsession/blocks.v",
+          "symbols": [
+            "block_metadata",
+            "block_removal_effects"
+          ]
+        },
+        {
+          "file": "replsession/types.v",
+          "symbols": [
+            "BufferEventHandler.handle"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "send",
+      "rust_owner": "impl Session",
+      "source_line": 481,
+      "file": "replsession/session.v",
+      "symbols": [
+        "Session.send"
+      ]
+    },
+    {
+      "rust": "send_stdin_reply",
+      "rust_owner": "impl Session",
+      "source_line": 489,
+      "file": "replsession/session.v",
+      "symbols": [
+        "Session.send_stdin_reply"
+      ]
+    },
+    {
+      "rust": "replace_block_with_inlay",
+      "rust_owner": "impl Session",
+      "source_line": 506,
+      "file": "replsession/blocks.v",
+      "symbols": [
+        "Session.replace_block_with_inlay"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsession/blocks.v",
+          "symbols": [
+            "remove_block",
+            "replace_removed_block_with_inlay",
+            "replace_owned_block_with_inlay"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "clear_outputs",
+      "rust_owner": "impl Session",
+      "source_line": 555,
+      "file": "replsession/blocks.v",
+      "symbols": [
+        "Session.clear_outputs"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsession/blocks.v",
+          "symbols": [
+            "clear_editor_outputs"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "clear_output_at_position",
+      "rust_owner": "impl Session",
+      "source_line": 574,
+      "file": "replsession/blocks.v",
+      "symbols": [
+        "Session.clear_output_at_position"
+      ]
+    },
+    {
+      "rust": "execute",
+      "rust_owner": "impl Session",
+      "source_line": 619,
+      "file": "replsession/session.v",
+      "symbols": [
+        "Session.execute"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsession/session.v",
+          "symbols": [
+            "execution_status"
+          ]
+        },
+        {
+          "file": "replsession/tasks.v",
+          "symbols": [
+            "QueuedExecutionTask.poll",
+            "apply_queued_messages"
+          ]
+        },
+        {
+          "file": "replsession/types.v",
+          "symbols": [
+            "ExecutionSubscription.handle"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "interrupt",
+      "rust_owner": "impl Session",
+      "source_line": 809,
+      "file": "replsession/session.v",
+      "symbols": [
+        "Session.interrupt"
+      ]
+    },
+    {
+      "rust": "kernel",
+      "rust_owner": "impl Session",
+      "source_line": 821,
+      "file": "replsession/session.v",
+      "symbols": [
+        "Session.set_kernel"
+      ]
+    },
+    {
+      "rust": "shutdown",
+      "rust_owner": "impl Session",
+      "source_line": 839,
+      "file": "replsession/session.v",
+      "symbols": [
+        "Session.shutdown"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsession/session.v",
+          "symbols": [
+            "take_kernel",
+            "shutdown_previous",
+            "begin_lifecycle"
+          ]
+        },
+        {
+          "file": "replsession/tasks.v",
+          "symbols": [
+            "LifecycleTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "restart",
+      "rust_owner": "impl Session",
+      "source_line": 873,
+      "file": "replsession/session.v",
+      "symbols": [
+        "Session.restart"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsession/session.v",
+          "symbols": [
+            "restart_previous"
+          ]
+        },
+        {
+          "file": "replsession/tasks.v",
+          "symbols": [
+            "LifecycleTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for Session",
+      "source_line": 923,
+      "file": "replsession/render.v",
+      "symbols": [
+        "Session.render"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsession/types.v",
+          "symbols": [
+            "SessionButton.click"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "route",
+      "rust_owner": "impl KernelSession for Session",
+      "source_line": 979,
+      "file": "replsession/session.v",
+      "symbols": [
+        "Session.route"
+      ],
+      "additional_targets": [
+        {
+          "file": "replsession/session.v",
+          "symbols": [
+            "update_block_display"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "kernel_errored",
+      "rust_owner": "impl KernelSession for Session",
+      "source_line": 1024,
+      "file": "replsession/session.v",
+      "symbols": [
+        "Session.route_kernel_error"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 28,
+      "file": "replsession/types.v",
+      "text": "/// Marker types"
+    },
+    {
+      "source_line": 101,
+      "file": "replsession/blocks.v",
+      "text": "// Re-read snapshot after potential buffer edit and create a fresh anchor for"
+    },
+    {
+      "source_line": 102,
+      "file": "replsession/blocks.v",
+      "text": "// block placement. Using anchor_before (Bias::Left) ensures the anchor stays"
+    },
+    {
+      "source_line": 103,
+      "file": "replsession/blocks.v",
+      "text": "// at the end of the code line regardless of whether we inserted a newline."
+    },
+    {
+      "source_line": 109,
+      "file": "replsession/blocks.v",
+      "text": "// Take up at least one height for status, allow the editor to determine the real height based on the content from render"
+    },
+    {
+      "source_line": 174,
+      "file": "replsession/blocks.v",
+      "text": "// 2px is a magic number to nudge the button just a bit closer to"
+    },
+    {
+      "source_line": 175,
+      "file": "replsession/blocks.v",
+      "text": "// the line number start"
+    },
+    {
+      "source_line": 272,
+      "file": "replsession/session.v",
+      "text": "// For WSL Remote kernels, use project root instead of potentially temporary working directory"
+    },
+    {
+      "source_line": 273,
+      "file": "replsession/session.v",
+      "text": "// which causes .venv/bin/python checks to fail"
+    },
+    {
+      "source_line": 280,
+      "file": "replsession/session.v",
+      "text": "// For WSL Remote kernels, use project root instead of potentially temporary working directory"
+    },
+    {
+      "source_line": 281,
+      "file": "replsession/session.v",
+      "text": "// which causes .venv/bin/python checks to fail"
+    },
+    {
+      "source_line": 401,
+      "file": "replsession/session.v",
+      "text": "// Do nothing when the output was good"
+    },
+    {
+      "source_line": 404,
+      "file": "replsession/session.v",
+      "text": "// All other cases, set the status to errored"
+    },
+    {
+      "source_line": 780,
+      "file": "replsession/session.v",
+      "text": "// Queue up the execution as a task to run after the kernel starts"
+    },
+    {
+      "source_line": 815,
+      "file": "replsession/session.v",
+      "text": "// NOTE: If we switch to a literal queue instead of chaining on to the task, clear all queued executions"
+    },
+    {
+      "source_line": 854,
+      "file": "replsession/tasks.v",
+      "text": "// Give the kernel a bit of time to clean up"
+    },
+    {
+      "source_line": 878,
+      "file": "replsession/session.v",
+      "text": "// Do nothing if already restarting"
+    },
+    {
+      "source_line": 886,
+      "file": "replsession/tasks.v",
+      "text": "// Send shutdown request with restart flag"
+    },
+    {
+      "source_line": 891,
+      "file": "replsession/tasks.v",
+      "text": "// Wait for kernel to shutdown"
+    },
+    {
+      "source_line": 894,
+      "file": "replsession/tasks.v",
+      "text": "// Force kill the kernel if it hasn't shut down"
+    },
+    {
+      "source_line": 897,
+      "file": "replsession/tasks.v",
+      "text": "// Start a new kernel"
+    },
+    {
+      "source_line": 899,
+      "file": "replsession/tasks.v",
+      "text": "// TODO: Differentiate between restart and restart+clear-outputs"
+    }
+  ],
+  "ownership": "Entity/native handles use actual sync.arc Arc/Weak ownership; Session retains the filesystem and subscription leases, with weak editor and session identities. Shared startup tasks retain one completion state and cancellable native task, and queued executions retain clones until startup resolves. Start and lifecycle tasks own native requests/timers across every await boundary and release them on completion/cancellation. Successful weak upgrades use scoped release guards and named consuming helpers for owned values from maps or async results. Block rendering/close actions use Arc storage and typed owned event payloads. Borrowed NativeBorrow views use explicit apostrophe lifetimes and root-owner Drop guards.",
+  "integration_boundary": "NativeApi supplies missing GPUI, editor buffer/anchor, native and remote kernel, native channel, task scheduling, telemetry, JSON protocol and execution-view APIs. All primary-source branching, maps/inlays/gutter mutations, kernel lifecycle and queue logic, status/error routing, render geometry and button/callback actions are implemented. Typed UI descriptors must be materialized using the source component primitives; native protocol builders retain source defaults and parent headers. No native integration is silently successful when unconnected. See docs/replsession_adapters.md.",
+  "status": "implemented_pending_validation"
+}

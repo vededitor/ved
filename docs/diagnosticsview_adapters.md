@@ -13,3 +13,8 @@ TreeSitter methods borrow the owned snapshot. Expansion tasks retain that snapsh
 The host retains detached subscriptions and executes their typed event entry points. It creates an identity before constructing a view and retains that identity when installing the view. Workspace cloning returns an owned identity/view pair. Item event conversion returns the editor-produced ordered event list in place of invoking Rust's callback. UI rendering returns owned element descriptions for the native renderer, including actions, colors, focus handles, and conditional children. `save_as` preserves the source's unreachable panic.
 
 Behavior tests use an in-memory host; they do not establish a working native diagnostics UI. Ownership rejection fixtures independently verify illegal moves and active borrows, with an imported positive fixture verifying supported cloning and local helpers.
+
+Worker and toolbar weak upgrades use explicit idempotent release guards. The
+real weak-expiry regression releases the last external view owner after pending
+work and toolbar access, then verifies worker cancellation and expired toolbar
+access. This detects native retains that a no-op release callback cannot expose.

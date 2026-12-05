@@ -1,0 +1,12 @@
+module main
+import replsession
+fn release(id u64) { assert id == 42 }
+fn main() {
+ owner := replsession.entity(42,release)
+ other := owner.clone()
+ view := owner.native()
+ assert view.value().id == other.id()
+ message := replsession.Message{id:'m',content:replsession.MessageContent{kind:.execute_request,code:'1+1',allow_stdin:true}}
+ copy := message.clone()
+ assert copy.id == message.id && copy.content.allow_stdin
+}

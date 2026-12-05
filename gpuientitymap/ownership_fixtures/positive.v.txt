@@ -13,6 +13,6 @@ fn main() {
 	assert weak.is_upgradable()
 	clone.release()
 	assert !weak.is_upgradable()
-	assert entities.take_dropped().len == 1
+	assert entities.take_dropped().len() == 1
 	weak.assert_released()
 }

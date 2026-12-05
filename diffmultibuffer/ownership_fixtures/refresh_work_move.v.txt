@@ -1,0 +1,11 @@
+module main
+import diffmultibuffer
+import lsplogstore as native
+fn release(id u64) { assert id == 1 }
+fn consume(value diffmultibuffer.Work) { println(value.done) }
+fn main() {
+	owner := native.new_entity(1, release)
+	value := diffmultibuffer.refresh(owner.downgrade())
+	consume(value)
+	println(value.done) // expected: use of moved value: `value`
+}

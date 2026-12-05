@@ -1,0 +1,9 @@
+module main
+import editorfold
+fn consume(value editorfold.RenderPlan) { println(value.text) }
+fn main() {
+	value := editorfold.RenderPlan{text: 'owned rendering'.to_owned()}
+	borrowed := &value.text
+	consume(value) // expected: cannot move `value` because `value.text` is borrowed by `borrowed`
+	println(borrowed)
+}

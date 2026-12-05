@@ -109,7 +109,8 @@ fn (mut task Work) apply(mut view DiagnosticsView, mut host Host) {
 
 pub fn (mut task Work) poll(mut view DiagnosticsView, mut host Host) PollState {
 	if task.done { return .ready }
-	owner := task.view.upgrade() or { return task.finish('diagnostics view was released') }
+	mut owner := task.view.upgrade() or { return task.finish('diagnostics view was released') }
+	defer { owner.release() }
 	assert owner.id() == view.identity.id
 	for {
 		match task.phase {

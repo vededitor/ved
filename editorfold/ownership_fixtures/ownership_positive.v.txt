@@ -1,0 +1,16 @@
+module main
+import editorfold
+import lsplogstore as native
+fn release(id u64) { assert id == 1 }
+fn consume(value editorfold.Placeholder) { assert value.constrain_width }
+fn main() {
+	value := editorfold.Placeholder{collapsed_text: 'owned fold'.to_owned()}
+	consume(value.clone())
+	assert value.merge_adjacent
+	view := editorfold.folded_buffer_view(native.new_entity(1, release), [u64(4)])
+	ids := view.ids()
+	assert ids.len == 1 && (*ids)[0] == 4 && view.owner.id() == 1
+	text := 'prefix BODY suffix'.to_owned()
+	fold := editorfold.fingerprint_fold(&text, editorfold.OffsetRange{start: 7, end: 11})
+	assert fold.start_fingerprint or { '' } == 'BODY'
+}

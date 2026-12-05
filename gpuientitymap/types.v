@@ -76,11 +76,37 @@ pub mut:
 	values []Payload
 }
 
-pub struct DroppedEntity {
+pub struct DroppedEntity implements Owned, Drop {
 pub:
 	id EntityId
 pub mut:
 	values []Payload
+}
+
+fn (mut entity DroppedEntity) drop() {
+	entity.values = []Payload{}
+}
+
+// Owns the source Vec<(EntityId, Box<dyn Any>)> across the effect boundary.
+// A concrete Drop owner keeps erased payload destruction explicit.
+pub struct DroppedEntities implements Owned, Drop {
+mut:
+	entries []DroppedEntity
+}
+
+pub fn (entities &DroppedEntities) len() int { return entities.entries.len }
+
+pub fn (entities &'a DroppedEntities) at['a](index int) &'a DroppedEntity {
+	return &entities.entries[index]
+}
+
+pub fn (mut entities DroppedEntities) pop() DroppedEntity {
+	assert entities.entries.len > 0
+	return entities.entries.pop()
+}
+
+fn (mut entities DroppedEntities) drop() {
+	entities.entries = []DroppedEntity{}
 }
 
 struct AccessedEntities {

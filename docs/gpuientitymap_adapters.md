@@ -58,3 +58,19 @@ The synchronized count table uses one lock instead of per-slot atomic counts
 under a reader lock. This preserves count/update ordering and upgrade behavior
 while trading fine-grained concurrency for a smaller integration surface.
 Map context validation remains active in all V builds.
+
+Successful upgrades of the count-table Weak reference use explicit idempotent
+`defer owner.drop()` guards, including early returns under locks. A regression
+observes the actual shared allocation through Weak after a whole map scope ends,
+covering allocation, clone, upgrade, release, context validation and release-error
+queries. Logical entity-count tests alone do not detect an accidentally retained
+Arc owner of this table.
+
+`take_dropped` transfers its erased payloads into `DroppedEntities`, a concrete
+`Owned, Drop` collection representing the source's returned `Vec`. `len` reads
+the collection, `at` borrows an entry with a lifetime tied to the collection,
+and `pop` transfers one owned entry out. Both the collection and a removed
+`DroppedEntity` explicitly destroy their remaining erased payloads. Native Weak
+expiry tests verify that deferred values stay alive until collection destruction,
+and that popped values survive the collection and release exactly once when
+consumed. A negative fixture rejects a borrow escaping the collection's scope.

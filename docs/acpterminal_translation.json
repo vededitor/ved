@@ -1358,5 +1358,5 @@
   ],
   "ownership": "Owned strings, vectors, maps, invocation tasks and sandbox leases move by value. GPUI entity/native leases and shared exit futures use sync.arc Arc/Weak with explicit clones. Mutable terminal methods take exclusive borrows; StringBorrow, EntityBorrow, DisplayBorrow and OutputBorrow keep explicit apostrophe lifetimes with Drop guards. Async wrappers retain native requests across poll boundaries and transfer sandbox ownership only at completion; cancellation releases outstanding requests. OS-native sandbox disposal is dispatched through the typed background release adapter.",
   "integration_boundary": "Host is the typed imported-module API for GPUI entities/background tasks, native terminal/PTTY, sandbox creation and filesystem canonical pinning, metadata merge, Markdown, environment and shell building. All local branching, command/display state, policy composition, output snapshots/truncation, task states and status conversion are implemented. Native serializing/deserializing schema values remains the external protocol adapter. See docs/acpterminal_adapters.md.",
-  "status": "implemented_pending_validation"
+  "status": "completed"
 }

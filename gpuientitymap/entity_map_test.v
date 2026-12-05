@@ -24,7 +24,7 @@ fn test_identity_counts_generation_and_deferred_release() {
 	assert !weak.is_upgradable() && counts.count(id)? == 0
 	assert weak.release_error()?.contains('effect cycle')
 	dropped := entities.take_dropped()
-	assert dropped.len == 1 && dropped[0].id == id
+	assert dropped.len() == 1 && dropped.at(0).id == id
 	assert counts.count(id) == none
 	weak.assert_released()
 	mut replacement := entities.insert(entities.reserve[string](), 'second'.clone())
@@ -33,6 +33,78 @@ fn test_identity_counts_generation_and_deferred_release() {
 	assert !weak.is_upgradable()
 	replacement.release()
 	_ = entities.take_dropped()
+}
+
+fn expired_count_allocation() arc.Weak[SharedRefCounts] {
+	mut entities := new_entity_map_with_runtime(false, Runtime{})
+	allocation := entities.ref_counts.owner.downgrade()
+	mut entity := entities.insert(entities.reserve[int](), 7)
+	mut clone := entity.clone()
+	weak := entity.downgrade()
+	assert weak.is_upgradable()
+	mut upgraded := weak.upgrade() or { panic('live entity did not upgrade') }
+	entities.assert_valid_context(&upgraded.any_entity)
+	upgraded.release()
+	clone.release()
+	entity.release()
+	_ = entities.take_dropped()
+	weak.assert_released()
+	return allocation
+}
+
+fn test_reference_count_allocation_expires_after_map_scope() {
+	allocation := expired_count_allocation()
+	assert allocation.upgrade() == none
+}
+
+fn erased_payload_scope() native.WeakEntity {
+	mut entities := new_entity_map_with_runtime(false, Runtime{})
+	owner := native.new_entity(90, release_placeholder)
+	weak := owner.downgrade()
+	mut entity := entities.insert(entities.reserve[native.Entity](), owner)
+	lease := entities.lease(&entity)
+	assert lease.get().id() == 90
+	entities.end_lease(lease)
+	assert entities.read(&entity).id() == 90
+	entity.release()
+	dropped := entities.take_dropped()
+	assert dropped.len() == 1
+	assert_native_payload_alive(&weak)
+	return weak
+}
+
+fn assert_native_payload_alive(weak &native.WeakEntity) {
+	mut value := weak.upgrade() or { panic('deferred payload was released too early') }
+	defer { value.release() }
+	assert value.id() == 90
+}
+
+fn test_erased_owned_payload_drops_with_collected_values() {
+	weak := erased_payload_scope()
+	assert weak.upgrade() == none
+}
+
+fn pop_owned_payload(owner native.Entity) DroppedEntity {
+	mut entities := new_entity_map_with_runtime(false, Runtime{})
+	mut entity := entities.insert(entities.reserve[native.Entity](), owner)
+	entity.release()
+	mut dropped := entities.take_dropped()
+	value := dropped.pop()
+	assert dropped.len() == 0
+	return value
+}
+
+fn consume_owned_payload(value DroppedEntity) {
+	assert value.values.len == 1
+}
+
+fn test_popped_erased_payload_outlives_collection_and_drops_once() {
+	owner := native.new_entity(90, release_placeholder)
+	weak := owner.downgrade()
+	value := pop_owned_payload(owner)
+	assert_native_payload_alive(&weak)
+	consume_owned_payload(value)
+	assert weak.upgrade() == none
 }
 
 fn test_heterogeneous_storage_leases_and_borrows() {
@@ -51,7 +123,7 @@ fn test_heterogeneous_storage_leases_and_borrows() {
 	assert *entities.read(&number) == 8
 	text.release()
 	number.release()
-	assert entities.take_dropped().len == 2
+	assert entities.take_dropped().len() == 2
 }
 
 fn test_access_scopes_record_only_inner_work_and_filter_cleaned_ids() {
@@ -74,7 +146,7 @@ fn test_access_scopes_record_only_inner_work_and_filter_cleaned_ids() {
 	entities.push_access_scope()
 	entities.extend_accessed([first.entity_id(), second.entity_id()])
 	first.release()
-	assert entities.take_dropped().len == 1
+	assert entities.take_dropped().len() == 1
 	remaining := entities.pop_access_scope()
 	assert remaining.values.len == 1 && remaining.contains(second.entity_id())
 	entities.clear_accessed()
@@ -94,7 +166,7 @@ fn test_reserved_slot_can_drop_without_an_inserted_value() {
 	id := reserve_without_insert(&entities)
 	counts := entities.ref_counts_drop_handle()
 	assert counts.count(id)? == 0
-	assert entities.take_dropped().len == 0
+	assert entities.take_dropped().len() == 0
 	assert counts.count(id) == none
 }
 
@@ -112,7 +184,7 @@ fn test_downcast_returns_original_handle_on_type_mismatch() {
 	assert typed.entity_type() == type_id[string]()
 	typed.release()
 	original.release()
-	assert entities.take_dropped().len == 1
+	assert entities.take_dropped().len() == 1
 }
 
 fn churn_handles(entity AnyEntity) {
@@ -132,7 +204,7 @@ fn test_strong_clones_are_synchronized_across_threads() {
 	second.wait()
 	assert counts.count(entity.entity_id())? == 1
 	entity.release()
-	assert entities.take_dropped().len == 1
+	assert entities.take_dropped().len() == 1
 }
 
 struct HashRecorder {
@@ -191,13 +263,15 @@ fn test_backtrace_stripping_and_short_path_rendering() {
 			return '${frame.label}=${(*paths)[0]};'
 		}
 	}
-	trace := Backtrace{ frames: [fixture_trace_frame('internal', 'hidden'),
-		fixture_trace_frame('gpui::app::entity_map::LeakDetector::handle_created', 'allocation'),
-		fixture_trace_frame('caller', 'caller'),
-		fixture_trace_frame('test::run_test_in_process', 'test'),
-		fixture_trace_frame('internal', 'hidden2'),
-		fixture_trace_frame('gpui::app::entity_map::LeakDetector::handle_created', 'allocation2'),
-		fixture_trace_frame('zed::main', 'main')] }
+	trace := Backtrace{
+		frames: [fixture_trace_frame('internal', 'hidden'),
+			fixture_trace_frame('gpui::app::entity_map::LeakDetector::handle_created', 'allocation'),
+			fixture_trace_frame('caller', 'caller'),
+			fixture_trace_frame('test::run_test_in_process', 'test'),
+			fixture_trace_frame('internal', 'hidden2'),
+			fixture_trace_frame('gpui::app::entity_map::LeakDetector::handle_created', 'allocation2'),
+			fixture_trace_frame('zed::main', 'main')]
+	}
 	assert format_backtrace(&trace, false, &runtime) == 'short:caller=src/file.v;main=src/file.v;'
 	assert format_backtrace(&trace, true, &runtime) == 'full:caller=/repo/src/file.v;main=/repo/src/file.v;'
 }
@@ -206,10 +280,12 @@ fn test_leak_allocation_capture_is_resolved_when_reported() {
 	runtime := Runtime{
 		capture_backtraces: true
 		capture:            fn () Backtrace {
-			return Backtrace{ frames: [
-				fixture_trace_frame('gpui::app::entity_map::LeakDetector::handle_created', 'skip'),
-				fixture_trace_frame('caller', 'allocation'),
-			] }
+			return Backtrace{
+				frames: [
+					fixture_trace_frame('gpui::app::entity_map::LeakDetector::handle_created', 'skip'),
+					fixture_trace_frame('caller', 'allocation'),
+				]
+			}
 		}
 		resolve:            fn (trace &Backtrace) Backtrace { return trace.clone() }
 		format_frame:       fn (frame &TraceFrame, _ bool, _ &[]string) string {
@@ -267,9 +343,12 @@ fn (cx &TestContext) read_entity[T, R](entity &Entity[T], action fn (&T, &App) R
 fn (mut cx TestContext) update_entity[T, R](entity &Entity[T], action fn (mut T, mut Context[T]) R) R {
 	mut lease := cx.entities.lease(entity)
 	count := cx.notifications.clone()
-	mut context := Context[T]{ id: entity.entity_id(), notify_handler: fn [count] (_ EntityId) {
-		count.add(1)
-	} }
+	mut context := Context[T]{
+		id:             entity.entity_id()
+		notify_handler: fn [count] (_ EntityId) {
+			count.add(1)
+		}
+	}
 	result := lease.update[R](mut context, action)
 	cx.entities.end_lease(lease)
 	return result
@@ -279,9 +358,12 @@ fn (mut cx TestContext) with_window_entity[T, R](entity &Entity[T], action fn (m
 	if !cx.has_window { return error('closed') }
 	mut lease := cx.entities.lease(entity)
 	count := cx.notifications.clone()
-	mut context := Context[T]{ id: entity.entity_id(), notify_handler: fn [count] (_ EntityId) {
-		count.add(1)
-	} }
+	mut context := Context[T]{
+		id:             entity.entity_id()
+		notify_handler: fn [count] (_ EntityId) {
+			count.add(1)
+		}
+	}
 	mut window := Window{ native_owner: native.new_entity(11, release_placeholder) }
 	result := lease.update_in[R](mut window, mut context, action)
 	cx.entities.end_lease(lease)

@@ -1,0 +1,8 @@
+module main
+import editorfold
+fn consume(value editorfold.StoredFold) { println(value.start_fingerprint) }
+fn main() {
+	value := editorfold.StoredFold{start: 4, end: 8, start_fingerprint: 'owned fingerprint'.to_owned()}
+	consume(value)
+	println(value.start_fingerprint) // expected: use of moved value: `value.start_fingerprint`
+}

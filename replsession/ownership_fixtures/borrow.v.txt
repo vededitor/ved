@@ -1,0 +1,9 @@
+module main
+import replsession
+fn consume(event replsession.ExecutionEvent) { assert event.text.len > 0 }
+fn main() {
+ event := replsession.ExecutionEvent{kind:.finished_small,text:'borrowed'.to_owned()}
+ view := &event
+ consume(event) // expected: cannot move `event` because it is borrowed
+ println(view.text)
+}

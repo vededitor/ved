@@ -453,6 +453,28 @@ fn test_summary_event_and_toolbar_cancellation() {
 	assert toolbar.get_diagnostics_for_buffer(&view, 9).len == 0
 }
 
+fn test_pending_worker_and_toolbar_upgrades_release_native_owner() {
+	mut identity := entity(41)
+	weak := identity.downgrade()
+	mut view := make_view(&identity)
+	view.include_warnings = true
+	mut host := FakeHost{ polls: [NativePoll{ state: .pending }] }
+	mut task := Work{ kind: .summary, view: identity.downgrade(), project: entity(2) }
+	assert task.poll(mut view, mut host) == .pending
+	toolbar := Toolbar{ view: identity.downgrade() }
+	assert toolbar.include_warnings(&view)
+	assert !toolbar.is_updating(&view, mut host)
+	identity.release()
+	if retained := weak.upgrade() {
+		mut leaked_owner := retained
+		leaked_owner.release()
+		assert false, 'completed borrow scopes must not retain the diagnostics entity'
+	}
+	assert task.poll(mut view, mut host) == .ready
+	assert task.error_message == 'diagnostics view was released'
+	assert !toolbar.include_warnings(&view)
+}
+
 fn test_initialization_deploy_activate_and_item_adapters() {
 	mut host := FakeHost{ workspace_existing: [entity(10)], workspace_active: 10 }
 	init(mut host)
