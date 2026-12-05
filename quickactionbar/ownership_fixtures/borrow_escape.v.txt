@@ -1,0 +1,10 @@
+import quickactionbar
+
+fn release(_ u64) {}
+
+fn escape() &quickactionbar.NativeLease {
+	owner := quickactionbar.new_handle(1, .focus, release)
+	return owner.get() // expected: cannot return a reference to local storage `owner`
+}
+
+fn main() { println(escape().id) }

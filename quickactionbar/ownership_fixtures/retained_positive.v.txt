@@ -1,0 +1,20 @@
+import quickactionbar
+import sync.arc
+
+fn release(_ u64) {}
+
+fn render_and_release() arc.Weak[quickactionbar.NativeLease] {
+	focus := quickactionbar.new_handle(1, .focus, release)
+	weak := focus.downgrade()
+	button := quickactionbar.new_button('button', .search, true,
+		quickactionbar.Action{kind: .find}, focus, 'Find', quickactionbar.Handler{})
+	plan := button.render()
+	assert plan.tooltip[0].focus_handles[0].get().id == 1
+	assert plan.menu_entries.len == 0
+	return weak
+}
+
+fn main() {
+	weak := render_and_release()
+	assert weak.upgrade() == none
+}

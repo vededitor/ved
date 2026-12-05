@@ -1,0 +1,13 @@
+import quickactionbar
+
+fn release(_ u64) {}
+
+fn main() {
+	focus := quickactionbar.new_handle(1, .focus, release)
+	button := quickactionbar.new_button('button', .search, false,
+		quickactionbar.Action{kind: .find}, focus, 'Find', quickactionbar.Handler{})
+	first := button.render()
+	println(first.id)
+	second := button.render() // expected: use of moved value: `button`
+	println(second.id)
+}
