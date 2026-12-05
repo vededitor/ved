@@ -1,0 +1,452 @@
+{
+  "rank": 240,
+  "source_path": "crates/language_models/src/provider/opencode.rs",
+  "source_blob": "02c1f785152904a1e10df1a8f917b00021f2eae5",
+  "module": "opencodeprovider",
+  "production_ranges": [
+    [
+      1,
+      956
+    ]
+  ],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 36,
+      "rust": "reasoning_effort_display",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "reasoning_effort_display"
+      ]
+    },
+    {
+      "source_line": 48,
+      "rust": "model_supports_thinking",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "model_supports_thinking"
+      ]
+    },
+    {
+      "source_line": 91,
+      "rust": "is_authenticated",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "State.is_authenticated"
+      ]
+    },
+    {
+      "source_line": 95,
+      "rust": "set_api_key",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "set_api_key",
+        "key_task",
+        "KeyWork.poll"
+      ]
+    },
+    {
+      "source_line": 120,
+      "rust": "authenticate",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "state_authenticate",
+        "key_task",
+        "KeyWork.poll"
+      ]
+    },
+    {
+      "source_line": 139,
+      "rust": "restart_fetch_models_task",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "restart_fetch_models_task"
+      ],
+      "additional_targets": [
+        {
+          "file": "opencodeprovider/catalog.v",
+          "symbols": [
+            "DiscoveryWork.poll",
+            "DiscoveryWork.apply",
+            "DiscoveryWork.clear_initial_task",
+            "DiscoveryWork.drop"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 219,
+      "rust": "catalog_results",
+      "file": "opencodeprovider/catalog.v",
+      "symbols": [
+        "catalog_results"
+      ]
+    },
+    {
+      "source_line": 236,
+      "rust": "load_cached_catalog",
+      "file": "opencodeprovider/catalog.v",
+      "symbols": [
+        "load_cached_catalog",
+        "CacheLoadWork.poll"
+      ]
+    },
+    {
+      "source_line": 251,
+      "rust": "store_cached_catalog",
+      "file": "opencodeprovider/catalog.v",
+      "symbols": [
+        "store_cached_catalog",
+        "StoreWork.poll"
+      ]
+    },
+    {
+      "source_line": 257,
+      "rust": "apply_discovery_results",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "apply_discovery_results"
+      ]
+    },
+    {
+      "source_line": 276,
+      "rust": "new",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "new_provider"
+      ]
+    },
+    {
+      "source_line": 290,
+      "rust": "new_with_cache",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "new_with_cache",
+        "settings_changed"
+      ]
+    },
+    {
+      "source_line": 336,
+      "rust": "opencode_models",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "Provider.opencode_models"
+      ]
+    },
+    {
+      "source_line": 400,
+      "rust": "config",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "Provider.config"
+      ]
+    },
+    {
+      "source_line": 410,
+      "rust": "base_api_url",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "Provider.base_api_url"
+      ]
+    },
+    {
+      "source_line": 432,
+      "rust": "current_api_key",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "Provider.current_api_key"
+      ]
+    },
+    {
+      "source_line": 439,
+      "rust": "custom_headers",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "Provider.custom_headers"
+      ]
+    },
+    {
+      "source_line": 447,
+      "rust": "settings",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "settings"
+      ]
+    },
+    {
+      "source_line": 451,
+      "rust": "subscription_enabled",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "subscription_enabled"
+      ]
+    },
+    {
+      "source_line": 459,
+      "rust": "api_url",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "api_url"
+      ]
+    },
+    {
+      "source_line": 472,
+      "rust": "observable_entity",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "Provider.observable_entity"
+      ]
+    },
+    {
+      "source_line": 478,
+      "rust": "id",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "Provider.id"
+      ]
+    },
+    {
+      "source_line": 482,
+      "rust": "name",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "Provider.name"
+      ]
+    },
+    {
+      "source_line": 486,
+      "rust": "icon",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "Provider.icon"
+      ]
+    },
+    {
+      "source_line": 490,
+      "rust": "default_model",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "Provider.default_model"
+      ]
+    },
+    {
+      "source_line": 494,
+      "rust": "default_fast_model",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "Provider.default_fast_model"
+      ]
+    },
+    {
+      "source_line": 498,
+      "rust": "provided_models",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "Provider.provided_models"
+      ]
+    },
+    {
+      "source_line": 505,
+      "rust": "is_authenticated",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "Provider.is_authenticated"
+      ]
+    },
+    {
+      "source_line": 509,
+      "rust": "authenticate",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "Provider.authenticate"
+      ]
+    },
+    {
+      "source_line": 513,
+      "rust": "refresh_models",
+      "file": "opencodeprovider/state.v",
+      "symbols": [
+        "Provider.refresh_models"
+      ]
+    },
+    {
+      "source_line": 518,
+      "rust": "settings_view",
+      "file": "opencodeprovider/configuration.v",
+      "symbols": [
+        "Provider.settings_view",
+        "SettingsView.create"
+      ]
+    },
+    {
+      "source_line": 533,
+      "rust": "stream_completion",
+      "file": "opencodeprovider/completion.v",
+      "symbols": [
+        "Provider.stream_completion",
+        "CompletionFuture.poll",
+        "CompletionFuture.drop",
+        "CompletionStream.poll_next",
+        "CompletionStream.drop"
+      ]
+    },
+    {
+      "source_line": 594,
+      "rust": "user_agent",
+      "file": "opencodeprovider/completion.v",
+      "symbols": [
+        "InjectHeaderClient.user_agent"
+      ]
+    },
+    {
+      "source_line": 598,
+      "rust": "proxy",
+      "file": "opencodeprovider/completion.v",
+      "symbols": [
+        "InjectHeaderClient.proxy"
+      ]
+    },
+    {
+      "source_line": 602,
+      "rust": "send",
+      "file": "opencodeprovider/completion.v",
+      "symbols": [
+        "InjectHeaderClient.send"
+      ]
+    },
+    {
+      "source_line": 614,
+      "rust": "opencode_session_header_value",
+      "file": "opencodeprovider/completion.v",
+      "symbols": [
+        "opencode_session_header_value"
+      ]
+    },
+    {
+      "source_line": 621,
+      "rust": "model_id",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "model_id"
+      ]
+    },
+    {
+      "source_line": 625,
+      "rust": "language_model",
+      "file": "opencodeprovider/models.v",
+      "symbols": [
+        "language_model"
+      ]
+    },
+    {
+      "source_line": 700,
+      "rust": "parse_discovered_models",
+      "file": "opencodeprovider/catalog.v",
+      "symbols": [
+        "parse_discovered_models"
+      ]
+    },
+    {
+      "source_line": 707,
+      "rust": "refresh_catalog",
+      "file": "opencodeprovider/catalog.v",
+      "symbols": [
+        "refresh_catalog",
+        "RefreshWork.poll"
+      ]
+    },
+    {
+      "source_line": 731,
+      "rust": "new",
+      "file": "opencodeprovider/configuration.v",
+      "symbols": [
+        "new_configuration_view",
+        "state_changed",
+        "ViewWork.poll"
+      ]
+    },
+    {
+      "source_line": 762,
+      "rust": "save_api_key",
+      "file": "opencodeprovider/configuration.v",
+      "symbols": [
+        "save_api_key",
+        "rust_trim",
+        "ViewWork.poll"
+      ]
+    },
+    {
+      "source_line": 780,
+      "rust": "reset_api_key",
+      "file": "opencodeprovider/configuration.v",
+      "symbols": [
+        "reset_api_key",
+        "ViewWork.poll"
+      ]
+    },
+    {
+      "source_line": 793,
+      "rust": "set_subscription_enabled",
+      "file": "opencodeprovider/configuration.v",
+      "symbols": [
+        "set_subscription_enabled"
+      ]
+    },
+    {
+      "source_line": 816,
+      "rust": "should_render_editor",
+      "file": "opencodeprovider/configuration.v",
+      "symbols": [
+        "should_render_editor"
+      ]
+    },
+    {
+      "source_line": 822,
+      "rust": "render",
+      "file": "opencodeprovider/configuration.v",
+      "symbols": [
+        "render",
+        "dispatch_action"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 334,
+      "text": "/// Every model this provider offers, keyed by id: discovered models of"
+    },
+    {
+      "source_line": 335,
+      "text": "/// enabled subscriptions, with settings entries added or overriding them."
+    },
+    {
+      "source_line": 362,
+      "text": "// default fallback"
+    },
+    {
+      "source_line": 398,
+      "text": "/// The current configuration of `model` and the subscription serving it,"
+    },
+    {
+      "source_line": 399,
+      "text": "/// if this provider still offers it."
+    },
+    {
+      "source_line": 422,
+      "text": "// Combine base URL with subscription path suffix"
+    },
+    {
+      "source_line": 612,
+      "text": "// Standalone requests do not have a conversation ID, but OpenCode requires a"
+    },
+    {
+      "source_line": 613,
+      "text": "// non-empty session header."
+    },
+    {
+      "source_line": 681,
+      "text": "// Google models don't support None tool choice"
+    }
+  ]
+}

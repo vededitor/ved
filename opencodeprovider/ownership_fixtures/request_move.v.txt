@@ -1,0 +1,16 @@
+// expect-error: use of moved value: `request`
+module main
+
+import opencodeprovider
+
+fn consume(request opencodeprovider.LanguageModelRequest) {
+	assert request.thread_id.value == 'thread-1'
+}
+
+fn main() {
+	request := opencodeprovider.LanguageModelRequest{
+		thread_id: opencodeprovider.some_text('thread-1')
+	}
+	consume(request)
+	consume(request)
+}

@@ -1,0 +1,18 @@
+// expect-error: cannot return a reference to local storage `guard`
+module main
+
+import opencodeprovider
+
+struct Payload {
+	text string
+}
+
+fn escape() &Payload {
+	owner := opencodeprovider.cell(Payload{ text: 'owned by the cell' })
+	guard := owner.read()
+	return guard.get()
+}
+
+fn main() {
+	println(escape().text)
+}

@@ -1,0 +1,14 @@
+// expect-error: use of moved value: `future`
+module main
+
+import opencodeprovider
+
+fn consume(future opencodeprovider.CompletionFuture) {
+	drop_owned(future)
+}
+
+fn main() {
+	future := opencodeprovider.CompletionFuture{}
+	consume(future)
+	consume(future)
+}

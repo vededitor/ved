@@ -1,0 +1,81 @@
+module main
+
+import opencodeprovider
+import sync.arc
+
+__global released = 0
+
+fn release(id u64) {
+	assert id == 73
+	released++
+}
+
+struct Payload implements Drop {
+	text string
+mut:
+	resource arc.Arc[opencodeprovider.Resource]
+}
+
+fn (mut payload Payload) drop() {
+	payload.resource.drop()
+	unsafe { payload.text.free() }
+}
+
+fn inspect['a](client &'a opencodeprovider.InjectHeaderClient) &'a opencodeprovider.Resource {
+	return client.borrowed_inner()
+}
+
+fn main() {
+	mut native := opencodeprovider.resource(73, release)
+	mut weak := native.downgrade()
+	assert native.strong_count() == 1
+	{
+		mut owner := opencodeprovider.cell(Payload{
+			text:     'owned by the cell'.clone()
+			resource: native.clone()
+		})
+		assert native.strong_count() == 2
+		assert owner.strong_count() == 1
+		mut second := owner.clone()
+		mut cell_weak := owner.downgrade()
+		assert owner.strong_count() == 2
+		mut guard := owner.read()
+		assert owner.strong_count() == 3
+		assert guard.get().text == 'owned by the cell'
+		second.drop()
+		assert owner.strong_count() == 2
+		owner.drop()
+		assert guard.get().resource.get().id == 73
+		assert released == 0
+		guard.drop()
+		assert native.strong_count() == 1
+		if mut unexpected := cell_weak.upgrade() {
+			unexpected.drop()
+			assert false
+		}
+		cell_weak.drop()
+	}
+	{
+		client := opencodeprovider.InjectHeaderClient{
+			inner: native.clone()
+			name:  opencodeprovider.session_header_name
+			value: 'thread-1'.bytes()
+		}
+		assert inspect(&client).id == 73
+		assert native.strong_count() == 2
+		drop_owned(client)
+	}
+	assert native.strong_count() == 1
+	mut upgraded := weak.upgrade() or { panic('live owner must upgrade') }
+	assert native.strong_count() == 2
+	upgraded.drop()
+	assert native.strong_count() == 1
+	native.drop()
+	assert released == 1
+	if mut unexpected := weak.upgrade() {
+		unexpected.drop()
+		assert false
+	}
+	weak.drop()
+	assert released == 1
+}

@@ -1,0 +1,19 @@
+// expect-error: cannot return a reference to local storage `client`
+module main
+
+import opencodeprovider
+
+fn release(_ u64) {}
+
+fn escape() &opencodeprovider.Resource {
+	client := opencodeprovider.InjectHeaderClient{
+		inner: opencodeprovider.resource(99, release)
+		name:  opencodeprovider.session_header_name
+		value: 'thread-1'.bytes()
+	}
+	return client.borrowed_inner()
+}
+
+fn main() {
+	println(escape().id)
+}
