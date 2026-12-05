@@ -1,0 +1,8 @@
+module main
+import rulesskillsmigration
+fn release_native(_ u64) {}
+fn escaped() &rulesskillsmigration.NativeLease {
+	value := rulesskillsmigration.native_handle(7, release_native)
+	return value.lease() // expected: cannot return a reference to local storage
+}
+fn main() { println(escaped().id) }

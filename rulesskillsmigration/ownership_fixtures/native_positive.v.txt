@@ -1,0 +1,20 @@
+module main
+import rulesskillsmigration
+fn release_native(_ u64) {}
+fn main() {
+	mut owner := rulesskillsmigration.native_handle(7, release_native)
+	mut cloned := owner.clone()
+	mut weak := owner.downgrade()
+	assert owner.lease().id == 7
+	owner.drop()
+	assert cloned.id() == 7
+	cloned.drop()
+	if mut upgraded := weak.upgrade() {
+		upgraded.drop()
+		assert false
+	}
+	weak.drop()
+	title := 'Rock & Roll'
+	assert rulesskillsmigration.slugify_skill_name(&title) or { '' } == 'rock-and-roll'
+	assert rulesskillsmigration.MigrationResult{}.is_empty()
+}

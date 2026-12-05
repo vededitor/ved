@@ -1,5 +1,7 @@
 {
+  "module": "rulesskillsmigration",
   "rank": 375,
+  "status": "completed",
   "source_path": "crates/prompt_store/src/rules_to_skills_migration.rs",
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
   "source_blob": "9bc6086558ff14b25c853a852cf4237f4ece44b6",
@@ -11,155 +13,199 @@
   ],
   "functions": [
     {
-      "source_line": 97,
       "rust": "is_empty",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "impl MigrationResult",
+      "source_line": 93,
+      "file": "rulesskillsmigration/types.v",
       "symbols": [
-        "is_empty"
+        "MigrationResult.is_empty"
       ]
     },
     {
-      "source_line": 107,
       "rust": "migration_result",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 104,
+      "file": "rulesskillsmigration/types.v",
       "symbols": [
         "migration_result"
       ]
     },
     {
-      "source_line": 123,
       "rust": "migration_done",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 121,
+      "file": "rulesskillsmigration/types.v",
       "symbols": [
         "migration_done"
       ]
     },
     {
-      "source_line": 154,
       "rust": "migrate_rules_to_skills_if_needed",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 149,
+      "file": "rulesskillsmigration/types.v",
       "symbols": [
         "migrate_rules_to_skills_if_needed"
       ]
     },
     {
-      "source_line": 174,
       "rust": "rerun_rules_to_skills_migration",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 174,
+      "file": "rulesskillsmigration/types.v",
       "symbols": [
         "rerun_rules_to_skills_migration"
       ]
     },
     {
-      "source_line": 182,
       "rust": "spawn_rules_to_skills_migration",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 182,
+      "file": "rulesskillsmigration/task.v",
       "symbols": [
-        "spawn_rules_to_skills_migration"
+        "spawn_rules_to_skills_migration",
+        "MigrationTask.poll",
+        "MigrationTask.drop",
+        "MigrationWorker.poll",
+        "poll_state",
+        "cancel_state"
       ]
     },
     {
-      "source_line": 190,
       "rust": "run_rules_to_skills_migration",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 190,
+      "file": "rulesskillsmigration/migration.v",
       "symbols": [
-        "run_rules_to_skills_migration"
+        "Work.run_rules_to_skills_migration",
+        "Work.poll",
+        "Work.accept"
       ]
     },
     {
-      "source_line": 267,
       "rust": "is_customized_builtin_body",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 262,
+      "file": "rulesskillsmigration/migration.v",
       "symbols": [
         "is_customized_builtin_body"
       ]
     },
     {
-      "source_line": 275,
       "rust": "migrate_non_default_rules_to_skills",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 271,
+      "file": "rulesskillsmigration/migration.v",
       "symbols": [
-        "migrate_non_default_rules_to_skills"
+        "Work.migrate_non_default_rules_to_skills",
+        "Work.poll",
+        "Work.accept"
       ]
     },
     {
-      "source_line": 330,
       "rust": "migrate_default_rules_to_agents_md",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 317,
+      "file": "rulesskillsmigration/migration.v",
       "symbols": [
-        "migrate_default_rules_to_agents_md"
+        "Work.migrate_default_rules_to_agents_md",
+        "Work.poll",
+        "Work.accept"
       ]
     },
     {
-      "source_line": 396,
       "rust": "load_rule_body",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 396,
+      "file": "rulesskillsmigration/migration.v",
       "symbols": [
-        "load_rule_body"
+        "Work.load_rule_body",
+        "Work.poll",
+        "Work.accept"
       ]
     },
     {
-      "source_line": 416,
       "rust": "append_default_rules_to_agents_md",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 412,
+      "file": "rulesskillsmigration/migration.v",
       "symbols": [
-        "append_default_rules_to_agents_md"
+        "Work.append_default_rules_to_agents_md",
+        "Work.poll",
+        "Work.accept"
       ]
     },
     {
-      "source_line": 471,
       "rust": "format_default_rules_section",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 468,
+      "file": "rulesskillsmigration/pure.v",
       "symbols": [
         "format_default_rules_section"
       ]
     },
     {
-      "source_line": 485,
       "rust": "mark_migration_done",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 485,
+      "file": "rulesskillsmigration/migration.v",
       "symbols": [
-        "mark_migration_done"
+        "Work.mark_migration_done",
+        "Work.poll",
+        "Work.accept"
       ]
     },
     {
-      "source_line": 492,
       "rust": "write_migration_result",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 492,
+      "file": "rulesskillsmigration/migration.v",
       "symbols": [
-        "write_migration_result"
+        "Work.write_migration_result",
+        "Work.poll",
+        "Work.accept"
       ]
     },
     {
-      "source_line": 519,
       "rust": "write_migrated_skill",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 506,
+      "file": "rulesskillsmigration/migration.v",
       "symbols": [
-        "write_migrated_skill"
+        "Work.write_migrated_skill",
+        "Work.poll",
+        "Work.accept"
       ]
     },
     {
-      "source_line": 558,
       "rust": "existing_skill_contents",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 558,
+      "file": "rulesskillsmigration/migration.v",
       "symbols": [
-        "existing_skill_contents"
+        "Work.existing_skill_contents",
+        "Work.poll",
+        "Work.accept"
       ]
     },
     {
-      "source_line": 578,
       "rust": "format_skill_file",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 577,
+      "file": "rulesskillsmigration/pure.v",
       "symbols": [
         "format_skill_file"
       ]
     },
     {
-      "source_line": 598,
       "rust": "pick_available_skill_dir",
-      "file": "rulesskillsmigration/rules_to_skills_migration.v",
+      "rust_owner": "free",
+      "source_line": 598,
+      "file": "rulesskillsmigration/migration.v",
       "symbols": [
-        "pick_available_skill_dir"
+        "Work.pick_available_skill_dir",
+        "Work.poll",
+        "Work.accept"
       ]
     }
   ],
@@ -178,7 +224,7 @@
     },
     {
       "source_line": 4,
-      "text": "//! * **Non-Default Rules \u2192 global Agent Skills** under"
+      "text": "//! * **Non-Default Rules → global Agent Skills** under"
     },
     {
       "source_line": 5,
@@ -206,7 +252,7 @@
     },
     {
       "source_line": 11,
-      "text": "//! * **Default Rules \u2192 global AGENTS.md** at the platform-appropriate"
+      "text": "//! * **Default Rules → global AGENTS.md** at the platform-appropriate"
     },
     {
       "source_line": 12,
@@ -246,7 +292,7 @@
     },
     {
       "source_line": 21,
-      "text": "//!   user Rules \u2014 if the user has edited the body away from the"
+      "text": "//!   user Rules — if the user has edited the body away from the"
     },
     {
       "source_line": 22,
@@ -274,7 +320,7 @@
     },
     {
       "source_line": 28,
-      "text": "//! flag persisted in [`GlobalKeyValueStore`] \u2014 keyed by"
+      "text": "//! flag persisted in [`GlobalKeyValueStore`] — keyed by"
     },
     {
       "source_line": 29,
@@ -326,7 +372,7 @@
     },
     {
       "source_line": 63,
-      "text": "/// the most recent migration run \u2014 the lists of source-Rule titles that"
+      "text": "/// the most recent migration run — the lists of source-Rule titles that"
     },
     {
       "source_line": 64,
@@ -366,7 +412,7 @@
     },
     {
       "source_line": 75,
-      "text": "/// derived skill slug or any other transformed identifier \u2014 those are"
+      "text": "/// derived skill slug or any other transformed identifier — those are"
     },
     {
       "source_line": 76,
@@ -394,7 +440,7 @@
     },
     {
       "source_line": 93,
-      "text": "/// `true` if the migration didn't actually move any Rule anywhere \u2014"
+      "text": "/// `true` if the migration didn't actually move any Rule anywhere —"
     },
     {
       "source_line": 94,
@@ -430,7 +476,7 @@
     },
     {
       "source_line": 117,
-      "text": "/// this string \u2014 it exists only because the SKILL.md schema requires a"
+      "text": "/// this string — it exists only because the SKILL.md schema requires a"
     },
     {
       "source_line": 118,
@@ -482,7 +528,7 @@
     },
     {
       "source_line": 140,
-      "text": "/// written the KVP yet), spawn its own task, and the tasks would race \u2014"
+      "text": "/// written the KVP yet), spawn its own task, and the tasks would race —"
     },
     {
       "source_line": 141,
@@ -498,7 +544,7 @@
     },
     {
       "source_line": 144,
-      "text": "/// `<rule>-3`, \u2026 directories per rule, where N is the number of times"
+      "text": "/// `<rule>-3`, … directories per rule, where N is the number of times"
     },
     {
       "source_line": 145,
@@ -518,7 +564,7 @@
     },
     {
       "source_line": 151,
-      "text": "/// Safe to call on every startup \u2014 short-circuits immediately when the"
+      "text": "/// Safe to call on every startup — short-circuits immediately when the"
     },
     {
       "source_line": 152,
@@ -538,7 +584,7 @@
     },
     {
       "source_line": 161,
-      "text": "// second one \u2014 see the doc comment on `MIGRATION_TASK_SPAWNED` for"
+      "text": "// second one — see the doc comment on `MIGRATION_TASK_SPAWNED` for"
     },
     {
       "source_line": 162,
@@ -554,7 +600,7 @@
     },
     {
       "source_line": 204,
-      "text": "// commit-message prompt) are excluded \u2014 they're not user-facing"
+      "text": "// commit-message prompt) are excluded — they're not user-facing"
     },
     {
       "source_line": 205,
@@ -754,7 +800,7 @@
     },
     {
       "source_line": 513,
-      "text": "/// 2. `<skills_dir>/<slug>/` doesn't exist \u2014 happy path. Create it and"
+      "text": "/// 2. `<skills_dir>/<slug>/` doesn't exist — happy path. Create it and"
     },
     {
       "source_line": 514,
@@ -770,7 +816,7 @@
     },
     {
       "source_line": 517,
-      "text": "///    the first free `<slug>-2`, `<slug>-3`, \u2026 and write there with the"
+      "text": "///    the first free `<slug>-2`, `<slug>-3`, … and write there with the"
     },
     {
       "source_line": 518,
@@ -805,47 +851,12 @@
       "text": "/// filled `~/.agents/skills/` with thousands of `name-N` directories."
     }
   ],
-  "license": "GPL-3.0-or-later",
-  "license_source": "crates/prompt_store/Cargo.toml",
-  "ownership": "Real Arc owners move into native V spawned tasks; borrowed service references remain bounded by their owners. A process-wide atomic CAS provides the one-task guard. Metadata, rule vectors, result strings and dedup maps own their storage; only explicit Rust clones create independent owned copies. Callbacks borrow path, text and byte-array arguments.",
-  "placeholders": "FsServices, KvpServices, PromptStoreServices, load_prompt_store and parse_skill_body are typed sibling/native adapters; defaults report unavailable operations. is_dir returns false as the native predicate does on an unavailable directory. Existing-skill body parsing must be connected to agent_skills' complete YAML parser. Native V threads implement GPUI task scheduling and require thread-safe adapters.",
-  "supplemental_sources": [
-    {
-      "path": "crates/agent_skills/agent_skills.rs",
-      "source_blob": "db204d261cb397f81247bfd60060e9fe93e39672",
-      "symbols": [
-        "slugify_skill_name"
-      ],
-      "license": "GPL-3.0-or-later"
-    }
-  ],
-  "validation_status": "passed",
-  "validation": {
-    "compiler_version": "V 0.5.2 d2f35cf",
-    "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
-    "compiler_modified": false,
-    "flags": [
-      "-ownership",
-      "-enable-globals",
-      "-no-parallel",
-      "-cc",
-      "gcc",
-      "-gc",
-      "none",
-      "-nocache"
-    ],
-    "all_production_declarations": {
-      "passed": true,
-      "additional_flags": [
-        "-no-skip-unused",
-        "-shared"
-      ]
-    },
-    "behavior_test_functions": 8,
-    "behavior_tests_passed": true,
-    "ownership_negative_fixtures": 1,
-    "ownership_positive_fixtures": 1,
-    "ownership_fixtures_passed": true,
-    "source_and_comment_audit_passed": true
-  }
+  "ownership": {
+    "compiler_mode": "-ownership",
+    "native_shared_owners": "sync.arc.Arc[NativeLease] and explicit NativeWeak; borrowed NativeLease lifetime follows its NativeHandle",
+    "process_guard": "One application-owned MigrationProcess shared by startup callbacks; shared lock gives an atomic claim that remains set after failure",
+    "async_task": "Owned Work poll state machine; native scheduled worker and every I/O job retain typed owned continuations and request captures; MigrationTask Drop cancels work before releasing scheduler and runtime",
+    "imports": "Required NativeApi methods represent missing filesystem, PromptStore, KVP, scheduler, parser and serializer only; no source-local migration logic is delegated"
+  },
+  "adapter_document": "docs/rulesskillsmigration_adapters.md"
 }

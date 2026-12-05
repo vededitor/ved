@@ -1,0 +1,11 @@
+module main
+import rulesskillsmigration
+fn consume(value rulesskillsmigration.IoRequest) {
+	mut owned := value
+	owned.drop()
+}
+fn main() {
+	value := rulesskillsmigration.IoRequest{kind: .load_file, path: '/skills/rule/SKILL.md'}
+	consume(value)
+	println(value.path) // expected: use of moved value
+}

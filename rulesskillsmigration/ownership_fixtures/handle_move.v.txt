@@ -1,0 +1,12 @@
+module main
+import rulesskillsmigration
+fn release_native(_ u64) {}
+fn consume(value rulesskillsmigration.NativeHandle) {
+	mut owned := value
+	owned.drop()
+}
+fn main() {
+	value := rulesskillsmigration.native_handle(7, release_native)
+	consume(value)
+	println(value.id()) // expected: use of moved value
+}
