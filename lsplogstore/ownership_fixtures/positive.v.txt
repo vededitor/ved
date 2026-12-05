@@ -1,0 +1,18 @@
+module main
+import lsplogstore
+fn release_native(_ u64) {}
+fn main() {
+	owner := lsplogstore.new_entity(1, release_native)
+	other := owner.clone()
+	assert other.same(&owner)
+	key := lsplogstore.new_key(lsplogstore.LanguageServerKind{tag: .local, owner: owner.downgrade()}, 2)
+	copy := key.clone()
+	assert copy.same(&key)
+	message := lsplogstore.LogMessage{message: 'hello'.to_owned(), typ: .info}
+	assert *message.as_ref() == 'hello'
+	mut tracker := lsplogstore.RpcRequestTracker{}
+	request := '{"id":1,"method":"x"}'
+	response := '{"id":1,"result":null}'
+	assert tracker.observe(.send, &request, 10) == none
+	assert tracker.observe(.receive, &response, 20)? == 10
+}

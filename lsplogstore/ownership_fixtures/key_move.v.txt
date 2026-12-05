@@ -1,0 +1,11 @@
+module main
+import lsplogstore
+fn release_native(_ u64) {}
+fn main() {
+	owner := lsplogstore.new_entity(1, release_native)
+	key := lsplogstore.new_key(lsplogstore.LanguageServerKind{tag: .local, owner: owner.downgrade()}, 2)
+	moved := key
+	duplicate := key.clone() // expected: use of moved value
+	println(duplicate.server_id)
+	println(moved.server_id)
+}

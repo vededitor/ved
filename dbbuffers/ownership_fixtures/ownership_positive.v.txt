@@ -1,0 +1,13 @@
+module main
+import dbbuffers
+fn main() {
+ entries := [dbbuffers.ClockEntry{replica_id: 8, timestamp: 3}]
+ version := dbbuffers.version_from_wire(&entries)
+ assert entries[0].timestamp == 3
+ assert version.observed(8, 3)
+ operation := dbbuffers.Operation{kind: .edit, new_text: ['owned'.to_owned()]}
+ copy := operation.clone()
+ assert operation.new_text[0] == 'owned'
+ text := dbbuffers.operation_from_wire(copy) or { panic('missing edit') }
+ assert *text.new_text[0].get() == 'owned'
+}

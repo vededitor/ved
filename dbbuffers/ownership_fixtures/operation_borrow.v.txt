@@ -1,0 +1,9 @@
+module main
+import dbbuffers
+fn consume(operation dbbuffers.Operation) {}
+fn main() {
+ operation := dbbuffers.Operation{new_text: ['text'.to_owned()]}
+ borrowed := &operation
+ consume(operation) // expected: cannot move
+ println(borrowed.new_text.len)
+}

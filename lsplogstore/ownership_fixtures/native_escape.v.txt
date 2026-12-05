@@ -1,0 +1,8 @@
+module main
+import lsplogstore
+fn release_native(_ u64) {}
+fn escape() &lsplogstore.NativeLease {
+	owner := lsplogstore.new_entity(1, release_native)
+	return owner.lease() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().id) }

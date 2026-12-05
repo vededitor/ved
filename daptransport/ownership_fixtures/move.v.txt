@@ -1,0 +1,8 @@
+module main
+import daptransport
+fn take(value daptransport.Message) { assert value.kind.len > 0 }
+fn main() {
+ value := daptransport.Message{kind:'event',event:'ready'.to_owned()}
+ take(value)
+ println(value.event) // expected: use of moved value: `value.event`
+}

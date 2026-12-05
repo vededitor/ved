@@ -1,0 +1,8 @@
+module main
+import dbbuffers
+fn consume(operation dbbuffers.Operation) {}
+fn main() {
+ operation := dbbuffers.Operation{kind: .edit, new_text: ['text'.to_owned()]}
+ consume(operation)
+ consume(operation) // expected: use of moved value
+}

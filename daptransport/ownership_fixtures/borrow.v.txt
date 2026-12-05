@@ -1,0 +1,9 @@
+module main
+import daptransport
+fn take(value daptransport.Message) { assert value.kind.len > 0 }
+fn main() {
+ value := daptransport.Message{kind:'event',event:'ready'.to_owned()}
+ view := &value
+ take(value) // expected: cannot move `value` because it is borrowed
+ println(view.event)
+}

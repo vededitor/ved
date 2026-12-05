@@ -1,0 +1,8 @@
+module main
+import dbbuffers
+fn consume(work dbbuffers.Work) {}
+fn main() {
+ work := dbbuffers.Work{capabilities: 'json'.to_owned()}
+ consume(work)
+ consume(work) // expected: use of moved value
+}

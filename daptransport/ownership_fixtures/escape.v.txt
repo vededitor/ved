@@ -1,0 +1,8 @@
+module main
+import daptransport
+fn release(id u64) { assert id == 1 }
+fn leak() &daptransport.NativeLease {
+ owner := daptransport.handle(1,release)
+ return owner.lease() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().id) }

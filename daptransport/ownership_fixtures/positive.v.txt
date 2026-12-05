@@ -1,0 +1,13 @@
+module main
+import daptransport
+fn release(id u64) { assert id == 1 }
+fn main() {
+ owner := daptransport.handle(1,release)
+ other := owner.clone()
+ assert owner.id() == other.id()
+ value := daptransport.Message{kind:'event',event:'ready'.to_owned()}
+ text := daptransport.encode_message(&value) or {panic(err)}
+ assert value.event == 'ready'
+ decoded := daptransport.decode_message(&text) or {panic(err)}
+ assert decoded.event == value.event
+}

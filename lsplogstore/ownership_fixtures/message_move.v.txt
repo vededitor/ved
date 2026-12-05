@@ -1,0 +1,8 @@
+module main
+import lsplogstore
+fn consume(message lsplogstore.LogMessage) { println(message.message) }
+fn main() {
+	message := lsplogstore.LogMessage{message: 'local'.to_owned(), typ: .info}
+	consume(message)
+	println(message.message) // expected: use of moved value
+}

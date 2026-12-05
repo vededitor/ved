@@ -1,0 +1,527 @@
+{
+  "module": "lsplogstore",
+  "rank": 314,
+  "source_path": "crates/project/src/lsp_store/log_store.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "713dcf7b7a4fe166359fb255cdd118aa30d0596d",
+  "production_ranges": [
+    [
+      1,
+      1315
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 26,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "should_include",
+      "rust_owner": "pub trait Message: AsRef<str>",
+      "source_line": 63,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "message_should_include"
+      ]
+    },
+    {
+      "rust": "as_ref",
+      "rust_owner": "impl AsRef<str> for LogMessage",
+      "source_line": 75,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LogMessage.as_ref"
+      ]
+    },
+    {
+      "rust": "should_include",
+      "rust_owner": "impl Message for LogMessage",
+      "source_line": 83,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LogMessage.should_include"
+      ]
+    },
+    {
+      "rust": "as_ref",
+      "rust_owner": "impl AsRef<str> for TraceMessage",
+      "source_line": 103,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "TraceMessage.as_ref"
+      ]
+    },
+    {
+      "rust": "should_include",
+      "rust_owner": "impl Message for TraceMessage",
+      "source_line": 111,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "TraceMessage.should_include"
+      ]
+    },
+    {
+      "rust": "as_ref",
+      "rust_owner": "impl AsRef<str> for RpcMessage",
+      "source_line": 126,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "RpcMessage.as_ref"
+      ]
+    },
+    {
+      "rust": "server",
+      "rust_owner": "impl LanguageServerState",
+      "source_line": 152,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LanguageServerState.server"
+      ]
+    },
+    {
+      "rust": "has_view_log_stream",
+      "rust_owner": "impl LanguageServerState",
+      "source_line": 156,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LanguageServerState.has_view_log_stream"
+      ]
+    },
+    {
+      "rust": "has_downstream_log_stream",
+      "rust_owner": "impl LanguageServerState",
+      "source_line": 160,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LanguageServerState.has_downstream_log_stream"
+      ]
+    },
+    {
+      "rust": "has_log_stream",
+      "rust_owner": "impl LanguageServerState",
+      "source_line": 166,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LanguageServerState.has_log_stream"
+      ]
+    },
+    {
+      "rust": "synchronize_rpc_state",
+      "rust_owner": "impl LanguageServerState",
+      "source_line": 170,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LanguageServerState.synchronize_rpc_state"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for LanguageServerState",
+      "source_line": 185,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LanguageServerState.str"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for LanguageServerKind",
+      "source_line": 210,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LanguageServerKind.str"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl LanguageServerLogKey",
+      "source_line": 229,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "new_key"
+      ]
+    },
+    {
+      "rust": "is_for_project",
+      "rust_owner": "impl LanguageServerLogKey",
+      "source_line": 233,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LanguageServerLogKey.is_for_project"
+      ]
+    },
+    {
+      "rust": "project",
+      "rust_owner": "impl LanguageServerKind",
+      "source_line": 243,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LanguageServerKind.project"
+      ]
+    },
+    {
+      "rust": "is_for_project",
+      "rust_owner": "impl LanguageServerKind",
+      "source_line": 252,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LanguageServerKind.is_for_project"
+      ]
+    },
+    {
+      "rust": "opposite",
+      "rust_owner": "impl MessageKind",
+      "source_line": 311,
+      "file": "lsplogstore/rpc.v",
+      "symbols": [
+        "MessageKind.opposite"
+      ]
+    },
+    {
+      "rust": "header_for_message",
+      "rust_owner": "impl RpcLogHeaderState",
+      "source_line": 320,
+      "file": "lsplogstore/rpc.v",
+      "symbols": [
+        "RpcLogHeaderState.header_for_message"
+      ]
+    },
+    {
+      "rust": "observe",
+      "rust_owner": "impl RpcRequestTracker",
+      "source_line": 370,
+      "file": "lsplogstore/rpc.v",
+      "symbols": [
+        "RpcRequestTracker.observe"
+      ]
+    },
+    {
+      "rust": "insert",
+      "rust_owner": "impl RpcRequestTracker",
+      "source_line": 391,
+      "file": "lsplogstore/rpc.v",
+      "symbols": [
+        "RpcRequestTracker.insert"
+      ]
+    },
+    {
+      "rust": "format_duration",
+      "rust_owner": "free",
+      "source_line": 444,
+      "file": "lsplogstore/rpc.v",
+      "symbols": [
+        "format_duration"
+      ]
+    },
+    {
+      "rust": "from_server_log_type",
+      "rust_owner": "impl LogKind",
+      "source_line": 465,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "log_kind_from_server_type"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl LogKind",
+      "source_line": 473,
+      "file": "lsplogstore/types.v",
+      "symbols": [
+        "LogKind.to_proto"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl LogStore",
+      "source_line": 484,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "new_log_store"
+      ],
+      "additional_targets": [
+        {
+          "file": "lsplogstore/callbacks.v",
+          "symbols": [
+            "IoWorker.poll",
+            "IoDelivery.apply"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "add_project",
+      "rust_owner": "impl LogStore",
+      "source_line": 510,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.add_project"
+      ],
+      "additional_targets": [
+        {
+          "file": "lsplogstore/callbacks.v",
+          "symbols": [
+            "ProjectReleaseHandler.handle",
+            "ProjectEventHandler.handle",
+            "LogStore.event_kind_for_id"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "get_language_server_state",
+      "rust_owner": "impl LogStore",
+      "source_line": 731,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.get_language_server_state"
+      ]
+    },
+    {
+      "rust": "add_language_server",
+      "rust_owner": "impl LogStore",
+      "source_line": 738,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.add_language_server"
+      ]
+    },
+    {
+      "rust": "add_language_server_log",
+      "rust_owner": "impl LogStore",
+      "source_line": 806,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.add_language_server_log"
+      ]
+    },
+    {
+      "rust": "add_language_server_trace",
+      "rust_owner": "impl LogStore",
+      "source_line": 845,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.add_language_server_trace"
+      ]
+    },
+    {
+      "rust": "push_new_message",
+      "rust_owner": "impl LogStore",
+      "source_line": 896,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "push_new_log_message",
+        "push_new_trace_message"
+      ]
+    },
+    {
+      "rust": "add_language_server_rpc",
+      "rust_owner": "impl LogStore",
+      "source_line": 911,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.add_language_server_rpc"
+      ]
+    },
+    {
+      "rust": "remove_language_server",
+      "rust_owner": "impl LogStore",
+      "source_line": 973,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.remove_language_server"
+      ]
+    },
+    {
+      "rust": "server_logs",
+      "rust_owner": "impl LogStore",
+      "source_line": 978,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.server_logs"
+      ]
+    },
+    {
+      "rust": "server_trace",
+      "rust_owner": "impl LogStore",
+      "source_line": 982,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.server_trace"
+      ]
+    },
+    {
+      "rust": "server_keys_for_project",
+      "rust_owner": "impl LogStore",
+      "source_line": 986,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.server_keys_for_project"
+      ]
+    },
+    {
+      "rust": "has_server_logs",
+      "rust_owner": "impl LogStore",
+      "source_line": 997,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.has_server_logs"
+      ]
+    },
+    {
+      "rust": "on_io",
+      "rust_owner": "impl LogStore",
+      "source_line": 1012,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.on_io"
+      ]
+    },
+    {
+      "rust": "emit_event",
+      "rust_owner": "impl LogStore",
+      "source_line": 1040,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.emit_event"
+      ]
+    },
+    {
+      "rust": "retain_view_log_stream",
+      "rust_owner": "impl LogStore",
+      "source_line": 1072,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.retain_view_log_stream"
+      ]
+    },
+    {
+      "rust": "release_view_log_stream",
+      "rust_owner": "impl LogStore",
+      "source_line": 1088,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.release_view_log_stream"
+      ]
+    },
+    {
+      "rust": "set_downstream_log_stream",
+      "rust_owner": "impl LogStore",
+      "source_line": 1108,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.set_downstream_log_stream"
+      ]
+    },
+    {
+      "rust": "release_downstream_log_streams",
+      "rust_owner": "impl LogStore",
+      "source_line": 1137,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.release_downstream_log_streams"
+      ]
+    },
+    {
+      "rust": "update_downstream_peer_id",
+      "rust_owner": "impl LogStore",
+      "source_line": 1164,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.update_downstream_peer_id"
+      ]
+    },
+    {
+      "rust": "update_log_stream_ownership",
+      "rust_owner": "impl LogStore",
+      "source_line": 1183,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.update_log_stream_ownership"
+      ]
+    },
+    {
+      "rust": "synchronize_log_streams",
+      "rust_owner": "impl LogStore",
+      "source_line": 1207,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.synchronize_log_streams"
+      ]
+    },
+    {
+      "rust": "send_toggle_log_message",
+      "rust_owner": "impl LogStore",
+      "source_line": 1221,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "send_toggle_log_message"
+      ]
+    },
+    {
+      "rust": "sync_copilot_for_project",
+      "rust_owner": "impl LogStore",
+      "source_line": 1250,
+      "file": "lsplogstore/store.v",
+      "symbols": [
+        "LogStore.sync_copilot_for_project"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 136,
+      "text": "/// Distinguishes a re-registered key from the registration owned by an older view."
+    },
+    {
+      "source_line": 533,
+      "text": "// Remote project events carry host-side server IDs, which may"
+    },
+    {
+      "source_line": 534,
+      "text": "// collide numerically with locally allocated supplementary"
+    },
+    {
+      "source_line": 535,
+      "text": "// server IDs, so only local projects may resolve an ID to a"
+    },
+    {
+      "source_line": 536,
+      "text": "// supplementary server."
+    },
+    {
+      "source_line": 717,
+      "text": "// The host can miss a peer-ID update while offline. Synchronize on"
+    },
+    {
+      "source_line": 718,
+      "text": "// either side's return, since the guest can rejoin first."
+    },
+    {
+      "source_line": 819,
+      "text": "// Send all messages regardless of the visibility in case of not storing, to notify the receiver anyway"
+    },
+    {
+      "source_line": 857,
+      "text": "// Send all messages regardless of the visibility in case of not storing, to notify the receiver anyway"
+    },
+    {
+      "source_line": 952,
+      "text": "// Do not send a synthetic message over the wire, it will be derived from the actual RPC message"
+    },
+    {
+      "source_line": 1213,
+      "text": "// Disables sent while disconnected were lost, but the host may have"
+    },
+    {
+      "source_line": 1214,
+      "text": "// migrated those obsolete subscriptions to our new peer ID."
+    }
+  ],
+  "status": "completed"
+}
