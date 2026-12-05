@@ -20,7 +20,7 @@ BASELINE = "docs/top200_after150_batch4_coverage.json"
 SELECTION = "docs/top400_batch1_selection.json"
 IDENTITY_KEYS = ("source_path", "source", "source_file", "rust_path", "file", "path")
 REVISION_KEYS = ("source_revision", "source_commit", "upstream_commit", "commit")
-PENDING = {"in_progress", "pending", "reserved", "not_started", "failed", "incomplete", "implemented_pending_validation"}
+PENDING = {"in_progress", "pending", "reserved", "not_started", "failed", "incomplete", "implemented_pending_validation", "ready_for_validation"}
 COMPLETE = {"completed", "completed_published", "translated", "passed"}
 V_PATH = re.compile(r"(?<![\w])(?:[A-Za-z0-9_./-]+/)?[A-Za-z0-9_.-]+\.v\b")
 
@@ -122,27 +122,35 @@ def stats(rows, first, last):
             "covered_ranks": covered, "remaining_ranks": [rank for rank in range(first, last + 1) if rank not in covered]}
 
 
-def inventory(snapshot, selection_path=SELECTION):
-    ranking_data = snapshot.read("top400.txt")
+def inventory(snapshot, selection_path=SELECTION, ranking_limit=400):
+    if ranking_limit not in (400, 800):
+        raise ValueError("Supported ranking limits are 400 and 800")
+    ranking_name = f"top{ranking_limit}"
+    ranking_path = ranking_name + ".txt"
+    provenance_path = f"docs/{ranking_name}_ranking.json"
+    ranking_data = snapshot.read(ranking_path)
     rows = []
     for line in ranking_data.decode().splitlines():
         match = re.fullmatch(r"\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S+)", line)
         if match:
             rank, size, lines, path = match.groups()
             rows.append({"rank": int(rank), "source_path": path, "source_bytes": int(size), "source_lines": int(lines)})
-    if len(rows) != 400 or [row["rank"] for row in rows] != list(range(1, 401)):
-        raise RuntimeError("top400.txt must contain exactly ranks 1 through 400")
+    if len(rows) != ranking_limit or [row["rank"] for row in rows] != list(range(1, ranking_limit + 1)):
+        raise RuntimeError(f"{ranking_path} must contain exactly ranks 1 through {ranking_limit}")
     if f"Source commit: {SOURCE_REVISION}" not in ranking_data.decode():
         raise RuntimeError("Unexpected pinned ranking revision")
-    old_ranking = snapshot.read("top 200.txt")
+    old_ranking_path = "top400.txt" if ranking_limit == 800 else "top 200.txt"
+    old_ranking = snapshot.read(old_ranking_path)
     prefix_lines = len(old_ranking.splitlines(keepends=True))
     prefix = b"".join(ranking_data.splitlines(keepends=True)[:prefix_lines])
     if prefix != old_ranking:
-        raise RuntimeError("The original top200 ranking is not an identical prefix of top400.txt")
-    ranking_record = snapshot.json("docs/top400_ranking.json")
+        raise RuntimeError(f"{old_ranking_path} is not an identical prefix of {ranking_path}")
+    if not ranking_data.startswith(snapshot.read("top 200.txt")):
+        raise RuntimeError("The original top200 prefix changed")
+    ranking_record = snapshot.json(provenance_path)
     if (ranking_record["source_revision"] != SOURCE_REVISION
             or ranking_record["ranking_sha256"] != hashlib.sha256(ranking_data).hexdigest()):
-        raise RuntimeError("Pinned ranking provenance does not match top400.txt")
+        raise RuntimeError(f"Pinned ranking provenance does not match {ranking_path}")
     details = {row["rank"]: row for row in ranking_record["entries"]}
     for row in rows:
         detail = details.get(row["rank"], {})
@@ -190,7 +198,7 @@ def inventory(snapshot, selection_path=SELECTION):
             excluded.append({**rejection, "reason": "No primary Rust source identity; auxiliary map is not a separate source"})
             continue
         if source not in by_source:
-            excluded.append({**rejection, "source_path": source, "reason": "Primary source is outside the pinned top400"})
+            excluded.append({**rejection, "source_path": source, "reason": f"Primary source is outside the pinned {ranking_name}"})
             continue
         row = by_source[source]
         rejection.update(rank=row["rank"], source_path=source)
@@ -277,10 +285,12 @@ def inventory(snapshot, selection_path=SELECTION):
         "inspected_repository": {"revision": snapshot.revision, "tree": snapshot.tree,
                                  "read_basis": "Committed Git tree/blobs only; working-tree files and uncommitted metadata are ignored"},
         "count_basis": "Unique pinned Rust source paths with primary production-function mappings, completion evidence, and committed V production code. Multiple maps or modules for the same Rust path count once. Reservations, auxiliary maps, and source inventories alone do not count.",
-        "ranking": {**snapshot.provenance("top400.txt"), "ranked_source_count": 400,
-                    "provenance": snapshot.provenance("docs/top400_ranking.json"),
-                    "top200": snapshot.provenance("top 200.txt"), "first200_prefix_identical": True},
+        "ranking": {**snapshot.provenance(ranking_path), "ranked_source_count": ranking_limit,
+                    "provenance": snapshot.provenance(provenance_path),
+                    "top200": snapshot.provenance("top 200.txt"), "first200_prefix_identical": True,
+                    **({"top400": snapshot.provenance("top400.txt"), "first400_prefix_identical": True} if ranking_limit == 800 else {})},
         "coverage": {"top200": stats(covered, 1, 200), "top400": stats(covered, 1, 400),
+                     **({"top800": stats(covered, 1, 800), "ranks401_to800": stats(covered, 401, 800)} if ranking_limit == 800 else {}),
                      "first150": stats(covered, 1, 150), "ranks151_to200": stats(covered, 151, 200),
                      "ranks201_to400": stats(covered, 201, 400), "ranks150_to400": stats(covered, 150, 400)},
         "batch_selection": {**snapshot.provenance(selection_path), "minimum_rank": selection["minimum_rank"],
@@ -297,6 +307,7 @@ def inventory(snapshot, selection_path=SELECTION):
         "historical_reservations_superseded_by_primary_completion": sorted(superseded, key=lambda item: item["rank"]),
         "excluded_primary_candidates": excluded,
         "eligible_untranslated_ranks_at_or_above150": [row["rank"] for row in uncovered if row["rank"] >= 150 and row["rank"] not in reservation_ranks],
+        "eligible_untranslated_ranks_at_or_above400": [row["rank"] for row in uncovered if row["rank"] >= 400 and row["rank"] not in reservation_ranks],
         "audit": {"metadata_json_files_in_committed_tree": len(metadata_paths), "primary_map_candidates": len(candidates),
                   "accepted_primary_map_records": sum(len(value) for value in accepted.values()),
                   "unique_completed_sources": len(covered), "duplicate_map_records_counted_once": sum(len(value)-1 for value in accepted.values()),
@@ -316,12 +327,14 @@ def main():
     parser.add_argument("--revision", default="HEAD", help="Repository commit to inspect (default: current HEAD)")
     parser.add_argument("--selection", default=SELECTION,
                         help="Committed batch selection manifest to report (default: first top400 batch)")
+    parser.add_argument("--ranking-limit", type=int, choices=(400, 800), default=400,
+                        help="Pinned ranking to inspect; defaults to the historical top400 scope")
     parser.add_argument("--output", type=Path, help="Write full JSON here and print a concise summary")
     args = parser.parse_args()
     snapshot = None
     try:
         snapshot = Snapshot(args.revision)
-        result = inventory(snapshot, args.selection)
+        result = inventory(snapshot, args.selection, args.ranking_limit)
         text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -329,6 +342,7 @@ def main():
             print(json.dumps({"revision": result["inspected_repository"]["revision"],
                               "top200": {key:value for key,value in result["coverage"]["top200"].items() if key not in ("covered_ranks", "remaining_ranks")},
                               "top400": {key:value for key,value in result["coverage"]["top400"].items() if key not in ("covered_ranks", "remaining_ranks")},
+                              **({"top800": {key:value for key,value in result["coverage"]["top800"].items() if key not in ("covered_ranks", "remaining_ranks")}} if args.ranking_limit == 800 else {}),
                               "published_batch_sources": result["batch_selection"]["published_source_count"],
                               "excluded_reservation_ranks": [row["rank"] for row in result["excluded_reservations"]],
                               "output": str(args.output)}, indent=2))

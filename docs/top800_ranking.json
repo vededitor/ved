@@ -1,0 +1,5658 @@
+{
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_tree": "bdb4ef34ca67968f8f81a8b671715574d5c9546b",
+  "algorithm": {
+    "reference_script": "scripts/rank_rust_sources.py",
+    "order": [
+      "Git blob byte size descending",
+      "source path ascending to break size ties"
+    ],
+    "eligible_files": "Rust .rs blobs excluding the existing script's test/test-support filename and directory rules. Inline test modules still count toward ranking size, but are excluded from translations.",
+    "excluded_directory_components": [
+      "test",
+      "tests",
+      "fixture",
+      "fixtures",
+      "test_data",
+      "test-data"
+    ],
+    "excluded_stems": [
+      "test",
+      "tests",
+      "test_support"
+    ],
+    "excluded_stem_prefixes": [
+      "test_",
+      "tests_"
+    ],
+    "excluded_stem_suffixes": [
+      "_test",
+      "_tests",
+      "_test_support"
+    ],
+    "case_handling": "Directory components and stems are lowercased for exclusions; .rs suffix check and source path sort follow the existing script.",
+    "line_count": "len(blob_bytes.splitlines()), matching the reference script."
+  },
+  "ranking": "top800.txt",
+  "eligible_source_count": 1921,
+  "ranked_source_count": 800,
+  "ranking_bytes": 52852,
+  "ranking_sha256": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+  "first400_compatibility": {
+    "source_ranking": "top400.txt",
+    "rank_byte_line_path_equality": true,
+    "text_prefix_equality": true,
+    "prefix_lines_including_header": 407,
+    "original_sha256": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "top800_first400_prefix_sha256": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "original_file_unchanged": true
+  },
+  "verification": {
+    "all800_git_blob_hashes_verified": true,
+    "all800_bytes_and_lines_verified": true,
+    "committed_source_objects": true
+  },
+  "entries": [
+    {
+      "rank": 1,
+      "source_path": "crates/acp_thread/src/acp_thread.rs",
+      "bytes": 1049386,
+      "lines": 26643,
+      "source_blob": "d2bf29b93d4466c3138f06a694f963d7fefba730"
+    },
+    {
+      "rank": 2,
+      "source_path": "crates/agent_ui/src/conversation_view.rs",
+      "bytes": 883145,
+      "lines": 22512,
+      "source_blob": "b6851c7c184c48664adf7fa50f2f53af0878e2d1"
+    },
+    {
+      "rank": 3,
+      "source_path": "crates/workspace/src/workspace.rs",
+      "bytes": 817102,
+      "lines": 21569,
+      "source_blob": "07517c27a66c9c0045fb613804dddc4decfb06de"
+    },
+    {
+      "rank": 4,
+      "source_path": "crates/project/src/lsp_store.rs",
+      "bytes": 761332,
+      "lines": 18864,
+      "source_blob": "a78c8d98cbf1525c4bdc9f742e00bb9b46decf74"
+    },
+    {
+      "rank": 5,
+      "source_path": "crates/git_ui/src/git_panel.rs",
+      "bytes": 711559,
+      "lines": 18797,
+      "source_blob": "5dd4210f543af1d7e7083c464b4c4df46c46268e"
+    },
+    {
+      "rank": 6,
+      "source_path": "crates/agent_ui/src/conversation_view/thread_view.rs",
+      "bytes": 666096,
+      "lines": 16230,
+      "source_blob": "3cad48c440db37fd68b8cf7dc42abaa6c1cb2750"
+    },
+    {
+      "rank": 7,
+      "source_path": "crates/editor/src/element.rs",
+      "bytes": 586974,
+      "lines": 14365,
+      "source_blob": "26f4c90cd8bfd6852100f6923c7e3aed1db89727"
+    },
+    {
+      "rank": 8,
+      "source_path": "crates/agent_ui/src/agent_panel.rs",
+      "bytes": 582478,
+      "lines": 15254,
+      "source_blob": "74db026ec446935f261c85274862e59d1325eaff"
+    },
+    {
+      "rank": 9,
+      "source_path": "crates/project/src/git_store.rs",
+      "bytes": 548039,
+      "lines": 14193,
+      "source_blob": "bdf44c37c91961064e53afe5c57060d634332d12"
+    },
+    {
+      "rank": 10,
+      "source_path": "crates/settings_ui/src/page_data.rs",
+      "bytes": 544887,
+      "lines": 11892,
+      "source_blob": "82bdbbec380b171a424df338bba040d50aac99db"
+    },
+    {
+      "rank": 11,
+      "source_path": "crates/outline_panel/src/outline_panel.rs",
+      "bytes": 517342,
+      "lines": 13497,
+      "source_blob": "9f352310de7d1de4bc37a51b8b40f9e7cd515fae"
+    },
+    {
+      "rank": 12,
+      "source_path": "crates/editor/src/editor.rs",
+      "bytes": 495956,
+      "lines": 13476,
+      "source_blob": "f87a5e4ff19c42f454450bce6f82f27019f8b89c"
+    },
+    {
+      "rank": 13,
+      "source_path": "crates/gpui/src/window.rs",
+      "bytes": 445145,
+      "lines": 11357,
+      "source_blob": "0ff98bb4a64b81af1c6e158e26e2fa7fa4defaf7"
+    },
+    {
+      "rank": 14,
+      "source_path": "crates/agent/src/agent.rs",
+      "bytes": 438224,
+      "lines": 11014,
+      "source_blob": "f265c4a05f76b800635b2117aa6950afbf2ef653"
+    },
+    {
+      "rank": 15,
+      "source_path": "crates/agent_servers/src/acp/v1.rs",
+      "bytes": 432393,
+      "lines": 10973,
+      "source_blob": "ca2b95c515adcf529e156ea69e1c0dc6caa14368"
+    },
+    {
+      "rank": 16,
+      "source_path": "crates/dev_container/src/devcontainer_manifest.rs",
+      "bytes": 420622,
+      "lines": 9865,
+      "source_blob": "fced66e27ebe4f183410bd1c30a843692025488d"
+    },
+    {
+      "rank": 17,
+      "source_path": "crates/agent/src/thread.rs",
+      "bytes": 409350,
+      "lines": 10577,
+      "source_blob": "446e4d31400293ae42a1c0ebfaa9d92877496792"
+    },
+    {
+      "rank": 18,
+      "source_path": "crates/zed/src/zed.rs",
+      "bytes": 385331,
+      "lines": 10686,
+      "source_blob": "4d13f97defc125d2cf50ddfc9c051533798997cc"
+    },
+    {
+      "rank": 19,
+      "source_path": "crates/markdown/src/markdown.rs",
+      "bytes": 379368,
+      "lines": 9844,
+      "source_blob": "0fbaf37f1e2e400e2a8f8d50fc09b294d4a0ac62"
+    },
+    {
+      "rank": 20,
+      "source_path": "crates/workspace/src/pane.rs",
+      "bytes": 377300,
+      "lines": 9963,
+      "source_blob": "2f73cffb95e572b7771412d79e171ef838ec578d"
+    },
+    {
+      "rank": 21,
+      "source_path": "crates/search/src/project_search.rs",
+      "bytes": 370962,
+      "lines": 9727,
+      "source_blob": "9455298c465574f5cd9dddb515894f68be54842b"
+    },
+    {
+      "rank": 22,
+      "source_path": "crates/agent_servers/src/acp/v2.rs",
+      "bytes": 348526,
+      "lines": 8606,
+      "source_blob": "3a86665bad4abfd5ebef8d4b2837dc238bf1c3af"
+    },
+    {
+      "rank": 23,
+      "source_path": "crates/project_panel/src/project_panel.rs",
+      "bytes": 347068,
+      "lines": 8461,
+      "source_blob": "3e31be758b9927d72db21369dfcd57c9be27444f"
+    },
+    {
+      "rank": 24,
+      "source_path": "crates/git_ui/src/git_graph.rs",
+      "bytes": 343580,
+      "lines": 9133,
+      "source_blob": "610d5e1fd1144ead7c6ede82f36165bf1e1ca2aa"
+    },
+    {
+      "rank": 25,
+      "source_path": "crates/sidebar/src/sidebar.rs",
+      "bytes": 340717,
+      "lines": 8692,
+      "source_blob": "306122bc62c9e74f3c5b23d467a34703db9bda46"
+    },
+    {
+      "rank": 26,
+      "source_path": "crates/worktree/src/worktree.rs",
+      "bytes": 315980,
+      "lines": 8482,
+      "source_blob": "79d2d8b8da535331a05ef3566ef47ceb41cc6d9b"
+    },
+    {
+      "rank": 27,
+      "source_path": "crates/multi_buffer/src/multi_buffer.rs",
+      "bytes": 315775,
+      "lines": 8564,
+      "source_blob": "00653888e45ce45a3513884a52ff8afac0543310"
+    },
+    {
+      "rank": 28,
+      "source_path": "crates/settings_ui/src/settings_ui.rs",
+      "bytes": 313579,
+      "lines": 8162,
+      "source_blob": "b59b03276e94f9ecc3c105b7279d969a350a7665"
+    },
+    {
+      "rank": 29,
+      "source_path": "crates/editor/src/inlays/inlay_hints.rs",
+      "bytes": 310265,
+      "lines": 7424,
+      "source_blob": "3afd8c12adf8c333328b666bf0cd31730da3e137"
+    },
+    {
+      "rank": 30,
+      "source_path": "crates/workspace/src/persistence.rs",
+      "bytes": 286225,
+      "lines": 7742,
+      "source_blob": "cf678f2f628a97f4e84d3b73de168fb06986c97e"
+    },
+    {
+      "rank": 31,
+      "source_path": "crates/project/src/project.rs",
+      "bytes": 265745,
+      "lines": 7524,
+      "source_blob": "d036d7c5b0a69409c6212b12007be11e9874a63b"
+    },
+    {
+      "rank": 32,
+      "source_path": "crates/language_models/src/provider/bedrock.rs",
+      "bytes": 264266,
+      "lines": 6684,
+      "source_blob": "903468054f85749449f1471ddcb02113e7694ed4"
+    },
+    {
+      "rank": 33,
+      "source_path": "crates/git/src/repository.rs",
+      "bytes": 249671,
+      "lines": 7183,
+      "source_blob": "be442f7af725053d97afb8d79c1ebdee0f89cb7f"
+    },
+    {
+      "rank": 34,
+      "source_path": "crates/zeta_prompt/src/zeta_prompt.rs",
+      "bytes": 243327,
+      "lines": 7141,
+      "source_blob": "2ef5bba5ed78e5faa3ee2df0d172c3c52165d4ff"
+    },
+    {
+      "rank": 35,
+      "source_path": "crates/terminal/src/terminal.rs",
+      "bytes": 240723,
+      "lines": 6510,
+      "source_blob": "a2c7c3f84089bf1f53b5ad0dba661796d7431da3"
+    },
+    {
+      "rank": 36,
+      "source_path": "crates/editor/src/display_map/block_map.rs",
+      "bytes": 235425,
+      "lines": 5819,
+      "source_blob": "a6a9a323fdc2c5442c637991fa424159a2e8b558"
+    },
+    {
+      "rank": 37,
+      "source_path": "crates/gpui/src/elements/div.rs",
+      "bytes": 233887,
+      "lines": 5865,
+      "source_blob": "754a975419427990e514dfdd4c53cf0b95bb6125"
+    },
+    {
+      "rank": 38,
+      "source_path": "crates/language/src/buffer.rs",
+      "bytes": 232250,
+      "lines": 6282,
+      "source_blob": "ff49ade0827a1560a3f8e450ae1c8bf90d07e7e9"
+    },
+    {
+      "rank": 39,
+      "source_path": "crates/agent_ui/src/message_editor.rs",
+      "bytes": 229139,
+      "lines": 6241,
+      "source_blob": "722767b647822849920faf4e77688c943af06785"
+    },
+    {
+      "rank": 40,
+      "source_path": "crates/project/src/lsp_command.rs",
+      "bytes": 226028,
+      "lines": 6376,
+      "source_blob": "81890692d771fac4904032794efa168ab7c182d6"
+    },
+    {
+      "rank": 41,
+      "source_path": "crates/git_ui_core/src/worktree_picker.rs",
+      "bytes": 225953,
+      "lines": 5769,
+      "source_blob": "7328c699f4946b8cd6e1fd5836a255077a4ba8ac"
+    },
+    {
+      "rank": 42,
+      "source_path": "crates/editor/src/split.rs",
+      "bytes": 205899,
+      "lines": 6631,
+      "source_blob": "98a828bec421a13c980602dbed1e8bf095194b5e"
+    },
+    {
+      "rank": 43,
+      "source_path": "crates/editor/src/hover_links.rs",
+      "bytes": 191501,
+      "lines": 4928,
+      "source_blob": "e8093153e984fe71dedf161831b69c4cfd4ce750"
+    },
+    {
+      "rank": 44,
+      "source_path": "crates/search/src/buffer_search.rs",
+      "bytes": 189164,
+      "lines": 4919,
+      "source_blob": "ce93619c8251d2d625aedf377275ca5b74916847"
+    },
+    {
+      "rank": 45,
+      "source_path": "crates/editor/src/display_map.rs",
+      "bytes": 187040,
+      "lines": 4963,
+      "source_blob": "53ca35f3ea44d43d1b89e88958747acb532eb1d8"
+    },
+    {
+      "rank": 46,
+      "source_path": "crates/vim/src/motion.rs",
+      "bytes": 186828,
+      "lines": 5689,
+      "source_blob": "d1dac93fd235a11dd8ece0c5091a45adc1d889b2"
+    },
+    {
+      "rank": 47,
+      "source_path": "crates/markdown_preview/src/markdown_preview_view.rs",
+      "bytes": 182055,
+      "lines": 5031,
+      "source_blob": "48aef3c7d99b11d401d6fbbf6527178573faa79b"
+    },
+    {
+      "rank": 48,
+      "source_path": "crates/open_ai/src/completion.rs",
+      "bytes": 181931,
+      "lines": 4995,
+      "source_blob": "2e33450edf28e809a537dd86f9b3d3895a63af9c"
+    },
+    {
+      "rank": 49,
+      "source_path": "crates/editor/src/hover_popover.rs",
+      "bytes": 181591,
+      "lines": 4710,
+      "source_blob": "da97cfc48ff8cf26de3b630eb8a66e04899b4117"
+    },
+    {
+      "rank": 50,
+      "source_path": "crates/vim/src/helix.rs",
+      "bytes": 176341,
+      "lines": 4959,
+      "source_blob": "0bc9f9fa7dcc369f0e545ce2dbe595725fefaff3"
+    },
+    {
+      "rank": 51,
+      "source_path": "crates/keymap_editor/src/keymap_editor.rs",
+      "bytes": 173913,
+      "lines": 4539,
+      "source_blob": "8ea4f82c4db63be7343ea567db2763e89750792e"
+    },
+    {
+      "rank": 52,
+      "source_path": "crates/gpui_macos/src/window.rs",
+      "bytes": 173156,
+      "lines": 4389,
+      "source_blob": "2f6ec110dbed173c7e31aafef7d2b4edcbd5c798"
+    },
+    {
+      "rank": 53,
+      "source_path": "crates/migrator/src/migrator.rs",
+      "bytes": 166662,
+      "lines": 5423,
+      "source_blob": "955938d3952b41cb5b48bf9520e9b0ef1c447074"
+    },
+    {
+      "rank": 54,
+      "source_path": "crates/agent_ui/src/thread_metadata_store.rs",
+      "bytes": 164904,
+      "lines": 4476,
+      "source_blob": "d69d0986224bc84ceffff2c175abf07e55ef17a2"
+    },
+    {
+      "rank": 55,
+      "source_path": "crates/collab_ui/src/collab_panel.rs",
+      "bytes": 164693,
+      "lines": 4346,
+      "source_blob": "7a2dc03df1e8d0565c223782bd2a0147ce8a2627"
+    },
+    {
+      "rank": 56,
+      "source_path": "crates/buffer_diff/src/buffer_diff.rs",
+      "bytes": 154639,
+      "lines": 4390,
+      "source_blob": "0c0aa900697adc78b2912c0e333dcaa4eac17379"
+    },
+    {
+      "rank": 57,
+      "source_path": "crates/gpui/src/app.rs",
+      "bytes": 150159,
+      "lines": 4044,
+      "source_blob": "e017195ef58410717baeb25f6d8719e32678d1d3"
+    },
+    {
+      "rank": 58,
+      "source_path": "crates/ui/src/components/context_menu.rs",
+      "bytes": 146798,
+      "lines": 3742,
+      "source_blob": "e53e2e883b376f7864d6113826baba0187f03f2c"
+    },
+    {
+      "rank": 59,
+      "source_path": "crates/collab/src/rpc.rs",
+      "bytes": 146620,
+      "lines": 4256,
+      "source_blob": "80f364f2b909d3ba1fd1868cb5b2c348c61fd23a"
+    },
+    {
+      "rank": 60,
+      "source_path": "crates/gpui/src/elements/list.rs",
+      "bytes": 146386,
+      "lines": 3884,
+      "source_blob": "eecfd76dc88fa35616e06088a5868b132cd10ed2"
+    },
+    {
+      "rank": 61,
+      "source_path": "crates/gpui/src/platform.rs",
+      "bytes": 146277,
+      "lines": 4116,
+      "source_blob": "ae10f6da44709b66f152f6892b28e904be5af81c"
+    },
+    {
+      "rank": 62,
+      "source_path": "crates/fs/src/fs.rs",
+      "bytes": 144177,
+      "lines": 4124,
+      "source_blob": "22c2280008a105e5282c56c1aba0ad4f18ffd9bc"
+    },
+    {
+      "rank": 63,
+      "source_path": "crates/agent/src/tools/terminal_tool.rs",
+      "bytes": 139881,
+      "lines": 3527,
+      "source_blob": "0f0fc8279825feac317e5db28819077303a2669b"
+    },
+    {
+      "rank": 64,
+      "source_path": "crates/edit_prediction/src/edit_prediction.rs",
+      "bytes": 137054,
+      "lines": 3640,
+      "source_blob": "55319a2041440399994db49258b5189db721b3c1"
+    },
+    {
+      "rank": 65,
+      "source_path": "crates/languages/src/python.rs",
+      "bytes": 137043,
+      "lines": 3810,
+      "source_blob": "e63983de9c295c3da15c6053d7bfad15c819ae64"
+    },
+    {
+      "rank": 66,
+      "source_path": "crates/terminal_view/src/terminal_view.rs",
+      "bytes": 136680,
+      "lines": 3771,
+      "source_blob": "4ba3d75b02294e67fc8074eb9b4cdc199dbde800"
+    },
+    {
+      "rank": 67,
+      "source_path": "crates/vim/src/object.rs",
+      "bytes": 136366,
+      "lines": 4113,
+      "source_blob": "400004bf75fec516cd236b4697477ef43d52c652"
+    },
+    {
+      "rank": 68,
+      "source_path": "crates/util/src/paths.rs",
+      "bytes": 135488,
+      "lines": 3716,
+      "source_blob": "5382f051797747c7d57dd47f953af4160c45f69a"
+    },
+    {
+      "rank": 69,
+      "source_path": "crates/gpui/src/profiler/journal.rs",
+      "bytes": 134837,
+      "lines": 3544,
+      "source_blob": "4c810f86b3248f44b937ec6f63b828f24a39d139"
+    },
+    {
+      "rank": 70,
+      "source_path": "crates/vim/src/command.rs",
+      "bytes": 132894,
+      "lines": 3790,
+      "source_blob": "fcee0fe35fd9ca8de1ce364a2b74520c2afece84"
+    },
+    {
+      "rank": 71,
+      "source_path": "crates/action_log/src/action_log.rs",
+      "bytes": 131581,
+      "lines": 3544,
+      "source_blob": "0100e7fe28c66d110266f76da2c974b01cf098fd"
+    },
+    {
+      "rank": 72,
+      "source_path": "crates/gpui_linux/src/linux/wayland/client.rs",
+      "bytes": 130610,
+      "lines": 3454,
+      "source_blob": "5fd2bd7334b1dd0dc45e9550534036ad8ea3692c"
+    },
+    {
+      "rank": 73,
+      "source_path": "crates/text/src/text.rs",
+      "bytes": 130237,
+      "lines": 3885,
+      "source_blob": "6718afdecb5266fcec91e42b74afff241d71e160"
+    },
+    {
+      "rank": 74,
+      "source_path": "crates/terminal_view/src/terminal_panel.rs",
+      "bytes": 130140,
+      "lines": 3446,
+      "source_blob": "e964f9ce4aded6c387eb406ecf8c97bb2b7bcdc4"
+    },
+    {
+      "rank": 75,
+      "source_path": "crates/editor/src/items.rs",
+      "bytes": 129446,
+      "lines": 3555,
+      "source_blob": "4faacce0166db917183d3cc287fcc041f4a67bb9"
+    },
+    {
+      "rank": 76,
+      "source_path": "crates/gpui/src/randomized_element_tree.rs",
+      "bytes": 129316,
+      "lines": 3495,
+      "source_blob": "6fa7efa94e986ebd1e2e9ec7324093432ad7dcba"
+    },
+    {
+      "rank": 77,
+      "source_path": "crates/git_ui/src/branch_picker.rs",
+      "bytes": 128613,
+      "lines": 3506,
+      "source_blob": "4bcc93b86fb8e8c4b1fef53056f722de4a7e35a7"
+    },
+    {
+      "rank": 78,
+      "source_path": "crates/recent_projects/src/recent_projects.rs",
+      "bytes": 127920,
+      "lines": 3285,
+      "source_blob": "fac31fc26fcef7d28606b0efb5c64ceea78a7415"
+    },
+    {
+      "rank": 79,
+      "source_path": "crates/editor/src/input.rs",
+      "bytes": 127553,
+      "lines": 3134,
+      "source_blob": "5c7a94071b035d4f147c4d575637c3c6caa6451f"
+    },
+    {
+      "rank": 80,
+      "source_path": "crates/recent_projects/src/remote_servers.rs",
+      "bytes": 126624,
+      "lines": 3376,
+      "source_blob": "da25f9f55860b0504001406b169d9a2d6b82266e"
+    },
+    {
+      "rank": 81,
+      "source_path": "crates/agent_ui/src/completion_provider.rs",
+      "bytes": 126434,
+      "lines": 3430,
+      "source_blob": "2f5ecb7d424ce18fc362e75933d0e6501e221df9"
+    },
+    {
+      "rank": 82,
+      "source_path": "crates/gpui_linux/src/linux/x11/client.rs",
+      "bytes": 125513,
+      "lines": 3221,
+      "source_blob": "1a5fc8f1b2ab165f76c0fe304ff0aacfd5dbfdfa"
+    },
+    {
+      "rank": 83,
+      "source_path": "crates/gpui/src/geometry.rs",
+      "bytes": 124501,
+      "lines": 4165,
+      "source_blob": "1ef6d6243d6b3d38785573d0175d3d6c5d4a30b0"
+    },
+    {
+      "rank": 84,
+      "source_path": "crates/agent/src/tools/edit_file_tool.rs",
+      "bytes": 123713,
+      "lines": 3302,
+      "source_blob": "a7eb225cc6ec662c910401be2e61099dbf7d2b57"
+    },
+    {
+      "rank": 85,
+      "source_path": "crates/zed/src/visual_test_runner.rs",
+      "bytes": 120556,
+      "lines": 3601,
+      "source_blob": "2e293e9ab71ea968775657bae8ed5dee79919140"
+    },
+    {
+      "rank": 86,
+      "source_path": "crates/terminal_view/src/terminal_element.rs",
+      "bytes": 119808,
+      "lines": 3127,
+      "source_blob": "fa5285be669a2745706c48fa0d077c0d3b7ab79c"
+    },
+    {
+      "rank": 87,
+      "source_path": "crates/settings/src/settings_store.rs",
+      "bytes": 118575,
+      "lines": 3486,
+      "source_blob": "8be8ab7e5fe88f82c01b58a83e306761221ae848"
+    },
+    {
+      "rank": 88,
+      "source_path": "crates/project/src/debugger/session.rs",
+      "bytes": 117273,
+      "lines": 3381,
+      "source_blob": "8862ce863a6a399a1be48ba37a640cd0b8791afe"
+    },
+    {
+      "rank": 89,
+      "source_path": "crates/remote/src/transport/ssh.rs",
+      "bytes": 116785,
+      "lines": 3400,
+      "source_blob": "1693f5ebaedd851d81023fa593a8fcd15810e16c"
+    },
+    {
+      "rank": 90,
+      "source_path": "crates/editor/src/git.rs",
+      "bytes": 116366,
+      "lines": 3255,
+      "source_blob": "e15d981553e0f44c1bfb899d8694502ee55eb6f7"
+    },
+    {
+      "rank": 91,
+      "source_path": "crates/language_models_cloud/src/language_models_cloud.rs",
+      "bytes": 115787,
+      "lines": 2908,
+      "source_blob": "5d51126997d1e46204ce12642fda1f49bd81f71b"
+    },
+    {
+      "rank": 92,
+      "source_path": "crates/editor/src/semantic_tokens.rs",
+      "bytes": 115615,
+      "lines": 2942,
+      "source_blob": "34f955760da5f3fcc54ecc405da1b9cd85b32b36"
+    },
+    {
+      "rank": 93,
+      "source_path": "crates/editor/src/columnar_selection.rs",
+      "bytes": 113955,
+      "lines": 2852,
+      "source_blob": "99654c89c25628737b1ae9f81584aa1372623e6c"
+    },
+    {
+      "rank": 94,
+      "source_path": "crates/zed/src/zed/open_listener.rs",
+      "bytes": 111377,
+      "lines": 3319,
+      "source_blob": "5bd23af02d86af3ed1fb1d20eb3074383117b6a5"
+    },
+    {
+      "rank": 95,
+      "source_path": "crates/editor/src/selection.rs",
+      "bytes": 109171,
+      "lines": 2822,
+      "source_blob": "3b09dc6fec6e287b40e75b69854120f0429aea8c"
+    },
+    {
+      "rank": 96,
+      "source_path": "crates/terminal/src/alacritty/hyperlinks.rs",
+      "bytes": 107961,
+      "lines": 2010,
+      "source_blob": "a790f2a3266628ea616669e8ce611dd4841c918e"
+    },
+    {
+      "rank": 97,
+      "source_path": "crates/gpui_wgpu/src/wgpu_renderer.rs",
+      "bytes": 107585,
+      "lines": 2900,
+      "source_blob": "a9b32890dc549fdea050b0902c634034cfb43a0a"
+    },
+    {
+      "rank": 98,
+      "source_path": "crates/context_server/src/oauth.rs",
+      "bytes": 106376,
+      "lines": 2896,
+      "source_blob": "ea94b830ccf636c1b9bf4f348f3d3109d5551115"
+    },
+    {
+      "rank": 99,
+      "source_path": "crates/project/src/agent_server_store.rs",
+      "bytes": 105429,
+      "lines": 2892,
+      "source_blob": "104d64577745d19fe9412cdea56b8286b9a92289"
+    },
+    {
+      "rank": 100,
+      "source_path": "crates/agent_ui/src/buffer_codegen.rs",
+      "bytes": 104116,
+      "lines": 2680,
+      "source_blob": "5dd2455d39e97f822fe02aff9fac2608c739cc12"
+    },
+    {
+      "rank": 101,
+      "source_path": "crates/lsp/src/lsp.rs",
+      "bytes": 103815,
+      "lines": 2725,
+      "source_blob": "248c853f6208e913949f9cd01993124aab1e9074"
+    },
+    {
+      "rank": 102,
+      "source_path": "crates/editor/src/display_map/inlay_map.rs",
+      "bytes": 101695,
+      "lines": 2706,
+      "source_blob": "39b941fc12fbec1a2cb6600e5dd8fdb229f8c7b1"
+    },
+    {
+      "rank": 103,
+      "source_path": "crates/file_finder/src/file_finder.rs",
+      "bytes": 101046,
+      "lines": 2666,
+      "source_blob": "bf936b5872248401e1dc2ff092a4bea1263a547a"
+    },
+    {
+      "rank": 104,
+      "source_path": "crates/settings/src/keymap_file.rs",
+      "bytes": 100134,
+      "lines": 2805,
+      "source_blob": "bf504afa610894fd8b4b0dce52882f9235ddc7fc"
+    },
+    {
+      "rank": 105,
+      "source_path": "crates/agent_ui/src/conversation_view/elicitation.rs",
+      "bytes": 98684,
+      "lines": 2537,
+      "source_blob": "c28f68e8bcf499fc6c93cde3268af012aa823c5b"
+    },
+    {
+      "rank": 106,
+      "source_path": "crates/editor/src/edit_prediction.rs",
+      "bytes": 98523,
+      "lines": 2612,
+      "source_blob": "c30facdfe226c89bceaf222a47f1b77373b330a0"
+    },
+    {
+      "rank": 107,
+      "source_path": "crates/sandbox/src/sandbox.rs",
+      "bytes": 98254,
+      "lines": 2410,
+      "source_blob": "4d8d73cabf4d9b4f5ecddbbb67596e4dc967c06a"
+    },
+    {
+      "rank": 108,
+      "source_path": "crates/languages/src/rust.rs",
+      "bytes": 96127,
+      "lines": 2504,
+      "source_blob": "f7c1203eb3ab24956f5d6be4749770207bf2343e"
+    },
+    {
+      "rank": 109,
+      "source_path": "crates/gpui/src/gestures.rs",
+      "bytes": 95953,
+      "lines": 2331,
+      "source_blob": "665da3dd0e51ba3edef60e1ec0e22f5645c4fafc"
+    },
+    {
+      "rank": 110,
+      "source_path": "crates/call_hierarchy/src/call_hierarchy.rs",
+      "bytes": 95388,
+      "lines": 2691,
+      "source_blob": "4b0a8ebeeade2f9e82204f2a963dff45bda5d2da"
+    },
+    {
+      "rank": 111,
+      "source_path": "crates/editor/src/display_map/fold_map.rs",
+      "bytes": 95058,
+      "lines": 2569,
+      "source_blob": "ec0158bf109b28fca5f910250cc09cb783f757dd"
+    },
+    {
+      "rank": 112,
+      "source_path": "crates/fs/src/fs_watcher.rs",
+      "bytes": 95026,
+      "lines": 2598,
+      "source_blob": "339c76aa5d27d6cc8de55b0f5eb439287ac00d52"
+    },
+    {
+      "rank": 113,
+      "source_path": "crates/editor/src/navigation.rs",
+      "bytes": 94764,
+      "lines": 2573,
+      "source_blob": "ebc3df466e06f23637f439cdd621ac6dbd6c6cc7"
+    },
+    {
+      "rank": 114,
+      "source_path": "crates/anthropic/src/completion.rs",
+      "bytes": 94641,
+      "lines": 2490,
+      "source_blob": "63bd43f1e2ebc69fdfdabfa730e1f2c31551fd0e"
+    },
+    {
+      "rank": 115,
+      "source_path": "crates/zed/src/main.rs",
+      "bytes": 93432,
+      "lines": 2548,
+      "source_blob": "b9eb541d878915ce04e6dc9f65eab77516ae276f"
+    },
+    {
+      "rank": 116,
+      "source_path": "crates/vim/src/vim.rs",
+      "bytes": 93186,
+      "lines": 2443,
+      "source_blob": "6fa6cdc86f79469486ce63a42ac2f76b161d6e8c"
+    },
+    {
+      "rank": 117,
+      "source_path": "crates/openai_subscribed/src/openai_subscribed.rs",
+      "bytes": 93141,
+      "lines": 2495,
+      "source_blob": "617576efb581b02dc061ff00967c73c1925d546d"
+    },
+    {
+      "rank": 118,
+      "source_path": "crates/language_models/src/provider/llama_cpp.rs",
+      "bytes": 92985,
+      "lines": 2292,
+      "source_blob": "09f4824619b0f07447b65ae580fcdbbd26e3d26c"
+    },
+    {
+      "rank": 119,
+      "source_path": "crates/gpui_linux/src/linux/wayland/window.rs",
+      "bytes": 92869,
+      "lines": 2627,
+      "source_blob": "df2476dfbc667e7e1676aff64c0cd6dd7a754b78"
+    },
+    {
+      "rank": 120,
+      "source_path": "crates/extension_host/src/extension_host.rs",
+      "bytes": 90562,
+      "lines": 2449,
+      "source_blob": "9ad9237484414a88c11a0a6bf731ed9849967dd6"
+    },
+    {
+      "rank": 121,
+      "source_path": "crates/workspace/src/multi_workspace.rs",
+      "bytes": 89791,
+      "lines": 2396,
+      "source_blob": "8b9afecd3ccba5b97f9b85903908f28abc5516c5"
+    },
+    {
+      "rank": 122,
+      "source_path": "crates/agent_skills/agent_skills.rs",
+      "bytes": 89480,
+      "lines": 2574,
+      "source_blob": "db204d261cb397f81247bfd60060e9fe93e39672"
+    },
+    {
+      "rank": 123,
+      "source_path": "crates/repl/src/notebook/notebook_ui.rs",
+      "bytes": 89451,
+      "lines": 2390,
+      "source_blob": "57a433a0f0d5747627feec332e45c500a05244e5"
+    },
+    {
+      "rank": 124,
+      "source_path": "crates/remote/src/remote_client.rs",
+      "bytes": 88053,
+      "lines": 2454,
+      "source_blob": "e66697eb4f10d9fe08764aae572fa7b2a61a19c9"
+    },
+    {
+      "rank": 125,
+      "source_path": "crates/vim/src/normal.rs",
+      "bytes": 87070,
+      "lines": 2545,
+      "source_blob": "e921504d67010c549ec33bbd2c482c6e1e71571f"
+    },
+    {
+      "rank": 126,
+      "source_path": "crates/agent_ui/src/config_options.rs",
+      "bytes": 86700,
+      "lines": 2341,
+      "source_blob": "0ecf7d57afdf2e82cb1a9806064dc69a4ba31e3c"
+    },
+    {
+      "rank": 127,
+      "source_path": "crates/edit_prediction_ui/src/edit_prediction_button.rs",
+      "bytes": 86186,
+      "lines": 2051,
+      "source_blob": "af0fbf029be9a3e866b64a9d82e20e348a7cfc80"
+    },
+    {
+      "rank": 128,
+      "source_path": "crates/sandbox_linux/examples/end_to_end.rs",
+      "bytes": 86103,
+      "lines": 2328,
+      "source_blob": "3f1410689270e6b3d53e05c24f411416ba0f7a87"
+    },
+    {
+      "rank": 129,
+      "source_path": "crates/client/src/client.rs",
+      "bytes": 85630,
+      "lines": 2459,
+      "source_blob": "25aea02d18edc0f8609ffeaa7975c6dd40c4dbfc"
+    },
+    {
+      "rank": 130,
+      "source_path": "crates/edit_prediction_cli/src/split_commit.rs",
+      "bytes": 85499,
+      "lines": 2610,
+      "source_blob": "2868a441cfb6e2051a2709d730a46fd69970460d"
+    },
+    {
+      "rank": 131,
+      "source_path": "crates/git_ui/src/commit_view.rs",
+      "bytes": 84893,
+      "lines": 2269,
+      "source_blob": "ed408f5ae9a3081a16987a0449500c8c05691b22"
+    },
+    {
+      "rank": 132,
+      "source_path": "crates/rope/src/rope.rs",
+      "bytes": 84816,
+      "lines": 2544,
+      "source_blob": "9bd217f907a668e9f0d3b88930d3d6a5465f13a3"
+    },
+    {
+      "rank": 133,
+      "source_path": "crates/agent_ui/src/agent_diff.rs",
+      "bytes": 84568,
+      "lines": 2372,
+      "source_blob": "61151ee8c640134b57702ecd6ef357cdfb16df7a"
+    },
+    {
+      "rank": 134,
+      "source_path": "crates/language/src/language.rs",
+      "bytes": 84524,
+      "lines": 2356,
+      "source_blob": "a7c72b4be02d7c008e3f5dc791f3102716e5234a"
+    },
+    {
+      "rank": 135,
+      "source_path": "crates/editor/src/display_map/tab_map.rs",
+      "bytes": 84181,
+      "lines": 2191,
+      "source_blob": "da7eb614b7e4323aa04a41ab05cfe84c5555b833"
+    },
+    {
+      "rank": 136,
+      "source_path": "crates/agent_settings/src/agent_settings.rs",
+      "bytes": 84022,
+      "lines": 2259,
+      "source_blob": "48325b15739dc71c8988826bbf279ae931a9ebe4"
+    },
+    {
+      "rank": 137,
+      "source_path": "crates/agent/src/tool_permissions.rs",
+      "bytes": 83863,
+      "lines": 2445,
+      "source_blob": "c28f51e122d89fc2dd627939bfea018e60e83c98"
+    },
+    {
+      "rank": 138,
+      "source_path": "crates/gpui_linux/src/linux/platform.rs",
+      "bytes": 83850,
+      "lines": 2223,
+      "source_blob": "ed77695771be3cbaf940ea8c40404e1b2df89a6d"
+    },
+    {
+      "rank": 139,
+      "source_path": "crates/editor/src/code_context_menus.rs",
+      "bytes": 83726,
+      "lines": 2228,
+      "source_blob": "9eab4c8582c1a5efab0e124846f60a35b53eee0f"
+    },
+    {
+      "rank": 140,
+      "source_path": "crates/debugger_ui/src/debugger_panel.rs",
+      "bytes": 83582,
+      "lines": 1988,
+      "source_blob": "0d12d0f2ea728389709c37bc5fb19a8fb37b758b"
+    },
+    {
+      "rank": 141,
+      "source_path": "crates/language/src/syntax_map.rs",
+      "bytes": 83549,
+      "lines": 2363,
+      "source_blob": "70f2cfcdc2ec3d8d2ec48e94910fd4486cef786f"
+    },
+    {
+      "rank": 142,
+      "source_path": "crates/workspace/src/notifications.rs",
+      "bytes": 82929,
+      "lines": 2134,
+      "source_blob": "2ffd50d103ff069cdf83f82e3077970d460f63d3"
+    },
+    {
+      "rank": 143,
+      "source_path": "crates/bench_metrics/src/bench_metrics.rs",
+      "bytes": 82792,
+      "lines": 2234,
+      "source_blob": "1ec628b0e943e34ca6c0f87e5def8f86a63e967f"
+    },
+    {
+      "rank": 144,
+      "source_path": "crates/agent/src/tools/read_file_tool.rs",
+      "bytes": 82524,
+      "lines": 2272,
+      "source_blob": "655d4ed8f0cccb56e720c835c780250c6644dc61"
+    },
+    {
+      "rank": 145,
+      "source_path": "crates/editor/src/display_map/wrap_map.rs",
+      "bytes": 82492,
+      "lines": 2131,
+      "source_blob": "b7501acdd2db18c9cab7bbf1bcd0606f4b403b88"
+    },
+    {
+      "rank": 146,
+      "source_path": "crates/gpui/src/profiler.rs",
+      "bytes": 82463,
+      "lines": 2270,
+      "source_blob": "34d053c44d4b16b4f89272470d9de850b85c4e0c"
+    },
+    {
+      "rank": 147,
+      "source_path": "crates/gpui/src/key_dispatch.rs",
+      "bytes": 82238,
+      "lines": 2200,
+      "source_blob": "c273f160d1f76df70dbde82835d914acd4a79e19"
+    },
+    {
+      "rank": 148,
+      "source_path": "crates/language/src/language_settings.rs",
+      "bytes": 81753,
+      "lines": 2029,
+      "source_blob": "b7d62a664f3de462b3e69b37bf18f9c86e7700bf"
+    },
+    {
+      "rank": 149,
+      "source_path": "crates/agent_ui/src/inline_assistant.rs",
+      "bytes": 81458,
+      "lines": 2161,
+      "source_blob": "e65a1f2acd7b526f4e55927caa8dfdc48bf25f78"
+    },
+    {
+      "rank": 150,
+      "source_path": "crates/settings_json/src/settings_json.rs",
+      "bytes": 80922,
+      "lines": 2809,
+      "source_blob": "1d067efeb2320e8713b8d5184edbd400f68f599c"
+    },
+    {
+      "rank": 151,
+      "source_path": "crates/editor/src/code_lens.rs",
+      "bytes": 80553,
+      "lines": 2183,
+      "source_blob": "1f6263b489fd0172403fcc71f0790f49ea4fb480"
+    },
+    {
+      "rank": 152,
+      "source_path": "crates/git_ui/src/project_diff.rs",
+      "bytes": 80416,
+      "lines": 2362,
+      "source_blob": "01d5aee125e48378ed54d04a8a3ae41f8d667466"
+    },
+    {
+      "rank": 153,
+      "source_path": "crates/markdown/src/parser.rs",
+      "bytes": 78448,
+      "lines": 2084,
+      "source_blob": "07e7541de122e1fa59fe9ba67ff5dc947b90dfa7"
+    },
+    {
+      "rank": 154,
+      "source_path": "crates/sandbox/src/macos_seatbelt.rs",
+      "bytes": 78367,
+      "lines": 2103,
+      "source_blob": "51792c39d97bc088333836b3a12e3bfc4400d1c1"
+    },
+    {
+      "rank": 155,
+      "source_path": "crates/vim/src/visual.rs",
+      "bytes": 78045,
+      "lines": 2149,
+      "source_blob": "97046dedeb32011d1fdf365c3300824fad1a7c55"
+    },
+    {
+      "rank": 156,
+      "source_path": "crates/gpui/src/profiler/hang.rs",
+      "bytes": 77937,
+      "lines": 1865,
+      "source_blob": "16ef408783cbbf41e74da061670856f1303e1de2"
+    },
+    {
+      "rank": 157,
+      "source_path": "crates/sum_tree/src/sum_tree.rs",
+      "bytes": 77742,
+      "lines": 2150,
+      "source_blob": "7c76016479c4fe7e9a516bce5f53a20a809b5dd6"
+    },
+    {
+      "rank": 158,
+      "source_path": "crates/copilot_chat/src/copilot_chat.rs",
+      "bytes": 77325,
+      "lines": 2206,
+      "source_blob": "49deceb797d3e52d550d6a5934fe389670313490"
+    },
+    {
+      "rank": 159,
+      "source_path": "crates/editor/src/bracket_colorization.rs",
+      "bytes": 77303,
+      "lines": 2138,
+      "source_blob": "fddf9ca40b36ea516556141c6e2bb5354633a043"
+    },
+    {
+      "rank": 160,
+      "source_path": "crates/project/src/context_server_store.rs",
+      "bytes": 77141,
+      "lines": 2070,
+      "source_blob": "92a24576d41367691b00331e6b9d9095fec8624b"
+    },
+    {
+      "rank": 161,
+      "source_path": "crates/languages/src/go.rs",
+      "bytes": 77004,
+      "lines": 2260,
+      "source_blob": "0c096a398abe0018402cdd2cb7ae868c2b5e9e4e"
+    },
+    {
+      "rank": 162,
+      "source_path": "crates/gpui_windows/src/direct_write.rs",
+      "bytes": 75913,
+      "lines": 2076,
+      "source_blob": "fcefdfb7739e45424b306187dd31b87dd64b8aa9"
+    },
+    {
+      "rank": 163,
+      "source_path": "crates/dev_container/src/devcontainer_json.rs",
+      "bytes": 75825,
+      "lines": 2021,
+      "source_blob": "d51de2a90e6d19e01adc08d8706625c304c4087a"
+    },
+    {
+      "rank": 164,
+      "source_path": "crates/agent_ui/src/threads_archive_view.rs",
+      "bytes": 75679,
+      "lines": 2078,
+      "source_blob": "1732ae50e15897649487ab2a3aae54dc17c9971f"
+    },
+    {
+      "rank": 165,
+      "source_path": "crates/anthropic/src/anthropic.rs",
+      "bytes": 75650,
+      "lines": 2223,
+      "source_blob": "f91ca33d7b23ee927d25c4fe9d4d3c6bc180b2cb"
+    },
+    {
+      "rank": 166,
+      "source_path": "crates/debugger_ui/src/session/running.rs",
+      "bytes": 75561,
+      "lines": 2169,
+      "source_blob": "1ddcb324cb50f429b6693d52bb74f9c6de84bffc"
+    },
+    {
+      "rank": 167,
+      "source_path": "crates/copilot_chat/src/model.rs",
+      "bytes": 75192,
+      "lines": 1881,
+      "source_blob": "15ed0bf10a5b02d97beae3d25612b627361455c9"
+    },
+    {
+      "rank": 168,
+      "source_path": "crates/picker/src/picker.rs",
+      "bytes": 75068,
+      "lines": 2119,
+      "source_blob": "e96d8060b53a3df0179e818d26eee50f07bab4e6"
+    },
+    {
+      "rank": 169,
+      "source_path": "crates/agent_ui/src/inline_prompt_editor.rs",
+      "bytes": 74069,
+      "lines": 1947,
+      "source_blob": "b58005fe558566aaad12262821392b521674a793"
+    },
+    {
+      "rank": 170,
+      "source_path": "crates/gpui_windows/src/platform.rs",
+      "bytes": 73591,
+      "lines": 2060,
+      "source_blob": "8145ae9612eeef67d480579fb29a313cd0ed62de"
+    },
+    {
+      "rank": 171,
+      "source_path": "crates/editor/src/selections_collection.rs",
+      "bytes": 73484,
+      "lines": 2064,
+      "source_blob": "2c1b0ad261376e4d7a05e77616a5a1baa9779a6b"
+    },
+    {
+      "rank": 172,
+      "source_path": "crates/edit_prediction_cli/src/pull_examples.rs",
+      "bytes": 73278,
+      "lines": 2109,
+      "source_blob": "2d3c0652def40dccf5f85824cbffd02d7a7d154d"
+    },
+    {
+      "rank": 173,
+      "source_path": "crates/gpui/src/text_system/line_wrapper.rs",
+      "bytes": 73085,
+      "lines": 2068,
+      "source_blob": "1ee93d924d0bf9c0ffceb77914238727c23b091f"
+    },
+    {
+      "rank": 174,
+      "source_path": "crates/edit_prediction_metrics/src/reversal.rs",
+      "bytes": 72540,
+      "lines": 2181,
+      "source_blob": "00929a2744d6ee362fe49fc0040ef573eac8b33b"
+    },
+    {
+      "rank": 175,
+      "source_path": "crates/gpui_linux/src/linux/x11/window.rs",
+      "bytes": 72275,
+      "lines": 2098,
+      "source_blob": "fc280b8057d8fff05d43f72daa82f0d549096f89"
+    },
+    {
+      "rank": 176,
+      "source_path": "crates/project/src/buffer_store.rs",
+      "bytes": 71981,
+      "lines": 1942,
+      "source_blob": "b8a5e277d91a5d44d4a0a5760465d217a2f8d24b"
+    },
+    {
+      "rank": 177,
+      "source_path": "crates/markdown/src/mermaid.rs",
+      "bytes": 70804,
+      "lines": 1923,
+      "source_blob": "aebe2d77d958d74028729103a48191ad4d24c987"
+    },
+    {
+      "rank": 178,
+      "source_path": "crates/languages/src/typescript.rs",
+      "bytes": 70375,
+      "lines": 2003,
+      "source_blob": "8e3d17ea916ed8dd49bc1eb53309e0ed6c5510c9"
+    },
+    {
+      "rank": 179,
+      "source_path": "crates/gpui/src/text_system/line.rs",
+      "bytes": 70244,
+      "lines": 1871,
+      "source_blob": "1b0c8e6df49c9bf2146ccf6e2b572abcb7394d66"
+    },
+    {
+      "rank": 180,
+      "source_path": "crates/node_runtime/src/node_runtime.rs",
+      "bytes": 70240,
+      "lines": 2043,
+      "source_blob": "d9de0165cc933459b1ef56a3a9ae524ad1dca843"
+    },
+    {
+      "rank": 181,
+      "source_path": "crates/shell_command_parser/src/shell_command_parser.rs",
+      "bytes": 70190,
+      "lines": 1928,
+      "source_blob": "fdb6055132f6f8ce26d26ab9df73768347e48a3b"
+    },
+    {
+      "rank": 182,
+      "source_path": "crates/gpui_apple/src/metal_renderer.rs",
+      "bytes": 70160,
+      "lines": 1793,
+      "source_blob": "60144deb0e08af8dd8cc0bf922f1c98ed98f956f"
+    },
+    {
+      "rank": 183,
+      "source_path": "crates/copilot/src/copilot.rs",
+      "bytes": 70084,
+      "lines": 1890,
+      "source_blob": "7ff12f6ec1c9c766ba678b1fbafb684afae7c0ff"
+    },
+    {
+      "rank": 184,
+      "source_path": "crates/language_model_core/src/chat_completion.rs",
+      "bytes": 69638,
+      "lines": 1826,
+      "source_blob": "1da2524b2f222c2629c1ed7c9abc7541238eed7d"
+    },
+    {
+      "rank": 185,
+      "source_path": "crates/theme/src/default_colors.rs",
+      "bytes": 69585,
+      "lines": 2538,
+      "source_blob": "c3b6c3b117e5d517934ae80a81d84bf7736fa4da"
+    },
+    {
+      "rank": 186,
+      "source_path": "crates/language_tools/src/lsp_button.rs",
+      "bytes": 69335,
+      "lines": 1700,
+      "source_blob": "d339bd6a8b8cac5c080c4be30d26329dbdb7393f"
+    },
+    {
+      "rank": 187,
+      "source_path": "crates/call/src/call_impl/room.rs",
+      "bytes": 69144,
+      "lines": 1865,
+      "source_blob": "a1c779b0a0a399a34852435a377f016800b35c58"
+    },
+    {
+      "rank": 188,
+      "source_path": "crates/title_bar/src/title_bar.rs",
+      "bytes": 68220,
+      "lines": 1708,
+      "source_blob": "4295f3ca06d295202c72b5c9af642314fb7ec827"
+    },
+    {
+      "rank": 189,
+      "source_path": "crates/gpui_windows/src/events.rs",
+      "bytes": 67931,
+      "lines": 1857,
+      "source_blob": "d7511dcd52b38b2601dc7da2be719097543eaebd"
+    },
+    {
+      "rank": 190,
+      "source_path": "crates/git_ui_core/src/worktree_service.rs",
+      "bytes": 67801,
+      "lines": 1897,
+      "source_blob": "419f00802e44e8c2e953c3a9b4b603d1174f7716"
+    },
+    {
+      "rank": 191,
+      "source_path": "crates/vim/src/state.rs",
+      "bytes": 67671,
+      "lines": 1948,
+      "source_blob": "b450ba4dedbaf3e2d01aecccea163ca31dc3a5ca"
+    },
+    {
+      "rank": 192,
+      "source_path": "crates/acp_thread/src/mention.rs",
+      "bytes": 67648,
+      "lines": 1815,
+      "source_blob": "46bcc52133b6e58317431aa401c988e691f39e54"
+    },
+    {
+      "rank": 193,
+      "source_path": "crates/settings/src/vscode_import.rs",
+      "bytes": 67233,
+      "lines": 1659,
+      "source_blob": "60dece06bd5fcfd7bb66409a648989fdc52a664f"
+    },
+    {
+      "rank": 194,
+      "source_path": "crates/gpui_macos/src/window/native_views.rs",
+      "bytes": 66425,
+      "lines": 1622,
+      "source_blob": "0f551caaa4aed51c8a8cc9010d634cec5e201da6"
+    },
+    {
+      "rank": 195,
+      "source_path": "crates/gpui_wgpu/src/cosmic_text_system.rs",
+      "bytes": 66399,
+      "lines": 1900,
+      "source_blob": "eafe97442b7e98a54481db236017b1912dec18c3"
+    },
+    {
+      "rank": 196,
+      "source_path": "crates/gpui_macos/src/platform.rs",
+      "bytes": 66158,
+      "lines": 1680,
+      "source_blob": "218b296d0f03627a32cd06b7a574188c600b94d6"
+    },
+    {
+      "rank": 197,
+      "source_path": "crates/project/src/project_settings.rs",
+      "bytes": 66134,
+      "lines": 1733,
+      "source_blob": "382f110ece31930c027b3f38f403d4cdd4db3810"
+    },
+    {
+      "rank": 198,
+      "source_path": "crates/which_key/src/pending_keystrokes_indicator.rs",
+      "bytes": 66034,
+      "lines": 1676,
+      "source_blob": "be145fddf5482e80cd03896c084e318624098b54"
+    },
+    {
+      "rank": 199,
+      "source_path": "crates/gpui_windows/src/directx_renderer.rs",
+      "bytes": 65990,
+      "lines": 1904,
+      "source_blob": "ad733bd8d36ba80b7fc827385fee0f0e5a71f63e"
+    },
+    {
+      "rank": 200,
+      "source_path": "crates/edit_prediction_cli/src/format_prompt.rs",
+      "bytes": 65911,
+      "lines": 1676,
+      "source_blob": "4a647946b07c03f91ba801f6372bb39d9ecd61b2"
+    },
+    {
+      "rank": 201,
+      "source_path": "crates/sandbox/src/linux_bubblewrap.rs",
+      "bytes": 65899,
+      "lines": 1659,
+      "source_blob": "f3738e9d9a2d34c263d154b956d85ef38b890cfb"
+    },
+    {
+      "rank": 202,
+      "source_path": "crates/edit_prediction_cli/src/main.rs",
+      "bytes": 65640,
+      "lines": 1704,
+      "source_blob": "f77621eff4c647acacb1c4429b9c743993ee7014"
+    },
+    {
+      "rank": 203,
+      "source_path": "crates/ui/src/components/scrollbar.rs",
+      "bytes": 65502,
+      "lines": 1883,
+      "source_blob": "de9df116bcad9cda8fee83aac984f00f0a3e1ed7"
+    },
+    {
+      "rank": 204,
+      "source_path": "crates/acp_thread/src/connection.rs",
+      "bytes": 65401,
+      "lines": 1934,
+      "source_blob": "bfab1975a72562575d299008c60e26ce3d5ff5d6"
+    },
+    {
+      "rank": 205,
+      "source_path": "crates/dev_container/src/lib.rs",
+      "bytes": 65092,
+      "lines": 1803,
+      "source_blob": "5d023a238f9055020467bc10b61057350bb34e14"
+    },
+    {
+      "rank": 206,
+      "source_path": "crates/vim/src/normal/search.rs",
+      "bytes": 65073,
+      "lines": 1880,
+      "source_blob": "0bd50498df1d6e408a7f9de7f4952b47e0579f65"
+    },
+    {
+      "rank": 207,
+      "source_path": "crates/open_ai/src/responses.rs",
+      "bytes": 64644,
+      "lines": 1858,
+      "source_blob": "802c7e31b105f09f71651d6cc24d97f0806c05bc"
+    },
+    {
+      "rank": 208,
+      "source_path": "crates/agent_ui/src/thread_worktree_archive.rs",
+      "bytes": 64587,
+      "lines": 1748,
+      "source_blob": "006c7f33c9cf7380967b539768ba31b2482e7ab5"
+    },
+    {
+      "rank": 209,
+      "source_path": "crates/command_palette/src/command_palette.rs",
+      "bytes": 64208,
+      "lines": 1844,
+      "source_blob": "44b8b2951bbcb38fc7890f13a5b150a8d5429568"
+    },
+    {
+      "rank": 210,
+      "source_path": "crates/workspace/src/dock.rs",
+      "bytes": 64157,
+      "lines": 1764,
+      "source_blob": "aba52db7a237c33f96f0c0448971d81b80d195b8"
+    },
+    {
+      "rank": 211,
+      "source_path": "crates/extensions_ui/src/extensions_ui.rs",
+      "bytes": 63994,
+      "lines": 1667,
+      "source_blob": "38d6539d309ca35fe19553310337f46a5f3c7168"
+    },
+    {
+      "rank": 212,
+      "source_path": "crates/remote_server/src/server.rs",
+      "bytes": 63838,
+      "lines": 1828,
+      "source_blob": "5c740f3b3e1f66000c7ca0c516c4574ad91174f2"
+    },
+    {
+      "rank": 213,
+      "source_path": "crates/fs/src/fake_git_repo.rs",
+      "bytes": 63583,
+      "lines": 1728,
+      "source_blob": "249d83874a94f2b62ffa4ad6b2090323d74432a0"
+    },
+    {
+      "rank": 214,
+      "source_path": "crates/edit_prediction_ui/src/rate_prediction_modal.rs",
+      "bytes": 63542,
+      "lines": 1510,
+      "source_blob": "70899a3cf026de53b4645d5f1151d83b29024f96"
+    },
+    {
+      "rank": 215,
+      "source_path": "crates/debugger_ui/src/new_process_modal.rs",
+      "bytes": 63341,
+      "lines": 1665,
+      "source_blob": "3f609012d65228d1ae97384fc776c0b44f098357"
+    },
+    {
+      "rank": 216,
+      "source_path": "crates/project/src/worktree_store.rs",
+      "bytes": 63330,
+      "lines": 1650,
+      "source_blob": "2d2e96572ad5d79cd823c6f071c790b011686bdd"
+    },
+    {
+      "rank": 217,
+      "source_path": "crates/workspace/src/item.rs",
+      "bytes": 63195,
+      "lines": 1916,
+      "source_blob": "62c6d2c7b3c8bd47f7c29963ebd63a7604cd4dbc"
+    },
+    {
+      "rank": 218,
+      "source_path": "crates/gpui_platform/benches/randomized_element_tree.rs",
+      "bytes": 63059,
+      "lines": 1644,
+      "source_blob": "56c1423239a78a7afd7afeabfeb38c467529c8dc"
+    },
+    {
+      "rank": 219,
+      "source_path": "crates/auto_update/src/auto_update.rs",
+      "bytes": 62617,
+      "lines": 1887,
+      "source_blob": "38324d5348152b7bd1bd68fa063a3228f9f1b8e6"
+    },
+    {
+      "rank": 220,
+      "source_path": "crates/zeta_prompt/src/multi_region.rs",
+      "bytes": 62544,
+      "lines": 1833,
+      "source_blob": "d0f060e093377c81558f83dc92c1e317fcf16e4c"
+    },
+    {
+      "rank": 221,
+      "source_path": "crates/project/src/lsp_store/dynamic_registration.rs",
+      "bytes": 62539,
+      "lines": 1411,
+      "source_blob": "1ae77ca44d441ee208f56b43632a149a654b4f58"
+    },
+    {
+      "rank": 222,
+      "source_path": "crates/gpui_windows/src/window.rs",
+      "bytes": 62430,
+      "lines": 1760,
+      "source_blob": "34181383bc3016ccfb3c05441581c12fcb00f7a7"
+    },
+    {
+      "rank": 223,
+      "source_path": "crates/agent_servers/src/acp.rs",
+      "bytes": 62339,
+      "lines": 1708,
+      "source_blob": "20fbafc004663c3689a95b616812779af32ad59a"
+    },
+    {
+      "rank": 224,
+      "source_path": "crates/search/src/text_finder/delegate.rs",
+      "bytes": 62206,
+      "lines": 1688,
+      "source_blob": "0f3c38801447ebee586796b83470d478fbac5715"
+    },
+    {
+      "rank": 225,
+      "source_path": "crates/editor/src/movement.rs",
+      "bytes": 62173,
+      "lines": 1648,
+      "source_blob": "577bb9c3abf87961c535479b2804ad757047b490"
+    },
+    {
+      "rank": 226,
+      "source_path": "crates/vim/src/surrounds.rs",
+      "bytes": 62074,
+      "lines": 1854,
+      "source_blob": "e60500443ba38ef0698195e31ee83ae11d0d84bd"
+    },
+    {
+      "rank": 227,
+      "source_path": "crates/debugger_ui/src/session/running/variable_list.rs",
+      "bytes": 61919,
+      "lines": 1737,
+      "source_blob": "693901d4a63b7a10b7b9b76650f04629230a475f"
+    },
+    {
+      "rank": 228,
+      "source_path": "crates/editor/src/completions.rs",
+      "bytes": 61710,
+      "lines": 1605,
+      "source_blob": "bfed8e4168b5eb17961bbd589cd5bfda9dc03ebd"
+    },
+    {
+      "rank": 229,
+      "source_path": "crates/gpui_web/src/events.rs",
+      "bytes": 61684,
+      "lines": 1516,
+      "source_blob": "55ba155aa0597ade61ac0e2d1b2dff7aeea64e60"
+    },
+    {
+      "rank": 230,
+      "source_path": "crates/language_models/src/provider/ollama.rs",
+      "bytes": 61435,
+      "lines": 1608,
+      "source_blob": "1a208740f73468d2a2f5eb26876ad7174f170d71"
+    },
+    {
+      "rank": 231,
+      "source_path": "crates/gpui/src/app/bench_context.rs",
+      "bytes": 61401,
+      "lines": 1614,
+      "source_blob": "5b433800d375cedded0db2f4bd3b46e45fe476c4"
+    },
+    {
+      "rank": 232,
+      "source_path": "crates/language_tools/src/lsp_log_view.rs",
+      "bytes": 61264,
+      "lines": 1514,
+      "source_blob": "881a16e22e6c7626f30568ada6597dfbc1f92134"
+    },
+    {
+      "rank": 233,
+      "source_path": "crates/open_path_prompt/src/open_path_prompt.rs",
+      "bytes": 60315,
+      "lines": 1576,
+      "source_blob": "af9ae583dde4b120085a1667d51db8d03b76442e"
+    },
+    {
+      "rank": 234,
+      "source_path": "crates/settings_ui/src/pages/skill_creator.rs",
+      "bytes": 59994,
+      "lines": 1707,
+      "source_blob": "d5637cf40509832bbd0a355be9ee0bf3da7ed9f6"
+    },
+    {
+      "rank": 235,
+      "source_path": "crates/keymap_editor/src/ui_components/keystroke_input.rs",
+      "bytes": 59749,
+      "lines": 1623,
+      "source_blob": "d055f1a6963a0132c62f185c0e4da818e36283e8"
+    },
+    {
+      "rank": 236,
+      "source_path": "crates/agent/src/tools/grep_tool.rs",
+      "bytes": 59262,
+      "lines": 1590,
+      "source_blob": "3162e1bcc386b0807564388404ab23dbdde2780e"
+    },
+    {
+      "rank": 237,
+      "source_path": "crates/settings_content/src/language.rs",
+      "bytes": 59222,
+      "lines": 1732,
+      "source_blob": "4f6f928b74157b262508955d22a73799d461a27d"
+    },
+    {
+      "rank": 238,
+      "source_path": "crates/editor/src/emmet_ext.rs",
+      "bytes": 59185,
+      "lines": 1628,
+      "source_blob": "6e725c38c0793292cd8ed89012150a82dfca1f93"
+    },
+    {
+      "rank": 239,
+      "source_path": "crates/agent_ui/src/mention_set.rs",
+      "bytes": 59177,
+      "lines": 1646,
+      "source_blob": "10a0db0afe130fdcd1e80e3dc60aa3b1a118ce2a"
+    },
+    {
+      "rank": 240,
+      "source_path": "crates/language_models/src/provider/opencode.rs",
+      "bytes": 59112,
+      "lines": 1628,
+      "source_blob": "02c1f785152904a1e10df1a8f917b00021f2eae5"
+    },
+    {
+      "rank": 241,
+      "source_path": "crates/remote_server/src/headless_project.rs",
+      "bytes": 58976,
+      "lines": 1542,
+      "source_blob": "9b8e22b8a875dfff116caf4caf4c2a39fe0c832b"
+    },
+    {
+      "rank": 242,
+      "source_path": "crates/gpui/src/taffy.rs",
+      "bytes": 58922,
+      "lines": 1645,
+      "source_blob": "db3202a3b92fb9eee33e15f3fb575a9b709985d9"
+    },
+    {
+      "rank": 243,
+      "source_path": "crates/project/src/debugger/dap_command.rs",
+      "bytes": 58709,
+      "lines": 1970,
+      "source_blob": "e7ba803d8a5b1a6ecc96cc82eb540995089084c7"
+    },
+    {
+      "rank": 244,
+      "source_path": "crates/collab/src/db/queries/projects.rs",
+      "bytes": 58451,
+      "lines": 1406,
+      "source_blob": "55ab24698bbf605d8198012d8f6858723d37a755"
+    },
+    {
+      "rank": 245,
+      "source_path": "crates/collab/src/db/queries/rooms.rs",
+      "bytes": 58322,
+      "lines": 1442,
+      "source_blob": "227e9389452de3d2b6500505adf94e9fcb6bee61"
+    },
+    {
+      "rank": 246,
+      "source_path": "crates/lsp_locations/src/lsp_locations.rs",
+      "bytes": 58239,
+      "lines": 1581,
+      "source_blob": "62eb478e6b1d56ee7cac6ddbede7c4ea09259baf"
+    },
+    {
+      "rank": 247,
+      "source_path": "crates/git_ui/src/git_ui.rs",
+      "bytes": 58132,
+      "lines": 1712,
+      "source_blob": "d2a695274145322683503f0618297bd92e992273"
+    },
+    {
+      "rank": 248,
+      "source_path": "crates/editor/src/document_symbols.rs",
+      "bytes": 58002,
+      "lines": 1493,
+      "source_blob": "97c4019fcfe7c0864c8ed7c0580e3ca059cadc07"
+    },
+    {
+      "rank": 249,
+      "source_path": "crates/editor/src/git/blame.rs",
+      "bytes": 57536,
+      "lines": 1717,
+      "source_blob": "54cb9d8cd238c4a11d67508ea77f6ec9d149d8bf"
+    },
+    {
+      "rank": 250,
+      "source_path": "crates/agent/src/tools/write_file_tool.rs",
+      "bytes": 57519,
+      "lines": 1539,
+      "source_blob": "619168930026116246d37645b0246ae1e8b48697"
+    },
+    {
+      "rank": 251,
+      "source_path": "crates/agent/src/db.rs",
+      "bytes": 56577,
+      "lines": 1547,
+      "source_blob": "5514da553e54be9ffaf29419d65d2bb6a48a3d2e"
+    },
+    {
+      "rank": 252,
+      "source_path": "crates/debugger_ui/src/session/running/breakpoint_list.rs",
+      "bytes": 56277,
+      "lines": 1508,
+      "source_blob": "95d11441f328761b28f61552e7626b0b7d3b191c"
+    },
+    {
+      "rank": 253,
+      "source_path": "crates/ui/src/components/data_table.rs",
+      "bytes": 56093,
+      "lines": 1485,
+      "source_blob": "a8c103d910be1fbf43b87a67598bde30a88f7c67"
+    },
+    {
+      "rank": 254,
+      "source_path": "crates/settings_content/src/agent.rs",
+      "bytes": 56090,
+      "lines": 1550,
+      "source_blob": "9afd8d1699066bc43f8525ac57a7121ffc5b2f59"
+    },
+    {
+      "rank": 255,
+      "source_path": "crates/agent/src/tools/evals/edit_file.rs",
+      "bytes": 55589,
+      "lines": 1467,
+      "source_blob": "0b4d8992974e3bcd2835a744f9c435187f46677b"
+    },
+    {
+      "rank": 256,
+      "source_path": "crates/tasks_ui/src/tasks_ui.rs",
+      "bytes": 55180,
+      "lines": 1466,
+      "source_blob": "a50f175831f3298c280fad99d1fa1a16f55fd3d9"
+    },
+    {
+      "rank": 257,
+      "source_path": "crates/remote/src/transport/docker.rs",
+      "bytes": 54971,
+      "lines": 1594,
+      "source_blob": "791731c6d1685d0f2a82b694258a1cc388312327"
+    },
+    {
+      "rank": 258,
+      "source_path": "crates/agent_ui/src/agent_ui.rs",
+      "bytes": 54746,
+      "lines": 1493,
+      "source_blob": "c55646c5b266c60f0a0902eab18292ccd71f330f"
+    },
+    {
+      "rank": 259,
+      "source_path": "crates/settings_ui/src/pages/mcp_servers_page.rs",
+      "bytes": 54687,
+      "lines": 1588,
+      "source_blob": "92cee7ff3a4a7b84ae6c5d52f5440ddde2435b8b"
+    },
+    {
+      "rank": 260,
+      "source_path": "crates/sandbox_linux/src/policy.rs",
+      "bytes": 54386,
+      "lines": 1549,
+      "source_blob": "51a2ad8a1f4577da499d18b1bcdf5da6f7f729eb"
+    },
+    {
+      "rank": 261,
+      "source_path": "crates/gpui/src/style.rs",
+      "bytes": 54139,
+      "lines": 1529,
+      "source_blob": "323c79e004fef41ffce959ac67eee2600ab50d39"
+    },
+    {
+      "rank": 262,
+      "source_path": "crates/settings_content/src/theme.rs",
+      "bytes": 53981,
+      "lines": 1529,
+      "source_blob": "0b2b7106091ea01e5de8cb2635d3bc5178491a4e"
+    },
+    {
+      "rank": 263,
+      "source_path": "crates/recent_projects/src/remote_connections.rs",
+      "bytes": 53966,
+      "lines": 1501,
+      "source_blob": "627687a322fec36496481622fc2c10d8dacccaa4"
+    },
+    {
+      "rank": 264,
+      "source_path": "crates/editor/src/runnables.rs",
+      "bytes": 53942,
+      "lines": 1479,
+      "source_blob": "7ccecf101f52722df44f38b36ed3fdbcdfc2d0b0"
+    },
+    {
+      "rank": 265,
+      "source_path": "crates/dev_container/src/docker.rs",
+      "bytes": 53892,
+      "lines": 1497,
+      "source_blob": "adce9a90d619f5cfa0002e757b6ef09cf0208a54"
+    },
+    {
+      "rank": 266,
+      "source_path": "crates/repl/src/notebook/cell.rs",
+      "bytes": 53834,
+      "lines": 1554,
+      "source_blob": "97e06a56e59d296cd399b32754d79d371046fb56"
+    },
+    {
+      "rank": 267,
+      "source_path": "crates/settings_ui/src/pages/tool_permissions_setup.rs",
+      "bytes": 53717,
+      "lines": 1461,
+      "source_blob": "d01dd1701dfd4066112bd4613778762dd6221fea"
+    },
+    {
+      "rank": 268,
+      "source_path": "crates/workspace/src/pane_group.rs",
+      "bytes": 53334,
+      "lines": 1544,
+      "source_blob": "ebbb1236b4f05f8236817d39ee2c8a541ee6bd39"
+    },
+    {
+      "rank": 269,
+      "source_path": "crates/agent_ui/src/thread_import.rs",
+      "bytes": 53224,
+      "lines": 1471,
+      "source_blob": "cc1192727d3ee6c8da7441941acc4c7ee342f904"
+    },
+    {
+      "rank": 270,
+      "source_path": "crates/rpc/src/peer.rs",
+      "bytes": 53192,
+      "lines": 1383,
+      "source_blob": "0de26d165d0f527832da508e282ab54d9b6a5601"
+    },
+    {
+      "rank": 271,
+      "source_path": "crates/agent/src/sandboxing.rs",
+      "bytes": 52792,
+      "lines": 1302,
+      "source_blob": "e08a60bcce877925a342af3a1252c7bb0cf732de"
+    },
+    {
+      "rank": 272,
+      "source_path": "crates/sandbox_linux/src/net.rs",
+      "bytes": 52785,
+      "lines": 1428,
+      "source_blob": "233fd2263faf3671de156879bcacb40debfd5bb9"
+    },
+    {
+      "rank": 273,
+      "source_path": "crates/tasks_ui/src/modal.rs",
+      "bytes": 52386,
+      "lines": 1415,
+      "source_blob": "e70d1706162ff13b6af6170e1a8ca710b919d53c"
+    },
+    {
+      "rank": 274,
+      "source_path": "crates/gpui/src/elements/text.rs",
+      "bytes": 52232,
+      "lines": 1480,
+      "source_blob": "096e3040f22bd90ab5d5af3e1c762bbfa3e0984f"
+    },
+    {
+      "rank": 275,
+      "source_path": "crates/x_ai_subscribed/src/x_ai_subscribed.rs",
+      "bytes": 51997,
+      "lines": 1470,
+      "source_blob": "894072c8563669b94c88474d276b7e28b270fb72"
+    },
+    {
+      "rank": 276,
+      "source_path": "crates/gpui/src/scene.rs",
+      "bytes": 51319,
+      "lines": 1475,
+      "source_blob": "cccc92489295ac175a66fe1c70d728a43e973f49"
+    },
+    {
+      "rank": 277,
+      "source_path": "crates/cli/src/main.rs",
+      "bytes": 51163,
+      "lines": 1480,
+      "source_blob": "b986d5fed30894bcfd58e4a5a41614b399991902"
+    },
+    {
+      "rank": 278,
+      "source_path": "crates/editor/src/element/mouse.rs",
+      "bytes": 51099,
+      "lines": 1321,
+      "source_blob": "2fb46bb7dc795691b70fad89cd552036807742ca"
+    },
+    {
+      "rank": 279,
+      "source_path": "crates/gpui_macros/src/styles.rs",
+      "bytes": 50913,
+      "lines": 1417,
+      "source_blob": "4a1bb5c98a3efbb8da8ab3274b8d8ef1e34a08d4"
+    },
+    {
+      "rank": 280,
+      "source_path": "crates/google_ai/src/google_ai.rs",
+      "bytes": 50632,
+      "lines": 1473,
+      "source_blob": "c52429cb89fbadc45b467c40a88856e426125536"
+    },
+    {
+      "rank": 281,
+      "source_path": "crates/settings_content/src/settings_content.rs",
+      "bytes": 50572,
+      "lines": 1712,
+      "source_blob": "8e587dcd35e0ed80d9145aab6566555492c19f90"
+    },
+    {
+      "rank": 282,
+      "source_path": "crates/util/src/util.rs",
+      "bytes": 50480,
+      "lines": 1491,
+      "source_blob": "a06f850ededea8c5e88bde38180ade8056ee1c9e"
+    },
+    {
+      "rank": 283,
+      "source_path": "crates/prettier/src/prettier.rs",
+      "bytes": 49769,
+      "lines": 1221,
+      "source_blob": "525cd3f1bef084f4978726c28564dff438f38e86"
+    },
+    {
+      "rank": 284,
+      "source_path": "crates/gpui_ios/src/ios/text_input.rs",
+      "bytes": 49462,
+      "lines": 1111,
+      "source_blob": "5464d6f7c85768147c906f9cd22777a754fae1a0"
+    },
+    {
+      "rank": 285,
+      "source_path": "crates/vim/src/normal/paste.rs",
+      "bytes": 49255,
+      "lines": 1396,
+      "source_blob": "069eab7f1952eb095118aa1d611c36a81ccedefd"
+    },
+    {
+      "rank": 286,
+      "source_path": "crates/project/src/lsp_store/semantic_tokens.rs",
+      "bytes": 49166,
+      "lines": 1285,
+      "source_blob": "2bb3b00540b147c5a5b5a365d133992820903c18"
+    },
+    {
+      "rank": 287,
+      "source_path": "crates/repl/src/outputs.rs",
+      "bytes": 49134,
+      "lines": 1287,
+      "source_blob": "ed6f312aeecd0a46bfd7a8c97343afac5722b316"
+    },
+    {
+      "rank": 288,
+      "source_path": "crates/extension_host/src/wasm_host/wit.rs",
+      "bytes": 48998,
+      "lines": 1308,
+      "source_blob": "34d75c8a896e5f908c50c0a3ecbc47fe623c17df"
+    },
+    {
+      "rank": 289,
+      "source_path": "crates/language_models/src/provider/open_router.rs",
+      "bytes": 48910,
+      "lines": 1331,
+      "source_blob": "e560efb3cd739be154b50a4ff61a7bbd82de164b"
+    },
+    {
+      "rank": 290,
+      "source_path": "crates/language/src/language_registry.rs",
+      "bytes": 48739,
+      "lines": 1328,
+      "source_blob": "96d9f2f2abd47c05cee340c6e7af856ee11bfab3"
+    },
+    {
+      "rank": 291,
+      "source_path": "crates/project/src/task_inventory.rs",
+      "bytes": 48653,
+      "lines": 1269,
+      "source_blob": "1dff2482ad71ca8a9b0f5f21f779c2f93860ba78"
+    },
+    {
+      "rank": 292,
+      "source_path": "crates/agent_ui/src/agent_configuration/configure_context_server_modal.rs",
+      "bytes": 48617,
+      "lines": 1311,
+      "source_blob": "4fcb56b387384f160572d88a783c1430449e9246"
+    },
+    {
+      "rank": 293,
+      "source_path": "crates/sandbox_linux/src/broker.rs",
+      "bytes": 48607,
+      "lines": 1243,
+      "source_blob": "b4c2e252e49fc05af2ae77a65f5a4ce7625777e8"
+    },
+    {
+      "rank": 294,
+      "source_path": "crates/gpui/src/text_system.rs",
+      "bytes": 48593,
+      "lines": 1411,
+      "source_blob": "2db72fe060d0d333839899aef5396df254e17166"
+    },
+    {
+      "rank": 295,
+      "source_path": "crates/project/src/project_search.rs",
+      "bytes": 48422,
+      "lines": 1199,
+      "source_blob": "5e2e9d1bd2f6e513b249a242e31df0201c66059c"
+    },
+    {
+      "rank": 296,
+      "source_path": "crates/language_model_core/src/language_model_core.rs",
+      "bytes": 48258,
+      "lines": 1385,
+      "source_blob": "93903f42be79eb59335a9ae7aa1851fae9fcdfa1"
+    },
+    {
+      "rank": 297,
+      "source_path": "crates/language_tools/src/highlights_tree_view.rs",
+      "bytes": 48092,
+      "lines": 1338,
+      "source_blob": "b3ac451d543abdbc29e66b1ae1c9cbc9cb776d44"
+    },
+    {
+      "rank": 298,
+      "source_path": "crates/settings_ui/src/pages/llm_providers_page.rs",
+      "bytes": 48001,
+      "lines": 1397,
+      "source_blob": "2717d1cd5911a1555963cbfc962d0d240c4bad93"
+    },
+    {
+      "rank": 299,
+      "source_path": "crates/zeta_prompt/src/hashed_regions.rs",
+      "bytes": 47973,
+      "lines": 1257,
+      "source_blob": "c2476856915f677d905b35ebdb29d425acb97cab"
+    },
+    {
+      "rank": 300,
+      "source_path": "crates/acp_thread/src/diff.rs",
+      "bytes": 47926,
+      "lines": 1321,
+      "source_blob": "12f83036959bf6efcb3efedab98c470038999285"
+    },
+    {
+      "rank": 301,
+      "source_path": "crates/agent_ui/src/entry_view_state.rs",
+      "bytes": 47802,
+      "lines": 1194,
+      "source_blob": "3677c56baf3ea7436b4b48546d4ab2fdd2f5db10"
+    },
+    {
+      "rank": 302,
+      "source_path": "crates/edit_prediction_cli/src/reorder_patch.rs",
+      "bytes": 47794,
+      "lines": 1542,
+      "source_blob": "cade0e19f6408347a9f3ba0ca9c363947257143e"
+    },
+    {
+      "rank": 303,
+      "source_path": "crates/open_ai/src/open_ai.rs",
+      "bytes": 47783,
+      "lines": 1409,
+      "source_blob": "7aa8e2a7817223c7553d521b817e0da91e9a5b8c"
+    },
+    {
+      "rank": 304,
+      "source_path": "crates/dap_adapters/src/python.rs",
+      "bytes": 47709,
+      "lines": 1267,
+      "source_blob": "5daeb0f9cb42dac2a1922c50161271f7663873d6"
+    },
+    {
+      "rank": 305,
+      "source_path": "crates/gpui_linux/src/linux/x11/clipboard.rs",
+      "bytes": 47584,
+      "lines": 1287,
+      "source_blob": "18b25ed3101b802b64f675a67ca6b950cc264979"
+    },
+    {
+      "rank": 306,
+      "source_path": "crates/agent/src/tools/edit_session/streaming_fuzzy_matcher.rs",
+      "bytes": 47308,
+      "lines": 1349,
+      "source_blob": "50d0b3cafbfbbeb3d003d2212ab492dc79d3a97d"
+    },
+    {
+      "rank": 307,
+      "source_path": "crates/zeta_prompt/src/udiff.rs",
+      "bytes": 47087,
+      "lines": 1433,
+      "source_blob": "b757379e03b724b7d6c4c4fe73d2d3a97bed62bf"
+    },
+    {
+      "rank": 308,
+      "source_path": "crates/util/src/shell.rs",
+      "bytes": 47006,
+      "lines": 1336,
+      "source_blob": "65f68cdf50692cbbeb3ab8919de01181933834ff"
+    },
+    {
+      "rank": 309,
+      "source_path": "crates/settings_content/src/project.rs",
+      "bytes": 46677,
+      "lines": 1454,
+      "source_blob": "dadad238ba1976175d4bfbcb657b3f6c9f347d23"
+    },
+    {
+      "rank": 310,
+      "source_path": "crates/language_models/src/provider/lmstudio.rs",
+      "bytes": 46623,
+      "lines": 1179,
+      "source_blob": "71a81d14b2b2814d355b6fc07e2201b638944d61"
+    },
+    {
+      "rank": 311,
+      "source_path": "crates/editor/src/element/header.rs",
+      "bytes": 46612,
+      "lines": 1120,
+      "source_blob": "5cd09185db3f0e176967214cc53af48cb06492f8"
+    },
+    {
+      "rank": 312,
+      "source_path": "crates/task/src/task_template.rs",
+      "bytes": 46562,
+      "lines": 1239,
+      "source_blob": "635715c0be19a79dfbb7459de8171325cd9e7f12"
+    },
+    {
+      "rank": 313,
+      "source_path": "crates/image_viewer/src/image_viewer.rs",
+      "bytes": 46542,
+      "lines": 1395,
+      "source_blob": "b757c46aa10789023accd87523d87dd126353ade"
+    },
+    {
+      "rank": 314,
+      "source_path": "crates/project/src/lsp_store/log_store.rs",
+      "bytes": 46307,
+      "lines": 1315,
+      "source_blob": "713dcf7b7a4fe166359fb255cdd118aa30d0596d"
+    },
+    {
+      "rank": 315,
+      "source_path": "crates/gpui/src/app/entity_map.rs",
+      "bytes": 46261,
+      "lines": 1421,
+      "source_blob": "93e5be0bfa34bca96e73a21005c7339f1396daaa"
+    },
+    {
+      "rank": 316,
+      "source_path": "crates/editor/src/folding_ranges.rs",
+      "bytes": 45559,
+      "lines": 1225,
+      "source_blob": "e9e245b3c0fb4915d3efa546c132e125e372bd73"
+    },
+    {
+      "rank": 317,
+      "source_path": "crates/agent_ui/src/agent_configuration/manage_profiles_modal.rs",
+      "bytes": 45369,
+      "lines": 1076,
+      "source_blob": "908e8fc740349de6b2ef22edfefb9e9ba5aea801"
+    },
+    {
+      "rank": 318,
+      "source_path": "crates/copilot/src/copilot_edit_prediction_delegate.rs",
+      "bytes": 45317,
+      "lines": 1181,
+      "source_blob": "f28daa7e361405fa9f8a923bb034db34d6e40c04"
+    },
+    {
+      "rank": 319,
+      "source_path": "crates/dap/src/transport.rs",
+      "bytes": 45290,
+      "lines": 1322,
+      "source_blob": "31e28f52192bd37377198f6406a0f4a81c010254"
+    },
+    {
+      "rank": 320,
+      "source_path": "crates/outline/src/outline.rs",
+      "bytes": 44969,
+      "lines": 1219,
+      "source_blob": "4151fb555a4c805fb8f5da24d521e50a9df46030"
+    },
+    {
+      "rank": 321,
+      "source_path": "crates/toolchain_selector/src/toolchain_selector.rs",
+      "bytes": 44934,
+      "lines": 1161,
+      "source_blob": "0882db14eb4b7c52f8c03f166735b5a894d07cf4"
+    },
+    {
+      "rank": 322,
+      "source_path": "crates/git_ui/src/branch_diff.rs",
+      "bytes": 44758,
+      "lines": 1263,
+      "source_blob": "03e09e507f375871eebf232a6c7a119e03e9fa22"
+    },
+    {
+      "rank": 323,
+      "source_path": "crates/edit_prediction_metrics/src/patch_metrics.rs",
+      "bytes": 44612,
+      "lines": 1356,
+      "source_blob": "523f1d91277fc3fca7205fc39c7291f19a60991d"
+    },
+    {
+      "rank": 324,
+      "source_path": "crates/google_ai/src/completion.rs",
+      "bytes": 44470,
+      "lines": 1152,
+      "source_blob": "3d996c336992397e47bc4f2a9095a804bfd71be1"
+    },
+    {
+      "rank": 325,
+      "source_path": "crates/agent/src/tools/edit_session.rs",
+      "bytes": 43844,
+      "lines": 1301,
+      "source_blob": "7637e815544b081a8bcbc1449eaccf60cfba957f"
+    },
+    {
+      "rank": 326,
+      "source_path": "crates/gpui/src/elements/animation.rs",
+      "bytes": 43816,
+      "lines": 1185,
+      "source_blob": "4d9efb0bc91655788b988cf3f2b7cd72c5200432"
+    },
+    {
+      "rank": 327,
+      "source_path": "crates/gpui/src/keymap.rs",
+      "bytes": 43532,
+      "lines": 1143,
+      "source_blob": "a7a321161843eae92539070c773800c9824f709b"
+    },
+    {
+      "rank": 328,
+      "source_path": "crates/editor/src/cursor_animation.rs",
+      "bytes": 43515,
+      "lines": 1343,
+      "source_blob": "79a9faeae5b1184fa7c069483c4e28e5cee857ff"
+    },
+    {
+      "rank": 329,
+      "source_path": "crates/ui/src/components/ai/thread_item.rs",
+      "bytes": 43290,
+      "lines": 1052,
+      "source_blob": "9a70b32f7a9cecda4024308876fb2051bd02b2c5"
+    },
+    {
+      "rank": 330,
+      "source_path": "crates/diagnostics/src/diagnostics.rs",
+      "bytes": 43082,
+      "lines": 1157,
+      "source_blob": "0ba90fe89698506a444f43c648ec9f45ed51dfaa"
+    },
+    {
+      "rank": 331,
+      "source_path": "crates/gpui/src/bounds_tree.rs",
+      "bytes": 43041,
+      "lines": 1212,
+      "source_blob": "6573d8d9688d2a67585585e85335b531334a4c92"
+    },
+    {
+      "rank": 332,
+      "source_path": "crates/channel/src/channel_store.rs",
+      "bytes": 42832,
+      "lines": 1205,
+      "source_blob": "67903b8f1b261457303e1c6840c906fdf19bc9b7"
+    },
+    {
+      "rank": 333,
+      "source_path": "crates/client/src/user.rs",
+      "bytes": 42748,
+      "lines": 1202,
+      "source_blob": "727fd57c9ba3c7fe80340a5944b5daa6b45c8318"
+    },
+    {
+      "rank": 334,
+      "source_path": "crates/agent/src/tools/edit_session/streaming_parser.rs",
+      "bytes": 42602,
+      "lines": 1304,
+      "source_blob": "62b5c5e3706f2c9f817e0560ca4941663f2434e5"
+    },
+    {
+      "rank": 335,
+      "source_path": "crates/acp_thread/src/terminal.rs",
+      "bytes": 42416,
+      "lines": 1084,
+      "source_blob": "20e2a37895044bd82a2284304ec1eb44f26d3c98"
+    },
+    {
+      "rank": 336,
+      "source_path": "crates/language_models/src/provider/cloud.rs",
+      "bytes": 42196,
+      "lines": 1139,
+      "source_blob": "b7117a69ee250b897af7c55ad5bcd37b88f428d6"
+    },
+    {
+      "rank": 337,
+      "source_path": "crates/edit_prediction_context/src/editable_context.rs",
+      "bytes": 41870,
+      "lines": 1238,
+      "source_blob": "ce275191417bab19eb40fe82d99d47cb5d8700eb"
+    },
+    {
+      "rank": 338,
+      "source_path": "crates/inspector_ui/src/div_inspector.rs",
+      "bytes": 41724,
+      "lines": 1044,
+      "source_blob": "55c35e0d2db16ff393938de7bed3380feb8c74a6"
+    },
+    {
+      "rank": 339,
+      "source_path": "crates/proto/src/proto.rs",
+      "bytes": 41502,
+      "lines": 1183,
+      "source_blob": "f7c59fd5df1e90320c8b9a3c9049021bdb9fa43f"
+    },
+    {
+      "rank": 340,
+      "source_path": "crates/editor/src/fold.rs",
+      "bytes": 41461,
+      "lines": 1172,
+      "source_blob": "34f6184a527c75df88b31623043178347c902411"
+    },
+    {
+      "rank": 341,
+      "source_path": "crates/go_to_line/src/go_to_line.rs",
+      "bytes": 41438,
+      "lines": 1126,
+      "source_blob": "439929d8fb647f19272ac20e19a2203c7b60d098"
+    },
+    {
+      "rank": 342,
+      "source_path": "crates/livekit_client/src/livekit_client/playback.rs",
+      "bytes": 41401,
+      "lines": 1069,
+      "source_blob": "9fe89fed4540bdb2ed28ba2b8dc5f08227a6c53c"
+    },
+    {
+      "rank": 343,
+      "source_path": "crates/agent/src/tools/list_directory_tool.rs",
+      "bytes": 41332,
+      "lines": 1252,
+      "source_blob": "74fd0ea0d1a384e49bf4584a3f7bb051a5302f07"
+    },
+    {
+      "rank": 344,
+      "source_path": "crates/rope/src/chunk.rs",
+      "bytes": 40956,
+      "lines": 1249,
+      "source_blob": "961bfbe4c8786ef9052b8d0008af7d804ad2e548"
+    },
+    {
+      "rank": 345,
+      "source_path": "crates/theme_settings/src/schema.rs",
+      "bytes": 40887,
+      "lines": 1110,
+      "source_blob": "d8c753f81c2143c503e5aa1927ee32d9f1d70c59"
+    },
+    {
+      "rank": 346,
+      "source_path": "crates/vim/src/normal/repeat.rs",
+      "bytes": 40881,
+      "lines": 1204,
+      "source_blob": "e85614cbe74c699a815817d6c019bf21b1a88db9"
+    },
+    {
+      "rank": 347,
+      "source_path": "crates/lsp_command_selector/src/lsp_command_selector.rs",
+      "bytes": 40768,
+      "lines": 1182,
+      "source_blob": "78d0a21d50856bd7ee641b8c7a0dae4089e4e5d8"
+    },
+    {
+      "rank": 348,
+      "source_path": "crates/language_models/src/provider/anthropic.rs",
+      "bytes": 40709,
+      "lines": 1081,
+      "source_blob": "163466ad48a69f8f7641458f725e1b5fdcdf40c2"
+    },
+    {
+      "rank": 349,
+      "source_path": "tooling/compliance/src/checks.rs",
+      "bytes": 40534,
+      "lines": 1249,
+      "source_blob": "6558f6e3622977311838f04f032a8de872150c0d"
+    },
+    {
+      "rank": 350,
+      "source_path": "crates/languages/src/eslint.rs",
+      "bytes": 40530,
+      "lines": 1145,
+      "source_blob": "c55d713585082107b7eda43d39fbc815564b55c0"
+    },
+    {
+      "rank": 351,
+      "source_path": "crates/extension_host/src/wasm_host/wit/since_v0_8_0.rs",
+      "bytes": 40401,
+      "lines": 1175,
+      "source_blob": "6aad8d286767349817e15e6e8f821cce73176f6b"
+    },
+    {
+      "rank": 352,
+      "source_path": "crates/http_proxy/src/proxy/connection.rs",
+      "bytes": 40396,
+      "lines": 1107,
+      "source_blob": "f2a428c60825243786c8fbcf188417c42ba3160e"
+    },
+    {
+      "rank": 353,
+      "source_path": "crates/ui/src/components/toggle.rs",
+      "bytes": 40374,
+      "lines": 1100,
+      "source_blob": "236eda9690a93bb59480ce7fb410fe43586eaf88"
+    },
+    {
+      "rank": 354,
+      "source_path": "crates/language_models/src/provider/mistral.rs",
+      "bytes": 40348,
+      "lines": 1034,
+      "source_blob": "e189f225c7483e3b1c6706e084ab8dcf53f068f6"
+    },
+    {
+      "rank": 355,
+      "source_path": "crates/zed/src/zed/quick_action_bar.rs",
+      "bytes": 40242,
+      "lines": 823,
+      "source_blob": "42e3d7e04250a3caa33dd5bc97af37840ca010d6"
+    },
+    {
+      "rank": 356,
+      "source_path": "crates/editor/src/jsx_tag_auto_close.rs",
+      "bytes": 40107,
+      "lines": 1097,
+      "source_blob": "1cf83e9fadd5f13d3eb7de17c7fc9b6f2b72acaa"
+    },
+    {
+      "rank": 357,
+      "source_path": "crates/settings_ui/src/pages/external_agents_page.rs",
+      "bytes": 40059,
+      "lines": 1164,
+      "source_blob": "e4dc52b5aa269f920030f7cf2a7d597921c93a80"
+    },
+    {
+      "rank": 358,
+      "source_path": "crates/time_format/src/time_format.rs",
+      "bytes": 40052,
+      "lines": 1161,
+      "source_blob": "85c79e9be4bb3529cbc1586039b46077600fc078"
+    },
+    {
+      "rank": 359,
+      "source_path": "crates/gpui_apple/src/text_system.rs",
+      "bytes": 40045,
+      "lines": 1065,
+      "source_blob": "74cd7cc7ce0fcae2990ea9e8fd1d3f78af5014cf"
+    },
+    {
+      "rank": 360,
+      "source_path": "crates/copilot_ui/src/sign_in.rs",
+      "bytes": 40038,
+      "lines": 1059,
+      "source_blob": "ea1d1388e936608b5fe13f4302d46bc7f9614711"
+    },
+    {
+      "rank": 361,
+      "source_path": "crates/project/src/prettier_store.rs",
+      "bytes": 39860,
+      "lines": 965,
+      "source_blob": "a5a32ff52b47078e57e6cc0c4850a9659e32ba01"
+    },
+    {
+      "rank": 362,
+      "source_path": "crates/sandbox/src/windows_psec.rs",
+      "bytes": 39841,
+      "lines": 1053,
+      "source_blob": "06020bc1bdc19f0ec64af9415b64f5f9e90371f4"
+    },
+    {
+      "rank": 363,
+      "source_path": "crates/git_ui/src/diff_multibuffer.rs",
+      "bytes": 39775,
+      "lines": 1069,
+      "source_blob": "02d73bba295cc10edf1e7c0614898a84df9c3c9d"
+    },
+    {
+      "rank": 364,
+      "source_path": "crates/edit_prediction/src/zeta.rs",
+      "bytes": 39689,
+      "lines": 983,
+      "source_blob": "78dcd9eb60194e0023fdabb027d4c174a0e9f190"
+    },
+    {
+      "rank": 365,
+      "source_path": "crates/terminal/src/alacritty.rs",
+      "bytes": 39646,
+      "lines": 1268,
+      "source_blob": "5f47be765c43a4fe57f3f771de79523647c07701"
+    },
+    {
+      "rank": 366,
+      "source_path": "crates/file_content/src/file_content.rs",
+      "bytes": 39601,
+      "lines": 1072,
+      "source_blob": "785611f2efcc769aaec7e5e204797a4f6e691057"
+    },
+    {
+      "rank": 367,
+      "source_path": "crates/editor/src/actions.rs",
+      "bytes": 39510,
+      "lines": 1077,
+      "source_blob": "136539966e828583492990f9a4cbf9f8b1a42ace"
+    },
+    {
+      "rank": 368,
+      "source_path": "crates/collab/src/db/queries/channels.rs",
+      "bytes": 39490,
+      "lines": 1113,
+      "source_blob": "d54b4f6df1b73c945d5f65bc23580471694d88cf"
+    },
+    {
+      "rank": 369,
+      "source_path": "crates/extension_host/src/wasm_host.rs",
+      "bytes": 39422,
+      "lines": 1149,
+      "source_blob": "fe94e91007a5e19c2f2413267fe215bac05931d1"
+    },
+    {
+      "rank": 370,
+      "source_path": "crates/gpui_ios/src/ios/window.rs",
+      "bytes": 39389,
+      "lines": 1105,
+      "source_blob": "09b7e4edf866e8aa4e91c8d73b819e11f099ed96"
+    },
+    {
+      "rank": 371,
+      "source_path": "crates/gpui_web/src/window.rs",
+      "bytes": 39363,
+      "lines": 1054,
+      "source_blob": "dd5aba33982304cada3df4c808c68e10f720d40f"
+    },
+    {
+      "rank": 372,
+      "source_path": "crates/agent_ui/src/profile_selector.rs",
+      "bytes": 39267,
+      "lines": 1068,
+      "source_blob": "7c3f6ff2b63980220f39954f0c70c72f309447c4"
+    },
+    {
+      "rank": 373,
+      "source_path": "crates/editor/src/diagnostics.rs",
+      "bytes": 39166,
+      "lines": 1081,
+      "source_blob": "987649907a72ae63afc63d0cf717185cabb6e951"
+    },
+    {
+      "rank": 374,
+      "source_path": "crates/gpui_macos/src/keyboard.rs",
+      "bytes": 39126,
+      "lines": 1508,
+      "source_blob": "bc43acc6846940163d228f3319f729e468a8dee4"
+    },
+    {
+      "rank": 375,
+      "source_path": "crates/prompt_store/src/rules_to_skills_migration.rs",
+      "bytes": 39118,
+      "lines": 1037,
+      "source_blob": "9bc6086558ff14b25c853a852cf4237f4ece44b6"
+    },
+    {
+      "rank": 376,
+      "source_path": "crates/diagnostics/src/buffer_diagnostics.rs",
+      "bytes": 38930,
+      "lines": 1021,
+      "source_blob": "40f93a9b25927169a444155b06d2544c96b6460d"
+    },
+    {
+      "rank": 377,
+      "source_path": "crates/gpui/src/text_system/line_layout.rs",
+      "bytes": 38714,
+      "lines": 1164,
+      "source_blob": "1b9ccc4d89f46d621ab16bdf2aae5dd5c029e0cc"
+    },
+    {
+      "rank": 378,
+      "source_path": "crates/project/src/debugger/breakpoint_store.rs",
+      "bytes": 38604,
+      "lines": 1058,
+      "source_blob": "037e7a970ee374093d3937a3d5009510a946407e"
+    },
+    {
+      "rank": 379,
+      "source_path": "crates/debugger_tools/src/dap_log.rs",
+      "bytes": 38342,
+      "lines": 1161,
+      "source_blob": "6faecff5e32de525971d39d1460f4691654038f8"
+    },
+    {
+      "rank": 380,
+      "source_path": "crates/collab/src/db/queries/buffers.rs",
+      "bytes": 38037,
+      "lines": 1048,
+      "source_blob": "616f0c5d25ae10b8d0e7c5782138a6046fbab6d8"
+    },
+    {
+      "rank": 381,
+      "source_path": "crates/project/src/debugger/dap_store.rs",
+      "bytes": 37953,
+      "lines": 1075,
+      "source_blob": "effc4ad317ab6bfa1200d232802bc73f51881e99"
+    },
+    {
+      "rank": 382,
+      "source_path": "crates/ui/src/components/button/button_like.rs",
+      "bytes": 37501,
+      "lines": 999,
+      "source_blob": "752d56c39aee8bfb958932cfcb125b4c7814a282"
+    },
+    {
+      "rank": 383,
+      "source_path": "crates/streaming_diff/src/streaming_diff.rs",
+      "bytes": 37478,
+      "lines": 1125,
+      "source_blob": "6d455a236bd318a8aa417cca56d0f51b29a7c95c"
+    },
+    {
+      "rank": 384,
+      "source_path": "crates/client/src/telemetry.rs",
+      "bytes": 37463,
+      "lines": 1110,
+      "source_blob": "a15ed91a672ed61d28f1eb05c24cda177b33e41f"
+    },
+    {
+      "rank": 385,
+      "source_path": "crates/project_panel/src/undo.rs",
+      "bytes": 37348,
+      "lines": 1007,
+      "source_blob": "e325fb46cb2235b2de8f8955a9b38fde27264422"
+    },
+    {
+      "rank": 386,
+      "source_path": "crates/repl/src/session.rs",
+      "bytes": 37255,
+      "lines": 1027,
+      "source_blob": "2f99fd1a2107796d471509b32793bd3eb5554bc6"
+    },
+    {
+      "rank": 387,
+      "source_path": "crates/agent_ui/src/model_selector.rs",
+      "bytes": 37183,
+      "lines": 1037,
+      "source_blob": "cf0e56fbd6a4ea8507b1562e15dc1d017ae558a8"
+    },
+    {
+      "rank": 388,
+      "source_path": "crates/eval_cli/src/main.rs",
+      "bytes": 37169,
+      "lines": 1007,
+      "source_blob": "9cf31605132a2143d997d1486021957bea5d351d"
+    },
+    {
+      "rank": 389,
+      "source_path": "crates/agent_ui/src/conversation_view/thread_search_bar.rs",
+      "bytes": 37130,
+      "lines": 1052,
+      "source_blob": "e0b90e7205d7a90a49618da3090d511bba8db1d7"
+    },
+    {
+      "rank": 390,
+      "source_path": "crates/agent/src/tools/tool_permissions.rs",
+      "bytes": 37045,
+      "lines": 1020,
+      "source_blob": "0c0098c30bf1715f10b33fe05890ab62a5fd98dc"
+    },
+    {
+      "rank": 391,
+      "source_path": "crates/gpui/src/element.rs",
+      "bytes": 36753,
+      "lines": 1006,
+      "source_blob": "2494ebd5152dc75c814dc07315fb0d71a8fb9fd0"
+    },
+    {
+      "rank": 392,
+      "source_path": "crates/settings_ui/src/pages/edit_prediction_provider_setup.rs",
+      "bytes": 36700,
+      "lines": 1005,
+      "source_blob": "66096f03eed582cfafc73ac30cb73b099042aa49"
+    },
+    {
+      "rank": 393,
+      "source_path": "crates/gpui/src/elements/uniform_list.rs",
+      "bytes": 36430,
+      "lines": 929,
+      "source_blob": "e1967b076048b186c280151d7d5b0221cf5fdcac"
+    },
+    {
+      "rank": 394,
+      "source_path": "crates/language/src/buffer/bracket_ranges.rs",
+      "bytes": 36080,
+      "lines": 866,
+      "source_blob": "d4e257d2ffd9d43954708e4c813ea8e4499e15bb"
+    },
+    {
+      "rank": 395,
+      "source_path": "crates/git_ui/src/text_diff_view.rs",
+      "bytes": 35878,
+      "lines": 1065,
+      "source_blob": "106ff71b2a8642da9664a5a55d97b754ae6653ed"
+    },
+    {
+      "rank": 396,
+      "source_path": "crates/debugger_ui/src/session/running/memory_view.rs",
+      "bytes": 35870,
+      "lines": 934,
+      "source_blob": "4b3407b93a5fa4885f7a10707b6ebe039c89c4b9"
+    },
+    {
+      "rank": 397,
+      "source_path": "crates/settings_content/src/workspace.rs",
+      "bytes": 35823,
+      "lines": 1224,
+      "source_blob": "ff17532f57d6be3d841c624943e06c09bbe19888"
+    },
+    {
+      "rank": 398,
+      "source_path": "crates/activity_indicator/src/activity_indicator.rs",
+      "bytes": 35772,
+      "lines": 868,
+      "source_blob": "86cb029a6b7f6ee232e791608ead9575f4040cb2"
+    },
+    {
+      "rank": 399,
+      "source_path": "crates/zed/src/watcher_debug.rs",
+      "bytes": 35739,
+      "lines": 938,
+      "source_blob": "7077a729ceccc6740bdc9c05108c18d6db0b703f"
+    },
+    {
+      "rank": 400,
+      "source_path": "crates/multi_buffer/src/path_key.rs",
+      "bytes": 35516,
+      "lines": 934,
+      "source_blob": "6eed70806d3ecbdd406ca22e1e5bb3f5f731fe6d"
+    },
+    {
+      "rank": 401,
+      "source_path": "crates/util/src/command/darwin.rs",
+      "bytes": 35339,
+      "lines": 1119,
+      "source_blob": "7b47795efa9626a6068fc8a8ef3ccb4757cf9661"
+    },
+    {
+      "rank": 402,
+      "source_path": "crates/debugger_ui/src/session/running/stack_frame_list.rs",
+      "bytes": 35335,
+      "lines": 971,
+      "source_blob": "c5e679d3866b4107f4f359bcf307e70a25fef85b"
+    },
+    {
+      "rank": 403,
+      "source_path": "crates/project/src/terminals.rs",
+      "bytes": 35238,
+      "lines": 925,
+      "source_blob": "4c9d0832843f00094a3af19462532fdd1c4b547a"
+    },
+    {
+      "rank": 404,
+      "source_path": "crates/settings_ui/src/components/number_field.rs",
+      "bytes": 35132,
+      "lines": 886,
+      "source_blob": "60ca9583a077ba136e6d492948f85f14af44d548"
+    },
+    {
+      "rank": 405,
+      "source_path": "crates/component_preview/src/component_preview.rs",
+      "bytes": 35083,
+      "lines": 991,
+      "source_blob": "0b36e6ef97ebb1915f48ebff32e41a1fad2fc931"
+    },
+    {
+      "rank": 406,
+      "source_path": "crates/gpui/src/window/a11y.rs",
+      "bytes": 34973,
+      "lines": 905,
+      "source_blob": "5b63821232a73dcdcac5bb7c402b7b31645982e1"
+    },
+    {
+      "rank": 407,
+      "source_path": "crates/title_bar/src/collab.rs",
+      "bytes": 34863,
+      "lines": 786,
+      "source_blob": "42c617ecea29c0122e93a42a6faf2a5853aa3330"
+    },
+    {
+      "rank": 408,
+      "source_path": "crates/theme_settings/src/settings.rs",
+      "bytes": 34672,
+      "lines": 891,
+      "source_blob": "0a587340f5b7cb3473b6a4fecaf92c3ae7f0a5aa"
+    },
+    {
+      "rank": 409,
+      "source_path": "crates/docs_preprocessor/src/main.rs",
+      "bytes": 34440,
+      "lines": 950,
+      "source_blob": "8d4c76c8abc2b65cad373a7455a01e9152116121"
+    },
+    {
+      "rank": 410,
+      "source_path": "crates/editor/src/scroll.rs",
+      "bytes": 34251,
+      "lines": 981,
+      "source_blob": "7277aa1e19d69dc5f54e31f135295da03b78f091"
+    },
+    {
+      "rank": 411,
+      "source_path": "tooling/xtask/src/tasks/workflows/steps.rs",
+      "bytes": 34187,
+      "lines": 1156,
+      "source_blob": "d1c1a1bac5d49d97db551dbce090d4415f010ec7"
+    },
+    {
+      "rank": 412,
+      "source_path": "crates/project/src/search.rs",
+      "bytes": 34165,
+      "lines": 995,
+      "source_blob": "af6ea929c12fc7ee0975e6bdd6b74dc2a0aac290"
+    },
+    {
+      "rank": 413,
+      "source_path": "crates/extensions_ui/src/extension_suggestions.rs",
+      "bytes": 34077,
+      "lines": 961,
+      "source_blob": "1404e88796155ca3c397d15292cac561b60470a1"
+    },
+    {
+      "rank": 414,
+      "source_path": "crates/repl/src/repl_editor.rs",
+      "bytes": 34032,
+      "lines": 1081,
+      "source_blob": "1a8c3b72f9349475a27d4be32dace1456abfa08a"
+    },
+    {
+      "rank": 415,
+      "source_path": "crates/edit_prediction_cli/src/score.rs",
+      "bytes": 34004,
+      "lines": 947,
+      "source_blob": "3442886fea18eb1e9329a0691b64a756ab74f8dc"
+    },
+    {
+      "rank": 416,
+      "source_path": "crates/git_ui/src/staged_diff.rs",
+      "bytes": 34000,
+      "lines": 1049,
+      "source_blob": "d86034961b328082baa3818f76230365956f5633"
+    },
+    {
+      "rank": 417,
+      "source_path": "crates/gpui/src/window/native_view.rs",
+      "bytes": 33993,
+      "lines": 897,
+      "source_blob": "06287b497b994a63b62b305528381a3e1e092727"
+    },
+    {
+      "rank": 418,
+      "source_path": "crates/settings_content/src/editor.rs",
+      "bytes": 33991,
+      "lines": 1235,
+      "source_blob": "b3822991ede0396af5401da50f31c34db2922e8c"
+    },
+    {
+      "rank": 419,
+      "source_path": "crates/project/src/trusted_worktrees.rs",
+      "bytes": 33968,
+      "lines": 810,
+      "source_blob": "081710696887a8d699e01f9b4071ba0c08e7b26a"
+    },
+    {
+      "rank": 420,
+      "source_path": "crates/terminal_view/src/terminal_path_like_target.rs",
+      "bytes": 33846,
+      "lines": 1013,
+      "source_blob": "573041ee6a3229e98f91896c0309a6bd73188331"
+    },
+    {
+      "rank": 421,
+      "source_path": "crates/tabular_data_preview/src/parser.rs",
+      "bytes": 33610,
+      "lines": 932,
+      "source_blob": "d272d088c4977253ca3477e28615107fc730e7a4"
+    },
+    {
+      "rank": 422,
+      "source_path": "crates/agent/src/tools/skill_tool.rs",
+      "bytes": 33525,
+      "lines": 819,
+      "source_blob": "c284b4cb17f096df625e55cb3ee7718915da224c"
+    },
+    {
+      "rank": 423,
+      "source_path": "crates/crashes/src/crashes.rs",
+      "bytes": 33487,
+      "lines": 931,
+      "source_blob": "87d6f5c640e5fa36eedfa0ef70229ef18d3096b2"
+    },
+    {
+      "rank": 424,
+      "source_path": "crates/context_server/src/transport/http.rs",
+      "bytes": 33218,
+      "lines": 858,
+      "source_blob": "6e2ef73475b85164fedfd151f9d79687203547af"
+    },
+    {
+      "rank": 425,
+      "source_path": "crates/gpui/src/styled.rs",
+      "bytes": 32990,
+      "lines": 904,
+      "source_blob": "aa77a20a44750221ee06e7cabdb6972779bf9356"
+    },
+    {
+      "rank": 426,
+      "source_path": "crates/theme/src/styles/colors.rs",
+      "bytes": 32955,
+      "lines": 725,
+      "source_blob": "e0adbc7b563a000b9f7eb7c6e126da3bc7a87317"
+    },
+    {
+      "rank": 427,
+      "source_path": "crates/remote/src/transport/wsl.rs",
+      "bytes": 32935,
+      "lines": 994,
+      "source_blob": "84d53c8738a07cdffb8c25873d066188d666f0c2"
+    },
+    {
+      "rank": 428,
+      "source_path": "crates/gpui/src/svg_renderer.rs",
+      "bytes": 32795,
+      "lines": 888,
+      "source_blob": "686f891a26b8e1a8382de9789b2b08386a19f495"
+    },
+    {
+      "rank": 429,
+      "source_path": "crates/gpui/src/interactive.rs",
+      "bytes": 32794,
+      "lines": 998,
+      "source_blob": "cfb1410c78830fde3f501c303c72d3251a2ec0e9"
+    },
+    {
+      "rank": 430,
+      "source_path": "crates/gpui/src/keymap/context.rs",
+      "bytes": 32616,
+      "lines": 888,
+      "source_blob": "ee553422f1b61ba70acc1c6ce9cb4f55ad53b257"
+    },
+    {
+      "rank": 431,
+      "source_path": "crates/markdown/src/html/html_parser.rs",
+      "bytes": 32532,
+      "lines": 1010,
+      "source_blob": "5cd87d5d2b9757638df4d8b427037c81a16c8002"
+    },
+    {
+      "rank": 432,
+      "source_path": "crates/vim/src/digraph/default.rs",
+      "bytes": 32505,
+      "lines": 1366,
+      "source_blob": "717fed38168637cdd2fba82f5fb57c5a9f9f36b7"
+    },
+    {
+      "rank": 433,
+      "source_path": "crates/git_ui/src/git_panel/branch_mode.rs",
+      "bytes": 32489,
+      "lines": 893,
+      "source_blob": "5caee10b2076c7fba9b7001ecd0cce45770d2634"
+    },
+    {
+      "rank": 434,
+      "source_path": "crates/editor/src/rewrap.rs",
+      "bytes": 32446,
+      "lines": 816,
+      "source_blob": "e3422fa06fd0e6fa550db7c1b24a30c85a1aadc6"
+    },
+    {
+      "rank": 435,
+      "source_path": "crates/edit_prediction_cli/src/synthesize.rs",
+      "bytes": 32435,
+      "lines": 964,
+      "source_blob": "29ad6b103af4ac9bba3532e0b719e225c7b48c7b"
+    },
+    {
+      "rank": 436,
+      "source_path": "crates/gpui/src/elements/img.rs",
+      "bytes": 32345,
+      "lines": 910,
+      "source_blob": "6cc5db89ab0e80be3440b9b1c3883fae563a245a"
+    },
+    {
+      "rank": 437,
+      "source_path": "crates/editor/src/document_colors.rs",
+      "bytes": 32318,
+      "lines": 823,
+      "source_blob": "3fcf534392f9f630fa53be63c6832a51b4e4429b"
+    },
+    {
+      "rank": 438,
+      "source_path": "crates/language_model/src/registry.rs",
+      "bytes": 32299,
+      "lines": 877,
+      "source_blob": "2805e72793c7d57ec8090e7349e3c4b4b56a09ca"
+    },
+    {
+      "rank": 439,
+      "source_path": "crates/debugger_ui/src/session/running/console.rs",
+      "bytes": 32211,
+      "lines": 879,
+      "source_blob": "12c8d883026f6aaa73aed50ae3d9c5f4c4d7b4d3"
+    },
+    {
+      "rank": 440,
+      "source_path": "crates/gpui/src/app/context.rs",
+      "bytes": 32009,
+      "lines": 938,
+      "source_blob": "aba73617e38c094b09fe21e5b9fce6f449b48bc3"
+    },
+    {
+      "rank": 441,
+      "source_path": "crates/git_ui/src/blame_ui.rs",
+      "bytes": 31850,
+      "lines": 798,
+      "source_blob": "38c079b2fd2a3f195c83db0e7393e1b525ddbff7"
+    },
+    {
+      "rank": 442,
+      "source_path": "crates/ollama/src/ollama.rs",
+      "bytes": 31801,
+      "lines": 912,
+      "source_blob": "212ee0137cfc0218098cc25033d4c42d04330336"
+    },
+    {
+      "rank": 443,
+      "source_path": "crates/vim/src/normal/increment.rs",
+      "bytes": 31732,
+      "lines": 935,
+      "source_blob": "63b16c90967157cdc9be5e53b097ffffeb0c0c6c"
+    },
+    {
+      "rank": 444,
+      "source_path": "crates/acp_tools/src/acp_tools.rs",
+      "bytes": 31679,
+      "lines": 844,
+      "source_blob": "2c6517693784b54c7ee2a5a543a64c17649168f1"
+    },
+    {
+      "rank": 445,
+      "source_path": "crates/project/src/image_store.rs",
+      "bytes": 31637,
+      "lines": 978,
+      "source_blob": "cb922da7681ef8f1fb1499c71ea5ec7f171c5ea1"
+    },
+    {
+      "rank": 446,
+      "source_path": "crates/gpui_wgpu/src/wgpu_context.rs",
+      "bytes": 31545,
+      "lines": 848,
+      "source_blob": "b7e545372daa696d83b98b018167aff2650c9a8f"
+    },
+    {
+      "rank": 447,
+      "source_path": "crates/git_ui/src/solo_diff_view.rs",
+      "bytes": 31503,
+      "lines": 904,
+      "source_blob": "6d4696efe059027fd6c49af18c997cf0a60b11ae"
+    },
+    {
+      "rank": 448,
+      "source_path": "crates/gpui_web/src/platform.rs",
+      "bytes": 31446,
+      "lines": 846,
+      "source_blob": "b496aa4f2b57f71a8653e4adafbddb52078a10e2"
+    },
+    {
+      "rank": 449,
+      "source_path": "crates/path/src/path.rs",
+      "bytes": 31396,
+      "lines": 894,
+      "source_blob": "721952ef92ec9397475d3136f5c17f7ff3d16dd9"
+    },
+    {
+      "rank": 450,
+      "source_path": "crates/language_model_selector/src/language_model_selector.rs",
+      "bytes": 31288,
+      "lines": 939,
+      "source_blob": "2132a4e0dc3b9377d5485e48894a0c14c3cc2ab5"
+    },
+    {
+      "rank": 451,
+      "source_path": "crates/edit_prediction/src/example_spec.rs",
+      "bytes": 31251,
+      "lines": 902,
+      "source_blob": "bd377570b4cb4b0cf40b0b5bfabae3bd5543674c"
+    },
+    {
+      "rank": 452,
+      "source_path": "crates/agent/src/tools/create_directory_tool.rs",
+      "bytes": 31066,
+      "lines": 852,
+      "source_blob": "76dfdb27e8ffa156965e59ab8171217936f0fdac"
+    },
+    {
+      "rank": 453,
+      "source_path": "crates/edit_prediction/src/license_detection.rs",
+      "bytes": 30856,
+      "lines": 866,
+      "source_blob": "309b35f68fb830a76787c19a407615318b8ae32b"
+    },
+    {
+      "rank": 454,
+      "source_path": "crates/editor/src/debugger_hover.rs",
+      "bytes": 30747,
+      "lines": 826,
+      "source_blob": "02b0a2ac75843e810c5b8fc35a5d361cfa762ddb"
+    },
+    {
+      "rank": 455,
+      "source_path": "crates/edit_prediction_cli/src/anthropic_client.rs",
+      "bytes": 30720,
+      "lines": 866,
+      "source_blob": "e9a4355abf8dd31826533c7685dfd980f3947325"
+    },
+    {
+      "rank": 456,
+      "source_path": "crates/edit_prediction_metrics/src/main.rs",
+      "bytes": 30617,
+      "lines": 933,
+      "source_blob": "8c2d23774f2d3f86af0d3c2271c4e0bdbbcf0402"
+    },
+    {
+      "rank": 457,
+      "source_path": "crates/extensions_ui/src/components/extension_card.rs",
+      "bytes": 30611,
+      "lines": 776,
+      "source_blob": "c458512a560ed898a5b047945c726a28abb6f682"
+    },
+    {
+      "rank": 458,
+      "source_path": "crates/workspace/src/security_modal.rs",
+      "bytes": 30554,
+      "lines": 744,
+      "source_blob": "5fc0daba11d53b45152498d81e42c9fb71482fd5"
+    },
+    {
+      "rank": 459,
+      "source_path": "crates/tab_switcher/src/tab_switcher.rs",
+      "bytes": 30471,
+      "lines": 926,
+      "source_blob": "cc765b04f327a80cdf6f9801e832165596c95d71"
+    },
+    {
+      "rank": 460,
+      "source_path": "crates/gpui/src/color.rs",
+      "bytes": 30454,
+      "lines": 1070,
+      "source_blob": "3bd893f99357051e1936f52e22c4c40d6dd24887"
+    },
+    {
+      "rank": 461,
+      "source_path": "crates/agent_ui/src/terminal_thread_metadata_store.rs",
+      "bytes": 30442,
+      "lines": 859,
+      "source_blob": "a6b11a0a731c5b941739a5ac36d43fa84781a988"
+    },
+    {
+      "rank": 462,
+      "source_path": "crates/gpui/src/path_winding.rs",
+      "bytes": 30375,
+      "lines": 842,
+      "source_blob": "5fe10dc197a24e57956ee0907115227922c11543"
+    },
+    {
+      "rank": 463,
+      "source_path": "crates/edit_prediction/src/udiff.rs",
+      "bytes": 30350,
+      "lines": 943,
+      "source_blob": "2a9a0704e52bde165c19e1f0fba78976e70214f0"
+    },
+    {
+      "rank": 464,
+      "source_path": "crates/scheduler/src/executor.rs",
+      "bytes": 30333,
+      "lines": 859,
+      "source_blob": "f655a5a19b14d3b49d348bfbb0eecce539c2d341"
+    },
+    {
+      "rank": 465,
+      "source_path": "crates/zed_actions/src/lib.rs",
+      "bytes": 30277,
+      "lines": 993,
+      "source_blob": "c6e640c3ae562acf21832fa77fc5c53d504ca42d"
+    },
+    {
+      "rank": 466,
+      "source_path": "crates/open_router/src/open_router.rs",
+      "bytes": 30174,
+      "lines": 896,
+      "source_blob": "1bc7eb368385b29f52da294394787e7258eabfc5"
+    },
+    {
+      "rank": 467,
+      "source_path": "crates/zlog/src/filter.rs",
+      "bytes": 30142,
+      "lines": 856,
+      "source_blob": "397369fe88d24dcd37528a2f6b5d72044893d529"
+    },
+    {
+      "rank": 468,
+      "source_path": "crates/ui/src/components/keybinding.rs",
+      "bytes": 30044,
+      "lines": 955,
+      "source_blob": "b09748722b7e8a90e4831c121b85fb2cc6024332"
+    },
+    {
+      "rank": 469,
+      "source_path": "crates/gpui/examples/input.rs",
+      "bytes": 29952,
+      "lines": 912,
+      "source_blob": "7b1a212b98fcee6063e21cccaefc7bb059651dc9"
+    },
+    {
+      "rank": 470,
+      "source_path": "crates/repl/src/kernels/mod.rs",
+      "bytes": 29654,
+      "lines": 768,
+      "source_blob": "31e22191e67b89bccff01c34632f64a15b90a5b0"
+    },
+    {
+      "rank": 471,
+      "source_path": "crates/which_key/src/pending_bindings.rs",
+      "bytes": 29525,
+      "lines": 778,
+      "source_blob": "37f9cb84462a572ede287dd0339030654092d71f"
+    },
+    {
+      "rank": 472,
+      "source_path": "crates/vim/src/helix/boundary.rs",
+      "bytes": 29513,
+      "lines": 797,
+      "source_blob": "7396574e0f23d32fa585de2684ae3937e8179460"
+    },
+    {
+      "rank": 473,
+      "source_path": "crates/extension/src/extension_builder.rs",
+      "bytes": 29415,
+      "lines": 830,
+      "source_blob": "6aeef59f62e4d95b55863af39ab900ea5569880f"
+    },
+    {
+      "rank": 474,
+      "source_path": "crates/llama_cpp/src/llama_cpp.rs",
+      "bytes": 29413,
+      "lines": 857,
+      "source_blob": "c6df2797d504d3e19868e718969827fb0acaf7ba"
+    },
+    {
+      "rank": 475,
+      "source_path": "crates/remote_connection/src/remote_connection.rs",
+      "bytes": 29258,
+      "lines": 855,
+      "source_blob": "c87ba6c5336474f5e43e5fb6e785c1e6b856d1be"
+    },
+    {
+      "rank": 476,
+      "source_path": "crates/extension_host/src/headless_host.rs",
+      "bytes": 29211,
+      "lines": 809,
+      "source_blob": "46eac31717609b99d775d7343055a88d036d5b4c"
+    },
+    {
+      "rank": 477,
+      "source_path": "crates/ui/src/components/button/toggle_button.rs",
+      "bytes": 29036,
+      "lines": 728,
+      "source_blob": "9424ddc28fee8f9c247b88d96cc821aa8f129d5c"
+    },
+    {
+      "rank": 478,
+      "source_path": "crates/bedrock/src/capability_catalog.rs",
+      "bytes": 28933,
+      "lines": 746,
+      "source_blob": "91c31c89e2fc4604760cd03d66840b19af7769a6"
+    },
+    {
+      "rank": 479,
+      "source_path": "crates/language_core/src/grammar.rs",
+      "bytes": 28913,
+      "lines": 862,
+      "source_blob": "fc45de7706ec077da15448b9d95144a5dcd599b3"
+    },
+    {
+      "rank": 480,
+      "source_path": "crates/edit_prediction_cli/src/predict.rs",
+      "bytes": 28892,
+      "lines": 822,
+      "source_blob": "f2e86ef1a59f30ba6a2c15a45480d1a2759a3414"
+    },
+    {
+      "rank": 481,
+      "source_path": "crates/editor/src/clipboard.rs",
+      "bytes": 28819,
+      "lines": 763,
+      "source_blob": "35977107376af0df850466c383937393e4a471d1"
+    },
+    {
+      "rank": 482,
+      "source_path": "crates/miniprofiler_ui/src/miniprofiler_ui.rs",
+      "bytes": 28669,
+      "lines": 774,
+      "source_blob": "088080a6ac4cf6662b813a053217dc1c9f7952c0"
+    },
+    {
+      "rank": 483,
+      "source_path": "crates/call/src/call_impl/mod.rs",
+      "bytes": 28522,
+      "lines": 857,
+      "source_blob": "f7fa9d3b7dd35cebc44dbabb48f01d383c87700e"
+    },
+    {
+      "rank": 484,
+      "source_path": "crates/language_extension/src/extension_lsp_adapter.rs",
+      "bytes": 28481,
+      "lines": 774,
+      "source_blob": "ae9d1340432f97b7597755160fbc1a270976147f"
+    },
+    {
+      "rank": 485,
+      "source_path": "crates/path/src/rel_path.rs",
+      "bytes": 28396,
+      "lines": 919,
+      "source_blob": "92b531d4a4469550ec1bbcb1bc22d772a653a8be"
+    },
+    {
+      "rank": 486,
+      "source_path": "crates/gpui/examples/shadow.rs",
+      "bytes": 28153,
+      "lines": 622,
+      "source_blob": "2d8dc09456fa03e7983292ec2bc4cb3b90f00f36"
+    },
+    {
+      "rank": 487,
+      "source_path": "crates/mermaid_render/src/render.rs",
+      "bytes": 28127,
+      "lines": 720,
+      "source_blob": "80468a5bc2a615da726fc85ce23a93392de972c6"
+    },
+    {
+      "rank": 488,
+      "source_path": "crates/language_models/src/provider/deepseek.rs",
+      "bytes": 27960,
+      "lines": 760,
+      "source_blob": "74e2ef79510b0b530657cafb411321c72c6da55f"
+    },
+    {
+      "rank": 489,
+      "source_path": "crates/extension/src/extension_manifest.rs",
+      "bytes": 27919,
+      "lines": 792,
+      "source_blob": "d3bf270f9b5d6493533a21e72780fc6bf357b98d"
+    },
+    {
+      "rank": 490,
+      "source_path": "crates/project/src/lsp_store/lsp_ext_command.rs",
+      "bytes": 27881,
+      "lines": 906,
+      "source_blob": "6665730190e0026f0c266f2c37885c0923d175cb"
+    },
+    {
+      "rank": 491,
+      "source_path": "crates/gpui_web/src/ime_mirror.rs",
+      "bytes": 27735,
+      "lines": 618,
+      "source_blob": "5cb08b5a29699d49f93bdf658d1365a1cc8b4fd8"
+    },
+    {
+      "rank": 492,
+      "source_path": "crates/extension_cli/src/main.rs",
+      "bytes": 27645,
+      "lines": 828,
+      "source_blob": "795db2bbb5549f4cae0af51698d351ce0339935f"
+    },
+    {
+      "rank": 493,
+      "source_path": "crates/gpui/src/spring.rs",
+      "bytes": 27610,
+      "lines": 830,
+      "source_blob": "efc878061be7c6996993a629c9917034842fc420"
+    },
+    {
+      "rank": 494,
+      "source_path": "tooling/xtask/src/tasks/workflows/release.rs",
+      "bytes": 27578,
+      "lines": 768,
+      "source_blob": "5ce47ab221513ea5a429115719cc66978e02dec3"
+    },
+    {
+      "rank": 495,
+      "source_path": "crates/language/src/modeline.rs",
+      "bytes": 27462,
+      "lines": 781,
+      "source_blob": "4a44b1bc704adc11e82b087be61b2bc52eae745e"
+    },
+    {
+      "rank": 496,
+      "source_path": "crates/dap_adapters/src/javascript.rs",
+      "bytes": 27424,
+      "lines": 618,
+      "source_blob": "de4337ab633c5dda630f22db39d9fc617684ef24"
+    },
+    {
+      "rank": 497,
+      "source_path": "crates/language_tools/src/syntax_tree_view.rs",
+      "bytes": 27366,
+      "lines": 768,
+      "source_blob": "8ceb3127509d839dae45562f4ffa28ba7e18181d"
+    },
+    {
+      "rank": 498,
+      "source_path": "crates/onboarding/src/basics_page.rs",
+      "bytes": 27332,
+      "lines": 729,
+      "source_blob": "840d930681e85f77e5c5df6c59cf679d913e5413"
+    },
+    {
+      "rank": 499,
+      "source_path": "crates/agent_ui/src/agent_registry_ui.rs",
+      "bytes": 27319,
+      "lines": 718,
+      "source_blob": "ca8913886345c50d9e1c2584f7c0233db2861402"
+    },
+    {
+      "rank": 500,
+      "source_path": "crates/project/src/toolchain_store.rs",
+      "bytes": 27231,
+      "lines": 779,
+      "source_blob": "d05081f8b17ad5a8ac4ec96de77394063085c420"
+    },
+    {
+      "rank": 501,
+      "source_path": "crates/remote/src/transport.rs",
+      "bytes": 27168,
+      "lines": 765,
+      "source_blob": "8c2d313c382e0fcb1b4ff3a1d51b7cc62350ff25"
+    },
+    {
+      "rank": 502,
+      "source_path": "crates/language_model/src/language_model.rs",
+      "bytes": 27154,
+      "lines": 770,
+      "source_blob": "1777106d9ba89d7d04ce41bc02e4bb84b9a8b745"
+    },
+    {
+      "rank": 503,
+      "source_path": "crates/language/src/proto.rs",
+      "bytes": 27057,
+      "lines": 687,
+      "source_blob": "42241a0a0f437cc7648814021658ad92acb16a2f"
+    },
+    {
+      "rank": 504,
+      "source_path": "crates/vim/src/helix/surround.rs",
+      "bytes": 27057,
+      "lines": 702,
+      "source_blob": "2062a2c1cb4caf6c7cff7cf62561d400e637744e"
+    },
+    {
+      "rank": 505,
+      "source_path": "crates/edit_prediction_context/src/edit_prediction_context.rs",
+      "bytes": 26949,
+      "lines": 723,
+      "source_blob": "5a0572cea6a1fddef4a15cc34ea48a159947422c"
+    },
+    {
+      "rank": 506,
+      "source_path": "crates/gpui/src/platform/threaded_dispatcher.rs",
+      "bytes": 26946,
+      "lines": 744,
+      "source_blob": "b1fb4974df945e84a8e5fe83a0ade3967473520a"
+    },
+    {
+      "rank": 507,
+      "source_path": "crates/hang_telemetry/src/hang_telemetry.rs",
+      "bytes": 26946,
+      "lines": 719,
+      "source_blob": "f659580f694696cbf588413ce445b09e38c79e10"
+    },
+    {
+      "rank": 508,
+      "source_path": "crates/git_ui/src/commit_modal.rs",
+      "bytes": 26851,
+      "lines": 702,
+      "source_blob": "3e59c5ff6eb9dca295751a1db5b7a6812f5dc27c"
+    },
+    {
+      "rank": 509,
+      "source_path": "crates/proxy_handshake/src/handshake.rs",
+      "bytes": 26799,
+      "lines": 708,
+      "source_blob": "233e420d9c90f0860784771625acc78c940bc350"
+    },
+    {
+      "rank": 510,
+      "source_path": "crates/acp_thread/src/content.rs",
+      "bytes": 26790,
+      "lines": 648,
+      "source_blob": "6952df8e7fe8b8001179eef79f4938c07bc077df"
+    },
+    {
+      "rank": 511,
+      "source_path": "crates/search/src/text_finder.rs",
+      "bytes": 26753,
+      "lines": 757,
+      "source_blob": "cb8e98084490435cbc5c9ceafd260e684d4eeef8"
+    },
+    {
+      "rank": 512,
+      "source_path": "crates/languages/src/c.rs",
+      "bytes": 26599,
+      "lines": 778,
+      "source_blob": "85ae85e7de560efcf7e38a58198cfc14f064faed"
+    },
+    {
+      "rank": 513,
+      "source_path": "crates/rpc/src/proto_client.rs",
+      "bytes": 26466,
+      "lines": 703,
+      "source_blob": "0e1ee50bb58f1f40d3c988518968077e1b965b6b"
+    },
+    {
+      "rank": 514,
+      "source_path": "crates/language_model_core/src/request.rs",
+      "bytes": 26307,
+      "lines": 791,
+      "source_blob": "1c699bd0bf0dd11f60271f386dec9ce40a3747a4"
+    },
+    {
+      "rank": 515,
+      "source_path": "crates/git_ui_core/src/file_diff_view.rs",
+      "bytes": 26295,
+      "lines": 810,
+      "source_blob": "d5fa761b8ff564a3d72a2c48963f4c6f38d628e2"
+    },
+    {
+      "rank": 516,
+      "source_path": "crates/markdown/src/html/html_minifier.rs",
+      "bytes": 26281,
+      "lines": 826,
+      "source_blob": "32458c9276c96d4d2cf70514b4a81b51ff94de03"
+    },
+    {
+      "rank": 517,
+      "source_path": "crates/git_ui/src/stash_picker.rs",
+      "bytes": 25981,
+      "lines": 759,
+      "source_blob": "477f3fab157653bc42798a401632607aa7af5eb0"
+    },
+    {
+      "rank": 518,
+      "source_path": "crates/dev_container/src/devcontainer_api.rs",
+      "bytes": 25944,
+      "lines": 756,
+      "source_blob": "b76f788df0c65d7fe2457d8de3499330c8834f3a"
+    },
+    {
+      "rank": 519,
+      "source_path": "crates/edit_prediction_metrics/src/prediction_score.rs",
+      "bytes": 25937,
+      "lines": 730,
+      "source_blob": "041d19ae7711f9aaa49daae1f42b8fd08df22d49"
+    },
+    {
+      "rank": 520,
+      "source_path": "crates/tabular_data_preview/src/renderer/table_header.rs",
+      "bytes": 25805,
+      "lines": 729,
+      "source_blob": "cb58bedc1aec65c04445657cff2707ae066596c8"
+    },
+    {
+      "rank": 521,
+      "source_path": "crates/sum_tree/src/cursor.rs",
+      "bytes": 25773,
+      "lines": 861,
+      "source_blob": "06cbfd58746c29fa8b1d13f2a1ad34f50f99a005"
+    },
+    {
+      "rank": 522,
+      "source_path": "crates/agent/src/tools/move_path_tool.rs",
+      "bytes": 25730,
+      "lines": 709,
+      "source_blob": "dcd408ca2d8127bea10cad624a8acf2a6638f027"
+    },
+    {
+      "rank": 523,
+      "source_path": "crates/language_models/src/provider/open_ai.rs",
+      "bytes": 25726,
+      "lines": 730,
+      "source_blob": "be066aa5106162f3f7c527e1a77542b8f4ee29e9"
+    },
+    {
+      "rank": 524,
+      "source_path": "crates/git_ui/src/conflict_view.rs",
+      "bytes": 25675,
+      "lines": 708,
+      "source_blob": "cfa823174d2e1ad993b8061fd36d3239250769c8"
+    },
+    {
+      "rank": 525,
+      "source_path": "crates/collab_ui/src/collab_panel/channel_modal.rs",
+      "bytes": 25518,
+      "lines": 679,
+      "source_blob": "2c8f2d540d38979c6a8a5ece6e1de1c72fcfef12"
+    },
+    {
+      "rank": 526,
+      "source_path": "crates/context_server/src/types.rs",
+      "bytes": 25339,
+      "lines": 801,
+      "source_blob": "89f466a6defad3165b54d3641aea33f56dbd394f"
+    },
+    {
+      "rank": 527,
+      "source_path": "crates/git_ui/src/unstaged_diff.rs",
+      "bytes": 25203,
+      "lines": 769,
+      "source_blob": "bc6e1d3096c43a139539955657a0b898a0be66e1"
+    },
+    {
+      "rank": 528,
+      "source_path": "crates/agent/src/tools/delete_path_tool.rs",
+      "bytes": 25169,
+      "lines": 711,
+      "source_blob": "5df0d99a90a30fcd55faa31b45ee5b4aa9177135"
+    },
+    {
+      "rank": 529,
+      "source_path": "crates/sandbox_linux/src/sandbox_linux.rs",
+      "bytes": 25099,
+      "lines": 703,
+      "source_blob": "f5c0a9cbea72c75a50ff861b7e4c78584ea073a8"
+    },
+    {
+      "rank": 530,
+      "source_path": "crates/agent_skills/global_skill_paths.rs",
+      "bytes": 25060,
+      "lines": 711,
+      "source_blob": "ab519ff894f7d916574a9139131baa4144f1e935"
+    },
+    {
+      "rank": 531,
+      "source_path": "crates/ui/src/components/context_menu/preview.rs",
+      "bytes": 25006,
+      "lines": 629,
+      "source_blob": "259f774fd327c9140c44ddb7727d8374e1703f3c"
+    },
+    {
+      "rank": 532,
+      "source_path": "crates/onboarding/src/onboarding.rs",
+      "bytes": 24967,
+      "lines": 729,
+      "source_blob": "c84c7ad9a5a7e00ab8e13e97c2c4413efd247418"
+    },
+    {
+      "rank": 533,
+      "source_path": "crates/gpui/src/elements/svg.rs",
+      "bytes": 24938,
+      "lines": 729,
+      "source_blob": "8183abe4dd69c7edf6445d2850e81ceaa7235ff2"
+    },
+    {
+      "rank": 534,
+      "source_path": "crates/gpui_macos/src/events.rs",
+      "bytes": 24895,
+      "lines": 579,
+      "source_blob": "89ae1117b3a627fbfcc685d584210f5bbb15056b"
+    },
+    {
+      "rank": 535,
+      "source_path": "crates/edit_prediction_cli/src/openai_client.rs",
+      "bytes": 24891,
+      "lines": 698,
+      "source_blob": "f8bb2eec857efca2b719af1cb3a9113d1d24d270"
+    },
+    {
+      "rank": 536,
+      "source_path": "crates/extension_host/src/wasm_host/wit/since_v0_6_0.rs",
+      "bytes": 24843,
+      "lines": 738,
+      "source_blob": "f8c991a4a7718039b87bbb36e32017c63e527304"
+    },
+    {
+      "rank": 537,
+      "source_path": "crates/settings_content/src/language_model.rs",
+      "bytes": 24820,
+      "lines": 664,
+      "source_blob": "437042a34444f6275cb270eb4521389953a0ce55"
+    },
+    {
+      "rank": 538,
+      "source_path": "crates/ui/src/components/redistributable_columns.rs",
+      "bytes": 24795,
+      "lines": 734,
+      "source_blob": "b767f753bc4cb751ede1e249cbabc14a3a1c7728"
+    },
+    {
+      "rank": 539,
+      "source_path": "crates/agent/src/tools/copy_path_tool.rs",
+      "bytes": 24773,
+      "lines": 682,
+      "source_blob": "8997def926694ae751b91497587554d6e1ced014"
+    },
+    {
+      "rank": 540,
+      "source_path": "crates/language/src/runnable.rs",
+      "bytes": 24753,
+      "lines": 757,
+      "source_blob": "ff030227f3e80952d1145fd20e3c9af758022d58"
+    },
+    {
+      "rank": 541,
+      "source_path": "crates/gpui/src/platform/keystroke.rs",
+      "bytes": 24712,
+      "lines": 813,
+      "source_blob": "b995508cc3f554e82bf3990708e248671b5c90aa"
+    },
+    {
+      "rank": 542,
+      "source_path": "crates/settings_profile_selector/src/settings_profile_selector.rs",
+      "bytes": 24646,
+      "lines": 730,
+      "source_blob": "991b4fc508c3c876eaf0fe8d660cabc51ccd7d9b"
+    },
+    {
+      "rank": 543,
+      "source_path": "crates/askpass/src/askpass.rs",
+      "bytes": 24641,
+      "lines": 649,
+      "source_blob": "8559bba9be29783a2e37d7c49fff7a84e1a19286"
+    },
+    {
+      "rank": 544,
+      "source_path": "crates/git_ui/src/commit_tooltip.rs",
+      "bytes": 24441,
+      "lines": 641,
+      "source_blob": "61fbfa2edb22b1e1c4fe45d1cc8d0264c633f13c"
+    },
+    {
+      "rank": 545,
+      "source_path": "crates/sandbox/src/util/host_filesystem_location.rs",
+      "bytes": 24406,
+      "lines": 546,
+      "source_blob": "835375037d2ff51a206562095176ac68f081e3f6"
+    },
+    {
+      "rank": 546,
+      "source_path": "crates/sandbox_linux/src/supervisor.rs",
+      "bytes": 24334,
+      "lines": 656,
+      "source_blob": "5c8652d156468750223c1b6c77f6f0e496139477"
+    },
+    {
+      "rank": 547,
+      "source_path": "crates/gpui/examples/native_view.rs",
+      "bytes": 24322,
+      "lines": 571,
+      "source_blob": "81b95a0be3fd5538aeff17359511bb5fc3b2b41a"
+    },
+    {
+      "rank": 548,
+      "source_path": "crates/project_bookmarks/src/project_bookmarks.rs",
+      "bytes": 24087,
+      "lines": 709,
+      "source_blob": "aae62ae9f5a80399095ce872139d2405c246168d"
+    },
+    {
+      "rank": 549,
+      "source_path": "crates/ui/src/components/button/button.rs",
+      "bytes": 24087,
+      "lines": 689,
+      "source_blob": "f1da86caa22f0ad633d9d025d35f6557fdbd79bb"
+    },
+    {
+      "rank": 550,
+      "source_path": "crates/vim/src/normal/delete.rs",
+      "bytes": 24061,
+      "lines": 775,
+      "source_blob": "d025e27b91e259f1a096303b974f9e801bdef05f"
+    },
+    {
+      "rank": 551,
+      "source_path": "crates/json_schema_store/src/json_schema_store.rs",
+      "bytes": 24034,
+      "lines": 661,
+      "source_blob": "6d16be0433164c3f5e74dfb75258e84b1b298ce9"
+    },
+    {
+      "rank": 552,
+      "source_path": "crates/edit_prediction_metrics/src/kept_rate.rs",
+      "bytes": 24018,
+      "lines": 722,
+      "source_blob": "f41cea7e84ebd093712b682d725bb624324438ff"
+    },
+    {
+      "rank": 553,
+      "source_path": "crates/project_symbols/src/project_symbols.rs",
+      "bytes": 23938,
+      "lines": 631,
+      "source_blob": "1afe1217cc07d1f31399ac8d203026b3f390df17"
+    },
+    {
+      "rank": 554,
+      "source_path": "crates/language_models/src/provider/open_ai_compatible.rs",
+      "bytes": 23892,
+      "lines": 703,
+      "source_blob": "449a5db64350cc0d9995b290de46c16aef8acc93"
+    },
+    {
+      "rank": 555,
+      "source_path": "crates/settings_ui/src/components/input_field.rs",
+      "bytes": 23808,
+      "lines": 598,
+      "source_blob": "155d98b7b0793cf4c601cc595966bf0bf9385d12"
+    },
+    {
+      "rank": 556,
+      "source_path": "crates/theme_selector/src/theme_selector.rs",
+      "bytes": 23769,
+      "lines": 718,
+      "source_blob": "e35b48d32ebdc4a8c6fec639ae62737316739ad0"
+    },
+    {
+      "rank": 557,
+      "source_path": "crates/collab_ui/src/channel_view.rs",
+      "bytes": 23693,
+      "lines": 719,
+      "source_blob": "c77846d6db2457dc9ee2f9e62cf70d7881a51e46"
+    },
+    {
+      "rank": 558,
+      "source_path": "crates/tabular_data_preview/src/table_view.rs",
+      "bytes": 23625,
+      "lines": 639,
+      "source_blob": "513fe1d99b94440465e1a856750a80526be7bccc"
+    },
+    {
+      "rank": 559,
+      "source_path": "crates/benchmarks/benches/edit_file_tool.rs",
+      "bytes": 23575,
+      "lines": 680,
+      "source_blob": "f364e260729f6fc5fd5357ed2447f284dc252557"
+    },
+    {
+      "rank": 560,
+      "source_path": "crates/agent/src/tools/context_server_registry.rs",
+      "bytes": 23564,
+      "lines": 645,
+      "source_blob": "770bcf893955db2289929dfa7979274dc1125f5f"
+    },
+    {
+      "rank": 561,
+      "source_path": "crates/project/src/bookmark_store.rs",
+      "bytes": 23485,
+      "lines": 712,
+      "source_blob": "6656bcb09471d594c37707bfe278c78e8ed6850b"
+    },
+    {
+      "rank": 562,
+      "source_path": "tooling/compliance/src/git.rs",
+      "bytes": 23454,
+      "lines": 779,
+      "source_blob": "dc8c8926e2e5a52721f7f0947d9c8ef6c118d057"
+    },
+    {
+      "rank": 563,
+      "source_path": "crates/git/src/status.rs",
+      "bytes": 23416,
+      "lines": 792,
+      "source_blob": "31863a4b190cc8c1fab4c54397e77a90fed2c03f"
+    },
+    {
+      "rank": 564,
+      "source_path": "crates/gpui/src/view.rs",
+      "bytes": 23399,
+      "lines": 667,
+      "source_blob": "733373aac182f14cbd4d3c119a59d2386f173e4d"
+    },
+    {
+      "rank": 565,
+      "source_path": "crates/picker_preview/src/picker_preview.rs",
+      "bytes": 23381,
+      "lines": 602,
+      "source_blob": "eb0260d487df7cc6cbbba6dc25b4a49e606d9f50"
+    },
+    {
+      "rank": 566,
+      "source_path": "crates/language_selector/src/language_selector.rs",
+      "bytes": 23262,
+      "lines": 678,
+      "source_blob": "084a2ce71ebb6e22bf9094a6e031dd96d2c8fea8"
+    },
+    {
+      "rank": 567,
+      "source_path": "crates/project/src/lsp_store/code_lens.rs",
+      "bytes": 23154,
+      "lines": 573,
+      "source_blob": "abab635f799009994485f22544f1d693af15aebb"
+    },
+    {
+      "rank": 568,
+      "source_path": "crates/editor/src/bookmarks.rs",
+      "bytes": 23038,
+      "lines": 670,
+      "source_blob": "3f32073632dd676dfd026ae28edf5b811167571c"
+    },
+    {
+      "rank": 569,
+      "source_path": "crates/languages/src/cpp.rs",
+      "bytes": 22954,
+      "lines": 734,
+      "source_blob": "08a80fe3da4d77797f83541a19a5d43d863badd6"
+    },
+    {
+      "rank": 570,
+      "source_path": "crates/project/src/lsp_store/document_links.rs",
+      "bytes": 22935,
+      "lines": 543,
+      "source_blob": "313237be00ee7cea160339064e758ad70f449c32"
+    },
+    {
+      "rank": 571,
+      "source_path": "crates/language_models/src/provider/vercel_ai_gateway.rs",
+      "bytes": 22872,
+      "lines": 677,
+      "source_blob": "c08228e20411060b41a5e2822721abc00c4661cd"
+    },
+    {
+      "rank": 572,
+      "source_path": "crates/collab/src/db.rs",
+      "bytes": 22810,
+      "lines": 737,
+      "source_blob": "4f7d0efc9d143a8ac6663acd2b97005950cca8b9"
+    },
+    {
+      "rank": 573,
+      "source_path": "crates/edit_prediction_cli/src/split_dataset.rs",
+      "bytes": 22805,
+      "lines": 679,
+      "source_blob": "d1cf602f1f47cea1c6c8873337891884c0315eaa"
+    },
+    {
+      "rank": 574,
+      "source_path": "crates/repl/src/kernels/wsl_kernel.rs",
+      "bytes": 22787,
+      "lines": 598,
+      "source_blob": "f994551c8c6932dd6e5c901cd46cda90cda020e9"
+    },
+    {
+      "rank": 575,
+      "source_path": "crates/ui/src/components/list/list_item.rs",
+      "bytes": 22775,
+      "lines": 583,
+      "source_blob": "860c78d1536f12a916373e2ec2684d3df37758e5"
+    },
+    {
+      "rank": 576,
+      "source_path": "crates/editor/src/code_actions.rs",
+      "bytes": 22773,
+      "lines": 575,
+      "source_blob": "2c64b1e3571ce2e9b74e4360a733269e5604481c"
+    },
+    {
+      "rank": 577,
+      "source_path": "crates/project/src/lsp_store/document_symbols.rs",
+      "bytes": 22773,
+      "lines": 607,
+      "source_blob": "f3d0c095babae4dd7b34cabf4fef1a23a3f8e162"
+    },
+    {
+      "rank": 578,
+      "source_path": "crates/gpui_macos/src/display_link.rs",
+      "bytes": 22676,
+      "lines": 598,
+      "source_blob": "12b50f9db54ce724f482c5a20194b947364a1d30"
+    },
+    {
+      "rank": 579,
+      "source_path": "crates/picker/src/shape.rs",
+      "bytes": 22650,
+      "lines": 678,
+      "source_blob": "098e1de3d0b7d0356b93d54cda036bce1e725cb9"
+    },
+    {
+      "rank": 580,
+      "source_path": "crates/extension_api/src/extension_api.rs",
+      "bytes": 22615,
+      "lines": 639,
+      "source_blob": "6607cdc9697d017ac51818bb277a1392a8d67d01"
+    },
+    {
+      "rank": 581,
+      "source_path": "crates/settings_content/src/terminal.rs",
+      "bytes": 22612,
+      "lines": 690,
+      "source_blob": "1418b23dcc110f59b495f04946e487e96a163dc5"
+    },
+    {
+      "rank": 582,
+      "source_path": "crates/gpui/src/executor.rs",
+      "bytes": 22556,
+      "lines": 626,
+      "source_blob": "18f45e7aac51710db5ed4a894454fdd6f3cc6a8c"
+    },
+    {
+      "rank": 583,
+      "source_path": "crates/dap_adapters/src/go.rs",
+      "bytes": 22345,
+      "lines": 633,
+      "source_blob": "87cde2658fba7647ddff3d3a9b6284bd7b3eb5f8"
+    },
+    {
+      "rank": 584,
+      "source_path": "crates/vim/src/normal/change.rs",
+      "bytes": 22323,
+      "lines": 764,
+      "source_blob": "be5b26ec1d2b8da658ee72e19fa9bf2e915ca50c"
+    },
+    {
+      "rank": 585,
+      "source_path": "crates/editor/src/split_editor_view.rs",
+      "bytes": 22306,
+      "lines": 668,
+      "source_blob": "4c3767fd64a2c10409e533405e00b944c1a57e8c"
+    },
+    {
+      "rank": 586,
+      "source_path": "crates/fuzzy_nucleo/src/strings.rs",
+      "bytes": 22283,
+      "lines": 711,
+      "source_blob": "bc43085a0a2b6c0c67c0f114922fd41640448d4d"
+    },
+    {
+      "rank": 587,
+      "source_path": "crates/paths/src/paths.rs",
+      "bytes": 22252,
+      "lines": 603,
+      "source_blob": "0829caa765b5d667e91a0ef3e83355f3510757e8"
+    },
+    {
+      "rank": 588,
+      "source_path": "crates/workspace/src/welcome.rs",
+      "bytes": 22216,
+      "lines": 701,
+      "source_blob": "ea31eb484c133f18f926e95f01523cbb98b3d395"
+    },
+    {
+      "rank": 589,
+      "source_path": "crates/markdown/src/html/html_rendering.rs",
+      "bytes": 22100,
+      "lines": 665,
+      "source_blob": "e1c2ba059914b98d70534f14c0258a2b0c1d5ab8"
+    },
+    {
+      "rank": 590,
+      "source_path": "crates/mermaid_render/src/postprocess/inject_css.rs",
+      "bytes": 21982,
+      "lines": 511,
+      "source_blob": "d0324bbac5df8ef6693c89f3dd3f2ad068346ad9"
+    },
+    {
+      "rank": 591,
+      "source_path": "crates/workspace/src/tasks.rs",
+      "bytes": 21970,
+      "lines": 605,
+      "source_blob": "c53629406e4661ac63b282645585365b267b8d00"
+    },
+    {
+      "rank": 592,
+      "source_path": "crates/edit_prediction_cli/src/retrieve_context.rs",
+      "bytes": 21969,
+      "lines": 591,
+      "source_blob": "802fca21d4d5c31369cd63785e188aa9aa9fa031"
+    },
+    {
+      "rank": 593,
+      "source_path": "crates/edit_prediction/src/cursor_excerpt.rs",
+      "bytes": 21928,
+      "lines": 609,
+      "source_blob": "743095eab920a88f4429c8adc02b1ca7497dc76c"
+    },
+    {
+      "rank": 594,
+      "source_path": "crates/vim/src/normal/scroll.rs",
+      "bytes": 21890,
+      "lines": 583,
+      "source_blob": "f47eb83dcffad503ba7a36b5fc986b5ca368cc89"
+    },
+    {
+      "rank": 595,
+      "source_path": "crates/git/src/blame.rs",
+      "bytes": 21872,
+      "lines": 649,
+      "source_blob": "a7872d51375149d54ce9c346e9d8b4931aa8bc7c"
+    },
+    {
+      "rank": 596,
+      "source_path": "crates/extension_host/src/wasm_host/wit/since_v0_1_0.rs",
+      "bytes": 21840,
+      "lines": 596,
+      "source_blob": "3e90644a7b612cdcdaebce7765fd6d5b2eb89799"
+    },
+    {
+      "rank": 597,
+      "source_path": "crates/context_server/src/client.rs",
+      "bytes": 21699,
+      "lines": 630,
+      "source_blob": "88b2f2857b299a40c093a6888dafa0499395ba49"
+    },
+    {
+      "rank": 598,
+      "source_path": "crates/edit_prediction_metrics/src/jumps.rs",
+      "bytes": 21631,
+      "lines": 698,
+      "source_blob": "607cfab5949a44830d0242f0ad00a456bbaad6e6"
+    },
+    {
+      "rank": 599,
+      "source_path": "crates/edit_prediction_cli/src/repair.rs",
+      "bytes": 21614,
+      "lines": 612,
+      "source_blob": "8f0f525f294510760624d282ce3df84f73e29fa9"
+    },
+    {
+      "rank": 600,
+      "source_path": "tooling/perf/src/main.rs",
+      "bytes": 21583,
+      "lines": 584,
+      "source_blob": "78a56286d8d70d8bd27a9eff0e1cd5376071024b"
+    },
+    {
+      "rank": 601,
+      "source_path": "crates/gpui_util/src/lib.rs",
+      "bytes": 21561,
+      "lines": 705,
+      "source_blob": "389360e9aab427d362e8688ba1a2693c1936dcf3"
+    },
+    {
+      "rank": 602,
+      "source_path": "crates/zed/src/zed/telemetry_log.rs",
+      "bytes": 21470,
+      "lines": 623,
+      "source_blob": "92b98add7e1c519f662807e7537853db995371f9"
+    },
+    {
+      "rank": 603,
+      "source_path": "crates/fuzzy/src/matcher.rs",
+      "bytes": 21448,
+      "lines": 640,
+      "source_blob": "44f467f15bed5057f82a7b2690ae0ebf81dd9b5c"
+    },
+    {
+      "rank": 604,
+      "source_path": "crates/language_models/src/provider/google.rs",
+      "bytes": 21386,
+      "lines": 576,
+      "source_blob": "7ce51118e539def88356df8e9ad50cb6dda5bec5"
+    },
+    {
+      "rank": 605,
+      "source_path": "crates/editor/src/persistence.rs",
+      "bytes": 21344,
+      "lines": 622,
+      "source_blob": "692e6b6717f2bc4418acf15a182ee44dd0340077"
+    },
+    {
+      "rank": 606,
+      "source_path": "crates/agent_servers/src/acp/debug_log.rs",
+      "bytes": 21340,
+      "lines": 583,
+      "source_blob": "68d8f9fbd21902d319b9ae55ff9df8ef8db14817"
+    },
+    {
+      "rank": 607,
+      "source_path": "crates/settings_ui/src/pages/skills_setup.rs",
+      "bytes": 21276,
+      "lines": 525,
+      "source_blob": "37a9e5dec01246e5dcd38d6c13d692a41e173383"
+    },
+    {
+      "rank": 608,
+      "source_path": "crates/languages/src/json.rs",
+      "bytes": 21275,
+      "lines": 665,
+      "source_blob": "28ece19a0f4c54e49a0313ecf7b032ca08619db3"
+    },
+    {
+      "rank": 609,
+      "source_path": "crates/gpui/src/elements/anchored.rs",
+      "bytes": 21228,
+      "lines": 571,
+      "source_blob": "63a07b03b76802f5fb7579a02fcabf064b2bd90c"
+    },
+    {
+      "rank": 610,
+      "source_path": "crates/task/src/vscode_format.rs",
+      "bytes": 21228,
+      "lines": 579,
+      "source_blob": "e8941f0efcc88a3a7afcd2e746baee99111b5ff4"
+    },
+    {
+      "rank": 611,
+      "source_path": "crates/language_core/src/language_config.rs",
+      "bytes": 21225,
+      "lines": 530,
+      "source_blob": "9d88afd1dc6e7f297c45f76a82f9ed597a5d4ba5"
+    },
+    {
+      "rank": 612,
+      "source_path": "crates/git_hosting_providers/src/providers/github.rs",
+      "bytes": 20993,
+      "lines": 669,
+      "source_blob": "df3637c49d238909e5bd3a9ff412132ec39b4a66"
+    },
+    {
+      "rank": 613,
+      "source_path": "crates/audio/src/audio_pipeline/rodio_ext.rs",
+      "bytes": 20942,
+      "lines": 749,
+      "source_blob": "d1ba98ceec7443f963515ebf3c9a1fb170cc62e9"
+    },
+    {
+      "rank": 614,
+      "source_path": "crates/edit_prediction_context/src/bm25_context.rs",
+      "bytes": 20919,
+      "lines": 682,
+      "source_blob": "8bfb91ddf00b2ee813b92b54772278ed06af2f08"
+    },
+    {
+      "rank": 615,
+      "source_path": "crates/gpui_web/src/run_replacements.rs",
+      "bytes": 20912,
+      "lines": 594,
+      "source_blob": "2a190a2489621537c83c0e86d9e9b309cd7e3a90"
+    },
+    {
+      "rank": 616,
+      "source_path": "crates/ui/src/components/indent_guides.rs",
+      "bytes": 20884,
+      "lines": 609,
+      "source_blob": "6ad29a294ce667a5289dcb1727b1eb82213e75cf"
+    },
+    {
+      "rank": 617,
+      "source_path": "crates/project/src/agent_registry_store.rs",
+      "bytes": 20831,
+      "lines": 698,
+      "source_blob": "20647be10a295b30a034c5a183bb891e3b8234bf"
+    },
+    {
+      "rank": 618,
+      "source_path": "crates/workspace/src/path_link.rs",
+      "bytes": 20830,
+      "lines": 577,
+      "source_blob": "d26e9386a6ca6f3f4192ee03aed84baf9db924d7"
+    },
+    {
+      "rank": 619,
+      "source_path": "crates/editor/src/signature_help.rs",
+      "bytes": 20827,
+      "lines": 523,
+      "source_blob": "4ba6cac4f52259bc6af4bfcd01b81dee191a97c2"
+    },
+    {
+      "rank": 620,
+      "source_path": "crates/remote/src/transport/mock.rs",
+      "bytes": 20823,
+      "lines": 607,
+      "source_blob": "bd0e0b9251d778e27aea2c49aa8147240a1b4100"
+    },
+    {
+      "rank": 621,
+      "source_path": "crates/markdown/src/selection.rs",
+      "bytes": 20785,
+      "lines": 598,
+      "source_blob": "9e7851b549bcd50ddc418e4724a36a820f7a9b70"
+    },
+    {
+      "rank": 622,
+      "source_path": "crates/vim/src/replace.rs",
+      "bytes": 20755,
+      "lines": 559,
+      "source_blob": "338cf9bfe985654172d690518240879c84e9e2ae"
+    },
+    {
+      "rank": 623,
+      "source_path": "crates/input_latency_ui/src/input_latency_ui.rs",
+      "bytes": 20728,
+      "lines": 561,
+      "source_blob": "1f64a112933b0573143722fd84b4068b5f3db46d"
+    },
+    {
+      "rank": 624,
+      "source_path": "crates/settings_ui/src/pages/sandbox_settings.rs",
+      "bytes": 20720,
+      "lines": 552,
+      "source_blob": "f758665febe752d11b0a55a40a50c97a1e02217f"
+    },
+    {
+      "rank": 625,
+      "source_path": "tooling/compliance/src/github.rs",
+      "bytes": 20707,
+      "lines": 725,
+      "source_blob": "1eaec11c225f914ca894fb16f064ffbb3783dbad"
+    },
+    {
+      "rank": 626,
+      "source_path": "crates/git_hosting_providers/src/providers/bitbucket.rs",
+      "bytes": 20604,
+      "lines": 656,
+      "source_blob": "0e1fc8fb9e0f1f04ba03b6ae5ddd9e2b54fd3dee"
+    },
+    {
+      "rank": 627,
+      "source_path": "crates/recent_projects/src/remote_servers/filter.rs",
+      "bytes": 20555,
+      "lines": 567,
+      "source_blob": "4da5633ffe31f27b86c31d3ae6074dc5b3843504"
+    },
+    {
+      "rank": 628,
+      "source_path": "crates/prompt_store/src/prompts.rs",
+      "bytes": 20486,
+      "lines": 530,
+      "source_blob": "77987ad22c755c0567c3c393c665125e0779fa45"
+    },
+    {
+      "rank": 629,
+      "source_path": "crates/project/src/git_store/diff_buffer_list.rs",
+      "bytes": 20436,
+      "lines": 581,
+      "source_blob": "8289b7baac4e8ac502922d1393374553e2178962"
+    },
+    {
+      "rank": 630,
+      "source_path": "tooling/lints/src/lib.rs",
+      "bytes": 20429,
+      "lines": 569,
+      "source_blob": "851ffb739b7b8397766b10d211a7dc706b7a2a6b"
+    },
+    {
+      "rank": 631,
+      "source_path": "crates/gpui_ios/src/ios/application.rs",
+      "bytes": 20322,
+      "lines": 543,
+      "source_blob": "addd040c86f3d7ccb69e2e05933fd3406c3ffa55"
+    },
+    {
+      "rank": 632,
+      "source_path": "crates/ui/src/components/popover_menu.rs",
+      "bytes": 20306,
+      "lines": 598,
+      "source_blob": "c1c078d6dba6c500400e6a515c343fe0707671c4"
+    },
+    {
+      "rank": 633,
+      "source_path": "crates/etw_tracing/etw_tracing.rs",
+      "bytes": 20303,
+      "lines": 627,
+      "source_blob": "c276f65ea1b5b164ebb1e40931fd677ebab4c81f"
+    },
+    {
+      "rank": 634,
+      "source_path": "crates/tabular_data_preview/src/tabular_data_preview.rs",
+      "bytes": 20289,
+      "lines": 565,
+      "source_blob": "ad51169ff033288d2367561604de72d96db0548c"
+    },
+    {
+      "rank": 635,
+      "source_path": "crates/agent_ui/src/conversation_view/subagent_card.rs",
+      "bytes": 20252,
+      "lines": 554,
+      "source_blob": "c927e0ba672e7f75bd61bde97dd9ebfca8f2a6c5"
+    },
+    {
+      "rank": 636,
+      "source_path": "crates/dap/src/proto_conversions.rs",
+      "bytes": 20243,
+      "lines": 578,
+      "source_blob": "051f1c21cb3ec1acb4ce6341b289c951b91906b3"
+    },
+    {
+      "rank": 637,
+      "source_path": "crates/task/src/task.rs",
+      "bytes": 20208,
+      "lines": 481,
+      "source_blob": "75d50938f861c1034c8602aea267c6ea4da14295"
+    },
+    {
+      "rank": 638,
+      "source_path": "crates/edit_prediction_cli/src/progress.rs",
+      "bytes": 20184,
+      "lines": 651,
+      "source_blob": "452fd5a425813bb3125c59687a7719ae251896eb"
+    },
+    {
+      "rank": 639,
+      "source_path": "crates/gpui/src/input.rs",
+      "bytes": 20122,
+      "lines": 611,
+      "source_blob": "815ea9246e87f0fe66d575ccab3554ab746848a6"
+    },
+    {
+      "rank": 640,
+      "source_path": "crates/title_bar/src/application_menu.rs",
+      "bytes": 20071,
+      "lines": 571,
+      "source_blob": "bde4ff6f2b55cfc6baa0dc4f3ec26ea052fe2115"
+    },
+    {
+      "rank": 641,
+      "source_path": "crates/settings/src/editorconfig_store.rs",
+      "bytes": 20055,
+      "lines": 540,
+      "source_blob": "c44d6a58a355ce07152502f62e398d9bfabbfa55"
+    },
+    {
+      "rank": 642,
+      "source_path": "crates/agent_ui/src/agent_connection_store.rs",
+      "bytes": 19993,
+      "lines": 560,
+      "source_blob": "320f6f8c563ddf5ffad22dd24eca13b5dbce920c"
+    },
+    {
+      "rank": 643,
+      "source_path": "crates/language/src/text_diff.rs",
+      "bytes": 19913,
+      "lines": 568,
+      "source_blob": "e82c0a75ac266cc364bcab89b57ef03ae62d5c7a"
+    },
+    {
+      "rank": 644,
+      "source_path": "crates/acp_thread/src/elicitation.rs",
+      "bytes": 19886,
+      "lines": 449,
+      "source_blob": "70ba366e6b82f9e7fa78e74df4466b58cf79d4b1"
+    },
+    {
+      "rank": 645,
+      "source_path": "crates/platform_title_bar/src/system_window_tabs.rs",
+      "bytes": 19855,
+      "lines": 530,
+      "source_blob": "55936ef68218fa56b6a5e8c6f6741a685628df87"
+    },
+    {
+      "rank": 646,
+      "source_path": "crates/gpui_apple/src/metal_atlas.rs",
+      "bytes": 19847,
+      "lines": 572,
+      "source_blob": "8bb14d607951c63fd3a67d9994366d59d1b33f44"
+    },
+    {
+      "rank": 647,
+      "source_path": "crates/project/src/lsp_store/document_colors.rs",
+      "bytes": 19800,
+      "lines": 494,
+      "source_blob": "f87a14edd418b950c766ead7c45418eb7b6f2af2"
+    },
+    {
+      "rank": 648,
+      "source_path": "crates/theme/src/fallback_themes.rs",
+      "bytes": 19800,
+      "lines": 393,
+      "source_blob": "c22a3e13ef7dd19778cad7c58d449d74831b181c"
+    },
+    {
+      "rank": 649,
+      "source_path": "crates/zed/src/zed/quick_action_bar/repl_menu.rs",
+      "bytes": 19764,
+      "lines": 503,
+      "source_blob": "16afc91dadc2fd610485e806ba5405c0cc2f7d9a"
+    },
+    {
+      "rank": 650,
+      "source_path": "crates/collab_ui/src/call_stats_modal.rs",
+      "bytes": 19745,
+      "lines": 543,
+      "source_blob": "99293bcd7f418f6ce215f762b58f40a9c008887a"
+    },
+    {
+      "rank": 651,
+      "source_path": "crates/gpui/examples/testing.rs",
+      "bytes": 19719,
+      "lines": 561,
+      "source_blob": "13e6e86371cc4c9294b62c6ac819a2ab68711ff3"
+    },
+    {
+      "rank": 652,
+      "source_path": "crates/terminal/src/mappings/keys.rs",
+      "bytes": 19687,
+      "lines": 459,
+      "source_blob": "b67d0ad7ec7160ad293723d8f52d65a430a82a2a"
+    },
+    {
+      "rank": 653,
+      "source_path": "crates/language_models/src/language_models.rs",
+      "bytes": 19659,
+      "lines": 570,
+      "source_blob": "0432a9785f55af32984584e1cd33795b152ed946"
+    },
+    {
+      "rank": 654,
+      "source_path": "crates/text/src/patch.rs",
+      "bytes": 19596,
+      "lines": 655,
+      "source_blob": "4b72d10f3cf1e8c072eea77af11d02f7af4b9c4c"
+    },
+    {
+      "rank": 655,
+      "source_path": "crates/edit_prediction_context/src/fake_definition_lsp.rs",
+      "bytes": 19540,
+      "lines": 508,
+      "source_blob": "837d08315b6648e06f1b3e315c785be29143d950"
+    },
+    {
+      "rank": 656,
+      "source_path": "crates/zed/src/reliability.rs",
+      "bytes": 19537,
+      "lines": 543,
+      "source_blob": "17b697956a042e83998f2d1810ce9075b0f7aaac"
+    },
+    {
+      "rank": 657,
+      "source_path": "crates/docs_preprocessor/src/ai_discovery.rs",
+      "bytes": 19472,
+      "lines": 549,
+      "source_blob": "06520fda7406c94f41476467ec97a9470682f11b"
+    },
+    {
+      "rank": 658,
+      "source_path": "crates/multi_buffer/src/anchor.rs",
+      "bytes": 19409,
+      "lines": 556,
+      "source_blob": "f0fae86dfbffa2fd928a9d3b6984f1eef9b8a413"
+    },
+    {
+      "rank": 659,
+      "source_path": "crates/reqwest_client/src/reqwest_client.rs",
+      "bytes": 19358,
+      "lines": 504,
+      "source_blob": "436ec60fe1f12f0a8fa02f1314a028c4b573f5c7"
+    },
+    {
+      "rank": 660,
+      "source_path": "crates/github_releases/src/github_releases.rs",
+      "bytes": 19312,
+      "lines": 589,
+      "source_blob": "5e8859a5f03c7eea0fe6ea687f8562ee8617c8f5"
+    },
+    {
+      "rank": 661,
+      "source_path": "crates/git_hosting_providers/src/providers/gitlab.rs",
+      "bytes": 19310,
+      "lines": 599,
+      "source_blob": "2d4e71aace01cc9f434daa637497fa345798e88a"
+    },
+    {
+      "rank": 662,
+      "source_path": "crates/call/src/call_impl/diagnostics.rs",
+      "bytes": 19282,
+      "lines": 591,
+      "source_blob": "9410151049cbff6e0d6df112d2a0d0ba97709eec"
+    },
+    {
+      "rank": 663,
+      "source_path": "crates/gpui_wgpu/src/wgpu_atlas.rs",
+      "bytes": 19200,
+      "lines": 568,
+      "source_blob": "b2a7bfeb49035de88bb1d1636f13ad3abcbab13b"
+    },
+    {
+      "rank": 664,
+      "source_path": "crates/task/src/debug_format.rs",
+      "bytes": 19084,
+      "lines": 534,
+      "source_blob": "72c12324c7350f58f721dd34c0225b34468a0ad2"
+    },
+    {
+      "rank": 665,
+      "source_path": "crates/debugger_ui/src/debugger_ui.rs",
+      "bytes": 18931,
+      "lines": 459,
+      "source_blob": "35096898def6d0eefd12fa4803ff9cc49534f76e"
+    },
+    {
+      "rank": 666,
+      "source_path": "crates/ui/src/components/dropdown_menu.rs",
+      "bytes": 18928,
+      "lines": 507,
+      "source_blob": "f929967044fa8e343b2f0cc87794fc6b33bdc0c2"
+    },
+    {
+      "rank": 667,
+      "source_path": "crates/multi_buffer/src/transaction.rs",
+      "bytes": 18906,
+      "lines": 546,
+      "source_blob": "47ab39f93637b2cfe0bbdfd04361bc65999d8387"
+    },
+    {
+      "rank": 668,
+      "source_path": "crates/gpui/examples/painting.rs",
+      "bytes": 18867,
+      "lines": 533,
+      "source_blob": "63ec07d9aab19612d6bbf921f9304bd66a45e0aa"
+    },
+    {
+      "rank": 669,
+      "source_path": "crates/editor/src/scroll/autoscroll.rs",
+      "bytes": 18812,
+      "lines": 495,
+      "source_blob": "21062f559171c94f03db8eac32838655feb1e77b"
+    },
+    {
+      "rank": 670,
+      "source_path": "crates/path/src/path_component.rs",
+      "bytes": 18737,
+      "lines": 576,
+      "source_blob": "c35162a7fbee8d9c90fec7618d6d1481d83770d9"
+    },
+    {
+      "rank": 671,
+      "source_path": "crates/livekit_client/src/livekit_client.rs",
+      "bytes": 18719,
+      "lines": 566,
+      "source_blob": "fbad39880b3f82a3c53f4a2044e03ca3d8004703"
+    },
+    {
+      "rank": 672,
+      "source_path": "crates/gpui/examples/animation.rs",
+      "bytes": 18713,
+      "lines": 373,
+      "source_blob": "e055b7da4755334fba1ec0891d5a691dbbafc192"
+    },
+    {
+      "rank": 673,
+      "source_path": "crates/terminal_view/src/persistence.rs",
+      "bytes": 18704,
+      "lines": 543,
+      "source_blob": "63cf29dc78b5bbf255da1e30f2b1947f78d38483"
+    },
+    {
+      "rank": 674,
+      "source_path": "crates/bedrock/src/model_catalog.rs",
+      "bytes": 18696,
+      "lines": 481,
+      "source_blob": "c9809e0099b1e056a865b20a70b5866615da9f30"
+    },
+    {
+      "rank": 675,
+      "source_path": "crates/zed/src/zed/edit_prediction_registry.rs",
+      "bytes": 18674,
+      "lines": 487,
+      "source_blob": "1e92ac4f9869b206a0c627e2945cd52673db49c6"
+    },
+    {
+      "rank": 676,
+      "source_path": "crates/gpui/src/path_builder.rs",
+      "bytes": 18672,
+      "lines": 577,
+      "source_blob": "0e54d0bfd3d3afa9de69891eb55e3b118c4d67e0"
+    },
+    {
+      "rank": 677,
+      "source_path": "crates/language_model/src/api_key.rs",
+      "bytes": 18651,
+      "lines": 543,
+      "source_blob": "a3ea730e32bd85192c741e0decef5758a41a90d6"
+    },
+    {
+      "rank": 678,
+      "source_path": "crates/http_proxy/src/allowlist.rs",
+      "bytes": 18543,
+      "lines": 483,
+      "source_blob": "4fa0d4fd60d013fb0efa07c817b71487810796d4"
+    },
+    {
+      "rank": 679,
+      "source_path": "crates/vim/src/normal/convert.rs",
+      "bytes": 18429,
+      "lines": 469,
+      "source_blob": "3fafd3439a78dba95683496f5fb5805fcbad2bb1"
+    },
+    {
+      "rank": 680,
+      "source_path": "crates/project/src/lsp_store/inlay_hints.rs",
+      "bytes": 18414,
+      "lines": 468,
+      "source_blob": "3ceb317caf503f4bb92a51a55eb2adbb5664c850"
+    },
+    {
+      "rank": 681,
+      "source_path": "crates/agent/src/tools/evals/write_file.rs",
+      "bytes": 18264,
+      "lines": 537,
+      "source_blob": "a4235b602009cbe5289bcca47a5d20f7769fa24b"
+    },
+    {
+      "rank": 682,
+      "source_path": "crates/oauth_callback_server/src/oauth_callback_server.rs",
+      "bytes": 18214,
+      "lines": 493,
+      "source_blob": "44ea22947347efb6274a07c31347f1bcc02c456a"
+    },
+    {
+      "rank": 683,
+      "source_path": "crates/git_ui/src/multi_diff_view.rs",
+      "bytes": 18186,
+      "lines": 568,
+      "source_blob": "15f296a411346050179d26154f31d75f01957c95"
+    },
+    {
+      "rank": 684,
+      "source_path": "crates/gpui_web/src/text_system.rs",
+      "bytes": 18151,
+      "lines": 509,
+      "source_blob": "e8ce869a8025a14852c64f5fa9f7d48c6d9aafb8"
+    },
+    {
+      "rank": 685,
+      "source_path": "crates/edit_prediction/src/sweep_prompt.rs",
+      "bytes": 18141,
+      "lines": 555,
+      "source_blob": "f2a94b09e77efcfbfaa3c132c0cc6e4b8685131b"
+    },
+    {
+      "rank": 686,
+      "source_path": "crates/dap/src/client.rs",
+      "bytes": 18096,
+      "lines": 548,
+      "source_blob": "c8e88968c6063679178523a4dc11ca673ea9d746"
+    },
+    {
+      "rank": 687,
+      "source_path": "crates/gpui_macos/src/pasteboard.rs",
+      "bytes": 18091,
+      "lines": 512,
+      "source_blob": "e9565b7b0daec21e6b32a42f4afe6610636f91a7"
+    },
+    {
+      "rank": 688,
+      "source_path": "crates/gpui/src/subscription.rs",
+      "bytes": 18083,
+      "lines": 559,
+      "source_blob": "6bd455e5f39876f6efaee9c9c8de6e016bba2d0e"
+    },
+    {
+      "rank": 689,
+      "source_path": "crates/remote_server/src/tcp.rs",
+      "bytes": 17959,
+      "lines": 469,
+      "source_blob": "56d778e4fe16e257e779cb8cec333273b3053c47"
+    },
+    {
+      "rank": 690,
+      "source_path": "crates/agent_servers/src/acp/session_updates.rs",
+      "bytes": 17933,
+      "lines": 475,
+      "source_blob": "0c3f09ce8523d1615f701337141ba2137e6d0a38"
+    },
+    {
+      "rank": 691,
+      "source_path": "crates/picker/src/render.rs",
+      "bytes": 17903,
+      "lines": 453,
+      "source_blob": "1fb3be207a5797f8c7bc1f0728502be068e7d3e7"
+    },
+    {
+      "rank": 692,
+      "source_path": "tooling/perf/src/implementation.rs",
+      "bytes": 17894,
+      "lines": 450,
+      "source_blob": "c151dda91f0bec64e261738ea593b233dedd9b62"
+    },
+    {
+      "rank": 693,
+      "source_path": "crates/workspace/src/persistence/model.rs",
+      "bytes": 17876,
+      "lines": 546,
+      "source_blob": "bce7d4341cbd6ce887ed0bd31d2b7ec120fce133"
+    },
+    {
+      "rank": 694,
+      "source_path": "crates/project/src/manifest_tree/server_tree.rs",
+      "bytes": 17860,
+      "lines": 482,
+      "source_blob": "485304ee164051a8568bfd3331d95b8d8355e87f"
+    },
+    {
+      "rank": 695,
+      "source_path": "tooling/crates_io_client/src/simulated_crates_io_client.rs",
+      "bytes": 17841,
+      "lines": 509,
+      "source_blob": "df26d397a8a774e415da2c2bc286a9a3ea85c294"
+    },
+    {
+      "rank": 696,
+      "source_path": "crates/git_ui/src/git_picker.rs",
+      "bytes": 17762,
+      "lines": 533,
+      "source_blob": "f240af6c09a28abc2e34aef60216c4abfd298672"
+    },
+    {
+      "rank": 697,
+      "source_path": "tooling/lints/src/map_lookup_then_insert.rs",
+      "bytes": 17748,
+      "lines": 450,
+      "source_blob": "7bf2a193b44f1301108a04cd746b8f4726f73bd8"
+    },
+    {
+      "rank": 698,
+      "source_path": "crates/gpui/src/app/async_context.rs",
+      "bytes": 17718,
+      "lines": 559,
+      "source_blob": "24aeff467b744a04aa5e766745f3d5cfd335c4aa"
+    },
+    {
+      "rank": 699,
+      "source_path": "tooling/xtask/src/tasks/gpui/crate_graph.rs",
+      "bytes": 17578,
+      "lines": 499,
+      "source_blob": "289ac915322e0e14d8f1cbe0038e158cb5e692f8"
+    },
+    {
+      "rank": 700,
+      "source_path": "crates/workspace/src/theme_preview.rs",
+      "bytes": 17574,
+      "lines": 428,
+      "source_blob": "ed96c53e6883bba61aceef014ad1858f2738fe7a"
+    },
+    {
+      "rank": 701,
+      "source_path": "crates/repl/src/components/kernel_options.rs",
+      "bytes": 17572,
+      "lines": 486,
+      "source_blob": "5bbfdad6f1062fde1c2ac8feb75e7e026008aebc"
+    },
+    {
+      "rank": 702,
+      "source_path": "crates/ui/src/components/button/icon_button.rs",
+      "bytes": 17522,
+      "lines": 485,
+      "source_blob": "330605f9472d705a214266afab47b5601041ce31"
+    },
+    {
+      "rank": 703,
+      "source_path": "crates/bedrock/src/bedrock.rs",
+      "bytes": 17521,
+      "lines": 460,
+      "source_blob": "20b62a9b09725f4712cc9b484d5e62e8a670458e"
+    },
+    {
+      "rank": 704,
+      "source_path": "crates/gpui/examples/view_example/example_editor.rs",
+      "bytes": 17521,
+      "lines": 541,
+      "source_blob": "4655455f394c791a441ab0f0a2972d7a1db2e7e5"
+    },
+    {
+      "rank": 705,
+      "source_path": "crates/vim/src/helix/paste.rs",
+      "bytes": 17502,
+      "lines": 564,
+      "source_blob": "82cd81f43f90ed320c0c886f54c5f2ebfd36a763"
+    },
+    {
+      "rank": 706,
+      "source_path": "crates/agent/src/tools/fetch_tool.rs",
+      "bytes": 17472,
+      "lines": 414,
+      "source_blob": "4dad7c961c126bc1db16680c1486a5a49b5b70bd"
+    },
+    {
+      "rank": 707,
+      "source_path": "tooling/xtask/src/tasks/gpui.rs",
+      "bytes": 17449,
+      "lines": 564,
+      "source_blob": "cc1746fe91fb5d000f8e19cec0021d2845b954d2"
+    },
+    {
+      "rank": 708,
+      "source_path": "crates/refineable/derive_refineable/src/derive_refineable.rs",
+      "bytes": 17425,
+      "lines": 548,
+      "source_blob": "c7c8a91ad9b05d054a94c8ca7f55a54c75150d81"
+    },
+    {
+      "rank": 709,
+      "source_path": "crates/edit_prediction_metrics/src/summary.rs",
+      "bytes": 17407,
+      "lines": 456,
+      "source_blob": "54190d78bc385a67b4c19f4fac3182082b0f5eeb"
+    },
+    {
+      "rank": 710,
+      "source_path": "crates/ai_onboarding/src/ai_onboarding.rs",
+      "bytes": 17350,
+      "lines": 479,
+      "source_blob": "1f04600e67f8b64fc1d43c93515189af748a63fd"
+    },
+    {
+      "rank": 711,
+      "source_path": "crates/gpui_ios/src/ios/platform.rs",
+      "bytes": 17342,
+      "lines": 519,
+      "source_blob": "f1c5be758de38256a2e1ca1c4d4815f428817ecd"
+    },
+    {
+      "rank": 712,
+      "source_path": "crates/language/src/outline.rs",
+      "bytes": 17342,
+      "lines": 463,
+      "source_blob": "7075ca501695258c26a830a0514af8cdf88c8705"
+    },
+    {
+      "rank": 713,
+      "source_path": "crates/edit_prediction/src/mercury.rs",
+      "bytes": 17339,
+      "lines": 494,
+      "source_blob": "f36804a0af6edb7c775bdd44b1fefc1e3fdeb53c"
+    },
+    {
+      "rank": 714,
+      "source_path": "crates/theme_importer/src/vscode/converter.rs",
+      "bytes": 17315,
+      "lines": 456,
+      "source_blob": "cc7005847adeffdd7c89e4e03fdf21ff25761497"
+    },
+    {
+      "rank": 715,
+      "source_path": "crates/edit_prediction_cli/src/filter_languages.rs",
+      "bytes": 17296,
+      "lines": 544,
+      "source_blob": "ca5c255abd57b96df6c2af38d2ab10c9ad0b5a92"
+    },
+    {
+      "rank": 716,
+      "source_path": "crates/auto_update_helper/src/updater.rs",
+      "bytes": 17286,
+      "lines": 503,
+      "source_blob": "d8dcb7311b16ed3765caff4533a2b9037de5e926"
+    },
+    {
+      "rank": 717,
+      "source_path": "crates/editor/src/mouse_context_menu.rs",
+      "bytes": 17238,
+      "lines": 463,
+      "source_blob": "fbd7e5e02ecb62e2291357b02f99a6ac490575fa"
+    },
+    {
+      "rank": 718,
+      "source_path": "crates/sqlez/src/connection.rs",
+      "bytes": 17170,
+      "lines": 535,
+      "source_blob": "3b860e92b709e9b651972717f0d8376c1a41058a"
+    },
+    {
+      "rank": 719,
+      "source_path": "crates/theme_settings/src/theme_settings.rs",
+      "bytes": 17140,
+      "lines": 463,
+      "source_blob": "c18212c597fbf07ce81bbfaf9c96221da37ebe1b"
+    },
+    {
+      "rank": 720,
+      "source_path": "crates/agent/src/tools/evals/terminal_tool.rs",
+      "bytes": 17097,
+      "lines": 502,
+      "source_blob": "c2a881c545e0022d3a69d4173a129a0608e5d406"
+    },
+    {
+      "rank": 721,
+      "source_path": "crates/sandbox_linux/src/seccomp.rs",
+      "bytes": 17066,
+      "lines": 487,
+      "source_blob": "0abc6564fb932d6d749eb7971fbfa7e7d7d7df7a"
+    },
+    {
+      "rank": 722,
+      "source_path": "crates/project/src/task_store.rs",
+      "bytes": 17032,
+      "lines": 504,
+      "source_blob": "df5e6bdd0f78d370928f0481be80e0b0a7b666ac"
+    },
+    {
+      "rank": 723,
+      "source_path": "crates/gpui/examples/data_table.rs",
+      "bytes": 17006,
+      "lines": 494,
+      "source_blob": "2bee47634db0073faa82106ff76a65a190a7f3d8"
+    },
+    {
+      "rank": 724,
+      "source_path": "crates/gpui/src/queue.rs",
+      "bytes": 16930,
+      "lines": 541,
+      "source_blob": "6848ce8673744b300e15c5e988104ed404bafe19"
+    },
+    {
+      "rank": 725,
+      "source_path": "tooling/xtask/src/tasks/workflows/extension_bump.rs",
+      "bytes": 16851,
+      "lines": 478,
+      "source_blob": "71225fc941d7be2f5fb7b35f2b91a1663133357f"
+    },
+    {
+      "rank": 726,
+      "source_path": "crates/gpui/src/platform_scheduler.rs",
+      "bytes": 16772,
+      "lines": 457,
+      "source_blob": "a555a5a36a5fbaa5a463f9037172ea20316e4df4"
+    },
+    {
+      "rank": 727,
+      "source_path": "crates/theme_selector/src/icon_theme_selector.rs",
+      "bytes": 16769,
+      "lines": 516,
+      "source_blob": "114a0fe0f5f0d2bfe2d0c985c3746d5762a8430f"
+    },
+    {
+      "rank": 728,
+      "source_path": "crates/editor/src/display_map/crease_map.rs",
+      "bytes": 16681,
+      "lines": 520,
+      "source_blob": "1664012b5eb43fb82c7c0fce38844d98ab0f7226"
+    },
+    {
+      "rank": 729,
+      "source_path": "crates/dap_adapters/src/codelldb.rs",
+      "bytes": 16602,
+      "lines": 434,
+      "source_blob": "1437c1263859f8ca0dc1d1279703d2e202921702"
+    },
+    {
+      "rank": 730,
+      "source_path": "crates/agent_servers/src/acp/terminal_updates.rs",
+      "bytes": 16499,
+      "lines": 448,
+      "source_blob": "3c048a98ef0ce529982c5ace3059c6e87dca50fc"
+    },
+    {
+      "rank": 731,
+      "source_path": "crates/agent_ui/src/ui/terminal_tool_header.rs",
+      "bytes": 16434,
+      "lines": 464,
+      "source_blob": "1d6f6c2f09675b43e070a490ff142da56ffee3de"
+    },
+    {
+      "rank": 732,
+      "source_path": "crates/repl/src/outputs/plain.rs",
+      "bytes": 16433,
+      "lines": 467,
+      "source_blob": "f874126b9c8c02bc7b4a636ea9fd65bd74e1d8ca"
+    },
+    {
+      "rank": 733,
+      "source_path": "crates/picker/src/render/window_controls.rs",
+      "bytes": 16424,
+      "lines": 514,
+      "source_blob": "0fdb62a3175f90d61fd6791d82246b77ba87b7d9"
+    },
+    {
+      "rank": 734,
+      "source_path": "crates/acp_thread/src/diff/patch.rs",
+      "bytes": 16359,
+      "lines": 414,
+      "source_blob": "34c39bbc0a51c74254d73655ec762e9943ed7fd9"
+    },
+    {
+      "rank": 735,
+      "source_path": "crates/gpui/src/tab_stop.rs",
+      "bytes": 16353,
+      "lines": 501,
+      "source_blob": "77427f3c32c0d6262481938078902fc5c042bac1"
+    },
+    {
+      "rank": 736,
+      "source_path": "crates/gpui_macos/src/system_notifications.rs",
+      "bytes": 16325,
+      "lines": 415,
+      "source_blob": "8c1df527776585f86850c447db43b929f29245ad"
+    },
+    {
+      "rank": 737,
+      "source_path": "crates/gpui_platform/benches/primitives.rs",
+      "bytes": 16324,
+      "lines": 443,
+      "source_blob": "422dbd4bd71649998c6007f65c4f167c5bd27d64"
+    },
+    {
+      "rank": 738,
+      "source_path": "crates/agent/src/pattern_extraction.rs",
+      "bytes": 16286,
+      "lines": 487,
+      "source_blob": "3b1b93c64511a8fa642b37a5809eff5955c88392"
+    },
+    {
+      "rank": 739,
+      "source_path": "crates/agent_ui/src/terminal_inline_assistant.rs",
+      "bytes": 16205,
+      "lines": 468,
+      "source_blob": "a3eca1d845bf34f585c1c6052fd0863e31d84d83"
+    },
+    {
+      "rank": 740,
+      "source_path": "crates/vim/src/normal/mark.rs",
+      "bytes": 16175,
+      "lines": 465,
+      "source_blob": "7f205a0fb8fda0bfac2a47bd06cb996aa8998989"
+    },
+    {
+      "rank": 741,
+      "source_path": "crates/editor/src/display_map/custom_highlights.rs",
+      "bytes": 16134,
+      "lines": 432,
+      "source_blob": "828d86edd5090013108c3279e26f801598980ad9"
+    },
+    {
+      "rank": 742,
+      "source_path": "crates/dev_container/src/oci.rs",
+      "bytes": 16117,
+      "lines": 471,
+      "source_blob": "a0ecd492585c68a5031681bf8ab95909e3a1e366"
+    },
+    {
+      "rank": 743,
+      "source_path": "crates/sqlez/src/statement.rs",
+      "bytes": 16113,
+      "lines": 496,
+      "source_blob": "53d78b1b9bbe18e3f18f47812610a47f59c95590"
+    },
+    {
+      "rank": 744,
+      "source_path": "crates/gpui/src/app/visual_test_context.rs",
+      "bytes": 16108,
+      "lines": 485,
+      "source_blob": "23fedc4ec5b8e04dc077aeaa9ca6799a90a9dc36"
+    },
+    {
+      "rank": 745,
+      "source_path": "crates/workspace/src/status_bar.rs",
+      "bytes": 16093,
+      "lines": 454,
+      "source_blob": "3d95d1efe4435164de89abde4ad96c5aff2ba637"
+    },
+    {
+      "rank": 746,
+      "source_path": "crates/gpui/src/action.rs",
+      "bytes": 16029,
+      "lines": 456,
+      "source_blob": "e50782ff49b55a077daecc1fea1ac454dec12c24"
+    },
+    {
+      "rank": 747,
+      "source_path": "crates/context_server/src/listener.rs",
+      "bytes": 15916,
+      "lines": 438,
+      "source_blob": "2a7679a5aee0278b190768093e086e875b1c81f9"
+    },
+    {
+      "rank": 748,
+      "source_path": "crates/language_models/src/provider/x_ai.rs",
+      "bytes": 15915,
+      "lines": 462,
+      "source_blob": "3aaf349faf03e997e17b35445caee45ab69d3e1c"
+    },
+    {
+      "rank": 749,
+      "source_path": "crates/dap/src/adapters.rs",
+      "bytes": 15869,
+      "lines": 486,
+      "source_blob": "4ae22a11e1deb35371e1c80b9dae7085eec76103"
+    },
+    {
+      "rank": 750,
+      "source_path": "crates/workspace/src/searchable.rs",
+      "bytes": 15824,
+      "lines": 572,
+      "source_blob": "8df9a146e08e292ce454be475ec660de9b16a98e"
+    },
+    {
+      "rank": 751,
+      "source_path": "crates/http_proxy/src/proxy.rs",
+      "bytes": 15777,
+      "lines": 429,
+      "source_blob": "62050359b61f3ffd2af3e16164d471ff55077623"
+    },
+    {
+      "rank": 752,
+      "source_path": "crates/recent_projects/src/sidebar_recent_projects.rs",
+      "bytes": 15766,
+      "lines": 447,
+      "source_blob": "a190582a3ff9607bbfa36daa6265cb8e03333c95"
+    },
+    {
+      "rank": 753,
+      "source_path": "crates/editor/src/editor_settings.rs",
+      "bytes": 15694,
+      "lines": 386,
+      "source_blob": "b18632968b4043a3fa2e7fcd57b7459a65da8e55"
+    },
+    {
+      "rank": 754,
+      "source_path": "crates/language_models/src/provider/openai_subscribed.rs",
+      "bytes": 15681,
+      "lines": 445,
+      "source_blob": "96279fb8321d5a58b1bd0c47d126e0b3a6ac25ab"
+    },
+    {
+      "rank": 755,
+      "source_path": "crates/fuzzy_nucleo/src/paths.rs",
+      "bytes": 15569,
+      "lines": 514,
+      "source_blob": "a026538fe853f6b1e2730d64c0fefd82a38a237b"
+    },
+    {
+      "rank": 756,
+      "source_path": "crates/gpui_web/src/canvas_fallback.rs",
+      "bytes": 15569,
+      "lines": 490,
+      "source_blob": "c852cea272705b026bbaa7bf14ceae4f33a8610c"
+    },
+    {
+      "rank": 757,
+      "source_path": "crates/agent/src/templates.rs",
+      "bytes": 15529,
+      "lines": 390,
+      "source_blob": "05aaef8a084a150bfab7212fc1592679ff0ce54a"
+    },
+    {
+      "rank": 758,
+      "source_path": "crates/project/src/environment.rs",
+      "bytes": 15480,
+      "lines": 428,
+      "source_blob": "1880faaf35be04cc8dbd17fb3d4bd7aed3b1dcb0"
+    },
+    {
+      "rank": 759,
+      "source_path": "crates/proxy_handshake/src/proxy_handshake.rs",
+      "bytes": 15472,
+      "lines": 393,
+      "source_blob": "b124e158e9ffb1c19fe9f2c6e91082d2badaf009"
+    },
+    {
+      "rank": 760,
+      "source_path": "crates/sandbox/src/util/canonical_path.rs",
+      "bytes": 15448,
+      "lines": 369,
+      "source_blob": "2b759d0b9e6416f72ef3562c7b41cb0328ccc0c5"
+    },
+    {
+      "rank": 761,
+      "source_path": "crates/gpui/src/debug_overlay.rs",
+      "bytes": 15300,
+      "lines": 428,
+      "source_blob": "0cca543ea5d4b0cf45d4509bbfe05c227f8b9255"
+    },
+    {
+      "rank": 762,
+      "source_path": "crates/zed/src/zed/app_menus.rs",
+      "bytes": 15287,
+      "lines": 341,
+      "source_blob": "aff790d5cce1d206454981df5e81ffa1be9269c7"
+    },
+    {
+      "rank": 763,
+      "source_path": "crates/language_models/src/provider/anthropic_compatible.rs",
+      "bytes": 15273,
+      "lines": 433,
+      "source_blob": "8360576263fa327e9d26f8494f9f1e90d8fe7521"
+    },
+    {
+      "rank": 764,
+      "source_path": "crates/gpui_web/src/dispatcher.rs",
+      "bytes": 15266,
+      "lines": 425,
+      "source_blob": "f529d8e6534aebb8622735c764abd5c448809f1e"
+    },
+    {
+      "rank": 765,
+      "source_path": "crates/git_hosting_providers/src/providers/forgejo.rs",
+      "bytes": 15177,
+      "lines": 465,
+      "source_blob": "c118579540503a3b049eb5a586c28f305d0d88a6"
+    },
+    {
+      "rank": 766,
+      "source_path": "crates/acp_thread/src/submission.rs",
+      "bytes": 15165,
+      "lines": 496,
+      "source_blob": "dd5b094b42792ab0c60a41a21c72d30263a19b03"
+    },
+    {
+      "rank": 767,
+      "source_path": "tooling/lints/ui/map_lookup_then_insert.rs",
+      "bytes": 15151,
+      "lines": 573,
+      "source_blob": "aa80986923042ab374122353026653e8190c4f5e"
+    },
+    {
+      "rank": 768,
+      "source_path": "crates/edit_prediction/src/data_collection.rs",
+      "bytes": 15122,
+      "lines": 384,
+      "source_blob": "217124157a74fa78b853c7c607a0d3113e3cdd59"
+    },
+    {
+      "rank": 769,
+      "source_path": "crates/agent_servers/src/custom.rs",
+      "bytes": 15100,
+      "lines": 437,
+      "source_blob": "f95c81cf91e4548b2ace64883e35b68961a67fc4"
+    },
+    {
+      "rank": 770,
+      "source_path": "crates/repl/src/kernels/native_kernel.rs",
+      "bytes": 15003,
+      "lines": 460,
+      "source_blob": "caf28e0f7968453ecdb8005a974ead19abe7df4f"
+    },
+    {
+      "rank": 771,
+      "source_path": "crates/mistral/src/mistral.rs",
+      "bytes": 14969,
+      "lines": 476,
+      "source_blob": "dbfa36146426bfda83b104dd345f56b295a0abd9"
+    },
+    {
+      "rank": 772,
+      "source_path": "crates/git_ui/src/git_runtime_diagnostics.rs",
+      "bytes": 14958,
+      "lines": 415,
+      "source_blob": "8377848fb221fe400aa63e53dac3b51262426e9f"
+    },
+    {
+      "rank": 773,
+      "source_path": "crates/feature_flags/src/store.rs",
+      "bytes": 14921,
+      "lines": 425,
+      "source_blob": "552d025f01e274a74af5ad7a826995088b4e181b"
+    },
+    {
+      "rank": 774,
+      "source_path": "crates/sum_tree/src/tree_map.rs",
+      "bytes": 14875,
+      "lines": 531,
+      "source_blob": "004ec918514e0ad18b3c1e55178a6527866d1bb1"
+    },
+    {
+      "rank": 775,
+      "source_path": "crates/repl/src/repl_store.rs",
+      "bytes": 14826,
+      "lines": 441,
+      "source_blob": "8f5ad10403556b13111f9dbb365e047747ae6d53"
+    },
+    {
+      "rank": 776,
+      "source_path": "crates/edit_prediction_ui/src/edit_prediction_context_view.rs",
+      "bytes": 14815,
+      "lines": 417,
+      "source_blob": "1407ffc73d82c6e564fe46e688b6d6d16a307c01"
+    },
+    {
+      "rank": 777,
+      "source_path": "crates/language/src/available_languages.rs",
+      "bytes": 14812,
+      "lines": 400,
+      "source_blob": "9b215c36ca497f57a5eaa8cc1175c36e9717208b"
+    },
+    {
+      "rank": 778,
+      "source_path": "crates/repl/src/repl_sessions_ui.rs",
+      "bytes": 14788,
+      "lines": 455,
+      "source_blob": "48ec08e98c313d59ddabd3f9b61c817384b2c0b1"
+    },
+    {
+      "rank": 779,
+      "source_path": "crates/util/src/process.rs",
+      "bytes": 14754,
+      "lines": 393,
+      "source_blob": "ea44e0b1a73c0ea722051e1efb1eb8e500cb3361"
+    },
+    {
+      "rank": 780,
+      "source_path": "crates/git_ui/src/remote_output.rs",
+      "bytes": 14750,
+      "lines": 429,
+      "source_blob": "fd53ef822a3a4308f4ce566c1b37174465effc0c"
+    },
+    {
+      "rank": 781,
+      "source_path": "crates/zeta_prompt/src/excerpt_ranges.rs",
+      "bytes": 14697,
+      "lines": 443,
+      "source_blob": "40621fe98a13bfa9195293ad29ba549240532a2e"
+    },
+    {
+      "rank": 782,
+      "source_path": "crates/gpui_web/examples/hello_web/main.rs",
+      "bytes": 14622,
+      "lines": 464,
+      "source_blob": "31f30431e2a15963d7277047d0301e2510a90616"
+    },
+    {
+      "rank": 783,
+      "source_path": "crates/fs/src/fs_watcher/diagnostics.rs",
+      "bytes": 14579,
+      "lines": 417,
+      "source_blob": "93d710f0042e0c1226b2e57eb69055121a0792f6"
+    },
+    {
+      "rank": 784,
+      "source_path": "crates/sidebar/src/thread_switcher.rs",
+      "bytes": 14564,
+      "lines": 455,
+      "source_blob": "bd5f31fbc72d92d6eb3ecab439a4d7f7269a4ce6"
+    },
+    {
+      "rank": 785,
+      "source_path": "crates/http_client/src/http_client.rs",
+      "bytes": 14549,
+      "lines": 516,
+      "source_blob": "e78dee12fa6bba3764069b45f86eeb21c3f1d700"
+    },
+    {
+      "rank": 786,
+      "source_path": "crates/ui/src/utils/apca_contrast.rs",
+      "bytes": 14541,
+      "lines": 479,
+      "source_blob": "341b44670d867072ef7f7ac10fba098128cdc8af"
+    },
+    {
+      "rank": 787,
+      "source_path": "crates/util/src/shell_builder.rs",
+      "bytes": 14532,
+      "lines": 423,
+      "source_blob": "2859e9930ed63a1386d0c3fea0366c7e662955b6"
+    },
+    {
+      "rank": 788,
+      "source_path": "crates/benchmarks/benches/editor_render.rs",
+      "bytes": 14474,
+      "lines": 461,
+      "source_blob": "22852c24098ccb69202d8c696bf9a963ed9e4a86"
+    },
+    {
+      "rank": 789,
+      "source_path": "crates/ui/src/components/ai/ai_setting_item.rs",
+      "bytes": 14440,
+      "lines": 414,
+      "source_blob": "c1fb3627dbbeb35ed695c4ff1e5c368a94eef5ff"
+    },
+    {
+      "rank": 790,
+      "source_path": "crates/util/src/archive.rs",
+      "bytes": 14439,
+      "lines": 383,
+      "source_blob": "7fe43a25c37afa0fa2487374c89a13945e54fc6c"
+    },
+    {
+      "rank": 791,
+      "source_path": "crates/languages/src/lib.rs",
+      "bytes": 14436,
+      "lines": 418,
+      "source_blob": "5e210008bd4cd4022a5a437aa590934c9ecee276"
+    },
+    {
+      "rank": 792,
+      "source_path": "crates/languages/src/vtsls.rs",
+      "bytes": 14422,
+      "lines": 430,
+      "source_blob": "d0a7d67fe30334da19b7ea93bf68c436da7a4988"
+    },
+    {
+      "rank": 793,
+      "source_path": "crates/gpui_windows/src/directx_atlas.rs",
+      "bytes": 14420,
+      "lines": 420,
+      "source_blob": "622c1cb6040ae6817692fc9f4ffb89dcc43f142e"
+    },
+    {
+      "rank": 794,
+      "source_path": "crates/util/src/markdown.rs",
+      "bytes": 14408,
+      "lines": 407,
+      "source_blob": "0d7b7196d74d2692d2c13565be3085a1888f8d50"
+    },
+    {
+      "rank": 795,
+      "source_path": "tooling/compliance/src/report.rs",
+      "bytes": 14240,
+      "lines": 493,
+      "source_blob": "4de67a0010afba0635a3827930fd2b24fb5293c3"
+    },
+    {
+      "rank": 796,
+      "source_path": "crates/mermaid_render/src/postprocess/accent_colors.rs",
+      "bytes": 14195,
+      "lines": 419,
+      "source_blob": "6f5689be5f7cf86625524e7f328bbabab9a5a128"
+    },
+    {
+      "rank": 797,
+      "source_path": "crates/platform_title_bar/src/platform_title_bar.rs",
+      "bytes": 14180,
+      "lines": 391,
+      "source_blob": "16203410e48dd3520e6f1abe3f1fa0d94e563ab3"
+    },
+    {
+      "rank": 798,
+      "source_path": "crates/extension/src/extension_host_proxy.rs",
+      "bytes": 14152,
+      "lines": 451,
+      "source_blob": "de86412bf06ef41c9271122474b092c38e736c32"
+    },
+    {
+      "rank": 799,
+      "source_path": "crates/language/src/diagnostic.rs",
+      "bytes": 14146,
+      "lines": 432,
+      "source_blob": "e689231a394dbdc1133f9d1e96774e4322192f38"
+    },
+    {
+      "rank": 800,
+      "source_path": "crates/theme/src/icon_theme.rs",
+      "bytes": 14102,
+      "lines": 444,
+      "source_blob": "7434f8624a27d17ad6437b321ab904e67e87e6e1"
+    }
+  ]
+}

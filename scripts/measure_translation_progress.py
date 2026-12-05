@@ -206,21 +206,26 @@ def share(rows, covered):
             'recognized_production_line_percent': round(100 * selected_scope / scope, 6) if scope else 0}
 
 
-def measure(source_root, revision):
+def measure(source_root, revision, ranking_limit=400):
     snapshot = Snapshot(revision)
     try:
-        audited = inventory(snapshot)
+        ranking_name = f'top{ranking_limit}'
+        selection = 'docs/top800_after400_batch1_selection.json' if ranking_limit == 800 else 'docs/top400_batch1_selection.json'
+        audited = inventory(snapshot, selection, ranking_limit)
         source_rows, tree_hash, unique_blobs = read_rust_sources(source_root, SOURCE_REVISION)
         source_by_path = {row['path']: row for row in source_rows}
         covered = {row['source_path'] for row in audited['covered_sources']}
-        outside = [row for row in audited['excluded_primary_candidates'] if row['reason'] == 'Primary source is outside the pinned top400']
-        # A new outside-top400 map requires explicit evidence review; never
+        outside = [row for row in audited['excluded_primary_candidates'] if row['reason'] == f'Primary source is outside the pinned {ranking_name}']
+        # A map outside the selected ranking requires explicit evidence review; never
         # silently discard it or add its lines to published primary coverage.
         if outside:
-            raise RuntimeError('Outside-top400 primary maps require evidence review: ' + ', '.join(r['record'] for r in outside))
+            raise RuntimeError(f'Outside-{ranking_name} primary maps require evidence review (use --ranking-limit 800 for the extended ranking): ' + ', '.join(r['record'] for r in outside))
         ranking = sorted(audited['covered_sources'] + audited['uncovered_sources'], key=lambda row: row['rank'])
         scopes = {}
-        for name, first, last in [('top400', 1, 400), ('ranks1_to300', 1, 300), ('ranks301_to400', 301, 400)]:
+        ranges = [('top400', 1, 400), ('ranks1_to300', 1, 300), ('ranks301_to400', 301, 400)]
+        if ranking_limit == 800:
+            ranges += [('top800', 1, 800), ('ranks401_to800', 401, 800)]
+        for name, first, last in ranges:
             rows = [row for row in ranking if first <= row['rank'] <= last]
             for row in rows:
                 actual = source_by_path[row['source_path']]
@@ -243,6 +248,7 @@ def measure(source_root, revision):
         helpers = ['measure_translation_progress.py', 'audit_top400_coverage.py', 'measure_source_coverage.py', 'rank_rust_sources.py', 'source_inventory.py']
         return {
             'status': 'measured_committed_primary_source_inventory',
+            'ranking_scope': ranking_name,
             'source_commit': SOURCE_REVISION, 'target_commit': snapshot.revision, 'target_tree': snapshot.tree,
             'source': {
                 'all_tracked_rust': sum_counts(list(source_lexical.values())),
@@ -254,8 +260,8 @@ def measure(source_root, revision):
             'target': {'all_tracked_v': sum_counts(list(target_groups.values())), 'categories': target_groups,
                        'tracked_v_text_fixture_probe_files': sum(path.endswith('.v.txt') for path in snapshot.entries)},
             'primary_source_coverage': {
-                'top400': scopes,
-                'direct_primary_maps_outside_top400': {'candidate_records': 0, 'accepted_unique_source_paths': 0},
+                ranking_name: scopes,
+                f'direct_primary_maps_outside_{ranking_name}': {'candidate_records': 0, 'accepted_unique_source_paths': 0},
                 'whole_project': share(source_rows, covered),
                 'production_path_filter_approximation': share(filtered, covered),
                 'covered_source_paths': sorted(covered),
@@ -269,10 +275,11 @@ def measure(source_root, revision):
                 'rust_path_filter': 'rank_rust_sources.excluded(): case-insensitive components test/tests/fixture/fixtures/test_data/test-data; stems test/tests/test_support, prefixes test_/tests_, suffixes _test/_tests/_test_support. Additionally exclude case-sensitive components generated/gen/target and filenames ending _generated.rs or .generated.rs.',
                 'recognized_production_lines': 'measure_source_coverage.recognized_module_scope removes recognized inline modules guarded by cfg(test), cfg(feature = "test-support"), cfg(any(test, feature = "test-support")), or cfg(all(test,...)). Counts normalized LF characters. Standalone test-only items and unrecognized cfg forms remain; approximate production scope.',
                 'target_categories': 'Precedence: *_test.v or directory test/tests => tests; examples/ => examples; comments.v or *_comments.v => comment_archives; any docs/scripts/tools/build/fixtures/fixture component => tooling_support; other tracked .v => production_and_adapters.',
-                'primary_coverage': 'Unique pinned Rust paths with accepted committed primary function maps, completion evidence, and committed V production code under audit_top400_coverage. Auxiliary maps and reservations excluded. Direct maps outside top400 reported separately (none in this snapshot).',
+                'primary_coverage': f'Unique pinned Rust paths with accepted committed primary function maps, completion evidence, and committed V production code under audit_top400_coverage with ranking_limit={ranking_limit}. Auxiliary maps and reservations excluded. Direct maps outside {ranking_name} reported separately (none in this snapshot).',
                 'full_rust_line_percent': 'Full-file Rust lines belonging to covered primary paths divided by all Rust lines in that scope; includes inline tests that translations may exclude.',
             },
             'validation': {'git_blob_hashes_verified': True, 'all400_ranking_blobs_and_lines_verified': True,
+                           'ranking_limit': ranking_limit, 'all_ranked_blobs_and_lines_verified': True,
                            'source_tree_listing_sha256': tree_hash, 'unique_rust_blobs': unique_blobs,
                            'script_sha256': {name: hashlib.sha256((ROOT / 'scripts' / name).read_bytes()).hexdigest() for name in helpers}},
             'limitations': [
@@ -288,6 +295,8 @@ def measure(source_root, revision):
 
 
 def markdown(report, title, output_path, markdown_path):
+    ranking_name = report.get('ranking_scope', 'top400')
+    ranked_scopes = report['primary_source_coverage'][ranking_name]
     lines = ['# ' + title, '',
              f"Rust: `{report['source_commit']}`. V: `{report['target_commit']}`.", '',
              '## Source volume', '',
@@ -304,14 +313,14 @@ def markdown(report, title, output_path, markdown_path):
               '## Published primary-source coverage', '',
               '| Scope | Covered Rust files | File share | Full-file Rust line share | Inline-test-excluded line share |',
               '|---|---:|---:|---:|---:|']
-    scopes = list(report['primary_source_coverage']['top400'].items())
+    scopes = list(ranked_scopes.items())
     scopes.append(('whole_project', report['primary_source_coverage']['whole_project']))
     scopes.append(('production_path_filter_approximation', report['primary_source_coverage']['production_path_filter_approximation']))
     for name, row in scopes:
         lines.append(f"| {name.replace('_', ' ')} | {row['covered_files']} / {row['total_files']} | {row['file_percent']:.2f}% | {row['covered_full_rust_lines']:,} / {row['total_full_rust_lines']:,} ({row['full_rust_line_percent']:.2f}%) | {row['recognized_production_line_percent']:.2f}% |")
-    remaining = report['primary_source_coverage']['top400']['ranks301_to400']['remaining_ranks']
+    remaining = ranked_scopes['ranks301_to400']['remaining_ranks']
     lines += ['', f"After the explicit Rust path filter and removal of recognized inline test modules, the approximate production scope has {report['source']['recognized_inline_test_excluded_lines_after_path_filter']:,} physical lines. The code/comment estimates above retain inline tests because they describe full files.", '',
-              '**Direct primary maps outside top400:** zero in the accepted metadata schemas at this commit. Auxiliary translations do not establish additional completed primary-source paths.', '',
+              f'**Direct primary maps outside {ranking_name}:** zero in the accepted metadata schemas at this commit. Auxiliary translations do not establish additional completed primary-source paths.', '',
               f"**Remaining ranks 301–400:** {', '.join(map(str, remaining))} ({len(remaining)} files).", '',
               '## Scope and interpretation', '',
               'The primary ledger requires pinned source identity, production function mappings, completion evidence, and committed V production code. Duplicate maps count once; pending work and reservations are excluded. Whole-project shares apply those same accepted source paths to the complete upstream Rust tree.', '',
@@ -320,6 +329,7 @@ def markdown(report, title, output_path, markdown_path):
               'V production/adapters include supporting translations and compileable placeholders. Comment archives are separated by the filename rule `comments.v` / `*_comments.v`. V line count divided by Rust line count is not presented as completion. These metrics do not establish functional editor readiness or revalidate historical translations.', '',
               '## Reproduce', '', '```sh',
               'python3 scripts/measure_translation_progress.py ../zed-source \\',
+              f"  --ranking-limit {ranking_name.removeprefix('top')} \\",
               f"  --target-revision {report['target_commit']} \\",
               f"  --title {shlex.quote(title)} \\",
               f"  --output {shlex.quote(str(output_path))} \\",
@@ -368,12 +378,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('--target-revision', required=True)
+    parser.add_argument('--ranking-limit', type=int, choices=(400, 800), default=400)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--markdown', type=Path)
     parser.add_argument('--title', default='Translation progress before after-300 batch eight')
     args = parser.parse_args()
     scanner_controls()
-    result = measure(args.source, args.target_revision)
+    result = measure(args.source, args.target_revision, args.ranking_limit)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
     if args.markdown:
@@ -381,8 +392,9 @@ def main():
         args.markdown.write_text(markdown(result, args.title, args.output, args.markdown))
     print(json.dumps({'source_commit': result['source_commit'], 'target_commit': result['target_commit'],
                       'rust': result['source']['all_tracked_rust'], 'v': result['target']['all_tracked_v'],
-                      'top400_covered': result['primary_source_coverage']['top400']['top400']['covered_files'],
-                      'after300_covered': result['primary_source_coverage']['top400']['ranks301_to400']['covered_files'],
+                      'top400_covered': result['primary_source_coverage'][result['ranking_scope']]['top400']['covered_files'],
+                      'after300_covered': result['primary_source_coverage'][result['ranking_scope']]['ranks301_to400']['covered_files'],
+                      **({'top800_covered': result['primary_source_coverage']['top800']['top800']['covered_files']} if args.ranking_limit == 800 else {}),
                       'output': str(args.output)}, indent=2))
 
 
