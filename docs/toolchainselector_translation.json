@@ -1,0 +1,374 @@
+{
+  "module": "toolchainselector",
+  "rank": 321,
+  "source_path": "crates/toolchain_selector/src/toolchain_selector.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "0882db14eb4b7c52f8c03f166735b5a894d07cf4",
+  "production_ranges": [
+    [
+      1,
+      1161
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 41,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl AddToolchainState",
+      "source_line": 97,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "new_add_toolchain_state",
+        "path_picker_dismissed"
+      ]
+    },
+    {
+      "rust": "path_browser_base",
+      "rust_owner": "impl AddToolchainState",
+      "source_line": 140,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "path_browser_base"
+      ]
+    },
+    {
+      "rust": "create_path_browser_delegate",
+      "rust_owner": "impl AddToolchainState",
+      "source_line": 160,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "create_path_browser_delegate"
+      ],
+      "additional_targets": [
+        {
+          "file": "toolchainselector/render.v",
+          "symbols": [
+            "PathBrowserDelegate.render_footer"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "resolve_path",
+      "rust_owner": "impl AddToolchainState",
+      "source_line": 233,
+      "file": "toolchainselector/path_input.v",
+      "symbols": [
+        "resolve_path",
+        "AddToolchainState.poll_path",
+        "AddToolchainState.begin_resolution",
+        "AddToolchainState.apply_resolution",
+        "AddToolchainState.finish_resolution"
+      ]
+    },
+    {
+      "rust": "wait_for_path",
+      "rust_owner": "impl AddToolchainState",
+      "source_line": 321,
+      "file": "toolchainselector/path_input.v",
+      "symbols": [
+        "wait_for_path",
+        "AddToolchainState.poll_path",
+        "AddToolchainState.apply_selected_path"
+      ]
+    },
+    {
+      "rust": "confirm_toolchain",
+      "rust_owner": "impl AddToolchainState",
+      "source_line": 359,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "AddToolchainState.confirm_toolchain",
+        "ToolchainSelector.reset_search"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for AddToolchainState",
+      "source_line": 391,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "AddToolchainState.focus_handle"
+      ]
+    },
+    {
+      "rust": "select_scope",
+      "rust_owner": "impl AddToolchainState",
+      "source_line": 400,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "AddToolchainState.select_scope"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for State",
+      "source_line": 409,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "State.focus_handle"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for AddToolchainState",
+      "source_line": 417,
+      "file": "toolchainselector/render.v",
+      "symbols": [
+        "AddToolchainState.render",
+        "Callback.fire_add",
+        "Callback.fire_global"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl RenderOnce for State",
+      "source_line": 568,
+      "file": "toolchainselector/render.v",
+      "symbols": [
+        "State.render"
+      ]
+    },
+    {
+      "rust": "register",
+      "rust_owner": "impl ToolchainSelector",
+      "source_line": 576,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "register",
+        "registered_action"
+      ]
+    },
+    {
+      "rust": "toggle",
+      "rust_owner": "impl ToolchainSelector",
+      "source_line": 596,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "toggle",
+        "ToggleTask.poll",
+        "toggle_ready",
+        "SelectorFactory.build"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ToolchainSelector",
+      "source_line": 654,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "new_selector",
+        "SearchFactory.create"
+      ]
+    },
+    {
+      "rust": "handle_add_toolchain",
+      "rust_owner": "impl ToolchainSelector",
+      "source_line": 703,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "ToolchainSelector.handle_add_toolchain"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for ToolchainSelector",
+      "source_line": 730,
+      "file": "toolchainselector/render.v",
+      "symbols": [
+        "ToolchainSelector.render",
+        "Callback.fire_selector"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for ToolchainSelector",
+      "source_line": 743,
+      "file": "toolchainselector/selector.v",
+      "symbols": [
+        "ToolchainSelector.focus_handle"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ToolchainSelectorDelegate",
+      "source_line": 768,
+      "file": "toolchainselector/picker.v",
+      "symbols": [
+        "new_delegate",
+        "FetchCandidates.poll",
+        "FetchCandidates.metadata_ready",
+        "FetchCandidates.available_ready",
+        "PickerUpdate.apply"
+      ]
+    },
+    {
+      "rust": "relativize_path",
+      "rust_owner": "impl ToolchainSelectorDelegate",
+      "source_line": 881,
+      "file": "toolchainselector/picker.v",
+      "symbols": [
+        "relativize_path"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl PickerDelegate for ToolchainSelectorDelegate",
+      "source_line": 898,
+      "file": "toolchainselector/picker.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "rust": "placeholder_text",
+      "rust_owner": "impl PickerDelegate for ToolchainSelectorDelegate",
+      "source_line": 902,
+      "file": "toolchainselector/picker.v",
+      "symbols": [
+        "ToolchainSelectorDelegate.placeholder_text"
+      ]
+    },
+    {
+      "rust": "match_count",
+      "rust_owner": "impl PickerDelegate for ToolchainSelectorDelegate",
+      "source_line": 906,
+      "file": "toolchainselector/picker.v",
+      "symbols": [
+        "ToolchainSelectorDelegate.match_count"
+      ]
+    },
+    {
+      "rust": "confirm",
+      "rust_owner": "impl PickerDelegate for ToolchainSelectorDelegate",
+      "source_line": 910,
+      "file": "toolchainselector/picker.v",
+      "symbols": [
+        "ToolchainSelectorDelegate.confirm"
+      ],
+      "additional_targets": [
+        {
+          "file": "toolchainselector/persist.v",
+          "symbols": [
+            "PersistTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "dismissed",
+      "rust_owner": "impl PickerDelegate for ToolchainSelectorDelegate",
+      "source_line": 954,
+      "file": "toolchainselector/picker.v",
+      "symbols": [
+        "ToolchainSelectorDelegate.dismissed"
+      ]
+    },
+    {
+      "rust": "selected_index",
+      "rust_owner": "impl PickerDelegate for ToolchainSelectorDelegate",
+      "source_line": 960,
+      "file": "toolchainselector/picker.v",
+      "symbols": [
+        "ToolchainSelectorDelegate.selected_index"
+      ]
+    },
+    {
+      "rust": "set_selected_index",
+      "rust_owner": "impl PickerDelegate for ToolchainSelectorDelegate",
+      "source_line": 964,
+      "file": "toolchainselector/picker.v",
+      "symbols": [
+        "ToolchainSelectorDelegate.set_selected_index"
+      ]
+    },
+    {
+      "rust": "update_matches",
+      "rust_owner": "impl PickerDelegate for ToolchainSelectorDelegate",
+      "source_line": 973,
+      "file": "toolchainselector/picker.v",
+      "symbols": [
+        "ToolchainSelectorDelegate.update_matches",
+        "MatchTask.poll",
+        "MatchTask.all_matches",
+        "MatchTask.fuzzy_candidates",
+        "MatchTask.apply_matches",
+        "PickerUpdate.apply"
+      ]
+    },
+    {
+      "rust": "render_match",
+      "rust_owner": "impl PickerDelegate for ToolchainSelectorDelegate",
+      "source_line": 1041,
+      "file": "toolchainselector/render.v",
+      "symbols": [
+        "ToolchainSelectorDelegate.render_match",
+        "Callback.fire_picker"
+      ],
+      "additional_targets": [
+        {
+          "file": "toolchainselector/picker.v",
+          "symbols": [
+            "ToolchainSelectorDelegate.delete_toolchain"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "render_footer",
+      "rust_owner": "impl PickerDelegate for ToolchainSelectorDelegate",
+      "source_line": 1121,
+      "file": "toolchainselector/render.v",
+      "symbols": [
+        "ToolchainSelectorDelegate.render_footer",
+        "Callback.fire_global"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 34,
+      "text": "/// Selects a toolchain for the current project."
+    },
+    {
+      "source_line": 36,
+      "text": "/// Adds a new toolchain for the current project."
+    },
+    {
+      "source_line": 140,
+      "text": "/// Directory that `./` and `../` resolve against in the path browser: the root of the"
+    },
+    {
+      "source_line": 141,
+      "text": "/// worktree the toolchain is added for, or its parent directory when that root is a file."
+    },
+    {
+      "source_line": 249,
+      "text": "// Go back to the path input state"
+    },
+    {
+      "source_line": 280,
+      "text": "// Suggest a default scope based on the applicability."
+    },
+    {
+      "source_line": 294,
+      "text": "// This path lies outside of the project."
+    },
+    {
+      "source_line": 424,
+      "text": "// todo: These modal styles shouldn't be needed as the modal picker already has `elevation_3`"
+    },
+    {
+      "source_line": 425,
+      "text": "// They get duplicated in the middle state of adding a virtual env, but then are needed for this last state"
+    }
+  ]
+}

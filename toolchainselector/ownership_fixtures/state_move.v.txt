@@ -1,0 +1,9 @@
+module main
+import toolchainselector
+fn release(_ u64) {}
+fn main() {
+    owner := toolchainselector.entity(toolchainselector.NativeLease{id: 1, release: release})
+    state := toolchainselector.State{kind: .search, view: owner}
+    println(state.view.id())
+    println(owner.id()) // expected: use of moved value
+}

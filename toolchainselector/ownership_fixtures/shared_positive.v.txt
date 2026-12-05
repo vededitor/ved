@@ -1,0 +1,19 @@
+module main
+import toolchainselector
+fn release(_ u64) {}
+fn retained() toolchainselector.Entity {
+    owner := toolchainselector.entity(toolchainselector.NativeLease{id: 1, release: release})
+    retained := owner.clone()
+    state := toolchainselector.State{kind: .search, view: owner}
+    assert state.view.id() == 1
+    return retained
+}
+fn expired() toolchainselector.WeakEntity {
+    owner := toolchainselector.entity(toolchainselector.NativeLease{id: 2, release: release})
+    return owner.downgrade()
+}
+fn main() {
+    owner := retained()
+    assert owner.borrowed_resource().id == 1
+    assert expired().upgrade() == none
+}
