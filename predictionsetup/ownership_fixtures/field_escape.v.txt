@@ -1,0 +1,12 @@
+module main
+import predictionsetup
+
+fn escape() &string {
+	mut settings := predictionsetup.SettingsContent{}
+	field := predictionsetup.TextField{key: .ollama_api_url}
+	field.write(mut settings, 'http://localhost:11434'.to_owned())
+	view := field.pick(&settings) or { panic('missing') }
+	return view.value() // expected: cannot return a reference to local storage
+}
+
+fn main() { println(*escape()) }

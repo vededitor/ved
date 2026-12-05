@@ -1,0 +1,21 @@
+module main
+import predictionsetup
+
+fn release(_ u64) {}
+fn retain_once(callback predictionsetup.WriteKeyCallback) {
+	owners := [callback]
+	assert owners.len == 1
+}
+
+fn main() {
+	mut settings := predictionsetup.SettingsContent{}
+	field := predictionsetup.TextField{key: .ollama_api_url}
+	field.write(mut settings, 'http://localhost:11434'.to_owned())
+	value := field.pick(&settings) or { panic('missing') }
+	assert *value.value() == 'http://localhost:11434'
+	state := predictionsetup.new_handle(1, release)
+	weak := state.downgrade()
+	retain_once(predictionsetup.new_key_writer(state, predictionsetup.mercury_url))
+	assert weak.upgrade() == none
+	assert predictionsetup.ollama_settings().len == 5
+}

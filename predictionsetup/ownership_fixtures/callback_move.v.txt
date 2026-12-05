@@ -1,0 +1,14 @@
+module main
+import predictionsetup
+
+fn release(_ u64) {}
+fn take(callback predictionsetup.WriteKeyCallback) {
+	owners := [callback]
+	assert owners.len == 1
+}
+
+fn main() {
+	callback := predictionsetup.new_key_writer(predictionsetup.new_handle(1, release), predictionsetup.mercury_url)
+	take(callback)
+	take(callback) // expected: use of moved value
+}
