@@ -1,0 +1,21 @@
+module main
+import openpathprompt
+import utilpaths
+__global ( releases int )
+fn release(_ u64) { releases++; assert releases==1 }
+fn run() {
+    owner := openpathprompt.resource(1,release)
+    shared := owner.clone()
+    assert shared.strong_count()==2
+    assert owner.get().id==1
+}
+fn main() {
+    run()
+    assert releases==1
+    query := './nested/'.to_owned()
+    base := utilpaths.path('/root',.unix)
+    assert openpathprompt.resolve_relative_path(&query,&base,.unix)=='/root/nested/'
+    split := openpathprompt.get_dir_and_suffix('C:\\root\\file'.to_owned(),.windows)
+    assert split.directory=='C:\\root\\'
+    assert split.suffix=='file'
+}

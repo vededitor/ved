@@ -1,0 +1,10 @@
+// expect-error: cannot return
+module main
+import openpathprompt
+import sync.arc
+fn release(_ u64) {}
+fn escape() &openpathprompt.Resource {
+    owner := openpathprompt.resource(1,release)
+    return owner.get()
+}
+fn main() { println(escape().id) }

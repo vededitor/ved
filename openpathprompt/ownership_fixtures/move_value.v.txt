@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import openpathprompt
+fn consume(value openpathprompt.StringMatchCandidate) { assert value.string.len > 0 }
+fn main() {
+    value := openpathprompt.StringMatchCandidate{id:1,string:'owned'.to_owned()}
+    consume(value)
+    println(value.string)
+}
