@@ -1,0 +1,16 @@
+module main
+import agentsandbox
+import sync.arc
+__global released int
+fn release(_token u64) { released++ }
+fn scope() arc.Weak[agentsandbox.NativeLocation] {
+	location := agentsandbox.captured_location('/captured'.to_owned(), 1, release)
+	copy := location.clone()
+	assert *copy.canonical_path() == '/captured'
+	return location.weak_identity()
+}
+fn main() {
+	weak := scope()
+	assert weak.upgrade() == none
+	assert released == 1
+}

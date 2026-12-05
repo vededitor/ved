@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import agentsandbox
+fn release(_token u64) {}
+fn escape() &string {
+	location := agentsandbox.captured_location('/captured'.to_owned(), 1, release)
+	return location.canonical_path()
+}
+fn main() { println(escape()) }

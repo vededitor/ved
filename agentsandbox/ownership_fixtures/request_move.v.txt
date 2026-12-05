@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `request`
+module main
+import agentsandbox
+fn consume(request agentsandbox.SandboxRequest) { assert request.needs_escalation() }
+fn main() {
+	request := agentsandbox.SandboxRequest{write_paths: [agentsandbox.GrantedWritePath{requested: '/approved'.to_owned()}]}
+	consume(request)
+	consume(request)
+}
