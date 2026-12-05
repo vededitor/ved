@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import editorrunnables
+fn escape() &editorrunnables.RunnableData {
+ owner := editorrunnables.shared_cell(editorrunnables.new_runnable_data())
+ guard := editorrunnables.read_recover(&owner)
+ return guard.get()
+}
+fn main() { _ = escape() }

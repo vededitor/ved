@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import editorrunnables
+fn consume(tasks editorrunnables.RunnableTasks) {}
+fn main() {
+ tasks := editorrunnables.RunnableTasks{extra_variables:{'key':'owned'.to_owned()}}
+ consume(tasks)
+ consume(tasks)
+}

@@ -1,0 +1,14 @@
+module main
+import editorrunnables
+fn main() {
+ mut data := editorrunnables.new_runnable_data()
+ key := editorrunnables.TaskKey{buffer_id:1,row:4}
+ data.set_task_status(key,.running)
+ assert data.task_status(key)?==.running
+ data.clear_task_status(key)
+ assert data.task_status(key)==none
+ mut iter := data.all_runnables()
+ assert iter.next()==none
+ assert editorrunnables.Global{values:[u32(1),2]}.changed_since(&editorrunnables.Global{values:[u32(2),1]})
+ assert editorrunnables.status_from_result(.cancelled)==.failed
+}
