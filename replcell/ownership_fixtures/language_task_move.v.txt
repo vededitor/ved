@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import replcell
+fn consume(task replcell.SharedLanguageTask) { println(task.poll().ready) }
+fn main() {
+	task := replcell.new_language_task()
+	consume(task)
+	println(task.poll().ready)
+}

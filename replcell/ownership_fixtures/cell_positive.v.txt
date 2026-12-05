@@ -1,0 +1,8 @@
+module main
+import replcell
+fn main() {
+	cell := replcell.new_raw_cell('owned'.to_owned(), map[string]string{}, 'text'.to_owned())
+	assert *cell.id() == 'owned'
+	assert *cell.source() == 'text'
+	assert cell.cell_type() == .raw
+}

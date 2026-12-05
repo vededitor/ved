@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import replcell
+fn consume(value replcell.RawCell) string { return value.to_nbformat_cell().id }
+fn main() {
+	cell := replcell.new_raw_cell('owned'.to_owned(), map[string]string{}, 'text'.to_owned())
+	println(consume(cell))
+	println(cell.to_nbformat_cell().id)
+}

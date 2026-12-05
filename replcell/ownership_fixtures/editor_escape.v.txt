@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import replcell
+import sync.arc
+fn escape() &arc.Arc[replcell.Editor] {
+	cell := replcell.new_code_cell(replcell.CellSource{}, 'owned'.to_owned(), map[string]string{}, 'text'.to_owned(), arc.new(replcell.LanguageRegistry{}), replcell.ready_language_task(none))
+	return cell.editor()
+}
+fn main() { println(escape().strong_count()) }

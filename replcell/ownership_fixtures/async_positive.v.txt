@@ -1,0 +1,21 @@
+module main
+import replcell
+import sync.arc
+fn main() {
+	languages := arc.new(replcell.LanguageRegistry{id: 1})
+	mut pending := replcell.new_language_task()
+	language := arc.new(replcell.Language{name: 'V'})
+	mut cell := replcell.new_code_cell(replcell.CellSource{}, 'code'.to_owned(), map[string]string{}, 'println(1)'.to_owned(), languages.clone(), pending.clone())
+	pending.complete(&language)
+	cell.poll_tasks()
+	assert cell.editor().get().language_name() == 'V'
+	mut tree := cell.render(&replcell.RenderSettings{})
+	weak := cell.editor().downgrade()
+	cell.drop()
+	assert languages.get().subscriber_count() == 0
+	assert tree.children.len == 1
+	tree.drop()
+	if _ := weak.upgrade() { assert false, 'rendered editor retained after all owners were released' }
+	pending.drop()
+	assert language.strong_count() == 1
+}

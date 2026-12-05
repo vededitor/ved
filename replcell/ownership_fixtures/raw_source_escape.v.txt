@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import replcell
+fn escape() &string {
+	cell := replcell.new_raw_cell('raw'.to_owned(), map[string]string{}, 'owned source'.to_owned())
+	return cell.source()
+}
+fn main() { println(*escape()) }

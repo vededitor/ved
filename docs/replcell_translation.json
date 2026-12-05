@@ -1,0 +1,859 @@
+{
+  "rank": 266,
+  "source_path": "crates/repl/src/notebook/cell.rs",
+  "source_blob": "97e06a56e59d296cd399b32754d79d371046fb56",
+  "module": "replcell",
+  "production_ranges": [
+    [
+      1,
+      1364
+    ]
+  ],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 53,
+      "rust": "icon_name",
+      "file": "replcell/types.v",
+      "symbols": [
+        "icon_name"
+      ]
+    },
+    {
+      "source_line": 64,
+      "rust": "id",
+      "file": "replcell/types.v",
+      "symbols": [
+        "id"
+      ]
+    },
+    {
+      "source_line": 82,
+      "rust": "new",
+      "file": "replcell/types.v",
+      "symbols": [
+        "new_control"
+      ]
+    },
+    {
+      "source_line": 93,
+      "rust": "on_click",
+      "file": "replcell/types.v",
+      "symbols": [
+        "on_click"
+      ]
+    },
+    {
+      "source_line": 101,
+      "rust": "cursor_style",
+      "file": "replcell/types.v",
+      "symbols": [
+        "cursor_style"
+      ]
+    },
+    {
+      "source_line": 119,
+      "rust": "convert_outputs",
+      "file": "replcell/types.v",
+      "symbols": [
+        "convert_outputs"
+      ]
+    },
+    {
+      "source_line": 147,
+      "rust": "id",
+      "file": "replcell/entity.v",
+      "symbols": [
+        "id"
+      ]
+    },
+    {
+      "source_line": 155,
+      "rust": "current_source",
+      "file": "replcell/entity.v",
+      "symbols": [
+        "current_source"
+      ]
+    },
+    {
+      "source_line": 163,
+      "rust": "to_nbformat_cell",
+      "file": "replcell/entity.v",
+      "symbols": [
+        "to_nbformat_cell"
+      ]
+    },
+    {
+      "source_line": 171,
+      "rust": "is_dirty",
+      "file": "replcell/entity.v",
+      "symbols": [
+        "is_dirty"
+      ]
+    },
+    {
+      "source_line": 179,
+      "rust": "load",
+      "file": "replcell/entity.v",
+      "symbols": [
+        "load"
+      ]
+    },
+    {
+      "source_line": 248,
+      "rust": "move_to",
+      "file": "replcell/entity.v",
+      "symbols": [
+        "move_to"
+      ]
+    },
+    {
+      "source_line": 249,
+      "rust": "move_in_editor",
+      "file": "replcell/types.v",
+      "symbols": [
+        "move_in_editor"
+      ]
+    },
+    {
+      "source_line": 286,
+      "rust": "editor",
+      "file": "replcell/entity.v",
+      "symbols": [
+        "editor"
+      ]
+    },
+    {
+      "source_line": 298,
+      "rust": "id",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "id"
+      ]
+    },
+    {
+      "source_line": 299,
+      "rust": "cell_type",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "cell_type"
+      ]
+    },
+    {
+      "source_line": 300,
+      "rust": "metadata",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "metadata"
+      ]
+    },
+    {
+      "source_line": 301,
+      "rust": "source",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "source"
+      ]
+    },
+    {
+      "source_line": 302,
+      "rust": "selected",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "selected"
+      ]
+    },
+    {
+      "source_line": 303,
+      "rust": "set_selected",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "set_selected"
+      ]
+    },
+    {
+      "source_line": 304,
+      "rust": "selected_bg_color",
+      "file": "replcell/render.v",
+      "symbols": [
+        "selected_bg_color"
+      ]
+    },
+    {
+      "source_line": 314,
+      "rust": "control",
+      "file": "replcell/render.v",
+      "symbols": [
+        "default_control"
+      ]
+    },
+    {
+      "source_line": 318,
+      "rust": "cell_position_spacer",
+      "file": "replcell/render.v",
+      "symbols": [
+        "cell_position_spacer"
+      ]
+    },
+    {
+      "source_line": 335,
+      "rust": "gutter",
+      "file": "replcell/render.v",
+      "symbols": [
+        "gutter"
+      ]
+    },
+    {
+      "source_line": 376,
+      "rust": "cell_position",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "cell_position"
+      ]
+    },
+    {
+      "source_line": 377,
+      "rust": "set_cell_position",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "set_cell_position"
+      ]
+    },
+    {
+      "source_line": 381,
+      "rust": "execution_count",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "execution_count"
+      ]
+    },
+    {
+      "source_line": 382,
+      "rust": "set_execution_count",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "set_execution_count"
+      ]
+    },
+    {
+      "source_line": 383,
+      "rust": "run",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "source_line": 391,
+      "rust": "new_cell_buffer",
+      "file": "replcell/types.v",
+      "symbols": [
+        "new_cell_buffer"
+      ]
+    },
+    {
+      "source_line": 437,
+      "rust": "new",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "new_markdown_cell"
+      ]
+    },
+    {
+      "source_line": 508,
+      "rust": "editor",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "editor"
+      ]
+    },
+    {
+      "source_line": 512,
+      "rust": "current_source",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "current_source"
+      ]
+    },
+    {
+      "source_line": 521,
+      "rust": "is_dirty",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "is_dirty"
+      ]
+    },
+    {
+      "source_line": 525,
+      "rust": "to_nbformat_cell",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "to_nbformat_cell"
+      ]
+    },
+    {
+      "source_line": 537,
+      "rust": "is_editing",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "is_editing"
+      ]
+    },
+    {
+      "source_line": 541,
+      "rust": "set_editing",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "set_editing"
+      ]
+    },
+    {
+      "source_line": 545,
+      "rust": "reparse_markdown",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "reparse_markdown"
+      ]
+    },
+    {
+      "source_line": 561,
+      "rust": "run",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "source_line": 574,
+      "rust": "id",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "id"
+      ]
+    },
+    {
+      "source_line": 578,
+      "rust": "cell_type",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "cell_type"
+      ]
+    },
+    {
+      "source_line": 582,
+      "rust": "metadata",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "metadata"
+      ]
+    },
+    {
+      "source_line": 586,
+      "rust": "source",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "source"
+      ]
+    },
+    {
+      "source_line": 590,
+      "rust": "selected",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "selected"
+      ]
+    },
+    {
+      "source_line": 594,
+      "rust": "set_selected",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "set_selected"
+      ]
+    },
+    {
+      "source_line": 599,
+      "rust": "control",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "control"
+      ]
+    },
+    {
+      "source_line": 603,
+      "rust": "cell_position",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "cell_position"
+      ]
+    },
+    {
+      "source_line": 607,
+      "rust": "set_cell_position",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "set_cell_position"
+      ]
+    },
+    {
+      "source_line": 614,
+      "rust": "render",
+      "file": "replcell/render.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "source_line": 714,
+      "rust": "into_outputs",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "into_outputs"
+      ]
+    },
+    {
+      "source_line": 726,
+      "rust": "new",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "new_code_cell"
+      ]
+    },
+    {
+      "source_line": 786,
+      "rust": "set_language",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "set_language"
+      ]
+    },
+    {
+      "source_line": 798,
+      "rust": "editor",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "editor"
+      ]
+    },
+    {
+      "source_line": 802,
+      "rust": "current_source",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "current_source"
+      ]
+    },
+    {
+      "source_line": 811,
+      "rust": "is_dirty",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "is_dirty"
+      ]
+    },
+    {
+      "source_line": 815,
+      "rust": "to_nbformat_cell",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "to_nbformat_cell"
+      ]
+    },
+    {
+      "source_line": 830,
+      "rust": "outputs_to_nbformat",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "outputs_to_nbformat"
+      ]
+    },
+    {
+      "source_line": 837,
+      "rust": "has_outputs",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "has_outputs"
+      ]
+    },
+    {
+      "source_line": 841,
+      "rust": "clear_outputs",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "clear_outputs"
+      ]
+    },
+    {
+      "source_line": 846,
+      "rust": "start_execution",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "start_execution"
+      ]
+    },
+    {
+      "source_line": 852,
+      "rust": "finish_execution",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "finish_execution"
+      ]
+    },
+    {
+      "source_line": 859,
+      "rust": "is_executing",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "is_executing"
+      ]
+    },
+    {
+      "source_line": 866,
+      "rust": "show_kernel_error",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "show_kernel_error"
+      ]
+    },
+    {
+      "source_line": 882,
+      "rust": "execution_duration",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "execution_duration"
+      ]
+    },
+    {
+      "source_line": 886,
+      "rust": "format_duration",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "format_duration"
+      ]
+    },
+    {
+      "source_line": 899,
+      "rust": "handle_message",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "handle_message"
+      ]
+    },
+    {
+      "source_line": 941,
+      "rust": "gutter_output",
+      "file": "replcell/render.v",
+      "symbols": [
+        "gutter_output"
+      ]
+    },
+    {
+      "source_line": 986,
+      "rust": "id",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "id"
+      ]
+    },
+    {
+      "source_line": 990,
+      "rust": "cell_type",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "cell_type"
+      ]
+    },
+    {
+      "source_line": 994,
+      "rust": "metadata",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "metadata"
+      ]
+    },
+    {
+      "source_line": 998,
+      "rust": "source",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "source"
+      ]
+    },
+    {
+      "source_line": 1002,
+      "rust": "control",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "control"
+      ]
+    },
+    {
+      "source_line": 1024,
+      "rust": "selected",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "selected"
+      ]
+    },
+    {
+      "source_line": 1028,
+      "rust": "set_selected",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "set_selected"
+      ]
+    },
+    {
+      "source_line": 1033,
+      "rust": "cell_position",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "cell_position"
+      ]
+    },
+    {
+      "source_line": 1037,
+      "rust": "set_cell_position",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "set_cell_position"
+      ]
+    },
+    {
+      "source_line": 1042,
+      "rust": "gutter",
+      "file": "replcell/render.v",
+      "symbols": [
+        "gutter"
+      ]
+    },
+    {
+      "source_line": 1094,
+      "rust": "run",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "source_line": 1098,
+      "rust": "execution_count",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "execution_count"
+      ]
+    },
+    {
+      "source_line": 1102,
+      "rust": "set_execution_count",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "set_execution_count"
+      ]
+    },
+    {
+      "source_line": 1109,
+      "rust": "render",
+      "file": "replcell/render.v",
+      "symbols": [
+        "render"
+      ]
+    },
+    {
+      "source_line": 1285,
+      "rust": "to_nbformat_cell",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "to_nbformat_cell"
+      ]
+    },
+    {
+      "source_line": 1299,
+      "rust": "id",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "id"
+      ]
+    },
+    {
+      "source_line": 1303,
+      "rust": "cell_type",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "cell_type"
+      ]
+    },
+    {
+      "source_line": 1307,
+      "rust": "metadata",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "metadata"
+      ]
+    },
+    {
+      "source_line": 1311,
+      "rust": "source",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "source"
+      ]
+    },
+    {
+      "source_line": 1315,
+      "rust": "selected",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "selected"
+      ]
+    },
+    {
+      "source_line": 1319,
+      "rust": "set_selected",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "set_selected"
+      ]
+    },
+    {
+      "source_line": 1324,
+      "rust": "cell_position",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "cell_position"
+      ]
+    },
+    {
+      "source_line": 1328,
+      "rust": "set_cell_position",
+      "file": "replcell/cells.v",
+      "symbols": [
+        "set_cell_position"
+      ]
+    },
+    {
+      "source_line": 1335,
+      "rust": "render",
+      "file": "replcell/render.v",
+      "symbols": [
+        "render"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 106,
+      "text": "/// A notebook cell"
+    },
+    {
+      "source_line": 310,
+      "text": "// Not sure if this is correct, previous was TODO: this is wrong"
+    },
+    {
+      "source_line": 386,
+      "text": "/// Creates a cell's buffer along with a task that keeps its injections resolved."
+    },
+    {
+      "source_line": 387,
+      "text": "/// This task is subscribed to `LanguageRegistry`'s changes, so that the cell is re-parsed"
+    },
+    {
+      "source_line": 388,
+      "text": "/// whenever loaded languages change. This is a simpler version of what"
+    },
+    {
+      "source_line": 389,
+      "text": "/// `LspStore::maintain_buffer_languages` does for other project buffers, but this way does not"
+    },
+    {
+      "source_line": 390,
+      "text": "/// require registering each cell as a project buffer."
+    },
+    {
+      "source_line": 559,
+      "text": "/// Called when user presses Shift+Enter or Ctrl+Enter while editing."
+    },
+    {
+      "source_line": 560,
+      "text": "/// Finishes editing and signals to move to the next cell."
+    },
+    {
+      "source_line": 615,
+      "text": "// If editing, show the editor"
+    },
+    {
+      "source_line": 639,
+      "text": "// Prevent the click from propagating"
+    },
+    {
+      "source_line": 647,
+      "text": "// Preview mode - show rendered markdown"
+    },
+    {
+      "source_line": 704,
+      "text": "/// Crate a new empty cell"
+    },
+    {
+      "source_line": 706,
+      "text": "/// Backed by an existing notebook cell"
+    },
+    {
+      "source_line": 863,
+      "text": "/// Displays a kernel-level failure (e.g. the kernel failed to launch because"
+    },
+    {
+      "source_line": 864,
+      "text": "/// Python is not installed) as an error output on this cell, so the user gets"
+    },
+    {
+      "source_line": 865,
+      "text": "/// feedback instead of a spinner that never resolves."
+    },
+    {
+      "source_line": 1118,
+      "text": "// get the language from the editor's buffer"
+    },
+    {
+      "source_line": 1130,
+      "text": "// TODO: Move base cell render into trait impl so we don't have to repeat this"
+    },
+    {
+      "source_line": 1132,
+      "text": "// Editor portion"
+    },
+    {
+      "source_line": 1156,
+      "text": "// lang badge in top-right corner"
+    },
+    {
+      "source_line": 1198,
+      "text": "// execution status/time at the TOP"
+    },
+    {
+      "source_line": 1248,
+      "text": "// output at bottom"
+    },
+    {
+      "source_line": 1271,
+      "text": "// TODO: Move base cell render into trait impl so we don't have to repeat this"
+    },
+    {
+      "source_line": 1338,
+      "text": "// TODO: Move base cell render into trait impl so we don't have to repeat this"
+    },
+    {
+      "source_line": 1360,
+      "text": "// TODO: Move base cell render into trait impl so we don't have to repeat this"
+    }
+  ],
+  "adapters": [
+    "GPUI render trees and events are represented by typed Node/App operations; render nodes retain Arc owners for native Editor, MarkdownDocument and ImageCache entities and typed MIME output payloads",
+    "Editor/Buffer and LanguageRegistry adapters use Arc/Weak shared ownership and synchronized source buffers; ReparseTask owns a cancellable registry-change subscription and polls the complete change stream",
+    "SharedLanguageTask and LanguageContinuation implement retained pending/completed futures: CodeCell owns its cancellable language task, while App owns the detached Markdown language task and drives it through poll_tasks",
+    "EditorSubscription owns the weak editor capture and delivers queued blur notifications until canceled with the MarkdownCell",
+    "Jupyter/nbformat output payloads remain typed; native terminal, MIME and markdown rendering stays at the output adapter boundary",
+    "Instant values are injected as nanosecond timestamps, preserving execution-duration calculations; native LanguageRegistry resolves or rejects explicitly typed shared futures",
+    "CodeCell.set_language consumes a zero-or-one owning Arc array as the V representation of Rust Option<Arc<Language>>; editor borrowed helpers clone only where source closures explicitly retain shared language owners"
+  ]
+}
