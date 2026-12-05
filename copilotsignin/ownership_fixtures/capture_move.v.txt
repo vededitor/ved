@@ -1,0 +1,9 @@
+module main
+import copilotsignin
+fn release(_ u64) {}
+fn main() {
+	owner := copilotsignin.entity(copilotsignin.NativeLease{id: 1, release: release})
+	factory := copilotsignin.WindowFactory{product: .prediction, model: owner}
+	println(factory.model.id())
+	println(owner.id()) // expected: use of moved value
+}

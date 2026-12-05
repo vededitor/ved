@@ -1,0 +1,18 @@
+module main
+import branchdiff
+import sync.arc
+fn scoped(releases &arc.Atomic[int]) branchdiff.WeakHandle {
+ count:=releases.clone()
+ owner:=branchdiff.handle(7,.diff_multibuffer,fn [count] (_ u64){count.add(1)})
+ weak:=owner.downgrade()
+ moved:=[owner]
+ assert moved[0].id()==7
+ return weak
+}
+fn main(){
+ releases:=arc.new_atomic(0)
+ weak:=scoped(&releases)
+ assert weak.upgrade()==none
+ assert releases.load()==1
+ assert branchdiff.serialized_item_kind()=='BranchDiff'
+}

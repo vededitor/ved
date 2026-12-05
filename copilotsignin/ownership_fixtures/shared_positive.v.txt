@@ -1,0 +1,19 @@
+module main
+import copilotsignin
+fn release(_ u64) {}
+fn retained() copilotsignin.Entity {
+	owner := copilotsignin.entity(copilotsignin.NativeLease{id: 1, release: release})
+	second := owner.clone()
+	factory := copilotsignin.WindowFactory{product: .prediction, model: owner}
+	assert factory.model.id() == 1
+	return second
+}
+fn expired() copilotsignin.WeakEntity {
+	owner := copilotsignin.entity(copilotsignin.NativeLease{id: 2, release: release})
+	return owner.downgrade()
+}
+fn main() {
+	owner := retained()
+	assert owner.borrowed_resource().id == 1
+	assert expired().upgrade() == none
+}

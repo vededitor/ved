@@ -1,0 +1,8 @@
+module main
+import branchdiff
+fn escape(item branchdiff.BranchHandle) &branchdiff.BranchDiff {
+ mut owner:=item
+ mut guard:=owner.borrow()
+ return guard.state() // expected: cannot return a reference to local storage
+}
+fn main() {}

@@ -1,0 +1,435 @@
+{
+  "module": "copilotsignin",
+  "rank": 360,
+  "source_path": "crates/copilot_ui/src/sign_in.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "ea1d1388e936608b5fe13f4302d46bc7f9614711",
+  "production_ranges": [
+    [
+      1,
+      1059
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "initiate_sign_in",
+      "rust_owner": "free",
+      "source_line": 24,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "initiate_sign_in"
+      ]
+    },
+    {
+      "rust": "initiate_sign_out",
+      "rust_owner": "free",
+      "source_line": 29,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "initiate_sign_out",
+        "SignOutContinuation.poll"
+      ]
+    },
+    {
+      "rust": "reinstall_and_sign_in",
+      "rust_owner": "free",
+      "source_line": 51,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "reinstall_and_sign_in"
+      ]
+    },
+    {
+      "rust": "open_copilot_code_verification_window",
+      "rust_owner": "free",
+      "source_line": 57,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "open_copilot_code_verification_window",
+        "WindowFactory.build"
+      ]
+    },
+    {
+      "rust": "open_copilot_chat_code_verification_window",
+      "rust_owner": "free",
+      "source_line": 86,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "open_copilot_chat_code_verification_window",
+        "WindowFactory.build"
+      ]
+    },
+    {
+      "rust": "copilot_toast",
+      "rust_owner": "free",
+      "source_line": 116,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "copilot_toast",
+        "ToastCallback.run"
+      ]
+    },
+    {
+      "rust": "initiate_sign_in_impl",
+      "rust_owner": "free",
+      "source_line": 131,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "initiate_sign_in_impl",
+        "StartupContinuation.poll",
+        "complete_startup"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for CopilotCodeVerification",
+      "source_line": 190,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "CopilotCodeVerification.focus_handle"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl CopilotCodeVerification",
+      "source_line": 198,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "new_code_verification",
+        "CopilotCodeVerification.observed",
+        "CopilotCodeVerification.dismissed",
+        "CopilotCodeVerification.window_should_close"
+      ]
+    },
+    {
+      "rust": "set_status",
+      "rust_owner": "impl CopilotCodeVerification",
+      "source_line": 236,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "CopilotCodeVerification.set_status"
+      ]
+    },
+    {
+      "rust": "render_device_code",
+      "rust_owner": "impl CopilotCodeVerification",
+      "source_line": 241,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "render_code_device_code",
+        "device_code",
+        "Callback.fire_global",
+        "Callback.fire_code"
+      ]
+    },
+    {
+      "rust": "render_prompting_modal",
+      "rust_owner": "impl CopilotCodeVerification",
+      "source_line": 268,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "CopilotCodeVerification.render_prompting_modal",
+        "Callback.fire_global",
+        "Callback.fire_code"
+      ],
+      "additional_targets": [
+        {
+          "file": "copilotsignin/flow.v",
+          "symbols": [
+            "ExecuteContinuation.poll",
+            "apply_execute_response"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "render_enabled_modal",
+      "rust_owner": "impl CopilotCodeVerification",
+      "source_line": 369,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "CopilotCodeVerification.render_enabled_modal",
+        "Callback.fire_global",
+        "Callback.fire_code"
+      ]
+    },
+    {
+      "rust": "render_unauthorized_modal",
+      "rust_owner": "impl CopilotCodeVerification",
+      "source_line": 387,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "CopilotCodeVerification.render_unauthorized_modal",
+        "Callback.fire_global",
+        "Callback.fire_code"
+      ]
+    },
+    {
+      "rust": "render_error_modal",
+      "rust_owner": "impl CopilotCodeVerification",
+      "source_line": 419,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "CopilotCodeVerification.render_error_modal",
+        "Callback.fire_global",
+        "Callback.fire_code"
+      ]
+    },
+    {
+      "rust": "before_dismiss",
+      "rust_owner": "impl CopilotCodeVerification",
+      "source_line": 443,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "CopilotCodeVerification.before_dismiss"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for CopilotCodeVerification",
+      "source_line": 457,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "CopilotCodeVerification.render",
+        "Callback.fire_global",
+        "Callback.fire_code"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for CopilotChatCodeVerification",
+      "source_line": 516,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "CopilotChatCodeVerification.focus_handle"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl CopilotChatCodeVerification",
+      "source_line": 524,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "new_chat_verification",
+        "CopilotChatCodeVerification.observed",
+        "CopilotChatCodeVerification.dismissed",
+        "CopilotChatCodeVerification.window_should_close"
+      ]
+    },
+    {
+      "rust": "render_device_code",
+      "rust_owner": "impl CopilotChatCodeVerification",
+      "source_line": 568,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "render_chat_device_code",
+        "device_code",
+        "Callback.fire_global",
+        "Callback.fire_chat"
+      ]
+    },
+    {
+      "rust": "render_prompting_modal",
+      "rust_owner": "impl CopilotChatCodeVerification",
+      "source_line": 593,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "CopilotChatCodeVerification.render_prompting_modal",
+        "Callback.fire_global",
+        "Callback.fire_chat"
+      ]
+    },
+    {
+      "rust": "render_enabled_modal",
+      "rust_owner": "impl CopilotChatCodeVerification",
+      "source_line": 647,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "CopilotChatCodeVerification.render_enabled_modal",
+        "Callback.fire_global",
+        "Callback.fire_chat"
+      ]
+    },
+    {
+      "rust": "render_error_modal",
+      "rust_owner": "impl CopilotChatCodeVerification",
+      "source_line": 663,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "CopilotChatCodeVerification.render_error_modal",
+        "Callback.fire_global",
+        "Callback.fire_chat"
+      ]
+    },
+    {
+      "rust": "before_dismiss",
+      "rust_owner": "impl CopilotChatCodeVerification",
+      "source_line": 679,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "CopilotChatCodeVerification.before_dismiss"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for CopilotChatCodeVerification",
+      "source_line": 693,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "CopilotChatCodeVerification.render",
+        "Callback.fire_global",
+        "Callback.fire_chat"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ConfigurationView",
+      "source_line": 757,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "new_configuration",
+        "ConfigurationView.observed"
+      ]
+    },
+    {
+      "rust": "compact",
+      "rust_owner": "impl ConfigurationView",
+      "source_line": 805,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "ConfigurationView.compact"
+      ]
+    },
+    {
+      "rust": "is_starting",
+      "rust_owner": "impl ConfigurationView",
+      "source_line": 815,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "ConfigurationView.is_starting"
+      ]
+    },
+    {
+      "rust": "is_signing_in",
+      "rust_owner": "impl ConfigurationView",
+      "source_line": 823,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "ConfigurationView.is_signing_in"
+      ]
+    },
+    {
+      "rust": "is_error",
+      "rust_owner": "impl ConfigurationView",
+      "source_line": 840,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "ConfigurationView.is_error"
+      ]
+    },
+    {
+      "rust": "has_no_status",
+      "rust_owner": "impl ConfigurationView",
+      "source_line": 848,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "ConfigurationView.has_no_status"
+      ]
+    },
+    {
+      "rust": "loading_message",
+      "rust_owner": "impl ConfigurationView",
+      "source_line": 856,
+      "file": "copilotsignin/flow.v",
+      "symbols": [
+        "ConfigurationView.loading_message"
+      ]
+    },
+    {
+      "rust": "render_loading_button",
+      "rust_owner": "impl ConfigurationView",
+      "source_line": 871,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "ConfigurationView.render_loading_button",
+        "Callback.fire_global"
+      ]
+    },
+    {
+      "rust": "render_sign_in_button",
+      "rust_owner": "impl ConfigurationView",
+      "source_line": 889,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "ConfigurationView.render_sign_in_button",
+        "Callback.fire_global"
+      ]
+    },
+    {
+      "rust": "render_reinstall_button",
+      "rust_owner": "impl ConfigurationView",
+      "source_line": 919,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "ConfigurationView.render_reinstall_button",
+        "Callback.fire_global"
+      ]
+    },
+    {
+      "rust": "render_for_edit_prediction",
+      "rust_owner": "impl ConfigurationView",
+      "source_line": 948,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "ConfigurationView.render_for_edit_prediction",
+        "Callback.fire_global"
+      ]
+    },
+    {
+      "rust": "render_for_chat",
+      "rust_owner": "impl ConfigurationView",
+      "source_line": 998,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "ConfigurationView.render_for_chat",
+        "Callback.fire_global"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for ConfigurationView",
+      "source_line": 1032,
+      "file": "copilotsignin/render.v",
+      "symbols": [
+        "ConfigurationView.render",
+        "Callback.fire_global"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 744,
+      "text": "/// When `true`, renders a compact control suitable for an inline settings"
+    },
+    {
+      "source_line": 745,
+      "text": "/// row: no explanatory labels (those live in the row's left column) and"
+    },
+    {
+      "source_line": 746,
+      "text": "/// content-sized buttons instead of full-width ones."
+    },
+    {
+      "source_line": 805,
+      "text": "/// Renders the view compactly for an inline settings row (no labels,"
+    },
+    {
+      "source_line": 806,
+      "text": "/// content-sized buttons). The explanatory copy is expected to be shown"
+    },
+    {
+      "source_line": 807,
+      "text": "/// elsewhere (e.g. the row's left column)."
+    }
+  ]
+}

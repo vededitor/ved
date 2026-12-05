@@ -1,0 +1,8 @@
+module main
+import copilotsignin
+fn release(_ u64) {}
+fn escaped() &copilotsignin.NativeLease {
+	owner := copilotsignin.entity(copilotsignin.NativeLease{id: 1, release: release})
+	return owner.borrowed_resource() // expected: cannot return a reference to local storage
+}
+fn main() { println(escaped().id) }

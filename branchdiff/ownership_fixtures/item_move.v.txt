@@ -1,0 +1,11 @@
+module main
+import branchdiff
+fn release(_ u64) {}
+fn moved(mut runtime branchdiff.Runtime) {
+ workspace:=branchdiff.handle(1,.workspace,release)
+ item:=branchdiff.from_diff(branchdiff.handle(2,.diff_multibuffer,release),branchdiff.handle(3,.project,release),workspace.clone(),mut runtime)
+ owners:=[item]
+ assert owners.len==1
+ assert item.can_save() // expected: use of moved value
+}
+fn main() {}
