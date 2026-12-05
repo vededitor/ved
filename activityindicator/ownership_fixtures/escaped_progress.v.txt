@@ -1,0 +1,6 @@
+import activityindicator
+fn escaped['a](indicator &'a activityindicator.ActivityIndicator) activityindicator.PendingWorkSet['a] {
+ snapshot := activityindicator.Snapshot{servers: [activityindicator.ServerProgress{pending: [activityindicator.Progress{token: 'local'}]}]}
+ return indicator.pending_language_server_work(&snapshot) // expected: cannot return a reference to local storage
+}
+fn main() {}

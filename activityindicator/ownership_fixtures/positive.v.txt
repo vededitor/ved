@@ -1,0 +1,15 @@
+import activityindicator
+import sync.arc
+fn release(_ u64) {}
+fn retired(counter &arc.Atomic[int]) activityindicator.WeakEntity {
+ entity := activityindicator.new_entity(7, release, counter.clone())
+ other := entity.clone()
+ assert other.lease().id == 7
+ return entity.downgrade()
+}
+fn main() {
+ counter := arc.new_atomic(0)
+ weak := retired(&counter)
+ assert weak.upgrade() == none
+ assert counter.load() == 1
+}

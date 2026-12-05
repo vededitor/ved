@@ -1,0 +1,211 @@
+{
+  "module": "activityindicator",
+  "rank": 398,
+  "source_path": "crates/activity_indicator/src/activity_indicator.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "86cb029a6b7f6ee232e791608ead9575f4040cb2",
+  "production_ranges": [
+    [
+      1,
+      868
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl ActivityIndicator",
+      "source_line": 91,
+      "file": "activityindicator/indicator.v",
+      "symbols": [
+        "new_indicator"
+      ],
+      "additional_targets": [
+        {
+          "file": "activityindicator/indicator.v",
+          "symbols": [
+            "job_event",
+            "language_server_update",
+            "project_event",
+            "environment_errors_updated",
+            "git_jobs_updated",
+            "show_status"
+          ]
+        },
+        {
+          "file": "activityindicator/status_task.v",
+          "symbols": [
+            "ShowStatusTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "show_error_message",
+      "rust_owner": "impl ActivityIndicator",
+      "source_line": 285,
+      "file": "activityindicator/indicator.v",
+      "symbols": [
+        "show_error_message"
+      ]
+    },
+    {
+      "rust": "dismiss_message",
+      "rust_owner": "impl ActivityIndicator",
+      "source_line": 316,
+      "file": "activityindicator/indicator.v",
+      "symbols": [
+        "dismiss_message"
+      ]
+    },
+    {
+      "rust": "pending_language_server_work",
+      "rust_owner": "impl ActivityIndicator",
+      "source_line": 327,
+      "file": "activityindicator/indicator.v",
+      "symbols": [
+        "pending_language_server_work"
+      ]
+    },
+    {
+      "rust": "pending_environment_error",
+      "rust_owner": "impl ActivityIndicator",
+      "source_line": 350,
+      "file": "activityindicator/indicator.v",
+      "symbols": [
+        "pending_environment_error"
+      ]
+    },
+    {
+      "rust": "update_deferred_scan_status",
+      "rust_owner": "impl ActivityIndicator",
+      "source_line": 354,
+      "file": "activityindicator/indicator.v",
+      "symbols": [
+        "update_deferred_scan_status"
+      ]
+    },
+    {
+      "rust": "content_to_render",
+      "rust_owner": "impl ActivityIndicator",
+      "source_line": 385,
+      "file": "activityindicator/indicator.v",
+      "symbols": [
+        "content_to_render"
+      ]
+    },
+    {
+      "rust": "primary_content",
+      "rust_owner": "impl ActivityIndicator",
+      "source_line": 392,
+      "file": "activityindicator/indicator.v",
+      "symbols": [
+        "primary_content"
+      ],
+      "additional_targets": [
+        {
+          "file": "activityindicator/indicator.v",
+          "symbols": [
+            "ClickAction.invoke"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "deferred_scan_content",
+      "rust_owner": "impl ActivityIndicator",
+      "source_line": 698,
+      "file": "activityindicator/indicator.v",
+      "symbols": [
+        "deferred_scan_content"
+      ],
+      "additional_targets": [
+        {
+          "file": "activityindicator/indicator.v",
+          "symbols": [
+            "tick"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for ActivityIndicator",
+      "source_line": 736,
+      "file": "activityindicator/render.v",
+      "symbols": [
+        "render"
+      ],
+      "additional_targets": [
+        {
+          "file": "activityindicator/render.v",
+          "symbols": [
+            "MenuFactory.build_menu",
+            "CancelAction.invoke"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "set_active_pane_item",
+      "rust_owner": "impl StatusItemView for ActivityIndicator",
+      "source_line": 856,
+      "file": "activityindicator/render.v",
+      "symbols": [
+        "set_active_pane_item"
+      ]
+    },
+    {
+      "rust": "hide_setting",
+      "rust_owner": "impl StatusItemView for ActivityIndicator",
+      "source_line": 864,
+      "file": "activityindicator/render.v",
+      "symbols": [
+        "hide_setting"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 34,
+      "text": "/// Displays error messages from language servers in the status bar."
+    },
+    {
+      "source_line": 393,
+      "text": "// Show if any direnv calls failed"
+    },
+    {
+      "source_line": 407,
+      "text": "// Show any language server has pending activity."
+    },
+    {
+      "source_line": 463,
+      "text": "// Show any long-running git command"
+    },
+    {
+      "source_line": 475,
+      "text": "// Show any long-running fs command"
+    },
+    {
+      "source_line": 487,
+      "text": "// Show any language server installation info."
+    },
+    {
+      "source_line": 603,
+      "text": "// Show any formatting failure"
+    },
+    {
+      "source_line": 618,
+      "text": "// Show any health messages for the language servers"
+    },
+    {
+      "source_line": 664,
+      "text": "// Show any extension installation info."
+    },
+    {
+      "source_line": 865,
+      "text": "// Activity indicator auto-hides when there's no work to display."
+    }
+  ],
+  "ownership": "Arc/Weak project, workspace and callback ownership, Drop native resource/task cancellation, lifetime-bound PendingWorkSet borrow, typed numeric/string ProgressToken clones, consuming event payloads.",
+  "adapters": "docs/activityindicator_adapters.md"
+}

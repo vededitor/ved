@@ -90,9 +90,13 @@ fn (mut host FixtureHost) editor_action(editor &arc.Arc[NativeLease], action &Ac
 fn (mut host FixtureHost) update_diff_base(filesystem &arc.Arc[NativeLease], value DiffBase) {
 	host.events << RecordedEvent{kind: 'diff_base', id: filesystem.get().id, diff_base: value}
 }
-fn (mut host FixtureHost) override_modes(vim bool, helix bool) {
-	host.events << RecordedEvent{kind: 'modes', vim: vim, helix: helix}
-	host.configuration = Settings{...host.configuration, vim_mode: vim, helix_mode: helix}
+fn (mut host FixtureHost) override_vim_mode(enabled bool) {
+	host.events << RecordedEvent{kind: 'vim_mode', vim: enabled}
+	host.configuration = Settings{...host.configuration, vim_mode: enabled}
+}
+fn (mut host FixtureHost) override_helix_mode(enabled bool) {
+	host.events << RecordedEvent{kind: 'helix_mode', helix: enabled}
+	host.configuration = Settings{...host.configuration, helix_mode: enabled}
 }
 fn (mut host FixtureHost) refresh_window() { host.events << RecordedEvent{kind: 'refresh'} }
 fn (mut host FixtureHost) render_context_menu(editor &arc.Arc[NativeLease], max_lines u32) ?Node {
@@ -317,9 +321,14 @@ fn test_mode_and_diff_callbacks_use_captured_values_and_mutually_disable_modes()
 	assert host.events.last().diff_base == .head && host.events.last().id == 9
 	plan.menu_entries[index_of_entry(&plan, 'Vim Mode')].activate(mut host)
 	assert !host.configuration.vim_mode && !host.configuration.helix_mode
+	assert host.events[host.events.len - 3].kind == 'vim_mode'
+	assert host.events[host.events.len - 2].kind == 'helix_mode'
 	assert host.events.last().kind == 'refresh'
 	plan.menu_entries[index_of_entry(&plan, 'Helix Mode')].activate(mut host)
 	assert !host.configuration.vim_mode && host.configuration.helix_mode
+	assert host.events[host.events.len - 3].kind == 'helix_mode'
+	assert host.events[host.events.len - 2].kind == 'vim_mode'
+	assert host.events.last().kind == 'refresh'
 	plan.menu_entries[index_of_entry(&plan, 'Helix Mode')].activate(mut host)
 	assert host.configuration.helix_mode
 	assert count_events(&host, 'refresh') == 3

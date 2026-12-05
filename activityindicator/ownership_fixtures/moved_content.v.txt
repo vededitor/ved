@@ -1,0 +1,7 @@
+import activityindicator
+fn consume(content activityindicator.Content) int { return content.message.len }
+fn main() {
+ content := activityindicator.Content{message: 'work'.to_owned()}
+ assert consume(content) == 4
+ println(content.message) // expected: use of moved value
+}

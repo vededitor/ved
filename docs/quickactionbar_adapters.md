@@ -13,6 +13,9 @@ code-action origin/availability and the 16-line limit, deferred local menu
 positioning, all selection actions and disabled states, every editor setting,
 diagnostic/edit-prediction documentation, diff-base writes, and mutually
 exclusive Vim/Helix overrides followed by a window refresh. Menu handlers use
+separate native override calls in the source order: Vim then Helix for the Vim
+action, and Helix then Vim for the Helix action, preserving observer ordering.
+Handlers use
 the captured render-time settings, as the Rust closures do. Selecting no active
 item retains the previous editor subscription because the original `take()` is
 inside its `Some` branch.

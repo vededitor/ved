@@ -77,11 +77,13 @@ pub fn (handler &Handler) invoke(mut host Host) {
 			}
 		}
 		.vim_mode {
-			host.override_modes(!handler.captured_toggle, false)
+			host.override_vim_mode(!handler.captured_toggle)
+			host.override_helix_mode(false)
 			host.refresh_window()
 		}
 		.helix_mode {
-			host.override_modes(false, !handler.captured_toggle)
+			host.override_helix_mode(!handler.captured_toggle)
+			host.override_vim_mode(false)
 			host.refresh_window()
 		}
 	}

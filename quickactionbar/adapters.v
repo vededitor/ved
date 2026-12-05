@@ -168,7 +168,8 @@ mut:
 	dispatch_action(action &Action, focus_id u64)
 	editor_action(editor &arc.Arc[NativeLease], action &Action)
 	update_diff_base(filesystem &arc.Arc[NativeLease], value DiffBase)
-	override_modes(vim bool, helix bool)
+	override_vim_mode(enabled bool)
+	override_helix_mode(enabled bool)
 	refresh_window()
 	render_context_menu(editor &arc.Arc[NativeLease], max_lines u32) ?Node
 	render_repl_menu(editor &arc.Arc[NativeLease], workspace &arc.Weak[NativeLease]) []Node
