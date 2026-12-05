@@ -1,0 +1,8 @@
+module main
+import lmstudioprovider
+fn consume(task lmstudioprovider.KeyTask) {drop_owned(task)}
+fn main() {
+ mut task:=lmstudioprovider.KeyTask{}
+ consume(task)
+ task.poll() // expected: use of moved value
+}

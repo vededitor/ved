@@ -1,0 +1,16 @@
+module main
+import lmstudioprovider
+fn consume(request lmstudioprovider.ChatCompletionRequest) {assert request.model=='local'}
+fn main() {
+ owner:=lmstudioprovider.shared_cell('retained'.clone())
+ weak:=owner.downgrade()
+ mut guard:=lmstudioprovider.read_recover(&owner)
+ assert *guard.get()=='retained'
+ guard.drop()
+ copy:=weak.upgrade() or {panic('live owner')}
+ assert copy.strong_count()==2
+ drop_owned(copy)
+ request:=lmstudioprovider.ChatCompletionRequest{model:'local'.clone()}
+ assert request.encode_json().contains('local')
+ consume(request)
+}

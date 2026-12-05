@@ -1,0 +1,8 @@
+module main
+import lmstudioprovider
+fn escape() &string {
+ owner:=lmstudioprovider.shared_cell('owned'.clone())
+ guard:=lmstudioprovider.read_recover(&owner)
+ return guard.get() // expected: cannot return a reference to local storage
+}
+fn main() {println(escape())}

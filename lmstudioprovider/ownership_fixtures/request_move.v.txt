@@ -1,0 +1,8 @@
+module main
+import lmstudioprovider
+fn consume(request lmstudioprovider.ChatCompletionRequest) {println(request.model)}
+fn main() {
+ request:=lmstudioprovider.ChatCompletionRequest{model:'local'.clone()}
+ consume(request)
+ println(request.messages.len) // expected: use of moved value
+}
