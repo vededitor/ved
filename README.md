@@ -1,8 +1,41 @@
 # Zed source files in V
 
-V translations using ownership mode for the production code in **213 of the first 400 ranked Zed Rust source files**, including **196 of the original first 200**. The [coverage ledger](docs/top400_batch1_coverage.json) records the committed primary translation for each counted source in `top400.txt`. The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
+V translations using ownership mode for the production code in **341 of the first 400 ranked Zed Rust source files**, including **196 of the original first 200**. The [coverage ledger](docs/top400_batch7_coverage.json) records the committed primary translation for each counted source in `top400.txt`. The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
 
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+
+## Seventh ten-file ownership batch within ranks 1–300
+
+This parallel batch adds `skillcreatorpage`, `gpuitaffy`, `agentcontent`,
+`editfileeval`, `dockertransport`, `editormouse`, `wasmwit`, `languageregistry`,
+`taskinventory`, and `projectsearchcore` from previously untranslated ranks
+**234, 242, 254, 255, 257, 278, 288, 290, 291, and 295**. Every selected rank is
+at most 300. Exact-source maps cover **385 production functions or required
+declarations**, **764 original comment tokens**, and **11,382 production lines**.
+
+Unmodified **V 0.5.3 7fc5ca6**
+(`7fc5ca674a0125a474fe0ad675900eb31a481c76`) passed all ten full production builds with
+`-ownership -gc none -no-skip-unused`, **191 behavior groups**, **28 intended
+ownership rejections**, **11 imported positive controls**, and the combined
+ten-module compile/link/run. Focused ASAN checks passed **158 groups across
+eight modules**, with compiler revisions and historical source fingerprints
+recorded individually. Leak detection was disabled; focused native release,
+cancellation and weak-owner expiry assertions remained active.
+
+Moves, explicit lifetimes, real Arc/Weak owners, consuming continuations and
+native Drop cleanup preserve ownership. Typed adapters define missing native
+and sibling services. Reviews and tests cover asynchronous wakeups, queue
+closure, remote cancellation, complete native paths/anchors/encodings, repeated
+mouse-hint access and layout-cache ownership. The combined build exercises the
+translated modules; a complete native editor still requires the documented
+adapters.
+
+See the [source-by-source report](docs/top400_batch7_validation.md),
+[complete receipt and fingerprints](docs/top400_batch7_validation.json),
+[completed selection](docs/top400_batch7_selection.json),
+[coverage ledger](docs/top400_batch7_coverage.json), and
+[combined example](examples/top400_batch7/main.v). Completed translations were
+pushed incrementally to `main`.
 
 ## Seventh ten-file ownership batch after rank 300
 
