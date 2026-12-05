@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import languagemodelcore
+fn escape() &string {
+ owner := languagemodelcore.shared_string('owned'.to_owned())
+ return owner.borrow()
+}
+fn main() { _ = escape() }

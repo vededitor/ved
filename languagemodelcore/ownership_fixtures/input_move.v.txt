@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `input`
+module main
+import languagemodelcore
+fn consume(input languagemodelcore.LanguageModelToolUseInput) {}
+fn main() {
+ input := languagemodelcore.tool_input_text('owned'.to_owned())
+ consume(input)
+ consume(input)
+}

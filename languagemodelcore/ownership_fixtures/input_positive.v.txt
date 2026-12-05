@@ -1,0 +1,10 @@
+module main
+import languagemodelcore
+fn consume(input languagemodelcore.LanguageModelToolUseInput) {}
+fn main() {
+ input := languagemodelcore.tool_input_text('owned'.to_owned())
+ consume(input.clone())
+ assert input.serialize() == '{"type":"text","value":"owned"}'
+ result := languagemodelcore.from_http_status('OpenAI',404,'temporarily missing'.to_owned(),none)
+ assert result.retry_delay(1)? == 5
+}
