@@ -16,6 +16,7 @@ pub:
 fn (mut resource NativeResource) drop() {
  resource.release(resource.id)
  resource.releases.add(1)
+ resource.releases.drop()
 }
 
 pub struct Entity implements IClone {

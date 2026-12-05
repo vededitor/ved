@@ -14,7 +14,7 @@ pub:
  release fn (u64) @[required]
  releases arc.Atomic[int] @[required]
 }
-fn (mut lease NativeLease) drop() { lease.release(lease.id); lease.releases.add(1) }
+fn (mut lease NativeLease) drop() { lease.release(lease.id); lease.releases.add(1); lease.releases.drop() }
 pub struct Entity implements IClone {
  owner arc.Arc[NativeLease] @[required]
 }

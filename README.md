@@ -4,6 +4,14 @@ V translations using ownership mode for the production code in **213 of the firs
 
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
 
+## Fifth ten-file ownership batch after rank 300
+
+This parallel batch adds `manageprofiles`, `threaditem`, `cloudprovider`, `divinspector`, `quickactionbar`, `prettierstore`, `threadsearchbar`, `predictionsetup`, `memoryview`, and `activityindicator` from ten previously untranslated sources at ranks **317, 329, 336, 338, 355, 361, 389, 392, 396, and 398**. Ranks 1–300 were excluded. The complete maps cover **224 production functions and 90 original comment tokens**, spanning **9,203 source lines** in the covered production sections.
+
+The collective gate passed with unmodified **V 0.5.2 ea59386** and `-ownership -nocache -b c -cc gcc -gc none -no-parallel -W -no-skip-unused`: ten full production builds, **118 behavior groups** normally and under **ASan/UBSan**, **23 intended ownership rejections**, **10 imported positive controls**, and the combined ten-module executable normally and sanitized. Real Arc/Weak owners, scoped borrows, consuming builders, owned asynchronous continuations and native Drop cleanup preserve ownership. Typed adapter contracts supply the missing native dependencies.
+
+See the [source-by-source report](docs/top400_after300_batch5_validation.md), [full validation receipt and fingerprints](docs/top400_after300_batch5_validation.json), [selection manifest](docs/top400_after300_batch5_selection.json), and [combined example](examples/top400_after300_batch5/main.v). The report records the compiler workarounds and native-integration limits, including disabled process-wide leak scanning and separate exact-release tests.
+
 ## Ten top400 ownership translations, all within ranks 1–300
 
 This parallel batch adds `editorgitblame`, `agentdb`, `editorrunnables`, `rpcpeer`, `agentsandbox`, `prettiercore`, `iostextinput`, `reploutputs`, `openrouterprovider`, and `languagemodelcore` from ten previously untranslated primary sources. All selected ranks are at most 300 (actual range 249–296). The complete source maps cover **319 production functions or required declarations and 487 exact source comment tokens**. Completed modules were pushed incrementally to `main`.
