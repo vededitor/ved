@@ -4,6 +4,16 @@ V translations using ownership mode for the production code in **213 of the firs
 
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
 
+## Sixth ten-file ownership batch within ranks 1–300
+
+This parallel batch adds `editormovement`, `opencodeprovider`, `lsplocations`, `agentuiinit`, `linuxsandboxpolicy`, `agentthreadimport`, `xaisubscribed`, `googleaiclient`, `utilcore`, and `projectsemantics` from ten previously untranslated primary sources at ranks **225–286**. Every rank is at most 300. The complete maps cover **381 production functions or required declarations and 631 exact source comment tokens**, including all production suffixes after inline tests.
+
+Unmodified **V 0.5.2 1bb7dc1** (`1bb7dc1e0159a18ec032dca0f11efe6f75504382`) passed all ten complete `-ownership -gc none -no-skip-unused` production builds, **163 behavior groups**, **22 intended ownership rejections**, **10 imported positive controls**, and a combined executable linking every production declaration. Targeted AddressSanitizer runs passed **153 behavior groups across 9 modules** with leak detection disabled and native lifetime counters enabled.
+
+Moves, explicit lifetimes, real Arc/Weak ownership, consuming asynchronous work and native Drop cleanup preserve ownership. Review verifies background-producer permit ownership, request metadata retention, timer wakes, borrowed-row escape rejection and exact native release. Required typed adapters define missing services. The report records the current compiler's mutable-iterator escape limitation and the remaining native integration work.
+
+See the [source-by-source report](docs/top400_batch6_validation.md), [complete execution receipt and fingerprints](docs/top400_batch6_validation.json), [completed selection](docs/top400_batch6_selection.json), and [combined example](examples/top400_batch6/main.v). Completed ports were pushed incrementally to `main`. Reproduce with `V_COMPILER=$PWD/build/toolchain/v/v python3 scripts/validate_top400_batch6.py --require-complete --jobs 3` after refreshing the compiler through `scripts/update_v.sh`.
+
 ## Fifth ten-file ownership batch after rank 300
 
 This parallel batch adds `manageprofiles`, `threaditem`, `cloudprovider`, `divinspector`, `quickactionbar`, `prettierstore`, `threadsearchbar`, `predictionsetup`, `memoryview`, and `activityindicator` from ten previously untranslated sources at ranks **317, 329, 336, 338, 355, 361, 389, 392, 396, and 398**. Ranks 1–300 were excluded. The complete maps cover **224 production functions and 90 original comment tokens**, spanning **9,203 source lines** in the covered production sections.
