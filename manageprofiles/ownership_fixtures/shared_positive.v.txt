@@ -1,0 +1,15 @@
+module main
+import manageprofiles
+fn retained() manageprofiles.ProfileId {
+	id := manageprofiles.profile_id('custom'.to_owned())
+	other := id.clone()
+	edit := manageprofiles.SettingsEdit{kind: .delete_profile, profile_id: id}
+	assert edit.profile_id.text() == 'custom'
+	return other
+}
+fn main() {
+	id := retained()
+	text := id.borrowed_text()
+	assert *text == 'custom'
+	assert id.text() == 'custom'
+}

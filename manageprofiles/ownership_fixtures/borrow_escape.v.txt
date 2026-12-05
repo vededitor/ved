@@ -1,0 +1,7 @@
+module main
+import manageprofiles
+fn leak() &string {
+	id := manageprofiles.profile_id('custom'.to_owned())
+	return id.borrowed_text() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak()) }

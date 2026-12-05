@@ -1,0 +1,213 @@
+{
+  "module": "manageprofiles",
+  "rank": 317,
+  "source_path": "crates/agent_ui/src/agent_configuration/manage_profiles_modal.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "908e8fc740349de6b2ef22edfefb9e9ba5aea801",
+  "production_ranges": [
+    [
+      1,
+      1076
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "choose_profile",
+      "rust_owner": "impl Mode",
+      "source_line": 47,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "choose_profile_mode"
+      ]
+    },
+    {
+      "rust": "register",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 118,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "register",
+        "handle_registered_action"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 145,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "new_modal",
+        "settings_changed"
+      ]
+    },
+    {
+      "rust": "choose_profile",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 174,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "choose_profile"
+      ]
+    },
+    {
+      "rust": "new_profile",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 179,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "new_profile"
+      ]
+    },
+    {
+      "rust": "view_profile",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 197,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "view_profile"
+      ]
+    },
+    {
+      "rust": "configure_default_model",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 215,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "configure_default_model",
+        "selected_model",
+        "select_model",
+        "toggled_favorite",
+        "picker_dismissed"
+      ]
+    },
+    {
+      "rust": "configure_mcp_tools",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 314,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "configure_mcp_tools"
+      ]
+    },
+    {
+      "rust": "configure_builtin_tools",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 355,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "configure_builtin_tools"
+      ]
+    },
+    {
+      "rust": "confirm",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 412,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "confirm"
+      ]
+    },
+    {
+      "rust": "delete_profile",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 436,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "delete_profile"
+      ],
+      "additional_targets": [
+        {
+          "file": "manageprofiles/types.v",
+          "symbols": [
+            "SettingsEdit.apply"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "cancel",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 474,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "cancel"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for ManageProfilesModal",
+      "source_line": 503,
+      "file": "manageprofiles/modal.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "rust": "render_profile",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 518,
+      "file": "manageprofiles/render.v",
+      "symbols": [
+        "render_profile"
+      ]
+    },
+    {
+      "rust": "render_choose_profile",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 566,
+      "file": "manageprofiles/render.v",
+      "symbols": [
+        "render_choose_profile"
+      ]
+    },
+    {
+      "rust": "render_new_profile",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 643,
+      "file": "manageprofiles/render.v",
+      "symbols": [
+        "render_new_profile"
+      ]
+    },
+    {
+      "rust": "render_view_profile",
+      "rust_owner": "impl ManageProfilesModal",
+      "source_line": 676,
+      "file": "manageprofiles/render.v",
+      "symbols": [
+        "render_view_profile"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for ManageProfilesModal",
+      "source_line": 950,
+      "file": "manageprofiles/render.v",
+      "symbols": [
+        "render"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 154,
+      "text": "// Keep this modal in sync with settings changes (including profile deletion)."
+    },
+    {
+      "source_line": 291,
+      "text": "// Do not use popover styles for the model picker"
+    },
+    {
+      "source_line": 379,
+      "text": "// Don't offer tools the agent can't actually use: tools gated"
+    },
+    {
+      "source_line": 380,
+      "text": "// behind an inactive feature flag are silently dropped before"
+    },
+    {
+      "source_line": 381,
+      "text": "// they reach the model (#56778)."
+    }
+  ]
+}

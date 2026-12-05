@@ -1,0 +1,8 @@
+module main
+import manageprofiles
+fn main() {
+	id := manageprofiles.profile_id('custom'.to_owned())
+	edit := manageprofiles.SettingsEdit{kind: .delete_profile, profile_id: id}
+	println(edit.kind)
+	println(id.text()) // expected: use of moved value
+}
