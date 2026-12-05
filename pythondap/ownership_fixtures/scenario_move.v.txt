@@ -1,0 +1,8 @@
+module main
+import pythondap
+fn main() {
+ adapter:=pythondap.new_adapter()
+ scenario:=pythondap.ZedDebugConfig{label:'owned'.to_owned(),request:pythondap.AttachRequest{process_id:1}}
+ _=adapter.config_from_zed_format(scenario)
+ println(scenario.label) // expected: use of moved value
+}

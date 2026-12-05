@@ -1,0 +1,10 @@
+module main
+import pythondap
+struct Release implements Drop {}
+fn (mut _ Release) release(_ u64) {}
+fn (mut _ Release) drop() {}
+fn escape() &pythondap.NativeHandle {
+ owner:=pythondap.native_handle(1,Release{})
+ return owner.get() // expected: cannot return a reference to local storage
+}
+fn main(){_=escape()}

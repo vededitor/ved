@@ -1,0 +1,194 @@
+{
+  "rank": 304,
+  "module": "pythondap",
+  "source_path": "crates/dap_adapters/src/python.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "5daeb0f9cb42dac2a1922c50161271f7663873d6",
+  "production_ranges": [
+    [
+      1,
+      989
+    ]
+  ],
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 37,
+      "rust": "handle_envs",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "handle_envs"
+      ]
+    },
+    {
+      "source_line": 105,
+      "rust": "generate_debugpy_arguments",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "generate_debugpy_arguments"
+      ]
+    },
+    {
+      "source_line": 150,
+      "rust": "request_args",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "request_args"
+      ]
+    },
+    {
+      "source_line": 180,
+      "rust": "fetch_wheel",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "fetch_wheel"
+      ]
+    },
+    {
+      "source_line": 226,
+      "rust": "maybe_fetch_new_wheel",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "maybe_fetch_new_wheel"
+      ]
+    },
+    {
+      "source_line": 285,
+      "rust": "fetch_debugpy_whl",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "fetch_debugpy_whl"
+      ]
+    },
+    {
+      "source_line": 318,
+      "rust": "base_venv_path",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "base_venv_path"
+      ]
+    },
+    {
+      "source_line": 376,
+      "rust": "system_python_name",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "system_python_name"
+      ]
+    },
+    {
+      "source_line": 404,
+      "rust": "get_installed_binary",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "get_installed_binary"
+      ]
+    },
+    {
+      "source_line": 500,
+      "rust": "name",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "source_line": 504,
+      "rust": "adapter_language_name",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "adapter_language_name"
+      ]
+    },
+    {
+      "source_line": 508,
+      "rust": "config_from_zed_format",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "config_from_zed_format"
+      ]
+    },
+    {
+      "source_line": 548,
+      "rust": "dap_schema",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "dap_schema"
+      ]
+    },
+    {
+      "source_line": 881,
+      "rust": "get_binary",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "get_binary"
+      ]
+    },
+    {
+      "source_line": 980,
+      "rust": "label_for_child_session",
+      "file": "pythondap/python.v",
+      "symbols": [
+        "label_for_child_session"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 37,
+      "text": "// debugpy doesn't support envFile natively, so we intercept it and convert to an env object"
+    },
+    {
+      "source_line": 82,
+      "text": "// Explicit `env` values take precedence over envFile values"
+    },
+    {
+      "source_line": 93,
+      "text": "// remove envFile now that it's been handled"
+    },
+    {
+      "source_line": 159,
+      "text": "// Use built-in Zed terminal if user did not explicitly provide a setting for console."
+    },
+    {
+      "source_line": 384,
+      "text": "// Try to detect situations where `python3` exists but is not a real Python interpreter."
+    },
+    {
+      "source_line": 385,
+      "text": "// Notably, on fresh Windows installs, `python3` is a shim that opens the Microsoft Store app"
+    },
+    {
+      "source_line": 386,
+      "text": "// when run with no arguments, and just fails otherwise."
+    },
+    {
+      "source_line": 922,
+      "text": "// While Debugpy's wiki saids absolute paths are required, but it actually supports relative paths when cwd is passed in."
+    },
+    {
+      "source_line": 923,
+      "text": "// (Which should always be the case because Zed defaults to the cwd worktree root)"
+    },
+    {
+      "source_line": 924,
+      "text": "// So we want to check that these relative paths find toolchains as well. Otherwise, they won't be checked"
+    },
+    {
+      "source_line": 925,
+      "text": "// because the strip prefix in the iteration above will return an error"
+    }
+  ],
+  "ownership": {
+    "caches": "Actual Arc owners wrap distinct mutex-protected once-initialized path/error cells. Returned paths are retained Arc owners. Scenario conversion consumes its input; borrowed task configuration is independently cloned.",
+    "native": "HTTP bodies own required native release contexts; caller-provided Host supplies real completion and failure. Native scheduling must call blocking completion adapters on a background executor."
+  },
+  "validation": {
+    "status": "covered_by_batch_gate",
+    "report": "docs/top400_after300_batch4_validation.json",
+    "compiler_revision": "03b6396996becea6f8a2d9fbce698aa978dcd54c",
+    "behavior_groups": 11,
+    "negative_fixtures": 2,
+    "positive_fixtures": 1
+  }
+}

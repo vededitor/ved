@@ -1,0 +1,57 @@
+{
+  "source_revision": "03b6396996becea6f8a2d9fbce698aa978dcd54c",
+  "version": "V 0.5.2 03b6396",
+  "regular_executable": "/workspace/scratch/d7e5c8731f45/zed-v/build/toolchain/v/v",
+  "regular_executable_sha256": "eeaf50817c234adcd39f8a185d2e8e70d13a396ca7edf4af202c18c4682f8350",
+  "ownership_executable": "/workspace/scratch/d7e5c8731f45/zed-v/build/toolchain/v/v_ownership",
+  "ownership_executable_sha256": "eae1a5830d8af183604d431aa13eb4e68af771c563229cf8543486138e02e00e",
+  "ownership_guide_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190",
+  "tracked_source_changes": "",
+  "ownership_bootstrap": "TMPDIR=$PWD/build/tmp/batch4_toolchain build/toolchain/v/v -nocache -no-parallel -cc gcc -gc none -d ownership -o build/toolchain/v/v_ownership build/toolchain/v/vlib/v/v.v",
+  "version_note": "The raw vlib/v/v.v ownership executable does not accept -version; the regular driver supplies the version, while both actual executable SHA256 hashes and the exact source checkout revision are recorded.",
+  "fixtures": [
+    {
+      "name": "positive",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "passed": true,
+      "checks": [
+        "explicit lifetime borrow",
+        "owning aggregate consumption",
+        "Arc identity and counts",
+        "Weak fails after last strong owner released"
+      ],
+      "source": "/workspace/scratch/d7e5c8731f45/zed-v/build/tmp/batch4_toolchain/positive.v",
+      "log": "/workspace/scratch/d7e5c8731f45/zed-v/build/tmp/batch4_toolchain/positive.log"
+    },
+    {
+      "name": "negative_move",
+      "compile_exit": 1,
+      "expected": "use of moved value",
+      "passed": true,
+      "source": "/workspace/scratch/d7e5c8731f45/zed-v/build/tmp/batch4_toolchain/negative_move.v",
+      "log": "/workspace/scratch/d7e5c8731f45/zed-v/build/tmp/batch4_toolchain/negative_move.log",
+      "diagnostic": "build/tmp/batch4_toolchain/negative_move.v:9:10: error: use of moved value: `packet.text`; move occurs because `packet.text` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value\n    7 |  packet := Packet{text: 'owned'.to_owned()}\n    8 |  assert consume(packet) == 5\n    9 |  println(packet.text) // expected: use of moved value\n      |          ~~~~~~~~~~~\n   10 | }\n"
+    },
+    {
+      "name": "negative_arc_escape",
+      "compile_exit": 1,
+      "expected": "cannot return a reference to local storage",
+      "passed": true,
+      "source": "/workspace/scratch/d7e5c8731f45/zed-v/build/tmp/batch4_toolchain/negative_arc_escape.v",
+      "log": "/workspace/scratch/d7e5c8731f45/zed-v/build/tmp/batch4_toolchain/negative_arc_escape.log",
+      "diagnostic": "build/tmp/batch4_toolchain/negative_arc_escape.v:8:9: error: cannot return a reference to local storage `owner`\n    6 | fn escape() &Packet {\n    7 |  owner := arc.new(Packet{text: 'owned'.to_owned()})\n    8 |  return owner.get() // expected: cannot return a reference to local storage\n      |         ~~~~~~~~~~~\n    9 | }\n   10 | fn main() {\n"
+    },
+    {
+      "name": "negative_escape",
+      "compile_exit": 0,
+      "passed": false,
+      "status": "accepted_compiler_gap",
+      "expected": "cannot return a reference to local storage",
+      "note": "Plain local aggregate field address escapes accepted, whereas Arc.get borrow escape is rejected. No compiler change or downgrade applied.",
+      "source": "/workspace/scratch/d7e5c8731f45/zed-v/build/tmp/batch4_toolchain/negative_escape.v",
+      "log": "/workspace/scratch/d7e5c8731f45/zed-v/build/tmp/batch4_toolchain/negative_escape.log",
+      "diagnostic": ""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+module main
+import pythondap
+struct Release implements Drop {}
+fn (mut _ Release) release(_ u64) {}
+fn (mut _ Release) drop() {}
+fn main(){
+ mut owner:=pythondap.native_handle(1,Release{})
+ weak:=owner.downgrade()
+ mut retained:=owner.clone()
+ owner.drop()
+ assert retained.get().id==1
+ retained.drop()
+ assert weak.upgrade()==none
+}
