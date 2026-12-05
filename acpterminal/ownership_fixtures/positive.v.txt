@@ -1,0 +1,13 @@
+module main
+import acpterminal
+fn release(id u64) { assert id == 17 }
+fn main() {
+ owner := acpterminal.entity(17, release)
+ copy := owner.clone()
+ assert copy.id() == owner.id()
+ output := acpterminal.new_process_output('kept'.to_owned(), false)
+ view := output.text()
+ assert *view.value() == 'kept'
+ status := acpterminal.TerminalExitStatus{exit_code: i64(7)}
+ assert status.exit_code or {0} == 7
+}

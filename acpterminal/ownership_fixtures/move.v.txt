@@ -1,0 +1,8 @@
+module main
+import acpterminal
+fn consume(value acpterminal.PreparedCommand) { assert value.program.len > 0 }
+fn main() {
+ value := acpterminal.PreparedCommand{program: 'owned'.to_owned()}
+ consume(value)
+ println(value.program) // expected: use of moved value: `value.program`
+}

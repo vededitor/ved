@@ -1,0 +1,18 @@
+module main
+import gpuientitymap
+fn main() {
+	mut entities := gpuientitymap.new_entity_map()
+	mut entity := entities.insert(entities.reserve[string](), 'value'.clone())
+	mut clone := entity.clone()
+	weak := entity.downgrade()
+	assert *entity.read(&entities) == 'value'
+	lease := entities.lease(&clone)
+	assert *lease.get() == 'value'
+	entities.end_lease(lease)
+	entity.release()
+	assert weak.is_upgradable()
+	clone.release()
+	assert !weak.is_upgradable()
+	assert entities.take_dropped().len == 1
+	weak.assert_released()
+}

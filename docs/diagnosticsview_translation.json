@@ -1,0 +1,577 @@
+{
+  "module": "diagnosticsview",
+  "rank": 330,
+  "status": "implemented_pending_validation",
+  "source_path": "crates/diagnostics/src/diagnostics.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "0ba90fe89698506a444f43c648ec9f45ed51dfaa",
+  "production_ranges": [
+    [
+      1,
+      1157
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 69,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for ProjectDiagnosticsEditor",
+      "source_line": 97,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "DiagnosticsView.render"
+      ],
+      "additional_targets": [
+        {
+          "file": "diagnosticsview/view.v",
+          "symbols": [
+            "DiagnosticsView.warning_button_clicked"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "register",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 160,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "register"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 168,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "new_view"
+      ],
+      "additional_targets": [
+        {
+          "file": "diagnosticsview/view.v",
+          "symbols": [
+            "DiagnosticsView.project_event",
+            "DiagnosticsView.editor_event",
+            "DiagnosticsView.warnings_changed"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "close_diagnosticless_buffers",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 296,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "DiagnosticsView.close_diagnosticless_buffers"
+      ]
+    },
+    {
+      "rust": "update_stale_excerpts",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 341,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "DiagnosticsView.update_stale_excerpts"
+      ],
+      "additional_targets": [
+        {
+          "file": "diagnosticsview/tasks.v",
+          "symbols": [
+            "Work.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "deploy",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 386,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "deploy"
+      ]
+    },
+    {
+      "rust": "toggle_warnings",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 419,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "DiagnosticsView.toggle_warnings"
+      ]
+    },
+    {
+      "rust": "toggle_diagnostics_refresh",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 423,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "DiagnosticsView.toggle_diagnostics_refresh"
+      ]
+    },
+    {
+      "rust": "focus_in",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 437,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "DiagnosticsView.focus_in"
+      ]
+    },
+    {
+      "rust": "focus_out",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 443,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "DiagnosticsView.focus_out"
+      ]
+    },
+    {
+      "rust": "refresh",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 450,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "DiagnosticsView.refresh"
+      ]
+    },
+    {
+      "rust": "diagnostics_are_unchanged",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 471,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "DiagnosticsView.diagnostics_are_unchanged"
+      ]
+    },
+    {
+      "rust": "update_excerpts",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 491,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "DiagnosticsView.update_excerpts"
+      ],
+      "additional_targets": [
+        {
+          "file": "diagnosticsview/tasks.v",
+          "symbols": [
+            "Work.prepare",
+            "Work.poll",
+            "Work.apply"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "update_diagnostic_summary",
+      "rust_owner": "impl ProjectDiagnosticsEditor",
+      "source_line": 720,
+      "file": "diagnosticsview/view.v",
+      "symbols": [
+        "DiagnosticsView.update_diagnostic_summary"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for ProjectDiagnosticsEditor",
+      "source_line": 727,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.focus_handle"
+      ]
+    },
+    {
+      "rust": "to_item_events",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 735,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "to_item_events"
+      ]
+    },
+    {
+      "rust": "deactivated",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 739,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.deactivated"
+      ]
+    },
+    {
+      "rust": "navigate",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 744,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.navigate"
+      ]
+    },
+    {
+      "rust": "tab_tooltip_text",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 754,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.tab_tooltip_text"
+      ]
+    },
+    {
+      "rust": "tab_content_text",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 758,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.tab_content_text"
+      ]
+    },
+    {
+      "rust": "tab_content",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 762,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.tab_content"
+      ]
+    },
+    {
+      "rust": "telemetry_event_text",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 801,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.telemetry_event_text"
+      ]
+    },
+    {
+      "rust": "for_each_project_item",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 805,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.for_each_project_item"
+      ]
+    },
+    {
+      "rust": "active_project_path",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 813,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.active_project_path"
+      ]
+    },
+    {
+      "rust": "set_nav_history",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 817,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.set_nav_history"
+      ]
+    },
+    {
+      "rust": "can_split",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 828,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.can_split"
+      ]
+    },
+    {
+      "rust": "clone_on_split",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 832,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.clone_on_split"
+      ]
+    },
+    {
+      "rust": "is_dirty",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 852,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.is_dirty"
+      ]
+    },
+    {
+      "rust": "has_deleted_file",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 856,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.has_deleted_file"
+      ]
+    },
+    {
+      "rust": "has_conflict",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 860,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.has_conflict"
+      ]
+    },
+    {
+      "rust": "can_save",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 864,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.can_save"
+      ]
+    },
+    {
+      "rust": "save",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 868,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.save"
+      ]
+    },
+    {
+      "rust": "save_as",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 878,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.save_as"
+      ]
+    },
+    {
+      "rust": "reload",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 888,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.reload"
+      ]
+    },
+    {
+      "rust": "act_as_type",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 897,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.act_as_type"
+      ]
+    },
+    {
+      "rust": "as_searchable",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 912,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.as_searchable"
+      ]
+    },
+    {
+      "rust": "added_to_workspace",
+      "rust_owner": "impl Item for ProjectDiagnosticsEditor",
+      "source_line": 916,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "DiagnosticsView.added_to_workspace"
+      ]
+    },
+    {
+      "rust": "include_warnings",
+      "rust_owner": "impl DiagnosticsToolbarEditor for WeakEntity<ProjectDiagnosticsEditor>",
+      "source_line": 929,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "Toolbar.include_warnings"
+      ]
+    },
+    {
+      "rust": "is_updating",
+      "rust_owner": "impl DiagnosticsToolbarEditor for WeakEntity<ProjectDiagnosticsEditor>",
+      "source_line": 936,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "Toolbar.is_updating"
+      ]
+    },
+    {
+      "rust": "stop_updating",
+      "rust_owner": "impl DiagnosticsToolbarEditor for WeakEntity<ProjectDiagnosticsEditor>",
+      "source_line": 949,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "Toolbar.stop_updating"
+      ]
+    },
+    {
+      "rust": "refresh_diagnostics",
+      "rust_owner": "impl DiagnosticsToolbarEditor for WeakEntity<ProjectDiagnosticsEditor>",
+      "source_line": 956,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "Toolbar.refresh_diagnostics"
+      ]
+    },
+    {
+      "rust": "toggle_warnings",
+      "rust_owner": "impl DiagnosticsToolbarEditor for WeakEntity<ProjectDiagnosticsEditor>",
+      "source_line": 962,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "Toolbar.toggle_warnings"
+      ]
+    },
+    {
+      "rust": "get_diagnostics_for_buffer",
+      "rust_owner": "impl DiagnosticsToolbarEditor for WeakEntity<ProjectDiagnosticsEditor>",
+      "source_line": 968,
+      "file": "diagnosticsview/items.v",
+      "symbols": [
+        "Toolbar.get_diagnostics_for_buffer"
+      ]
+    },
+    {
+      "rust": "context_range_for_entry",
+      "rust_owner": "free",
+      "source_line": 985,
+      "file": "diagnosticsview/context.v",
+      "symbols": [
+        "context_range_for_entry"
+      ],
+      "additional_targets": [
+        {
+          "file": "diagnosticsview/context.v",
+          "symbols": [
+            "ContextTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "heuristic_syntactic_expand",
+      "rust_owner": "free",
+      "source_line": 1015,
+      "file": "diagnosticsview/context.v",
+      "symbols": [
+        "heuristic_syntactic_expand"
+      ],
+      "additional_targets": [
+        {
+          "file": "diagnosticsview/context.v",
+          "symbols": [
+            "ExpansionTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "is_line_blank_or_indented_less",
+      "rust_owner": "free",
+      "source_line": 1149,
+      "file": "diagnosticsview/context.v",
+      "symbols": [
+        "is_line_blank_or_indented_less"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 56,
+      "text": "/// Opens the project diagnostics view."
+    },
+    {
+      "source_line": 58,
+      "text": "/// Toggles the display of warning-level diagnostics."
+    },
+    {
+      "source_line": 60,
+      "text": "/// Toggles automatic refresh of diagnostics."
+    },
+    {
+      "source_line": 296,
+      "text": "/// Closes all excerpts of buffers that:"
+    },
+    {
+      "source_line": 297,
+      "text": "///  - have no diagnostics anymore"
+    },
+    {
+      "source_line": 298,
+      "text": "///  - are saved (not dirty)"
+    },
+    {
+      "source_line": 299,
+      "text": "///  - and, if `retain_selections` is true, do not have selections within them"
+    },
+    {
+      "source_line": 450,
+      "text": "/// Clears all diagnostics in this view, and refetches them from the project."
+    },
+    {
+      "source_line": 638,
+      "text": "// TODO(cole): maybe should use the nonshrinking API?"
+    },
+    {
+      "source_line": 1015,
+      "text": "/// Expands the input range using syntax information from TreeSitter. This expansion will be limited"
+    },
+    {
+      "source_line": 1016,
+      "text": "/// to the specified `max_row_count`."
+    },
+    {
+      "source_line": 1017,
+      "text": "///"
+    },
+    {
+      "source_line": 1018,
+      "text": "/// If there is a containing outline item that is less than `max_row_count`, it will be returned."
+    },
+    {
+      "source_line": 1019,
+      "text": "/// Otherwise fairly arbitrary heuristics are applied to attempt to return a logical block of code."
+    },
+    {
+      "source_line": 1034,
+      "text": "// If the outline node contains the diagnostic and is small enough, just use that."
+    },
+    {
+      "source_line": 1037,
+      "text": "// Remove blank lines from start and end"
+    },
+    {
+      "source_line": 1062,
+      "text": "// Stop if we've exceeded the row count or reached an outline node. Then, find the interval"
+    },
+    {
+      "source_line": 1063,
+      "text": "// of node children which contains the query range. For example, this allows just returning"
+    },
+    {
+      "source_line": 1064,
+      "text": "// the header of a declaration rather than the entire declaration."
+    },
+    {
+      "source_line": 1106,
+      "text": "// Expand to the nearest dedent or blank line for statements and declarations."
+    },
+    {
+      "source_line": 1137,
+      "text": "// TODO: doing this instead of walking a cursor as that doesn't work - why?"
+    }
+  ]
+}

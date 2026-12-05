@@ -1,0 +1,9 @@
+module main
+import diagnosticsview
+fn consume(value diagnosticsview.Diagnostic) { println(value.message) }
+fn main() {
+ value := diagnosticsview.Diagnostic{message: 'borrowed'}
+ borrowed := &value.message
+ consume(value) // expected: cannot move `value` because `value.message` is borrowed by `borrowed`
+ println(*borrowed)
+}

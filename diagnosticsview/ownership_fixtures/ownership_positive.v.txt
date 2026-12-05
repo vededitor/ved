@@ -1,0 +1,9 @@
+module main
+import diagnosticsview
+fn main() {
+ entry := diagnosticsview.DiagnosticEntry{diagnostic: diagnosticsview.Diagnostic{message: 'kept'}}
+ copied := entry.clone()
+ assert copied.diagnostic.message == entry.diagnostic.message
+ assert diagnosticsview.Point{row: 1}.cmp(diagnosticsview.Point{row: 2}) < 0
+ assert diagnosticsview.LineIndent{tabs: 2}.len(4) == 8
+}

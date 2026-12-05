@@ -1,0 +1,8 @@
+module main
+import gpuientitymap
+fn escape() &string {
+	mut entities := gpuientitymap.new_entity_map()
+	entity := entities.insert(entities.reserve[string](), 'value'.clone())
+	return entity.read(&entities) // expected: cannot return a reference to local storage
+}
+fn main() { println(*escape()) }

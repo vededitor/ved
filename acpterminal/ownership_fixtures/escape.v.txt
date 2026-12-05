@@ -1,0 +1,8 @@
+module main
+import acpterminal
+fn leak() &string {
+ value := acpterminal.new_process_output('local'.to_owned(), false)
+ view := value.text()
+ return view.value() // expected: cannot return a reference to local storage
+}
+fn main() { println(*leak()) }

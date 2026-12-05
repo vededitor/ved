@@ -1,0 +1,1689 @@
+{
+  "module": "gpuientitymap",
+  "rank": 315,
+  "source_path": "crates/gpui/src/app/entity_map.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "93e5be0bfa34bca96e73a21005c7339f1396daaa",
+  "production_ranges": [
+    [
+      1,
+      1294
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from",
+      "rust_owner": "impl From<u64> for EntityId",
+      "source_line": 34,
+      "file": "gpuientitymap/types.v",
+      "symbols": [
+        "entity_id_from_u64"
+      ]
+    },
+    {
+      "rust": "as_non_zero_u64",
+      "rust_owner": "impl EntityId",
+      "source_line": 40,
+      "file": "gpuientitymap/types.v",
+      "symbols": [
+        "EntityId.as_non_zero_u64"
+      ]
+    },
+    {
+      "rust": "as_u64",
+      "rust_owner": "impl EntityId",
+      "source_line": 45,
+      "file": "gpuientitymap/types.v",
+      "symbols": [
+        "EntityId.as_u64"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for EntityId",
+      "source_line": 52,
+      "file": "gpuientitymap/types.v",
+      "symbols": [
+        "EntityId.str"
+      ]
+    },
+    {
+      "rust": "innermost",
+      "rust_owner": "impl AccessedEntities",
+      "source_line": 80,
+      "file": "gpuientitymap/types.v",
+      "symbols": [
+        "AccessedEntities.innermost"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl EntityMap",
+      "source_line": 98,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "new_entity_map"
+      ]
+    },
+    {
+      "rust": "ref_counts_drop_handle",
+      "rust_owner": "impl EntityMap",
+      "source_line": 118,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.ref_counts_drop_handle"
+      ]
+    },
+    {
+      "rust": "leak_detector_snapshot",
+      "rust_owner": "impl EntityMap",
+      "source_line": 128,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.leak_detector_snapshot"
+      ]
+    },
+    {
+      "rust": "assert_no_new_leaks",
+      "rust_owner": "impl EntityMap",
+      "source_line": 136,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.assert_no_new_leaks"
+      ]
+    },
+    {
+      "rust": "reserve",
+      "rust_owner": "impl EntityMap",
+      "source_line": 143,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.reserve"
+      ]
+    },
+    {
+      "rust": "insert",
+      "rust_owner": "impl EntityMap",
+      "source_line": 149,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.insert"
+      ]
+    },
+    {
+      "rust": "lease",
+      "rust_owner": "impl EntityMap",
+      "source_line": 166,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.lease"
+      ]
+    },
+    {
+      "rust": "end_lease",
+      "rust_owner": "impl EntityMap",
+      "source_line": 174,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.end_lease"
+      ]
+    },
+    {
+      "rust": "read",
+      "rust_owner": "impl EntityMap",
+      "source_line": 180,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.read"
+      ]
+    },
+    {
+      "rust": "lease_erased",
+      "rust_owner": "impl EntityMap",
+      "source_line": 188,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.lease_erased"
+      ]
+    },
+    {
+      "rust": "end_lease_erased",
+      "rust_owner": "impl EntityMap",
+      "source_line": 197,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.end_lease_erased"
+      ]
+    },
+    {
+      "rust": "assert_valid_context",
+      "rust_owner": "impl EntityMap",
+      "source_line": 201,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.assert_valid_context"
+      ]
+    },
+    {
+      "rust": "extend_accessed",
+      "rust_owner": "impl EntityMap",
+      "source_line": 208,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.extend_accessed"
+      ]
+    },
+    {
+      "rust": "clear_accessed",
+      "rust_owner": "impl EntityMap",
+      "source_line": 221,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.clear_accessed"
+      ]
+    },
+    {
+      "rust": "push_access_scope",
+      "rust_owner": "impl EntityMap",
+      "source_line": 228,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.push_access_scope"
+      ]
+    },
+    {
+      "rust": "pop_access_scope",
+      "rust_owner": "impl EntityMap",
+      "source_line": 235,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.pop_access_scope"
+      ]
+    },
+    {
+      "rust": "take_accessed",
+      "rust_owner": "impl EntityMap",
+      "source_line": 247,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.take_accessed"
+      ]
+    },
+    {
+      "rust": "restore_accessed",
+      "rust_owner": "impl EntityMap",
+      "source_line": 258,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.restore_accessed"
+      ]
+    },
+    {
+      "rust": "take_dropped",
+      "rust_owner": "impl EntityMap",
+      "source_line": 262,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.take_dropped"
+      ]
+    },
+    {
+      "rust": "read_inner",
+      "rust_owner": "impl EntityMap",
+      "source_line": 287,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.read_inner"
+      ]
+    },
+    {
+      "rust": "lease_inner",
+      "rust_owner": "impl EntityMap",
+      "source_line": 296,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.lease_inner"
+      ]
+    },
+    {
+      "rust": "end_lease_inner",
+      "rust_owner": "impl EntityMap",
+      "source_line": 305,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "EntityMap.end_lease_inner"
+      ]
+    },
+    {
+      "rust": "double_lease_panic",
+      "rust_owner": "free",
+      "source_line": 311,
+      "file": "gpuientitymap/types.v",
+      "symbols": [
+        "double_lease_panic"
+      ]
+    },
+    {
+      "rust": "deref",
+      "rust_owner": "impl<T: 'static> core::ops::Deref for Lease<T>",
+      "source_line": 324,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "Lease.get"
+      ]
+    },
+    {
+      "rust": "deref_mut",
+      "rust_owner": "impl<T: 'static> core::ops::DerefMut for Lease<T>",
+      "source_line": 330,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "Lease.get_mut"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for LeaseInner",
+      "source_line": 336,
+      "file": "gpuientitymap/map.v",
+      "symbols": [
+        "LeaseInner.drop"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl AnyEntity",
+      "source_line": 356,
+      "file": "gpuientitymap/counts.v",
+      "symbols": [
+        "new_any_entity"
+      ]
+    },
+    {
+      "rust": "entity_id",
+      "rust_owner": "impl AnyEntity",
+      "source_line": 379,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyEntity.entity_id"
+      ]
+    },
+    {
+      "rust": "entity_type",
+      "rust_owner": "impl AnyEntity",
+      "source_line": 385,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyEntity.entity_type"
+      ]
+    },
+    {
+      "rust": "downgrade",
+      "rust_owner": "impl AnyEntity",
+      "source_line": 389,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyEntity.downgrade"
+      ]
+    },
+    {
+      "rust": "downcast",
+      "rust_owner": "impl AnyEntity",
+      "source_line": 398,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyEntity.downcast"
+      ]
+    },
+    {
+      "rust": "clone",
+      "rust_owner": "impl Clone for AnyEntity",
+      "source_line": 413,
+      "file": "gpuientitymap/counts.v",
+      "symbols": [
+        "AnyEntity.clone"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for AnyEntity",
+      "source_line": 441,
+      "file": "gpuientitymap/counts.v",
+      "symbols": [
+        "AnyEntity.drop"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl<T> From<Entity<T>> for AnyEntity",
+      "source_line": 469,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "any_entity_from"
+      ]
+    },
+    {
+      "rust": "hash",
+      "rust_owner": "impl Hash for AnyEntity",
+      "source_line": 476,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyEntity.hash"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for AnyEntity",
+      "source_line": 483,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyEntity.equals"
+      ]
+    },
+    {
+      "rust": "cmp",
+      "rust_owner": "impl Ord for AnyEntity",
+      "source_line": 492,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyEntity.cmp"
+      ]
+    },
+    {
+      "rust": "partial_cmp",
+      "rust_owner": "impl PartialOrd for AnyEntity",
+      "source_line": 499,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyEntity.partial_cmp"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for AnyEntity",
+      "source_line": 505,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyEntity.debug"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<T: 'static> Entity<T>",
+      "source_line": 526,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "new_entity"
+      ]
+    },
+    {
+      "rust": "entity_id",
+      "rust_owner": "impl<T: 'static> Entity<T>",
+      "source_line": 544,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.entity_id"
+      ]
+    },
+    {
+      "rust": "downgrade",
+      "rust_owner": "impl<T: 'static> Entity<T>",
+      "source_line": 550,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.downgrade"
+      ]
+    },
+    {
+      "rust": "into_any",
+      "rust_owner": "impl<T: 'static> Entity<T>",
+      "source_line": 559,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.into_any"
+      ]
+    },
+    {
+      "rust": "read",
+      "rust_owner": "impl<T: 'static> Entity<T>",
+      "source_line": 565,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.read"
+      ]
+    },
+    {
+      "rust": "read_with",
+      "rust_owner": "impl<T: 'static> Entity<T>",
+      "source_line": 571,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.read_with"
+      ]
+    },
+    {
+      "rust": "update",
+      "rust_owner": "impl<T: 'static> Entity<T>",
+      "source_line": 577,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.update"
+      ]
+    },
+    {
+      "rust": "as_mut",
+      "rust_owner": "impl<T: 'static> Entity<T>",
+      "source_line": 587,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.as_mut"
+      ]
+    },
+    {
+      "rust": "write",
+      "rust_owner": "impl<T: 'static> Entity<T>",
+      "source_line": 591,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.write"
+      ]
+    },
+    {
+      "rust": "update_in",
+      "rust_owner": "impl<T: 'static> Entity<T>",
+      "source_line": 603,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.update_in"
+      ]
+    },
+    {
+      "rust": "clone",
+      "rust_owner": "impl<T> Clone for Entity<T>",
+      "source_line": 614,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.clone"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl<T> std::fmt::Debug for Entity<T>",
+      "source_line": 623,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.debug"
+      ]
+    },
+    {
+      "rust": "hash",
+      "rust_owner": "impl<T> Hash for Entity<T>",
+      "source_line": 633,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.hash"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl<T> PartialEq for Entity<T>",
+      "source_line": 640,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.equals"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl<T> PartialEq<WeakEntity<T>> for Entity<T>",
+      "source_line": 649,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.equals_weak"
+      ]
+    },
+    {
+      "rust": "cmp",
+      "rust_owner": "impl<T: 'static> Ord for Entity<T>",
+      "source_line": 656,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.cmp"
+      ]
+    },
+    {
+      "rust": "partial_cmp",
+      "rust_owner": "impl<T: 'static> PartialOrd for Entity<T>",
+      "source_line": 663,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "Entity.partial_cmp"
+      ]
+    },
+    {
+      "rust": "entity_id",
+      "rust_owner": "impl AnyWeakEntity",
+      "source_line": 679,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyWeakEntity.entity_id"
+      ]
+    },
+    {
+      "rust": "is_upgradable",
+      "rust_owner": "impl AnyWeakEntity",
+      "source_line": 683,
+      "file": "gpuientitymap/counts.v",
+      "symbols": [
+        "AnyWeakEntity.is_upgradable"
+      ]
+    },
+    {
+      "rust": "upgrade",
+      "rust_owner": "impl AnyWeakEntity",
+      "source_line": 693,
+      "file": "gpuientitymap/counts.v",
+      "symbols": [
+        "AnyWeakEntity.upgrade"
+      ]
+    },
+    {
+      "rust": "assert_released",
+      "rust_owner": "impl AnyWeakEntity",
+      "source_line": 749,
+      "file": "gpuientitymap/counts.v",
+      "symbols": [
+        "AnyWeakEntity.assert_released"
+      ]
+    },
+    {
+      "rust": "new_invalid",
+      "rust_owner": "impl AnyWeakEntity",
+      "source_line": 772,
+      "file": "gpuientitymap/counts.v",
+      "symbols": [
+        "new_invalid_any_weak_entity"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for AnyWeakEntity",
+      "source_line": 798,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyWeakEntity.debug"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl<T> From<WeakEntity<T>> for AnyWeakEntity",
+      "source_line": 808,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "any_weak_entity_from"
+      ]
+    },
+    {
+      "rust": "hash",
+      "rust_owner": "impl Hash for AnyWeakEntity",
+      "source_line": 815,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyWeakEntity.hash"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for AnyWeakEntity",
+      "source_line": 822,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyWeakEntity.equals"
+      ]
+    },
+    {
+      "rust": "cmp",
+      "rust_owner": "impl Ord for AnyWeakEntity",
+      "source_line": 831,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyWeakEntity.cmp"
+      ]
+    },
+    {
+      "rust": "partial_cmp",
+      "rust_owner": "impl PartialOrd for AnyWeakEntity",
+      "source_line": 838,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "AnyWeakEntity.partial_cmp"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl<T> std::fmt::Debug for WeakEntity<T>",
+      "source_line": 853,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "WeakEntity.debug"
+      ]
+    },
+    {
+      "rust": "clone",
+      "rust_owner": "impl<T> Clone for WeakEntity<T>",
+      "source_line": 862,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "WeakEntity.clone"
+      ]
+    },
+    {
+      "rust": "upgrade",
+      "rust_owner": "impl<T: 'static> WeakEntity<T>",
+      "source_line": 871,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "WeakEntity.upgrade"
+      ]
+    },
+    {
+      "rust": "update",
+      "rust_owner": "impl<T: 'static> WeakEntity<T>",
+      "source_line": 883,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "WeakEntity.update"
+      ]
+    },
+    {
+      "rust": "update_in",
+      "rust_owner": "impl<T: 'static> WeakEntity<T>",
+      "source_line": 899,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "WeakEntity.update_in"
+      ]
+    },
+    {
+      "rust": "read_with",
+      "rust_owner": "impl<T: 'static> WeakEntity<T>",
+      "source_line": 918,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "WeakEntity.read_with"
+      ]
+    },
+    {
+      "rust": "new_invalid",
+      "rust_owner": "impl<T: 'static> WeakEntity<T>",
+      "source_line": 928,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "new_invalid_weak_entity"
+      ]
+    },
+    {
+      "rust": "hash",
+      "rust_owner": "impl<T> Hash for WeakEntity<T>",
+      "source_line": 938,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "WeakEntity.hash"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl<T> PartialEq for WeakEntity<T>",
+      "source_line": 945,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "WeakEntity.equals"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl<T> PartialEq<Entity<T>> for WeakEntity<T>",
+      "source_line": 954,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "WeakEntity.equals_strong"
+      ]
+    },
+    {
+      "rust": "cmp",
+      "rust_owner": "impl<T: 'static> Ord for WeakEntity<T>",
+      "source_line": 961,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "WeakEntity.cmp"
+      ]
+    },
+    {
+      "rust": "partial_cmp",
+      "rust_owner": "impl<T: 'static> PartialOrd for WeakEntity<T>",
+      "source_line": 968,
+      "file": "gpuientitymap/handles.v",
+      "symbols": [
+        "WeakEntity.partial_cmp"
+      ]
+    },
+    {
+      "rust": "handle_created",
+      "rust_owner": "impl LeakDetector",
+      "source_line": 1072,
+      "file": "gpuientitymap/leaks.v",
+      "symbols": [
+        "LeakDetector.handle_created"
+      ]
+    },
+    {
+      "rust": "handle_released",
+      "rust_owner": "impl LeakDetector",
+      "source_line": 1093,
+      "file": "gpuientitymap/leaks.v",
+      "symbols": [
+        "LeakDetector.handle_released"
+      ]
+    },
+    {
+      "rust": "assert_released",
+      "rust_owner": "impl LeakDetector",
+      "source_line": 1108,
+      "file": "gpuientitymap/leaks.v",
+      "symbols": [
+        "LeakDetector.assert_released"
+      ]
+    },
+    {
+      "rust": "snapshot",
+      "rust_owner": "impl LeakDetector",
+      "source_line": 1137,
+      "file": "gpuientitymap/leaks.v",
+      "symbols": [
+        "LeakDetector.snapshot"
+      ]
+    },
+    {
+      "rust": "assert_no_new_leaks",
+      "rust_owner": "impl LeakDetector",
+      "source_line": 1148,
+      "file": "gpuientitymap/leaks.v",
+      "symbols": [
+        "LeakDetector.assert_no_new_leaks"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for LeakDetector",
+      "source_line": 1197,
+      "file": "gpuientitymap/leaks.v",
+      "symbols": [
+        "LeakDetector.check_drop"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Debug for BacktraceFormatter",
+      "source_line": 1235,
+      "file": "gpuientitymap/leaks.v",
+      "symbols": [
+        "format_backtrace"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 29,
+      "text": "/// A unique identifier for a entity across the application."
+    },
+    {
+      "source_line": 40,
+      "text": "/// Converts this entity id to a [NonZeroU64]"
+    },
+    {
+      "source_line": 45,
+      "text": "/// Converts this entity id to a [u64]"
+    },
+    {
+      "source_line": 63,
+      "text": "/// The entities accessed during the current draw. An access is recorded only"
+    },
+    {
+      "source_line": 64,
+      "text": "/// in the innermost open scope, or in `frame` outside any scope, and a scope's"
+    },
+    {
+      "source_line": 65,
+      "text": "/// accesses are added to the one around it when it ends. Each scope therefore"
+    },
+    {
+      "source_line": 66,
+      "text": "/// collects exactly what was accessed inside it, without copying what the"
+    },
+    {
+      "source_line": 67,
+      "text": "/// draw accessed before it began, and `frame` ends up with every access."
+    },
+    {
+      "source_line": 69,
+      "text": "/// Every entity accessed during the draw: the window subscribes to"
+    },
+    {
+      "source_line": 70,
+      "text": "/// exactly this set when the draw ends. Accesses outside any scope land"
+    },
+    {
+      "source_line": 71,
+      "text": "/// here directly, and a scope's accesses reach it when the outermost open"
+    },
+    {
+      "source_line": 72,
+      "text": "/// scope ends. It is the innermost set only while no scope is open, and"
+    },
+    {
+      "source_line": 73,
+      "text": "/// unlike a scope it is never ended."
+    },
+    {
+      "source_line": 75,
+      "text": "/// The scopes currently recording, innermost last."
+    },
+    {
+      "source_line": 122,
+      "text": "/// Captures a snapshot of all entities that currently have alive handles."
+    },
+    {
+      "source_line": 123,
+      "text": "///"
+    },
+    {
+      "source_line": 124,
+      "text": "/// The returned [`LeakDetectorSnapshot`] can later be passed to"
+    },
+    {
+      "source_line": 125,
+      "text": "/// [`assert_no_new_leaks`](Self::assert_no_new_leaks) to verify that no"
+    },
+    {
+      "source_line": 126,
+      "text": "/// entities created after the snapshot are still alive."
+    },
+    {
+      "source_line": 132,
+      "text": "/// Asserts that no entities created after `snapshot` still have alive handles."
+    },
+    {
+      "source_line": 133,
+      "text": "///"
+    },
+    {
+      "source_line": 134,
+      "text": "/// See [`LeakDetector::assert_no_new_leaks`] for details."
+    },
+    {
+      "source_line": 143,
+      "text": "/// Reserve a slot for an entity, which you can subsequently use with `insert`."
+    },
+    {
+      "source_line": 149,
+      "text": "/// Insert an entity into a slot obtained by calling `reserve`."
+    },
+    {
+      "source_line": 164,
+      "text": "/// Move an entity to the stack."
+    },
+    {
+      "source_line": 174,
+      "text": "/// Returns an entity after moving it to the stack."
+    },
+    {
+      "source_line": 208,
+      "text": "/// Records entities accessed by a reused draw. Entities released since it"
+    },
+    {
+      "source_line": 209,
+      "text": "/// recorded them are skipped, because the window would otherwise subscribe"
+    },
+    {
+      "source_line": 210,
+      "text": "/// to them again after `App` has cleaned up their subscriptions, and"
+    },
+    {
+      "source_line": 211,
+      "text": "/// nothing would clean those up."
+    },
+    {
+      "source_line": 221,
+      "text": "/// Clears the accessed entities and ends any scope left open."
+    },
+    {
+      "source_line": 235,
+      "text": "/// Ends the innermost scope, adds its accessed entities to the scope"
+    },
+    {
+      "source_line": 236,
+      "text": "/// around it, and returns them."
+    },
+    {
+      "source_line": 247,
+      "text": "/// Takes every entity accessed during the draw, to be handed back with"
+    },
+    {
+      "source_line": 248,
+      "text": "/// [`Self::restore_accessed`]."
+    },
+    {
+      "source_line": 279,
+      "text": "// If the EntityId was allocated with `Context::reserve`,"
+    },
+    {
+      "source_line": 280,
+      "text": "// the entity may not have been inserted."
+    },
+    {
+      "source_line": 346,
+      "text": "/// A dynamically typed reference to a entity, which can be downcast into a `Entity<T>`."
+    },
+    {
+      "source_line": 377,
+      "text": "/// Returns the id associated with this entity."
+    },
+    {
+      "source_line": 383,
+      "text": "/// Returns the [TypeId] associated with this entity."
+    },
+    {
+      "source_line": 389,
+      "text": "/// Converts this entity handle into a weak variant, which does not prevent it from being released."
+    },
+    {
+      "source_line": 398,
+      "text": "/// Converts this entity handle into a strongly-typed entity handle of the given type."
+    },
+    {
+      "source_line": 399,
+      "text": "/// If this entity handle is not of the specified type, returns itself as an error variant."
+    },
+    {
+      "source_line": 451,
+      "text": "// We were the last reference to this entity, so we can remove it."
+    },
+    {
+      "source_line": 512,
+      "text": "/// A strong, well-typed reference to a struct which is managed"
+    },
+    {
+      "source_line": 513,
+      "text": "/// by GPUI"
+    },
+    {
+      "source_line": 542,
+      "text": "/// Get the entity ID associated with this entity"
+    },
+    {
+      "source_line": 548,
+      "text": "/// Downgrade this entity pointer to a non-retaining weak pointer"
+    },
+    {
+      "source_line": 557,
+      "text": "/// Convert this into a dynamically typed entity."
+    },
+    {
+      "source_line": 563,
+      "text": "/// Grab a reference to this entity from the context."
+    },
+    {
+      "source_line": 569,
+      "text": "/// Read the entity referenced by this handle with the given function."
+    },
+    {
+      "source_line": 575,
+      "text": "/// Updates the entity referenced by this handle with the given function."
+    },
+    {
+      "source_line": 585,
+      "text": "/// Updates the entity referenced by this handle with the given function."
+    },
+    {
+      "source_line": 591,
+      "text": "/// Updates the entity referenced by this handle with the given function."
+    },
+    {
+      "source_line": 599,
+      "text": "/// Updates the entity referenced by this handle with the given function if"
+    },
+    {
+      "source_line": 600,
+      "text": "/// the referenced entity still exists, within a visual context that has a window."
+    },
+    {
+      "source_line": 601,
+      "text": "/// Returns an error if the window has been closed."
+    },
+    {
+      "source_line": 668,
+      "text": "/// A type erased, weak reference to a entity."
+    },
+    {
+      "source_line": 677,
+      "text": "/// Get the entity ID associated with this weak reference."
+    },
+    {
+      "source_line": 683,
+      "text": "/// Check if this weak handle can be upgraded, or if the entity has already been dropped"
+    },
+    {
+      "source_line": 693,
+      "text": "/// Upgrade this weak entity reference to a strong reference."
+    },
+    {
+      "source_line": 700,
+      "text": "// entity_id is in dropped_entity_ids"
+    },
+    {
+      "source_line": 720,
+      "text": "/// Asserts that the entity referenced by this weak handle has been fully released."
+    },
+    {
+      "source_line": 721,
+      "text": "///"
+    },
+    {
+      "source_line": 722,
+      "text": "/// # Example"
+    },
+    {
+      "source_line": 723,
+      "text": "///"
+    },
+    {
+      "source_line": 724,
+      "text": "/// ```ignore"
+    },
+    {
+      "source_line": 725,
+      "text": "/// let entity = cx.new(|_| MyEntity::new());"
+    },
+    {
+      "source_line": 726,
+      "text": "/// let weak = entity.downgrade();"
+    },
+    {
+      "source_line": 727,
+      "text": "/// drop(entity);"
+    },
+    {
+      "source_line": 728,
+      "text": "///"
+    },
+    {
+      "source_line": 729,
+      "text": "/// // Verify the entity was released"
+    },
+    {
+      "source_line": 730,
+      "text": "/// weak.assert_released();"
+    },
+    {
+      "source_line": 731,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 732,
+      "text": "///"
+    },
+    {
+      "source_line": 733,
+      "text": "/// # Debugging Leaks"
+    },
+    {
+      "source_line": 734,
+      "text": "///"
+    },
+    {
+      "source_line": 735,
+      "text": "/// With leak detection enabled (build with `GPUI_LEAK_DETECTION=1`), a failure"
+    },
+    {
+      "source_line": 736,
+      "text": "/// lists each leaked handle. Also set the `LEAK_BACKTRACE` environment variable"
+    },
+    {
+      "source_line": 737,
+      "text": "/// to see where they were allocated:"
+    },
+    {
+      "source_line": 738,
+      "text": "///"
+    },
+    {
+      "source_line": 739,
+      "text": "/// ```bash"
+    },
+    {
+      "source_line": 740,
+      "text": "/// GPUI_LEAK_DETECTION=1 LEAK_BACKTRACE=1 cargo test my_test"
+    },
+    {
+      "source_line": 741,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 742,
+      "text": "///"
+    },
+    {
+      "source_line": 743,
+      "text": "/// # Panics"
+    },
+    {
+      "source_line": 744,
+      "text": "///"
+    },
+    {
+      "source_line": 745,
+      "text": "/// - Panics if any strong handles to the entity are still alive."
+    },
+    {
+      "source_line": 746,
+      "text": "/// - Panics if the entity was recently dropped but cleanup hasn't completed yet"
+    },
+    {
+      "source_line": 747,
+      "text": "///   (resources are retained until the end of the effect cycle)."
+    },
+    {
+      "source_line": 772,
+      "text": "/// Creates a weak entity that can never be upgraded."
+    },
+    {
+      "source_line": 774,
+      "text": "/// To hold the invariant that all ids are unique, and considering that slotmap"
+    },
+    {
+      "source_line": 775,
+      "text": "/// increases their IDs from `0`, we can decrease ours from `u64::MAX` so these"
+    },
+    {
+      "source_line": 776,
+      "text": "/// two will never conflict (u64 is way too large)."
+    },
+    {
+      "source_line": 781,
+      "text": "// Safety:"
+    },
+    {
+      "source_line": 782,
+      "text": "//   Docs say this is safe but can be unspecified if slotmap changes the representation"
+    },
+    {
+      "source_line": 783,
+      "text": "//   after `1.0.7`, that said, providing a valid entity_id here is not necessary as long"
+    },
+    {
+      "source_line": 784,
+      "text": "//   as we guarantee that `entity_id` is never used if `entity_ref_counts` equals"
+    },
+    {
+      "source_line": 785,
+      "text": "//   to `Weak::new()` (that is, it's unable to upgrade), that is the invariant that"
+    },
+    {
+      "source_line": 786,
+      "text": "//   actually needs to be hold true."
+    },
+    {
+      "source_line": 787,
+      "text": "//"
+    },
+    {
+      "source_line": 788,
+      "text": "//   And there is no sane reason to read an entity slot if `entity_ref_counts` can't be"
+    },
+    {
+      "source_line": 789,
+      "text": "//   read in the first place, so we're good!"
+    },
+    {
+      "source_line": 843,
+      "text": "/// A weak reference to a entity of the given type."
+    },
+    {
+      "source_line": 871,
+      "text": "/// Upgrade this weak entity reference into a strong entity reference"
+    },
+    {
+      "source_line": 879,
+      "text": "/// Updates the entity referenced by this handle with the given function if"
+    },
+    {
+      "source_line": 880,
+      "text": "/// the referenced entity still exists. Returns an error if the entity has"
+    },
+    {
+      "source_line": 881,
+      "text": "/// been released."
+    },
+    {
+      "source_line": 895,
+      "text": "/// Updates the entity referenced by this handle with the given function if"
+    },
+    {
+      "source_line": 896,
+      "text": "/// the referenced entity still exists, within a visual context that has a window."
+    },
+    {
+      "source_line": 897,
+      "text": "/// Returns an error if the entity has been released."
+    },
+    {
+      "source_line": 914,
+      "text": "/// Reads the entity referenced by this handle with the given function if"
+    },
+    {
+      "source_line": 915,
+      "text": "/// the referenced entity still exists. Returns an error if the entity has"
+    },
+    {
+      "source_line": 916,
+      "text": "/// been released."
+    },
+    {
+      "source_line": 926,
+      "text": "/// Create a new weak entity that can never be upgraded."
+    },
+    {
+      "source_line": 973,
+      "text": "/// Controls whether backtraces are captured when entity handles are created."
+    },
+    {
+      "source_line": 974,
+      "text": "///"
+    },
+    {
+      "source_line": 975,
+      "text": "/// Set the `LEAK_BACKTRACE` environment variable to any non-empty value to enable"
+    },
+    {
+      "source_line": 976,
+      "text": "/// backtrace capture. This helps identify where leaked handles were allocated."
+    },
+    {
+      "source_line": 981,
+      "text": "/// Unique identifier for a specific entity handle instance."
+    },
+    {
+      "source_line": 982,
+      "text": "///"
+    },
+    {
+      "source_line": 983,
+      "text": "/// This is distinct from `EntityId` - while multiple handles can point to the same"
+    },
+    {
+      "source_line": 984,
+      "text": "/// entity (same `EntityId`), each handle has its own unique `HandleId`."
+    },
+    {
+      "source_line": 991,
+      "text": "/// Tracks entity handle allocations to detect leaks."
+    },
+    {
+      "source_line": 992,
+      "text": "///"
+    },
+    {
+      "source_line": 993,
+      "text": "/// The leak detector is enabled in tests and when the `leak-detection` feature is active."
+    },
+    {
+      "source_line": 994,
+      "text": "/// It tracks every `Entity<T>` and `AnyEntity` handle that is created and released,"
+    },
+    {
+      "source_line": 995,
+      "text": "/// allowing you to verify that all handles to an entity have been properly dropped."
+    },
+    {
+      "source_line": 996,
+      "text": "///"
+    },
+    {
+      "source_line": 997,
+      "text": "/// # How do leaks happen?"
+    },
+    {
+      "source_line": 998,
+      "text": "///"
+    },
+    {
+      "source_line": 999,
+      "text": "/// Entities are reference-counted structures that can own other entities"
+    },
+    {
+      "source_line": 1000,
+      "text": "/// allowing to form cycles. If such a strong-reference counted cycle is"
+    },
+    {
+      "source_line": 1001,
+      "text": "/// created, all participating strong entities in this cycle will effectively"
+    },
+    {
+      "source_line": 1002,
+      "text": "/// leak as they cannot be released anymore."
+    },
+    {
+      "source_line": 1003,
+      "text": "///"
+    },
+    {
+      "source_line": 1004,
+      "text": "/// Cycles can also happen if an entity owns a task or subscription that it"
+    },
+    {
+      "source_line": 1005,
+      "text": "/// itself owns a strong reference to the entity again."
+    },
+    {
+      "source_line": 1006,
+      "text": "///"
+    },
+    {
+      "source_line": 1007,
+      "text": "/// # Usage"
+    },
+    {
+      "source_line": 1008,
+      "text": "///"
+    },
+    {
+      "source_line": 1009,
+      "text": "/// You can use `WeakEntity::assert_released` or `AnyWeakEntity::assert_released`"
+    },
+    {
+      "source_line": 1010,
+      "text": "/// to verify that an entity has been fully released:"
+    },
+    {
+      "source_line": 1011,
+      "text": "///"
+    },
+    {
+      "source_line": 1012,
+      "text": "/// ```ignore"
+    },
+    {
+      "source_line": 1013,
+      "text": "/// let entity = cx.new(|_| MyEntity::new());"
+    },
+    {
+      "source_line": 1014,
+      "text": "/// let weak = entity.downgrade();"
+    },
+    {
+      "source_line": 1015,
+      "text": "/// drop(entity);"
+    },
+    {
+      "source_line": 1016,
+      "text": "///"
+    },
+    {
+      "source_line": 1017,
+      "text": "/// // This will panic if any handles to the entity are still alive"
+    },
+    {
+      "source_line": 1018,
+      "text": "/// weak.assert_released();"
+    },
+    {
+      "source_line": 1019,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 1020,
+      "text": "///"
+    },
+    {
+      "source_line": 1021,
+      "text": "/// # Debugging Leaks"
+    },
+    {
+      "source_line": 1022,
+      "text": "///"
+    },
+    {
+      "source_line": 1023,
+      "text": "/// When a leak is detected, the detector will panic with information about the leaked"
+    },
+    {
+      "source_line": 1024,
+      "text": "/// handles. To see where the leaked handles were allocated, set the `LEAK_BACKTRACE`"
+    },
+    {
+      "source_line": 1025,
+      "text": "/// environment variable:"
+    },
+    {
+      "source_line": 1026,
+      "text": "///"
+    },
+    {
+      "source_line": 1027,
+      "text": "/// ```bash"
+    },
+    {
+      "source_line": 1028,
+      "text": "/// LEAK_BACKTRACE=1 cargo test my_test"
+    },
+    {
+      "source_line": 1029,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 1030,
+      "text": "///"
+    },
+    {
+      "source_line": 1031,
+      "text": "/// This will capture and display backtraces for each leaked handle, helping you"
+    },
+    {
+      "source_line": 1032,
+      "text": "/// identify where leaked handles were created."
+    },
+    {
+      "source_line": 1033,
+      "text": "///"
+    },
+    {
+      "source_line": 1034,
+      "text": "/// # How It Works"
+    },
+    {
+      "source_line": 1035,
+      "text": "///"
+    },
+    {
+      "source_line": 1036,
+      "text": "/// - When an entity handle is created (via `Entity::new`, `Entity::clone`, or"
+    },
+    {
+      "source_line": 1037,
+      "text": "///   `WeakEntity::upgrade`), `handle_created` is called to register the handle."
+    },
+    {
+      "source_line": 1038,
+      "text": "/// - When a handle is dropped, `handle_released` removes it from tracking."
+    },
+    {
+      "source_line": 1039,
+      "text": "/// - `assert_released` verifies that no handles remain for a given entity."
+    },
+    {
+      "source_line": 1046,
+      "text": "/// A snapshot of the set of alive entities at a point in time."
+    },
+    {
+      "source_line": 1047,
+      "text": "///"
+    },
+    {
+      "source_line": 1048,
+      "text": "/// Created by [`LeakDetector::snapshot`]. Can later be passed to"
+    },
+    {
+      "source_line": 1049,
+      "text": "/// [`LeakDetector::assert_no_new_leaks`] to verify that no new entity"
+    },
+    {
+      "source_line": 1050,
+      "text": "/// handles remain between the snapshot and the current state."
+    },
+    {
+      "source_line": 1066,
+      "text": "/// Records that a new handle has been created for the given entity."
+    },
+    {
+      "source_line": 1067,
+      "text": "///"
+    },
+    {
+      "source_line": 1068,
+      "text": "/// Returns a unique `HandleId` that must be passed to `handle_released` when"
+    },
+    {
+      "source_line": 1069,
+      "text": "/// the handle is dropped. If `LEAK_BACKTRACE` is set, captures a backtrace"
+    },
+    {
+      "source_line": 1070,
+      "text": "/// at the allocation site."
+    },
+    {
+      "source_line": 1093,
+      "text": "/// Records that a handle has been released (dropped)."
+    },
+    {
+      "source_line": 1094,
+      "text": "///"
+    },
+    {
+      "source_line": 1095,
+      "text": "/// This removes the handle from tracking. The `handle_id` should be the same"
+    },
+    {
+      "source_line": 1096,
+      "text": "/// one returned by `handle_created` when the handle was allocated."
+    },
+    {
+      "source_line": 1108,
+      "text": "/// Asserts that all handles to the given entity have been released."
+    },
+    {
+      "source_line": 1109,
+      "text": "///"
+    },
+    {
+      "source_line": 1110,
+      "text": "/// # Panics"
+    },
+    {
+      "source_line": 1111,
+      "text": "///"
+    },
+    {
+      "source_line": 1112,
+      "text": "/// Panics if any handles to the entity are still alive. The panic message"
+    },
+    {
+      "source_line": 1113,
+      "text": "/// includes backtraces for each leaked handle if `LEAK_BACKTRACE` is set,"
+    },
+    {
+      "source_line": 1114,
+      "text": "/// otherwise it suggests setting the environment variable to get more info."
+    },
+    {
+      "source_line": 1137,
+      "text": "/// Captures a snapshot of all entity IDs that currently have alive handles."
+    },
+    {
+      "source_line": 1138,
+      "text": "///"
+    },
+    {
+      "source_line": 1139,
+      "text": "/// The returned [`LeakDetectorSnapshot`] can later be passed to"
+    },
+    {
+      "source_line": 1140,
+      "text": "/// [`assert_no_new_leaks`](Self::assert_no_new_leaks) to verify that no"
+    },
+    {
+      "source_line": 1141,
+      "text": "/// entities created after the snapshot are still alive."
+    },
+    {
+      "source_line": 1148,
+      "text": "/// Asserts that no entities created after `snapshot` still have alive handles."
+    },
+    {
+      "source_line": 1149,
+      "text": "///"
+    },
+    {
+      "source_line": 1150,
+      "text": "/// Entities that were already tracked at the time of the snapshot are ignored,"
+    },
+    {
+      "source_line": 1151,
+      "text": "/// even if they still have handles. Only *new* entities (those whose"
+    },
+    {
+      "source_line": 1152,
+      "text": "/// `EntityId` was not present in the snapshot) are considered leaks."
+    },
+    {
+      "source_line": 1153,
+      "text": "///"
+    },
+    {
+      "source_line": 1154,
+      "text": "/// # Panics"
+    },
+    {
+      "source_line": 1155,
+      "text": "///"
+    },
+    {
+      "source_line": 1156,
+      "text": "/// Panics if any new entity handles exist. The panic message lists every"
+    },
+    {
+      "source_line": 1157,
+      "text": "/// leaked entity with its type name, and includes allocation-site backtraces"
+    },
+    {
+      "source_line": 1158,
+      "text": "/// when `LEAK_BACKTRACE` is set."
+    },
+    {
+      "source_line": 1244,
+      "text": "// When printing paths we try to strip the cwd if it exists, otherwise"
+    },
+    {
+      "source_line": 1245,
+      "text": "// we just print the path as-is. Note that we also only do this for the"
+    },
+    {
+      "source_line": 1246,
+      "text": "// short format, because if it's full we presumably want to print"
+    },
+    {
+      "source_line": 1247,
+      "text": "// everything."
+    }
+  ],
+  "status": "completed"
+}

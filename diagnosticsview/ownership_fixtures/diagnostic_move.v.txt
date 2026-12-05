@@ -1,0 +1,8 @@
+module main
+import diagnosticsview
+fn consume(value diagnosticsview.Diagnostic) { println(value.message) }
+fn main() {
+ value := diagnosticsview.Diagnostic{message: 'owned'}
+ consume(value)
+ println(value.message) // expected: use of moved value: `value`
+}

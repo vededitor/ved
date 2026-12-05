@@ -1,0 +1,9 @@
+module main
+import gpuientitymap
+fn main() {
+	mut entities := gpuientitymap.new_entity_map()
+	entity := entities.insert(entities.reserve[string](), 'value'.clone())
+	lease := entities.lease(&entity)
+	entities.end_lease(lease)
+	println(*lease.get()) // expected: use of moved value
+}

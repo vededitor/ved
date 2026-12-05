@@ -1,0 +1,8 @@
+module main
+import diagnosticsview
+fn consume(node diagnosticsview.SyntaxNode) { println(node.grammar_name) }
+fn main() {
+ node := diagnosticsview.SyntaxNode{grammar_name: 'statement'}
+ consume(node)
+ println(node.grammar_name) // expected: use of moved value: `node`
+}

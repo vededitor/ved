@@ -1,0 +1,1362 @@
+{
+  "module": "acpterminal",
+  "rank": 335,
+  "source_path": "crates/acp_thread/src/terminal.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "20e2a37895044bd82a2284304ec1eb44f26d3c98",
+  "source_sha256": "96f3fff6198914bae68e9b9b13172212be8cf609e731fc80b589cb092efe0038",
+  "production_ranges": [
+    [
+      1,
+      998
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from",
+      "rust_owner": "impl From<sandbox::SandboxError> for SandboxCreationError",
+      "source_line": 94,
+      "file": "acpterminal/policy.v",
+      "symbols": [
+        "sandbox_creation_error"
+      ]
+    },
+    {
+      "rust": "user_facing_message",
+      "rust_owner": "impl SandboxCreationError",
+      "source_line": 105,
+      "file": "acpterminal/policy.v",
+      "symbols": [
+        "SandboxCreationError.user_facing_message"
+      ]
+    },
+    {
+      "rust": "docs_section",
+      "rust_owner": "impl SandboxCreationError",
+      "source_line": 128,
+      "file": "acpterminal/policy.v",
+      "symbols": [
+        "SandboxCreationError.docs_section"
+      ]
+    },
+    {
+      "rust": "granted_write_path_to_location",
+      "rust_owner": "free",
+      "source_line": 154,
+      "file": "acpterminal/policy.v",
+      "symbols": [
+        "granted_write_path_to_location"
+      ]
+    },
+    {
+      "rust": "granted_write_path_to_location_or_log",
+      "rust_owner": "free",
+      "source_line": 171,
+      "file": "acpterminal/policy.v",
+      "symbols": [
+        "granted_write_path_to_location_or_log"
+      ]
+    },
+    {
+      "rust": "can_create_sandbox",
+      "rust_owner": "impl SandboxWrap",
+      "source_line": 200,
+      "file": "acpterminal/policy.v",
+      "symbols": [
+        "SandboxWrap.can_create_sandbox"
+      ]
+    },
+    {
+      "rust": "to_policy",
+      "rust_owner": "impl SandboxWrap",
+      "source_line": 216,
+      "file": "acpterminal/policy.v",
+      "symbols": [
+        "SandboxWrap.to_policy"
+      ]
+    },
+    {
+      "rust": "prepare_sandbox_wrap",
+      "rust_owner": "free",
+      "source_line": 354,
+      "file": "acpterminal/policy.v",
+      "symbols": [
+        "prepare_sandbox_wrap",
+        "PrepareSandboxTask.poll",
+        "PrepareSandboxTask.poll_inner",
+        "PrepareSandboxTask.cancel",
+        "unwrapped_command",
+        "take_wrapped_command"
+      ]
+    },
+    {
+      "rust": "command",
+      "rust_owner": "impl DisplayTerminalState",
+      "source_line": 440,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "DisplayTerminalState.command"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ProcessOutput",
+      "source_line": 476,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "new_process_output"
+      ]
+    },
+    {
+      "rust": "exit_status",
+      "rust_owner": "impl ProcessOutput",
+      "source_line": 484,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "ProcessOutput.with_exit_status"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Terminal",
+      "source_line": 499,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "new_terminal",
+        "CompletionTask.poll",
+        "completed_status",
+        "CompletionUpdate.apply",
+        "ReleaseHandler.handle",
+        "Terminal.release_sandbox",
+        "SharedExit.poll"
+      ]
+    },
+    {
+      "rust": "new_display",
+      "rust_owner": "impl Terminal",
+      "source_line": 572,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "new_display"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl Terminal",
+      "source_line": 607,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.id"
+      ]
+    },
+    {
+      "rust": "is_process_backed",
+      "rust_owner": "impl Terminal",
+      "source_line": 611,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.is_process_backed"
+      ]
+    },
+    {
+      "rust": "wait_for_exit",
+      "rust_owner": "impl Terminal",
+      "source_line": 616,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.wait_for_exit"
+      ]
+    },
+    {
+      "rust": "kill",
+      "rust_owner": "impl Terminal",
+      "source_line": 625,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.kill"
+      ]
+    },
+    {
+      "rust": "stop_by_user",
+      "rust_owner": "impl Terminal",
+      "source_line": 634,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.stop_by_user"
+      ]
+    },
+    {
+      "rust": "was_stopped_by_user",
+      "rust_owner": "impl Terminal",
+      "source_line": 644,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.was_stopped_by_user"
+      ]
+    },
+    {
+      "rust": "current_output",
+      "rust_owner": "impl Terminal",
+      "source_line": 649,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.current_output"
+      ]
+    },
+    {
+      "rust": "write_display_output",
+      "rust_owner": "impl Terminal",
+      "source_line": 663,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.write_display_output"
+      ]
+    },
+    {
+      "rust": "refresh_output",
+      "rust_owner": "impl Terminal",
+      "source_line": 672,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.refresh_output"
+      ]
+    },
+    {
+      "rust": "finish_display",
+      "rust_owner": "impl Terminal",
+      "source_line": 680,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.finish_display"
+      ]
+    },
+    {
+      "rust": "exit_status_from_v1",
+      "rust_owner": "impl Terminal",
+      "source_line": 696,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "exit_status_from_v1"
+      ]
+    },
+    {
+      "rust": "display_state",
+      "rust_owner": "impl Terminal",
+      "source_line": 703,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.display_state"
+      ]
+    },
+    {
+      "rust": "can_cancel",
+      "rust_owner": "impl Terminal",
+      "source_line": 710,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.can_cancel"
+      ]
+    },
+    {
+      "rust": "initialize_legacy_display",
+      "rust_owner": "impl Terminal",
+      "source_line": 716,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.initialize_legacy_display"
+      ]
+    },
+    {
+      "rust": "append_display_bytes",
+      "rust_owner": "impl Terminal",
+      "source_line": 738,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.append_display_bytes"
+      ]
+    },
+    {
+      "rust": "apply_display_patch",
+      "rust_owner": "impl Terminal",
+      "source_line": 754,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.apply_display_patch",
+        "replace_display_patch_output"
+      ]
+    },
+    {
+      "rust": "cache_output",
+      "rust_owner": "impl Terminal",
+      "source_line": 830,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.cache_output"
+      ]
+    },
+    {
+      "rust": "truncated_output",
+      "rust_owner": "impl Terminal",
+      "source_line": 848,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.truncated_output"
+      ]
+    },
+    {
+      "rust": "command",
+      "rust_owner": "impl Terminal",
+      "source_line": 869,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.command"
+      ]
+    },
+    {
+      "rust": "update_command_label",
+      "rust_owner": "impl Terminal",
+      "source_line": 873,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.update_command_label"
+      ]
+    },
+    {
+      "rust": "working_dir",
+      "rust_owner": "impl Terminal",
+      "source_line": 887,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.working_dir"
+      ]
+    },
+    {
+      "rust": "started_at",
+      "rust_owner": "impl Terminal",
+      "source_line": 891,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.started_at"
+      ]
+    },
+    {
+      "rust": "output",
+      "rust_owner": "impl Terminal",
+      "source_line": 895,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.output"
+      ]
+    },
+    {
+      "rust": "inner",
+      "rust_owner": "impl Terminal",
+      "source_line": 899,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.inner"
+      ]
+    },
+    {
+      "rust": "to_markdown",
+      "rust_owner": "impl Terminal",
+      "source_line": 903,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "Terminal.to_markdown"
+      ]
+    },
+    {
+      "rust": "transform_exit_status",
+      "rust_owner": "impl Terminal",
+      "source_line": 910,
+      "file": "acpterminal/terminal.v",
+      "symbols": [
+        "transform_exit_status"
+      ]
+    },
+    {
+      "rust": "create_terminal_entity",
+      "rust_owner": "free",
+      "source_line": 938,
+      "file": "acpterminal/tasks.v",
+      "symbols": [
+        "create_terminal_entity",
+        "CreateTerminalTask.poll",
+        "CreateTerminalTask.poll_inner",
+        "CreateTerminalTask.spawn_with_environment",
+        "environment_or_empty",
+        "completed_terminal"
+      ]
+    },
+    {
+      "rust": "disable_pagers_through_env",
+      "rust_owner": "free",
+      "source_line": 992,
+      "file": "acpterminal/tasks.v",
+      "symbols": [
+        "disable_pagers_through_env"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 24,
+      "file": "acpterminal/types.v",
+      "text": "/// Request to run a terminal command inside an OS-level sandbox."
+    },
+    {
+      "source_line": 25,
+      "file": "acpterminal/types.v",
+      "text": "///"
+    },
+    {
+      "source_line": 26,
+      "file": "acpterminal/types.v",
+      "text": "/// Passed to [`super::AcpThread::create_terminal`]. The actual sandboxing"
+    },
+    {
+      "source_line": 27,
+      "file": "acpterminal/types.v",
+      "text": "/// mechanism is platform-specific (macOS Seatbelt; Linux Bubblewrap; Windows"
+    },
+    {
+      "source_line": 28,
+      "file": "acpterminal/types.v",
+      "text": "/// Process Security Environment), so callers describe the *intent* with plain data"
+    },
+    {
+      "source_line": 29,
+      "file": "acpterminal/types.v",
+      "text": "/// here rather than constructing platform-specific types directly."
+    },
+    {
+      "source_line": 30,
+      "file": "acpterminal/types.v",
+      "text": "///"
+    },
+    {
+      "source_line": 31,
+      "file": "acpterminal/types.v",
+      "text": "/// Default is the fully-sandboxed run (no network, project-only writes)."
+    },
+    {
+      "source_line": 32,
+      "file": "acpterminal/types.v",
+      "text": "/// Setting `network` / `allow_fs_write` requests a relaxation; the caller is"
+    },
+    {
+      "source_line": 33,
+      "file": "acpterminal/types.v",
+      "text": "/// responsible for having obtained user approval before reaching this point."
+    },
+    {
+      "source_line": 36,
+      "file": "acpterminal/types.v",
+      "text": "/// Directory subtrees the sandbox should allow writes to. Pass the"
+    },
+    {
+      "source_line": 37,
+      "file": "acpterminal/types.v",
+      "text": "/// project's worktree paths (and any per-command scratch directory)"
+    },
+    {
+      "source_line": 38,
+      "file": "acpterminal/types.v",
+      "text": "/// here — *not* the command's working directory, which is model-"
+    },
+    {
+      "source_line": 39,
+      "file": "acpterminal/types.v",
+      "text": "/// controlled and would let the model widen its own writable scope."
+    },
+    {
+      "source_line": 41,
+      "file": "acpterminal/types.v",
+      "text": "/// Additional write subtrees the user explicitly approved for this"
+    },
+    {
+      "source_line": 42,
+      "file": "acpterminal/types.v",
+      "text": "/// command (per-path write grants). Kept separate from `writable_paths`"
+    },
+    {
+      "source_line": 43,
+      "file": "acpterminal/types.v",
+      "text": "/// to make the trust boundary explicit: these originate from"
+    },
+    {
+      "source_line": 44,
+      "file": "acpterminal/types.v",
+      "text": "/// model-requested paths that passed a user-approval prompt. They are"
+    },
+    {
+      "source_line": 45,
+      "file": "acpterminal/types.v",
+      "text": "/// merged with `writable_paths` when generating the sandbox policy."
+    },
+    {
+      "source_line": 46,
+      "file": "acpterminal/types.v",
+      "text": "///"
+    },
+    {
+      "source_line": 47,
+      "file": "acpterminal/types.v",
+      "text": "/// Each grant carries the canonical target it resolved to at approval"
+    },
+    {
+      "source_line": 48,
+      "file": "acpterminal/types.v",
+      "text": "/// time; enforcement rebuilds the location via a verifying reopen (see"
+    },
+    {
+      "source_line": 49,
+      "file": "acpterminal/types.v",
+      "text": "/// [`granted_write_path_to_location`]) rather than re-resolving the bare"
+    },
+    {
+      "source_line": 50,
+      "file": "acpterminal/types.v",
+      "text": "/// requested path, which closes a symlink TOCTOU."
+    },
+    {
+      "source_line": 52,
+      "file": "acpterminal/types.v",
+      "text": "/// Outbound network access explicitly approved for this command."
+    },
+    {
+      "source_line": 54,
+      "file": "acpterminal/types.v",
+      "text": "/// Additional paths that should remain readable but not writable, even when"
+    },
+    {
+      "source_line": 55,
+      "file": "acpterminal/types.v",
+      "text": "/// they fall under writable paths."
+    },
+    {
+      "source_line": 57,
+      "file": "acpterminal/types.v",
+      "text": "/// Allow unrestricted filesystem writes except for protected paths (ignores"
+    },
+    {
+      "source_line": 58,
+      "file": "acpterminal/types.v",
+      "text": "/// ordinary writable paths)."
+    },
+    {
+      "source_line": 64,
+      "file": "acpterminal/types.v",
+      "text": "/// Block all outbound network access."
+    },
+    {
+      "source_line": 67,
+      "file": "acpterminal/types.v",
+      "text": "/// Allow only hosts in this allowlist, enforced by routing HTTP/HTTPS"
+    },
+    {
+      "source_line": 68,
+      "file": "acpterminal/types.v",
+      "text": "/// through an in-process proxy and confining the command to the proxy's"
+    },
+    {
+      "source_line": 69,
+      "file": "acpterminal/types.v",
+      "text": "/// loopback port."
+    },
+    {
+      "source_line": 71,
+      "file": "acpterminal/types.v",
+      "text": "/// Allow unrestricted outbound network access."
+    },
+    {
+      "source_line": 75,
+      "file": "acpterminal/types.v",
+      "text": "/// A structured, serializable reason the OS sandbox could not be created for a"
+    },
+    {
+      "source_line": 76,
+      "file": "acpterminal/types.v",
+      "text": "/// command. Mirrors the Linux Bubblewrap failure modes (plus an `Other` catch-all,"
+    },
+    {
+      "source_line": 77,
+      "file": "acpterminal/types.v",
+      "text": "/// which Windows uses); surfaced to the user"
+    },
+    {
+      "source_line": 78,
+      "file": "acpterminal/types.v",
+      "text": "/// (and persisted in tool-call metadata) so the UI can"
+    },
+    {
+      "source_line": 79,
+      "file": "acpterminal/types.v",
+      "text": "/// explain what went wrong."
+    },
+    {
+      "source_line": 82,
+      "file": "acpterminal/types.v",
+      "text": "/// No usable `bwrap` binary was found on `PATH`."
+    },
+    {
+      "source_line": 84,
+      "file": "acpterminal/types.v",
+      "text": "/// The only `bwrap` found is setuid-root, which Zed refuses to run."
+    },
+    {
+      "source_line": 86,
+      "file": "acpterminal/types.v",
+      "text": "/// `bwrap` is present but couldn't set up the sandbox (typically because"
+    },
+    {
+      "source_line": 87,
+      "file": "acpterminal/types.v",
+      "text": "/// unprivileged user namespaces are disabled)."
+    },
+    {
+      "source_line": 89,
+      "file": "acpterminal/types.v",
+      "text": "/// Any other failure, with a human-readable description."
+    },
+    {
+      "source_line": 105,
+      "file": "acpterminal/policy.v",
+      "text": "/// A short, user-facing explanation of why the sandbox couldn't be created,"
+    },
+    {
+      "source_line": 106,
+      "file": "acpterminal/policy.v",
+      "text": "/// suitable for display in the agent panel."
+    },
+    {
+      "source_line": 128,
+      "file": "acpterminal/policy.v",
+      "text": "/// The slug of the sandboxing docs section that best explains how to resolve"
+    },
+    {
+      "source_line": 129,
+      "file": "acpterminal/policy.v",
+      "text": "/// this failure, for deep-linking from the UI. Pair with"
+    },
+    {
+      "source_line": 130,
+      "file": "acpterminal/policy.v",
+      "text": "/// `client::zed_urls::sandboxing_docs`."
+    },
+    {
+      "source_line": 133,
+      "file": "acpterminal/policy.v",
+      "text": "// Both \"no bwrap\" and \"only a setuid-root bwrap\" are resolved by"
+    },
+    {
+      "source_line": 134,
+      "file": "acpterminal/policy.v",
+      "text": "// installing a non-setuid Bubblewrap."
+    },
+    {
+      "source_line": 138,
+      "file": "acpterminal/policy.v",
+      "text": "// A failed probe on Linux is almost always disabled unprivileged"
+    },
+    {
+      "source_line": 139,
+      "file": "acpterminal/policy.v",
+      "text": "// user namespaces, which the Ubuntu-specific section covers."
+    },
+    {
+      "source_line": 141,
+      "file": "acpterminal/policy.v",
+      "text": "// Catch-all (includes Windows messages): point at the platform"
+    },
+    {
+      "source_line": 142,
+      "file": "acpterminal/policy.v",
+      "text": "// overview for the current OS."
+    },
+    {
+      "source_line": 154,
+      "file": "acpterminal/policy.v",
+      "text": "/// Rebuild a user-approved write grant into an enforceable"
+    },
+    {
+      "source_line": 155,
+      "file": "acpterminal/policy.v",
+      "text": "/// [`sandbox::HostFilesystemLocation`]."
+    },
+    {
+      "source_line": 156,
+      "file": "acpterminal/policy.v",
+      "text": "///"
+    },
+    {
+      "source_line": 157,
+      "file": "acpterminal/policy.v",
+      "text": "/// When the grant carries a resolved canonical (the normal case, established at"
+    },
+    {
+      "source_line": 158,
+      "file": "acpterminal/policy.v",
+      "text": "/// approval time), the location is rebuilt via a verifying"
+    },
+    {
+      "source_line": 159,
+      "file": "acpterminal/policy.v",
+      "text": "/// [`sandbox::HostFilesystemLocation::reopen`] — the load-bearing step of the"
+    },
+    {
+      "source_line": 160,
+      "file": "acpterminal/policy.v",
+      "text": "/// TOCTOU fix. A legacy bare-string grant (no resolved canonical) falls back to"
+    },
+    {
+      "source_line": 161,
+      "file": "acpterminal/policy.v",
+      "text": "/// a fresh [`sandbox::HostFilesystemLocation::capture`]."
+    },
+    {
+      "source_line": 171,
+      "file": "acpterminal/policy.v",
+      "text": "/// Rebuild a grant for enforcement, or log and drop it (fail-closed) if it"
+    },
+    {
+      "source_line": 172,
+      "file": "acpterminal/policy.v",
+      "text": "/// can't be verified."
+    },
+    {
+      "source_line": 173,
+      "file": "acpterminal/policy.v",
+      "text": "///"
+    },
+    {
+      "source_line": 174,
+      "file": "acpterminal/policy.v",
+      "text": "/// A failure here is frequently the symlink-TOCTOU defense firing: the grant's"
+    },
+    {
+      "source_line": 175,
+      "file": "acpterminal/policy.v",
+      "text": "/// canonical was redirected or replaced by a symlink since approval, so"
+    },
+    {
+      "source_line": 176,
+      "file": "acpterminal/policy.v",
+      "text": "/// [`sandbox::HostFilesystemLocation::reopen`] refuses it. That is a"
+    },
+    {
+      "source_line": 177,
+      "file": "acpterminal/policy.v",
+      "text": "/// security-relevant event, so it must be logged rather than silently"
+    },
+    {
+      "source_line": 178,
+      "file": "acpterminal/policy.v",
+      "text": "/// swallowed. The grant is dropped (the command runs without it) rather than"
+    },
+    {
+      "source_line": 179,
+      "file": "acpterminal/policy.v",
+      "text": "/// bound unverified."
+    },
+    {
+      "source_line": 180,
+      "file": "acpterminal/policy.v",
+      "text": "///"
+    },
+    {
+      "source_line": 181,
+      "file": "acpterminal/policy.v",
+      "text": "/// Only for **display** policies (the sandbox-status UI), where a stale grant"
+    },
+    {
+      "source_line": 182,
+      "file": "acpterminal/policy.v",
+      "text": "/// should simply not be shown. Enforcement must not drop grants silently — a"
+    },
+    {
+      "source_line": 183,
+      "file": "acpterminal/policy.v",
+      "text": "/// command would run with less access than the user approved with no signal —"
+    },
+    {
+      "source_line": 184,
+      "file": "acpterminal/policy.v",
+      "text": "/// so [`SandboxWrap::to_policy`] uses the erroring"
+    },
+    {
+      "source_line": 185,
+      "file": "acpterminal/policy.v",
+      "text": "/// [`granted_write_path_to_location`] instead."
+    },
+    {
+      "source_line": 200,
+      "file": "acpterminal/policy.v",
+      "text": "/// Whether the OS sandbox for this request can actually be created right now,"
+    },
+    {
+      "source_line": 201,
+      "file": "acpterminal/policy.v",
+      "text": "/// returning a structured [`SandboxCreationError`] when it can't."
+    },
+    {
+      "source_line": 202,
+      "file": "acpterminal/policy.v",
+      "text": "///"
+    },
+    {
+      "source_line": 203,
+      "file": "acpterminal/policy.v",
+      "text": "/// The sandbox implementation never runs a command unsandboxed on its own —"
+    },
+    {
+      "source_line": 204,
+      "file": "acpterminal/policy.v",
+      "text": "/// it aborts if it can't create the sandbox. This lets a caller decide, up"
+    },
+    {
+      "source_line": 205,
+      "file": "acpterminal/policy.v",
+      "text": "/// front, whether to run sandboxed, fall back to an unsandboxed run"
+    },
+    {
+      "source_line": 206,
+      "file": "acpterminal/policy.v",
+      "text": "/// (fail-open), or refuse (fail-closed). It runs a brief probe subprocess on"
+    },
+    {
+      "source_line": 207,
+      "file": "acpterminal/policy.v",
+      "text": "/// Linux, so call it off the main thread. On platforms whose sandbox can't"
+    },
+    {
+      "source_line": 208,
+      "file": "acpterminal/policy.v",
+      "text": "/// fail to set up this way it always returns `Ok`."
+    },
+    {
+      "source_line": 216,
+      "file": "acpterminal/policy.v",
+      "text": "/// Translate this request into the cross-platform [`sandbox::SandboxPolicy`]."
+    },
+    {
+      "source_line": 217,
+      "file": "acpterminal/policy.v",
+      "text": "///"
+    },
+    {
+      "source_line": 218,
+      "file": "acpterminal/policy.v",
+      "text": "/// This is the enforcement-policy construction point, so it **captures** each"
+    },
+    {
+      "source_line": 219,
+      "file": "acpterminal/policy.v",
+      "text": "/// grant as a [`sandbox::HostFilesystemLocation`] (pinning the inode / canonical"
+    },
+    {
+      "source_line": 220,
+      "file": "acpterminal/policy.v",
+      "text": "/// path) rather than passing a re-resolvable path."
+    },
+    {
+      "source_line": 221,
+      "file": "acpterminal/policy.v",
+      "text": "///"
+    },
+    {
+      "source_line": 222,
+      "file": "acpterminal/policy.v",
+      "text": "/// This function has **no filesystem side effects**: it never creates paths,"
+    },
+    {
+      "source_line": 223,
+      "file": "acpterminal/policy.v",
+      "text": "/// and it **fails** (rather than silently narrowing the policy) when a"
+    },
+    {
+      "source_line": 224,
+      "file": "acpterminal/policy.v",
+      "text": "/// writable path or approved grant can't be captured — running anyway would"
+    },
+    {
+      "source_line": 225,
+      "file": "acpterminal/policy.v",
+      "text": "/// give the command silently less access than the model and user were told"
+    },
+    {
+      "source_line": 226,
+      "file": "acpterminal/policy.v",
+      "text": "/// it has. On Linux a writable grant that doesn't exist can't be captured"
+    },
+    {
+      "source_line": 227,
+      "file": "acpterminal/policy.v",
+      "text": "/// (bwrap can't bind a missing path); the sanctioned way to get a grant to a"
+    },
+    {
+      "source_line": 228,
+      "file": "acpterminal/policy.v",
+      "text": "/// new directory is the `create_directory` tool, which creates it (pinning"
+    },
+    {
+      "source_line": 229,
+      "file": "acpterminal/policy.v",
+      "text": "/// the inode) before the grant is recorded. On macOS a missing leaf still"
+    },
+    {
+      "source_line": 230,
+      "file": "acpterminal/policy.v",
+      "text": "/// canonicalizes, so such grants are captured directly."
+    },
+    {
+      "source_line": 231,
+      "file": "acpterminal/policy.v",
+      "text": "///"
+    },
+    {
+      "source_line": 232,
+      "file": "acpterminal/policy.v",
+      "text": "/// It is used both by the side-effect-free [`Self::can_create_sandbox`] probe"
+    },
+    {
+      "source_line": 233,
+      "file": "acpterminal/policy.v",
+      "text": "/// and by real sandbox construction, and must behave identically."
+    },
+    {
+      "source_line": 234,
+      "file": "acpterminal/policy.v",
+      "text": "///"
+    },
+    {
+      "source_line": 235,
+      "file": "acpterminal/policy.v",
+      "text": "/// A grant failure here can also be the symlink-TOCTOU defense firing: the"
+    },
+    {
+      "source_line": 236,
+      "file": "acpterminal/policy.v",
+      "text": "/// grant's canonical was redirected or replaced by a symlink since approval,"
+    },
+    {
+      "source_line": 237,
+      "file": "acpterminal/policy.v",
+      "text": "/// so the verifying reopen refuses it. Failing the command surfaces that"
+    },
+    {
+      "source_line": 238,
+      "file": "acpterminal/policy.v",
+      "text": "/// security-relevant event instead of running with the grant quietly"
+    },
+    {
+      "source_line": 239,
+      "file": "acpterminal/policy.v",
+      "text": "/// missing."
+    },
+    {
+      "source_line": 240,
+      "file": "acpterminal/policy.v",
+      "text": "///"
+    },
+    {
+      "source_line": 241,
+      "file": "acpterminal/policy.v",
+      "text": "/// Protected paths, by contrast, are **best-effort**: we protect only the"
+    },
+    {
+      "source_line": 242,
+      "file": "acpterminal/policy.v",
+      "text": "/// ones that exist at creation time (`capture` succeeding *is* the existence"
+    },
+    {
+      "source_line": 243,
+      "file": "acpterminal/policy.v",
+      "text": "/// check), and silently drop the rest. Unlike a writable grant, a protection"
+    },
+    {
+      "source_line": 244,
+      "file": "acpterminal/policy.v",
+      "text": "/// can't be materialized — you can't pin the inode of a path that isn't"
+    },
+    {
+      "source_line": 245,
+      "file": "acpterminal/policy.v",
+      "text": "/// there — and there is an inherent, *accepted* loophole regardless: a"
+    },
+    {
+      "source_line": 246,
+      "file": "acpterminal/policy.v",
+      "text": "/// command in a non-git directory can `git init` and write hooks into a"
+    },
+    {
+      "source_line": 247,
+      "file": "acpterminal/policy.v",
+      "text": "/// `.git` that didn't exist when the sandbox was built. Since the protection"
+    },
+    {
+      "source_line": 248,
+      "file": "acpterminal/policy.v",
+      "text": "/// is defeatable that way no matter what, failing sandbox creation over a"
+    },
+    {
+      "source_line": 249,
+      "file": "acpterminal/policy.v",
+      "text": "/// currently-absent (or otherwise uncapturable) `.git` would only break"
+    },
+    {
+      "source_line": 250,
+      "file": "acpterminal/policy.v",
+      "text": "/// legitimate cases — non-git projects, single-file worktrees whose"
+    },
+    {
+      "source_line": 251,
+      "file": "acpterminal/policy.v",
+      "text": "/// synthesized `settings.json/.git` routes through a file — without closing"
+    },
+    {
+      "source_line": 252,
+      "file": "acpterminal/policy.v",
+      "text": "/// the hole. So we drop and move on."
+    },
+    {
+      "source_line": 267,
+      "file": "acpterminal/policy.v",
+      "text": "// Project worktree paths are captured fresh; user-approved grants are"
+    },
+    {
+      "source_line": 268,
+      "file": "acpterminal/policy.v",
+      "text": "// rebuilt via the verifying reopen (or captured when legacy bare"
+    },
+    {
+      "source_line": 269,
+      "file": "acpterminal/policy.v",
+      "text": "// strings) through `granted_write_path_to_location`. A path that"
+    },
+    {
+      "source_line": 270,
+      "file": "acpterminal/policy.v",
+      "text": "// can't be captured fails the whole construction (never created)."
+    },
+    {
+      "source_line": 292,
+      "file": "acpterminal/policy.v",
+      "text": "// Dedupe to a minimal cover on the captured canonical paths, so a"
+    },
+    {
+      "source_line": 293,
+      "file": "acpterminal/policy.v",
+      "text": "// grant nested under a worktree root (or another grant) is dropped"
+    },
+    {
+      "source_line": 294,
+      "file": "acpterminal/policy.v",
+      "text": "// rather than bound redundantly."
+    },
+    {
+      "source_line": 326,
+      "file": "acpterminal/types.v",
+      "text": "/// Why the OS sandbox was *not* applied to a terminal command, even though"
+    },
+    {
+      "source_line": 327,
+      "file": "acpterminal/types.v",
+      "text": "/// sandboxing is active for the thread. Persisted in tool-call metadata so the"
+    },
+    {
+      "source_line": 328,
+      "file": "acpterminal/types.v",
+      "text": "/// UI can explain the situation after the fact."
+    },
+    {
+      "source_line": 329,
+      "file": "acpterminal/types.v",
+      "text": "///"
+    },
+    {
+      "source_line": 330,
+      "file": "acpterminal/types.v",
+      "text": "/// This is deliberately platform-agnostic — every variant exists on every"
+    },
+    {
+      "source_line": 331,
+      "file": "acpterminal/types.v",
+      "text": "/// platform — so the serialized form stored in the thread database never"
+    },
+    {
+      "source_line": 332,
+      "file": "acpterminal/types.v",
+      "text": "/// depends on which OS wrote it. Linux and Windows can fail to create a"
+    },
+    {
+      "source_line": 333,
+      "file": "acpterminal/types.v",
+      "text": "/// sandbox (`CreationFailed`), and macOS can grow its own failure cases later"
+    },
+    {
+      "source_line": 334,
+      "file": "acpterminal/types.v",
+      "text": "/// without a migration."
+    },
+    {
+      "source_line": 337,
+      "file": "acpterminal/types.v",
+      "text": "/// The user disabled the sandbox for the rest of this thread, so the command"
+    },
+    {
+      "source_line": 338,
+      "file": "acpterminal/types.v",
+      "text": "/// ran without one. This happens either when the user approved a"
+    },
+    {
+      "source_line": 339,
+      "file": "acpterminal/types.v",
+      "text": "/// model-requested `unsandboxed: true` escape \"for this thread\", or when"
+    },
+    {
+      "source_line": 340,
+      "file": "acpterminal/types.v",
+      "text": "/// they chose to run unsandboxed for the thread after a sandbox-creation"
+    },
+    {
+      "source_line": 341,
+      "file": "acpterminal/types.v",
+      "text": "/// failure (in which case a preceding tool call's reason is"
+    },
+    {
+      "source_line": 342,
+      "file": "acpterminal/types.v",
+      "text": "/// [`SandboxNotAppliedReason::CreationFailed`])."
+    },
+    {
+      "source_line": 344,
+      "file": "acpterminal/types.v",
+      "text": "/// The Linux or Windows sandbox could not be created for this command."
+    },
+    {
+      "source_line": 345,
+      "file": "acpterminal/types.v",
+      "text": "// Serialized under its original name so existing thread metadata still loads."
+    },
+    {
+      "source_line": 350,
+      "file": "acpterminal/types.v",
+      "text": "/// The live sandbox kept alive for its per-command resources (the network proxy"
+    },
+    {
+      "source_line": 351,
+      "file": "acpterminal/types.v",
+      "text": "/// and, on macOS, the Seatbelt policy file) until the terminal exits."
+    },
+    {
+      "source_line": 354,
+      "file": "acpterminal/policy.v",
+      "text": "/// Wrap `(program, args)` for sandboxed execution, returning the wrapped"
+    },
+    {
+      "source_line": 355,
+      "file": "acpterminal/policy.v",
+      "text": "/// invocation (program, argv, env) plus the live [`sandbox::Sandbox`] that must"
+    },
+    {
+      "source_line": 356,
+      "file": "acpterminal/policy.v",
+      "text": "/// be kept alive for the command's duration. When `sandbox_wrap` is `None` the"
+    },
+    {
+      "source_line": 357,
+      "file": "acpterminal/policy.v",
+      "text": "/// command is returned unchanged."
+    },
+    {
+      "source_line": 358,
+      "file": "acpterminal/policy.v",
+      "text": "///"
+    },
+    {
+      "source_line": 359,
+      "file": "acpterminal/policy.v",
+      "text": "/// The sandbox owns the network proxy (for restricted-network policies) and any"
+    },
+    {
+      "source_line": 360,
+      "file": "acpterminal/policy.v",
+      "text": "/// per-command policy file; the env it returns already routes through that"
+    },
+    {
+      "source_line": 361,
+      "file": "acpterminal/policy.v",
+      "text": "/// proxy when applicable."
+    },
+    {
+      "source_line": 404,
+      "file": "acpterminal/terminal.v",
+      "text": "/// Flag indicating whether this terminal was stopped by explicit user action"
+    },
+    {
+      "source_line": 405,
+      "file": "acpterminal/terminal.v",
+      "text": "/// (e.g., clicking the Stop button). This is set before kill() is called"
+    },
+    {
+      "source_line": 406,
+      "file": "acpterminal/terminal.v",
+      "text": "/// so that code awaiting wait_for_exit() can check it deterministically."
+    },
+    {
+      "source_line": 408,
+      "file": "acpterminal/terminal.v",
+      "text": "/// The live sandbox (Seatbelt policy file and/or network proxy) kept alive"
+    },
+    {
+      "source_line": 409,
+      "file": "acpterminal/terminal.v",
+      "text": "/// until the sandboxed command exits. `None` when the command isn't"
+    },
+    {
+      "source_line": 410,
+      "file": "acpterminal/terminal.v",
+      "text": "/// sandboxed or after it finishes. Dropping it tears down the proxy on a"
+    },
+    {
+      "source_line": 411,
+      "file": "acpterminal/terminal.v",
+      "text": "/// background thread (see `sandbox::Sandbox`'s `Drop`)."
+    },
+    {
+      "source_line": 425,
+      "file": "acpterminal/types.v",
+      "text": "/// Whether the agent accepts `terminal/cancel` for this terminal."
+    },
+    {
+      "source_line": 450,
+      "file": "acpterminal/types.v",
+      "text": "/// Terminal patches use decoded bytes; decoding and validating wire data belongs to the adapter."
+    },
+    {
+      "source_line": 467,
+      "file": "acpterminal/types.v",
+      "text": "/// Process snapshots are separate from agent-reported display output and wire response envelopes."
+    },
+    {
+      "source_line": 510,
+      "file": "acpterminal/terminal.v",
+      "text": "// Tear the sandbox down on a GPUI background thread when this entity is"
+    },
+    {
+      "source_line": 511,
+      "file": "acpterminal/terminal.v",
+      "text": "// released, rather than relying on `Sandbox`'s `Drop` (which would spawn"
+    },
+    {
+      "source_line": 512,
+      "file": "acpterminal/terminal.v",
+      "text": "// a throwaway thread) on whatever thread releases us. `on_release` hands"
+    },
+    {
+      "source_line": 513,
+      "file": "acpterminal/terminal.v",
+      "text": "// us an `App`, so we can drive the teardown through the background"
+    },
+    {
+      "source_line": 514,
+      "file": "acpterminal/terminal.v",
+      "text": "// executor with `drop_on_current_thread`."
+    },
+    {
+      "source_line": 552,
+      "file": "acpterminal/terminal.v",
+      "text": "// Free the sandbox (and its network proxy) as soon as"
+    },
+    {
+      "source_line": 553,
+      "file": "acpterminal/terminal.v",
+      "text": "// the command finishes, rather than holding it until"
+    },
+    {
+      "source_line": 554,
+      "file": "acpterminal/terminal.v",
+      "text": "// this entity is released. The proxy's teardown joins a"
+    },
+    {
+      "source_line": 555,
+      "file": "acpterminal/terminal.v",
+      "text": "// listener thread, so run it on the background executor"
+    },
+    {
+      "source_line": 556,
+      "file": "acpterminal/terminal.v",
+      "text": "// to keep it off the foreground thread."
+    },
+    {
+      "source_line": 611,
+      "file": "acpterminal/terminal.v",
+      "text": "/// Ownership is independent of the renderer's PTY: headless tasks still own a process."
+    },
+    {
+      "source_line": 634,
+      "file": "acpterminal/terminal.v",
+      "text": "/// Marks this terminal as stopped by user action and then kills it."
+    },
+    {
+      "source_line": 635,
+      "file": "acpterminal/terminal.v",
+      "text": "/// This should be called when the user explicitly clicks a Stop button."
+    },
+    {
+      "source_line": 644,
+      "file": "acpterminal/terminal.v",
+      "text": "/// Returns whether this terminal was stopped by explicit user action."
+    },
+    {
+      "source_line": 674,
+      "file": "acpterminal/terminal.v",
+      "text": "// A process may exit before its final output arrives. Refresh the"
+    },
+    {
+      "source_line": 675,
+      "file": "acpterminal/terminal.v",
+      "text": "// cached content without changing its completion time or status."
+    },
+    {
+      "source_line": 710,
+      "file": "acpterminal/terminal.v",
+      "text": "/// Whether Zed may stop this agent-run terminal with `terminal/cancel`: the agent"
+    },
+    {
+      "source_line": 711,
+      "file": "acpterminal/terminal.v",
+      "text": "/// advertises it and hasn't reported an exit status."
+    },
+    {
+      "source_line": 861,
+      "file": "acpterminal/terminal.v",
+      "text": "// Don't truncate mid-line, clear the remainder of the last line"
+    },
+    {
+      "source_line": 910,
+      "file": "acpterminal/terminal.v",
+      "text": "// This method is adapted from `portable_pty::ExitStatus::from`, version 0.9.0"
+    },
+    {
+      "source_line": 962,
+      "file": "acpterminal/tasks.v",
+      "text": "// Use remote shell or default system shell, as appropriate"
+    },
+    {
+      "source_line": 992,
+      "file": "acpterminal/tasks.v",
+      "text": "// Disable pagers so agent/terminal commands don't hang behind interactive UIs"
+    },
+    {
+      "source_line": 995,
+      "file": "acpterminal/tasks.v",
+      "text": "// Override user core.pager (e.g. delta) which Git prefers over PAGER"
+    }
+  ],
+  "ownership": "Owned strings, vectors, maps, invocation tasks and sandbox leases move by value. GPUI entity/native leases and shared exit futures use sync.arc Arc/Weak with explicit clones. Mutable terminal methods take exclusive borrows; StringBorrow, EntityBorrow, DisplayBorrow and OutputBorrow keep explicit apostrophe lifetimes with Drop guards. Async wrappers retain native requests across poll boundaries and transfer sandbox ownership only at completion; cancellation releases outstanding requests. OS-native sandbox disposal is dispatched through the typed background release adapter.",
+  "integration_boundary": "Host is the typed imported-module API for GPUI entities/background tasks, native terminal/PTTY, sandbox creation and filesystem canonical pinning, metadata merge, Markdown, environment and shell building. All local branching, command/display state, policy composition, output snapshots/truncation, task states and status conversion are implemented. Native serializing/deserializing schema values remains the external protocol adapter. See docs/acpterminal_adapters.md.",
+  "status": "implemented_pending_validation"
+}

@@ -1,0 +1,9 @@
+module main
+import acpterminal
+fn consume(value acpterminal.PreparedCommand) { assert value.program.len > 0 }
+fn main() {
+ value := acpterminal.PreparedCommand{program: 'borrowed'.to_owned()}
+ view := &value
+ consume(value) // expected: cannot move `value` because it is borrowed
+ println(view.program)
+}

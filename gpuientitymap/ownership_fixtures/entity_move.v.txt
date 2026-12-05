@@ -1,0 +1,10 @@
+module main
+import gpuientitymap
+fn main() {
+	mut entities := gpuientitymap.new_entity_map()
+	entity := entities.insert(entities.reserve[string](), 'value'.clone())
+	moved := entity
+	duplicate := entity.clone() // expected: use of moved value
+	println(duplicate.entity_id())
+	println(moved.entity_id())
+}
