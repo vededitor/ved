@@ -284,8 +284,13 @@ pub struct MatchCompletion {
 	matches        []OutlineSearchEntry
 }
 
-struct EmptyOutlineSearchTask {
+struct EmptyOutlineSearchTask implements Owned, Drop {
+mut:
 	outline arc.Arc[Outline]
+}
+
+fn (mut task EmptyOutlineSearchTask) drop() {
+	task.outline.drop()
 }
 
 fn (mut task EmptyOutlineSearchTask) await_matches() []OutlineSearchEntry {

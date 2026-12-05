@@ -30,7 +30,7 @@ fn (mut handle NativeHandle) drop() {
 		releaser.release(handle.id)
 		drop_owned(releaser)
 	}
-	handle.releasers.clear()
+	handle.releasers = []NativeRelease{}
 }
 
 pub struct Anchor implements Copy {

@@ -1,10 +1,10 @@
 {
   "status": "passed",
   "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
-  "validator_sha256": "7ad7b99ac41f4f45bbc6589b7dfa780d5cd531f2feb0f5193b9d0203ce69321f",
+  "validator_sha256": "8a52512b19f57f847eb3eb451733fded837e094328535f260ab011b034805461",
   "execution_model": "fresh_execution",
   "validation_input_fingerprints": {
-    "scripts/validate_top400_after300_batch9.py": "7ad7b99ac41f4f45bbc6589b7dfa780d5cd531f2feb0f5193b9d0203ce69321f",
+    "scripts/validate_top400_after300_batch9.py": "8a52512b19f57f847eb3eb451733fded837e094328535f260ab011b034805461",
     "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
     "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
     "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
@@ -136,7 +136,7 @@
       "tests": [
         {
           "file": "outlinepicker/outline_test.v",
-          "behavior_groups": 16,
+          "behavior_groups": 17,
           "compile": "passed",
           "run": "passed",
           "asan_ubsan": "passed"
@@ -163,31 +163,44 @@
         }
       ],
       "local_dependency_fingerprints": {},
+      "test_flags": [
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused"
+      ],
       "ownership_positive_controls": [
         {
           "fixture": "outlinepicker/ownership_fixtures/native_positive.v.txt",
           "passed": true
         }
       ],
-      "behavior_groups": 16
+      "behavior_groups": 17
     }
   ],
   "fingerprints": {
-    "outlinepicker/outline.v": "5cc52605cc326ad8c9b12506737ca27e1f2a6eab7d120327c2f4acf7b86709ff",
-    "outlinepicker/outline_test.v": "007af391b6d0c35cc73930f30a4df2a84ee2e55a4199bb9b1626f5864e573006",
+    "outlinepicker/outline.v": "f1d84f1e5a14575f5cca3c44a6795faa66840c0b75be93861554f5e9ad8628b7",
+    "outlinepicker/outline_test.v": "7387b3bd84a882ef0e2edd48eeb71c4a51d7398f87edc87fab2b9591757df43a",
     "outlinepicker/ownership_fixtures/item_borrow.v.txt": "cf713fa20331cfb4b6e77a5f39e96dc3e8cabe32a0d8c89f1e1b8f0620f43a0d",
     "outlinepicker/ownership_fixtures/native_escape.v.txt": "3067ad5771a870544334dec26068c250c7b17af4572347e984da54b012378b7c",
     "outlinepicker/ownership_fixtures/native_positive.v.txt": "a701b0f6bd26172a2f776e2213740348e1581761563617ab25030b5054f73a8c",
     "outlinepicker/ownership_fixtures/outline_move.v.txt": "419e8747baad355ff7150ca660dd1b26370356ab00807edc231be75ea879d1b2",
     "outlinepicker/source_comments.v": "e8112645935b95be354360c06f9d762f7cd8351af8e5dd612ef72e593e61cec9",
-    "outlinepicker/types.v": "a11be37fa68dc118a70066adb4d58c217a95c4b814093d9597f4955dd250272e"
+    "outlinepicker/types.v": "b2a85542b35fed55ab6fc772ab0b2dc16719e456e827d86a2eaad0d6f20eed61"
   },
-  "behavior_groups": 16,
+  "behavior_groups": 17,
   "ownership_rejections": 3,
   "ownership_positive_controls": 1,
   "sanitizers": {
     "enabled": true,
     "leak_detection": false
   },
-  "elapsed_seconds": 20.518
+  "elapsed_seconds": 19.497
 }

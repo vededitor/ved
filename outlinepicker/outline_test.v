@@ -479,6 +479,23 @@ fn test_owned_search_tasks_allow_later_queries_and_release_captures_on_cancel() 
 	assert view.delegate.outline.strong_count() == 1
 }
 
+fn test_empty_search_cancellation_and_completion_release_outline_capture() {
+	mut host := MockHost{}
+	mut view := new_view(Outline{ items: [mock_item('empty search', 1)] }, mock_handle(2), mut host)
+	assert view.delegate.outline.strong_count() == 1
+	cancelled := view.delegate.update_matches(''.to_owned(), mut host)
+	assert view.delegate.outline.strong_count() == 2
+	cancel_match(cancelled)
+	assert view.delegate.outline.strong_count() == 1
+	mut completed := view.delegate.update_matches(''.to_owned(), mut host)
+	assert view.delegate.outline.strong_count() == 2
+	completion := complete_match_task(mut completed)
+	assert view.delegate.outline.strong_count() == 1
+	view.delegate.finish_update(completion, mut host)
+	release_completed_match(completed)
+	assert view.delegate.outline.strong_count() == 1
+}
+
 fn delegate_with_expired_view(picker &arc.Arc[NativeHandle], mut host MockHost) OutlineViewDelegate {
 	view := mock_handle(40)
 	mut delegate := new_delegate(view.downgrade(), Outline{ items: [mock_item('retained picker', 1)] }, mock_handle(2), mut host)
@@ -525,11 +542,14 @@ fn test_toggle_early_exit_and_closed_window_release_all_native_captures() {
 	toggle(excerpts.handle(2), mut excerpts)
 	assert excerpts.handle_released(2) && excerpts.handle_released(4) && excerpts.handle_released(20)
 	for empty in [false, true] {
-		mut host := MockHost{ window_live: false, raw_items: if empty {
-			[]RawOutlineItem{}
-		} else {
-			[mock_raw('item', 20)]
-		} }
+		mut host := MockHost{
+			window_live: false
+			raw_items:   if empty {
+				[]RawOutlineItem{}
+			} else {
+				[mock_raw('item', 20)]
+			}
+		}
 		toggle(host.handle(2), mut host)
 		assert host.tasks.len == 1
 		mut task := host.tasks.pop()

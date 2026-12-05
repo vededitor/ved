@@ -23,6 +23,10 @@ owners. Registered actions hold Weak editor owners; search completion targets a
 Weak picker, and dismissal separately targets a Weak view. `NativeHandle` owns a
 `NativeRelease` interface. Its final release invokes the destructor once and
 consumes that interface and its captured owners.
+The empty release collection is reset after draining it so its backing allocation
+is freed as well. Empty-query search continuations explicitly drop their outline
+Arc, including in an isolated module build where no external search-task type
+contributes ownership metadata.
 
 `OutlineTask` owns the snapshot and native source task, and `ToggleTask` owns the
 editor and workspace until completion or cancellation. Empty outlines and a
@@ -52,7 +56,7 @@ These required interfaces have no fake success implementation.
 
 ## Verification
 
-Sixteen behavior groups cover all source branches plus native ownership:
+Seventeen behavior groups cover all source branches plus native ownership:
 mandatory/optional anchor failures, conversion order, global/editor actions,
 modal toggling and window loss, selection ties, styling, preview failures,
 confirmation/dismissal, late and mismatched completions, pending cancellation,
