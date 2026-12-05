@@ -1,0 +1,20 @@
+module main
+import dynamicregistration as d
+__global native_releases int
+__global native_cancels int
+fn release(id u64) { assert id == 1; native_releases++ }
+fn cancel(id u64) { assert id == 2; native_cancels++ }
+fn retain_then_release() {
+	server := d.server_handle(1, release)
+	shared := server.clone()
+	task := d.DiagnosticTask{id: 2, server: shared, registration_id: 'job'.to_owned(), cancel: cancel}
+	assert task.server.id() == server.id()
+	assert server.native().id == 1
+}
+fn main() {
+	source := d.RegistrationSource{id: 'borrowed'.to_owned()}
+	id := source.registration_id() or { panic('missing') }
+	assert *id == 'borrowed' && source.id == *id
+	retain_then_release()
+	assert native_releases == 1 && native_cancels == 1
+}

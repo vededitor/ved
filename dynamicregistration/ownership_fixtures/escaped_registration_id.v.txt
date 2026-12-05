@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import dynamicregistration as d
+fn leak() &string {
+	source := d.RegistrationSource{id: 'owned'.to_owned()}
+	return source.registration_id() or { panic('missing') }
+}
+fn main() { println(leak()) }

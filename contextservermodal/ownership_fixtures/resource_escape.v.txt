@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import contextservermodal
+fn release(_ u64) {}
+fn escape() &contextservermodal.Resource {
+	owner := contextservermodal.resource(1, release)
+	return owner.get()
+}
+fn main() {}

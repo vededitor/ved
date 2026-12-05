@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import contextservermodal
+fn consume(target contextservermodal.ConfigurationTarget) { println(target.id) }
+fn main() {
+	target := contextservermodal.ConfigurationTarget{ id: 'server'.to_owned() }
+	consume(target)
+	consume(target)
+}

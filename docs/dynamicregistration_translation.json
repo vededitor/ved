@@ -1,0 +1,285 @@
+{
+  "rank": 221,
+  "source_path": "crates/project/src/lsp_store/dynamic_registration.rs",
+  "source_blob": "1ae77ca44d441ee208f56b43632a149a654b4f58",
+  "module": "dynamicregistration",
+  "production_ranges": [
+    [
+      1,
+      1411
+    ]
+  ],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 29,
+      "rust": "registration_id",
+      "file": "dynamicregistration/types.v",
+      "symbols": [
+        "registration_id"
+      ]
+    },
+    {
+      "source_line": 47,
+      "rust": "applicability_may_have_changed",
+      "file": "dynamicregistration/types.v",
+      "symbols": [
+        "applicability_may_have_changed"
+      ]
+    },
+    {
+      "source_line": 51,
+      "rust": "ordered_capability_may_have_changed",
+      "file": "dynamicregistration/types.v",
+      "symbols": [
+        "ordered_capability_may_have_changed"
+      ]
+    },
+    {
+      "source_line": 76,
+      "rust": "register_dynamic_text_document_capability",
+      "file": "dynamicregistration/registrations.v",
+      "symbols": [
+        "register_dynamic_text_document_capability"
+      ]
+    },
+    {
+      "source_line": 161,
+      "rust": "unregister_dynamic_text_document_capability",
+      "file": "dynamicregistration/registrations.v",
+      "symbols": [
+        "unregister_dynamic_text_document_capability"
+      ]
+    },
+    {
+      "source_line": 227,
+      "rust": "register_dynamic_text_document_sync",
+      "file": "dynamicregistration/registrations.v",
+      "symbols": [
+        "register_dynamic_text_document_sync"
+      ]
+    },
+    {
+      "source_line": 264,
+      "rust": "unregister_dynamic_text_document_sync",
+      "file": "dynamicregistration/registrations.v",
+      "symbols": [
+        "unregister_dynamic_text_document_sync"
+      ]
+    },
+    {
+      "source_line": 292,
+      "rust": "mirror_dynamic_text_document_sync",
+      "file": "dynamicregistration/registrations.v",
+      "symbols": [
+        "mirror_dynamic_text_document_sync"
+      ]
+    },
+    {
+      "source_line": 337,
+      "rust": "register_dynamic_capability",
+      "file": "dynamicregistration/registrations.v",
+      "symbols": [
+        "register_dynamic_capability"
+      ]
+    },
+    {
+      "source_line": 383,
+      "rust": "unregister_dynamic_capability",
+      "file": "dynamicregistration/registrations.v",
+      "symbols": [
+        "unregister_dynamic_capability"
+      ]
+    },
+    {
+      "source_line": 429,
+      "rust": "update_paths_watched_for_rename",
+      "file": "dynamicregistration/registrations.v",
+      "symbols": [
+        "update_paths_watched_for_rename"
+      ]
+    },
+    {
+      "source_line": 461,
+      "rust": "apply_completion_triggers",
+      "file": "dynamicregistration/registrations.v",
+      "symbols": [
+        "apply_completion_triggers"
+      ]
+    },
+    {
+      "source_line": 491,
+      "rust": "register_server_capabilities",
+      "file": "dynamicregistration/dispatch.v",
+      "symbols": [
+        "register_server_capabilities"
+      ],
+      "additional_targets": [
+        {
+          "file": "dynamicregistration/dispatch.v",
+          "symbols": [
+            "register_one",
+            "refresh_capability"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1069,
+      "rust": "unregister_server_capabilities",
+      "file": "dynamicregistration/dispatch.v",
+      "symbols": [
+        "unregister_server_capabilities"
+      ]
+    },
+    {
+      "source_line": 1378,
+      "rust": "parse_text_document_registration",
+      "file": "dynamicregistration/registrations.v",
+      "symbols": [
+        "parse_text_document_registration"
+      ]
+    },
+    {
+      "source_line": 1390,
+      "rust": "parse_register_capabilities",
+      "file": "dynamicregistration/registrations.v",
+      "symbols": [
+        "parse_register_capabilities"
+      ]
+    },
+    {
+      "source_line": 1399,
+      "rust": "take_text_document_sync_options",
+      "file": "dynamicregistration/registrations.v",
+      "symbols": [
+        "take_text_document_sync_options"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Handling of `client/registerCapability` and `client/unregisterCapability` requests,"
+    },
+    {
+      "source_line": 2,
+      "text": "//! which let language servers toggle their capabilities at runtime."
+    },
+    {
+      "source_line": 3,
+      "text": "//!"
+    },
+    {
+      "source_line": 4,
+      "text": "//! Multiple registrations of the same capability may coexist: the most recent one is"
+    },
+    {
+      "source_line": 5,
+      "text": "//! \"active\" and mirrored into the server's [`lsp::ServerCapabilities`], while the rest"
+    },
+    {
+      "source_line": 6,
+      "text": "//! (including the statically declared capability, if any) are kept to be restored when"
+    },
+    {
+      "source_line": 7,
+      "text": "//! the active registration is unregistered."
+    },
+    {
+      "source_line": 106,
+      "text": "// Guests track registrations by id, so notify on any id-visible change; caches only"
+    },
+    {
+      "source_line": 107,
+      "text": "// consume the (selector, options) value set, so refresh flags compare sets."
+    },
+    {
+      "source_line": 224,
+      "text": "/// `didChange` and `didSave` registrations both carry their options in"
+    },
+    {
+      "source_line": 225,
+      "text": "/// `textDocumentSync`, so they cannot share the per-field bookkeeping of"
+    },
+    {
+      "source_line": 226,
+      "text": "/// [`Self::register_dynamic_text_document_capability`]."
+    },
+    {
+      "source_line": 289,
+      "text": "/// Mirrors the most recent `didChange` and `didSave` registrations (or the static"
+    },
+    {
+      "source_line": 290,
+      "text": "/// options, without any) into the server's merged capabilities, for consumers that"
+    },
+    {
+      "source_line": 291,
+      "text": "/// cannot evaluate document selectors."
+    },
+    {
+      "source_line": 334,
+      "text": "/// Returns `true` when the registration changed the server's active capability value:"
+    },
+    {
+      "source_line": 335,
+      "text": "/// duplicate-ID replacements of non-active registrations and (re-)registrations with"
+    },
+    {
+      "source_line": 336,
+      "text": "/// options identical to the active ones do not."
+    },
+    {
+      "source_line": 518,
+      "text": "// Ignore payload since we notify clients of setting changes unconditionally, relying on them pulling the latest settings."
+    },
+    {
+      "source_line": 521,
+      "text": "// In this case register options is an empty object, we can ignore it"
+    },
+    {
+      "source_line": 1036,
+      "text": "// Re-query already-open buffers, which would otherwise keep"
+    },
+    {
+      "source_line": 1037,
+      "text": "// tree-sitter-only highlighting until edited."
+    },
+    {
+      "source_line": 1047,
+      "text": "// Keep valid siblings even when a batch is partially invalid, but report its failures"
+    },
+    {
+      "source_line": 1048,
+      "text": "// to the server rather than acknowledging the whole batch as successful."
+    },
+    {
+      "source_line": 1093,
+      "text": "// Ignore payload since we notify clients of setting changes unconditionally, relying on them pulling the latest settings."
+    },
+    {
+      "source_line": 1388,
+      "text": "// Registration with registerOptions as null, should fallback to true."
+    },
+    {
+      "source_line": 1389,
+      "text": "// https://github.com/microsoft/vscode-languageserver-node/blob/d90a87f9557a0df9142cfb33e251cfa6fe27d970/client/src/common/client.ts#L2133"
+    }
+  ],
+  "external_dependencies": [
+    "Host: LSP/serde decoding, selector/rename glob compilation, buffer entities, diagnostics tasks and editor refresh integration. Required typed methods; no default successful implementation."
+  ],
+  "ownership": [
+    "RegistrationParams and capability payloads move into the store; references and explicit lifetimes borrow registration IDs and native leases.",
+    "Ordered owning arrays preserve IndexMap replacement order; mirrors are explicit clones as in Rust.",
+    "ServerHandle clones share one real Arc native lease; owning DiagnosticTask captures a server handle and cancels at replacement/removal/drop.",
+    "Result<Option<T>> is represented by an explicit result payload wrapper so absence and failure remain distinct."
+  ],
+  "compiler_adaptations": [
+    "Explicit RegistrationSource Drop binds returned optional string borrows to the owner; the imported escape fixture rejects local storage escape.",
+    "DiagnosticTask Drop cancels the task, releases its retained ServerHandle, and destroys owned registration/capability fields.",
+    "Sync option variants copy their scalar fields explicitly to avoid an upstream sum-type clone C initializer error."
+  ]
+}

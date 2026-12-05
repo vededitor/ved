@@ -1,0 +1,12 @@
+module main
+import contextservermodal
+fn main() {
+	text := '{"server":{"url":"https://example.test","oauth":{"client_id":"id"},}}'.to_owned()
+	first := contextservermodal.parse_http_input(&text) or { panic(err) }
+	second := contextservermodal.parse_http_input(&text) or { panic(err) }
+	assert first.id == second.id
+	assert text.contains('server')
+	encoded := contextservermodal.context_server_input(contextservermodal.LocalInput{ id: 'local'.to_owned(), command: contextservermodal.ContextServerCommand{ path: 'server'.to_owned() } })
+	decoded := contextservermodal.parse_input(&encoded) or { panic(err) }
+	assert decoded.command.path == 'server'
+}

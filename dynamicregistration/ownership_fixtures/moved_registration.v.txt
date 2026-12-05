@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import dynamicregistration as d
+fn take(value d.RegistrationParams) d.RegistrationParams { return value }
+fn main() {
+	params := d.RegistrationParams{registrations: [d.Registration{id: 'owned'.to_owned(), method: 'workspace/symbol'}]}
+	owned := take(params)
+	assert owned.registrations.len == 1
+	assert params.registrations.len == 1
+}

@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import dynamicregistration as d
+fn release(id u64) {}
+fn main() {
+	server := d.server_handle(1, release)
+	task := d.DiagnosticTask{id: 2, server: server, registration_id: 'job'.to_owned(), cancel: release}
+	assert task.server.id() == 1
+	assert server.id() == 1
+}
