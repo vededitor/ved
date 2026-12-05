@@ -16,7 +16,8 @@
       "file": "vimrepeat/repeat.v",
       "symbols": [
         "should_replay"
-      ]
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 33,
@@ -24,15 +25,18 @@
       "file": "vimrepeat/repeat.v",
       "symbols": [
         "repeatable_insert"
-      ]
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 56,
       "rust": "register",
       "file": "vimrepeat/repeat.v",
       "symbols": [
-        "register"
-      ]
+        "register",
+        "RegisteredAction.invoke"
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 93,
@@ -40,15 +44,20 @@
       "file": "vimrepeat/replayer.v",
       "symbols": [
         "new"
-      ]
+      ],
+      "rust_owner": "impl Replayer"
     },
     {
       "source_line": 101,
       "rust": "replay",
       "file": "vimrepeat/replayer.v",
       "symbols": [
-        "replay"
-      ]
+        "Replayer.replay",
+        "splice_actions",
+        "splice_state",
+        "run_window_task"
+      ],
+      "rust_owner": "impl Replayer"
     },
     {
       "source_line": 130,
@@ -56,121 +65,160 @@
       "file": "vimrepeat/replayer.v",
       "symbols": [
         "stop"
-      ]
+      ],
+      "rust_owner": "impl Replayer"
     },
     {
       "source_line": 134,
       "rust": "next",
       "file": "vimrepeat/replayer.v",
       "symbols": [
-        "next"
-      ]
+        "next",
+        "advance",
+        "advance_state",
+        "replay_action",
+        "replay_insertion",
+        "run_observation_task"
+      ],
+      "rust_owner": "impl Replayer"
     },
     {
       "source_line": 185,
       "rust": "record_register",
       "file": "vimrepeat/repeat.v",
       "symbols": [
-        "record_register"
-      ]
+        "Vim.record_register"
+      ],
+      "rust_owner": "impl Vim"
     },
     {
       "source_line": 198,
       "rust": "replay_register",
       "file": "vimrepeat/repeat.v",
       "symbols": [
-        "replay_register"
-      ]
+        "Vim.replay_register"
+      ],
+      "rust_owner": "impl Vim"
     },
     {
       "source_line": 230,
       "rust": "repeat",
       "file": "vimrepeat/repeat.v",
       "symbols": [
-        "repeat"
-      ]
+        "Vim.repeat",
+        "push_recording",
+        "append_recorded_action"
+      ],
+      "rust_owner": "impl Vim"
     }
   ],
   "comments": [
     {
       "source_line": 17,
-      "text": "/// Repeats the last change."
+      "text": "/// Repeats the last change.",
+      "file": "vimrepeat/types.v"
     },
     {
       "source_line": 19,
-      "text": "/// Ends the repeat recording."
+      "text": "/// Ends the repeat recording.",
+      "file": "vimrepeat/types.v"
     },
     {
       "source_line": 21,
-      "text": "/// Toggles macro recording."
+      "text": "/// Toggles macro recording.",
+      "file": "vimrepeat/types.v"
     },
     {
       "source_line": 23,
-      "text": "/// Replays the last recorded macro."
+      "text": "/// Replays the last recorded macro.",
+      "file": "vimrepeat/types.v"
     },
     {
       "source_line": 29,
-      "text": "// skip so that we don't leave the character palette open"
+      "text": "// skip so that we don't leave the character palette open",
+      "file": "vimrepeat/repeat.v"
     },
     {
       "source_line": 145,
-      "text": "// The `globals.dot_replaying = false` is a fail-safe to ensure that"
+      "text": "// The `globals.dot_replaying = false` is a fail-safe to ensure that",
+      "file": "vimrepeat/replayer.v"
     },
     {
       "source_line": 146,
-      "text": "// this value is always reset, in the case that the focus is moved"
+      "text": "// this value is always reset, in the case that the focus is moved",
+      "file": "vimrepeat/replayer.v"
     },
     {
       "source_line": 147,
-      "text": "// away from the editor, effectively preventing the `EndRepeat`"
+      "text": "// away from the editor, effectively preventing the `EndRepeat`",
+      "file": "vimrepeat/replayer.v"
     },
     {
       "source_line": 148,
-      "text": "// action from being handled."
+      "text": "// action from being handled.",
+      "file": "vimrepeat/replayer.v"
     },
     {
       "source_line": 292,
-      "text": "// Dot repeat always uses the recorded register, ignoring any \"X"
+      "text": "// Dot repeat always uses the recorded register, ignoring any \"X",
+      "file": "vimrepeat/repeat.v"
     },
     {
       "source_line": 293,
-      "text": "// override, as the register is an inherent part of the recorded action."
+      "text": "// override, as the register is an inherent part of the recorded action.",
+      "file": "vimrepeat/repeat.v"
     },
     {
       "source_line": 294,
-      "text": "// For numbered registers, Neovim increments on each dot repeat so after"
+      "text": "// For numbered registers, Neovim increments on each dot repeat so after",
+      "file": "vimrepeat/repeat.v"
     },
     {
       "source_line": 295,
-      "text": "// using `\"1p`, using `.` will equate to `\"2p\", the next `.` to `\"3p`,"
+      "text": "// using `\"1p`, using `.` will equate to `\"2p\", the next `.` to `\"3p`,",
+      "file": "vimrepeat/repeat.v"
     },
     {
       "source_line": 296,
-      "text": "// etc.."
+      "text": "// etc..",
+      "file": "vimrepeat/repeat.v"
     },
     {
       "source_line": 368,
-      "text": "// insert internally uses repeat to handle counts"
+      "text": "// insert internally uses repeat to handle counts",
+      "file": "vimrepeat/repeat.v"
     },
     {
       "source_line": 369,
-      "text": "// vim doesn't treat 3a1 as though you literally repeated a1"
+      "text": "// vim doesn't treat 3a1 as though you literally repeated a1",
+      "file": "vimrepeat/repeat.v"
     },
     {
       "source_line": 370,
-      "text": "// 3 times, instead it inserts the content thrice at the insert position."
+      "text": "// 3 times, instead it inserts the content thrice at the insert position.",
+      "file": "vimrepeat/repeat.v"
     },
     {
       "source_line": 383,
-      "text": "// if we came from insert mode we're just doing repetitions 2 onwards."
+      "text": "// if we came from insert mode we're just doing repetitions 2 onwards.",
+      "file": "vimrepeat/repeat.v"
     }
   ],
   "license": "GPL-3.0-or-later",
   "license_source": "crates/vim/Cargo.toml",
-  "ownership": "Replayer owns a reference-counted state cell. A private mutex-checked interior borrow corresponds to Rust Rc<RefCell<ReplayerState>>; initialization occurs after stable Arc allocation and no callback executes with a state borrow held. Actions, replay events, strings, queues, and recorded macros are owned values. Box<dyn Action> becomes a destructible owning Action interface with boxed_clone. Deferred callbacks are owning WindowTask and ObservationTask carriers, preserving captures until invocation or cancellation. Consumed next and stop release their Replayer owners. Native host hooks are stateless function pointers; captures reside only in explicit owning payloads.",
+  "ownership": "Replayer is an Arc owning private synchronized state. Lock scopes provide exclusive access; no host callback runs with a state borrow held. Replay events, dynamic Action interfaces and insertion text are owning values. Deferred WindowTask and ObservationTask own captured replayers/actions until invocation or cancellation; clone operations are explicit. Returned editor/workspace Arcs are released at the original Rust scope boundaries.",
   "placeholders": "Host binds missing GPUI window/application queues, workspace/editor entity lookup and transaction/insertion services, Vim mode/motion/operator services, count/forced-motion consumption, action registration/dispatch, and action observation. NativeAction optionally wraps a real native dynamic action box with clone/release hooks. Queueing adapters must move tasks, invoke them once, or destroy them on cancellation; they may not invoke inline. All replay state, splicing, cap/reset branches, macro/dot replay, register selection, visual reconstruction, and insert normalization are implemented in V.",
-  "validation_status": "passed",
-  "validation": {
+  "compiler_adaptations": [
+    "Raw captured function environments are replaced by explicit owning WindowTask and ObservationTask interfaces/carriers. Drop methods marked used retain dynamic payload destruction under ordinary builds.",
+    "Typed mutable taking helpers move action payloads between owning arrays without projected partial-move errors. Carriers explicitly destroy payloads and uniquely owned empty backing arrays at the original Rust scopes.",
+    "Native captured Action regressions verify exact boxed_clone and destruction counts in macro replay, dot recording, insert normalization, queue cancellation, and retained global recordings, together with actual Arc/Weak expiry.",
+    "Private shared lock scopes replace unchecked mutable Arc.get aliases. A named mutable array-parameter helper appends through the map entry without cloning existing boxed actions; direct map-entry array append was observed to clone them on the current compiler. Exact clone/drop counters verify the corrected path.",
+    "Owned insertion_text views use explicit apostrophe lifetimes and cannot escape the ReplayableAction owner. Native lease release hooks are idempotent. Destructors drain payloads and reset empty owned storage using checked V operations; no unsafe remains in the module."
+  ],
+  "module": "vimrepeat",
+  "source_sha256": "815e41bb66f03e50e66ee141c56e7923093402d769257ca30f42326ccef8ed9c",
+  "status": "completed",
+  "historical_validation": {
     "compiler_version": "V 0.5.2 5f62b50",
     "compiler_revision": "5f62b5079ebf2dea05773c4f9a606dced7345d60",
     "compiler_modified": false,
@@ -206,11 +254,27 @@
       "note": "Native owner lifetime and clone/drop assertions remain enabled; leak detection is disabled for the V standard-library/runtime allocations under -gc none."
     }
   },
-  "compiler_adaptations": [
-    "Raw captured function environments are replaced by explicit owning WindowTask and ObservationTask interfaces/carriers. Drop methods marked used retain dynamic payload destruction under ordinary builds.",
-    "A stable Arc allocation plus a private mutex-checked interior borrow models Rc<RefCell<ReplayerState>>. No callback executes while this borrow is held, and native scheduling remains confined to the UI event thread.",
-    "Typed mutable taking helpers move action payloads between owning arrays without projected partial-move errors. Carriers explicitly destroy payloads and uniquely owned empty backing arrays at the original Rust scopes.",
-    "Borrowed indexed receiver calls avoid implicit owning-element clones from value iteration and last(). A private short map-entry borrow appends to existing macro storage without cloning or replacing its dynamic action boxes; no rehash or callback occurs during that borrow.",
-    "Native captured Action regressions verify exact boxed_clone and destruction counts in macro replay, dot recording, insert normalization, queue cancellation, and retained global recordings, together with actual Arc/Weak expiry."
-  ]
+  "historical_validation_status": "passed",
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.3 4399ee9",
+    "compiler_revision": "4399ee9ac51b7d200bcb90e54b2765259e325021",
+    "compiler_modified": false,
+    "production_functions": 10,
+    "production_comment_tokens": 18,
+    "behavior_groups": 19,
+    "ownership_negative_fixtures": 3,
+    "ownership_positive_fixtures": 1,
+    "production_build": "-ownership -no-skip-unused -shared",
+    "test_flags": [
+      "-enable-globals"
+    ],
+    "test_globals_reason": "Native deferred-task queues and clone/release counters are confined to behavior_test.v. Production has no globals.",
+    "sanitizers": {
+      "address": true,
+      "undefined_behavior": true,
+      "leak_detection": false
+    },
+    "command": "V_COMPILER=$PWD/build/toolchain/v/v_ownership python3 scripts/validate_top400_after300_batch9.py ../zed-source --module vimrepeat --sanitizers --output build/vimrepeat_validation.json"
+  }
 }

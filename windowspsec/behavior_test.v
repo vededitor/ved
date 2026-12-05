@@ -545,8 +545,9 @@ fn test_version_query_support_flags_and_unavailable_build_errors() {
 fn test_pin_grants_skips_access_denied_and_releases_each_native_handle() {
 	mut host := mock_host()
 	host.access_denied = ['C:\\denied']
-	paths := PolicyPaths{ read_write: [fixture_path('C:\\one'), fixture_path('C:\\denied'),
-		fixture_path('C:\\two')] }
+	paths := PolicyPaths{
+		read_write: [fixture_path('C:\\one'), fixture_path('C:\\denied'), fixture_path('C:\\two')]
+	}
 	spec := encode_spec(&paths, NetworkAccess{})!
 	mut pinned := pin_read_write_folders(&spec, mut host)!
 	assert pinned.values.len == 2 && host.counts.closed.load() == 0
@@ -567,9 +568,16 @@ fn test_pinning_rejects_redirect_errors_and_releases_previous_grants() {
 		if scenario == 'open' { host.open_errors = ['C:\\two'] }
 		if scenario == 'zero_length' { host.final_length = u32(0) }
 		if scenario == 'too_long' { host.final_length = u32(32768) }
+		expected := match scenario {
+			'redirect' { 'the write grant `C:\\two` was redirected to `C:\\elsewhere`' }
+			'open' { 'failed to open the write grant `C:\\two`: bad path; code: 3' }
+			else { 'failed to resolve the write grant `C:\\one`' }
+		}
 		spec := encode_spec(&paths, NetworkAccess{})!
 		if _ := pin_read_write_folders(&spec, mut host) {
 			assert false, scenario
+		} else {
+			assert err.msg() == expected, scenario
 		}
 		assert host.all_closed(), scenario
 	}
@@ -624,8 +632,22 @@ fn test_all_launcher_failure_exits_release_native_resources() {
 		host.step_error = step.clone()
 		paths := PolicyPaths{ read_write: [fixture_path('C:\\work')] }
 		command := launcher_command(&paths)
+		expected := match step {
+			'console' { 'failed to install the console control handler: native console failure' }
+			'environment' { 'CreateProcessSecurityEnvironment failed: native environment failure' }
+			'inherit' { 'failed to make a std handle inheritable: inherit failure' }
+			'attributes' { 'failed to initialize the process attribute list: attributes failure' }
+			'attach' { 'failed to attach the process security environment: attach failure' }
+			'handle_list' { 'failed to set the inherited handle list: handle list failure' }
+			'create' {
+				'failed to start `"C:\\program with spaces.exe"  alpha "β"` in the sandbox: native process failure'
+			}
+			else { "failed to read the sandboxed command's exit code: exit query failure" }
+		}
 		if _ := run_launcher(&command, mut state, mut host) {
 			assert false, step
+		} else {
+			assert err.msg() == expected, step
 		}
 		assert host.all_closed(), step
 		state.drop()

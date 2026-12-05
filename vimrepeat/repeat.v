@@ -4,6 +4,7 @@
 module vimrepeat
 
 pub fn should_replay(action &Action) bool {
+	// skip so that we don't leave the character palette open
 	// Skip the palette action so replay cannot leave the character palette open.
 	return action.kind() != .show_character_palette
 }
@@ -88,9 +89,10 @@ fn push_recording(mut globals Globals, register rune, action ReplayableAction) {
 	if register !in globals.recordings {
 		globals.recordings[register] = []ReplayableAction{}
 	}
-	// This exclusive entry borrow cannot outlive the map or observe a rehash:
-	// the only operation before it ends appends to this entry's owned array.
-	mut actions := unsafe { &globals.recordings[register] }
+	append_recorded_action(mut globals.recordings[register], action)
+}
+
+fn append_recorded_action(mut actions []ReplayableAction, action ReplayableAction) {
 	actions << action
 }
 
@@ -136,6 +138,11 @@ pub fn (mut vim Vim) repeat(from_insert_mode bool, mut globals Globals, host &Ho
 			if count_value := count { globals.recorded_count = count_value }
 		}
 	}
+	// Dot repeat always uses the recorded register, ignoring any "X
+	// override, as the register is an inherent part of the recorded action.
+	// For numbered registers, Neovim increments on each dot repeat so after
+	// using `"1p`, using `.` will equate to `"2p", the next `.` to `"3p`,
+	// etc..
 	// Dot-repeat always uses the recorded register, ignoring a new "X override.
 	// Numbered registers advance on each dot repeat and saturate at register 9.
 	recorded_register := globals.recorded_register_for_dot
@@ -178,6 +185,9 @@ pub fn (mut vim Vim) repeat(from_insert_mode bool, mut globals Globals, host &Ho
 			.none {}
 		}
 	}
+	// insert internally uses repeat to handle counts
+	// vim doesn't treat 3a1 as though you literally repeated a1
+	// 3 times, instead it inserts the content thrice at the insert position.
 	// Insert handles counts by repeating its content at the same insertion
 	// position, instead of replaying the original cursor movement each time.
 	if to_repeat := actions[0].insert_equivalent() {
@@ -185,6 +195,7 @@ pub fn (mut vim Vim) repeat(from_insert_mode bool, mut globals Globals, host &Ho
 		mut new_actions := clone_actions(&actions)
 		replace_first(mut actions, action_event(to_repeat.boxed_clone()))
 		mut repetitions := globals.recorded_count or { uint(1) }
+		// if we came from insert mode we're just doing repetitions 2 onwards.
 		// From insert mode only repetitions two onward remain to be replayed.
 		if from_insert_mode {
 			repetitions--

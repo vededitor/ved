@@ -1,0 +1,13 @@
+module main
+
+import sync.arc
+import vimrepeat
+
+fn leak() &string {
+	event := vimrepeat.insertion_event(arc.new('owned insertion'.to_owned()), none)
+	return event.insertion_text() or { panic('missing insertion') } // expected: cannot return a reference to local storage
+}
+
+fn main() {
+	println(*leak())
+}

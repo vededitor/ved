@@ -591,3 +591,53 @@ fn test_dot_append_and_last_action_inspection_preserve_owned_box_identity() {
 	assert capture_drops == 6
 	assert weak_last.upgrade() == none
 }
+
+fn test_registered_repeat_and_last_recording_execute_queued_behavior() {
+	host := fixture()
+	mut globals := Globals{ last_recorded_register: rune(`q`) }
+	globals.recordings[`q`] = [action_event(command(.insert_end_of_line))]
+	globals.recorded_actions << action_event(command(.other))
+	mut vim := Vim{}
+	RegisteredAction{ kind: .replay_last_recording }.invoke(mut vim, mut globals, &host)
+	assert globals.last_replayed_register == ?rune(`q`)
+	assert window_queue.len == 1 && dispatched.len == 0
+	drain(mut globals, &host)
+	assert dispatched == [.insert_end_of_line]
+	RegisteredAction{ kind: .repeat }.invoke(mut vim, mut globals, &host)
+	assert globals.dot_replaying
+	drain(mut globals, &host)
+	assert dispatched == [.insert_end_of_line, .other, .end_repeat]
+	assert !globals.dot_replaying && !globals.has_replayer()
+	drop_owned(globals)
+}
+
+fn test_empty_dot_recording_consumes_pending_count_without_changing_selection() {
+	host := fixture()
+	mut globals := Globals{ pending_count: uint(8), forced_motion_pending: true, recorded_register_for_dot: rune(`1`) }
+	mut vim := Vim{ selected_register: rune(`z`) }
+	vim.repeat(false, mut globals, &host)
+	assert globals.pending_count == none && !globals.forced_motion_pending
+	assert vim.selected_register == ?rune(`z`)
+	assert globals.recorded_register_for_dot == ?rune(`1`)
+	assert window_queue.len == 0 && !globals.has_replayer()
+	drop_owned(globals)
+}
+
+fn test_borrowed_insertion_text_and_native_release_guards() {
+	host := fixture()
+	text := arc.new('borrowed insertion'.to_owned())
+	weak := text.downgrade()
+	event := insertion_event(text, none)
+	assert *(event.insertion_text() or { panic('missing insertion') }) == 'borrowed insertion'
+	drop_owned(event)
+	assert weak.upgrade() == none
+	mut workspace := Workspace{ release: release_workspace }
+	workspace.drop()
+	workspace.drop()
+	assert workspace_releases == 1
+	mut editor := Editor{ release: release_editor }
+	editor.drop()
+	editor.drop()
+	assert editor_releases == 1
+	_ = host
+}

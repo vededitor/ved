@@ -3,7 +3,6 @@
 // 1ee5d079e0c70319134f3579db345be210b808bb. Copyright Zed contributors.
 module vimrepeat
 
-import sync
 import sync.arc
 
 pub enum ActionKind {
@@ -16,9 +15,13 @@ pub enum ActionKind {
 	insert_line_below
 	toggle_replace
 	normal_before
+	/// Repeats the last change.
 	repeat
+	/// Ends the repeat recording.
 	end_repeat
+	/// Toggles macro recording.
 	toggle_record
+	/// Replays the last recorded macro.
 	replay_last_recording
 	other
 }
@@ -54,6 +57,8 @@ pub:
 	action_kind  ActionKind   = .other
 	clone_native fn (u64) u64 = missing_action_clone
 	release      fn (u64)     = missing_action_release
+mut:
+	released bool
 }
 
 fn (action &NativeAction) kind() ActionKind { return action.action_kind }
@@ -63,7 +68,11 @@ fn (action &NativeAction) boxed_clone() Action {
 }
 
 @[markused]
-fn (mut action NativeAction) drop() { action.release(action.id) }
+fn (mut action NativeAction) drop() {
+	if action.released { return }
+	action.released = true
+	action.release(action.id)
+}
 
 pub struct Utf16Range implements Copy {
 pub:
@@ -108,6 +117,11 @@ pub fn (event &ReplayableAction) action_kind() ?ActionKind {
 	return none
 }
 
+pub fn (event &'a ReplayableAction) insertion_text['a]() ?&'a string {
+	if event.kind != .insertion { return none }
+	return event.insertions[0].text.get()
+}
+
 pub fn (event &ReplayableAction) clone() ReplayableAction {
 	if event.kind == .action { return action_event(event.actions[0].boxed_clone()) }
 	return clone_insertion(&event.insertions[0])
@@ -121,10 +135,8 @@ fn clone_insertion(insertion &Insertion) ReplayableAction {
 fn (mut event ReplayableAction) drop() {
 	for event.actions.len > 0 { drop_owned(event.actions.pop()) }
 	for event.insertions.len > 0 { drop_owned(event.insertions.pop()) }
-	unsafe {
-		event.actions.free()
-		event.insertions.free()
-	}
+	event.actions = []Action{}
+	event.insertions = []Insertion{}
 }
 
 fn clone_actions(actions &[]ReplayableAction) []ReplayableAction {
@@ -135,7 +147,7 @@ fn clone_actions(actions &[]ReplayableAction) []ReplayableAction {
 
 fn destroy_actions(mut actions []ReplayableAction) {
 	for actions.len > 0 { drop_owned(actions.pop()) }
-	unsafe { actions.free() }
+	actions.clear()
 }
 
 fn append_actions(mut destination []ReplayableAction, incoming []ReplayableAction) {
@@ -158,7 +170,10 @@ fn transfer_actions(mut destination []ReplayableAction, mut owner ActionListOwne
 }
 
 @[markused]
-fn (mut owner ActionListOwner) drop() { destroy_actions(mut owner.values) }
+fn (mut owner ActionListOwner) drop() {
+	destroy_actions(mut owner.values)
+	owner.values = []ReplayableAction{}
+}
 
 fn replace_first(mut actions []ReplayableAction, value ReplayableAction) {
 	old := ReplayableAction(actions.pop_left())
@@ -218,20 +233,20 @@ mut:
 	ix      uint
 }
 
-// Rc<RefCell<ReplayerState>> is represented by a real shared owner and a
-// private dynamically checked mutable borrow. The mutex is initialized only
-// after the Cell reaches its stable Arc allocation. try_lock rejects re-entry,
-// as RefCell.borrow_mut does; no callback runs with this borrow held.
+// Rust Rc<RefCell<ReplayerState>> is a real shared owner around a private
+// synchronized state. No callback runs while a state borrow is held, so all
+// accessible borrows are exclusive without exposing unchecked mutable aliases.
 pub struct ReplayerCell implements Owned, Drop {
 mut:
-	mutex sync.Mutex
-	state ReplayerState
+	state shared ReplayerState
 }
 
 @[markused]
 fn (mut cell ReplayerCell) drop() {
-	destroy_actions(mut cell.state.actions)
-	cell.mutex.destroy()
+	lock cell.state {
+		destroy_actions(mut cell.state.actions)
+		cell.state.actions = []ReplayableAction{}
+	}
 }
 
 pub struct Replayer implements Owned, Drop {
@@ -287,10 +302,10 @@ fn (mut globals Globals) drop() {
 	globals.take_replayer()
 	destroy_actions(mut globals.recording_actions)
 	destroy_actions(mut globals.recorded_actions)
-	unsafe {
-		globals.replayers.free()
-		globals.recordings.free()
-	}
+	globals.recording_actions = []ReplayableAction{}
+	globals.recorded_actions = []ReplayableAction{}
+	globals.replayers = []Replayer{}
+	globals.recordings.clear()
 }
 
 pub enum WindowTaskKind {
@@ -312,7 +327,7 @@ fn window_task(kind WindowTaskKind, replayer Replayer) WindowTask {
 @[markused]
 fn (mut task WindowTask) drop() {
 	for task.replayers.len > 0 { drop_owned(task.replayers.pop()) }
-	unsafe { task.replayers.free() }
+	task.replayers = []Replayer{}
 }
 
 pub struct ObservationTask implements Owned, Drop {
@@ -323,26 +338,38 @@ mut:
 @[markused]
 fn (mut task ObservationTask) drop() {
 	for task.actions.len > 0 { drop_owned(task.actions.pop()) }
-	unsafe { task.actions.free() }
+	task.actions = []Action{}
 }
 
 pub struct Workspace implements Owned, Drop {
 pub:
 	id      u64
 	release fn (u64) = no_release
+mut:
+	released bool
 }
 
 pub struct Editor implements Owned, Drop {
 pub:
 	id      u64
 	release fn (u64) = no_release
+mut:
+	released bool
 }
 
 @[markused]
-fn (mut workspace Workspace) drop() { workspace.release(workspace.id) }
+fn (mut workspace Workspace) drop() {
+	if workspace.released { return }
+	workspace.released = true
+	workspace.release(workspace.id)
+}
 
 @[markused]
-fn (mut editor Editor) drop() { editor.release(editor.id) }
+fn (mut editor Editor) drop() {
+	if editor.released { return }
+	editor.released = true
+	editor.release(editor.id)
+}
 
 // The installed handler is a typed action, not a registration-only event.
 pub struct RegisteredAction implements Copy {

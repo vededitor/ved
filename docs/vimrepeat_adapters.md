@@ -6,8 +6,7 @@
 `e85614cbe74c699a815817d6c019bf21b1a88db9`. The source crate declares
 GPL-3.0-or-later. Its inline Rust test module is replaced by focused V regressions.
 The translation map lists every production function and every comment token;
-`source_comments.v` preserves those comments exactly in addition to the adapted
-comments beside the corresponding V logic.
+Every exact production comment also appears beside its declaration or corresponding V logic; `source_comments.v` retains the prior provenance ledger.
 
 ## Implemented behavior
 
@@ -46,13 +45,7 @@ Rust's shared immutable string owner. `Utf16Range` uses platform-width signed V
 `int`, matching Rust `Range<isize>`, and is passed unchanged to the editor. Counts
 and the replay cursor use platform-width unsigned V `uint`, matching `usize`.
 
-`Replayer` is a real reference-counted state owner. Rust's `Rc<RefCell<_>>` becomes
-an `arc.Arc[ReplayerCell]` with a private checked exclusive interior borrow. The
-mutex is initialized after the cell reaches its stable heap allocation.
-`try_lock` rejects reentrant mutable access; no host callback runs while that
-borrow is held. Unsafe interior access is limited to these private methods and
-does not expose mutable references to callers. The native integration must
-retain the original single UI event-thread scheduling contract.
+`Replayer` is a real reference-counted state owner. Rust's `Rc<RefCell<_>>` becomes an `arc.Arc[ReplayerCell]` around private V `shared` state. Lock scopes provide exclusive state access without an unchecked mutable alias. No host callback runs while that state borrow is held. Native integration retains the original single UI event-thread scheduling contract.
 
 `replay` borrows a mutable replayer and consumes its incoming action list. It
 queues a `WindowTask` that owns a cloned replayer. `next` and `stop` consume their
@@ -98,8 +91,7 @@ when a required service is missing: unbound operations fail explicitly.
 ## Compiler adaptations and verification
 
 The owning payload carriers have concrete `Drop` methods marked used so ordinary
-compilation retains dynamic destructor specializations. Destructors drain
-payloads with `drop_owned`, then free their uniquely owned empty array storage.
+compilation retains dynamic destructor specializations. Destructors drain payloads with `drop_owned` and reset their empty owned storage with checked V assignments.
 Action-list transfer uses a typed mutable taking helper; it moves every incoming
 action without calling `boxed_clone`. Shared string and state owners are
 released at the corresponding Rust scope boundaries. No compiler source changes
@@ -108,11 +100,9 @@ are required.
 Borrowed list traversal uses indexed receiver calls because an ordinary V value
 iteration clones an owning element before entering its loop body. The final
 action is likewise inspected through a borrowed index rather than a by-value
-`last()` call. Appending `Repeat` to an existing macro uses a short private
-exclusive map-entry borrow, after ensuring that the entry exists. No map update,
-rehash, callback, or escaping reference occurs while this borrow is live. These
-choices retain the existing dynamic action boxes and reproduce Rust's exact
-clone and destruction points; native capture regressions verify the counts.
+`last()` call. Appending `Repeat` to an existing macro uses a named mutable-parameter helper on the existing map entry. Direct map-entry array append produced extra `boxed_clone` calls on the current compiler; the helper transfers the new event while retaining the original boxes. Native capture regressions verify exact clone and destruction counts. All unchecked mutable Arc access, unchecked map-entry aliases, and manual unsafe buffer freeing from the earlier incomplete port have been removed.
+
+`ReplayableAction.insertion_text()` returns an explicitly lifetime-bound optional string borrow. A rejection fixture verifies that it cannot escape the event that owns the shared string. Native action/editor/workspace destructors guard against duplicate release. Actual Arc/Weak expiry is checked for final replayer, insertion and native action owners.
 
 The behavior suite uses real queued tasks, typed native editor/workspace leases,
 captured Arcs, Weak expiry, clone counts, release counts, and the actual shared
@@ -124,13 +114,16 @@ the 10,000-action cap, and destruction of unexecuted callback captures. A macro
 capture regression verifies that replay clones a borrowed recording while the
 original remains alive until global state is destroyed.
 
-Run the complete source audit, production build, behavior suite, moved-owner
-negative fixture, and actual Arc/Weak positive fixture with:
+The current suite has nineteen behavior groups. The added groups exercise installed Repeat/ReplayLastRecording handlers, the empty dot-recording return, explicit insertion text borrows, and idempotent native lease destruction. Three exact-line negative fixtures cover moved replayers, moving an actively borrowed replayer, and escaping an insertion-text borrow. An imported positive control verifies clone/consume and final Weak expiry.
+
+The native scheduler/counter fixture uses test-only globals in `behavior_test.v`. The batch validator records `-enable-globals` for this module's tests and fixtures; production and combined builds keep the standard flags, and ownership remains enabled throughout. Production contains no globals.
+
+Run the complete source audit, production build, nineteen normal/ASAN/UBSAN groups, ownership rejection fixtures and imported positive control with:
 
 ```sh
-V_COMPILER="$PWD/build/toolchain/v/v" \
-  python3 scripts/validate_top400_batch3.py --module vimrepeat
+V_COMPILER="$PWD/build/toolchain/v/v_ownership" \
+  python3 scripts/validate_top400_after300_batch9.py ../zed-source \
+  --module vimrepeat --sanitizers --output build/vimrepeat_validation.json
 ```
 
-The manifest records the actual unmodified compiler revision and results after
-validation. This module's default-constructible public smoke type is `Vim`.
+Current validation uses unmodified upstream V `4399ee9ac51b7d200bcb90e54b2765259e325021`. Sanitizer leak detection is disabled for the runtime; native owner expiry and clone/release checks remain enabled. The translation map retains the earlier compiler receipt separately as history. This module's default-constructible public smoke type is `Vim`.

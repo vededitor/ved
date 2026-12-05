@@ -178,7 +178,7 @@ fn run_child(command &string, environment &SecurityEnvironment, mut host Host) !
 	defer { created.drop() }
 	attributes.drop()
 	block.close() or { return error('failed to free the environment block: ${err}') }
-	mut process := created.take() or { return error('failed to start `${command}` in the sandbox: ${err}') }
+	mut process := created.take() or { return error('failed to start `${*command}` in the sandbox: ${err}') }
 	defer { process.drop() }
 	host.wait_for_process(&process.process)
 	return host.process_exit_code(&process.process) or {
@@ -215,19 +215,19 @@ pub fn pin_folder(path &string, mut host Host) !Handles {
 	encoded := wide(path)
 	handle := host.open_folder(&encoded, OpenFolderOptions{}) or {
 		if err.code() == error_access_denied { return Handles{} }
-		return error('failed to open the write grant `${path}`: ${err}')
+		return error('failed to open the write grant `${*path}`: ${err}')
 	}
 	result.values << handle
 	mut buffer := []u16{len: 32768}
 	length := host.final_path_name(first_handle(&result), mut buffer)
 	if length == 0 || length >= u32(buffer.len) {
-		return error('failed to resolve the write grant `${path}`')
+		return error('failed to resolve the write grant `${*path}`')
 	}
 	resolved := NativePath{ units: buffer[..int(length)].clone() }
 	final_path := host.simplified(&resolved)
 	original := native_path(path)
 	if !host.path_equal(&final_path, &original) {
-		return error('the write grant `${path}` was redirected to `${final_path.display()}`')
+		return error('the write grant `${*path}` was redirected to `${final_path.display()}`')
 	}
 	return take_handles(mut result)
 }

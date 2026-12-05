@@ -1,4 +1,3 @@
-// expect-error: use of moved value: `replayer`
 module main
 
 import vimrepeat
@@ -6,5 +5,5 @@ import vimrepeat
 fn main() {
     replayer := vimrepeat.new()
     vimrepeat.stop(replayer)
-    println(replayer.owner_count())
+    println(replayer.owner_count()) // expected: use of moved value: `replayer`
 }

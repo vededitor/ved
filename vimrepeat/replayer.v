@@ -6,30 +6,25 @@ module vimrepeat
 import sync.arc
 
 pub fn new() Replayer {
-	owner := arc.new(ReplayerCell{})
-	initialize_cell(&owner)
-	return Replayer{ cell: owner }
-}
-
-fn initialize_cell(owner &arc.Arc[ReplayerCell]) {
-	// Interior mutation is confined to this private RefCell equivalent. The
-	// Arc allocation remains alive, and initialization precedes every clone.
-	mut cell := unsafe { owner.get() }
-	cell.mutex.init()
+	return Replayer{ cell: arc.new(ReplayerCell{}) }
 }
 
 fn splice_actions(replayer &Replayer, incoming []ReplayableAction) bool {
-	mut cell := unsafe { replayer.cell.get() }
-	assert cell.mutex.try_lock(), 'ReplayerState is already mutably borrowed'
-	defer { cell.mutex.unlock() }
-	assert cell.state.ix <= uint(cell.state.actions.len)
+	cell := replayer.cell.get()
+	lock cell.state {
+		return splice_state(mut cell.state, incoming)
+	}
+}
+
+fn splice_state(mut state ReplayerState, incoming []ReplayableAction) bool {
+	assert state.ix <= uint(state.actions.len)
 	mut combined := []ReplayableAction{}
-	for _ in 0 .. int(cell.state.ix) { combined << cell.state.actions.pop_left() }
+	for _ in 0 .. int(state.ix) { combined << state.actions.pop_left() }
 	append_actions(mut combined, incoming)
-	for cell.state.actions.len > 0 { combined << cell.state.actions.pop_left() }
-	append_actions(mut cell.state.actions, combined)
-	if cell.state.running { return false }
-	cell.state.running = true
+	for state.actions.len > 0 { combined << state.actions.pop_left() }
+	append_actions(mut state.actions, combined)
+	if state.running { return false }
+	state.running = true
 	return true
 }
 
@@ -47,11 +42,11 @@ pub fn stop(replayer Replayer) {
 }
 
 fn clear_state(replayer &Replayer) {
-	mut cell := unsafe { replayer.cell.get() }
-	assert cell.mutex.try_lock(), 'ReplayerState is already mutably borrowed'
-	defer { cell.mutex.unlock() }
-	// stop intentionally leaves running and ix unchanged, matching Rust.
-	destroy_actions(mut cell.state.actions)
+	cell := replayer.cell.get()
+	lock cell.state {
+		// stop intentionally leaves running and ix unchanged, matching Rust.
+		destroy_actions(mut cell.state.actions)
+	}
 }
 
 struct NextAction implements Owned, Drop {
@@ -61,7 +56,10 @@ mut:
 }
 
 @[markused]
-fn (mut action NextAction) drop() { destroy_actions(mut action.actions) }
+fn (mut action NextAction) drop() {
+	destroy_actions(mut action.actions)
+	action.actions = []ReplayableAction{}
+}
 
 fn clone_at(actions &[]ReplayableAction, index uint) ?ReplayableAction {
 	if index >= uint(actions.len) { return none }
@@ -69,15 +67,19 @@ fn clone_at(actions &[]ReplayableAction, index uint) ?ReplayableAction {
 }
 
 fn advance(replayer &Replayer) NextAction {
-	mut cell := unsafe { replayer.cell.get() }
-	assert cell.mutex.try_lock(), 'ReplayerState is already mutably borrowed'
-	defer { cell.mutex.unlock() }
-	limit := cell.state.ix >= 10000
+	cell := replayer.cell.get()
+	lock cell.state {
+		return advance_state(mut cell.state)
+	}
+}
+
+fn advance_state(mut state ReplayerState) NextAction {
+	limit := state.ix >= 10000
 	mut actions := []ReplayableAction{}
 	if !limit {
-		if action := clone_at(&cell.state.actions, cell.state.ix) { actions << action }
+		if action := clone_at(&state.actions, state.ix) { actions << action }
 	}
-	cell.state.ix++
+	state.ix++
 	return NextAction{ limit_reached: limit, actions: actions }
 }
 
@@ -89,7 +91,7 @@ mut:
 @[markused]
 fn (mut owner ReplayerOwner) drop() {
 	for owner.values.len > 0 { drop_owned(owner.values.pop()) }
-	unsafe { owner.values.free() }
+	owner.values = []Replayer{}
 }
 
 pub fn next(replayer Replayer, mut globals Globals, host &Host) {
@@ -102,6 +104,10 @@ pub fn next(replayer Replayer, mut globals Globals, host &Host) {
 		host.log_error(host.id, &message)
 	}
 	if selected.actions.len == 0 {
+		// The `globals.dot_replaying = false` is a fail-safe to ensure that
+		// this value is always reset, in the case that the focus is moved
+		// away from the editor, effectively preventing the `EndRepeat`
+		// action from being handled.
 		// Reset dot_replaying even when focus changes prevent EndRepeat from
 		// reaching the editor. Release the global Replayer owner as well.
 		globals.take_replayer()

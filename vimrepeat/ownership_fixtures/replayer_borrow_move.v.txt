@@ -1,0 +1,10 @@
+module main
+
+import vimrepeat
+
+fn main() {
+	replayer := vimrepeat.new()
+	borrowed := &replayer
+	vimrepeat.stop(replayer) // expected: cannot move `replayer` because it is borrowed
+	println(borrowed.owner_count())
+}
