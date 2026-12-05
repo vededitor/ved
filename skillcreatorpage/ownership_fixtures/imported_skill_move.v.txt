@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import skillcreatorpage
+fn consume(value skillcreatorpage.ImportedSkill) { println(value.name) }
+fn main() {
+ skill:=skillcreatorpage.ImportedSkill{name:'name'.to_owned(),description:'description'.to_owned(),body:'body'.to_owned()}
+ consume(skill)
+ consume(skill)
+}

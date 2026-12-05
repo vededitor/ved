@@ -34,11 +34,13 @@ pub fn (mut task AssertionTask) poll(mut host Host) api.NativePoll[AssertionOutc
 				break
 			}
 		}
-		return api.native_ready[AssertionOutcome](AssertionOutcome{ score: if matches {
-			u64(100)
-		} else {
-			u64(0)
-		} })
+		return api.native_ready[AssertionOutcome](AssertionOutcome{
+			score: if matches {
+				uint(100)
+			} else {
+				uint(0)
+			}
+		})
 	}
 	if data.kind == .custom {
 		if !task.started {
@@ -99,8 +101,8 @@ pub fn (mut task AssertionTask) poll(mut host Host) api.NativePoll[AssertionOutc
 				return api.native_failed[AssertionOutcome](host.with_context(api.failure_from(err), 'Failed to compile score regex'))
 			}
 			if digits := capture.first {
-				score := strconv.parse_uint(digits, 10, 64) or { u64(0) }
-				return api.native_ready[AssertionOutcome](AssertionOutcome{ score: score, message: task.output.clone() })
+				score := strconv.parse_uint(digits, 10, int(sizeof(uint) * 8)) or { u64(0) }
+				return api.native_ready[AssertionOutcome](AssertionOutcome{ score: uint(score), message: task.output.clone() })
 			}
 			return api.native_failed[AssertionOutcome](api.failure('No score found in response. Raw output: ${task.output}'))
 		}

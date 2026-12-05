@@ -1,0 +1,15 @@
+// expect-error: use of moved value
+module main
+import skillcreatorpage as skills
+import wasmhostv080 as api
+fn release(_ u64) {}
+fn new_page() skills.SkillCreatorPage {
+	owner := api.handle(1, .state, release)
+	return skills.SkillCreatorPage{focus_owner: owner.clone(), fs: owner.clone(), http_client: owner.clone(), url_editor: owner.clone(), name_editor: owner.clone(), description_editor: owner.clone(), body_editor: owner.clone(), settings_window: owner.downgrade(), scroll_handle: owner.clone(), wake_registration: owner.clone()}
+}
+fn consume(page skills.SkillCreatorPage) { drop_owned(page) }
+fn main() {
+	page := new_page()
+	consume(page)
+	println(page.focus_owner.id())
+}

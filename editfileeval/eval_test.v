@@ -41,7 +41,9 @@ fn poll_edit(native &api.Handle) api.NativePoll[EditOutcome] {
 	return match C.runtime_test_poll(native.id()) {
 		0 { api.native_pending[EditOutcome]() }
 		2 { api.native_failed[EditOutcome](api.failure('write denied')) }
-		3 { api.native_ready[EditOutcome](EditOutcome{ kind: .output_error, display: 'not applied' }) }
+		3 {
+			api.native_ready[EditOutcome](EditOutcome{ kind: .output_error, display: 'not applied' })
+		}
 		else { api.native_ready[EditOutcome](EditOutcome{ kind: .success, text: 'new text\n' }) }
 	}
 }
@@ -49,7 +51,7 @@ fn poll_edit(native &api.Handle) api.NativePoll[EditOutcome] {
 fn poll_assertion(native &api.Handle) api.NativePoll[AssertionOutcome] {
 	result := C.runtime_test_poll(native.id())
 	if result == 0 { return api.native_pending[AssertionOutcome]() }
-	return api.native_ready[AssertionOutcome](AssertionOutcome{ score: u64(result) })
+	return api.native_ready[AssertionOutcome](AssertionOutcome{ score: uint(result) })
 }
 
 fn unit_job() api.Job[api.Unit] { return api.job[api.Unit](fixture_native(.future, 1), poll_unit) }
@@ -422,12 +424,14 @@ fn test_setup_environment_overrides_are_parsed_and_loaded() {
 
 fn test_extract_first_complete_matching_use_and_ignore_other_events() {
 	C.runtime_test_reset()
-	mut host := FixtureHost{ events: [
-		CompletionEvent{ kind: .tool_use, tool_name: 'other', input_complete: true },
-		CompletionEvent{ kind: .tool_use, tool_name: 'edit_file' },
-		valid_event(),
-		CompletionEvent{ kind: .tool_use, tool_name: 'edit_file', input_complete: true, input_json: 'bad' },
-	] }
+	mut host := FixtureHost{
+		events: [
+			CompletionEvent{ kind: .tool_use, tool_name: 'other', input_complete: true },
+			CompletionEvent{ kind: .tool_use, tool_name: 'edit_file' },
+			valid_event(),
+			CompletionEvent{ kind: .tool_use, tool_name: 'edit_file', input_complete: true, input_json: 'bad' },
+		]
+	}
 	test := fixture_test()
 	mut task := test.extract_tool_use(Request{}, mut host)
 	assert task.poll(mut host).state == .pending
@@ -440,13 +444,15 @@ fn test_extract_first_complete_matching_use_and_ignore_other_events() {
 
 fn test_completion_diagnostics_keep_whole_chunk_and_last_stop_reason() {
 	C.runtime_test_reset()
-	mut host := FixtureHost{ events: [
-		CompletionEvent{ kind: .text, text: 'x'.repeat(2001) },
-		CompletionEvent{ kind: .text, text: 'discarded' },
-		CompletionEvent{ kind: .stop, stop_debug: 'MaxTokens' },
-		CompletionEvent{ kind: .stop, stop_debug: 'EndTurn' },
-		CompletionEvent{ kind: .parse_error, tool_name: 'edit_file', raw_input: 'bad', parse_error: 'parse error' },
-	] }
+	mut host := FixtureHost{
+		events: [
+			CompletionEvent{ kind: .text, text: 'x'.repeat(2001) },
+			CompletionEvent{ kind: .text, text: 'discarded' },
+			CompletionEvent{ kind: .stop, stop_debug: 'MaxTokens' },
+			CompletionEvent{ kind: .stop, stop_debug: 'EndTurn' },
+			CompletionEvent{ kind: .parse_error, tool_name: 'edit_file', raw_input: 'bad', parse_error: 'parse error' },
+		]
+	}
 	test := fixture_test()
 	mut task := test.extract_tool_use(Request{}, mut host)
 	assert task.poll(mut host).state == .pending
@@ -459,10 +465,12 @@ fn test_completion_diagnostics_keep_whole_chunk_and_last_stop_reason() {
 
 fn test_invalid_complete_tool_input_is_immediate_contextual_failure() {
 	C.runtime_test_reset()
-	mut host := FixtureHost{ events: [
-		CompletionEvent{ kind: .tool_use, tool_name: 'edit_file', input_complete: true, input_json: '{}' },
-		valid_event(),
-	] }
+	mut host := FixtureHost{
+		events: [
+			CompletionEvent{ kind: .tool_use, tool_name: 'edit_file', input_complete: true, input_json: '{}' },
+			valid_event(),
+		]
+	}
 	test := fixture_test()
 	mut task := test.extract_tool_use(Request{}, mut host)
 	_ = task.poll(mut host)
@@ -546,8 +554,9 @@ fn test_exact_diff_assertions_ignore_invalid_patches_and_blank_lines() {
 
 fn test_judge_stream_score_request_and_overflow_fallback() {
 	C.runtime_test_reset()
-	mut host := FixtureHost{ chunks: [TextChunk{ text: 'prefix <score>' },
-		TextChunk{ text: '87</score> suffix' }] }
+	mut host := FixtureHost{
+		chunks: [TextChunk{ text: 'prefix <score>' }, TextChunk{ text: '87</score> suffix' }]
+	}
 	assertion := judge_diff('assertions')
 	value := fixture_sample()
 	mut task := assertion.run(&value, fixture_model('judge'))

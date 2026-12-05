@@ -109,7 +109,7 @@ pub:
 
 pub struct AssertionOutcome implements IClone {
 pub:
-	score   u64
+	score   uint
 	message ?string
 }
 

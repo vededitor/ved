@@ -1,0 +1,16 @@
+module main
+import skillcreatorpage as skills
+import wasmhostv080 as api
+fn release(_ u64) {}
+fn main() {
+	owner := api.handle(1, .state, release)
+	page := skills.SkillCreatorPage{focus_owner: owner.clone(), fs: owner.clone(), http_client: owner.clone(), url_editor: owner.clone(), name_editor: owner.clone(), description_editor: owner.clone(), body_editor: owner.clone(), settings_window: owner.downgrade(), scroll_handle: owner.clone(), wake_registration: owner.clone()}
+	lease := page.native_focus_lease()
+	assert lease.id == 1
+	focus := page.focus_handle()
+	assert focus.id() == lease.id
+	weak := page.name_editor.downgrade()
+	deferred := skills.DeferredAction{kind: .imported, page: weak.clone(), editors: [page.name_editor.clone(), page.description_editor.clone(), page.body_editor.clone()], imported: [skills.ImportedSkill{name: 'skill'.to_owned(), description: 'description'.to_owned(), body: 'body'.to_owned()}]}
+	assert deferred.imported[0].name == 'skill'
+	assert skills.url_import_debounce_ms == 300
+}

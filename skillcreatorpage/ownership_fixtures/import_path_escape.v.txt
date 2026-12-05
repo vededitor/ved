@@ -1,0 +1,10 @@
+// expect-error: cannot return a reference to local storage
+module main
+import skillcreatorpage
+import wasmhostv080 as api
+fn release(_ u64) {}
+fn leak['a]() &'a api.NativeLease {
+ path:=skillcreatorpage.ImportedSkillPath{display:'/native/path'.to_owned(),native:api.handle(1,.state,release)}
+ return path.native.lease()
+}
+fn main() { println(leak().id) }

@@ -1,0 +1,31 @@
+module main
+import skillcreatorpage
+import wasmhostv080 as api
+import sync.arc
+struct Capture { mut: counter arc.Atomic[int] }
+fn release(id u64) {
+ mut value:=unsafe{&Capture(voidptr(id))}
+ value.counter.add(1)
+ value.counter.drop()
+ unsafe{free(value)}
+}
+fn make_owner(counter &arc.Atomic[int]) api.Handle {
+ pointer:=unsafe{vcalloc(int(sizeof(Capture)))}
+ unsafe{*(&Capture(pointer))=Capture{counter:counter.clone()}}
+ return api.handle(u64(pointer),.state,release)
+}
+fn display(path &skillcreatorpage.ImportedSkillPath) string {return path.display.clone()}
+fn main() {
+ count:=arc.new_atomic(0)
+ first:=skillcreatorpage.ImportedSkillPath{display:'/native/path'.to_owned(),native:make_owner(&count)}
+ weak:=first.native.downgrade()
+ second:=first.clone()
+ assert first.native.id()==second.native.id()
+ assert display(&first)=='/native/path'
+ assert display(&first)=='/native/path'
+ drop_owned(first)
+ assert count.load()==0
+ drop_owned(second)
+ assert count.load()==1
+ assert weak.upgrade()==none
+}
