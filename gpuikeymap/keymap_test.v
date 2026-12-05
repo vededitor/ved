@@ -61,8 +61,8 @@ fn test_versions_and_borrowed_action_bindings() {
 	input := [Keystroke{ key: 'x' }]
 	all := keymap.all_bindings_for_input(&input)
 	assert all.len == 2
-	assert all[0].action.name == 'second'
-	assert all[1].action.name == 'first'
+	assert all.binding(0).action.name == 'second'
+	assert all.binding(1).action.name == 'first'
 	// End borrowed matches before mutating the map.
 }
 
@@ -86,7 +86,7 @@ fn test_null_keeps_stronger_sources_and_hides_weaker_sources() {
 	bindings, pending := keymap.bindings_for_input(&input, &contexts)
 	assert !pending
 	assert bindings.len == 1
-	assert bindings[0].action.name == 'user'
+	assert bindings.binding(0).action.name == 'user'
 }
 
 fn test_unbind_only_removes_the_target_action_and_later_definitions_win() {
@@ -100,8 +100,8 @@ fn test_unbind_only_removes_the_target_action_and_later_definitions_win() {
 	contexts := []KeyContext{}
 	bindings, _ := keymap.bindings_for_input(&input, &contexts)
 	assert bindings.len == 2
-	assert bindings[0].action.name == 'remove'
-	assert bindings[1].action.name == 'keep'
+	assert bindings.binding(0).action.name == 'remove'
+	assert bindings.binding(1).action.name == 'keep'
 	action := Action{ type_id: 1, name: 'remove' }
 	action_bindings := keymap.bindings_for_action(&action)
 	assert action_bindings.len() == 1
@@ -129,7 +129,7 @@ fn test_context_depth_beats_insertion_order_and_predicates_share_ownership() {
 	input := [Keystroke{ key: 'x' }]
 	bindings, _ := keymap.bindings_for_input(&input, &contexts)
 	assert bindings.len == 2
-	assert bindings[0].action.name == 'deep'
+	assert bindings.binding(0).action.name == 'deep'
 	assert copied.action.name == 'deep'
 }
 
@@ -157,7 +157,7 @@ fn test_possible_next_preserves_produced_character_in_typed_prefix() {
 	contexts := []KeyContext{}
 	possible := keymap.possible_next_bindings_for_input(&input, &contexts)
 	assert possible.len == 1
-	assert possible[0].action.name == 'physical'
+	assert possible.binding(0).action.name == 'physical'
 }
 
 fn test_contextual_null_does_not_hide_a_global_binding_for_action_display() {
@@ -220,9 +220,9 @@ fn test_owned_and_borrowed_binding_routes_preserve_shared_action_input() {
 	next := keymap.possible_next_bindings_for_input(&prefix, &contexts)
 	assert !pending
 	assert all.len == 1 && dispatched.len == 1 && next.len == 1
-	assert_action_input(&all[0], &input)
-	assert_action_input(&dispatched[0], &input)
-	assert_action_input(&next[0], &input)
+	assert_action_input(all.binding(0), &input)
+	assert_action_input(dispatched.binding(0), &input)
+	assert_action_input(next.binding(0), &input)
 	assert input.strong_count() == 5
 }
 
@@ -249,4 +249,137 @@ fn test_disabled_context_queries_borrow_predicate_owners() {
 		assert bindings.len == 0 && !pending
 		assert predicate.strong_count() == 3
 	}
+}
+
+fn contextual_binding(name string, context string, kind ActionKind) KeyBinding {
+	return KeyBinding{
+		action:            Action{ type_id: 1, name: name.clone(), kind: kind, unbind_target: name }
+		keystrokes:        [Keystroke{ key: 'x' }]
+		context_predicate: arc.new(ContextPredicate{ expression: context })
+	}
+}
+
+fn test_action_display_checks_target_payload_and_superset_context() {
+	action := Action{ type_id: 1, name: 'save' }
+	narrow := new_keymap([
+		contextual_binding('save', 'all', .normal),
+		contextual_binding('save', 'editor', .unbind),
+		contextual_binding('other', 'all', .unbind),
+		KeyBinding{
+			action:     Action{ type_id: 1, name: 'save', payload: 'other payload' }
+			keystrokes: [Keystroke{ key: 'x' }]
+		},
+		KeyBinding{ action: Action{ type_id: 2, name: 'save' }, keystrokes: [Keystroke{ key: 'x' }] },
+	], mock_adapters())
+	assert narrow.bindings_for_action(&action).len() == 1
+	assert narrow.bindings_for_action(&action).indices[0].value == 0
+	broad := new_keymap([
+		contextual_binding('save', 'editor', .normal),
+		contextual_binding('save', 'all', .unbind),
+	], mock_adapters())
+	assert broad.bindings_for_action(&action).len() == 0
+	global := new_keymap([
+		contextual_binding('save', 'editor', .normal),
+		mock_binding('save', 'x', .unbind, none),
+	], mock_adapters())
+	assert global.bindings_for_action(&action).len() == 0
+}
+
+fn test_null_priorities_use_minimum_seen_metadata_and_keep_prior_dispatches() {
+	keymap := new_keymap([
+		mock_binding('weak', 'x', .normal, u32(2)),
+		mock_binding('strong', 'x', .normal, none),
+		mock_binding('first-null', 'x', .no_action, u32(1)),
+		mock_binding('second-null', 'x', .no_action, u32(3)),
+		mock_binding('already-dispatched', 'x', .normal, u32(9)),
+	], mock_adapters())
+	input := [Keystroke{ key: 'x' }]
+	contexts := []KeyContext{}
+	bindings, pending := keymap.bindings_for_input(&input, &contexts)
+	assert !pending
+	assert bindings.len == 2
+	assert bindings.binding(0).action.name == 'already-dispatched'
+	assert bindings.binding(1).action.name == 'strong'
+	// Context-free inspection includes disabled entries and ignores source priority.
+	assert keymap.all_bindings_for_input(&input).len == 5
+}
+
+fn test_pending_cancellation_is_structural_and_later_chords_can_reenable() {
+	mut keymap := new_keymap([
+		mock_binding('old', 'x y', .normal, none),
+		mock_binding('old', 'x y', .unbind, none),
+	], mock_adapters())
+	input := [Keystroke{ key: 'x' }]
+	contexts := []KeyContext{}
+	_, disabled := keymap.bindings_for_input(&input, &contexts)
+	assert !disabled
+	keymap.add_bindings([
+		mock_binding('new', 'x y', .normal, none),
+		mock_binding('other', 'x z', .normal, none),
+		mock_binding('null', 'x y', .no_action, none),
+	])
+	bindings, pending := keymap.bindings_for_input(&input, &contexts)
+	assert bindings.len == 0 && pending
+	possible := keymap.possible_next_bindings_for_input(&input, &contexts)
+	assert possible.len == 1 && possible.binding(0).action.name == 'other'
+	unknown := [Keystroke{ key: 'unmatched' }]
+	missing, missing_pending := keymap.bindings_for_input(&unknown, &contexts)
+	assert missing.len == 0 && !missing_pending
+	assert keymap.possible_next_bindings_for_input(&unknown, &contexts).len == 0
+}
+
+fn test_add_transfers_last_native_owners_and_clear_releases_them() {
+	predicate := arc.new(ContextPredicate{ expression: 'editor'.to_owned() })
+	predicate_weak := predicate.downgrade()
+	input := arc.new('native input'.to_owned())
+	input_weak := input.downgrade()
+	mut keymap := new_keymap([]KeyBinding{}, mock_adapters())
+	keymap.add_bindings([KeyBinding{
+		action:            Action{ type_id: 1, name: 'save'.to_owned() }
+		action_input:      input
+		keystrokes:        [Keystroke{ key: 'x'.to_owned() }]
+		context_predicate: predicate
+	}])
+	assert keymap.bindings().len == 1
+	keymap.clear()
+	assert predicate_weak.upgrade() == none
+	assert input_weak.upgrade() == none
+}
+
+fn scoped_cloned_owners() (arc.Weak[ContextPredicate], arc.Weak[string]) {
+	predicate := arc.new(ContextPredicate{ expression: 'editor'.to_owned() })
+	predicate_weak := predicate.downgrade()
+	input := arc.new('native input'.to_owned())
+	input_weak := input.downgrade()
+	mut keymap := new_keymap([KeyBinding{
+		action:            Action{ type_id: 1, name: 'save'.to_owned() }
+		action_input:      input
+		keystrokes:        [Keystroke{ key: 'x'.to_owned() }]
+		context_predicate: predicate
+	}], mock_adapters())
+	keys := [Keystroke{ key: 'x' }]
+	cloned := keymap.all_bindings_for_input(&keys)
+	keymap.clear()
+	assert cloned.len == 1
+	assert_single_shared_owners(cloned.binding(0))
+	return predicate_weak, input_weak
+}
+
+fn assert_single_shared_owners(binding &KeyBinding) {
+	if binding.context_predicate != none {
+		assert binding.context_predicate.strong_count() == 1
+	} else {
+		assert false, 'returned binding lost its predicate'
+	}
+	if binding.action_input != none {
+		assert binding.action_input.strong_count() == 1
+	} else {
+		assert false, 'returned binding lost its action input'
+	}
+}
+
+fn test_owned_query_results_keep_native_owners_until_the_last_clone_drops() {
+	predicate_weak, input_weak := scoped_cloned_owners()
+	assert predicate_weak.upgrade() == none
+	assert input_weak.upgrade() == none
 }

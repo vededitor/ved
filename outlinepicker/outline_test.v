@@ -14,7 +14,8 @@ fn mock_handle(id u64) arc.Arc[NativeHandle] {
 
 struct ReadySource {
 mut:
-	items []RawOutlineItem
+	items  []RawOutlineItem
+	owners []arc.Arc[NativeHandle]
 }
 
 fn (mut source ReadySource) await_items() []RawOutlineItem {
@@ -24,34 +25,63 @@ fn (mut source ReadySource) await_items() []RawOutlineItem {
 	return result
 }
 
+struct TrackedHandle {
+	id   u64
+	weak arc.Weak[NativeHandle]
+}
+
 struct MockHost {
 mut:
-	singleton        bool = true
-	workspace_exists bool = true
-	modal_open       bool
-	full_editor      bool = true
-	split_preview    bool
-	cursor           u64 = 15
-	anchor_limit     u64 = 100
-	observed         int
-	installed        int
-	restored         int
-	cleared          int
-	centered         int
-	focused          int
-	dismissed        int
-	custom_count     int
-	syntax_count     int
-	last_cursor      ?Anchor
-	highlight        ?AnchorRange
-	last_picker      PickerConfig
-	raw_items        []RawOutlineItem
-	search_results   []OutlineSearchEntry
-	observers        []EditorObserver
-	global_actions   []GlobalToggleAction
-	actions          []RegisteredToggle
-	tasks            []ToggleTask
-	modals           []ModalRequest
+	singleton           bool = true
+	workspace_exists    bool = true
+	modal_open          bool
+	full_editor         bool = true
+	split_preview       bool
+	missing_preview_end bool
+	window_live         bool = true
+	cursor              u64  = 15
+	anchor_limit        u64  = 100
+	observed            int
+	installed           int
+	restored            int
+	cleared             int
+	centered            int
+	focused             int
+	dismissed           int
+	custom_count        int
+	syntax_count        int
+	last_cursor         ?Anchor
+	highlight           ?AnchorRange
+	last_picker         PickerConfig
+	raw_items           []RawOutlineItem
+	search_results      []OutlineSearchEntry
+	observers           []EditorObserver
+	global_actions      []GlobalToggleAction
+	actions             []RegisteredToggle
+	tasks               []ToggleTask
+	modals              []ModalRequest
+	handles             []TrackedHandle
+	converted_offsets   []u64
+}
+
+fn (mut host MockHost) handle(id u64) arc.Arc[NativeHandle] {
+	handle := mock_handle(id)
+	host.handles << TrackedHandle{ id: id, weak: handle.downgrade() }
+	return handle
+}
+
+fn (host &MockHost) handle_released(id u64) bool {
+	mut found := false
+	for i in 0 .. host.handles.len {
+		if host.handles[i].id != id { continue }
+		found = true
+		if retained := host.handles[i].weak.upgrade() {
+			mut owner := retained
+			owner.drop()
+			return false
+		}
+	}
+	return found
 }
 
 fn (mut host MockHost) observe_outline_editors(observer EditorObserver) {
@@ -73,7 +103,7 @@ fn (mut host MockHost) register_outline_action(_ u64, action RegisteredToggle) {
 
 fn (mut host MockHost) editor_workspace(_ u64) ?arc.Arc[NativeHandle] {
 	if !host.workspace_exists { return none }
-	return mock_handle(4)
+	return host.handle(4)
 }
 
 fn (mut host MockHost) has_outline_modal(_ u64) bool { return host.modal_open }
@@ -82,29 +112,32 @@ fn (mut host MockHost) toggle_outline_modal(_ u64, request ModalRequest) { host.
 
 fn (mut host MockHost) spawn_outline_toggle(task ToggleTask) { host.tasks << task }
 
+fn (mut host MockHost) window_available() bool { return host.window_live }
+
 fn (mut host MockHost) editor_snapshot(_ u64) Snapshot {
-	return Snapshot{ handle: mock_handle(20), singleton: host.singleton, buffer_id: 1 }
+	return Snapshot{ handle: host.handle(20), singleton: host.singleton, buffer_id: 1 }
 }
 
 fn (mut host MockHost) begin_outline(_ u64, _ u64) OutlineSourceTask {
 	mut items := []RawOutlineItem{}
 	for host.raw_items.len > 0 { items << host.raw_items.pop() }
 	items.reverse_in_place()
-	return ReadySource{ items: items }
+	return ReadySource{ items: items, owners: [host.handle(21)] }
 }
 
 fn (mut host MockHost) anchor_in_buffer(_ u64, offset u64) ?Anchor {
+	host.converted_offsets << offset
 	if offset > host.anchor_limit { return none }
 	return Anchor{ buffer_id: 1, offset: offset }
 }
 
-fn (mut host MockHost) project_for_editor(_ u64) ?arc.Arc[NativeHandle] { return mock_handle(9) }
+fn (mut host MockHost) project_for_editor(_ u64) ?arc.Arc[NativeHandle] { return host.handle(9) }
 
-fn (mut host MockHost) create_outline_view() arc.Arc[NativeHandle] { return mock_handle(10) }
+fn (mut host MockHost) create_outline_view() arc.Arc[NativeHandle] { return host.handle(10) }
 
 fn (mut host MockHost) create_picker(config PickerConfig) arc.Arc[NativeHandle] {
 	host.last_picker = config
-	return mock_handle(11)
+	return host.handle(11)
 }
 
 fn (mut host MockHost) viewport_height() f32 { return 800 }
@@ -112,7 +145,7 @@ fn (mut host MockHost) viewport_height() f32 { return 800 }
 fn (mut host MockHost) rem_size() f32 { return 16 }
 
 fn (mut host MockHost) picker_focus(id u64) arc.Arc[NativeHandle] {
-	return mock_handle(id + 100)
+	return host.handle(id + 100)
 }
 
 fn (mut host MockHost) scroll_position(_ u64) ScrollPosition { return ScrollPosition{ x: 2, y: 3 } }
@@ -141,15 +174,16 @@ fn (mut host MockHost) range_offsets(_ u64, range AnchorRange) OffsetRange {
 }
 
 fn (mut host MockHost) resolve_anchor(_ u64, anchor Anchor) ?ResolvedAnchor {
+	if host.missing_preview_end && anchor.offset > 11 { return none }
 	id := if host.split_preview && anchor.offset > 11 { u64(2) } else { u64(1) }
-	return ResolvedAnchor{ buffer: mock_handle(id), anchor: anchor, offset: anchor.offset }
+	return ResolvedAnchor{ buffer: host.handle(id), anchor: anchor, offset: anchor.offset }
 }
 
 fn (mut host MockHost) begin_outline_search(outline arc.Arc[Outline], query string) OutlineSearchTask {
 	mut result := []OutlineSearchEntry{}
 	for host.search_results.len > 0 { result << host.search_results.pop() }
 	result.reverse_in_place()
-	return ReadySearch{ outline: outline, query: query, items: result }
+	return ReadySearch{ outline: outline, query: query, items: result, owners: [host.handle(22)] }
 }
 
 fn (mut host MockHost) first_highlight(_ u64) ?AnchorRange { return host.highlight }
@@ -367,7 +401,8 @@ struct ReadySearch {
 	outline arc.Arc[Outline]
 	query   string
 mut:
-	items []OutlineSearchEntry
+	items  []OutlineSearchEntry
+	owners []arc.Arc[NativeHandle]
 }
 
 fn (mut task ReadySearch) await_matches() []OutlineSearchEntry {
@@ -377,9 +412,9 @@ fn (mut task ReadySearch) await_matches() []OutlineSearchEntry {
 	return result
 }
 
-fn (mut host MockHost) downcast_editor(view arc.Arc[NativeHandle]) ?arc.Arc[NativeHandle] {
+fn (mut host MockHost) downcast_editor(view &arc.Arc[NativeHandle]) ?arc.Arc[NativeHandle] {
 	if view.get().id != 2 { return none }
-	return view
+	return view.clone()
 }
 
 fn test_global_toggle_owns_callback_and_downcasts_views() {
@@ -438,6 +473,7 @@ fn test_owned_search_tasks_allow_later_queries_and_release_captures_on_cancel() 
 	cancel_match(first)
 	assert view.delegate.outline.strong_count() == 2
 	completion := complete_match_task(mut second)
+	assert view.delegate.outline.strong_count() == 1
 	view.delegate.finish_update(completion, mut host)
 	release_completed_match(second)
 	assert view.delegate.outline.strong_count() == 1
@@ -459,4 +495,92 @@ fn test_search_completion_targets_the_picker_weak_lease() {
 	completion := complete_match_task(mut task)
 	delegate.finish_update(completion, mut host)
 	assert delegate.match_count() == 1
+}
+
+fn cancel_outline_task(task OutlineTask) {
+	assert !task.completed
+}
+
+fn test_outline_completion_preserves_mapping_order_and_releases_native_tasks() {
+	mut host := MockHost{ raw_items: [mock_raw('first', 20), mock_raw('second', 30)] }
+	editor := mock_handle(2)
+	mut task := outline_for_editor(&editor, mut host) or { panic('missing task') }
+	assert !host.handle_released(20) && !host.handle_released(21)
+	items := complete_outline(mut task, mut host)
+	assert items.len == 2 && items[0].text == 'first' && items[1].text == 'second'
+	assert host.converted_offsets[0..2] == [u64(0), 20]
+	assert host.handle_released(20) && host.handle_released(21)
+	cancel_outline_task(outline_for_editor(&editor, mut host) or { panic('missing task') })
+	assert host.handle_released(20) && host.handle_released(21)
+	host.singleton = false
+	assert outline_for_editor(&editor, mut host) == none
+	assert host.handle_released(20)
+}
+
+fn test_toggle_early_exit_and_closed_window_release_all_native_captures() {
+	mut unavailable := MockHost{ workspace_exists: false }
+	toggle(unavailable.handle(2), mut unavailable)
+	assert unavailable.handle_released(2)
+	mut excerpts := MockHost{ singleton: false }
+	toggle(excerpts.handle(2), mut excerpts)
+	assert excerpts.handle_released(2) && excerpts.handle_released(4) && excerpts.handle_released(20)
+	for empty in [false, true] {
+		mut host := MockHost{ window_live: false, raw_items: if empty {
+			[]RawOutlineItem{}
+		} else {
+			[mock_raw('item', 20)]
+		} }
+		toggle(host.handle(2), mut host)
+		assert host.tasks.len == 1
+		mut task := host.tasks.pop()
+		complete_toggle(mut task, mut host)
+		assert host.modals.len == 0
+		assert host.handle_released(2) && host.handle_released(4)
+		assert host.handle_released(20) && host.handle_released(21)
+	}
+}
+
+fn successful_picker_scope(mut host MockHost) {
+	mut view := new_view(Outline{ items: [mock_item('item', 1)] }, mock_handle(2), mut host)
+	mut pending := view.delegate.update_matches('query'.to_owned(), mut host)
+	assert !host.handle_released(22)
+	completed := complete_match_task(mut pending)
+	assert host.handle_released(22)
+	view.delegate.finish_update(completed, mut host)
+	assert view.picker.strong_count() == 1
+	view.delegate.dismissed(mut host)
+	assert view.view.strong_count() == 1
+}
+
+fn test_successful_picker_and_view_upgrades_do_not_extend_native_lifetime() {
+	mut host := MockHost{}
+	successful_picker_scope(mut host)
+	assert host.handle_released(10) && host.handle_released(11) && host.handle_released(22)
+	mut first := new_view(Outline{ items: [mock_item('first', 1)] }, mock_handle(2), mut host)
+	mut second := new_view(Outline{ items: [mock_item('second', 1)] }, mock_handle(2), mut host)
+	mut pending := first.delegate.update_matches('', mut host)
+	second.delegate.finish_update(complete_match_task(mut pending), mut host)
+	assert second.delegate.match_count() == 0
+	assert first.picker.strong_count() == 1 && second.picker.strong_count() == 1
+}
+
+fn preview_scope(delegate &OutlineViewDelegate, mut host MockHost) arc.Weak[NativeHandle] {
+	mut previews := [delegate.try_get_preview_data_for_match(mut host) or { panic('missing preview') }]
+	defer { previews = []PreviewUpdate{} }
+	return previews[0].buffer.downgrade()
+}
+
+fn test_preview_failures_and_success_release_temporary_native_buffers() {
+	mut host := MockHost{ split_preview: true }
+	mut view := new_view(Outline{ items: [mock_item('item', 1)] }, mock_handle(2), mut host)
+	view.delegate.matches = [OutlineSearchEntry{}]
+	assert view.delegate.try_get_preview_data_for_match(mut host) == none
+	assert host.handle_released(1) && host.handle_released(2)
+	host.split_preview = false
+	host.missing_preview_end = true
+	assert view.delegate.try_get_preview_data_for_match(mut host) == none
+	assert host.handle_released(1)
+	host.missing_preview_end = false
+	weak := preview_scope(&view.delegate, mut host)
+	assert weak.upgrade() == none && host.handle_released(1)
 }

@@ -5,6 +5,14 @@ module outlinepicker
 import math
 import sync.arc
 
+fn first_handle['a](owners &'a []arc.Arc[NativeHandle]) &'a arc.Arc[NativeHandle] {
+	return &(*owners)[0]
+}
+
+fn same_handles(owners &[]arc.Arc[NativeHandle]) bool {
+	return arc.ptr_eq(&(*owners)[0], &(*owners)[1])
+}
+
 pub fn init(mut host Host) {
 	host.observe_outline_editors(EditorObserver{})
 	_ = host.install_outline_toggle(GlobalToggleAction{})
@@ -19,7 +27,9 @@ pub fn (_ &GlobalToggleAction) invoke(view arc.Arc[NativeHandle], mut host Host)
 }
 
 pub fn dispatch_global_toggle(view arc.Arc[NativeHandle], mut host Host) {
-	editor := host.downcast_editor(view) or { return }
+	mut views := [view]
+	defer { views = []arc.Arc[NativeHandle]{} }
+	editor := host.downcast_editor(first_handle(&views)) or { return }
 	toggle(editor, mut host)
 }
 
@@ -36,18 +46,29 @@ pub fn (action &RegisteredToggle) invoke(mut host Host) {
 }
 
 pub fn toggle(editor arc.Arc[NativeHandle], mut host Host) {
-	workspace := host.editor_workspace(editor.get().id) or { return }
-	if host.has_outline_modal(workspace.get().id) {
-		host.toggle_outline_modal(workspace.get().id, ModalRequest{ outline: Outline{}, editor: editor })
+	mut editors := [editor]
+	defer { editors = []arc.Arc[NativeHandle]{} }
+	mut workspaces := []arc.Arc[NativeHandle]{}
+	defer { workspaces = []arc.Arc[NativeHandle]{} }
+	workspaces << host.editor_workspace(editors[0].get().id) or { return }
+	if host.has_outline_modal(workspaces[0].get().id) {
+		host.toggle_outline_modal(workspaces[0].get().id, ModalRequest{ outline: Outline{}, editor: editors.pop() })
 		return
 	}
-	task := outline_for_editor(&editor, mut host) or { return }
-	host.spawn_outline_toggle(ToggleTask{ workspace: workspace, editors: [editor], outline_task: task })
+	task := outline_for_editor(first_handle(&editors), mut host) or { return }
+	host.spawn_outline_toggle(ToggleTask{ workspace: workspaces.pop(), editors: [editors.pop()], outline_task: task })
+}
+
+fn (mut task ToggleTask) drop() {
+	task.workspace.drop()
+	task.editors = []arc.Arc[NativeHandle]{}
+	task.outline_task.drop()
 }
 
 pub fn complete_toggle(mut task ToggleTask, mut host Host) {
+	defer { task.drop() }
 	items := complete_outline(mut task.outline_task, mut host)
-	if items.len == 0 {
+	if items.len == 0 || !host.window_available() {
 		return
 	}
 	host.toggle_outline_modal(task.workspace.get().id, ModalRequest{
@@ -57,12 +78,18 @@ pub fn complete_toggle(mut task ToggleTask, mut host Host) {
 }
 
 pub fn outline_for_editor(editor &arc.Arc[NativeHandle], mut host Host) ?OutlineTask {
-	snapshot := host.editor_snapshot(editor.get().id)
-	if !snapshot.singleton {
+	mut snapshots := [host.editor_snapshot(editor.get().id)]
+	defer { snapshots = []Snapshot{} }
+	if !snapshots[0].singleton {
 		return none
 	}
-	pending := host.begin_outline(editor.get().id, snapshot.buffer_id)
-	return OutlineTask{ snapshot: snapshot, pending: pending }
+	pending := host.begin_outline(editor.get().id, snapshots[0].buffer_id)
+	return OutlineTask{ snapshots: [snapshots.pop()], pending: [pending] }
+}
+
+fn (mut task OutlineTask) drop() {
+	task.pending = []OutlineSourceTask{}
+	task.snapshots = []Snapshot{}
 }
 
 fn anchor_range(snapshot &Snapshot, range OffsetRange, mut host Host) ?AnchorRange {
@@ -76,20 +103,21 @@ fn anchor_range(snapshot &Snapshot, range OffsetRange, mut host Host) ?AnchorRan
 pub fn complete_outline(mut task OutlineTask, mut host Host) []OutlineItem {
 	assert !task.completed, 'outline task is already completed'
 	task.completed = true
-	mut raw := task.pending.await_items()
+	defer { task.drop() }
+	mut raw := task.pending[0].await_items()
 	mut result := []OutlineItem{}
 	for raw.len > 0 {
-		item := raw.pop()
-		range := anchor_range(&task.snapshot, item.range, mut host) or { continue }
-		selection := anchor_range(&task.snapshot, item.selection_range, mut host) or { continue }
-		source := anchor_range(&task.snapshot, item.source_range_for_text, mut host) or { continue }
+		item := raw.pop_left()
+		range := anchor_range(&task.snapshots[0], item.range, mut host) or { continue }
+		selection := anchor_range(&task.snapshots[0], item.selection_range, mut host) or { continue }
+		source := anchor_range(&task.snapshots[0], item.source_range_for_text, mut host) or { continue }
 		mut body := ?AnchorRange(none)
 		if body_range := item.body_range {
-			body = anchor_range(&task.snapshot, body_range, mut host)
+			body = anchor_range(&task.snapshots[0], body_range, mut host)
 		}
 		mut annotation := ?AnchorRange(none)
 		if annotation_range := item.annotation_range {
-			annotation = anchor_range(&task.snapshot, annotation_range, mut host)
+			annotation = anchor_range(&task.snapshots[0], annotation_range, mut host)
 		}
 		result << OutlineItem{
 			depth:                 item.depth
@@ -103,7 +131,6 @@ pub fn complete_outline(mut task OutlineTask, mut host Host) []OutlineItem {
 			annotation_range:      annotation
 		}
 	}
-	result.reverse_in_place()
 	return result
 }
 
@@ -164,7 +191,7 @@ pub fn (view &OutlineView) render() RenderedOutline {
 }
 
 pub fn (view &OutlineView) on_toggle(mut host Host) {
-	// When outline.Toggle is triggered while the outline is open, dismiss it.
+	// When outline::Toggle is triggered while the outline is open, dismiss it
 	host.emit_outline_dismiss(view.view.get().id)
 }
 
@@ -227,26 +254,28 @@ pub fn (delegate &OutlineViewDelegate) try_get_preview_data_for_match(mut host H
 	}
 	item := &outline.items[candidate]
 	editor := delegate.active_editor.get().id
-	start := host.resolve_anchor(editor, item.selection_range.start) or { return none }
-	end := host.resolve_anchor(editor, item.selection_range.end) or { return none }
-	if start.buffer.get().id != end.buffer.get().id {
+	mut positions := []ResolvedAnchor{}
+	defer { positions = []ResolvedAnchor{} }
+	positions << host.resolve_anchor(editor, item.selection_range.start) or { return none }
+	positions << host.resolve_anchor(editor, item.selection_range.end) or { return none }
+	if positions[0].buffer.get().id != positions[1].buffer.get().id {
 		return none
 	}
 	return PreviewUpdate{
-		buffer:       start.buffer
-		anchor_range: AnchorRange{ start: start.anchor, end: end.anchor }
-		range:        OffsetRange{ start: start.offset, end: end.offset }
+		buffer:       positions[0].buffer.clone()
+		anchor_range: AnchorRange{ start: positions[0].anchor, end: positions[1].anchor }
+		range:        OffsetRange{ start: positions[0].offset, end: positions[1].offset }
 	}
 }
 
 // Owned asynchronous capture. Awaiting search never borrows the delegate; the
 // resulting completion acquires that borrow only after upgrading the picker.
-pub struct MatchTask {
-	picker         arc.Weak[NativeHandle]
+pub struct MatchTask implements Owned, Drop {
 	is_query_empty bool
 mut:
+	picker    arc.Weak[NativeHandle] @[required]
 	completed bool
-	pending   OutlineSearchTask
+	pending   []OutlineSearchTask
 }
 
 pub struct MatchCompletion {
@@ -284,7 +313,7 @@ pub fn (mut delegate OutlineViewDelegate) update_matches(query string, mut host 
 	}
 	return MatchTask{
 		picker:         picker
-		pending:        pending
+		pending:        [pending]
 		is_query_empty: empty
 	}
 }
@@ -294,8 +323,14 @@ pub fn (mut delegate OutlineViewDelegate) update_matches(query string, mut host 
 pub fn complete_match_task(mut task MatchTask) MatchCompletion {
 	assert !task.completed, 'outline match task is already completed'
 	task.completed = true
-	matches := task.pending.await_matches()
+	defer { task.pending = []OutlineSearchTask{} }
+	matches := task.pending[0].await_matches()
 	return MatchCompletion{ picker: task.picker.clone(), is_query_empty: task.is_query_empty, matches: matches }
+}
+
+fn (mut task MatchTask) drop() {
+	task.pending = []OutlineSearchTask{}
+	task.picker.drop()
 }
 
 fn total_score_compare(a f64, b f64) int {
@@ -313,16 +348,20 @@ fn total_score_compare(a f64, b f64) int {
 }
 
 pub fn (mut delegate OutlineViewDelegate) finish_update(task MatchCompletion, mut host Host) {
-	picker := task.picker.upgrade() or { return }
+	mut completions := [task]
+	defer { completions = []MatchCompletion{} }
+	mut owners := []arc.Arc[NativeHandle]{}
+	defer { owners = []arc.Arc[NativeHandle]{} }
+	owners << completions[0].picker.upgrade() or { return }
 	if delegate.picker == none { return }
-	current_picker := delegate.picker.upgrade() or { return }
-	if !arc.ptr_eq(&picker, &current_picker) {
+	owners << delegate.picker.upgrade() or { return }
+	if !same_handles(&owners) {
 		return
 	}
-	delegate.matches = task.matches
+	delegate.matches = completions[0].matches.clone()
 	mut selected := 0
 	mut found := false
-	if task.is_query_empty {
+	if completions[0].is_query_empty {
 		editor := delegate.active_editor.get().id
 		cursor := host.cursor_offset(editor)
 		mut deepest := 0
@@ -346,7 +385,7 @@ pub fn (mut delegate OutlineViewDelegate) finish_update(task MatchCompletion, mu
 			}
 		}
 	}
-	delegate.set_selected_index(selected, !task.is_query_empty, mut host)
+	delegate.set_selected_index(selected, !completions[0].is_query_empty, mut host)
 }
 
 pub fn (mut delegate OutlineViewDelegate) confirm(mut host Host) {
@@ -362,8 +401,11 @@ pub fn (mut delegate OutlineViewDelegate) confirm(mut host Host) {
 }
 
 pub fn (mut delegate OutlineViewDelegate) dismissed(mut host Host) {
+	mut owners := []arc.Arc[NativeHandle]{}
+	defer { owners = []arc.Arc[NativeHandle]{} }
 	if view := delegate.outline_view.upgrade() {
-		host.emit_outline_dismiss(view.get().id)
+		owners << view
+		host.emit_outline_dismiss(owners[0].get().id)
 	}
 	delegate.restore_active_editor(mut host)
 }

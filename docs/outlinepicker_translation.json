@@ -17,8 +17,12 @@
       "file": "outlinepicker/outline.v",
       "symbols": [
         "init",
-        "dispatch_global_toggle"
-      ]
+        "EditorObserver.on_new",
+        "GlobalToggleAction.invoke",
+        "dispatch_global_toggle",
+        "first_handle"
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 31,
@@ -26,8 +30,10 @@
       "file": "outlinepicker/outline.v",
       "symbols": [
         "toggle",
-        "complete_toggle"
-      ]
+        "complete_toggle",
+        "ToggleTask.drop"
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 72,
@@ -36,33 +42,38 @@
       "symbols": [
         "outline_for_editor",
         "complete_outline",
-        "anchor_range"
-      ]
+        "anchor_range",
+        "OutlineTask.drop"
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 120,
       "rust": "focus_handle",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "focus_handle"
-      ]
+        "OutlineView.focus_handle"
+      ],
+      "rust_owner": "impl Focusable for OutlineView"
     },
     {
       "source_line": 127,
       "rust": "on_before_dismiss",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "on_before_dismiss"
-      ]
+        "OutlineView.on_before_dismiss"
+      ],
+      "rust_owner": "impl ModalView for OutlineView"
     },
     {
       "source_line": 140,
       "rust": "render",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "render",
-        "on_toggle"
-      ]
+        "OutlineView.render",
+        "OutlineView.on_toggle"
+      ],
+      "rust_owner": "impl Render for OutlineView"
     },
     {
       "source_line": 156,
@@ -70,8 +81,9 @@
       "file": "outlinepicker/outline.v",
       "symbols": [
         "register_editor",
-        "invoke"
-      ]
+        "RegisteredToggle.invoke"
+      ],
+      "rust_owner": "impl OutlineView"
     },
     {
       "source_line": 169,
@@ -79,7 +91,8 @@
       "file": "outlinepicker/outline.v",
       "symbols": [
         "new_view"
-      ]
+      ],
+      "rust_owner": "impl OutlineView"
     },
     {
       "source_line": 207,
@@ -87,23 +100,26 @@
       "file": "outlinepicker/outline.v",
       "symbols": [
         "new_delegate"
-      ]
+      ],
+      "rust_owner": "impl OutlineViewDelegate"
     },
     {
       "source_line": 224,
       "rust": "restore_active_editor",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "restore_active_editor"
-      ]
+        "OutlineViewDelegate.restore_active_editor"
+      ],
+      "rust_owner": "impl OutlineViewDelegate"
     },
     {
       "source_line": 233,
       "rust": "set_selected_index",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "set_selected_index"
-      ]
+        "OutlineViewDelegate.set_selected_index"
+      ],
+      "rust_owner": "impl OutlineViewDelegate"
     },
     {
       "source_line": 270,
@@ -111,91 +127,104 @@
       "file": "outlinepicker/outline.v",
       "symbols": [
         "name"
-      ]
+      ],
+      "rust_owner": "impl PickerDelegate for OutlineViewDelegate"
     },
     {
       "source_line": 274,
       "rust": "placeholder_text",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "placeholder_text"
-      ]
+        "OutlineViewDelegate.placeholder_text"
+      ],
+      "rust_owner": "impl PickerDelegate for OutlineViewDelegate"
     },
     {
       "source_line": 278,
       "rust": "match_count",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "match_count"
-      ]
+        "OutlineViewDelegate.match_count"
+      ],
+      "rust_owner": "impl PickerDelegate for OutlineViewDelegate"
     },
     {
       "source_line": 282,
       "rust": "selected_index",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "selected_index"
-      ]
+        "OutlineViewDelegate.selected_index"
+      ],
+      "rust_owner": "impl PickerDelegate for OutlineViewDelegate"
     },
     {
       "source_line": 286,
       "rust": "can_select",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "can_select"
-      ]
+        "OutlineViewDelegate.can_select"
+      ],
+      "rust_owner": "impl PickerDelegate for OutlineViewDelegate"
     },
     {
       "source_line": 290,
       "rust": "set_selected_index",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "select_match"
-      ]
+        "OutlineViewDelegate.select_match"
+      ],
+      "rust_owner": "impl PickerDelegate for OutlineViewDelegate"
     },
     {
       "source_line": 299,
       "rust": "try_get_preview_data_for_match",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "try_get_preview_data_for_match"
-      ]
+        "OutlineViewDelegate.try_get_preview_data_for_match"
+      ],
+      "rust_owner": "impl PickerDelegate for OutlineViewDelegate"
     },
     {
       "source_line": 323,
       "rust": "update_matches",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "update_matches",
+        "OutlineViewDelegate.update_matches",
         "complete_match_task",
-        "finish_update",
-        "await_matches",
-        "total_score_compare"
-      ]
+        "OutlineViewDelegate.finish_update",
+        "EmptyOutlineSearchTask.await_matches",
+        "total_score_compare",
+        "same_handles",
+        "MatchTask.drop"
+      ],
+      "rust_owner": "impl PickerDelegate for OutlineViewDelegate"
     },
     {
       "source_line": 402,
       "rust": "confirm",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "confirm"
-      ]
+        "OutlineViewDelegate.confirm"
+      ],
+      "rust_owner": "impl PickerDelegate for OutlineViewDelegate"
     },
     {
       "source_line": 430,
       "rust": "dismissed",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "dismissed"
-      ]
+        "OutlineViewDelegate.dismissed"
+      ],
+      "rust_owner": "impl PickerDelegate for OutlineViewDelegate"
     },
     {
       "source_line": 437,
       "rust": "render_match",
       "file": "outlinepicker/outline.v",
       "symbols": [
-        "render_match"
-      ]
+        "OutlineViewDelegate.render_match"
+      ],
+      "rust_owner": "impl PickerDelegate for OutlineViewDelegate"
     },
     {
       "source_line": 463,
@@ -203,7 +232,8 @@
       "file": "outlinepicker/outline.v",
       "symbols": [
         "render_item"
-      ]
+      ],
+      "rust_owner": "free"
     }
   ],
   "comments": [
@@ -215,7 +245,7 @@
   "ownership": {
     "views": "Strong Arc leases retain native editor, workspace, project, picker, focus handle, view and immutable Outline data. Registered editor actions retain Weak editor leases; search completion targets a Weak picker lease. Outline-view dismissal retains its separate Weak view lease.",
     "native_release": "NativeHandle implements Drop: final Arc release drains its single owning NativeRelease interface, invokes release(id) once, and explicitly drop_owned destroys that context and its captures. No capturing raw fn pointer is stored.",
-    "tasks": "OutlineTask retains its snapshot and pending native outline task. ToggleTask retains workspace/editor leases. MatchTask owns an OutlineSearchTask that owns the query and cloned outline Arc; worker completion awaits without a delegate borrow, then returns MatchCompletion for the later Weak-picker-gated UI update. Dropping a pending task cancels and releases its native search captures.",
+    "tasks": "OutlineTask owns native source task and snapshot until completion/cancellation; ToggleTask owns workspace/editor captures and releases them when complete, including empty results and a vanished window. MatchTask owns its native search; completion drains that owner before returning the owned result. Weak picker/view upgrades and temporary preview buffer leases have explicit consuming guards.",
     "borrowed_reads": "Queries borrow immutable outline data; rendered text/styles clone where Rust clones them. Optional Arc/Weak fields are read through direct smart casts. Placeholder text returns Arc[string] and focus returns a native Arc lease."
   },
   "placeholders": [
@@ -241,9 +271,12 @@
     "Native picker creation binds the returned Weak picker lease into the delegate before exposing update_matches. Search completion gates on that picker; dismiss gates on the outline view.",
     "Native adapter retains the V delegate with the native picker and invokes typed observer/global/editor action objects. The translated global action performs the editor downcast branch.",
     "One-shot outline and search completion mutably drain their unique task owners and reject repeated completion, avoiding partial moves of nested owning interfaces.",
-    "Native schedulers own one-shot tasks, call the mutable worker continuation, then release the completed task. Replacing a pending search must drop that task before scheduling the replacement."
+    "Native schedulers own one-shot tasks, call the mutable worker continuation, then release the completed task. Replacing a pending search must drop that task before scheduling the replacement.",
+    "Native window-update failure is represented by Host.window_available; completed tasks release captures immediately, while pending task Drop cancels native work. Mutable owner arrays are borrowed via a named lifetime helper."
   ],
-  "validation": {
+  "module": "outlinepicker",
+  "status": "completed",
+  "previous_validation": {
     "status": "passed locally with latest unmodified upstream V",
     "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
     "flags": [

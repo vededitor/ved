@@ -120,7 +120,7 @@ pub:
 	items []OutlineItem
 }
 
-pub struct OutlineSearchEntry {
+pub struct OutlineSearchEntry implements IClone {
 pub:
 	candidate_id int
 	is_match     bool = true
@@ -131,7 +131,7 @@ pub:
 
 pub struct Snapshot {
 pub:
-	handle    arc.Arc[NativeHandle]
+	handle    arc.Arc[NativeHandle] @[required]
 	singleton bool
 	buffer_id u64
 }
@@ -150,11 +150,11 @@ mut:
 	await_matches() []OutlineSearchEntry
 }
 
-pub struct OutlineTask {
-	snapshot Snapshot
+pub struct OutlineTask implements Owned, Drop {
 mut:
 	completed bool
-	pending   OutlineSourceTask
+	snapshots []Snapshot
+	pending   []OutlineSourceTask
 }
 
 pub struct ModalRequest {
@@ -163,9 +163,9 @@ pub:
 	editor  arc.Arc[NativeHandle]
 }
 
-pub struct ToggleTask {
-	workspace arc.Arc[NativeHandle]
+pub struct ToggleTask implements Owned, Drop {
 mut:
+	workspace    arc.Arc[NativeHandle] @[required]
 	editors      []arc.Arc[NativeHandle]
 	outline_task OutlineTask
 }
@@ -241,13 +241,14 @@ pub interface Host {
 mut:
 	observe_outline_editors(observer EditorObserver)
 	install_outline_toggle(action GlobalToggleAction) bool
-	downcast_editor(view arc.Arc[NativeHandle]) ?arc.Arc[NativeHandle]
+	downcast_editor(view &arc.Arc[NativeHandle]) ?arc.Arc[NativeHandle]
 	editor_is_full(editor_id u64) bool
 	register_outline_action(editor_id u64, action RegisteredToggle)
 	editor_workspace(editor_id u64) ?arc.Arc[NativeHandle]
 	has_outline_modal(workspace_id u64) bool
 	toggle_outline_modal(workspace_id u64, request ModalRequest)
 	spawn_outline_toggle(task ToggleTask)
+	window_available() bool
 	editor_snapshot(editor_id u64) Snapshot
 	begin_outline(editor_id u64, buffer_id u64) OutlineSourceTask
 	anchor_in_buffer(snapshot_id u64, offset u64) ?Anchor

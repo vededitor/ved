@@ -1,4 +1,3 @@
-// expect-error: use of moved value
 module main
 import gpuikeymap
 fn consume(keymap gpuikeymap.Keymap) u64 {
@@ -7,6 +6,6 @@ fn consume(keymap gpuikeymap.Keymap) u64 {
 fn main() {
 	keymap := gpuikeymap.new_keymap([]gpuikeymap.KeyBinding{}, gpuikeymap.KeymapAdapters{})
 	assert consume(keymap) == 1
-	println(keymap.version().value)
+	println(keymap.version().value) // expected: use of moved value
 }
 

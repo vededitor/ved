@@ -1,0 +1,10 @@
+module main
+
+import gpuikeymap
+
+fn main() {
+	mut keymap := gpuikeymap.new_keymap([]gpuikeymap.KeyBinding{}, gpuikeymap.KeymapAdapters{})
+	bindings := &keymap
+	keymap = gpuikeymap.new_keymap([]gpuikeymap.KeyBinding{}, gpuikeymap.KeymapAdapters{}) // expected: cannot assign to `keymap` because it is borrowed
+	println(bindings.version().value)
+}

@@ -17,7 +17,9 @@
       "file": "gpuikeymap/keymap.v",
       "symbols": [
         "disabled_binding_matches_context"
-      ]
+      ],
+      "rust_definition_line": 29,
+      "rust_owner": "free"
     },
     {
       "source_line": 40,
@@ -25,300 +27,384 @@
       "file": "gpuikeymap/keymap.v",
       "symbols": [
         "binding_is_unbound"
-      ]
+      ],
+      "rust_definition_line": 40,
+      "rust_owner": "free"
     },
     {
-      "source_line": 51,
+      "source_line": 50,
       "rust": "new",
       "file": "gpuikeymap/keymap.v",
       "symbols": [
         "new_keymap"
-      ]
+      ],
+      "rust_definition_line": 51,
+      "rust_owner": "impl Keymap"
     },
     {
-      "source_line": 58,
+      "source_line": 57,
       "rust": "version",
       "file": "gpuikeymap/keymap.v",
       "symbols": [
-        "version"
-      ]
+        "Keymap.version"
+      ],
+      "rust_definition_line": 58,
+      "rust_owner": "impl Keymap"
     },
     {
-      "source_line": 63,
+      "source_line": 62,
       "rust": "add_bindings",
       "file": "gpuikeymap/keymap.v",
       "symbols": [
-        "add_bindings"
-      ]
+        "Keymap.add_bindings",
+        "Keymap.index_new_entries"
+      ],
+      "rust_definition_line": 63,
+      "rust_owner": "impl Keymap"
     },
     {
-      "source_line": 81,
+      "source_line": 80,
       "rust": "clear",
       "file": "gpuikeymap/keymap.v",
       "symbols": [
-        "clear"
-      ]
+        "Keymap.clear"
+      ],
+      "rust_definition_line": 81,
+      "rust_owner": "impl Keymap"
     },
     {
-      "source_line": 89,
+      "source_line": 88,
       "rust": "bindings",
       "file": "gpuikeymap/keymap.v",
       "symbols": [
-        "bindings"
-      ]
+        "Keymap.bindings"
+      ],
+      "rust_definition_line": 89,
+      "rust_owner": "impl Keymap"
     },
     {
-      "source_line": 95,
+      "source_line": 93,
       "rust": "bindings_for_action",
       "file": "gpuikeymap/keymap.v",
       "symbols": [
-        "bindings_for_action"
-      ]
+        "Keymap.bindings_for_action"
+      ],
+      "rust_definition_line": 95,
+      "rust_owner": "impl Keymap"
     },
     {
-      "source_line": 138,
+      "source_line": 136,
       "rust": "all_bindings_for_input",
       "file": "gpuikeymap/keymap.v",
       "symbols": [
-        "all_bindings_for_input"
-      ]
+        "Keymap.all_bindings_for_input",
+        "owned_bindings",
+        "OwnedBindings.drop",
+        "OwnedBindings.binding"
+      ],
+      "rust_definition_line": 138,
+      "rust_owner": "impl Keymap"
     },
     {
-      "source_line": 165,
+      "source_line": 150,
       "rust": "bindings_for_input",
       "file": "gpuikeymap/keymap.v",
       "symbols": [
-        "bindings_for_input"
-      ]
+        "Keymap.bindings_for_input",
+        "owned_bindings",
+        "OwnedBindings.drop",
+        "OwnedBindings.binding"
+      ],
+      "rust_definition_line": 165,
+      "rust_owner": "impl Keymap"
     },
     {
-      "source_line": 192,
+      "source_line": 184,
       "rust": "resolve_bindings_for_input",
       "file": "gpuikeymap/keymap.v",
       "symbols": [
-        "resolve_bindings_for_input"
-      ]
+        "Keymap.resolve_bindings_for_input"
+      ],
+      "rust_definition_line": 192,
+      "rust_owner": "impl Keymap"
     },
     {
-      "source_line": 274,
+      "source_line": 272,
       "rust": "binding_enabled",
       "file": "gpuikeymap/keymap.v",
       "symbols": [
-        "binding_enabled"
-      ]
+        "Keymap.binding_enabled"
+      ],
+      "rust_definition_line": 274,
+      "rust_owner": "impl Keymap"
     },
     {
-      "source_line": 285,
+      "source_line": 282,
       "rust": "possible_next_bindings_for_input",
       "file": "gpuikeymap/keymap.v",
       "symbols": [
-        "possible_next_bindings_for_input"
-      ]
+        "Keymap.possible_next_bindings_for_input",
+        "owned_bindings",
+        "OwnedBindings.drop",
+        "OwnedBindings.binding"
+      ],
+      "rust_definition_line": 285,
+      "rust_owner": "impl Keymap"
     }
   ],
   "comments": [
     {
       "source_line": 11,
-      "text": "/// An opaque identifier of which version of the keymap is currently active."
+      "text": "/// An opaque identifier of which version of the keymap is currently active.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 12,
-      "text": "/// The keymap's version is changed whenever bindings are added or removed."
+      "text": "/// The keymap's version is changed whenever bindings are added or removed.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 16,
-      "text": "/// A collection of key bindings for the user's application."
+      "text": "/// A collection of key bindings for the user's application.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 25,
-      "text": "/// Index of a binding within a keymap."
+      "text": "/// Index of a binding within a keymap.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 50,
-      "text": "/// Create a new keymap with the given bindings."
+      "text": "/// Create a new keymap with the given bindings.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 57,
-      "text": "/// Get the current version of the keymap."
+      "text": "/// Get the current version of the keymap.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 62,
-      "text": "/// Add more bindings to the keymap."
+      "text": "/// Add more bindings to the keymap.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 80,
-      "text": "/// Reset this keymap to its initial state."
+      "text": "/// Reset this keymap to its initial state.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 88,
-      "text": "/// Iterate over all bindings, in the order they were added."
+      "text": "/// Iterate over all bindings, in the order they were added.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 93,
-      "text": "/// Iterate over all bindings for the given action, in the order they were added. For display,"
+      "text": "/// Iterate over all bindings for the given action, in the order they were added. For display,",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 94,
-      "text": "/// the last binding should take precedence."
+      "text": "/// the last binding should take precedence.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 136,
-      "text": "/// Returns all bindings that might match the input without checking context. The bindings"
+      "text": "/// Returns all bindings that might match the input without checking context. The bindings",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 137,
-      "text": "/// returned in precedence order (reverse of the order they were added to the keymap)."
+      "text": "/// returned in precedence order (reverse of the order they were added to the keymap).",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 150,
-      "text": "/// Returns a list of bindings that match the given input, and a boolean indicating whether or"
+      "text": "/// Returns a list of bindings that match the given input, and a boolean indicating whether or",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 151,
-      "text": "/// not more bindings might match if the input was longer. Bindings are returned in precedence"
+      "text": "/// not more bindings might match if the input was longer. Bindings are returned in precedence",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 152,
-      "text": "/// order (higher precedence first, reverse of the order they were added to the keymap)."
+      "text": "/// order (higher precedence first, reverse of the order they were added to the keymap).",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 153,
-      "text": "///"
+      "text": "///",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 154,
-      "text": "/// Precedence is defined by the depth in the tree (matches on the Editor take precedence over"
+      "text": "/// Precedence is defined by the depth in the tree (matches on the Editor take precedence over",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 155,
-      "text": "/// matches on the Pane, then the Workspace, etc.). Bindings with no context are treated as the"
+      "text": "/// matches on the Pane, then the Workspace, etc.). Bindings with no context are treated as the",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 156,
-      "text": "/// same as the deepest context."
+      "text": "/// same as the deepest context.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 157,
-      "text": "///"
+      "text": "///",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 158,
-      "text": "/// In the case of multiple bindings at the same depth, the ones added to the keymap later take"
+      "text": "/// In the case of multiple bindings at the same depth, the ones added to the keymap later take",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 159,
-      "text": "/// precedence. User bindings are added after built-in bindings so that they take precedence."
+      "text": "/// precedence. User bindings are added after built-in bindings so that they take precedence.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 160,
-      "text": "///"
+      "text": "///",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 161,
-      "text": "/// If a binding has been disabled with `\"x\": null` it will not be returned. Disabled bindings"
+      "text": "/// If a binding has been disabled with `\"x\": null` it will not be returned. Disabled bindings",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 162,
-      "text": "/// are evaluated with the same precedence rules so you can disable a rule in a given context"
+      "text": "/// are evaluated with the same precedence rules so you can disable a rule in a given context",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 163,
-      "text": "/// only. A disabled binding only suppresses bindings from sources with equal or weaker"
+      "text": "/// only. A disabled binding only suppresses bindings from sources with equal or weaker",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 164,
-      "text": "/// precedence: a base keymap null hides default bindings, but user bindings still apply."
+      "text": "/// precedence: a base keymap null hides default bindings, but user bindings still apply.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 184,
-      "text": "/// Same as `bindings_for_input`, but only looks at `keymap_bindings` instead of the whole"
+      "text": "/// Same as `bindings_for_input`, but only looks at `keymap_bindings` instead of the whole",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 185,
-      "text": "/// keymap, and returns each binding with its keymap index."
+      "text": "/// keymap, and returns each binding with its keymap index.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 186,
-      "text": "///"
+      "text": "///",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 187,
-      "text": "/// `keymap_bindings` must be in reverse keymap order and include every binding that could"
+      "text": "/// `keymap_bindings` must be in reverse keymap order and include every binding that could",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 188,
-      "text": "/// match `input`. For example, leaving out a `null` binding would make the binding it disables"
+      "text": "/// match `input`. For example, leaving out a `null` binding would make the binding it disables",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 189,
-      "text": "/// look like it wins. `bindings_for_input` passes the whole keymap, which always meets this but"
+      "text": "/// look like it wins. `bindings_for_input` passes the whole keymap, which always meets this but",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 190,
-      "text": "/// goes through every binding on every call. Passing a pre-filtered list is cheaper when"
+      "text": "/// goes through every binding on every call. Passing a pre-filtered list is cheaper when",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 191,
-      "text": "/// resolving many inputs against it."
+      "text": "/// resolving many inputs against it.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 223,
-      "text": "// A `NoAction` binding suppresses out-ranked bindings from sources with"
+      "text": "// A `NoAction` binding suppresses out-ranked bindings from sources with",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 224,
-      "text": "// equal or weaker precedence, while bindings from stronger sources (a"
+      "text": "// equal or weaker precedence, while bindings from stronger sources (a",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 225,
-      "text": "// smaller meta, e.g. a user binding vs a base keymap null) still apply."
+      "text": "// smaller meta, e.g. a user binding vs a base keymap null) still apply.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 226,
-      "text": "// Bindings without a meta are treated as user bindings."
+      "text": "// Bindings without a meta are treated as user bindings.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 272,
-      "text": "/// Check if the given binding is enabled, given a certain key context."
+      "text": "/// Check if the given binding is enabled, given a certain key context.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 273,
-      "text": "/// Returns the deepest depth at which the binding matches, or None if it doesn't match."
+      "text": "/// Returns the deepest depth at which the binding matches, or None if it doesn't match.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 282,
-      "text": "/// Find the bindings that can follow the current input sequence, in precedence order. Only"
+      "text": "/// Find the bindings that can follow the current input sequence, in precedence order. Only",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 283,
-      "text": "/// includes bindings that dispatch would run for their full keystrokes, so bindings disabled"
+      "text": "/// includes bindings that dispatch would run for their full keystrokes, so bindings disabled",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 284,
-      "text": "/// with `null` or `Unbind` are left out."
+      "text": "/// with `null` or `Unbind` are left out.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 290,
-      "text": "// Keeps `null` and `Unbind` bindings, which can disable candidates."
+      "text": "// Keeps `null` and `Unbind` bindings, which can disable candidates.",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 308,
-      "text": "// Use the typed input rather than the binding's own keystrokes. A typed keystroke"
+      "text": "// Use the typed input rather than the binding's own keystrokes. A typed keystroke",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 309,
-      "text": "// can match through its physical key, like `alt-s`, or the character it produced,"
+      "text": "// can match through its physical key, like `alt-s`, or the character it produced,",
+      "file": "gpuikeymap/keymap.v"
     },
     {
       "source_line": 310,
-      "text": "// like `\u00df`."
+      "text": "// like `ß`.",
+      "file": "gpuikeymap/keymap.v"
     }
   ],
   "ownership": {
-    "bindings": "Keymap owns its Vec/map translations; adding a batch consumes the array. Queries borrow the keymap. An explicit Drop implementation releases entries and index storage and anchors returned references to the map lifetime.",
+    "bindings": "Keymap owns its vectors/maps; add_bindings consumes a BindingBatch and transfers elements in insertion order. Queries borrow the map; its explicit Drop releases entries and index storage.",
     "borrows": "bindings() returns a lifetime-bound slice. bindings_for_action() returns owned indices plus an explicit-lifetime borrow of the keymap; binding references cannot outlive it.",
     "clones": "Returned KeyBinding clones duplicate action payload and strokes but clone the shared Arc context predicate and optional action_input string, preserving Rust Rc/SharedString identity. Smart-cast reads borrow optional Arc fields directly without extracting owning aliases.",
-    "typed_input": "Chord resolution builds arrays of borrowed Keystroke references, preserving the original typed physical/logical representation."
+    "typed_input": "Chord resolution builds arrays of borrowed Keystroke references, preserving the original typed physical/logical representation.",
+    "owned_results": "OwnedBindings explicitly owns each returned binding vector and drops its storage. Its binding(index) references carry the collection lifetime. This preserves Rust Vec destruction for returned shared predicates and action inputs, whose plain array locals were not destroyed by the current compiler."
   },
   "placeholders": [
     {
@@ -341,9 +427,13 @@
   "adaptations": [
     "Rust action-binding iterator is materialized as owned scalar indices and borrowed bindings; order and binding identity are retained.",
     "Rust Rc predicates use atomic Arc with the same shared object lifetime.",
-    "Pending sequence HashSet uses collision-free structural length-prefixed keys, retaining expected hash lookup complexity."
+    "Pending sequence HashSet uses collision-free structural length-prefixed keys, retaining expected hash lookup complexity.",
+    "Returned Vec<KeyBinding> values use OwnedBindings with len and lifetime-bound binding(index) views, retaining eager cloned bindings and deterministic final shared-owner release."
   ],
-  "validation": {
+  "module": "gpuikeymap",
+  "status": "completed",
+  "source_sha256": "0248bc25c4c5d34e46f7ce6ecbdab1d39c3fe8880c2ed75b7647c2dc4b8e88db",
+  "historical_validation": {
     "status": "passed locally with latest unmodified upstream V",
     "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
     "flags": [
@@ -367,5 +457,23 @@
       "cannot return a reference to local storage"
     ],
     "sanitizers": "AddressSanitizer and UndefinedBehaviorSanitizer behavior test run; leak detection disabled"
+  },
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "4399ee9ac51b7d200bcb90e54b2765259e325021",
+    "compiler_version": "V 0.5.3 4399ee9",
+    "compiler_modified": false,
+    "production_functions": 13,
+    "production_comment_tokens": 49,
+    "behavior_groups": 16,
+    "ownership_negative_fixtures": 3,
+    "ownership_positive_fixtures": 1,
+    "production_build": "-ownership -no-skip-unused -shared",
+    "sanitizers": {
+      "address": true,
+      "undefined_behavior": true,
+      "leak_detection": false
+    },
+    "command": "V_COMPILER=$PWD/build/toolchain/v/v_ownership python3 scripts/validate_top400_after300_batch9.py ../zed-source --module gpuikeymap --sanitizers --output build/gpuikeymap_validation.json"
   }
 }

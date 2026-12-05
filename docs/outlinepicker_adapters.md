@@ -1,15 +1,63 @@
 # Outline picker translation
 
-Rank 320 covers all 23 production functions of `crates/outline/src/outline.rs` at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`, under GPL-3.0-or-later. The original inline test module is excluded. The one production source comment is retained exactly in `source_comments.v` and adapted beside the translated implementation.
+Rank 320 translates all 23 production functions and the one production comment
+of `crates/outline/src/outline.rs` at pinned Zed revision
+`1ee5d079e0c70319134f3579db345be210b808bb`. The trailing Rust test module is outside
+this production scope. The original comment is retained next to its logic and in
+the source-comment archive. Historical validation metadata is preserved separately.
 
-The V port implements observer/action registration, the global action's editor downcast and non-editor return, weak editor action invocation, modal toggle/loading, mandatory and optional anchor conversion, picker configuration, focus/render/dismiss behavior, prior-scroll restoration, navigation/highlights, preview buffer consistency, asynchronous search completion, depth/score selection, confirmation and styled symbol rows. Equal depths/scores retain the earliest match; score comparison preserves Rust's total floating-point order, including signed zero and NaNs. Native highlight color/options and the text-UI row style are explicit values.
+The port implements editor registration, global-action downcasting, weak editor
+actions, modal toggling, outline loading and all anchor conversion branches,
+preview configuration, focus/render/dismissal, scroll restoration, row navigation,
+preview buffer consistency, asynchronous search completion, selection and styled
+rows. Mandatory anchor conversion failures discard one item; optional body and
+annotation failures leave those fields absent. Conversion preserves source order.
+Empty queries select the deepest containing symbol and keep the earliest tie.
+Nonempty queries ignore parent-only entries and matches without positions, compare
+scores with Rust's total floating-point order, and also keep the earliest tie.
 
-Rust Entity/Arc ownership becomes strong Arc leases for editor, workspace, project, picker, focus handle, view and immutable outline data. Registered editor actions retain Weak editor leases. Search completion retains a Weak picker lease; dismissal separately retains a Weak outline-view lease. Placeholder text is an Arc-owned string. `new_native_handle` consumes a typed `NativeRelease` context and returns its shared lease. The final release drains the context from its single owner, calls it once, and destroys the context and all captured owners. It does not store a capturing raw function pointer.
+## Ownership and asynchronous boundaries
 
-`OutlineTask` owns its snapshot and native outline task; `ToggleTask` retains the workspace/editor captures. `MatchTask` owns a cancellable `OutlineSearchTask`, which in turn owns the query and cloned outline Arc. `complete_match_task` awaits on the worker without borrowing the delegate and returns an owned `MatchCompletion`; only the later `finish_update` step upgrades the picker and borrows the delegate. Later queries can therefore be scheduled while an older task remains pending. Native task replacement must drop the preceding task, matching the Rust picker's cancellation behavior. Worker completion mutably drains an owned one-shot task, rejecting repeated completion; the scheduler releases that owner after completion.
+Native entities, snapshots and immutable outlines use actual `sync.arc.Arc`
+owners. Registered actions hold Weak editor owners; search completion targets a
+Weak picker, and dismissal separately targets a Weak view. `NativeHandle` owns a
+`NativeRelease` interface. Its final release invokes the destructor once and
+consumes that interface and its captured owners.
 
-The missing native services are explicit `Host`, `OutlineSourceTask`, `OutlineSearchTask` and `NativeRelease` interfaces. The host installs the translated `EditorObserver`, `GlobalToggleAction` and `RegisteredToggle` action values. Native search construction must be nonblocking; its await method may suspend the worker. The native picker adapter retains the V delegate alongside the native picker, binds the Weak picker lease before exposing updates, and supplies complete native identities and render/style data. Native fuzzy search and highlight combination belong to sibling modules and are injected through the host. No placeholder reports a successful native implementation.
+`OutlineTask` owns the snapshot and native source task, and `ToggleTask` owns the
+editor and workspace until completion or cancellation. Empty outlines and a
+vanished window release all captures without opening a modal. `MatchTask` owns
+a native search and the latter's query/outline captures. Its worker completion
+awaits without borrowing the UI delegate, releases the completed native task, and
+returns an owned `MatchCompletion`. Only the separate UI continuation upgrades
+the picker and borrows the delegate. Successful and rejected Weak upgrades and
+temporary preview buffers release their owners before the operation returns.
+The named `first_handle['a]` helper ties owner-array borrows to their lifetime.
 
-Twelve behavioral groups cover loading/anchor failures and output order; modal/editor action wiring; empty and nonempty selection ties; styling and preview buffers; confirmation and dismissal; late completion; native release and captured-context expiry; the installed global callback's downcast branches; workspace capture release on cancellation; independent pending searches and cancellation; and completion through the picker after the outline-view lease expires. Two negative ownership fixtures reject moved outline data and escaped borrowed native storage. A positive fixture checks valid shared/weak ownership.
+Native schedulers own these tasks, invoke their worker continuations outside the
+UI borrow, and drop replaced pending tasks. `OutlineSourceTask.await_items` and
+`OutlineSearchTask.await_matches` are imported await boundaries: a concrete host
+may suspend its owning worker. Their destruction must cancel outstanding work.
 
-Validation passed locally with unmodified upstream V revision `d2f35cf92381fa807eb2fb89546d975ba4397d34`: exact source/function/comment audit; every production declaration compiled with `-ownership -enable-globals -no-parallel -cc gcc -gc none -nocache -no-skip-unused -shared`; all twelve behavior groups; both expected ownership rejections; and the positive compile/run control. The final behavior tests also passed with AddressSanitizer and UndefinedBehaviorSanitizer, with leak detection disabled. These checks validate the translation and typed adapter contracts; connecting native Zed services remains external integration work.
+## Required native adapters
+
+`Host` supplies missing GPUI/editor/workspace/picker operations, native fuzzy
+search, anchor conversion and highlight combination. It installs the translated
+observer and action objects, retains the returned `OutlineView` with its native
+view, and routes picker callbacks to that view's delegate. `PickerConfig.project`
+selects the preview-capable native picker; the ordinary picker is used without a
+project. Display fields retain complete native style and path/anchor identities.
+`window_available` represents the async window update failure that Rust ignores.
+These required interfaces have no fake success implementation.
+
+## Verification
+
+Sixteen behavior groups cover all source branches plus native ownership:
+mandatory/optional anchor failures, conversion order, global/editor actions,
+modal toggling and window loss, selection ties, styling, preview failures,
+confirmation/dismissal, late and mismatched completions, pending cancellation,
+completed-task release, successful Weak-upgrade release, and captured destructor
+context expiry. Three exact-line rejection fixtures cover moved data, borrowing
+across a move and escaped native storage. An imported positive control exercises
+valid Arc/Weak ownership. The batch9 validator runs production, normal behavior,
+ASAN/UBSAN and those controls with the latest unmodified upstream compiler.

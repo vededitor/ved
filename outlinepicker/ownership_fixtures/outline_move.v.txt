@@ -1,9 +1,8 @@
-// expect-error: use of moved value
 module main
 import outlinepicker
 fn consume(outline outlinepicker.Outline) int { return outline.items.len }
 fn main() {
 	outline := outlinepicker.Outline{items: [outlinepicker.OutlineItem{text: 'owned'.to_owned()}]}
 	assert consume(outline) == 1
-	println(outline.items.len)
+	println(outline.items.len) // expected: use of moved value: `outline`
 }

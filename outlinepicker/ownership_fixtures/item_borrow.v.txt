@@ -1,0 +1,12 @@
+module main
+
+import outlinepicker
+
+fn consume(item outlinepicker.OutlineItem) { assert item.text.len > 0 }
+
+fn main() {
+	item := outlinepicker.OutlineItem{ text: 'symbol'.to_owned() }
+	borrowed := &item.text
+	consume(item) // expected: cannot move `item` because `item.text` is borrowed by `borrowed`
+	println(*borrowed)
+}
