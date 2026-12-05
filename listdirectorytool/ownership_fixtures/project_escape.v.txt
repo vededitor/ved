@@ -1,0 +1,10 @@
+module main
+import listdirectorytool
+import lsplogstore as native
+import sync.arc
+fn release(_ u64) {}
+fn escape() &native.NativeLease {
+	owner := arc.new(listdirectorytool.new(native.new_entity(1, release)))
+	return owner.get().project.lease() // expected: cannot return a reference to local storage `owner`
+}
+fn main() { println(escape().id) }

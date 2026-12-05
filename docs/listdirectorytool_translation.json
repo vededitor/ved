@@ -16,23 +16,30 @@
       "file": "listdirectorytool/list_directory_tool.v",
       "symbols": [
         "new"
-      ]
+      ],
+      "rust_owner": "impl ListDirectoryTool"
     },
     {
-      "source_line": 62,
+      "source_line": 60,
       "rust": "list_global_skill_directory",
       "file": "listdirectorytool/list_directory_tool.v",
       "symbols": [
-        "list_global_skill_directory"
-      ]
+        "list_global_skill_directory",
+        "format_entries",
+        "Task.poll_inner"
+      ],
+      "rust_owner": "impl ListDirectoryTool"
     },
     {
       "source_line": 99,
       "rust": "build_directory_output",
       "file": "listdirectorytool/list_directory_tool.v",
       "symbols": [
-        "build_directory_output"
-      ]
+        "build_directory_output",
+        "validate_entry",
+        "format_directory_output"
+      ],
+      "rust_owner": "impl ListDirectoryTool"
     },
     {
       "source_line": 176,
@@ -40,23 +47,42 @@
       "file": "listdirectorytool/list_directory_tool.v",
       "symbols": [
         "kind"
-      ]
+      ],
+      "rust_owner": "impl AgentTool for ListDirectoryTool"
     },
     {
       "source_line": 180,
       "rust": "initial_title",
       "file": "listdirectorytool/list_directory_tool.v",
       "symbols": [
-        "initial_title"
-      ]
+        "ListDirectoryTool.initial_title",
+        "markdown_inline_code"
+      ],
+      "rust_owner": "impl AgentTool for ListDirectoryTool"
     },
     {
       "source_line": 193,
       "rust": "run",
       "file": "listdirectorytool/list_directory_tool.v",
       "symbols": [
-        "run"
-      ]
+        "run",
+        "Task.poll",
+        "Task.poll_inner",
+        "Task.cancel",
+        "Task.drop",
+        "Task.release_captures",
+        "validate_project_directory",
+        "authorization_target",
+        "recorded_failure",
+        "request_path",
+        "request_roots",
+        "take_output",
+        "first_native",
+        "native_at",
+        "first_path",
+        "first_snapshot"
+      ],
+      "rust_owner": "impl AgentTool for ListDirectoryTool"
     }
   ],
   "comments": [
@@ -211,8 +237,8 @@
   ],
   "license": "GPL-3.0-or-later",
   "license_source": "crates/agent/Cargo.toml",
-  "ownership": "The project handle uses sync.arc.Arc. run consumes the task Arc, input receiver interface and EventStream; snapshots and returned strings own storage; callbacks receive immutable references. Original transient borrowed field reads stay borrows, and collection ownership is transferred through returned values.",
-  "placeholders": "ProjectServices callbacks replace missing GPUI/project/filesystem/settings/global-skill/symlink-authorization services; default effectful callbacks return explicit errors. The host's InputSource.recv and callback execution supply asynchronous operations; run may be spawned by the host. Project entries include platform-formatted display paths and preserve snapshot iterator order.",
+  "ownership": "Rust Arc<Self> is sync.arc.Arc[ListDirectoryTool]; project/event-stream/snapshot/settings/native request captures use actual lsplogstore.Entity native Arc/Weak leases. Owned InputSource and Task retain all captures across pending receives/native requests. Completion, errors, explicit cancellation and task Drop release every capture; function-root owner guards release temporary worktrees/settings/snapshots on all branches. Named lifetime borrows cannot escape owner arrays.",
+  "placeholders": "Required Host and InputSource interfaces provide missing GPUI/project, filesystem/global-skill lookup, tool-input receiver, canonicalization, settings and symlink authorization. Native begin/poll requests own their captures and must cancel on final lease release. Directory-scoped global/worktree settings owners are captured once per source check/output operation and queried for each child. No native operation has a fabricated success default.",
   "supplemental_sources": [
     {
       "path": "crates/util/src/markdown.rs",
@@ -224,8 +250,9 @@
       ]
     }
   ],
-  "validation_status": "passed",
-  "validation": {
+  "module": "listdirectorytool",
+  "status": "completed",
+  "previous_validation": {
     "compiler_version": "V 0.5.2 d2f35cf",
     "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
     "compiler_modified": false,

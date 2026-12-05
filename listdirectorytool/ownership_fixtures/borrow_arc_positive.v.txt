@@ -1,17 +1,22 @@
 module main
-
 import listdirectorytool
+import lsplogstore as native
 import sync.arc
-
+struct Receiver {}
+fn (mut receiver Receiver) poll_input() !listdirectorytool.InputPoll {
+	return listdirectorytool.InputPoll{state:.pending}
+}
+fn release(_ u64) {}
 fn main() {
-	input := listdirectorytool.Input{path: 'repo'.to_owned()}
+	input := listdirectorytool.Input{path:'repo'.to_owned()}
 	view := &input
-	assert view.path == 'repo'
-	assert input.path == 'repo'
-	owner := arc.new(listdirectorytool.ProjectServices{})
+	assert view.path=='repo' && input.path=='repo'
+	owner := arc.new(listdirectorytool.new(native.new_entity(1, release)))
 	other := owner.clone()
-	assert arc.ptr_eq(&owner, &other)
-	assert owner.strong_count() == 2
-	tool := listdirectorytool.new(owner)
-	assert tool.initial_title(none) == 'List directory'
+	assert arc.ptr_eq(&owner, &other) && owner.strong_count()==2
+	assert owner.get().initial_title(none)=='List directory'
+	mut task := listdirectorytool.run(owner, Receiver{}, native.new_entity(2, release))
+	assert !task.completed() && other.get().project.id()==1
+	task.cancel()
+	assert task.completed()
 }

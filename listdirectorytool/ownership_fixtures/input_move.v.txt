@@ -1,14 +1,8 @@
-// expect-error: use of moved value
 module main
-
 import listdirectorytool
-
-fn consume(input listdirectorytool.Input) {
-	println(input.path)
-}
-
+fn consume(input listdirectorytool.Input) { assert input.path.len > 0 }
 fn main() {
-	input := listdirectorytool.Input{path: 'repo'.to_owned()}
+	input := listdirectorytool.Input{path:'repo'.to_owned()}
 	consume(input)
-	println(input.path)
+	consume(input) // expected: use of moved value: `input`
 }

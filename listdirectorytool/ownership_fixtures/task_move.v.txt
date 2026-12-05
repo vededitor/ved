@@ -1,0 +1,8 @@
+module main
+import listdirectorytool
+fn consume(task listdirectorytool.Task) { assert !task.completed() }
+fn main() {
+	value := listdirectorytool.Task{}
+	consume(value)
+	consume(value) // expected: use of moved value: `value`
+}
