@@ -1,0 +1,9 @@
+module main
+import agentthreadimport
+// expect-error: use of moved value
+fn main() {
+ owner:=agentthreadimport.handle(7,fn (_ u64) {})
+ moved:=owner
+ assert moved.identity()==7
+ println(owner.identity())
+}

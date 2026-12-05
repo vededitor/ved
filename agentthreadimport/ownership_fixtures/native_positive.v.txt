@@ -1,0 +1,16 @@
+module main
+import agentthreadimport
+fn temporary() agentthreadimport.WeakHandle {
+ owner:=agentthreadimport.handle(7,fn (_ u64) {})
+ clone:=owner.clone()
+ assert owner.strong_count()==2
+ assert clone.identity()==7
+ return clone.downgrade()
+}
+fn main() {
+ weak:=temporary()
+ assert weak.upgrade()==none
+ groups:=[agentthreadimport.SessionByAgent{agent_id:'agent',sessions:[agentthreadimport.SessionInfo{session_id:'session',work_dirs:agentthreadimport.FolderPaths{}}]}]
+ counts:=agentthreadimport.count_importable_threads_by_agent(&groups,&map[string]bool{})
+ assert counts['agent']==1
+}

@@ -1,0 +1,8 @@
+module main
+import agentthreadimport
+// expect-error: cannot return a reference to local storage
+fn escaped['a]() &'a agentthreadimport.NativeEntity {
+ owner:=agentthreadimport.handle(7,fn (_ u64) {})
+ return owner.native()
+}
+fn main() { println(escaped().id) }
