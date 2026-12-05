@@ -121,9 +121,16 @@ def main():
         result = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True)
         output = result.stdout + result.stderr
         (build / (label + '.log')).write_text(output)
-        if not reject and result.returncode != 0:
+        # V can diagnose a second string release without returning a failing
+        # process status. Such a run is not a successful ownership check.
+        memory_diagnostic = re.search(
+            r'double string\.free\(\) detected|ERROR: (?:AddressSanitizer|LeakSanitizer)'
+            r'|runtime error:', output)
+        if not reject and (result.returncode != 0 or memory_diagnostic):
             report['status'] = 'failed'
-            report['failure'] = dict(label=label, command=command, exit_code=result.returncode, output=output[-6000:])
+            report['failure'] = dict(label=label, command=command, exit_code=result.returncode,
+                                     memory_diagnostic=memory_diagnostic.group(0) if memory_diagnostic else None,
+                                     output=output[-6000:])
             save()
             raise RuntimeError(label + '\n' + output[-6000:])
         return result.returncode, output

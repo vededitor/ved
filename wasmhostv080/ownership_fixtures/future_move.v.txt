@@ -1,0 +1,12 @@
+module main
+import wasmhostv080
+fn release(_ u64) {}
+fn poll(_ &wasmhostv080.Handle) wasmhostv080.NativePoll[wasmhostv080.Unit] {
+ return wasmhostv080.native_pending[wasmhostv080.Unit]()
+}
+fn main() {
+ mut future := wasmhostv080.job[wasmhostv080.Unit](wasmhostv080.handle(2, .request, release), poll)
+ tasks := [future]
+ assert tasks.len == 1
+ future.poll() // expected: use of moved value
+}

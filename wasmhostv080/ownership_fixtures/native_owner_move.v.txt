@@ -1,0 +1,9 @@
+module main
+import wasmhostv080
+fn release(_ u64) {}
+fn main() {
+ owner := wasmhostv080.handle(1, .state, release)
+ state := wasmhostv080.WasmState{native: owner}
+ assert state.native.id() == 1
+ assert owner.id() == 1 // expected: use of moved value
+}

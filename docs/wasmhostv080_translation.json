@@ -1,0 +1,846 @@
+{
+  "module": "wasmhostv080",
+  "rank": 351,
+  "source_path": "crates/extension_host/src/wasm_host/wit/since_v0_8_0.rs",
+  "source_blob": "6aad8d286767349817e15e6e8f821cce73176f6b",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      1175
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "linker",
+      "rust_owner": "free",
+      "source_line": 66,
+      "file": "wasmhostv080/runtime.v",
+      "symbols": [
+        "linker"
+      ]
+    },
+    {
+      "source_line": 76,
+      "rust": "from",
+      "rust_owner": "impl From<Range> for std::ops::Range<usize>",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "range_to_native"
+      ]
+    },
+    {
+      "source_line": 84,
+      "rust": "from",
+      "rust_owner": "impl From<Command> for extension::Command",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "command_to_native"
+      ]
+    },
+    {
+      "source_line": 96,
+      "rust": "from",
+      "rust_owner": "impl From<StartDebuggingRequestArgumentsRequest>\n    for extension::StartDebuggingRequestArgumentsRequest",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "start_debug_request_to_native"
+      ]
+    },
+    {
+      "source_line": 106,
+      "rust": "try_from",
+      "rust_owner": "impl TryFrom<dap::StartDebuggingRequestArguments> for extension::StartDebuggingRequestArguments",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "start_debug_arguments_to_native"
+      ]
+    },
+    {
+      "source_line": 114,
+      "rust": "from",
+      "rust_owner": "impl From<dap::IpAddress> for IpAddr",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "ip_to_native"
+      ]
+    },
+    {
+      "source_line": 125,
+      "rust": "from",
+      "rust_owner": "impl From<IpAddr> for dap::IpAddress",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "ip_from_native"
+      ]
+    },
+    {
+      "source_line": 140,
+      "rust": "from",
+      "rust_owner": "impl From<dap::TcpArguments> for extension::TcpArguments",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "tcp_arguments_to_native"
+      ]
+    },
+    {
+      "source_line": 151,
+      "rust": "from",
+      "rust_owner": "impl From<extension::TcpArgumentsTemplate> for dap::TcpArgumentsTemplate",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "tcp_template_from_native"
+      ]
+    },
+    {
+      "source_line": 161,
+      "rust": "from",
+      "rust_owner": "impl From<dap::TcpArgumentsTemplate> for extension::TcpArgumentsTemplate",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "tcp_template_to_native"
+      ]
+    },
+    {
+      "source_line": 172,
+      "rust": "try_from",
+      "rust_owner": "impl TryFrom<extension::DebugTaskDefinition> for DebugTaskDefinition",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "debug_task_definition_from_native"
+      ]
+    },
+    {
+      "source_line": 183,
+      "rust": "from",
+      "rust_owner": "impl From<task::DebugRequest> for DebugRequest",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "debug_request_from_native"
+      ]
+    },
+    {
+      "source_line": 192,
+      "rust": "from",
+      "rust_owner": "impl From<DebugRequest> for task::DebugRequest",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "debug_request_to_native"
+      ]
+    },
+    {
+      "source_line": 201,
+      "rust": "from",
+      "rust_owner": "impl From<task::LaunchRequest> for LaunchRequest",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "launch_request_from_native"
+      ]
+    },
+    {
+      "source_line": 212,
+      "rust": "from",
+      "rust_owner": "impl From<task::AttachRequest> for AttachRequest",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "attach_request_from_native"
+      ]
+    },
+    {
+      "source_line": 220,
+      "rust": "from",
+      "rust_owner": "impl From<LaunchRequest> for task::LaunchRequest",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "launch_request_to_native"
+      ]
+    },
+    {
+      "source_line": 230,
+      "rust": "from",
+      "rust_owner": "impl From<AttachRequest> for task::AttachRequest",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "attach_request_to_native"
+      ]
+    },
+    {
+      "source_line": 238,
+      "rust": "from",
+      "rust_owner": "impl From<ZedDebugConfig> for DebugConfig",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "debug_config_from_native"
+      ]
+    },
+    {
+      "source_line": 249,
+      "rust": "try_from",
+      "rust_owner": "impl TryFrom<DebugAdapterBinary> for extension::DebugAdapterBinary",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "debug_adapter_binary_to_native"
+      ]
+    },
+    {
+      "source_line": 262,
+      "rust": "from",
+      "rust_owner": "impl From<dap::BuildTaskDefinition> for extension::BuildTaskDefinition",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "build_definition_to_native"
+      ]
+    },
+    {
+      "source_line": 274,
+      "rust": "from",
+      "rust_owner": "impl From<extension::BuildTaskDefinition> for dap::BuildTaskDefinition",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "build_definition_from_native"
+      ]
+    },
+    {
+      "source_line": 288,
+      "rust": "from",
+      "rust_owner": "impl From<BuildTaskTemplate> for extension::BuildTaskTemplate",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "build_template_to_native"
+      ]
+    },
+    {
+      "source_line": 300,
+      "rust": "from",
+      "rust_owner": "impl From<extension::BuildTaskTemplate> for BuildTaskTemplate",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "build_template_from_native"
+      ]
+    },
+    {
+      "source_line": 314,
+      "rust": "try_from",
+      "rust_owner": "impl TryFrom<DebugScenario> for extension::DebugScenario",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "debug_scenario_to_native"
+      ]
+    },
+    {
+      "source_line": 326,
+      "rust": "from",
+      "rust_owner": "impl From<extension::DebugScenario> for DebugScenario",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "debug_scenario_from_native"
+      ]
+    },
+    {
+      "source_line": 340,
+      "rust": "try_from",
+      "rust_owner": "impl TryFrom<SpawnInTerminal> for ResolvedTask",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "resolved_task_from_native"
+      ]
+    },
+    {
+      "source_line": 359,
+      "rust": "from",
+      "rust_owner": "impl From<CodeLabel> for extension::CodeLabel",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "code_label_to_native"
+      ]
+    },
+    {
+      "source_line": 369,
+      "rust": "from",
+      "rust_owner": "impl From<CodeLabelSpan> for extension::CodeLabelSpan",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "code_label_span_to_native"
+      ]
+    },
+    {
+      "source_line": 378,
+      "rust": "from",
+      "rust_owner": "impl From<CodeLabelSpanLiteral> for extension::CodeLabelSpanLiteral",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "code_label_literal_to_native"
+      ]
+    },
+    {
+      "source_line": 387,
+      "rust": "from",
+      "rust_owner": "impl From<extension::Completion> for Completion",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "completion_from_native"
+      ]
+    },
+    {
+      "source_line": 399,
+      "rust": "from",
+      "rust_owner": "impl From<extension::CompletionLabelDetails> for CompletionLabelDetails",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "completion_label_details_from_native"
+      ]
+    },
+    {
+      "source_line": 408,
+      "rust": "from",
+      "rust_owner": "impl From<extension::CompletionKind> for CompletionKind",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "completion_kind_from_native"
+      ]
+    },
+    {
+      "source_line": 441,
+      "rust": "from",
+      "rust_owner": "impl From<extension::InsertTextFormat> for InsertTextFormat",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "insert_text_format_from_native"
+      ]
+    },
+    {
+      "source_line": 451,
+      "rust": "from",
+      "rust_owner": "impl From<extension::Symbol> for Symbol",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "symbol_from_native"
+      ]
+    },
+    {
+      "source_line": 461,
+      "rust": "from",
+      "rust_owner": "impl From<extension::SymbolKind> for SymbolKind",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "symbol_kind_from_native"
+      ]
+    },
+    {
+      "source_line": 495,
+      "rust": "from",
+      "rust_owner": "impl From<extension::SlashCommand> for SlashCommand",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "slash_command_from_native"
+      ]
+    },
+    {
+      "source_line": 506,
+      "rust": "from",
+      "rust_owner": "impl From<SlashCommandOutput> for extension::SlashCommandOutput",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "slash_output_to_native"
+      ]
+    },
+    {
+      "source_line": 515,
+      "rust": "from",
+      "rust_owner": "impl From<SlashCommandOutputSection> for extension::SlashCommandOutputSection",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "slash_section_to_native"
+      ]
+    },
+    {
+      "source_line": 524,
+      "rust": "from",
+      "rust_owner": "impl From<SlashCommandArgumentCompletion> for extension::SlashCommandArgumentCompletion",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "slash_argument_to_native"
+      ]
+    },
+    {
+      "source_line": 536,
+      "rust": "try_from",
+      "rust_owner": "impl TryFrom<ContextServerConfiguration> for extension::ContextServerConfiguration",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "context_server_configuration_to_native"
+      ]
+    },
+    {
+      "rust": "insert",
+      "rust_owner": "impl HostKeyValueStore for WasmState",
+      "source_line": 549,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "key_value_insert"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/runtime.v",
+          "symbols": [
+            "CallTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl HostKeyValueStore for WasmState",
+      "source_line": 559,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "key_value_drop"
+      ]
+    },
+    {
+      "rust": "worktree_ids",
+      "rust_owner": "impl HostProject for WasmState",
+      "source_line": 566,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "project_worktree_ids"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl HostProject for WasmState",
+      "source_line": 574,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "project_drop"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl HostWorktree for WasmState",
+      "source_line": 581,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "worktree_id"
+      ]
+    },
+    {
+      "rust": "root_path",
+      "rust_owner": "impl HostWorktree for WasmState",
+      "source_line": 586,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "worktree_root_path"
+      ]
+    },
+    {
+      "rust": "read_text_file",
+      "rust_owner": "impl HostWorktree for WasmState",
+      "source_line": 594,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "worktree_read_text_file"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/runtime.v",
+          "symbols": [
+            "CallTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "shell_env",
+      "rust_owner": "impl HostWorktree for WasmState",
+      "source_line": 608,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "worktree_shell_env"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/runtime.v",
+          "symbols": [
+            "CallTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "which",
+      "rust_owner": "impl HostWorktree for WasmState",
+      "source_line": 616,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "worktree_which"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/runtime.v",
+          "symbols": [
+            "CallTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl HostWorktree for WasmState",
+      "source_line": 625,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "worktree_drop"
+      ]
+    },
+    {
+      "rust": "fetch",
+      "rust_owner": "impl http_client::Host for WasmState",
+      "source_line": 634,
+      "file": "wasmhostv080/http.v",
+      "symbols": [
+        "fetch"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/http.v",
+          "symbols": [
+            "FetchTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "fetch_stream",
+      "rust_owner": "impl http_client::Host for WasmState",
+      "source_line": 652,
+      "file": "wasmhostv080/http.v",
+      "symbols": [
+        "fetch_stream"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/http.v",
+          "symbols": [
+            "FetchStreamTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "next_chunk",
+      "rust_owner": "impl http_client::HostHttpResponseStream for WasmState",
+      "source_line": 670,
+      "file": "wasmhostv080/http.v",
+      "symbols": [
+        "next_chunk"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/http.v",
+          "symbols": [
+            "NextChunkTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl http_client::HostHttpResponseStream for WasmState",
+      "source_line": 690,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "response_stream_drop"
+      ]
+    },
+    {
+      "source_line": 699,
+      "rust": "from",
+      "rust_owner": "impl From<http_client::HttpMethod> for ::http_client::Method",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "method_name"
+      ]
+    },
+    {
+      "rust": "convert_request",
+      "rust_owner": "free",
+      "source_line": 712,
+      "file": "wasmhostv080/http.v",
+      "symbols": [
+        "convert_request"
+      ]
+    },
+    {
+      "rust": "convert_response",
+      "rust_owner": "free",
+      "source_line": 736,
+      "file": "wasmhostv080/http.v",
+      "symbols": [
+        "convert_response"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/http.v",
+          "symbols": [
+            "ResponseTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "node_binary_path",
+      "rust_owner": "impl nodejs::Host for WasmState",
+      "source_line": 759,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "node_binary_path"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/runtime.v",
+          "symbols": [
+            "CallTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "npm_package_latest_version",
+      "rust_owner": "impl nodejs::Host for WasmState",
+      "source_line": 768,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "npm_package_latest_version"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/runtime.v",
+          "symbols": [
+            "CallTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "npm_package_installed_version",
+      "rust_owner": "impl nodejs::Host for WasmState",
+      "source_line": 780,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "npm_package_installed_version"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/runtime.v",
+          "symbols": [
+            "CallTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "npm_install_package",
+      "rust_owner": "impl nodejs::Host for WasmState",
+      "source_line": 792,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "npm_install_package"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/runtime.v",
+          "symbols": [
+            "CallTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 813,
+      "rust": "from",
+      "rust_owner": "impl From<::github_releases::GithubRelease> for github::GithubRelease",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "github_release_from_native"
+      ]
+    },
+    {
+      "source_line": 822,
+      "rust": "from",
+      "rust_owner": "impl From<::github_releases::GithubReleaseAsset> for github::GithubReleaseAsset",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "github_asset_from_native"
+      ]
+    },
+    {
+      "rust": "latest_github_release",
+      "rust_owner": "impl github::Host for WasmState",
+      "source_line": 832,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "latest_github_release"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/runtime.v",
+          "symbols": [
+            "CallTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "github_release_by_tag_name",
+      "rust_owner": "impl github::Host for WasmState",
+      "source_line": 851,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "github_release_by_tag_name"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/runtime.v",
+          "symbols": [
+            "CallTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "current_platform",
+      "rust_owner": "impl platform::Host for WasmState",
+      "source_line": 871,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "current_platform"
+      ]
+    },
+    {
+      "source_line": 891,
+      "rust": "from",
+      "rust_owner": "impl From<std::process::Output> for process::Output",
+      "file": "wasmhostv080/conversions.v",
+      "symbols": [
+        "process_output_from_native"
+      ]
+    },
+    {
+      "rust": "run_command",
+      "rust_owner": "impl process::Host for WasmState",
+      "source_line": 901,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "run_command"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/runtime.v",
+          "symbols": [
+            "CallTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "resolve_tcp_template",
+      "rust_owner": "impl dap::Host for WasmState",
+      "source_line": 929,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "resolve_tcp_template"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/runtime.v",
+          "symbols": [
+            "CallTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "get_settings",
+      "rust_owner": "impl ExtensionImports for WasmState",
+      "source_line": 953,
+      "file": "wasmhostv080/settings.v",
+      "symbols": [
+        "get_settings"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/settings.v",
+          "symbols": [
+            "SettingsTask.poll",
+            "settings_on_main_thread",
+            "context_stdio_payload",
+            "context_environment_copy",
+            "context_extension_payload"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "set_language_server_installation_status",
+      "rust_owner": "impl ExtensionImports for WasmState",
+      "source_line": 1048,
+      "file": "wasmhostv080/host_calls.v",
+      "symbols": [
+        "set_language_server_installation_status"
+      ]
+    },
+    {
+      "rust": "download_file",
+      "rust_owner": "impl ExtensionImports for WasmState",
+      "source_line": 1069,
+      "file": "wasmhostv080/download.v",
+      "symbols": [
+        "download_file"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/download.v",
+          "symbols": [
+            "DownloadTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "make_file_executable",
+      "rust_owner": "impl ExtensionImports for WasmState",
+      "source_line": 1163,
+      "file": "wasmhostv080/download.v",
+      "symbols": [
+        "make_file_executable"
+      ],
+      "additional_targets": [
+        {
+          "file": "wasmhostv080/download.v",
+          "symbols": [
+            "ExecutableTask.poll"
+          ]
+        }
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 560,
+      "text": "// We only ever hand out borrows of key-value stores."
+    },
+    {
+      "source_line": 575,
+      "text": "// We only ever hand out borrows of projects."
+    },
+    {
+      "source_line": 626,
+      "text": "// We only ever hand out borrows of worktrees."
+    },
+    {
+      "source_line": 677,
+      "text": "// 8KB buffer"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+module main
+import wasmhostv080
+fn main() {
+	resource := wasmhostv080.Resource{ id: 7, ownership: .owned }
+	resources := [resource]
+	assert resources.len == 1
+	assert resource.id == 7 // expected: use of moved value
+}

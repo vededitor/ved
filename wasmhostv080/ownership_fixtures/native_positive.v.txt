@@ -1,0 +1,25 @@
+module main
+import wasmhostv080
+fn release(_ u64) {}
+fn poll(_ &wasmhostv080.Handle) wasmhostv080.NativePoll[wasmhostv080.Unit] {
+ return wasmhostv080.native_ready[wasmhostv080.Unit](wasmhostv080.Unit{})
+}
+fn main() {
+ mut owner := wasmhostv080.handle(1, .state, release)
+ weak := owner.downgrade()
+ mut shared := owner.clone()
+ assert owner.lease().id == shared.lease().id
+ owner.drop()
+ {
+  mut alive := weak.upgrade() or { panic('lost real shared owner') }
+  assert alive.id() == 1
+  alive.drop()
+ }
+ shared.drop()
+ if _ := weak.upgrade() { panic('native owner did not expire') }
+ mut future := wasmhostv080.job[wasmhostv080.Unit](wasmhostv080.handle(2, .request, release), poll)
+ mut result := future.poll()
+ assert result.state == .ready
+ result.take()
+ future.drop()
+}
