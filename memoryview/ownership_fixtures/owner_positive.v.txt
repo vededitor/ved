@@ -1,0 +1,12 @@
+module main
+import memoryview
+fn main() {
+ range := memoryview.Drag{start_address:9,end_address:3}
+ assert range.memory_range().start == 3
+ widths := memoryview.widths()
+ assert widths.len == 7
+ owner := memoryview.handle(1, fn (_ u64) {})
+ other := owner.clone()
+ weak := owner.downgrade()
+ assert weak.matches(other.id())
+}

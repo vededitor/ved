@@ -1,0 +1,9 @@
+module main
+import cloudprovider
+fn consume(request cloudprovider.Request) { assert request.messages == ['owned'] }
+fn main() {
+ request := cloudprovider.Request{messages:['owned']}
+ consume(request)
+ tree := cloudprovider.configuration_preview()
+ assert tree.children.len == 9
+}

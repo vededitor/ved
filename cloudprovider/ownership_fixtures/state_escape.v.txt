@@ -1,0 +1,7 @@
+module main
+import cloudprovider
+fn escape(owner cloudprovider.StateHandle) &cloudprovider.State {
+ mut guard := owner.borrow()
+ return guard.state() // expected: cannot return a reference to local storage
+}
+fn main() {}

@@ -1,0 +1,7 @@
+module main
+import memoryview
+fn escape(owner memoryview.ViewStateHandle) &memoryview.ViewState {
+ mut guard := owner.borrow()
+ return guard.state() // expected: cannot return a reference to local storage
+}
+fn main() {}

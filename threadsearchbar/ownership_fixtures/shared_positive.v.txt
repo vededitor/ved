@@ -1,0 +1,19 @@
+module main
+import threadsearchbar
+fn release(_ u64) {}
+fn retained() threadsearchbar.Entity {
+	owner := threadsearchbar.entity(threadsearchbar.NativeLease{id: 7, release: release})
+	second := owner.clone()
+	target := threadsearchbar.SearchTarget{entity: owner}
+	assert target.entity.id() == 7
+	return second
+}
+fn expired() threadsearchbar.WeakEntity {
+	owner := threadsearchbar.entity(threadsearchbar.NativeLease{id: 8, release: release})
+	return owner.downgrade()
+}
+fn main() {
+	owner := retained()
+	assert owner.borrowed_resource().id == 7
+	assert expired().upgrade() == none
+}

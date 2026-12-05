@@ -1,0 +1,8 @@
+module main
+import cloudprovider
+fn consume(request cloudprovider.Request) { assert request.messages.len > 0 }
+fn main() {
+ request := cloudprovider.Request{messages:['owned']}
+ consume(request)
+ consume(request) // expected: use of moved value
+}

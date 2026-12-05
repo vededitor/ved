@@ -1,0 +1,8 @@
+module main
+import memoryview
+fn consume(view memoryview.MemoryView) { assert view.identity.id() > 0 }
+fn duplicate(view memoryview.MemoryView) {
+ consume(view)
+ consume(view) // expected: use of moved value
+}
+fn main() {}

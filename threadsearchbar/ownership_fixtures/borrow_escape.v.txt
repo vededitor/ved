@@ -1,0 +1,8 @@
+module main
+import threadsearchbar
+fn release(_ u64) {}
+fn escaped() &threadsearchbar.NativeLease {
+	owner := threadsearchbar.entity(threadsearchbar.NativeLease{id: 1, release: release})
+	return owner.borrowed_resource() // expected: cannot return a reference to local storage
+}
+fn main() { println(escaped().id) }

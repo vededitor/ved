@@ -1,0 +1,9 @@
+module main
+import threadsearchbar
+fn release(_ u64) {}
+fn main() {
+	owner := threadsearchbar.entity(threadsearchbar.NativeLease{id: 1, release: release})
+	target := threadsearchbar.SearchTarget{entity: owner}
+	println(target.entry_ix)
+	println(owner.id()) // expected: use of moved value
+}
