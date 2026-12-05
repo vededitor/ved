@@ -1,0 +1,8 @@
+module main
+import threaditem
+fn main() {
+ item := threaditem.new_thread_item('a', 'owned')
+ moved := item.timestamp('1h')
+ println(item.title_view()) // expected: use of moved value
+ println(moved.title_view())
+}
