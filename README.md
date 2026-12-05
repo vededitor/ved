@@ -1,24 +1,50 @@
 # Zed source files in V
 
 V translations using ownership mode for Zed production code. The current
-[committed coverage snapshot](docs/top400_after300_batch8_coverage.json) records
-**348 of 400 ranked Rust sources (87.0%)**,
-including **196 of the original first 200** and **91 of
+[committed coverage snapshot](docs/top400_after300_batch9_coverage.json) records
+**364 of 400 ranked Rust sources (91.00%)**,
+including **196 of the original first 200** and **100 of 100 sources in
 ranks 301–400**. Each counted source has accepted primary function mappings,
 completion evidence and committed V production code.
 
-The [project-wide LOC report](docs/top400_after300_batch8_progress_after.md)
-counts **1,887,166 Rust lines** and
-**1,089,118 V lines** at V source snapshot
-`14676c260ff11825a9aaa6b078016b1ae6f8e9fa`. Of the V total,
-**809,069 lines**
-are production code and adapters; tests, comment archives and examples are
-reported separately. These source-inventory measurements do not establish
-functional readiness of the complete native editor.
+The [project-wide LOC report](docs/top400_after300_batch9_progress_after.md)
+counts **1,887,166 Rust lines** and **1,126,386 V lines**
+at V source snapshot `bbf9658f7c78ddc14c59f63f06078fc0b5e773c4`. Of the V total,
+**833,262 lines** are production code and adapters;
+tests, comment archives and examples are reported separately. These source
+measurements do not establish functional readiness of the complete native editor.
 
 The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
 
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+
+## Final nine ownership ports after rank 300
+
+This batch completes `x11clipboard`, `outlinepicker`, `gpuikeymap`,
+`listdirectorytool`, `vimrepeat`, `windowspsec`, `ioswindow`, `webwindow`, and
+`rulesskillsmigration` at ranks **305, 320, 327, 343, 346, 362, 370, 371, and 375**.
+All ranks 301–400 now have accepted completed primary translations. Five existing
+ports were audited and corrected; four new ports were added. Source maps cover
+**301 production functions**, **675 source comment tokens** and
+**6,299 production-section lines**. Ranks 1–300 were left to the other session.
+
+Unmodified **V 0.5.3 4399ee9** (`4399ee9ac51b7d200bcb90e54b2765259e325021`) passed all nine
+complete production builds with `-ownership -gc none -no-skip-unused`,
+**149 behavior groups** normally and under **ASAN/UBSAN**, **28
+intended ownership rejections**, **9 imported positive controls**, and
+the combined nine-module executable normally and sanitized. Moves, explicit
+lifetimes, native Arc/Weak owners, owned pending tasks and deterministic native
+cleanup preserve the reviewed ownership paths. Typed adapters cover missing
+native services; live editor integration remains separate.
+
+See the [source-by-source report](docs/top400_after300_batch9_validation.md),
+[collective receipt](docs/top400_after300_batch9_validation.json),
+[publication proof](docs/top400_after300_batch9_publication.json),
+[completed selection](docs/top400_after300_batch9_selection.json),
+[combined example](examples/top400_after300_batch9/main.v), and
+[project LOC and coverage](docs/top400_after300_batch9_progress_after.md).
+Ports and review corrections were pushed incrementally to `main`, preserving
+the concurrent session's work.
 
 ## Eighth ten-file ownership batch after rank 300
 
