@@ -1,0 +1,10 @@
+module main
+import editsession
+import lsplogstore as native
+fn release_native(_ u64) {}
+fn escape() &native.NativeLease {
+	thread_handle := native.new_entity(2,release_native)
+	context := editsession.new_context(native.new_entity(1,release_native),thread_handle.downgrade(),native.new_entity(3,release_native),native.new_entity(4,release_native))
+	return context.get().project.lease() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().id) }

@@ -1,0 +1,9 @@
+module main
+import appletext
+fn main() {
+	text := 'a🙂'.clone()
+	mut converter := appletext.new_string_index_converter(&text)
+	moved := converter
+	converter.advance_to_utf16_ix(1) // expected: use of moved value
+	println(moved.utf8_ix)
+}

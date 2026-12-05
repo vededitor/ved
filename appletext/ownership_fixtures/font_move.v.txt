@@ -1,0 +1,11 @@
+module main
+import appletext
+import lsplogstore
+fn release_native(_ u64) {}
+fn main() {
+	font := appletext.NativeFont{owner: lsplogstore.new_entity(1, release_native), postscript_name: 'Example'}
+	moved := font
+	duplicate := font.clone() // expected: use of moved value
+	println(duplicate.postscript_name)
+	println(moved.postscript_name)
+}

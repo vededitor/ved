@@ -1,0 +1,10 @@
+module main
+import editsession
+import lsplogstore as native
+fn release_native(_ u64) {}
+fn main() {
+	run := editsession.run_session(editsession.SessionFailed{error_message:'failed'},native.new_entity(1,release_native))
+	moved := run
+	_ = editsession.take_output(run) or { panic(err) } // expected: use of moved value
+	_ = editsession.take_output(moved) or { panic(err) }
+}

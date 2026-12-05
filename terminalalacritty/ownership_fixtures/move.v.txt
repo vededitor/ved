@@ -1,0 +1,8 @@
+module main
+import terminalalacritty
+fn consume(message terminalalacritty.PtyMessage) { assert message.bytes.len > 0 }
+fn main() {
+ message := terminalalacritty.PtyMessage{kind:.input,bytes:'owned'.bytes()}
+ consume(message)
+ println(message.bytes) // expected: use of moved value: `message.bytes`
+}

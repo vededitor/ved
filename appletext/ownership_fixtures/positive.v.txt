@@ -1,0 +1,16 @@
+module main
+import appletext
+import lsplogstore
+fn release_native(_ u64) {}
+fn main() {
+	font := appletext.FontFace{owner: lsplogstore.new_entity(1, release_native), full_name: 'Example'}
+	other := font.clone()
+	assert font.native().id == other.native().id
+	text := 'a🙂é'.clone()
+	mut converter := appletext.new_string_index_converter(&text)
+	converter.advance_to_utf16_ix(2)
+	assert converter.utf8_ix == 5 && converter.utf16_ix == 3
+	copy := converter.clone()
+	assert copy.utf8_ix == 5
+	assert appletext.fontkit_style(.italic) == .italic
+}

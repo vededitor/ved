@@ -1,0 +1,12 @@
+module main
+import terminalalacritty
+fn main() {
+ link := terminalalacritty.new_hyperlink('id','https://example.test')
+ clone := link.clone()
+ uri := link.uri()
+ copy_uri := clone.uri()
+ assert *uri.value() == *copy_uri.value()
+ cell := terminalalacritty.terminal_cell_from_alacritty(&terminalalacritty.AlacCell{c:`λ`})
+ assert cell.character() == `λ`
+ assert terminalalacritty.process_line('kept\u2003') or {''} == 'kept'
+}

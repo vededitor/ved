@@ -1,0 +1,8 @@
+module main
+import terminalalacritty
+fn escape() &string {
+ link := terminalalacritty.new_hyperlink(none,'local'.to_owned())
+ view := link.uri()
+ return view.value() // expected: cannot return a reference to local storage
+}
+fn main() { println(*escape()) }

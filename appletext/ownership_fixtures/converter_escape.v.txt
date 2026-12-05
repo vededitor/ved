@@ -1,0 +1,7 @@
+module main
+import appletext
+fn escape['a]() appletext.StringIndexConverter['a] {
+	text := 'a🙂'.clone()
+	return appletext.new_string_index_converter(&text) // expected: cannot return a reference to local storage
+}
+fn main() { mut converter := escape(); converter.advance_to_utf16_ix(1); println(converter.utf8_ix) }

@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 import re
+import shlex
 import subprocess
 
 from audit_top400_coverage import Snapshot, inventory
@@ -218,8 +219,8 @@ def measure(source_root, revision):
         snapshot.close()
 
 
-def markdown(report):
-    lines = ['# Translation progress before after-300 batch eight', '',
+def markdown(report, title, output_path, markdown_path):
+    lines = ['# ' + title, '',
              f"Rust: `{report['source_commit']}`. V: `{report['target_commit']}`.", '',
              '## Source volume', '',
              '| Scope | Files | Physical lines | Code estimate | Comment-only estimate | Blank estimate |',
@@ -252,8 +253,9 @@ def markdown(report):
               '## Reproduce', '', '```sh',
               'python3 scripts/measure_translation_progress.py ../zed-source \\',
               f"  --target-revision {report['target_commit']} \\",
-              '  --output docs/top400_after300_batch8_progress.json \\',
-              '  --markdown docs/top400_after300_batch8_progress.md', '```', '']
+              f"  --title {shlex.quote(title)} \\",
+              f"  --output {shlex.quote(str(output_path))} \\",
+              f"  --markdown {shlex.quote(str(markdown_path))}", '```', '']
     return '\n'.join(lines)
 
 
@@ -277,6 +279,7 @@ def main():
     parser.add_argument('--target-revision', required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--markdown', type=Path)
+    parser.add_argument('--title', default='Translation progress before after-300 batch eight')
     args = parser.parse_args()
     scanner_controls()
     result = measure(args.source, args.target_revision)
@@ -284,7 +287,7 @@ def main():
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
     if args.markdown:
         args.markdown.parent.mkdir(parents=True, exist_ok=True)
-        args.markdown.write_text(markdown(result))
+        args.markdown.write_text(markdown(result, args.title, args.output, args.markdown))
     print(json.dumps({'source_commit': result['source_commit'], 'target_commit': result['target_commit'],
                       'rust': result['source']['all_tracked_rust'], 'v': result['target']['all_tracked_v'],
                       'top400_covered': result['primary_source_coverage']['top400']['top400']['covered_files'],

@@ -1,0 +1,10 @@
+module main
+import editsession
+import lsplogstore as native
+fn release_native(_ u64) {}
+fn consume(request editsession.GlobalPathRequest) { assert request.path.len > 0 }
+fn main() {
+	request := editsession.GlobalPathRequest{project:native.new_entity(1,release_native),path:'/root/a'}
+	consume(request)
+	consume(request) // expected: use of moved value
+}

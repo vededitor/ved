@@ -1,0 +1,9 @@
+module main
+import terminalalacritty
+fn consume(message terminalalacritty.PtyMessage) { assert message.bytes.len > 0 }
+fn main() {
+ message := terminalalacritty.PtyMessage{kind:.input,bytes:'borrowed'.bytes()}
+ view := &message
+ consume(message) // expected: cannot move `message` because it is borrowed
+ println(view.bytes)
+}
