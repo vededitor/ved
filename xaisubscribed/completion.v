@@ -13,10 +13,16 @@ mut:
 }
 
 pub fn (mut stream CompletionStream) poll_next(mut host Host) EventPoll {
-	if stream.streams.len == 0 { return EventPoll{ state: .ended } }
-	result := host.poll_stream(&stream.streams[0])
-	if result.state == .ended { stream.drop() }
-	return result
+	if stream.released || stream.streams.len == 0 { return EventPoll{ state: .ended } }
+	return host.poll_stream(&stream.streams[0])
+}
+
+// Imported stream adapters retain this entire owner while polling the native
+// stream. In particular, RateLimitGuard keeps its permit after an EOF poll and
+// releases it when the stream owner is dropped.
+pub fn (stream &'a CompletionStream) native_stream['a]() &'a Resource {
+	if stream.released || stream.streams.len == 0 { panic('completion stream has been released') }
+	return stream.streams[0].get()
 }
 
 @[markused]
@@ -208,9 +214,11 @@ pub fn (mut future CompletionFuture) poll(mut host Host) CompletionPoll {
 	mut stream := cell.streams.pop()
 	cell.busy.store(false)
 	if future.map_events {
-		native := stream.streams.pop()
-		mapped := host.map_chat_events(native)
-		stream.streams << host.stream_in_background(mapped, future.executors.pop())
+		// The mapper owns the rate-limited stream, and the background producer
+		// owns that mapper. The returned receiver does not retain the permit.
+		mapped := host.map_chat_events(stream)
+		receiver := host.stream_in_background(mapped, future.executors.pop())
+		return CompletionPoll{ state: .ready, streams: [CompletionStream{ streams: [receiver] }] }
 	}
 	return CompletionPoll{ state: .ready, streams: [stream] }
 }

@@ -44,9 +44,12 @@ converter: model ID, parallel-tool capability, `supports_prompt_cache_key=false`
 model output limit, `MaxCompletionTokens`, selected reasoning effort, and
 `interleaved_reasoning=false`. The local completion worker obtains fresh
 credentials, waits for a limiter permit, opens the OpenAI stream, and maps only
-the source's permission error. The outer completion future applies the imported
-chat event mapper and background-stream wrapper. Its stream retains the limiter
-permit until completion or cancellation.
+the source's permission error. The outer completion future moves the complete
+rate-limited stream into the imported chat event mapper, then moves that mapper
+into the background producer. The producer owns the limiter permit and releases
+it when it finishes or is cancelled, even if the receiver still has buffered
+events. A direct `stream_open_ai_completion` stream retains its permit after an
+EOF poll until that stream owner is dropped, matching `RateLimitGuard`.
 
 ## Required Host contracts
 
@@ -63,7 +66,9 @@ satisfy these contracts:
 | HTTP | Build/send the supplied POST request and read its entire body as valid UTF-8. Return the native status display string and preserve send/read failures. The worker handles status classification and JSON parsing. |
 | Entropy and clock | Return cryptographic random bytes of the requested length and milliseconds since the Unix epoch, or the native before-epoch error. |
 | OpenAI conversion and streaming | Implement the sibling `open_ai::completion::into_open_ai` and `open_ai::stream_completion` contracts; the existing `openaiclient` types are reused. |
-| Model defaults and event mapping | Preserve the native model constructor's unspecified defaults, chat event mapper state, and background execution behavior. |
+| Model defaults | Preserve the native model constructor's unspecified defaults. |
+| `map_chat_events` | Consume the entire `CompletionStream`, including its permit, and retain it inside the returned mapper resource. Use the lifetime-bound `native_stream` view only while that owner remains alive. Preserve the native chat event mapper state. |
+| `stream_in_background` | Consume the mapped resource and executor into the background producer; return the separately owned receiver. Preserve the native bounded channel and task-cancellation behavior. Drop the producer's mapper, upstream stream, and permit when production finishes, without waiting for the receiver to drain buffered events. Receiver cancellation must cancel and release the producer. |
 
 Every borrowed Host argument is valid only for that call. An asynchronous native
 operation must retain an explicit owner or copy the data it needs. Native
@@ -87,8 +92,24 @@ local workers. Behavioral coverage includes OAuth/form vectors, strict token
 payload parsing, source model/effort decisions, credential restoration and stale
 loads, shared refresh races, fatal/transient and persistence failures, sign-in
 errors, sign-out invalidation, stream conversion/mapping, and native-owner expiry.
+Stream ownership regressions distinguish direct-stream EOF from destruction,
+background producer completion from receiver consumption, receiver cancellation,
+and cancellation while an opened-stream request holds a granted permit. The
+fixture stores the moved stream inside a native mapper owner and drives its
+producer independently; exact release counts and Weak expiration verify the
+destruction order.
 The imported positive fixture checks exact native release and Arc counts;
 negative fixtures reject a moved OAuth flow and an escaping native-resource borrow.
+
+The revised port passes all production declarations with `-ownership -gc none
+-no-skip-unused`, 24 behavior groups, two negative ownership fixtures, and one
+positive ownership fixture on unmodified V `0.5.2 1bb7dc1`, revision
+`1bb7dc1e0159a18ec032dca0f11efe6f75504382`. The same 24 behavior groups pass under
+AddressSanitizer with `detect_leaks=0:halt_on_error=1`; the stream tests retain
+their exact native-release assertions. The normal receipt is
+`build/top400_batch6/xaisubscribed/validation.json`; the sanitizer compile/run
+logs are `build/xaisubscribed_review_asan_compile.log` and
+`build/xaisubscribed_review_asan_run.log`.
 
 Run `python3 scripts/validate_top400_batch6.py --module xaisubscribed` after
 refreshing the unmodified upstream compiler with `scripts/update_v.sh`. The

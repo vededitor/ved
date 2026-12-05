@@ -22,6 +22,26 @@ mut:
 	work  CompletionWork
 }
 
+struct MappedStreamOwner implements Owned {
+	id u64
+mut:
+	token arc.Weak[Resource]
+	stream CompletionStream
+}
+
+struct BackgroundProducer implements Owned {
+mut:
+	receiver arc.Weak[Resource]
+	mapped arc.Arc[Resource]
+	executor arc.Arc[Resource]
+}
+
+struct BackgroundReceiver implements Copy {
+mut:
+	buffered int
+	ended bool
+}
+
 enum OperationKind {
 	read
 	write
@@ -68,6 +88,14 @@ mut:
 	stream_weak          []arc.Weak[Resource]
 	permit_weak          []arc.Weak[Resource]
 	conversion           []RequestConversion
+	mapped_streams       []MappedStreamOwner
+	background_producers []BackgroundProducer
+	background_receivers map[u64]BackgroundReceiver
+	mapper_weak          []arc.Weak[Resource]
+	receiver_weak        []arc.Weak[Resource]
+	executor_weak        []arc.Weak[Resource]
+	hold_events          bool
+	raw_items            int
 }
 
 fn (mut fixture Fixture) native() arc.Arc[Resource] {
@@ -225,22 +253,93 @@ fn (mut fixture Fixture) poll_openai_stream(_ &arc.Arc[Resource]) StreamStartPol
 
 fn (mut fixture Fixture) background_executor() arc.Arc[Resource] {
 	fixture.events << 'executor'
-	return fixture.native()
+	executor := fixture.native()
+	fixture.executor_weak << executor.downgrade()
+	return executor
 }
 
-fn (mut fixture Fixture) map_chat_events(stream arc.Arc[Resource]) arc.Arc[Resource] {
+fn (mut fixture Fixture) map_chat_events(stream CompletionStream) arc.Arc[Resource] {
 	fixture.events << 'map'
-	return stream
+	assert stream.native_stream().id > 0
+	mapped := fixture.native()
+	fixture.mapper_weak << mapped.downgrade()
+	fixture.mapped_streams << MappedStreamOwner{
+		id: mapped.get().id
+		token: mapped.downgrade()
+		stream: stream
+	}
+	return mapped
 }
 
 fn (mut fixture Fixture) stream_in_background(stream arc.Arc[Resource], executor arc.Arc[Resource]) arc.Arc[Resource] {
 	assert executor.get().id > 0
 	fixture.events << 'background'
-	return stream
+	receiver := fixture.native()
+	fixture.receiver_weak << receiver.downgrade()
+	fixture.background_receivers[receiver.get().id] = BackgroundReceiver{}
+	fixture.background_producers << BackgroundProducer{
+		receiver: receiver.downgrade()
+		mapped: stream
+		executor: executor
+	}
+	return receiver
 }
 
-fn (mut fixture Fixture) poll_stream(_ &arc.Arc[Resource]) EventPoll {
+fn (mut fixture Fixture) poll_native_stream(id u64) EventPoll {
+	if id in fixture.background_receivers {
+		if fixture.background_receivers[id].buffered > 0 {
+			fixture.background_receivers[id].buffered--
+			return EventPoll{ state: .item, event: core.LanguageModelCompletionEvent{ kind: .text, text: 'mapped item' } }
+		}
+		return EventPoll{ state: if fixture.background_receivers[id].ended { .ended } else { .pending } }
+	}
+	if fixture.hold_events { return EventPoll{} }
+	if fixture.raw_items > 0 {
+		fixture.raw_items--
+		return EventPoll{ state: .item, event: core.LanguageModelCompletionEvent{ kind: .text, text: 'raw item' } }
+	}
 	return EventPoll{ state: .ended }
+}
+
+fn (mut fixture Fixture) poll_stream(stream &arc.Arc[Resource]) EventPoll {
+	return fixture.poll_native_stream(stream.get().id)
+}
+
+fn (fixture &Fixture) mapped_native_id(id u64) u64 {
+	for index in 0 .. fixture.mapped_streams.len {
+		if fixture.mapped_streams[index].id == id {
+			return fixture.mapped_streams[index].stream.native_stream().id
+		}
+	}
+	panic('mapped stream is not retained')
+}
+
+fn (mut fixture Fixture) step_background() {
+	count := fixture.background_producers.len
+	for _ in 0 .. count {
+		mut producer := fixture.background_producers.pop_left()
+		mut receiver := producer.receiver.upgrade() or { drop_owned(producer); continue }
+		id := receiver.get().id
+		native_id := fixture.mapped_native_id(producer.mapped.get().id)
+		mut pending := false
+		for {
+			outcome := fixture.poll_native_stream(native_id)
+			if outcome.state == .pending { pending = true; break }
+			if outcome.state == .ended {
+				fixture.background_receivers[id].ended = true
+				break
+			}
+			assert outcome.state == .item
+			fixture.background_receivers[id].buffered++
+		}
+		receiver.drop()
+		if pending { fixture.background_producers << producer } else { drop_owned(producer) }
+	}
+	mappers := fixture.mapped_streams.len
+	for _ in 0 .. mappers {
+		mapped := fixture.mapped_streams.pop_left()
+		if weak_alive(&mapped.token) { fixture.mapped_streams << mapped } else { drop_owned(mapped) }
+	}
 }
 
 fn (mut fixture Fixture) step() {
@@ -266,6 +365,7 @@ fn (mut fixture Fixture) step() {
 			drop_owned(scheduled)
 		}
 	}
+	fixture.step_background()
 }
 
 fn (mut fixture Fixture) drain() {
@@ -641,9 +741,102 @@ fn test_completion_converts_then_limits_and_holds_permit_through_stream() {
 	assert result.state == .ready
 	assert host.events[host.events.len - 2..] == ['map', 'background']
 	assert weak_alive(&host.permit_weak[0]) && weak_alive(&host.stream_weak[0])
-	mut stream := result.streams.pop()
-	assert stream.poll_next(mut host).state == .ended
+	assert result.streams[0].poll_next(mut host).state == .pending
+	host.step()
+	assert result.streams[0].poll_next(mut host).state == .ended
 	assert !weak_alive(&host.permit_weak[0]) && !weak_alive(&host.stream_weak[0])
+	assert weak_alive(&host.receiver_weak[0])
+	result.streams[0].drop()
+	assert !weak_alive(&host.receiver_weak[0])
+}
+
+fn test_direct_completion_eof_keeps_permit_until_stream_owner_drops() {
+	mut host := Fixture{}
+	state := fixture_state(mut host, [fresh()])
+	limiter := host.native()
+	mut future := stream_open_ai_completion(&state, &limiter, wire.Request{ model: 'grok-4.7' }, mut host)
+	host.drain()
+	mut result := future.poll(mut host)
+	assert result.state == .ready
+	future.drop()
+	assert result.streams[0].native_stream().id > 0
+	assert result.streams[0].poll_next(mut host).state == .ended
+	assert result.streams[0].poll_next(mut host).state == .ended
+	assert weak_alive(&host.permit_weak[0]) && weak_alive(&host.stream_weak[0])
+	assert host.mapper_weak.len == 0 && host.receiver_weak.len == 0
+	releases := released_resources
+	result.streams[0].drop()
+	assert released_resources == releases + 2
+	assert !weak_alive(&host.permit_weak[0]) && !weak_alive(&host.stream_weak[0])
+	result.streams[0].drop()
+	assert released_resources == releases + 2
+}
+
+fn test_background_producer_releases_permit_before_receiver_drains_buffered_items() {
+	mut host := Fixture{ hold_events: true, raw_items: 1 }
+	state := fixture_state(mut host, [fresh()])
+	limiter := host.native()
+	mut future := stream_completion(.grok47, &state, &limiter, LanguageModelRequest{}, mut host)
+	host.drain()
+	mut result := future.poll(mut host)
+	assert result.state == .ready
+	future.drop()
+	assert result.streams[0].poll_next(mut host).state == .pending
+	host.step()
+	assert host.background_producers.len == 1 && host.mapped_streams.len == 1
+	assert weak_alive(&host.permit_weak[0]) && weak_alive(&host.stream_weak[0])
+	host.hold_events = false
+	releases := released_resources
+	host.step()
+	assert released_resources == releases + 4
+	assert host.background_producers.len == 0 && host.mapped_streams.len == 0
+	assert !weak_alive(&host.permit_weak[0]) && !weak_alive(&host.stream_weak[0])
+	assert !weak_alive(&host.mapper_weak[0]) && !weak_alive(&host.executor_weak[0])
+	assert weak_alive(&host.receiver_weak[0])
+	item := result.streams[0].poll_next(mut host)
+	assert item.state == .item && item.event.kind == .text && item.event.text == 'mapped item'
+	assert result.streams[0].poll_next(mut host).state == .ended
+	assert weak_alive(&host.receiver_weak[0])
+	result.streams[0].drop()
+	assert released_resources == releases + 5
+	assert !weak_alive(&host.receiver_weak[0])
+}
+
+fn test_background_receiver_cancellation_releases_producer_mapper_and_permit() {
+	mut host := Fixture{ hold_events: true }
+	state := fixture_state(mut host, [fresh()])
+	limiter := host.native()
+	mut future := stream_completion(.grok45, &state, &limiter, LanguageModelRequest{}, mut host)
+	host.drain()
+	mut result := future.poll(mut host)
+	assert result.state == .ready
+	future.drop()
+	host.step()
+	assert weak_alive(&host.permit_weak[0]) && weak_alive(&host.stream_weak[0])
+	assert weak_alive(&host.mapper_weak[0]) && weak_alive(&host.executor_weak[0])
+	releases := released_resources
+	result.streams[0].drop()
+	assert !weak_alive(&host.receiver_weak[0])
+	host.step()
+	assert released_resources == releases + 5
+	assert host.background_producers.len == 0 && host.mapped_streams.len == 0
+	assert !weak_alive(&host.permit_weak[0]) && !weak_alive(&host.stream_weak[0])
+	assert !weak_alive(&host.mapper_weak[0]) && !weak_alive(&host.executor_weak[0])
+}
+
+fn test_pending_completion_cancellation_releases_already_granted_permit() {
+	mut host := Fixture{ hold_stream: true }
+	state := fixture_state(mut host, [fresh()])
+	limiter := host.native()
+	mut future := stream_completion(.grok47, &state, &limiter, LanguageModelRequest{}, mut host)
+	host.drain()
+	assert future.poll(mut host).state == .pending
+	assert weak_alive(&host.permit_weak[0]) && host.stream_weak.len == 0
+	future.drop()
+	host.step()
+	assert !weak_alive(&host.permit_weak[0])
+	assert !weak_alive(&host.executor_weak[0])
+	assert host.completions.len == 0
 }
 
 fn test_completion_forbidden_mapping_and_conversion_error() {

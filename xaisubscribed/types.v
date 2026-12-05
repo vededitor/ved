@@ -332,7 +332,7 @@ mut:
 	start_openai_stream(client &arc.Arc[Resource], provider_name &string, api_url &string, access_token &string, request wire.Request, extra_headers map[string]string) arc.Arc[Resource]
 	poll_openai_stream(operation &arc.Arc[Resource]) StreamStartPoll
 	background_executor() arc.Arc[Resource]
-	map_chat_events(stream arc.Arc[Resource]) arc.Arc[Resource]
+	map_chat_events(stream CompletionStream) arc.Arc[Resource]
 	stream_in_background(stream arc.Arc[Resource], executor arc.Arc[Resource]) arc.Arc[Resource]
 	poll_stream(stream &arc.Arc[Resource]) EventPoll
 }
