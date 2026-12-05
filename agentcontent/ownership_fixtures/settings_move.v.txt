@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import agentcontent
+fn consume(settings agentcontent.AgentSettingsContent) { println(settings.favorite_models.len) }
+fn main() {
+	settings := agentcontent.AgentSettingsContent{}
+	consume(settings)
+	consume(settings)
+}

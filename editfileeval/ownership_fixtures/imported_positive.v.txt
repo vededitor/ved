@@ -1,0 +1,22 @@
+module main
+import editfileeval as eval
+import wasmhostv080 as api
+import sync.arc
+fn release(_ u64) {}
+fn consume(input eval.EvalInput) { assert input.input_file_path == 'file'; drop_owned(input) }
+fn main() {
+	assertion := eval.assert_diff_any(['diff'.to_owned()])
+	input := eval.new_eval_input([eval.message(.user, [eval.text('request'.to_owned())])], 'file'.to_owned(), none, assertion.clone())
+	copy := input.clone()
+	consume(input)
+	consume(copy)
+	model := eval.Model{native: api.handle(1, .state, release), id: 'native'.to_owned()}
+	lease := model.native_lease()
+	assert lease.id == 1
+	clone := model.clone()
+	assert clone.native_lease().id == lease.id
+	result := eval.tool_result(arc.new('id'.to_owned()), arc.new('name'.to_owned()), arc.new('body'.to_owned()))
+	if result is eval.ToolResultContent { assert *result.content[0].get() == 'body' }
+	lines := 'one\ntwo\nthree'
+	assert eval.lines(&lines, 1, 3) == 'two\nthree'
+}

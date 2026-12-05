@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import taskinventory
+fn leak() &taskinventory.TaskContext {
+ contexts := taskinventory.TaskContexts{ active_item: [taskinventory.ActiveItem{ context: taskinventory.TaskContext{ variables: {'name':'owned'} } }] }
+ return contexts.active_context() or { panic('missing') }
+}
+fn main() { println(leak().variables.len) }

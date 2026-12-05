@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `contexts`
+module main
+import taskinventory
+fn consume(contexts taskinventory.TaskContexts) { assert contexts.other_worktrees.len == 0 }
+fn main() {
+ contexts := taskinventory.TaskContexts{ active_item: [taskinventory.ActiveItem{ context: taskinventory.TaskContext{ variables: {'value':'owned'} } }] }
+ consume(contexts)
+ consume(contexts)
+}

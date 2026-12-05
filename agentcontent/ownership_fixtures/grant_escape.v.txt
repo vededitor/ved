@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import agentcontent
+fn escaped() &agentcontent.PathBuf {
+	grant := agentcontent.GrantedWritePathContent{requested: agentcontent.PathBuf{native_bytes: '/tmp'.bytes()}}
+	return grant.canonical_or_requested()
+}
+fn main() { println(escaped().native_bytes.len) }

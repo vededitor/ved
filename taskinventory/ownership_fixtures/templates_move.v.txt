@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `templates`
+module main
+import taskinventory
+fn main() {
+ templates := [taskinventory.TaskTemplate{label:'owned'.to_owned()}]
+ provider := taskinventory.new_context_provider_with_tasks(templates)
+ println(templates.len)
+ println(provider.associated_tasks().len)
+}

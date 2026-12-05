@@ -1,0 +1,9 @@
+module main
+import editormouse
+fn main() {
+	owner := editormouse.editor_identity(editormouse.EmptyEditorResource{})
+	element := editormouse.EditorElement{editor:owner.clone()}
+	assert owner.strong_count()==2
+	assert element.editor.strong_count()==2
+	assert editormouse.scale_vertical_mouse_autoscroll_delta(10000)==3
+}

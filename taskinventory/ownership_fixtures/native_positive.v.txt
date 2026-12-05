@@ -1,0 +1,22 @@
+module main
+import taskinventory
+import sync.arc
+struct NativeCounter implements Drop { count arc.Atomic[int] }
+fn (mut value NativeCounter) drop() { value.count.add(1) }
+fn main() {
+ contexts := taskinventory.TaskContexts{ active_item: [taskinventory.ActiveItem{ context: taskinventory.TaskContext{variables:{'value':'owned'}} }] }
+ first := contexts.active_context() or { panic('missing') }
+ assert first.variables['value'] == 'owned'
+ second := contexts.active_context() or { panic('missing') }
+ assert second.variables['value'] == 'owned'
+ count := arc.new_atomic(0)
+ mut owner := taskinventory.resource(42,NativeCounter{count:count.clone()})
+ mut other := owner.clone()
+ weak := owner.downgrade()
+ assert owner.strong_count() == 2
+ owner.drop()
+ assert count.load() == 0
+ other.drop()
+ assert count.load() == 1
+ assert weak.upgrade() == none
+}

@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import agentcontent
+fn main() {
+	threshold := agentcontent.threshold_from_string('90%'.to_owned())
+	text := threshold.into_string()
+	println(text)
+	println(threshold.as_ref())
+}

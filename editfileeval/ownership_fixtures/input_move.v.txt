@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import editfileeval as eval
+fn consume(input eval.EvalInput) { drop_owned(input) }
+fn main() {
+	input := eval.new_eval_input([eval.message(.user, [eval.text('request'.to_owned())])], 'file'.to_owned(), none, eval.assert_diff_any([]))
+	consume(input)
+	println(input.input_file_path)
+}

@@ -1,0 +1,23 @@
+module main
+import agentcontent
+import sync.arc
+fn main() {
+	mut shared := agentcontent.shared_string('write'.to_owned())
+	weak := shared.owner.downgrade()
+	mut settings := agentcontent.AgentSettingsContent{}
+	settings.set_profile(shared.clone())
+	assert shared.owner.strong_count() == 2
+	assert arc.ptr_eq(&shared.owner, &settings.default_profile.borrow().owner)
+	assert *shared.as_str() == 'write'
+	settings.default_profile.clear()
+	shared.owner.drop()
+	assert weak.upgrade() == none
+	threshold := agentcontent.threshold_from_string('90%'.to_owned())
+	assert *threshold.as_ref() == '90%'
+	assert *threshold.as_ref() == '90%'
+	text := threshold.into_string()
+	assert text == '90%'
+	settings.set_sandbox_network_hosts(['*.example.com'.to_owned()])
+	assert settings.sandbox_network_hosts().len == 1
+	assert *settings.sandbox_network_hosts() == ['*.example.com']
+}

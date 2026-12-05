@@ -1,0 +1,10 @@
+// expect-error: cannot return a reference to local storage
+module main
+import editfileeval as eval
+import wasmhostv080 as api
+fn release(_ u64) {}
+fn escape['a]() &'a api.NativeLease {
+	model := eval.Model{native: api.handle(1, .state, release), id: 'native'.to_owned()}
+	return model.native_lease()
+}
+fn main() { println(escape().id) }

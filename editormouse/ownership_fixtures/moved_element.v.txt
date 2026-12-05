@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import editormouse
+fn take(element editormouse.EditorElement) { assert element.editor.strong_count() > 0 }
+fn main() {
+	element := editormouse.EditorElement{editor:editormouse.editor_identity(editormouse.EmptyEditorResource{})}
+	take(element)
+	println(element.editor.strong_count())
+}

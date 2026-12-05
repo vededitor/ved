@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference
+module main
+import editormouse
+fn escape() &editormouse.NativeEditor {
+	owner := editormouse.editor_identity(editormouse.EmptyEditorResource{})
+	return owner.get()
+}
+fn main() { println(escape()) }

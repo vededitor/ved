@@ -1,0 +1,280 @@
+{
+  "module": "editormouse",
+  "rank": 278,
+  "source_path": "crates/editor/src/element/mouse.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "2fb46bb7dc795691b70fad89cd552036807742ca",
+  "production_ranges": [
+    [
+      1,
+      1231
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "mouse_moved",
+      "rust_owner": "impl EditorElement",
+      "source_line": 30,
+      "file": "editormouse/hover.v",
+      "symbols": [
+        "mouse_moved"
+      ],
+      "additional_targets": [
+        {
+          "file": "editormouse/listeners.v",
+          "symbols": [
+            "TimerContinuation.run"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "layout_mouse_context_menu",
+      "rust_owner": "impl EditorElement",
+      "source_line": 281,
+      "file": "editormouse/hover.v",
+      "symbols": [
+        "layout_mouse_context_menu"
+      ]
+    },
+    {
+      "rust": "paint_mouse_listeners",
+      "rust_owner": "impl EditorElement",
+      "source_line": 350,
+      "file": "editormouse/listeners.v",
+      "symbols": [
+        "paint_mouse_listeners"
+      ],
+      "additional_targets": [
+        {
+          "file": "editormouse/listeners.v",
+          "symbols": [
+            "MouseListeners.mouse_down",
+            "MouseListeners.mouse_up_capture",
+            "MouseListeners.mouse_up_bubble",
+            "MouseListeners.click_bubble",
+            "MouseListeners.pressure",
+            "MouseListeners.mouse_move"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "paint_scroll_wheel_listener",
+      "rust_owner": "impl EditorElement",
+      "source_line": 483,
+      "file": "editormouse/listeners.v",
+      "symbols": [
+        "paint_scroll_wheel_listener"
+      ],
+      "additional_targets": [
+        {
+          "file": "editormouse/listeners.v",
+          "symbols": [
+            "ScrollListener.scroll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "mouse_left_down",
+      "rust_owner": "impl EditorElement",
+      "source_line": 570,
+      "file": "editormouse/click.v",
+      "symbols": [
+        "mouse_left_down"
+      ]
+    },
+    {
+      "rust": "mouse_right_down",
+      "rust_owner": "impl EditorElement",
+      "source_line": 795,
+      "file": "editormouse/click.v",
+      "symbols": [
+        "mouse_right_down"
+      ]
+    },
+    {
+      "rust": "mouse_middle_down",
+      "rust_owner": "impl EditorElement",
+      "source_line": 837,
+      "file": "editormouse/click.v",
+      "symbols": [
+        "mouse_middle_down"
+      ]
+    },
+    {
+      "rust": "mouse_up",
+      "rust_owner": "impl EditorElement",
+      "source_line": 863,
+      "file": "editormouse/click.v",
+      "symbols": [
+        "mouse_up"
+      ]
+    },
+    {
+      "rust": "click",
+      "rust_owner": "impl EditorElement",
+      "source_line": 964,
+      "file": "editormouse/click.v",
+      "symbols": [
+        "click"
+      ]
+    },
+    {
+      "rust": "pressure_click",
+      "rust_owner": "impl EditorElement",
+      "source_line": 1014,
+      "file": "editormouse/click.v",
+      "symbols": [
+        "pressure_click"
+      ]
+    },
+    {
+      "rust": "mouse_dragged",
+      "rust_owner": "impl EditorElement",
+      "source_line": 1036,
+      "file": "editormouse/drag.v",
+      "symbols": [
+        "mouse_dragged"
+      ]
+    },
+    {
+      "rust": "update_visible_cursor",
+      "rust_owner": "impl EditorElement",
+      "source_line": 1171,
+      "file": "editormouse/hover.v",
+      "symbols": [
+        "update_visible_cursor"
+      ],
+      "additional_targets": [
+        {
+          "file": "editormouse/listeners.v",
+          "symbols": [
+            "TimerContinuation.run"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "scale_vertical_mouse_autoscroll_delta",
+      "rust_owner": "free",
+      "source_line": 1224,
+      "file": "editormouse/drag.v",
+      "symbols": [
+        "scale_vertical_mouse_autoscroll_delta"
+      ]
+    },
+    {
+      "rust": "scale_horizontal_mouse_autoscroll_delta",
+      "rust_owner": "free",
+      "source_line": 1228,
+      "file": "editormouse/drag.v",
+      "symbols": [
+        "scale_horizontal_mouse_autoscroll_delta"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 48,
+      "text": "// Update diff review drag state if we're dragging"
+    },
+    {
+      "source_line": 115,
+      "text": "// Handle diff review indicator when gutter is hovered in diff mode with AI enabled"
+    },
+    {
+      "source_line": 170,
+      "text": "// Don't show breakpoint indicator when diff review indicator is active on this row"
+    },
+    {
+      "source_line": 187,
+      "text": "// Breakpoints and bookmarks are keyed by absolute file path, so the"
+    },
+    {
+      "source_line": 188,
+      "text": "// gutter button would be a no-op for buffers without a worktree file"
+    },
+    {
+      "source_line": 189,
+      "text": "// (e.g. untitled buffers). Hide it there."
+    },
+    {
+      "source_line": 242,
+      "text": "// Don't trigger hover popover if mouse is hovering over context menu"
+    },
+    {
+      "source_line": 418,
+      "text": "// Clear the pending mouse down during the capture phase,"
+    },
+    {
+      "source_line": 419,
+      "text": "// so that it happens even if another event handler stops"
+    },
+    {
+      "source_line": 420,
+      "text": "// propagation."
+    },
+    {
+      "source_line": 433,
+      "text": "// Fire click handlers during the bubble phase."
+    },
+    {
+      "source_line": 495,
+      "text": "// Set a minimum scroll_sensitivity of 0.01 to make sure the user doesn't"
+    },
+    {
+      "source_line": 496,
+      "text": "// accidentally turn off their scrolling."
+    },
+    {
+      "source_line": 500,
+      "text": "// Use a minimum fast_scroll_sensitivity for same reason above"
+    },
+    {
+      "source_line": 529,
+      "text": "//Trackpad"
+    },
+    {
+      "source_line": 537,
+      "text": "//Not trackpad"
+    },
+    {
+      "source_line": 606,
+      "text": "// Simulate triple-click when clicking the gutter to select lines"
+    },
+    {
+      "source_line": 680,
+      "text": "// do nothing special on double click, all selection logic is below"
+    },
+    {
+      "source_line": 684,
+      "text": "// if double click is made with alt, pretend it's a regular double click without opening and alt,"
+    },
+    {
+      "source_line": 685,
+      "text": "// and run the selection logic."
+    },
+    {
+      "source_line": 702,
+      "text": "// if double click is made without alt, open the corresponding excerp"
+    },
+    {
+      "source_line": 807,
+      "text": "// Don't show the gutter_context_menu in collab notes"
+    },
+    {
+      "source_line": 870,
+      "text": "// Handle diff review drag completion"
+    },
+    {
+      "source_line": 893,
+      "text": "// ready to drag state only occurs on click count 1"
+    },
+    {
+      "source_line": 1066,
+      "text": "// We need horizontal width of text"
+    }
+  ]
+}
