@@ -1,0 +1,599 @@
+{
+  "rank": 258,
+  "source_path": "crates/agent_ui/src/agent_ui.rs",
+  "source_blob": "c55646c5b266c60f0a0902eab18292ccd71f330f",
+  "module": "agentuiinit",
+  "production_ranges": [
+    [
+      1,
+      1018
+    ]
+  ],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 95,
+      "rust": "resolve_agent_image",
+      "file": "agentuiinit/paths.v",
+      "symbols": [
+        "resolve_agent_image"
+      ]
+    },
+    {
+      "source_line": 122,
+      "rust": "project_path_for_file_link",
+      "file": "agentuiinit/paths.v",
+      "symbols": [
+        "project_path_for_file_link",
+        "validate_path"
+      ]
+    },
+    {
+      "source_line": 191,
+      "rust": "open_abs_path_at_point",
+      "file": "agentuiinit/navigation.v",
+      "symbols": [
+        "open_abs_path_at_point",
+        "OpenPathTask.poll"
+      ]
+    },
+    {
+      "source_line": 273,
+      "rust": "as_str",
+      "file": "agentuiinit/types.v",
+      "symbols": [
+        "as_str"
+      ]
+    },
+    {
+      "source_line": 282,
+      "rust": "agent_sidebar_side",
+      "file": "agentuiinit/types.v",
+      "symbols": [
+        "agent_sidebar_side"
+      ]
+    },
+    {
+      "source_line": 482,
+      "rust": "deserialize_external_agent_id",
+      "file": "agentuiinit/types.v",
+      "symbols": [
+        "deserialize_external_agent_id"
+      ]
+    },
+    {
+      "source_line": 526,
+      "rust": "from",
+      "file": "agentuiinit/types.v",
+      "symbols": [
+        "agent_from"
+      ]
+    },
+    {
+      "source_line": 539,
+      "rust": "id",
+      "file": "agentuiinit/types.v",
+      "symbols": [
+        "id"
+      ]
+    },
+    {
+      "source_line": 548,
+      "rust": "is_native",
+      "file": "agentuiinit/types.v",
+      "symbols": [
+        "is_native"
+      ]
+    },
+    {
+      "source_line": 552,
+      "rust": "label",
+      "file": "agentuiinit/types.v",
+      "symbols": [
+        "label"
+      ]
+    },
+    {
+      "source_line": 561,
+      "rust": "icon",
+      "file": "agentuiinit/types.v",
+      "symbols": [
+        "icon"
+      ]
+    },
+    {
+      "source_line": 570,
+      "rust": "server",
+      "file": "agentuiinit/types.v",
+      "symbols": [
+        "server"
+      ]
+    },
+    {
+      "source_line": 600,
+      "rust": "from",
+      "file": "agentuiinit/types.v",
+      "symbols": [
+        "initial_content_from"
+      ]
+    },
+    {
+      "source_line": 615,
+      "rust": "customize_tools",
+      "file": "agentuiinit/types.v",
+      "symbols": [
+        "customize_tools"
+      ]
+    },
+    {
+      "source_line": 622,
+      "rust": "humanize_token_count",
+      "file": "agentuiinit/types.v",
+      "symbols": [
+        "humanize_token_count"
+      ]
+    },
+    {
+      "source_line": 653,
+      "rust": "init",
+      "file": "agentuiinit/init.v",
+      "symbols": [
+        "init",
+        "SkillsHook.run",
+        "WorkspaceObserver.created",
+        "WorkspaceAction.run",
+        "FlagsObserver.ready"
+      ]
+    },
+    {
+      "source_line": 791,
+      "rust": "rerun_rules_to_skills_migration",
+      "file": "agentuiinit/migrations.v",
+      "symbols": [
+        "rerun_rules_to_skills_migration",
+        "MigrationTask.poll"
+      ]
+    },
+    {
+      "source_line": 818,
+      "rust": "show_rules_to_skills_migration_toast",
+      "file": "agentuiinit/migrations.v",
+      "symbols": [
+        "show_rules_to_skills_migration_toast"
+      ]
+    },
+    {
+      "source_line": 840,
+      "rust": "maybe_backfill_editor_layout",
+      "file": "agentuiinit/migrations.v",
+      "symbols": [
+        "maybe_backfill_editor_layout",
+        "BackfillWrite.poll"
+      ]
+    },
+    {
+      "source_line": 862,
+      "rust": "update_command_palette_filter",
+      "file": "agentuiinit/settings.v",
+      "symbols": [
+        "update_command_palette_filter"
+      ]
+    },
+    {
+      "source_line": 951,
+      "rust": "init_language_model_settings",
+      "file": "agentuiinit/settings.v",
+      "symbols": [
+        "init_language_model_settings",
+        "SettingsObserver.changed",
+        "RegistryObserver.event"
+      ]
+    },
+    {
+      "source_line": 972,
+      "rust": "update_active_language_model_from_settings",
+      "file": "agentuiinit/settings.v",
+      "symbols": [
+        "update_active_language_model_from_settings"
+      ]
+    },
+    {
+      "source_line": 975,
+      "rust": "to_selected_model",
+      "file": "agentuiinit/settings.v",
+      "symbols": [
+        "to_selected_model"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 188,
+      "text": "/// Opens `abs_path` in the workspace, moving the cursor to `point` when one"
+    },
+    {
+      "source_line": 189,
+      "text": "/// is given. Paths outside every worktree are only opened when a file exists"
+    },
+    {
+      "source_line": 190,
+      "text": "/// there, so broken agent links don't create empty buffers."
+    },
+    {
+      "source_line": 292,
+      "text": "/// Toggles the menu to create new agent threads."
+    },
+    {
+      "source_line": 294,
+      "text": "/// Toggles the options menu for agent settings and preferences."
+    },
+    {
+      "source_line": 296,
+      "text": "/// Toggles the profile or mode selector for switching between agent profiles."
+    },
+    {
+      "source_line": 298,
+      "text": "/// Cycles through available session modes."
+    },
+    {
+      "source_line": 300,
+      "text": "/// Expands the message editor to full size."
+    },
+    {
+      "source_line": 302,
+      "text": "/// Archives the currently selected thread."
+    },
+    {
+      "source_line": 304,
+      "text": "/// Removes the currently selected thread."
+    },
+    {
+      "source_line": 306,
+      "text": "/// Renames the currently selected thread."
+    },
+    {
+      "source_line": 308,
+      "text": "/// Starts a chat conversation with follow-up enabled."
+    },
+    {
+      "source_line": 310,
+      "text": "/// Cycles to the next inline assist suggestion."
+    },
+    {
+      "source_line": 312,
+      "text": "/// Cycles to the previous inline assist suggestion."
+    },
+    {
+      "source_line": 314,
+      "text": "/// Opens the active thread as a markdown file."
+    },
+    {
+      "source_line": 316,
+      "text": "/// Opens the agent diff view to review changes."
+    },
+    {
+      "source_line": 318,
+      "text": "/// Copies the current thread to the clipboard as JSON for debugging."
+    },
+    {
+      "source_line": 320,
+      "text": "/// Loads a thread from the clipboard JSON for debugging."
+    },
+    {
+      "source_line": 322,
+      "text": "/// Reruns the rules-to-skills migration."
+    },
+    {
+      "source_line": 324,
+      "text": "/// Keeps the current suggestion or change."
+    },
+    {
+      "source_line": 326,
+      "text": "/// Rejects the current suggestion or change."
+    },
+    {
+      "source_line": 328,
+      "text": "/// Rejects all suggestions or changes."
+    },
+    {
+      "source_line": 330,
+      "text": "/// Undoes the most recent reject operation, restoring the rejected changes."
+    },
+    {
+      "source_line": 332,
+      "text": "/// Keeps all suggestions or changes."
+    },
+    {
+      "source_line": 334,
+      "text": "/// Allow this operation only this time."
+    },
+    {
+      "source_line": 336,
+      "text": "/// Allow this operation and remember the choice."
+    },
+    {
+      "source_line": 338,
+      "text": "/// Reject this operation only this time."
+    },
+    {
+      "source_line": 340,
+      "text": "/// Follows the agent's suggestions."
+    },
+    {
+      "source_line": 342,
+      "text": "/// Resets the trial upsell notification."
+    },
+    {
+      "source_line": 344,
+      "text": "/// Resets the trial end upsell notification."
+    },
+    {
+      "source_line": 346,
+      "text": "/// Re-enables the fast mode warning for every provider and model."
+    },
+    {
+      "source_line": 348,
+      "text": "/// Opens the \"Add Context\" menu in the message editor."
+    },
+    {
+      "source_line": 350,
+      "text": "/// Interrupts the current generation and sends the message immediately."
+    },
+    {
+      "source_line": 352,
+      "text": "/// Sends the next queued message immediately."
+    },
+    {
+      "source_line": 354,
+      "text": "/// Removes the first message from the queue (the next one to be sent)."
+    },
+    {
+      "source_line": 356,
+      "text": "/// Edits the first message in the queue (the next one to be sent)."
+    },
+    {
+      "source_line": 358,
+      "text": "/// Toggles steering for the first queued message: when on, it interrupts"
+    },
+    {
+      "source_line": 359,
+      "text": "/// the agent at its next step instead of waiting for it to finish."
+    },
+    {
+      "source_line": 361,
+      "text": "/// Clears all messages from the queue."
+    },
+    {
+      "source_line": 363,
+      "text": "/// Opens the permission granularity dropdown for the current tool call."
+    },
+    {
+      "source_line": 365,
+      "text": "/// Toggles thinking mode for models that support extended thinking."
+    },
+    {
+      "source_line": 367,
+      "text": "/// Cycles through available thinking effort levels for the current model."
+    },
+    {
+      "source_line": 369,
+      "text": "/// Toggles the thinking effort selector menu open or closed."
+    },
+    {
+      "source_line": 371,
+      "text": "/// Toggles fast mode for models that support it."
+    },
+    {
+      "source_line": 373,
+      "text": "/// Switches between Fast and Ultrafast when faster responses are enabled."
+    },
+    {
+      "source_line": 375,
+      "text": "/// Resets a thread-only thread to your default profile, model, and model options."
+    },
+    {
+      "source_line": 377,
+      "text": "/// Saves a thread-only thread's profile, model, and model options as your defaults."
+    },
+    {
+      "source_line": 379,
+      "text": "/// Scroll the output by one page up."
+    },
+    {
+      "source_line": 381,
+      "text": "/// Scroll the output by one page down."
+    },
+    {
+      "source_line": 383,
+      "text": "/// Scroll the output up by three lines."
+    },
+    {
+      "source_line": 385,
+      "text": "/// Scroll the output down by three lines."
+    },
+    {
+      "source_line": 387,
+      "text": "/// Scroll the output to the top."
+    },
+    {
+      "source_line": 389,
+      "text": "/// Scroll the output to the bottom."
+    },
+    {
+      "source_line": 391,
+      "text": "/// Scroll the output to the previous user message."
+    },
+    {
+      "source_line": 393,
+      "text": "/// Scroll the output to the next user message."
+    },
+    {
+      "source_line": 395,
+      "text": "/// Toggles in-thread search over the current agent thread's contents."
+    },
+    {
+      "source_line": 397,
+      "text": "/// Import agent threads from other Zed release channels (e.g. Preview, Nightly)."
+    },
+    {
+      "source_line": 399,
+      "text": "/// Starts a new terminal thread."
+    },
+    {
+      "source_line": 407,
+      "text": "/// Shows metadata for the currently active thread."
+    },
+    {
+      "source_line": 409,
+      "text": "/// Shows metadata for all threads in the sidebar."
+    },
+    {
+      "source_line": 414,
+      "text": "/// Action to authorize a tool call with a specific permission option."
+    },
+    {
+      "source_line": 415,
+      "text": "/// This is used by the permission granularity dropdown to authorize tool calls."
+    },
+    {
+      "source_line": 420,
+      "text": "/// The tool call ID to authorize."
+    },
+    {
+      "source_line": 427,
+      "text": "/// The permission option ID to use."
+    },
+    {
+      "source_line": 429,
+      "text": "/// The kind of permission option (serialized as string)."
+    },
+    {
+      "source_line": 433,
+      "text": "/// Action to select a permission granularity option from the dropdown."
+    },
+    {
+      "source_line": 434,
+      "text": "/// This updates the selected granularity without triggering authorization."
+    },
+    {
+      "source_line": 439,
+      "text": "/// The tool call ID for which to select the granularity."
+    },
+    {
+      "source_line": 446,
+      "text": "/// The index of the selected granularity option."
+    },
+    {
+      "source_line": 450,
+      "text": "/// Action to toggle a command pattern checkbox in the permission dropdown."
+    },
+    {
+      "source_line": 455,
+      "text": "/// The tool call ID for which to toggle the pattern."
+    },
+    {
+      "source_line": 462,
+      "text": "/// The index of the command pattern to toggle."
+    },
+    {
+      "source_line": 466,
+      "text": "/// Creates a new conversation thread, optionally based on an existing thread."
+    },
+    {
+      "source_line": 472,
+      "text": "/// Creates a new external agent conversation thread."
+    },
+    {
+      "source_line": 477,
+      "text": "/// The agent id to use for the conversation."
+    },
+    {
+      "source_line": 586,
+      "text": "/// Content to initialize new external agent with."
+    },
+    {
+      "source_line": 605,
+      "text": "/// Opens the profile management interface for configuring agent tools and settings."
+    },
+    {
+      "source_line": 652,
+      "text": "/// Initializes the `agent` crate."
+    },
+    {
+      "source_line": 684,
+      "text": "// Initializing the language model from the user settings messes with the eval, so we only initialize them when"
+    },
+    {
+      "source_line": 685,
+      "text": "// we're not running inside of the eval."
+    },
+    {
+      "source_line": 756,
+      "text": "// Update command palette filter based on AI settings"
+    },
+    {
+      "source_line": 759,
+      "text": "// Watch for settings changes"
+    },
+    {
+      "source_line": 761,
+      "text": "// When settings change, update the command palette filter"
+    },
+    {
+      "source_line": 771,
+      "text": "// Kick off the one-time migration of non-Default Rules to global"
+    },
+    {
+      "source_line": 772,
+      "text": "// Skills. Test builds keep the old feature-flag deferral because"
+    },
+    {
+      "source_line": 773,
+      "text": "// server flags are never received in `gpui::test` contexts, avoiding"
+    },
+    {
+      "source_line": 774,
+      "text": "// sqlite worker activity that can race with the deterministic scheduler."
+    },
+    {
+      "source_line": 940,
+      "text": "// Skills are surfaced through the settings UI now, so this command"
+    },
+    {
+      "source_line": 941,
+      "text": "// should never appear in the palette."
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.2 1bb7dc1",
+    "compiler_revision": "1bb7dc1e0159a18ec032dca0f11efe6f75504382",
+    "compiler_source_unmodified": true,
+    "all_production_declarations": true,
+    "flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-no-skip-unused"
+    ],
+    "behavior_groups": 16,
+    "negative_ownership_fixtures": 2,
+    "positive_ownership_fixtures": 1,
+    "asan": {
+      "passed": true,
+      "test_binaries": [
+        "paths_test.v",
+        "settings_test.v"
+      ],
+      "options": "detect_leaks=0:halt_on_error=1",
+      "exit_code": 0
+    },
+    "native_owner_regressions": [
+      "asynchronous external open, point conversion and cancellation release every created native owner",
+      "startup observer captures and marker writes release every native owner",
+      "forced migration releases future, result and temporary workspace upgrade",
+      "skill and registry callbacks release every native owner"
+    ]
+  }
+}

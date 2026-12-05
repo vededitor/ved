@@ -1,0 +1,11 @@
+module main
+import agentuiinit
+fn main() {
+ owner:=agentuiinit.handle(1,fn(_ u64){})
+ borrowed:=owner.native()
+ assert borrowed.id==1
+ prompt:=agentuiinit.ExternalSourcePrompt{native:owner.clone()}
+ content:=agentuiinit.initial_content_from(prompt)
+ assert content is agentuiinit.FromExternalSource
+ assert owner.strong_count()==2
+}

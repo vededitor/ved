@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import lsplocations
+fn release(_ u64) {}
+fn consume(location lsplocations.Location) u64 { return location.buffer.get().id }
+fn main() {
+	location := lsplocations.Location{buffer: lsplocations.entity(1, release), range: lsplocations.AnchorRange{}}
+	assert consume(location) == 1
+	assert consume(location) == 1
+}

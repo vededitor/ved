@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import agentuiinit
+fn escaped['a]() &'a agentuiinit.NativeEntity {
+ owner:=agentuiinit.handle(1,fn(_ u64){})
+ return owner.native()
+}
+fn main() {println(escaped().id)}

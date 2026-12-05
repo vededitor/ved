@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import agentuiinit
+fn main() {
+ prompt:=agentuiinit.ExternalSourcePrompt{native:agentuiinit.handle(1,fn(_ u64){})}
+ content:=agentuiinit.initial_content_from(prompt)
+ assert content is agentuiinit.FromExternalSource
+ println(prompt.native.identity())
+}

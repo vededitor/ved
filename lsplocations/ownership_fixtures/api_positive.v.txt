@@ -1,0 +1,22 @@
+module main
+import lsplocations
+fn release(_ u64) {}
+fn main() {
+	mut owner := lsplocations.entity(1, release)
+	weak := owner.downgrade()
+	mut alias := owner.clone()
+	assert owner.strong_count() == 2
+	alias.drop()
+	assert owner.strong_count() == 1
+	matches := [lsplocations.LocationMatch{buffer: owner.clone(), path: lsplocations.ProjectPath{path: 'file.v'}, display_text: 'hello'.to_owned(), line_number: 7}]
+	mut delegate := lsplocations.new_delegate(.references, matches, owner.clone(), weak.clone(), []lsplocations.NavigationEntry{})
+	assert delegate.match_count() == 2 && delegate.selected_index() == 1
+	selected := delegate.selected_location_match() or { panic('selection') }
+	assert selected.display_text == 'hello' && selected.buffer.get().id == 1
+	delegate.set_selected_index(0)
+	assert delegate.selected_location_match() == none
+	drop_owned(delegate)
+	assert owner.strong_count() == 1
+	owner.drop()
+	assert weak.upgrade() == none
+}
