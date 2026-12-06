@@ -79,6 +79,7 @@ pub fn (mut log RotatingLogFile) drop() {
 	log.released = true
 	log.file.drop()
 	log.host.drop()
+	log.path = ''
 }
 
 pub fn (mut log RotatingLogFile) rotate() ! {

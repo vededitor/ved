@@ -135,6 +135,7 @@ pub fn (mut owner FileOwner) drop() {
 	mut native := owner.file.pop()
 	native.close()
 	drop_owned(native)
+	owner.file = []NativeFile{}
 }
 
 pub interface NativeStream {
@@ -164,6 +165,7 @@ pub fn (mut owner StreamOwner) drop() {
 	mut native := owner.stream.pop()
 	native.close()
 	drop_owned(native)
+	owner.stream = []NativeStream{}
 }
 
 pub interface NativeListener {
@@ -193,6 +195,7 @@ pub fn (mut owner ListenerOwner) drop() {
 	mut native := owner.listener.pop()
 	native.close()
 	drop_owned(native)
+	owner.listener = []NativeListener{}
 }
 
 pub interface FileSystem {
@@ -254,6 +257,7 @@ pub fn (mut task TaskLease) drop() {
 	mut native := task.native.pop()
 	native.cancel()
 	drop_owned(native)
+	task.native = []NativeCancellation{}
 }
 
 pub struct Envelope implements IClone {
@@ -325,6 +329,7 @@ pub fn (mut hook PanicHook) drop() {
 	previous.release()
 	drop_owned(previous)
 	hook.host.drop()
+	hook.previous = []NativePanicHook{}
 }
 
 pub interface NativeChannel {
@@ -359,6 +364,7 @@ pub fn (mut owner ChannelOwner) drop() {
 	mut native := owner.native.pop()
 	native.close()
 	drop_owned(native)
+	owner.native = []NativeChannel{}
 }
 
 pub struct ChannelPair {
@@ -445,6 +451,7 @@ pub fn (mut project ProjectOwner) drop() {
 	mut native := project.native.pop()
 	native.release()
 	drop_owned(native)
+	project.native = []NativeProject{}
 }
 
 pub struct CrashHandler {
@@ -588,10 +595,10 @@ pub enum JobKind {
 pub struct Job implements Drop {
 pub:
 	kind       JobKind
-	paths      ServerPaths
 	startup_ms i64
 	is_wsl     bool
 pub mut:
+	paths              ServerPaths
 	hosts              []arc.Arc[Host]
 	channels           []arc.Arc[ChannelOwner]
 	streams            []StreamOwner
@@ -618,4 +625,6 @@ pub fn (mut job Job) drop() {
 	job.settings_callbacks = []arc.Arc[SettingsCallback]{}
 	for mut value in job.hosts { value.drop() }
 	job.hosts = []arc.Arc[Host]{}
+	job.node_previous = []NodeSettings{}
+	job.paths = ServerPaths{}
 }

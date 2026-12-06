@@ -116,7 +116,7 @@ pub fn execute_run(host &arc.Arc[Host], paths ServerPaths) ! {
 	// Array concatenation copies Arc payloads; clone each shared owner so
 	// the temporary list can release its references after app_run returns.
 	for channel in shell_channels { channels << channel.clone() }
-	host.get().runtime.app_run(Job{ kind: .application, hosts: [host.clone()], listeners: listeners.into_values(), channels: channels, tasks: crashes, startup_ms: startup, paths: paths }) or {
+	host.get().runtime.app_run(Job{ kind: .application, hosts: [host.clone()], listeners: listeners.into_values(), channels: channels, tasks: crashes, startup_ms: startup }) or {
 		host.get().process.log('error', 'app panicked. quitting.')
 		return error('panicked')
 	}

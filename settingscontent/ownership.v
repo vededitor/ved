@@ -88,7 +88,7 @@ pub fn (mut value SharedStringMap) merge_from(other &SharedStringMap) {
 }
 
 @[markused]
-pub fn (mut value SharedStringMap) drop() { value.values.clear() }
+pub fn (mut value SharedStringMap) drop() { value.values = map[string]SharedString{} }
 
 pub struct ExtendingVec[T] implements IClone, Drop {
 pub mut:

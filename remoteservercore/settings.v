@@ -42,6 +42,7 @@ pub fn (mut observer NodeObserver) drop() {
 	observer.released = true
 	observer.sender.drop()
 	observer.host.drop()
+	observer.previous = []NodeSettings{}
 }
 
 pub fn (mut observer NodeObserver) changed() ?NodeBinaryOptions {
