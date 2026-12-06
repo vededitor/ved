@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/extensionhostproxy_translation.json": "05d3949bb828ac9c6a607a41653b2d8436a5d533b744fe6e94e48c1f4ebcb673"
+  },
+  "source_audit": {
+    "rank": 798,
+    "module": "extensionhostproxy",
+    "source_path": "crates/extension/src/extension_host_proxy.rs",
+    "source_blob": "de86412bf06ef41c9271122474b092c38e736c32",
+    "production_functions": 57,
+    "production_comment_tokens": 13,
+    "passed": true
+  },
+  "module": {
+    "rank": 798,
+    "module": "extensionhostproxy",
+    "source_path": "crates/extension/src/extension_host_proxy.rs",
+    "source_blob": "de86412bf06ef41c9271122474b092c38e736c32",
+    "production_functions": 57,
+    "production_comment_tokens": 13,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "extensionhostproxy/forwarding_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      },
+      {
+        "file": "extensionhostproxy/ownership_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "extensionhostproxy/ownership_fixtures/callback_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch5/extensionhostproxy_callback_move.v:8:38: error: use of moved value: `registration`; move occurs because `registration` has type `extensionhostproxy.LanguageModelProviderRegistration`, which does not implement `Copy`; value moved into function `extensionhostproxy.run_registration`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "extensionhostproxy/ownership_fixtures/proxy_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/extensionhostproxy_proxy_move.v:7:28: error: use of moved value: `proxy`; move occurs because `proxy` has type `extensionhostproxy.ThemeProxy`, which does not implement `Copy`; value moved into function `extensionhostproxy.ExtensionHostProxy.register_theme_proxy`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "extensionhostproxy/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 11
+  },
+  "fingerprints": {
+    "extensionhostproxy/forwarding_test.v": "6cfeb1a7d7ac018d5dc7f5419ad2419f1eb16e0266b72541e56d6f931a917f6a",
+    "extensionhostproxy/host.v": "6513fd34582db3ea004ac531aab6a99b70f10a6fa43887171013d8fcb4ae9aaa",
+    "extensionhostproxy/ownership_fixtures/callback_move.v.txt": "6fffc025f3b9110b5c336ba48143a2781ea83107e36b712a66c1b24eb1b90bd3",
+    "extensionhostproxy/ownership_fixtures/positive.v.txt": "4cdedefb7b58b99ab403704885e760439a9ff86e482ae459ec0e44a4dc801455",
+    "extensionhostproxy/ownership_fixtures/proxy_move.v.txt": "d4543cf786e761cab87262a78ec093a76fb77d6fa417c3e4d4c49a44c55d8812",
+    "extensionhostproxy/ownership_test.v": "ba8d1241a8964fa818996eacf33d8020e7856b0964a24a34938e9556ff499442",
+    "extensionhostproxy/proxies.v": "1d6dff4ccb6ef025311c848d7b76e36882d3cb3ed74c081fa759ad80fe103b2e",
+    "extensionhostproxy/source_comments.v": "c6ee718ed03544b17df6b1a8d50c10a0c39b1d3bc7015ba22ab646deba50678f",
+    "extensionhostproxy/types.v": "38abb02ebcb3363b57e1aedba808e22dbf72b92915c2b3dcc7fe2a96a762ac29"
+  }
+}

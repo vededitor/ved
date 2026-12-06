@@ -1,0 +1,11 @@
+module main
+import extensionhostproxy
+import sync.arc
+fn main() {
+ mut app := extensionhostproxy.App{}
+ host := extensionhostproxy.default_global(mut app)
+ alias := host.clone()
+ assert (alias.list_theme_names('/themes'.to_owned(), arc.new(extensionhostproxy.Fs{identity: 'fs'.to_owned()})) or { panic(err) }).len == 0
+ global := extensionhostproxy.global(&app) or { panic(err) }
+ global.set_extensions_loaded() or { panic(err) }
+}

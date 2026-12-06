@@ -1,0 +1,9 @@
+module main
+import extensionhostproxy
+fn invoke(_ string, mut _ extensionhostproxy.App) ! {}
+fn main() {
+	mut app := extensionhostproxy.App{}
+	registration := extensionhostproxy.LanguageModelProviderRegistration{call: invoke}
+	extensionhostproxy.run_registration(registration, mut app) or { panic(err) }
+	extensionhostproxy.run_registration(registration, mut app) or { panic(err) } // expected: use of moved value: `registration`
+}
