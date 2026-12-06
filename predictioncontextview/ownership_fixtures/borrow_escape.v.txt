@@ -1,0 +1,10 @@
+module main
+import predictioncontextview
+import sync.arc
+fn escaped() &predictioncontextview.RetrievalRun {
+ client:=arc.new(predictioncontextview.Client{})
+ users:=arc.new(predictioncontextview.UserStore{})
+ view:=predictioncontextview.new_context_view(arc.new(predictioncontextview.Project{}),&client,&users,&predictioncontextview.MissingHost{}) or {panic(err)}
+ return view.current_run() or {panic('no run')} // expected: cannot return a reference
+}
+fn main() {}

@@ -70,7 +70,14 @@
     "tests": [
       {
         "file": "dapadapterregistry/adapters_test.v",
-        "behavior_groups": 6,
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      },
+      {
+        "file": "dapadapterregistry/serialization_test.v",
+        "behavior_groups": 3,
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
@@ -96,9 +103,9 @@
         "passed": true
       },
       {
-        "fixture": "dapadapterregistry/ownership_fixtures/scalar_request_move.v.txt",
+        "fixture": "dapadapterregistry/ownership_fixtures/scalar_tcp_move.v.txt",
         "line": 7,
-        "diagnostic": "build/top800_after400_batch5/dapadapterregistry_scalar_request_move.v:7:10: error: use of moved value: `request`; move occurs because `request` has type `dapadapterregistry.StartDebuggingRequestArgumentsRequest`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "diagnostic": "build/top800_after400_batch5/dapadapterregistry_scalar_tcp_move.v:7:10: error: use of moved value: `tcp`; move occurs because `tcp` has type `dapadapterregistry.TcpArguments`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
         "passed": true
       }
     ],
@@ -135,18 +142,20 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 6
+    "behavior_groups": 10
   },
   "fingerprints": {
-    "dapadapterregistry/adapters.v": "cc95c33ebf29e0e9b70248aea69c6e062ea7cf2a1797de4a382e1c8aab0a3a78",
-    "dapadapterregistry/adapters_test.v": "21a50cc14f3897d7bf1e06f7967f4f49a11ea2115ef498b914d10d542431e63e",
-    "dapadapterregistry/download.v": "5773f2718e847349351616beaf7b1d37276b40ec6c3f17b1deddbd9d9c04f617",
+    "dapadapterregistry/adapters.v": "6cdf763499d7e3d5a06b970890b2e9836df0ec87a95c15cf1f6b07650ab66950",
+    "dapadapterregistry/adapters_test.v": "dd0aaf4f62af701bc98f610e05555847fe4885e2f82e6f6b1325b61ffce738f5",
+    "dapadapterregistry/download.v": "e8147b5cdbf1ec2d1842df04a90551d96ba5dc7606d43ae4915444595779655e",
     "dapadapterregistry/ownership_fixtures/delegate_escape.v.txt": "d754ba01b9810f916514e95430945d77f75fb04f83977dae4669b6d2839f5c53",
     "dapadapterregistry/ownership_fixtures/name_escape.v.txt": "8cedd43be71b59032980609d9308dd1da85a274c09cb27fcbc4c2f367e231177",
     "dapadapterregistry/ownership_fixtures/name_move.v.txt": "9cdd5c432b654e71e2e82db12934524cc5217e6d4723811b339a8a830637aa6d",
-    "dapadapterregistry/ownership_fixtures/positive.v.txt": "edbcee39ba3e597f1d0475aada03ddefdcc76a26c087646cfc1a7f3fb7d6f8ae",
-    "dapadapterregistry/ownership_fixtures/scalar_request_move.v.txt": "fc8a5779472bd3d156cef32848cd61399bdd958340f0eb6029f01372960a94e2",
+    "dapadapterregistry/ownership_fixtures/positive.v.txt": "d18987f90be16f41d5211f78b72ff3b3791778bf9f52551bdcf926fcd8e7e465",
+    "dapadapterregistry/ownership_fixtures/scalar_tcp_move.v.txt": "5fbf557f458ca8b148944ab76f0e6819d8744ad5c668bd4e76b56126f874333e",
+    "dapadapterregistry/serialization.v": "2f53e32155a6b057031635211ee24ed497567865513d1ad898b9fbe73dfd1e44",
+    "dapadapterregistry/serialization_test.v": "ddbe344fc70c3e854304bbb4f11a1e6f55d83fcc68af56e90f6850823bbf66ed",
     "dapadapterregistry/source_comments.v": "67d17ae4c62de96f622e7a46e5720df396eb5aac1b5c9b536a09d01ca4f26e09",
-    "dapadapterregistry/types.v": "280c874a85b12bf7036a27d436f92a92ffed0fed928b763e1eb864634a9c210f"
+    "dapadapterregistry/types.v": "95e96135a8bcb33aa9c86842c3cc9b6055f4d70a1dbb84028890601d93bbe44a"
   }
 }

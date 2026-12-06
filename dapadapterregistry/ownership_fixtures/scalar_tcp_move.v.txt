@@ -1,0 +1,8 @@
+module main
+import dapadapterregistry
+fn consume(tcp dapadapterregistry.TcpArguments) { assert tcp.port == 0 }
+fn main() {
+	tcp := dapadapterregistry.TcpArguments{}
+	consume(tcp)
+	println(tcp.port) // expected: use of moved value: `tcp`
+}

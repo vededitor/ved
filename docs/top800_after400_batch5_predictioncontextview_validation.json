@@ -1,0 +1,132 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictioncontextview_translation.json": "291dbd2378307bd33c820e89895ae2ad367ce315783ccf351d0a988b3c8fc3b7"
+  },
+  "source_audit": {
+    "rank": 776,
+    "module": "predictioncontextview",
+    "source_path": "crates/edit_prediction_ui/src/edit_prediction_context_view.rs",
+    "source_blob": "1407ffc73d82c6e564fe46e688b6d6d16a307c01",
+    "production_functions": 12,
+    "production_comment_tokens": 2,
+    "passed": true
+  },
+  "module": {
+    "rank": 776,
+    "module": "predictioncontextview",
+    "source_path": "crates/edit_prediction_ui/src/edit_prediction_context_view.rs",
+    "source_blob": "1407ffc73d82c6e564fe46e688b6d6d16a307c01",
+    "production_functions": 12,
+    "production_comment_tokens": 2,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictioncontextview/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictioncontextview/ownership_fixtures/borrow_escape.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch5/predictioncontextview_borrow_escape.v:8:9: error: cannot return a reference to local storage `view`",
+        "passed": true
+      },
+      {
+        "fixture": "predictioncontextview/ownership_fixtures/moved_excerpt.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/predictioncontextview_moved_excerpt.v:7:10: error: use of moved value: `excerpt`; move occurs because `excerpt` has type `predictioncontextview.Excerpt`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "predictioncontextview/ownership_fixtures/moved_task.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch5/predictioncontextview_moved_task.v:5:2: error: use of moved value: `task`; move occurs because `task` has type `predictioncontextview.PopulateTask`, which does not implement `Copy`; value moved into function `drop_owned`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictioncontextview/ownership_fixtures/positive_imported.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "predictioncontextview/adapters.v": "1c660247ef92ea0fcfe2c3157dd142c8d085561eee3f0eb15ff4c68c508b67fc",
+    "predictioncontextview/behavior_test.v": "c2c5b293356b7b899c33f58606522db905437a2c5faf7c0e5be9031ef6e9811f",
+    "predictioncontextview/ownership_fixtures/borrow_escape.v.txt": "0a899eadd751fa6cf707aa63cd270b95a555d3021fddb38a91081cda86fad61a",
+    "predictioncontextview/ownership_fixtures/moved_excerpt.v.txt": "4e223d7c777268e9bd0f3e7c411946d89e07481597ccfa5afea49208d0309fb2",
+    "predictioncontextview/ownership_fixtures/moved_task.v.txt": "c2ddc32863d44cd2d14f4e6de38d3535be373383e63310af9a8eaefc58196037",
+    "predictioncontextview/ownership_fixtures/positive_imported.v.txt": "ce2ca994bbb79ffff18457af66df261cca60970a0865dc4c469b7899471bf74c",
+    "predictioncontextview/populate.v": "0888659028d173b5ea54763bd30ca96fd44019264201216bf3a26d9b9cff3627",
+    "predictioncontextview/view.v": "497429974a6ca182e8fe51639a8ab64c977af38264f114ed6433376d65f24135"
+  }
+}

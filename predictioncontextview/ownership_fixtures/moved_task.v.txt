@@ -1,0 +1,7 @@
+module main
+import predictioncontextview
+fn consumed(task predictioncontextview.PopulateTask) {
+ drop_owned(task)
+ task.run(&predictioncontextview.MissingHost{}) or {} // expected: use of moved value
+}
+fn main() {}

@@ -1,0 +1,8 @@
+module main
+import predictioncontextview
+fn consume(_ predictioncontextview.Excerpt) {}
+fn main() {
+ excerpt:=predictioncontextview.Excerpt{range:predictioncontextview.PointRange{start_row:1,end_row:2},order:4}
+ consume(excerpt)
+ println(excerpt.order) // expected: use of moved value
+}

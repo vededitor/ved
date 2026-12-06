@@ -7,4 +7,7 @@ fn main() {
 	assert adapter.name().str() == 'mock'
 	delegate := dapadapterregistry.new_delegate('/work'.to_owned(), dapadapterregistry.Fs{}, dapadapterregistry.HttpClient{}, dapadapterregistry.DelegateHooks{})
 	assert *delegate.worktree_root_path() == '/work'
+	request := dapadapterregistry.StartDebuggingRequestArgumentsRequest{kind: .attach}
+	request_copy := request
+	assert request.kind == request_copy.kind
 }
