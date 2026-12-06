@@ -1,0 +1,8 @@
+module main
+import replsessionsui
+fn main() {
+ container := replsessionsui.new_container('Sessions')
+ node := container.render()
+ assert node.children.len == 1
+ container.render() // expected: use of moved value
+}

@@ -1,0 +1,245 @@
+{
+  "module": "replstorecore",
+  "rank": 775,
+  "source_path": "crates/repl/src/repl_store.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "8f5ad10403556b13111f9dbb365e047747ae6d53",
+  "production_ranges": [
+    [
+      1,
+      441
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "source_line": 44,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "global",
+      "source_line": 49,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "global"
+      ]
+    },
+    {
+      "rust": "new",
+      "source_line": 53,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "new_store"
+      ]
+    },
+    {
+      "rust": "fs",
+      "source_line": 78,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "fs"
+      ]
+    },
+    {
+      "rust": "is_enabled",
+      "source_line": 82,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "is_enabled"
+      ]
+    },
+    {
+      "rust": "has_python_kernelspecs",
+      "source_line": 86,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "has_python_kernelspecs"
+      ]
+    },
+    {
+      "rust": "kernel_specifications_for_worktree",
+      "source_line": 91,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "kernel_specifications_for_worktree"
+      ]
+    },
+    {
+      "rust": "pure_jupyter_kernel_specifications",
+      "source_line": 108,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "pure_jupyter_kernel_specifications"
+      ]
+    },
+    {
+      "rust": "sessions",
+      "source_line": 112,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "sessions"
+      ]
+    },
+    {
+      "rust": "set_enabled",
+      "source_line": 116,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "set_enabled"
+      ]
+    },
+    {
+      "rust": "on_enabled_changed",
+      "source_line": 125,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "on_enabled_changed"
+      ]
+    },
+    {
+      "rust": "mark_ipykernel_installed",
+      "source_line": 141,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "mark_ipykernel_installed"
+      ]
+    },
+    {
+      "rust": "refresh_python_kernelspecs",
+      "source_line": 158,
+      "file": "replstorecore/tasks.v",
+      "symbols": [
+        "refresh_python_kernelspecs"
+      ]
+    },
+    {
+      "rust": "get_remote_kernel_specifications",
+      "source_line": 217,
+      "file": "replstorecore/tasks.v",
+      "symbols": [
+        "get_remote_kernel_specifications"
+      ]
+    },
+    {
+      "rust": "ensure_kernelspecs",
+      "source_line": 246,
+      "file": "replstorecore/tasks.v",
+      "symbols": [
+        "ensure_kernelspecs"
+      ]
+    },
+    {
+      "rust": "refresh_kernelspecs",
+      "source_line": 254,
+      "file": "replstorecore/tasks.v",
+      "symbols": [
+        "refresh_kernelspecs"
+      ]
+    },
+    {
+      "rust": "set_active_kernelspec",
+      "source_line": 294,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "set_active_kernelspec"
+      ]
+    },
+    {
+      "rust": "active_python_toolchain_path",
+      "source_line": 304,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "active_python_toolchain_path"
+      ]
+    },
+    {
+      "rust": "selected_kernel",
+      "source_line": 308,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "selected_kernel"
+      ]
+    },
+    {
+      "rust": "is_recommended_kernel",
+      "source_line": 312,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "is_recommended_kernel"
+      ]
+    },
+    {
+      "rust": "active_kernelspec",
+      "source_line": 324,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "active_kernelspec"
+      ]
+    },
+    {
+      "rust": "kernelspec_legacy_by_lang_only",
+      "source_line": 368,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "kernelspec_legacy_by_lang_only"
+      ]
+    },
+    {
+      "rust": "get_session",
+      "source_line": 403,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "get_session"
+      ]
+    },
+    {
+      "rust": "insert_session",
+      "source_line": 407,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "insert_session"
+      ]
+    },
+    {
+      "rust": "remove_session",
+      "source_line": 411,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "remove_session"
+      ]
+    },
+    {
+      "rust": "shutdown_all_sessions",
+      "source_line": 415,
+      "file": "replstorecore/store.v",
+      "symbols": [
+        "shutdown_all_sessions"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 169,
+      "text": "// WSL does require access to global kernel specs, so we only exclude remote worktrees that aren't WSL."
+    },
+    {
+      "source_line": 170,
+      "text": "// TODO: a better way to handle WSL vs SSH/remote projects,"
+    },
+    {
+      "source_line": 336,
+      "text": "// Prefer the recommended (active toolchain) kernel if it has ipykernel"
+    },
+    {
+      "source_line": 351,
+      "text": "// Then try the first PythonEnv with ipykernel matching the language"
+    },
+    {
+      "source_line": 364,
+      "text": "// Fall back to legacy name-based and language-based matching"
+    }
+  ]
+}

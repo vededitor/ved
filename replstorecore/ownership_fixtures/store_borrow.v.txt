@@ -1,0 +1,7 @@
+module main
+import replstorecore
+import sync.arc
+fn escape(store arc.Arc[replstorecore.ReplStore]) &arc.Arc[replstorecore.Filesystem] {
+ return store.get().fs() // expected: cannot return a reference to local storage
+}
+fn main() {}

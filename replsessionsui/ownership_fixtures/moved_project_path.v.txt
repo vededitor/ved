@@ -1,0 +1,8 @@
+module main
+import replsessionsui
+fn consume(_ replsessionsui.ProjectPath) {}
+fn main() {
+ path := replsessionsui.ProjectPath{worktree_id: 7}
+ consume(path)
+ println(path.worktree_id) // expected: use of moved value
+}

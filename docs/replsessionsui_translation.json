@@ -1,0 +1,202 @@
+{
+  "module": "replsessionsui",
+  "rank": 778,
+  "source_path": "crates/repl/src/repl_sessions_ui.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "48ec08e98c313d59ddabd3f9b61c817384b2c0b1",
+  "production_ranges": [
+    [
+      1,
+      311
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "refresh_python_kernelspecs_for_buffer",
+      "rust_owner": "free",
+      "source_line": 16,
+      "file": "replsessionsui/sessions.v",
+      "symbols": [
+        "refresh_python_kernelspecs_for_buffer"
+      ]
+    },
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 65,
+      "file": "replsessionsui/sessions.v",
+      "symbols": [
+        "init",
+        "WorkspaceObserver.observe",
+        "WorkspaceActions.sessions",
+        "WorkspaceActions.refresh_kernelspecs",
+        "EditorObserver.observe",
+        "DeferredEditorSetup.run",
+        "BufferLanguageListener.invoke",
+        "RunBinding.invoke"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ReplSessionsPage",
+      "source_line": 179,
+      "file": "replsessionsui/sessions.v",
+      "symbols": [
+        "new_page",
+        "FocusListener.invoke"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for ReplSessionsPage",
+      "source_line": 201,
+      "file": "replsessionsui/sessions.v",
+      "symbols": [
+        "ReplSessionsPage.focus_handle"
+      ]
+    },
+    {
+      "rust": "tab_content_text",
+      "rust_owner": "impl Item for ReplSessionsPage",
+      "source_line": 209,
+      "file": "replsessionsui/sessions.v",
+      "symbols": [
+        "ReplSessionsPage.tab_content_text"
+      ]
+    },
+    {
+      "rust": "telemetry_event_text",
+      "rust_owner": "impl Item for ReplSessionsPage",
+      "source_line": 213,
+      "file": "replsessionsui/sessions.v",
+      "symbols": [
+        "ReplSessionsPage.telemetry_event_text"
+      ]
+    },
+    {
+      "rust": "show_toolbar",
+      "rust_owner": "impl Item for ReplSessionsPage",
+      "source_line": 217,
+      "file": "replsessionsui/sessions.v",
+      "symbols": [
+        "ReplSessionsPage.show_toolbar"
+      ]
+    },
+    {
+      "rust": "to_item_events",
+      "rust_owner": "impl Item for ReplSessionsPage",
+      "source_line": 221,
+      "file": "replsessionsui/sessions.v",
+      "symbols": [
+        "to_item_events"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for ReplSessionsPage",
+      "source_line": 227,
+      "file": "replsessionsui/sessions.v",
+      "symbols": [
+        "ReplSessionsPage.render",
+        "open_install_instructions"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ReplSessionsContainer",
+      "source_line": 287,
+      "file": "replsessionsui/sessions.v",
+      "symbols": [
+        "new_container"
+      ]
+    },
+    {
+      "rust": "extend",
+      "rust_owner": "impl ParentElement for ReplSessionsContainer",
+      "source_line": 296,
+      "file": "replsessionsui/sessions.v",
+      "symbols": [
+        "ReplSessionsContainer.extend"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl RenderOnce for ReplSessionsContainer",
+      "source_line": 302,
+      "file": "replsessionsui/sessions.v",
+      "symbols": [
+        "ReplSessionsContainer.render"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 44,
+      "text": "/// Runs the current cell and advances to the next one."
+    },
+    {
+      "source_line": 46,
+      "text": "/// Runs the current cell without advancing."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Clears all outputs in the REPL."
+    },
+    {
+      "source_line": 50,
+      "text": "/// Clears the output of the cell at the current cursor position."
+    },
+    {
+      "source_line": 52,
+      "text": "/// Opens the REPL sessions panel."
+    },
+    {
+      "source_line": 54,
+      "text": "/// Interrupts the currently running kernel."
+    },
+    {
+      "source_line": 56,
+      "text": "/// Shuts down the current kernel."
+    },
+    {
+      "source_line": 58,
+      "text": "/// Restarts the current kernel."
+    },
+    {
+      "source_line": 60,
+      "text": "/// Refreshes the list of available kernelspecs."
+    },
+    {
+      "source_line": 128,
+      "text": "// Subscribe to the buffer's `LanguageChanged` events so remote projects,"
+    },
+    {
+      "source_line": 129,
+      "text": "// where language detection can complete after the editor is observed,"
+    },
+    {
+      "source_line": 130,
+      "text": "// still trigger a kernelspec refresh. Without this the REPL UI stays"
+    },
+    {
+      "source_line": 131,
+      "text": "// hidden until something else populates the global kernel list."
+    },
+    {
+      "source_line": 241,
+      "text": "// When there are no kernel specifications, show a link to the Zed docs explaining how to"
+    },
+    {
+      "source_line": 242,
+      "text": "// install kernels. It can be assumed they don't have a running kernel if we have no"
+    },
+    {
+      "source_line": 243,
+      "text": "// specifications."
+    },
+    {
+      "source_line": 265,
+      "text": "// When there are no sessions, show the command to run code in an editor"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+module main
+import replsessionsui
+import sync.arc
+fn main() {
+ mut container := replsessionsui.new_container('Sessions')
+ session := arc.new(replsessionsui.Session{id: 9})
+ weak := session.downgrade()
+ container.extend([replsessionsui.Node{kind:'session',sessions:[session]}])
+ mut node := container.render()
+ assert *node.children[0].text[0].get() == 'Sessions'
+ assert node.children[1].sessions[0].get().id == 9
+ node.drop()
+ assert weak.upgrade() == none
+}

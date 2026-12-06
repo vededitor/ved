@@ -1,0 +1,10 @@
+module main
+import replstorecore
+import sync.arc
+fn consume(spec replstorecore.KernelSpecification) { assert spec.has_ipykernel() }
+fn main() {
+ spec := replstorecore.specification(.jupyter, 'python', '/python', 'python', true,
+  arc.new[replstorecore.KernelPayload](replstorecore.MissingKernelPayload{}))
+ consume(spec)
+ println(spec.has_ipykernel()) // expected: use of moved value: `spec`
+}

@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/replsessionsui_translation.json": "0192188625d46ebf010d7178662f4a308104a539814c73ba45d7696dd877556c"
+  },
+  "source_audit": {
+    "rank": 778,
+    "module": "replsessionsui",
+    "source_path": "crates/repl/src/repl_sessions_ui.rs",
+    "source_blob": "48ec08e98c313d59ddabd3f9b61c817384b2c0b1",
+    "production_functions": 12,
+    "production_comment_tokens": 17,
+    "passed": true
+  },
+  "module": {
+    "rank": 778,
+    "module": "replsessionsui",
+    "source_path": "crates/repl/src/repl_sessions_ui.rs",
+    "source_blob": "48ec08e98c313d59ddabd3f9b61c817384b2c0b1",
+    "production_functions": 12,
+    "production_comment_tokens": 17,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "replsessionsui/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "replsessionsui/ownership_fixtures/moved_container.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/replsessionsui_moved_container.v:7:2: error: use of moved value: `container`; move occurs because `container` has type `replsessionsui.ReplSessionsContainer`, which does not implement `Copy`; value moved into function `replsessionsui.ReplSessionsContainer.render`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "replsessionsui/ownership_fixtures/moved_project_path.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/replsessionsui_moved_project_path.v:7:10: error: use of moved value: `path`; move occurs because `path` has type `replsessionsui.ProjectPath`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "replsessionsui/ownership_fixtures/positive_imported.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "replsessionsui/adapters.v": "cf8069739831279c72d1d8f5ca687aa83722281f831fcf68aa6b0d1e37592f8b",
+    "replsessionsui/behavior_test.v": "fbf5233bd14e0729311228866f11a3ff308d3f39a4cf682635a708e0131fa248",
+    "replsessionsui/ownership_fixtures/moved_container.v.txt": "eb6899ceecac83bab393a1ea39a79e2b9d75c5e938849021dc49339ee21736ad",
+    "replsessionsui/ownership_fixtures/moved_project_path.v.txt": "2a2a0a9edb3856c817646bee7a37eae250144001767888da1abbcc89d8801ea4",
+    "replsessionsui/ownership_fixtures/positive_imported.v.txt": "15c83cd9232627016b3ac3e72d6097e0ab4b28f9227aa240cd090c90a215de15",
+    "replsessionsui/sessions.v": "62dd489be1641bc850ab1ebffb2af8a44bbfa67f7ffed84fbde3af2ead355ec9"
+  }
+}

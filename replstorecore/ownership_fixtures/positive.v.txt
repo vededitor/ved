@@ -1,0 +1,12 @@
+module main
+import replstorecore
+import sync.arc
+fn consume(spec replstorecore.KernelSpecification) { assert spec.has_ipykernel() }
+fn main() {
+ spec := replstorecore.specification(.jupyter, 'python', '/python', 'python', false,
+  arc.new[replstorecore.KernelPayload](replstorecore.MissingKernelPayload{}))
+ consume(spec.clone())
+ assert spec.has_ipykernel()
+ assert spec.data().name == 'python'
+ assert replstorecore.namespace == 'repl'
+}
