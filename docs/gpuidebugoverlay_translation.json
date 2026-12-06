@@ -1,0 +1,244 @@
+{
+  "module": "gpuidebugoverlay",
+  "rank": 761,
+  "source_path": "crates/gpui/src/debug_overlay.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "0cca543ea5d4b0cf45d4509bbfe05c227f8b9255",
+  "production_ranges": [
+    [
+      1,
+      317
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "next",
+      "rust_owner": "impl DebugFrameOverlayMode",
+      "source_line": 21,
+      "file": "gpuidebugoverlay/overlay.v",
+      "symbols": [
+        "DebugFrameOverlayMode.next"
+      ]
+    },
+    {
+      "rust": "text_color",
+      "rust_owner": "free",
+      "source_line": 46,
+      "file": "gpuidebugoverlay/scene.v",
+      "symbols": [
+        "text_color"
+      ]
+    },
+    {
+      "rust": "panel_color",
+      "rust_owner": "free",
+      "source_line": 50,
+      "file": "gpuidebugoverlay/scene.v",
+      "symbols": [
+        "panel_color"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl DebugFrameOverlay",
+      "source_line": 61,
+      "file": "gpuidebugoverlay/overlay.v",
+      "symbols": [
+        "new_overlay"
+      ]
+    },
+    {
+      "rust": "mode",
+      "rust_owner": "impl DebugFrameOverlay",
+      "source_line": 69,
+      "file": "gpuidebugoverlay/overlay.v",
+      "symbols": [
+        "DebugFrameOverlay.mode"
+      ]
+    },
+    {
+      "rust": "set_mode",
+      "rust_owner": "impl DebugFrameOverlay",
+      "source_line": 73,
+      "file": "gpuidebugoverlay/overlay.v",
+      "symbols": [
+        "DebugFrameOverlay.set_mode"
+      ]
+    },
+    {
+      "rust": "reset_stats",
+      "rust_owner": "impl DebugFrameOverlay",
+      "source_line": 77,
+      "file": "gpuidebugoverlay/overlay.v",
+      "symbols": [
+        "DebugFrameOverlay.reset_stats"
+      ]
+    },
+    {
+      "rust": "is_enabled",
+      "rust_owner": "impl DebugFrameOverlay",
+      "source_line": 83,
+      "file": "gpuidebugoverlay/overlay.v",
+      "symbols": [
+        "DebugFrameOverlay.is_enabled"
+      ]
+    },
+    {
+      "rust": "record_frame",
+      "rust_owner": "impl DebugFrameOverlay",
+      "source_line": 87,
+      "file": "gpuidebugoverlay/overlay.v",
+      "symbols": [
+        "DebugFrameOverlay.record_frame"
+      ]
+    },
+    {
+      "rust": "paint",
+      "rust_owner": "impl DebugFrameOverlay",
+      "source_line": 95,
+      "file": "gpuidebugoverlay/overlay.v",
+      "symbols": [
+        "DebugFrameOverlay.paint"
+      ]
+    },
+    {
+      "rust": "lines",
+      "rust_owner": "impl DebugFrameOverlay",
+      "source_line": 163,
+      "file": "gpuidebugoverlay/overlay.v",
+      "symbols": [
+        "DebugFrameOverlay.lines"
+      ]
+    },
+    {
+      "rust": "format_ms",
+      "rust_owner": "free",
+      "source_line": 195,
+      "file": "gpuidebugoverlay/overlay.v",
+      "symbols": [
+        "format_ms"
+      ]
+    },
+    {
+      "rust": "scaled_bounds",
+      "rust_owner": "free",
+      "source_line": 207,
+      "file": "gpuidebugoverlay/scene.v",
+      "symbols": [
+        "scaled_bounds"
+      ]
+    },
+    {
+      "rust": "solid_quad",
+      "rust_owner": "free",
+      "source_line": 214,
+      "file": "gpuidebugoverlay/scene.v",
+      "symbols": [
+        "solid_quad"
+      ]
+    },
+    {
+      "rust": "glyph",
+      "rust_owner": "free",
+      "source_line": 231,
+      "file": "gpuidebugoverlay/glyphs.v",
+      "symbols": [
+        "glyph"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! A developer overlay that paints frame-time statistics directly into the"
+    },
+    {
+      "source_line": 2,
+      "text": "//! scene, bypassing layout, text, and view invalidation entirely (to avoid"
+    },
+    {
+      "source_line": 3,
+      "text": "//! infinitely triggering new frames)."
+    },
+    {
+      "source_line": 21,
+      "text": "/// Returns the next mode in the Hidden \u2192 FrameTime \u2192 Detailed cycle."
+    },
+    {
+      "source_line": 31,
+      "text": "/// The number of most recent draw durations retained for percentile statistics."
+    },
+    {
+      "source_line": 36,
+      "text": "/// Glyph advance and line advance, in font cells."
+    },
+    {
+      "source_line": 39,
+      "text": "/// Padding between the panel edge and the text, in font cells."
+    },
+    {
+      "source_line": 41,
+      "text": "/// Margin between the panel and the window corner, in font cells."
+    },
+    {
+      "source_line": 43,
+      "text": "/// Side of one square font cell, in logical pixels."
+    },
+    {
+      "source_line": 77,
+      "text": "/// Clears the draw-duration samples, restarting the percentile window."
+    },
+    {
+      "source_line": 78,
+      "text": "/// The total frame count is left untouched."
+    },
+    {
+      "source_line": 102,
+      "text": "// Ensure at least one physical pixel per cell so the text stays legible"
+    },
+    {
+      "source_line": 103,
+      "text": "// at fractional downscale factors."
+    },
+    {
+      "source_line": 136,
+      "text": "// Merge horizontal runs of lit cells into single quads."
+    },
+    {
+      "source_line": 174,
+      "text": "// Past five digits the count would break the column"
+    },
+    {
+      "source_line": 175,
+      "text": "// alignment, so it saturates instead."
+    },
+    {
+      "source_line": 181,
+      "text": "// Labels are padded to a uniform width so the fixed-width"
+    },
+    {
+      "source_line": 182,
+      "text": "// durations start in the same column on every line."
+    },
+    {
+      "source_line": 195,
+      "text": "/// Formats as `abc.d MS`, right-aligned in room for three integer digits and"
+    },
+    {
+      "source_line": 196,
+      "text": "/// one decimal (padded with spaces, not zeroes), so stacked readouts align."
+    },
+    {
+      "source_line": 231,
+      "text": "/// Returns the 5x7 bitmap for the given character, one `u8` of column bits per"
+    },
+    {
+      "source_line": 232,
+      "text": "/// row with the most significant of the 5 bits leftmost. Only the characters"
+    },
+    {
+      "source_line": 233,
+      "text": "/// used by the overlay's readouts are defined."
+    }
+  ]
+}

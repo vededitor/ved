@@ -1,0 +1,8 @@
+module main
+import gpuidebugoverlay
+fn consume(value gpuidebugoverlay.DebugFrameOverlay) { assert value.frame_count() == 0 }
+fn main() {
+	value := gpuidebugoverlay.new_overlay()
+	consume(value)
+	println(value.frame_count()) // expected: use of moved value: `value`
+}

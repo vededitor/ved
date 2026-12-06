@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gpuidebugoverlay_translation.json": "c0f6a15b5aa1be793ed1e4278763de610ff27c61bfc71458250507e7f43345bd"
+  },
+  "source_audit": {
+    "rank": 761,
+    "module": "gpuidebugoverlay",
+    "source_path": "crates/gpui/src/debug_overlay.rs",
+    "source_blob": "0cca543ea5d4b0cf45d4509bbfe05c227f8b9255",
+    "production_functions": 15,
+    "production_comment_tokens": 23,
+    "passed": true
+  },
+  "module": {
+    "rank": 761,
+    "module": "gpuidebugoverlay",
+    "source_path": "crates/gpui/src/debug_overlay.rs",
+    "source_blob": "0cca543ea5d4b0cf45d4509bbfe05c227f8b9255",
+    "production_functions": 15,
+    "production_comment_tokens": 23,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gpuidebugoverlay/overlay_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gpuidebugoverlay/ownership_fixtures/overlay_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/gpuidebugoverlay_overlay_move.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `gpuidebugoverlay.DebugFrameOverlay`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "gpuidebugoverlay/ownership_fixtures/quad_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/gpuidebugoverlay_quad_move.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `gpuidebugoverlay.Quad`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gpuidebugoverlay/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "gpuidebugoverlay/glyphs.v": "db8cc0c324506c7666a1625789aef7741e9827e2fe58c7561d761d589951076e",
+    "gpuidebugoverlay/overlay.v": "dfa4b9e1e57585f33c69a5d3d9e081c9f45b757d94fd9051b8a027a062cae92f",
+    "gpuidebugoverlay/overlay_test.v": "22bc9ce9505cdc27fdca6d0962fafb7de478be94b104884e31931f536cc861f1",
+    "gpuidebugoverlay/ownership_fixtures/overlay_move.v.txt": "6f58be80e8a0a78348bb9caf07edc9da14b77daee4205c6385ce0dd78128a022",
+    "gpuidebugoverlay/ownership_fixtures/positive.v.txt": "73dd682e21a7a3e6663b304de621114cc3d5c1712d9ec11961fb5103c07ce6b1",
+    "gpuidebugoverlay/ownership_fixtures/quad_move.v.txt": "0ff314217dae56aee7bba8eefc59085ce8be547718d1cf7dfe844f29afd28a04",
+    "gpuidebugoverlay/scene.v": "55dbadf5b855c6c75a993d6ef8f47cdb267f68caa7a16534db6687e8f09b2f67",
+    "gpuidebugoverlay/source_comments.v": "4815bd38c439e324b9430d8b5bf73eca66e6d027f38030184779a503f2900b03"
+  }
+}

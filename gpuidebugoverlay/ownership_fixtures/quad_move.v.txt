@@ -1,0 +1,8 @@
+module main
+import gpuidebugoverlay
+fn consume(value gpuidebugoverlay.Quad) { assert value.order == 0 }
+fn main() {
+	value := gpuidebugoverlay.Quad{}
+	consume(value)
+	println(value.order) // expected: use of moved value: `value`
+}

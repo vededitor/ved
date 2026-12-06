@@ -1,0 +1,11 @@
+module main
+import gpuidebugoverlay
+fn main() {
+	mut overlay := gpuidebugoverlay.new_overlay()
+	overlay.record_frame(gpuidebugoverlay.duration_from_millis(10))
+	overlay.set_mode(.minimal)
+	assert overlay.lines() == [' 10.0 MS']
+	mut scene := gpuidebugoverlay.Scene{}
+	overlay.paint(mut scene, gpuidebugoverlay.Size{width: 800, height: 600}, 1)
+	assert scene.quads.len > 1
+}
