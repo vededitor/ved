@@ -1,0 +1,43 @@
+name: Desktop editor
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'editorapp/**'
+      - 'editorplatform/**'
+      - 'editorui/**'
+      - 'textbuffer/**'
+      - 'cmd/editor/**'
+      - 'tests/editor_app/**'
+      - 'examples/editor_platform_probe/**'
+      - 'scripts/*editor*.sh'
+      - 'scripts/update_v.sh'
+      - '.github/workflows/editor.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux-editor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      V_COMPILER: ${{ github.workspace }}/build/toolchain/v/v
+      TMPDIR: ${{ github.workspace }}/build/tmp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native runtime and virtual display
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth xdotool xclip libcairo2 libpango-1.0-0 libpangocairo-1.0-0 fonts-dejavu-core
+      - name: Build current unmodified V
+        run: bash scripts/update_v.sh
+      - name: Run document, rendering and live X11 integration checks
+        run: xvfb-run -a bash scripts/test_editor_app.sh --x11
+      - name: Retain rendered integration image
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor-render
+          path: |
+            build/editor-integration.png
+            build/editor-platform/raster.png
+            build/editor-ui/x11-failure.log

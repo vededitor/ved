@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+command -v xdotool >/dev/null
+command -v xclip >/dev/null
+mkdir -p build/editor-ui
+test_directory="$(mktemp -d "$PWD/build/editor-ui/x11.XXXXXX")"
+editor_pid=""
+cleanup() {
+    result=$?
+    if [[ "$result" -ne 0 && -f "$test_directory/app.log" ]]; then
+        cp "$test_directory/app.log" build/editor-ui/x11-failure.log
+        cat "$test_directory/app.log" >&2
+    fi
+    if [[ -n "$editor_pid" ]]; then kill "$editor_pid" 2>/dev/null || true; fi
+    rm -rf "$test_directory"
+}
+trap cleanup EXIT
+test_file="$test_directory/roundtrip.txt"
+printf 'original\n' > "$test_file"
+./build/zed-editor "$test_file" > "$test_directory/app.log" 2>&1 &
+editor_pid=$!
+window_id=""
+for attempt in $(seq 1 100); do
+    window_id="$(xdotool search --onlyvisible --pid "$editor_pid" --name 'Zed V' 2>/dev/null | head -1 || true)"
+    if [[ -n "$window_id" ]]; then break; fi
+    if ! kill -0 "$editor_pid" 2>/dev/null; then cat "$test_directory/app.log"; exit 1; fi
+    sleep 0.05
+done
+if [[ -z "$window_id" ]]; then printf 'Editor window did not open.\n' >&2; exit 1; fi
+xdotool windowfocus --sync "$window_id"
+xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 'edited through X11'
+xdotool key --clearmodifiers Return
+printf 'Привет 👩‍💻' | xclip -selection clipboard -in
+xdotool key --clearmodifiers ctrl+v
+sleep 0.15
+for attempt in $(seq 1 100); do
+    xdotool key --clearmodifiers ctrl+s
+    if python3 - "$test_file" <<'PY'
+import pathlib, sys
+sys.exit(0 if pathlib.Path(sys.argv[1]).read_text() == 'edited through X11\nПривет 👩‍💻' else 1)
+PY
+    then break; fi
+    sleep 0.05
+done
+python3 - "$test_file" <<'PY'
+import pathlib, sys
+assert pathlib.Path(sys.argv[1]).read_text() == 'edited through X11\nПривет 👩‍💻'
+PY
+xdotool key --clearmodifiers ctrl+a ctrl+c
+clipboard="$(timeout 5s xclip -selection clipboard -out)"
+[[ "$clipboard" == $'edited through X11\nПривет 👩‍💻' ]]
+xdotool key --clearmodifiers ctrl+End
+xdotool type --clearmodifiers --delay 10 '!'
+xdotool key --clearmodifiers ctrl+s
+for attempt in $(seq 1 100); do
+    if python3 - "$test_file" <<'PY'
+import pathlib, sys
+sys.exit(0 if pathlib.Path(sys.argv[1]).read_text() == 'edited through X11\nПривет 👩‍💻!' else 1)
+PY
+    then break; fi
+    sleep 0.05
+done
+python3 - "$test_file" <<'PY'
+import pathlib, sys
+assert pathlib.Path(sys.argv[1]).read_text() == 'edited through X11\nПривет 👩‍💻!'
+PY
+xdotool key --clearmodifiers ctrl+z ctrl+s
+for attempt in $(seq 1 100); do
+    if python3 - "$test_file" <<'PY'
+import pathlib, sys
+sys.exit(0 if pathlib.Path(sys.argv[1]).read_text() == 'edited through X11\nПривет 👩‍💻' else 1)
+PY
+    then break; fi
+    sleep 0.05
+done
+python3 - "$test_file" <<'PY'
+import pathlib, sys
+assert pathlib.Path(sys.argv[1]).read_text() == 'edited through X11\nПривет 👩‍💻'
+PY
+xdotool windowsize "$window_id" 760 500
+for attempt in $(seq 1 100); do
+    geometry="$(xdotool getwindowgeometry --shell "$window_id")"
+    if [[ "$geometry" == *'WIDTH=760'* && "$geometry" == *'HEIGHT=500'* ]]; then break; fi
+    sleep 0.05
+done
+[[ "$geometry" == *'WIDTH=760'* && "$geometry" == *'HEIGHT=500'* ]]
+xdotool key --clearmodifiers ctrl+q
+for attempt in $(seq 1 100); do
+    if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
+    sleep 0.05
+done
+if kill -0 "$editor_pid" 2>/dev/null; then printf 'Editor failed to close.\n' >&2; exit 1; fi
+wait "$editor_pid"
+editor_pid=""
+printf 'X11 application: real window, keyboard input, clipboard roundtrip, save, undo, resize and close passed\n'

@@ -1,0 +1,94 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// New concrete V desktop integration; not a claim of complete GPUI parity.
+module editorplatform
+
+pub struct Color implements Copy {
+pub:
+	r f64
+	g f64
+	b f64
+	a f64 = 1.0
+}
+
+pub struct Rect implements Copy {
+pub:
+	x      f64
+	y      f64
+	width  f64
+	height f64
+}
+
+pub struct Metrics implements Copy {
+pub:
+	width  f64
+	height f64
+	ascent f64
+}
+
+pub enum EventKind {
+	none
+	close
+	resize
+	focus
+	key_down
+	mouse_down
+	mouse_up
+	mouse_move
+	scroll
+	clipboard
+	expose
+	// A rejected clipboard or IME input is recoverable; text owns the message.
+	input_error
+}
+
+// Events own committed text; they never borrow a reused XIM or selection buffer.
+pub struct Event implements IClone {
+pub:
+	kind      EventKind
+	text      string
+	key       u64
+	modifiers u32
+	x         f64
+	y         f64
+	width     int
+	height    int
+	button    int
+	wheel_x   f64
+	wheel_y   f64
+	focused   bool
+	// True only when a clipboard read completed or failed. IME errors leave
+	// outstanding clipboard reads alone.
+	clipboard_reply bool
+}
+
+pub const mod_shift = u32(1)
+pub const mod_control = u32(4)
+pub const mod_alt = u32(8)
+pub const mod_super = u32(64)
+pub const key_backspace = u64(0xff08)
+pub const key_tab = u64(0xff09)
+pub const key_enter = u64(0xff0d)
+pub const key_escape = u64(0xff1b)
+pub const key_home = u64(0xff50)
+pub const key_left = u64(0xff51)
+pub const key_up = u64(0xff52)
+pub const key_right = u64(0xff53)
+pub const key_down = u64(0xff54)
+pub const key_page_up = u64(0xff55)
+pub const key_page_down = u64(0xff56)
+pub const key_end = u64(0xff57)
+pub const key_delete = u64(0xffff)
+
+// A scalar native handle still owns resources. Owned prevents two destructors
+// from acquiring the same window merely by copying its pointer or identity.
+pub struct Window implements Owned, Drop {
+mut:
+	handle    voidptr = unsafe { nil }
+	offscreen bool
+pub mut:
+	width  int
+	height int
+}
+
+// An image surface has no OS title, input connection, or clipboard selection.
+pub fn (window &Window) is_headless() bool { return window.offscreen }

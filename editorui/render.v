@@ -1,0 +1,165 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Cairo/Pango presents the same document used by edits and saves. Real native
+// shaping is authoritative for text, cursor geometry and mouse hit testing.
+module editorui
+
+import editorapp
+import editorplatform
+import os
+
+const background = editorplatform.Color{ r: 0.075, g: 0.085, b: 0.11 }
+const panel = editorplatform.Color{ r: 0.115, g: 0.13, b: 0.165 }
+const foreground = editorplatform.Color{ r: 0.88, g: 0.9, b: 0.94 }
+const muted = editorplatform.Color{ r: 0.53, g: 0.59, b: 0.68 }
+const accent = editorplatform.Color{ r: 0.34, g: 0.76, b: 0.9 }
+const selection = editorplatform.Color{ r: 0.19, g: 0.34, b: 0.53 }
+const matched = editorplatform.Color{ r: 0.36, g: 0.29, b: 0.12 }
+
+pub fn (mut editor Editor) frame() ! {
+	if editor.follow_cursor { editor.ensure_visible()! }
+	editor.window.begin_frame(background)!
+	title := (if editor.document.path.len > 0 {
+		os.file_name(editor.document.path)
+	} else {
+		'Untitled'
+	}) +
+		(if editor.document.is_dirty() { ' *' } else { '' })
+	window_title := 'Zed V — ' + title
+	if !editor.window.is_headless() { editor.window.set_title(&window_title)! }
+	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: 0, width: editor.width, height: 38 }, panel)!
+	editor.window.draw_text(&title, 18, 9, 14, foreground)!
+	shortcuts := 'Open  Ctrl+O     Save  Ctrl+S     Find  Ctrl+F'
+	if editor.width > 660 {
+		editor.window.draw_text(&shortcuts, f64(editor.width) - 390, 10, 12, muted)!
+	}
+	viewport := editorplatform.Rect{ x: 64, y: 48, width: fmax(1, f64(editor.width) - 72), height: fmax(1, f64(editor.height) - 82) }
+	editor.window.push_clip(viewport)!
+	query := editor.search_query.clone()
+	matches := if query.len > 0 {
+		editor.document.matches(&query)
+	} else {
+		[]editorapp.SelectionRange{}
+	}
+	selected := editor.document.selection_range()
+	last_row := imin(editor.document.line_count(), editor.scroll_row + editor.visible_rows() + 1)
+	for row in editor.scroll_row .. last_row {
+		y := 48 + f64(row - editor.scroll_row) * editor.line_height
+		text := editor.document.line(row)
+		start := editor.document.line_start(row)
+		end := editor.document.line_end(row)
+		for found in matches {
+			if found.end > start && found.start <= end {
+				editor.draw_range(&text, imax(start, found.start) - start, imin(end, found.end) - start, y, matched, false)!
+			}
+		}
+		if selected.end > start && selected.start <= end && selected.end > selected.start {
+			editor.draw_range(&text, imax(start, selected.start) - start, imin(end, selected.end) - start, y, selection, selected.end > end)!
+		}
+		editor.window.draw_text(&text, 64 - editor.scroll_x, y, editor.font_size, foreground)!
+	}
+	cursor := editor.document.position(editor.document.cursor)
+	if editor.focused && editor.caret_visible && editor.prompt == .none
+		&& cursor.row >= editor.scroll_row && cursor.row < last_row {
+		text := editor.document.line(cursor.row)
+		x := editor.window.caret_x(&text, editor.font_size, editor.document.cursor - editor.document.line_start(cursor.row))!
+		editor.window.fill_rect(editorplatform.Rect{
+			x:      64 + x - editor.scroll_x
+			y:      48 + f64(cursor.row - editor.scroll_row) * editor.line_height
+			width:  2
+			height: editor.line_height - 3
+		}, accent)!
+	}
+	editor.window.pop_clip()!
+	editor.window.push_clip(editorplatform.Rect{ x: 0, y: 48, width: 57, height: fmax(1, f64(editor.height) - 82) })!
+	for row in editor.scroll_row .. last_row {
+		number := (row + 1).str()
+		metrics := editor.window.measure_text(&number, 12)!
+		editor.window.draw_text(&number, 48 - metrics.width, 50 + f64(row - editor.scroll_row) * editor.line_height, 12, muted)!
+	}
+	editor.window.pop_clip()!
+	editor.window.fill_rect(editorplatform.Rect{ x: 0, y: editor.height - 27, width: editor.width, height: 27 }, panel)!
+	status := if editor.status.len > 0 {
+		editor.status.clone()
+	} else {
+		'UTF-8  ·  ' + editor.document.line_ending_label() + '    Ln ' + (cursor.row + 1).str() +
+			', Col ' + (cursor.column + 1).str() + (if editor.document.read_only {
+			'    Read-only'
+		} else {
+			''
+		})
+	}
+	editor.window.draw_text(&status, 16, f64(editor.height) - 21, 12, muted)!
+	if editor.prompt != .none { editor.draw_prompt()! }
+	editor.window.present()!
+	editor.needs_redraw = false
+}
+
+fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color editorplatform.Color, newline bool) ! {
+	if end < start { return }
+	a := editor.window.caret_x(text, editor.font_size, start)!
+	b := editor.window.caret_x(text, editor.font_size, end)!
+	width := fmax(if newline { editor.font_size * 0.6 } else { 0 }, (if a > b {
+		a - b
+	} else {
+		b - a
+	}))
+	editor.window.fill_rect(editorplatform.Rect{
+		x:      64 + fmin(a, b) - editor.scroll_x
+		y:      y
+		width:  width
+		height: editor.line_height
+	}, color)!
+}
+
+fn (mut editor Editor) draw_prompt() ! {
+	width := fmin(680, fmax(220, f64(editor.width) - 48))
+	left := (f64(editor.width) - width) / 2
+	top := fmax(48, f64(editor.height) * 0.25)
+	editor.window.fill_rect(editorplatform.Rect{ x: left - 1, y: top - 1, width: width + 2, height: 163 }, accent)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left, y: top, width: width, height: 161 }, panel)!
+	title := match editor.prompt {
+		.open { 'Open file' }
+		.save_as { 'Save as' }
+		.find { 'Find text' }
+		.replace_query { 'Replace — find text' }
+		.replace_value { 'Replace — new text' }
+		.confirm_discard { 'Save your changes?' }
+		.confirm_overwrite { 'Replace the existing file?' }
+		else { '' }
+	}
+	editor.window.draw_text(&title, left + 20, top + 16, 17, foreground)!
+	if editor.prompt == .confirm_discard {
+		message := 'This document has unsaved changes.'
+		choices := 'S  Save       D  Discard       Esc  Cancel'
+		editor.window.draw_text(&message, left + 20, top + 56, 14, muted)!
+		editor.window.draw_text(&choices, left + 20, top + 106, 14, foreground)!
+		return
+	}
+	if editor.prompt == .confirm_overwrite {
+		message := editor.pending_save_path.clone()
+		choices := 'Y  Replace       N  Choose another path       Esc  Cancel'
+		editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 52, width: width - 40, height: 36 })!
+		editor.window.draw_text(&message, left + 20, top + 56, 14, muted)!
+		editor.window.pop_clip()!
+		editor.window.draw_text(&choices, left + 20, top + 106, 13, foreground)!
+		return
+	}
+	editor.window.fill_rect(editorplatform.Rect{ x: left + 16, y: top + 51, width: width - 32, height: 39 }, background)!
+	editor.window.push_clip(editorplatform.Rect{ x: left + 20, y: top + 54, width: width - 40, height: 33 })!
+	text := editor.prompt_text.clone()
+	caret := editor.window.caret_x(&text, 16, editor.prompt_cursor)!
+	scroll := fmax(0, caret - width + 70)
+	if editor.prompt_selected {
+		metrics := editor.window.measure_text(&text, 16)!
+		editor.window.fill_rect(editorplatform.Rect{ x: left + 22 - scroll, y: top + 55, width: metrics.width, height: 27 }, selection)!
+	}
+	editor.window.draw_text(&text, left + 22 - scroll, top + 57, 16, foreground)!
+	editor.window.fill_rect(editorplatform.Rect{ x: left + 22 + caret - scroll, y: top + 57, width: 2, height: 25 }, accent)!
+	editor.window.pop_clip()!
+	hint := if editor.prompt == .replace_value {
+		'Enter  Replace next     Ctrl+Enter  Replace all     Esc  Close'
+	} else {
+		'Enter  Confirm     Esc  Cancel     Ctrl+V  Paste'
+	}
+	editor.window.draw_text(&hint, left + 20, top + 108, 12, muted)!
+}
