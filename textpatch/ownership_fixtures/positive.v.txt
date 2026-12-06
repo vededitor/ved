@@ -1,0 +1,13 @@
+module main
+import textpatch
+fn main() {
+	mut patch := textpatch.empty[int](textpatch.compare_int)
+	patch.push(textpatch.Edit[int]{textpatch.Range[int]{1,3},textpatch.Range[int]{1,4}})
+	snapshot := patch.edits[int]()
+	owned := textpatch.into_inner[int](patch)
+	assert snapshot == owned
+	ops := textpatch.integer_arithmetic()
+	original := textpatch.new[int](owned,textpatch.compare_int)
+	composed := original.compose[int,int]([]textpatch.Edit[int]{},&ops)
+	assert original.edits[int]() == composed.edits[int]()
+}

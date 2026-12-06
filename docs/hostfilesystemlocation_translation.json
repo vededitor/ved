@@ -1,0 +1,805 @@
+{
+  "module": "hostfilesystemlocation",
+  "rank": 545,
+  "source_path": "crates/sandbox/src/util/host_filesystem_location.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "835375037d2ff51a206562095176ac68f081e3f6",
+  "production_ranges": [
+    [
+      1,
+      305
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "capture",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 86,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "capture"
+      ]
+    },
+    {
+      "rust": "reopen",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 106,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "reopen"
+      ]
+    },
+    {
+      "rust": "untrusted_path_display",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 127,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.untrusted_path_display"
+      ]
+    },
+    {
+      "rust": "display",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 136,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.display"
+      ]
+    },
+    {
+      "rust": "is_within",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 147,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.is_within"
+      ]
+    },
+    {
+      "rust": "canonical_or_raw_path",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 166,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.canonical_or_raw_path"
+      ]
+    },
+    {
+      "rust": "is_redirected",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 175,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.is_redirected"
+      ]
+    },
+    {
+      "rust": "untrusted_raw_path",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 198,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.untrusted_raw_path"
+      ]
+    },
+    {
+      "rust": "macos_canonical_path",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 205,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.macos_canonical_path"
+      ]
+    },
+    {
+      "rust": "linux_canonical_path",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 211,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.linux_canonical_path"
+      ]
+    },
+    {
+      "rust": "linux_fd",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 218,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.linux_fd"
+      ]
+    },
+    {
+      "rust": "linux_dup_fd",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 226,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.linux_dup_fd"
+      ]
+    },
+    {
+      "rust": "windows_canonical_path",
+      "rust_owner": "impl HostFilesystemLocation",
+      "source_line": 232,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.windows_canonical_path"
+      ]
+    },
+    {
+      "rust": "normalize_host_filesystem_locations",
+      "rust_owner": "free",
+      "source_line": 237,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "normalize_host_filesystem_locations"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Debug for HostFilesystemLocation",
+      "source_line": 283,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.str"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for HostFilesystemLocation",
+      "source_line": 293,
+      "file": "hostfilesystemlocation/location.v",
+      "symbols": [
+        "HostFilesystemLocation.equals"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! [`HostFilesystemLocation`]: an opaque handle to a host-filesystem location"
+    },
+    {
+      "source_line": 2,
+      "text": "//! the sandbox may grant access to or protect, backed by a [`CanonicalPathBuf`]."
+    },
+    {
+      "source_line": 14,
+      "text": "/// An opaque handle to a location on the **host** filesystem the sandbox may"
+    },
+    {
+      "source_line": 15,
+      "text": "/// grant access to or protect (for example, a writable or protected subtree)."
+    },
+    {
+      "source_line": 16,
+      "text": "///"
+    },
+    {
+      "source_line": 17,
+      "text": "/// The entire purpose of this type is to capture the *security-relevant identity*"
+    },
+    {
+      "source_line": 18,
+      "text": "/// of a host location once, up front, in a form the enforcement layer can use"
+    },
+    {
+      "source_line": 19,
+      "text": "/// without re-resolving a path string later. Re-resolving a path at enforcement"
+    },
+    {
+      "source_line": 20,
+      "text": "/// time is the classic time-of-check-to-time-of-use hole: a path that was"
+    },
+    {
+      "source_line": 21,
+      "text": "/// verified as safe can be swapped for a symlink before the sandbox actually"
+    },
+    {
+      "source_line": 22,
+      "text": "/// binds/allows it, redirecting the grant to an arbitrary host location."
+    },
+    {
+      "source_line": 23,
+      "text": "///"
+    },
+    {
+      "source_line": 24,
+      "text": "/// A grant carries two paths: the **raw** path exactly as requested (untrusted,"
+    },
+    {
+      "source_line": 25,
+      "text": "/// display/provenance only) and the **canonical**, symlink-free path that is the"
+    },
+    {
+      "source_line": 26,
+      "text": "/// *actual* grant (a [`CanonicalPathBuf`]). The canonical path is resolved once"
+    },
+    {
+      "source_line": 27,
+      "text": "/// when the grant is established (and persisted across process restarts for"
+    },
+    {
+      "source_line": 28,
+      "text": "/// grants that must outlive an fd), and enforcement proves the object now living"
+    },
+    {
+      "source_line": 29,
+      "text": "/// at that path is still the one that was approved."
+    },
+    {
+      "source_line": 30,
+      "text": "///"
+    },
+    {
+      "source_line": 31,
+      "text": "/// What the [`CanonicalPathBuf`] captures is platform-specific:"
+    },
+    {
+      "source_line": 32,
+      "text": "/// - **macOS**: the canonical path, used verbatim as the Seatbelt rule literal."
+    },
+    {
+      "source_line": 33,
+      "text": "///   Seatbelt matches the *resolved* access path against this literal, so a"
+    },
+    {
+      "source_line": 34,
+      "text": "///   post-approval swap of a path component fails closed (denied) rather than"
+    },
+    {
+      "source_line": 35,
+      "text": "///   redirecting the grant \u2014 no re-resolution or fd is needed."
+    },
+    {
+      "source_line": 36,
+      "text": "/// - **Linux**: the canonical path *plus* an `O_PATH` file descriptor pinned to"
+    },
+    {
+      "source_line": 37,
+      "text": "///   its inode. [`HostFilesystemLocation::reopen`] opens the fd on the persisted"
+    },
+    {
+      "source_line": 38,
+      "text": "///   canonical path and requires `readlink(\"/proc/self/fd/N\") == canonical`,"
+    },
+    {
+      "source_line": 39,
+      "text": "///   failing closed if any component became a symlink after approval (the"
+    },
+    {
+      "source_line": 40,
+      "text": "///   pre-mount, host-side half of the check). bwrap is launched by a PTY that"
+    },
+    {
+      "source_line": 41,
+      "text": "///   can't inherit extra fds, so we can't use bwrap's own `--bind-fd`; instead"
+    },
+    {
+      "source_line": 42,
+      "text": "///   the bind uses an ordinary `--bind <canonical>` and an in-sandbox validator"
+    },
+    {
+      "source_line": 43,
+      "text": "///   compares `fstat` of this descriptor against `lstat` of the mounted path"
+    },
+    {
+      "source_line": 44,
+      "text": "///   after the mounts, catching a swap between the host check and the mount (the"
+    },
+    {
+      "source_line": 45,
+      "text": "///   post-mount half; see `linux_bubblewrap::validate_binds` and `README.md`)."
+    },
+    {
+      "source_line": 46,
+      "text": "/// - **Windows**: the canonical path is resolved at approval time and must"
+    },
+    {
+      "source_line": 47,
+      "text": "///   still canonicalize to itself when the grant is rebuilt. The Process"
+    },
+    {
+      "source_line": 48,
+      "text": "///   Security Environment then checks access against the object a path finally"
+    },
+    {
+      "source_line": 49,
+      "text": "///   names, so a later swap is denied, not redirected."
+    },
+    {
+      "source_line": 50,
+      "text": "///"
+    },
+    {
+      "source_line": 51,
+      "text": "/// The type is deliberately **opaque**: it does not `Deref`. Its paths are"
+    },
+    {
+      "source_line": 52,
+      "text": "/// readable only through [`HostFilesystemLocation::display`] (for showing the"
+    },
+    {
+      "source_line": 53,
+      "text": "/// user both what was requested and the true target) and the `pub(crate)`"
+    },
+    {
+      "source_line": 54,
+      "text": "/// enforcement accessors. Nothing hands back a value that can be re-fed into a"
+    },
+    {
+      "source_line": 55,
+      "text": "/// constructor by string except the verifying [`HostFilesystemLocation::reopen`]"
+    },
+    {
+      "source_line": 56,
+      "text": "/// path. Equality reflects the actual filesystem object (same inode on Linux,"
+    },
+    {
+      "source_line": 57,
+      "text": "/// same canonical path on macOS), not the textual raw path."
+    },
+    {
+      "source_line": 60,
+      "text": "/// The captured, symlink-free identity of the location \u2014 the *actual* grant."
+    },
+    {
+      "source_line": 62,
+      "text": "/// The path exactly as requested. Display/provenance only \u2014 never consulted"
+    },
+    {
+      "source_line": 63,
+      "text": "/// by enforcement. Treat as untrusted, attacker-influenced text."
+    },
+    {
+      "source_line": 67,
+      "text": "/// A borrowed, display-only view of a [`HostFilesystemLocation`], exposing both"
+    },
+    {
+      "source_line": 68,
+      "text": "/// the raw request and the canonical target so a UI can render an informed"
+    },
+    {
+      "source_line": 69,
+      "text": "/// \"requested \u2192 granted\" disclosure. The fields are `impl Display`, so they drop"
+    },
+    {
+      "source_line": 70,
+      "text": "/// straight into a format string; neither is a trusted identity a caller may"
+    },
+    {
+      "source_line": 71,
+      "text": "/// feed back into a sandbox API."
+    },
+    {
+      "source_line": 73,
+      "text": "/// The path exactly as requested (untrusted provenance; may be relative)."
+    },
+    {
+      "source_line": 75,
+      "text": "/// The canonical target \u2014 the path that is *actually* granted. Emphasize"
+    },
+    {
+      "source_line": 76,
+      "text": "/// this when rendering."
+    },
+    {
+      "source_line": 78,
+      "text": "/// `true` when the raw request resolved through a symlink to a different"
+    },
+    {
+      "source_line": 79,
+      "text": "/// target (i.e. `untrusted_raw_path` and `canonical_path` name different"
+    },
+    {
+      "source_line": 80,
+      "text": "/// objects). The approval UI should highlight the redirect in this case; a"
+    },
+    {
+      "source_line": 81,
+      "text": "/// mere relative-vs-absolute or `.`/`..` difference does not count."
+    },
+    {
+      "source_line": 86,
+      "text": "/// Resolve `raw` to its canonical target and capture it, **following**"
+    },
+    {
+      "source_line": 87,
+      "text": "/// symlinks."
+    },
+    {
+      "source_line": 88,
+      "text": "///"
+    },
+    {
+      "source_line": 89,
+      "text": "/// Use this for locations that are *not* re-established from persisted state:"
+    },
+    {
+      "source_line": 90,
+      "text": "/// the project's own worktree roots and protected paths (whose parents a"
+    },
+    {
+      "source_line": 91,
+      "text": "/// sandboxed command can't tamper with), and to resolve a user-requested"
+    },
+    {
+      "source_line": 92,
+      "text": "/// path at approval time so the real target can be shown and persisted."
+    },
+    {
+      "source_line": 93,
+      "text": "///"
+    },
+    {
+      "source_line": 94,
+      "text": "/// Following symlinks is intentional here \u2014 the goal is to discover the true"
+    },
+    {
+      "source_line": 95,
+      "text": "/// target. Protection against a *later* swap comes from persisting the"
+    },
+    {
+      "source_line": 96,
+      "text": "/// resolved canonical path and rebuilding the grant with [`Self::reopen`],"
+    },
+    {
+      "source_line": 97,
+      "text": "/// which verifies it."
+    },
+    {
+      "source_line": 106,
+      "text": "/// Rebuild a grant from a persisted `(raw, canonical)` pair, proving the"
+    },
+    {
+      "source_line": 107,
+      "text": "/// object now living at `canonical` is the one that was approved."
+    },
+    {
+      "source_line": 108,
+      "text": "///"
+    },
+    {
+      "source_line": 109,
+      "text": "/// This is the load-bearing reconstruction for user-approved write grants,"
+    },
+    {
+      "source_line": 110,
+      "text": "/// which must survive process restarts and therefore can't keep the"
+    },
+    {
+      "source_line": 111,
+      "text": "/// approval-time fd alive. `raw` is carried for display only."
+    },
+    {
+      "source_line": 112,
+      "text": "///"
+    },
+    {
+      "source_line": 113,
+      "text": "/// On Linux this opens an `O_PATH` fd on `canonical`, rejects a symlink leaf"
+    },
+    {
+      "source_line": 114,
+      "text": "/// (`O_NOFOLLOW` + an `S_IFLNK` check), and requires the fd's real path to"
+    },
+    {
+      "source_line": 115,
+      "text": "/// still equal `canonical` \u2014 so any component swapped for a symlink after"
+    },
+    {
+      "source_line": 116,
+      "text": "/// approval fails closed. On macOS the persisted canonical is trusted"
+    },
+    {
+      "source_line": 117,
+      "text": "/// verbatim (Seatbelt matches the resolved access path, so a later swap is"
+    },
+    {
+      "source_line": 118,
+      "text": "/// denied at syscall time, not redirected)."
+    },
+    {
+      "source_line": 127,
+      "text": "/// The requested path, for **display only** (e.g. in error messages)."
+    },
+    {
+      "source_line": 128,
+      "text": "///"
+    },
+    {
+      "source_line": 129,
+      "text": "/// This intentionally returns the untrusted, as-requested path \u2014 never the"
+    },
+    {
+      "source_line": 130,
+      "text": "/// captured trusted identity. Do not feed the result back into any sandbox"
+    },
+    {
+      "source_line": 131,
+      "text": "/// API as if it identified this location. Prefer [`Self::display`] for UI."
+    },
+    {
+      "source_line": 136,
+      "text": "/// A borrowed view exposing both the raw request and the canonical target,"
+    },
+    {
+      "source_line": 137,
+      "text": "/// plus whether the request was redirected through a symlink, for an"
+    },
+    {
+      "source_line": 138,
+      "text": "/// informed \"requested \u2192 granted\" disclosure in the approval UI."
+    },
+    {
+      "source_line": 147,
+      "text": "/// Whether this location is the same file or directory as `ancestor`, or"
+    },
+    {
+      "source_line": 148,
+      "text": "/// lies somewhere beneath it."
+    },
+    {
+      "source_line": 149,
+      "text": "///"
+    },
+    {
+      "source_line": 150,
+      "text": "/// Both locations were resolved when they were captured, and this compares"
+    },
+    {
+      "source_line": 151,
+      "text": "/// what they resolved to then: the open directory handles on Linux, the"
+    },
+    {
+      "source_line": 152,
+      "text": "/// canonical paths on macOS. It does not look the paths up again, so a"
+    },
+    {
+      "source_line": 153,
+      "text": "/// symlink swapped in since capture cannot change the answer."
+    },
+    {
+      "source_line": 154,
+      "text": "///"
+    },
+    {
+      "source_line": 155,
+      "text": "/// On Windows, a location is not resolved when it is captured. There this"
+    },
+    {
+      "source_line": 156,
+      "text": "/// compares the two paths exactly as the caller wrote them, without"
+    },
+    {
+      "source_line": 157,
+      "text": "/// following symlinks in either one."
+    },
+    {
+      "source_line": 158,
+      "text": "///"
+    },
+    {
+      "source_line": 159,
+      "text": "/// This is the check [`crate::Sandbox::new`] uses to reject a writable path"
+    },
+    {
+      "source_line": 160,
+      "text": "/// inside a protected path, or a path disallowing reads inside a path"
+    },
+    {
+      "source_line": 161,
+      "text": "/// allowing reads, so callers can drop such entries up front."
+    },
+    {
+      "source_line": 166,
+      "text": "/// The captured canonical path, falling back to the raw path only on"
+    },
+    {
+      "source_line": 167,
+      "text": "/// platforms that do not resolve a separate canonical identity."
+    },
+    {
+      "source_line": 168,
+      "text": "///"
+    },
+    {
+      "source_line": 169,
+      "text": "/// Used both for display and as the subtree key in"
+    },
+    {
+      "source_line": 170,
+      "text": "/// [`normalize_host_filesystem_locations`]."
+    },
+    {
+      "source_line": 175,
+      "text": "/// Whether the raw request resolved through a symlink to a different target."
+    },
+    {
+      "source_line": 176,
+      "text": "/// Compares the *lexically*-normalized absolute raw path against the"
+    },
+    {
+      "source_line": 177,
+      "text": "/// canonical path, so a purely relative or `.`/`..`-laden request that"
+    },
+    {
+      "source_line": 178,
+      "text": "/// resolves to the same object does not count as a redirect."
+    },
+    {
+      "source_line": 184,
+      "text": "// A relative request can't be compared without a base; report no"
+    },
+    {
+      "source_line": 185,
+      "text": "// redirect rather than a spurious one."
+    },
+    {
+      "source_line": 195,
+      "text": "/// The requested path, for enforcement branches on platforms with no"
+    },
+    {
+      "source_line": 196,
+      "text": "/// captured identity of their own (the `not(linux/macos/windows)` overlap check)."
+    },
+    {
+      "source_line": 202,
+      "text": "/// macOS: the canonical path, used verbatim as the Seatbelt rule literal."
+    },
+    {
+      "source_line": 203,
+      "text": "/// Trusted \u2014 never re-resolved."
+    },
+    {
+      "source_line": 209,
+      "text": "/// Linux: the verified canonical path, used as the bind source/destination."
+    },
+    {
+      "source_line": 215,
+      "text": "/// Linux: a borrowed handle to the pinned inode, for `fstat`-based identity"
+    },
+    {
+      "source_line": 216,
+      "text": "/// checks."
+    },
+    {
+      "source_line": 222,
+      "text": "/// Linux: an independent `O_PATH` descriptor to the same pinned inode,"
+    },
+    {
+      "source_line": 223,
+      "text": "/// duplicated (with `O_CLOEXEC`) so the validation server can own and send it"
+    },
+    {
+      "source_line": 224,
+      "text": "/// over `SCM_RIGHTS` without affecting this location's descriptor."
+    },
+    {
+      "source_line": 230,
+      "text": "/// Windows: the canonical path recorded at approval time."
+    },
+    {
+      "source_line": 237,
+      "text": "/// Reduce a set of writable/protected [`HostFilesystemLocation`]s to a minimal"
+    },
+    {
+      "source_line": 238,
+      "text": "/// cover, silently dropping any location nested under another."
+    },
+    {
+      "source_line": 239,
+      "text": "///"
+    },
+    {
+      "source_line": 240,
+      "text": "/// Containment is decided on each location's *captured canonical path* (the"
+    },
+    {
+      "source_line": 241,
+      "text": "/// symlink-free path pinned at approval time), never on a freshly-resolved"
+    },
+    {
+      "source_line": 242,
+      "text": "/// string, so the result is:"
+    },
+    {
+      "source_line": 243,
+      "text": "/// - an antichain \u2014 no kept location is nested under (or equal to) another; and"
+    },
+    {
+      "source_line": 244,
+      "text": "/// - coverage-preserving \u2014 every input location is still contained by some kept"
+    },
+    {
+      "source_line": 245,
+      "text": "///   location, so the union of granted subtrees is unchanged."
+    },
+    {
+      "source_line": 246,
+      "text": "///"
+    },
+    {
+      "source_line": 247,
+      "text": "/// # Why this can't widen a grant"
+    },
+    {
+      "source_line": 248,
+      "text": "///"
+    },
+    {
+      "source_line": 249,
+      "text": "/// The output is always a *subset* of the input: this only ever drops or keeps"
+    },
+    {
+      "source_line": 250,
+      "text": "/// whole input locations, never synthesizes a path. Every input location was"
+    },
+    {
+      "source_line": 251,
+      "text": "/// already captured/reopened and (for grants) approved and verified, so whatever"
+    },
+    {
+      "source_line": 252,
+      "text": "/// survives was independently approved. Deduping can therefore only *reduce*"
+    },
+    {
+      "source_line": 253,
+      "text": "/// access, never grant something new \u2014 which is exactly why it's safe to run even"
+    },
+    {
+      "source_line": 254,
+      "text": "/// though an attacker might swap a component: we compare pinned canonical strings"
+    },
+    {
+      "source_line": 255,
+      "text": "/// fixed at capture time (not the live filesystem), and even a stale containment"
+    },
+    {
+      "source_line": 256,
+      "text": "/// decision can only drop a child in favor of a parent that was itself approved."
+    },
+    {
+      "source_line": 262,
+      "text": "// Already covered by (equal to, or nested under) a kept location: it"
+    },
+    {
+      "source_line": 263,
+      "text": "// grants nothing new, so drop it."
+    },
+    {
+      "source_line": 271,
+      "text": "// This location is broader: evict any kept locations nested under it."
+    },
+    {
+      "source_line": 284,
+      "text": "// Only the display path is shown; the trusted identity stays opaque."
+    },
+    {
+      "source_line": 293,
+      "text": "/// Two locations are equal when they refer to the **same filesystem object**,"
+    },
+    {
+      "source_line": 294,
+      "text": "/// determined from the captured identity (the inode behind the `O_PATH` fd on"
+    },
+    {
+      "source_line": 295,
+      "text": "/// Linux, the canonical path on macOS) \u2014 never from the textual raw path."
+    },
+    {
+      "source_line": 296,
+      "text": "/// This is what lets policy bookkeeping dedupe \"the same location named two"
+    },
+    {
+      "source_line": 297,
+      "text": "/// different ways,\" and refuse to treat \"two different objects that happen to"
+    },
+    {
+      "source_line": 298,
+      "text": "/// share a path string\" as one."
+    }
+  ]
+}

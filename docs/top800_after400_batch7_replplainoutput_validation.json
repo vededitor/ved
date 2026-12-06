@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a35accb",
+    "launcher_version": "V 0.5.3 a35accb",
+    "revision": "a35accb759f533730a9bc88cec2f921c88437d80",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a35accb",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd",
+    "ownership_executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch7.py": "bfb61a4a45289108e65641291b03d38991474015c4890a7005e0f1116321d141",
+    "scripts/audit_top800_after400_batch7.py": "737997830e8540353873514124c64c8b6a21d1b22f98e07ff80b0a7b30b886a8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/replplainoutput_translation.json": "c9b3a6087ae40b6ed70f652fd0e779d0dc80a84142a1dcde507c77bb59574c19"
+  },
+  "source_audit": {
+    "rank": 732,
+    "module": "replplainoutput",
+    "source_path": "crates/repl/src/outputs/plain.rs",
+    "source_blob": "f874126b9c8c02bc7b4a636ea9fd65bd74e1d8ca",
+    "production_functions": 14,
+    "production_comment_tokens": 86,
+    "passed": true
+  },
+  "module": {
+    "rank": 732,
+    "module": "replplainoutput",
+    "source_path": "crates/repl/src/outputs/plain.rs",
+    "source_blob": "f874126b9c8c02bc7b4a636ea9fd65bd74e1d8ca",
+    "production_functions": 14,
+    "production_comment_tokens": 86,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "replplainoutput/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "replplainoutput/ownership_fixtures/move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch7/replplainoutput/replplainoutput_move.v:6:10: error: use of moved value: `text`; move occurs because `text` has type `string`, which does not implement `Copy`; value moved into function `replplainoutput.sanitize_terminal_text`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "replplainoutput/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "replplainoutput/behavior_test.v": "d057246151566a34f7cba7ccee41d1cc09fd6a6cac34b4ddead38dbf762669f1",
+    "replplainoutput/ownership_fixtures/move.v.txt": "32a59906212e08ddc8dccf9dac029ac20b30324cfbae806b1c262fb3221366b2",
+    "replplainoutput/ownership_fixtures/positive.v.txt": "e6c5377f450b2da5d431cab0f7c90164a7ed5505b7222e005a782832265ad942",
+    "replplainoutput/plain.v": "489dbb6c1f7973a4bbbf3b5877d2cdc1d6b128a0fb89470a268831cf9128b8d6",
+    "replplainoutput/source_comments.v": "ffef1c02b33a68988c8609f771c213c2557655311f08359197c0d6e8abc835fc"
+  }
+}

@@ -1,0 +1,8 @@
+module main
+import textpatch
+fn main() {
+	patch := textpatch.empty[int](textpatch.compare_int)
+	values := textpatch.into_inner[int](patch)
+	assert values.len == 0
+	println(patch.is_empty[int]()) // expected: use of moved value:
+}

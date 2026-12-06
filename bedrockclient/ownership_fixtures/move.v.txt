@@ -1,0 +1,8 @@
+module main
+import bedrockclient as b
+fn release(_ u64) {}
+fn main() {
+ client := b.client(0,release,b.unavailable_send)
+ b.stream_completion(client,b.Request{model:'model'},[]) or { }
+ println(client) // expected: use of moved value
+}

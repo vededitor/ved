@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a35accb",
+    "launcher_version": "V 0.5.3 a35accb",
+    "revision": "a35accb759f533730a9bc88cec2f921c88437d80",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a35accb",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd",
+    "ownership_executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch7.py": "bfb61a4a45289108e65641291b03d38991474015c4890a7005e0f1116321d141",
+    "scripts/audit_top800_after400_batch7.py": "737997830e8540353873514124c64c8b6a21d1b22f98e07ff80b0a7b30b886a8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/macpasteboard_translation.json": "65d2ffbd6150283affa7fa0cf9af56e1f9dc6222393596e1bc3df4d5f7337b1f"
+  },
+  "source_audit": {
+    "rank": 687,
+    "module": "macpasteboard",
+    "source_path": "crates/gpui_macos/src/pasteboard.rs",
+    "source_blob": "e9565b7b0daec21e6b32a42f4afe6610636f91a7",
+    "production_functions": 21,
+    "production_comment_tokens": 26,
+    "passed": true
+  },
+  "module": {
+    "rank": 687,
+    "module": "macpasteboard",
+    "source_path": "crates/gpui_macos/src/pasteboard.rs",
+    "source_blob": "e9565b7b0daec21e6b32a42f4afe6610636f91a7",
+    "production_functions": 21,
+    "production_comment_tokens": 26,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "macpasteboard/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "macpasteboard/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch7/macpasteboard/macpasteboard_move.v:7:34: error: use of moved value: `native`; move occurs because `native` has type `macpasteboard.NativeBoard`, which does not implement `Copy`; value moved into function `macpasteboard.new`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "macpasteboard/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "macpasteboard/behavior_test.v": "90ec172891c64dd850c5ea8bf18b4bb5da04f6910a91566b05f4014c9f22e8f5",
+    "macpasteboard/hashes.v": "4c3784ae58d17ab90333f6c65a912069eb103ee2aa338e2e47f3580bf4372e9a",
+    "macpasteboard/lossy_utf8.v": "b38fecbd9edae2442e9d418a78c49ec70acf392639c2fab3b6ebac3179e27626",
+    "macpasteboard/ownership_fixtures/move.v.txt": "075ea46989fb8023dd635f0c8f32c0c4db67cfa864c85eaecb218445c66209f3",
+    "macpasteboard/ownership_fixtures/positive.v.txt": "585d7112076c9f94b8df323df28118b64b21e20196c94fc6e4a1b8ccc9ecf68c",
+    "macpasteboard/pasteboard.v": "a5f491fc3448689408c8fe3f8fab0f18f8cfabdeb8e0dc33240609a4eb4199e7",
+    "macpasteboard/source_comments.v": "6b0b52404d896f7e9d5c9422b33b199ce8242b7b4bb4be4a6a5b01c8a09dfd69"
+  }
+}

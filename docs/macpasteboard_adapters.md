@@ -1,0 +1,11 @@
+# macOS pasteboard translation boundaries
+
+This Apache-2.0 module translates all 21 production functions and all production comments of `crates/gpui_macos/src/pasteboard.rs` at `1ee5d079e0c70319134f3579db345be210b808bb`. Source-only test helpers remain excluded.
+
+`NativeBoard` owns an `Arc[NativeLease]`; the lease releases its native object/context exactly once. Cloning a handle retains that allocation. `Pasteboard` consumes its native handle and owns its text-hash/metadata type identifiers, releasing both in its destructor. `Factory.acquire` is the missing Objective-C general/find acquisition boundary. `NativeApi` exposes typed retained-board operations for filename property lists, advertised types, copied data, clearing and data writes. The unavailable factory returns `none`; unconnected write operations report missing integration instead of pretending success.
+
+Native filename records preserve the distinction between non-string objects and null UTF8String pointers. The port stops at a C-string zero byte and applies Rust-compatible lossy UTF-8 conversion. Returned native bytes and type lists are owned snapshots. Uniform type identifiers are owned V strings; Foundation must create/retain NSStrings within its concrete API binding. No borrowed Objective-C object escapes its callback.
+
+All source-local priorities and rules are implemented: filenames plus optional string first, text next, then images in ImageFormat order; exact eight-byte big-endian text-hash validation; valid UTF-8 metadata only; empty clearing; single-string/image writes; unchanged standalone external-path writes; concatenation of multiple string entries with first available metadata; and every UTType mapping. Supplemental hash implementations preserve the existing `gpuiplatform` SeaHash Hash<str> and FxHash Hash<Vec<u8>> contracts.
+
+Behavior tests use an in-memory native API with the same retain/release contract. They exercise metadata invalidation, malformed UTF-8, path/type filtering, image ordering and hashing, merged entries, owned snapshots and exact-once native release. Ownership fixtures reject reusing a consumed native handle and confirm retained handles are independently usable. Actual NSPasteboard/AppKit calls require the host adapter on macOS.

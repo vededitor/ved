@@ -1,0 +1,13 @@
+module main
+import hostfilesystemlocation as h
+import os
+fn main() {
+ path := os.getwd()
+ mut location := h.capture(&path) or { panic(err) }
+ copy := location.clone()
+ display := location.display()
+ fd := location.linux_fd()
+ location.drop()
+ assert display.canonical_path.str() == copy.linux_canonical_path()
+ assert fd.identity() != none
+}

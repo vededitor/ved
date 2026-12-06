@@ -1,0 +1,13 @@
+module main
+import replplainoutput as r
+fn main() {
+ original := 'a \n\nb\r\n'.to_owned()
+ assert r.sanitize_terminal_text(original.clone()) == 'a\nb\n'
+ assert original.len > 0
+ mut metrics := r.UnavailableMetrics{}
+ window := r.Window{line_height:20}
+ settings := r.Settings{max_lines:10,max_columns:80}
+ size := r.terminal_size(&window,&settings,mut metrics)
+ assert size.cell_width == 0 && size.bounds.height == 200
+ assert r.max_width_for_columns(0,&window,&settings,mut metrics) == none
+}

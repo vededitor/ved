@@ -1,0 +1,14 @@
+module main
+import bedrockclient as b
+fn release(_ u64) {}
+fn receive(_ u64) b.Receive { return b.Receive{kind:.end} }
+fn send(_ u64,request &b.PreparedRequest) !b.Stream { assert request.model == 'model'; return b.stream(0,release,receive) }
+fn main() {
+ client := b.client(0,release,send)
+ mut result := b.stream_completion(client.clone(),b.Request{model:'model'},[])!
+ assert result.next() == none
+ value := b.Value{kind:.unsigned,unsigned:u64(18446744073709551615)}
+ document := b.value_to_aws_document(&value)
+ assert document.positive == value.unsigned
+ assert b.wire_max_tokens(2147483647)! == 2147483647
+}

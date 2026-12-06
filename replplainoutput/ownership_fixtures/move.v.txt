@@ -1,0 +1,7 @@
+module main
+import replplainoutput as r
+fn main() {
+ text := 'owned'.to_owned()
+ assert r.sanitize_terminal_text(text) == 'owned\n'
+ println(text) // expected: use of moved value
+}

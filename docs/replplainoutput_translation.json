@@ -1,0 +1,491 @@
+{
+  "module": "replplainoutput",
+  "rank": 732,
+  "source_path": "crates/repl/src/outputs/plain.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "f874126b9c8c02bc7b4a636ea9fd65bd74e1d8ca",
+  "production_ranges": [
+    [
+      1,
+      239
+    ],
+    [
+      353,
+      467
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "text_style",
+      "rust_owner": "free",
+      "source_line": 48,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "text_style"
+      ]
+    },
+    {
+      "rust": "terminal_size",
+      "rust_owner": "free",
+      "source_line": 76,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "terminal_size"
+      ]
+    },
+    {
+      "rust": "max_width_for_columns",
+      "rust_owner": "free",
+      "source_line": 108,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "max_width_for_columns"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl TerminalOutput",
+      "source_line": 130,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl TerminalOutput",
+      "source_line": 154,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "from_text"
+      ]
+    },
+    {
+      "rust": "append_text",
+      "rust_owner": "impl TerminalOutput",
+      "source_line": 172,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "TerminalOutput.append_text"
+      ]
+    },
+    {
+      "rust": "full_text",
+      "rust_owner": "impl TerminalOutput",
+      "source_line": 211,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "TerminalOutput.full_text"
+      ]
+    },
+    {
+      "rust": "sanitize_terminal_text",
+      "rust_owner": "impl TerminalOutput",
+      "source_line": 215,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "sanitize_terminal_text"
+      ]
+    },
+    {
+      "rust": "sanitize",
+      "rust_owner": "impl TerminalOutput",
+      "source_line": 216,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "sanitize_line"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for TerminalOutput",
+      "source_line": 355,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "TerminalOutput.render"
+      ]
+    },
+    {
+      "rust": "clipboard_content",
+      "rust_owner": "impl OutputContent for TerminalOutput",
+      "source_line": 440,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "TerminalOutput.clipboard_content"
+      ]
+    },
+    {
+      "rust": "has_clipboard_content",
+      "rust_owner": "impl OutputContent for TerminalOutput",
+      "source_line": 444,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "TerminalOutput.has_clipboard_content"
+      ]
+    },
+    {
+      "rust": "has_buffer_content",
+      "rust_owner": "impl OutputContent for TerminalOutput",
+      "source_line": 448,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "TerminalOutput.has_buffer_content"
+      ]
+    },
+    {
+      "rust": "buffer_content",
+      "rust_owner": "impl OutputContent for TerminalOutput",
+      "source_line": 452,
+      "file": "replplainoutput/plain.v",
+      "symbols": [
+        "TerminalOutput.buffer_content"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! # Plain Text Output"
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! This module provides functionality for rendering plain text output in a terminal-like format."
+    },
+    {
+      "source_line": 4,
+      "text": "//! It uses Zed's terminal emulator to process and display text, supporting ANSI escape"
+    },
+    {
+      "source_line": 5,
+      "text": "//! sequences for formatting, colors, and other terminal features."
+    },
+    {
+      "source_line": 6,
+      "text": "//!"
+    },
+    {
+      "source_line": 7,
+      "text": "//! The main component of this module is the `TerminalOutput` struct, which handles the parsing"
+    },
+    {
+      "source_line": 8,
+      "text": "//! and rendering of text input, simulating a basic terminal environment within REPL output."
+    },
+    {
+      "source_line": 9,
+      "text": "//!"
+    },
+    {
+      "source_line": 10,
+      "text": "//! This module is used for displaying:"
+    },
+    {
+      "source_line": 11,
+      "text": "//!"
+    },
+    {
+      "source_line": 12,
+      "text": "//! - Standard output (stdout)"
+    },
+    {
+      "source_line": 13,
+      "text": "//! - Standard error (stderr)"
+    },
+    {
+      "source_line": 14,
+      "text": "//! - Plain text content"
+    },
+    {
+      "source_line": 15,
+      "text": "//! - Error tracebacks"
+    },
+    {
+      "source_line": 16,
+      "text": "//!"
+    },
+    {
+      "source_line": 30,
+      "text": "/// The `TerminalOutput` struct handles the parsing and rendering of text input,"
+    },
+    {
+      "source_line": 31,
+      "text": "/// simulating a basic terminal environment within REPL output."
+    },
+    {
+      "source_line": 32,
+      "text": "///"
+    },
+    {
+      "source_line": 33,
+      "text": "/// `TerminalOutput` is designed to handle various types of text-based output, including:"
+    },
+    {
+      "source_line": 34,
+      "text": "///"
+    },
+    {
+      "source_line": 35,
+      "text": "/// * stdout (standard output)"
+    },
+    {
+      "source_line": 36,
+      "text": "/// * stderr (standard error)"
+    },
+    {
+      "source_line": 37,
+      "text": "/// * text/plain content"
+    },
+    {
+      "source_line": 38,
+      "text": "/// * error tracebacks"
+    },
+    {
+      "source_line": 39,
+      "text": "///"
+    },
+    {
+      "source_line": 40,
+      "text": "/// It uses Zed's terminal emulator backend to process and render text,"
+    },
+    {
+      "source_line": 41,
+      "text": "/// supporting ANSI escape sequences for text formatting and colors."
+    },
+    {
+      "source_line": 42,
+      "text": "///"
+    },
+    {
+      "source_line": 48,
+      "text": "/// Returns the default text style for the terminal output."
+    },
+    {
+      "source_line": 70,
+      "text": "// These are going to be overridden per-cell"
+    },
+    {
+      "source_line": 76,
+      "text": "/// Returns the default terminal size for the terminal output."
+    },
+    {
+      "source_line": 94,
+      "text": "// Reversed math from terminal::TerminalSize to get pixel width according to terminal width"
+    },
+    {
+      "source_line": 130,
+      "text": "/// Creates a new `TerminalOutput` instance."
+    },
+    {
+      "source_line": 131,
+      "text": "///"
+    },
+    {
+      "source_line": 132,
+      "text": "/// This method initializes a new terminal emulator with default configuration"
+    },
+    {
+      "source_line": 133,
+      "text": "/// and sets up the necessary components for handling terminal events and rendering."
+    },
+    {
+      "source_line": 134,
+      "text": "///"
+    },
+    {
+      "source_line": 154,
+      "text": "/// Creates a new `TerminalOutput` instance with initial content."
+    },
+    {
+      "source_line": 155,
+      "text": "///"
+    },
+    {
+      "source_line": 156,
+      "text": "/// Initializes a new terminal output and populates it with the provided text."
+    },
+    {
+      "source_line": 157,
+      "text": "///"
+    },
+    {
+      "source_line": 158,
+      "text": "/// # Arguments"
+    },
+    {
+      "source_line": 159,
+      "text": "///"
+    },
+    {
+      "source_line": 160,
+      "text": "/// * `text` - A string slice containing the initial text for the terminal output."
+    },
+    {
+      "source_line": 161,
+      "text": "/// * `cx` - A mutable reference to the `WindowContext` for initialization."
+    },
+    {
+      "source_line": 162,
+      "text": "///"
+    },
+    {
+      "source_line": 163,
+      "text": "/// # Returns"
+    },
+    {
+      "source_line": 164,
+      "text": "///"
+    },
+    {
+      "source_line": 165,
+      "text": "/// A new instance of `TerminalOutput` containing the provided text."
+    },
+    {
+      "source_line": 172,
+      "text": "/// Appends text to the terminal output."
+    },
+    {
+      "source_line": 173,
+      "text": "///"
+    },
+    {
+      "source_line": 174,
+      "text": "/// Processes each byte of the input text, handling newline characters specially"
+    },
+    {
+      "source_line": 175,
+      "text": "/// to ensure proper cursor movement. Uses the ANSI parser to process the input"
+    },
+    {
+      "source_line": 176,
+      "text": "/// and update the terminal state."
+    },
+    {
+      "source_line": 177,
+      "text": "///"
+    },
+    {
+      "source_line": 178,
+      "text": "/// As an example, if the user runs the following Python code in this REPL:"
+    },
+    {
+      "source_line": 179,
+      "text": "///"
+    },
+    {
+      "source_line": 180,
+      "text": "/// ```python"
+    },
+    {
+      "source_line": 181,
+      "text": "/// import time"
+    },
+    {
+      "source_line": 182,
+      "text": "/// print(\"Hello,\", end=\"\")"
+    },
+    {
+      "source_line": 183,
+      "text": "/// time.sleep(1)"
+    },
+    {
+      "source_line": 184,
+      "text": "/// print(\" world!\")"
+    },
+    {
+      "source_line": 185,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 186,
+      "text": "///"
+    },
+    {
+      "source_line": 187,
+      "text": "/// Then append_text will be called twice, with the following arguments:"
+    },
+    {
+      "source_line": 188,
+      "text": "///"
+    },
+    {
+      "source_line": 189,
+      "text": "/// ```ignore"
+    },
+    {
+      "source_line": 190,
+      "text": "/// terminal_output.append_text(\"Hello,\");"
+    },
+    {
+      "source_line": 191,
+      "text": "/// terminal_output.append_text(\" world!\");"
+    },
+    {
+      "source_line": 192,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 193,
+      "text": "/// Resulting in a single output of \"Hello, world!\"."
+    },
+    {
+      "source_line": 194,
+      "text": "///"
+    },
+    {
+      "source_line": 195,
+      "text": "/// # Arguments"
+    },
+    {
+      "source_line": 196,
+      "text": "///"
+    },
+    {
+      "source_line": 197,
+      "text": "/// * `text` - A string slice containing the text to be appended."
+    },
+    {
+      "source_line": 203,
+      "text": "// This will keep the buffer up to date, though with some terminal codes it won't be perfect"
+    },
+    {
+      "source_line": 355,
+      "text": "/// Renders the terminal output as a GPUI element."
+    },
+    {
+      "source_line": 356,
+      "text": "///"
+    },
+    {
+      "source_line": 357,
+      "text": "/// Converts the current terminal state into a renderable GPUI element. It handles"
+    },
+    {
+      "source_line": 358,
+      "text": "/// the layout of the terminal grid, calculates the dimensions of the output, and"
+    },
+    {
+      "source_line": 359,
+      "text": "/// creates a canvas element that paints the terminal cells and background rectangles."
+    },
+    {
+      "source_line": 370,
+      "text": "// lines are 0-indexed, so we must add 1 to get the number of lines"
+    },
+    {
+      "source_line": 391,
+      "text": "// prepaint"
+    },
+    {
+      "source_line": 393,
+      "text": "// paint"
+    },
+    {
+      "source_line": 433,
+      "text": "// We must set the height explicitly for the editor block to size itself correctly"
+    }
+  ]
+}

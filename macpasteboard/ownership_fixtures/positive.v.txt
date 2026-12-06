@@ -1,0 +1,13 @@
+module main
+import macpasteboard
+fn release(_ u64) {}
+fn main() {
+    handle := macpasteboard.native_board(1, release, macpasteboard.NativeApi{})
+    retained := handle.clone()
+    board := macpasteboard.new(handle)
+    other := macpasteboard.new(retained)
+    assert board.read() == none && other.read() == none
+    kind := macpasteboard.png()
+    text := kind.inner()
+    assert text == kind.inner()
+}

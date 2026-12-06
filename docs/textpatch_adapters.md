@@ -1,0 +1,9 @@
+# Text patch translation
+
+All production logic in rank 654, `crates/text/src/patch.rs`, is implemented: ordered construction, empty edits, merging, inversion, mutable retention, all three consuming/borrowing iteration forms, binary-search position mapping, and the complete composition sweep including overlapping and touching boundaries. The source map identifies all sixteen Rust functions.
+
+`Range[T]` and `Edit[T]` are the typed sibling `text::Edit` boundary. Rust `Ord` and the distinct associated `TDelta` arithmetic operations become a comparator and `Arithmetic[T, D]` callbacks. Both coordinates and deltas must be copyable scalar/value types, matching Rust's Copy bounds; the test suite instantiates distinct Position and Delta types as well as integers. No composition logic is delegated to a placeholder.
+
+A Patch owns its edit array with explicit Drop cleanup. Consuming iteration and into_inner are free functions that transfer that ownership (generic by-value receiver methods currently miss move diagnostics in upstream V); edits and borrowed iterators return independently owned array snapshots because current V returned loans cannot preserve every Rust slice lifetime. Mutable methods borrow the patch. `invert` expresses the Rust mutable receiver directly and omits the fluent returned mutable reference, preventing an escaping mutable alias. Comments remain verbatim in source_comments.v.
+
+Validation includes all eight source composition goldens, inclusive edit-touch boundaries, mutations and iterator ownership, plus 2,160 deterministic sequential-edit composition checks. The property compares composed application to actual successive byte-array edits, independently of the composition algorithm. Ownership fixtures reject reuse after into_inner and exercise preserved snapshots and borrowed composition.

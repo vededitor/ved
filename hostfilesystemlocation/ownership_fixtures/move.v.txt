@@ -1,0 +1,10 @@
+module main
+import hostfilesystemlocation as h
+import os
+fn main() {
+ path := os.getwd()
+ location := h.capture(&path) or { panic(err) }
+ moved := location
+ println(moved.str())
+ println(location.str()) // expected: use of moved value
+}

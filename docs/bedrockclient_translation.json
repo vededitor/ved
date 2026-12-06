@@ -1,0 +1,150 @@
+{
+  "module": "bedrockclient",
+  "rank": 703,
+  "source_path": "crates/bedrock/src/bedrock.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "20b62a9b09725f4712cc9b484d5e62e8a670458e",
+  "production_ranges": [
+    [
+      1,
+      355
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "stream_completion",
+      "rust_owner": "free",
+      "source_line": 40,
+      "file": "bedrockclient/bedrock.v",
+      "symbols": [
+        "stream_completion"
+      ]
+    },
+    {
+      "rust": "wire_max_tokens",
+      "rust_owner": "free",
+      "source_line": 146,
+      "file": "bedrockclient/bedrock.v",
+      "symbols": [
+        "wire_max_tokens"
+      ]
+    },
+    {
+      "rust": "aws_document_to_value",
+      "rust_owner": "free",
+      "source_line": 161,
+      "file": "bedrockclient/bedrock.v",
+      "symbols": [
+        "aws_document_to_value"
+      ]
+    },
+    {
+      "rust": "value_to_aws_document",
+      "rust_owner": "free",
+      "source_line": 180,
+      "file": "bedrockclient/bedrock.v",
+      "symbols": [
+        "value_to_aws_document"
+      ]
+    },
+    {
+      "rust": "thinking_request_fields",
+      "rust_owner": "free",
+      "source_line": 230,
+      "file": "bedrockclient/bedrock.v",
+      "symbols": [
+        "thinking_request_fields"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 146,
+      "text": "// The SDK field is an i32, and \"as\" would wrap a large limit into a negative one."
+    },
+    {
+      "source_line": 216,
+      "text": "/// `None` sends the explicit opt-out, `reasoning.effort = \"none\"`."
+    },
+    {
+      "source_line": 219,
+      "text": "/// Explicitly turns thinking off. Required by Claude Opus 5 and Haiku 5.5,"
+    },
+    {
+      "source_line": 220,
+      "text": "/// where adaptive thinking runs by default when the `thinking` field is"
+    },
+    {
+      "source_line": 221,
+      "text": "/// omitted; only accepted at effort `high` or below."
+    },
+    {
+      "source_line": 222,
+      "text": "///"
+    },
+    {
+      "source_line": 223,
+      "text": "/// <https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5.html>"
+    },
+    {
+      "source_line": 225,
+      "text": "/// The lowest thinking setting, for models that think by default but"
+    },
+    {
+      "source_line": 226,
+      "text": "/// reject [`Thinking::Disabled`] (Claude Sonnet 5.5)."
+    },
+    {
+      "source_line": 230,
+      "text": "/// Converts the request's thinking configuration into the"
+    },
+    {
+      "source_line": 231,
+      "text": "/// `additionalModelRequestFields` entries understood by the model on"
+    },
+    {
+      "source_line": 232,
+      "text": "/// the Converse API."
+    },
+    {
+      "source_line": 265,
+      "text": "// Opus 5.5 and Fable 5.1 bind replayed thinking to the prefix, which Zed can change."
+    },
+    {
+      "source_line": 296,
+      "text": "// On Claude Opus 5 omitting the `thinking` field means adaptive"
+    },
+    {
+      "source_line": 297,
+      "text": "// thinking runs by default, so turning it off requires this"
+    },
+    {
+      "source_line": 298,
+      "text": "// explicit opt-out. No effort is attached: `disabled` combined"
+    },
+    {
+      "source_line": 299,
+      "text": "// with effort `xhigh`/`max` is rejected with a 400."
+    },
+    {
+      "source_line": 324,
+      "text": "/// The output limit. Bedrock applies its own default when this is unset."
+    },
+    {
+      "source_line": 329,
+      "text": "/// System content blocks in prefix order. Typically `[Text(...)]` or, when"
+    },
+    {
+      "source_line": 330,
+      "text": "/// the model supports prompt caching, `[Text(...), CachePoint(...)]` so the"
+    },
+    {
+      "source_line": 331,
+      "text": "/// system prompt anchors its own cache prefix independent of tools and"
+    },
+    {
+      "source_line": 332,
+      "text": "/// messages."
+    }
+  ]
+}

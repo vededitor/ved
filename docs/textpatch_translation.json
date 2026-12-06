@@ -1,0 +1,193 @@
+{
+  "module": "textpatch",
+  "rank": 654,
+  "source_path": "crates/text/src/patch.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "4b72d10f3cf1e8c072eea77af11d02f7af4b9c4c",
+  "production_ranges": [
+    [
+      1,
+      312
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "empty",
+      "rust_owner": "impl<T> Patch<T>\nwhere\n    T: 'static + Clone + Copy + Ord + Default,",
+      "source_line": 14,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "empty"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<T> Patch<T>\nwhere\n    T: 'static + Clone + Copy + Ord + Default,",
+      "source_line": 18,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "edits",
+      "rust_owner": "impl<T> Patch<T>\nwhere\n    T: 'static + Clone + Copy + Ord + Default,",
+      "source_line": 33,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "Patch.edits"
+      ]
+    },
+    {
+      "rust": "into_inner",
+      "rust_owner": "impl<T> Patch<T>\nwhere\n    T: 'static + Clone + Copy + Ord + Default,",
+      "source_line": 37,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "into_inner"
+      ]
+    },
+    {
+      "rust": "invert",
+      "rust_owner": "impl<T> Patch<T>\nwhere\n    T: 'static + Clone + Copy + Ord + Default,",
+      "source_line": 40,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "Patch.invert"
+      ]
+    },
+    {
+      "rust": "clear",
+      "rust_owner": "impl<T> Patch<T>\nwhere\n    T: 'static + Clone + Copy + Ord + Default,",
+      "source_line": 47,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "Patch.clear"
+      ]
+    },
+    {
+      "rust": "is_empty",
+      "rust_owner": "impl<T> Patch<T>\nwhere\n    T: 'static + Clone + Copy + Ord + Default,",
+      "source_line": 51,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "Patch.is_empty"
+      ]
+    },
+    {
+      "rust": "push",
+      "rust_owner": "impl<T> Patch<T>\nwhere\n    T: 'static + Clone + Copy + Ord + Default,",
+      "source_line": 55,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "Patch.push"
+      ]
+    },
+    {
+      "rust": "push_maybe_empty",
+      "rust_owner": "impl<T> Patch<T>\nwhere\n    T: 'static + Clone + Copy + Ord + Default,",
+      "source_line": 62,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "Patch.push_maybe_empty"
+      ]
+    },
+    {
+      "rust": "compose",
+      "rust_owner": "impl<T, TDelta> Patch<T>\nwhere\n    T: 'static\n        + Copy\n        + Ord\n        + Sub<T, Output = TDelta>\n        + Add<TDelta, Output = T>\n        + AddAssign<TDelta>\n        + Default,\n    TDelta: Ord + Copy,",
+      "source_line": 88,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "Patch.compose"
+      ]
+    },
+    {
+      "rust": "old_to_new",
+      "rust_owner": "impl<T, TDelta> Patch<T>\nwhere\n    T: 'static\n        + Copy\n        + Ord\n        + Sub<T, Output = TDelta>\n        + Add<TDelta, Output = T>\n        + AddAssign<TDelta>\n        + Default,\n    TDelta: Ord + Copy,",
+      "source_line": 214,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "Patch.old_to_new"
+      ]
+    },
+    {
+      "rust": "edit_for_old_position",
+      "rust_owner": "impl<T, TDelta> Patch<T>\nwhere\n    T: 'static\n        + Copy\n        + Ord\n        + Sub<T, Output = TDelta>\n        + Add<TDelta, Output = T>\n        + AddAssign<TDelta>\n        + Default,\n    TDelta: Ord + Copy,",
+      "source_line": 236,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "Patch.edit_for_old_position"
+      ]
+    },
+    {
+      "rust": "retain_mut",
+      "rust_owner": "impl<T> Patch<T>",
+      "source_line": 278,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "Patch.retain_mut"
+      ]
+    },
+    {
+      "rust": "into_iter",
+      "rust_owner": "impl<T: Clone> IntoIterator for Patch<T>",
+      "source_line": 290,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "into_iter"
+      ]
+    },
+    {
+      "rust": "into_iter",
+      "rust_owner": "impl<'a, T: Clone> IntoIterator for &'a Patch<T>",
+      "source_line": 299,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "Patch.iter"
+      ]
+    },
+    {
+      "rust": "into_iter",
+      "rust_owner": "impl<'a, T: Clone> IntoIterator for &'a mut Patch<T>",
+      "source_line": 308,
+      "file": "textpatch/patch.v",
+      "symbols": [
+        "Patch.iter_mut"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 99,
+      "text": "// Push the old edit if its new end is before the new edit's old start."
+    },
+    {
+      "source_line": 120,
+      "text": "// Push the new edit if its old end is before the old edit's new start."
+    },
+    {
+      "source_line": 141,
+      "text": "// If we still have edits by this point then they must intersect, so we compose them."
+    },
+    {
+      "source_line": 236,
+      "text": "/// Returns the edit that touches the given old position."
+    },
+    {
+      "source_line": 237,
+      "text": "///"
+    },
+    {
+      "source_line": 238,
+      "text": "/// An edit is considered to touch the given old position if edit.old.start <= old <= edit.old.end (note, inclusive on the right)."
+    },
+    {
+      "source_line": 239,
+      "text": "///"
+    },
+    {
+      "source_line": 240,
+      "text": "/// If there are no edits touching the given old position, an empty edit with appropriate (empty) old and new ranges is returned."
+    }
+  ]
+}

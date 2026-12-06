@@ -1,0 +1,310 @@
+{
+  "module": "macpasteboard",
+  "rank": 687,
+  "source_path": "crates/gpui_macos/src/pasteboard.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "e9565b7b0daec21e6b32a42f4afe6610636f91a7",
+  "production_ranges": [
+    [
+      1,
+      305
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "general",
+      "rust_owner": "impl Pasteboard",
+      "source_line": 31,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "general"
+      ]
+    },
+    {
+      "rust": "find",
+      "rust_owner": "impl Pasteboard",
+      "source_line": 37,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "find"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Pasteboard",
+      "source_line": 49,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "read",
+      "rust_owner": "impl Pasteboard",
+      "source_line": 59,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "Pasteboard.read"
+      ]
+    },
+    {
+      "rust": "read_image",
+      "rust_owner": "impl Pasteboard",
+      "source_line": 113,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "Pasteboard.read_image"
+      ]
+    },
+    {
+      "rust": "read_string_from_pasteboard",
+      "rust_owner": "impl Pasteboard",
+      "source_line": 130,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "Pasteboard.read_string_from_pasteboard"
+      ]
+    },
+    {
+      "rust": "data_for_type",
+      "rust_owner": "impl Pasteboard",
+      "source_line": 158,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "Pasteboard.data_for_type"
+      ]
+    },
+    {
+      "rust": "write",
+      "rust_owner": "impl Pasteboard",
+      "source_line": 162,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "Pasteboard.write"
+      ]
+    },
+    {
+      "rust": "write_plaintext",
+      "rust_owner": "impl Pasteboard",
+      "source_line": 205,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "Pasteboard.write_plaintext"
+      ]
+    },
+    {
+      "rust": "write_image",
+      "rust_owner": "impl Pasteboard",
+      "source_line": 226,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "Pasteboard.write_image"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<ImageFormat> for UTType",
+      "source_line": 237,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "ut_type_from"
+      ]
+    },
+    {
+      "rust": "png",
+      "rust_owner": "impl UTType",
+      "source_line": 256,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "png"
+      ]
+    },
+    {
+      "rust": "jpeg",
+      "rust_owner": "impl UTType",
+      "source_line": 261,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "jpeg"
+      ]
+    },
+    {
+      "rust": "gif",
+      "rust_owner": "impl UTType",
+      "source_line": 266,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "gif"
+      ]
+    },
+    {
+      "rust": "webp",
+      "rust_owner": "impl UTType",
+      "source_line": 271,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "webp"
+      ]
+    },
+    {
+      "rust": "bmp",
+      "rust_owner": "impl UTType",
+      "source_line": 276,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "bmp"
+      ]
+    },
+    {
+      "rust": "svg",
+      "rust_owner": "impl UTType",
+      "source_line": 281,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "svg"
+      ]
+    },
+    {
+      "rust": "ico",
+      "rust_owner": "impl UTType",
+      "source_line": 286,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "ico"
+      ]
+    },
+    {
+      "rust": "tiff",
+      "rust_owner": "impl UTType",
+      "source_line": 291,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "tiff"
+      ]
+    },
+    {
+      "rust": "pnm",
+      "rust_owner": "impl UTType",
+      "source_line": 296,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "pnm"
+      ]
+    },
+    {
+      "rust": "inner",
+      "rust_owner": "impl UTType",
+      "source_line": 301,
+      "file": "macpasteboard/pasteboard.v",
+      "symbols": [
+        "UTType.inner"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 50,
+      "text": "// These constructors return autoreleased objects, but a Pasteboard can"
+    },
+    {
+      "source_line": 51,
+      "text": "// outlive the autorelease pool in which it was created."
+    },
+    {
+      "source_line": 61,
+      "text": "// Check for file paths first"
+    },
+    {
+      "source_line": 85,
+      "text": "// Also include the string representation so text editors can"
+    },
+    {
+      "source_line": 86,
+      "text": "// paste the path as text."
+    },
+    {
+      "source_line": 95,
+      "text": "// Next, check for a plain string."
+    },
+    {
+      "source_line": 102,
+      "text": "// Finally, try the various supported image types."
+    },
+    {
+      "source_line": 165,
+      "text": "// Writing an empty list of entries just clears the clipboard."
+    },
+    {
+      "source_line": 176,
+      "text": "// Agus NB: We're currently only writing string entries to the clipboard when we have more than one."
+    },
+    {
+      "source_line": 177,
+      "text": "//"
+    },
+    {
+      "source_line": 178,
+      "text": "// This was the existing behavior before I refactored the outer clipboard code:"
+    },
+    {
+      "source_line": 179,
+      "text": "// https://github.com/zed-industries/zed/blob/65f7412a0265552b06ce122655369d6cc7381dd6/crates/gpui/src/platform/mac/platform.rs#L1060-L1110"
+    },
+    {
+      "source_line": 180,
+      "text": "//"
+    },
+    {
+      "source_line": 181,
+      "text": "// Note how `any_images` is always `false`. We should fix that, but that's orthogonal to the refactor."
+    },
+    {
+      "source_line": 252,
+      "text": "// See https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/"
+    },
+    {
+      "source_line": 257,
+      "text": "// https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/png"
+    },
+    {
+      "source_line": 258,
+      "text": "// This is a rare case where there's a built-in NSPasteboardType"
+    },
+    {
+      "source_line": 262,
+      "text": "// https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/jpeg"
+    },
+    {
+      "source_line": 267,
+      "text": "// https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/gif"
+    },
+    {
+      "source_line": 272,
+      "text": "// https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/webp"
+    },
+    {
+      "source_line": 277,
+      "text": "// https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/bmp"
+    },
+    {
+      "source_line": 282,
+      "text": "// https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/svg"
+    },
+    {
+      "source_line": 287,
+      "text": "// https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/ico"
+    },
+    {
+      "source_line": 292,
+      "text": "// https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/tiff"
+    },
+    {
+      "source_line": 293,
+      "text": "// This is a rare case where there's a built-in NSPasteboardType"
+    },
+    {
+      "source_line": 297,
+      "text": "//https://en.wikipedia.org/w/index.php?title=Netpbm&oldid=1336679433 under Uniform Type Identifier"
+    }
+  ]
+}
