@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import languagecore
+fn escape() &languagecore.LanguageConfig {
+	owner := languagecore.shared(languagecore.text_language(languagecore.LanguageConfig{name:languagecore.LanguageName{text:'Rust'}}))
+	return owner.get().config()
+}
+fn main() { println(escape().name.text) }

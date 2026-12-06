@@ -1,0 +1,21 @@
+module main
+import languagecore
+fn main() {
+	mut owner := languagecore.shared(languagecore.text_language(languagecore.LanguageConfig{name:languagecore.LanguageName{text:'Rust'},matcher:languagecore.LanguageMatcher{path_suffixes:['rs']}}))
+	mut weak := owner.downgrade()
+	mut scope := languagecore.default_scope(&owner)
+	assert scope.language_name().text=='Rust'
+	assert *scope.path_suffixes()==['rs']
+	owner.drop()
+	if mut alive := weak.upgrade() {
+		assert alive.get().config().name.text=='Rust'
+		alive.drop()
+	} else { panic('scope did not retain the language') }
+	scope.drop()
+	assert weak.upgrade()==none
+	weak.drop()
+	mut cx := languagecore.async_app(languagecore.NativeResource{})
+	result := languagecore.ready_future(languagecore.LanguageName{text:'moved'}).wait(mut cx) or {panic(err)}
+	assert result.text=='moved'
+	cx.drop()
+}

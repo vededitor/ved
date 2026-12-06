@@ -1,0 +1,104 @@
+{
+  "module": "languagecore",
+  "rank": 134,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "borrow_escape_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "moved_language_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "shared_language_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "shared_language_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 151,
+    "comments": 104,
+    "source_blob": "a7c72b4be02d7c008e3f5dc791f3102716e5234a"
+  },
+  "behavior_groups": 24,
+  "native_lifetime_tests": [
+    "test_shared_grammar_rejects_mutation_and_releases_consumed_language_on_error",
+    "test_native_builder_error_drops_native_grammar_and_error_payload_once",
+    "test_parser_pool_resets_after_native_cancel_and_releases_last_pool_owner",
+    "test_rope_provider_seeks_chunks_and_owned_old_tree_is_released_on_parse_error",
+    "test_highlight_cache_chunk_equivalence_theme_invalidation_clipping_and_native_lifetimes",
+    "test_schema_future_cancellation_releases_real_mutex_guard_and_captured_adapter",
+    "test_cancelling_cached_command_future_is_lazy_and_keeps_native_captures_until_drop",
+    "test_download_future_retains_guard_until_cancellation_and_does_not_fetch_eagerly",
+    "test_download_success_updates_cache_and_releases_native_version_after_worker_completion",
+    "test_already_installed_version_clears_status_without_download_and_releases_version",
+    "test_failed_download_falls_back_to_previous_binary_and_drops_native_error",
+    "test_failed_latest_version_sets_failed_status_and_releases_guard_and_returned_error",
+    "test_language_identity_and_borrowed_metadata_shared_provider_lifetimes"
+  ],
+  "sanitized_behavior_groups": 24,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 7f191cf",
+  "compiler_revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+  "files_sha256": {
+    "languagecore/adapter_defaults.v": "a56841fb00f200b79e74eef3f09983f1128fa430ee1b532a5dd4f6d8cb13965c",
+    "languagecore/behavior_test.v": "4dca4d1002556d90103a6baf010d562606a69a21225975be92b220fc8d2afc5b",
+    "languagecore/cached_adapter.v": "2fa658a9cb96f7e25efc5a4e24b2ba9d8c756ae488588552aa1d8a14f72c6fc5",
+    "languagecore/conversions.v": "73df7c214d39246c3c45dafed50314f4a71ca3b6ba3891b9b26eaa0f1794220e",
+    "languagecore/core_types.v": "1286234b98daa9baedcfd235827e9b87a39809411c12602131bed4bbe1c2e339",
+    "languagecore/futures.v": "beae0b34dffaf68c7506914f4364c10784d307ef71f5db70bf7efdd9fcf9861e",
+    "languagecore/grammar_bindings.v": "32bcc96de630cf3fd9f8d273dd9386bebebb91a61800aca2eb2b47df8193cb28",
+    "languagecore/highlights.v": "8e3f159f99ff8e84984ba9aa162f445f90c9993beeda774895bec0800caee830",
+    "languagecore/installer.v": "e81bb38db5dc2674207e76084ddd090f57059122f98e8afbf088eba643379998",
+    "languagecore/language.v": "560417cc824fa5b4c87b27d8d2114b77cbd10ae80721f63a9985310d6181f52f",
+    "languagecore/lsp_contracts.v": "30e76defb1a979446b162eb25f4161198105ece13a70a95760d92ed53356ee68",
+    "languagecore/ownership.v": "e8c06d93612f9a8d265c9aa5ba7a9b13a12a4043629948c1da90d6ca3f127b2e",
+    "languagecore/ownership_fixtures/borrow_escape_negative.v.txt": "ca3847c337424f2933a1481899fe7e272c3c86af6482019b6c41a395dbdd3cac",
+    "languagecore/ownership_fixtures/moved_language_negative.v.txt": "c40e4234ef904d2630366aa1718fdfc772391b008ece65642b8425cdcbc8613f",
+    "languagecore/ownership_fixtures/shared_language_positive.v.txt": "8e23c40a623251e8ec12938e2c3388063f31075e2a6acf46c98ea5c1af1a79d7",
+    "languagecore/parsers.v": "d4530faf93b16ce854f3366277071939431370c4be70ca5e812062f0e111dd6b",
+    "languagecore/scope.v": "afc922c74a15f14019fc81826ed0d84155a6ce3f255d604391752816d420dcfc",
+    "languagecore/source_comments.v": "537a110da2a1638674c49a298070d78a5dd74cd0172cd17ca227ee78009ce84c"
+  },
+  "source_map_sha256": "aed2fff664acb26972714bf38972d42910a5dd813b5491641c84708a7816fa11",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch12.py": "c8749f043a3fe8fa6c4a4fc6e128c2a5f562c2c8da401abb5816ca51f1ae3d12",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "277648798e7b71b92558532bfb1ecad14a88c10463fcc3bb5c52b89a5717ce3d",
+  "compiler_source_unmodified": true
+}

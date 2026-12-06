@@ -1,0 +1,1846 @@
+{
+  "rank": 134,
+  "module": "languagecore",
+  "source_path": "crates/language/src/language.rs",
+  "source_bytes": 84524,
+  "source_lines": 2356,
+  "source_blob": "a7c72b4be02d7c008e3f5dc791f3102716e5234a",
+  "production_ranges": [
+    [
+      1,
+      1821
+    ]
+  ],
+  "production_lines": 1821,
+  "production_functions": 151,
+  "production_comments": 104,
+  "status": "completed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 126,
+      "rust": "to_settings_soft_wrap",
+      "rust_owner": "free",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "to_settings_soft_wrap"
+      ]
+    },
+    {
+      "source_line": 139,
+      "rust": "with_parser",
+      "rust_owner": "free",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "with_parser"
+      ]
+    },
+    {
+      "source_line": 162,
+      "rust": "with_query_cursor",
+      "rust_owner": "free",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "with_query_cursor"
+      ]
+    },
+    {
+      "source_line": 236,
+      "rust": "symbol_kind_to_lsp",
+      "rust_owner": "free",
+      "file": "languagecore/conversions.v",
+      "symbols": [
+        "symbol_kind_to_lsp"
+      ]
+    },
+    {
+      "source_line": 267,
+      "rust": "lsp_to_symbol_kind",
+      "rust_owner": "free",
+      "file": "languagecore/conversions.v",
+      "symbols": [
+        "lsp_to_symbol_kind"
+      ]
+    },
+    {
+      "source_line": 349,
+      "rust": "fmt",
+      "rust_owner": "impl Debug for CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.str"
+      ]
+    },
+    {
+      "source_line": 366,
+      "rust": "new",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "cached_lsp_adapter"
+      ]
+    },
+    {
+      "source_line": 382,
+      "rust": "name",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.name"
+      ]
+    },
+    {
+      "source_line": 388,
+      "rust": "is_opt_in_for",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.is_opt_in_for"
+      ]
+    },
+    {
+      "source_line": 392,
+      "rust": "get_language_server_command",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "cached_get_language_server_command"
+      ]
+    },
+    {
+      "source_line": 409,
+      "rust": "code_action_kinds",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.code_action_kinds"
+      ]
+    },
+    {
+      "source_line": 413,
+      "rust": "process_diagnostics",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.process_diagnostics"
+      ]
+    },
+    {
+      "source_line": 421,
+      "rust": "retain_old_diagnostic",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.retain_old_diagnostic"
+      ]
+    },
+    {
+      "source_line": 425,
+      "rust": "underline_diagnostic",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.underline_diagnostic"
+      ]
+    },
+    {
+      "source_line": 429,
+      "rust": "diagnostic_message_to_markdown",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.diagnostic_message_to_markdown"
+      ]
+    },
+    {
+      "source_line": 433,
+      "rust": "process_completions",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.process_completions"
+      ]
+    },
+    {
+      "source_line": 437,
+      "rust": "labels_for_completions",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.labels_for_completions"
+      ]
+    },
+    {
+      "source_line": 448,
+      "rust": "labels_for_symbols",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.labels_for_symbols"
+      ]
+    },
+    {
+      "source_line": 459,
+      "rust": "language_id",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.language_id"
+      ]
+    },
+    {
+      "source_line": 466,
+      "rust": "initialization_options_schema",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.initialization_options_schema"
+      ]
+    },
+    {
+      "source_line": 481,
+      "rust": "settings_schema",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.settings_schema"
+      ]
+    },
+    {
+      "source_line": 492,
+      "rust": "process_prompt_response",
+      "rust_owner": "impl CachedLspAdapter",
+      "file": "languagecore/cached_adapter.v",
+      "symbols": [
+        "CachedLspAdapter.process_prompt_response"
+      ]
+    },
+    {
+      "source_line": 501,
+      "rust": "show_notification",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_show_notification"
+      ]
+    },
+    {
+      "source_line": 502,
+      "rust": "http_client",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_http_client"
+      ]
+    },
+    {
+      "source_line": 503,
+      "rust": "background_executor",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_background_executor"
+      ]
+    },
+    {
+      "source_line": 504,
+      "rust": "worktree_id",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_worktree_id"
+      ]
+    },
+    {
+      "source_line": 505,
+      "rust": "worktree_root_path",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_worktree_root_path"
+      ]
+    },
+    {
+      "source_line": 506,
+      "rust": "resolve_relative_path",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_resolve_relative_path"
+      ]
+    },
+    {
+      "source_line": 507,
+      "rust": "status_source_id",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_status_source_id"
+      ]
+    },
+    {
+      "source_line": 508,
+      "rust": "update_status",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_update_status"
+      ]
+    },
+    {
+      "source_line": 509,
+      "rust": "registered_lsp_adapters",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_registered_lsp_adapters"
+      ]
+    },
+    {
+      "source_line": 510,
+      "rust": "language_server_download_dir",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_language_server_download_dir"
+      ]
+    },
+    {
+      "source_line": 512,
+      "rust": "npm_package_installed_version",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_npm_package_installed_version"
+      ]
+    },
+    {
+      "source_line": 516,
+      "rust": "which",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_which"
+      ]
+    },
+    {
+      "source_line": 517,
+      "rust": "shell_env",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_shell_env"
+      ]
+    },
+    {
+      "source_line": 518,
+      "rust": "read_text_file",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_read_text_file"
+      ]
+    },
+    {
+      "source_line": 519,
+      "rust": "try_exec",
+      "rust_owner": "pub trait LspAdapterDelegate: Send + Sync",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "delegate_try_exec"
+      ]
+    },
+    {
+      "source_line": 524,
+      "rust": "name",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "adapter_name"
+      ]
+    },
+    {
+      "source_line": 526,
+      "rust": "process_diagnostics",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.process_diagnostics"
+      ]
+    },
+    {
+      "source_line": 529,
+      "rust": "retain_old_diagnostic",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.retain_old_diagnostic"
+      ]
+    },
+    {
+      "source_line": 539,
+      "rust": "underline_diagnostic",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.underline_diagnostic"
+      ]
+    },
+    {
+      "source_line": 544,
+      "rust": "process_completions",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.process_completions"
+      ]
+    },
+    {
+      "source_line": 546,
+      "rust": "diagnostic_message_to_markdown",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.diagnostic_message_to_markdown"
+      ]
+    },
+    {
+      "source_line": 550,
+      "rust": "labels_for_completions",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.labels_for_completions"
+      ]
+    },
+    {
+      "source_line": 566,
+      "rust": "label_for_completion",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.label_for_completion"
+      ]
+    },
+    {
+      "source_line": 574,
+      "rust": "labels_for_symbols",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.labels_for_symbols"
+      ]
+    },
+    {
+      "source_line": 590,
+      "rust": "label_for_symbol",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.label_for_symbol"
+      ]
+    },
+    {
+      "source_line": 599,
+      "rust": "initialization_options",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.initialization_options"
+      ]
+    },
+    {
+      "source_line": 608,
+      "rust": "initialization_options_schema",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.initialization_options_schema"
+      ]
+    },
+    {
+      "source_line": 620,
+      "rust": "settings_schema",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.settings_schema"
+      ]
+    },
+    {
+      "source_line": 629,
+      "rust": "workspace_configuration",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.workspace_configuration"
+      ]
+    },
+    {
+      "source_line": 639,
+      "rust": "additional_initialization_options",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.additional_initialization_options"
+      ]
+    },
+    {
+      "source_line": 647,
+      "rust": "additional_workspace_configuration",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.additional_workspace_configuration"
+      ]
+    },
+    {
+      "source_line": 657,
+      "rust": "code_action_kinds",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.code_action_kinds"
+      ]
+    },
+    {
+      "source_line": 661,
+      "rust": "disk_based_diagnostic_sources",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.disk_based_diagnostic_sources"
+      ]
+    },
+    {
+      "source_line": 665,
+      "rust": "disk_based_diagnostics_progress_token",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.disk_based_diagnostics_progress_token"
+      ]
+    },
+    {
+      "source_line": 669,
+      "rust": "language_ids",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.language_ids"
+      ]
+    },
+    {
+      "source_line": 676,
+      "rust": "is_opt_in_for",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.is_opt_in_for"
+      ]
+    },
+    {
+      "source_line": 681,
+      "rust": "prepare_initialize_params",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.prepare_initialize_params"
+      ]
+    },
+    {
+      "source_line": 689,
+      "rust": "client_command",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.client_command"
+      ]
+    },
+    {
+      "source_line": 702,
+      "rust": "is_primary_zed_json_schema_adapter",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.is_primary_zed_json_schema_adapter"
+      ]
+    },
+    {
+      "source_line": 707,
+      "rust": "is_extension",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.is_extension"
+      ]
+    },
+    {
+      "source_line": 714,
+      "rust": "process_prompt_response",
+      "rust_owner": "pub trait LspAdapter: 'static + Send + Sync + DynLspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.process_prompt_response"
+      ]
+    },
+    {
+      "source_line": 719,
+      "rust": "check_if_user_installed",
+      "rust_owner": "pub trait LspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.check_if_user_installed"
+      ]
+    },
+    {
+      "source_line": 728,
+      "rust": "fetch_latest_server_version",
+      "rust_owner": "pub trait LspInstaller",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "installer_fetch_latest_server_version"
+      ]
+    },
+    {
+      "source_line": 735,
+      "rust": "check_if_version_installed",
+      "rust_owner": "pub trait LspInstaller",
+      "file": "languagecore/adapter_defaults.v",
+      "symbols": [
+        "AdapterDefaults.check_if_version_installed"
+      ]
+    },
+    {
+      "source_line": 744,
+      "rust": "fetch_server_binary",
+      "rust_owner": "pub trait LspInstaller",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "installer_fetch_server_binary"
+      ]
+    },
+    {
+      "source_line": 751,
+      "rust": "cached_server_binary",
+      "rust_owner": "pub trait LspInstaller",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "installer_cached_server_binary"
+      ]
+    },
+    {
+      "source_line": 760,
+      "rust": "try_fetch_server_binary",
+      "rust_owner": "pub trait DynLspInstaller",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "dynamic_installer_try_fetch_server_binary"
+      ]
+    },
+    {
+      "source_line": 768,
+      "rust": "get_language_server_command",
+      "rust_owner": "pub trait DynLspInstaller",
+      "file": "languagecore/lsp_contracts.v",
+      "symbols": [
+        "dynamic_installer_get_language_server_command"
+      ]
+    },
+    {
+      "source_line": 784,
+      "rust": "try_fetch_server_binary",
+      "rust_owner": "impl<LI, BinaryVersion> DynLspInstaller for LI\nwhere\n    BinaryVersion: Send + Sync,\n    LI: LspInstaller<BinaryVersion = BinaryVersion> + LspAdapter,",
+      "file": "languagecore/installer.v",
+      "symbols": [
+        "try_fetch_server_binary"
+      ]
+    },
+    {
+      "source_line": 820,
+      "rust": "get_language_server_command",
+      "rust_owner": "impl<LI, BinaryVersion> DynLspInstaller for LI\nwhere\n    BinaryVersion: Send + Sync,\n    LI: LspInstaller<BinaryVersion = BinaryVersion> + LspAdapter,",
+      "file": "languagecore/installer.v",
+      "symbols": [
+        "get_language_server_command"
+      ]
+    },
+    {
+      "source_line": 973,
+      "rust": "new",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "new_language"
+      ]
+    },
+    {
+      "source_line": 977,
+      "rust": "id",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.id"
+      ]
+    },
+    {
+      "source_line": 981,
+      "rust": "new_with_id",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "language_with_id"
+      ]
+    },
+    {
+      "source_line": 996,
+      "rust": "with_context_provider",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.with_context_provider"
+      ]
+    },
+    {
+      "source_line": 1001,
+      "rust": "with_toolchain_lister",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.with_toolchain_lister"
+      ]
+    },
+    {
+      "source_line": 1006,
+      "rust": "with_manifest",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.with_manifest"
+      ]
+    },
+    {
+      "source_line": 1011,
+      "rust": "with_queries",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.with_queries"
+      ]
+    },
+    {
+      "source_line": 1021,
+      "rust": "with_highlights_query",
+      "rust_owner": "impl Language",
+      "file": "languagecore/grammar_bindings.v",
+      "symbols": [
+        "Language.with_highlights_query"
+      ]
+    },
+    {
+      "source_line": 1025,
+      "rust": "with_runnable_query",
+      "rust_owner": "impl Language",
+      "file": "languagecore/grammar_bindings.v",
+      "symbols": [
+        "Language.with_runnable_query"
+      ]
+    },
+    {
+      "source_line": 1029,
+      "rust": "with_outline_query",
+      "rust_owner": "impl Language",
+      "file": "languagecore/grammar_bindings.v",
+      "symbols": [
+        "Language.with_outline_query"
+      ]
+    },
+    {
+      "source_line": 1033,
+      "rust": "with_text_object_query",
+      "rust_owner": "impl Language",
+      "file": "languagecore/grammar_bindings.v",
+      "symbols": [
+        "Language.with_text_object_query"
+      ]
+    },
+    {
+      "source_line": 1039,
+      "rust": "with_debug_variables_query",
+      "rust_owner": "impl Language",
+      "file": "languagecore/grammar_bindings.v",
+      "symbols": [
+        "Language.with_debug_variables_query"
+      ]
+    },
+    {
+      "source_line": 1045,
+      "rust": "with_brackets_query",
+      "rust_owner": "impl Language",
+      "file": "languagecore/grammar_bindings.v",
+      "symbols": [
+        "Language.with_brackets_query"
+      ]
+    },
+    {
+      "source_line": 1049,
+      "rust": "with_indents_query",
+      "rust_owner": "impl Language",
+      "file": "languagecore/grammar_bindings.v",
+      "symbols": [
+        "Language.with_indents_query"
+      ]
+    },
+    {
+      "source_line": 1053,
+      "rust": "with_injection_query",
+      "rust_owner": "impl Language",
+      "file": "languagecore/grammar_bindings.v",
+      "symbols": [
+        "Language.with_injection_query"
+      ]
+    },
+    {
+      "source_line": 1057,
+      "rust": "with_override_query",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.with_override_query"
+      ]
+    },
+    {
+      "source_line": 1073,
+      "rust": "with_redaction_query",
+      "rust_owner": "impl Language",
+      "file": "languagecore/grammar_bindings.v",
+      "symbols": [
+        "Language.with_redaction_query"
+      ]
+    },
+    {
+      "source_line": 1077,
+      "rust": "with_grammar_query",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.with_grammar_query"
+      ]
+    },
+    {
+      "source_line": 1089,
+      "rust": "with_grammar_query_and_name",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.with_grammar_query_and_name"
+      ]
+    },
+    {
+      "source_line": 1101,
+      "rust": "name",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.name"
+      ]
+    },
+    {
+      "source_line": 1104,
+      "rust": "manifest",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.manifest"
+      ]
+    },
+    {
+      "source_line": 1108,
+      "rust": "code_fence_block_name",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.code_fence_block_name"
+      ]
+    },
+    {
+      "source_line": 1115,
+      "rust": "matches_kernel_language",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.matches_kernel_language"
+      ]
+    },
+    {
+      "source_line": 1132,
+      "rust": "context_provider",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.context_provider"
+      ]
+    },
+    {
+      "source_line": 1136,
+      "rust": "toolchain_lister",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.toolchain_lister"
+      ]
+    },
+    {
+      "source_line": 1140,
+      "rust": "highlight_text",
+      "rust_owner": "impl Language",
+      "file": "languagecore/highlights.v",
+      "symbols": [
+        "highlight_text"
+      ]
+    },
+    {
+      "source_line": 1149,
+      "rust": "highlight_text_resolved",
+      "rust_owner": "impl Language",
+      "file": "languagecore/highlights.v",
+      "symbols": [
+        "highlight_text_resolved"
+      ]
+    },
+    {
+      "source_line": 1190,
+      "rust": "compute_resolved_highlights",
+      "rust_owner": "impl Language",
+      "file": "languagecore/highlights.v",
+      "symbols": [
+        "compute_resolved_highlights"
+      ]
+    },
+    {
+      "source_line": 1250,
+      "rust": "path_suffixes",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.path_suffixes"
+      ]
+    },
+    {
+      "source_line": 1254,
+      "rust": "should_autoclose_before",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.should_autoclose_before"
+      ]
+    },
+    {
+      "source_line": 1258,
+      "rust": "set_theme",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.set_theme"
+      ]
+    },
+    {
+      "source_line": 1267,
+      "rust": "grammar",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.grammar"
+      ]
+    },
+    {
+      "source_line": 1271,
+      "rust": "default_scope",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "default_scope"
+      ]
+    },
+    {
+      "source_line": 1278,
+      "rust": "lsp_id",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.lsp_id"
+      ]
+    },
+    {
+      "source_line": 1282,
+      "rust": "snippet_scope_id",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.snippet_scope_id"
+      ]
+    },
+    {
+      "source_line": 1286,
+      "rust": "prettier_parser_name",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.prettier_parser_name"
+      ]
+    },
+    {
+      "source_line": 1290,
+      "rust": "config",
+      "rust_owner": "impl Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.config"
+      ]
+    },
+    {
+      "source_line": 1296,
+      "rust": "build_highlight_map",
+      "rust_owner": "free",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "build_highlight_map"
+      ]
+    },
+    {
+      "source_line": 1305,
+      "rust": "path_suffixes",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.path_suffixes"
+      ]
+    },
+    {
+      "source_line": 1309,
+      "rust": "language_name",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.language_name"
+      ]
+    },
+    {
+      "source_line": 1313,
+      "rust": "collapsed_placeholder",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.collapsed_placeholder"
+      ]
+    },
+    {
+      "source_line": 1319,
+      "rust": "line_comment_prefixes",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.line_comment_prefixes"
+      ]
+    },
+    {
+      "source_line": 1328,
+      "rust": "block_comment",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.block_comment"
+      ]
+    },
+    {
+      "source_line": 1336,
+      "rust": "documentation_comment",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.documentation_comment"
+      ]
+    },
+    {
+      "source_line": 1341,
+      "rust": "unordered_list",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.unordered_list"
+      ]
+    },
+    {
+      "source_line": 1346,
+      "rust": "ordered_list",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.ordered_list"
+      ]
+    },
+    {
+      "source_line": 1351,
+      "rust": "task_list",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.task_list"
+      ]
+    },
+    {
+      "source_line": 1359,
+      "rust": "rewrap_prefixes",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.rewrap_prefixes"
+      ]
+    },
+    {
+      "source_line": 1368,
+      "rust": "word_characters",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.word_characters"
+      ]
+    },
+    {
+      "source_line": 1377,
+      "rust": "completion_query_characters",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.completion_query_characters"
+      ]
+    },
+    {
+      "source_line": 1387,
+      "rust": "linked_edit_characters",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.linked_edit_characters"
+      ]
+    },
+    {
+      "source_line": 1400,
+      "rust": "prefers_label_for_snippet_in_completion",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.prefers_label_for_snippet_in_completion"
+      ]
+    },
+    {
+      "source_line": 1408,
+      "rust": "brackets",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.brackets"
+      ]
+    },
+    {
+      "source_line": 1430,
+      "rust": "should_autoclose_before",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.should_autoclose_before"
+      ]
+    },
+    {
+      "source_line": 1434,
+      "rust": "language_allowed",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.language_allowed"
+      ]
+    },
+    {
+      "source_line": 1448,
+      "rust": "override_name",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.override_name"
+      ]
+    },
+    {
+      "source_line": 1455,
+      "rust": "config_override",
+      "rust_owner": "impl LanguageScope",
+      "file": "languagecore/scope.v",
+      "symbols": [
+        "LanguageScope.config_override"
+      ]
+    },
+    {
+      "source_line": 1464,
+      "rust": "hash",
+      "rust_owner": "impl Hash for Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.hash"
+      ]
+    },
+    {
+      "source_line": 1470,
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.equals"
+      ]
+    },
+    {
+      "source_line": 1478,
+      "rust": "fmt",
+      "rust_owner": "impl Debug for Language",
+      "file": "languagecore/language.v",
+      "symbols": [
+        "Language.str"
+      ]
+    },
+    {
+      "source_line": 1486,
+      "rust": "source_len",
+      "rust_owner": "pub trait HighlightSource",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "highlight_source_len"
+      ]
+    },
+    {
+      "source_line": 1487,
+      "rust": "source_chunks",
+      "rust_owner": "pub trait HighlightSource",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "highlight_source_chunks"
+      ]
+    },
+    {
+      "source_line": 1488,
+      "rust": "parse",
+      "rust_owner": "pub trait HighlightSource",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "highlight_source_parse"
+      ]
+    },
+    {
+      "source_line": 1489,
+      "rust": "text_provider",
+      "rust_owner": "pub trait HighlightSource",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "highlight_source_text_provider"
+      ]
+    },
+    {
+      "source_line": 1493,
+      "rust": "source_len",
+      "rust_owner": "impl HighlightSource for str",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "StringSource.source_len"
+      ]
+    },
+    {
+      "source_line": 1497,
+      "rust": "source_chunks",
+      "rust_owner": "impl HighlightSource for str",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "StringSource.source_chunks"
+      ]
+    },
+    {
+      "source_line": 1501,
+      "rust": "parse",
+      "rust_owner": "impl HighlightSource for str",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "StringSource.parse"
+      ]
+    },
+    {
+      "source_line": 1510,
+      "rust": "text_provider",
+      "rust_owner": "impl HighlightSource for str",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "StringSource.text_provider"
+      ]
+    },
+    {
+      "source_line": 1516,
+      "rust": "source_len",
+      "rust_owner": "impl HighlightSource for Rope",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "RopeSource.source_len"
+      ]
+    },
+    {
+      "source_line": 1520,
+      "rust": "source_chunks",
+      "rust_owner": "impl HighlightSource for Rope",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "RopeSource.source_chunks"
+      ]
+    },
+    {
+      "source_line": 1524,
+      "rust": "parse",
+      "rust_owner": "impl HighlightSource for Rope",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "RopeSource.parse"
+      ]
+    },
+    {
+      "source_line": 1528,
+      "rust": "text_provider",
+      "rust_owner": "impl HighlightSource for Rope",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "RopeSource.text_provider"
+      ]
+    },
+    {
+      "source_line": 1533,
+      "rust": "parse_text",
+      "rust_owner": "free",
+      "file": "languagecore/parsers.v",
+      "symbols": [
+        "parse_text"
+      ]
+    },
+    {
+      "source_line": 1551,
+      "rust": "fallback_for_completion",
+      "rust_owner": "pub trait CodeLabelExt",
+      "file": "languagecore/conversions.v",
+      "symbols": [
+        "code_label_fallback"
+      ]
+    },
+    {
+      "source_line": 1558,
+      "rust": "fallback_for_completion",
+      "rust_owner": "impl CodeLabelExt for CodeLabel",
+      "file": "languagecore/conversions.v",
+      "symbols": [
+        "DefaultCodeLabel.fallback_for_completion"
+      ]
+    },
+    {
+      "source_line": 1759,
+      "rust": "point_to_lsp",
+      "rust_owner": "free",
+      "file": "languagecore/conversions.v",
+      "symbols": [
+        "point_to_lsp"
+      ]
+    },
+    {
+      "source_line": 1763,
+      "rust": "point_from_lsp",
+      "rust_owner": "free",
+      "file": "languagecore/conversions.v",
+      "symbols": [
+        "point_from_lsp"
+      ]
+    },
+    {
+      "source_line": 1767,
+      "rust": "range_to_lsp",
+      "rust_owner": "free",
+      "file": "languagecore/conversions.v",
+      "symbols": [
+        "range_to_lsp"
+      ]
+    },
+    {
+      "source_line": 1780,
+      "rust": "range_from_lsp",
+      "rust_owner": "free",
+      "file": "languagecore/conversions.v",
+      "symbols": [
+        "range_from_lsp"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The `language` crate provides a large chunk of Zed's language-related"
+    },
+    {
+      "source_line": 2,
+      "text": "//! features (the other big contributors being project and lsp crates that revolve around LSP features)."
+    },
+    {
+      "source_line": 3,
+      "text": "//! Namely, this crate:"
+    },
+    {
+      "source_line": 4,
+      "text": "//! - Provides [`Language`], [`Grammar`] and [`LanguageRegistry`] types that"
+    },
+    {
+      "source_line": 5,
+      "text": "//!   use Tree-sitter to provide syntax highlighting to the editor; note though that `language` doesn't perform the highlighting by itself. It only maps ranges in a buffer to colors. Treesitter is also used for buffer outlines (lists of symbols in a buffer)"
+    },
+    {
+      "source_line": 6,
+      "text": "//! - Exposes [`LanguageConfig`] that describes how constructs (like brackets or line comments) should be handled by the editor for a source file of a particular language."
+    },
+    {
+      "source_line": 7,
+      "text": "//!"
+    },
+    {
+      "source_line": 8,
+      "text": "//! Notably we do *not* assign a single language to a single file; in real world a single file can consist of multiple programming languages - HTML is a good example of that - and `language` crate tends to reflect that status quo in its API."
+    },
+    {
+      "source_line": 150,
+      "text": "// Tree-sitter auto-resets the parser at the end of a successful parse,"
+    },
+    {
+      "source_line": 151,
+      "text": "// but the cancellation paths (progress callback returning `Break`,"
+    },
+    {
+      "source_line": 152,
+      "text": "// cancelled balancing) leave outstanding state on the parser. The next"
+    },
+    {
+      "source_line": 153,
+      "text": "// call to `parse_with_options` would then *resume* that cancelled parse"
+    },
+    {
+      "source_line": 154,
+      "text": "// instead of starting fresh."
+    },
+    {
+      "source_line": 174,
+      "text": "/// A shared grammar for plain text, exposed for reuse by downstream crates."
+    },
+    {
+      "source_line": 299,
+      "text": "/// Commands that the client (editor) handles locally rather than forwarding"
+    },
+    {
+      "source_line": 300,
+      "text": "/// to the language server. Servers embed these in code lens and code action"
+    },
+    {
+      "source_line": 301,
+      "text": "/// responses when they want the editor to perform a well-known UI action."
+    },
+    {
+      "source_line": 304,
+      "text": "/// Open a location list (references panel / peek view)."
+    },
+    {
+      "source_line": 306,
+      "text": "/// Schedule a task from an LSP command's arguments."
+    },
+    {
+      "source_line": 316,
+      "text": "/// Context provided to LSP adapters when a user responds to a ShowMessageRequest prompt."
+    },
+    {
+      "source_line": 317,
+      "text": "/// This allows adapters to intercept preference selections (like \"Always\" or \"Never\")"
+    },
+    {
+      "source_line": 318,
+      "text": "/// and potentially persist them to Zed's settings."
+    },
+    {
+      "source_line": 321,
+      "text": "/// The original message shown to the user"
+    },
+    {
+      "source_line": 323,
+      "text": "/// The action (button) the user selected"
+    },
+    {
+      "source_line": 336,
+      "text": "/// Represents a Language Server, with certain cached sync properties."
+    },
+    {
+      "source_line": 337,
+      "text": "/// Uses [`LspAdapter`] under the hood, but calls all 'static' methods"
+    },
+    {
+      "source_line": 338,
+      "text": "/// once at startup, and caches the results."
+    },
+    {
+      "source_line": 386,
+      "text": "/// Returns whether the language server only starts for the given language"
+    },
+    {
+      "source_line": 387,
+      "text": "/// when it is explicitly listed in the `language_servers` setting."
+    },
+    {
+      "source_line": 497,
+      "text": "/// [`LspAdapterDelegate`] allows [`LspAdapter]` implementations to interface with the application"
+    },
+    {
+      "source_line": 498,
+      "text": "// e.g. to display a notification or fetch data from the web."
+    },
+    {
+      "source_line": 528,
+      "text": "/// When processing new `lsp::PublishDiagnosticsParams` diagnostics, whether to retain previous one(s) or not."
+    },
+    {
+      "source_line": 533,
+      "text": "/// Whether to underline a given diagnostic or not, when rendering in the editor."
+    },
+    {
+      "source_line": 534,
+      "text": "///"
+    },
+    {
+      "source_line": 535,
+      "text": "/// https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#diagnosticTag"
+    },
+    {
+      "source_line": 536,
+      "text": "/// states that"
+    },
+    {
+      "source_line": 537,
+      "text": "/// > Clients are allowed to render diagnostics with this tag faded out instead of having an error squiggle."
+    },
+    {
+      "source_line": 538,
+      "text": "/// for the unnecessary diagnostics, so do not underline them."
+    },
+    {
+      "source_line": 543,
+      "text": "/// Post-processes completions provided by the language server."
+    },
+    {
+      "source_line": 598,
+      "text": "/// Returns initialization options that are going to be sent to a LSP server as a part of [`lsp::InitializeParams`]"
+    },
+    {
+      "source_line": 607,
+      "text": "/// Returns the JSON schema of the initialization_options for the language server."
+    },
+    {
+      "source_line": 617,
+      "text": "/// Returns the JSON schema of the settings for the language server."
+    },
+    {
+      "source_line": 618,
+      "text": "/// This corresponds to the `settings` field in `LspSettings`, which is used"
+    },
+    {
+      "source_line": 619,
+      "text": "/// to respond to `workspace/configuration` requests from the language server."
+    },
+    {
+      "source_line": 656,
+      "text": "/// Returns a list of code actions supported by a given LspAdapter"
+    },
+    {
+      "source_line": 673,
+      "text": "/// Whether the `...` wildcard in the `language_servers` setting excludes this"
+    },
+    {
+      "source_line": 674,
+      "text": "/// language server for the given language, so that it only starts when"
+    },
+    {
+      "source_line": 675,
+      "text": "/// listed explicitly."
+    },
+    {
+      "source_line": 680,
+      "text": "/// Support custom initialize params."
+    },
+    {
+      "source_line": 698,
+      "text": "/// Method only implemented by the default JSON language server adapter."
+    },
+    {
+      "source_line": 699,
+      "text": "/// Used to provide dynamic reloading of the JSON schemas used to"
+    },
+    {
+      "source_line": 700,
+      "text": "/// provide autocompletion and diagnostics in Zed setting and keybind"
+    },
+    {
+      "source_line": 701,
+      "text": "/// files"
+    },
+    {
+      "source_line": 706,
+      "text": "/// True for the extension adapter and false otherwise."
+    },
+    {
+      "source_line": 711,
+      "text": "/// Called when a user responds to a ShowMessageRequest from this language server."
+    },
+    {
+      "source_line": 712,
+      "text": "/// This allows adapters to intercept preference selections (like \"Always\" or \"Never\")"
+    },
+    {
+      "source_line": 713,
+      "text": "/// for settings that should be persisted to Zed's settings file."
+    },
+    {
+      "source_line": 830,
+      "text": "// First we check whether the adapter can give us a user-installed binary."
+    },
+    {
+      "source_line": 831,
+      "text": "// If so, we do *not* want to cache that, because each worktree might give us a different"
+    },
+    {
+      "source_line": 832,
+      "text": "// binary:"
+    },
+    {
+      "source_line": 833,
+      "text": "//"
+    },
+    {
+      "source_line": 834,
+      "text": "//      worktree 1: user-installed at `.bin/gopls`"
+    },
+    {
+      "source_line": 835,
+      "text": "//      worktree 2: user-installed at `~/bin/gopls`"
+    },
+    {
+      "source_line": 836,
+      "text": "//      worktree 3: no gopls found in PATH -> fallback to Zed installation"
+    },
+    {
+      "source_line": 837,
+      "text": "//"
+    },
+    {
+      "source_line": 838,
+      "text": "// We only want to cache when we fall back to the global one,"
+    },
+    {
+      "source_line": 839,
+      "text": "// because we don't want to download and overwrite our global one"
+    },
+    {
+      "source_line": 840,
+      "text": "// for each worktree we might have open."
+    },
+    {
+      "source_line": 928,
+      "text": "/// Represents a language for the given range. Some languages (e.g. HTML)"
+    },
+    {
+      "source_line": 929,
+      "text": "/// interleave several languages together, thus a single buffer might actually contain"
+    },
+    {
+      "source_line": 930,
+      "text": "/// several nested scopes."
+    },
+    {
+      "source_line": 1317,
+      "text": "/// Returns line prefix that is inserted in e.g. line continuations or"
+    },
+    {
+      "source_line": 1318,
+      "text": "/// in `toggle comments` action."
+    },
+    {
+      "source_line": 1327,
+      "text": "/// Config for block comments for this language."
+    },
+    {
+      "source_line": 1335,
+      "text": "/// Config for documentation-style block comments for this language."
+    },
+    {
+      "source_line": 1340,
+      "text": "/// Returns list markers that are inserted unchanged on newline (e.g., `- `, `* `, `+ `)."
+    },
+    {
+      "source_line": 1345,
+      "text": "/// Returns configuration for ordered lists with auto-incrementing numbers (e.g., `1. ` becomes `2. `)."
+    },
+    {
+      "source_line": 1350,
+      "text": "/// Returns configuration for task list continuation, if any (e.g., `- [x] ` continues as `- [ ] `)."
+    },
+    {
+      "source_line": 1355,
+      "text": "/// Returns additional regex patterns that act as prefix markers for creating"
+    },
+    {
+      "source_line": 1356,
+      "text": "/// boundaries during rewrapping."
+    },
+    {
+      "source_line": 1357,
+      "text": "///"
+    },
+    {
+      "source_line": 1358,
+      "text": "/// By default, Zed treats as paragraph and comment prefixes as boundaries."
+    },
+    {
+      "source_line": 1363,
+      "text": "/// Returns a list of language-specific word characters."
+    },
+    {
+      "source_line": 1364,
+      "text": "///"
+    },
+    {
+      "source_line": 1365,
+      "text": "/// By default, Zed treats alphanumeric characters (and '_') as word characters for"
+    },
+    {
+      "source_line": 1366,
+      "text": "/// the purpose of actions like 'move to next word end` or whole-word search."
+    },
+    {
+      "source_line": 1367,
+      "text": "/// It additionally accounts for language's additional word characters."
+    },
+    {
+      "source_line": 1375,
+      "text": "/// Returns a list of language-specific characters that are considered part of"
+    },
+    {
+      "source_line": 1376,
+      "text": "/// a completion query."
+    },
+    {
+      "source_line": 1385,
+      "text": "/// Returns a list of language-specific characters that are considered part of"
+    },
+    {
+      "source_line": 1386,
+      "text": "/// identifiers during linked editing operations."
+    },
+    {
+      "source_line": 1394,
+      "text": "/// Returns whether to prefer snippet `label` over `new_text` to replace text when"
+    },
+    {
+      "source_line": 1395,
+      "text": "/// completion is accepted."
+    },
+    {
+      "source_line": 1396,
+      "text": "///"
+    },
+    {
+      "source_line": 1397,
+      "text": "/// In cases like when cursor is in string or renaming existing function,"
+    },
+    {
+      "source_line": 1398,
+      "text": "/// you don't want to expand function signature instead just want function name"
+    },
+    {
+      "source_line": 1399,
+      "text": "/// to replace existing one."
+    },
+    {
+      "source_line": 1406,
+      "text": "/// Returns a list of bracket pairs for a given language with an additional"
+    },
+    {
+      "source_line": 1407,
+      "text": "/// piece of information about whether the particular bracket pair is currently active for a given language."
+    },
+    {
+      "source_line": 1784,
+      "text": "// We debug instead of warn so that this is not logged by default unless explicitly requested."
+    },
+    {
+      "source_line": 1785,
+      "text": "// Using warn would write to the log file, and since we receive an enormous amount of"
+    },
+    {
+      "source_line": 1786,
+      "text": "// range_from_lsp calls (especially during completions), that can hang the main thread."
+    },
+    {
+      "source_line": 1787,
+      "text": "//"
+    },
+    {
+      "source_line": 1788,
+      "text": "// See issue #36223."
+    }
+  ],
+  "native_lifetime_tests": [
+    "test_shared_grammar_rejects_mutation_and_releases_consumed_language_on_error",
+    "test_native_builder_error_drops_native_grammar_and_error_payload_once",
+    "test_parser_pool_resets_after_native_cancel_and_releases_last_pool_owner",
+    "test_rope_provider_seeks_chunks_and_owned_old_tree_is_released_on_parse_error",
+    "test_highlight_cache_chunk_equivalence_theme_invalidation_clipping_and_native_lifetimes",
+    "test_schema_future_cancellation_releases_real_mutex_guard_and_captured_adapter",
+    "test_cancelling_cached_command_future_is_lazy_and_keeps_native_captures_until_drop",
+    "test_download_future_retains_guard_until_cancellation_and_does_not_fetch_eagerly",
+    "test_download_success_updates_cache_and_releases_native_version_after_worker_completion",
+    "test_already_installed_version_clears_status_without_download_and_releases_version",
+    "test_failed_download_falls_back_to_previous_binary_and_drops_native_error",
+    "test_failed_latest_version_sets_failed_status_and_releases_guard_and_returned_error",
+    "test_language_identity_and_borrowed_metadata_shared_provider_lifetimes"
+  ],
+  "ownership_notes": [
+    "Language and grammar builders consume owned values. SharedGrammar exposes no Weak upgrader; unique extraction requires one strong owner and consumes it on either success or error.",
+    "Concrete Grammar and HighlightConfig Drop implementations explicitly release nested shared native language/query owners and cache mutex allocations; runtime tests verify their real native destructor callbacks exactly once.",
+    "Shared scopes, providers, adapters, future captures and syntax owners use real sync.arc allocations. Public borrowed configuration/text views carry apostrophe lifetimes.",
+    "One-shot futures own their concrete job until wait or cancellation. Concrete guard-bearing jobs explicitly unlock and release their owned cache guard on every early/error/cancel path.",
+    "The standalone Future.wait driver blocks; native FutureBody implementations drive imported asynchronous operations, and source background operations execute on V workers. A GPUI event-loop adapter remains an external integration boundary.",
+    "Native parser callback captures own text snapshots and shared native language/query owners. Old trees are consumed and released after parse completion or error; parser reuse always resets cancellation state and included ranges.",
+    "Text highlighting cache entries contain no strong grammar owner; lookup reattaches the already-live grammar after a map-generation check. This specializes the upstream Weak-source cache for this source\u2019s single-grammar computation and avoids cycles.",
+    "Async completion slices are represented as owned input snapshots and returned replacement arrays. Native adapter futures must own their captures; returned borrowed configuration and text views remain lifetime-checked.",
+    "Native operation contracts are distinct typed methods for real tree-sitter/Wasmtime/Grammar, LSP delegate, and installer APIs. All selected-source loops, defaults, fallback sequencing, omission rules and cache decisions are implemented locally."
+  ],
+  "external_dependencies": [
+    {
+      "name": "tree_sitter, Wasmtime, QueryCursorHandle",
+      "file": "languagecore/parsers.v",
+      "boundary": "Typed TreeSitterBindings owns actual native resource release callbacks; SyntaxBindings maps the imported flatten_capture_regions helper."
+    },
+    {
+      "name": "language_core::Grammar query builders",
+      "file": "languagecore/grammar_bindings.v",
+      "boundary": "Each imported native builder receives the consumed old grammar, source text, name/config/bracket state required by Rust."
+    },
+    {
+      "name": "GPUI, LSP, delegate/installer asynchronous APIs",
+      "file": "languagecore/lsp_contracts.v",
+      "boundary": "Typed required interfaces and one-shot owned futures; no production installer or network effect succeeds unbound."
+    }
+  ],
+  "supplemental_sources": [
+    "crates/language_core/src/language_name.rs",
+    "crates/language_core/src/highlight_cache.rs"
+  ]
+}

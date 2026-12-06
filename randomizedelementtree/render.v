@@ -47,13 +47,35 @@ fn plan_add(mut plan RenderPlan, spec RenderSpec) int {
 	return index
 }
 
+// Rendering reads the snapshot while independently assembling its output.
+// Copy the style's scalar records without moving a field out of that snapshot.
+fn render_style_copy(style &ElementStyle) ElementStyle {
+	return ElementStyle{
+		background: style.background
+		border_color: style.border_color
+		opacity: style.opacity
+		border_width: style.border_width
+		corner_radius: style.corner_radius
+		width: style.width
+		height: style.height
+		padding: style.padding
+		gap: style.gap
+		clipped: style.clipped
+		visible: style.visible
+		vertical: style.vertical
+		wrap: style.wrap
+		label: style.label
+		rich: style.rich
+	}
+}
+
 pub fn tree_render(tree &Tree) RenderPlan {
 	snapshot := tree_snapshot(tree)
 	registries := Registries{ values: [clone_registry(&tree.registry)] }
 	mut counters := WorkCounters{}
 	record_root_render(mut counters)
 	mut plan := RenderPlan{}
-	root := snapshot.root
+	root := render_style_copy(&snapshot.root)
 	mut root_spec := RenderSpec{
 		layout:        LayoutSpec{ display: .flex, padding: pixel(root.padding), width: pixel(root.width), height: pixel(root.height), max_width_full: true, max_height_full: true }
 		background:    root.background
@@ -136,7 +158,7 @@ fn render_node(snapshot &Snapshot, node int, parent int, registries &Registries,
 fn render_node_body(snapshot &Snapshot, node_index int, parent int, data &SharedData, host &Host, mut counters WorkCounters, mut plan RenderPlan) int {
 	node := node_clone(&snapshot.nodes[node_index])
 	record_element_render(mut counters, features_handler_count(&node.features))
-	style := node.style
+	style := render_style_copy(&node.style)
 	rich := style.rich
 	options := snapshot.render_options
 	keyed := node_is_keyed(&node)

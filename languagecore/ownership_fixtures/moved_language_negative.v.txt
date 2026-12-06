@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import languagecore
+fn main() {
+	value := languagecore.text_language(languagecore.LanguageConfig{name:languagecore.LanguageName{text:'Rust'}})
+	moved := value.with_manifest(languagecore.ManifestName{text:'Cargo.toml'})
+	println(moved.id().value)
+	println(value.id().value)
+}
