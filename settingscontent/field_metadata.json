@@ -1,0 +1,2611 @@
+{
+  "structs": {
+    "SettingsContent": {
+      "fields": [
+        {
+          "name": "project",
+          "rust_type": "ProjectSettingsContent",
+          "json_name": "project",
+          "flatten": true,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "theme",
+          "rust_type": "Box<ThemeSettingsContent>",
+          "json_name": "theme",
+          "flatten": true,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "extension",
+          "rust_type": "ExtensionSettingsContent",
+          "json_name": "extension",
+          "flatten": true,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "workspace",
+          "rust_type": "WorkspaceSettingsContent",
+          "json_name": "workspace",
+          "flatten": true,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "editor",
+          "rust_type": "EditorSettingsContent",
+          "json_name": "editor",
+          "flatten": true,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "remote",
+          "rust_type": "RemoteSettingsContent",
+          "json_name": "remote",
+          "flatten": true,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "command_palette",
+          "rust_type": "Option<CommandPaletteSettingsContent>",
+          "json_name": "command_palette",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Settings related to the command palette."
+          ]
+        },
+        {
+          "name": "file_finder",
+          "rust_type": "Option<FileFinderSettingsContent>",
+          "json_name": "file_finder",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Settings related to the file finder."
+          ]
+        },
+        {
+          "name": "call_hierarchy",
+          "rust_type": "Option<CallHierarchySettingsContent>",
+          "json_name": "call_hierarchy",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "git_panel",
+          "rust_type": "Option<GitPanelSettingsContent>",
+          "json_name": "git_panel",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "git_graph",
+          "rust_type": "Option<GitGraphSettingsContent>",
+          "json_name": "git_graph",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "tabs",
+          "rust_type": "Option<ItemSettingsContent>",
+          "json_name": "tabs",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "tab_bar",
+          "rust_type": "Option<TabBarSettingsContent>",
+          "json_name": "tab_bar",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "tab_switcher",
+          "rust_type": "Option<TabSwitcherSettingsContent>",
+          "json_name": "tab_switcher",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "status_bar",
+          "rust_type": "Option<StatusBarSettingsContent>",
+          "json_name": "status_bar",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "preview_tabs",
+          "rust_type": "Option<PreviewTabsSettingsContent>",
+          "json_name": "preview_tabs",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "agent",
+          "rust_type": "Option<AgentSettingsContent>",
+          "json_name": "agent",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "agent_servers",
+          "rust_type": "Option<AllAgentServersSettings>",
+          "json_name": "agent_servers",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "audio",
+          "rust_type": "Option<AudioSettingsContent>",
+          "json_name": "audio",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Configuration of audio in Zed."
+          ]
+        },
+        {
+          "name": "auto_update",
+          "rust_type": "Option<bool>",
+          "json_name": "auto_update",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether or not to automatically check for updates.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "base_keymap",
+          "rust_type": "Option<BaseKeymapContent>",
+          "json_name": "base_keymap",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// This base keymap settings adjusts the default keybindings in Zed to be similar",
+            "/// to other common code editors. By default, Zed uses its own keymap, which",
+            "/// corresponds to the \"Zed\" setting.",
+            "///",
+            "/// Default: Zed"
+          ]
+        },
+        {
+          "name": "collaboration_panel",
+          "rust_type": "Option<PanelSettingsContent>",
+          "json_name": "collaboration_panel",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Configuration for the collab panel visual settings."
+          ]
+        },
+        {
+          "name": "debugger",
+          "rust_type": "Option<DebuggerSettingsContent>",
+          "json_name": "debugger",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "diagnostics",
+          "rust_type": "Option<DiagnosticsSettingsContent>",
+          "json_name": "diagnostics",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Configuration for Diagnostics-related features."
+          ]
+        },
+        {
+          "name": "git",
+          "rust_type": "Option<GitSettings>",
+          "json_name": "git",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Configuration for Git-related features"
+          ]
+        },
+        {
+          "name": "global_lsp_settings",
+          "rust_type": "Option<GlobalLspSettingsContent>",
+          "json_name": "global_lsp_settings",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Common language server settings."
+          ]
+        },
+        {
+          "name": "image_viewer",
+          "rust_type": "Option<ImageViewerSettingsContent>",
+          "json_name": "image_viewer",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The settings for the image viewer."
+          ]
+        },
+        {
+          "name": "markdown_preview",
+          "rust_type": "Option<MarkdownPreviewSettingsContent>",
+          "json_name": "markdown_preview",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The settings for the markdown preview."
+          ]
+        },
+        {
+          "name": "repl",
+          "rust_type": "Option<ReplSettingsContent>",
+          "json_name": "repl",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "helix_mode",
+          "rust_type": "Option<bool>",
+          "json_name": "helix_mode",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether or not to enable Helix mode.",
+            "///",
+            "/// Default: false"
+          ]
+        },
+        {
+          "name": "hide_mouse",
+          "rust_type": "Option<HideMouseMode>",
+          "json_name": "hide_mouse",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Determines when the mouse cursor should be hidden in response to",
+            "/// keyboard input. Applies globally across all input surfaces (editors,",
+            "/// terminals, palettes, etc.).",
+            "///",
+            "/// Default: on_typing_and_action"
+          ]
+        },
+        {
+          "name": "journal",
+          "rust_type": "Option<JournalSettingsContent>",
+          "json_name": "journal",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "log",
+          "rust_type": "Option<HashMap<String, String>>",
+          "json_name": "log",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// A map of log scopes to the desired log level.",
+            "/// Useful for filtering out noisy logs or enabling more verbose logging.",
+            "///",
+            "/// Example: {\"log\": {\"client\": \"warn\"}}"
+          ]
+        },
+        {
+          "name": "line_indicator_format",
+          "rust_type": "Option<LineIndicatorFormat>",
+          "json_name": "line_indicator_format",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "language_models",
+          "rust_type": "Option<AllLanguageModelSettingsContent>",
+          "json_name": "language_models",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "copilot",
+          "rust_type": "Option<CopilotSettingsContent>",
+          "json_name": "copilot",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "outline_panel",
+          "rust_type": "Option<OutlinePanelSettingsContent>",
+          "json_name": "outline_panel",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "project_panel",
+          "rust_type": "Option<ProjectPanelSettingsContent>",
+          "json_name": "project_panel",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "node",
+          "rust_type": "Option<NodeBinarySettings>",
+          "json_name": "node",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Configuration for Node-related features"
+          ]
+        },
+        {
+          "name": "proxy",
+          "rust_type": "Option<String>",
+          "json_name": "proxy",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "reduce_motion",
+          "rust_type": "Option<ReduceMotionMode>",
+          "json_name": "reduce_motion",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to reduce non-essential motion in the UI, such as loading",
+            "/// spinners and pulsating labels, by rendering them in a static state.",
+            "///",
+            "/// Default: off"
+          ]
+        },
+        {
+          "name": "server_url",
+          "rust_type": "Option<String>",
+          "json_name": "server_url",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The URL of the Zed server to connect to."
+          ]
+        },
+        {
+          "name": "credentials_url",
+          "rust_type": "Option<String>",
+          "json_name": "credentials_url",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The URL used as the key for credential storage.",
+            "///",
+            "/// When set, credentials are stored under this URL instead of `server_url`.",
+            "/// This allows running multiple Zed instances side by side without them",
+            "/// overwriting each other's keychain entries."
+          ]
+        },
+        {
+          "name": "session",
+          "rust_type": "Option<SessionSettingsContent>",
+          "json_name": "session",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Configuration for session-related features"
+          ]
+        },
+        {
+          "name": "telemetry",
+          "rust_type": "Option<TelemetrySettingsContent>",
+          "json_name": "telemetry",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Control what info is collected by Zed."
+          ]
+        },
+        {
+          "name": "terminal",
+          "rust_type": "Option<TerminalSettingsContent>",
+          "json_name": "terminal",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Configuration of the terminal in Zed."
+          ]
+        },
+        {
+          "name": "title_bar",
+          "rust_type": "Option<TitleBarSettingsContent>",
+          "json_name": "title_bar",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "vim_mode",
+          "rust_type": "Option<bool>",
+          "json_name": "vim_mode",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether or not to enable Vim mode.",
+            "///",
+            "/// Default: false"
+          ]
+        },
+        {
+          "name": "calls",
+          "rust_type": "Option<CallSettingsContent>",
+          "json_name": "calls",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "which_key",
+          "rust_type": "Option<WhichKeySettingsContent>",
+          "json_name": "which_key",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Settings for the which-key popup."
+          ]
+        },
+        {
+          "name": "vim",
+          "rust_type": "Option<VimSettingsContent>",
+          "json_name": "vim",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Settings related to Vim mode in Zed."
+          ]
+        },
+        {
+          "name": "modeline_lines",
+          "rust_type": "Option<usize>",
+          "json_name": "modeline_lines",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Number of lines to search for modelines at the beginning and end of files.",
+            "/// Modelines contain editor directives (e.g., vim/emacs settings) that configure",
+            "/// the editor behavior for specific files.",
+            "///",
+            "/// Default: 5"
+          ]
+        },
+        {
+          "name": "feature_flags",
+          "rust_type": "Option<FeatureFlagsMap>",
+          "json_name": "feature_flags",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Local overrides for feature flags, keyed by flag name."
+          ]
+        },
+        {
+          "name": "instrumentation",
+          "rust_type": "Option<InstrumentationSettingsContent>",
+          "json_name": "instrumentation",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Settings for developer-oriented instrumentation tools (profilers,",
+            "/// tracers, etc.) that can be toggled at runtime."
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Debug, PartialEq, Default, Clone, Serialize, JsonSchema, MergeFrom)]\n"
+    },
+    "InstrumentationSettingsContent": {
+      "fields": [
+        {
+          "name": "performance_profiler",
+          "rust_type": "Option<PerformanceProfilerSettingsContent>",
+          "json_name": "performance_profiler",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Configuration for the performance profiler, accessed via the",
+            "/// `zed: open performance profiler` action."
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n/// Configuration for developer-oriented instrumentation tools that collect\n/// diagnostic data about a running Zed instance.\n#[with_fallible_options]\n#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema, MergeFrom)]\n"
+    },
+    "PerformanceProfilerSettingsContent": {
+      "fields": [
+        {
+          "name": "enabled",
+          "rust_type": "Option<bool>",
+          "json_name": "enabled",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to collect timing data for foreground and background executor",
+            "/// tasks. Enabling this may lead to increased memory usage, hence it's",
+            "/// disabled by default for regular builds.",
+            "///",
+            "/// Default: false"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n/// Configuration for the performance profiler which collects timing data\n/// for foreground and background executor tasks.\n#[with_fallible_options]\n#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema, MergeFrom)]\n"
+    },
+    "SettingsProfile": {
+      "fields": [
+        {
+          "name": "base",
+          "rust_type": "ProfileBase",
+          "json_name": "base",
+          "flatten": false,
+          "default": true,
+          "comments": [
+            "/// What base settings to start from before applying this profile's overrides.",
+            "///",
+            "/// - `user`: Apply on top of user's settings (default)",
+            "/// - `default`: Apply on top of Zed's default settings, ignoring user customizations"
+          ]
+        },
+        {
+          "name": "settings",
+          "rust_type": "Box<SettingsContent>",
+          "json_name": "settings",
+          "flatten": false,
+          "default": true,
+          "comments": [
+            "/// The settings overrides for this profile."
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n/// A named settings profile that can temporarily override settings.\n#[with_fallible_options]\n#[derive(Debug, Default, PartialEq, Clone, Serialize, Deserialize, JsonSchema, MergeFrom)]\n"
+    },
+    "UserSettingsContent": {
+      "fields": [
+        {
+          "name": "content",
+          "rust_type": "Box<SettingsContent>",
+          "json_name": "content",
+          "flatten": true,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "release_channel_overrides",
+          "rust_type": "ReleaseChannelOverrides",
+          "json_name": "release_channel_overrides",
+          "flatten": true,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "platform_overrides",
+          "rust_type": "PlatformOverrides",
+          "json_name": "platform_overrides",
+          "flatten": true,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "profiles",
+          "rust_type": "IndexMap<String, SettingsProfile>",
+          "json_name": "profiles",
+          "flatten": false,
+          "default": true,
+          "comments": []
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Debug, Default, PartialEq, Clone, Serialize, JsonSchema, MergeFrom)]\n"
+    },
+    "ExtensionsSettingsContent": {
+      "fields": [
+        {
+          "name": "all_languages",
+          "rust_type": "AllLanguageSettingsContent",
+          "json_name": "all_languages",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        }
+      ],
+      "fallible": false,
+      "derive": "\n\n"
+    },
+    "AudioSettingsContent": {
+      "fields": [
+        {
+          "name": "output_audio_device",
+          "rust_type": "Option<AudioOutputDeviceName>",
+          "json_name": "experimental.output_audio_device",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Select specific output audio device."
+          ]
+        },
+        {
+          "name": "input_audio_device",
+          "rust_type": "Option<AudioInputDeviceName>",
+          "json_name": "experimental.input_audio_device",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Select specific input audio device."
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n/// Configuration of audio in Zed.\n#[with_fallible_options]\n#[derive(Clone, PartialEq, Default, Serialize, Deserialize, JsonSchema, MergeFrom, Debug)]\n"
+    },
+    "TelemetrySettingsContent": {
+      "fields": [
+        {
+          "name": "diagnostics",
+          "rust_type": "Option<bool>",
+          "json_name": "diagnostics",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Send debug info like crash reports.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "metrics",
+          "rust_type": "Option<bool>",
+          "json_name": "metrics",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Send anonymized usage data like what languages you're using Zed with.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "anthropic_retention",
+          "rust_type": "Option<bool>",
+          "json_name": "anthropic_retention",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Allow sending requests to Anthropic models that cannot be offered with",
+            "/// Zero Data Retention.",
+            "///",
+            "/// Default: false"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n/// Control what info is collected by Zed.\n#[with_fallible_options]\n#[derive(Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, Debug, MergeFrom)]\n"
+    },
+    "DebuggerSettingsContent": {
+      "fields": [
+        {
+          "name": "stepping_granularity",
+          "rust_type": "Option<SteppingGranularity>",
+          "json_name": "stepping_granularity",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Determines the stepping granularity.",
+            "///",
+            "/// Default: line"
+          ]
+        },
+        {
+          "name": "save_breakpoints",
+          "rust_type": "Option<bool>",
+          "json_name": "save_breakpoints",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether the breakpoints should be reused across Zed sessions.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "button",
+          "rust_type": "Option<bool>",
+          "json_name": "button",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show the debug button in the status bar.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "timeout",
+          "rust_type": "Option<u64>",
+          "json_name": "timeout",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Time in milliseconds until timeout error when connecting to a TCP debug adapter",
+            "///",
+            "/// Default: 2000ms"
+          ]
+        },
+        {
+          "name": "log_dap_communications",
+          "rust_type": "Option<bool>",
+          "json_name": "log_dap_communications",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to log messages between active debug adapters and Zed",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "format_dap_log_messages",
+          "rust_type": "Option<bool>",
+          "json_name": "format_dap_log_messages",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to format dap messages in when adding them to debug adapter logger",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "dock",
+          "rust_type": "Option<DockPosition>",
+          "json_name": "dock",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The dock position of the debug panel",
+            "///",
+            "/// Default: Bottom"
+          ]
+        },
+        {
+          "name": "default_width",
+          "rust_type": "Option<PixelSetting>",
+          "json_name": "default_width",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Default width of the debug panel in pixels when docked to the left or right.",
+            "///",
+            "/// Default: 300"
+          ]
+        },
+        {
+          "name": "default_height",
+          "rust_type": "Option<PixelSetting>",
+          "json_name": "default_height",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Default height of the debug panel in pixels when docked to the bottom.",
+            "///",
+            "/// Default: 300"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Default, Debug, PartialEq, Serialize, Deserialize, JsonSchema, Clone, MergeFrom)]\n"
+    },
+    "CallSettingsContent": {
+      "fields": [
+        {
+          "name": "mute_on_join",
+          "rust_type": "Option<bool>",
+          "json_name": "mute_on_join",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether the microphone should be muted when joining a channel or a call.",
+            "///",
+            "/// Default: false"
+          ]
+        },
+        {
+          "name": "share_on_join",
+          "rust_type": "Option<bool>",
+          "json_name": "share_on_join",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether your current project should be shared when joining an empty channel.",
+            "///",
+            "/// Default: false"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n/// Configuration of voice calls in Zed.\n#[with_fallible_options]\n#[derive(Clone, PartialEq, Default, Serialize, Deserialize, JsonSchema, MergeFrom, Debug)]\n"
+    },
+    "GitPanelSettingsContent": {
+      "fields": [
+        {
+          "name": "date_style",
+          "rust_type": "Option<GitDateStyle>",
+          "json_name": "date_style",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show relative or absolute dates in commit history.",
+            "///",
+            "/// Default: relative"
+          ]
+        },
+        {
+          "name": "button",
+          "rust_type": "Option<bool>",
+          "json_name": "button",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show the panel button in the status bar.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "dock",
+          "rust_type": "Option<DockPosition>",
+          "json_name": "dock",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Where to dock the panel.",
+            "///",
+            "/// Default: right (Agentic layout), left (Classic layout)"
+          ]
+        },
+        {
+          "name": "default_width",
+          "rust_type": "Option<PixelSetting>",
+          "json_name": "default_width",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Default width of the panel in pixels.",
+            "///",
+            "/// Default: 360"
+          ]
+        },
+        {
+          "name": "status_style",
+          "rust_type": "Option<StatusStyle>",
+          "json_name": "status_style",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// How entry statuses are displayed.",
+            "///",
+            "/// Default: icon"
+          ]
+        },
+        {
+          "name": "file_icons",
+          "rust_type": "Option<bool>",
+          "json_name": "file_icons",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show file icons in the git panel.",
+            "///",
+            "/// Default: false"
+          ]
+        },
+        {
+          "name": "folder_indicator",
+          "rust_type": "Option<FolderIndicator>",
+          "json_name": "folder_indicator",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// What to show for directories in the git panel.",
+            "///",
+            "/// Default: icon"
+          ]
+        },
+        {
+          "name": "scrollbar",
+          "rust_type": "Option<ScrollbarSettings>",
+          "json_name": "scrollbar",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// How and when the scrollbar should be displayed.",
+            "///",
+            "/// Default: inherits editor scrollbar settings"
+          ]
+        },
+        {
+          "name": "fallback_branch_name",
+          "rust_type": "Option<String>",
+          "json_name": "fallback_branch_name",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// What the default branch name should be when",
+            "/// `init.defaultBranch` is not set in git",
+            "///",
+            "/// Default: main"
+          ]
+        },
+        {
+          "name": "sort_by",
+          "rust_type": "Option<GitPanelSortBy>",
+          "json_name": "sort_by",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// How to sort entries in the git panel.",
+            "///",
+            "/// Default: path"
+          ]
+        },
+        {
+          "name": "group_by",
+          "rust_type": "Option<GitPanelGroupBy>",
+          "json_name": "group_by",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// How to group entries in the git panel.",
+            "///",
+            "/// Default: status"
+          ]
+        },
+        {
+          "name": "collapse_untracked_diff",
+          "rust_type": "Option<bool>",
+          "json_name": "collapse_untracked_diff",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to collapse untracked files in the diff panel.",
+            "///",
+            "/// Default: false"
+          ]
+        },
+        {
+          "name": "tree_view",
+          "rust_type": "Option<bool>",
+          "json_name": "tree_view",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show entries with tree or flat view in the panel",
+            "///",
+            "/// Default: false"
+          ]
+        },
+        {
+          "name": "diff_stats",
+          "rust_type": "Option<bool>",
+          "json_name": "diff_stats",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show the addition/deletion change count next to each file in the Git panel.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "show_count_badge",
+          "rust_type": "Option<bool>",
+          "json_name": "show_count_badge",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show a badge on the git panel icon with the count of uncommitted changes.",
+            "///",
+            "/// Default: false"
+          ]
+        },
+        {
+          "name": "starts_open",
+          "rust_type": "Option<bool>",
+          "json_name": "starts_open",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether the git panel should open on startup.",
+            "///",
+            "/// Default: false"
+          ]
+        },
+        {
+          "name": "commit_title_max_length",
+          "rust_type": "Option<usize>",
+          "json_name": "commit_title_max_length",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Maximum length of the commit message title before a warning is shown.",
+            "/// Set to 0 to disable.",
+            "///",
+            "/// Default: 0"
+          ]
+        },
+        {
+          "name": "entry_primary_click_action",
+          "rust_type": "Option<GitPanelClickBehavior>",
+          "json_name": "entry_primary_click_action",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Default action when clicking a changed file in the Git panel.",
+            "///",
+            "/// Default: project_diff"
+          ]
+        },
+        {
+          "name": "commit_editor",
+          "rust_type": "Option<GitPanelCommitEditor>",
+          "json_name": "commit_editor",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether the commit message editor is shown in the Git panel by default.",
+            "///",
+            "/// Default: expanded"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Clone, PartialEq, Default, Serialize, Deserialize, JsonSchema, MergeFrom, Debug)]\n"
+    },
+    "GitGraphSettingsContent": {
+      "fields": [
+        {
+          "name": "date_style",
+          "rust_type": "Option<GitDateStyle>",
+          "json_name": "date_style",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show relative or absolute dates in graph rows.",
+            "///",
+            "/// Default: absolute"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Clone, PartialEq, Default, Serialize, Deserialize, JsonSchema, MergeFrom, Debug)]\n"
+    },
+    "ScrollbarSettings": {
+      "fields": [
+        {
+          "name": "show",
+          "rust_type": "Option<ShowScrollbar>",
+          "json_name": "show",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(\n    Copy, Clone, Default, Debug, Serialize, Deserialize, JsonSchema, MergeFrom, PartialEq, Eq,\n)]\n"
+    },
+    "PanelSettingsContent": {
+      "fields": [
+        {
+          "name": "button",
+          "rust_type": "Option<bool>",
+          "json_name": "button",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show the panel button in the status bar.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "dock",
+          "rust_type": "Option<DockPosition>",
+          "json_name": "dock",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Where to dock the panel.",
+            "///",
+            "/// Default: right (Agentic layout), left (Classic layout)"
+          ]
+        },
+        {
+          "name": "default_width",
+          "rust_type": "Option<PixelSetting>",
+          "json_name": "default_width",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Default width of the panel in pixels.",
+            "///",
+            "/// Default: 240"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Clone, Default, Serialize, Deserialize, JsonSchema, MergeFrom, Debug, PartialEq)]\n"
+    },
+    "CommandPaletteSettingsContent": {
+      "fields": [
+        {
+          "name": "use_command_history",
+          "rust_type": "Option<bool>",
+          "json_name": "use_command_history",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to use command history ranking for sorting in the command palette.",
+            "///",
+            "/// Default: true"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Clone, Default, Serialize, Deserialize, JsonSchema, MergeFrom, Debug, PartialEq)]\n"
+    },
+    "FileFinderSettingsContent": {
+      "fields": [
+        {
+          "name": "file_icons",
+          "rust_type": "Option<bool>",
+          "json_name": "file_icons",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show file icons in the file finder.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "modal_max_width",
+          "rust_type": "Option<ModalWidthContent>",
+          "json_name": "modal_max_width",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Determines how much space the file finder can take up in relation to the available window width.",
+            "///",
+            "/// Default: small"
+          ]
+        },
+        {
+          "name": "skip_focus_for_active_in_search",
+          "rust_type": "Option<bool>",
+          "json_name": "skip_focus_for_active_in_search",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Determines whether the file finder should skip focus for the active file in search results.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "include_ignored",
+          "rust_type": "Option<IncludeIgnoredContent>",
+          "json_name": "include_ignored",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to use gitignored files when searching.",
+            "/// Only the file Zed had indexed will be used, not necessary all the gitignored files.",
+            "///",
+            "/// Default: Smart"
+          ]
+        },
+        {
+          "name": "include_channels",
+          "rust_type": "Option<bool>",
+          "json_name": "include_channels",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to include text channels in file finder results.",
+            "///",
+            "/// Default: false"
+          ]
+        },
+        {
+          "name": "prefill_query_from_selection",
+          "rust_type": "Option<bool>",
+          "json_name": "prefill_query_from_selection",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to pre-fill the file finder's query with the text selected in the",
+            "/// focused item (e.g. an editor or a terminal) when it is opened.",
+            "///",
+            "/// Default: false"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Clone, Default, Serialize, Deserialize, JsonSchema, MergeFrom, Debug, PartialEq)]\n"
+    },
+    "CallHierarchySettingsContent": {
+      "fields": [
+        {
+          "name": "modal_max_width",
+          "rust_type": "Option<ModalWidthContent>",
+          "json_name": "modal_max_width",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Determines how much space the call hierarchy picker can take up in relation to the available window width.",
+            "///",
+            "/// Default: medium"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Clone, Default, Serialize, Deserialize, JsonSchema, MergeFrom, Debug, PartialEq)]\n"
+    },
+    "VimSettingsContent": {
+      "fields": [
+        {
+          "name": "default_mode",
+          "rust_type": "Option<ModeContent>",
+          "json_name": "default_mode",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "toggle_relative_line_numbers",
+          "rust_type": "Option<bool>",
+          "json_name": "toggle_relative_line_numbers",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "use_system_clipboard",
+          "rust_type": "Option<UseSystemClipboard>",
+          "json_name": "use_system_clipboard",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "use_smartcase_find",
+          "rust_type": "Option<bool>",
+          "json_name": "use_smartcase_find",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "use_regex_search",
+          "rust_type": "Option<bool>",
+          "json_name": "use_regex_search",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "gdefault",
+          "rust_type": "Option<bool>",
+          "json_name": "gdefault",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// When enabled, the `:substitute` command replaces all matches in a line",
+            "/// by default. The 'g' flag then toggles this behavior.,"
+          ]
+        },
+        {
+          "name": "custom_digraphs",
+          "rust_type": "Option<HashMap<String, Arc<str>>>",
+          "json_name": "custom_digraphs",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "highlight_on_yank_duration",
+          "rust_type": "Option<u64>",
+          "json_name": "highlight_on_yank_duration",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "cursor_shape",
+          "rust_type": "Option<CursorShapeSettings>",
+          "json_name": "cursor_shape",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "show_edit_predictions_in_normal_mode",
+          "rust_type": "Option<bool>",
+          "json_name": "show_edit_predictions_in_normal_mode",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// When enabled, edit predictions are shown in Vim normal mode.",
+            "/// By default, edit predictions are only shown in insert and replace modes."
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Clone, Default, Serialize, Deserialize, PartialEq, Debug, JsonSchema, MergeFrom)]\n"
+    },
+    "CursorShapeSettings": {
+      "fields": [
+        {
+          "name": "normal",
+          "rust_type": "Option<CursorShape>",
+          "json_name": "normal",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Cursor shape for the normal mode.",
+            "///",
+            "/// Default: block"
+          ]
+        },
+        {
+          "name": "replace",
+          "rust_type": "Option<CursorShape>",
+          "json_name": "replace",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Cursor shape for the replace mode.",
+            "///",
+            "/// Default: underline"
+          ]
+        },
+        {
+          "name": "visual",
+          "rust_type": "Option<CursorShape>",
+          "json_name": "visual",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Cursor shape for the visual mode.",
+            "///",
+            "/// Default: block"
+          ]
+        },
+        {
+          "name": "insert",
+          "rust_type": "Option<VimInsertModeCursorShape>",
+          "json_name": "insert",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Cursor shape for the insert mode.",
+            "///",
+            "/// The default value follows the primary cursor_shape."
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n/// The settings for cursor shape.\n#[with_fallible_options]\n#[derive(\n    Copy, Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq, JsonSchema, MergeFrom,\n)]\n"
+    },
+    "JournalSettingsContent": {
+      "fields": [
+        {
+          "name": "path",
+          "rust_type": "Option<String>",
+          "json_name": "path",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The path of the directory where journal entries are stored.",
+            "///",
+            "/// Default: `~`"
+          ]
+        },
+        {
+          "name": "hour_format",
+          "rust_type": "Option<HourFormat>",
+          "json_name": "hour_format",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// What format to display the hours in.",
+            "///",
+            "/// Default: hour12"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n/// Settings specific to journaling\n#[with_fallible_options]\n#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, MergeFrom, PartialEq)]\n"
+    },
+    "OutlinePanelSettingsContent": {
+      "fields": [
+        {
+          "name": "button",
+          "rust_type": "Option<bool>",
+          "json_name": "button",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show the outline panel button in the status bar.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "default_width",
+          "rust_type": "Option<PixelSetting>",
+          "json_name": "default_width",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Customize default width (in pixels) taken by outline panel",
+            "///",
+            "/// Default: 240"
+          ]
+        },
+        {
+          "name": "dock",
+          "rust_type": "Option<DockSide>",
+          "json_name": "dock",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The position of outline panel",
+            "///",
+            "/// Default: right (Agentic layout), left (Classic layout)"
+          ]
+        },
+        {
+          "name": "file_icons",
+          "rust_type": "Option<bool>",
+          "json_name": "file_icons",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show file icons in the outline panel.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "folder_indicator",
+          "rust_type": "Option<FolderIndicator>",
+          "json_name": "folder_indicator",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// What to show for directories in the outline panel.",
+            "///",
+            "/// Default: icon"
+          ]
+        },
+        {
+          "name": "git_status",
+          "rust_type": "Option<bool>",
+          "json_name": "git_status",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show the git status in the outline panel.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "indent_size",
+          "rust_type": "Option<PixelSetting>",
+          "json_name": "indent_size",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Amount of indentation (in pixels) for nested items.",
+            "///",
+            "/// Default: 20"
+          ]
+        },
+        {
+          "name": "auto_reveal_entries",
+          "rust_type": "Option<bool>",
+          "json_name": "auto_reveal_entries",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to reveal it in the outline panel automatically,",
+            "/// when a corresponding project entry becomes active.",
+            "/// Gitignored entries are never auto revealed.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "auto_fold_dirs",
+          "rust_type": "Option<bool>",
+          "json_name": "auto_fold_dirs",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to fold directories automatically",
+            "/// when directory has only one directory inside.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "indent_guides",
+          "rust_type": "Option<IndentGuidesSettingsContent>",
+          "json_name": "indent_guides",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Settings related to indent guides in the outline panel."
+          ]
+        },
+        {
+          "name": "scrollbar",
+          "rust_type": "Option<ScrollbarSettingsContent>",
+          "json_name": "scrollbar",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Scrollbar-related settings"
+          ]
+        },
+        {
+          "name": "expand_outlines_with_depth",
+          "rust_type": "Option<usize>",
+          "json_name": "expand_outlines_with_depth",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Default depth to expand outline items in the current file.",
+            "/// The default depth to which outline entries are expanded on reveal.",
+            "/// - Set to 0 to collapse all items that have children",
+            "/// - Set to 1 or higher to collapse items at that depth or deeper",
+            "///",
+            "/// Default: 100"
+          ]
+        },
+        {
+          "name": "multi_buffer_hide_symbols",
+          "rust_type": "Option<bool>",
+          "json_name": "multi_buffer_hide_symbols",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to hide symbols, excerpts and search matches in the outline panel",
+            "/// when a multi-buffer view (e.g. a diff or search results) is active,",
+            "/// showing only files and directories.",
+            "/// Does not affect single-file views.",
+            "///",
+            "/// Default: false"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Clone, Default, Serialize, Deserialize, JsonSchema, MergeFrom, Debug, PartialEq)]\n"
+    },
+    "IndentGuidesSettingsContent": {
+      "fields": [
+        {
+          "name": "show",
+          "rust_type": "Option<ShowIndentGuides>",
+          "json_name": "show",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// When to show the scrollbar in the outline panel."
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(\n    Copy, Clone, Debug, Serialize, Deserialize, JsonSchema, MergeFrom, PartialEq, Eq, Default,\n)]\n"
+    },
+    "MarkdownPreviewSettingsContent": {
+      "fields": [
+        {
+          "name": "font_family",
+          "rust_type": "Option<FontFamilyName>",
+          "json_name": "font_family",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The name of a font to use for rendering in the markdown preview.",
+            "/// Falls back to the UI font if unset."
+          ]
+        },
+        {
+          "name": "code_font_family",
+          "rust_type": "Option<FontFamilyName>",
+          "json_name": "code_font_family",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The name of a font to use for code (code blocks and inline code) in the",
+            "/// markdown preview. Falls back to the buffer font if unset."
+          ]
+        },
+        {
+          "name": "font_size",
+          "rust_type": "Option<FontSize>",
+          "json_name": "font_size",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The font size to use for rendering in the markdown preview.",
+            "/// Falls back to the UI font size if unset."
+          ]
+        },
+        {
+          "name": "theme",
+          "rust_type": "Option<ThemeSelection>",
+          "json_name": "theme",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The theme to use for the markdown preview.",
+            "/// Falls back to the main editor theme if unset."
+          ]
+        },
+        {
+          "name": "heading_font_weight",
+          "rust_type": "Option<FontWeightContent>",
+          "json_name": "heading_font_weight",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The weight of headings (H1 through H6) in the markdown preview, in CSS",
+            "/// units from 100 to 900. Also applies to rendered Markdown cells in",
+            "/// notebooks, which share the preview typography.",
+            "///",
+            "/// Default: 600"
+          ]
+        },
+        {
+          "name": "open_markdown_files_in_preview",
+          "rust_type": "Option<bool>",
+          "json_name": "open_markdown_files_in_preview",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to automatically open Markdown files in the preview.",
+            "///",
+            "/// Default: false"
+          ]
+        },
+        {
+          "name": "limit_content_width",
+          "rust_type": "Option<bool>",
+          "json_name": "limit_content_width",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to limit the width of the rendered markdown content. When",
+            "/// enabled, content is constrained to `max_width` and centered",
+            "/// horizontally within the preview pane, for optimal readability.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "max_width",
+          "rust_type": "Option<PixelSetting>",
+          "json_name": "max_width",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The maximum width, in pixels, of the rendered markdown content when",
+            "/// `limit_content_width` is enabled.",
+            "///",
+            "/// Default: 800"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n/// The settings for the markdown preview.\n#[with_fallible_options]\n#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, MergeFrom, Default, PartialEq)]\n"
+    },
+    "ImageViewerSettingsContent": {
+      "fields": [
+        {
+          "name": "unit",
+          "rust_type": "Option<ImageFileSizeUnit>",
+          "json_name": "unit",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// The unit to use for displaying image file sizes.",
+            "///",
+            "/// Default: \"binary\""
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n/// The settings for the image viewer.\n#[with_fallible_options]\n#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema, MergeFrom, Default, PartialEq)]\n"
+    },
+    "RemoteSettingsContent": {
+      "fields": [
+        {
+          "name": "ssh_connections",
+          "rust_type": "Option<Vec<SshConnection>>",
+          "json_name": "ssh_connections",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "wsl_connections",
+          "rust_type": "Option<Vec<WslConnection>>",
+          "json_name": "wsl_connections",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "dev_container_connections",
+          "rust_type": "Option<Vec<DevContainerConnection>>",
+          "json_name": "dev_container_connections",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "read_ssh_config",
+          "rust_type": "Option<bool>",
+          "json_name": "read_ssh_config",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "use_podman",
+          "rust_type": "Option<bool>",
+          "json_name": "use_podman",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "dev_container_use_buildkit",
+          "rust_type": "Option<bool>",
+          "json_name": "dev_container_use_buildkit",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to build dev container images with BuildKit.",
+            "///",
+            "/// When unset, Zed auto-detects BuildKit by probing for the `buildx` CLI",
+            "/// plugin. Set to `false` to force the classic Docker builder, which is",
+            "/// required for Docker-compatible engines that lack an integrated BuildKit",
+            "/// (e.g. Apple Container via a Docker-API bridge), where BuildKit builds",
+            "/// cannot resolve locally-built images.",
+            "///",
+            "/// Default: null (auto-detect)"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Clone, Debug, Default, Serialize, Deserialize, JsonSchema, MergeFrom, PartialEq)]\n"
+    },
+    "DevContainerConnection": {
+      "fields": [
+        {
+          "name": "name",
+          "rust_type": "String",
+          "json_name": "name",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "remote_user",
+          "rust_type": "String",
+          "json_name": "remote_user",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "container_id",
+          "rust_type": "String",
+          "json_name": "container_id",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "use_podman",
+          "rust_type": "bool",
+          "json_name": "use_podman",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "extension_ids",
+          "rust_type": "Vec<String>",
+          "json_name": "extension_ids",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "remote_env",
+          "rust_type": "BTreeMap<String, String>",
+          "json_name": "remote_env",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(\n    Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq, JsonSchema, MergeFrom, Hash,\n)]\n"
+    },
+    "SshConnection": {
+      "fields": [
+        {
+          "name": "host",
+          "rust_type": "String",
+          "json_name": "host",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "username",
+          "rust_type": "Option<String>",
+          "json_name": "username",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "port",
+          "rust_type": "Option<u16>",
+          "json_name": "port",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "args",
+          "rust_type": "Vec<String>",
+          "json_name": "args",
+          "flatten": false,
+          "default": true,
+          "comments": []
+        },
+        {
+          "name": "projects",
+          "rust_type": "collections::BTreeSet<RemoteProject>",
+          "json_name": "projects",
+          "flatten": false,
+          "default": true,
+          "comments": []
+        },
+        {
+          "name": "nickname",
+          "rust_type": "Option<String>",
+          "json_name": "nickname",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Name to use for this server in UI."
+          ]
+        },
+        {
+          "name": "upload_binary_over_ssh",
+          "rust_type": "Option<bool>",
+          "json_name": "upload_binary_over_ssh",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "port_forwards",
+          "rust_type": "Option<Vec<SshPortForwardOption>>",
+          "json_name": "port_forwards",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "connection_timeout",
+          "rust_type": "Option<u16>",
+          "json_name": "connection_timeout",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Timeout in seconds for SSH connection and downloading the remote server binary.",
+            "/// Defaults to 10 seconds if not specified."
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, JsonSchema, MergeFrom)]\n"
+    },
+    "WslConnection": {
+      "fields": [
+        {
+          "name": "distro_name",
+          "rust_type": "String",
+          "json_name": "distro_name",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "user",
+          "rust_type": "Option<String>",
+          "json_name": "user",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "projects",
+          "rust_type": "BTreeSet<RemoteProject>",
+          "json_name": "projects",
+          "flatten": false,
+          "default": true,
+          "comments": []
+        }
+      ],
+      "fallible": false,
+      "derive": "\n\n#[derive(Clone, Default, Serialize, Deserialize, PartialEq, JsonSchema, MergeFrom, Debug)]\n"
+    },
+    "RemoteProject": {
+      "fields": [
+        {
+          "name": "paths",
+          "rust_type": "Vec<String>",
+          "json_name": "paths",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(\n    Clone, Debug, Default, Serialize, PartialEq, Eq, PartialOrd, Ord, Deserialize, JsonSchema,\n)]\n"
+    },
+    "SshPortForwardOption": {
+      "fields": [
+        {
+          "name": "local_host",
+          "rust_type": "Option<String>",
+          "json_name": "local_host",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "local_port",
+          "rust_type": "u16",
+          "json_name": "local_port",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "remote_host",
+          "rust_type": "Option<String>",
+          "json_name": "remote_host",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "remote_port",
+          "rust_type": "u16",
+          "json_name": "remote_port",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n#[with_fallible_options]\n#[derive(Debug, Clone, PartialEq, Eq, Hash, Deserialize, Serialize, JsonSchema, MergeFrom)]\n"
+    },
+    "ReplSettingsContent": {
+      "fields": [
+        {
+          "name": "max_lines",
+          "rust_type": "Option<usize>",
+          "json_name": "max_lines",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Maximum number of lines to keep in REPL's scrollback buffer.",
+            "/// Clamped with [4, 256] range.",
+            "///",
+            "/// Default: 32"
+          ]
+        },
+        {
+          "name": "max_columns",
+          "rust_type": "Option<usize>",
+          "json_name": "max_columns",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Maximum number of columns to keep in REPL's scrollback buffer.",
+            "/// Clamped with [20, 512] range.",
+            "///",
+            "/// Default: 128"
+          ]
+        },
+        {
+          "name": "inline_output",
+          "rust_type": "Option<bool>",
+          "json_name": "inline_output",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show small single-line outputs inline instead of in a block.",
+            "///",
+            "/// Default: true"
+          ]
+        },
+        {
+          "name": "inline_output_max_length",
+          "rust_type": "Option<usize>",
+          "json_name": "inline_output_max_length",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Maximum number of characters for an output to be shown inline.",
+            "/// Only applies when `inline_output` is true.",
+            "///",
+            "/// Default: 50"
+          ]
+        },
+        {
+          "name": "output_max_height_lines",
+          "rust_type": "Option<usize>",
+          "json_name": "output_max_height_lines",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Maximum number of lines of output to display before scrolling.",
+            "/// Set to 0 to disable output height limits.",
+            "///",
+            "/// Default: 0"
+          ]
+        }
+      ],
+      "fallible": true,
+      "derive": "\n\n/// Settings for configuring REPL display and behavior.\n#[with_fallible_options]\n#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema, MergeFrom)]\n"
+    },
+    "TabSwitcherSettingsContent": {
+      "fields": [
+        {
+          "name": "show_file_preview",
+          "rust_type": "Option<bool>",
+          "json_name": "show_file_preview",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// When false, files are not shown while cycling through the tab switcher.",
+            "/// Only the confirmed file (when the modifier key is released) is shown and",
+            "/// recorded in the MRU history.",
+            "///",
+            "/// Default: true"
+          ]
+        }
+      ],
+      "fallible": false,
+      "derive": "\n\n/// Settings for configuring the tab switcher behaviour.\n#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema, MergeFrom)]\n"
+    },
+    "WhichKeySettingsContent": {
+      "fields": [
+        {
+          "name": "enabled",
+          "rust_type": "Option<bool>",
+          "json_name": "enabled",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Whether to show the which-key popup when holding down key combinations.",
+            "/// When enabled, the pending keystrokes indicator remains visible, but its binding preview",
+            "/// popover is disabled.",
+            "///",
+            "/// Default: false"
+          ]
+        },
+        {
+          "name": "delay_ms",
+          "rust_type": "Option<u64>",
+          "json_name": "delay_ms",
+          "flatten": false,
+          "default": false,
+          "comments": [
+            "/// Delay in milliseconds before showing the which-key popup.",
+            "///",
+            "/// Default: 1000"
+          ]
+        }
+      ],
+      "fallible": false,
+      "derive": "\n\n/// Settings for configuring the which-key popup behaviour.\n#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema, MergeFrom)]\n"
+    },
+    "ReleaseChannelOverrides": {
+      "fields": [
+        {
+          "name": "dev",
+          "rust_type": "Option<Box<SettingsContent>>",
+          "json_name": "dev",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "nightly",
+          "rust_type": "Option<Box<SettingsContent>>",
+          "json_name": "nightly",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "preview",
+          "rust_type": "Option<Box<SettingsContent>>",
+          "json_name": "preview",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "stable",
+          "rust_type": "Option<Box<SettingsContent>>",
+          "json_name": "stable",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        }
+      ],
+      "fallible": true,
+      "derive": "Clone Serialize Deserialize JsonSchema MergeFrom"
+    },
+    "PlatformOverrides": {
+      "fields": [
+        {
+          "name": "macos",
+          "rust_type": "Option<Box<SettingsContent>>",
+          "json_name": "macos",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "linux",
+          "rust_type": "Option<Box<SettingsContent>>",
+          "json_name": "linux",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        },
+        {
+          "name": "windows",
+          "rust_type": "Option<Box<SettingsContent>>",
+          "json_name": "windows",
+          "flatten": false,
+          "default": false,
+          "comments": []
+        }
+      ],
+      "fallible": true,
+      "derive": "Clone Serialize Deserialize JsonSchema MergeFrom"
+    }
+  },
+  "enums": {
+    "HideMouseMode": {
+      "members": [
+        {
+          "rust": "Never",
+          "default": false
+        },
+        {
+          "rust": "OnTyping",
+          "default": false
+        },
+        {
+          "rust": "OnTypingAndAction",
+          "default": true
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    },
+    "ReduceMotionMode": {
+      "members": [
+        {
+          "rust": "On",
+          "default": false
+        },
+        {
+          "rust": "Off",
+          "default": true
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    },
+    "ProfileBase": {
+      "members": [
+        {
+          "rust": "User",
+          "default": true
+        },
+        {
+          "rust": "Default",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    },
+    "BaseKeymapContent": {
+      "members": [
+        {
+          "rust": "Zed",
+          "default": true
+        },
+        {
+          "rust": "VSCode",
+          "default": false
+        },
+        {
+          "rust": "JetBrains",
+          "default": false
+        },
+        {
+          "rust": "SublimeText",
+          "default": false
+        },
+        {
+          "rust": "Atom",
+          "default": false
+        },
+        {
+          "rust": "TextMate",
+          "default": false
+        },
+        {
+          "rust": "Emacs",
+          "default": false
+        },
+        {
+          "rust": "Cursor",
+          "default": false
+        },
+        {
+          "rust": "None",
+          "default": false
+        }
+      ],
+      "rename_all": "",
+      "has_default": true
+    },
+    "SteppingGranularity": {
+      "members": [
+        {
+          "rust": "Statement",
+          "default": false
+        },
+        {
+          "rust": "Line",
+          "default": false
+        },
+        {
+          "rust": "Instruction",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": false
+    },
+    "DockPosition": {
+      "members": [
+        {
+          "rust": "Left",
+          "default": false
+        },
+        {
+          "rust": "Bottom",
+          "default": false
+        },
+        {
+          "rust": "Right",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": false
+    },
+    "GitPanelCommitEditor": {
+      "members": [
+        {
+          "rust": "Expanded",
+          "default": true
+        },
+        {
+          "rust": "Collapsed",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    },
+    "GitPanelClickBehavior": {
+      "members": [
+        {
+          "rust": "ProjectDiff",
+          "default": true
+        },
+        {
+          "rust": "FileDiff",
+          "default": false
+        },
+        {
+          "rust": "ViewFile",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    },
+    "GitPanelSortBy": {
+      "members": [
+        {
+          "rust": "Path",
+          "default": true
+        },
+        {
+          "rust": "Name",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    },
+    "GitPanelGroupBy": {
+      "members": [
+        {
+          "rust": "None",
+          "default": false
+        },
+        {
+          "rust": "Status",
+          "default": true
+        },
+        {
+          "rust": "Staging",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    },
+    "StatusStyle": {
+      "members": [
+        {
+          "rust": "Icon",
+          "default": true
+        },
+        {
+          "rust": "LabelColor",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    },
+    "IncludeIgnoredContent": {
+      "members": [
+        {
+          "rust": "All",
+          "default": false
+        },
+        {
+          "rust": "Indexed",
+          "default": false
+        },
+        {
+          "rust": "Smart",
+          "default": true
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    },
+    "ModalWidthContent": {
+      "members": [
+        {
+          "rust": "Small",
+          "default": true
+        },
+        {
+          "rust": "Medium",
+          "default": false
+        },
+        {
+          "rust": "Large",
+          "default": false
+        },
+        {
+          "rust": "XLarge",
+          "default": false
+        },
+        {
+          "rust": "Full",
+          "default": false
+        }
+      ],
+      "rename_all": "lowercase",
+      "has_default": true
+    },
+    "ModeContent": {
+      "members": [
+        {
+          "rust": "Normal",
+          "default": true
+        },
+        {
+          "rust": "Insert",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    },
+    "UseSystemClipboard": {
+      "members": [
+        {
+          "rust": "Never",
+          "default": false
+        },
+        {
+          "rust": "Always",
+          "default": false
+        },
+        {
+          "rust": "OnYank",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": false
+    },
+    "VimInsertModeCursorShape": {
+      "members": [
+        {
+          "rust": "Inherit",
+          "default": false
+        },
+        {
+          "rust": "Bar",
+          "default": false
+        },
+        {
+          "rust": "Block",
+          "default": false
+        },
+        {
+          "rust": "Underline",
+          "default": false
+        },
+        {
+          "rust": "Hollow",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": false
+    },
+    "HourFormat": {
+      "members": [
+        {
+          "rust": "Hour12",
+          "default": true
+        },
+        {
+          "rust": "Hour24",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    },
+    "DockSide": {
+      "members": [
+        {
+          "rust": "Left",
+          "default": false
+        },
+        {
+          "rust": "Right",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": false
+    },
+    "ShowIndentGuides": {
+      "members": [
+        {
+          "rust": "Always",
+          "default": false
+        },
+        {
+          "rust": "Never",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": false
+    },
+    "LineIndicatorFormat": {
+      "members": [
+        {
+          "rust": "Short",
+          "default": false
+        },
+        {
+          "rust": "Long",
+          "default": true
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    },
+    "ImageFileSizeUnit": {
+      "members": [
+        {
+          "rust": "Binary",
+          "default": true
+        },
+        {
+          "rust": "Decimal",
+          "default": false
+        }
+      ],
+      "rename_all": "snake_case",
+      "has_default": true
+    }
+  }
+}

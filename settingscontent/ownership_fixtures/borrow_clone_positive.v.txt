@@ -1,0 +1,18 @@
+module main
+import settingscontent
+fn main() {
+	mut owner := settingscontent.boxed('recursive payload'.clone())
+	copy := owner.clone()
+	assert *owner.as_ref() == 'recursive payload'
+	payload := copy.into_value()
+	owner.drop()
+	assert payload == 'recursive payload'
+	mut first := settingscontent.shared_string('shared'.clone())
+	weak := first.weak()
+	mut second := first.clone()
+	assert first.strong_count() == 2
+	first.drop()
+	assert *second.as_ref() == 'shared'
+	second.drop()
+	assert weak.upgrade() == none
+}

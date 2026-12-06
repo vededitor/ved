@@ -1,0 +1,8 @@
+module main
+import settingscontent
+// expect-error: cannot return a reference to local storage `owner`
+fn escape() &string {
+	owner := settingscontent.boxed('owned payload'.clone())
+	return owner.as_ref()
+}
+fn main() { println(escape()) }

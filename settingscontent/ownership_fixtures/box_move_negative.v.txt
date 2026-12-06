@@ -1,0 +1,9 @@
+module main
+import settingscontent
+// expect-error: use of moved value: `original`
+fn main() {
+	original := settingscontent.boxed('recursive payload'.clone())
+	moved := original
+	println(moved.as_ref())
+	println(original.as_ref())
+}
