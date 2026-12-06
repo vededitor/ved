@@ -1,0 +1,8 @@
+module main
+import taskdebugformat
+fn main() {
+	attach := taskdebugformat.AttachRequest{process_id: u32(42)}
+	request := taskdebugformat.from_attach(attach)
+	println(attach.process_id) // expected: use of moved value: `attach`
+	_ = taskdebugformat.to_proto(&request)
+}

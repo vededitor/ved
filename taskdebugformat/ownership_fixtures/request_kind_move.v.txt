@@ -1,0 +1,8 @@
+module main
+import taskdebugformat
+fn main() {
+	request := taskdebugformat.Request{kind: .launch}
+	moved := request
+	println(request.str()) // expected: use of moved value: `request`
+	println(moved.str())
+}

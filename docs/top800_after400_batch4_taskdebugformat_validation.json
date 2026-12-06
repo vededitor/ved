@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f9a823f",
+    "launcher_version": "V 0.5.3 f9a823f",
+    "revision": "f9a823fc87d0aaeb822ae0cb6bbb0303c3b9b770",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f9a823f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b",
+    "ownership_executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch4.py": "c945883b45ad785cc4e310a12183f766d4f43545a48d7d8a2764510cab47accd",
+    "scripts/audit_top800_after400_batch4.py": "dd19bb23baa06675025d12abb63ee6d9bd09e120538c9fb612ec6fa8d4fb7a25",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/taskdebugformat_translation.json": "5532ff149bcea249932be7a5be71f643d25d6056028d0f61885cb43fc33ea37d"
+  },
+  "source_audit": {
+    "rank": 664,
+    "module": "taskdebugformat",
+    "source_path": "crates/task/src/debug_format.rs",
+    "source_blob": "72c12324c7350f58f721dd34c0225b34468a0ad2",
+    "production_functions": 11,
+    "production_comment_tokens": 42,
+    "passed": true
+  },
+  "module": {
+    "rank": 664,
+    "module": "taskdebugformat",
+    "source_path": "crates/task/src/debug_format.rs",
+    "source_blob": "72c12324c7350f58f721dd34c0225b34468a0ad2",
+    "production_functions": 11,
+    "production_comment_tokens": 42,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "taskdebugformat/requests_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "taskdebugformat/ownership_fixtures/request_kind_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch4/taskdebugformat_request_kind_move.v:6:10: error: use of moved value: `request`; move occurs because `request` has type `taskdebugformat.Request`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "taskdebugformat/ownership_fixtures/request_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch4/taskdebugformat_request_move.v:6:13: error: use of moved value: `launch.program`; move occurs because `launch.program` has type `string`, which does not implement `Copy`; value moved into function `taskdebugformat.from_launch`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "taskdebugformat/ownership_fixtures/scalar_attach_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch4/taskdebugformat_scalar_attach_move.v:6:10: error: use of moved value: `attach`; move occurs because `attach` has type `taskdebugformat.AttachRequest`, which does not implement `Copy`; value moved into function `taskdebugformat.from_attach`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "taskdebugformat/ownership_fixtures/scalar_tcp_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch4/taskdebugformat_scalar_tcp_move.v:6:10: error: use of moved value: `tcp`; move occurs because `tcp` has type `taskdebugformat.TcpArgumentsTemplate`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "taskdebugformat/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "taskdebugformat/ownership_fixtures/positive.v.txt": "c73ad0dcd7a1b397ee7b6186907bda8dde9d695c806f8c973ad3b4455d1e3fa7",
+    "taskdebugformat/ownership_fixtures/request_kind_move.v.txt": "70cb9eb411fd94e83e27850f710ca641675a3a50efdf7e5eeecfef8efc2cf167",
+    "taskdebugformat/ownership_fixtures/request_move.v.txt": "e8625551f0a15f4cb601c7bf23f1fd80f37512cf12b4876eebf771ddf9615f56",
+    "taskdebugformat/ownership_fixtures/scalar_attach_move.v.txt": "98270aa49b3984962b8bfa70f77a387ec800d2e913b5b80dd33597ea7c7f578b",
+    "taskdebugformat/ownership_fixtures/scalar_tcp_move.v.txt": "a88bfaeda34e3ef1f87ede87eaa6e0718acde32c9edba026cb7ac616b9f7ba02",
+    "taskdebugformat/requests.v": "4a206575c74f1ed648415459d308dc70efca54847a0983da85cfa1971aa89599",
+    "taskdebugformat/requests_test.v": "ce98970714f450e6f91b77480b77dbdc5dfa21c5ea47b9b50d7cb29652c26747",
+    "taskdebugformat/schema.v": "b00e814a6f8d098ef3a2e21914354f919c5c9183cbfc1f0b097497f2e5b20120",
+    "taskdebugformat/source_comments.v": "272e62f926560a790a0a566a1e8571a63b25c1aa5985908a7165ad2926c8601e"
+  }
+}

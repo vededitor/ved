@@ -66,7 +66,7 @@ pub:
 	character u32
 }
 
-pub struct Range[T] implements IClone {
+pub struct Range[T] implements Owned, IClone {
 pub:
 	start T
 	end T

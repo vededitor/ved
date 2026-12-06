@@ -1,0 +1,8 @@
+module main
+import taskdebugformat
+fn main() {
+	launch := taskdebugformat.LaunchRequest{program: 'app'.to_owned()}
+	request := taskdebugformat.from_launch(launch)
+    println(launch.program) // expected: use of moved value: `launch.program`
+	_ = taskdebugformat.to_proto(&request)
+}

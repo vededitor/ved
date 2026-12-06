@@ -70,7 +70,7 @@
     "tests": [
       {
         "file": "languagediagnostic/message_test.v",
-        "behavior_groups": 9,
+        "behavior_groups": 12,
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
@@ -87,6 +87,12 @@
         "fixture": "languagediagnostic/ownership_fixtures/message_move.v.txt",
         "line": 6,
         "diagnostic": "build/top800_after400_batch4/languagediagnostic_message_move.v:6:10: error: use of moved value: `message`; move occurs because `message` has type `languagediagnostic.DiagnosticMessage`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "languagediagnostic/ownership_fixtures/scalar_range_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch4/languagediagnostic_scalar_range_move.v:6:10: error: use of moved value: `range`; move occurs because `range` has type `languagediagnostic.Range[int]`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
         "passed": true
       }
     ],
@@ -111,15 +117,16 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 9
+    "behavior_groups": 12
   },
   "fingerprints": {
-    "languagediagnostic/message.v": "f2d1580838598d0957b74f0d0b917345037d672b32eca3f061c7625584e4bea3",
-    "languagediagnostic/message_test.v": "a8b9e17cca95eb8f728a127b64a111a1ff55641432c68941ffaeebb8c9a8f07c",
+    "languagediagnostic/message.v": "ff507b858a7955fa4d7ce0224255f89ef935cdad99263efa410957aa8133d345",
+    "languagediagnostic/message_test.v": "2f02197a338f56522102bc2737a817a3ae3f8b9c0d3b0d7eb97c5b94b43a5228",
     "languagediagnostic/ownership_fixtures/message_escape.v.txt": "5d34c17ca3d9de3e52aaf61ffc117980154fe681845631f1c862e7f0511dc1e0",
     "languagediagnostic/ownership_fixtures/message_move.v.txt": "a7ed5a562ae2d4e9d0de8bf0d944cacf7e77eb35000896a8ad39488165edeff9",
     "languagediagnostic/ownership_fixtures/positive.v.txt": "afa5365da69cfe91623c8b293e01896ac918bf6ea6c6e376f16ee647b3883c30",
-    "languagediagnostic/types.v": "4c4e30db811884a283d7e2359ee61e368dc919ddd9ca6ec261f5798b06e11d25",
-    "languagediagnostic/wire.v": "97b1906a44f804d884ebc0f920799614aeb4428fad44abb9f18f7bb51c17ac33"
+    "languagediagnostic/ownership_fixtures/scalar_range_move.v.txt": "cb83a0567b4fd6160840b1bb473df1bb6bf57d8ff12df8ad19bfc17b03a4f891",
+    "languagediagnostic/types.v": "1437a63775e97cf9973714fe8319dea13e0e9bb42bd94713372adaf93ce479ff",
+    "languagediagnostic/wire.v": "655041600510a0519380a36f22229c1c36695cead235df829ed1a4cd501be92e"
   }
 }

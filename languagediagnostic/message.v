@@ -153,8 +153,8 @@ struct WireMarkup {
 
 struct WireMessage {
 	message string @[required]
-	markdown ?string
-	lsp_markup ?WireMarkup
+	markdown ?string @[json_null]
+	lsp_markup ?WireMarkup @[json_null]
 }
 
 pub fn (message &DiagnosticMessage) serialize() string {

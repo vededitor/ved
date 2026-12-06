@@ -1,0 +1,8 @@
+module main
+import taskdebugformat
+fn main() {
+	request := taskdebugformat.from_launch(taskdebugformat.LaunchRequest{program: 'app'.to_owned()})
+	encoded := taskdebugformat.serialize_request(&request) or { panic(err) }
+	assert encoded.contains('app')
+	_ = taskdebugformat.to_proto(&request)
+}

@@ -1,0 +1,284 @@
+{
+  "module": "taskdebugformat",
+  "rank": 664,
+  "source_path": "crates/task/src/debug_format.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "72c12324c7350f58f721dd34c0225b34468a0ad2",
+  "production_ranges": [
+    [
+      1,
+      408
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "host",
+      "rust_owner": "impl TcpArgumentsTemplate",
+      "source_line": 31,
+      "file": "taskdebugformat/requests.v",
+      "symbols": [
+        "TcpArgumentsTemplate.host"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl TcpArgumentsTemplate",
+      "source_line": 37,
+      "file": "taskdebugformat/requests.v",
+      "symbols": [
+        "tcp_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl TcpArgumentsTemplate",
+      "source_line": 45,
+      "file": "taskdebugformat/requests.v",
+      "symbols": [
+        "TcpArgumentsTemplate.to_proto"
+      ]
+    },
+    {
+      "rust": "deserialize",
+      "rust_owner": "impl<'de> Deserialize<'de> for AttachRequest",
+      "source_line": 62,
+      "file": "taskdebugformat/requests.v",
+      "symbols": [
+        "deserialize_attach"
+      ]
+    },
+    {
+      "rust": "env_json",
+      "rust_owner": "impl LaunchRequest",
+      "source_line": 100,
+      "file": "taskdebugformat/requests.v",
+      "symbols": [
+        "LaunchRequest.env_json"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl DebugRequest",
+      "source_line": 121,
+      "file": "taskdebugformat/requests.v",
+      "symbols": [
+        "to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl DebugRequest",
+      "source_line": 152,
+      "file": "taskdebugformat/requests.v",
+      "symbols": [
+        "from_proto"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<LaunchRequest> for DebugRequest",
+      "source_line": 177,
+      "file": "taskdebugformat/requests.v",
+      "symbols": [
+        "from_launch"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<AttachRequest> for DebugRequest",
+      "source_line": 183,
+      "file": "taskdebugformat/requests.v",
+      "symbols": [
+        "from_attach"
+      ]
+    },
+    {
+      "rust": "deserialize",
+      "rust_owner": "impl<'de> Deserialize<'de> for BuildTaskDefinition",
+      "source_line": 201,
+      "file": "taskdebugformat/requests.v",
+      "symbols": [
+        "deserialize_build"
+      ]
+    },
+    {
+      "rust": "generate_json_schema",
+      "rust_owner": "impl DebugTaskFile",
+      "source_line": 290,
+      "file": "taskdebugformat/schema.v",
+      "symbols": [
+        "generate_json_schema"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 13,
+      "text": "/// Represents the host information of the debug adapter"
+    },
+    {
+      "source_line": 16,
+      "text": "/// The port that the debug adapter is listening on"
+    },
+    {
+      "source_line": 17,
+      "text": "///"
+    },
+    {
+      "source_line": 18,
+      "text": "/// Default: We will try to find an open port"
+    },
+    {
+      "source_line": 20,
+      "text": "/// The host that the debug adapter is listening too"
+    },
+    {
+      "source_line": 21,
+      "text": "///"
+    },
+    {
+      "source_line": 22,
+      "text": "/// Default: 127.0.0.1"
+    },
+    {
+      "source_line": 24,
+      "text": "/// The max amount of time in milliseconds to connect to a tcp DAP before returning an error"
+    },
+    {
+      "source_line": 25,
+      "text": "///"
+    },
+    {
+      "source_line": 26,
+      "text": "/// Default: 2000ms"
+    },
+    {
+      "source_line": 31,
+      "text": "/// Get the host or fallback to the default host"
+    },
+    {
+      "source_line": 54,
+      "text": "/// Represents the attach request information of the debug adapter"
+    },
+    {
+      "source_line": 57,
+      "text": "/// The processId to attach to, if left empty we will show a process picker"
+    },
+    {
+      "source_line": 73,
+      "text": "// Skip creating an AttachRequest if process_id is None"
+    },
+    {
+      "source_line": 84,
+      "text": "/// Represents the launch request information of the debug adapter"
+    },
+    {
+      "source_line": 87,
+      "text": "/// The program that you trying to debug"
+    },
+    {
+      "source_line": 89,
+      "text": "/// The current working directory of your project"
+    },
+    {
+      "source_line": 92,
+      "text": "/// Arguments to pass to a debuggee"
+    },
+    {
+      "source_line": 110,
+      "text": "/// Represents the type that will determine which request to call on the debug adapter"
+    },
+    {
+      "source_line": 114,
+      "text": "/// Call the `launch` request on the debug adapter"
+    },
+    {
+      "source_line": 116,
+      "text": "/// Call the `attach` request on the debug adapter"
+    },
+    {
+      "source_line": 247,
+      "text": "/// This struct represent a user created debug task from the new process modal"
+    },
+    {
+      "source_line": 251,
+      "text": "/// Name of the debug task"
+    },
+    {
+      "source_line": 253,
+      "text": "/// The debug adapter to use"
+    },
+    {
+      "source_line": 257,
+      "text": "/// Whether to tell the debug adapter to stop on entry"
+    },
+    {
+      "source_line": 262,
+      "text": "/// This struct represent a user created debug task"
+    },
+    {
+      "source_line": 267,
+      "text": "/// Name of the debug task"
+    },
+    {
+      "source_line": 269,
+      "text": "/// A task to run prior to spawning the debuggee."
+    },
+    {
+      "source_line": 272,
+      "text": "/// The main arguments to be sent to the debug adapter"
+    },
+    {
+      "source_line": 275,
+      "text": "/// Optional TCP connection information"
+    },
+    {
+      "source_line": 276,
+      "text": "///"
+    },
+    {
+      "source_line": 277,
+      "text": "/// If provided, this will be used to connect to the debug adapter instead of"
+    },
+    {
+      "source_line": 278,
+      "text": "/// spawning a new process. This is useful for connecting to a debug adapter"
+    },
+    {
+      "source_line": 279,
+      "text": "/// that is already running or is started by another process."
+    },
+    {
+      "source_line": 284,
+      "text": "/// A group of Debug Tasks defined in a JSON file."
+    },
+    {
+      "source_line": 366,
+      "text": "// TODO: Uncommenting this will cause json-language-server to provide warnings for"
+    },
+    {
+      "source_line": 367,
+      "text": "// unrecognized properties. It should be enabled if/when there's an adapter JSON"
+    },
+    {
+      "source_line": 368,
+      "text": "// schema that's comprehensive. In order to not get warnings for the other schemas,"
+    },
+    {
+      "source_line": 369,
+      "text": "// `additionalProperties` or `unevaluatedProperties` (to handle \"allOf\" etc style"
+    },
+    {
+      "source_line": 370,
+      "text": "// schema combinations) could be set to `true` for that schema."
+    },
+    {
+      "source_line": 371,
+      "text": "//"
+    },
+    {
+      "source_line": 372,
+      "text": "// \"unevaluatedProperties\": false,"
+    }
+  ]
+}

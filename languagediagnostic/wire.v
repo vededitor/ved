@@ -6,20 +6,20 @@ import json2
 // These are the LSP/serde boundary records. The fields of DiagnosticMessage
 // are flattened into the diagnostic, as required by the Rust serde attribute.
 struct WireDiagnostic {
-	source ?string
-	registration_id ?string
-	code ?NumberOrString
-	code_description ?string
+	source ?string @[json_null]
+	registration_id ?string @[json_null]
+	code ?NumberOrString @[json_null]
+	code_description ?string @[json_null]
 	severity int @[required]
 	message string @[required]
-	markdown ?string
-	lsp_markup ?WireMarkup
+	markdown ?string @[json_null]
+	lsp_markup ?WireMarkup @[json_null]
 	group_id u64 @[required]
 	is_primary bool @[required]
 	is_disk_based bool @[required]
 	is_unnecessary bool @[required]
 	source_kind string @[required]
-	data ?json2.Any
+	data ?json2.Any @[json_null]
 	underline bool @[required]
 }
 

@@ -1,6 +1,7 @@
 module languagediagnostic
 
 import sync.arc
+import json2
 
 fn test_plain_and_shared_clone() {
 	message := plain('hello'.to_owned())
@@ -96,4 +97,46 @@ fn test_diagnostic_json_is_flat_and_preserves_metadata() {
 	assert decoded.group_id == 7
 	assert decoded.source_kind == .pulled
 	assert decoded.underline
+}
+
+fn test_none_wire_fields_serialize_as_null_like_serde() {
+	message := plain('message')
+	encoded := message.serialize()
+	assert encoded.contains('"markdown":null')
+	assert encoded.contains('"lsp_markup":null')
+	diagnostic := default_diagnostic()
+	full := diagnostic.serialize() or { panic(err) }
+	assert full.contains('"source":null')
+	assert full.contains('"registration_id":null')
+	assert full.contains('"code":null')
+	assert full.contains('"code_description":null')
+	assert full.contains('"data":null')
+	assert full.contains('"group_id":0')
+	assert full.contains('"is_primary":false')
+}
+
+fn test_present_zero_empty_and_false_fields_are_not_null() {
+	diagnostic := Diagnostic{message: plain(''), source: '', registration_id: '', code: NumberOrString(0), code_description: '', data: json2.Any(false), underline: false}
+	encoded := diagnostic.serialize() or { panic(err) }
+	assert encoded.contains('"source":""')
+	assert encoded.contains('"registration_id":""')
+	assert encoded.contains('"code":0')
+	assert encoded.contains('"code_description":""')
+	assert encoded.contains('"data":false')
+	assert encoded.contains('"underline":false')
+	decoded := deserialize_diagnostic(&encoded) or { panic(err) }
+	assert decoded.source != none
+	assert decoded.data != none
+	assert !decoded.underline
+}
+
+fn test_server_data_round_trips_nested_owned_values() {
+	payload := json2.decode[json2.Any]('{"token":"kept","items":[1,"two",false]}') or { panic(err) }
+	diagnostic := Diagnostic{message: plain('data'), data: payload}
+	encoded := diagnostic.serialize() or { panic(err) }
+	decoded := deserialize_diagnostic(&encoded) or { panic(err) }
+	assert decoded.data != none
+	second := decoded.serialize() or { panic(err) }
+	assert second == encoded
+	assert (diagnostic.serialize() or { panic(err) }) == encoded
 }
