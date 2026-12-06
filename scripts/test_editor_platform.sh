@@ -8,6 +8,9 @@ if [[ ! -x "$v_compiler" ]]; then
 fi
 mkdir -p build/editor-platform build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
+if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
+    export TMPDIR="$PWD/build/tmp"
+fi
 "$v_compiler" -version
 "$v_compiler" -ownership -enable-globals -nocache -no-parallel -o build/editor-platform/probe examples/editor_platform_probe
 ./build/editor-platform/probe build/editor-platform/raster.png "$@"

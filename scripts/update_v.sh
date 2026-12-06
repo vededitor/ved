@@ -8,6 +8,9 @@ v_dir="$PWD/build/toolchain/v"
 v_repository=https://github.com/vlang/v.git
 mkdir -p build/toolchain build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
+if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
+    export TMPDIR="$PWD/build/tmp"
+fi
 
 if [[ -d "$v_dir/.git" ]]; then
     if [[ "$(git -C "$v_dir" remote get-url origin)" != "$v_repository" ]]; then

@@ -8,6 +8,9 @@ if [[ ! -x "$v_compiler" ]]; then
 fi
 mkdir -p build/editor-app-ownership build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
+if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
+    export TMPDIR="$PWD/build/tmp"
+fi
 V_COMPILER="$v_compiler" python3 - <<'PY'
 from pathlib import Path
 import hashlib

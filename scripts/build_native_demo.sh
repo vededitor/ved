@@ -15,6 +15,9 @@ project_dir="$repo_root/build/native-demo"
 stage_timeout="${NATIVE_BUILD_TIMEOUT:-900s}"
 mkdir -p "$project_dir" "$repo_root/build/tmp"
 export TMPDIR="${TMPDIR:-$repo_root/build/tmp}"
+if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
+    export TMPDIR="$repo_root/build/tmp"
+fi
 
 # Export the complete C program with ownership checking enabled, then allow V
 # to exit before starting the C compiler. This avoids overlapping their memory

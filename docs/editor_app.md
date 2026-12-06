@@ -27,6 +27,8 @@ V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/build_editor.sh
 ```
 
 No compiler patches, historical pins, or disabled ownership checks are used.
+Build scripts retain a usable `TMPDIR`; a missing or inaccessible temporary
+directory falls back to `build/tmp` inside the repository.
 The independent [combined demonstration build](native_demo_build.md) runs the
 complete root executable with separate V and C compilation stages.
 
@@ -158,12 +160,18 @@ For a reproducible image without an X server:
 ./build/zed-editor --render build/editor.png path/to/file.txt
 ```
 
-Validation on 2026-12-06 used **V 0.5.3 a35accb**, full source revision
-`a35accb759f533730a9bc88cec2f921c88437d80`. Native document and application
-regressions and headless rendering passed. The full application integration also
+Final validation on 2026-12-06 used **V 0.5.3 6b23024**, full source revision
+`6b2302493e5c193ebaa5a6b1bf17cf04dd4f2447`, after refreshing upstream again.
+All nine document tests, application regressions, ownership controls and
+headless rendering passed. The full application integration also
 passed AddressSanitizer and UndefinedBehaviorSanitizer with `-ownership -gc none`;
 leak scanning was disabled for process-wide native library caches. These results
 record the tested compiler and are not a version pin.
+
+The Windows placeholder contract also passed ownership checking, and the built
+CLI produced a real PNG from a file. The normal and sanitizer scripts passed
+with an intentionally nonexistent `TMPDIR`, exercising the build-directory
+fallback. Earlier validation on unmodified V `a35accb` passed as well.
 
 Live X11 execution is a separate CI gate. The local host could load the rendering
 libraries, but its packaged Xvfb could not initialize because its compiled XKB

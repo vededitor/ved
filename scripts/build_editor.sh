@@ -3,6 +3,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
+if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
+    export TMPDIR="$PWD/build/tmp"
+fi
 if [[ -z "${V_COMPILER:-}" ]]; then
     bash scripts/update_v.sh
     V_COMPILER="$PWD/build/toolchain/v/v"

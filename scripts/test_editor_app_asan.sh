@@ -8,6 +8,9 @@ if [[ ! -x "$v_compiler" ]]; then
 fi
 mkdir -p build/editor-ui build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
+if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
+    export TMPDIR="$PWD/build/tmp"
+fi
 # Pango/Fontconfig/GObject retain process-wide caches. This gate checks invalid
 # accesses and undefined behavior; it does not claim a process-wide leak audit.
 export ASAN_OPTIONS="${ASAN_OPTIONS:-detect_leaks=0:halt_on_error=1}"

@@ -8,6 +8,9 @@ if [[ ! -x "$v_compiler" ]]; then
 fi
 mkdir -p build/editor-ui build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
+if [[ ! -d "$TMPDIR" || ! -w "$TMPDIR" || ! -x "$TMPDIR" ]]; then
+    export TMPDIR="$PWD/build/tmp"
+fi
 "$v_compiler" -version
 V_COMPILER="$v_compiler" bash scripts/test_editor_app_ownership.sh
 "$v_compiler" -ownership -enable-globals -nocache -no-parallel -o build/editor-ui/document_tests editorapp/document_test.v

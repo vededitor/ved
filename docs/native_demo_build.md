@@ -66,3 +66,24 @@ This result proves that the combined console demonstration is a real linked
 and runnable executable. Its printed pending host requests still identify
 service adapters that the demonstration does not execute. It does not by
 itself validate a complete graphical editor or every native backend.
+
+## Recheck after the final upstream refresh
+
+The complete staged build and native smoke test also passed on unmodified
+**V 0.5.3 6b23024**, revision
+`6b2302493e5c193ebaa5a6b1bf17cf04dd4f2447`, on 2026-12-06:
+
+```sh
+TMPDIR="$PWD/build/tmp" V_COMPILER="$PWD/build/toolchain/v/v" \
+  bash scripts/build_native_demo.sh
+timeout 60s ./build/zed_acp_thread
+```
+
+Both commands exited 0. The current scripts also replace an inherited missing
+or inaccessible `TMPDIR` with the repository's existing `build/tmp` directory.
+This does not change the compiler or generated native build recipe.
+
+The separate [desktop editor suite](editor_app.md) passed on the same compiler,
+including native document and application tests, strict ownership controls,
+ASan/UBSan, actual headless rendering and CLI PNG output. Live X11 interaction
+remains a separate CI result.
