@@ -1,0 +1,16 @@
+module main
+import sidebarrecentprojects
+import sync.arc
+struct MemoryFs {}
+fn (_ &MemoryFs) native_name() string {return 'memory'}
+fn main() {
+ workspace:=arc.new(sidebarrecentprojects.Workspace{app_state:arc.new(sidebarrecentprojects.AppState{fs:arc.new(sidebarrecentprojects.Fs(MemoryFs{}))})})
+ delegate:=sidebarrecentprojects.new_delegate(workspace.downgrade(),[]arc.Arc[sidebarrecentprojects.GroupIdentity]{},arc.new(sidebarrecentprojects.FocusHandle{id:1}))
+ assert sidebarrecentprojects.name()=='sidebar recent projects' && delegate.match_count()==0
+ assert *delegate.placeholder_text().get()=='Search projects…'
+ footer:=delegate.render_footer()
+ assert footer.buttons.len==2 && footer.buttons[0].keybinding_focus[0].get().id==1
+ assert footer.buttons[1].keybinding_action.kind==.open_remote
+ drop_owned(delegate)
+ assert !(footer.buttons[0].binding.invoke(&sidebarrecentprojects.MissingHost{}) or {panic(err)})
+}

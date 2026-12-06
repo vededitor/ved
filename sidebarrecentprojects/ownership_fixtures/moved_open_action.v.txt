@@ -1,0 +1,8 @@
+module main
+import sidebarrecentprojects
+fn consume(_ sidebarrecentprojects.OpenAction) {}
+fn main() {
+ action:=sidebarrecentprojects.OpenAction{kind:.open_remote,create_new_window:false}
+ consume(action)
+ println(action.kind) // expected: use of moved value
+}

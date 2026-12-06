@@ -1,0 +1,6 @@
+module main
+import sidebarrecentprojects
+fn escaped(delegate sidebarrecentprojects.SidebarRecentProjectsDelegate) &[]sidebarrecentprojects.StringMatch {
+ return delegate.matches() // expected: cannot return a reference
+}
+fn main() {}

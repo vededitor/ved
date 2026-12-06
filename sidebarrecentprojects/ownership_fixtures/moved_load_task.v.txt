@@ -1,0 +1,7 @@
+module main
+import sidebarrecentprojects
+fn consumed(task sidebarrecentprojects.LoadTask) {
+ drop_owned(task)
+ task.run(&sidebarrecentprojects.MissingHost{}) or {} // expected: use of moved value
+}
+fn main() {}
