@@ -1,0 +1,212 @@
+{
+  "module": "tabstop",
+  "rank": 735,
+  "source_path": "crates/gpui/src/tab_stop.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "77427f3c32c0d6262481938078902fc5c042bac1",
+  "production_ranges": [
+    [
+      1,
+      183
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "focus_handle",
+      "rust_owner": "",
+      "source_line": 30,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopOperation.focus_handle"
+      ]
+    },
+    {
+      "rust": "cmp",
+      "rust_owner": "",
+      "source_line": 57,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopNode.cmp"
+      ]
+    },
+    {
+      "rust": "partial_cmp",
+      "rust_owner": "",
+      "source_line": 65,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopNode.partial_cmp"
+      ]
+    },
+    {
+      "rust": "insert",
+      "rust_owner": "",
+      "source_line": 71,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopMap.insert"
+      ]
+    },
+    {
+      "rust": "begin_group",
+      "rust_owner": "",
+      "source_line": 85,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopMap.begin_group"
+      ]
+    },
+    {
+      "rust": "end_group",
+      "rust_owner": "",
+      "source_line": 91,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopMap.end_group"
+      ]
+    },
+    {
+      "rust": "clear",
+      "rust_owner": "",
+      "source_line": 96,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopMap.clear"
+      ]
+    },
+    {
+      "rust": "next",
+      "rust_owner": "",
+      "source_line": 104,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopMap.next"
+      ]
+    },
+    {
+      "rust": "prev",
+      "rust_owner": "",
+      "source_line": 116,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopMap.prev"
+      ]
+    },
+    {
+      "rust": "ensure_sorted",
+      "rust_owner": "",
+      "source_line": 129,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopMap.ensure_sorted"
+      ]
+    },
+    {
+      "rust": "replay",
+      "rust_owner": "",
+      "source_line": 153,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopMap.replay"
+      ]
+    },
+    {
+      "rust": "paint_index",
+      "rust_owner": "",
+      "source_line": 163,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopMap.paint_index"
+      ]
+    },
+    {
+      "rust": "tab_stop_count",
+      "rust_owner": "",
+      "source_line": 167,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopMap.tab_stop_count"
+      ]
+    },
+    {
+      "rust": "focus_handle_for_order",
+      "rust_owner": "",
+      "source_line": 174,
+      "file": "tabstop/tabstop.v",
+      "symbols": [
+        "TabStopMap.focus_handle_for_order"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 7,
+      "text": "/// Represents a collection of focus handles using the tab-index APIs."
+    },
+    {
+      "source_line": 8,
+      "text": "///"
+    },
+    {
+      "source_line": 9,
+      "text": "/// Every focusable element is inserted on every frame, while the tab order is only needed"
+    },
+    {
+      "source_line": 10,
+      "text": "/// when the user moves focus with tab. So insertion just appends the node, and the nodes"
+    },
+    {
+      "source_line": 11,
+      "text": "/// are sorted in place the first time the order is needed after an insertion."
+    },
+    {
+      "source_line": 16,
+      "text": "/// Index into `nodes` of each focus handle's most recent insertion."
+    },
+    {
+      "source_line": 45,
+      "text": "/// Path to access the node in the tree"
+    },
+    {
+      "source_line": 46,
+      "text": "/// The final node in the list is a leaf node corresponding to an actual focus handle,"
+    },
+    {
+      "source_line": 47,
+      "text": "/// all other nodes are group nodes"
+    },
+    {
+      "source_line": 49,
+      "text": "/// index into the backing array of nodes. Corresponds to insertion order"
+    },
+    {
+      "source_line": 52,
+      "text": "/// Whether this node is a tab stop"
+    },
+    {
+      "source_line": 133,
+      "text": "// Nodes never compare equal, since their insertion indices differ, so an unstable"
+    },
+    {
+      "source_line": 134,
+      "text": "// sort gives the same order as a stable one without allocating a scratch buffer."
+    }
+  ],
+  "status": "completed",
+  "v_files": [
+    "tabstop/tabstop.v",
+    "tabstop/source_comments.v"
+  ],
+  "ownership_translation": "Shared FocusHandle clones retain sync.arc ownership; borrowed operation accessors use explicit apostrophe lifetimes; map history owns cloned handles and drops them on clear/scope exit; navigation returns a new owned clone.",
+  "external_adapters": [
+    "GPUI FocusHandle/FocusId: typed Arc-backed focus resource, with native focus registry release behavior attachable to FocusResource."
+  ],
+  "ownership_notes": [
+    "The private Rust focus_handle helper remains private and is used only for immediate reads or an owned clone. V9631b42 does not reject escape of a projected array-element optional reference; this helper is not exposed as a public borrowed API. Public navigation returns owned Arc-backed FocusHandle clones. Public resource borrow escape is tested against Arc.get."
+  ],
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch1_tabstop_validation.json",
+    "compiler_revision": "9631b42b5dff41be739e6666d33bdee515bc45b1"
+  }
+}

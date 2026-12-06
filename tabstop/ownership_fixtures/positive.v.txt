@@ -1,0 +1,11 @@
+module main
+import tabstop
+fn main() {
+	handle := tabstop.new_focus_handle(5, 2, true)
+	mut stops := tabstop.new_map()
+	stops.insert(&handle)
+	returned := stops.next(none) or { panic('missing focus') }
+	stops.clear()
+	assert returned.id == handle.id
+	assert handle.resource.strong_count() == 2
+}

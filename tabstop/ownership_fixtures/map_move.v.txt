@@ -1,0 +1,7 @@
+module main
+import tabstop
+fn main() {
+	stops := tabstop.new_map()
+	assert tabstop.consume_map(stops) == 0
+	println(stops.paint_index()) // expected: use of moved value
+}
