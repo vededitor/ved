@@ -1,0 +1,8 @@
+module main
+import compliancereport
+fn consume(report compliancereport.Report) { assert report.summary().pull_requests==0 }
+fn main() {
+ report:=compliancereport.new_report()
+ consume(report)
+ println(report.markdown()) // expected: use of moved value
+}

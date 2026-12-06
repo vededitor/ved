@@ -1,0 +1,7 @@
+module main
+import compliancereport
+fn main() {
+ report:=compliancereport.new_report()
+ assert report.summary().pull_requests==0
+ assert report.markdown().contains('No successful commits found.')
+}

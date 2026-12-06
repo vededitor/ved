@@ -135,7 +135,7 @@ def main():
         # process status. Such a run is not a successful ownership check.
         memory_diagnostic = re.search(
             r'double string\.free\(\) detected|ERROR: (?:AddressSanitizer|LeakSanitizer)'
-            r'|runtime error:', output)
+            r'|runtime error:|(?m:^.*: fn test_[^\n]*\n\s*assert )', output)
         if not reject and (result.returncode != 0 or memory_diagnostic):
             report['status'] = 'failed'
             report['failure'] = dict(label=label, command=command, exit_code=result.returncode,
