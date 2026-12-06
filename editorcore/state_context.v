@@ -179,7 +179,9 @@ pub fn (mut editor Editor) dismiss_menus_and_popups(is_user_requested bool, mut 
 		dismissed = true
 	}
 	if editor.hide_context_menu(mut window, mut cx) != none { dismissed = true }
-	if editor.state.mouse_context_menu != none {
+	// Query through the borrowed accessor before replacing the owning option.
+	// This keeps cleanup typed as ?StateMouseMenu instead of a narrowed payload.
+	if editor.has_mouse_context_menu() {
 		editor.state.mouse_context_menu = none
 		dismissed = true
 	}

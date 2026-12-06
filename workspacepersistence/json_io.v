@@ -444,15 +444,15 @@ pub fn read_serialized_multi_workspaces(session_workspaces []SessionWorkspace, m
 }
 
 fn flexes_json(values []f32) string {
-	mut array := []json2.Any{}
+	mut encoded_flexes := []json2.Any{}
 	for value in values {
 		if math.is_nan(f64(value)) || math.is_inf(f64(value), 0) {
-			array << json2.Null{}
+			encoded_flexes << json2.Null{}
 		} else {
-			array << f64(value)
+			encoded_flexes << f64(value)
 		}
 	}
-	return json2.encode(array)
+	return json2.encode(encoded_flexes)
 }
 
 fn decode_flexes(source string) ![]f32 {
