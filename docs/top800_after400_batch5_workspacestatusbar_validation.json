@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/workspacestatusbar_translation.json": "5e4798f918b6f1bcd999c21dcccf0bc4cd34cf034e90e4602095444766ee693c"
+  },
+  "source_audit": {
+    "rank": 745,
+    "module": "workspacestatusbar",
+    "source_path": "crates/workspace/src/status_bar.rs",
+    "source_blob": "3d95d1efe4435164de89abde4ad96c5aff2ba637",
+    "production_functions": 27,
+    "production_comment_tokens": 31,
+    "passed": true
+  },
+  "module": {
+    "rank": 745,
+    "module": "workspacestatusbar",
+    "source_path": "crates/workspace/src/status_bar.rs",
+    "source_blob": "3d95d1efe4435164de89abde4ad96c5aff2ba637",
+    "production_functions": 27,
+    "production_comment_tokens": 31,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "workspacestatusbar/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "workspacestatusbar/ownership_fixtures/borrow_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch5/workspacestatusbar_borrow_escape.v:5:9: error: cannot return a reference to local storage `view`",
+        "passed": true
+      },
+      {
+        "fixture": "workspacestatusbar/ownership_fixtures/moved_hide.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch5/workspacestatusbar_moved_hide.v:6:2: error: use of moved value: `hide`; move occurs because `hide` has type `workspacestatusbar.HideStatusItem`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "workspacestatusbar/ownership_fixtures/moved_sidebar_status.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/workspacestatusbar_moved_sidebar_status.v:7:10: error: use of moved value: `status`; move occurs because `status` has type `workspacestatusbar.SidebarStatus`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "workspacestatusbar/ownership_fixtures/positive_imported.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "workspacestatusbar/adapters.v": "1504879eee1a6d7be4c6663e0f7cfe7df661dd4bcbde7337614cc12de82628e4",
+    "workspacestatusbar/behavior_test.v": "ce7929b91d2a81d8ecc7634be8fd75efe72752dd6b89716bbb38305973a065da",
+    "workspacestatusbar/ownership_fixtures/borrow_escape.v.txt": "1b7ba467f4199045934f18013c5e10c873a16963e6cf279e38c79b69e2de5293",
+    "workspacestatusbar/ownership_fixtures/moved_hide.v.txt": "639da4ff961f90a04420be21dcc89679a58ce9247a8a23b7e18e32f9a19c6f4e",
+    "workspacestatusbar/ownership_fixtures/moved_sidebar_status.v.txt": "a08941401bc906c2fcfbb9871fa3edb027a6e9ce3337f7f557b8f84c0fa199b6",
+    "workspacestatusbar/ownership_fixtures/positive_imported.v.txt": "4920ecda8671e47047f35519f99f8f4b6c625163aa9761b982099e9d86edfeb8",
+    "workspacestatusbar/status_bar.v": "e1afa82c8cd5d7b14fe77b59f99591592cf90ae43263ada550afb07f5ce1d3d0"
+  }
+}

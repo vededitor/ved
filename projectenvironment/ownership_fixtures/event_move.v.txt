@@ -1,0 +1,8 @@
+module main
+import projectenvironment
+fn consume(event projectenvironment.ProjectEnvironmentEvent) { assert event.kind == .errors_updated }
+fn main() {
+	event := projectenvironment.ProjectEnvironmentEvent{}
+	consume(event)
+	println(event.kind) // expected: use of moved value: `event`
+}

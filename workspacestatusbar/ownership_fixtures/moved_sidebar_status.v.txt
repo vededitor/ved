@@ -1,0 +1,8 @@
+module main
+import workspacestatusbar
+fn consume(_ workspacestatusbar.SidebarStatus) {}
+fn main() {
+ status:=workspacestatusbar.SidebarStatus{show_toggle:true}
+ consume(status)
+ println(status.show_toggle) // expected: use of moved value
+}

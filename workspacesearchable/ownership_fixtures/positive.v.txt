@@ -1,0 +1,18 @@
+module main
+import workspacesearchable
+fn retained() workspacesearchable.MatchRef {
+	matches := workspacesearchable.new_matches(1, [workspacesearchable.Match{type_id: 1, payload: 'retained'.to_owned()}])
+	return matches.at(0)
+}
+fn main() {
+	value := retained()
+	assert value.get().payload == 'retained'
+	app := workspacesearchable.App{}
+	handle := workspacesearchable.new_handle(1, workspacesearchable.new_item(1, ''.to_owned(), workspacesearchable.ItemCallbacks{}))
+	alias := handle.boxed_clone()
+	assert alias.equals(&handle)
+	assert alias.supported_options(&app).selection
+	token := workspacesearchable.new_search_token(9)
+	token_copy := token
+	assert token.value() == token_copy.value()
+}

@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/workspacesearchable_translation.json": "6cb4797152455c08d5c25759aaaeb60b434f976240fd96b2daf2b084e99a7c97"
+  },
+  "source_audit": {
+    "rank": 750,
+    "module": "workspacesearchable",
+    "source_path": "crates/workspace/src/searchable.rs",
+    "source_blob": "8df9a146e08e292ce454be475ec660de9b16a98e",
+    "production_functions": 65,
+    "production_comment_tokens": 4,
+    "passed": true
+  },
+  "module": {
+    "rank": 750,
+    "module": "workspacesearchable",
+    "source_path": "crates/workspace/src/searchable.rs",
+    "source_blob": "8df9a146e08e292ce454be475ec660de9b16a98e",
+    "production_functions": 65,
+    "production_comment_tokens": 4,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "workspacesearchable/searchable_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "workspacesearchable/ownership_fixtures/event_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/workspacesearchable_event_move.v:7:10: error: use of moved value: `event`; move occurs because `event` has type `workspacesearchable.SearchEvent`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "workspacesearchable/ownership_fixtures/handle_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/workspacesearchable_handle_move.v:7:10: error: use of moved value: `handle`; move occurs because `handle` has type `workspacesearchable.SearchableItemHandle`, which does not implement `Copy`; value moved into function `workspacesearchable.view_from_owned`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "workspacesearchable/ownership_fixtures/match_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch5/workspacesearchable_match_escape.v:6:9: error: cannot return a reference to local storage `view`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "gpuisubscription": {
+        "gpuisubscription/behavior_test.v": "b254b25c94fd2228375c8a46fe40dff1d08483cc9cf47aa9347eff12167b088f",
+        "gpuisubscription/ownership_cleanup_test.v": "bf16cfbb08f595bff19d7e1fcf8a0cc3cf149b9c28507ed536a09168a96295fd",
+        "gpuisubscription/ownership_fixtures/activation_move.v.txt": "47ae8322fde46d3e6e9f392dde8c909e37fe279aff5be2e9785b92d326d72c5b",
+        "gpuisubscription/ownership_fixtures/callback_move.v.txt": "6814ddd67a493e5091e3d0e9abe5b31360f92ae9099970a1f93722dff783da34",
+        "gpuisubscription/ownership_fixtures/positive.v.txt": "46067dc965eee69daf1aea54ab1672f2b39f87d56c67520c79171728a66e154e",
+        "gpuisubscription/ownership_fixtures/removed_iterator_move.v.txt": "4dcd43724c3835dfb7dc588971be1303d405aa4a53476cbe7710d19a910feee1",
+        "gpuisubscription/ownership_fixtures/subscription_move.v.txt": "8db483297b6bf4ebc57fc0a07d65f8362868dbbd5834b4556630284e4199a716",
+        "gpuisubscription/subscription.v": "6bd10d22c37a27fcb5bdf934c7a042f7eef198e3c269b530627c35420d6b11f8"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "workspacesearchable/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "workspacesearchable/handle.v": "0c4a6f94eccf85e7899b59674295b57df64e2332745628a04c48a3ea2a373d9c",
+    "workspacesearchable/item.v": "6cd23ba4681b4229e6805346f824cdfb05303c565cb47bb8ef9859cc6c05475e",
+    "workspacesearchable/matches.v": "dbee96656cfd10029ba065f0025de7b4a2482c9189871c9fd5e88cc0158fa545",
+    "workspacesearchable/ownership_fixtures/event_move.v.txt": "c6b46cd660633736aac1f32f5009efc7c3502bec5e9eff929810652dcfc29a8f",
+    "workspacesearchable/ownership_fixtures/handle_move.v.txt": "1ffc73c7e6e45cd0fba77da9ed0b22e27e932d5d17e10ef425175feb1061a53f",
+    "workspacesearchable/ownership_fixtures/match_escape.v.txt": "fa5f8b978ef5719d5f987bc038ec6c24e97a74b7716e0f55473c0f241acbe1cc",
+    "workspacesearchable/ownership_fixtures/positive.v.txt": "c1d69e11afa64861f10cc91e717a99096481ed3be96fece50757c50e3e81c106",
+    "workspacesearchable/searchable_test.v": "9e1ccafa2e4f58c4816858135730d12333747b04270bff86859227bbe58f4ac4",
+    "workspacesearchable/source_comments.v": "411d6228896e6270cb571cec18e4f8fb3063ea2fd0094bd920d558f487a04b65",
+    "workspacesearchable/types.v": "681ba5a4b99a8bbbf21ba52cd3cccee45e709b31ada2736c279cf1d99c150975"
+  }
+}

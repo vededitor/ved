@@ -1,0 +1,211 @@
+{
+  "module": "projectenvironment",
+  "rank": 758,
+  "source_path": "crates/project/src/environment.rs",
+  "source_blob": "1880faaf35be04cc8dbd17fb3d4bd7aed3b1dcb0",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      428
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl ProjectEnvironment",
+      "source_line": 39,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "get_cli_environment",
+      "rust_owner": "impl ProjectEnvironment",
+      "source_line": 74,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "get_cli_environment"
+      ]
+    },
+    {
+      "rust": "buffer_environment",
+      "rust_owner": "impl ProjectEnvironment",
+      "source_line": 87,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "buffer_environment"
+      ]
+    },
+    {
+      "rust": "worktree_environment",
+      "rust_owner": "impl ProjectEnvironment",
+      "source_line": 109,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "worktree_environment"
+      ]
+    },
+    {
+      "rust": "directory_environment",
+      "rust_owner": "impl ProjectEnvironment",
+      "source_line": 146,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "directory_environment"
+      ]
+    },
+    {
+      "rust": "default_environment",
+      "rust_owner": "impl ProjectEnvironment",
+      "source_line": 175,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "default_environment"
+      ]
+    },
+    {
+      "rust": "local_directory_environment",
+      "rust_owner": "impl ProjectEnvironment",
+      "source_line": 196,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "local_directory_environment"
+      ]
+    },
+    {
+      "rust": "remote_directory_environment",
+      "rust_owner": "impl ProjectEnvironment",
+      "source_line": 257,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "remote_directory_environment"
+      ]
+    },
+    {
+      "rust": "peek_environment_error",
+      "rust_owner": "impl ProjectEnvironment",
+      "source_line": 289,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "peek_environment_error"
+      ]
+    },
+    {
+      "rust": "pop_environment_error",
+      "rust_owner": "impl ProjectEnvironment",
+      "source_line": 293,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "pop_environment_error"
+      ]
+    },
+    {
+      "rust": "set_origin_marker",
+      "rust_owner": "free",
+      "source_line": 298,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "set_origin_marker"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<EnvironmentOrigin> for String",
+      "source_line": 310,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "origin_to_string"
+      ]
+    },
+    {
+      "rust": "load_directory_shell_environment",
+      "rust_owner": "free",
+      "source_line": 318,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "load_directory_shell_environment"
+      ]
+    },
+    {
+      "rust": "load_direnv_environment",
+      "rust_owner": "free",
+      "source_line": 395,
+      "file": "projectenvironment/environment.v",
+      "symbols": [
+        "load_direnv_environment"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 74,
+      "text": "/// Returns the inherited CLI environment, if this project was opened from the Zed CLI."
+    },
+    {
+      "source_line": 175,
+      "text": "/// Returns the project environment using the default worktree path."
+    },
+    {
+      "source_line": 176,
+      "text": "/// This ensures that project-specific environment variables (e.g. from `.envrc`)"
+    },
+    {
+      "source_line": 177,
+      "text": "/// are loaded from the project directory rather than the home directory."
+    },
+    {
+      "source_line": 196,
+      "text": "/// Returns the project environment, if possible."
+    },
+    {
+      "source_line": 197,
+      "text": "/// If the project was opened from the CLI, then the inherited CLI environment is returned."
+    },
+    {
+      "source_line": 198,
+      "text": "/// If it wasn't opened from the CLI, and an absolute path is given, then a shell is spawned in"
+    },
+    {
+      "source_line": 199,
+      "text": "/// that directory, to get environment variables as if the user has `cd`'d there."
+    },
+    {
+      "source_line": 359,
+      "text": "// windows env vars are case-insensitive, so normalize the path var"
+    },
+    {
+      "source_line": 360,
+      "text": "// so we can just assume `PATH` in other places"
+    },
+    {
+      "source_line": 363,
+      "text": "// If the user selects `Direct` for direnv, it would set an environment"
+    },
+    {
+      "source_line": 364,
+      "text": "// variable that later uses to know that it should not run the hook."
+    },
+    {
+      "source_line": 365,
+      "text": "// We would include in `.envs` call so it is okay to run the hook"
+    },
+    {
+      "source_line": 366,
+      "text": "// even if direnv direct mode is enabled."
+    },
+    {
+      "source_line": 370,
+      "text": "// Note: direnv is not available on Windows, so we skip direnv processing"
+    },
+    {
+      "source_line": 371,
+      "text": "// and just return the shell environment"
+    },
+    {
+      "source_line": 423,
+      "text": "// direnv outputs nothing when it has no changes to apply to environment variables"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+module main
+import workspacestatusbar
+fn escaped(item workspacestatusbar.StatusItemViewHandle) &workspacestatusbar.StatusItemView {
+ view:=item.to_any()
+ return view.read() // expected: cannot return a reference
+}
+fn main() {}

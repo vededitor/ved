@@ -1,0 +1,7 @@
+module main
+import projectenvironment
+fn main() {
+	origin := projectenvironment.EnvironmentOrigin{kind: .cli}
+	assert projectenvironment.origin_to_string(origin) == 'cli'
+	println(origin.kind) // expected: use of moved value: `origin`
+}

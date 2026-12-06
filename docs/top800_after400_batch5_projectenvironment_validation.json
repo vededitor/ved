@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/projectenvironment_translation.json": "c8d6227c5a2f81e515d15ce58a2e6b7e38838828870188dcab06986a4e57c689"
+  },
+  "source_audit": {
+    "rank": 758,
+    "module": "projectenvironment",
+    "source_path": "crates/project/src/environment.rs",
+    "source_blob": "1880faaf35be04cc8dbd17fb3d4bd7aed3b1dcb0",
+    "production_functions": 14,
+    "production_comment_tokens": 17,
+    "passed": true
+  },
+  "module": {
+    "rank": 758,
+    "module": "projectenvironment",
+    "source_path": "crates/project/src/environment.rs",
+    "source_blob": "1880faaf35be04cc8dbd17fb3d4bd7aed3b1dcb0",
+    "production_functions": 14,
+    "production_comment_tokens": 17,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "projectenvironment/environment_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "projectenvironment/ownership_fixtures/event_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/projectenvironment_event_move.v:7:10: error: use of moved value: `event`; move occurs because `event` has type `projectenvironment.ProjectEnvironmentEvent`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "projectenvironment/ownership_fixtures/origin_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch5/projectenvironment_origin_move.v:6:10: error: use of moved value: `origin`; move occurs because `origin` has type `projectenvironment.EnvironmentOrigin`, which does not implement `Copy`; value moved into function `projectenvironment.origin_to_string`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "projectenvironment/ownership_fixtures/task_move.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch5/projectenvironment_task_move.v:10:10: error: use of moved value: `task`; move occurs because `task` has type `projectenvironment.EnvironmentTask`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "projectenvironment/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "projectenvironment/environment.v": "b8157c799221063a4cb0204133aefedef871a5de31e6f16e6b41b1a872b5df83",
+    "projectenvironment/environment_test.v": "54138015c9d234ff35f895f37feb53956ea339c4972f7a746bc9f1a09e1c799a",
+    "projectenvironment/ownership_fixtures/event_move.v.txt": "3dcecce9cc1946c3216f104375920259dda6e7b11a1f4faa3e01a434a25b3c96",
+    "projectenvironment/ownership_fixtures/origin_move.v.txt": "73d15b92e8eb7006466a87b4902a65275c98384460edac7bf8ab5d910a93df7d",
+    "projectenvironment/ownership_fixtures/positive.v.txt": "be805d3c312705b3b24f96be7c7bcaabe51398e0fbc966ebf144c293afcb3bb6",
+    "projectenvironment/ownership_fixtures/task_move.v.txt": "ce10dccba532a1b2f07eddfc5482f423005f33f82616b776e279d5d6ba9a8d06"
+  }
+}

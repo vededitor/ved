@@ -1,0 +1,14 @@
+module main
+import projectenvironment
+import sync.arc
+fn main() {
+	runtime := projectenvironment.new_runtime(projectenvironment.UnavailableRuntime{})
+	store := projectenvironment.new_worktree_store([]projectenvironment.Worktree{})
+	mut environment := projectenvironment.new({'A': 'B'}, store.downgrade(), none, false, runtime, projectenvironment.BuildOptions{})
+	defer { environment.drop() }
+	task := environment.local_directory_environment(&projectenvironment.Shell{}, '/project')
+	cloned := task.clone()
+	assert arc.ptr_eq(&task.owner, &cloned.owner)
+	assert task.run().values['ZED_ENVIRONMENT'] == 'cli'
+	assert cloned.run().values['A'] == 'B'
+}

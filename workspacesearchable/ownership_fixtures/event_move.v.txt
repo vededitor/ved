@@ -1,0 +1,8 @@
+module main
+import workspacesearchable
+fn consume(event workspacesearchable.SearchEvent) { assert event.kind == .matches_invalidated }
+fn main() {
+	event := workspacesearchable.SearchEvent{}
+	consume(event)
+	println(event.kind) // expected: use of moved value: `event`
+}

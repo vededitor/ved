@@ -1,0 +1,8 @@
+module main
+import workspacestatusbar
+fn consume(_ workspacestatusbar.HideStatusItem) {}
+fn moved(hide workspacestatusbar.HideStatusItem) {
+ consume(hide)
+ hide.clone() // expected: use of moved value
+}
+fn main() {}

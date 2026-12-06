@@ -1,0 +1,12 @@
+module main
+import workspacestatusbar
+import sync.arc
+fn main() {
+ owner:=arc.new(workspacestatusbar.MultiWorkspace{enabled:true,side:.right,has_notifications:true})
+ handles:=[owner.downgrade()]
+ status:=workspacestatusbar.query_sidebar(&handles)
+ assert status.show_toggle && !status.open && status.side==.right && status.has_notifications
+ drop_owned(owner)
+ expired:=workspacestatusbar.query_sidebar(&handles)
+ assert !expired.show_toggle && !expired.open
+}

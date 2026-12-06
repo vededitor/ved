@@ -1,0 +1,8 @@
+module main
+import workspacesearchable
+fn escape() &workspacesearchable.Match {
+	matches := workspacesearchable.new_matches(1, [workspacesearchable.Match{type_id: 1, payload: 'local'}])
+	view := matches.at(0)
+	return view.get() // expected: cannot return a reference to local storage `view`
+}
+fn main() { println(escape().payload) }

@@ -1,0 +1,11 @@
+module main
+import projectenvironment
+fn consume(task projectenvironment.EnvironmentTask) { mut owned := task; owned.drop() }
+fn main() {
+	runtime := projectenvironment.new_runtime(projectenvironment.UnavailableRuntime{})
+	store := projectenvironment.new_worktree_store([]projectenvironment.Worktree{})
+	mut environment := projectenvironment.new({'A': 'B'}, store.downgrade(), none, false, runtime, projectenvironment.BuildOptions{})
+	task := environment.local_directory_environment(&projectenvironment.Shell{}, '/project')
+	consume(task)
+	println(task.run().has_value) // expected: use of moved value: `task`
+}

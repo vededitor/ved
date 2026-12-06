@@ -1,0 +1,8 @@
+module main
+import workspacesearchable
+fn main() {
+	handle := workspacesearchable.new_handle(1, workspacesearchable.new_item(1, '', workspacesearchable.ItemCallbacks{}))
+	view := workspacesearchable.view_from_owned(handle)
+	assert view.item_id() == 1
+	println(handle.item_id()) // expected: use of moved value: `handle`
+}

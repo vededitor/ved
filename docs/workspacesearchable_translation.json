@@ -1,0 +1,618 @@
+{
+  "module": "workspacesearchable",
+  "rank": 750,
+  "source_path": "crates/workspace/src/searchable.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "8df9a146e08e292ce454be475ec660de9b16a98e",
+  "production_ranges": [
+    [
+      1,
+      572
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl SearchToken",
+      "source_line": 20,
+      "file": "workspacesearchable/types.v",
+      "symbols": [
+        "new_search_token"
+      ]
+    },
+    {
+      "rust": "value",
+      "rust_owner": "impl SearchToken",
+      "source_line": 24,
+      "file": "workspacesearchable/types.v",
+      "symbols": [
+        "SearchToken.value"
+      ]
+    },
+    {
+      "rust": "opposite",
+      "rust_owner": "impl Direction",
+      "source_line": 43,
+      "file": "workspacesearchable/types.v",
+      "symbols": [
+        "Direction.opposite"
+      ]
+    },
+    {
+      "rust": "supported_options",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 82,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.supported_options"
+      ]
+    },
+    {
+      "rust": "search_bar_visibility_changed",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 94,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.search_bar_visibility_changed"
+      ]
+    },
+    {
+      "rust": "has_filtered_search_ranges",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 102,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.has_filtered_search_ranges"
+      ]
+    },
+    {
+      "rust": "toggle_filtered_search_ranges",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 106,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.toggle_filtered_search_ranges"
+      ]
+    },
+    {
+      "rust": "get_matches",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 114,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.get_matches"
+      ]
+    },
+    {
+      "rust": "clear_matches",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 117,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.clear_matches"
+      ]
+    },
+    {
+      "rust": "update_matches",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 118,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.update_matches"
+      ]
+    },
+    {
+      "rust": "query_suggestion",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 126,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.query_suggestion"
+      ]
+    },
+    {
+      "rust": "activate_match",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 132,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.activate_match"
+      ]
+    },
+    {
+      "rust": "select_matches",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 140,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.select_matches"
+      ]
+    },
+    {
+      "rust": "replace",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 147,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.replace"
+      ]
+    },
+    {
+      "rust": "replace_all",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 155,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.replace_all"
+      ]
+    },
+    {
+      "rust": "match_index_for_direction",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 167,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.match_index_for_direction"
+      ]
+    },
+    {
+      "rust": "find_matches",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 189,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.find_matches"
+      ]
+    },
+    {
+      "rust": "find_matches_with_token",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 196,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.find_matches_with_token"
+      ]
+    },
+    {
+      "rust": "active_match_index",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 206,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.active_match_index"
+      ]
+    },
+    {
+      "rust": "set_select_search_options",
+      "rust_owner": "pub trait SearchableItem: Item + EventEmitter<SearchEvent>",
+      "source_line": 214,
+      "file": "workspacesearchable/item.v",
+      "symbols": [
+        "SearchableItem.set_select_search_options"
+      ]
+    },
+    {
+      "rust": "downgrade",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 219,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.downgrade"
+      ]
+    },
+    {
+      "rust": "boxed_clone",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 220,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.boxed_clone"
+      ]
+    },
+    {
+      "rust": "supported_options",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 221,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.supported_options"
+      ]
+    },
+    {
+      "rust": "subscribe_to_search_events",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 222,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.subscribe_to_search_events"
+      ]
+    },
+    {
+      "rust": "clear_matches",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 228,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.clear_matches"
+      ]
+    },
+    {
+      "rust": "update_matches",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 229,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.update_matches"
+      ]
+    },
+    {
+      "rust": "query_suggestion",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 237,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.query_suggestion"
+      ]
+    },
+    {
+      "rust": "activate_match",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 243,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.activate_match"
+      ]
+    },
+    {
+      "rust": "select_matches",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 251,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.select_matches"
+      ]
+    },
+    {
+      "rust": "replace",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 258,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.replace"
+      ]
+    },
+    {
+      "rust": "replace_all",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 266,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.replace_all"
+      ]
+    },
+    {
+      "rust": "match_index_for_direction",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 274,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.match_index_for_direction"
+      ]
+    },
+    {
+      "rust": "find_matches",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 284,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.find_matches"
+      ]
+    },
+    {
+      "rust": "find_matches_with_token",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 290,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.find_matches_with_token"
+      ]
+    },
+    {
+      "rust": "active_match_index",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 296,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.active_match_index"
+      ]
+    },
+    {
+      "rust": "search_bar_visibility_changed",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 304,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.search_bar_visibility_changed"
+      ]
+    },
+    {
+      "rust": "toggle_filtered_search_ranges",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 306,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.toggle_filtered_search_ranges"
+      ]
+    },
+    {
+      "rust": "set_select_search_options",
+      "rust_owner": "pub trait SearchableItemHandle: ItemHandle",
+      "source_line": 313,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.set_select_search_options"
+      ]
+    },
+    {
+      "rust": "downgrade",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 317,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.downgrade"
+      ]
+    },
+    {
+      "rust": "boxed_clone",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 321,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.boxed_clone"
+      ]
+    },
+    {
+      "rust": "supported_options",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 325,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.supported_options"
+      ]
+    },
+    {
+      "rust": "subscribe_to_search_events",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 329,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.subscribe_to_search_events"
+      ]
+    },
+    {
+      "rust": "clear_matches",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 340,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.clear_matches"
+      ]
+    },
+    {
+      "rust": "update_matches",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 343,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.update_matches"
+      ]
+    },
+    {
+      "rust": "query_suggestion",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 356,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.query_suggestion"
+      ]
+    },
+    {
+      "rust": "activate_match",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 366,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.activate_match"
+      ]
+    },
+    {
+      "rust": "select_matches",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 380,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.select_matches"
+      ]
+    },
+    {
+      "rust": "match_index_for_direction",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 393,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.match_index_for_direction"
+      ]
+    },
+    {
+      "rust": "find_matches",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 416,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.find_matches"
+      ]
+    },
+    {
+      "rust": "find_matches_with_token",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 435,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.find_matches_with_token"
+      ]
+    },
+    {
+      "rust": "active_match_index",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 456,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.active_match_index"
+      ]
+    },
+    {
+      "rust": "replace",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 470,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.replace"
+      ]
+    },
+    {
+      "rust": "replace_all",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 482,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.replace_all"
+      ]
+    },
+    {
+      "rust": "search_bar_visibility_changed",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 501,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.search_bar_visibility_changed"
+      ]
+    },
+    {
+      "rust": "toggle_filtered_search_ranges",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 507,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.toggle_filtered_search_ranges"
+      ]
+    },
+    {
+      "rust": "set_select_search_options",
+      "rust_owner": "impl<T: SearchableItem> SearchableItemHandle for Entity<T>",
+      "source_line": 517,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.set_select_search_options"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<Box<dyn SearchableItemHandle>> for AnyView",
+      "source_line": 525,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "view_from_owned"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<&Box<dyn SearchableItemHandle>> for AnyView",
+      "source_line": 531,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "view_from_borrowed"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for Box<dyn SearchableItemHandle>",
+      "source_line": 537,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "SearchableItemHandle.equals"
+      ]
+    },
+    {
+      "rust": "upgrade",
+      "rust_owner": "pub trait WeakSearchableItemHandle: WeakItemHandle",
+      "source_line": 545,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "WeakSearchableItemHandle.upgrade"
+      ]
+    },
+    {
+      "rust": "into_any",
+      "rust_owner": "pub trait WeakSearchableItemHandle: WeakItemHandle",
+      "source_line": 547,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "WeakSearchableItemHandle.into_any"
+      ]
+    },
+    {
+      "rust": "upgrade",
+      "rust_owner": "impl<T: SearchableItem> WeakSearchableItemHandle for WeakEntity<T>",
+      "source_line": 551,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "WeakSearchableItemHandle.upgrade"
+      ]
+    },
+    {
+      "rust": "into_any",
+      "rust_owner": "impl<T: SearchableItem> WeakSearchableItemHandle for WeakEntity<T>",
+      "source_line": 555,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "WeakSearchableItemHandle.into_any"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for Box<dyn WeakSearchableItemHandle>",
+      "source_line": 561,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "WeakSearchableItemHandle.equals"
+      ]
+    },
+    {
+      "rust": "hash",
+      "rust_owner": "impl std::hash::Hash for Box<dyn WeakSearchableItemHandle>",
+      "source_line": 569,
+      "file": "workspacesearchable/handle.v",
+      "symbols": [
+        "WeakSearchableItemHandle.hash"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 56,
+      "text": "/// Specifies whether the  supports search & replace."
+    },
+    {
+      "source_line": 63,
+      "text": "// Whether to always select the current selection (even if empty)"
+    },
+    {
+      "source_line": 64,
+      "text": "// or to use the default (restoring the previous search ranges if some,"
+    },
+    {
+      "source_line": 65,
+      "text": "// otherwise using the whole file)."
+    }
+  ]
+}
