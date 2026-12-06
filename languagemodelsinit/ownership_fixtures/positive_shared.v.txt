@@ -1,0 +1,15 @@
+module main
+import languagemodelsinit
+import sync.arc
+fn main() {
+	settings := languagemodelsinit.Settings{disable_ai: true, openai_compatible: ['custom'.to_owned()]}
+	assert languagemodelsinit.ai_disabled(&settings)
+	assert settings.openai_compatible[0] == 'custom'
+	client := arc.new(languagemodelsinit.Client{
+		http: arc.new(languagemodelsinit.HttpClient{identity: 1})
+		credentials: arc.new(languagemodelsinit.CredentialsProvider{identity: 2})
+	})
+	copy := client.clone()
+	assert arc.ptr_eq(&client, &copy)
+	assert client.strong_count() == 2
+}

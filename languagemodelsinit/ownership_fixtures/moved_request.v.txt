@@ -1,0 +1,8 @@
+module main
+import languagemodelsinit
+fn consume(value languagemodelsinit.ProviderRequest) int { return value.id.len }
+fn main() {
+	request := languagemodelsinit.ProviderRequest{kind: .openai_compatible, id: 'custom'.to_owned()}
+	assert consume(request) == 6
+	println(request.id) // expected: use of moved value: `request.id`
+}
