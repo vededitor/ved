@@ -1,0 +1,11 @@
+module main
+import predictionregistry as p
+import sync.arc
+fn main() {
+ mut store := p.Store{}
+ settings := p.Settings{}
+ registry := p.initialize(arc.new(p.Client{}), arc.new(p.UserStore{}), &settings, p.unavailable_inference, mut store)
+ other := registry
+ println(other)
+ println(registry) // expected: use of moved value
+}

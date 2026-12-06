@@ -1,0 +1,9 @@
+module main
+import settingsprofileselector as p
+fn main() {
+ mut store := p.SettingsStore{configured:['work']}
+ mut selector := p.new_selector(&store, 1)
+ task := selector.delegate.update_matches(''.to_owned())
+ assert task.run(mut selector.delegate, mut store, p.unavailable_matcher)!
+ assert selector.delegate.match_count() == 2
+}

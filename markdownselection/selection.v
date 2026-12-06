@@ -2,6 +2,8 @@
 // Translated from Zed crates/markdown/src/selection.rs at 1ee5d079e0c70319134f3579db345be210b808bb.
 module markdownselection
 
+import sync.arc
+
 pub struct Range {
 pub:
 	start int
@@ -48,30 +50,43 @@ mut:
 	content ?Range
 }
 
-// A text owner gives the current ownership checker a concrete destruction
-// boundary for borrowed delimiter views. The returned view borrows this owner.
+// Delimiter views retain immutable storage. This conservatively extends the
+// Rust borrow lifetime without exposing a raw reference that the current V
+// compiler does not track across an active-owner move.
 pub struct Source implements Drop {
-	text string
+	storage arc.Arc[string]
+}
+
+pub struct DelimiterView implements Drop {
+	storage arc.Arc[string]
+	start   int
+	end     int
 }
 
 pub fn new_source(text string) Source {
-	return Source{ text: text }
+	return Source{ storage: arc.new(text) }
 }
 
-fn (mut source Source) drop() {}
+fn (mut source Source) drop() { source.storage.drop() }
 
-pub fn (source &'a Source) opening['a](span InlineSpan) &'a string {
-	if valid_range(&source.text, Range{span.range.start, span.content.start}) {
-		return &source.text[span.range.start..span.content.start]
-	}
-	return &source.text[0..0]
+fn (mut view DelimiterView) drop() { view.storage.drop() }
+
+pub fn (view &DelimiterView) text() string {
+	return view.storage.get()[view.start..view.end]
 }
 
-pub fn (source &'a Source) closing['a](span InlineSpan) &'a string {
-	if valid_range(&source.text, Range{span.content.end, span.range.end}) {
-		return &source.text[span.content.end..span.range.end]
+pub fn (source &Source) opening(span InlineSpan) DelimiterView {
+	if valid_range(source.storage.get(), Range{span.range.start, span.content.start}) {
+		return DelimiterView{source.storage.clone(), span.range.start, span.content.start}
 	}
-	return &source.text[0..0]
+	return DelimiterView{source.storage.clone(), 0, 0}
+}
+
+pub fn (source &Source) closing(span InlineSpan) DelimiterView {
+	if valid_range(source.storage.get(), Range{span.content.end, span.range.end}) {
+		return DelimiterView{source.storage.clone(), span.content.end, span.range.end}
+	}
+	return DelimiterView{source.storage.clone(), 0, 0}
 }
 
 fn char_boundary(source &string, index int) bool {
@@ -270,9 +285,15 @@ pub fn rebalance_delimiters(source &string, spans &[]InlineSpan, selection Range
 	closed.sort_with_compare(nesting_order)
 	owner := new_source(source.clone())
 	mut result := ''.to_owned()
-	for span in opened { result += *owner.opening(span) }
+	for span in opened {
+		view := owner.opening(span)
+		result += view.text()
+	}
 	result += (*source)[selection.start..selection.end]
-	for i := closed.len - 1; i >= 0; i-- { result += *owner.closing(closed[i]) }
+	for i := closed.len - 1; i >= 0; i-- {
+		view := owner.closing(closed[i])
+		result += view.text()
+	}
 	return result
 }
 

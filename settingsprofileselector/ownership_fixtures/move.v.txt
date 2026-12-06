@@ -1,0 +1,10 @@
+module main
+import settingsprofileselector as p
+fn main() {
+ store := p.SettingsStore{}
+ selector := p.new_selector(&store, 1)
+ task := selector.delegate.update_matches('work'.to_owned())
+ other := task
+ println(other)
+ println(task) // expected: use of moved value
+}

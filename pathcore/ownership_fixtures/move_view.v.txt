@@ -1,0 +1,9 @@
+module main
+import pathcore
+fn consume(view pathcore.PathView) {}
+fn main() {
+ path := pathcore.new_path('/dir/file.txt'.to_owned())
+ view := path.file_name(.unix) or { panic('name') }
+ consume(view)
+ println(view.text()) // expected: use of moved value
+}

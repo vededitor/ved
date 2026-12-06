@@ -1,0 +1,9 @@
+module main
+import cursorexcerpt
+fn main() {
+ snapshot := cursorexcerpt.new_snapshot('borrowed'.to_owned(), []cursorexcerpt.SyntaxNode{})
+ borrowed := &snapshot
+ moved := snapshot // expected: cannot move `snapshot` because it is borrowed
+ println(borrowed.max_row())
+ println(moved.max_row())
+}

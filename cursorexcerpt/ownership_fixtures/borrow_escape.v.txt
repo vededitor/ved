@@ -1,7 +1,0 @@
-module main
-import cursorexcerpt
-fn leak() &string {
- snapshot := cursorexcerpt.new_snapshot('borrowed'.to_owned(), []cursorexcerpt.SyntaxNode{})
- return snapshot.text_view() // expected: cannot return a reference to local storage
-}
-fn main() { println(leak()) }

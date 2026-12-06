@@ -1,0 +1,9 @@
+module main
+import proxyhandshake
+fn consume(spec proxyhandshake.ProxySpec) {}
+fn main() {
+ url := proxyhandshake.Url{scheme: 'http', host: 'proxy'}
+ spec := proxyhandshake.parse(&url) or { panic(err) }
+ consume(spec)
+ println(spec.tls()) // expected: use of moved value: `spec`
+}

@@ -39,7 +39,7 @@ fn test_utf8_and_invalid_ranges() {
 	assert snap_to_char_boundaries(&s, Range{20, 30}) == none
 	bad := InlineSpan{ range: Range{1, 2}, content: Range{2, 2} }
 	owner := new_source(s.clone())
-	assert *owner.opening(bad) == ''
+	assert owner.opening(bad).text() == ''
 }
 
 fn test_root_boundary_lookup_and_fallback() {
@@ -50,4 +50,21 @@ fn test_root_boundary_lookup_and_fallback() {
 	assert b == Range{2, 3}
 	assert root_block_index(&starts, -1) == 0
 	assert root_block_events(&events, &starts, 99) == Range{0, 3}
+}
+
+fn consume_source(source Source) {}
+
+fn consume_view(view DelimiterView) {}
+
+fn test_delimiter_view_retains_and_releases_source_storage() {
+	owner := new_source('**word**'.to_owned())
+	weak := owner.storage.downgrade()
+	span := InlineSpan{ range: Range{0, 8}, content: Range{2, 6} }
+	view := owner.opening(span)
+	assert owner.storage.strong_count() == 2
+	consume_source(owner)
+	assert view.text() == '**'
+	if strong := weak.upgrade() { assert strong.strong_count() == 2 } else { assert false }
+	consume_view(view)
+	assert weak.upgrade() == none
 }

@@ -1,0 +1,9 @@
+module main
+import projectbookmarks as p
+import sync.arc
+fn main() {
+ workspace := arc.new(p.WorkspaceToken{1})
+ delegate := p.new_delegate(workspace.downgrade(), arc.new(p.ProjectToken{1}), p.unavailable_loader)
+ assert delegate.match_count() == 0
+ assert delegate.placeholder_text() == 'Search for a bookmark...'
+}

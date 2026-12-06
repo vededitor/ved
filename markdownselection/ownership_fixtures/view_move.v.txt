@@ -1,0 +1,10 @@
+module main
+import markdownselection
+fn consume(view markdownselection.DelimiterView) {}
+fn main() {
+ source := markdownselection.new_source('**word**'.to_owned())
+ span := markdownselection.InlineSpan{range:markdownselection.Range{0,8},content:markdownselection.Range{2,6}}
+ view := source.opening(span)
+ consume(view)
+ println(view.text()) // expected: use of moved value
+}

@@ -1,0 +1,421 @@
+{
+  "module": "proxyhandshake",
+  "rank": 759,
+  "source_path": "crates/proxy_handshake/src/proxy_handshake.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "b124e158e9ffb1c19fe9f2c6e91082d2badaf009",
+  "production_ranges": [
+    [
+      1,
+      285
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for Credentials",
+      "source_line": 85,
+      "file": "proxyhandshake/proxy_handshake.v",
+      "symbols": [
+        "Credentials.str"
+      ]
+    },
+    {
+      "rust": "parse",
+      "rust_owner": "impl ProxySpec",
+      "source_line": 166,
+      "file": "proxyhandshake/proxy_handshake.v",
+      "symbols": [
+        "parse"
+      ]
+    },
+    {
+      "rust": "remote_dns",
+      "rust_owner": "impl ProxySpec",
+      "source_line": 210,
+      "file": "proxyhandshake/proxy_handshake.v",
+      "symbols": [
+        "ProxySpec.remote_dns"
+      ]
+    },
+    {
+      "rust": "tls",
+      "rust_owner": "impl ProxySpec",
+      "source_line": 221,
+      "file": "proxyhandshake/proxy_handshake.v",
+      "symbols": [
+        "ProxySpec.tls"
+      ]
+    },
+    {
+      "rust": "decode_userinfo",
+      "rust_owner": "free",
+      "source_line": 228,
+      "file": "proxyhandshake/proxy_handshake.v",
+      "symbols": [
+        "decode_userinfo"
+      ]
+    },
+    {
+      "rust": "no_proxy_matches",
+      "rust_owner": "free",
+      "source_line": 238,
+      "file": "proxyhandshake/proxy_handshake.v",
+      "symbols": [
+        "no_proxy_matches"
+      ]
+    },
+    {
+      "rust": "socks5_refusal_message",
+      "rust_owner": "free",
+      "source_line": 270,
+      "file": "proxyhandshake/proxy_handshake.v",
+      "symbols": [
+        "socks5_refusal_message"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Sans-IO client handshakes for HTTP CONNECT and SOCKS proxies."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Speaks the client side of the protocols needed to tunnel a TCP connection"
+    },
+    {
+      "source_line": 4,
+      "text": "//! through a proxy \u2014 HTTP CONNECT (RFC 9110 \u00a79.3.6), SOCKS4/4a, and SOCKS5"
+    },
+    {
+      "source_line": 5,
+      "text": "//! (RFC 1928, with RFC 1929 username/password authentication) \u2014 as a pure"
+    },
+    {
+      "source_line": 6,
+      "text": "//! state machine that never touches a socket. Callers own all I/O: resolving"
+    },
+    {
+      "source_line": 7,
+      "text": "//! and connecting to the proxy, wrapping the connection in TLS when the proxy"
+    },
+    {
+      "source_line": 8,
+      "text": "//! requires it, and pumping bytes between the [`Handshake`] and their"
+    },
+    {
+      "source_line": 9,
+      "text": "//! transport. The `futures-io` and `tokio` features add ready-made drivers"
+    },
+    {
+      "source_line": 10,
+      "text": "//! for the corresponding I/O traits."
+    },
+    {
+      "source_line": 11,
+      "text": "//!"
+    },
+    {
+      "source_line": 12,
+      "text": "//! ```"
+    },
+    {
+      "source_line": 13,
+      "text": "//! use proxy_handshake::{Handshake, ProxySpec, Step, Target, Url};"
+    },
+    {
+      "source_line": 14,
+      "text": "//!"
+    },
+    {
+      "source_line": 15,
+      "text": "//! let url: Url = \"http://localhost:8888\".parse().unwrap();"
+    },
+    {
+      "source_line": 16,
+      "text": "//! let spec = ProxySpec::parse(&url).unwrap();"
+    },
+    {
+      "source_line": 17,
+      "text": "//! let target = Target::Domain(\"example.com\".into(), 443);"
+    },
+    {
+      "source_line": 18,
+      "text": "//! let mut handshake = Handshake::new(&spec, &target).unwrap();"
+    },
+    {
+      "source_line": 19,
+      "text": "//!"
+    },
+    {
+      "source_line": 20,
+      "text": "//! // The sans-IO loop: write `Send` bytes to the proxy, feed bytes the proxy"
+    },
+    {
+      "source_line": 21,
+      "text": "//! // sent back through `advance`, and start using the stream for the"
+    },
+    {
+      "source_line": 22,
+      "text": "//! // tunneled protocol once `Done` is returned."
+    },
+    {
+      "source_line": 23,
+      "text": "//! let Ok(Step::Send(connect_request)) = handshake.advance(&[]) else {"
+    },
+    {
+      "source_line": 24,
+      "text": "//!     unreachable!()"
+    },
+    {
+      "source_line": 25,
+      "text": "//! };"
+    },
+    {
+      "source_line": 26,
+      "text": "//! assert!(connect_request.starts_with(b\"CONNECT example.com:443 HTTP/1.1\\r\\n\"));"
+    },
+    {
+      "source_line": 27,
+      "text": "//! ```"
+    },
+    {
+      "source_line": 41,
+      "text": "/// How to reach and authenticate with a proxy: the validated interpretation"
+    },
+    {
+      "source_line": 42,
+      "text": "/// of a proxy [`Url`]."
+    },
+    {
+      "source_line": 43,
+      "text": "///"
+    },
+    {
+      "source_line": 44,
+      "text": "/// A raw [`Url`] can hold any scheme, leaves default ports implicit, and"
+    },
+    {
+      "source_line": 45,
+      "text": "/// carries credentials percent-encoded. Parsing into a `ProxySpec` settles"
+    },
+    {
+      "source_line": 46,
+      "text": "/// all of that once \u2014 unsupported schemes are rejected, scheme-specific"
+    },
+    {
+      "source_line": 47,
+      "text": "/// default ports are applied, and credentials are decoded \u2014 so the handshake"
+    },
+    {
+      "source_line": 48,
+      "text": "/// and its callers never re-derive them."
+    },
+    {
+      "source_line": 52,
+      "text": "/// The proxy's host: a domain name or an IP address literal (without"
+    },
+    {
+      "source_line": 53,
+      "text": "/// brackets for IPv6)."
+    },
+    {
+      "source_line": 59,
+      "text": "/// The protocol the proxy speaks, taken from the proxy URL's scheme."
+    },
+    {
+      "source_line": 62,
+      "text": "/// An HTTP CONNECT proxy (`http://` or `https://`). `tls` is whether the"
+    },
+    {
+      "source_line": 63,
+      "text": "/// connection *to the proxy itself* is wrapped in TLS (an `https://`"
+    },
+    {
+      "source_line": 64,
+      "text": "/// proxy URL); it is independent of any TLS the tunneled protocol layers"
+    },
+    {
+      "source_line": 65,
+      "text": "/// inside the tunnel."
+    },
+    {
+      "source_line": 67,
+      "text": "/// A SOCKS4 proxy (`socks4://` or `socks4a://`)."
+    },
+    {
+      "source_line": 69,
+      "text": "/// A SOCKS5 proxy (`socks5://` or `socks5h://`)."
+    },
+    {
+      "source_line": 73,
+      "text": "/// Proxy credentials, percent-decoded from the URL's userinfo component."
+    },
+    {
+      "source_line": 80,
+      "text": "/// Redacts both fields so credentials can't leak through debug formatting of"
+    },
+    {
+      "source_line": 81,
+      "text": "/// any containing type. Implemented manually (rather than leaving `Debug`"
+    },
+    {
+      "source_line": 82,
+      "text": "/// underived) so a future `#[derive(Debug)]` on this struct is a conscious"
+    },
+    {
+      "source_line": 83,
+      "text": "/// choice instead of an accident."
+    },
+    {
+      "source_line": 93,
+      "text": "/// The destination to tunnel to."
+    },
+    {
+      "source_line": 96,
+      "text": "/// An unresolved host name and port: DNS resolution is delegated to the"
+    },
+    {
+      "source_line": 97,
+      "text": "/// proxy. With SOCKS4 proxies this is encoded using the SOCKS4a"
+    },
+    {
+      "source_line": 98,
+      "text": "/// extension, which not every SOCKS4 proxy supports."
+    },
+    {
+      "source_line": 99,
+      "text": "///"
+    },
+    {
+      "source_line": 100,
+      "text": "/// The host must be a name, not arbitrary text: strings containing ASCII"
+    },
+    {
+      "source_line": 101,
+      "text": "/// control bytes are rejected by [`Handshake::new`], since they could"
+    },
+    {
+      "source_line": 102,
+      "text": "/// otherwise forge protocol structure in the messages the host is"
+    },
+    {
+      "source_line": 103,
+      "text": "/// embedded in."
+    },
+    {
+      "source_line": 105,
+      "text": "/// An already-resolved socket address. Use this when"
+    },
+    {
+      "source_line": 106,
+      "text": "/// [`ProxySpec::remote_dns`] is false, resolving the host locally first."
+    },
+    {
+      "source_line": 110,
+      "text": "/// The size cap on an HTTP CONNECT response head; a proxy that sends more"
+    },
+    {
+      "source_line": 111,
+      "text": "/// than this before the blank line is misbehaving."
+    },
+    {
+      "source_line": 154,
+      "text": "/// Errors from a driver establishing a tunnel: either the proxy conversation"
+    },
+    {
+      "source_line": 155,
+      "text": "/// failed or the transport did."
+    },
+    {
+      "source_line": 166,
+      "text": "/// Parses a proxy URL with an `http`, `https`, `socks4`, `socks4a`,"
+    },
+    {
+      "source_line": 167,
+      "text": "/// `socks5`, or `socks5h` scheme. Missing ports default by scheme (80,"
+    },
+    {
+      "source_line": 168,
+      "text": "/// 443, or 1080). Credentials in the userinfo component are"
+    },
+    {
+      "source_line": 169,
+      "text": "/// percent-decoded, per RFC 3986 \u00a73.2.1."
+    },
+    {
+      "source_line": 210,
+      "text": "/// Whether the target should be handed to the proxy as a host name"
+    },
+    {
+      "source_line": 211,
+      "text": "/// ([`Target::Domain`]) instead of being resolved locally. True for HTTP"
+    },
+    {
+      "source_line": 212,
+      "text": "/// CONNECT and the `socks4a`/`socks5h` schemes, matching curl's scheme"
+    },
+    {
+      "source_line": 213,
+      "text": "/// semantics."
+    },
+    {
+      "source_line": 221,
+      "text": "/// Whether the connection to the proxy itself must be wrapped in TLS"
+    },
+    {
+      "source_line": 222,
+      "text": "/// before the handshake starts (an `https://` proxy URL)."
+    },
+    {
+      "source_line": 228,
+      "text": "/// Decodes one component (username or password) of a URL's userinfo, which"
+    },
+    {
+      "source_line": 229,
+      "text": "/// RFC 3986 \u00a73.2.1 defines as percent-encoded: the proxy must be sent the"
+    },
+    {
+      "source_line": 230,
+      "text": "/// decoded form."
+    },
+    {
+      "source_line": 238,
+      "text": "/// Matches `host` against a `NO_PROXY`-style exclusion list: comma-separated"
+    },
+    {
+      "source_line": 239,
+      "text": "/// entries that are `*`, an exact host, or a domain suffix (bare, with a"
+    },
+    {
+      "source_line": 240,
+      "text": "/// leading dot, or with a leading `*.`). Entries may carry a `:port`, which"
+    },
+    {
+      "source_line": 241,
+      "text": "/// is ignored \u2014 exclusion is by host. CIDR ranges are not supported."
+    },
+    {
+      "source_line": 251,
+      "text": "// Bare IPv6 literals also contain colons, so only strip a port"
+    },
+    {
+      "source_line": 252,
+      "text": "// when there is exactly one colon and the suffix parses as one."
+    },
+    {
+      "source_line": 270,
+      "text": "/// Human-readable descriptions of the SOCKS5 reply field's error codes,"
+    },
+    {
+      "source_line": 271,
+      "text": "/// verbatim from RFC 1928 \u00a76."
+    }
+  ],
+  "ownership": "Owned URL and credential strings are copied from borrowed URL components. ProxySpec and Credentials implement IClone; by-value consumers move them. Parsing, DNS and TLS accessors borrow. Missing sibling handshake returns explicit unsupported error."
+}

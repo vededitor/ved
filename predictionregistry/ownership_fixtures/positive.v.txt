@@ -1,0 +1,10 @@
+module main
+import predictionregistry as p
+import sync.arc
+fn main() {
+ mut store := p.Store{}
+ settings := p.Settings{provider:.zed}
+ registry := p.initialize(arc.new(p.Client{}), arc.new(p.UserStore{}), &settings, p.unavailable_inference, mut store)
+ assert registry.editor_count() == 0
+ assert p.edit_prediction_provider_config_for_settings(&settings, p.unavailable_inference)?.name() == 'Zeta'
+}

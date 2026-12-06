@@ -70,7 +70,7 @@
     "tests": [
       {
         "file": "markdownselection/selection_test.v",
-        "behavior_groups": 5,
+        "behavior_groups": 6,
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
@@ -78,15 +78,15 @@
     ],
     "ownership_rejections": [
       {
-        "fixture": "markdownselection/ownership_fixtures/borrow_escape.v.txt",
-        "line": 6,
-        "diagnostic": "build/top800_after400_batch6/cursorexcerpt_markdownselection_proxyhandshake/markdownselection_borrow_escape.v:6:9: error: cannot return a reference to local storage `source`",
+        "fixture": "markdownselection/ownership_fixtures/move.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch6/markdownselection_proxyhandshake_sqlezconnection/markdownselection_move.v:10:10: error: use of moved value: `result`; move occurs because `result` has type `string`, which does not implement `Copy`; value moved to `other`; consider cloning the value",
         "passed": true
       },
       {
-        "fixture": "markdownselection/ownership_fixtures/move.v.txt",
-        "line": 10,
-        "diagnostic": "build/top800_after400_batch6/cursorexcerpt_markdownselection_proxyhandshake/markdownselection_move.v:10:10: error: use of moved value: `result`; move occurs because `result` has type `string`, which does not implement `Copy`; value moved to `other`; consider cloning the value",
+        "fixture": "markdownselection/ownership_fixtures/view_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch6/markdownselection_proxyhandshake_sqlezconnection/markdownselection_view_move.v:9:10: error: use of moved value: `view`; move occurs because `view` has type `markdownselection.DelimiterView`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
         "passed": true
       }
     ],
@@ -111,13 +111,13 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 5
+    "behavior_groups": 6
   },
   "fingerprints": {
-    "markdownselection/ownership_fixtures/borrow_escape.v.txt": "988c37c94ba686467e0f7f5318960c064428889a6732b0fb321586595e02f990",
     "markdownselection/ownership_fixtures/move.v.txt": "50bfc86f515e8b0e099f6d3050bdffea25635c29459b3b5f8a0c498fb2ad9b1e",
     "markdownselection/ownership_fixtures/positive.v.txt": "b5ce13d512cec3e66b070a062c1f14c311fcbd6577101039d8f90ffc411dbb30",
-    "markdownselection/selection.v": "6a4df1722c7c7de0cca2eb335752d5e4b2a0830f00027e25050673a495afd176",
-    "markdownselection/selection_test.v": "4f1a149e98bb43a7d3ee66f797345d720d37e975de06cae38f053377eef9abb6"
+    "markdownselection/ownership_fixtures/view_move.v.txt": "002de9551bf52a0adc1b0fbca6757b36a54e7d6bec8b59926e968223632c8473",
+    "markdownselection/selection.v": "f9f3e806e27cce2fc88552164811005858b29af5a130c3e61c54626696201f6e",
+    "markdownselection/selection_test.v": "52c8721aac199bf6bb9d03f0edfbc682b5d5711360ecb6619bb1d5a816be9eca"
   }
 }

@@ -1,0 +1,9 @@
+module main
+import proxyhandshake
+fn main() {
+ url := proxyhandshake.Url{scheme: 'https', host: 'proxy'}
+ spec := proxyhandshake.parse(&url) or { panic(err) }
+ copy := spec.clone()
+ assert spec.tls() && copy.remote_dns()
+ assert url.host == 'proxy'
+}

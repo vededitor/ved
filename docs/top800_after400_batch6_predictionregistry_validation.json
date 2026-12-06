@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictionregistry_translation.json": "c3f0776d91ab51d7c43106da2d893f614d6ab491a9b019962c832dddfdc0fedb"
+  },
+  "source_audit": {
+    "rank": 675,
+    "module": "predictionregistry",
+    "source_path": "crates/zed/src/zed/edit_prediction_registry.rs",
+    "source_blob": "1e92ac4f9869b206a0c627e2945cd52673db49c6",
+    "production_functions": 6,
+    "production_comment_tokens": 2,
+    "passed": true
+  },
+  "module": {
+    "rank": 675,
+    "module": "predictionregistry",
+    "source_path": "crates/zed/src/zed/edit_prediction_registry.rs",
+    "source_blob": "1e92ac4f9869b206a0c627e2945cd52673db49c6",
+    "production_functions": 6,
+    "production_comment_tokens": 2,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictionregistry/registry_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictionregistry/ownership_fixtures/move.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch6/predictionregistry/predictionregistry_move.v:10:10: error: use of moved value: `registry`; move occurs because `registry` has type `predictionregistry.Registry`, which does not implement `Copy`; value moved to `other`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictionregistry/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "predictionregistry/ownership_fixtures/move.v.txt": "2eb4d54d0117823e4711fbbf8965edae6618f4683f9bb024584d42484566e2ce",
+    "predictionregistry/ownership_fixtures/positive.v.txt": "33c4a527bda7ccad7f25f43bd1558f64c960c349a5bbb5e58e65dcb7355ecbc1",
+    "predictionregistry/registry.v": "13fda7bd90718d2981033915b8d656963e83a9a880466d15ed20f21d762acbb1",
+    "predictionregistry/registry_test.v": "8f233376bdbee815cbd8c7c99d0169479aa312cf6d763baf0c6efd86fab90b74"
+  }
+}

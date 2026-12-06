@@ -1,0 +1,182 @@
+{
+  "module": "sqlezconnection",
+  "rank": 718,
+  "source_path": "crates/sqlez/src/connection.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "3b860e92b709e9b651972717f0d8376c1a41058a",
+  "production_ranges": [
+    [
+      1,
+      277
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "open_with_flags",
+      "rust_owner": "impl Connection",
+      "source_line": 20,
+      "file": "sqlezconnection/connection.v",
+      "symbols": [
+        "open_with_flags"
+      ]
+    },
+    {
+      "rust": "open",
+      "rust_owner": "impl Connection",
+      "source_line": 54,
+      "file": "sqlezconnection/connection.v",
+      "symbols": [
+        "open"
+      ]
+    },
+    {
+      "rust": "open_file",
+      "rust_owner": "impl Connection",
+      "source_line": 62,
+      "file": "sqlezconnection/connection.v",
+      "symbols": [
+        "open_file"
+      ]
+    },
+    {
+      "rust": "open_memory",
+      "rust_owner": "impl Connection",
+      "source_line": 68,
+      "file": "sqlezconnection/connection.v",
+      "symbols": [
+        "open_memory"
+      ]
+    },
+    {
+      "rust": "persistent",
+      "rust_owner": "impl Connection",
+      "source_line": 82,
+      "file": "sqlezconnection/connection.v",
+      "symbols": [
+        "Connection.persistent"
+      ]
+    },
+    {
+      "rust": "can_write",
+      "rust_owner": "impl Connection",
+      "source_line": 86,
+      "file": "sqlezconnection/connection.v",
+      "symbols": [
+        "Connection.can_write"
+      ]
+    },
+    {
+      "rust": "backup_main",
+      "rust_owner": "impl Connection",
+      "source_line": 90,
+      "file": "sqlezconnection/connection.v",
+      "symbols": [
+        "Connection.backup_main"
+      ]
+    },
+    {
+      "rust": "sql_has_syntax_error",
+      "rust_owner": "impl Connection",
+      "source_line": 104,
+      "file": "sqlezconnection/connection.v",
+      "symbols": [
+        "Connection.sql_has_syntax_error"
+      ]
+    },
+    {
+      "rust": "last_error",
+      "rust_owner": "impl Connection",
+      "source_line": 204,
+      "file": "sqlezconnection/connection.v",
+      "symbols": [
+        "Connection.last_error"
+      ]
+    },
+    {
+      "rust": "with_write",
+      "rust_owner": "impl Connection",
+      "source_line": 226,
+      "file": "sqlezconnection/connection.v",
+      "symbols": [
+        "Connection.with_write"
+      ]
+    },
+    {
+      "rust": "parse_alter_table",
+      "rust_owner": "free",
+      "source_line": 234,
+      "file": "sqlezconnection/connection.v",
+      "symbols": [
+        "parse_alter_table"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for Connection",
+      "source_line": 273,
+      "file": "sqlezconnection/connection.v",
+      "symbols": [
+        "Connection.drop"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 36,
+      "text": "// Turn on extended error codes"
+    },
+    {
+      "source_line": 39,
+      "text": "// Wait for the database lock to be released instead of failing"
+    },
+    {
+      "source_line": 40,
+      "text": "// immediately with SQLITE_BUSY. Some databases (e.g. the agent"
+    },
+    {
+      "source_line": 41,
+      "text": "// threads database) are shared between Zed instances, so transient"
+    },
+    {
+      "source_line": 42,
+      "text": "// lock contention is expected; failing fast turns it into a"
+    },
+    {
+      "source_line": 43,
+      "text": "// storm of dropped saves and retry churn."
+    },
+    {
+      "source_line": 62,
+      "text": "/// Attempts to open the database at uri. If it fails, a shared memory db will be opened"
+    },
+    {
+      "source_line": 63,
+      "text": "/// instead."
+    },
+    {
+      "source_line": 123,
+      "text": "// ALTER TABLE is a weird statement. When preparing the statement the table's"
+    },
+    {
+      "source_line": 124,
+      "text": "// existence is checked *before* syntax checking any other part of the statement."
+    },
+    {
+      "source_line": 125,
+      "text": "// Therefore, we need to make sure that the table has been created before calling"
+    },
+    {
+      "source_line": 126,
+      "text": "// prepare. As we don't want to trash whatever database this is connected to, we"
+    },
+    {
+      "source_line": 127,
+      "text": "// create a new in-memory DB to test."
+    },
+    {
+      "source_line": 130,
+      "text": "//This should always succeed, if it doesn't then you really should know about it"
+    }
+  ],
+  "ownership": "Connection is a non-Copy Owned + Drop native handle. Inputs and backup participants borrow. Drop calls sqlite3_close exactly once. with_write borrows mutably while preserving callback write state."
+}

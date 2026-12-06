@@ -1,0 +1,13 @@
+module main
+import vimscroll
+fn main() {
+	assert vimscroll.register().len == 10
+	mut vim := vimscroll.Vim{editor: vimscroll.Editor{line_lengths: [10]}}
+	mut service := vimscroll.UnavailableScrollService{}
+	vim.scroll(.line_up, mut service) or {
+		assert err.msg() == 'native editor scroll manager is unavailable'
+		assert vim.count == none
+		return
+	}
+	assert false
+}

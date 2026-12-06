@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/vimscroll_translation.json": "94759549f399c6ff982358868d1b93bfe25fe6e7d949ef9c6a3832153f215131"
+  },
+  "source_audit": {
+    "rank": 594,
+    "module": "vimscroll",
+    "source_path": "crates/vim/src/normal/scroll.rs",
+    "source_blob": "f47eb83dcffad503ba7a36b5fc986b5ca368cc89",
+    "production_functions": 3,
+    "production_comment_tokens": 37,
+    "passed": true
+  },
+  "module": {
+    "rank": 594,
+    "module": "vimscroll",
+    "source_path": "crates/vim/src/normal/scroll.rs",
+    "source_blob": "f47eb83dcffad503ba7a36b5fc986b5ca368cc89",
+    "production_functions": 3,
+    "production_comment_tokens": 37,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "vimscroll/scroll_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "vimscroll/ownership_fixtures/moved_editor.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch6/vimscroll/vimscroll_moved_editor.v:7:10: error: use of moved value: `editor`; move occurs because `editor` has type `vimscroll.Editor`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "vimscroll/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "vimscroll/ownership_fixtures/moved_editor.v.txt": "69f555b7800e68db34b643e7b0226e1472dbd7aeca4bf2c5ce74160799f112f1",
+    "vimscroll/ownership_fixtures/positive.v.txt": "34759e3c4e6071a9f442dd53dff88e999b01b46f8117352f9ad2dc811a0d2406",
+    "vimscroll/scroll.v": "296a20aaa289722be51a99e90de5adeff1c5270fd1eff5f3dde5ebb123292a1a",
+    "vimscroll/scroll_test.v": "fd89e69ecf7a99bda4c0d9d33b3ded2b54739d456ff000b86c9fb27ca23306d5",
+    "vimscroll/source_comments.v": "27c522e4311c2cedc5ee724d40e7751a8af8fd1cd6c0a42404bf75ba51cd8798"
+  }
+}

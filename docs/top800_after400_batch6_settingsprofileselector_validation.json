@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/settingsprofileselector_translation.json": "f1006453710bdd933b4595453b4c2fcc2fe2ce38535f8b657687e18687c8f54d"
+  },
+  "source_audit": {
+    "rank": 542,
+    "module": "settingsprofileselector",
+    "source_path": "crates/settings_profile_selector/src/settings_profile_selector.rs",
+    "source_blob": "991b4fc508c3c876eaf0fe8d660cabc51ccd7d9b",
+    "production_functions": 19,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 542,
+    "module": "settingsprofileselector",
+    "source_path": "crates/settings_profile_selector/src/settings_profile_selector.rs",
+    "source_blob": "991b4fc508c3c876eaf0fe8d660cabc51ccd7d9b",
+    "production_functions": 19,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "settingsprofileselector/selector_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "settingsprofileselector/ownership_fixtures/move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch6/settingsprofileselector/settingsprofileselector_move.v:9:10: error: use of moved value: `task`; move occurs because `task` has type `settingsprofileselector.MatchTask`, which does not implement `Copy`; value moved to `other`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "settingsprofileselector/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "settingsprofileselector/ownership_fixtures/move.v.txt": "e370069aa9835ca4b9227e002d2ffc1f77c5761101c2226e4e45435b30818329",
+    "settingsprofileselector/ownership_fixtures/positive.v.txt": "2006aa42e65e4330afcac1e12ce95ade2a2256b838d87c4b3168f879a387ab7b",
+    "settingsprofileselector/selector.v": "47eb9268f8d83269bde77c4f0ff105bb46ba96cb5d4c570ce9df3327eca919f7",
+    "settingsprofileselector/selector_test.v": "f858fea20c9e01a877f1f4949bb0704d54276b1f8808c4919e3dfc14731a37eb"
+  }
+}

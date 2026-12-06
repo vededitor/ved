@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/proxyhandshake_translation.json": "02a0405d32486fc3cf4435461dd06240fdf62ae3ffd8da70dca10dc13a07bf43"
+  },
+  "source_audit": {
+    "rank": 759,
+    "module": "proxyhandshake",
+    "source_path": "crates/proxy_handshake/src/proxy_handshake.rs",
+    "source_blob": "b124e158e9ffb1c19fe9f2c6e91082d2badaf009",
+    "production_functions": 7,
+    "production_comment_tokens": 85,
+    "passed": true
+  },
+  "module": {
+    "rank": 759,
+    "module": "proxyhandshake",
+    "source_path": "crates/proxy_handshake/src/proxy_handshake.rs",
+    "source_blob": "b124e158e9ffb1c19fe9f2c6e91082d2badaf009",
+    "production_functions": 7,
+    "production_comment_tokens": 85,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "proxyhandshake/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "proxyhandshake/ownership_fixtures/move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch6/markdownselection_proxyhandshake_sqlezconnection/proxyhandshake_move.v:8:10: error: use of moved value: `spec`; move occurs because `spec` has type `proxyhandshake.ProxySpec`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "proxyhandshake/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "proxyhandshake/behavior_test.v": "951487f4b9c7dece2ccac8dc15bf721b2d24f3c86151a5af3f6906f8c972a320",
+    "proxyhandshake/ownership_fixtures/move.v.txt": "10353df8976292e386fa257cd41ba33348233d44bf2d9edb8adcd2296ed714b2",
+    "proxyhandshake/ownership_fixtures/positive.v.txt": "1e2e2562d62340311cd26d94a948222b86173fa438d3dc60d3ae5fd2fc47bec7",
+    "proxyhandshake/proxy_handshake.v": "1a84ccce018a4a140e8ae3db0d58572112f5208bb3bb28027f0a2f04e5eae7a5",
+    "proxyhandshake/source_comments.v": "502aa283e81ea20074c7c212decbfe5b59a8358a3b23b28ef71fbb929b8145da"
+  }
+}

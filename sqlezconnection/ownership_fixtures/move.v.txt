@@ -1,0 +1,8 @@
+module main
+import sqlezconnection
+fn consume(connection sqlezconnection.Connection) {}
+fn main() {
+ connection := sqlezconnection.open_memory(none)
+ consume(connection)
+ println(connection.persistent()) // expected: use of moved value: `connection`
+}

@@ -1,0 +1,8 @@
+module main
+import sqlezconnection
+fn main() {
+ source := sqlezconnection.open_memory(none)
+ destination := sqlezconnection.open_memory(none)
+ source.backup_main(&destination) or { panic(err) }
+ assert !source.persistent() && !destination.persistent()
+}

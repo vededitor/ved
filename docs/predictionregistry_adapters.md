@@ -1,0 +1,7 @@
+# Edit prediction registry
+
+All six production functions are translated along with initialization observer bodies. Provider configuration, FIM inference routing, Zeta/Sweep model selection, organization policy, singleton buffer registration, trigger propagation, provider-setting deduplication, weak editor lifetime tracking and history clearing execute locally.
+
+The missing application runtime consumes `Registration`, calls editor/settings/user event methods, and calls `editor_released` from the native on-release callback. Registry entries retain real Weak editor owners; Client/UserStore use shared Arc snapshots. `AssignEditor` adapts nested window/entity updates and must call the translated `assign_edit_prediction_provider` against the live editor; update errors are ignored as in the source. Current user snapshots are supplied by the host on user events. `Services` adapts starting Copilot and constructing native delegates; unavailable services return explicit errors. Prompt-format inference is injected from the sibling FIM module; absence returns None, matching failed inference.
+
+The V Store is the typed boundary for the global prediction store, exposing initialization, history/model state and buffer registration requests. The native host must bridge these requests to its actual provider service. Telemetry is an injected callback; source configuration comparison and from/to values are retained. No HTTP or AI request is performed by placeholder services.

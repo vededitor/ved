@@ -1,0 +1,8 @@
+module main
+import vimscroll
+fn consume(editor vimscroll.Editor) { println(editor.line_lengths.len) }
+fn main() {
+	editor := vimscroll.Editor{line_lengths: [10]}
+	consume(editor)
+	consume(editor) // expected: use of moved value
+}

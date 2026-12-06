@@ -1,0 +1,90 @@
+{
+  "module": "mermaidrender",
+  "rank": 487,
+  "source_path": "crates/mermaid_render/src/render.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "80468a5bc2a615da726fc85ce23a93392de972c6",
+  "production_ranges": [
+    [
+      1,
+      269
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "render_mermaid",
+      "rust_owner": "free",
+      "source_line": 18,
+      "file": "mermaidrender/render.v",
+      "symbols": [
+        "RenderContext.render_mermaid"
+      ]
+    },
+    {
+      "rust": "width",
+      "rust_owner": "impl LabelMeasurer",
+      "source_line": 101,
+      "file": "mermaidrender/render.v",
+      "symbols": [
+        "LabelMeasurer.width"
+      ]
+    },
+    {
+      "rust": "fail",
+      "rust_owner": "impl LabelMeasurer",
+      "source_line": 139,
+      "file": "mermaidrender/render.v",
+      "symbols": [
+        "LabelMeasurer.fail"
+      ]
+    },
+    {
+      "rust": "measurement_cost",
+      "rust_owner": "free",
+      "source_line": 146,
+      "file": "mermaidrender/render.v",
+      "symbols": [
+        "measurement_cost"
+      ]
+    },
+    {
+      "rust": "to_merman_config",
+      "rust_owner": "free",
+      "source_line": 151,
+      "file": "mermaidrender/render.v",
+      "symbols": [
+        "to_merman_config"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 28,
+      "text": "// Apply merman's raster-safe pipeline before Zed-specific styling. The"
+    },
+    {
+      "source_line": 29,
+      "text": "// pipeline handles generic rasterizer compatibility cleanup: foreignObject"
+    },
+    {
+      "source_line": 30,
+      "text": "// fallback text, unsupported CSS removal, and invalid SVG attribute cleanup."
+    },
+    {
+      "source_line": 31,
+      "text": "// Zed also strips merman's existing `!important` declarations before"
+    },
+    {
+      "source_line": 32,
+      "text": "// injecting its own theme CSS so host styling wins consistently in usvg/resvg."
+    },
+    {
+      "source_line": 253,
+      "text": "// resvg can't rasterize HTML `<foreignObject>` labels, so merman's"
+    },
+    {
+      "source_line": 254,
+      "text": "// raster-safe pipeline replaces them with wrapped native SVG text."
+    }
+  ]
+}

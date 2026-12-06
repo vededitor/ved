@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/mermaidrender_translation.json": "6bcaf537f36a6d8979677c3edf1ae14591a36d24d1a46473a5fae0bc40bf29a7"
+  },
+  "source_audit": {
+    "rank": 487,
+    "module": "mermaidrender",
+    "source_path": "crates/mermaid_render/src/render.rs",
+    "source_blob": "80468a5bc2a615da726fc85ce23a93392de972c6",
+    "production_functions": 5,
+    "production_comment_tokens": 7,
+    "passed": true
+  },
+  "module": {
+    "rank": 487,
+    "module": "mermaidrender",
+    "source_path": "crates/mermaid_render/src/render.rs",
+    "source_blob": "80468a5bc2a615da726fc85ce23a93392de972c6",
+    "production_functions": 5,
+    "production_comment_tokens": 7,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "mermaidrender/render_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "mermaidrender/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch6/mermaidrender/mermaidrender_move.v:7:10: error: use of moved value: `context`; move occurs because `context` has type `mermaidrender.RenderContext`, which does not implement `Copy`; value moved to `other`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "mermaidrender/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "mermaidrender/ownership_fixtures/move.v.txt": "0fd56add663a78d29ee14c9402a86421ce0256557a8cf2919aba9b1392035e24",
+    "mermaidrender/ownership_fixtures/positive.v.txt": "b35b84d36b0d220e0b3d17af3f90729543a6c29430f874e316a15bb97860213d",
+    "mermaidrender/render.v": "6a92cfd2afe50977ac76a89c27b7b7d8d6694cf5df0291b18e0ef9587a79ded4",
+    "mermaidrender/render_test.v": "b246641f5349f9cd012599e4c8f8228f9d2871d769f32702a4735ec72157accf"
+  }
+}

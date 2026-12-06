@@ -36,16 +36,12 @@ pub:
 	parent int = -1
 }
 
-pub struct Snapshot implements Drop {
+pub struct Snapshot {
 	text         string
 	line_offsets []int
 	line_lengths []int
 	nodes        []SyntaxNode
 }
-
-// Destruction binds returned views to the owner; the compiler releases the
-// string and array fields after this hook, including on early-return paths.
-fn (mut snapshot Snapshot) drop() {}
 
 pub fn new_snapshot(text string, nodes []SyntaxNode) Snapshot {
 	mut offsets := [0]
@@ -62,8 +58,8 @@ pub fn new_snapshot(text string, nodes []SyntaxNode) Snapshot {
 	return Snapshot{ text: text, line_offsets: offsets, line_lengths: lengths, nodes: nodes }
 }
 
-pub fn (snapshot &'a Snapshot) text_view['a]() &'a string {
-	return &snapshot.text
+pub fn (snapshot &Snapshot) text_copy() string {
+	return snapshot.text.clone()
 }
 
 pub fn (snapshot &Snapshot) max_row() int {

@@ -13,6 +13,5 @@ This adapter models one continuous immutable buffer. It does not launch a parser
 or query a live editor. Valid UTF-8 offsets, row indexes, tree containment and
 acyclic parent indexes are the same preconditions supplied by the Rust snapshot.
 Text and node arrays move into the snapshot. Algorithms borrow `&Snapshot`;
-`text_view['a]` has an explicit receiver lifetime tied to a Drop owner (which makes imported escape checks effective with the current compiler), and returned excerpts/ranges
-own their result storage. Original production comments are retained in
+`text_copy()` returns an independent owned string; no raw string view escapes the snapshot. Direct snapshot borrows reject moving the owner while the borrow remains in use. Returned excerpts/ranges own their result storage. Original production comments are retained in
 `source_comments.v`, with phase comments alongside the translated logic.

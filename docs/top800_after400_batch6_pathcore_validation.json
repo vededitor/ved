@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/pathcore_translation.json": "9e602fc80e4439a91265844f13ceb9bfa1888bedada31ac6322f5093fb22b4c7"
+  },
+  "source_audit": {
+    "rank": 449,
+    "module": "pathcore",
+    "source_path": "crates/path/src/path.rs",
+    "source_blob": "721952ef92ec9397475d3136f5c17f7ff3d16dd9",
+    "production_functions": 28,
+    "production_comment_tokens": 19,
+    "passed": true
+  },
+  "module": {
+    "rank": 449,
+    "module": "pathcore",
+    "source_path": "crates/path/src/path.rs",
+    "source_blob": "721952ef92ec9397475d3136f5c17f7ff3d16dd9",
+    "production_functions": 28,
+    "production_comment_tokens": 19,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "pathcore/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "pathcore/ownership_fixtures/move_owner.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch6/pathcore/pathcore_move_owner.v:7:10: error: use of moved value: `path`; move occurs because `path` has type `pathcore.PathBuffer`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "pathcore/ownership_fixtures/move_view.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch6/pathcore/pathcore_move_view.v:8:10: error: use of moved value: `view`; move occurs because `view` has type `pathcore.PathView`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "pathcomponents": {
+        "pathcomponents/components.v": "99e7270f40194e04ad637b5288cfe2c06a9fe139ed3aa5fc902268a3f6a421dc",
+        "pathcomponents/components_test.v": "585b8006ed67f5522c02c884ee1928ca8b48ab38c852c6d491dc25abcc1bfa83",
+        "pathcomponents/ownership_fixtures/iterator_move.v.txt": "702a634cd3c2960ba5b18d202255a56af8000eec5e85a3a0137a4650a79576f3",
+        "pathcomponents/ownership_fixtures/path_escape.v.txt": "20c3c29f5ddd1523ae0fd38398c2ba17911097f765de216b02a5f2210f76b5df",
+        "pathcomponents/ownership_fixtures/positive.v.txt": "3f0015f5da270fcbc50136a4e107ae92e0711ea770d8daad67117b6f1aecbdd5",
+        "pathcomponents/source_comments.v": "fa50dfd6ddb3ebae644ac0a36397b0bb5a0177fabb8ed457895d1f68558fdc38",
+        "pathcomponents/style.v": "05d1dc15d2920b4cf56e2df865d649f6e7a751d8f36822fbe61c6009bad3fdbb"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "pathcore/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "pathcore/behavior_test.v": "c67413b4631a4dd6b2206c80eef609db4dfb3702f6fec086204ed34461854bfe",
+    "pathcore/ownership_fixtures/move_owner.v.txt": "b8a3ddd967c1fbe7de966e240425122cd1137c76e9e3a199161f2481bac28abf",
+    "pathcore/ownership_fixtures/move_view.v.txt": "367d6db60d861a23e2745632a0dc9c79515ef2bc1009255d567800d772a9ad76",
+    "pathcore/ownership_fixtures/positive.v.txt": "70a148021d53e303c1260337c82604d426b319313d5e39dc2881f32e13b2691c",
+    "pathcore/path.v": "5b9a9e643bf924b6f5156a5aa932676c2c24f8ac1f2d7efdb6edc42b0897ca42",
+    "pathcore/source_comments.v": "f660679186cc3b6d72f654dc74f428e22dfd0a7452a73f56a5475b13ebe02551"
+  }
+}

@@ -1,0 +1,7 @@
+# Mermaid renderer
+
+All five production functions and original comments are translated. Configuration contains all 54 source theme variables plus 24 generated Git/pie entries, secure-key extension, HTML label flags, wrapping limits and dimensions. Byte-based text cost, cache keys (including f64 bits and optional style distinctions), one-shot errors, cancellation and error precedence execute locally.
+
+`RenderSvg` is the typed adapter for merman's deterministic renderer and its raster-safe, scoped CSS and important-stripping pipeline. The request describes every source pipeline choice. `MeasureText` adapts GPUI's native text measurement; the actual font family, f32 size, weight/style defaults are forwarded. Default implementations fail explicitly. The sibling theme's CSS conversion has already produced the color strings in `Theme`. Default secure keys must come from merman; absent keys are an error.
+
+The host retains one application-lifetime `RenderContext`; its clones share an atomic counter, preserving unique IDs for all requests from that context. Each synchronous render exclusively borrows its owned `LabelMeasurer`, replacing the Rust Arc/Mutex callback with a serial callback contract. The adapter must serialize measurement callbacks during that render. Cancellation is an actual shared atomic; cached keys and first errors own their storage. Rendering, font measurement and rasterization need native adapters; this module does not fabricate SVG for unavailable services.

@@ -1,0 +1,192 @@
+{
+  "module": "vimscroll",
+  "rank": 594,
+  "source_path": "crates/vim/src/normal/scroll.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "f47eb83dcffad503ba7a36b5fc986b5ca368cc89",
+  "production_ranges": [
+    [
+      1,
+      282
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "register",
+      "rust_owner": "free",
+      "source_line": 37,
+      "file": "vimscroll/scroll.v",
+      "symbols": [
+        "register"
+      ]
+    },
+    {
+      "rust": "scroll",
+      "rust_owner": "impl Vim",
+      "source_line": 89,
+      "file": "vimscroll/scroll.v",
+      "symbols": [
+        "Vim.scroll"
+      ]
+    },
+    {
+      "rust": "scroll_editor",
+      "rust_owner": "impl Vim",
+      "source_line": 102,
+      "file": "vimscroll/scroll.v",
+      "symbols": [
+        "Vim.scroll_editor"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 14,
+      "text": "/// Scrolls up by one line."
+    },
+    {
+      "source_line": 16,
+      "text": "/// Scrolls down by one line."
+    },
+    {
+      "source_line": 18,
+      "text": "/// Scrolls right by one column."
+    },
+    {
+      "source_line": 20,
+      "text": "/// Scrolls left by one column."
+    },
+    {
+      "source_line": 22,
+      "text": "/// Scrolls up by half a page."
+    },
+    {
+      "source_line": 24,
+      "text": "/// Scrolls down by half a page."
+    },
+    {
+      "source_line": 26,
+      "text": "/// Scrolls up by one page."
+    },
+    {
+      "source_line": 28,
+      "text": "/// Scrolls down by one page."
+    },
+    {
+      "source_line": 30,
+      "text": "/// Scrolls right by half a page's width."
+    },
+    {
+      "source_line": 32,
+      "text": "/// Scrolls left by half a page's width."
+    },
+    {
+      "source_line": 150,
+      "text": "// TODO: Improve the logic and function calls below to be dependent on"
+    },
+    {
+      "source_line": 151,
+      "text": "// the `amount`. If the amount is vertical, we don't care about"
+    },
+    {
+      "source_line": 152,
+      "text": "// columns, while if it's horizontal, we don't care about rows,"
+    },
+    {
+      "source_line": 153,
+      "text": "// so we don't need to calculate both and deal with logic for"
+    },
+    {
+      "source_line": 154,
+      "text": "// both."
+    },
+    {
+      "source_line": 186,
+      "text": "// scroll off the end."
+    },
+    {
+      "source_line": 197,
+      "text": "// Special-casing ctrl-b/page-up, which is special-cased by Vim, it seems"
+    },
+    {
+      "source_line": 198,
+      "text": "// to always put the cursor on the last line of the page, even if the cursor"
+    },
+    {
+      "source_line": 199,
+      "text": "// was before that."
+    },
+    {
+      "source_line": 209,
+      "text": "// The minimum column position that the cursor position can be"
+    },
+    {
+      "source_line": 210,
+      "text": "// at is either the scroll manager's anchor column, which is the"
+    },
+    {
+      "source_line": 211,
+      "text": "// left-most column in the visible area, or the scroll manager's"
+    },
+    {
+      "source_line": 212,
+      "text": "// old anchor column, in case the cursor position is being"
+    },
+    {
+      "source_line": 213,
+      "text": "// preserved. This is necessary for motions like `ctrl-d` in"
+    },
+    {
+      "source_line": 214,
+      "text": "// case there's not enough content to scroll half page down, in"
+    },
+    {
+      "source_line": 215,
+      "text": "// which case the scroll manager's anchor column will be the"
+    },
+    {
+      "source_line": 216,
+      "text": "// maximum column for the current line, so the minimum column"
+    },
+    {
+      "source_line": 217,
+      "text": "// would end up being the same as the maximum column."
+    },
+    {
+      "source_line": 223,
+      "text": "// As for the maximum column position, that should be either the"
+    },
+    {
+      "source_line": 224,
+      "text": "// right-most column in the visible area, which we can easily"
+    },
+    {
+      "source_line": 225,
+      "text": "// calculate by adding the visible column count to the minimum"
+    },
+    {
+      "source_line": 226,
+      "text": "// column position, or the right-most column in the current"
+    },
+    {
+      "source_line": 227,
+      "text": "// line, seeing as the cursor might be in a short line, in which"
+    },
+    {
+      "source_line": 228,
+      "text": "// case we don't want to go past its last column."
+    },
+    {
+      "source_line": 239,
+      "text": "// Ensure that the cursor's column stays within the visible"
+    },
+    {
+      "source_line": 240,
+      "text": "// area, otherwise clip it at either the left or right edge of"
+    },
+    {
+      "source_line": 241,
+      "text": "// the visible area."
+    }
+  ]
+}
