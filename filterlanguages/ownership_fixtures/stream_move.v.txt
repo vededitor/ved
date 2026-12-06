@@ -1,0 +1,8 @@
+module main
+import filterlanguages
+fn take(stream filterlanguages.LineStream) {}
+fn main() {
+ mut lines := filterlanguages.read_lines_streaming(none) or { panic(err) }
+ take(lines)
+ _ := lines.next() or { panic(err) } // expected: use of moved value
+}

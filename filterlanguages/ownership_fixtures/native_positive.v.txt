@@ -1,0 +1,16 @@
+module main
+import filterlanguages
+import os
+fn main() {
+ path := os.join_path(os.temp_dir(), 'filterlanguages-positive-${os.getpid()}')
+ os.write_file(path, '{"cursor_path":"main.rs"}\n') or { panic(err) }
+ defer { os.rm(path) or {} }
+ mut lines := filterlanguages.read_lines_streaming(&path) or { panic(err) }
+ item := lines.next() or { panic(err) }
+ mapping := {'rs': 'Rust'}
+ cursor := filterlanguages.get_cursor_path(&item.line) or { panic('no cursor') }
+ assert filterlanguages.detect_language(&cursor, &mapping)? == 'Rust'
+ assert filterlanguages.detect_language(&cursor, &mapping)? == 'Rust'
+ assert !(lines.next() or { panic(err) }).has_line
+ assert path.len > 0
+}

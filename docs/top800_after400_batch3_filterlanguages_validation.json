@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d2e47e4",
+    "launcher_version": "V 0.5.3 d2e47e4",
+    "revision": "d2e47e499b4ebf28bb09d06db79230c9e8dd38ac",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "d2e47e4",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "4ce9b2691c47e0a90c49a2afa75dda32ad337ba8dd9c53eaa9a3908c175d1e71",
+    "ownership_executable_sha256": "4ce9b2691c47e0a90c49a2afa75dda32ad337ba8dd9c53eaa9a3908c175d1e71"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch3.py": "1280aa3851075ea2e1c518bf2a8cf54d99b3f9b3a9a9738c52aee7a2f9b9776e",
+    "scripts/audit_top800_after400_batch3.py": "60ee647a1adc7804de105a0f1cb6acaf76a36e707bcff51386f9fb2721460469",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/filterlanguages_translation.json": "1ff2a1d036732ae121f86e40d1b9bd28297ceab48de4230e604f0debbe24a948"
+  },
+  "source_audit": {
+    "rank": 715,
+    "module": "filterlanguages",
+    "source_path": "crates/edit_prediction_cli/src/filter_languages.rs",
+    "source_blob": "ca5c255abd57b96df6c2af38d2ab10c9ad0b5a92",
+    "production_functions": 9,
+    "production_comment_tokens": 25,
+    "passed": true
+  },
+  "module": {
+    "rank": 715,
+    "module": "filterlanguages",
+    "source_path": "crates/edit_prediction_cli/src/filter_languages.rs",
+    "source_blob": "ca5c255abd57b96df6c2af38d2ab10c9ad0b5a92",
+    "production_functions": 9,
+    "production_comment_tokens": 25,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "filterlanguages/behavior_test.v",
+        "behavior_groups": 12,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "filterlanguages/ownership_fixtures/args_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch3/filterlanguages_args_move.v:7:10: error: use of moved value: `args`; move occurs because `args` has type `filterlanguages.FilterLanguagesArgs`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "filterlanguages/ownership_fixtures/stream_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch3/filterlanguages_stream_move.v:7:7: error: use of moved value: `lines`; move occurs because `lines` has type `filterlanguages.LineStream`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "filterlanguages/ownership_fixtures/native_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 12
+  },
+  "fingerprints": {
+    "filterlanguages/behavior_test.v": "3efd568e7a4cc1e339ad992c880af14624a840561ce552b53e288fb0f0b2068d",
+    "filterlanguages/cli.v": "d3643a0db5951dd56437f7224de74064970fffb8787a5d44bf0db9a7a147df4c",
+    "filterlanguages/filter.v": "7c425b2284fd34f9a8e203622546d6de31105ce161e1b30b4c2edfa76817b8cd",
+    "filterlanguages/io.v": "e3bb1fbb9afc85b7f2507acf59bb9d0e7ae08db99557a392e03c26a42682dcba",
+    "filterlanguages/json_guard.v": "a88bf23264fe4b41296dd1cf5cc96f7886a72ff4290a32f15ad32f950ddbd2eb",
+    "filterlanguages/ownership_fixtures/args_move.v.txt": "bd9dd48ae26ccec1105074ddeb228ff8b75622fe21e8cc087cb3add4b1eb9f07",
+    "filterlanguages/ownership_fixtures/native_positive.v.txt": "ed40ec31c40ab26eb3e35e99f5adeb8423a8ae4c8dab041eadd8bd478380f666",
+    "filterlanguages/ownership_fixtures/stream_move.v.txt": "16b565076fa86a4359ffbe5e75530e4eb25ed94d41fe695745acb8152797a7a5",
+    "filterlanguages/source_comments.v": "0f10f693ffe8c4018bfe31998518258358369ed17d3c61cbbfe1419d6ecc48a3",
+    "filterlanguages/unicode.v": "549ec5a01cdbfd8d226b5e46b69139290643fc2174493943f725f792ec750b92"
+  }
+}

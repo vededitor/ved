@@ -1,0 +1,8 @@
+module main
+import filterlanguages
+fn take(args filterlanguages.FilterLanguagesArgs) {}
+fn main() {
+ args := filterlanguages.FilterLanguagesArgs{languages: ['Rust']}
+ take(args)
+ println(args.include_unknown) // expected: use of moved value
+}

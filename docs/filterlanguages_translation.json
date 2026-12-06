@@ -1,0 +1,199 @@
+{
+  "module": "filterlanguages",
+  "rank": 715,
+  "source_path": "crates/edit_prediction_cli/src/filter_languages.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "ca5c255abd57b96df6c2af38d2ab10c9ad0b5a92",
+  "production_ranges": [
+    [
+      1,
+      457
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "build_extension_to_language_map",
+      "rust_owner": "free",
+      "source_line": 97,
+      "file": "filterlanguages/filter.v",
+      "symbols": [
+        "build_extension_to_language_map"
+      ]
+    },
+    {
+      "rust": "build_extension_to_language_map",
+      "rust_owner": "free",
+      "source_line": 122,
+      "file": "filterlanguages/filter.v",
+      "symbols": [
+        "build_extension_to_language_map_dynamic"
+      ]
+    },
+    {
+      "rust": "get_all_languages",
+      "rust_owner": "free",
+      "source_line": 153,
+      "file": "filterlanguages/filter.v",
+      "symbols": [
+        "get_all_languages"
+      ]
+    },
+    {
+      "rust": "detect_language",
+      "rust_owner": "free",
+      "source_line": 171,
+      "file": "filterlanguages/filter.v",
+      "symbols": [
+        "detect_language"
+      ]
+    },
+    {
+      "rust": "get_extension",
+      "rust_owner": "free",
+      "source_line": 189,
+      "file": "filterlanguages/filter.v",
+      "symbols": [
+        "get_extension"
+      ]
+    },
+    {
+      "rust": "read_lines_streaming",
+      "rust_owner": "free",
+      "source_line": 203,
+      "file": "filterlanguages/io.v",
+      "symbols": [
+        "read_lines_streaming"
+      ]
+    },
+    {
+      "rust": "get_cursor_path",
+      "rust_owner": "free",
+      "source_line": 217,
+      "file": "filterlanguages/filter.v",
+      "symbols": [
+        "get_cursor_path"
+      ]
+    },
+    {
+      "rust": "run_filter_languages",
+      "rust_owner": "free",
+      "source_line": 225,
+      "file": "filterlanguages/filter.v",
+      "symbols": [
+        "run_filter_languages"
+      ]
+    },
+    {
+      "rust": "run_stats",
+      "rust_owner": "free",
+      "source_line": 385,
+      "file": "filterlanguages/filter.v",
+      "symbols": [
+        "run_stats"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! `ep filter-languages` implementation."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! This command filters a JSONL dataset to include only examples where the"
+    },
+    {
+      "source_line": 4,
+      "text": "//! cursor is in a file of a specified programming language."
+    },
+    {
+      "source_line": 5,
+      "text": "//!"
+    },
+    {
+      "source_line": 6,
+      "text": "//! # Usage"
+    },
+    {
+      "source_line": 7,
+      "text": "//!"
+    },
+    {
+      "source_line": 8,
+      "text": "//! ```text"
+    },
+    {
+      "source_line": 9,
+      "text": "//! ep filter-languages [input.jsonl] --languages rust,python,go"
+    },
+    {
+      "source_line": 10,
+      "text": "//! ```"
+    },
+    {
+      "source_line": 11,
+      "text": "//!"
+    },
+    {
+      "source_line": 12,
+      "text": "//! # Language Detection"
+    },
+    {
+      "source_line": 13,
+      "text": "//!"
+    },
+    {
+      "source_line": 14,
+      "text": "//! Language is detected based on file extension of the `cursor_path` field."
+    },
+    {
+      "source_line": 15,
+      "text": "//! The extension-to-language mapping is built from the embedded language"
+    },
+    {
+      "source_line": 16,
+      "text": "//! config files in the `grammars` crate."
+    },
+    {
+      "source_line": 27,
+      "text": "// Dev builds read grammars' language configs from the checkout at runtime"
+    },
+    {
+      "source_line": 28,
+      "text": "// instead of embedding them, so no build-time path is baked into the binary."
+    },
+    {
+      "source_line": 44,
+      "text": "/// `ep filter-languages` CLI args."
+    },
+    {
+      "source_line": 71,
+      "text": "/// Comma-separated list of languages to include"
+    },
+    {
+      "source_line": 75,
+      "text": "/// Comma-separated list of file extensions to include (without leading dot)"
+    },
+    {
+      "source_line": 79,
+      "text": "/// List all available languages and their extensions"
+    },
+    {
+      "source_line": 83,
+      "text": "/// Show statistics about language distribution in the input"
+    },
+    {
+      "source_line": 87,
+      "text": "/// Include examples where language could not be detected"
+    },
+    {
+      "source_line": 91,
+      "text": "/// Show top N excluded file extensions after filtering"
+    }
+  ],
+  "status": "completed"
+}
