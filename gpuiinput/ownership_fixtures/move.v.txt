@@ -1,0 +1,18 @@
+module main
+import gpuiinput as d
+fn release(_ u64) {}
+fn text(_ u64,_ d.Range,mut _ d.AdjustedRange,mut _ d.Window,_ d.Context) ?string { return none }
+fn selected(_ u64,_ bool,mut _ d.Window,_ d.Context) ?d.Selection { return none }
+fn marked(_ u64,mut _ d.Window,_ d.Context) ?d.Range { return none }
+fn unmark(_ u64,mut _ d.Window,_ d.Context) {}
+fn replace(_ u64,_ ?d.Range,_ &string,mut _ d.Window,_ d.Context) {}
+fn replace_mark(_ u64,_ ?d.Range,_ &string,_ ?d.Range,mut _ d.Window,_ d.Context) {}
+fn bounds(_ u64,_ d.Range,_ d.Bounds,mut _ d.Window,_ d.Context) ?d.Bounds { return none }
+fn character(_ u64,_ d.Point,mut _ d.Window,_ d.Context) ?uint { return none }
+fn view() d.EntityView { return d.entity_view(1,release,d.ViewApi{text_for_range:text,selected_text_range:selected,marked_text_range:marked,unmark_text:unmark,replace_text_in_range:replace,replace_and_mark_text_in_range:replace_mark,bounds_for_range:bounds,character_index_for_point:character}) }
+fn main() {
+ handler := d.new(d.Bounds{width:5},view())
+ moved := handler
+ assert moved.element_bounds()?.width == 5
+ println(handler) // expected: use of moved value
+}

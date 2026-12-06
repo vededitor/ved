@@ -1,0 +1,7 @@
+# Entity input forwarding
+
+All 33 trait and element handler functions are translated. Optional trait defaults preserve the source: default paste inserts only clipboard text, selection bounds are empty, setting selection does nothing, text length/editable range are absent, text input is accepted, and configuration is its default. The element handler forwards all required and optional operations, supplies its stored bounds, and uses `accepts_text_input` for printable-key IME preference.
+
+`EntityView` is a type-erased GPUI entity backed by an actual Arc lease. `ViewApi` contains typed function pointers for the concrete view's input operations. Required trait operations must be supplied; custom paste cannot silently succeed without an adapter. The host callback must perform the corresponding GPUI `Entity::update`, serialize mutable access on the UI thread and resolve the provided entity/window/application identities to real native contexts. Configuration preserves all current sibling fields and variants. Clipboard text is an owned snapshot of the missing clipboard service's text extraction.
+
+The native entity is released exactly once when its last retained view disappears. Element ownership consumes the view; explicit cloning retains the entity. Text results and selection rectangles are owned values, and input strings borrow only for a synchronous callback. No raw reference to view state escapes. Behavior tests cover every forwarding branch/default, custom paste/configuration, and final-owner expiry.
