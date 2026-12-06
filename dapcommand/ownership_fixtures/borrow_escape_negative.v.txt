@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import dapcommand
+fn escape() &dapcommand.DataBreakpointContext {
+	command := dapcommand.data_breakpoint_info(dapcommand.DataBreakpointContext(dapcommand.AddressDataBreakpoint{address:'0x1'}),none)
+	return command.borrowed_context()
+}
+fn main() { println(escape().human_readable_label()) }

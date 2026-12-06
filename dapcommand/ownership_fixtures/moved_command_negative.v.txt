@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import dapcommand
+fn main() {
+	command := dapcommand.PauseCommand{thread_id:7}
+	moved := command
+	println(moved.to_dap().thread_id)
+	println(command.to_dap().thread_id)
+}

@@ -1,0 +1,1874 @@
+{
+  "rank": 243,
+  "module": "dapcommand",
+  "source_path": "crates/project/src/debugger/dap_command.rs",
+  "source_bytes": 58709,
+  "source_lines": 1970,
+  "source_blob": "e7ba803d8a5b1a6ecc96cc82eb540995089084c7",
+  "status": "completed",
+  "production_lines": 1970,
+  "production_ranges": [
+    [
+      1,
+      1970
+    ]
+  ],
+  "production_functions": 200,
+  "production_comments": 5,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 25,
+      "rust": "is_supported",
+      "rust_owner": "pub trait LocalDapCommand: 'static + Send + Sync + std::fmt::Debug",
+      "file": "dapcommand/contracts.v",
+      "symbols": [
+        "local_command_is_supported"
+      ]
+    },
+    {
+      "source_line": 29,
+      "rust": "to_dap",
+      "rust_owner": "pub trait LocalDapCommand: 'static + Send + Sync + std::fmt::Debug",
+      "file": "dapcommand/contracts.v",
+      "symbols": [
+        "local_command_to_dap"
+      ]
+    },
+    {
+      "source_line": 31,
+      "rust": "response_from_dap",
+      "rust_owner": "pub trait LocalDapCommand: 'static + Send + Sync + std::fmt::Debug",
+      "file": "dapcommand/contracts.v",
+      "symbols": [
+        "local_command_response_from_dap"
+      ]
+    },
+    {
+      "source_line": 41,
+      "rust": "client_id_from_proto",
+      "rust_owner": "pub trait DapCommand: LocalDapCommand",
+      "file": "dapcommand/contracts.v",
+      "symbols": [
+        "command_client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 43,
+      "rust": "from_proto",
+      "rust_owner": "pub trait DapCommand: LocalDapCommand",
+      "file": "dapcommand/contracts.v",
+      "symbols": [
+        "command_from_proto"
+      ]
+    },
+    {
+      "source_line": 45,
+      "rust": "to_proto",
+      "rust_owner": "pub trait DapCommand: LocalDapCommand",
+      "file": "dapcommand/contracts.v",
+      "symbols": [
+        "command_to_proto"
+      ]
+    },
+    {
+      "source_line": 47,
+      "rust": "response_to_proto",
+      "rust_owner": "pub trait DapCommand: LocalDapCommand",
+      "file": "dapcommand/contracts.v",
+      "symbols": [
+        "command_response_to_proto"
+      ]
+    },
+    {
+      "source_line": 52,
+      "rust": "response_from_proto",
+      "rust_owner": "pub trait DapCommand: LocalDapCommand",
+      "file": "dapcommand/contracts.v",
+      "symbols": [
+        "command_response_from_proto"
+      ]
+    },
+    {
+      "source_line": 59,
+      "rust": "is_supported",
+      "rust_owner": "impl<T: LocalDapCommand> LocalDapCommand for Arc<T>",
+      "file": "dapcommand/owners.v",
+      "symbols": [
+        "SharedLocalCommand.is_supported"
+      ]
+    },
+    {
+      "source_line": 63,
+      "rust": "to_dap",
+      "rust_owner": "impl<T: LocalDapCommand> LocalDapCommand for Arc<T>",
+      "file": "dapcommand/owners.v",
+      "symbols": [
+        "SharedLocalCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 67,
+      "rust": "response_from_dap",
+      "rust_owner": "impl<T: LocalDapCommand> LocalDapCommand for Arc<T>",
+      "file": "dapcommand/owners.v",
+      "symbols": [
+        "SharedLocalCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 79,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl<T: DapCommand> DapCommand for Arc<T>",
+      "file": "dapcommand/owners.v",
+      "symbols": [
+        "SharedDapCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 83,
+      "rust": "from_proto",
+      "rust_owner": "impl<T: DapCommand> DapCommand for Arc<T>",
+      "file": "dapcommand/owners.v",
+      "symbols": [
+        "SharedDapCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 87,
+      "rust": "to_proto",
+      "rust_owner": "impl<T: DapCommand> DapCommand for Arc<T>",
+      "file": "dapcommand/owners.v",
+      "symbols": [
+        "SharedDapCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 91,
+      "rust": "response_to_proto",
+      "rust_owner": "impl<T: DapCommand> DapCommand for Arc<T>",
+      "file": "dapcommand/owners.v",
+      "symbols": [
+        "SharedDapCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 98,
+      "rust": "response_from_proto",
+      "rust_owner": "impl<T: DapCommand> DapCommand for Arc<T>",
+      "file": "dapcommand/owners.v",
+      "symbols": [
+        "SharedDapCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 111,
+      "rust": "from_proto",
+      "rust_owner": "impl StepCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 138,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for NextCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "NextCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 145,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for NextCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "NextCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 157,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for NextCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "NextCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 161,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for NextCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "NextCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 167,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for NextCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "NextCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 174,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for NextCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "NextCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 188,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for NextCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "NextCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 202,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for StepInCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepInCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 211,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for StepInCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepInCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 223,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for StepInCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepInCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 227,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for StepInCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepInCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 239,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for StepInCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepInCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 246,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for StepInCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepInCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 261,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for StepInCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepInCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 275,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for StepOutCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepOutCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 283,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for StepOutCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepOutCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 295,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for StepOutCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepOutCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 299,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for StepOutCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepOutCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 311,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for StepOutCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepOutCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 318,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for StepOutCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepOutCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 332,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for StepOutCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepOutCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 345,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for StepBackCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepBackCommand.is_supported"
+      ]
+    },
+    {
+      "source_line": 349,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for StepBackCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepBackCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 357,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for StepBackCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepBackCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 369,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for StepBackCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepBackCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 373,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for StepBackCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepBackCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 385,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for StepBackCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepBackCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 392,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for StepBackCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepBackCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 406,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for StepBackCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StepBackCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 420,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for ContinueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ContinueCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 424,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for ContinueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ContinueCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 436,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for ContinueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ContinueCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 440,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for ContinueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ContinueCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 453,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for ContinueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ContinueCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 462,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for ContinueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ContinueCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 468,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for ContinueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ContinueCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 487,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for PauseCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "PauseCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 493,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for PauseCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "PauseCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 505,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for PauseCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "PauseCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 509,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for PauseCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "PauseCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 515,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for PauseCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "PauseCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 527,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for PauseCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "PauseCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 534,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for PauseCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "PauseCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 550,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for DisconnectCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "DisconnectCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 558,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for DisconnectCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "DisconnectCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 570,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for DisconnectCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "DisconnectCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 574,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for DisconnectCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "DisconnectCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 582,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for DisconnectCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "DisconnectCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 596,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for DisconnectCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "DisconnectCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 603,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for DisconnectCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "DisconnectCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 617,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for TerminateThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateThreadsCommand.is_supported"
+      ]
+    },
+    {
+      "source_line": 623,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for TerminateThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateThreadsCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 629,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for TerminateThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateThreadsCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 641,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for TerminateThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateThreadsCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 645,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for TerminateThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateThreadsCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 655,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for TerminateThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateThreadsCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 667,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for TerminateThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateThreadsCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 674,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for TerminateThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateThreadsCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 688,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for TerminateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateCommand.is_supported"
+      ]
+    },
+    {
+      "source_line": 691,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for TerminateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 697,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for TerminateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 709,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for TerminateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 713,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for TerminateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 719,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for TerminateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 731,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for TerminateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 738,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for TerminateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "TerminateCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 752,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for RestartCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartCommand.is_supported"
+      ]
+    },
+    {
+      "source_line": 756,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for RestartCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 762,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for RestartCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 774,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for RestartCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 778,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for RestartCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 786,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for RestartCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 800,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for RestartCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 807,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for RestartCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 826,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for VariablesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "VariablesCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 836,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for VariablesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "VariablesCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 848,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for VariablesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "VariablesCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 852,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for VariablesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "VariablesCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 864,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for VariablesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "VariablesCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 874,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for VariablesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "VariablesCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 884,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for VariablesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "VariablesCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 898,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for SetVariableValueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetVariableValueCommand.is_supported"
+      ]
+    },
+    {
+      "source_line": 901,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for SetVariableValueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetVariableValueCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 909,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for SetVariableValueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetVariableValueCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 921,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for SetVariableValueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetVariableValueCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 925,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for SetVariableValueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetVariableValueCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 935,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for SetVariableValueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetVariableValueCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 943,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for SetVariableValueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetVariableValueCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 958,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for SetVariableValueCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetVariableValueCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 980,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for RestartStackFrameCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartStackFrameCommand.is_supported"
+      ]
+    },
+    {
+      "source_line": 984,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for RestartStackFrameCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartStackFrameCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 990,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for RestartStackFrameCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartStackFrameCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1002,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for RestartStackFrameCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartStackFrameCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 1006,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for RestartStackFrameCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartStackFrameCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 1012,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for RestartStackFrameCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartStackFrameCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 1024,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for RestartStackFrameCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartStackFrameCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 1031,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for RestartStackFrameCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "RestartStackFrameCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 1044,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for ModulesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ModulesCommand.is_supported"
+      ]
+    },
+    {
+      "source_line": 1048,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for ModulesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ModulesCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 1055,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for ModulesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ModulesCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1067,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for ModulesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ModulesCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 1071,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for ModulesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ModulesCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 1075,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for ModulesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ModulesCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 1086,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for ModulesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ModulesCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 1099,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for ModulesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ModulesCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 1116,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for LoadedSourcesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LoadedSourcesCommand.is_supported"
+      ]
+    },
+    {
+      "source_line": 1121,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for LoadedSourcesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LoadedSourcesCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 1125,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for LoadedSourcesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LoadedSourcesCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1137,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for LoadedSourcesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LoadedSourcesCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 1141,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for LoadedSourcesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LoadedSourcesCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 1145,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for LoadedSourcesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LoadedSourcesCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 1156,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for LoadedSourcesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LoadedSourcesCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 1169,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for LoadedSourcesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LoadedSourcesCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 1190,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for StackTraceCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StackTraceCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 1199,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for StackTraceCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StackTraceCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1211,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for StackTraceCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StackTraceCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 1221,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for StackTraceCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StackTraceCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 1229,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for StackTraceCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StackTraceCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 1233,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for StackTraceCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StackTraceCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 1241,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for StackTraceCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "StackTraceCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 1261,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for ScopesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ScopesCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 1267,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for ScopesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ScopesCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1279,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for ScopesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ScopesCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 1287,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for ScopesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ScopesCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 1293,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for ScopesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ScopesCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 1297,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for ScopesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ScopesCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 1301,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for ScopesCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ScopesCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 1316,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for super::session::CompletionsQuery",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "CompletionsQuery.to_dap"
+      ]
+    },
+    {
+      "source_line": 1325,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for super::session::CompletionsQuery",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "CompletionsQuery.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1332,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for super::session::CompletionsQuery",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "CompletionsQuery.is_supported"
+      ]
+    },
+    {
+      "source_line": 1343,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for super::session::CompletionsQuery",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "CompletionsQuery.to_proto"
+      ]
+    },
+    {
+      "source_line": 1354,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for super::session::CompletionsQuery",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "CompletionsQuery.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 1358,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for super::session::CompletionsQuery",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "CompletionsQuery.from_proto"
+      ]
+    },
+    {
+      "source_line": 1367,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for super::session::CompletionsQuery",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "CompletionsQuery.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 1373,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for super::session::CompletionsQuery",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "CompletionsQuery.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 1395,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for EvaluateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "EvaluateCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 1407,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for EvaluateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "EvaluateCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1418,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for EvaluateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "EvaluateCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 1431,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for EvaluateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "EvaluateCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 1435,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for EvaluateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "EvaluateCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 1444,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for EvaluateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "EvaluateCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 1457,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for EvaluateCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "EvaluateCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 1480,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for ThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ThreadsCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 1484,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for ThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ThreadsCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1496,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for ThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ThreadsCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 1503,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for ThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ThreadsCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 1507,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for ThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ThreadsCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 1511,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for ThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ThreadsCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 1515,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for ThreadsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ThreadsCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 1530,
+      "rust": "dap_client_capabilities",
+      "rust_owner": "free",
+      "file": "dapcommand/special.v",
+      "symbols": [
+        "dap_client_capabilities"
+      ]
+    },
+    {
+      "source_line": 1556,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for Initialize",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "Initialize.to_dap"
+      ]
+    },
+    {
+      "source_line": 1560,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for Initialize",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "Initialize.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1575,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for ConfigurationDone",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ConfigurationDone.is_supported"
+      ]
+    },
+    {
+      "source_line": 1581,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for ConfigurationDone",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ConfigurationDone.to_dap"
+      ]
+    },
+    {
+      "source_line": 1585,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for ConfigurationDone",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "ConfigurationDone.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1602,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for Launch",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "Launch.to_dap"
+      ]
+    },
+    {
+      "source_line": 1608,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for Launch",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "Launch.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1625,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for Attach",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "Attach.to_dap"
+      ]
+    },
+    {
+      "source_line": 1631,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for Attach",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "Attach.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1650,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for SetBreakpoints",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetBreakpoints.to_dap"
+      ]
+    },
+    {
+      "source_line": 1659,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for SetBreakpoints",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetBreakpoints.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1685,
+      "rust": "human_readable_label",
+      "rust_owner": "impl DataBreakpointContext",
+      "file": "dapcommand/special.v",
+      "symbols": [
+        "DataBreakpointContext.human_readable_label"
+      ]
+    },
+    {
+      "source_line": 1719,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for DataBreakpointInfoCommand",
+      "file": "dapcommand/special.v",
+      "symbols": [
+        "DataBreakpointInfoCommand.is_supported"
+      ]
+    },
+    {
+      "source_line": 1723,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for DataBreakpointInfoCommand",
+      "file": "dapcommand/special.v",
+      "symbols": [
+        "DataBreakpointInfoCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 1755,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for DataBreakpointInfoCommand",
+      "file": "dapcommand/special.v",
+      "symbols": [
+        "DataBreakpointInfoCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1772,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for SetDataBreakpointsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetDataBreakpointsCommand.is_supported"
+      ]
+    },
+    {
+      "source_line": 1776,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for SetDataBreakpointsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetDataBreakpointsCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 1782,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for SetDataBreakpointsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "SetDataBreakpointsCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1804,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for SetExceptionBreakpoints",
+      "file": "dapcommand/special.v",
+      "symbols": [
+        "SetExceptionBreakpoints.to_dap"
+      ]
+    },
+    {
+      "source_line": 1821,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for SetExceptionBreakpoints",
+      "file": "dapcommand/special.v",
+      "symbols": [
+        "SetExceptionBreakpoints.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1839,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for LocationsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LocationsCommand.to_dap"
+      ]
+    },
+    {
+      "source_line": 1845,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for LocationsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LocationsCommand.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1857,
+      "rust": "client_id_from_proto",
+      "rust_owner": "impl DapCommand for LocationsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LocationsCommand.client_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 1861,
+      "rust": "from_proto",
+      "rust_owner": "impl DapCommand for LocationsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LocationsCommand.from_proto"
+      ]
+    },
+    {
+      "source_line": 1867,
+      "rust": "to_proto",
+      "rust_owner": "impl DapCommand for LocationsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LocationsCommand.to_proto"
+      ]
+    },
+    {
+      "source_line": 1875,
+      "rust": "response_to_proto",
+      "rust_owner": "impl DapCommand for LocationsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LocationsCommand.response_to_proto"
+      ]
+    },
+    {
+      "source_line": 1885,
+      "rust": "response_from_proto",
+      "rust_owner": "impl DapCommand for LocationsCommand",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "LocationsCommand.response_from_proto"
+      ]
+    },
+    {
+      "source_line": 1918,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for ReadMemory",
+      "file": "dapcommand/special.v",
+      "symbols": [
+        "ReadMemory.is_supported"
+      ]
+    },
+    {
+      "source_line": 1923,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for ReadMemory",
+      "file": "dapcommand/special.v",
+      "symbols": [
+        "ReadMemory.to_dap"
+      ]
+    },
+    {
+      "source_line": 1931,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for ReadMemory",
+      "file": "dapcommand/special.v",
+      "symbols": [
+        "ReadMemory.response_from_dap"
+      ]
+    },
+    {
+      "source_line": 1955,
+      "rust": "is_supported",
+      "rust_owner": "impl LocalDapCommand for dap::WriteMemoryArguments",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "WriteMemoryArguments.is_supported"
+      ]
+    },
+    {
+      "source_line": 1960,
+      "rust": "to_dap",
+      "rust_owner": "impl LocalDapCommand for dap::WriteMemoryArguments",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "WriteMemoryArguments.to_dap"
+      ]
+    },
+    {
+      "source_line": 1964,
+      "rust": "response_from_dap",
+      "rust_owner": "impl LocalDapCommand for dap::WriteMemoryArguments",
+      "file": "dapcommand/commands.v",
+      "symbols": [
+        "WriteMemoryArguments.response_from_dap"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 22,
+      "text": "/// Is this request idempotent? Is it safe to cache the response for as long as the execution environment is unchanged?"
+    },
+    {
+      "source_line": 966,
+      "text": "// TODO"
+    },
+    {
+      "source_line": 1453,
+      "text": "//TODO"
+    },
+    {
+      "source_line": 1717,
+      "text": "// todo(debugger): We should expand this trait in the future to take a &self"
+    },
+    {
+      "source_line": 1718,
+      "text": "// Depending on this command is_supported could be differentb"
+    }
+  ],
+  "native_lifetime_tests": [
+    "test_module_filter_releases_native_conversion_errors_and_keeps_order",
+    "test_data_breakpoint_context_shared_ownership_and_exact_labels",
+    "test_memory_response_shares_owned_bytes_and_address_until_last_release",
+    "test_shared_local_command_drops_one_native_capture_after_last_clone",
+    "test_shared_local_response_forwarding_consumes_native_payloads_on_success_and_error",
+    "test_shared_protocol_factory_and_forwarders_keep_independent_native_owners"
+  ],
+  "ownership_notes": [
+    "Command structs are non-Copy, including scalar-only commands. Explicitly shared wrappers own actual Arc allocations and forward consuming response payloads.",
+    "Associated Rust trait types are explicit V type parameters. Factory operations use stateless borrowed receivers because V interfaces do not expose static associated constructors.",
+    "The Arc blanket implementation retains the source trait default CACHEABLE=false; it does not forward the concrete command constant.",
+    "Owned response arrays are drained in source order. The modules response drops failed native conversion errors and filters only those entries.",
+    "Native and protobuf records not defined by the selected source have typed owned placeholder payloads. ProtoConversions is the true imported sibling conversion boundary; source-local mappings, omission rules, ordering and filtering remain in the port.",
+    "Generic consumed payloads enter an owned container so concrete Drop implementations run through interface erasure; shared-local construction consumes a concrete command before boxing it.",
+    "After ordered draining, conversion arrays explicitly release their backing allocation. No compiler changes or ownership opt-outs are used."
+  ],
+  "external_dependencies": [
+    {
+      "name": "dap protocol records and rpc::proto records",
+      "file": "dapcommand/types.v",
+      "boundary": "Owned DTO contracts expose fields used by this source; opaque payload records preserve native integration data."
+    },
+    {
+      "name": "dap::proto_conversions::ProtoConversion",
+      "file": "dapcommand/contracts.v",
+      "boundary": "Required typed ProtoConversions adapter. MissingProtoConversions reports unbound external conversion operations."
+    }
+  ],
+  "upstream_protocol_schema": "crates/proto/proto/debugger.proto at 1ee5d079e0c70319134f3579db345be210b808bb"
+}

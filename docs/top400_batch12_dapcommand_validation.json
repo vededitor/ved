@@ -1,0 +1,89 @@
+{
+  "module": "dapcommand",
+  "rank": 243,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "command_test.v",
+      "passed": true
+    },
+    {
+      "name": "command_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "borrow_escape_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "moved_command_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "retained_owner_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "retained_owner_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 200,
+    "comments": 5,
+    "source_blob": "e7ba803d8a5b1a6ecc96cc82eb540995089084c7"
+  },
+  "behavior_groups": 20,
+  "native_lifetime_tests": [
+    "test_module_filter_releases_native_conversion_errors_and_keeps_order",
+    "test_data_breakpoint_context_shared_ownership_and_exact_labels",
+    "test_memory_response_shares_owned_bytes_and_address_until_last_release",
+    "test_shared_local_command_drops_one_native_capture_after_last_clone",
+    "test_shared_local_response_forwarding_consumes_native_payloads_on_success_and_error",
+    "test_shared_protocol_factory_and_forwarders_keep_independent_native_owners"
+  ],
+  "sanitized_behavior_groups": 20,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 7f191cf",
+  "compiler_revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+  "files_sha256": {
+    "dapcommand/command_test.v": "37c448b5f5cceb787aeb7f27df53f46f67ecbd6a4b07194c5943a5b79a67378f",
+    "dapcommand/commands.v": "0eb2052664c3dc700d782358acf91741c1a014e9255629e76b4bb2017e8f2205",
+    "dapcommand/contracts.v": "e27acd62e1239ef4cb56e4faa2fc12fa6118dfcfe878b0f42a9b6ec0fcc99f42",
+    "dapcommand/conversions.v": "2bbae1460a298c40d3a4e3b2506526d439fa0662d24d7f80b1c85b8b22b80c61",
+    "dapcommand/owners.v": "6f9818275337dce96ac24dd830c36373bfa8c6e2c1c4557300647a522bd99b2a",
+    "dapcommand/ownership_fixtures/borrow_escape_negative.v.txt": "ad768d2503018d60d7817e889b967c6eb18dfe40ce5015e5ee79b3fd2c8f0743",
+    "dapcommand/ownership_fixtures/moved_command_negative.v.txt": "16f159d6d5dd6f4feb1e03be6e6ce777145557e26f52dc289308f6561c00c2f6",
+    "dapcommand/ownership_fixtures/retained_owner_positive.v.txt": "785e623457270d3883b257a6fc037bb91b4bd5d517298fc348d8a00fcf72c2d2",
+    "dapcommand/special.v": "3f163a6c5224098eae79dfc8c1b801dd061ed51501b0a28365b4de8c318e7038",
+    "dapcommand/types.v": "796ed0bf9cc7c59fcf94f02ca761577e928b83b1ca3d844464c2144cc4674049"
+  },
+  "source_map_sha256": "ff3f0ce2accf25486d3349ddf46cbb4281ea7b2b4e28cd4cf5d9804df25fef50",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch12.py": "c8749f043a3fe8fa6c4a4fc6e128c2a5f562c2c8da401abb5816ca51f1ae3d12",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "236a851c5ce2f490c64c5154c1fae46a747a85c613f1b3a7453ffa515145b9db",
+  "compiler_source_unmodified": true
+}

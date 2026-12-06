@@ -1,0 +1,16 @@
+module main
+import dapcommand
+fn main() {
+	mut command := dapcommand.data_breakpoint_info(dapcommand.DataBreakpointContext(dapcommand.AddressDataBreakpoint{address:'0x1',bytes:1}),none)
+	mut retained := command.clone()
+	assert command.borrowed_context().human_readable_label()=='Address: 0x1 (1 byte)'
+	command.drop()
+	assert retained.to_dap().as_address==?bool(true)
+	retained.drop()
+	mut response := dapcommand.ReadMemory{}.response_from_dap(dapcommand.DapReadMemoryResponse{address:'0x1',data:'YQ=='}) or {panic(err)}
+	assert *response.bytes()==[u8(`a`)]
+	mut next := response.clone()
+	response.drop()
+	assert *next.address_text()=='0x1'
+	next.drop()
+}
