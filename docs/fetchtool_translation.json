@@ -1,0 +1,413 @@
+{
+  "module": "fetchtool",
+  "rank": 706,
+  "source_path": "crates/agent/src/tools/fetch_tool.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "4dad7c961c126bc1db16680c1486a5a49b5b70bd",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      373
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "normalize_url",
+      "rust_owner": "free",
+      "source_line": 39,
+      "file": "fetchtool/fetch.v",
+      "symbols": [
+        "normalize_url"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl FetchTool",
+      "source_line": 72,
+      "file": "fetchtool/fetch.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "fetch_step",
+      "rust_owner": "impl FetchTool",
+      "source_line": 76,
+      "file": "fetchtool/fetch.v",
+      "symbols": [
+        "fetch_step",
+        "redirect_step",
+        "parse_fetch_url"
+      ]
+    },
+    {
+      "rust": "verify_host_not_forbidden",
+      "rust_owner": "free",
+      "source_line": 169,
+      "file": "fetchtool/fetch.v",
+      "symbols": [
+        "verify_host_not_forbidden",
+        "parse_fetch_url"
+      ]
+    },
+    {
+      "rust": "host_pattern_for_url",
+      "rust_owner": "free",
+      "source_line": 194,
+      "file": "fetchtool/fetch.v",
+      "symbols": [
+        "host_pattern_for_url",
+        "parse_fetch_url"
+      ]
+    },
+    {
+      "rust": "kind",
+      "rust_owner": "impl AgentTool for FetchTool",
+      "source_line": 220,
+      "file": "fetchtool/fetch.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "rust": "allow_in_restricted_mode",
+      "rust_owner": "impl AgentTool for FetchTool",
+      "source_line": 224,
+      "file": "fetchtool/fetch.v",
+      "symbols": [
+        "allow_in_restricted_mode"
+      ]
+    },
+    {
+      "rust": "initial_title",
+      "rust_owner": "impl AgentTool for FetchTool",
+      "source_line": 228,
+      "file": "fetchtool/fetch.v",
+      "symbols": [
+        "initial_title"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl AgentTool for FetchTool",
+      "source_line": 239,
+      "file": "fetchtool/fetch.v",
+      "symbols": [
+        "run"
+      ],
+      "additional_targets": [
+        {
+          "file": "fetchtool/fetch.v",
+          "symbols": [
+            "FetchTask.poll"
+          ]
+        }
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 26,
+      "text": "/// The maximum number of HTTP redirects the fetch tool will follow. Each hop is"
+    },
+    {
+      "source_line": 27,
+      "text": "/// re-authorized against the shared network grants before being followed."
+    },
+    {
+      "source_line": 30,
+      "text": "/// The outcome of a single (non-redirect-following) HTTP request."
+    },
+    {
+      "source_line": 32,
+      "text": "/// The server responded with a redirect to this absolute URL. Its host must"
+    },
+    {
+      "source_line": 33,
+      "text": "/// be authorized before the redirect is followed."
+    },
+    {
+      "source_line": 35,
+      "text": "/// A terminal response was received and converted to Markdown."
+    },
+    {
+      "source_line": 39,
+      "text": "/// Prepends `https://` when the URL has no explicit HTTP(S) scheme, matching the"
+    },
+    {
+      "source_line": 40,
+      "text": "/// behavior the fetch tool has always had for user/model-supplied URLs."
+    },
+    {
+      "source_line": 49,
+      "text": "/// Fetches a URL and returns the content as Markdown."
+    },
+    {
+      "source_line": 50,
+      "text": "///"
+    },
+    {
+      "source_line": 51,
+      "text": "/// This tool is not run inside the terminal OS sandbox, but it still refuses to"
+    },
+    {
+      "source_line": 52,
+      "text": "/// reach any host that hasn't been granted network access. It shares the same"
+    },
+    {
+      "source_line": 53,
+      "text": "/// per-host grants as the `terminal` tool: approving a host for one authorizes"
+    },
+    {
+      "source_line": 54,
+      "text": "/// it for the other, whether the grant is for this thread or saved permanently."
+    },
+    {
+      "source_line": 55,
+      "text": "/// HTTP redirects are followed one hop at a time, and each hop's host must be"
+    },
+    {
+      "source_line": 56,
+      "text": "/// granted the same way, so a granted host can't redirect the request to a host"
+    },
+    {
+      "source_line": 57,
+      "text": "/// that hasn't been approved."
+    },
+    {
+      "source_line": 58,
+      "text": "/// When unsandboxed access has been granted, these restrictions are lifted"
+    },
+    {
+      "source_line": 59,
+      "text": "/// entirely, matching the terminal, which is also how loopback and IP-literal"
+    },
+    {
+      "source_line": 60,
+      "text": "/// hosts (which can't be granted individually) become reachable."
+    },
+    {
+      "source_line": 63,
+      "text": "/// The URL to fetch."
+    },
+    {
+      "source_line": 76,
+      "text": "/// Performs a single HTTP GET *without* following redirects, so the tool can"
+    },
+    {
+      "source_line": 77,
+      "text": "/// re-authorize each hop against the shared network grants before following"
+    },
+    {
+      "source_line": 78,
+      "text": "/// it. Returns the redirect target when the server responds with a 3xx, or"
+    },
+    {
+      "source_line": 79,
+      "text": "/// the final content converted to Markdown otherwise."
+    },
+    {
+      "source_line": 169,
+      "text": "/// Resolve the host of `url` and confirm it doesn't point into loopback /"
+    },
+    {
+      "source_line": 170,
+      "text": "/// private / link-local space, applying the same forbidden-IP policy the"
+    },
+    {
+      "source_line": 171,
+      "text": "/// terminal sandbox's proxy uses. Returns an error (including \"resolves only to"
+    },
+    {
+      "source_line": 172,
+      "text": "/// forbidden addresses\") that aborts the fetch."
+    },
+    {
+      "source_line": 173,
+      "text": "///"
+    },
+    {
+      "source_line": 174,
+      "text": "/// DNS resolution blocks, so callers should run this off the foreground thread."
+    },
+    {
+      "source_line": 175,
+      "text": "/// See the caller for why this is a gate rather than a full resolve-to-connect"
+    },
+    {
+      "source_line": 176,
+      "text": "/// pin."
+    },
+    {
+      "source_line": 184,
+      "text": "// Default to the scheme's port when the URL omits one; resolution needs a"
+    },
+    {
+      "source_line": 185,
+      "text": "// port but the value doesn't affect which IPs a host resolves to."
+    },
+    {
+      "source_line": 194,
+      "text": "/// Extracts the host from a fetch URL as a [`http_proxy::HostPattern`] so it can"
+    },
+    {
+      "source_line": 195,
+      "text": "/// be matched against the shared network grants. Mirrors the scheme handling in"
+    },
+    {
+      "source_line": 196,
+      "text": "/// [`normalize_url`] (defaulting to `https://` when none is given)."
+    },
+    {
+      "source_line": 249,
+      "text": "// First, the standard tool-permission gate (honors the fetch tool's"
+    },
+    {
+      "source_line": 250,
+      "text": "// allow/deny/confirm rules)."
+    },
+    {
+      "source_line": 268,
+      "text": "// Then, unless unsandboxed access is already in effect, the per-host"
+    },
+    {
+      "source_line": 269,
+      "text": "// network grant shared with the terminal tool. If the host isn't"
+    },
+    {
+      "source_line": 270,
+      "text": "// already granted (for this thread or in saved settings) the user is"
+    },
+    {
+      "source_line": 271,
+      "text": "// shown the same escalation prompt the terminal uses; a denial"
+    },
+    {
+      "source_line": 272,
+      "text": "// aborts the fetch. This tool never runs inside the OS sandbox, so"
+    },
+    {
+      "source_line": 273,
+      "text": "// the grant is only consulted to decide whether the request may"
+    },
+    {
+      "source_line": 274,
+      "text": "// proceed. When unsandboxed access has been granted the terminal"
+    },
+    {
+      "source_line": 275,
+      "text": "// already runs without isolation, so we drop fetch's restrictions"
+    },
+    {
+      "source_line": 276,
+      "text": "// too \u2014 including reaching hosts that can't be granted individually"
+    },
+    {
+      "source_line": 277,
+      "text": "// (loopback and IP literals)."
+    },
+    {
+      "source_line": 278,
+      "text": "//"
+    },
+    {
+      "source_line": 279,
+      "text": "// Crucially, this authorization is applied to every redirect hop as"
+    },
+    {
+      "source_line": 280,
+      "text": "// well as the initial URL, so a granted host can't 30x-redirect the"
+    },
+    {
+      "source_line": 281,
+      "text": "// fetch to a host the user never approved. We disable the HTTP"
+    },
+    {
+      "source_line": 282,
+      "text": "// client's own redirect following and re-run the grant for each hop"
+    },
+    {
+      "source_line": 283,
+      "text": "// before requesting it."
+    },
+    {
+      "source_line": 284,
+      "text": "//"
+    },
+    {
+      "source_line": 285,
+      "text": "// When the sandboxing feature flag is off the terminal isn't"
+    },
+    {
+      "source_line": 286,
+      "text": "// sandboxed either, so gating fetch by host would provide no"
+    },
+    {
+      "source_line": 287,
+      "text": "// isolation; skip it entirely (the pre-sandboxing behavior)."
+    },
+    {
+      "source_line": 312,
+      "text": "// Authorizing the *hostname* is not enough: a granted host"
+    },
+    {
+      "source_line": 313,
+      "text": "// (or a redirect to one) whose DNS points into loopback /"
+    },
+    {
+      "source_line": 314,
+      "text": "// private / link-local space would otherwise let the model"
+    },
+    {
+      "source_line": 315,
+      "text": "// reach the local machine or LAN (SSRF / DNS rebinding)."
+    },
+    {
+      "source_line": 316,
+      "text": "// Resolve and vet the host now, applying the same"
+    },
+    {
+      "source_line": 317,
+      "text": "// forbidden-IP policy the terminal sandbox's proxy enforces."
+    },
+    {
+      "source_line": 318,
+      "text": "//"
+    },
+    {
+      "source_line": 319,
+      "text": "// NOTE: this is a gate, not a full pin. `HttpClientWithUrl`"
+    },
+    {
+      "source_line": 320,
+      "text": "// resolves the hostname again when it connects, so a DNS"
+    },
+    {
+      "source_line": 321,
+      "text": "// answer that flips between this check and that connect could"
+    },
+    {
+      "source_line": 322,
+      "text": "// still slip through. Closing that residual window would"
+    },
+    {
+      "source_line": 323,
+      "text": "// require the HTTP client to connect to a pre-vetted IP"
+    },
+    {
+      "source_line": 324,
+      "text": "// (`PinnedHost::socket_addrs`) rather than re-resolving;"
+    },
+    {
+      "source_line": 325,
+      "text": "// until then this blocks the realistic case of a stably"
+    },
+    {
+      "source_line": 326,
+      "text": "// resolving host that points at forbidden space."
+    }
+  ],
+  "comment_archive": "fetchtool/source_comments.v",
+  "status": "implemented_pending_validation"
+}

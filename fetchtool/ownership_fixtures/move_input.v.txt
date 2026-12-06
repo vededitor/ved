@@ -1,0 +1,11 @@
+module main
+import fetchtool
+import sync.arc
+fn cancel(_ u64) {}
+fn main() {
+    tool := fetchtool.new(arc.new(fetchtool.HttpClient{id: 1}))
+    input := fetchtool.ToolInput{url: 'example.invalid'.to_owned()}
+    task := tool.run(input, fetchtool.TaskLease{id: 1, cancel: cancel})
+    println(input.url) // expected: use of moved value
+    _ = task
+}
