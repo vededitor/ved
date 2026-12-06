@@ -1,0 +1,8 @@
+module main
+import compliancereport
+fn consume(summary compliancereport.ReportReviewSummary) { assert summary.kind == .no_issues_found }
+fn main() {
+ summary := compliancereport.ReportReviewSummary{kind: .no_issues_found}
+ consume(summary)
+ println(summary.kind) // expected: use of moved value: `summary`
+}

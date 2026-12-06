@@ -1,0 +1,8 @@
+module main
+import languageoutline
+fn main() {
+	range := languageoutline.Range[int]{start: 1, end: 2}
+	moved := range
+	println(range.start) // expected: use of moved value: `range`
+	println(moved.end)
+}

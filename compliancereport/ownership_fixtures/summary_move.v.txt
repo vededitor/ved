@@ -1,0 +1,8 @@
+module main
+import compliancereport
+fn consume(summary compliancereport.ReportSummary) { assert summary.pull_requests == 0 }
+fn main() {
+ summary := compliancereport.ReportSummary{}
+ consume(summary)
+ println(summary.pull_requests) // expected: use of moved value: `summary`
+}

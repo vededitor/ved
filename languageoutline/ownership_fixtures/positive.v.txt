@@ -1,5 +1,10 @@
 module main
 import languageoutline
+import sync.arc
+fn retained_match() languageoutline.MatchView {
+	entry := languageoutline.OutlineSearchEntry(languageoutline.StringMatch{candidate_id: 2, positions: [1], text: arc.new('retained'.to_owned())})
+	return entry.as_match() or { panic('missing') }
+}
 fn main() {
 	outline := languageoutline.new_outline([languageoutline.new_item[int](0, 'item'.to_owned())])
 	query := 'item'
@@ -7,4 +12,8 @@ fn main() {
 	assert *matched.item.get().text.get() == 'item'
 	task := outline.search_task(''.to_owned(), languageoutline.FuzzyMatcher{})
 	assert (languageoutline.run_search_task(task) or { panic(err) }).len == 0
+	view := retained_match()
+	assert view.get().candidate_id == 2
+	assert view.get().positions == [1]
+	assert *view.get().text.get() == 'retained'
 }

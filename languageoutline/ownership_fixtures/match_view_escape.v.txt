@@ -1,0 +1,9 @@
+module main
+import languageoutline
+import sync.arc
+fn escape() &languageoutline.StringMatch {
+	entry := languageoutline.OutlineSearchEntry(languageoutline.StringMatch{text: arc.new('owned')})
+	view := entry.as_match() or { panic('missing') }
+	return view.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().candidate_id) }

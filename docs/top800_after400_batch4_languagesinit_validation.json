@@ -47,7 +47,7 @@
     "scripts/audit_top800_after400_batch4.py": "dd19bb23baa06675025d12abb63ee6d9bd09e120538c9fb612ec6fa8d4fb7a25",
     "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
     "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
-    "docs/languagesinit_translation.json": "d7102e84d2173800eda2253951127ed20c8298250b22aad3632b23f8c8b44d97"
+    "docs/languagesinit_translation.json": "523ce074763f9ebeec67b924b4ef60dcd19cc0af775a30f7e8cf89619f070379"
   },
   "source_audit": {
     "rank": 791,
@@ -70,7 +70,7 @@
     "tests": [
       {
         "file": "languagesinit/behavior_test.v",
-        "behavior_groups": 5,
+        "behavior_groups": 7,
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
@@ -81,6 +81,18 @@
         "fixture": "languagesinit/ownership_fixtures/info_move.v.txt",
         "line": 7,
         "diagnostic": "build/top800_after400_batch4/languagesinit_info_move.v:7:10: error: use of moved value: `info`; move occurs because `info` has type `languagesinit.LanguageInfo`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "languagesinit/ownership_fixtures/registry_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch4/languagesinit_registry_escape.v:5:9: error: cannot return a reference to local storage `registry`",
+        "passed": true
+      },
+      {
+        "fixture": "languagesinit/ownership_fixtures/registry_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/languagesinit_registry_move.v:7:10: error: use of moved value: `registry`; move occurs because `registry` has type `languagesinit.LanguageRegistry`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
         "passed": true
       }
     ],
@@ -105,12 +117,14 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 5
+    "behavior_groups": 7
   },
   "fingerprints": {
-    "languagesinit/behavior_test.v": "360ad889659a56b007ef0d4ca5e05d4eb611f6f0041f4167020d090714579b25",
-    "languagesinit/init.v": "a41c83ac8afaa4f0e55ea02bf2b48723b1ce597baebbf8a2cc6d9c6261dfaa75",
+    "languagesinit/behavior_test.v": "db009e8eff40ed7a3fc09ba2053600dd46053012c66f6ae9c540a71b8c204adc",
+    "languagesinit/init.v": "ab24754af5b8fd32308c519a31960e86b98d842de5f18c2b5ce8a2c88d63c1e8",
     "languagesinit/ownership_fixtures/info_move.v.txt": "7b74e4039d0ee7161c157fc0e3b19079fbfa4db6a6b6fc7f3d74da80786d109e",
-    "languagesinit/ownership_fixtures/positive.v.txt": "08e54c2f10f91cbab06f9c713429e2a49c59d0500c4e88530936907ef1cba6e9"
+    "languagesinit/ownership_fixtures/positive.v.txt": "070cefa6b6bb41359a774d120381b106789c3a3bbe1d9cdbd4763fa91b27ec90",
+    "languagesinit/ownership_fixtures/registry_escape.v.txt": "697f69fa5bd427a92a319af68504dbe28ab4da11898fe7daf02051209a7c24b9",
+    "languagesinit/ownership_fixtures/registry_move.v.txt": "f1a8298bd5e5ad83e4c29895944b0f2b42abdbb31cb1ca28438a3fb1fac048df"
   }
 }

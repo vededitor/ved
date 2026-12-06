@@ -170,5 +170,12 @@
       "source_line": 60,
       "text": "// vtsls doesn't support TypeScript 7+, which no longer ships `tsserver.js`."
     }
+  ],
+  "ownership_adaptations": [
+    {
+      "rust_type": "(Range<usize>, HighlightId)",
+      "v_type": "Highlight",
+      "policy": "Owned, IClone; explicit clone preserves the non-Copy range boundary"
+    }
   ]
 }

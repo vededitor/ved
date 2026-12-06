@@ -12,7 +12,7 @@ fn test_summary_matches_upstream_categories() {
  assert summary.other_checked == 1
  assert summary.errors == 1
  assert summary.prs_with_errors() == 2
- assert summary.review_summary() == .missing_reviews_with_errors
+ assert summary.review_summary().kind == .missing_reviews_with_errors
  assert report.errors().len == 3
 }
 fn test_duplicate_prs_and_saturating_subtraction() {
@@ -21,7 +21,7 @@ fn test_duplicate_prs_and_saturating_subtraction() {
  assert summary.pull_requests == 1
  assert summary.reviewed_prs == 2
  assert summary.prs_with_errors() == 0
- assert summary.review_summary() == .no_issues_found
+ assert summary.review_summary().kind == .no_issues_found
 }
 fn test_markdown_escaping_and_stable_order() {
  report := report_from_entries([entry(u64(1),.unreviewed,'Missing [review]|'),entry(u64(2),.other_error,'Error one'),entry(u64(3),.other_error,'Error two'),entry(none,.reviewed,'Unlinked [title]')])
@@ -49,4 +49,13 @@ fn test_failed_write_error_preserves_path_text() {
   return
  }
  assert false
+}
+
+fn test_review_summary_owning_tag_preserves_all_categories() {
+ missing := ReportSummary{not_reviewed: 1}
+ assert missing.review_summary().kind == .missing_reviews
+ errors := ReportSummary{errors: 1}
+ assert errors.review_summary().kind == .missing_reviews_with_errors
+ clean := ReportSummary{}
+ assert clean.review_summary().kind == .no_issues_found
 }

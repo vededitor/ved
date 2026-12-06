@@ -43,9 +43,9 @@ fn test_single_atom_excludes_ancestor_only_matches() {
 	assert entries[0].as_match() == none
 	assert entries[1].candidate_id() == 1
 	matched := entries[2].as_match() or { panic('match') }
-	assert matched.positions == [0, 1, 2, 3]
-	assert *matched.text.get() == 'drop'
-	assert matched.score == 7
+	assert matched.get().positions == [0, 1, 2, 3]
+	assert *matched.get().text.get() == 'drop'
+	assert matched.get().score == 7
 }
 
 fn test_multi_atom_retains_zero_score_context_and_owned_task() {
@@ -56,8 +56,8 @@ fn test_multi_atom_retains_zero_score_context_and_owned_task() {
 	assert entries.len == 4
 	assert entries[3].candidate_id() == 3
 	context := entries[3].as_match() or { panic('context') }
-	assert context.positions.len == 0
-	assert context.score == 0
+	assert context.get().positions.len == 0
+	assert context.get().score == 0
 }
 
 fn test_empty_queries_and_missing_matcher() {
@@ -120,4 +120,41 @@ fn test_similarity_and_task_retain_items_after_outline_drop() {
 	assert *matched.item.get().text.get() == 'drop'
 	task := retained_task()
 	assert (run_search_task(task) or { panic(err) }).len == 3
+}
+
+fn match_view_after_entry_drop() MatchView {
+	entry := OutlineSearchEntry(StringMatch{candidate_id: 3, score: 7, positions: [1, 4], text: arc.new('retained match'.to_owned())})
+	return entry.as_match() or { panic('missing match') }
+}
+fn match_view_text_after_scope() arc.Weak[string] {
+	view := match_view_after_entry_drop()
+	return view.get().text.downgrade()
+}
+fn test_match_view_retains_data_and_releases_last_owner() {
+	view := match_view_after_entry_drop()
+	assert view.get().candidate_id == 3
+	assert view.get().score == 7
+	assert view.get().positions == [1, 4]
+	assert *view.get().text.get() == 'retained match'
+	copy := view.clone()
+	assert arc.ptr_eq(&view.inner, &copy.inner)
+	weak := match_view_text_after_scope()
+	assert weak.upgrade() == none
+}
+
+fn outline_text_after_scope() arc.Weak[string] {
+	outline := new_outline([new_item[int](0, 'item'.to_owned())])
+	return outline.items[0].get().text.downgrade()
+}
+fn similarity_text_after_scope() arc.Weak[string] {
+	outline := new_outline([new_item[int](0, 'item'.to_owned())])
+	query := 'item'
+	matched := outline.find_most_similar(&query) or { panic('missing') }
+	return matched.item.get().text.downgrade()
+}
+fn test_outline_and_similarity_release_last_shared_owner() {
+	outline_weak := outline_text_after_scope()
+	assert outline_weak.upgrade() == none
+	similarity_weak := similarity_text_after_scope()
+	assert similarity_weak.upgrade() == none
 }

@@ -1,0 +1,8 @@
+module main
+import languagesinit
+fn consume(registry languagesinit.LanguageRegistry) { assert registry.id() == 17 }
+fn main() {
+ registry := languagesinit.new_registry(17)
+ consume(registry)
+ println(registry.id()) // expected: use of moved value: `registry`
+}

@@ -84,7 +84,7 @@ pub fn (entry &ReportEntry) reviewers_cell() string {
  return '—'.to_owned()
 }
 
-pub struct ReportSummary {
+pub struct ReportSummary implements Owned {
 pub mut:
  pull_requests uint
  reviewed_prs uint
@@ -93,7 +93,14 @@ pub mut:
  errors uint
 }
 
-pub enum ReportReviewSummary { missing_reviews missing_reviews_with_errors no_issues_found }
+pub enum ReportReviewSummaryKind { missing_reviews missing_reviews_with_errors no_issues_found }
+
+// The source enum does not implement Copy. Its scalar tag is exposed through
+// an owning wrapper so passing the summary by value still consumes it.
+pub struct ReportReviewSummary implements Owned {
+pub:
+ kind ReportReviewSummaryKind
+}
 
 pub fn summary_from_entries(entries &[]ReportEntry) ReportSummary {
  mut summary := ReportSummary{}
@@ -113,8 +120,8 @@ pub fn summary_from_entries(entries &[]ReportEntry) ReportSummary {
 }
 
 pub fn (summary &ReportSummary) review_summary() ReportReviewSummary {
- if summary.errors > 0 { return .missing_reviews_with_errors }
- return if summary.not_reviewed == 0 { .no_issues_found } else { .missing_reviews }
+ if summary.errors > 0 { return ReportReviewSummary{kind: .missing_reviews_with_errors} }
+ return ReportReviewSummary{kind: if summary.not_reviewed == 0 { .no_issues_found } else { .missing_reviews }}
 }
 
 pub fn (summary &ReportSummary) has_errors() bool { return summary.errors > 0 }

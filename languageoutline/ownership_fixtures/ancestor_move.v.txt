@@ -1,0 +1,8 @@
+module main
+import languageoutline
+fn main() {
+	ancestor := languageoutline.Ancestor{candidate_id: 1}
+	moved := ancestor
+	println(ancestor.candidate_id) // expected: use of moved value: `ancestor`
+	println(moved.candidate_id)
+}

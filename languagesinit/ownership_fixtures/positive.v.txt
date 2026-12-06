@@ -6,4 +6,8 @@ fn main() {
  twin:=service.clone()
  assert arc.ptr_eq(&service,&twin)
  assert service.get().name=='node'
+ registry:=languagesinit.new_registry(17)
+ retained:=registry.clone()
+ assert registry.borrow().id==17
+ assert retained.id()==17
 }

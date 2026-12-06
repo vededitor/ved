@@ -1,0 +1,8 @@
+module main
+import vtslsadapter
+fn consume(highlight vtslsadapter.Highlight) { assert highlight.end == 4 }
+fn main() {
+ highlight := vtslsadapter.Highlight{start: 0, end: 4, id: 17}
+ consume(highlight)
+ println(highlight.end) // expected: use of moved value: `highlight`
+}

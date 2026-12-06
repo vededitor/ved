@@ -235,7 +235,8 @@ pub:
 	highlights map[string]u32
 }
 
-pub struct Highlight {
+// Rust's (Range<usize>, HighlightId) is non-Copy even though its fields are scalar.
+pub struct Highlight implements Owned, IClone {
 pub:
 	start int
 	end   int

@@ -8,7 +8,7 @@ pub:
 	row int
 	column int
 }
-pub struct Range[T] implements IClone {
+pub struct Range[T] implements Owned, IClone {
 pub:
 	start T
 	end T
@@ -50,22 +50,40 @@ pub:
 	positions []int
 	text arc.Arc[string] @[required]
 }
-pub struct Ancestor implements Copy { pub: candidate_id int }
+pub struct Ancestor implements Owned, IClone { pub: candidate_id int }
 pub type OutlineSearchEntry = StringMatch | Ancestor
 pub fn (entry &OutlineSearchEntry) candidate_id() int { return match entry { StringMatch { entry.candidate_id } Ancestor { entry.candidate_id } } }
-pub fn (entry &'a OutlineSearchEntry) as_match['a]() ?&'a StringMatch {
-	if entry is StringMatch { return &entry }
+// A match view retains immutable match data, so it may outlive the search entry.
+// Its getter borrows that retained owner instead of a sum-type payload address.
+pub struct MatchView implements Owned, IClone, Drop {
+mut:
+	inner arc.Arc[StringMatch]
+}
+pub fn (view &MatchView) clone() MatchView { return MatchView{inner: view.inner.clone()} }
+pub fn (mut view MatchView) drop() { view.inner.drop() }
+pub fn (view &'a MatchView) get['a]() &'a StringMatch { return view.inner.get() }
+fn retained_match(found &StringMatch) MatchView {
+	return MatchView{inner: arc.new(StringMatch{candidate_id: found.candidate_id, score: found.score, positions: found.positions.clone(), text: found.text.clone()})}
+}
+pub fn (entry &OutlineSearchEntry) as_match() ?MatchView {
+	if entry is StringMatch { return retained_match(&entry) }
 	return none
 }
 pub fn into_match(entry OutlineSearchEntry) ?StringMatch {
 	return match entry { StringMatch { ?StringMatch(entry) } Ancestor { none } }
 }
 
-pub struct Outline[T] {
+pub struct Outline[T] implements Drop {
 pub:
 	items []arc.Arc[OutlineItem[T]]
 	candidates []StringMatchCandidate
 	leaf_offsets []int
+}
+pub fn (mut outline Outline[T]) drop() {
+	for mut item in outline.items { item.drop() }
+	drop_owned(outline.items)
+	drop_owned(outline.candidates)
+	drop_owned(outline.leaf_offsets)
 }
 pub fn new_outline[T](items []OutlineItem[T]) Outline[T] {
 	capacity := items.len
@@ -93,10 +111,14 @@ pub fn new_outline[T](items []OutlineItem[T]) Outline[T] {
 	return Outline[T]{items: owners, candidates: candidates, leaf_offsets: leaf_offsets}
 }
 
-pub struct SimilarityMatch[T] {
+pub struct SimilarityMatch[T] implements Drop {
 pub:
 	path arc.Arc[string]
 	item arc.Arc[OutlineItem[T]]
+}
+pub fn (mut found SimilarityMatch[T]) drop() {
+	found.path.drop()
+	found.item.drop()
 }
 
 pub fn (outline &Outline[T]) find_most_similar(query &string) ?SimilarityMatch[T] {

@@ -47,7 +47,7 @@
     "scripts/audit_top800_after400_batch4.py": "dd19bb23baa06675025d12abb63ee6d9bd09e120538c9fb612ec6fa8d4fb7a25",
     "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
     "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
-    "docs/vtslsadapter_translation.json": "aaa683fccd6076e41e0094674fdeebe2f57fea18b4166b266569ea0d84308d51"
+    "docs/vtslsadapter_translation.json": "5b79c5e6250d7500bd92c6642440c6d16ab4532ba9c5acf4c3b580e84fe0d600"
   },
   "source_audit": {
     "rank": 792,
@@ -77,6 +77,12 @@
       }
     ],
     "ownership_rejections": [
+      {
+        "fixture": "vtslsadapter/ownership_fixtures/highlight_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/vtslsadapter_highlight_move.v:7:10: error: use of moved value: `highlight`; move occurs because `highlight` has type `vtslsadapter.Highlight`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
       {
         "fixture": "vtslsadapter/ownership_fixtures/task_move.v.txt",
         "line": 9,
@@ -108,9 +114,10 @@
     "behavior_groups": 7
   },
   "fingerprints": {
-    "vtslsadapter/adapter.v": "d6f47d16dab5c4f69dd0afd8996582d1e96a27f4093b67712a67768637c04a8f",
+    "vtslsadapter/adapter.v": "c69132c71f5a32041d7b83c20cf3df3cf4b14b856c1b0343170b045035efa858",
     "vtslsadapter/behavior_test.v": "dfb27d40d5f3127f20d3200b122a7254beaa3697e4ff9e87556684bcb62f555b",
-    "vtslsadapter/ownership_fixtures/positive.v.txt": "09109d3cd5b6487a2f89ea1b9d18df9d8a4df58f9419d88ecb0c5c780b25ce62",
+    "vtslsadapter/ownership_fixtures/highlight_move.v.txt": "8009ec24fd10b27aa0fa672b03f40acbb5953f648f508354f45bdce5e42dcdf6",
+    "vtslsadapter/ownership_fixtures/positive.v.txt": "abac8a62de83ccdd0b0db77692651ccbbe941b2575b043781a1c6ce179ce412c",
     "vtslsadapter/ownership_fixtures/task_move.v.txt": "0cecb5ca949b5b31e6baf3cfcb7ece5785c1acfdc2250e2c8cbd3289c6f01d6c"
   }
 }

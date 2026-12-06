@@ -47,7 +47,7 @@
     "scripts/audit_top800_after400_batch4.py": "dd19bb23baa06675025d12abb63ee6d9bd09e120538c9fb612ec6fa8d4fb7a25",
     "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
     "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
-    "docs/compliancereport_translation.json": "5a96ea6dc3b8eb98a95d21a79eaec7cd4f420692df01c016195ec3e810071a62"
+    "docs/compliancereport_translation.json": "56af73d5165115bea0d7401914ed4227913ebaf2861c3e02265e24577b831189"
   },
   "source_audit": {
     "rank": 795,
@@ -70,7 +70,7 @@
     "tests": [
       {
         "file": "compliancereport/behavior_test.v",
-        "behavior_groups": 5,
+        "behavior_groups": 6,
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
@@ -81,6 +81,18 @@
         "fixture": "compliancereport/ownership_fixtures/report_move.v.txt",
         "line": 7,
         "diagnostic": "build/top800_after400_batch4/compliancereport_report_move.v:7:10: error: use of moved value: `report`; move occurs because `report` has type `compliancereport.Report`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "compliancereport/ownership_fixtures/review_summary_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/compliancereport_review_summary_move.v:7:10: error: use of moved value: `summary`; move occurs because `summary` has type `compliancereport.ReportReviewSummary`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "compliancereport/ownership_fixtures/summary_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/compliancereport_summary_move.v:7:10: error: use of moved value: `summary`; move occurs because `summary` has type `compliancereport.ReportSummary`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
         "passed": true
       }
     ],
@@ -105,12 +117,14 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 5
+    "behavior_groups": 6
   },
   "fingerprints": {
-    "compliancereport/behavior_test.v": "3d3900a445b4e883aeabcf55fee61658ab32cee56814014da8605cab10df6584",
-    "compliancereport/ownership_fixtures/positive.v.txt": "739981d4110e19427b4a6539ea096cb0c41dbde8f166b91f822145ab397897d1",
+    "compliancereport/behavior_test.v": "a7654e1f7e8d6ed8d5d4322bfee4d91c433f3e9b66eb73799d4a0a315ee96e2b",
+    "compliancereport/ownership_fixtures/positive.v.txt": "7f03453f74e0c681d67cfb820b72422ca3c65756416a684b3182fb35c25e3874",
     "compliancereport/ownership_fixtures/report_move.v.txt": "d783f7f0fe4133851bc213c67d1e8b2abb278fd03e1988b042ece2497a94a7da",
-    "compliancereport/report.v": "fc0013c1533b12e1fb5a74ac6e58b1368aadfcac7525733f8eeaac7f220dc28a"
+    "compliancereport/ownership_fixtures/review_summary_move.v.txt": "ef58469403a9a9b6186f0cbffa901550415123339bdd2a06dcbbdc667bb29683",
+    "compliancereport/ownership_fixtures/summary_move.v.txt": "cec4d19c430c754b0b8eeade11119d92699fb2b7c1d1e19874c8ff3f74fd389b",
+    "compliancereport/report.v": "80a8b0bac5c2075b5229fbcdf122ed3af5f13adcd0efbde2ee58fc1d0bdaf5a8"
   }
 }

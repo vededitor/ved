@@ -1,0 +1,7 @@
+module main
+import languagesinit
+fn escape() &languagesinit.RegistryState {
+ registry := languagesinit.new_registry(17)
+ return registry.borrow() // expected: cannot return a reference to local storage
+}
+fn main() { _ := escape() }

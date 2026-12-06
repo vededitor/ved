@@ -4,4 +4,9 @@ fn main() {
  report:=compliancereport.new_report()
  assert report.summary().pull_requests==0
  assert report.markdown().contains('No successful commits found.')
+ summary:=report.summary()
+ assert !summary.has_errors()
+ assert summary.prs_with_errors()==0
+ review:=summary.review_summary()
+ assert review.kind==.no_issues_found
 }

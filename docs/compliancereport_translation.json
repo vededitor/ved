@@ -210,5 +210,17 @@
       ]
     }
   ],
-  "comments": []
+  "comments": [],
+  "ownership_adaptations": [
+    {
+      "rust_type": "ReportSummary",
+      "v_type": "ReportSummary",
+      "policy": "Owned; scalar fields do not confer Rust Copy"
+    },
+    {
+      "rust_type": "ReportReviewSummary",
+      "v_type": "ReportReviewSummary",
+      "policy": "Owned wrapper with a separate copyable ReportReviewSummaryKind discriminator"
+    }
+  ]
 }

@@ -15,7 +15,12 @@ pub:
 	kind        string
 	node        ?arc.Arc[Service]
 	fs          ?arc.Arc[Service]
-	registry_id u64
+	registry_owner ?LanguageRegistry
+}
+
+// JSON's adapter retains the same live registry allocation as its constructor.
+pub fn (provider &Provider) registry() ?LanguageRegistry {
+	return (provider.registry_owner or { return none }).clone()
 }
 
 pub fn (provider &Provider) execute() ! {
@@ -63,8 +68,8 @@ pub:
 	queries            fn (&string) !map[string]string    = missing_queries
 	semantic_rules     fn (&string) !string               = missing_semantic_rules
 	native_grammars    fn () !             = missing_native_grammars
-	subscribe          fn () !Subscription = missing_subscribe
-	initial_settings   fn () !string       = missing_initial_settings
+	subscribe          fn (&LanguageRegistry) !Subscription = missing_subscribe
+	initial_settings   fn (&LanguageRegistry) !string       = missing_initial_settings
 	extension_settings fn (&string) !      = missing_extension_settings
 	manifest_provider  fn (&string) !      = missing_manifest_provider
 	log_error          fn (&string)        = ignore_log
@@ -84,11 +89,11 @@ fn missing_semantic_rules(_ &string) !string {
 
 fn missing_native_grammars() ! { return error('grammars.native_grammars adapter unavailable') }
 
-fn missing_subscribe() !Subscription {
+fn missing_subscribe(_ &LanguageRegistry) !Subscription {
 	return error('LanguageRegistry.subscribe adapter unavailable')
 }
 
-fn missing_initial_settings() !string {
+fn missing_initial_settings(_ &LanguageRegistry) !string {
 	return error('LanguageRegistry.language_settings adapter unavailable')
 }
 
@@ -124,7 +129,7 @@ pub fn (loader &LanguageLoader) load() !LoadedLanguage {
 	return LoadedLanguage{ config: loader.config.clone(), queries: loader.host.get().queries(&loader.directory)!, context_provider: loader.context_copy(), toolchain_provider: loader.toolchain_copy(), manifest_name: loader.manifest_copy() }
 }
 
-pub struct Registration {
+pub struct Registration implements IClone {
 pub:
 	name          string
 	grammar       ?string
@@ -134,20 +139,92 @@ pub:
 	loader        arc.Arc[LanguageLoader]
 }
 
-pub struct LanguageRegistry {
-pub:
-	id u64
-pub mut:
+struct RegistryData {
+mut:
 	registrations      []Registration
 	adapters           map[string][]arc.Arc[Provider]
 	available_adapters map[string]arc.Arc[Provider]
 }
 
+pub struct RegistryState {
+pub:
+	id u64
+mut:
+	data shared RegistryData
+}
+
+// This handle represents the sibling Arc<LanguageRegistry>. The shared
+// allocation contains the actual registrations, not only a registry identity.
+pub struct LanguageRegistry implements IClone {
+	owner arc.Arc[RegistryState] @[required]
+}
+
+pub fn new_registry(id u64) LanguageRegistry {
+	return LanguageRegistry{owner: arc.new(RegistryState{id: id, data: RegistryData{}})}
+}
+
+pub fn (registry &LanguageRegistry) clone() LanguageRegistry {
+	return LanguageRegistry{owner: registry.owner.clone()}
+}
+
+pub fn (registry &LanguageRegistry) id() u64 { return registry.owner.get().id }
+
+pub fn (registry &'a LanguageRegistry) borrow['a]() &'a RegistryState {
+	return registry.owner.get()
+}
+
+pub fn (registry &LanguageRegistry) registrations() []Registration {
+	state := registry.owner.get()
+	rlock state.data { return state.data.registrations.clone() }
+}
+
+pub fn (registry &LanguageRegistry) adapters_for(name &string) []arc.Arc[Provider] {
+	state := registry.owner.get()
+	rlock state.data {
+		if adapters := state.data.adapters[*name] { return adapters.clone() }
+	}
+	return []arc.Arc[Provider]{}
+}
+
+pub fn (registry &LanguageRegistry) available_adapter_names() []string {
+	state := registry.owner.get()
+	rlock state.data { return state.data.available_adapters.keys() }
+}
+
+pub fn (registry &LanguageRegistry) available_adapter(name &string) ?arc.Arc[Provider] {
+	state := registry.owner.get()
+	rlock state.data {
+		if adapter := state.data.available_adapters[*name] { return adapter.clone() }
+	}
+	return none
+}
+
+fn (registry &LanguageRegistry) register_adapter(name string, adapter arc.Arc[Provider]) {
+	state := registry.owner.get()
+	lock state.data { state.data.adapters[name] << adapter }
+}
+
+fn (registry &LanguageRegistry) register_available_adapter(name string, adapter arc.Arc[Provider]) {
+	state := registry.owner.get()
+	lock state.data { state.data.available_adapters[name] = adapter }
+}
+
+fn (registry &LanguageRegistry) add_registration(registration Registration) {
+	state := registry.owner.get()
+	lock state.data { state.data.registrations << registration }
+}
+
 pub struct SettingsObserver {
-	host   arc.Arc[Host]
+	// Cancel the native subscription while its registry and host are still alive.
 	native Subscription
+	registry_owner LanguageRegistry
+	host   arc.Arc[Host]
 mut:
 	previous string
+}
+
+pub fn (observer &SettingsObserver) registry() LanguageRegistry {
+	return observer.registry_owner.clone()
 }
 
 pub fn (mut observer SettingsObserver) on_change(settings string) {
@@ -208,17 +285,17 @@ fn (info &LanguageInfo) toolchain_copy() ?arc.Arc[Provider] {
 	return (info.toolchain or { return none }).clone()
 }
 
-pub fn register_language(mut languages LanguageRegistry, info LanguageInfo, host arc.Arc[Host], load_grammars bool, mut app App) ! {
+pub fn register_language(languages &LanguageRegistry, info LanguageInfo, host arc.Arc[Host], load_grammars bool, mut app App) ! {
 	// The input is consumed here; the loader acquires its own copies through a
 	// borrowed helper, avoiding partial-field cleanup of the input aggregate.
-	register_language_inputs(mut languages, &info, host, load_grammars, mut app)!
+	register_language_inputs(languages, &info, host, load_grammars, mut app)!
 }
 
-fn register_language_inputs(mut languages LanguageRegistry, info &LanguageInfo, host arc.Arc[Host], load_grammars bool, mut app App) ! {
+fn register_language_inputs(languages &LanguageRegistry, info &LanguageInfo, host arc.Arc[Host], load_grammars bool, mut app App) ! {
 	config := load_config(host.get(), &info.name, load_grammars)!
 	if rules := info.rules_copy() { app.semantic_token_rules[config.name.clone()] = rules }
 	for adapter in info.adapters {
-		languages.adapters[config.name.clone()] << adapter.clone()
+		languages.register_adapter(config.name.clone(), adapter.clone())
 	}
 	name := config.name.clone()
 	grammar := config.grammar_copy()
@@ -226,7 +303,7 @@ fn register_language_inputs(mut languages LanguageRegistry, info &LanguageInfo, 
 	hidden := config.hidden
 	manifest := info.manifest_copy()
 	loader := arc.new(LanguageLoader{ config: config, directory: info.name.clone(), context: info.context_copy(), toolchain: info.toolchain_copy(), manifest_name: info.manifest_copy(), host: host })
-	languages.registrations << Registration{ name: name, grammar: grammar, matcher: matcher, hidden: hidden, manifest_name: manifest, loader: loader }
+	languages.add_registration(Registration{ name: name, grammar: grammar, matcher: matcher, hidden: hidden, manifest_name: manifest, loader: loader })
 }
 
 fn retained_service(value &arc.Arc[Service], present bool) ?arc.Arc[Service] {
@@ -234,13 +311,13 @@ fn retained_service(value &arc.Arc[Service], present bool) ?arc.Arc[Service] {
 	return none
 }
 
-fn provider(kind string, node &arc.Arc[Service], fs &arc.Arc[Service], registry_id u64) arc.Arc[Provider] {
+fn provider(kind string, node &arc.Arc[Service], fs &arc.Arc[Service], registry &LanguageRegistry) arc.Arc[Provider] {
 	node_needed := kind in ['bash', 'css', 'eslint', 'json', 'pyright', 'basedpyright', 'tailwind',
 		'tailwindcss', 'typescript', 'vtsls', 'yaml']
 	fs_needed := kind in ['eslint', 'ty', 'ruff', 'pyrefly', 'python_toolchain', 'typescript_context',
 		'typescript', 'vtsls']
-	registry := if kind == 'json' { registry_id } else { 0 }
-	return arc.new(Provider{ kind: kind, node: retained_service(node, node_needed), fs: retained_service(fs, fs_needed), registry_id: registry })
+	registry_owner := if kind == 'json' { ?LanguageRegistry(registry.clone()) } else { ?LanguageRegistry(none) }
+	return arc.new(Provider{ kind: kind, node: retained_service(node, node_needed), fs: retained_service(fs, fs_needed), registry_owner: registry_owner })
 }
 
 fn lookup_provider(providers &map[string]arc.Arc[Provider], name &string) !arc.Arc[Provider] {
@@ -268,19 +345,19 @@ fn info_for_catalog(row &CatalogEntry, providers &map[string]arc.Arc[Provider], 
 	}, semantic_token_rules: optional_semantic_rules(host, &row.semantic) }
 }
 
-pub fn init(mut languages LanguageRegistry, fs arc.Arc[Service], node arc.Arc[Service], host arc.Arc[Host], load_grammars bool, mut app App) ! {
+pub fn init(languages LanguageRegistry, fs arc.Arc[Service], node arc.Arc[Service], host arc.Arc[Host], load_grammars bool, mut app App) ! {
 	if load_grammars { host.get().native_grammars()! }
 	mut providers := map[string]arc.Arc[Provider]{}
 	for kind in ['bash_task_context', 'bash', 'c', 'css', 'eslint', 'go_context', 'go', 'json_context',
 		'json', 'node_version', 'pylsp', 'ty', 'python_context', 'pyright', 'basedpyright', 'ruff',
 		'pyrefly', 'python_toolchain', 'rust_context', 'rust', 'tailwind', 'tailwindcss',
 		'typescript_context', 'typescript', 'vtsls', 'yaml'] {
-		providers[kind.clone()] = provider(kind.clone(), &node, &fs, languages.id)
+		providers[kind.clone()] = provider(kind.clone(), &node, &fs, &languages)
 	}
 	entries := catalog()
 	for row in entries {
 		info := info_for_catalog(&row, &providers, host.get())!
-		register_language(mut languages, info, host.clone(), load_grammars, mut app)!
+		register_language(&languages, info, host.clone(), load_grammars, mut app)!
 	}
 
 	// Register globally available language servers.
@@ -304,7 +381,7 @@ pub fn init(mut languages LanguageRegistry, fs arc.Arc[Service], node arc.Arc[Se
 		'vtsls':                        'vtsls'
 		'typescript-language-server':   'typescript'
 	} {
-		languages.available_adapters[name.clone()] = lookup_provider(&providers, &kind)!
+		languages.register_available_adapter(name.clone(), lookup_provider(&providers, &kind)!)
 	}
 	// Register Tailwind for the existing languages that should have it by default.
 	//
@@ -313,15 +390,15 @@ pub fn init(mut languages LanguageRegistry, fs arc.Arc[Service], node arc.Arc[Se
 	tailwind_name := 'tailwind'
 	for name in ['Astro', 'CSS', 'ERB', 'HTML+ERB', 'HEEx', 'HTML', 'JavaScript', 'TypeScript',
 		'PHP', 'Svelte', 'TSX', 'Vue.js'] {
-		languages.adapters[name.clone()] << lookup_provider(&providers, &tailwind_name)!
+		languages.register_adapter(name.clone(), lookup_provider(&providers, &tailwind_name)!)
 	}
 	eslint_name := 'eslint'
 	for name in ['TSX', 'TypeScript', 'JavaScript', 'Vue.js', 'Svelte'] {
-		languages.adapters[name.clone()] << lookup_provider(&providers, &eslint_name)!
+		languages.register_adapter(name.clone(), lookup_provider(&providers, &eslint_name)!)
 	}
-	native := host.get().subscribe()!
-	previous := host.get().initial_settings()!
-	app.subscriptions << SettingsObserver{ host: host.clone(), native: native, previous: previous }
+	native := host.get().subscribe(&languages)!
+	previous := host.get().initial_settings(&languages)!
+	app.subscriptions << SettingsObserver{ host: host.clone(), native: native, registry_owner: languages, previous: previous }
 	for name in ['CargoManifestProvider', 'PyprojectTomlManifestProvider'] {
 		host.get().manifest_provider(&name)!
 		app.manifest_providers << name.clone()

@@ -17,7 +17,11 @@
       "source_line": 37,
       "file": "languagesinit/init.v",
       "symbols": [
-        "init"
+        "init",
+        "new_registry",
+        "LanguageRegistry.clone",
+        "Provider.registry",
+        "SettingsObserver.registry"
       ]
     },
     {
@@ -26,7 +30,9 @@
       "source_line": 327,
       "file": "languagesinit/init.v",
       "symbols": [
-        "register_language"
+        "register_language",
+        "LanguageRegistry.register_adapter",
+        "LanguageRegistry.add_registration"
       ]
     },
     {
@@ -111,6 +117,18 @@
     {
       "source_line": 258,
       "text": "// extensions to provide their own default value for that setting."
+    }
+  ],
+  "ownership_adaptations": [
+    {
+      "rust_type": "Arc<LanguageRegistry>",
+      "v_type": "LanguageRegistry",
+      "policy": "Actual Arc of locked live RegistryState; explicit handle cloning"
+    },
+    {
+      "rust_type": "JsonLspAdapter.languages and settings task capture",
+      "v_type": "Provider.registry_owner and SettingsObserver.registry_owner",
+      "policy": "Retain the same live registry allocation; no scalar lifetime substitution"
     }
   ]
 }

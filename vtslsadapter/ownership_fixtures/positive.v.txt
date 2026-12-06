@@ -6,4 +6,8 @@ fn main() {
  message:="Type 'string'"
  assert (adapter.diagnostic_message_to_markdown(&message) or {panic('message')})=='Type `string`'
  assert adapter.name()=='vtsls'
+ highlight:=vtslsadapter.Highlight{start:0,end:4,id:17}
+ copied:=highlight.clone()
+ assert copied.end==4
+ assert highlight.id==17
 }
