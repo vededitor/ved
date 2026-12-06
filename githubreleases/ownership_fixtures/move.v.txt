@@ -1,0 +1,8 @@
+module main
+import githubreleases
+fn consume(hash githubreleases.HashingWriter) {}
+fn main() {
+ hash := githubreleases.new_hashing_writer() or { panic(err) }
+ consume(hash)
+ hash.hex_digest() or {} // expected: use of moved value: `hash`
+}

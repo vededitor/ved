@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f9a823f",
+    "launcher_version": "V 0.5.3 f9a823f",
+    "revision": "f9a823fc87d0aaeb822ae0cb6bbb0303c3b9b770",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f9a823f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b",
+    "ownership_executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch4.py": "c945883b45ad785cc4e310a12183f766d4f43545a48d7d8a2764510cab47accd",
+    "scripts/audit_top800_after400_batch4.py": "dd19bb23baa06675025d12abb63ee6d9bd09e120538c9fb612ec6fa8d4fb7a25",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/githubreleases_translation.json": "2b8c3389016d17e05a28be4e2d426ff3637133ca348cd0dfb8cb2add4b949a19"
+  },
+  "source_audit": {
+    "rank": 660,
+    "module": "githubreleases",
+    "source_path": "crates/github_releases/src/github_releases.rs",
+    "source_blob": "5e8859a5f03c7eea0fe6ea687f8562ee8617c8f5",
+    "production_functions": 17,
+    "production_comment_tokens": 5,
+    "passed": true
+  },
+  "module": {
+    "rank": 660,
+    "module": "githubreleases",
+    "source_path": "crates/github_releases/src/github_releases.rs",
+    "source_blob": "5e8859a5f03c7eea0fe6ea687f8562ee8617c8f5",
+    "production_functions": 17,
+    "production_comment_tokens": 5,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "githubreleases/behavior_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "githubreleases/ownership_fixtures/borrow_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/githubreleases_borrow_move.v:7:10: error: cannot move `hash` because it is borrowed by `borrowed`",
+        "passed": true
+      },
+      {
+        "fixture": "githubreleases/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/githubreleases_move.v:7:2: error: use of moved value: `hash`; move occurs because `hash` has type `githubreleases.HashingWriter`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "httpclientcore": {
+        "httpclientcore/behavior_test.v": "347335a2a862ba293dca589655932321a76e790e778ec35224fd6338946e8a9b",
+        "httpclientcore/client.v": "7efd9a65e41207fe1aae8dc2a146592abfdc6f04761e91af7f4e95c12c27d882",
+        "httpclientcore/ownership_fixtures/move.v.txt": "60fdd7af17fe39e9b6067ff24eac6cb5b2f3fc4d62f44e33548fa021917e6b28",
+        "httpclientcore/ownership_fixtures/positive.v.txt": "65b9f63d56501c2819d1c29867a07ce85e9b8df671c5093c834f42446623bdf4",
+        "httpclientcore/ownership_fixtures/request_move.v.txt": "00f7fd15679faf2b3f9ce2b6734185925be45b239b45eedb364b6af314f36094",
+        "httpclientcore/source_comments.v": "696081cfcbf4e8aad4c7232caff3f6a05190d416cbc8e371e264d2048e37494b"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "githubreleases/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 3
+  },
+  "fingerprints": {
+    "githubreleases/behavior_test.v": "ddd202eeda0804decf450399d761be0936b89999cfc2a71922f404480f2e0059",
+    "githubreleases/download.v": "d23865c5c10b1705c68f5545744d8126f28b84e10859b100b5416d796e5297ea",
+    "githubreleases/ownership_fixtures/borrow_move.v.txt": "4522f860980a97a0754878cbb020c3996e6af4731e327aa4e1be8206eb627e00",
+    "githubreleases/ownership_fixtures/move.v.txt": "83789032456d00dd58c3ec49a42e861e349ec4ccce967cf4b0ede4e564f76e86",
+    "githubreleases/ownership_fixtures/positive.v.txt": "96a21d7dd08592b41192ee605db3cb0cb0aef93600a5b3654812beef68637781",
+    "githubreleases/source_comments.v": "df87628abbf69dd675c6308086259ccdd294449c9fb0f89d021fa5c29b35ca92"
+  }
+}

@@ -1,0 +1,9 @@
+module main
+import anthropiccompatible
+fn main() {
+ provider := anthropiccompatible.new_provider('custom', anthropiccompatible.Settings{}, anthropiccompatible.UnavailableRuntime{})
+ state := provider.observable_entity() or { panic('missing state') }
+ _ = state
+ assert provider.provided_models().len == 0
+ provider.authenticate().run() or {}
+}

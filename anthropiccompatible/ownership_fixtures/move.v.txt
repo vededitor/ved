@@ -1,0 +1,8 @@
+module main
+import anthropiccompatible
+fn main() {
+ provider := anthropiccompatible.new_provider('custom', anthropiccompatible.Settings{}, anthropiccompatible.UnavailableRuntime{})
+ task := provider.authenticate()
+ task.run() or {}
+ task.run() or {} // expected: use of moved value: `task`
+}

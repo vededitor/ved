@@ -1,0 +1,5 @@
+# OpenAI subscription provider
+
+The sibling authentication/catalog/HTTP implementation is a typed `Runtime` interface. `UnavailableRuntime` reports explicit errors. All provider selection, shared initial-load authentication, settings/UI branches, messages and dispatch logic is implemented in V. RenderedSettings describes the native UI properties and owns real callback actions; the missing GPUI renderer binds that descriptor to widgets. Authentication captures a real Weak state owner and a shared load task, whereas settings callbacks and completion/compaction tasks retain strong Arc state. Requests and tasks are consumed. The executor runs the deferred tasks via run(); initial loading is shared and serialized, and its result is cached. Per-model limiter IDs are passed to Runtime, which must enforce concurrency and streaming/backpressure.
+
+State data is lock-protected; read snapshots independently own their model/string data. Original production comments are retained in source_comments.v.

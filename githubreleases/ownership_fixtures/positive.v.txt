@@ -1,0 +1,7 @@
+module main
+import githubreleases
+fn main() {
+ hash := githubreleases.new_hashing_writer() or { panic(err) }
+ digest := hash.hex_digest() or { panic(err) }
+ assert digest == 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+}

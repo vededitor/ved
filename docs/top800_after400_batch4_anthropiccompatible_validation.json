@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f9a823f",
+    "launcher_version": "V 0.5.3 f9a823f",
+    "revision": "f9a823fc87d0aaeb822ae0cb6bbb0303c3b9b770",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f9a823f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b",
+    "ownership_executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch4.py": "c945883b45ad785cc4e310a12183f766d4f43545a48d7d8a2764510cab47accd",
+    "scripts/audit_top800_after400_batch4.py": "dd19bb23baa06675025d12abb63ee6d9bd09e120538c9fb612ec6fa8d4fb7a25",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/anthropiccompatible_translation.json": "f4aeb425031107ca0199253fc4b7ebb833ecbe5e7a120278d8db301ff4aca16e"
+  },
+  "source_audit": {
+    "rank": 763,
+    "module": "anthropiccompatible",
+    "source_path": "crates/language_models/src/provider/anthropic_compatible.rs",
+    "source_blob": "8360576263fa327e9d26f8494f9f1e90d8fe7521",
+    "production_functions": 19,
+    "production_comment_tokens": 6,
+    "passed": true
+  },
+  "module": {
+    "rank": 763,
+    "module": "anthropiccompatible",
+    "source_path": "crates/language_models/src/provider/anthropic_compatible.rs",
+    "source_blob": "8360576263fa327e9d26f8494f9f1e90d8fe7521",
+    "production_functions": 19,
+    "production_comment_tokens": 6,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "anthropiccompatible/behavior_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "anthropiccompatible/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/anthropiccompatible_move.v:7:2: error: use of moved value: `task`; move occurs because `task` has type `anthropiccompatible.KeyTask`, which does not implement `Copy`; value moved into function `anthropiccompatible.KeyTask.run`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "anthropiccompatible/ownership_fixtures/request_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch4/anthropiccompatible_request_move.v:8:10: error: use of moved value: `request.text`; move occurs because `request.text` has type `string`, which does not implement `Copy`; value moved into function `anthropiccompatible.Provider.stream_completion`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "anthropiccompatible/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 3
+  },
+  "fingerprints": {
+    "anthropiccompatible/behavior_test.v": "3ed98090d27126f4285b918cb72545876d9e1d4c00f2c0601e73d64d7206569a",
+    "anthropiccompatible/ownership_fixtures/move.v.txt": "46cc684078033d58bacd899299f0d77b2142e8bd151c4a0c194a58167783f62b",
+    "anthropiccompatible/ownership_fixtures/positive.v.txt": "d64f4181dedc376c3262b0fad3a537714de937d991f12d0a926c08b559eb985c",
+    "anthropiccompatible/ownership_fixtures/request_move.v.txt": "6cb84087669b9d65681b7ff1507a411cf286dedc648d95a8e4f390fcc9a34084",
+    "anthropiccompatible/provider.v": "87ac2c6a99d0a7c6a5561a57f776e1abb6cc04d93c2888e673fa39a4d10a7419",
+    "anthropiccompatible/source_comments.v": "01b25ff3ab8410fb3c9ce137bfe0bfd9e301dd78b91b17ae4f62e7ac323b1ed6"
+  }
+}

@@ -1,0 +1,9 @@
+module main
+import githubreleases
+fn consume(hash githubreleases.HashingWriter) {}
+fn main() {
+ hash := githubreleases.new_hashing_writer() or { panic(err) }
+ borrowed := &hash
+ consume(hash) // expected: cannot move `hash` because it is borrowed
+ borrowed.hex_digest() or {}
+}

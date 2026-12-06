@@ -1,0 +1,190 @@
+{
+  "module": "githubreleases",
+  "rank": 660,
+  "source_path": "crates/github_releases/src/github_releases.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "5e8859a5f03c7eea0fe6ea687f8562ee8617c8f5",
+  "production_ranges": [
+    [
+      1,
+      343
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "sha256_matches",
+      "rust_owner": "free",
+      "source_line": 17,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "sha256_matches"
+      ]
+    },
+    {
+      "rust": "read_from_file",
+      "rust_owner": "impl GithubBinaryMetadata",
+      "source_line": 28,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "read_from_file"
+      ]
+    },
+    {
+      "rust": "write_to_file",
+      "rust_owner": "impl GithubBinaryMetadata",
+      "source_line": 36,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "GithubBinaryMetadata.write_to_file"
+      ]
+    },
+    {
+      "rust": "download_server_binary",
+      "rust_owner": "free",
+      "source_line": 46,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "download_server_binary"
+      ]
+    },
+    {
+      "rust": "download_server_raw_binary",
+      "rust_owner": "free",
+      "source_line": 64,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "download_server_raw_binary"
+      ]
+    },
+    {
+      "rust": "spawn_download",
+      "rust_owner": "free",
+      "source_line": 87,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "spawn_download"
+      ]
+    },
+    {
+      "rust": "download_server_asset",
+      "rust_owner": "free",
+      "source_line": 110,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "download_server_asset"
+      ]
+    },
+    {
+      "rust": "download_and_extract",
+      "rust_owner": "free",
+      "source_line": 178,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "download_and_extract"
+      ]
+    },
+    {
+      "rust": "download_to_writer",
+      "rust_owner": "free",
+      "source_line": 207,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "download_to_writer"
+      ]
+    },
+    {
+      "rust": "stream_file_archive",
+      "rust_owner": "free",
+      "source_line": 232,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "stream_file_archive"
+      ]
+    },
+    {
+      "rust": "extract_tar_gz",
+      "rust_owner": "free",
+      "source_line": 254,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "extract_tar_gz"
+      ]
+    },
+    {
+      "rust": "extract_tar_bz2",
+      "rust_owner": "free",
+      "source_line": 264,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "extract_tar_bz2"
+      ]
+    },
+    {
+      "rust": "unpack_tar_archive",
+      "rust_owner": "free",
+      "source_line": 274,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "unpack_tar_archive"
+      ]
+    },
+    {
+      "rust": "extract_gz",
+      "rust_owner": "free",
+      "source_line": 292,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "extract_gz"
+      ]
+    },
+    {
+      "rust": "poll_write",
+      "rust_owner": "impl<W: AsyncWrite + Unpin> AsyncWrite for HashingWriter<W>",
+      "source_line": 315,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "HashingWriter.poll_write"
+      ]
+    },
+    {
+      "rust": "poll_flush",
+      "rust_owner": "impl<W: AsyncWrite + Unpin> AsyncWrite for HashingWriter<W>",
+      "source_line": 329,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "HashingWriter.poll_flush"
+      ]
+    },
+    {
+      "rust": "poll_close",
+      "rust_owner": "impl<W: AsyncWrite + Unpin> AsyncWrite for HashingWriter<W>",
+      "source_line": 336,
+      "file": "githubreleases/download.v",
+      "symbols": [
+        "HashingWriter.poll_close"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 164,
+      "text": "// `remove_dir_all` removes a symlink itself without following it, including dangling ones."
+    },
+    {
+      "source_line": 186,
+      "text": "// Buffer on the destination's volume rather than a possibly RAM-backed system temp dir."
+    },
+    {
+      "source_line": 279,
+      "text": "// We don't need to set the modified time. It's irrelevant to downloaded"
+    },
+    {
+      "source_line": 280,
+      "text": "// archive verification, and some filesystems return errors when asked to"
+    },
+    {
+      "source_line": 281,
+      "text": "// apply it after extraction."
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f9a823f",
+    "launcher_version": "V 0.5.3 f9a823f",
+    "revision": "f9a823fc87d0aaeb822ae0cb6bbb0303c3b9b770",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f9a823f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b",
+    "ownership_executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch4.py": "c945883b45ad785cc4e310a12183f766d4f43545a48d7d8a2764510cab47accd",
+    "scripts/audit_top800_after400_batch4.py": "dd19bb23baa06675025d12abb63ee6d9bd09e120538c9fb612ec6fa8d4fb7a25",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/openaisubscribedprovider_translation.json": "ac7a23bdce59b386945da0793f0e6df70dc262b6a98067bea5944402af27c683"
+  },
+  "source_audit": {
+    "rank": 754,
+    "module": "openaisubscribedprovider",
+    "source_path": "crates/language_models/src/provider/openai_subscribed.rs",
+    "source_blob": "96279fb8321d5a58b1bd0c47d126e0b3a6ac25ab",
+    "production_functions": 19,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 754,
+    "module": "openaisubscribedprovider",
+    "source_path": "crates/language_models/src/provider/openai_subscribed.rs",
+    "source_blob": "96279fb8321d5a58b1bd0c47d126e0b3a6ac25ab",
+    "production_functions": 19,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "openaisubscribedprovider/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "openaisubscribedprovider/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/openaisubscribedprovider_move.v:7:2: error: use of moved value: `task`; move occurs because `task` has type `openaisubscribedprovider.AuthenticationTask`, which does not implement `Copy`; value moved into function `openaisubscribedprovider.AuthenticationTask.run`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "openaisubscribedprovider/ownership_fixtures/request_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch4/openaisubscribedprovider_request_move.v:8:10: error: use of moved value: `request.text`; move occurs because `request.text` has type `string`, which does not implement `Copy`; value moved into function `openaisubscribedprovider.Provider.stream_completion`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "openaisubscribedprovider/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "openaisubscribedprovider/behavior_test.v": "0d03f9d9e7afc86e276d83352362554468561993116981a030776f7319d030e8",
+    "openaisubscribedprovider/ownership_fixtures/move.v.txt": "b519f453d9061cc8ca8e1918e79f1b45b8070edf33dc1acf0f147427e64c0658",
+    "openaisubscribedprovider/ownership_fixtures/positive.v.txt": "746303fcc3d913edeef8ae3ae8afb762639de6aebfdd55fcbefd31ce1b3a3d6d",
+    "openaisubscribedprovider/ownership_fixtures/request_move.v.txt": "4d1e2a2467e5d168a1aeefcbdbb7a95bce8412e8d96b9612fa19f8bf6e74b19b",
+    "openaisubscribedprovider/provider.v": "ff352b2efd790ec9b11f78338309be853debaa936a545f3f0b6e5930f4c1d8d4",
+    "openaisubscribedprovider/source_comments.v": "4d0b69809e1ae7aa31713029395af3980fc47b9d66caa33e17a81bcfcb5e9b1f"
+  }
+}

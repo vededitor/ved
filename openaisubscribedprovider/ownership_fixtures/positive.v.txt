@@ -1,0 +1,10 @@
+module main
+import openaisubscribedprovider as subscribed
+fn main() {
+ provider := subscribed.new_provider(subscribed.UnavailableRuntime{})
+ state := provider.observable_entity() or { panic('state missing') }
+ assert !state.snapshot().authenticated
+ view := provider.settings_view() or { panic('view missing') }
+ assert view.view.render().button_label == 'Sign In'
+ provider.authenticate().run() or {}
+}
