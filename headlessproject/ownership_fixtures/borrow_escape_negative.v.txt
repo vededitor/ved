@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import headlessproject
+
+fn escape(resource headlessproject.Entity) &headlessproject.NativeEntity {
+	return resource.borrow()
+}
+fn main() {}

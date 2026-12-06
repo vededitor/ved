@@ -1,0 +1,22 @@
+module main
+import headlessproject
+
+__global (released_count int)
+struct FixtureEntity {}
+fn (_ FixtureEntity) release() { released_count++ }
+
+fn main() {
+	mut first := headlessproject.entity(.buffer, FixtureEntity{})
+	weak := first.downgrade()
+	mut shared := first.clone()
+	first.drop()
+	mut upgraded := weak.upgrade() or { panic('lost shared owner') }
+	assert upgraded.strong_count() == 2
+	upgraded.drop()
+	assert released_count == 0
+	shared.drop()
+	assert released_count == 1
+	if owner := weak.upgrade() {
+		panic('weak owner must expire: ${owner.strong_count()}')
+	}
+}

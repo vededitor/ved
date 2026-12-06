@@ -1,0 +1,10 @@
+// expect-error: use of moved value: `resource`
+module main
+import headlessproject
+
+fn transfer(resource headlessproject.Entity) {
+	owner := resource
+	println(resource.strong_count())
+	println(owner.strong_count())
+}
+fn main() {}

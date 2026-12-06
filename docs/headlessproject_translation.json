@@ -1,0 +1,443 @@
+{
+  "rank": 241,
+  "source_path": "crates/remote_server/src/headless_project.rs",
+  "source_bytes": 58976,
+  "source_lines": 1542,
+  "source_blob": "9b8e22b8a875dfff116caf4caf4c2a39fe0c832b",
+  "status": "completed",
+  "production_lines": 1542,
+  "production_ranges": [
+    [
+      1,
+      1542
+    ]
+  ],
+  "production_functions": 29,
+  "production_comments": 25,
+  "module": "headlessproject",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 107,
+      "rust": "init",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/project.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "source_line": 112,
+      "rust": "new",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/project.v",
+      "symbols": [
+        "new_project"
+      ],
+      "additional_targets": [
+        {
+          "file": "headlessproject/project.v",
+          "symbols": [
+            "HeadlessProject.create_service",
+            "HeadlessProject.on_buffer_added"
+          ]
+        },
+        {
+          "file": "headlessproject/search.v",
+          "symbols": [
+            "run_search_sender",
+            "process_search_batch"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 444,
+      "rust": "on_buffer_event",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/project.v",
+      "symbols": [
+        "HeadlessProject.on_buffer_event"
+      ]
+    },
+    {
+      "source_line": 464,
+      "rust": "on_lsp_store_event",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/project.v",
+      "symbols": [
+        "HeadlessProject.on_lsp_store_event"
+      ],
+      "additional_targets": [
+        {
+          "file": "headlessproject/adapters.v",
+          "symbols": [
+            "Job.run"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 616,
+      "rust": "handle_add_worktree",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/files.v",
+      "symbols": [
+        "HeadlessProject.handle_add_worktree"
+      ]
+    },
+    {
+      "source_line": 704,
+      "rust": "handle_remove_worktree",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/files.v",
+      "symbols": [
+        "HeadlessProject.handle_remove_worktree"
+      ]
+    },
+    {
+      "source_line": 718,
+      "rust": "handle_open_buffer_by_path",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/files.v",
+      "symbols": [
+        "HeadlessProject.handle_open_buffer_by_path"
+      ]
+    },
+    {
+      "source_line": 746,
+      "rust": "handle_open_image_by_path",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/files.v",
+      "symbols": [
+        "HeadlessProject.handle_open_image_by_path"
+      ]
+    },
+    {
+      "source_line": 811,
+      "rust": "handle_trust_worktrees",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/files.v",
+      "symbols": [
+        "HeadlessProject.handle_trust_worktrees"
+      ]
+    },
+    {
+      "source_line": 835,
+      "rust": "handle_restrict_worktrees",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/files.v",
+      "symbols": [
+        "HeadlessProject.handle_restrict_worktrees"
+      ]
+    },
+    {
+      "source_line": 857,
+      "rust": "handle_download_file_by_path",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/files.v",
+      "symbols": [
+        "HeadlessProject.handle_download_file_by_path"
+      ]
+    },
+    {
+      "source_line": 949,
+      "rust": "handle_open_new_buffer",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/files.v",
+      "symbols": [
+        "HeadlessProject.handle_open_new_buffer"
+      ]
+    },
+    {
+      "source_line": 975,
+      "rust": "handle_toggle_lsp_logs",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/files.v",
+      "symbols": [
+        "HeadlessProject.handle_toggle_lsp_logs"
+      ]
+    },
+    {
+      "source_line": 1014,
+      "rust": "handle_open_server_settings",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/files.v",
+      "symbols": [
+        "HeadlessProject.handle_open_server_settings"
+      ]
+    },
+    {
+      "source_line": 1067,
+      "rust": "handle_spawn_kernel",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/kernel.v",
+      "symbols": [
+        "HeadlessProject.handle_spawn_kernel"
+      ],
+      "additional_targets": [
+        {
+          "file": "headlessproject/kernel.v",
+          "symbols": [
+            "spawn_kernel_process",
+            "kernel_command"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1188,
+      "rust": "handle_kill_kernel",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/kernel.v",
+      "symbols": [
+        "HeadlessProject.handle_kill_kernel"
+      ]
+    },
+    {
+      "source_line": 1201,
+      "rust": "handle_find_search_candidates",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/search.v",
+      "symbols": [
+        "HeadlessProject.handle_find_search_candidates"
+      ],
+      "additional_targets": [
+        {
+          "file": "headlessproject/search.v",
+          "symbols": [
+            "run_search"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1270,
+      "rust": "send_search_candidates",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/search.v",
+      "symbols": [
+        "send_search_candidates"
+      ]
+    },
+    {
+      "source_line": 1289,
+      "rust": "handle_find_search_candidates_cancel",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/search.v",
+      "symbols": [
+        "HeadlessProject.handle_find_search_candidates_cancel"
+      ]
+    },
+    {
+      "source_line": 1298,
+      "rust": "handle_list_remote_directory",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/files.v",
+      "symbols": [
+        "HeadlessProject.handle_list_remote_directory"
+      ]
+    },
+    {
+      "source_line": 1330,
+      "rust": "handle_get_path_metadata",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/files.v",
+      "symbols": [
+        "HeadlessProject.handle_get_path_metadata"
+      ]
+    },
+    {
+      "source_line": 1357,
+      "rust": "handle_shutdown_remote_server",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/system.v",
+      "symbols": [
+        "HeadlessProject.handle_shutdown_remote_server"
+      ]
+    },
+    {
+      "source_line": 1375,
+      "rust": "handle_ping",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/system.v",
+      "symbols": [
+        "HeadlessProject.handle_ping"
+      ]
+    },
+    {
+      "source_line": 1384,
+      "rust": "handle_get_processes",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/system.v",
+      "symbols": [
+        "HeadlessProject.handle_get_processes"
+      ]
+    },
+    {
+      "source_line": 1419,
+      "rust": "handle_get_remote_profiling_data",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/system.v",
+      "symbols": [
+        "HeadlessProject.handle_get_remote_profiling_data"
+      ]
+    },
+    {
+      "source_line": 1467,
+      "rust": "handle_get_directory_environment",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/system.v",
+      "symbols": [
+        "HeadlessProject.handle_get_directory_environment"
+      ]
+    },
+    {
+      "source_line": 1487,
+      "rust": "handle_get_terminal_shell",
+      "rust_owner": "impl HeadlessProject",
+      "file": "headlessproject/system.v",
+      "symbols": [
+        "HeadlessProject.handle_get_terminal_shell"
+      ]
+    },
+    {
+      "source_line": 1508,
+      "rust": "prompt_to_proto",
+      "rust_owner": "free",
+      "file": "headlessproject/project.v",
+      "symbols": [
+        "prompt_to_proto"
+      ]
+    },
+    {
+      "source_line": 1524,
+      "rust": "find_venv_python",
+      "rust_owner": "free",
+      "file": "headlessproject/kernel.v",
+      "symbols": [
+        "find_venv_python"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 76,
+      "text": "// Used mostly to keep alive the toolchain store for RPC handlers."
+    },
+    {
+      "source_line": 77,
+      "text": "// Local variant is used within LSP store, but that's a separate entity."
+    },
+    {
+      "source_line": 300,
+      "text": "// local_machine -> ssh handlers"
+    },
+    {
+      "source_line": 359,
+      "text": "// todo(debugger): Re init breakpoint store when we set it up for collab"
+    },
+    {
+      "source_line": 680,
+      "text": "// We spawn this asynchronously, so that we can send the response back"
+    },
+    {
+      "source_line": 681,
+      "text": "// *before* `worktree_store.add()` can send out UpdateProject requests"
+    },
+    {
+      "source_line": 682,
+      "text": "// to the client about the new worktree."
+    },
+    {
+      "source_line": 683,
+      "text": "//"
+    },
+    {
+      "source_line": 684,
+      "text": "// That lets the client manage the reference/handles of the newly-added"
+    },
+    {
+      "source_line": 685,
+      "text": "// worktree, before getting interrupted by an UpdateProject request."
+    },
+    {
+      "source_line": 686,
+      "text": "//"
+    },
+    {
+      "source_line": 687,
+      "text": "// This fixes the problem of the client sending the AddWorktree request,"
+    },
+    {
+      "source_line": 688,
+      "text": "// headless project sending out a project update, client receiving it"
+    },
+    {
+      "source_line": 689,
+      "text": "// and immediately dropping the reference of the new client, causing it"
+    },
+    {
+      "source_line": 690,
+      "text": "// to be dropped on the headless project, and the client only then"
+    },
+    {
+      "source_line": 691,
+      "text": "// receiving a response to AddWorktree."
+    },
+    {
+      "source_line": 794,
+      "text": "// 1MB chunks"
+    },
+    {
+      "source_line": 919,
+      "text": "// 1MB chunks"
+    },
+    {
+      "source_line": 1113,
+      "text": "// Spawn kernel (Assuming python for now, or we'd need to parse kernelspec logic here or pass the command)"
+    },
+    {
+      "source_line": 1115,
+      "text": "// Spawn kernel"
+    },
+    {
+      "source_line": 1135,
+      "text": "// This ensures subprocesses spawned from the kernel use the correct Python environment"
+    },
+    {
+      "source_line": 1157,
+      "text": "// We need to manage the child process lifecycle"
+    },
+    {
+      "source_line": 1288,
+      "text": "// Goes from client to host."
+    },
+    {
+      "source_line": 1364,
+      "text": "// TODO: This is a hack, because in a headless project, shutdown isn't executed"
+    },
+    {
+      "source_line": 1365,
+      "text": "// when calling quit, but it should be."
+    }
+  ],
+  "native_lifetime_tests": [
+    "test_constructor_dependency_graph_and_native_entities_release_once",
+    "test_add_worktree_response_precedes_deferred_add_and_job_retains_project",
+    "test_buffer_transfer_task_owns_buffer_until_cancel_and_settings_edit_only_when_empty",
+    "test_lsp_callbacks_retain_native_response_and_release_after_request",
+    "test_cancel_search_releases_captured_project_and_receiver_cancels_batch",
+    "test_search_transfer_error_completes_waiter_and_releases_buffer_owners",
+    "test_kernel_connection_ports_venv_environment_and_child_release",
+    "test_native_path_components_and_failed_image_send_release_borrowed_services"
+  ],
+  "ownership": {
+    "entities": "Entity owns Arc<EntityOwner>; WeakEntity and registrations use actual Weak owners. Native leases release the dynamic payload once. The dependency graph preserves strong and weak constructor relationships.",
+    "async": "Job owns its captures; NativeTask/TaskLease cancellation releases pending entities and callbacks. Search buffers and transfers are real owners; completion sender/receiver use shared atomic state with receiver-drop cancellation.",
+    "native": "ChildOwner, PortOwner, SearchOwner and QueueOwner release typed native interfaces. Kernel protocol ids and search correlation handles remain data and are never used as owners. The entry id counter is a separate shared atomic allocation to avoid a project/worktree cycle.",
+    "external_boundaries": "Api covers only imported GPUI/project/FS/RPC/OS/executor primitives. Initialization sequencing, every request handler, event mapping, kernel command construction, byte/chunk/batch thresholds, response-before-add order, completion signaling and cancellation are implemented locally. Native std::path parent/file-name/join primitives have explicit borrowed contracts so POSIX and Windows component rules stay with the host path service. RPC registrations preserve source ordering and distinguish project, buffer-store, and extension targets.",
+    "scope_release": "Borrowed project/native service methods that produce new Entity owners have explicit deferred drops. Consuming jobs release captures on success, error, and cancellation. Every behavior group compares all native entity creations with final release counts, including global initializer and search-stream captures. Custom Drop also destroys message/query storage, response interface-array allocations, and completion error text."
+  }
+}
