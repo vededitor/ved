@@ -1,0 +1,24 @@
+module main
+import agenttemplates
+import sync.arc
+fn make_weak() arc.Weak[agenttemplates.Templates] {
+	owner := arc.new(agenttemplates.Templates{engine: agenttemplates.Handlebars{}})
+	other := owner.clone()
+	assert owner.strong_count() == 2
+	assert arc.ptr_eq(&owner, &other)
+	return owner.downgrade()
+}
+fn main() {
+	weak := make_weak()
+	assert weak.upgrade() == none
+	project := agenttemplates.ProjectContext{serialized_fields: {'project_name': agenttemplates.Value{kind: .text, text: 'zed'.to_owned()}}}
+	template := agenttemplates.SystemPromptTemplate{project: &project, available_tools: ['terminal'.to_owned()], date: '2026-01-01'.to_owned()}
+	input := template.as_template()
+	assert input.value.object['project_name'].text == 'zed'
+	assert input.value.object['available_tools'].array[0].text == 'terminal'
+	assert project.serialized_fields['project_name'].text == 'zed'
+	list := agenttemplates.Helper{parameters: [agenttemplates.Value{kind: .array, array: [agenttemplates.Value{kind: .text, text: 'terminal'}]}, agenttemplates.Value{kind: .text, text: 'terminal'}]}
+	mut output := agenttemplates.Output{}
+	agenttemplates.contains(&list, mut output) or { panic(err) }
+	assert output.text == 'true'
+}

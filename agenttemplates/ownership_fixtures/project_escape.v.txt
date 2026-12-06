@@ -1,0 +1,8 @@
+module main
+import agenttemplates
+fn leak() &agenttemplates.ProjectContext {
+	project := agenttemplates.ProjectContext{serialized_fields: {'name': agenttemplates.Value{kind: .text, text: 'local'.to_owned()}}}
+	template := agenttemplates.SystemPromptTemplate{project: &project}
+	return template.project // expected: cannot move `template.project` because it borrows `project`
+}
+fn main() { _ = leak() }

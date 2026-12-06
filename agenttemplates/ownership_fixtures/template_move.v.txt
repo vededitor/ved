@@ -1,0 +1,8 @@
+module main
+import agenttemplates
+fn consume(value agenttemplates.TemplateInput) { assert value.template_name == 'system_prompt.hbs' }
+fn main() {
+	input := agenttemplates.TemplateInput{template_name: 'system_prompt.hbs'.to_owned()}
+	consume(input)
+	println(input.template_name) // expected: use of moved value: `input.template_name`
+}

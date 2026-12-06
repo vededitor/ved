@@ -1,0 +1,146 @@
+{
+  "module": "agenttemplates",
+  "rank": 757,
+  "source_path": "crates/agent/src/templates.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "05aaef8a084a150bfab7212fc1592679ff0ce54a",
+  "production_ranges": [
+    [
+      1,
+      96
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl Templates",
+      "source_line": 19,
+      "file": "agenttemplates/templates.v",
+      "symbols": [
+        "new_templates"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "pub trait Template: Sized",
+      "source_line": 31,
+      "file": "agenttemplates/templates.v",
+      "symbols": [
+        "render_template",
+        "SystemPromptTemplate.render"
+      ]
+    },
+    {
+      "rust": "contains",
+      "rust_owner": "free",
+      "source_line": 72,
+      "file": "agenttemplates/templates.v",
+      "symbols": [
+        "contains"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 7,
+      "text": "// Dev builds read the checkout's templates at runtime instead of embedding"
+    },
+    {
+      "source_line": 8,
+      "text": "// them; see the `assets` crate for the rationale."
+    },
+    {
+      "source_line": 46,
+      "text": "/// Contents of the user-global `~/.config/zed/AGENTS.md` file (or the"
+    },
+    {
+      "source_line": 47,
+      "text": "/// platform equivalent), if present and non-empty."
+    },
+    {
+      "source_line": 49,
+      "text": "/// Whether agent-run terminal commands are wrapped in an OS-level"
+    },
+    {
+      "source_line": 50,
+      "text": "/// sandbox for this thread. When `true` \u2014 and the `terminal` tool is"
+    },
+    {
+      "source_line": 51,
+      "text": "/// in `available_tools` \u2014 the rendered prompt describes the sandbox's"
+    },
+    {
+      "source_line": 52,
+      "text": "/// read/write/network rules and the per-command flags the model can"
+    },
+    {
+      "source_line": 53,
+      "text": "/// request to relax them. Otherwise the prompt omits the sandbox"
+    },
+    {
+      "source_line": 54,
+      "text": "/// section entirely."
+    },
+    {
+      "source_line": 56,
+      "text": "/// Whether the host is Linux. The writable-temp story differs by"
+    },
+    {
+      "source_line": 57,
+      "text": "/// platform (Linux exposes an ephemeral `tmpfs` over `/tmp`; other"
+    },
+    {
+      "source_line": 58,
+      "text": "/// platforms provide a persistent per-thread `$TMPDIR`), so the sandbox"
+    },
+    {
+      "source_line": 59,
+      "text": "/// section describes the right one rather than advertising a `$TMPDIR`"
+    },
+    {
+      "source_line": 60,
+      "text": "/// that doesn't behave as stated."
+    },
+    {
+      "source_line": 62,
+      "text": "/// Whether the host is Windows."
+    },
+    {
+      "source_line": 64,
+      "text": "/// The shell terminal commands run in."
+    },
+    {
+      "source_line": 72,
+      "text": "/// Handlebars helper for checking if an item is in a list"
+    }
+  ],
+  "v_files": [
+    "agenttemplates/templates.v",
+    "agenttemplates/adapters.v"
+  ],
+  "status": "completed",
+  "ownership": {
+    "shared_templates": "sync.arc.Arc[Templates] preserves shared allocation identity, cloning and weak expiry; the last owner drops Handlebars",
+    "native_engine": "Handlebars implements Drop and invokes the installed release callback once at final ownership destruction",
+    "project": "SystemPromptTemplate['a] borrows ProjectContext through an explicit &'a lifetime",
+    "render_and_contains": "Engine, template input, helper values and project fields are borrowed; rendering returns an owned string; serialization creates independent owned values",
+    "native_context": "The opaque native id owns an allocation retaining all callback context. No borrowed V local may be hidden behind the id. Host is borrowed only during construction; final Handlebars Drop calls release(id) once when the last Templates Arc is destroyed."
+  },
+  "external_boundaries": [
+    "Handlebars initialization, strict mode, helper registration, asset registration and rendering are typed native callbacks; unavailable callbacks fail explicitly",
+    "ProjectContext carries imported serialized fields; Rust SharedString values become explicit owned string copies",
+    "Assets preserves fs_embed selection metadata; the supplied asset callback selects development runtime loading versus embedded resources"
+  ],
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch1_agenttemplates_validation.json",
+    "compiler_version": "V 0.5.3 9631b42",
+    "compiler_revision": "9631b42b5dff41be739e6666d33bdee515bc45b1",
+    "mode": "-ownership",
+    "production_compile": "all declarations",
+    "behavior_groups": 6,
+    "ownership_rejections": 2,
+    "asan_ubsan": "behavior and imported positive controls",
+    "native_release": "Test-only heap-backed C handle/counter: one acquisition and exactly one final release after shared Arc scope exit; one acquisition and exactly one final release through failed render error propagation; no globals or captured V references"
+  }
+}
