@@ -1,0 +1,15 @@
+module main
+import editorsettingscore
+fn consume(toolbar editorsettingscore.Toolbar) bool { return toolbar.breadcrumbs }
+fn main() {
+ toolbar := editorsettingscore.Toolbar{breadcrumbs: true, quick_actions: false,
+  selections_menu: true, agent_review: false, code_actions: true}
+ assert consume(toolbar.clone())
+ assert toolbar.breadcrumbs
+ minimap := editorsettingscore.Minimap{show: .never, display_in: .active_editor,
+  thumb: .hover, thumb_border: .left_only, current_line_highlight: none,
+  max_width_columns: editorsettingscore.non_zero_u32(80) or { panic(err) }}
+ assert minimap.with_show_override().minimap_enabled()
+ assert !minimap.minimap_enabled() && minimap.on_active_editor()
+ assert editorsettingscore.ui_scrollbar_settings_from_raw(.system) == .system
+}

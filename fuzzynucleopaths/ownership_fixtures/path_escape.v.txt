@@ -1,0 +1,8 @@
+module main
+import fuzzynucleopaths
+import sync.arc
+fn escape() &string {
+	path := fuzzynucleopaths.new_candidate(arc.new('owned'.to_owned()), false, none)
+	return path.path() // expected: cannot return a reference to local storage `path`
+}
+fn main() { println(*escape()) }

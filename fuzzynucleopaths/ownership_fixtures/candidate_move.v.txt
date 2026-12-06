@@ -1,0 +1,9 @@
+module main
+import fuzzynucleopaths
+import sync.arc
+fn consume(path fuzzynucleopaths.PathMatchCandidate) { assert path.path().len > 0 }
+fn main() {
+	path := fuzzynucleopaths.new_candidate(arc.new('owned'.to_owned()), false, none)
+	consume(path)
+	println(*path.path()) // expected: use of moved value: `path`
+}

@@ -1,0 +1,211 @@
+{
+  "module": "fuzzynucleopaths",
+  "rank": 755,
+  "source_path": "crates/fuzzy_nucleo/src/paths.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a026538fe853f6b1e2730d64c0fefd82a38a237b",
+  "production_ranges": [
+    [
+      1,
+      407
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl<'a> PathMatchCandidate<'a>",
+      "source_line": 30,
+      "file": "fuzzynucleopaths/types.v",
+      "symbols": [
+        "new_candidate"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for PathMatchOptions<'_>",
+      "source_line": 60,
+      "file": "fuzzynucleopaths/types.v",
+      "symbols": [
+        "default_options"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "pub trait PathMatchCandidateSet<'a>: Send + Sync",
+      "source_line": 84,
+      "file": "fuzzynucleopaths/types.v",
+      "symbols": [
+        "CandidateSet.id"
+      ]
+    },
+    {
+      "rust": "len",
+      "rust_owner": "pub trait PathMatchCandidateSet<'a>: Send + Sync",
+      "source_line": 85,
+      "file": "fuzzynucleopaths/types.v",
+      "symbols": [
+        "CandidateSet.len"
+      ]
+    },
+    {
+      "rust": "is_empty",
+      "rust_owner": "pub trait PathMatchCandidateSet<'a>: Send + Sync",
+      "source_line": 86,
+      "file": "fuzzynucleopaths/types.v",
+      "symbols": [
+        "CandidateSet.is_empty"
+      ]
+    },
+    {
+      "rust": "root_is_file",
+      "rust_owner": "pub trait PathMatchCandidateSet<'a>: Send + Sync",
+      "source_line": 89,
+      "file": "fuzzynucleopaths/types.v",
+      "symbols": [
+        "CandidateSet.root_is_file"
+      ]
+    },
+    {
+      "rust": "prefix",
+      "rust_owner": "pub trait PathMatchCandidateSet<'a>: Send + Sync",
+      "source_line": 90,
+      "file": "fuzzynucleopaths/types.v",
+      "symbols": [
+        "CandidateSet.prefix"
+      ]
+    },
+    {
+      "rust": "candidates",
+      "rust_owner": "pub trait PathMatchCandidateSet<'a>: Send + Sync",
+      "source_line": 91,
+      "file": "fuzzynucleopaths/types.v",
+      "symbols": [
+        "CandidateSet.candidates"
+      ]
+    },
+    {
+      "rust": "path_style",
+      "rust_owner": "pub trait PathMatchCandidateSet<'a>: Send + Sync",
+      "source_line": 92,
+      "file": "fuzzynucleopaths/types.v",
+      "symbols": [
+        "CandidateSet.path_style"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for PathMatch",
+      "source_line": 96,
+      "file": "fuzzynucleopaths/types.v",
+      "symbols": [
+        "PathMatch.eq"
+      ]
+    },
+    {
+      "rust": "partial_cmp",
+      "rust_owner": "impl PartialOrd for PathMatch",
+      "source_line": 104,
+      "file": "fuzzynucleopaths/types.v",
+      "symbols": [
+        "PathMatch.partial_cmp"
+      ]
+    },
+    {
+      "rust": "cmp",
+      "rust_owner": "impl Ord for PathMatch",
+      "source_line": 110,
+      "file": "fuzzynucleopaths/types.v",
+      "symbols": [
+        "PathMatch.cmp"
+      ]
+    },
+    {
+      "rust": "distance_between_paths",
+      "rust_owner": "free",
+      "source_line": 123,
+      "file": "fuzzynucleopaths/paths.v",
+      "symbols": [
+        "distance_between_paths"
+      ]
+    },
+    {
+      "rust": "get_filename_match_bonus",
+      "rust_owner": "free",
+      "source_line": 137,
+      "file": "fuzzynucleopaths/paths.v",
+      "symbols": [
+        "get_filename_match_bonus"
+      ]
+    },
+    {
+      "rust": "get_tail_proximity_bonus",
+      "rust_owner": "free",
+      "source_line": 164,
+      "file": "fuzzynucleopaths/paths.v",
+      "symbols": [
+        "get_tail_proximity_bonus"
+      ]
+    },
+    {
+      "rust": "path_match_helper",
+      "rust_owner": "free",
+      "source_line": 174,
+      "file": "fuzzynucleopaths/paths.v",
+      "symbols": [
+        "path_match_helper"
+      ]
+    },
+    {
+      "rust": "match_fixed_path_set",
+      "rust_owner": "free",
+      "source_line": 262,
+      "file": "fuzzynucleopaths/paths.v",
+      "symbols": [
+        "match_fixed_path_set"
+      ]
+    },
+    {
+      "rust": "match_path_sets",
+      "rust_owner": "free",
+      "source_line": 310,
+      "file": "fuzzynucleopaths/paths.v",
+      "symbols": [
+        "match_path_sets"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 30,
+      "text": "/// Build a candidate whose prefilter bag covers both the worktree prefix and the path."
+    },
+    {
+      "source_line": 31,
+      "text": "/// Pass `None` when matching against paths that have no worktree prefix."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Options for [`match_fixed_path_set`] and [`match_path_sets`]."
+    },
+    {
+      "source_line": 51,
+      "text": "/// Defaults to all matches. Prefer a limit when matching whole worktrees."
+    },
+    {
+      "source_line": 53,
+      "text": "/// Return nothing if this gets set while matching."
+    },
+    {
+      "source_line": 55,
+      "text": "/// Defaults to [`Case::Ignore`]."
+    },
+    {
+      "source_line": 77,
+      "text": "/// Number of steps removed from a shared parent with the relative path"
+    },
+    {
+      "source_line": 78,
+      "text": "/// Used to order closer paths first in the search list"
+    }
+  ]
+}

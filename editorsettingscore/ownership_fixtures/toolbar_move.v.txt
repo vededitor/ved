@@ -1,0 +1,9 @@
+module main
+import editorsettingscore
+fn consume(toolbar editorsettingscore.Toolbar) bool { return toolbar.breadcrumbs }
+fn main() {
+ toolbar := editorsettingscore.Toolbar{breadcrumbs: true, quick_actions: false,
+  selections_menu: true, agent_review: false, code_actions: true}
+ assert consume(toolbar)
+ println(toolbar.breadcrumbs) // expected: use of moved value: `toolbar`
+}

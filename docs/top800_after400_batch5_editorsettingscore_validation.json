@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/editorsettingscore_translation.json": "747cdb147a3be6700333d641a22d49987fe3977c1343f6300ff83a34c027f1af"
+  },
+  "source_audit": {
+    "rank": 753,
+    "module": "editorsettingscore",
+    "source_path": "crates/editor/src/editor_settings.rs",
+    "source_blob": "b18632968b4043a3fa2e7fcd57b7459a65da8e55",
+    "production_functions": 7,
+    "production_comment_tokens": 36,
+    "passed": true
+  },
+  "module": {
+    "rank": 753,
+    "module": "editorsettingscore",
+    "source_path": "crates/editor/src/editor_settings.rs",
+    "source_blob": "b18632968b4043a3fa2e7fcd57b7459a65da8e55",
+    "production_functions": 7,
+    "production_comment_tokens": 36,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "editorsettingscore/settings_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "editorsettingscore/ownership_fixtures/settings_borrow.v.txt",
+        "line": 4,
+        "diagnostic": "build/top800_after400_batch5/editorsettingscore_settings_borrow.v:4:9: error: cannot return a reference to local storage `app`",
+        "passed": true
+      },
+      {
+        "fixture": "editorsettingscore/ownership_fixtures/toolbar_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch5/editorsettingscore_toolbar_move.v:8:10: error: use of moved value: `toolbar`; move occurs because `toolbar` has type `editorsettingscore.Toolbar`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "editorsettingscore/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "editorsettingscore/adapters.v": "eb785150c2b64a68701de14f3b61ee0ddaad52e88b20b2813c0df9417cf53cc6",
+    "editorsettingscore/ownership_fixtures/positive.v.txt": "ad92924bf9c5a1b775f147758a003209ac574b0e76578d9a30cfb656da818de9",
+    "editorsettingscore/ownership_fixtures/settings_borrow.v.txt": "683f4ea177d2bbeeefe45cac44040a10bd87aed887b10d6d4940bc9488b6e634",
+    "editorsettingscore/ownership_fixtures/toolbar_move.v.txt": "eb63405e26d01a34bf8ed12b21e4216c5650d3d1fc922782e2ead870a0d1f112",
+    "editorsettingscore/settings.v": "ef0c954a4290cf2f3157b2025e490c70d771bef8305cdc9c57e0de362ef6d728",
+    "editorsettingscore/settings_test.v": "a33fb7dbeaf6513155d28983ad91c1f0b714beaa1e45a3ca5c95ccf6487a3b14",
+    "editorsettingscore/source_comments.v": "15bbda9c4dd1f4f7c99be8a58658866539104858b4a8cfee518f2829b3ba93b8",
+    "editorsettingscore/types.v": "eaccc01e69bd435aca22ff515633a9306d3f67ee3e57edb53faa4a645bcd2a67"
+  }
+}

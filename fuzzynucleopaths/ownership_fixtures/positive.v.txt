@@ -1,0 +1,14 @@
+module main
+import fuzzynucleopaths
+import sync.arc
+fn main() {
+	path := fuzzynucleopaths.new_candidate(arc.new('src/main.rs'.to_owned()), false, none)
+	assert *path.path() == 'src/main.rs'
+	left := 'a/b'
+	right := 'a/c'
+	assert fuzzynucleopaths.distance_between_paths(&left, &right) == 1
+	flag := fuzzynucleopaths.new_cancellation(false)
+	copy := flag.clone()
+	flag.cancel()
+	assert copy.is_cancelled()
+}

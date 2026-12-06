@@ -1,0 +1,136 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/fuzzynucleopaths_translation.json": "920804cbae8e1c3db058c186ecab6ea8af746c45923169295fa68c2d7e80740a"
+  },
+  "source_audit": {
+    "rank": 755,
+    "module": "fuzzynucleopaths",
+    "source_path": "crates/fuzzy_nucleo/src/paths.rs",
+    "source_blob": "a026538fe853f6b1e2730d64c0fefd82a38a237b",
+    "production_functions": 18,
+    "production_comment_tokens": 8,
+    "passed": true
+  },
+  "module": {
+    "rank": 755,
+    "module": "fuzzynucleopaths",
+    "source_path": "crates/fuzzy_nucleo/src/paths.rs",
+    "source_blob": "a026538fe853f6b1e2730d64c0fefd82a38a237b",
+    "production_functions": 18,
+    "production_comment_tokens": 8,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "fuzzynucleopaths/paths_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "fuzzynucleopaths/ownership_fixtures/candidate_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch5/fuzzynucleopaths_candidate_move.v:8:11: error: use of moved value: `path`; move occurs because `path` has type `fuzzynucleopaths.PathMatchCandidate`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "fuzzynucleopaths/ownership_fixtures/path_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch5/fuzzynucleopaths_path_escape.v:6:9: error: cannot return a reference to local storage `path`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "pathcomponents": {
+        "pathcomponents/components.v": "99e7270f40194e04ad637b5288cfe2c06a9fe139ed3aa5fc902268a3f6a421dc",
+        "pathcomponents/components_test.v": "585b8006ed67f5522c02c884ee1928ca8b48ab38c852c6d491dc25abcc1bfa83",
+        "pathcomponents/ownership_fixtures/iterator_move.v.txt": "702a634cd3c2960ba5b18d202255a56af8000eec5e85a3a0137a4650a79576f3",
+        "pathcomponents/ownership_fixtures/path_escape.v.txt": "20c3c29f5ddd1523ae0fd38398c2ba17911097f765de216b02a5f2210f76b5df",
+        "pathcomponents/ownership_fixtures/positive.v.txt": "3f0015f5da270fcbc50136a4e107ae92e0711ea770d8daad67117b6f1aecbdd5",
+        "pathcomponents/source_comments.v": "fa50dfd6ddb3ebae644ac0a36397b0bb5a0177fabb8ed457895d1f68558fdc38",
+        "pathcomponents/style.v": "05d1dc15d2920b4cf56e2df865d649f6e7a751d8f36822fbe61c6009bad3fdbb"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "fuzzynucleopaths/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "fuzzynucleopaths/matcher.v": "902b12cbc608628f0022ab433759281edf4a18005e4b1dc60474ec4c67d953e2",
+    "fuzzynucleopaths/ownership_fixtures/candidate_move.v.txt": "07a2aeef3ed18c6886ff2de7fdeb3e5175bd9b9715dd89a6385c793cc98d8768",
+    "fuzzynucleopaths/ownership_fixtures/path_escape.v.txt": "7422630682fa3a23d836bbaee4c94abdd05b81b4f3c85edf9b87e9198f8d37c8",
+    "fuzzynucleopaths/ownership_fixtures/positive.v.txt": "c64e0489765ae8870f584b019424627a9f11579058c2ac529e165bbaae9f8864",
+    "fuzzynucleopaths/paths.v": "46ab4abd3a83b8ca74b4463616a9719e8a4f8e786e04e3a0a1232602625e3180",
+    "fuzzynucleopaths/paths_test.v": "5ef7c34e149dad110ecd0da50faee5d60a89bfebc935ff8f911e6c172498133e",
+    "fuzzynucleopaths/source_comments.v": "aeb31c4090e5269188eeec92d661cdcfada8e5aead3cdac4c67bd62cf212ce68",
+    "fuzzynucleopaths/types.v": "d918b74e160386fab39652286b073d8360e08f5dbd8c01c10f34ff20a15e6ddd"
+  }
+}
