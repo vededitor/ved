@@ -1,0 +1,8 @@
+module main
+import platformtitlebar
+fn main() {
+ window:=platformtitlebar.Window{decorations:.client}
+ action:=platformtitlebar.Action{kind:.close}
+ platformtitlebar.render_left_window_controls(none,action,&window,.linux)
+ platformtitlebar.render_right_window_controls(none,action,&window,.linux) // expected: use of moved value
+}

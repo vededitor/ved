@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/platformtitlebar_translation.json": "35783f806d6399efc63fb9c581268ad895bdc61d1a56ec10990e631a50d78a75"
+  },
+  "source_audit": {
+    "rank": 797,
+    "module": "platformtitlebar",
+    "source_path": "crates/platform_title_bar/src/platform_title_bar.rs",
+    "source_blob": "16203410e48dd3520e6f1abe3f1fa0d94e563ab3",
+    "production_functions": 17,
+    "production_comment_tokens": 18,
+    "passed": true
+  },
+  "module": {
+    "rank": 797,
+    "module": "platformtitlebar",
+    "source_path": "crates/platform_title_bar/src/platform_title_bar.rs",
+    "source_blob": "16203410e48dd3520e6f1abe3f1fa0d94e563ab3",
+    "production_functions": 17,
+    "production_comment_tokens": 18,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "platformtitlebar/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "platformtitlebar/ownership_fixtures/action_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/platformtitlebar_action_move.v:7:53: error: use of moved value: `action`; move occurs because `action` has type `platformtitlebar.Action`, which does not implement `Copy`; value moved into function `platformtitlebar.render_left_window_controls`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "platformtitlebar/ownership_fixtures/builder_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch5/platformtitlebar_builder_move_module/case.v:6:2: error: use of moved value: `bar`; move occurs because `bar` has type `platformtitlebar.PlatformTitleBar`, which does not implement `Copy`; value moved into function `platformtitlebar.PlatformTitleBar.without_system_window_tabs`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "platformtitlebar/ownership_fixtures/header_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch5/platformtitlebar_header_move.v:6:10: error: use of moved value: `header.kind`; move occurs because `header.kind` has type `string`, which does not implement `Copy`; value moved into function `platformtitlebar.apply_title_bar_insets`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "platformtitlebar/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "platformtitlebar/adapters.v": "77b7aeff0c00e191e0bb1ed3a941713485206218a7270036652b62e8691787fb",
+    "platformtitlebar/behavior_test.v": "a284ee54dd2fb3acd9fc8dcbef32da98b43caa2fe9002286dfdde9b9c01f9a7a",
+    "platformtitlebar/ownership_fixtures/action_move.v.txt": "a76cc15d42aa629750b38b64aac5891664d7a3ec4a221d1dd9b33ae3a2473fb0",
+    "platformtitlebar/ownership_fixtures/builder_move.v.txt": "8a633d13fb1a83a368e793c9f12ec6d98cce50bc64f050ec7a45b6bde116ad94",
+    "platformtitlebar/ownership_fixtures/header_move.v.txt": "6cb7f956543cadde8faaecb791f32c1cbf6c5c9d48ca5f430e62123c1ea097c5",
+    "platformtitlebar/ownership_fixtures/positive.v.txt": "f286fd02ea5c178232efa5c7512437216d2913a5cc173347ef9cf6fc0bd7f673",
+    "platformtitlebar/titlebar.v": "ff8ec9ddd36d37e1b02357e08d79cd255131f15072e99ecd77f05978b3d3a0d0"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "module": "platformtitlebar",
+  "rank": 797,
+  "source_path": "crates/platform_title_bar/src/platform_title_bar.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "16203410e48dd3520e6f1abe3f1fa0d94e563ab3",
+  "production_ranges": [
+    [
+      1,
+      391
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "apply_title_bar_insets",
+      "rust_owner": "free",
+      "source_line": 28,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "apply_title_bar_insets"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl SidebarWindowControls",
+      "source_line": 59,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "new_sidebar_window_controls"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl PlatformTitleBar",
+      "source_line": 84,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "new_title_bar"
+      ]
+    },
+    {
+      "rust": "without_system_window_tabs",
+      "rust_owner": "impl PlatformTitleBar",
+      "source_line": 99,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "PlatformTitleBar.without_system_window_tabs"
+      ]
+    },
+    {
+      "rust": "with_multi_workspace",
+      "rust_owner": "impl PlatformTitleBar",
+      "source_line": 104,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "PlatformTitleBar.with_multi_workspace"
+      ]
+    },
+    {
+      "rust": "set_multi_workspace",
+      "rust_owner": "impl PlatformTitleBar",
+      "source_line": 109,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "PlatformTitleBar.set_multi_workspace"
+      ]
+    },
+    {
+      "rust": "title_bar_color",
+      "rust_owner": "impl PlatformTitleBar",
+      "source_line": 113,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "PlatformTitleBar.title_bar_color"
+      ]
+    },
+    {
+      "rust": "set_children",
+      "rust_owner": "impl PlatformTitleBar",
+      "source_line": 125,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "PlatformTitleBar.set_children"
+      ]
+    },
+    {
+      "rust": "set_button_layout",
+      "rust_owner": "impl PlatformTitleBar",
+      "source_line": 132,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "PlatformTitleBar.set_button_layout"
+      ]
+    },
+    {
+      "rust": "effective_button_layout",
+      "rust_owner": "impl PlatformTitleBar",
+      "source_line": 136,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "PlatformTitleBar.effective_button_layout"
+      ]
+    },
+    {
+      "rust": "init",
+      "rust_owner": "impl PlatformTitleBar",
+      "source_line": 150,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "sidebar_render_state",
+      "rust_owner": "impl PlatformTitleBar",
+      "source_line": 154,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "PlatformTitleBar.sidebar_render_state"
+      ]
+    },
+    {
+      "rust": "is_multi_workspace_enabled",
+      "rust_owner": "impl PlatformTitleBar",
+      "source_line": 162,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "is_multi_workspace_enabled"
+      ]
+    },
+    {
+      "rust": "render_left_window_controls",
+      "rust_owner": "free",
+      "source_line": 167,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "render_left_window_controls"
+      ]
+    },
+    {
+      "rust": "render_right_window_controls",
+      "rust_owner": "free",
+      "source_line": 196,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "render_right_window_controls"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for PlatformTitleBar",
+      "source_line": 234,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "PlatformTitleBar.render"
+      ]
+    },
+    {
+      "rust": "extend",
+      "rust_owner": "impl ParentElement for PlatformTitleBar",
+      "source_line": 388,
+      "file": "platformtitlebar/titlebar.v",
+      "symbols": [
+        "PlatformTitleBar.extend"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 28,
+      "text": "/// With client-side decorations, the title bar is pulled over the window frame's"
+    },
+    {
+      "source_line": 29,
+      "text": "/// border to avoid a transparent gap in the rounded corners, and a border in the"
+    },
+    {
+      "source_line": 30,
+      "text": "/// title bar's own color insets its content back by the same amount. Headers that"
+    },
+    {
+      "source_line": 31,
+      "text": "/// render window controls in place of the title bar use this to apply the same"
+    },
+    {
+      "source_line": 32,
+      "text": "/// insets as padding, so the controls stay on the same pixel."
+    },
+    {
+      "source_line": 33,
+      "text": "///"
+    },
+    {
+      "source_line": 34,
+      "text": "/// `pad_bottom` should be false when the header already has a bottom border of"
+    },
+    {
+      "source_line": 35,
+      "text": "/// its own occupying that space."
+    },
+    {
+      "source_line": 167,
+      "text": "/// Renders the platform-appropriate left-side window controls (e.g. Ubuntu/GNOME close button)."
+    },
+    {
+      "source_line": 168,
+      "text": "///"
+    },
+    {
+      "source_line": 169,
+      "text": "/// Only relevant on Linux with client-side decorations when the window manager"
+    },
+    {
+      "source_line": 170,
+      "text": "/// places controls on the left."
+    },
+    {
+      "source_line": 196,
+      "text": "/// Renders the platform-appropriate right-side window controls (close, minimize, maximize)."
+    },
+    {
+      "source_line": 197,
+      "text": "///"
+    },
+    {
+      "source_line": 198,
+      "text": "/// Returns `None` on Mac or when the platform doesn't need custom controls"
+    },
+    {
+      "source_line": 199,
+      "text": "/// (e.g. Linux with server-side decorations)."
+    },
+    {
+      "source_line": 273,
+      "text": "// Note: On Windows the title bar behavior is handled by the platform implementation."
+    },
+    {
+      "source_line": 330,
+      "text": "// Keep in sync with `apply_title_bar_insets`."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+module main
+import zedappmenus
+fn consume(menus zedappmenus.MenuTree) { assert menus.len() == 9 }
+fn main() {
+ mut app := zedappmenus.App{}
+ menus := zedappmenus.app_menus(mut app)
+ consume(menus)
+ println(menus.len()) // expected: use of moved value: `menus`
+}

@@ -1,0 +1,9 @@
+module main
+import threadswitcher
+import sync.arc
+fn consume(_ threadswitcher.ThreadSwitcher) {}
+fn main() {
+ view:=threadswitcher.new_thread_switcher([]threadswitcher.Entry{},false,threadswitcher.Modifiers{},arc.new(threadswitcher.FocusState{id:1}))
+ consume(view)
+ view.select_next() // expected: use of moved value
+}

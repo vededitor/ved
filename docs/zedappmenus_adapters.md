@@ -1,0 +1,11 @@
+# Application menu translation
+
+The complete production function in `crates/zed/src/zed/app_menus.rs` is translated. It builds the same nine menus in order, all nested entries and separators, platform-specific additions, exact labels and URLs, AI visibility and developer-only inspector entries. The original commented-out project-symbol item remains in the source comment archive and is not emitted as an active item.
+
+Menus, nested items, action descriptions, parameter maps and URL strings are owning V values. Construction borrows the host settings context and returns independent owned trees; the context can be destroyed immediately afterward. The returned `MenuTree` retains immutable menu storage in a real Arc; its `menus()` getter has an explicit owner-bound lifetime. This handles the current compiler's unchecked raw-array projected-reference path. Native installation consumes the tree. The local `App` snapshot is move-tracked, matching its role as a borrowed host owner.
+
+`Menu`, `MenuItem`, `ActionSpec` and `MenuHost` are typed adapters for GPUI and sibling native action factories. Action type paths retain their exact Rust source spelling, including imports and `super`; the native host resolves them in this source module's context. Factory kinds distinguish unit construction, `default()`, search `find()`, and spawn `ViaModal`. Parameters distinguish explicitly absent values from booleans and strings, preserving `persist`, `save_intent`, `close_pinned`, `skip_soft_wrap`, `replace_newest`, `reveal_target` and browser URLs. Native OS edit roles and the macOS Services submenu are separately typed. The missing host reports an explicit unavailable error. It does not claim native menus were installed.
+
+Platform selection is an explicit host input so the original macOS, Windows and other-platform branches can all be checked on Linux. The native host supplies the current platform, global AI setting and optional release channel. No menu logic is a placeholder.
+
+Actual Arc/Weak tests verify release after reading the local tree and after a failed native installation. The unavailable-host adapter explicitly defers destruction of the consumed tree, covering the current compiler's missing cleanup for an owning parameter borrowed through its Arc accessor. This uses the unmodified ownership compiler and does not weaken the move or borrow checks.

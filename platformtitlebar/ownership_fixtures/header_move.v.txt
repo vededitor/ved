@@ -1,0 +1,7 @@
+module main
+import platformtitlebar
+fn main() {
+ header:=platformtitlebar.Element{kind:'owned'.to_owned()}
+ platformtitlebar.apply_title_bar_insets(header,true,false,true,1)
+ println(header.kind) // expected: use of moved value
+}

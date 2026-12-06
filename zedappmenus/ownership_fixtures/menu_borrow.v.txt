@@ -1,0 +1,8 @@
+module main
+import zedappmenus
+fn invalid() &[]zedappmenus.Menu {
+ mut app := zedappmenus.App{}
+ menus := zedappmenus.app_menus(mut app)
+ return menus.menus() // expected: cannot return a reference to local storage
+}
+fn main() { _ = invalid() }

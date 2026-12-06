@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/zedappmenus_translation.json": "b2e056aa3ad68b9cbc92778b251e07fd7b39485d0881fad908f47b20772904a1"
+  },
+  "source_audit": {
+    "rank": 762,
+    "module": "zedappmenus",
+    "source_path": "crates/zed/src/zed/app_menus.rs",
+    "source_blob": "aff790d5cce1d206454981df5e81ffa1be9269c7",
+    "production_functions": 1,
+    "production_comment_tokens": 1,
+    "passed": true
+  },
+  "module": {
+    "rank": 762,
+    "module": "zedappmenus",
+    "source_path": "crates/zed/src/zed/app_menus.rs",
+    "source_blob": "aff790d5cce1d206454981df5e81ffa1be9269c7",
+    "production_functions": 1,
+    "production_comment_tokens": 1,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "zedappmenus/menus_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "zedappmenus/ownership_fixtures/menu_borrow.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch5/zedappmenus_menu_borrow.v:6:9: error: cannot return a reference to local storage `menus`",
+        "passed": true
+      },
+      {
+        "fixture": "zedappmenus/ownership_fixtures/menus_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch5/zedappmenus_menus_move.v:8:10: error: use of moved value: `menus`; move occurs because `menus` has type `zedappmenus.MenuTree`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "zedappmenus/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "zedappmenus/menus.v": "00b7a68ce657b27f974477de0939693b884055d2d1908c184112ee77113f1c5e",
+    "zedappmenus/menus_test.v": "bfca741f804bed3e72f00cf55889869cbd1f921b496a6cac88e2667d9fcaf140",
+    "zedappmenus/ownership_fixtures/menu_borrow.v.txt": "bb21c711f93f1cd82ae3ab076e275380ee5d765f79d4d3dc8c8e9f714c455de4",
+    "zedappmenus/ownership_fixtures/menus_move.v.txt": "cadddca5df7b455d2c2d73787abf153a1da8d6f32b14a53d3ac6bcc3f09ef504",
+    "zedappmenus/ownership_fixtures/positive.v.txt": "3ec147602b4e1af7280143184d21ac0afc764ff8910c0a7aa419103569757512",
+    "zedappmenus/source_comments.v": "da22c6f4abb1a0ee0bde7baab4b013d6479b935ab680b6c1592c1317143edbfb"
+  }
+}

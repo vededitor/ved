@@ -1,0 +1,14 @@
+module main
+import threadswitcher
+import sync.arc
+fn main() {
+ view:=threadswitcher.new_thread_switcher([]threadswitcher.Entry{},false,threadswitcher.Modifiers{},arc.new(threadswitcher.FocusState{id:1}))
+ assert view.selected_entry()==none
+ view.confirm()
+ effects:=view.take_effects()
+ assert effects.len==1 && effects[0].kind==.dismiss_event
+ tree:=view.render(&threadswitcher.Theme{}) or {panic(err)}
+ assert tree.rows.len==0
+ assert tree.focus_out.invoke()
+ assert view.take_effects().len==2
+}

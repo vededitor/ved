@@ -1,0 +1,11 @@
+module main
+import zedappmenus
+fn main() {
+ mut app := zedappmenus.App{platform: .windows, disable_ai: true}
+ tree := zedappmenus.app_menus(mut app)
+ menus := tree.menus()
+ assert menus.len == 9
+ assert (*menus)[0].items.len == 10
+ assert (*menus)[4].items.len == 20
+ assert app.disable_ai
+}

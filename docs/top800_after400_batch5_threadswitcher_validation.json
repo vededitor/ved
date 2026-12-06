@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/threadswitcher_translation.json": "ea3133f603b38be014636479b7148aa297efd995615d9651c9957405758af8fa"
+  },
+  "source_audit": {
+    "rank": 784,
+    "module": "threadswitcher",
+    "source_path": "crates/sidebar/src/thread_switcher.rs",
+    "source_blob": "bd5f31fbc72d92d6eb3ecab439a4d7f7269a4ce6",
+    "production_functions": 29,
+    "production_comment_tokens": 1,
+    "passed": true
+  },
+  "module": {
+    "rank": 784,
+    "module": "threadswitcher",
+    "source_path": "crates/sidebar/src/thread_switcher.rs",
+    "source_blob": "bd5f31fbc72d92d6eb3ecab439a4d7f7269a4ce6",
+    "production_functions": 29,
+    "production_comment_tokens": 1,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "threadswitcher/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "threadswitcher/ownership_fixtures/entry_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch5/threadswitcher_entry_escape.v:6:9: error: cannot return a reference to local storage `view`",
+        "passed": true
+      },
+      {
+        "fixture": "threadswitcher/ownership_fixtures/view_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch5/threadswitcher_view_move.v:8:2: error: use of moved value: `view`; move occurs because `view` has type `threadswitcher.ThreadSwitcher`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "threadswitcher/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "threadswitcher/adapters.v": "a65ef52fa123daf03fe5f7cb9c3995625ed58e78d547f2f2117204e3ae760bc2",
+    "threadswitcher/behavior_test.v": "e3196b2bd940ec0666ecee62e12e8437ec23ae671c7222bb416643506b7f0ce9",
+    "threadswitcher/ownership_fixtures/entry_escape.v.txt": "358edaea4fe4cc073734ce8b5a2b5ccc8bfeb7b6b39294b2e9bf83d8896ab4cc",
+    "threadswitcher/ownership_fixtures/positive.v.txt": "f8410cf37736cb6d68915a571acecd41115c6d67c2c78387b43fb55bdd5dba5c",
+    "threadswitcher/ownership_fixtures/view_move.v.txt": "8b6cea6cfe5d3ce19f326b33885a96b5dbe45d21e7f596db68512001baaca52c",
+    "threadswitcher/switcher.v": "45d7ac30b6c15f12ac2c0209763e22c10ef31ca9c1b5c9d4f63b566e97e81682"
+  }
+}

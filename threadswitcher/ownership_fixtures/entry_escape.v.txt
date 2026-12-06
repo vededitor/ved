@@ -1,0 +1,8 @@
+module main
+import threadswitcher
+import sync.arc
+fn escaped() &threadswitcher.Entry {
+ view:=threadswitcher.new_thread_switcher([]threadswitcher.Entry{},false,threadswitcher.Modifiers{},arc.new(threadswitcher.FocusState{id:1}))
+ return view.selected_entry() or {panic('empty')} // expected: cannot return a reference
+}
+fn main() {}

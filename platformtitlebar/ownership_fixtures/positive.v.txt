@@ -1,0 +1,12 @@
+module main
+import platformtitlebar
+fn main() {
+ window:=platformtitlebar.Window{decorations:.client}
+ settings:=platformtitlebar.Settings{title_bar_visible:true}
+ assert platformtitlebar.new_sidebar_window_controls(.left,&window,.linux,&settings).left
+ header:=platformtitlebar.apply_title_bar_insets(platformtitlebar.Element{kind:'header'},true,false,true,1)
+ assert header.margin_top == -1 && header.padding_left==1
+ action:=platformtitlebar.Action{kind:.close}
+ platformtitlebar.render_left_window_controls(none,action.clone(),&window,.linux)
+ platformtitlebar.render_right_window_controls(none,action,&window,.linux)
+}

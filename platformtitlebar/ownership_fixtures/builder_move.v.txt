@@ -1,0 +1,7 @@
+// fixture-context: module
+module platformtitlebar
+fn rejected_builder_move() {
+ bar:=PlatformTitleBar{id:'owned'.to_owned()}
+ bar.without_system_window_tabs()
+ bar.without_system_window_tabs() // expected: use of moved value
+}
