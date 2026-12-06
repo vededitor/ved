@@ -1,0 +1,7 @@
+module main
+import sumtreemap
+fn main() {
+	reference := sumtreemap.new_map_key_ref[int]()
+	moved := reference
+	println(reference.cmp(&moved)) // expected: use of moved value: `reference`
+}

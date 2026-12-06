@@ -1,9 +1,13 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 module sumtreemap
 
-pub struct TreeSet[K] {
+pub struct TreeSet[K] implements Drop {
 mut:
 	table TreeMap[K, bool] @[required]
+}
+
+pub fn (mut set TreeSet[K]) drop() {
+	set.table.drop()
 }
 
 pub struct SetIterator['a, K] {

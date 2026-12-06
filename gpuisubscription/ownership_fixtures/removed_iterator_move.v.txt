@@ -1,0 +1,9 @@
+module main
+import gpuisubscription
+fn main() {
+ set:=gpuisubscription.new_single_subscriber_set[int]()
+ set.insert(7).detach()
+ removed:=set.remove()
+ removed.collect()
+ removed.collect() // expected: use of moved value
+}

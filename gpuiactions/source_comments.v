@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 module gpuiactions
 
 // Original documentation retained alongside the V APIs and typed macro adapters.

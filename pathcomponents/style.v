@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 module pathcomponents
 
 pub fn (style PathStyle) primary_separator() string { return if style == .windows { '\\' } else { '/' } }

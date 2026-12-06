@@ -1,0 +1,8 @@
+module main
+import sumtreemap
+fn main() {
+	entry := sumtreemap.MapEntry[int, int]{key: 1, value: 2}
+	moved := entry
+	println(entry.key) // expected: use of moved value: `entry`
+	println(moved.value)
+}

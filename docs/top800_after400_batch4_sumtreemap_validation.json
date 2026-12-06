@@ -70,13 +70,19 @@
     "tests": [
       {
         "file": "sumtreemap/map_test.v",
-        "behavior_groups": 5,
+        "behavior_groups": 7,
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
       }
     ],
     "ownership_rejections": [
+      {
+        "fixture": "sumtreemap/ownership_fixtures/key_ref_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch4/sumtreemap_key_ref_move.v:6:10: error: use of moved value: `reference`; move occurs because `reference` has type `sumtreemap.MapKeyRef[int]`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      },
       {
         "fixture": "sumtreemap/ownership_fixtures/map_escape.v.txt",
         "line": 7,
@@ -87,6 +93,12 @@
         "fixture": "sumtreemap/ownership_fixtures/map_move.v.txt",
         "line": 7,
         "diagnostic": "build/top800_after400_batch4/sumtreemap_map_move.v:7:10: error: use of moved value: `source`; move occurs because `source` has type `sumtreemap.TreeMap[int, string]`, which does not implement `Copy`; value moved into function `sumtreemap.TreeMap[K, V].insert_tree`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "sumtreemap/ownership_fixtures/scalar_entry_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch4/sumtreemap_scalar_entry_move.v:6:10: error: use of moved value: `entry`; move occurs because `entry` has type `sumtreemap.MapEntry[int, int]`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
         "passed": true
       }
     ],
@@ -111,14 +123,16 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 5
+    "behavior_groups": 7
   },
   "fingerprints": {
-    "sumtreemap/map.v": "062f0d756bf737870dc0540957a07be25298f4515bee929bfa0ac1b9f06a7ba0",
-    "sumtreemap/map_test.v": "86b712e2b622871204b3cc13f48b57218e60cd830e711e64a8be70995c084270",
+    "sumtreemap/map.v": "f748a27243a804ad779d3f2b2b30919874d1aae4406e850c3a1ba463c88b42f0",
+    "sumtreemap/map_test.v": "ad4d41322b2c3c768fb10a7cab455ebd6e5a31cdbb328757c4e27df2015ab70b",
+    "sumtreemap/ownership_fixtures/key_ref_move.v.txt": "65555e309aef301a336f153dfe8a57093fd871d130899285320c8963d7caba2e",
     "sumtreemap/ownership_fixtures/map_escape.v.txt": "718ba6e963c7b40f40ca8175d689d4339153baa3a5901926dde4de2a29515a59",
     "sumtreemap/ownership_fixtures/map_move.v.txt": "1b5d8a5a0be73e6ccfea80d0c00ac3166ca5ace88b8e599ddaa7f66040f08ad3",
-    "sumtreemap/ownership_fixtures/positive.v.txt": "68321c0fbab18f182133209f5ba2666b7a023d9dc0c18ccca576f99d7b747ef1",
-    "sumtreemap/set.v": "228903410c87766f3ee284b1358becfd94ea2892b4fff5fe4ba67f5d2ed45f7b"
+    "sumtreemap/ownership_fixtures/positive.v.txt": "9893984c76bfd20bc4515c2b7e9dfcac2d354eb234c8a279688438d47d0fbbcb",
+    "sumtreemap/ownership_fixtures/scalar_entry_move.v.txt": "56e5f866c6390b33754712e8a2a674ab570aa6816da7445d2bb794e00a3f0c57",
+    "sumtreemap/set.v": "7dc6011e643bbc30eccb0ae10edcf2ce2603b50a4599105477b7073e5f3ab0af"
   }
 }

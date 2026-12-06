@@ -1,0 +1,8 @@
+module main
+import gpuisubscription
+fn main() {
+ set:=gpuisubscription.new_single_subscriber_set[string]()
+ payload:='owned'.to_owned()
+ set.insert(payload).detach()
+ println(payload) // expected: use of moved value
+}

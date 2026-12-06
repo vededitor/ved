@@ -1,0 +1,32 @@
+module main
+import gpuisubscription
+import sync.arc
+struct IncrementVisitor {
+mut:
+ calls int
+}
+fn (mut visitor IncrementVisitor) call(mut value gpuisubscription.CallbackValue[int]) bool {
+ visitor.calls++
+ value.value++
+ return true
+}
+struct CancelAction implements Drop {
+ count arc.Atomic[int]
+}
+fn (mut action CancelAction) run() {action.count.add(1)}
+fn (mut action CancelAction) drop() {action.count.drop()}
+fn main() {
+ set:=gpuisubscription.new_single_subscriber_set[string]()
+ set.insert('owned'.to_owned()).detach()
+ assert set.remove().collect()==['owned']
+ numbers:=gpuisubscription.new_single_subscriber_set[int]()
+ numbers.insert(7).detach()
+ mut visitor:=IncrementVisitor{}
+ numbers.retain(mut visitor)
+ assert visitor.calls==1
+ assert numbers.remove().collect()==[8]
+ count:=arc.new_atomic(0)
+ subscription:=gpuisubscription.new_subscription(CancelAction{count:count.clone()})
+ drop_owned(subscription)
+ assert count.load()==1
+}

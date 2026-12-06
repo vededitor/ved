@@ -1,6 +1,18 @@
 module main
 import sumtreemap
+import sync.arc
+
+fn isolated_map_value() arc.Weak[string] {
+	owner := arc.new('released'.to_owned())
+	weak := owner.downgrade()
+	mut table := sumtreemap.new_map[int, arc.Arc[string]]()
+	table.insert(1, owner)
+	return weak
+}
+
 fn main() {
+	weak := isolated_map_value()
+	assert weak.upgrade() == none
 	mut table := sumtreemap.new_map[int, string]()
 	table.insert(1, 'one'.to_owned())
 	key := 1

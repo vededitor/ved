@@ -1,0 +1,279 @@
+{
+  "module": "gpuisubscription",
+  "rank": 688,
+  "source_path": "crates/gpui/src/subscription.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6bd455e5f39876f6efaee9c9c8de6e016bba2d0e",
+  "production_ranges": [
+    [
+      1,
+      313
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "clone",
+      "rust_owner": "impl<EmitterKey, Callback> Clone for SubscriberSet<EmitterKey, Callback>",
+      "source_line": 19,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "SubscriberSet.clone"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<EmitterKey, Callback> SubscriberSet<EmitterKey, Callback>\nwhere\n    EmitterKey: 'static + Ord + Clone + Debug,\n    Callback: 'static,",
+      "source_line": 46,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "new_subscriber_set"
+      ]
+    },
+    {
+      "rust": "insert",
+      "rust_owner": "impl<EmitterKey, Callback> SubscriberSet<EmitterKey, Callback>\nwhere\n    EmitterKey: 'static + Ord + Clone + Debug,\n    Callback: 'static,",
+      "source_line": 53,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "SubscriberSet.insert"
+      ]
+    },
+    {
+      "rust": "insert_pending",
+      "rust_owner": "impl<EmitterKey, Callback> SubscriberSet<EmitterKey, Callback>\nwhere\n    EmitterKey: 'static + Ord + Clone + Debug,\n    Callback: 'static,",
+      "source_line": 60,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "SubscriberSet.insert_pending"
+      ]
+    },
+    {
+      "rust": "remove",
+      "rust_owner": "impl<EmitterKey, Callback> SubscriberSet<EmitterKey, Callback>\nwhere\n    EmitterKey: 'static + Ord + Clone + Debug,\n    Callback: 'static,",
+      "source_line": 108,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "SubscriberSet.remove"
+      ]
+    },
+    {
+      "rust": "retain",
+      "rust_owner": "impl<EmitterKey, Callback> SubscriberSet<EmitterKey, Callback>\nwhere\n    EmitterKey: 'static + Ord + Clone + Debug,\n    Callback: 'static,",
+      "source_line": 126,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "SubscriberSet.retain"
+      ]
+    },
+    {
+      "rust": "clone",
+      "rust_owner": "impl<Callback> Clone for SingleSubscriberSet<Callback>",
+      "source_line": 171,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "SingleSubscriberSet.clone"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<Callback: 'static> SingleSubscriberSet<Callback>",
+      "source_line": 177,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "new_single_subscriber_set"
+      ]
+    },
+    {
+      "rust": "insert",
+      "rust_owner": "impl<Callback: 'static> SingleSubscriberSet<Callback>",
+      "source_line": 184,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "SingleSubscriberSet.insert"
+      ]
+    },
+    {
+      "rust": "insert_pending",
+      "rust_owner": "impl<Callback: 'static> SingleSubscriberSet<Callback>",
+      "source_line": 191,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "SingleSubscriberSet.insert_pending"
+      ]
+    },
+    {
+      "rust": "remove",
+      "rust_owner": "impl<Callback: 'static> SingleSubscriberSet<Callback>",
+      "source_line": 226,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "SingleSubscriberSet.remove"
+      ]
+    },
+    {
+      "rust": "retain",
+      "rust_owner": "impl<Callback: 'static> SingleSubscriberSet<Callback>",
+      "source_line": 238,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "SingleSubscriberSet.retain"
+      ]
+    },
+    {
+      "rust": "retain",
+      "rust_owner": "impl<Callback> Subscriber<Callback>",
+      "source_line": 247,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "Subscriber.retain"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Subscription",
+      "source_line": 267,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "new_subscription"
+      ]
+    },
+    {
+      "rust": "detach",
+      "rust_owner": "impl Subscription",
+      "source_line": 275,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "Subscription.detach"
+      ]
+    },
+    {
+      "rust": "join",
+      "rust_owner": "impl Subscription",
+      "source_line": 282,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "join"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for Subscription",
+      "source_line": 301,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "Subscription.drop"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for Subscription",
+      "source_line": 309,
+      "file": "gpuisubscription/subscription.v",
+      "symbols": [
+        "Subscription.str"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 10,
+      "text": "/// Stores subscriptions for a single emitter."
+    },
+    {
+      "source_line": 13,
+      "text": "/// Stores subscriptions for emitters."
+    },
+    {
+      "source_line": 53,
+      "text": "/// Inserts an immediately active subscription for the given emitter."
+    },
+    {
+      "source_line": 60,
+      "text": "/// Inserts a pending subscription and returns its handle and activation function."
+    },
+    {
+      "source_line": 61,
+      "text": "///"
+    },
+    {
+      "source_line": 62,
+      "text": "/// Pending callbacks are skipped by `retain` and excluded from `remove` until activated."
+    },
+    {
+      "source_line": 126,
+      "text": "/// Call the given callback for each subscriber to the given emitter."
+    },
+    {
+      "source_line": 127,
+      "text": "/// If the callback returns false, the subscriber is removed."
+    },
+    {
+      "source_line": 132,
+      "text": "// We do not remove here upfront to reduce BTreeMap shuffling churn"
+    },
+    {
+      "source_line": 157,
+      "text": "// Add any new subscribers that were added while invoking the callback."
+    },
+    {
+      "source_line": 184,
+      "text": "/// Inserts an immediately active subscription."
+    },
+    {
+      "source_line": 191,
+      "text": "/// Inserts a pending subscription and returns its handle and activation function."
+    },
+    {
+      "source_line": 192,
+      "text": "///"
+    },
+    {
+      "source_line": 193,
+      "text": "/// Pending callbacks are skipped by `retain` and excluded from `remove` until activated."
+    },
+    {
+      "source_line": 226,
+      "text": "/// Removes all subscriptions and returns the active callbacks in registration order."
+    },
+    {
+      "source_line": 238,
+      "text": "/// Invokes each active callback, removing subscriptions for which `f` returns false."
+    },
+    {
+      "source_line": 259,
+      "text": "/// A handle to a subscription created by GPUI. When dropped, the subscription"
+    },
+    {
+      "source_line": 260,
+      "text": "/// is cancelled and the callback will no longer be invoked."
+    },
+    {
+      "source_line": 267,
+      "text": "/// Creates a new subscription with a callback that gets invoked when"
+    },
+    {
+      "source_line": 268,
+      "text": "/// this subscription is dropped."
+    },
+    {
+      "source_line": 275,
+      "text": "/// Detaches the subscription from this handle. The callback will"
+    },
+    {
+      "source_line": 276,
+      "text": "/// continue to be invoked until the entities it has been"
+    },
+    {
+      "source_line": 277,
+      "text": "/// subscribed to are dropped"
+    },
+    {
+      "source_line": 282,
+      "text": "/// Joins two subscriptions into a single subscription. Detach will"
+    },
+    {
+      "source_line": 283,
+      "text": "/// detach both interior subscriptions."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f9a823f",
+    "launcher_version": "V 0.5.3 f9a823f",
+    "revision": "f9a823fc87d0aaeb822ae0cb6bbb0303c3b9b770",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f9a823f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b",
+    "ownership_executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch4.py": "c945883b45ad785cc4e310a12183f766d4f43545a48d7d8a2764510cab47accd",
+    "scripts/audit_top800_after400_batch4.py": "dd19bb23baa06675025d12abb63ee6d9bd09e120538c9fb612ec6fa8d4fb7a25",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gpuisubscription_translation.json": "a448e7568f6d69e763e2f3731aee68111f16885cc703a92d0b9c2180537e3cb9"
+  },
+  "source_audit": {
+    "rank": 688,
+    "module": "gpuisubscription",
+    "source_path": "crates/gpui/src/subscription.rs",
+    "source_blob": "6bd455e5f39876f6efaee9c9c8de6e016bba2d0e",
+    "production_functions": 18,
+    "production_comment_tokens": 25,
+    "passed": true
+  },
+  "module": {
+    "rank": 688,
+    "module": "gpuisubscription",
+    "source_path": "crates/gpui/src/subscription.rs",
+    "source_blob": "6bd455e5f39876f6efaee9c9c8de6e016bba2d0e",
+    "production_functions": 18,
+    "production_comment_tokens": 25,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gpuisubscription/behavior_test.v",
+        "behavior_groups": 12,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      },
+      {
+        "file": "gpuisubscription/ownership_cleanup_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gpuisubscription/ownership_fixtures/activation_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/gpuisubscription_activation_move.v:7:2: error: use of moved value: `activation`; move occurs because `activation` has type `gpuisubscription.Activation`, which does not implement `Copy`; value moved into function `gpuisubscription.Activation.activate`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "gpuisubscription/ownership_fixtures/callback_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/gpuisubscription_callback_move.v:7:10: error: use of moved value: `payload`; move occurs because `payload` has type `string`, which does not implement `Copy`; value moved into function `gpuisubscription.SingleSubscriberSet[T].insert`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "gpuisubscription/ownership_fixtures/removed_iterator_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch4/gpuisubscription_removed_iterator_move.v:8:2: error: use of moved value: `removed`; move occurs because `removed` has type `gpuisubscription.RemovedCallbacks[int, int]`, which does not implement `Copy`; value moved into function `gpuisubscription.RemovedCallbacks[K, T].collect`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "gpuisubscription/ownership_fixtures/subscription_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/gpuisubscription_subscription_move.v:7:2: error: use of moved value: `subscription`; move occurs because `subscription` has type `gpuisubscription.Subscription`, which does not implement `Copy`; value moved into function `gpuisubscription.Subscription.detach`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gpuisubscription/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 16
+  },
+  "fingerprints": {
+    "gpuisubscription/behavior_test.v": "b254b25c94fd2228375c8a46fe40dff1d08483cc9cf47aa9347eff12167b088f",
+    "gpuisubscription/ownership_cleanup_test.v": "bf16cfbb08f595bff19d7e1fcf8a0cc3cf149b9c28507ed536a09168a96295fd",
+    "gpuisubscription/ownership_fixtures/activation_move.v.txt": "47ae8322fde46d3e6e9f392dde8c909e37fe279aff5be2e9785b92d326d72c5b",
+    "gpuisubscription/ownership_fixtures/callback_move.v.txt": "6814ddd67a493e5091e3d0e9abe5b31360f92ae9099970a1f93722dff783da34",
+    "gpuisubscription/ownership_fixtures/positive.v.txt": "46067dc965eee69daf1aea54ab1672f2b39f87d56c67520c79171728a66e154e",
+    "gpuisubscription/ownership_fixtures/removed_iterator_move.v.txt": "4dcd43724c3835dfb7dc588971be1303d405aa4a53476cbe7710d19a910feee1",
+    "gpuisubscription/ownership_fixtures/subscription_move.v.txt": "8db483297b6bf4ebc57fc0a07d65f8362868dbbd5834b4556630284e4199a716",
+    "gpuisubscription/subscription.v": "6bd10d22c37a27fcb5bdf934c7a042f7eef198e3c269b530627c35420d6b11f8"
+  }
+}

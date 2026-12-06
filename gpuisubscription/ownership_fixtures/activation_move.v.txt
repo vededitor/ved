@@ -1,0 +1,9 @@
+module main
+import gpuisubscription
+fn main() {
+ set:=gpuisubscription.new_single_subscriber_set[int]()
+ subscription,activation:=set.insert_pending(7)
+ activation.activate()
+ activation.activate() // expected: use of moved value
+ subscription.detach()
+}
