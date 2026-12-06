@@ -1,0 +1,102 @@
+{
+  "module": "worktreestore",
+  "rank": 216,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "borrow_escape_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "moved_owner_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "retained_owner_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "retained_owner_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 72,
+    "comments": 67,
+    "source_blob": "2d2e96572ad5d79cd823c6f071c790b011686bdd"
+  },
+  "behavior_groups": 22,
+  "native_lifetime_tests": [
+    "test_weak_worktrees_snapshot_borrows_and_final_release_events",
+    "test_shared_creation_future_deduplicates_paths_and_initial_scan_waits_for_snapshot",
+    "test_cancelled_creation_drops_captures_clears_loading_and_wakes_waiter",
+    "test_shared_creation_error_payload_survives_until_last_future_owner",
+    "test_weak_creation_observes_store_destruction_and_closes_scan_channel",
+    "test_remote_creation_ssh_home_paths_reuses_ids_and_rejects_collab",
+    "test_local_copy_case_only_rename_parent_retry_and_excluded_result",
+    "test_rpc_privacy_checks_protocol_results_and_owned_handler_capture",
+    "test_share_upgrades_weak_handles_unshare_releases_hidden_and_repeated_remove_is_quiet",
+    "test_remote_server_allocation_and_event_payloads_follow_owned_native_callbacks",
+    "test_creation_and_metadata_failures_release_upgraded_owners_and_retired_trees",
+    "test_existing_worktree_results_retain_independent_handles_and_scanning_can_be_disabled",
+    "test_store_expiry_during_local_constructor_releases_new_worktree",
+    "test_rename_error_context_retains_native_cause_until_last_task_owner"
+  ],
+  "sanitized_behavior_groups": 22,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 7f191cf",
+  "compiler_revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+  "files_sha256": {
+    "worktreestore/behavior_test.v": "894b30d388ffe3a29a8dc5cc584a79f118d6de82fed6217bc469682f35375993",
+    "worktreestore/cells.v": "a314073b0ffaf122df77974af6f27485dd5902b3d93f6154169301b773c22890",
+    "worktreestore/creation.v": "56c7b9fbb15c4482d61edf533f346ca275f9573fefafdecd9dbccbada6c6398f",
+    "worktreestore/events.v": "556237f924218ccaf007c29d37c7f778383d6c2ab477bb5d83b0c4a084edebbf",
+    "worktreestore/handlers.v": "c02928f43879cd3bda8b0098ef99f8923eeda94e3fb5263a4e6f6fa0c05a6ecf",
+    "worktreestore/operations.v": "e48ef813e3a5de17f37800a3f56054e9671fc68fd1b1f1542044400189de7799",
+    "worktreestore/owners.v": "dfe9ebd64b3571ec1328e62047ba629765710bc1fb6dd4c609ff85523be86272",
+    "worktreestore/ownership_fixtures/borrow_escape_negative.v.txt": "02c23d76c9f3ee3182c6dedab2222f25e393dac191805b92ad281a354327a21c",
+    "worktreestore/ownership_fixtures/moved_owner_negative.v.txt": "9c54e42909bd05270f68ff56247b4894d635a17870b310442ead737454cede87",
+    "worktreestore/ownership_fixtures/retained_owner_positive.v.txt": "e4424916d7fa18e1bd87c0a02a7f9d1af0f432077fd63fc4fcee36c237b71826",
+    "worktreestore/paths.v": "0926e419f5f4601ecbc099b199db442312954b6b9ef58c2c3835e57febaf4dfe",
+    "worktreestore/source_comments.v": "15a522927a48f47388faa9ad52bf34a1522a54479f1b5d2115edc4a8fd901171",
+    "worktreestore/store.v": "8339a52db9cb613dd22691749dbc503f2eebc7d6a5329d2861f18635fce1d60d",
+    "worktreestore/tasks.v": "2faca4dd68e35e82f420ba70ade2884b5924829bbd1e93da30f141fdf07fc32e",
+    "worktreestore/types.v": "171066b83cf0970c01c8f15d85ceb02f5f034086f66a5d735d5d8e9c71290e7e"
+  },
+  "source_map_sha256": "a726fcefdf85d0c95bdb48c761bae689e484048948e5eaa6bd602f8c717acc5a",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch12.py": "c8749f043a3fe8fa6c4a4fc6e128c2a5f562c2c8da401abb5816ca51f1ae3d12",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "85625a4351de17b3ff8be8ec1e37046a10d81d1ec2c700886a36c07d8b179074",
+  "compiler_source_unmodified": true
+}

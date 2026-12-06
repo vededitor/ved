@@ -1,0 +1,30 @@
+module main
+import worktreestore
+#include <unistd.h>
+#include <fcntl.h>
+fn C.open(&char, int, ...) int
+fn C.close(int) int
+fn C.fcntl(int, int, ...) int
+struct Handle implements Owned { value u64 fd int payload string }
+fn (value &Handle) id() u64 { return value.value }
+fn (value &Handle) release() { assert C.close(value.fd) == 0 }
+fn main() {
+ fd := C.open(c'/dev/null', 0)
+ assert fd >= 0
+ mut first := worktreestore.resource(Handle{ value: 17, fd: fd, payload: 'retained native payload'.clone() })
+ mut second := first.clone()
+ first.drop()
+ assert second.borrow().id() == 17 && C.fcntl(fd, 1) >= 0
+ second.drop()
+ assert C.fcntl(fd, 1) == -1
+ mut counter := worktreestore.default_counter()
+ mut retained := counter.clone()
+ assert counter.next() == 1
+ counter.drop()
+ assert retained.next() == 2
+ retained.drop()
+ paths := ['/z'.clone(), '/a'.clone()]
+ list := worktreestore.path_list(&paths)
+ owner := worktreestore.from_folder_paths(&list)
+ assert *owner.folder_path_list().paths() == ['/a', '/z']
+}

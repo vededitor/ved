@@ -1,0 +1,12 @@
+// expect-error: use of moved value
+module main
+import worktreestore
+struct Handle implements Owned { value u64 }
+fn (value &Handle) id() u64 { return value.value }
+fn (_ &Handle) release() {}
+fn consume(value worktreestore.Resource) { mut owner := value; owner.drop() }
+fn main() {
+ owner := worktreestore.resource(Handle{ value: 7 })
+ consume(owner)
+ println(owner.id())
+}
