@@ -1,0 +1,9 @@
+# Anchored GPUI element
+
+All sixteen source methods and functions are translated, including child layout collection, union measurement, global/local positioning, optional offsets, attached-target flips along both axes, overflow comparison against client insets, ordinary anchor switching, margin snapping, oversized-element alignment, rounded child offsets, and paint dispatch. Geometry helpers provide the missing copyable GPUI geometry types. Source comments are retained in `source_comments.v`.
+
+`Window` and `Child` interfaces define the missing renderer/layout integration. `Style` carries the absolute/flex layout requested by the source; `App` is the typed application-context placeholder. The embedding window supplies layout IDs/bounds, viewport/inset and element-offset stack operations. No drawing is fabricated by the port. `prepaint` restores the prior element offset with a defer, including when no child draws. Optional GPUI global/inspector IDs, which the source does not inspect, are omitted from adapter signatures.
+
+The element owns its children and builder functions consume and return it, corresponding to Rust's `mut self -> Self`. Builders are free functions so compiler move checking is unambiguous. Layout/prepaint/paint borrow mutable children and the renderer; geometry and IDs are copyable scalar records. Borrowed fitting and ID queries leave the owner available. Placement/fit variants use scalar discriminants and payload fields to preserve Rust Copy semantics.
+
+Behavior tests cover both-axis switching, insets/margins, oversized bounds, attached offset inversion, local placement, centered anchors, layout collection, child-union size, rounded offsets, offset restoration and empty elements. Ownership fixtures reject reuse after a consuming builder and verify repeated borrowed inspection.

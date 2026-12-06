@@ -1,0 +1,321 @@
+{
+  "module": "gpuianchored",
+  "rank": 609,
+  "source_path": "crates/gpui/src/elements/anchored.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "63a07b03b76802f5fb7579a02fcabf064b2bd90c",
+  "production_ranges": [
+    [
+      1,
+      376
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "anchored",
+      "rust_owner": "free",
+      "source_line": 37,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "anchored"
+      ]
+    },
+    {
+      "rust": "anchor",
+      "rust_owner": "impl Anchored",
+      "source_line": 51,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "anchor"
+      ]
+    },
+    {
+      "rust": "position",
+      "rust_owner": "impl Anchored",
+      "source_line": 57,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "position"
+      ]
+    },
+    {
+      "rust": "attach",
+      "rust_owner": "impl Anchored",
+      "source_line": 64,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "attach"
+      ]
+    },
+    {
+      "rust": "offset",
+      "rust_owner": "impl Anchored",
+      "source_line": 77,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "offset"
+      ]
+    },
+    {
+      "rust": "position_mode",
+      "rust_owner": "impl Anchored",
+      "source_line": 84,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "position_mode"
+      ]
+    },
+    {
+      "rust": "snap_to_window",
+      "rust_owner": "impl Anchored",
+      "source_line": 93,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "snap_to_window"
+      ]
+    },
+    {
+      "rust": "snap_to_window_with_margin",
+      "rust_owner": "impl Anchored",
+      "source_line": 99,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "snap_to_window_with_margin"
+      ]
+    },
+    {
+      "rust": "extend",
+      "rust_owner": "impl ParentElement for Anchored",
+      "source_line": 107,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "Anchored.extend"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl Element for Anchored",
+      "source_line": 116,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "Anchored.id"
+      ]
+    },
+    {
+      "rust": "source_location",
+      "rust_owner": "impl Element for Anchored",
+      "source_line": 120,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "Anchored.source_location"
+      ]
+    },
+    {
+      "rust": "request_layout",
+      "rust_owner": "impl Element for Anchored",
+      "source_line": 124,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "Anchored.request_layout"
+      ]
+    },
+    {
+      "rust": "prepaint",
+      "rust_owner": "impl Element for Anchored",
+      "source_line": 148,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "Anchored.prepaint"
+      ]
+    },
+    {
+      "rust": "paint",
+      "rust_owner": "impl Element for Anchored",
+      "source_line": 294,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "Anchored.paint"
+      ]
+    },
+    {
+      "rust": "side_along",
+      "rust_owner": "free",
+      "source_line": 310,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "side_along"
+      ]
+    },
+    {
+      "rust": "get_position_and_bounds",
+      "rust_owner": "impl AnchoredPositionMode",
+      "source_line": 348,
+      "file": "gpuianchored/anchored.v",
+      "symbols": [
+        "AnchoredPositionMode.get_position_and_bounds"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 11,
+      "text": "/// The state that the anchored element element uses to track its children."
+    },
+    {
+      "source_line": 16,
+      "text": "/// An anchored element that can be used to display UI that"
+    },
+    {
+      "source_line": 17,
+      "text": "/// will avoid overflowing the window bounds."
+    },
+    {
+      "source_line": 37,
+      "text": "/// anchored gives you an element that will avoid overflowing the window bounds."
+    },
+    {
+      "source_line": 38,
+      "text": "/// Its children should have no margin to avoid measurement issues."
+    },
+    {
+      "source_line": 51,
+      "text": "/// Sets which corner of the anchored element should be anchored to the current position."
+    },
+    {
+      "source_line": 57,
+      "text": "/// Sets the position in window coordinates"
+    },
+    {
+      "source_line": 58,
+      "text": "/// (otherwise the location the anchored element is rendered is used)"
+    },
+    {
+      "source_line": 64,
+      "text": "/// Places the element next to `target`, with the element's [`Anchored::anchor`] corner"
+    },
+    {
+      "source_line": 65,
+      "text": "/// on `corner` of `target`. For example, a submenu puts its top-left corner on its row's"
+    },
+    {
+      "source_line": 66,
+      "text": "/// top-right corner. Use this instead of [`Anchored::position`]."
+    },
+    {
+      "source_line": 67,
+      "text": "///"
+    },
+    {
+      "source_line": 68,
+      "text": "/// If the element doesn't fit in the window, it moves to the other side of `target`, as"
+    },
+    {
+      "source_line": 69,
+      "text": "/// long as that side fits better. A submenu moves from the right of its row to the left,"
+    },
+    {
+      "source_line": 70,
+      "text": "/// and a dropdown moves from below its button to above. The offset flips with it."
+    },
+    {
+      "source_line": 71,
+      "text": "/// [`AnchoredFitMode::SwitchAnchor`] has no effect here."
+    },
+    {
+      "source_line": 77,
+      "text": "/// Offset the final position by this amount."
+    },
+    {
+      "source_line": 78,
+      "text": "/// Useful when you want to anchor to an element but offset from it, such as in PopoverMenu."
+    },
+    {
+      "source_line": 84,
+      "text": "/// Sets the position mode for this anchored element. Local will have this"
+    },
+    {
+      "source_line": 85,
+      "text": "/// interpret its [`Anchored::position`] or [`Anchored::attach`] target as"
+    },
+    {
+      "source_line": 86,
+      "text": "/// relative to the parent element. While Window will have it interpret the"
+    },
+    {
+      "source_line": 87,
+      "text": "/// position as relative to the window."
+    },
+    {
+      "source_line": 93,
+      "text": "/// Snap to window edge instead of switching anchor corner when an overflow would occur."
+    },
+    {
+      "source_line": 99,
+      "text": "/// Snap to window edge and leave some margins."
+    },
+    {
+      "source_line": 187,
+      "text": "// Compare against the window edges, not the snap margin, so an element that"
+    },
+    {
+      "source_line": 188,
+      "text": "// already fits doesn't move. The client inset doesn't count as room either,"
+    },
+    {
+      "source_line": 189,
+      "text": "// since on Linux it's the window's transparent shadow."
+    },
+    {
+      "source_line": 266,
+      "text": "// Snap the horizontal edges of the anchored element to the horizontal edges of the window if"
+    },
+    {
+      "source_line": 267,
+      "text": "// its horizontal bounds overflow, aligning to the left if it is wider than the limits."
+    },
+    {
+      "source_line": 275,
+      "text": "// Snap the vertical edges of the anchored element to the vertical edges of the window if"
+    },
+    {
+      "source_line": 276,
+      "text": "// its vertical bounds overflow, aligning to the top if it is taller than the limits."
+    },
+    {
+      "source_line": 310,
+      "text": "/// Which side of a box `anchor` is on along `axis`. `Less` is left or top, `Equal` is the"
+    },
+    {
+      "source_line": 311,
+      "text": "/// center, and `Greater` is right or bottom."
+    },
+    {
+      "source_line": 327,
+      "text": "/// Which algorithm to use when fitting the anchored element to be inside the window."
+    },
+    {
+      "source_line": 330,
+      "text": "/// Snap the anchored element to the window edge."
+    },
+    {
+      "source_line": 332,
+      "text": "/// Snap to window edge and leave some margins."
+    },
+    {
+      "source_line": 334,
+      "text": "/// Switch which corner anchor this anchored element is attached to."
+    },
+    {
+      "source_line": 338,
+      "text": "/// Which algorithm to use when positioning the anchored element."
+    },
+    {
+      "source_line": 341,
+      "text": "/// Position the anchored element relative to the window."
+    },
+    {
+      "source_line": 343,
+      "text": "/// Position the anchored element relative to its parent."
+    }
+  ]
+}

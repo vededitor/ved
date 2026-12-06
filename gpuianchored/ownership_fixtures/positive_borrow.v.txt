@@ -1,0 +1,10 @@
+module main
+import gpuianchored
+fn main() {
+	element := gpuianchored.position(gpuianchored.anchored(), gpuianchored.Point{5, 10})
+	children := gpuianchored.Bounds{size: gpuianchored.Size{20, 30}}
+	first := element.fitted_bounds(children, gpuianchored.Bounds{}, gpuianchored.Size{100, 100}, 0)
+	second := element.fitted_bounds(children, gpuianchored.Bounds{}, gpuianchored.Size{100, 100}, 0)
+	assert first == second
+	assert element.id() == none
+}

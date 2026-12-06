@@ -1,0 +1,7 @@
+module main
+import gpuianchored
+fn main() {
+	element := gpuianchored.anchored()
+	_ := gpuianchored.position(element, gpuianchored.Point{})
+	println(element.id()) // expected: use of moved value
+}

@@ -1,0 +1,8 @@
+module main
+import subagentcard
+fn consume(card subagentcard.SubagentCardState) { println(card.title(none)) }
+fn main() {
+    card := subagentcard.SubagentCardState{label:'owned'.to_owned()}
+    consume(card)
+    println(card.title(none)) // expected: use of moved value
+}

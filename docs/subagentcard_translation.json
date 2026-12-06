@@ -1,0 +1,306 @@
+{
+  "module": "subagentcard",
+  "rank": 635,
+  "source_path": "crates/agent_ui/src/conversation_view/subagent_card.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "c927e0ba672e7f75bd61bde97dd9ebfca8f2a6c5",
+  "production_ranges": [
+    [
+      1,
+      369
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Display for SubagentCardId",
+      "source_line": 25,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "SubagentCardId.str"
+      ]
+    },
+    {
+      "rust": "acp_subagent_card",
+      "rust_owner": "free",
+      "source_line": 42,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "acp_subagent_card"
+      ]
+    },
+    {
+      "rust": "from_reported_state",
+      "rust_owner": "impl SubagentStatus",
+      "source_line": 121,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "from_reported_state"
+      ]
+    },
+    {
+      "rust": "from_tool_call",
+      "rust_owner": "impl SubagentStatus",
+      "source_line": 163,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "status_from_tool_call"
+      ]
+    },
+    {
+      "rust": "is_failed_or_canceled",
+      "rust_owner": "impl SubagentStatus",
+      "source_line": 176,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "SubagentStatus.is_failed_or_canceled"
+      ]
+    },
+    {
+      "rust": "from_tool_call",
+      "rust_owner": "impl SubagentCardState",
+      "source_line": 205,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "from_tool_call"
+      ]
+    },
+    {
+      "rust": "for_subagent_tool_call",
+      "rust_owner": "impl SubagentCardState",
+      "source_line": 226,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "for_subagent_tool_call"
+      ]
+    },
+    {
+      "rust": "from_acp_subagent",
+      "rust_owner": "impl SubagentCardState",
+      "source_line": 286,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "from_acp_subagent"
+      ]
+    },
+    {
+      "rust": "title",
+      "rust_owner": "impl SubagentCardState",
+      "source_line": 309,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "SubagentCardState.title"
+      ]
+    },
+    {
+      "rust": "fullscreen_entry",
+      "rust_owner": "impl SubagentCardState",
+      "source_line": 326,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "SubagentCardState.fullscreen_entry"
+      ]
+    },
+    {
+      "rust": "preview_range",
+      "rust_owner": "impl SubagentCardState",
+      "source_line": 334,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "SubagentCardState.preview_range"
+      ]
+    },
+    {
+      "rust": "has_user_canceled_output",
+      "rust_owner": "free",
+      "source_line": 351,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "has_user_canceled_output"
+      ]
+    },
+    {
+      "rust": "tool_call_error",
+      "rust_owner": "free",
+      "source_line": 358,
+      "file": "subagentcard/card.v",
+      "symbols": [
+        "tool_call_error"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 11,
+      "text": "/// Native subagent tool calls report a user cancellation as output with this text."
+    },
+    {
+      "source_line": 14,
+      "text": "/// The transcript entry a subagent card stands for. It keys the card's expansion state"
+    },
+    {
+      "source_line": 15,
+      "text": "/// and element IDs, since the same subagent can have more than one card."
+    },
+    {
+      "source_line": 18,
+      "text": "/// A native `spawn_agent` tool call."
+    },
+    {
+      "source_line": 20,
+      "text": "/// An ACP parent's outgoing session message to the subagent."
+    },
+    {
+      "source_line": 33,
+      "text": "/// A session message that an ACP parent sent to one of its own subagents, drawn as a"
+    },
+    {
+      "source_line": 34,
+      "text": "/// subagent card in place of its message row."
+    },
+    {
+      "source_line": 38,
+      "text": "/// The subagent entries for this message; `None` covers the whole subagent."
+    },
+    {
+      "source_line": 42,
+      "text": "/// The subagent card that a session message in `thread` is drawn as, if any."
+    },
+    {
+      "source_line": 43,
+      "text": "///"
+    },
+    {
+      "source_line": 44,
+      "text": "/// A message linked to the subagent's view of it gets a card for its part of the"
+    },
+    {
+      "source_line": 45,
+      "text": "/// subagent's transcript: from that view up to the next message from `thread`. Without a"
+    },
+    {
+      "source_line": 46,
+      "text": "/// link, only the first message to a subagent gets a card, which covers the whole subagent,"
+    },
+    {
+      "source_line": 47,
+      "text": "/// and later ones stay message rows."
+    },
+    {
+      "source_line": 114,
+      "text": "/// Foreground work has stopped, but the agent hasn't reported a known outcome."
+    },
+    {
+      "source_line": 116,
+      "text": "/// An ACP subagent that has reported no state yet, or reported that its state is unknown."
+    },
+    {
+      "source_line": 121,
+      "text": "/// An ACP subagent's status from the state it last reported, with the error to show for a"
+    },
+    {
+      "source_line": 122,
+      "text": "/// failure. Only an explicit successful stop reason warrants a success indicator."
+    },
+    {
+      "source_line": 181,
+      "text": "/// What a subagent card shows, independent of the source it was built from."
+    },
+    {
+      "source_line": 184,
+      "text": "/// The parent's label for the subagent. A native card prefers the subagent thread's own"
+    },
+    {
+      "source_line": 185,
+      "text": "/// title; see `label_wins`."
+    },
+    {
+      "source_line": 187,
+      "text": "/// An ACP parent's own label for the subagent describes it in the parent's view, so it"
+    },
+    {
+      "source_line": 188,
+      "text": "/// wins over the subagent's title for itself."
+    },
+    {
+      "source_line": 193,
+      "text": "/// The subagent entries this card covers; `None` covers all of them."
+    },
+    {
+      "source_line": 200,
+      "text": "/// Inclusive; `None` extends through the latest entry."
+    },
+    {
+      "source_line": 205,
+      "text": "/// Builds the card for a native `spawn_agent` tool call. Each call covers the"
+    },
+    {
+      "source_line": 206,
+      "text": "/// subagent entries produced for that one message."
+    },
+    {
+      "source_line": 226,
+      "text": "/// Builds the card for a subagent tool call. Once the call has finished, a subagent that"
+    },
+    {
+      "source_line": 227,
+      "text": "/// recorded an outcome for the call's run (as native subagents do) shows that outcome."
+    },
+    {
+      "source_line": 228,
+      "text": "/// Calls saved before outcomes were recorded, and subagents of agents that don't report"
+    },
+    {
+      "source_line": 229,
+      "text": "/// state, show the tool call's status."
+    },
+    {
+      "source_line": 230,
+      "text": "///"
+    },
+    {
+      "source_line": 231,
+      "text": "/// Retrying the subagent from its own view continues the call's run past the end recorded"
+    },
+    {
+      "source_line": 232,
+      "text": "/// when the call finished, up to the next message sent to the subagent, so the card covers"
+    },
+    {
+      "source_line": 233,
+      "text": "/// the retry's entries and shows its state."
+    },
+    {
+      "source_line": 286,
+      "text": "/// Builds the card for an ACP subagent, covering `entries` of its transcript or all of"
+    },
+    {
+      "source_line": 287,
+      "text": "/// it. The subagent reports one state for all its work, so a card for an earlier message"
+    },
+    {
+      "source_line": 288,
+      "text": "/// shows the first outcome the subagent reported after receiving it. Until then, that"
+    },
+    {
+      "source_line": 289,
+      "text": "/// work continues alongside the later message's, and the card shows the current state."
+    },
+    {
+      "source_line": 326,
+      "text": "/// The subagent entry that full screen should open at: the start of this card's part"
+    },
+    {
+      "source_line": 327,
+      "text": "/// once its work has stopped, or `None` while it runs, so the subagent's view keeps"
+    },
+    {
+      "source_line": 328,
+      "text": "/// following its latest entries."
+    },
+    {
+      "source_line": 334,
+      "text": "/// The last `max_entries` of the entries this card covers."
+    }
+  ]
+}

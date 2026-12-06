@@ -1,0 +1,8 @@
+module main
+import subagentcard
+fn consume(card subagentcard.SubagentCardState) { assert card.title(none) == 'owned' }
+fn main() {
+    card := subagentcard.SubagentCardState{label:'owned'.to_owned()}
+    consume(card.clone())
+    assert card.title(none) == 'owned'
+}
