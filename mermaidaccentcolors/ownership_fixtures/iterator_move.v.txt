@@ -1,0 +1,9 @@
+module main
+import mermaidaccentcolors
+fn take(iterator mermaidaccentcolors.AccentColors) {}
+fn main() {
+ theme := mermaidaccentcolors.MermaidTheme{accent_colors: ['red']}
+ mut iterator := mermaidaccentcolors.process(mermaidaccentcolors.array_source([]mermaidaccentcolors.Event{}), &theme)
+ take(iterator)
+ _ := iterator.next() // expected: use of moved value
+}

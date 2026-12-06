@@ -1,0 +1,12 @@
+module main
+import mermaidaccentcolors
+fn main() {
+ theme := mermaidaccentcolors.MermaidTheme{accent_colors: ['red', 'green']}
+ events := [mermaidaccentcolors.Event{kind: .empty, element: mermaidaccentcolors.Element{name: 'g', attributes: [mermaidaccentcolors.Attribute{key: 'class', value: 'data-point'}]}}]
+ mut iterator := mermaidaccentcolors.process(mermaidaccentcolors.array_source(events), &theme)
+ item := iterator.next() or { panic('missing event') }
+ assert item.error_text == none
+ assert item.event.element.attributes[0].value == 'data-point zed-accent-0'
+ assert theme.accent_colors.len == 2
+ assert iterator.next() == none
+}

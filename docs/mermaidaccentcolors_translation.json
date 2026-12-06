@@ -1,0 +1,295 @@
+{
+  "module": "mermaidaccentcolors",
+  "rank": 796,
+  "source_path": "crates/mermaid_render/src/postprocess/accent_colors.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6f5689be5f7cf86625524e7f328bbabab9a5a128",
+  "production_ranges": [
+    [
+      1,
+      419
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "start_node",
+      "rust_owner": "impl NodeTracker",
+      "source_line": 32,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "NodeTracker.start_node"
+      ]
+    },
+    {
+      "rust": "maybe_finish_node",
+      "rust_owner": "impl NodeTracker",
+      "source_line": 41,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "NodeTracker.maybe_finish_node"
+      ]
+    },
+    {
+      "rust": "update_half_height",
+      "rust_owner": "impl NodeTracker",
+      "source_line": 47,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "NodeTracker.update_half_height"
+      ]
+    },
+    {
+      "rust": "lookup_accent",
+      "rust_owner": "impl NodeTracker",
+      "source_line": 56,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "NodeTracker.lookup_accent"
+      ]
+    },
+    {
+      "rust": "parse_translate",
+      "rust_owner": "free",
+      "source_line": 61,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "parse_translate"
+      ]
+    },
+    {
+      "rust": "parse_path_half_height",
+      "rust_owner": "free",
+      "source_line": 69,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "parse_path_half_height"
+      ]
+    },
+    {
+      "rust": "accent_class_name",
+      "rust_owner": "free",
+      "source_line": 107,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "accent_class_name"
+      ]
+    },
+    {
+      "rust": "chart_color_class_name",
+      "rust_owner": "free",
+      "source_line": 111,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "chart_color_class_name"
+      ]
+    },
+    {
+      "rust": "add_to_event",
+      "rust_owner": "free",
+      "source_line": 115,
+      "file": "mermaidaccentcolors/events.v",
+      "symbols": [
+        "add_to_event"
+      ]
+    },
+    {
+      "rust": "add_class",
+      "rust_owner": "free",
+      "source_line": 124,
+      "file": "mermaidaccentcolors/events.v",
+      "symbols": [
+        "add_class"
+      ]
+    },
+    {
+      "rust": "none",
+      "rust_owner": "impl AccentStackEntry",
+      "source_line": 156,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "no_accent"
+      ]
+    },
+    {
+      "rust": "accent",
+      "rust_owner": "impl AccentStackEntry",
+      "source_line": 163,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "accent"
+      ]
+    },
+    {
+      "rust": "tracks_node",
+      "rust_owner": "impl AccentStackEntry",
+      "source_line": 170,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "AccentStackEntry.tracks_node"
+      ]
+    },
+    {
+      "rust": "accent_idx",
+      "rust_owner": "impl AccentStackEntry",
+      "source_line": 174,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "AccentStackEntry.accent_idx"
+      ]
+    },
+    {
+      "rust": "current_stack_accent",
+      "rust_owner": "free",
+      "source_line": 179,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "current_stack_accent"
+      ]
+    },
+    {
+      "rust": "is_foreign_object_fallback_group",
+      "rust_owner": "free",
+      "source_line": 183,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "is_foreign_object_fallback_group"
+      ]
+    },
+    {
+      "rust": "lookup_position_accent",
+      "rust_owner": "free",
+      "source_line": 191,
+      "file": "mermaidaccentcolors/tracker.v",
+      "symbols": [
+        "lookup_position_accent"
+      ]
+    },
+    {
+      "rust": "detect_diagram_type",
+      "rust_owner": "free",
+      "source_line": 220,
+      "file": "mermaidaccentcolors/processor.v",
+      "symbols": [
+        "detect_diagram_type"
+      ]
+    },
+    {
+      "rust": "process_chart_colors",
+      "rust_owner": "impl<'a, 'theme, I: Iterator<Item = Result<Event<'a>>>> AccentColors<'theme, I>",
+      "source_line": 272,
+      "file": "mermaidaccentcolors/processor.v",
+      "symbols": [
+        "AccentColors.process_chart_colors"
+      ]
+    },
+    {
+      "rust": "next",
+      "rust_owner": "impl<'a, 'theme, I: Iterator<Item = Result<Event<'a>>>> Iterator for AccentColors<'theme, I>",
+      "source_line": 356,
+      "file": "mermaidaccentcolors/processor.v",
+      "symbols": [
+        "AccentColors.next"
+      ]
+    },
+    {
+      "rust": "process",
+      "rust_owner": "free",
+      "source_line": 403,
+      "file": "mermaidaccentcolors/processor.v",
+      "symbols": [
+        "process"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Injects CSS classes to set accent colors. Mermaid broadly speaking does not"
+    },
+    {
+      "source_line": 2,
+      "text": "//! provide a mechanism to color individual nodes. A few diagram types support"
+    },
+    {
+      "source_line": 3,
+      "text": "//! `:::my-css-class` on nodes, but most don't."
+    },
+    {
+      "source_line": 4,
+      "text": "//!"
+    },
+    {
+      "source_line": 5,
+      "text": "//! [`inject_css`](super::inject_css) then injects CSS rules for the classes"
+    },
+    {
+      "source_line": 6,
+      "text": "//! that this module injects."
+    },
+    {
+      "source_line": 73,
+      "text": "// The path data starts with `M x,y ...`; the y coordinate is the second"
+    },
+    {
+      "source_line": 74,
+      "text": "// whitespace/comma-separated token."
+    },
+    {
+      "source_line": 84,
+      "text": "// These arrays are basically just optimized versions of `format!(\"zed-accent-{i}\")`"
+    },
+    {
+      "source_line": 115,
+      "text": "/// Wraps [`add_class`] and preserves the `Start`/`Empty` variant of the original event."
+    },
+    {
+      "source_line": 124,
+      "text": "/// Adds a CSS class to an element, preserving any existing classes."
+    },
+    {
+      "source_line": 149,
+      "text": "/// The accent inherited by nested text, even when the group has no layout geometry."
+    },
+    {
+      "source_line": 151,
+      "text": "/// Whether this group called `NodeTracker::start_node` and must be finished later."
+    },
+    {
+      "source_line": 183,
+      "text": "// merman's fallback overlay groups intentionally preserve source classes such"
+    },
+    {
+      "source_line": 184,
+      "text": "// as `node` and `section-*` so host CSS can style fallback text. They are not"
+    },
+    {
+      "source_line": 185,
+      "text": "// layout nodes though, so accent tracking must not count them as new nodes."
+    },
+    {
+      "source_line": 245,
+      "text": "/// Different diagrams require different state when computing accent colors."
+    },
+    {
+      "source_line": 247,
+      "text": "/// Before we have identified the diagram type"
+    },
+    {
+      "source_line": 249,
+      "text": "/// Diagram type doesn't require injecting classes."
+    },
+    {
+      "source_line": 276,
+      "text": "// Only a real opening tag increases nesting depth. Self-closing `<g/>`"
+    },
+    {
+      "source_line": 277,
+      "text": "// elements have no matching `</g>`, so counting them would leave"
+    },
+    {
+      "source_line": 278,
+      "text": "// `plot_depth` permanently inflated and `in_plot` stuck on."
+    }
+  ],
+  "status": "completed"
+}

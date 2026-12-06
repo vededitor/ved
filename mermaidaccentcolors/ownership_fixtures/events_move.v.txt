@@ -1,0 +1,7 @@
+module main
+import mermaidaccentcolors
+fn main() {
+ events := [mermaidaccentcolors.Event{kind: .text, text: 'owned'}]
+ _ := mermaidaccentcolors.array_source(events)
+ println(events.len) // expected: use of moved value
+}

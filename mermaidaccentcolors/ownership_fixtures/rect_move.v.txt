@@ -1,0 +1,8 @@
+module main
+import mermaidaccentcolors
+fn take(rect mermaidaccentcolors.NodeRect) {}
+fn main() {
+ rect := mermaidaccentcolors.NodeRect{cx: 1, cy: 2, half_height: 3}
+ take(rect)
+ println(rect.cx) // expected: use of moved value
+}

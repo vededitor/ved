@@ -1,0 +1,133 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d2e47e4",
+    "launcher_version": "V 0.5.3 d2e47e4",
+    "revision": "d2e47e499b4ebf28bb09d06db79230c9e8dd38ac",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "d2e47e4",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "4ce9b2691c47e0a90c49a2afa75dda32ad337ba8dd9c53eaa9a3908c175d1e71",
+    "ownership_executable_sha256": "4ce9b2691c47e0a90c49a2afa75dda32ad337ba8dd9c53eaa9a3908c175d1e71"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch3.py": "1280aa3851075ea2e1c518bf2a8cf54d99b3f9b3a9a9738c52aee7a2f9b9776e",
+    "scripts/audit_top800_after400_batch3.py": "60ee647a1adc7804de105a0f1cb6acaf76a36e707bcff51386f9fb2721460469",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/mermaidaccentcolors_translation.json": "82daa4a0a88a047e4fd2d3d73a1466a738aed69e1c781826660a1e5bdf180b55"
+  },
+  "source_audit": {
+    "rank": 796,
+    "module": "mermaidaccentcolors",
+    "source_path": "crates/mermaid_render/src/postprocess/accent_colors.rs",
+    "source_blob": "6f5689be5f7cf86625524e7f328bbabab9a5a128",
+    "production_functions": 21,
+    "production_comment_tokens": 22,
+    "passed": true
+  },
+  "module": {
+    "rank": 796,
+    "module": "mermaidaccentcolors",
+    "source_path": "crates/mermaid_render/src/postprocess/accent_colors.rs",
+    "source_blob": "6f5689be5f7cf86625524e7f328bbabab9a5a128",
+    "production_functions": 21,
+    "production_comment_tokens": 22,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "mermaidaccentcolors/behavior_test.v",
+        "behavior_groups": 14,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "mermaidaccentcolors/ownership_fixtures/events_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch3/mermaidaccentcolors_events_move.v:6:10: error: use of moved value: `events`; move occurs because `events` has type `[]mermaidaccentcolors.Event`, which does not implement `Copy`; value moved into function `mermaidaccentcolors.array_source`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "mermaidaccentcolors/ownership_fixtures/iterator_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch3/mermaidaccentcolors_iterator_move.v:8:7: error: use of moved value: `iterator`; move occurs because `iterator` has type `mermaidaccentcolors.AccentColors`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "mermaidaccentcolors/ownership_fixtures/rect_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch3/mermaidaccentcolors_rect_move.v:7:10: error: use of moved value: `rect`; move occurs because `rect` has type `mermaidaccentcolors.NodeRect`, which does not implement `Copy`; value moved into function `take`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "mermaidaccentcolors/ownership_fixtures/native_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 14
+  },
+  "fingerprints": {
+    "mermaidaccentcolors/behavior_test.v": "54216248897bc1a652c09238ea2b71dcc161acf1bd645fff5d3be6b94991baa5",
+    "mermaidaccentcolors/events.v": "d963a0949b35c4c0535073e2ec023fcc248580b370957adf0acbcebf85b2dec1",
+    "mermaidaccentcolors/ownership_fixtures/events_move.v.txt": "18baa9ce927f048c22b87b16a304f92b3245135b3b79d780f3d29c173122afff",
+    "mermaidaccentcolors/ownership_fixtures/iterator_move.v.txt": "b56857d80a958f9cd2ada9a2034cc2ca5e06ac65e12910a759c6350af437ceb3",
+    "mermaidaccentcolors/ownership_fixtures/native_positive.v.txt": "1a0ebe690e37de61cf7cb2cd49c8dcc3bedd9a7335da2afb72f0bfd36e45355e",
+    "mermaidaccentcolors/ownership_fixtures/rect_move.v.txt": "ca5c1f0f8353745bdd7de53a09c96f90e2ff8cb7b4276801f1489be9bd7d1a8a",
+    "mermaidaccentcolors/processor.v": "6d3ada558a68aed458236553753f2fa012707cbf3b3cd2e2a179adf25e87ba6e",
+    "mermaidaccentcolors/source_comments.v": "acde012b632a9b5f7610282b33f1d216fb0948e974c2853f4b4673c09f9e6e99",
+    "mermaidaccentcolors/tracker.v": "e3af54610daad91f97cf70306989b0be3763005ba2c5877332f0986142200a9e"
+  }
+}
