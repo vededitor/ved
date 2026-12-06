@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import themecontent
+fn invalid() &string {
+	font := themecontent.font_family_name('Example'.to_owned())
+	return font.as_ref()
+}
+fn main() { println(*invalid()) }

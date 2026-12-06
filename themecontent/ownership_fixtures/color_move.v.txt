@@ -1,0 +1,8 @@
+// expect-error: use of moved value
+module main
+import themecontent
+fn main() {
+	color := themecontent.theme_color('#123'.to_owned())
+	println(color.into_string())
+	println(color.str())
+}

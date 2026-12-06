@@ -1,0 +1,2857 @@
+{
+  "ThemeSettingsContent": [
+    {
+      "name": "ui_font_size",
+      "json_name": "ui_font_size",
+      "type": "?FontSize",
+      "comments": [
+        "/// The default font size for text in the UI."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontSize>"
+    },
+    {
+      "name": "ui_font_family",
+      "json_name": "ui_font_family",
+      "type": "?FontFamilyName",
+      "comments": [
+        "/// The name of a font to use for rendering in the UI."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontFamilyName>"
+    },
+    {
+      "name": "ui_font_fallbacks",
+      "json_name": "ui_font_fallbacks",
+      "type": "?[]FontFamilyName",
+      "comments": [
+        "/// The font fallbacks to use for rendering in the UI."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<Vec<FontFamilyName>>"
+    },
+    {
+      "name": "ui_font_features",
+      "json_name": "ui_font_features",
+      "type": "?FontFeaturesContent",
+      "comments": [
+        "/// The OpenType features to enable for text in the UI."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontFeaturesContent>"
+    },
+    {
+      "name": "ui_font_weight",
+      "json_name": "ui_font_weight",
+      "type": "?FontWeightContent",
+      "comments": [
+        "/// The weight of the UI font in CSS units from 100 to 900."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontWeightContent>"
+    },
+    {
+      "name": "buffer_font_family",
+      "json_name": "buffer_font_family",
+      "type": "?FontFamilyName",
+      "comments": [
+        "/// The name of a font to use for rendering in text buffers."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontFamilyName>"
+    },
+    {
+      "name": "buffer_font_fallbacks",
+      "json_name": "buffer_font_fallbacks",
+      "type": "?[]FontFamilyName",
+      "comments": [
+        "/// The font fallbacks to use for rendering in text buffers."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<Vec<FontFamilyName>>"
+    },
+    {
+      "name": "buffer_font_size",
+      "json_name": "buffer_font_size",
+      "type": "?FontSize",
+      "comments": [
+        "/// The default font size for rendering in text buffers."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontSize>"
+    },
+    {
+      "name": "buffer_font_weight",
+      "json_name": "buffer_font_weight",
+      "type": "?FontWeightContent",
+      "comments": [
+        "/// The weight of the editor font in CSS units from 100 to 900."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontWeightContent>"
+    },
+    {
+      "name": "buffer_line_height",
+      "json_name": "buffer_line_height",
+      "type": "?BufferLineHeight",
+      "comments": [
+        "/// The buffer's line height."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<BufferLineHeight>"
+    },
+    {
+      "name": "buffer_font_features",
+      "json_name": "buffer_font_features",
+      "type": "?FontFeaturesContent",
+      "comments": [
+        "/// The OpenType features to enable for rendering in text buffers."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontFeaturesContent>"
+    },
+    {
+      "name": "agent_ui_font_family",
+      "json_name": "agent_ui_font_family",
+      "type": "?FontFamilyName",
+      "comments": [
+        "/// The name of a font to use for agent responses in the agent panel. Falls back to the UI font if unset."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontFamilyName>"
+    },
+    {
+      "name": "agent_ui_font_size",
+      "json_name": "agent_ui_font_size",
+      "type": "?FontSize",
+      "comments": [
+        "/// The font size for agent responses in the agent panel. Falls back to the UI font size if unset."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontSize>"
+    },
+    {
+      "name": "agent_buffer_font_family",
+      "json_name": "agent_buffer_font_family",
+      "type": "?FontFamilyName",
+      "comments": [
+        "/// The name of a font to use for user messages in the agent panel. Falls back to the buffer font if unset."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontFamilyName>"
+    },
+    {
+      "name": "agent_buffer_font_size",
+      "json_name": "agent_buffer_font_size",
+      "type": "?FontSize",
+      "comments": [
+        "/// The font size for user messages in the agent panel."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontSize>"
+    },
+    {
+      "name": "git_commit_buffer_font_size",
+      "json_name": "git_commit_buffer_font_size",
+      "type": "?FontSize",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontSize>"
+    },
+    {
+      "name": "mermaid_font_family",
+      "json_name": "mermaid_font_family",
+      "type": "?FontFamilyName",
+      "comments": [
+        "/// The name of a font to use for rendering Mermaid diagrams in the agent",
+        "/// panel and markdown preview. Falls back to the UI font if unset."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<FontFamilyName>"
+    },
+    {
+      "name": "theme",
+      "json_name": "theme",
+      "type": "?ThemeSelection",
+      "comments": [
+        "/// The name of the Zed theme to use."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeSelection>"
+    },
+    {
+      "name": "icon_theme",
+      "json_name": "icon_theme",
+      "type": "?IconThemeSelection",
+      "comments": [
+        "/// The name of the icon theme to use."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<IconThemeSelection>"
+    },
+    {
+      "name": "ui_density",
+      "json_name": "unstable.ui_density",
+      "type": "?UiDensity",
+      "comments": [
+        "/// UNSTABLE: Expect many elements to be broken.",
+        "///"
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<UiDensity>"
+    },
+    {
+      "name": "unnecessary_code_fade",
+      "json_name": "unnecessary_code_fade",
+      "type": "?CodeFade",
+      "comments": [
+        "/// How much to fade out unused code."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<CodeFade>"
+    },
+    {
+      "name": "experimental_theme_overrides",
+      "json_name": "experimental.theme_overrides",
+      "type": "?ThemeStyleContent",
+      "comments": [
+        "/// EXPERIMENTAL: Overrides for the current theme.",
+        "///",
+        "/// These values will override the ones on the current theme specified in `theme`."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeStyleContent>"
+    },
+    {
+      "name": "theme_overrides",
+      "json_name": "theme_overrides",
+      "type": "map[string]ThemeStyleContent",
+      "comments": [
+        "/// Overrides per theme",
+        "///",
+        "/// These values will override the ones on the specified theme"
+      ],
+      "skip": false,
+      "skip_none": false,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "HashMap<String, ThemeStyleContent>"
+    }
+  ],
+  "ThemeStyleContent": [
+    {
+      "name": "window_background_appearance",
+      "json_name": "background.appearance",
+      "type": "?WindowBackgroundContent",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<WindowBackgroundContent>"
+    },
+    {
+      "name": "accents",
+      "json_name": "accents",
+      "type": "[]AccentContent",
+      "comments": [],
+      "skip": false,
+      "skip_none": false,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Vec<AccentContent>"
+    },
+    {
+      "name": "colors",
+      "json_name": "colors",
+      "type": "ThemeColorsContent",
+      "comments": [],
+      "skip": false,
+      "skip_none": false,
+      "lenient": false,
+      "flatten": true,
+      "raw_type": "ThemeColorsContent"
+    },
+    {
+      "name": "status",
+      "json_name": "status",
+      "type": "StatusColorsContent",
+      "comments": [],
+      "skip": false,
+      "skip_none": false,
+      "lenient": false,
+      "flatten": true,
+      "raw_type": "StatusColorsContent"
+    },
+    {
+      "name": "players",
+      "json_name": "players",
+      "type": "[]PlayerColorContent",
+      "comments": [],
+      "skip": false,
+      "skip_none": false,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Vec<PlayerColorContent>"
+    },
+    {
+      "name": "syntax",
+      "json_name": "syntax",
+      "type": "SyntaxStyles",
+      "comments": [
+        "/// The styles for syntax nodes."
+      ],
+      "skip": false,
+      "skip_none": false,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "IndexMap<String, HighlightStyleContent>"
+    }
+  ],
+  "PlayerColorContent": [
+    {
+      "name": "cursor",
+      "json_name": "cursor",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": false,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "background",
+      "json_name": "background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": false,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "selection",
+      "json_name": "selection",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": false,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    }
+  ],
+  "ThemeColorsContent": [
+    {
+      "name": "border",
+      "json_name": "border",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Border color. Used for most borders, is usually a high contrast color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "border_variant",
+      "json_name": "border.variant",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Border color. Used for deemphasized borders, like a visual divider between two sections"
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "border_focused",
+      "json_name": "border.focused",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Border color. Used for focused elements, like keyboard focused list item."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "border_selected",
+      "json_name": "border.selected",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Border color. Used for selected elements, like an active search filter or selected checkbox."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "border_transparent",
+      "json_name": "border.transparent",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Border color. Used for transparent borders. Used for placeholder borders when an element gains a border on state change."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "border_disabled",
+      "json_name": "border.disabled",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Border color. Used for disabled elements, like a disabled input or button."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "elevated_surface_background",
+      "json_name": "elevated_surface.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color. Used for elevated surfaces, like a context menu, popup, or dialog."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "surface_background",
+      "json_name": "surface.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for grounded surfaces like a panel or tab."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "background",
+      "json_name": "background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for the app background and blank panels or windows."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "element_background",
+      "json_name": "element.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for the background of an element that should have a different background than the surface it's on.",
+        "///",
+        "/// Elements might include: Buttons, Inputs, Checkboxes, Radio Buttons...",
+        "///",
+        "/// For an element that should have the same background as the surface it's on, use `ghost_element_background`."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "element_hover",
+      "json_name": "element.hover",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for the hover state of an element that should have a different background than the surface it's on.",
+        "///",
+        "/// Hover states are triggered by the mouse entering an element, or a finger touching an element on a touch screen."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "element_active",
+      "json_name": "element.active",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for the active state of an element that should have a different background than the surface it's on.",
+        "///",
+        "/// Active states are triggered by the mouse button being pressed down on an element, or the Return button or other activator being pressed."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "element_selected",
+      "json_name": "element.selected",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for the selected state of an element that should have a different background than the surface it's on.",
+        "///",
+        "/// Selected states are triggered by the element being selected (or \"activated\") by the user.",
+        "///",
+        "/// This could include a selected checkbox, a toggleable button that is toggled on, etc."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "element_disabled",
+      "json_name": "element.disabled",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for the disabled state of an element that should have a different background than the surface it's on.",
+        "///",
+        "/// Disabled states are shown when a user cannot interact with an element, like a disabled button or input."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "element_selection_background",
+      "json_name": "element.selection_background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for the background of selections in a UI element."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "drop_target_background",
+      "json_name": "drop_target.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for the area that shows where a dragged element will be dropped."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "drop_target_border",
+      "json_name": "drop_target.border",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Border Color. Used for the border that shows where a dragged element will be dropped."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "ghost_element_background",
+      "json_name": "ghost_element.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Used for the background of a ghost element that should have the same background as the surface it's on.",
+        "///",
+        "/// Elements might include: Buttons, Inputs, Checkboxes, Radio Buttons...",
+        "///",
+        "/// For an element that should have a different background than the surface it's on, use `element_background`."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "ghost_element_hover",
+      "json_name": "ghost_element.hover",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for the hover state of a ghost element that should have the same background as the surface it's on.",
+        "///",
+        "/// Hover states are triggered by the mouse entering an element, or a finger touching an element on a touch screen."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "ghost_element_active",
+      "json_name": "ghost_element.active",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for the active state of a ghost element that should have the same background as the surface it's on.",
+        "///",
+        "/// Active states are triggered by the mouse button being pressed down on an element, or the Return button or other activator being pressed."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "ghost_element_selected",
+      "json_name": "ghost_element.selected",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for the selected state of a ghost element that should have the same background as the surface it's on.",
+        "///",
+        "/// Selected states are triggered by the element being selected (or \"activated\") by the user.",
+        "///",
+        "/// This could include a selected checkbox, a toggleable button that is toggled on, etc."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "ghost_element_disabled",
+      "json_name": "ghost_element.disabled",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background Color. Used for the disabled state of a ghost element that should have the same background as the surface it's on.",
+        "///",
+        "/// Disabled states are shown when a user cannot interact with an element, like a disabled button or input."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "text",
+      "json_name": "text",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Text Color. Default text color used for most text."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "text_muted",
+      "json_name": "text.muted",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Text Color. Color of muted or deemphasized text. It is a subdued version of the standard text color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "text_placeholder",
+      "json_name": "text.placeholder",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Text Color. Color of the placeholder text typically shown in input fields to guide the user to enter valid data."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "text_disabled",
+      "json_name": "text.disabled",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Text Color. Color used for text denoting disabled elements. Typically, the color is faded or grayed out to emphasize the disabled state."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "text_accent",
+      "json_name": "text.accent",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Text Color. Color used for emphasis or highlighting certain text, like an active filter or a matched character in a search."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "icon",
+      "json_name": "icon",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Fill Color. Used for the default fill color of an icon."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "icon_muted",
+      "json_name": "icon.muted",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Fill Color. Used for the muted or deemphasized fill color of an icon.",
+        "///",
+        "/// This might be used to show an icon in an inactive pane, or to deemphasize a series of icons to give them less visual weight."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "icon_disabled",
+      "json_name": "icon.disabled",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Fill Color. Used for the disabled fill color of an icon.",
+        "///",
+        "/// Disabled states are shown when a user cannot interact with an element, like a icon button."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "icon_placeholder",
+      "json_name": "icon.placeholder",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Fill Color. Used for the placeholder fill color of an icon.",
+        "///",
+        "/// This might be used to show an icon in an input that disappears when the user enters text."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "icon_accent",
+      "json_name": "icon.accent",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Fill Color. Used for the accent fill color of an icon.",
+        "///",
+        "/// This might be used to show when a toggleable icon button is selected."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "debugger_accent",
+      "json_name": "debugger.accent",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Color used to accent some of the debuggers elements",
+        "/// Only accent breakpoint & breakpoint related symbols right now"
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "status_bar_background",
+      "json_name": "status_bar.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "title_bar_background",
+      "json_name": "title_bar.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "title_bar_inactive_background",
+      "json_name": "title_bar.inactive_background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "toolbar_background",
+      "json_name": "toolbar.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "tab_bar_background",
+      "json_name": "tab_bar.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "tab_inactive_background",
+      "json_name": "tab.inactive_background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "tab_active_background",
+      "json_name": "tab.active_background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "search_match_background",
+      "json_name": "search.match_background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "search_active_match_background",
+      "json_name": "search.active_match_background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "panel_background",
+      "json_name": "panel.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "panel_focused_border",
+      "json_name": "panel.focused_border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "panel_indent_guide",
+      "json_name": "panel.indent_guide",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "panel_indent_guide_hover",
+      "json_name": "panel.indent_guide_hover",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "panel_indent_guide_active",
+      "json_name": "panel.indent_guide_active",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "panel_overlay_background",
+      "json_name": "panel.overlay_background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "panel_overlay_hover",
+      "json_name": "panel.overlay_hover",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "pane_focused_border",
+      "json_name": "pane.focused_border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "pane_group_border",
+      "json_name": "pane_group.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "deprecated_scrollbar_thumb_background",
+      "json_name": "scrollbar_thumb.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// The deprecated version of `scrollbar.thumb.background`.",
+        "///",
+        "/// Don't use this field."
+      ],
+      "skip": true,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "scrollbar_thumb_background",
+      "json_name": "scrollbar.thumb.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// The color of the scrollbar thumb."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "scrollbar_thumb_hover_background",
+      "json_name": "scrollbar.thumb.hover_background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// The color of the scrollbar thumb when hovered over."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "scrollbar_thumb_active_background",
+      "json_name": "scrollbar.thumb.active_background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// The color of the scrollbar thumb whilst being actively dragged."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "scrollbar_thumb_border",
+      "json_name": "scrollbar.thumb.border",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// The border color of the scrollbar thumb."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "scrollbar_track_background",
+      "json_name": "scrollbar.track.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// The background color of the scrollbar track."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "scrollbar_track_border",
+      "json_name": "scrollbar.track.border",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// The border color of the scrollbar track."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "minimap_thumb_background",
+      "json_name": "minimap.thumb.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// The color of the minimap thumb."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "minimap_thumb_hover_background",
+      "json_name": "minimap.thumb.hover_background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// The color of the minimap thumb when hovered over."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "minimap_thumb_active_background",
+      "json_name": "minimap.thumb.active_background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// The color of the minimap thumb whilst being actively dragged."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "minimap_thumb_border",
+      "json_name": "minimap.thumb.border",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// The border color of the minimap thumb."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_foreground",
+      "json_name": "editor.foreground",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_code_lens_foreground",
+      "json_name": "editor.code_lens.foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Text color used for CodeLens items in the editor."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_background",
+      "json_name": "editor.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_gutter_background",
+      "json_name": "editor.gutter.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_subheader_background",
+      "json_name": "editor.subheader.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_active_line_background",
+      "json_name": "editor.active_line.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_highlighted_line_background",
+      "json_name": "editor.highlighted_line.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_debugger_active_line_background",
+      "json_name": "editor.debugger_active_line.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background of active line of debugger"
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_line_number",
+      "json_name": "editor.line_number",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Text Color. Used for the text of the line number in the editor gutter."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_active_line_number",
+      "json_name": "editor.active_line_number",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Text Color. Used for the text of the line number in the editor gutter when the line is highlighted."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_hover_line_number",
+      "json_name": "editor.hover_line_number",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Text Color. Used for the text of the line number in the editor gutter when the line is hovered over."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_invisible",
+      "json_name": "editor.invisible",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Text Color. Used to mark invisible characters in the editor.",
+        "///",
+        "/// Example: spaces, tabs, carriage returns, etc."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_wrap_guide",
+      "json_name": "editor.wrap_guide",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_active_wrap_guide",
+      "json_name": "editor.active_wrap_guide",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_indent_guide",
+      "json_name": "editor.indent_guide",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_indent_guide_active",
+      "json_name": "editor.indent_guide_active",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_document_highlight_read_background",
+      "json_name": "editor.document_highlight.read_background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Read-access of a symbol, like reading a variable.",
+        "///",
+        "/// A document highlight is a range inside a text document which deserves",
+        "/// special attention. Usually a document highlight is visualized by changing",
+        "/// the background color of its range."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_document_highlight_write_background",
+      "json_name": "editor.document_highlight.write_background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Read-access of a symbol, like reading a variable.",
+        "///",
+        "/// A document highlight is a range inside a text document which deserves",
+        "/// special attention. Usually a document highlight is visualized by changing",
+        "/// the background color of its range."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_document_highlight_bracket_background",
+      "json_name": "editor.document_highlight.bracket_background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Highlighted brackets background color.",
+        "///",
+        "/// Matching brackets in the cursor scope are highlighted with this background color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_diff_hunk_added_background",
+      "json_name": "editor.diff_hunk.added.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Filled background color for added diff hunk row highlights in the editor."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_diff_hunk_added_hollow_background",
+      "json_name": "editor.diff_hunk.added.hollow_background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Hollow background color for added diff hunk row highlights in the editor."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_diff_hunk_added_hollow_border",
+      "json_name": "editor.diff_hunk.added.hollow_border",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Hollow border color for added diff hunk row highlights in the editor."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_diff_hunk_deleted_background",
+      "json_name": "editor.diff_hunk.deleted.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Filled background color for deleted diff hunk row highlights in the editor."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_diff_hunk_deleted_hollow_background",
+      "json_name": "editor.diff_hunk.deleted.hollow_background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Hollow background color for deleted diff hunk row highlights in the editor."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "editor_diff_hunk_deleted_hollow_border",
+      "json_name": "editor.diff_hunk.deleted.hollow_border",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Hollow border color for deleted diff hunk row highlights in the editor."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_background",
+      "json_name": "terminal.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Terminal background color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_foreground",
+      "json_name": "terminal.foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Terminal foreground color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_background",
+      "json_name": "terminal.ansi.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Terminal ANSI background color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_bright_foreground",
+      "json_name": "terminal.bright_foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Bright terminal foreground color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_dim_foreground",
+      "json_name": "terminal.dim_foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Dim terminal foreground color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_black",
+      "json_name": "terminal.ansi.black",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Black ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_bright_black",
+      "json_name": "terminal.ansi.bright_black",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Bright black ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_dim_black",
+      "json_name": "terminal.ansi.dim_black",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Dim black ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_red",
+      "json_name": "terminal.ansi.red",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Red ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_bright_red",
+      "json_name": "terminal.ansi.bright_red",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Bright red ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_dim_red",
+      "json_name": "terminal.ansi.dim_red",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Dim red ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_green",
+      "json_name": "terminal.ansi.green",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Green ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_bright_green",
+      "json_name": "terminal.ansi.bright_green",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Bright green ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_dim_green",
+      "json_name": "terminal.ansi.dim_green",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Dim green ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_yellow",
+      "json_name": "terminal.ansi.yellow",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Yellow ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_bright_yellow",
+      "json_name": "terminal.ansi.bright_yellow",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Bright yellow ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_dim_yellow",
+      "json_name": "terminal.ansi.dim_yellow",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Dim yellow ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_blue",
+      "json_name": "terminal.ansi.blue",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Blue ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_bright_blue",
+      "json_name": "terminal.ansi.bright_blue",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Bright blue ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_dim_blue",
+      "json_name": "terminal.ansi.dim_blue",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Dim blue ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_magenta",
+      "json_name": "terminal.ansi.magenta",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Magenta ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_bright_magenta",
+      "json_name": "terminal.ansi.bright_magenta",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Bright magenta ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_dim_magenta",
+      "json_name": "terminal.ansi.dim_magenta",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Dim magenta ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_cyan",
+      "json_name": "terminal.ansi.cyan",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Cyan ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_bright_cyan",
+      "json_name": "terminal.ansi.bright_cyan",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Bright cyan ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_dim_cyan",
+      "json_name": "terminal.ansi.dim_cyan",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Dim cyan ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_white",
+      "json_name": "terminal.ansi.white",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// White ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_bright_white",
+      "json_name": "terminal.ansi.bright_white",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Bright white ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "terminal_ansi_dim_white",
+      "json_name": "terminal.ansi.dim_white",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Dim white ANSI terminal color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "link_text_hover",
+      "json_name": "link_text.hover",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "version_control_added",
+      "json_name": "version_control.added",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Added version control color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "version_control_deleted",
+      "json_name": "version_control.deleted",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Deleted version control color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "version_control_modified",
+      "json_name": "version_control.modified",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Modified version control color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "version_control_renamed",
+      "json_name": "version_control.renamed",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Renamed version control color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "version_control_conflict",
+      "json_name": "version_control.conflict",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Conflict version control color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "version_control_ignored",
+      "json_name": "version_control.ignored",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Ignored version control color."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "version_control_word_added",
+      "json_name": "version_control.word_added",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Color for added words in word diffs."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "version_control_word_deleted",
+      "json_name": "version_control.word_deleted",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Color for deleted words in word diffs."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "version_control_conflict_marker_ours",
+      "json_name": "version_control.conflict_marker.ours",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color for row highlights of \"ours\" regions in merge conflicts."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "version_control_conflict_marker_theirs",
+      "json_name": "version_control.conflict_marker.theirs",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color for row highlights of \"theirs\" regions in merge conflicts."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "version_control_conflict_ours_background",
+      "json_name": "version_control_conflict_ours_background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Deprecated in favor of `version_control_conflict_marker_ours`."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "version_control_conflict_theirs_background",
+      "json_name": "version_control_conflict_theirs_background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Deprecated in favor of `version_control_conflict_marker_theirs`."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_normal_background",
+      "json_name": "vim.normal.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color for Vim Normal mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_insert_background",
+      "json_name": "vim.insert.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color for Vim Insert mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_replace_background",
+      "json_name": "vim.replace.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color for Vim Replace mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_visual_background",
+      "json_name": "vim.visual.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color for Vim Visual mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_visual_line_background",
+      "json_name": "vim.visual_line.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color for Vim Visual Line mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_visual_block_background",
+      "json_name": "vim.visual_block.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color for Vim Visual Block mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_yank_background",
+      "json_name": "vim.yank.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color for Vim yank highlight."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_helix_jump_label_foreground",
+      "json_name": "vim.helix_jump_label.foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Foreground color for Helix jump labels."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_helix_normal_background",
+      "json_name": "vim.helix_normal.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color for Vim Helix Normal mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_helix_select_background",
+      "json_name": "vim.helix_select.background",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color for Vim Helix Select mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_normal_foreground",
+      "json_name": "vim.normal.foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Background color for Vim Normal mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_insert_foreground",
+      "json_name": "vim.insert.foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Foreground color for Vim Insert mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_replace_foreground",
+      "json_name": "vim.replace.foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Foreground color for Vim Replace mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_visual_foreground",
+      "json_name": "vim.visual.foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Foreground color for Vim Visual mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_visual_line_foreground",
+      "json_name": "vim.visual_line.foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Foreground color for Vim Visual Line mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_visual_block_foreground",
+      "json_name": "vim.visual_block.foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Foreground color for Vim Visual Block mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_helix_normal_foreground",
+      "json_name": "vim.helix_normal.foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Foreground color for Vim Helix Normal mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "vim_helix_select_foreground",
+      "json_name": "vim.helix_select.foreground",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Foreground color for Vim Helix Select mode indicator."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    }
+  ],
+  "HighlightStyleContent": [
+    {
+      "name": "color",
+      "json_name": "color",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": false,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "background_color",
+      "json_name": "background_color",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": true,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "font_style",
+      "json_name": "font_style",
+      "type": "?FontStyleContent",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": true,
+      "flatten": false,
+      "raw_type": "Option<FontStyleContent>"
+    },
+    {
+      "name": "font_weight",
+      "json_name": "font_weight",
+      "type": "?FontWeightContent",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": true,
+      "flatten": false,
+      "raw_type": "Option<FontWeightContent>"
+    }
+  ],
+  "StatusColorsContent": [
+    {
+      "name": "conflict",
+      "json_name": "conflict",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Indicates some kind of conflict, like a file changed on disk while it was open, or",
+        "/// merge conflicts in a Git repository."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "conflict_background",
+      "json_name": "conflict.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "conflict_border",
+      "json_name": "conflict.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "created",
+      "json_name": "created",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Indicates something new, like a new file added to a Git repository."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "created_background",
+      "json_name": "created.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "created_border",
+      "json_name": "created.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "deleted",
+      "json_name": "deleted",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Indicates that something no longer exists, like a deleted file."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "deleted_background",
+      "json_name": "deleted.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "deleted_border",
+      "json_name": "deleted.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "error",
+      "json_name": "error",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Indicates a system error, a failed operation or a diagnostic error."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "error_background",
+      "json_name": "error.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "error_border",
+      "json_name": "error.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "hidden",
+      "json_name": "hidden",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Represents a hidden status, such as a file being hidden in a file tree."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "hidden_background",
+      "json_name": "hidden.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "hidden_border",
+      "json_name": "hidden.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "hint",
+      "json_name": "hint",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Indicates a hint or some kind of additional information."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "hint_background",
+      "json_name": "hint.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "hint_border",
+      "json_name": "hint.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "ignored",
+      "json_name": "ignored",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Indicates that something is deliberately ignored, such as a file or operation ignored by Git."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "ignored_background",
+      "json_name": "ignored.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "ignored_border",
+      "json_name": "ignored.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "info",
+      "json_name": "info",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Represents informational status updates or messages."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "info_background",
+      "json_name": "info.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "info_border",
+      "json_name": "info.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "modified",
+      "json_name": "modified",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Indicates a changed or altered status, like a file that has been edited."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "modified_background",
+      "json_name": "modified.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "modified_border",
+      "json_name": "modified.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "predictive",
+      "json_name": "predictive",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Indicates something that is predicted, like automatic code completion, or generated code."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "predictive_background",
+      "json_name": "predictive.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "predictive_border",
+      "json_name": "predictive.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "renamed",
+      "json_name": "renamed",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Represents a renamed status, such as a file that has been renamed."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "renamed_background",
+      "json_name": "renamed.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "renamed_border",
+      "json_name": "renamed.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "success",
+      "json_name": "success",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Indicates a successful operation or task completion."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "success_background",
+      "json_name": "success.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "success_border",
+      "json_name": "success.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "unreachable",
+      "json_name": "unreachable",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Indicates some kind of unreachable status, like a block of code that can never be reached."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "unreachable_background",
+      "json_name": "unreachable.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "unreachable_border",
+      "json_name": "unreachable.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "warning",
+      "json_name": "warning",
+      "type": "?ThemeColor",
+      "comments": [
+        "/// Represents a warning status, like an operation that is about to fail."
+      ],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "warning_background",
+      "json_name": "warning.background",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    },
+    {
+      "name": "warning_border",
+      "json_name": "warning.border",
+      "type": "?ThemeColor",
+      "comments": [],
+      "skip": false,
+      "skip_none": true,
+      "lenient": false,
+      "flatten": false,
+      "raw_type": "Option<ThemeColor>"
+    }
+  ]
+}

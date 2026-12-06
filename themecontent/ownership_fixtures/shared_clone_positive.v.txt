@@ -1,0 +1,15 @@
+module main
+import themecontent
+fn main() {
+	font := themecontent.font_family_name('Example'.to_owned())
+	assert font.strong_count() == 1
+	{
+		other := font.clone()
+		assert font.strong_count() == 2
+		assert *other.as_ref() == 'Example'
+	}
+	assert font.strong_count() == 1
+	color := themecontent.theme_color('#123'.to_owned())
+	assert color.clone().into_string() == '#123'
+	assert *color.deref() == '#123'
+}
