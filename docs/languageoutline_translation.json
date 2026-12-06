@@ -1,0 +1,267 @@
+{
+  "module": "languageoutline",
+  "rank": 712,
+  "source_path": "crates/language/src/outline.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "7075ca501695258c26a830a0514af8cdf88c8705",
+  "production_ranges": [
+    [
+      1,
+      313
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "candidate_id",
+      "rust_owner": "impl OutlineSearchEntry",
+      "source_line": 48,
+      "file": "languageoutline/outline.v",
+      "symbols": [
+        "OutlineSearchEntry.candidate_id"
+      ]
+    },
+    {
+      "rust": "as_match",
+      "rust_owner": "impl OutlineSearchEntry",
+      "source_line": 55,
+      "file": "languageoutline/outline.v",
+      "symbols": [
+        "OutlineSearchEntry.as_match"
+      ]
+    },
+    {
+      "rust": "into_match",
+      "rust_owner": "impl OutlineSearchEntry",
+      "source_line": 62,
+      "file": "languageoutline/outline.v",
+      "symbols": [
+        "into_match"
+      ]
+    },
+    {
+      "rust": "to_point",
+      "rust_owner": "impl<T: ToPoint> OutlineItem<T>",
+      "source_line": 71,
+      "file": "languageoutline/syntax.v",
+      "symbols": [
+        "OutlineItem.to_point"
+      ]
+    },
+    {
+      "rust": "body_range",
+      "rust_owner": "impl<T: ToPoint> OutlineItem<T>",
+      "source_line": 94,
+      "file": "languageoutline/syntax.v",
+      "symbols": [
+        "OutlineItem.body_range"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<T> Outline<T>",
+      "source_line": 152,
+      "file": "languageoutline/outline.v",
+      "symbols": [
+        "new_outline"
+      ]
+    },
+    {
+      "rust": "find_most_similar",
+      "rust_owner": "impl<T> Outline<T>",
+      "source_line": 179,
+      "file": "languageoutline/outline.v",
+      "symbols": [
+        "Outline.find_most_similar"
+      ]
+    },
+    {
+      "rust": "search",
+      "rust_owner": "impl<T> Outline<T>",
+      "source_line": 203,
+      "file": "languageoutline/outline.v",
+      "symbols": [
+        "Outline.search"
+      ]
+    },
+    {
+      "rust": "highlight_ranges_from_text",
+      "rust_owner": "free",
+      "source_line": 266,
+      "file": "languageoutline/syntax.v",
+      "symbols": [
+        "highlight_ranges_from_text"
+      ]
+    },
+    {
+      "rust": "expand_tree",
+      "rust_owner": "free",
+      "source_line": 277,
+      "file": "languageoutline/outline.v",
+      "symbols": [
+        "expand_tree"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 7,
+      "text": "/// An outline of all the symbols contained in a buffer."
+    },
+    {
+      "source_line": 11,
+      "text": "/// Candidates contain the full path of each item, used for matching."
+    },
+    {
+      "source_line": 13,
+      "text": "/// leaf_offsets stores the byte offset within that full path where the"
+    },
+    {
+      "source_line": 14,
+      "text": "/// item's own text starts. Anything before this offset is ancestor"
+    },
+    {
+      "source_line": 15,
+      "text": "/// path text used purely as match context."
+    },
+    {
+      "source_line": 35,
+      "text": "/// Result of [`Outline::search`]. Real fuzzy matches are `Match`; `Ancestor`"
+    },
+    {
+      "source_line": 36,
+      "text": "/// rows are synthetic entries pointing at parent items, included so callers can"
+    },
+    {
+      "source_line": 37,
+      "text": "/// show the full path of each match (Even when the ancestor has been filtered"
+    },
+    {
+      "source_line": 38,
+      "text": "/// out due to not matching) but treat those synthetic ancestors differently"
+    },
+    {
+      "source_line": 39,
+      "text": "/// from an entry that actually matched (e.g. they are not eligible for"
+    },
+    {
+      "source_line": 40,
+      "text": "/// auto-selection)."
+    },
+    {
+      "source_line": 71,
+      "text": "/// Converts to an equivalent outline item, but with parameterized over Points."
+    },
+    {
+      "source_line": 111,
+      "text": "// If we can't descend further, the current node is the most specific"
+    },
+    {
+      "source_line": 112,
+      "text": "// ancestor that contains `range.start`. Bail out rather than spinning"
+    },
+    {
+      "source_line": 113,
+      "text": "// forever re-checking the same node."
+    },
+    {
+      "source_line": 179,
+      "text": "/// Find the most similar symbol to the provided query using normalized Levenshtein distance."
+    },
+    {
+      "source_line": 203,
+      "text": "/// Find all outline symbols that match with the nucleo fuzzy matcher, ordered by tree position."
+    },
+    {
+      "source_line": 204,
+      "text": "/// Each real match is preceded by [`OutlineSearchEntry::Ancestor`] rows carrying parent"
+    },
+    {
+      "source_line": 205,
+      "text": "/// `candidate_id`s, so callers can render tree context above the match."
+    },
+    {
+      "source_line": 227,
+      "text": "// Single-atom queries (no whitespace) require *all* matched chars to"
+    },
+    {
+      "source_line": 228,
+      "text": "// land in the leaf \u2014 typing \"drop\" should only surface leaves that"
+    },
+    {
+      "source_line": 229,
+      "text": "// actually contain \"drop\", not items whose ancestor path happens to."
+    },
+    {
+      "source_line": 230,
+      "text": "// We can rely on that behavior because nucleo prefers matches at the"
+    },
+    {
+      "source_line": 231,
+      "text": "// end of the haystack, so the leafiest part of the candidate."
+    },
+    {
+      "source_line": 232,
+      "text": "//"
+    },
+    {
+      "source_line": 233,
+      "text": "// Multi-atom queries (whitespace-separated) use the ancestor path"
+    },
+    {
+      "source_line": 234,
+      "text": "// for scoping. Rows whose entire match landed in an ancestor are"
+    },
+    {
+      "source_line": 235,
+      "text": "// kept as context, with empty positions and zero score, so"
+    },
+    {
+      "source_line": 236,
+      "text": "// descendants of a matched container surface alongside it. The"
+    },
+    {
+      "source_line": 237,
+      "text": "// picker's score-based auto-select skips them so they never steal"
+    },
+    {
+      "source_line": 238,
+      "text": "// focus from a row with real highlights."
+    },
+    {
+      "source_line": 277,
+      "text": "/// Interleaves synthetic [`OutlineSearchEntry::Ancestor`] rows before each match so callers"
+    },
+    {
+      "source_line": 278,
+      "text": "/// can render the parent chain as tree context above the match."
+    },
+    {
+      "source_line": 279,
+      "text": "///"
+    },
+    {
+      "source_line": 280,
+      "text": "/// `matches` must be sorted ascending by `candidate_id` (which is what"
+    },
+    {
+      "source_line": 281,
+      "text": "/// [`Outline::search`] produces), this is so that we preserve the tree"
+    },
+    {
+      "source_line": 282,
+      "text": "/// structure of the outline. `depth_at` returns the tree depth for the item at"
+    },
+    {
+      "source_line": 283,
+      "text": "/// a given candidate index. Ancestors that already appear earlier in the output"
+    },
+    {
+      "source_line": 284,
+      "text": "/// either as their own match or as an ancestor of an earlier match, are not"
+    },
+    {
+      "source_line": 285,
+      "text": "/// duplicated."
+    }
+  ]
+}

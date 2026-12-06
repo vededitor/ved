@@ -1,0 +1,8 @@
+module main
+import gpuiactions
+fn consume(registry gpuiactions.ActionRegistry) { _ := registry.all_action_names() }
+fn main() {
+	registry := gpuiactions.default_action_registry()
+	consume(registry)
+	_ := registry.all_action_names() // expected: use of moved value
+}

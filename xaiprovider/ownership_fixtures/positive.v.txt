@@ -1,0 +1,9 @@
+module main
+import xaiprovider
+fn main() {
+ provider := xaiprovider.new_provider(xaiprovider.UnavailableRuntime{}, xaiprovider.XAiSettings{}, []xaiprovider.Model{}, 'default', 'fast')
+ state := provider.observable_entity() or { panic('missing state') }
+ _ = state
+ assert provider.provided_models().len == 0
+ provider.authenticate().run() or {}
+}

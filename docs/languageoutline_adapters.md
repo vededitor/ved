@@ -1,0 +1,9 @@
+# Outline logic and external services
+
+All ten production functions from `crates/language/src/outline.rs` are translated, including full ancestor paths and byte offsets, Unicode Levenshtein similarity and its 0.6 threshold, leaf-only single-atom matches, zero-score context matches for multi-atom queries, ancestor interleaving, coordinate conversion, body detection and theme filtering. Original comments are retained in `source_comments.v` and inventoried in the source map.
+
+`OutlineItem` text is held by actual `sync.arc.Arc[string]`. Outline construction consumes its items. Each immutable outline item is retained in an Arc. Similarity results retain that item and expose borrowed access through Arc.get; match views use explicit lifetimes, while owned search result text shares source allocations. This avoids the current compiler's unchecked nested-reference escape from a returned aggregate. A queued `SearchTask` owns an immutable snapshot of just the candidates, text handles, depths and leaf offsets needed for matching. It remains safe when the original outline is dropped, and running the task consumes it.
+
+`FuzzyMatcher` and `Language.highlight` are typed placeholders for missing sibling services. Their defaults return explicit unavailable errors. The host supplies nucleo's matching/scoring and syntax highlight tokens; the complete source post-processing and filtering logic executes in this module. Queued tasks are run synchronously through `run_search_task`; attaching the host's background executor is an integration boundary. No substitute fuzzy scoring algorithm claims to be nucleo.
+
+`BufferSnapshot` and `SyntaxNode` are typed immutable adapters for buffer indentation and the tree-sitter ancestor subtree. The caller supplies the actual syntax subtree; this module preserves descent, last-nonleaf-child selection and indentation trimming. The generic coordinate conversion callback corresponds to the sibling `ToPoint` trait.

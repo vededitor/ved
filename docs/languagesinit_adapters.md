@@ -1,0 +1,7 @@
+# Built-in language initialization translation
+
+The complete 23-language catalog, exact LSP order, all provider sharing, four semantic-rule registrations, five globally available servers, twelve Tailwind defaults, five ESLint defaults and both manifest providers are preserved. Initialization registers language loaders that retain their configuration, context, toolchain, manifest and host owners; each load obtains queries and independently clones the owned configuration.
+
+Concrete Node, filesystem, LSP, context and toolchain implementations are sibling services. `Provider` retains actual Arc owners of the required services and the registry identity for JSON; invoking an unconnected provider returns an explicit unavailable error. The typed `Host` callbacks supply grammar/config/query data, semantic rules and application registration operations. Missing callbacks fail explicitly, and initialization never pretends those external operations succeeded.
+
+`SettingsObserver` owns the subscription token, host and previous settings snapshot. The native event loop delivers each current snapshot through `on_change`; identical values are ignored, changed values are sent to the settings store, errors are logged, and the previous snapshot advances even on an update error, as in Rust. Dropping the application owner cancels the subscription exactly once. Actual asynchronous scheduling and native settings persistence belong to the host adapter. The grammar feature switch is passed explicitly as `load_grammars`.

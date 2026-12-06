@@ -1,0 +1,9 @@
+module main
+import languagesinit
+import sync.arc
+fn main() {
+ service:=arc.new(languagesinit.Service{name:'node'})
+ twin:=service.clone()
+ assert arc.ptr_eq(&service,&twin)
+ assert service.get().name=='node'
+}

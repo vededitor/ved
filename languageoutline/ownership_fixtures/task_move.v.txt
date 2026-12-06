@@ -1,0 +1,8 @@
+module main
+import languageoutline
+fn main() {
+	outline := languageoutline.new_outline([languageoutline.new_item[int](0, 'item')])
+	task := outline.search_task(''.to_owned(), languageoutline.FuzzyMatcher{})
+	_ = languageoutline.run_search_task(task) or { panic(err) }
+	_ = languageoutline.run_search_task(task) or { panic(err) } // expected: use of moved value: `task`
+}

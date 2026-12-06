@@ -1,0 +1,10 @@
+module main
+import languageoutline
+fn main() {
+	outline := languageoutline.new_outline([languageoutline.new_item[int](0, 'item'.to_owned())])
+	query := 'item'
+	matched := outline.find_most_similar(&query) or { panic('missing') }
+	assert *matched.item.get().text.get() == 'item'
+	task := outline.search_task(''.to_owned(), languageoutline.FuzzyMatcher{})
+	assert (languageoutline.run_search_task(task) or { panic(err) }).len == 0
+}

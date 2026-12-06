@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f9a823f",
+    "launcher_version": "V 0.5.3 f9a823f",
+    "revision": "f9a823fc87d0aaeb822ae0cb6bbb0303c3b9b770",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f9a823f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b",
+    "ownership_executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch4.py": "c945883b45ad785cc4e310a12183f766d4f43545a48d7d8a2764510cab47accd",
+    "scripts/audit_top800_after400_batch4.py": "dd19bb23baa06675025d12abb63ee6d9bd09e120538c9fb612ec6fa8d4fb7a25",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/xaiprovider_translation.json": "668b3d893fa3fc751e6a034a5c7880649b33fe85ac5068b0783c59d607bae0f5"
+  },
+  "source_audit": {
+    "rank": 748,
+    "module": "xaiprovider",
+    "source_path": "crates/language_models/src/provider/x_ai.rs",
+    "source_blob": "3aaf349faf03e997e17b35445caee45ab69d3e1c",
+    "production_functions": 26,
+    "production_comment_tokens": 4,
+    "passed": true
+  },
+  "module": {
+    "rank": 748,
+    "module": "xaiprovider",
+    "source_path": "crates/language_models/src/provider/x_ai.rs",
+    "source_blob": "3aaf349faf03e997e17b35445caee45ab69d3e1c",
+    "production_functions": 26,
+    "production_comment_tokens": 4,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "xaiprovider/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "xaiprovider/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/xaiprovider_move.v:7:2: error: use of moved value: `task`; move occurs because `task` has type `xaiprovider.KeyTask`, which does not implement `Copy`; value moved into function `xaiprovider.KeyTask.run`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "xaiprovider/ownership_fixtures/request_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch4/xaiprovider_request_move.v:8:10: error: use of moved value: `request.text`; move occurs because `request.text` has type `string`, which does not implement `Copy`; value moved into function `xaiprovider.Provider.stream_completion`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "xaiprovider/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "xaiprovider/behavior_test.v": "e1ff9d67c8e67986b1fd080cb7e1435e9531bf4783b4650d0b39ef752a4a00d8",
+    "xaiprovider/ownership_fixtures/move.v.txt": "28254978f829a3497299cf522c7ad99c38b9c7289a5e9fd70e1e363d31bf16c7",
+    "xaiprovider/ownership_fixtures/positive.v.txt": "575756b846afd2a6ad44a7c5ab06bb27d7756c74149717c368d389fa3481bee8",
+    "xaiprovider/ownership_fixtures/request_move.v.txt": "5bd0ed269e9b624f36754cb3e599faa42cd4e03304a0bb42211c4c77d8478c1b",
+    "xaiprovider/provider.v": "68ac8f7b7823eafa0e9a328fd6f9261147d4c00749e6ab661893c903f0700640",
+    "xaiprovider/source_comments.v": "293381b924799780ef9ab7415e9ca720b1ac4e45d3207d4d344d86a85fe3c623"
+  }
+}

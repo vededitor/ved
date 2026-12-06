@@ -1,0 +1,8 @@
+module main
+import languagesinit
+fn consume(info languagesinit.LanguageInfo) {assert info.name=='rust'}
+fn main() {
+ info:=languagesinit.LanguageInfo{name:'rust'}
+ consume(info)
+ println(info.name) // expected: use of moved value
+}

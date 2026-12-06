@@ -1,0 +1,12 @@
+module main
+import gpuiactions
+fn main() {
+	registry := gpuiactions.default_action_registry()
+	name := 'zed::NoAction'.to_owned()
+	action := registry.build_action(&name,none) or { panic(err) }
+	copy := action.boxed_clone()
+	assert action.partial_eq(&copy)
+	assert name == 'zed::NoAction'
+	names := registry.all_action_names()
+	assert names.values().len == 2
+}

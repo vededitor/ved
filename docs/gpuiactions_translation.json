@@ -1,0 +1,813 @@
+{
+  "module": "gpuiactions",
+  "rank": 746,
+  "source_path": "crates/gpui/src/action.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "e50782ff49b55a077daecc1fea1ac454dec12c24",
+  "production_ranges": [
+    [
+      1,
+      456
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "boxed_clone",
+      "rust_owner": "pub trait Action: Any + Send",
+      "source_line": 118,
+      "file": "gpuiactions/actions.v",
+      "symbols": [
+        "action_boxed_clone"
+      ]
+    },
+    {
+      "rust": "partial_eq",
+      "rust_owner": "pub trait Action: Any + Send",
+      "source_line": 121,
+      "file": "gpuiactions/actions.v",
+      "symbols": [
+        "action_partial_eq"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "pub trait Action: Any + Send",
+      "source_line": 124,
+      "file": "gpuiactions/actions.v",
+      "symbols": [
+        "action_name"
+      ]
+    },
+    {
+      "rust": "name_for_type",
+      "rust_owner": "pub trait Action: Any + Send",
+      "source_line": 127,
+      "file": "gpuiactions/adapters.v",
+      "symbols": [
+        "MacroActionData.name_for_type"
+      ]
+    },
+    {
+      "rust": "build",
+      "rust_owner": "pub trait Action: Any + Send",
+      "source_line": 132,
+      "file": "gpuiactions/adapters.v",
+      "symbols": [
+        "MacroActionData.build"
+      ]
+    },
+    {
+      "rust": "action_json_schema",
+      "rust_owner": "pub trait Action: Any + Send",
+      "source_line": 138,
+      "file": "gpuiactions/adapters.v",
+      "symbols": [
+        "MacroActionData.action_json_schema"
+      ]
+    },
+    {
+      "rust": "deprecated_aliases",
+      "rust_owner": "pub trait Action: Any + Send",
+      "source_line": 146,
+      "file": "gpuiactions/adapters.v",
+      "symbols": [
+        "MacroActionData.deprecated_aliases"
+      ]
+    },
+    {
+      "rust": "deprecation_message",
+      "rust_owner": "pub trait Action: Any + Send",
+      "source_line": 156,
+      "file": "gpuiactions/adapters.v",
+      "symbols": [
+        "MacroActionData.deprecation_message"
+      ]
+    },
+    {
+      "rust": "documentation",
+      "rust_owner": "pub trait Action: Any + Send",
+      "source_line": 165,
+      "file": "gpuiactions/adapters.v",
+      "symbols": [
+        "MacroActionData.documentation"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for dyn Action",
+      "source_line": 176,
+      "file": "gpuiactions/actions.v",
+      "symbols": [
+        "action_debug"
+      ]
+    },
+    {
+      "rust": "as_any",
+      "rust_owner": "impl dyn Action",
+      "source_line": 184,
+      "file": "gpuiactions/actions.v",
+      "symbols": [
+        "as_any"
+      ]
+    },
+    {
+      "rust": "source",
+      "rust_owner": "impl std::error::Error for ActionBuildError",
+      "source_line": 210,
+      "file": "gpuiactions/adapters.v",
+      "symbols": [
+        "ActionBuildError.source"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for ActionBuildError",
+      "source_line": 219,
+      "file": "gpuiactions/adapters.v",
+      "symbols": [
+        "ActionBuildError.str"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for ActionRegistry",
+      "source_line": 243,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "default_action_registry"
+      ]
+    },
+    {
+      "rust": "load_actions",
+      "rust_owner": "impl ActionRegistry",
+      "source_line": 285,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "ActionRegistry.load_actions"
+      ]
+    },
+    {
+      "rust": "insert_action",
+      "rust_owner": "impl ActionRegistry",
+      "source_line": 293,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "ActionRegistry.insert_action"
+      ]
+    },
+    {
+      "rust": "build_action_type",
+      "rust_owner": "impl ActionRegistry",
+      "source_line": 335,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "ActionRegistry.build_action_type"
+      ]
+    },
+    {
+      "rust": "try_resolve_action",
+      "rust_owner": "impl ActionRegistry",
+      "source_line": 346,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "ActionRegistry.try_resolve_action"
+      ]
+    },
+    {
+      "rust": "build_action",
+      "rust_owner": "impl ActionRegistry",
+      "source_line": 350,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "ActionRegistry.build_action"
+      ]
+    },
+    {
+      "rust": "all_action_names",
+      "rust_owner": "impl ActionRegistry",
+      "source_line": 369,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "ActionRegistry.all_action_names"
+      ]
+    },
+    {
+      "rust": "action_schemas",
+      "rust_owner": "impl ActionRegistry",
+      "source_line": 373,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "ActionRegistry.action_schemas"
+      ]
+    },
+    {
+      "rust": "action_schema_by_name",
+      "rust_owner": "impl ActionRegistry",
+      "source_line": 390,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "ActionRegistry.action_schema_by_name"
+      ]
+    },
+    {
+      "rust": "deprecated_aliases",
+      "rust_owner": "impl ActionRegistry",
+      "source_line": 400,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "ActionRegistry.deprecated_aliases"
+      ]
+    },
+    {
+      "rust": "deprecation_messages",
+      "rust_owner": "impl ActionRegistry",
+      "source_line": 404,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "ActionRegistry.deprecation_messages"
+      ]
+    },
+    {
+      "rust": "documentation",
+      "rust_owner": "impl ActionRegistry",
+      "source_line": 408,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "ActionRegistry.documentation"
+      ]
+    },
+    {
+      "rust": "generate_list_of_all_registered_actions",
+      "rust_owner": "free",
+      "source_line": 413,
+      "file": "gpuiactions/registry.v",
+      "symbols": [
+        "generate_list_of_all_registered_actions"
+      ]
+    },
+    {
+      "rust": "is_no_action",
+      "rust_owner": "free",
+      "source_line": 447,
+      "file": "gpuiactions/actions.v",
+      "symbols": [
+        "is_no_action"
+      ]
+    },
+    {
+      "rust": "is_unbind",
+      "rust_owner": "free",
+      "source_line": 452,
+      "file": "gpuiactions/actions.v",
+      "symbols": [
+        "is_unbind"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 11,
+      "text": "/// Defines and registers unit structs that can be used as actions. For more complex data types, derive `Action`."
+    },
+    {
+      "source_line": 12,
+      "text": "///"
+    },
+    {
+      "source_line": 13,
+      "text": "/// For example:"
+    },
+    {
+      "source_line": 14,
+      "text": "///"
+    },
+    {
+      "source_line": 15,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 16,
+      "text": "/// use gpui::actions;"
+    },
+    {
+      "source_line": 17,
+      "text": "/// actions!(editor, [MoveUp, MoveDown, MoveLeft, MoveRight, Newline]);"
+    },
+    {
+      "source_line": 18,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 19,
+      "text": "///"
+    },
+    {
+      "source_line": 20,
+      "text": "/// This will create actions with names like `editor::MoveUp`, `editor::MoveDown`, etc."
+    },
+    {
+      "source_line": 21,
+      "text": "///"
+    },
+    {
+      "source_line": 22,
+      "text": "/// The namespace argument `editor` can also be omitted, though it is required for Zed actions."
+    },
+    {
+      "source_line": 42,
+      "text": "/// Actions are used to implement keyboard-driven UI. When you declare an action, you can bind keys"
+    },
+    {
+      "source_line": 43,
+      "text": "/// to the action in the keymap and listeners for that action in the element tree."
+    },
+    {
+      "source_line": 44,
+      "text": "///"
+    },
+    {
+      "source_line": 45,
+      "text": "/// To declare a list of simple actions, you can use the actions! macro, which defines a simple unit"
+    },
+    {
+      "source_line": 46,
+      "text": "/// struct action for each listed action name in the given namespace."
+    },
+    {
+      "source_line": 47,
+      "text": "///"
+    },
+    {
+      "source_line": 48,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 49,
+      "text": "/// use gpui::actions;"
+    },
+    {
+      "source_line": 50,
+      "text": "/// actions!(editor, [MoveUp, MoveDown, MoveLeft, MoveRight, Newline]);"
+    },
+    {
+      "source_line": 51,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 52,
+      "text": "///"
+    },
+    {
+      "source_line": 53,
+      "text": "/// Registering the actions with the same name will result in a panic during  `App` creation."
+    },
+    {
+      "source_line": 54,
+      "text": "///"
+    },
+    {
+      "source_line": 55,
+      "text": "/// # Derive Macro"
+    },
+    {
+      "source_line": 56,
+      "text": "///"
+    },
+    {
+      "source_line": 57,
+      "text": "/// More complex data types can also be actions, by using the derive macro for `Action`:"
+    },
+    {
+      "source_line": 58,
+      "text": "///"
+    },
+    {
+      "source_line": 59,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 60,
+      "text": "/// use gpui::Action;"
+    },
+    {
+      "source_line": 61,
+      "text": "/// #[derive(Clone, PartialEq, serde::Deserialize, schemars::JsonSchema, Action)]"
+    },
+    {
+      "source_line": 62,
+      "text": "/// #[action(namespace = editor)]"
+    },
+    {
+      "source_line": 63,
+      "text": "/// pub struct SelectNext {"
+    },
+    {
+      "source_line": 64,
+      "text": "///     pub replace_newest: bool,"
+    },
+    {
+      "source_line": 65,
+      "text": "/// }"
+    },
+    {
+      "source_line": 66,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 67,
+      "text": "///"
+    },
+    {
+      "source_line": 68,
+      "text": "/// The derive macro for `Action` requires that the type implement `Clone` and `PartialEq`. It also"
+    },
+    {
+      "source_line": 69,
+      "text": "/// requires `serde::Deserialize` and `schemars::JsonSchema` unless `#[action(no_json)]` is"
+    },
+    {
+      "source_line": 70,
+      "text": "/// specified. In Zed these trait impls are used to load keymaps from JSON."
+    },
+    {
+      "source_line": 71,
+      "text": "///"
+    },
+    {
+      "source_line": 72,
+      "text": "/// Multiple arguments separated by commas may be specified in `#[action(...)]`:"
+    },
+    {
+      "source_line": 73,
+      "text": "///"
+    },
+    {
+      "source_line": 74,
+      "text": "/// - `namespace = some_namespace` sets the namespace. In Zed this is required."
+    },
+    {
+      "source_line": 75,
+      "text": "///"
+    },
+    {
+      "source_line": 76,
+      "text": "/// - `name = \"ActionName\"` overrides the action's name. This must not contain `::`."
+    },
+    {
+      "source_line": 77,
+      "text": "///"
+    },
+    {
+      "source_line": 78,
+      "text": "/// - `no_json` causes the `build` method to always error and `action_json_schema` to return `None`,"
+    },
+    {
+      "source_line": 79,
+      "text": "///   and allows actions not implement `serde::Serialize` and `schemars::JsonSchema`."
+    },
+    {
+      "source_line": 80,
+      "text": "///"
+    },
+    {
+      "source_line": 81,
+      "text": "/// - `no_register` skips registering the action. This is useful for implementing the `Action` trait"
+    },
+    {
+      "source_line": 82,
+      "text": "///   while not supporting invocation by name or JSON deserialization."
+    },
+    {
+      "source_line": 83,
+      "text": "///"
+    },
+    {
+      "source_line": 84,
+      "text": "/// - `deprecated_aliases = [\"editor::SomeAction\"]` specifies deprecated old names for the action."
+    },
+    {
+      "source_line": 85,
+      "text": "///   These action names should *not* correspond to any actions that are registered. These old names"
+    },
+    {
+      "source_line": 86,
+      "text": "///   can then still be used to refer to invoke this action. In Zed, the keymap JSON schema will"
+    },
+    {
+      "source_line": 87,
+      "text": "///   accept these old names and provide warnings."
+    },
+    {
+      "source_line": 88,
+      "text": "///"
+    },
+    {
+      "source_line": 89,
+      "text": "/// - `deprecated = \"Message about why this action is deprecation\"` specifies a deprecation message."
+    },
+    {
+      "source_line": 90,
+      "text": "///   In Zed, the keymap JSON schema will cause this to be displayed as a warning."
+    },
+    {
+      "source_line": 91,
+      "text": "///"
+    },
+    {
+      "source_line": 92,
+      "text": "/// # Manual Implementation"
+    },
+    {
+      "source_line": 93,
+      "text": "///"
+    },
+    {
+      "source_line": 94,
+      "text": "/// If you want to control the behavior of the action trait manually, you can use the lower-level"
+    },
+    {
+      "source_line": 95,
+      "text": "/// `#[register_action]` macro, which only generates the code needed to register your action before"
+    },
+    {
+      "source_line": 96,
+      "text": "/// `main`."
+    },
+    {
+      "source_line": 97,
+      "text": "///"
+    },
+    {
+      "source_line": 98,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 99,
+      "text": "/// use gpui::{SharedString, register_action};"
+    },
+    {
+      "source_line": 100,
+      "text": "/// #[derive(Clone, PartialEq, Eq, serde::Deserialize, schemars::JsonSchema)]"
+    },
+    {
+      "source_line": 101,
+      "text": "/// pub struct Paste {"
+    },
+    {
+      "source_line": 102,
+      "text": "///     pub content: SharedString,"
+    },
+    {
+      "source_line": 103,
+      "text": "/// }"
+    },
+    {
+      "source_line": 104,
+      "text": "///"
+    },
+    {
+      "source_line": 105,
+      "text": "/// impl gpui::Action for Paste {"
+    },
+    {
+      "source_line": 106,
+      "text": "///     # fn boxed_clone(&self) -> Box<dyn gpui::Action> { unimplemented!()}"
+    },
+    {
+      "source_line": 107,
+      "text": "///     # fn partial_eq(&self, other: &dyn gpui::Action) -> bool { unimplemented!() }"
+    },
+    {
+      "source_line": 108,
+      "text": "///     # fn name(&self) -> &'static str { \"Paste\" }"
+    },
+    {
+      "source_line": 109,
+      "text": "///     # fn name_for_type() -> &'static str { \"Paste\" }"
+    },
+    {
+      "source_line": 110,
+      "text": "///     # fn build(value: serde_json::Value) -> anyhow::Result<Box<dyn gpui::Action>> {"
+    },
+    {
+      "source_line": 111,
+      "text": "///     #     unimplemented!()"
+    },
+    {
+      "source_line": 112,
+      "text": "///     # }"
+    },
+    {
+      "source_line": 113,
+      "text": "/// }"
+    },
+    {
+      "source_line": 114,
+      "text": "///"
+    },
+    {
+      "source_line": 115,
+      "text": "/// register_action!(Paste);"
+    },
+    {
+      "source_line": 116,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 118,
+      "text": "/// Clone the action into a new box"
+    },
+    {
+      "source_line": 121,
+      "text": "/// Do a partial equality check on this action and the other"
+    },
+    {
+      "source_line": 124,
+      "text": "/// Get the name of this action, for displaying in UI"
+    },
+    {
+      "source_line": 127,
+      "text": "/// Get the name of this action type (static)"
+    },
+    {
+      "source_line": 132,
+      "text": "/// Build this action from a JSON value. This is used to construct actions from the keymap."
+    },
+    {
+      "source_line": 133,
+      "text": "/// A value of `{}` will be passed for actions that don't have any parameters."
+    },
+    {
+      "source_line": 138,
+      "text": "/// Optional JSON schema for the action's input data."
+    },
+    {
+      "source_line": 146,
+      "text": "/// A list of alternate, deprecated names for this action. These names can still be used to"
+    },
+    {
+      "source_line": 147,
+      "text": "/// invoke the action. In Zed, the keymap JSON schema will accept these old names and provide"
+    },
+    {
+      "source_line": 148,
+      "text": "/// warnings."
+    },
+    {
+      "source_line": 156,
+      "text": "/// Returns the deprecation message for this action, if any. In Zed, the keymap JSON schema will"
+    },
+    {
+      "source_line": 157,
+      "text": "/// cause this to be displayed as a warning."
+    },
+    {
+      "source_line": 165,
+      "text": "/// The documentation for this action, if any. When using the derive macro for actions"
+    },
+    {
+      "source_line": 166,
+      "text": "/// this will be automatically generated from the doc comments on the action struct."
+    },
+    {
+      "source_line": 184,
+      "text": "/// Type-erase Action type."
+    },
+    {
+      "source_line": 190,
+      "text": "/// Error type for `Keystroke::parse`. This is used instead of `anyhow::Error` so that Zed can use"
+    },
+    {
+      "source_line": 191,
+      "text": "/// markdown to display it."
+    },
+    {
+      "source_line": 194,
+      "text": "/// Indicates that an action with this name has not been registered."
+    },
+    {
+      "source_line": 196,
+      "text": "/// Name of the action that was not found."
+    },
+    {
+      "source_line": 199,
+      "text": "/// Indicates that an error occurred while building the action, typically a JSON deserialization"
+    },
+    {
+      "source_line": 200,
+      "text": "/// error."
+    },
+    {
+      "source_line": 202,
+      "text": "/// Name of the action that was attempting to be built."
+    },
+    {
+      "source_line": 204,
+      "text": "/// Error that occurred while building the action."
+    },
+    {
+      "source_line": 236,
+      "text": "// So we can return a static slice."
+    },
+    {
+      "source_line": 237,
+      "text": "// deprecated name -> preferred name"
+    },
+    {
+      "source_line": 238,
+      "text": "// action name -> deprecation message"
+    },
+    {
+      "source_line": 239,
+      "text": "// action name -> documentation"
+    },
+    {
+      "source_line": 264,
+      "text": "/// This type must be public so that our macros can build it in other crates."
+    },
+    {
+      "source_line": 265,
+      "text": "/// But this is an implementation detail and should not be used directly."
+    },
+    {
+      "source_line": 269,
+      "text": "/// This type must be public so that our macros can build it in other crates."
+    },
+    {
+      "source_line": 270,
+      "text": "/// But this is an implementation detail and should not be used directly."
+    },
+    {
+      "source_line": 285,
+      "text": "/// Load all registered actions into the registry."
+    },
+    {
+      "source_line": 335,
+      "text": "/// Construct an action based on its name and optional JSON parameters sourced from the keymap."
+    },
+    {
+      "source_line": 350,
+      "text": "/// Construct an action based on its name and optional JSON parameters sourced from the keymap."
+    },
+    {
+      "source_line": 377,
+      "text": "// Use the order from all_names so that the resulting schema has sensible order."
+    },
+    {
+      "source_line": 413,
+      "text": "/// Generate a list of all the registered actions."
+    },
+    {
+      "source_line": 414,
+      "text": "/// Useful for transforming the list of available actions into a"
+    },
+    {
+      "source_line": 415,
+      "text": "/// format suited for static analysis such as in validating keymaps, or"
+    },
+    {
+      "source_line": 416,
+      "text": "/// generating documentation."
+    },
+    {
+      "source_line": 431,
+      "text": "/// Action with special handling which unbinds the keybinding this is associated with,"
+    },
+    {
+      "source_line": 432,
+      "text": "/// if it is the highest precedence match."
+    },
+    {
+      "source_line": 437,
+      "text": "/// Action with special handling which unbinds later bindings for the same keystrokes when they"
+    },
+    {
+      "source_line": 438,
+      "text": "/// dispatch the named action, regardless of that action's context."
+    },
+    {
+      "source_line": 439,
+      "text": "///"
+    },
+    {
+      "source_line": 440,
+      "text": "/// In keymap JSON this is written as:"
+    },
+    {
+      "source_line": 441,
+      "text": "///"
+    },
+    {
+      "source_line": 442,
+      "text": "/// `[\"zed::Unbind\", \"editor::NewLine\"]`"
+    },
+    {
+      "source_line": 447,
+      "text": "/// Returns whether or not this action represents a removed key binding."
+    },
+    {
+      "source_line": 452,
+      "text": "/// Returns whether or not this action represents an unbind marker."
+    }
+  ]
+}

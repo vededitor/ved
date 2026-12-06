@@ -1,0 +1,9 @@
+module main
+import languageoutline
+fn escape() &languageoutline.OutlineItem[int] {
+	outline := languageoutline.new_outline([languageoutline.new_item[int](0, 'owned')])
+	query := 'owned'
+	matched := outline.find_most_similar(&query) or { panic('missing') }
+	return matched.item.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().depth) }

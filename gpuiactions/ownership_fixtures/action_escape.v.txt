@@ -1,0 +1,10 @@
+module main
+import gpuiactions
+fn escape() &gpuiactions.Action {
+	registry := gpuiactions.default_action_registry()
+	name := 'zed::NoAction'
+	action := registry.build_action(&name,none) or { panic(err) }
+	view := gpuiactions.as_any(&action)
+	return view.get() // expected: cannot return a reference to local storage
+}
+fn main() { _ := escape() }

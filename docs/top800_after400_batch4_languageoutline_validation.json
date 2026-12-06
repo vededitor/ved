@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f9a823f",
+    "launcher_version": "V 0.5.3 f9a823f",
+    "revision": "f9a823fc87d0aaeb822ae0cb6bbb0303c3b9b770",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f9a823f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b",
+    "ownership_executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch4.py": "c945883b45ad785cc4e310a12183f766d4f43545a48d7d8a2764510cab47accd",
+    "scripts/audit_top800_after400_batch4.py": "dd19bb23baa06675025d12abb63ee6d9bd09e120538c9fb612ec6fa8d4fb7a25",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/languageoutline_translation.json": "e36d93b53992a51ddddb57399607589fc4b063111f973918329922f40846c751"
+  },
+  "source_audit": {
+    "rank": 712,
+    "module": "languageoutline",
+    "source_path": "crates/language/src/outline.rs",
+    "source_blob": "7075ca501695258c26a830a0514af8cdf88c8705",
+    "production_functions": 10,
+    "production_comment_tokens": 40,
+    "passed": true
+  },
+  "module": {
+    "rank": 712,
+    "module": "languageoutline",
+    "source_path": "crates/language/src/outline.rs",
+    "source_blob": "7075ca501695258c26a830a0514af8cdf88c8705",
+    "production_functions": 10,
+    "production_comment_tokens": 40,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "languageoutline/outline_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "languageoutline/ownership_fixtures/outline_escape.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/languageoutline_outline_escape.v:7:9: error: cannot return a reference to local storage `matched`",
+        "passed": true
+      },
+      {
+        "fixture": "languageoutline/ownership_fixtures/task_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/languageoutline_task_move.v:7:38: error: use of moved value: `task`; move occurs because `task` has type `languageoutline.SearchTask`, which does not implement `Copy`; value moved into function `languageoutline.run_search_task`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "languageoutline/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "languageoutline/outline.v": "8cecd4a8a2c6cb896baa3dbc865e749fdae4a071fcb5dfa5d67f4867bcef8942",
+    "languageoutline/outline_test.v": "69ba226029a7af0e638d19ce273c3f1061cb3c532617b52cce868e3db9c99b02",
+    "languageoutline/ownership_fixtures/outline_escape.v.txt": "8c850f6da5b59dba74f9ef4f81baaf6fed4ca32007cb7126a18225c99c06a4f1",
+    "languageoutline/ownership_fixtures/positive.v.txt": "66b75273dda01342df51f7e0d5686466d1cbe48792d0fc2652e7940d7e7d2cb5",
+    "languageoutline/ownership_fixtures/task_move.v.txt": "8523802e271e07fab24dd8bc2112516e436d5f7aab5e44fe0259e2e49236f817",
+    "languageoutline/source_comments.v": "41202b13e4774607e0db075c5ff211679955d70267528f2c989ca1b09c7e49a5",
+    "languageoutline/syntax.v": "7fac462c143c9f79f2d152155989d2db6d8f26e774a3f2ae9936298a843fa88d"
+  }
+}

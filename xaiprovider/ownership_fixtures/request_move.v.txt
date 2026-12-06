@@ -1,0 +1,10 @@
+module main
+import xaiprovider
+fn main() {
+ provider := xaiprovider.new_provider(xaiprovider.UnavailableRuntime{}, xaiprovider.XAiSettings{}, []xaiprovider.Model{}, 'default', 'fast')
+ model := xaiprovider.LanguageModel{id: 'missing'}
+ request := xaiprovider.Request{text: 'owned'.to_owned()}
+ task := provider.stream_completion(&model, request)
+ println(request.text) // expected: use of moved value: `request.text`
+ task.run() or {}
+}

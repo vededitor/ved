@@ -1,0 +1,8 @@
+module main
+import gpuiactions
+fn escape() &[]string {
+	registry := gpuiactions.default_action_registry()
+	names := registry.all_action_names()
+	return names.values() // expected: cannot return a reference to local storage
+}
+fn main() { _ := escape() }
