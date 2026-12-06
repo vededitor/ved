@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import gituiinit
+fn consume(entry gituiinit.GitStatusEntry) { assert entry.repo_path.len > 0 }
+fn main() {
+	entry := gituiinit.GitStatusEntry{repo_path: 'file.v'.to_owned()}
+	consume(entry)
+	println(entry.repo_path)
+}

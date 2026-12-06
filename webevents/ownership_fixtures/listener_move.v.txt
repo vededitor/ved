@@ -1,0 +1,8 @@
+module main
+import webevents
+// expect-error: use of moved value
+fn add(_ u64,_ u64,_ string,_ bool)u64{return 1}
+fn remove(_ u64,_ u64,_ string,_ u64){}
+fn release(_ u64){}
+fn consume(_ webevents.EventListenerHandle){}
+fn main(){window:=webevents.new_window(webevents.NativeWindow{id:1,add_listener:add,remove_listener:remove,release:release},webevents.Snapshot{},false);listener:=window.register_wheel();consume(listener);println(listener.token)}

@@ -1,0 +1,1664 @@
+{
+  "rank": 229,
+  "source_path": "crates/gpui_web/src/events.rs",
+  "source_bytes": 61684,
+  "source_lines": 1516,
+  "source_blob": "55ba155aa0597ade61ac0e2d1b2dff7aeea64e60",
+  "status": "completed",
+  "production_lines": 1482,
+  "production_ranges": [
+    [
+      1,
+      1482
+    ]
+  ],
+  "production_functions": 60,
+  "production_comments": 240,
+  "module": "webevents",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 32,
+      "rust": "add",
+      "file": "webevents/types.v",
+      "symbols": [
+        "add"
+      ]
+    },
+    {
+      "source_line": 52,
+      "rust": "add_non_passive",
+      "file": "webevents/types.v",
+      "symbols": [
+        "add_non_passive"
+      ]
+    },
+    {
+      "source_line": 78,
+      "rust": "drop",
+      "file": "webevents/types.v",
+      "symbols": [
+        "drop"
+      ]
+    },
+    {
+      "source_line": 101,
+      "rust": "start",
+      "file": "webevents/types.v",
+      "symbols": [
+        "start"
+      ]
+    },
+    {
+      "source_line": 109,
+      "rust": "active",
+      "file": "webevents/types.v",
+      "symbols": [
+        "active"
+      ]
+    },
+    {
+      "source_line": 113,
+      "rust": "end",
+      "file": "webevents/types.v",
+      "symbols": [
+        "end"
+      ]
+    },
+    {
+      "source_line": 119,
+      "rust": "default",
+      "file": "webevents/types.v",
+      "symbols": [
+        "default_click_state"
+      ]
+    },
+    {
+      "source_line": 129,
+      "rust": "register_click",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "register_click"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 147,
+      "rust": "register_event_listeners",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_event_listeners"
+      ]
+    },
+    {
+      "source_line": 180,
+      "rust": "register_viewport_changes",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_viewport_changes"
+      ]
+    },
+    {
+      "source_line": 198,
+      "rust": "listen",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "listen"
+      ]
+    },
+    {
+      "source_line": 206,
+      "rust": "listen_input",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "listen_input"
+      ]
+    },
+    {
+      "source_line": 214,
+      "rust": "listen_non_passive",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "listen_non_passive"
+      ]
+    },
+    {
+      "source_line": 222,
+      "rust": "dispatch_input",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "dispatch_input"
+      ]
+    },
+    {
+      "source_line": 229,
+      "rust": "update_modifiers",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "update_modifiers"
+      ]
+    },
+    {
+      "source_line": 237,
+      "rust": "register_pointer_down",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_pointer_down"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 311,
+      "rust": "pointer_targets_text_input",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "pointer_targets_text_input"
+      ]
+    },
+    {
+      "source_line": 321,
+      "rust": "register_pointer_up",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_pointer_up"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 397,
+      "rust": "visual_viewport_height",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "visual_viewport_height"
+      ]
+    },
+    {
+      "source_line": 408,
+      "rust": "keyboard_likely_dismissed",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "keyboard_likely_dismissed"
+      ]
+    },
+    {
+      "source_line": 434,
+      "rust": "set_virtual_keyboard_enabled",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "set_virtual_keyboard_enabled"
+      ]
+    },
+    {
+      "source_line": 447,
+      "rust": "register_pointer_cancel",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_pointer_cancel"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 476,
+      "rust": "register_touch_end",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_touch_end"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 486,
+      "rust": "schedule_ime_mirror_sync",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "schedule_ime_mirror_sync"
+      ]
+    },
+    {
+      "source_line": 501,
+      "rust": "show_virtual_keyboard",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "show_virtual_keyboard"
+      ]
+    },
+    {
+      "source_line": 519,
+      "rust": "focus_ime_mirror",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "focus_ime_mirror"
+      ]
+    },
+    {
+      "source_line": 554,
+      "rust": "dispatch_synthetic_keystroke",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "dispatch_synthetic_keystroke"
+      ]
+    },
+    {
+      "source_line": 568,
+      "rust": "register_pointer_move",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_pointer_move"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 621,
+      "rust": "register_pointer_leave",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_pointer_leave"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 650,
+      "rust": "register_wheel",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_wheel"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 685,
+      "rust": "register_context_menu",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_context_menu"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 698,
+      "rust": "register_dragover",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_dragover"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 705,
+      "rust": "register_drop",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_drop"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 712,
+      "rust": "register_key_down",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_key_down"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 791,
+      "rust": "register_key_up",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_key_up"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 849,
+      "rust": "register_input",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_input"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 957,
+      "rust": "register_selection_change",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_selection_change"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1024,
+      "rust": "register_before_input",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_before_input"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1064,
+      "rust": "register_paste",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_paste"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1139,
+      "rust": "register_composition_start",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_composition_start"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1146,
+      "rust": "register_composition_update",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_composition_update"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1158,
+      "rust": "register_composition_end",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_composition_end"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1185,
+      "rust": "register_focus",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_focus"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1199,
+      "rust": "register_blur",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_blur"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1213,
+      "rust": "register_pointer_enter",
+      "file": "webevents/listeners.v",
+      "symbols": [
+        "register_pointer_enter"
+      ],
+      "additional_targets": [
+        {
+          "file": "webevents/listeners.v",
+          "symbols": [
+            "handle"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1228,
+      "rust": "dom_key_to_gpui_key",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "dom_key_to_gpui_key"
+      ]
+    },
+    {
+      "source_line": 1264,
+      "rust": "dom_mouse_button_to_gpui",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "dom_mouse_button_to_gpui"
+      ]
+    },
+    {
+      "source_line": 1275,
+      "rust": "modifiers_from_keyboard_event",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "modifiers_from_keyboard_event"
+      ]
+    },
+    {
+      "source_line": 1285,
+      "rust": "modifiers_from_mouse_event",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "modifiers_from_mouse_event"
+      ]
+    },
+    {
+      "source_line": 1296,
+      "rust": "modifiers_from_wheel_event",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "modifiers_from_wheel_event"
+      ]
+    },
+    {
+      "source_line": 1306,
+      "rust": "capslock_from_keyboard_event",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "capslock_from_keyboard_event"
+      ]
+    },
+    {
+      "source_line": 1312,
+      "rust": "is_mac_platform",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "is_mac_platform"
+      ]
+    },
+    {
+      "source_line": 1320,
+      "rust": "platform_info",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "platform_info"
+      ]
+    },
+    {
+      "source_line": 1356,
+      "rust": "keystroke_modifiers",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "keystroke_modifiers"
+      ]
+    },
+    {
+      "source_line": 1367,
+      "rust": "is_modifier_only_key",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "is_modifier_only_key"
+      ]
+    },
+    {
+      "source_line": 1380,
+      "rust": "keystroke_inserts_text",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "keystroke_inserts_text"
+      ]
+    },
+    {
+      "source_line": 1388,
+      "rust": "compute_key_char",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "compute_key_char"
+      ]
+    },
+    {
+      "source_line": 1416,
+      "rust": "pointer_position_in_element",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "pointer_position_in_element"
+      ]
+    },
+    {
+      "source_line": 1443,
+      "rust": "predicted_pointer_position",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "predicted_pointer_position"
+      ]
+    },
+    {
+      "source_line": 1478,
+      "rust": "mouse_position_in_element",
+      "file": "webevents/keys.v",
+      "symbols": [
+        "mouse_position_in_element"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 19,
+      "text": "/// A DOM event listener that is removed from its target when dropped."
+    },
+    {
+      "source_line": 20,
+      "text": "///"
+    },
+    {
+      "source_line": 21,
+      "text": "/// Dropping the `Closure` alone would leave the listener attached to the DOM"
+    },
+    {
+      "source_line": 22,
+      "text": "/// pointing at a freed function; the next event would then throw \"closure"
+    },
+    {
+      "source_line": 23,
+      "text": "/// invoked after being dropped\". Keeping the target alongside the closure"
+    },
+    {
+      "source_line": 24,
+      "text": "/// lets `Drop` unregister the listener first."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Registers with `{passive: false}` so that `preventDefault()` works."
+    },
+    {
+      "source_line": 49,
+      "text": "/// Needed for events like `wheel` which are passive by default in modern"
+    },
+    {
+      "source_line": 50,
+      "text": "/// browsers. Removal does not need to match the `passive` option, so"
+    },
+    {
+      "source_line": 51,
+      "text": "/// `Drop` works the same as for [`EventListenerHandle::add`]."
+    },
+    {
+      "source_line": 226,
+      "text": "/// Records the latest modifier state and reports whether it changed, so"
+    },
+    {
+      "source_line": 227,
+      "text": "/// that `ModifiersChanged` is only dispatched on actual transitions"
+    },
+    {
+      "source_line": 228,
+      "text": "/// rather than for every key event."
+    },
+    {
+      "source_line": 248,
+      "text": "// Capture the pointer so drags that leave the canvas keep"
+    },
+    {
+      "source_line": 249,
+      "text": "// delivering pointermove/pointerup here; otherwise a release"
+    },
+    {
+      "source_line": 250,
+      "text": "// outside the canvas is never seen and `pressed_button` stays"
+    },
+    {
+      "source_line": 251,
+      "text": "// stuck. The capture is released implicitly on pointerup."
+    },
+    {
+      "source_line": 255,
+      "text": "// Android can reopen a manually dismissed keyboard on the"
+    },
+    {
+      "source_line": 256,
+      "text": "// next touch even without another focus() call. Disarm the"
+    },
+    {
+      "source_line": 257,
+      "text": "// still-focused mirror before the browser handles that"
+    },
+    {
+      "source_line": 258,
+      "text": "// gesture; only an editable tap may enable its keyboard again."
+    },
+    {
+      "source_line": 278,
+      "text": "// Keyboard and IME focus intentionally do not change here:"
+    },
+    {
+      "source_line": 279,
+      "text": "// whether this touch is a tap or a pan is only known at"
+    },
+    {
+      "source_line": 280,
+      "text": "// release, and only a tap may affect them (see"
+    },
+    {
+      "source_line": 281,
+      "text": "// `touch_tap_candidate`). The release handler still runs"
+    },
+    {
+      "source_line": 282,
+      "text": "// within a user gesture, as keyboard summoning requires."
+    },
+    {
+      "source_line": 341,
+      "text": "// A recognized tap is dispatched synchronously inside this"
+    },
+    {
+      "source_line": 342,
+      "text": "// call, so the text-input check below sees the state the tap"
+    },
+    {
+      "source_line": 343,
+      "text": "// produced."
+    },
+    {
+      "source_line": 352,
+      "text": "// A keyboard opening or closing mid-gesture reflows the"
+    },
+    {
+      "source_line": 353,
+      "text": "// layout, so the release position no longer refers to the"
+    },
+    {
+      "source_line": 354,
+      "text": "// content the user aimed at. Do not summon the keyboard"
+    },
+    {
+      "source_line": 355,
+      "text": "// from that stale position, or from pans and flings."
+    },
+    {
+      "source_line": 358,
+      "text": "// A consumed tap may navigate to an editor under this same"
+    },
+    {
+      "source_line": 359,
+      "text": "// coordinate. Do not reinterpret that navigation as editing."
+    },
+    {
+      "source_line": 360,
+      "text": "// Controls that intend typing can explicitly request a keyboard."
+    },
+    {
+      "source_line": 395,
+      "text": "/// The visual viewport's current height in layout pixels, or zero when"
+    },
+    {
+      "source_line": 396,
+      "text": "/// the API is unavailable."
+    },
+    {
+      "source_line": 403,
+      "text": "/// Infers that a keyboard the mirror asked for is no longer on screen."
+    },
+    {
+      "source_line": 404,
+      "text": "///"
+    },
+    {
+      "source_line": 405,
+      "text": "/// Not authoritative: floating keyboards take no height from the page,"
+    },
+    {
+      "source_line": 406,
+      "text": "/// so they always read as dismissed. Makes no inference while zoomed, or"
+    },
+    {
+      "source_line": 407,
+      "text": "/// when the host lets the keyboard overlay the page without resizing it."
+    },
+    {
+      "source_line": 430,
+      "text": "/// Arms or disarms the software keyboard for the focused mirror."
+    },
+    {
+      "source_line": 431,
+      "text": "///"
+    },
+    {
+      "source_line": 432,
+      "text": "/// The canvas holds its height while armed, so that a keyboard covers it"
+    },
+    {
+      "source_line": 433,
+      "text": "/// rather than resizing it on browsers that shrink the page."
+    },
+    {
+      "source_line": 444,
+      "text": "/// The browser or OS took over the pointer (native scrolling, a system"
+    },
+    {
+      "source_line": 445,
+      "text": "/// gesture, the pointer being removed): no pointerup will follow, so the"
+    },
+    {
+      "source_line": 446,
+      "text": "/// gesture must unwind rather than complete."
+    },
+    {
+      "source_line": 473,
+      "text": "/// Cancels touch default handling separately because iOS does not consistently"
+    },
+    {
+      "source_line": 474,
+      "text": "/// transfer pointer-event cancellation to the corresponding touch event."
+    },
+    {
+      "source_line": 475,
+      "text": "/// During native scrolling, touchend may be non-cancelable."
+    },
+    {
+      "source_line": 485,
+      "text": "/// See [`ImeMirror::schedule_sync`]."
+    },
+    {
+      "source_line": 490,
+      "text": "/// Aligns the software keyboard with the text input targeted by a touch tap."
+    },
+    {
+      "source_line": 491,
+      "text": "///"
+    },
+    {
+      "source_line": 492,
+      "text": "/// Mobile browsers show the keyboard only when an editable element is"
+    },
+    {
+      "source_line": 493,
+      "text": "/// focused from within a user gesture, so this runs while the tap's"
+    },
+    {
+      "source_line": 494,
+      "text": "/// `pointerup` is still on the stack (by which point GPUI has usually"
+    },
+    {
+      "source_line": 495,
+      "text": "/// painted a frame since the `MouseDown`, so the input handler reflects"
+    },
+    {
+      "source_line": 496,
+      "text": "/// the tap's focus change). This also handles an editable tap after manual"
+    },
+    {
+      "source_line": 497,
+      "text": "/// dismissal, when editability stayed true and no focus transition fires."
+    },
+    {
+      "source_line": 498,
+      "text": "///"
+    },
+    {
+      "source_line": 499,
+      "text": "/// We don't use `navigator.virtualKeyboard` here because it's"
+    },
+    {
+      "source_line": 500,
+      "text": "/// Chromium-only."
+    },
+    {
+      "source_line": 507,
+      "text": "// Trigger a focus event only when the keyboard actually needs"
+    },
+    {
+      "source_line": 508,
+      "text": "// summoning. Cycling focus on every tap would restart the IME"
+    },
+    {
+      "source_line": 509,
+      "text": "// connection right as the keyboard reads the tapped caret's context,"
+    },
+    {
+      "source_line": 510,
+      "text": "// racing its word segmentation. But a dismissed keyboard would"
+    },
+    {
+      "source_line": 511,
+      "text": "// otherwise never return for taps that stay within editable content:"
+    },
+    {
+      "source_line": 512,
+      "text": "// detect that through the visual viewport and restart input."
+    },
+    {
+      "source_line": 518,
+      "text": "/// Restarts DOM input without synchronously re-entering GPUI activation."
+    },
+    {
+      "source_line": 521,
+      "text": "// Elsewhere `focus()` on the focused element is a no-op, so only a"
+    },
+    {
+      "source_line": 522,
+      "text": "// blur/focus cycle restarts input. WebKit on iOS is the reverse: a"
+    },
+    {
+      "source_line": 523,
+      "text": "// same-task cycle was observed to change nothing there, but `focus()`"
+    },
+    {
+      "source_line": 524,
+      "text": "// on the focused element is a refocus that starts an input session"
+    },
+    {
+      "source_line": 525,
+      "text": "// when none is showing."
+    },
+    {
+      "source_line": 526,
+      "text": "// That is the only way back to a keyboard dismissed by a browser"
+    },
+    {
+      "source_line": 527,
+      "text": "// that leaves the element focused, as Chrome on iOS does."
+    },
+    {
+      "source_line": 550,
+      "text": "/// Dispatches a full key press for editing intents that arrive without a"
+    },
+    {
+      "source_line": 551,
+      "text": "/// usable key event (Android IMEs send `key: \"Unidentified\"` placeholders"
+    },
+    {
+      "source_line": 552,
+      "text": "/// and express backspace/enter through `beforeinput` instead), so they"
+    },
+    {
+      "source_line": 553,
+      "text": "/// run through the same keybinding path as hardware keys."
+    },
+    {
+      "source_line": 581,
+      "text": "// Mirror the slop rule of gpui's tap recognizer: once the"
+    },
+    {
+      "source_line": 582,
+      "text": "// touch travels beyond it, its release must not affect the"
+    },
+    {
+      "source_line": 583,
+      "text": "// keyboard. Only gpui knows what the gesture truly resolved"
+    },
+    {
+      "source_line": 584,
+      "text": "// to; this platform-side shadow exists because the keyboard"
+    },
+    {
+      "source_line": 585,
+      "text": "// decision must be made synchronously inside the browser's"
+    },
+    {
+      "source_line": 586,
+      "text": "// pointerup handler."
+    },
+    {
+      "source_line": 692,
+      "text": "/// Browsers only expose dropped files as `File` objects, never as"
+    },
+    {
+      "source_line": 693,
+      "text": "/// filesystem paths, so no `FileDrop` input can be synthesized: GPUI's"
+    },
+    {
+      "source_line": 694,
+      "text": "/// `ExternalPaths` consumers would try to read paths that don't exist."
+    },
+    {
+      "source_line": 695,
+      "text": "/// The events are still intercepted so the browser doesn't navigate to"
+    },
+    {
+      "source_line": 696,
+      "text": "/// the dropped file. Delivering actual file drops would require plumbing"
+    },
+    {
+      "source_line": 697,
+      "text": "/// `File` contents through a web-specific channel."
+    },
+    {
+      "source_line": 736,
+      "text": "// The software keyboard must edit the mirror itself: cancelling"
+    },
+    {
+      "source_line": 737,
+      "text": "// keydown prevents iOS from updating its autocorrect context and"
+    },
+    {
+      "source_line": 738,
+      "text": "// from delivering the corresponding beforeinput/input events."
+    },
+    {
+      "source_line": 781,
+      "text": "// The character went into the input handler; suppress browser"
+    },
+    {
+      "source_line": 782,
+      "text": "// side-effects for the same keystroke (space scrolling the"
+    },
+    {
+      "source_line": 783,
+      "text": "// page, quick-find, etc.). Everything not handled above falls"
+    },
+    {
+      "source_line": 784,
+      "text": "// through so browser shortcuts keep their defaults."
+    },
+    {
+      "source_line": 829,
+      "text": "/// Imports IME edits from the hidden input into the app."
+    },
+    {
+      "source_line": 830,
+      "text": "///"
+    },
+    {
+      "source_line": 831,
+      "text": "/// Text-editing `beforeinput` events are deliberately left uncancelled,"
+    },
+    {
+      "source_line": 832,
+      "text": "/// so the browser applies them to the mirror element exactly as the IME"
+    },
+    {
+      "source_line": 833,
+      "text": "/// expects (cancelling them and echoing the edit back programmatically"
+    },
+    {
+      "source_line": 834,
+      "text": "/// restarts the IME connection on every keystroke, which desynchronizes"
+    },
+    {
+      "source_line": 835,
+      "text": "/// the keyboard's internal state \u2014 e.g. Gboard then swallows backspaces"
+    },
+    {
+      "source_line": 836,
+      "text": "/// against a stale private buffer). The resulting `input` event is"
+    },
+    {
+      "source_line": 837,
+      "text": "/// diffed against the last known mirror text; IME edits are contiguous,"
+    },
+    {
+      "source_line": 838,
+      "text": "/// so a common prefix/suffix diff recovers them exactly."
+    },
+    {
+      "source_line": 839,
+      "text": "///"
+    },
+    {
+      "source_line": 840,
+      "text": "/// The diff supplies only the *shape* of the edit \u2014 how many UTF-16"
+    },
+    {
+      "source_line": 841,
+      "text": "/// units were removed before/after the element's pre-edit selection and"
+    },
+    {
+      "source_line": 842,
+      "text": "/// what text replaced them. It never supplies document coordinates:"
+    },
+    {
+      "source_line": 843,
+      "text": "/// mirror offsets captured at sync time go stale whenever the document"
+    },
+    {
+      "source_line": 844,
+      "text": "/// changes underneath (this is a live collaborative document). The"
+    },
+    {
+      "source_line": 845,
+      "text": "/// position comes from `selected_text_range()` queried in this same"
+    },
+    {
+      "source_line": 846,
+      "text": "/// synchronous callback \u2014 the editor resolves its selection through"
+    },
+    {
+      "source_line": 847,
+      "text": "/// anchors, so the freshly-fetched offsets are exact, and nothing can"
+    },
+    {
+      "source_line": 848,
+      "text": "/// run between the query and the edit below."
+    },
+    {
+      "source_line": 854,
+      "text": "// Composition text is delivered through the composition events;"
+    },
+    {
+      "source_line": 855,
+      "text": "// the mirror is reconciled once on compositionend."
+    },
+    {
+      "source_line": 869,
+      "text": "// A prefix/suffix diff is ambiguous when the inserted text"
+    },
+    {
+      "source_line": 870,
+      "text": "// shares characters with what follows it (inserting \"pactor \""
+    },
+    {
+      "source_line": 871,
+      "text": "// before \"pact\" also reads as inserting \"or pact\" four units"
+    },
+    {
+      "source_line": 872,
+      "text": "// later). The edit's true position is not ambiguous: the browser"
+    },
+    {
+      "source_line": 873,
+      "text": "// leaves the caret at the end of an IME edit, so the suffix is"
+    },
+    {
+      "source_line": 874,
+      "text": "// anchored as \"everything after the post-edit caret\", and the"
+    },
+    {
+      "source_line": 875,
+      "text": "// prefix is capped to fit. Greedy matching is only a fallback"
+    },
+    {
+      "source_line": 876,
+      "text": "// for edits where the anchored suffix doesn't verify."
+    },
+    {
+      "source_line": 909,
+      "text": "// The edit's shape relative to the element's pre-edit selection."
+    },
+    {
+      "source_line": 910,
+      "text": "// The element is private to the IME and these syncs, so the"
+    },
+    {
+      "source_line": 911,
+      "text": "// stored selection is exact."
+    },
+    {
+      "source_line": 939,
+      "text": "/// Imports IME-driven selection moves on the mirror element into the app."
+    },
+    {
+      "source_line": 940,
+      "text": "///"
+    },
+    {
+      "source_line": 941,
+      "text": "/// Some IME gestures preview their effect by moving the field's"
+    },
+    {
+      "source_line": 942,
+      "text": "/// selection before committing an edit \u2014 Android's slide-on-backspace"
+    },
+    {
+      "source_line": 943,
+      "text": "/// grows a selection over the text it will delete. A native field"
+    },
+    {
+      "source_line": 944,
+      "text": "/// renders that selection itself; this import gives the app the same"
+    },
+    {
+      "source_line": 945,
+      "text": "/// chance. Like edit imports, the move is expressed relative to the"
+    },
+    {
+      "source_line": 946,
+      "text": "/// element's stored selection and applied to the app selection queried"
+    },
+    {
+      "source_line": 947,
+      "text": "/// in the same synchronous callback, never through document coordinates,"
+    },
+    {
+      "source_line": 948,
+      "text": "/// which go stale in a collaborative document."
+    },
+    {
+      "source_line": 949,
+      "text": "///"
+    },
+    {
+      "source_line": 950,
+      "text": "/// Self-inflicted events are filtered by state, not by suppression"
+    },
+    {
+      "source_line": 951,
+      "text": "/// flags: `selectionchange` dispatches asynchronously, after the sync or"
+    },
+    {
+      "source_line": 952,
+      "text": "/// import that caused it has already adopted the element's selection, so"
+    },
+    {
+      "source_line": 953,
+      "text": "/// a stored-state match means there is nothing to import."
+    },
+    {
+      "source_line": 954,
+      "text": "///"
+    },
+    {
+      "source_line": 955,
+      "text": "/// Registered on the document: Chrome dispatches text-control selection"
+    },
+    {
+      "source_line": 956,
+      "text": "/// changes there, not on the element."
+    },
+    {
+      "source_line": 967,
+      "text": "// An in-flight edit owns the selection; its import adopts it."
+    },
+    {
+      "source_line": 986,
+      "text": "// The app range corresponding to the stored element"
+    },
+    {
+      "source_line": 987,
+      "text": "// selection is exactly `selection`; a single consistent"
+    },
+    {
+      "source_line": 988,
+      "text": "// alignment between the two maps the moved endpoints."
+    },
+    {
+      "source_line": 989,
+      "text": "// Disagreeing alignments mean the app selection changed"
+    },
+    {
+      "source_line": 990,
+      "text": "// underneath and the pending resync owns the element."
+    },
+    {
+      "source_line": 1006,
+      "text": "// No import is coming for this move; without a forced"
+    },
+    {
+      "source_line": 1007,
+      "text": "// sync the mirror would keep deferring to it and show"
+    },
+    {
+      "source_line": 1008,
+      "text": "// the IME a selection the app never adopted."
+    },
+    {
+      "source_line": 1016,
+      "text": "/// Software keyboards (IMEs) express editing through `beforeinput`"
+    },
+    {
+      "source_line": 1017,
+      "text": "/// rather than key events: Android IMEs emit only a placeholder key"
+    },
+    {
+      "source_line": 1018,
+      "text": "/// event (`key: \"Unidentified\"`, `keyCode` 229). This handler only"
+    },
+    {
+      "source_line": 1019,
+      "text": "/// intercepts the intents that must not mutate the mirror element;"
+    },
+    {
+      "source_line": 1020,
+      "text": "/// ordinary edits deliberately proceed to the element and are imported"
+    },
+    {
+      "source_line": 1021,
+      "text": "/// by `register_input`. Desktop keystrokes never reach this handler,"
+    },
+    {
+      "source_line": 1022,
+      "text": "/// because `register_key_down` calls `preventDefault()` for every"
+    },
+    {
+      "source_line": 1023,
+      "text": "/// keystroke it inserts, which cancels the corresponding `beforeinput`."
+    },
+    {
+      "source_line": 1029,
+      "text": "// During composition the composition{update,end} handlers own"
+    },
+    {
+      "source_line": 1030,
+      "text": "// the text."
+    },
+    {
+      "source_line": 1036,
+      "text": "// Enter means \"submit\", not \"insert a newline into the"
+    },
+    {
+      "source_line": 1037,
+      "text": "// mirror\": run it through the keybinding path instead of"
+    },
+    {
+      "source_line": 1038,
+      "text": "// letting it mutate the element."
+    },
+    {
+      "source_line": 1044,
+      "text": "// Everything else (insertText, deleteContent*, autocorrect's"
+    },
+    {
+      "source_line": 1045,
+      "text": "// insertReplacementText, ...) is left to the browser's"
+    },
+    {
+      "source_line": 1046,
+      "text": "// default action on the mirror element; `register_input`"
+    },
+    {
+      "source_line": 1047,
+      "text": "// imports the resulting element diff into the editor."
+    },
+    {
+      "source_line": 1053,
+      "text": "/// Paste is delivered through the DOM `paste` event rather than"
+    },
+    {
+      "source_line": 1054,
+      "text": "/// `Platform::read_from_clipboard`: the browser's asynchronous clipboard"
+    },
+    {
+      "source_line": 1055,
+      "text": "/// read API cannot fit that synchronous signature, while `ClipboardEvent`"
+    },
+    {
+      "source_line": 1056,
+      "text": "/// exposes `clipboardData` synchronously inside the event. It fires for"
+    },
+    {
+      "source_line": 1057,
+      "text": "/// any browser-initiated paste (keyboard, menu bar, context menu)."
+    },
+    {
+      "source_line": 1058,
+      "text": "///"
+    },
+    {
+      "source_line": 1059,
+      "text": "/// Text-only pastes reach the input handler synchronously. Pasted image"
+    },
+    {
+      "source_line": 1060,
+      "text": "/// files only expose their bytes through asynchronous blob reads, so"
+    },
+    {
+      "source_line": 1061,
+      "text": "/// pastes containing images are delivered once those reads resolve \u2014 to"
+    },
+    {
+      "source_line": 1062,
+      "text": "/// whichever input handler is focused at that point, matching how an"
+    },
+    {
+      "source_line": 1063,
+      "text": "/// application-level paste action would behave."
+    },
+    {
+      "source_line": 1076,
+      "text": "// File handles must be collected synchronously: the browser"
+    },
+    {
+      "source_line": 1077,
+      "text": "// clears `clipboardData`'s item list once this handler returns,"
+    },
+    {
+      "source_line": 1078,
+      "text": "// while the `File`s themselves stay readable afterwards."
+    },
+    {
+      "source_line": 1165,
+      "text": "// Only commit the final text when a marked range still"
+    },
+    {
+      "source_line": 1166,
+      "text": "// exists. When a caret move ended the composition, the"
+    },
+    {
+      "source_line": 1167,
+      "text": "// editor has already unmarked (keeping the composed text as"
+    },
+    {
+      "source_line": 1168,
+      "text": "// committed content); inserting `data` at the selection"
+    },
+    {
+      "source_line": 1169,
+      "text": "// would duplicate the word at the new caret position."
+    },
+    {
+      "source_line": 1175,
+      "text": "// Adopt the element's post-composition state as the mirror"
+    },
+    {
+      "source_line": 1176,
+      "text": "// baseline without writing anything: the browser applied the"
+    },
+    {
+      "source_line": 1177,
+      "text": "// commit to the element itself, and a write here would restart"
+    },
+    {
+      "source_line": 1178,
+      "text": "// the IME mid-commit. The deferred sync reconciles any"
+    },
+    {
+      "source_line": 1179,
+      "text": "// app-side divergence afterwards."
+    },
+    {
+      "source_line": 1313,
+      "text": "// iOS hardware keyboards also use Option for text composition."
+    },
+    {
+      "source_line": 1324,
+      "text": "// navigator.platform() is deprecated but navigator.userAgentData is not widely available yet"
+    },
+    {
+      "source_line": 1333,
+      "text": "// iPadOS can advertise a desktop Mac user agent."
+    },
+    {
+      "source_line": 1355,
+      "text": "/// Drops Shift from symbol keystrokes, as GPUI's Linux platform does."
+    },
+    {
+      "source_line": 1357,
+      "text": "// Browsers report the shifted character as the key (Shift+1 arrives as `!`),"
+    },
+    {
+      "source_line": 1358,
+      "text": "// so keeping Shift would produce `shift-!`, which never matches a `!`"
+    },
+    {
+      "source_line": 1359,
+      "text": "// binding. Shift stays on letters, where it distinguishes case, and on named"
+    },
+    {
+      "source_line": 1360,
+      "text": "// keys such as `tab` and `enter`."
+    },
+    {
+      "source_line": 1374,
+      "text": "/// Whether a keystroke with these modifiers produces text to insert."
+    },
+    {
+      "source_line": 1375,
+      "text": "///"
+    },
+    {
+      "source_line": 1376,
+      "text": "/// On macOS, Option participates in text entry (e.g. option-n composes \"~\""
+    },
+    {
+      "source_line": 1377,
+      "text": "/// or accented characters), so only Command and Control disqualify. Elsewhere,"
+    },
+    {
+      "source_line": 1378,
+      "text": "/// plain Alt is a shortcut modifier, but AltGr is reported by browsers as"
+    },
+    {
+      "source_line": 1379,
+      "text": "/// control+alt and `event.key()` then carries the composed character."
+    },
+    {
+      "source_line": 1393,
+      "text": "// AltGr arrives as control+alt with the composed character in"
+    },
+    {
+      "source_line": 1394,
+      "text": "// `event.key()`; bare Command/Control combinations are not text."
+    },
+    {
+      "source_line": 1421,
+      "text": "/// How far ahead of the raw pointer position predictions may reach."
+    },
+    {
+      "source_line": 1422,
+      "text": "///"
+    },
+    {
+      "source_line": 1423,
+      "text": "/// Browsers predict much further (Chrome offers samples out to 25ms), but"
+    },
+    {
+      "source_line": 1424,
+      "text": "/// prediction error grows with the horizon and surfaces as jitter: the"
+    },
+    {
+      "source_line": 1425,
+      "text": "/// emitted pan deltas gain a term proportional to lead x change in velocity,"
+    },
+    {
+      "source_line": 1426,
+      "text": "/// which at long leads visibly reverses direction mid-drag. Measurements"
+    },
+    {
+      "source_line": 1427,
+      "text": "/// show leads up to ~10ms track at or below the raw stream's frame-to-frame"
+    },
+    {
+      "source_line": 1428,
+      "text": "/// variation; AOSP similarly caps touch resampling extrapolation at 8ms"
+    },
+    {
+      "source_line": 1429,
+      "text": "/// (`RESAMPLE_MAX_PREDICTION` in `InputTransport.cpp`)."
+    },
+    {
+      "source_line": 1432,
+      "text": "/// The predicted pointer position closest to [`MAX_PREDICTION_LEAD_MS`]"
+    },
+    {
+      "source_line": 1433,
+      "text": "/// ahead of `event`, from `getPredictedEvents()`, or `None` when the browser"
+    },
+    {
+      "source_line": 1434,
+      "text": "/// offers no prediction (Safari lacks the method, Firefox returns an empty"
+    },
+    {
+      "source_line": 1435,
+      "text": "/// array). A prediction further out than the cap is linearly scaled back to"
+    },
+    {
+      "source_line": 1436,
+      "text": "/// it."
+    },
+    {
+      "source_line": 1437,
+      "text": "///"
+    },
+    {
+      "source_line": 1438,
+      "text": "/// Accessed through `Reflect` because calling a missing method through the"
+    },
+    {
+      "source_line": 1439,
+      "text": "/// web-sys binding would throw, and predicted events' `offsetX`/`offsetY`"
+    },
+    {
+      "source_line": 1440,
+      "text": "/// are unreliable across browsers (their target may be detached), so the"
+    },
+    {
+      "source_line": 1441,
+      "text": "/// position is derived from the client-coordinate delta against the parent"
+    },
+    {
+      "source_line": 1442,
+      "text": "/// event, anchored to the parent's element-relative `position`."
+    },
+    {
+      "source_line": 1479,
+      "text": "// offset_x/offset_y give position relative to the target element's padding edge"
+    }
+  ],
+  "ownership": "EventListenerHandle is a unique Drop owner; it unregisters its DOM callback before releasing the shared native window. Window uses real Arc clones to model Rust Rc. Image blob files and pending PasteWork own their handles across deferred reads. Events, live snapshots and input handlers are borrowed synchronously.",
+  "adapters": [
+    "NativeWindow registers/removes DOM listeners and releases window handles.",
+    "Services is the typed boundary to live DOM/IME queries, synchronous GPUI input dispatch and individual mirror/native actions.",
+    "PasteWork is an owned deferred continuation; the executor must queue and consume it once.",
+    "Sibling visibility/appearance/fullscreen registration are represented by explicit registration hooks."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_version": "V 0.5.3 9631b42",
+    "compiler_revision": "9631b42b5dff41be739e6666d33bdee515bc45b1",
+    "production_build": "-ownership -gc none -no-skip-unused",
+    "behavior_groups": 11,
+    "negative_ownership_fixtures": 1,
+    "positive_ownership_fixtures": 1
+  }
+}

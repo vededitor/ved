@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import ratepredictionmodal as rate
+import sync.arc
+fn take(snapshot arc.Arc[rate.Snapshot]) {assert snapshot.get().text == 'source'}
+fn main() {
+	snapshot := rate.snapshot('source'.to_owned(), none)
+	take(snapshot)
+	println(snapshot.get().text)
+}

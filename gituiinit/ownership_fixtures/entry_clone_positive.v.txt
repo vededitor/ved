@@ -1,0 +1,12 @@
+module main
+import gituiinit
+fn consume(entry gituiinit.GitStatusEntry) { assert entry.repo_path == 'file.v' }
+fn main() {
+	entry := gituiinit.GitStatusEntry{repo_path: 'file.v'.to_owned()}
+	consume(entry.clone())
+	assert entry.repo_path == 'file.v'
+	owner := gituiinit.resource(7)
+	other := owner.clone()
+	assert other.get().id == 7
+	assert owner.strong_count() == 2
+}

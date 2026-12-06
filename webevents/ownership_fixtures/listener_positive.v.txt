@@ -1,0 +1,6 @@
+module main
+import webevents
+fn add(_ u64,_ u64,_ string,_ bool)u64{return 1}
+fn remove(_ u64,_ u64,_ string,_ u64){}
+fn release(_ u64){}
+fn main(){window:=webevents.new_window(webevents.NativeWindow{id:1,add_listener:add,remove_listener:remove,release:release},webevents.Snapshot{},false);other:=window.clone();listener:=other.register_wheel();assert listener.non_passive;assert window.owner.strong_count()==3}

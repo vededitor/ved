@@ -1,0 +1,16 @@
+module main
+import ratepredictionmodal as rate
+import sync.arc
+fn take(snapshot arc.Arc[rate.Snapshot]) {assert snapshot.get().text == 'source'}
+fn main() {
+	snapshot := rate.snapshot('source'.to_owned(), none)
+	take(snapshot.clone())
+	assert snapshot.get().text == 'source'
+	assert snapshot.strong_count() == 1
+	weak := expired_weak()
+	assert weak.upgrade() == none
+}
+fn expired_weak() arc.Weak[rate.Snapshot] {
+	owner := rate.snapshot('temporary'.to_owned(), none)
+	return owner.downgrade()
+}

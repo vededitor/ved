@@ -1,0 +1,20 @@
+// expect-error: use of moved value
+module main
+
+import lsplogview
+import lsplogstore
+
+fn release(_ u64) {}
+fn consume(_ lsplogview.OpenRequest) {}
+
+fn main() {
+	store := lsplogstore.new_entity(1, release)
+	workspace := lsplogstore.new_entity(2, release)
+	request := lsplogview.OpenRequest{
+		bridge: lsplogview.new_bridge(lsplogview.PlaceholderHost{})
+		log_store: store.downgrade()
+		workspace: workspace.downgrade()
+	}
+	consume(request)
+	request.run()
+}

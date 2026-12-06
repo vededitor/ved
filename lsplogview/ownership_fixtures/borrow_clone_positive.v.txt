@@ -1,0 +1,24 @@
+module main
+
+import lsplogview
+import lsplogstore
+import sync.arc
+
+fn release(_ u64) {}
+
+fn main() {
+	lines := [lsplogstore.LogMessage{message: 'retained'.to_owned(), typ: .info}]
+	assert lsplogview.log_contents(&lines, .info) == 'retained\n'
+	assert lsplogview.log_contents(&lines, .warning) == ''
+	assert lines[0].message == 'retained'
+	project := lsplogstore.new_entity(1, release)
+	row := lsplogview.LogMenuItem{
+		key_value: lsplogstore.new_key(lsplogstore.LanguageServerKind{tag: .local, owner: project.downgrade()}, 7)
+		server_name: 'language-server'.to_owned()
+	}
+	key := row.key()
+	assert key.server_id == 7 && row.server_name == 'language-server'
+	query := arc.new(lsplogview.SearchQuery{text: 'find'.to_owned()})
+	copy := query.clone()
+	assert arc.ptr_eq(&query, &copy) && query.strong_count() == 2
+}

@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import debuggerbreakpointlist as bp
+fn take(value bp.SourceBreakpoint) {assert value.row == 3}
+fn main() {
+	value := bp.SourceBreakpoint{path: bp.path('a.v'), row: 3}
+	take(value)
+	println(value.path.get().value)
+}

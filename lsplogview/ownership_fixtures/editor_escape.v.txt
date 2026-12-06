@@ -1,0 +1,16 @@
+// expect-error: cannot return a reference to local storage
+module main
+
+import lsplogview
+import lsplogstore
+
+fn release(_ u64) {}
+
+fn escaped_editor() &lsplogstore.Entity {
+	view := lsplogview.new_view(lsplogview.new_bridge(lsplogview.PlaceholderHost{}),
+		lsplogstore.new_entity(1, release), lsplogstore.new_entity(2, release),
+		lsplogstore.new_entity(3, release))
+	return view.editor_owner()
+}
+
+fn main() { println(escaped_editor().id()) }
