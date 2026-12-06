@@ -1,0 +1,19 @@
+module main
+import cppconfig
+fn file(path &string) ?cppconfig.GrammarFile {
+	assert *path == 'cpp/semantic_token_rules.json'
+	return cppconfig.GrammarFile{data: '[]'.bytes()}
+}
+fn parse(text &string) !cppconfig.SemanticTokenRules {
+	assert *text == '[]'
+	return cppconfig.SemanticTokenRules{rules: [cppconfig.SemanticTokenRule{style: ['type'.to_owned()]}]}
+}
+fn size(value &cppconfig.SemanticTokenRules) int { return value.rules.len }
+fn main() {
+	host := cppconfig.Host{get_file: file, parse_json_with_comments: parse}
+	rules := cppconfig.semantic_token_rules(&host)
+	assert size(&rules) == 1
+	copy := rules.clone()
+	assert rules.rules[0].style == ['type']
+	assert copy.rules[0].style == ['type']
+}

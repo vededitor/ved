@@ -1,0 +1,8 @@
+module main
+import cppconfig
+fn consume(value cppconfig.SemanticTokenRules) { assert value.rules.len == 0 }
+fn main() {
+	rules := cppconfig.SemanticTokenRules{}
+	consume(rules)
+	println(rules.rules.len) // expected: use of moved value: `rules`
+}

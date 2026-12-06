@@ -1,0 +1,9 @@
+module main
+import cppconfig
+fn consume(value cppconfig.SemanticTokenRules) { assert value.rules.len == 0 }
+fn main() {
+	rules := cppconfig.SemanticTokenRules{}
+	borrow := &rules
+	consume(rules) // expected: cannot move `rules` because it is borrowed
+	println(borrow.rules.len)
+}
