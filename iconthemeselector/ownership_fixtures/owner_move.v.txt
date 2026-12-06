@@ -1,0 +1,9 @@
+module main
+import iconthemeselector
+fn release(_ u64) {}
+fn consume(owner iconthemeselector.Resource) { assert owner.id() == 41 }
+fn main() {
+    owner := iconthemeselector.resource(41, release)
+    consume(owner)
+    println(owner.id()) // expected: use of moved value
+}

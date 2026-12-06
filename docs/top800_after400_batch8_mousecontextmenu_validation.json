@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 325230c",
+    "launcher_version": "V 0.5.3 325230c",
+    "revision": "325230cf47b32d3c5f76c079227d0c9e88d5dbc5",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "325230c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d",
+    "ownership_executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch8.py": "74105ea07f048445d7e57304ba5723ebcfab7e42f47fa4e61bd8b1ca083da24d",
+    "scripts/audit_top800_after400_batch8.py": "1d0b2d1051a32888930b39cf6606c04122ce4aa6421f0399d177a189f7300d65",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/mousecontextmenu_translation.json": "7aa42ede80dffbb0298b68d1f1c9d79bd30d9fdebb86cd1bcc78de186d06f3ae"
+  },
+  "source_audit": {
+    "rank": 717,
+    "module": "mousecontextmenu",
+    "source_path": "crates/editor/src/mouse_context_menu.rs",
+    "source_blob": "fbd7e5e02ecb62e2291357b02f99a6ac490575fa",
+    "production_functions": 5,
+    "production_comment_tokens": 13,
+    "passed": true
+  },
+  "module": {
+    "rank": 717,
+    "module": "mousecontextmenu",
+    "source_path": "crates/editor/src/mouse_context_menu.rs",
+    "source_blob": "fbd7e5e02ecb62e2291357b02f99a6ac490575fa",
+    "production_functions": 5,
+    "production_comment_tokens": 13,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "mousecontextmenu/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "mousecontextmenu/ownership_fixtures/owner_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch8/mousecontextmenu/mousecontextmenu_owner_move.v:8:13: error: use of moved value: `owner`; move occurs because `owner` has type `mousecontextmenu.Resource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "mousecontextmenu/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "mousecontextmenu/behavior_test.v": "4f92313ff11e5ea75ff899fadd9802476324321601645e375a5182cb6e6c7957",
+    "mousecontextmenu/menu.v": "9f7b821770749ae21d2abdbaacaa185f5372f95ebefa9750c97787d722471e3f",
+    "mousecontextmenu/ownership_fixtures/owner_move.v.txt": "00983f8d49635ee7bcb94b75e077811a96b8e449aa43fbd5aba23dcfa8e4b73d",
+    "mousecontextmenu/ownership_fixtures/positive.v.txt": "0c1e81155f51ceb6bc5ff3f4a0f14a114b14ea7026ddf6d39945d308aa417704"
+  }
+}

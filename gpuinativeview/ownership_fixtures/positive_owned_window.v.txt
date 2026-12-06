@@ -1,0 +1,10 @@
+module main
+import gpuinativeview
+fn into_id(window gpuinativeview.Window) u64 { return window.handle }
+fn main() {
+    window := gpuinativeview.Window{handle: 17}
+    assert into_id(window) == 17
+    mut platform := gpuinativeview.MissingPlatform{}
+    mut other := gpuinativeview.Window{handle: 19}
+    if _ := gpuinativeview.new(voidptr(1), mut other, mut platform) { assert false } else { assert err.msg().contains('cannot show native views') }
+}

@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 325230c",
+    "launcher_version": "V 0.5.3 325230c",
+    "revision": "325230cf47b32d3c5f76c079227d0c9e88d5dbc5",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "325230c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d",
+    "ownership_executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch8.py": "74105ea07f048445d7e57304ba5723ebcfab7e42f47fa4e61bd8b1ca083da24d",
+    "scripts/audit_top800_after400_batch8.py": "1d0b2d1051a32888930b39cf6606c04122ce4aa6421f0399d177a189f7300d65",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/apikeystate_translation.json": "872d45a6733196c411e5cf2a470e48c53129f4a496cd7f9598689b8e2b91be4d"
+  },
+  "source_audit": {
+    "rank": 677,
+    "module": "apikeystate",
+    "source_path": "crates/language_model/src/api_key.rs",
+    "source_blob": "a3ea730e32bd85192c741e0decef5758a41a90d6",
+    "production_functions": 18,
+    "production_comment_tokens": 22,
+    "passed": true
+  },
+  "module": {
+    "rank": 677,
+    "module": "apikeystate",
+    "source_path": "crates/language_model/src/api_key.rs",
+    "source_blob": "a3ea730e32bd85192c741e0decef5758a41a90d6",
+    "production_functions": 18,
+    "production_comment_tokens": 22,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "apikeystate/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "apikeystate/ownership_fixtures/borrow_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch8/apikeystate/apikeystate_borrow_escape.v:6:12: error: cannot return a reference to local storage `key`",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "apikeystate/ownership_fixtures/positive_clone.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "apikeystate/adapters.v": "1ea3bda65c68d04e6002b2045d1e9b0f5dfe9d57d1c595efca868608f74da74c",
+    "apikeystate/api_key.v": "88ddd29501bf7f6caacecf8de38fba7ac244a1018546874ae466b335e46ed9ac",
+    "apikeystate/behavior_test.v": "af2f625a1a56f28c3ef6d80d987645aa47fc10503cfb3391673ca12029ca0a6b",
+    "apikeystate/ownership_fixtures/borrow_escape.v.txt": "0da17ced07468297235f2d8c2ee4c9b7714f293915f01acb7a2350d5295a4d7d",
+    "apikeystate/ownership_fixtures/positive_clone.v.txt": "df4509287d5c011805f0a09f3addbc68e5a58418b68e37a834b0a121d418f396",
+    "apikeystate/source_comments.v": "345d1214cc66697b4809bc6c128e32dcd5b5eac885c521125c33975ca6a37eb7"
+  }
+}

@@ -1,0 +1,9 @@
+# Vim normal-mode marks
+
+The ten source functions are translated: mark creation and operator clearing, visual mark endpoints/reversal flags, buffer/path opening, local/operator/visual jumps, normalization of backtick to apostrophe, invalid/deletion-protected mark names, dynamic paragraph/sentence marks and linewise jump motion. Only adjacent duplicate anchor ranges are removed; path points remain undeduplicated as in the source. Source comments are retained in `source_comments.v`.
+
+`Host` supplies the missing editor, workspace, pane, global mark store and scheduling services through typed methods. The local code retains their ordering and option branches, including pane/index lookup before activation, navigation history, visible/focus flags, absent editors/workspaces and logged path-open errors. `DisplaySnapshot` supplies sibling buffer-coordinate and movement algorithms rather than substituting guessed text behavior. The asynchronous open operation is expressed as a completing adapter call; an embedding UI scheduler must await/resume that call before selection dispatch.
+
+Names, anchor vectors, point vectors and returned marks have owning V values. Mutable Vim and Host calls use explicit borrows; dynamic lookup names use `&string`. Rust's shared path/text values use actual `sync.arc.Arc[string]`, with clones only when a second owner is required. Selection coordinates, anchors and IDs remain copyable. Consuming mark and Arc inputs are not reused after transfer.
+
+Behavior tests cover aliases, visual endpoints, forbidden names, apostrophe deletion protection, linewise adjacent deduplication, operator/visual motions, buffer activation, path focus/selection/error handling, dynamic motion marks and missing-workspace behavior. Ownership probes cover consumed mark vectors and borrowed inspection of a genuinely shared path.

@@ -1,0 +1,9 @@
+module main
+import mousecontextmenu
+fn release(_ u64) {}
+fn consume(owner mousecontextmenu.Resource) { assert owner.id() == 41 }
+fn main() {
+    owner := mousecontextmenu.resource(41, release)
+    consume(owner.clone())
+    assert owner.id() == 41
+}

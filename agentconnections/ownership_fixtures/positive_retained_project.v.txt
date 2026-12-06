@@ -1,0 +1,9 @@
+module main
+import agentconnections
+import sync.arc
+fn release(_ u64) {}
+fn retain_project() arc.Arc[agentconnections.Project] {
+    store := agentconnections.new(arc.new(agentconnections.Project{id: 7, lease: agentconnections.NativeLease{id: 7, release: release}}), []agentconnections.NativeLease{})
+    return store.project()
+}
+fn main() { project := retain_project(); assert project.get().id == 7 }

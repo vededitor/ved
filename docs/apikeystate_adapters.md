@@ -1,0 +1,11 @@
+# Language-model API key state
+
+`apikeystate` translates environment precedence, URL-bound keychain credentials, cached misses/errors, explicit retries, shared completion, credentials-read gates, asynchronous mutations, and authentication-error conversion. API keys are actual `sync.arc.Arc[string]` owners. A named-lifetime borrowed key accessor remains tied to its owner. State lives in a shared owner; mutation tasks hold only a Weak target, so they cannot keep released UI state alive.
+
+`CredentialsHost` supplies nonblocking system-keychain operations and GPUI gate subscriptions. Every native read, mutation and gate subscription has an owned cancellation lease. Calls are serialized on the owning UI executor and must not reenter state while a poll is active. `CredentialsReadTask` checks the gate again after every wake before beginning a read; once a read starts, later gate changes do not interrupt it. Missing provider operations must return the explicit unavailable error or a host error, never an invented key.
+
+The state retains a load task independently of the completion returned to callers. Dropping a completion does not cancel loading; superseding a load or clearing state drops the real operation lease and resolves the old waiter. Keychain mutations log native failures, then update in-memory state as the source does, and ignore completed mutations for a different active URL. An environment key cannot be stored into the keychain through this API.
+
+The GPUI executor drives `ApiKeyState.poll`, `StoreTask.poll` and standalone authentication polls. The provider remains retained throughout each operation. Comments are retained inline and in the source archive. This module does not access the machine keychain by itself; its host boundary must be connected by the application.
+
+Completed authentication results expose the key through a borrowed `key()` accessor which clones the real Arc handle. The result owns its handle independently of each accessor result, so dropping either owner cannot invalidate the other. Optional owning state used by repeated polls is represented by a zero-or-one array, keeping inspection separate from consuming a value out of a mutable optional field.

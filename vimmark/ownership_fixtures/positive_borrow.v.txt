@@ -1,0 +1,12 @@
+module main
+import vimmark
+import sync.arc
+fn inspect(mark &vimmark.PathMark) int { return mark.points.len }
+fn main() {
+	path := arc.new('/file'.to_owned())
+	mark := vimmark.PathMark{path: path.clone(), points: [vimmark.Point{1, 2}]}
+	assert inspect(&mark) == 1
+	assert inspect(&mark) == 1
+	assert arc.ptr_eq(&path, &mark.path)
+	assert path.strong_count() == 2
+}

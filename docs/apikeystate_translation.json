@@ -1,0 +1,311 @@
+{
+  "module": "apikeystate",
+  "rank": 677,
+  "source_path": "crates/language_model/src/api_key.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a3ea730e32bd85192c741e0decef5758a41a90d6",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      379
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "set_credentials_read_gate",
+      "rust_owner": "free",
+      "source_line": 40,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "set_credentials_read_gate"
+      ]
+    },
+    {
+      "rust": "read_credentials",
+      "rust_owner": "free",
+      "source_line": 56,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "read_credentials"
+      ],
+      "additional_targets": [
+        {
+          "file": "apikeystate/api_key.v",
+          "symbols": [
+            "CredentialsReadTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ApiKeyState",
+      "source_line": 76,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "has_key",
+      "rust_owner": "impl ApiKeyState",
+      "source_line": 85,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "has_key"
+      ]
+    },
+    {
+      "rust": "env_var_name",
+      "rust_owner": "impl ApiKeyState",
+      "source_line": 89,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "env_var_name"
+      ]
+    },
+    {
+      "rust": "is_from_env_var",
+      "rust_owner": "impl ApiKeyState",
+      "source_line": 93,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "is_from_env_var"
+      ]
+    },
+    {
+      "rust": "key",
+      "rust_owner": "impl ApiKeyState",
+      "source_line": 103,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "ApiKeyState.key"
+      ]
+    },
+    {
+      "rust": "store",
+      "rust_owner": "impl ApiKeyState",
+      "source_line": 134,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "store"
+      ],
+      "additional_targets": [
+        {
+          "file": "apikeystate/api_key.v",
+          "symbols": [
+            "StoreTask.poll",
+            "StoreTask.finish"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "handle_url_change",
+      "rust_owner": "impl ApiKeyState",
+      "source_line": 182,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "handle_url_change"
+      ]
+    },
+    {
+      "rust": "load_cached",
+      "rust_owner": "impl ApiKeyState",
+      "source_line": 201,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "load_cached"
+      ]
+    },
+    {
+      "rust": "load_if_needed",
+      "rust_owner": "impl ApiKeyState",
+      "source_line": 217,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "load_if_needed"
+      ],
+      "additional_targets": [
+        {
+          "file": "apikeystate/api_key.v",
+          "symbols": [
+            "ApiKeyState.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "load",
+      "rust_owner": "impl ApiKeyState",
+      "source_line": 266,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "load"
+      ],
+      "additional_targets": [
+        {
+          "file": "apikeystate/api_key.v",
+          "symbols": [
+            "ApiKeyState.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "key",
+      "rust_owner": "impl ApiKey",
+      "source_line": 294,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "ApiKey.key"
+      ]
+    },
+    {
+      "rust": "from_env",
+      "rust_owner": "impl ApiKey",
+      "source_line": 298,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "from_env"
+      ]
+    },
+    {
+      "rust": "load_from_system_keychain",
+      "rust_owner": "impl ApiKey",
+      "source_line": 305,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "load_from_system_keychain"
+      ],
+      "additional_targets": [
+        {
+          "file": "apikeystate/api_key.v",
+          "symbols": [
+            "AuthenticationTask.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "load_from_system_keychain_impl",
+      "rust_owner": "impl ApiKey",
+      "source_line": 315,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "load_from_system_keychain_impl"
+      ]
+    },
+    {
+      "rust": "into_authenticate_result",
+      "rust_owner": "impl LoadStatus",
+      "source_line": 341,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "into_authenticate_result"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for ApiKeySource",
+      "source_line": 372,
+      "file": "apikeystate/api_key.v",
+      "symbols": [
+        "ApiKeySource.str"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 14,
+      "text": "/// Manages a single API key for a language model provider. API keys either come from environment"
+    },
+    {
+      "source_line": 15,
+      "text": "/// variables or the system keychain."
+    },
+    {
+      "source_line": 16,
+      "text": "///"
+    },
+    {
+      "source_line": 17,
+      "text": "/// Keys from the system keychain are associated with a provider URL, and this ensures that they are"
+    },
+    {
+      "source_line": 18,
+      "text": "/// only used with that URL."
+    },
+    {
+      "source_line": 103,
+      "text": "/// Get the stored API key, verifying that it is associated with the URL. Returns `None` if"
+    },
+    {
+      "source_line": 104,
+      "text": "/// there is no key or for URL mismatches, and the mismatch case is logged."
+    },
+    {
+      "source_line": 105,
+      "text": "///"
+    },
+    {
+      "source_line": 106,
+      "text": "/// To avoid URL mismatches, expects that `load_if_needed` or `handle_url_change` has been"
+    },
+    {
+      "source_line": 107,
+      "text": "/// called with this URL."
+    },
+    {
+      "source_line": 124,
+      "text": "// bug case because load_if_needed should be called whenever the url may have changed"
+    },
+    {
+      "source_line": 134,
+      "text": "/// Set or delete the API key in the system keychain."
+    },
+    {
+      "source_line": 182,
+      "text": "/// Reloads the API key if the current API key is associated with a different URL."
+    },
+    {
+      "source_line": 183,
+      "text": "///"
+    },
+    {
+      "source_line": 184,
+      "text": "/// Note that it is not efficient to use this or `load_if_needed` with multiple URLs"
+    },
+    {
+      "source_line": 185,
+      "text": "/// interchangeably - URL change should correspond to some user initiated change."
+    },
+    {
+      "source_line": 195,
+      "text": "// loading will continue even though this result task is dropped"
+    },
+    {
+      "source_line": 217,
+      "text": "/// If needed, loads the API key associated with the given URL from the system keychain. When a"
+    },
+    {
+      "source_line": 218,
+      "text": "/// non-empty environment variable is provided, it will be used instead. If called when an API"
+    },
+    {
+      "source_line": 219,
+      "text": "/// key was already loaded for a different URL, that key will be cleared before loading."
+    },
+    {
+      "source_line": 220,
+      "text": "///"
+    },
+    {
+      "source_line": 221,
+      "text": "/// Dropping the returned Task does not cancel key loading."
+    }
+  ],
+  "comment_archive": "apikeystate/source_comments.v",
+  "status": "implemented_pending_validation"
+}

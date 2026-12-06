@@ -1,0 +1,10 @@
+module main
+import agentconnections
+import sync.arc
+fn release(_ u64) {}
+fn consume(store agentconnections.AgentConnectionStore) {}
+fn main() {
+    store := agentconnections.new(arc.new(agentconnections.Project{id: 1, lease: agentconnections.NativeLease{id: 1, release: release}}), []agentconnections.NativeLease{})
+    consume(store)
+    _ = store.project() // expected: use of moved value
+}

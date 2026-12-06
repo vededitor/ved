@@ -1,0 +1,8 @@
+module main
+import apikeystate
+fn leak() &string {
+    text := 'secret'.to_owned()
+    key := apikeystate.from_env('KEY', &text)
+    return key.key() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak()) }

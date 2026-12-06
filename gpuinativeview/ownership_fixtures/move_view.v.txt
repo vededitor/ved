@@ -1,0 +1,6 @@
+// fixture-context: module
+module gpuinativeview
+fn rejected_move(view NativeView) {
+    _ = into_element(view)
+    _ = view.clone() // expected: use of moved value
+}

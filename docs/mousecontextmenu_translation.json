@@ -1,0 +1,114 @@
+{
+  "module": "mousecontextmenu",
+  "rank": 717,
+  "source_path": "crates/editor/src/mouse_context_menu.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "fbd7e5e02ecb62e2291357b02f99a6ac490575fa",
+  "production_ranges": [
+    [
+      1,
+      362
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Debug for MouseContextMenu",
+      "source_line": 41,
+      "file": "mousecontextmenu/menu.v",
+      "symbols": [
+        "MouseContextMenu.str"
+      ]
+    },
+    {
+      "rust": "pinned_to_editor",
+      "rust_owner": "impl MouseContextMenu",
+      "source_line": 50,
+      "file": "mousecontextmenu/menu.v",
+      "symbols": [
+        "pinned_to_editor"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl MouseContextMenu",
+      "source_line": 78,
+      "file": "mousecontextmenu/menu.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "display_ranges",
+      "rust_owner": "free",
+      "source_line": 146,
+      "file": "mousecontextmenu/menu.v",
+      "symbols": [
+        "display_ranges"
+      ]
+    },
+    {
+      "rust": "deploy_context_menu",
+      "rust_owner": "free",
+      "source_line": 158,
+      "file": "mousecontextmenu/menu.v",
+      "symbols": [
+        "deploy_context_menu"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 22,
+      "text": "/// When the editor is scrolled, the context menu stays on the exact"
+    },
+    {
+      "source_line": 23,
+      "text": "/// same position on the screen, never disappearing."
+    },
+    {
+      "source_line": 25,
+      "text": "/// When the editor is scrolled, the context menu follows the position it is associated with."
+    },
+    {
+      "source_line": 26,
+      "text": "/// Disappears when the position is no longer visible."
+    },
+    {
+      "source_line": 87,
+      "text": "// Since `ContextMenu` is rendered in a deferred fashion its focus"
+    },
+    {
+      "source_line": 88,
+      "text": "// handle is not linked to the Editor's until after the deferred draw"
+    },
+    {
+      "source_line": 89,
+      "text": "// callback runs."
+    },
+    {
+      "source_line": 90,
+      "text": "// We need to wait for that to happen before focusing it, so that"
+    },
+    {
+      "source_line": 91,
+      "text": "// calling `contains_focused` on the editor's focus handle returns"
+    },
+    {
+      "source_line": 92,
+      "text": "// `true` when the `ContextMenu` is focused."
+    },
+    {
+      "source_line": 179,
+      "text": "// Don't show context menu for inline editors (only applies to default menu)"
+    },
+    {
+      "source_line": 184,
+      "text": "// Don't show the context menu if there isn't a project associated with this editor"
+    },
+    {
+      "source_line": 194,
+      "text": "// Move the cursor to the clicked location so that dispatched actions make sense"
+    }
+  ]
+}

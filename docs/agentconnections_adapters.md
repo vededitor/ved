@@ -1,0 +1,9 @@
+# Agent connection store
+
+`agentconnections` translates connection caching, shared connection receipts, restart deduplication, active-ACP selection, version/loading event forwarding, external-agent removal and owner shutdown. Connections, projects, servers, entries and completion state use actual `sync.arc` owners. Old view/receipt owners retain replaced connections; the store tracks their real weak references so shutdown reaches them as well.
+
+`ConnectionHost` provides nonblocking native connect and watch-channel polling. `NativeLease` cancels/releases the associated host resource on final owned destruction. `Project`, `Server` and `Connection` carry retained native leases and typed callbacks for operations defined by other modules. `MissingConnectionHost` reports an unavailable error. Callbacks are expected to execute on the GPUI executor; mutable receipt/event state is mutex-protected.
+
+The source's three detached workers are represented by `AgentConnectionStore.poll`: completion and shutdown selection, first nonempty version notification, and all loading-status updates. Entry updates compare actual Arc identity with the current cache entry, preventing stale tasks from replacing newer entries. A returned receipt is independently retained and resolves even if a view/cache entry is gone. Store teardown closes the shutdown flag and invokes shutdown for surviving native connections.
+
+The native host is responsible for registering the project-store and application-quit subscriptions passed to `new`; their leases remain owned by the store. Applications call `shutdown_connections` on their quit event. Accessors returning source borrowed entities return retained owners in V, making their lifetime independent of cache replacement. Production comments are preserved in `source_comments.v`.

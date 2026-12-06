@@ -1,0 +1,576 @@
+{
+  "module": "gpuinativeview",
+  "rank": 417,
+  "source_path": "crates/gpui/src/window/native_view.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "06287b497b994a63b62b305528381a3e1e092727",
+  "source_license": "Apache-2.0",
+  "production_ranges": [
+    [
+      1,
+      396
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl NativeView",
+      "source_line": 84,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "set_background",
+      "rust_owner": "impl NativeView",
+      "source_line": 123,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "set_background"
+      ]
+    },
+    {
+      "rust": "reserve_action",
+      "rust_owner": "impl NativeView",
+      "source_line": 142,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "reserve_action"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for NativeView",
+      "source_line": 157,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "focus_handle"
+      ]
+    },
+    {
+      "rust": "into_element",
+      "rust_owner": "impl IntoElement for NativeView",
+      "source_line": 165,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "into_element"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl Element for NativeViewElement",
+      "source_line": 180,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "id"
+      ]
+    },
+    {
+      "rust": "source_location",
+      "rust_owner": "impl Element for NativeViewElement",
+      "source_line": 184,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "source_location"
+      ]
+    },
+    {
+      "rust": "request_layout",
+      "rust_owner": "impl Element for NativeViewElement",
+      "source_line": 188,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "request_layout"
+      ]
+    },
+    {
+      "rust": "prepaint",
+      "rust_owner": "impl Element for NativeViewElement",
+      "source_line": 201,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "prepaint"
+      ]
+    },
+    {
+      "rust": "paint",
+      "rust_owner": "impl Element for NativeViewElement",
+      "source_line": 240,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "paint"
+      ]
+    },
+    {
+      "rust": "sync_native_view_focus",
+      "rust_owner": "impl Window",
+      "source_line": 268,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "sync_native_view_focus"
+      ]
+    },
+    {
+      "rust": "end_composition_before_focusing_native_view",
+      "rust_owner": "impl Window",
+      "source_line": 280,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "end_composition_before_focusing_native_view"
+      ]
+    },
+    {
+      "rust": "native_view_for_focus",
+      "rust_owner": "impl Window",
+      "source_line": 303,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "native_view_for_focus"
+      ]
+    },
+    {
+      "rust": "hit_test_native_view",
+      "rust_owner": "impl Window",
+      "source_line": 311,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "hit_test_native_view"
+      ]
+    },
+    {
+      "rust": "dispatch_key_down_before_native_view",
+      "rust_owner": "impl Window",
+      "source_line": 324,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "dispatch_key_down_before_native_view"
+      ]
+    },
+    {
+      "rust": "focus_native_view",
+      "rust_owner": "impl Window",
+      "source_line": 384,
+      "file": "gpuinativeview/native_view.v",
+      "symbols": [
+        "focus_native_view"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 18,
+      "text": "/// Identifies a [`NativeView`] within its window."
+    },
+    {
+      "source_line": 24,
+      "text": "/// Makes an ID for a test that needs one without a window to attach a view to."
+    },
+    {
+      "source_line": 30,
+      "text": "/// A view owned by the platform's UI toolkit, shown inside a GPUI window."
+    },
+    {
+      "source_line": 31,
+      "text": "///"
+    },
+    {
+      "source_line": 32,
+      "text": "/// Only macOS shows native views so far, where the view is an `NSView`."
+    },
+    {
+      "source_line": 33,
+      "text": "/// [`NativeView::new`] fails on every other platform."
+    },
+    {
+      "source_line": 34,
+      "text": "///"
+    },
+    {
+      "source_line": 35,
+      "text": "/// The view is composited beneath the window's GPUI content and shows through"
+    },
+    {
+      "source_line": 36,
+      "text": "/// wherever this handle is used as an element, so elements painted after it"
+    },
+    {
+      "source_line": 37,
+      "text": "/// cover it like they would cover any other element. The view is treated as"
+    },
+    {
+      "source_line": 38,
+      "text": "/// opaque, and is not affected by element opacity or transformations."
+    },
+    {
+      "source_line": 39,
+      "text": "///"
+    },
+    {
+      "source_line": 40,
+      "text": "/// Mouse input over the view goes to the view, and to nothing behind it,"
+    },
+    {
+      "source_line": 41,
+      "text": "/// wherever no element painted after the view takes mouse input. An element"
+    },
+    {
+      "source_line": 42,
+      "text": "/// that is only drawn over the view covers it without taking its mouse input. The window's own content is still told of a mouse press"
+    },
+    {
+      "source_line": 43,
+      "text": "/// there, as a press outside every element. An element behind the view hears"
+    },
+    {
+      "source_line": 44,
+      "text": "/// no mouse moves while the pointer is over it, so follow a drag that can cross"
+    },
+    {
+      "source_line": 45,
+      "text": "/// the view with `on_drag_move`, or with an element in front of the view."
+    },
+    {
+      "source_line": 46,
+      "text": "///"
+    },
+    {
+      "source_line": 47,
+      "text": "/// The view takes keyboard input directly from the platform while its"
+    },
+    {
+      "source_line": 48,
+      "text": "/// [`FocusHandle`] is focused, which a click on the view does, as can an"
+    },
+    {
+      "source_line": 49,
+      "text": "/// assistive technology such as VoiceOver moving its cursor into the view."
+    },
+    {
+      "source_line": 50,
+      "text": "/// A key the view doesn't use is then dispatched from the view's element like"
+    },
+    {
+      "source_line": 51,
+      "text": "/// any other key press, so key bindings apply to what the view leaves."
+    },
+    {
+      "source_line": 52,
+      "text": "///"
+    },
+    {
+      "source_line": 53,
+      "text": "/// Two kinds of key reach key bindings before the view. Bindings for actions"
+    },
+    {
+      "source_line": 54,
+      "text": "/// passed to [`reserve_action`](Self::reserve_action) apply first, and their"
+    },
+    {
+      "source_line": 55,
+      "text": "/// keys never reach the view. A key held with Command or Control is offered to"
+    },
+    {
+      "source_line": 56,
+      "text": "/// the view as a key equivalent, which is how a web view takes it; a view that"
+    },
+    {
+      "source_line": 57,
+      "text": "/// only takes such keys as ordinary key presses, as AppKit's text views do,"
+    },
+    {
+      "source_line": 58,
+      "text": "/// gets one after key bindings have had it."
+    },
+    {
+      "source_line": 59,
+      "text": "///"
+    },
+    {
+      "source_line": 60,
+      "text": "/// The view may take a moment to leave a key, so the keys of any other"
+    },
+    {
+      "source_line": 61,
+      "text": "/// multi-key binding can reach the view when they are typed quickly."
+    },
+    {
+      "source_line": 62,
+      "text": "///"
+    },
+    {
+      "source_line": 63,
+      "text": "/// The view stays attached to the window it was created in, hidden when it"
+    },
+    {
+      "source_line": 64,
+      "text": "/// isn't painted, until the last clone of this handle is dropped. Painted more"
+    },
+    {
+      "source_line": 65,
+      "text": "/// than once in a frame, it shows only where it was painted first. It shows"
+    },
+    {
+      "source_line": 66,
+      "text": "/// nothing as an element of any other window, so showing the same platform"
+    },
+    {
+      "source_line": 67,
+      "text": "/// view in another window takes dropping this handle and creating one there."
+    },
+    {
+      "source_line": 76,
+      "text": "/// The hitbox of the occurrence that shows the view, which is the one"
+    },
+    {
+      "source_line": 77,
+      "text": "/// painted first in a frame that paints the view more than once."
+    },
+    {
+      "source_line": 84,
+      "text": "/// Attaches a platform view to the window."
+    },
+    {
+      "source_line": 85,
+      "text": "///"
+    },
+    {
+      "source_line": 86,
+      "text": "/// # Errors"
+    },
+    {
+      "source_line": 87,
+      "text": "///"
+    },
+    {
+      "source_line": 88,
+      "text": "/// Fails on platforms that cannot composite native views, which is every"
+    },
+    {
+      "source_line": 89,
+      "text": "/// platform but macOS for now."
+    },
+    {
+      "source_line": 90,
+      "text": "///"
+    },
+    {
+      "source_line": 91,
+      "text": "/// # Safety"
+    },
+    {
+      "source_line": 92,
+      "text": "///"
+    },
+    {
+      "source_line": 93,
+      "text": "/// `view` must point to a live view of the kind the window's platform"
+    },
+    {
+      "source_line": 94,
+      "text": "/// embeds, which is an `NSView` on macOS, and that view must not be in"
+    },
+    {
+      "source_line": 95,
+      "text": "/// another view hierarchy."
+    },
+    {
+      "source_line": 96,
+      "text": "///"
+    },
+    {
+      "source_line": 97,
+      "text": "/// GPUI retains the view and puts it inside a view of its own, until the"
+    },
+    {
+      "source_line": 98,
+      "text": "/// last clone of the returned handle is dropped. Until then GPUI decides the"
+    },
+    {
+      "source_line": 99,
+      "text": "/// view's frame, whether it is hidden, and its order among the window's other"
+    },
+    {
+      "source_line": 100,
+      "text": "/// views, so the caller must leave those alone and must not move the view to"
+    },
+    {
+      "source_line": 101,
+      "text": "/// another superview."
+    },
+    {
+      "source_line": 104,
+      "text": "// SAFETY: The caller upholds the platform's requirements for `view`."
+    },
+    {
+      "source_line": 123,
+      "text": "/// Sets the color shown where the view has not caught up with its element."
+    },
+    {
+      "source_line": 124,
+      "text": "///"
+    },
+    {
+      "source_line": 125,
+      "text": "/// The platform moves the view through its own compositor, so for a frame"
+    },
+    {
+      "source_line": 126,
+      "text": "/// or two after its element moves or resizes, part of the element can be"
+    },
+    {
+      "source_line": 127,
+      "text": "/// uncovered. A color close to the view's own background hides that. A"
+    },
+    {
+      "source_line": 128,
+      "text": "/// window showing several native views uses the color of the one painted"
+    },
+    {
+      "source_line": 129,
+      "text": "/// last."
+    },
+    {
+      "source_line": 135,
+      "text": "// The color is part of what the element paints."
+    },
+    {
+      "source_line": 142,
+      "text": "/// Makes key bindings for `A` apply before the view sees the key."
+    },
+    {
+      "source_line": 143,
+      "text": "///"
+    },
+    {
+      "source_line": 144,
+      "text": "/// The view otherwise sees every key first and can keep any of them, so"
+    },
+    {
+      "source_line": 145,
+      "text": "/// this is for the few bindings that must work whatever the view shows."
+    },
+    {
+      "source_line": 146,
+      "text": "/// The view never sees a key that such a binding starts with, even when the"
+    },
+    {
+      "source_line": 147,
+      "text": "/// rest of the binding's keys don't follow."
+    },
+    {
+      "source_line": 177,
+      "text": "/// `None` in a window other than the one the view is attached to."
+    },
+    {
+      "source_line": 214,
+      "text": "// The view is only where it is painted first, so a later occurrence"
+    },
+    {
+      "source_line": 215,
+      "text": "// must not keep mouse input from what is behind it. It still has a"
+    },
+    {
+      "source_line": 216,
+      "text": "// hitbox, which becomes the view's if a frame reuses this occurrence"
+    },
+    {
+      "source_line": 217,
+      "text": "// after the first one has gone. An occurrence that is clipped away"
+    },
+    {
+      "source_line": 218,
+      "text": "// paints nothing, and doesn't count as the first."
+    },
+    {
+      "source_line": 268,
+      "text": "/// Tells the platform which native view, if any, the focused handle belongs to."
+    },
+    {
+      "source_line": 280,
+      "text": "/// Ends an unfinished composition in the window's own content when keyboard"
+    },
+    {
+      "source_line": 281,
+      "text": "/// input is about to move to a native view."
+    },
+    {
+      "source_line": 282,
+      "text": "///"
+    },
+    {
+      "source_line": 283,
+      "text": "/// The platform also asks for this as its own view loses keyboard input, but"
+    },
+    {
+      "source_line": 284,
+      "text": "/// that request needs the app, which is already borrowed when focus is moved"
+    },
+    {
+      "source_line": 285,
+      "text": "/// from inside an update. The entity being updated may also be the one that"
+    },
+    {
+      "source_line": 286,
+      "text": "/// holds the composition, so this waits for the update to end."
+    },
+    {
+      "source_line": 311,
+      "text": "/// The native view that a mouse event at this position reaches, if no"
+    },
+    {
+      "source_line": 312,
+      "text": "/// GPUI hitbox is above it there."
+    },
+    {
+      "source_line": 324,
+      "text": "/// Dispatches a key press that the focused native view has not seen yet, if"
+    },
+    {
+      "source_line": 325,
+      "text": "/// it continues a pending binding or is bound to an action the view reserved."
+    },
+    {
+      "source_line": 359,
+      "text": "// The first key of a longer binding is reserved too, or the view"
+    },
+    {
+      "source_line": 360,
+      "text": "// could keep that key and the binding would never begin."
+    },
+    {
+      "source_line": 368,
+      "text": "// The pending binding ends here, as it would in the window's own"
+    },
+    {
+      "source_line": 369,
+      "text": "// content. Left pending, it would be completed by a later key even"
+    },
+    {
+      "source_line": 370,
+      "text": "// after the view had used this one."
+    },
+    {
+      "source_line": 374,
+      "text": "// The key is left for the view like any other. Dispatching it here"
+    },
+    {
+      "source_line": 375,
+      "text": "// as well would dispatch it twice when the view then leaves it."
+    },
+    {
+      "source_line": 378,
+      "text": "// The key is GPUI's whether or not anything acts on it. Leaving it to"
+    },
+    {
+      "source_line": 379,
+      "text": "// the view as well would have it dispatched again when the view left it."
+    },
+    {
+      "source_line": 384,
+      "text": "/// Focuses the handle of a native view that the platform gave keyboard input to."
+    }
+  ],
+  "comment_archive": "gpuinativeview/source_comments.v",
+  "status": "implemented_pending_validation"
+}

@@ -1,0 +1,8 @@
+module main
+import vimmark
+fn consume(mark vimmark.LocalMark) int { return mark.anchors.len }
+fn main() {
+	mark := vimmark.LocalMark{anchors: [vimmark.Anchor{7}]}
+	assert consume(mark) == 1
+	println(mark.anchors.len) // expected: use of moved value
+}

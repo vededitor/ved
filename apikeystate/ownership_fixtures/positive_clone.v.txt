@@ -1,0 +1,10 @@
+module main
+import apikeystate
+fn main() {
+    text := 'secret'.to_owned()
+    key := apikeystate.from_env('KEY', &text)
+    other := key.clone()
+    assert *key.key() == 'secret'
+    assert *other.key() == 'secret'
+    assert text == 'secret'
+}
