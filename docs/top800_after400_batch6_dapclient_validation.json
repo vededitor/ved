@@ -1,0 +1,156 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/dapclient_translation.json": "fc84135620d5ace13ac58985ae27e6fbe21b44966a82f118e100d816cca0c45e"
+  },
+  "source_audit": {
+    "rank": 686,
+    "module": "dapclient",
+    "source_path": "crates/dap/src/client.rs",
+    "source_blob": "c8e88968c6063679178523a4dc11ca673ea9d746",
+    "production_functions": 14,
+    "production_comment_tokens": 6,
+    "passed": true
+  },
+  "module": {
+    "rank": 686,
+    "module": "dapclient",
+    "source_path": "crates/dap/src/client.rs",
+    "source_blob": "c8e88968c6063679178523a4dc11ca673ea9d746",
+    "production_functions": 14,
+    "production_comment_tokens": 6,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "dapclient/client_test.v",
+        "behavior_groups": 20,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "dapclient/ownership_fixtures/handler_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch6/dapclient/dapclient_handler_move.v:9:10: error: use of moved value: `handler`; move occurs because `handler` has type `dapclient.DapMessageHandler`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "dapclient/ownership_fixtures/move.v.txt",
+        "line": 13,
+        "diagnostic": "build/top800_after400_batch6/dapclient/dapclient_move.v:13:10: error: use of moved value: `client`; move occurs because `client` has type `dapclient.Client`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "dapclient/ownership_fixtures/receiver_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch6/dapclient/dapclient_receiver_move.v:9:10: error: use of moved value: `pending`; move occurs because `pending` has type `dapclient.PendingResponse`, which does not implement `Copy`; value moved into function `dapclient.PendingResponse.receive`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "dapadapterregistry": {
+        "dapadapterregistry/adapters.v": "6cdf763499d7e3d5a06b970890b2e9836df0ec87a95c15cf1f6b07650ab66950",
+        "dapadapterregistry/adapters_test.v": "dd0aaf4f62af701bc98f610e05555847fe4885e2f82e6f6b1325b61ffce738f5",
+        "dapadapterregistry/download.v": "e8147b5cdbf1ec2d1842df04a90551d96ba5dc7606d43ae4915444595779655e",
+        "dapadapterregistry/ownership_fixtures/delegate_escape.v.txt": "d754ba01b9810f916514e95430945d77f75fb04f83977dae4669b6d2839f5c53",
+        "dapadapterregistry/ownership_fixtures/name_escape.v.txt": "8cedd43be71b59032980609d9308dd1da85a274c09cb27fcbc4c2f367e231177",
+        "dapadapterregistry/ownership_fixtures/name_move.v.txt": "9cdd5c432b654e71e2e82db12934524cc5217e6d4723811b339a8a830637aa6d",
+        "dapadapterregistry/ownership_fixtures/positive.v.txt": "d18987f90be16f41d5211f78b72ff3b3791778bf9f52551bdcf926fcd8e7e465",
+        "dapadapterregistry/ownership_fixtures/scalar_tcp_move.v.txt": "5fbf557f458ca8b148944ab76f0e6819d8744ad5c668bd4e76b56126f874333e",
+        "dapadapterregistry/serialization.v": "2f53e32155a6b057031635211ee24ed497567865513d1ad898b9fbe73dfd1e44",
+        "dapadapterregistry/serialization_test.v": "ddbe344fc70c3e854304bbb4f11a1e6f55d83fcc68af56e90f6850823bbf66ed",
+        "dapadapterregistry/source_comments.v": "67d17ae4c62de96f622e7a46e5720df396eb5aac1b5c9b536a09d01ca4f26e09",
+        "dapadapterregistry/types.v": "95e96135a8bcb33aa9c86842c3cc9b6055f4d70a1dbb84028890601d93bbe44a"
+      },
+      "taskdebugformat": {
+        "taskdebugformat/ownership_fixtures/positive.v.txt": "c73ad0dcd7a1b397ee7b6186907bda8dde9d695c806f8c973ad3b4455d1e3fa7",
+        "taskdebugformat/ownership_fixtures/request_kind_move.v.txt": "70cb9eb411fd94e83e27850f710ca641675a3a50efdf7e5eeecfef8efc2cf167",
+        "taskdebugformat/ownership_fixtures/request_move.v.txt": "e8625551f0a15f4cb601c7bf23f1fd80f37512cf12b4876eebf771ddf9615f56",
+        "taskdebugformat/ownership_fixtures/scalar_attach_move.v.txt": "98270aa49b3984962b8bfa70f77a387ec800d2e913b5b80dd33597ea7c7f578b",
+        "taskdebugformat/ownership_fixtures/scalar_tcp_move.v.txt": "a88bfaeda34e3ef1f87ede87eaa6e0718acde32c9edba026cb7ac616b9f7ba02",
+        "taskdebugformat/requests.v": "4a206575c74f1ed648415459d308dc70efca54847a0983da85cfa1971aa89599",
+        "taskdebugformat/requests_test.v": "ce98970714f450e6f91b77480b77dbdc5dfa21c5ea47b9b50d7cb29652c26747",
+        "taskdebugformat/schema.v": "b00e814a6f8d098ef3a2e21914354f919c5c9183cbfc1f0b097497f2e5b20120",
+        "taskdebugformat/source_comments.v": "272e62f926560a790a0a566a1e8571a63b25c1aa5985908a7165ad2926c8601e"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "dapclient/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 20
+  },
+  "fingerprints": {
+    "dapclient/client.v": "989b11f0cc230a73bd9562cca3bf2d7c6fe9bf679245419cb554f535f013f163",
+    "dapclient/client_test.v": "d3b9ff3a4ae8bad26fa0499bfc1caccb281d369ebb9a8c98bcbcfab2886ab238",
+    "dapclient/ownership_fixtures/handler_move.v.txt": "230c51acec0bcb7c8c39d0e1b944ba9c4f966fb63c1a24ffb00a01e9b777ce86",
+    "dapclient/ownership_fixtures/move.v.txt": "822970ca47649041b00f9c4f9f50698995f7fec8cebedb6c7d3e72391293bb21",
+    "dapclient/ownership_fixtures/positive.v.txt": "9077222b2202ef480ced037623922e07ff47609c2195d406c4ea67a61635e662",
+    "dapclient/ownership_fixtures/receiver_move.v.txt": "ff0c9937e30b2557eddf90bcade6cdd21ff7a9e2e64457493133189f0bb44e44"
+  }
+}

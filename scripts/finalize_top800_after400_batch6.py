@@ -14,10 +14,12 @@ import subprocess
 import time
 from audit_top800_after400_batch6 import audit
 from validate_top800_after400_batch6 import FLAGS, NORMALIZED_EMPTY, selection_identity
+from verify_top800_after400_batch6_selection import prove
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = 'examples/top800_after400_batch6/main.v'
 SELECTION = 'docs/top800_after400_batch6_selection.json'
+SELECTION_PROOF = 'docs/top800_after400_batch6_selection_proof.json'
 BASE_INPUTS = ['scripts/validate_top800_after400_batch6.py',
                'scripts/audit_top800_after400_batch6.py',
                'scripts/source_inventory.py', 'top800.txt']
@@ -94,16 +96,23 @@ def main():
     assert selection['status'] == 'completed'
     assert selection['completed_source_count'] == selection['requested_source_count'] == 20
     identity = selection_identity()
+    selection_proof = json.loads((ROOT / SELECTION_PROOF).read_text())
+    assert selection_proof == prove(), 'historical selection proof changed or is stale'
     source_audit = audit(args.source_root.resolve(), set())
     audits = {row['module']: row for row in source_audit['modules']}
     report = dict(status='in_progress',
                   execution_model='verified_completed_module_gates_and_fresh_combined_execution',
                   source_revision=source_audit['source_revision'], selection_identity=identity,
+                  selection_eligibility=dict(status='passed', file=SELECTION_PROOF,
+                      baseline=selection_proof['inspected_repository'],
+                      checked_file_counts=selection_proof['checked_file_counts']),
                   source_audit=source_audit, flags=FLAGS, normalized_environment=normalized,
                   sanitizers=dict(enabled=True, leak_detection=False), modules=[],
                   module_receipts=[], fingerprints={}, validation_input_fingerprints={})
     scope_files = {}
-    inputs = [*BASE_INPUTS, SELECTION, EXAMPLE, 'v.mod',
+    inputs = [*BASE_INPUTS, SELECTION, SELECTION_PROOF, EXAMPLE, 'v.mod',
+              'scripts/verify_top800_after400_batch6_selection.py',
+              'scripts/audit_top400_coverage.py',
               'scripts/record_top800_after400_batch6.py',
               'scripts/finalize_top800_after400_batch6.py',
               'scripts/verify_top800_after400_batch6_publication.py']

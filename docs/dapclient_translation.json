@@ -1,0 +1,167 @@
+{
+  "module": "dapclient",
+  "rank": 686,
+  "source_path": "crates/dap/src/client.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "c8e88968c6063679178523a4dc11ca673ea9d746",
+  "production_ranges": [
+    [
+      1,
+      269
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl SessionId",
+      "source_line": 22,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "session_id_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl SessionId",
+      "source_line": 26,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "SessionId.to_proto"
+      ]
+    },
+    {
+      "rust": "start",
+      "rust_owner": "impl DebugAdapterClient",
+      "source_line": 42,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "start"
+      ]
+    },
+    {
+      "rust": "should_reconnect_for_ssh",
+      "rust_owner": "impl DebugAdapterClient",
+      "source_line": 60,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "Client.should_reconnect_for_ssh"
+      ]
+    },
+    {
+      "rust": "connect",
+      "rust_owner": "impl DebugAdapterClient",
+      "source_line": 67,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "Client.connect"
+      ]
+    },
+    {
+      "rust": "create_child_connection",
+      "rust_owner": "impl DebugAdapterClient",
+      "source_line": 75,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "Client.create_child_connection"
+      ]
+    },
+    {
+      "rust": "request",
+      "rust_owner": "impl DebugAdapterClient",
+      "source_line": 110,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "Client.request"
+      ]
+    },
+    {
+      "rust": "send_message",
+      "rust_owner": "impl DebugAdapterClient",
+      "source_line": 168,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "Client.send_message"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl DebugAdapterClient",
+      "source_line": 172,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "Client.id"
+      ]
+    },
+    {
+      "rust": "binary",
+      "rust_owner": "impl DebugAdapterClient",
+      "source_line": 176,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "Client.binary"
+      ]
+    },
+    {
+      "rust": "next_sequence_id",
+      "rust_owner": "impl DebugAdapterClient",
+      "source_line": 180,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "Client.next_sequence_id"
+      ]
+    },
+    {
+      "rust": "kill",
+      "rust_owner": "impl DebugAdapterClient",
+      "source_line": 185,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "Client.kill"
+      ]
+    },
+    {
+      "rust": "has_adapter_logs",
+      "rust_owner": "impl DebugAdapterClient",
+      "source_line": 191,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "Client.has_adapter_logs"
+      ]
+    },
+    {
+      "rust": "add_log_handler",
+      "rust_owner": "impl DebugAdapterClient",
+      "source_line": 195,
+      "file": "dapclient/client.v",
+      "symbols": [
+        "Client.add_log_handler"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 31,
+      "text": "/// Represents a connection to the debug adapter process, either via stdout/stdin or a socket."
+    },
+    {
+      "source_line": 110,
+      "text": "/// Send a request to an adapter and get a response back"
+    },
+    {
+      "source_line": 111,
+      "text": "/// Note: This function will block until a response is sent back from the adapter"
+    },
+    {
+      "source_line": 154,
+      "text": "// Note: dap types configure themselves to return `None` when an empty object is received,"
+    },
+    {
+      "source_line": 155,
+      "text": "// which then fails here..."
+    },
+    {
+      "source_line": 180,
+      "text": "/// Get the next sequence id to be used in a request"
+    }
+  ]
+}

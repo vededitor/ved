@@ -81,6 +81,33 @@ See the [report](docs/top400_batch11_validation.md),
 Ports and reviewed corrections were pushed incrementally to `main`, preserving
 concurrent work.
 
+## Sixth ownership batch beyond rank 400
+
+Batch six completes **20 previously untranslated sources**, all after rank 400,
+with **203 production functions**, **347 original production comment
+tokens** and **5,449 production-section Rust lines**. A separate immutable-Git
+selection proof confirms that none of these sources had prior maps or reservations
+at the starting commit; the first 400 ranked sources were excluded.
+
+Unmodified **V 0.5.3 a5b2a54**
+(`a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0`) passes all twenty production
+builds with `-ownership -gc none -no-skip-unused`, **164 behavior groups**
+normally and under **ASAN/UBSAN**, **26 intended ownership rejections**,
+**20 imported positive controls**, and a fresh combined twenty-module
+executable normally and sanitized. Actual Arc/Weak owners, owned callback
+captures, explicit cleanup and retained immutable views handle the reviewed
+ownership paths. Leak scanning is disabled; targeted lifetime tests verify the
+affected native/shared owners. Missing native services have typed adapters.
+
+See the [source-by-source report](docs/top800_after400_batch6_validation.md),
+[aggregate receipt](docs/top800_after400_batch6_validation.json),
+[selection proof](docs/top800_after400_batch6_selection_proof.json),
+[publication proof](docs/top800_after400_batch6_publication.json),
+[completed selection](docs/top800_after400_batch6_selection.json) and
+[combined example](examples/top800_after400_batch6/main.v).
+Completed ports and reviewed fixes were pushed incrementally to `main`, preserving
+concurrent work. Native application integration remains documented per module.
+
 ## Twenty more ownership ports beyond rank 400
 
 Batch five completes **20 previously untranslated sources** at ranks

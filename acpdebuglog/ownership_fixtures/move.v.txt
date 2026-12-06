@@ -1,0 +1,8 @@
+module main
+import acpdebuglog
+fn consume(log acpdebuglog.DebugLog) {}
+fn main() {
+ log := acpdebuglog.new()
+ consume(log)
+ println(log.trailing_stderr()) // expected: use of moved value: `log`
+}

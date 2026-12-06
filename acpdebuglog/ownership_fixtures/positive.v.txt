@@ -1,0 +1,10 @@
+module main
+import acpdebuglog
+fn main() {
+ log := acpdebuglog.new()
+ copy := log.clone()
+ line := 'diagnostic'.to_owned()
+ copy.record_line(.stderr, &line)
+ assert log.trailing_stderr() or { panic('line') } == 'diagnostic'
+ assert line == 'diagnostic'
+}

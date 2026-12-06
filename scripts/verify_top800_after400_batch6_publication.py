@@ -26,6 +26,11 @@ def verify(revision):
         assert selection['completed_source_count'] == len(selection['modules']) == 20
         assert all(row['status'] == 'completed' for row in selection['modules'])
         assert report['source_audit']['passed']
+        assert report['selection_eligibility']['status'] == 'passed'
+        selection_proof = snapshot.json(report['selection_eligibility']['file'])
+        assert selection_proof['status'] == 'passed'
+        assert selection_proof['inspected_repository']['revision'] == selection['selection_baseline']
+        assert all(not matches for matches in selection_proof['matches'].values())
         identity = dict(source_revision=selection['source_revision'], modules=[
             {key: row[key] for key in ['rank', 'module', 'source_path', 'source_blob']}
             for row in selection['modules']])

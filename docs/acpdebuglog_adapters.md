@@ -1,0 +1,12 @@
+# ACP debug log adapters
+
+Strict JSON2 parsing retains payload values as encoded JSON strings, distinguishing absent payloads from explicit null. A custom number token preserves integer request IDs exactly, including values above the exact f64 range. The v1 request ID accepts null, strings, and signed 64-bit integers; decimal/exponent IDs and serde_json's floating-point negative zero are rejected. Error codes use signed 32-bit bounds, preserve custom codes, and convert malformed error objects to the internal-error response with the malformed JSON encoded as string data. Error `data:null` follows Serde Option semantics and becomes absent. The external schema contracts are confirmed against agent-client-protocol 5.5.1 and agent-client-protocol-schema's RequestId definition:
+
+- https://docs.rs/crate/agent-client-protocol/latest/source/src/error.rs
+- https://docs.rs/agent-client-protocol-schema/latest/src/agent_client_protocol_schema/rpc.rs.html
+
+Message strings and mutable log state use real Arc owners. Unbounded mutex-protected mailboxes replace the async-channel dependency; consuming reads remove messages and dropping the receiver closes it. `try_recv` is the nonblocking executor boundary. No scheduler or asynchronous wakeup is fabricated. Warning diagnostics are emitted to stderr. Malformed frames remain in the log wherever the Rust records them. V mutexes do not poison.
+
+The first validated outgoing initialize request and its first incoming matching response are retained separately from the 2,000-message diagnostic backlog. A mutable Option binding transfers ownership in current V, so recording a response takes, updates, and restores the initialization exchange under the mutex even when IDs do not match. Repeated response reads clone their result and explicitly destroy their temporary initialization copy.
+
+Consumed parsed-message arrays live in a `ParsedBatch` Drop guard with an explicit deferred cleanup. `record_line` frees its original parsed array after passing a clone to that owning API. JSON trees have a corresponding explicit `JsonOwner`; field parsing uses private borrowed references while that owner is alive. No returned API exposes those references. These guards avoid current compiler paths that omit inferred cleanup for consumed parameters and borrowed local guards. Weak-expiry regressions verify release after direct recording, line parsing, queued subscriber destruction, and repeated initialization reads; sanitizers also cover the public positive ownership fixture.

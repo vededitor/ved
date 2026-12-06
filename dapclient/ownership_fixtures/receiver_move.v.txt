@@ -1,0 +1,10 @@
+module main
+import dapclient as d
+fn release(_ u64) {}
+fn response(_ u64) !d.Response { return d.Response{success:true} }
+fn main() {
+ pending := d.pending_response(1,release,response)
+ value := pending.receive()!
+ assert value.success
+ println(pending) // expected: use of moved value
+}

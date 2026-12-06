@@ -1,0 +1,10 @@
+module main
+import dapclient as d
+fn release(_ u64) {}
+fn handle(_ u64, _ d.Message) {}
+fn consume(handler d.DapMessageHandler) { mut owner := handler; owner.drop() }
+fn main() {
+ handler := d.dap_message_handler(1,release,handle)
+ consume(handler)
+ println(handler) // expected: use of moved value
+}

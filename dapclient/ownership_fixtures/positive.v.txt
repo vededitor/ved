@@ -1,0 +1,28 @@
+module main
+import dapclient as d
+import dapadapterregistry as a
+fn release(_ u64) {}
+fn handle(id u64, message d.Message) { assert id == 0 && message.kind == .event }
+fn handler() d.DapMessageHandler { return d.dap_message_handler(0,release,handle) }
+fn log_event(id u64, kind d.IoKind, command &string, has_command bool, text &string) {
+ assert id == 2 && kind == .stdout && !has_command && *command == '' && *text == 'event'
+}
+fn connect(_ u64,handler d.DapMessageHandler) ! { mut owner := handler; owner.drop() }
+fn factory(_ &a.DebugAdapterBinary) !d.Transport { return d.transport(1,release,d.TransportApi{connect:connect}) }
+fn owned_snapshot() !a.DebugAdapterBinary {
+ client := d.start(d.SessionId{1},a.DebugAdapterBinary{command:'adapter'.to_owned()},handler(),factory)!
+ return client.binary()
+}
+fn main() {
+ mut retained_handler := handler()
+ retained_handler.handle(d.Message{kind:.event})
+ mut retained_log := d.log_handler(2,release,log_event)
+ command := ''
+ text := 'event'
+ retained_log.handle(.stdout,&command,false,&text)
+ snapshot := owned_snapshot()!
+ assert snapshot.command? == 'adapter'
+ client := d.start(d.SessionId{1},a.DebugAdapterBinary{},handler(),factory)!
+ assert client.next_sequence_id() == 1
+ assert client.next_sequence_id() == 2
+}

@@ -1,0 +1,14 @@
+module main
+import dapclient as d
+import dapadapterregistry as a
+fn release(_ u64) {}
+fn handle(_ u64, _ d.Message) {}
+fn handler() d.DapMessageHandler { return d.dap_message_handler(0,release,handle) }
+fn connect(_ u64,handler d.DapMessageHandler) ! { mut owner := handler; owner.drop() }
+fn factory(_ &a.DebugAdapterBinary) !d.Transport { return d.transport(1,release,d.TransportApi{connect:connect}) }
+fn main() {
+ client := d.start(d.SessionId{1},a.DebugAdapterBinary{},handler(),factory)!
+ moved := client
+ assert moved.id().value == 1
+ println(client) // expected: use of moved value
+}

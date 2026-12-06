@@ -154,6 +154,7 @@ mut:
 pub fn proxy(address string, timeout_millis u64, command &[]string) ProxyTask {
 	return ProxyTask{ address: address, timeout: timeout_millis, command: command.clone() }
 }
+
 pub fn (task &ProxyTask) finished() bool { return task.phase == .complete }
 
 fn (mut task ProxyTask) finish(failure string) {
@@ -359,9 +360,10 @@ pub fn input_closed(fd int, mut driver DescriptorDriver) ! {
 }
 
 pub fn stdin_closed(mut driver DescriptorDriver) ! {
-	$if windows {
-		for { driver.wait_millis(100)! }
-	} $else {
+	$if linux || macos || darwin || ios || freebsd || openbsd || netbsd || dragonfly || solaris || android || termux || haiku || qnx {
 		input_closed(0, mut driver)!
+	} $else {
+		// Rust's non-Unix branch remains pending; it does not poll descriptor zero.
+		for { driver.wait_millis(100)! }
 	}
 }

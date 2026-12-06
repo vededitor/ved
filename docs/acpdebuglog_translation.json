@@ -1,0 +1,112 @@
+{
+  "module": "acpdebuglog",
+  "rank": 606,
+  "source_path": "crates/agent_servers/src/acp/debug_log.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "68d8f9fbd21902d319b9ae55ff9df8ef8db14817",
+  "production_ranges": [
+    [
+      1,
+      289
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "parse_line",
+      "rust_owner": "impl AcpDebugMessage",
+      "source_line": 52,
+      "file": "acpdebuglog/debug_log.v",
+      "symbols": [
+        "parse_line",
+        "parse_value_borrowed"
+      ]
+    },
+    {
+      "rust": "parse_value",
+      "rust_owner": "impl AcpDebugMessage",
+      "source_line": 83,
+      "file": "acpdebuglog/debug_log.v",
+      "symbols": [
+        "parse_value",
+        "parse_value_borrowed"
+      ]
+    },
+    {
+      "rust": "initialization_response",
+      "rust_owner": "impl AcpDebugLog",
+      "source_line": 178,
+      "file": "acpdebuglog/debug_log.v",
+      "symbols": [
+        "DebugLog.initialization_response"
+      ]
+    },
+    {
+      "rust": "subscribe",
+      "rust_owner": "impl AcpDebugLog",
+      "source_line": 195,
+      "file": "acpdebuglog/debug_log.v",
+      "symbols": [
+        "DebugLog.subscribe"
+      ]
+    },
+    {
+      "rust": "record_line",
+      "rust_owner": "impl AcpDebugLog",
+      "source_line": 211,
+      "file": "acpdebuglog/debug_log.v",
+      "symbols": [
+        "DebugLog.record_line"
+      ]
+    },
+    {
+      "rust": "record_messages",
+      "rust_owner": "impl AcpDebugLog",
+      "source_line": 219,
+      "file": "acpdebuglog/debug_log.v",
+      "symbols": [
+        "DebugLog.record_messages",
+        "DebugLog.record_messages_borrowed"
+      ]
+    },
+    {
+      "rust": "trailing_stderr",
+      "rust_owner": "impl AcpDebugLog",
+      "source_line": 265,
+      "file": "acpdebuglog/debug_log.v",
+      "symbols": [
+        "DebugLog.trailing_stderr"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "// The log shows v1 and v2 traffic. v1's ID type also covers the `null` ID of error"
+    },
+    {
+      "source_line": 2,
+      "text": "// responses, which v2 keeps even though v2 requests can't use it."
+    },
+    {
+      "source_line": 74,
+      "text": "// A batch is useful in the log but isn't a valid ACP v2 initialize reply."
+    },
+    {
+      "source_line": 88,
+      "text": "// Malformed frames are useful diagnostics, but cannot authorize protocol fallback."
+    },
+    {
+      "source_line": 163,
+      "text": "// Startup fallback must not depend on eviction from the diagnostic backlog."
+    },
+    {
+      "source_line": 271,
+      "text": "// Client writes can race the agent's final stderr; only later"
+    },
+    {
+      "source_line": 272,
+      "text": "// traffic from the agent makes those diagnostics stale."
+    }
+  ],
+  "ownership": "Real Arc shared state with mutex-protected interior mutation. Arc message text and owning subscriptions preserve shared lifetime; explicit JsonOwner and ParsedBatch destructors free consumed input trees and arrays. Mutable initialization Option values are restored under lock after every update. Weak-expiry tests cover log, mailbox, original arrays, and repeated initialization reads. All private JSON field references remain under their live owner; exported APIs return owned values."
+}
