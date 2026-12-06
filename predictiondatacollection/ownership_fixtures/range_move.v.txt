@@ -1,0 +1,8 @@
+module main
+import predictiondatacollection
+fn consume(range predictiondatacollection.OffsetRange) { assert range.start == 0 }
+fn main() {
+	range := predictiondatacollection.OffsetRange{end: 1}
+	consume(range)
+	println(range.end) // expected: use of moved value: `range`
+}

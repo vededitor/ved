@@ -1,0 +1,17 @@
+module main
+
+import predictiondatacollection
+import sync.arc
+
+struct NoopJob implements Owned, Drop {}
+fn (mut _ NoopJob) run() ![]arc.Arc[predictiondatacollection.RelatedFile] {
+ return []arc.Arc[predictiondatacollection.RelatedFile]{}
+}
+fn (mut _ NoopJob) close() {}
+fn (mut _ NoopJob) drop() {}
+
+fn main() {
+ task := predictiondatacollection.editable_task(NoopJob{})
+ task.run() or { panic(err) }
+ task.run() or { panic(err) } // expected: use of moved value: `task`
+}

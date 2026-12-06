@@ -1,0 +1,7 @@
+module main
+import predictiondatacollection
+fn escape() &string {
+	value := predictiondatacollection.snapshot('local'.to_owned(), 1, none)
+	return value.text() // expected: cannot return a reference to local storage `value`
+}
+fn main() { println(*escape()) }

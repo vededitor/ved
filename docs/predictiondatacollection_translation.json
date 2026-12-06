@@ -1,0 +1,126 @@
+{
+  "module": "predictiondatacollection",
+  "rank": 768,
+  "source_path": "crates/edit_prediction/src/data_collection.rs",
+  "source_blob": "217124157a74fa78b853c7c607a0d3113e3cdd59",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      384
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "capture_prediction_context",
+      "rust_owner": "free",
+      "source_line": 28,
+      "file": "predictiondatacollection/capture.v",
+      "symbols": [
+        "capture_prediction_context",
+        "CaptureTask.run",
+        "captured_diff"
+      ],
+      "additional_targets": [
+        {
+          "file": "predictiondatacollection/diff.v",
+          "symbols": [
+            "estimated_diff_size"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "uncommitted_diffs_for_events",
+      "rust_owner": "free",
+      "source_line": 103,
+      "file": "predictiondatacollection/tasks.v",
+      "symbols": [
+        "uncommitted_diffs_for_events",
+        "UncommittedTask.run",
+        "run_uncommitted"
+      ],
+      "additional_targets": [
+        {
+          "file": "predictiondatacollection/paths.v",
+          "symbols": [
+            "relative_path",
+            "strip_relative_prefix",
+            "event_relative_path"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "compute_cursor_excerpt",
+      "rust_owner": "free",
+      "source_line": 204,
+      "file": "predictiondatacollection/format.v",
+      "symbols": [
+        "compute_cursor_excerpt"
+      ]
+    },
+    {
+      "rust": "compute_uncommitted_diff",
+      "rust_owner": "free",
+      "source_line": 239,
+      "file": "predictiondatacollection/diff.v",
+      "symbols": [
+        "compute_uncommitted_diff",
+        "render_uncommitted_diff",
+        "rust_lines",
+        "sorted_path_indices"
+      ]
+    },
+    {
+      "rust": "row_start_or_max",
+      "rust_owner": "free",
+      "source_line": 322,
+      "file": "predictiondatacollection/format.v",
+      "symbols": [
+        "row_start_or_max"
+      ]
+    },
+    {
+      "rust": "exclusive_end_row",
+      "rust_owner": "free",
+      "source_line": 330,
+      "file": "predictiondatacollection/format.v",
+      "symbols": [
+        "exclusive_end_row"
+      ]
+    },
+    {
+      "rust": "format_cursor_excerpt",
+      "rust_owner": "free",
+      "source_line": 338,
+      "file": "predictiondatacollection/format.v",
+      "symbols": [
+        "format_cursor_excerpt",
+        "unicode_space"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 163,
+      "text": "// The cached diff is keyed by path, but its hunk anchors are pinned to a"
+    },
+    {
+      "source_line": 164,
+      "text": "// specific buffer. If that buffer was closed and reopened, `open_buffer`"
+    },
+    {
+      "source_line": 165,
+      "text": "// hands back a buffer with a new `BufferId`; reusing the stale diff against"
+    },
+    {
+      "source_line": 166,
+      "text": "// it would mix anchors from different buffers and panic. Drop the cache in"
+    },
+    {
+      "source_line": 167,
+      "text": "// that case so the diff is recomputed for the current buffer."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+module main
+
+import predictiondatacollection
+import sync.arc
+
+fn consume(result predictiondatacollection.UncommittedDiffResult) {
+ drop_owned(result)
+}
+fn main() {
+ host := predictiondatacollection.MissingHost{}
+ project := arc.new(predictiondatacollection.Project{
+  native: arc.new(predictiondatacollection.NativePayload(predictiondatacollection.MissingPayload{}))
+ })
+ task := predictiondatacollection.uncommitted_diffs_for_events(project, 1,
+  predictiondatacollection.StoredEvents{}, &host)
+ result := task.run(&host)
+ consume(result)
+ result.shared_error() // expected: use of moved value: `result`
+}

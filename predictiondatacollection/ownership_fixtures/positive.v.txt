@@ -1,0 +1,71 @@
+module main
+
+import predictiondatacollection
+import sync.arc
+
+struct RelatedValue implements Owned, Drop {
+ value arc.Arc[string]
+}
+fn (item &RelatedValue) native_path() string { return item.value.get().clone() }
+fn (mut item RelatedValue) drop() { item.value.drop() }
+
+fn snapshot_clone_lifetime() {
+ mut snapshot_owner := arc.new(predictiondatacollection.snapshot('aé\nz'.to_owned(), 7, u64(1)))
+ weak_owner := snapshot_owner.downgrade()
+ mut owner_clone := snapshot_owner.clone()
+ mut snapshot_clone := snapshot_owner.get().clone()
+ snapshot_owner.drop()
+ assert *owner_clone.get().text() == 'aé\nz'
+ owner_clone.drop()
+ assert weak_owner.upgrade() == none
+ assert *snapshot_clone.text() == 'aé\nz'
+ assert snapshot_clone.offset_to_point(4) == predictiondatacollection.Point{row: 1}
+ assert snapshot_clone.text_for_range(predictiondatacollection.PointRange{
+  start: predictiondatacollection.Point{}
+  end: predictiondatacollection.Point{row: 1}
+ }) == 'aé\n'
+ snapshot_clone.drop()
+}
+
+fn shared_error_clone_lifetime() {
+ mut error_owner := arc.new(predictiondatacollection.shared_capture_error('captured failure'.to_owned()))
+ weak_owner := error_owner.downgrade()
+ mut error_clone := error_owner.get().clone()
+ error_owner.drop()
+ assert weak_owner.upgrade() == none
+ assert *error_clone.message() == 'captured failure'
+ error_clone.drop()
+}
+
+fn task_and_result_ownership() {
+ host := predictiondatacollection.MissingHost{}
+ project := arc.new(predictiondatacollection.Project{
+  native: arc.new(predictiondatacollection.NativePayload(predictiondatacollection.MissingPayload{}))
+ })
+ project_weak := project.downgrade()
+ task := predictiondatacollection.uncommitted_diffs_for_events(project, 1,
+  predictiondatacollection.StoredEvents{}, &host)
+ mut result := task.run(&host)
+ assert project_weak.upgrade() == none
+ mut failure := result.shared_error() or { panic('expected native adapter failure') }
+ mut failure_clone := failure.clone()
+ result.drop()
+ failure.drop()
+ assert failure_clone.message().contains('native git_store adapter unavailable')
+ failure_clone.drop()
+ related_text := arc.new('/owned/related'.to_owned())
+ text_weak := related_text.downgrade()
+ related := arc.new(predictiondatacollection.RelatedFile(RelatedValue{value: related_text}))
+ related_weak := related.downgrade()
+ mut captured := predictiondatacollection.CapturedPredictionContext{editable_context: [related]}
+ assert captured.editable_context[0].get().native_path() == '/owned/related'
+ captured.drop()
+ assert related_weak.upgrade() == none
+ assert text_weak.upgrade() == none
+}
+
+fn main() {
+ snapshot_clone_lifetime()
+ shared_error_clone_lifetime()
+ task_and_result_ownership()
+}

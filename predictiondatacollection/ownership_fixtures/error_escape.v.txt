@@ -1,0 +1,7 @@
+module main
+import predictiondatacollection
+fn escape() &string {
+	failure := predictiondatacollection.shared_capture_error('local'.to_owned())
+	return failure.message() // expected: cannot return a reference to local storage `failure`
+}
+fn main() { println(*escape()) }
