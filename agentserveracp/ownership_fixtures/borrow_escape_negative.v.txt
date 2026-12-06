@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import agentserveracp
+
+fn escape(owner agentserveracp.Entity) &agentserveracp.NativeEntity {
+	return owner.borrow()
+}
+fn main() {}

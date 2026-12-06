@@ -1,0 +1,109 @@
+{
+  "module": "agentserveracp",
+  "rank": 223,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "borrow_escape_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "borrow_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "borrow_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "entity_move_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 56,
+    "comments": 43,
+    "source_blob": "20fbafc004663c3689a95b616812779af32ad59a"
+  },
+  "behavior_groups": 22,
+  "native_lifetime_tests": [
+    "test_mcp_remote_filter_owns_selected_configuration_captures",
+    "test_connection_attempt_order_typed_failures_and_native_captures",
+    "test_abandoned_connect_and_auth_jobs_release_owned_parameters",
+    "test_recorded_initialize_result_overrides_sdk_race_without_erasing_error_type",
+    "test_exit_drain_timeout_and_abandonment_release_future_and_log_capture",
+    "test_terminal_auth_does_not_retain_installation_lease_after_result",
+    "test_shared_config_options_watch_retains_storage_and_closes_after_last_sender",
+    "test_subagent_replay_boundaries_shared_owners_and_release_callback",
+    "test_subagent_cycle_identity_guard_and_stale_observer_preserve_replacement",
+    "test_pending_routing_config_broadcast_and_info_updates_precede_application",
+    "test_undelivered_session_discards_pending_before_registered_check",
+    "test_complete_notification_and_disconnect_barrier_preserve_queue_order_and_cleanup",
+    "test_closed_dispatch_rejects_request_and_releases_acknowledgment_captures",
+    "test_permission_cancellation_error_and_success_release_native_request_owners",
+    "test_elicitation_scope_validation_cancellation_variants_and_completion",
+    "test_abandoned_request_future_cancels_and_releases_responder_without_retaining_thread",
+    "test_terminal_builder_preserves_unclaimed_connection_and_owns_callback_capture",
+    "test_ingress_builder_measures_payload_routes_requests_and_releases_shared_queue",
+    "test_ingress_decode_and_serialization_errors_release_native_error_payloads",
+    "test_session_drop_cancels_default_configuration_task_and_releases_native_payload"
+  ],
+  "sanitized_behavior_groups": 22,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 7f191cf",
+  "compiler_revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+  "files_sha256": {
+    "agentserveracp/behavior_test.v": "bd188a7c7ad08d72fa0baee0ae34a5904171ead5d26c2e7405087669de13a0cf",
+    "agentserveracp/cells.v": "8b9dbacf43c0e48207c20663d8e4cca19333759e7e057248d3b9b097c0b5425d",
+    "agentserveracp/config.v": "6a649d1e416eb57982ca0c245d009db37142f790583ea846e4c9a43cc527c09c",
+    "agentserveracp/connection.v": "3e36762028a8dcf62bb7e0a3efbec7d296af8c0c6b169ab7d8d058d6f8c44877",
+    "agentserveracp/contracts.v": "0c20b74bf5506a2d7bebf215f69d9c9eee0e13a25668451a2b7e21ef2bc01ec1",
+    "agentserveracp/dispatch.v": "226f1edb00e4fd466428229f15f8d77e4bbd408d12d589ba570662c4e65d6dd3",
+    "agentserveracp/errors.v": "d17261b27c113ff5311df770b174c99ad78151ffb2fc3e2b953907179e567718",
+    "agentserveracp/ingress.v": "29f2872877bf866de4cff5ebefe3b531b6579ae084e227aaf6e019333d6e5fd1",
+    "agentserveracp/operations.v": "628c87424f695314dbd7b185ac36264a852b46da86e776d0be1b65e6b2a3dcfc",
+    "agentserveracp/owners.v": "e6f28c86eeaabe836e9fac24063009f99cd2c96200193f6f676dd2d6d2507f35",
+    "agentserveracp/ownership_fixtures/borrow_escape_negative.v.txt": "582a7e51d4f820d67f362d60ecf017a5a36c30fb42216c21b0d05128e0873bab",
+    "agentserveracp/ownership_fixtures/borrow_positive.v.txt": "ecfbd05b2614bdb7f364e044f45ce8d09c56bcae40d2dfd0bef87c5a1dfe9679",
+    "agentserveracp/ownership_fixtures/entity_move_negative.v.txt": "28fe6228f06caa1b674c2b143fa0815de23e70675f3c5a765d51b9a3d04451fb",
+    "agentserveracp/requests.v": "b584971259b1904e33333ce4f5f60d73dfc541c1fde07e87cdfe1c6781175fd5",
+    "agentserveracp/sessions.v": "4ae183148a4704573249643758691a397968e1ece1bc1bc36c1797de3e418657",
+    "agentserveracp/source_comments.v": "b05619be338684603924ef5f23c5487047b5dac79c7418d432b98367461c6e52"
+  },
+  "source_map_sha256": "f8302f97dc5a4a198f29f3bd3c21d582986b5150df18a5151133d14de67703cb",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch12.py": "c8749f043a3fe8fa6c4a4fc6e128c2a5f562c2c8da401abb5816ca51f1ae3d12",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "dee48d6f8908f79820774bff176bc377e8476654f7f87094a0165e44a0951b9e",
+  "compiler_source_unmodified": true
+}

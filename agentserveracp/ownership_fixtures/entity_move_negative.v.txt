@@ -1,0 +1,13 @@
+// expect-error: use of moved value
+module main
+import agentserveracp
+
+struct Native {}
+fn (_ Native) id() u64 { return 7 }
+fn (_ Native) release() {}
+fn consume(value agentserveracp.Entity) { drop_owned(value) }
+fn main() {
+	owner := agentserveracp.entity(Native{})
+	consume(owner)
+	println(owner.strong_count())
+}

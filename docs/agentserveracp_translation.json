@@ -1,0 +1,823 @@
+{
+  "rank": 223,
+  "module": "agentserveracp",
+  "source_path": "crates/agent_servers/src/acp.rs",
+  "source_bytes": 62339,
+  "source_lines": 1708,
+  "source_blob": "20fbafc004663c3689a95b616812779af32ad59a",
+  "status": "completed",
+  "production_lines": 1336,
+  "production_ranges": [
+    [
+      1,
+      1336
+    ]
+  ],
+  "production_functions": 56,
+  "production_comments": 43,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 54,
+      "rust": "mcp_configurations_for_project",
+      "rust_owner": "free",
+      "file": "agentserveracp/connection.v",
+      "symbols": [
+        "mcp_configurations_for_project"
+      ]
+    },
+    {
+      "source_line": 78,
+      "rust": "work_dirs_from_session_info",
+      "rust_owner": "free",
+      "file": "agentserveracp/connection.v",
+      "symbols": [
+        "work_dirs_from_session_info"
+      ]
+    },
+    {
+      "source_line": 94,
+      "rust": "exited_load_error_after_drain",
+      "rust_owner": "free",
+      "file": "agentserveracp/connection.v",
+      "symbols": [
+        "exited_load_error_after_drain",
+        "ExitDrainJob.run"
+      ]
+    },
+    {
+      "source_line": 128,
+      "rust": "fallback_failure",
+      "rust_owner": "free",
+      "file": "agentserveracp/errors.v",
+      "symbols": [
+        "fallback_failure"
+      ]
+    },
+    {
+      "source_line": 137,
+      "rust": "connect",
+      "rust_owner": "free",
+      "file": "agentserveracp/connection.v",
+      "symbols": [
+        "connect",
+        "ConnectJob.run"
+      ]
+    },
+    {
+      "source_line": 183,
+      "rust": "v1_only_mismatch",
+      "rust_owner": "free",
+      "file": "agentserveracp/errors.v",
+      "symbols": [
+        "v1_only_mismatch"
+      ]
+    },
+    {
+      "source_line": 201,
+      "rust": "initialization_error",
+      "rust_owner": "free",
+      "file": "agentserveracp/errors.v",
+      "symbols": [
+        "initialization_error"
+      ]
+    },
+    {
+      "source_line": 250,
+      "rust": "flatten_acp",
+      "rust_owner": "trait FlattenAcpResult<T>",
+      "file": "agentserveracp/errors.v",
+      "symbols": [
+        "NestedAcpResult.flatten_acp"
+      ]
+    },
+    {
+      "source_line": 257,
+      "rust": "flatten_acp",
+      "rust_owner": "impl<T, E> FlattenAcpResult<T> for Result<Result<T, E>, anyhow::Error>\nwhere\n    E: Into<agent_client_protocol::Error>,",
+      "file": "agentserveracp/errors.v",
+      "symbols": [
+        "NestedAcpResult.flatten_acp"
+      ]
+    },
+    {
+      "source_line": 280,
+      "rust": "dispatch_queue_closed_error",
+      "rust_owner": "free",
+      "file": "agentserveracp/errors.v",
+      "symbols": [
+        "dispatch_queue_closed_error"
+      ]
+    },
+    {
+      "source_line": 286,
+      "rust": "run",
+      "rust_owner": "trait ForegroundWorkItem: Send",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "ForegroundWork.run"
+      ]
+    },
+    {
+      "source_line": 287,
+      "rust": "reject",
+      "rust_owner": "trait ForegroundWorkItem: Send",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "ForegroundWork.reject"
+      ]
+    },
+    {
+      "source_line": 297,
+      "rust": "run",
+      "rust_owner": "impl ForegroundWorkItem for ForegroundBarrier",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "ForegroundBarrier.run"
+      ]
+    },
+    {
+      "source_line": 303,
+      "rust": "reject",
+      "rust_owner": "impl ForegroundWorkItem for ForegroundBarrier",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "ForegroundBarrier.reject"
+      ]
+    },
+    {
+      "source_line": 313,
+      "rust": "run",
+      "rust_owner": "impl ForegroundWorkItem for ClientDisconnectWork",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "ClientDisconnectWork.run"
+      ]
+    },
+    {
+      "source_line": 346,
+      "rust": "reject",
+      "rust_owner": "impl ForegroundWorkItem for ClientDisconnectWork",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "ClientDisconnectWork.reject"
+      ]
+    },
+    {
+      "source_line": 351,
+      "rust": "settle_after_disconnect",
+      "rust_owner": "free",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "settle_after_disconnect",
+        "QueueWaitJob.run"
+      ]
+    },
+    {
+      "source_line": 363,
+      "rust": "drain_foreground_queue",
+      "rust_owner": "free",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "drain_foreground_queue",
+        "QueueWaitJob.run"
+      ]
+    },
+    {
+      "source_line": 393,
+      "rust": "run",
+      "rust_owner": "impl<Req, Res, P> ForegroundWorkItem for RequestForegroundWork<Req, Res, P>\nwhere\n    Req: Send + 'static,\n    Res: JsonRpcResponse + Send + 'static,\n    P: Protocol,",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "RequestForegroundWork.run"
+      ]
+    },
+    {
+      "source_line": 402,
+      "rust": "reject",
+      "rust_owner": "impl<Req, Res, P> ForegroundWorkItem for RequestForegroundWork<Req, Res, P>\nwhere\n    Req: Send + 'static,\n    Res: JsonRpcResponse + Send + 'static,\n    P: Protocol,",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "RequestForegroundWork.reject"
+      ]
+    },
+    {
+      "source_line": 423,
+      "rust": "run",
+      "rust_owner": "impl<Notif> ForegroundWorkItem for NotificationForegroundWork<Notif>\nwhere\n    Notif: Send + 'static,",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "NotificationForegroundWork.run"
+      ]
+    },
+    {
+      "source_line": 431,
+      "rust": "reject",
+      "rust_owner": "impl<Notif> ForegroundWorkItem for NotificationForegroundWork<Notif>\nwhere\n    Notif: Send + 'static,",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "NotificationForegroundWork.reject"
+      ]
+    },
+    {
+      "source_line": 436,
+      "rust": "enqueue_request",
+      "rust_owner": "free",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "enqueue_request"
+      ]
+    },
+    {
+      "source_line": 456,
+      "rust": "enqueue_notification",
+      "rust_owner": "free",
+      "file": "agentserveracp/dispatch.v",
+      "symbols": [
+        "enqueue_notification"
+      ]
+    },
+    {
+      "source_line": 480,
+      "rust": "new",
+      "rust_owner": "impl ConfigOptions",
+      "file": "agentserveracp/config.v",
+      "symbols": [
+        "new_config_options"
+      ]
+    },
+    {
+      "source_line": 493,
+      "rust": "description_format",
+      "rust_owner": "impl acp_thread::AgentSessionConfigOptions for ReadOnlyConfigOptions",
+      "file": "agentserveracp/config.v",
+      "symbols": [
+        "ReadOnlyConfigOptions.description_format"
+      ]
+    },
+    {
+      "source_line": 497,
+      "rust": "config_options",
+      "rust_owner": "impl acp_thread::AgentSessionConfigOptions for ReadOnlyConfigOptions",
+      "file": "agentserveracp/config.v",
+      "symbols": [
+        "ReadOnlyConfigOptions.config_options"
+      ]
+    },
+    {
+      "source_line": 501,
+      "rust": "is_read_only",
+      "rust_owner": "impl acp_thread::AgentSessionConfigOptions for ReadOnlyConfigOptions",
+      "file": "agentserveracp/config.v",
+      "symbols": [
+        "ReadOnlyConfigOptions.is_read_only"
+      ]
+    },
+    {
+      "source_line": 505,
+      "rust": "set_config_option",
+      "rust_owner": "impl acp_thread::AgentSessionConfigOptions for ReadOnlyConfigOptions",
+      "file": "agentserveracp/config.v",
+      "symbols": [
+        "ReadOnlyConfigOptions.set_config_option",
+        "ReadyConfigTask.wait"
+      ]
+    },
+    {
+      "source_line": 514,
+      "rust": "watch",
+      "rust_owner": "impl acp_thread::AgentSessionConfigOptions for ReadOnlyConfigOptions",
+      "file": "agentserveracp/config.v",
+      "symbols": [
+        "ReadOnlyConfigOptions.watch"
+      ]
+    },
+    {
+      "source_line": 540,
+      "rust": "is_replaying",
+      "rust_owner": "impl AcpSession",
+      "file": "agentserveracp/sessions.v",
+      "symbols": [
+        "AcpSession.is_replaying"
+      ]
+    },
+    {
+      "source_line": 550,
+      "rust": "v2_terminal_client_builder",
+      "rust_owner": "free",
+      "file": "agentserveracp/ingress.v",
+      "symbols": [
+        "v2_terminal_client_builder"
+      ]
+    },
+    {
+      "source_line": 563,
+      "rust": "write",
+      "rust_owner": "impl std::io::Write for NotificationByteCounter",
+      "file": "agentserveracp/ingress.v",
+      "symbols": [
+        "NotificationByteCounter.write"
+      ]
+    },
+    {
+      "source_line": 568,
+      "rust": "flush",
+      "rust_owner": "impl std::io::Write for NotificationByteCounter",
+      "file": "agentserveracp/ingress.v",
+      "symbols": [
+        "NotificationByteCounter.flush"
+      ]
+    },
+    {
+      "source_line": 573,
+      "rust": "notification_size",
+      "rust_owner": "free",
+      "file": "agentserveracp/ingress.v",
+      "symbols": [
+        "notification_size"
+      ]
+    },
+    {
+      "source_line": 583,
+      "rust": "with_v2_terminal_notifications",
+      "rust_owner": "free",
+      "file": "agentserveracp/ingress.v",
+      "symbols": [
+        "with_v2_terminal_notifications",
+        "ClientBuilder.receive_terminal"
+      ]
+    },
+    {
+      "source_line": 629,
+      "rust": "with_v2_session_notifications",
+      "rust_owner": "free",
+      "file": "agentserveracp/ingress.v",
+      "symbols": [
+        "with_v2_session_notifications",
+        "ClientBuilder.receive_session"
+      ]
+    },
+    {
+      "source_line": 658,
+      "rust": "with_v2_client_ingress",
+      "rust_owner": "free",
+      "file": "agentserveracp/ingress.v",
+      "symbols": [
+        "with_v2_client_ingress",
+        "ClientBuilder.receive_notification",
+        "ClientBuilder.receive_request"
+      ]
+    },
+    {
+      "source_line": 734,
+      "rust": "terminal_auth_task_id",
+      "rust_owner": "free",
+      "file": "agentserveracp/connection.v",
+      "symbols": [
+        "terminal_auth_task_id"
+      ]
+    },
+    {
+      "source_line": 738,
+      "rust": "terminal_auth_task",
+      "rust_owner": "free",
+      "file": "agentserveracp/connection.v",
+      "symbols": [
+        "terminal_auth_task"
+      ]
+    },
+    {
+      "source_line": 752,
+      "rust": "first_class_terminal_auth_task",
+      "rust_owner": "free",
+      "file": "agentserveracp/connection.v",
+      "symbols": [
+        "first_class_terminal_auth_task",
+        "TerminalAuthJob.run"
+      ]
+    },
+    {
+      "source_line": 783,
+      "rust": "is_disconnect_error",
+      "rust_owner": "free",
+      "file": "agentserveracp/errors.v",
+      "symbols": [
+        "is_disconnect_error"
+      ]
+    },
+    {
+      "source_line": 794,
+      "rust": "is_resource_not_found",
+      "rust_owner": "free",
+      "file": "agentserveracp/errors.v",
+      "symbols": [
+        "is_resource_not_found"
+      ]
+    },
+    {
+      "source_line": 800,
+      "rust": "map_acp_error",
+      "rust_owner": "free",
+      "file": "agentserveracp/errors.v",
+      "symbols": [
+        "map_acp_error"
+      ]
+    },
+    {
+      "source_line": 808,
+      "rust": "session_thread",
+      "rust_owner": "free",
+      "file": "agentserveracp/sessions.v",
+      "symbols": [
+        "session_thread"
+      ]
+    },
+    {
+      "source_line": 819,
+      "rust": "route_v2_session_notification",
+      "rust_owner": "free",
+      "file": "agentserveracp/sessions.v",
+      "symbols": [
+        "route_v2_session_notification"
+      ]
+    },
+    {
+      "source_line": 839,
+      "rust": "close_undelivered_session",
+      "rust_owner": "free",
+      "file": "agentserveracp/sessions.v",
+      "symbols": [
+        "close_undelivered_session"
+      ]
+    },
+    {
+      "source_line": 864,
+      "rust": "apply_subagent_update",
+      "rust_owner": "free",
+      "file": "agentserveracp/sessions.v",
+      "symbols": [
+        "apply_subagent_update",
+        "ReleaseObserver.run"
+      ]
+    },
+    {
+      "source_line": 972,
+      "rust": "apply_v2_session_notification",
+      "rust_owner": "free",
+      "file": "agentserveracp/sessions.v",
+      "symbols": [
+        "apply_v2_session_notification"
+      ]
+    },
+    {
+      "source_line": 1050,
+      "rust": "handle_v2_session_notification",
+      "rust_owner": "free",
+      "file": "agentserveracp/sessions.v",
+      "symbols": [
+        "handle_v2_session_notification"
+      ]
+    },
+    {
+      "source_line": 1075,
+      "rust": "respond_err",
+      "rust_owner": "free",
+      "file": "agentserveracp/requests.v",
+      "symbols": [
+        "respond_err"
+      ]
+    },
+    {
+      "source_line": 1090,
+      "rust": "respond_result",
+      "rust_owner": "free",
+      "file": "agentserveracp/requests.v",
+      "symbols": [
+        "respond_result"
+      ]
+    },
+    {
+      "source_line": 1102,
+      "rust": "handle_v2_request_permission",
+      "rust_owner": "free",
+      "file": "agentserveracp/requests.v",
+      "symbols": [
+        "handle_v2_request_permission",
+        "RequestJob.run"
+      ]
+    },
+    {
+      "source_line": 1160,
+      "rust": "handle_v2_create_elicitation",
+      "rust_owner": "free",
+      "file": "agentserveracp/requests.v",
+      "symbols": [
+        "handle_v2_create_elicitation"
+      ]
+    },
+    {
+      "source_line": 1169,
+      "rust": "handle_elicitation",
+      "rust_owner": "free",
+      "file": "agentserveracp/requests.v",
+      "symbols": [
+        "handle_elicitation",
+        "RequestJob.run"
+      ]
+    },
+    {
+      "source_line": 1288,
+      "rust": "handle_v2_complete_elicitation",
+      "rust_owner": "free",
+      "file": "agentserveracp/requests.v",
+      "symbols": [
+        "handle_v2_complete_elicitation"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 100,
+      "text": "// Descendants can keep stdout or stderr open after the direct child exits.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "text": "// The final attempt's typed error must remain authoritative for UI error classification.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 206,
+      "text": "// Decode the recorded result even if process exit won the race with the SDK.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 207,
+      "text": "// An unreadable protocolVersion yields Invalid params; other decode failures yield Parse error.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 242,
+      "text": "/// Helper for flattening the nested `Result` shapes that come out of",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 243,
+      "text": "/// `entity.update(cx, |_, cx| fallible_op(cx))` into a single `Result<T,",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 244,
+      "text": "/// agent_client_protocol::Error>`.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 245,
+      "text": "///",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 246,
+      "text": "/// `anyhow::Error` values get converted via `agent_client_protocol::Error::from`, which",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 247,
+      "text": "/// downcasts an `agent_client_protocol::Error` back out of `anyhow` when present, so typed",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 248,
+      "text": "/// errors like auth-required survive the trip.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 266,
+      "text": "/// Holds state needed by foreground work dispatched from background handler closures.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 273,
+      "text": "// Legacy and ingress-only contexts do not track caller ownership of outgoing RPCs.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 275,
+      "text": "/// A v1 agent may only send `subagent_update` after Zed advertises the `subagents`",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 276,
+      "text": "/// client capability. v2 includes subagents in every session.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 284,
+      "text": "/// Work items sent from `Send` handler closures to the `!Send` foreground thread.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 364,
+      "text": "// The SDK response can precede application of the old session's queued replay.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 521,
+      "text": "/// The root of an announced child session controls when the child is addressable.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 533,
+      "text": "/// In v2 each session, including each child, has its own replay_complete marker.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 534,
+      "text": "/// In v1 only the load response separates history from current updates.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 548,
+      "text": "/// Builds a v2 terminal-notification handler without selecting it for application connections.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 549,
+      "text": "/// Other session updates remain unclaimed so later inbound handlers can process them.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 759,
+      "text": "// The login runs in a terminal that outlives this task, so nothing here can hold",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 760,
+      "text": "// the installation lease for it.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 792,
+      "text": "/// Agents report `-32002` for a session that is already gone, which `session/close` and",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 793,
+      "text": "/// `session/delete` treat as success.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 859,
+      "text": "/// Applies a `subagent_update` received on `parent`'s stream. The first update for a",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 860,
+      "text": "/// session announces it: Zed creates its thread, routes the session's traffic on this",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 861,
+      "text": "/// connection, and hands the thread to the parent. Later updates patch the association.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 862,
+      "text": "/// The update's `state` is left to the caller because v2 separates history from live",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 863,
+      "text": "/// state per session, whereas v1 uses the response as the boundary.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 881,
+      "text": "// Announcing any other session this connection routes, including the parent itself,",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 882,
+      "text": "// would reparent it, so this also rules out cycles.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 934,
+      "text": "// Unlike a session Zed opened, releasing a subagent must not close it: the agent",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 935,
+      "text": "// releases subagents when their parent closes.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 1008,
+      "text": "// This is on the parent's stream. Historical grants and work state are",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 1009,
+      "text": "// never effective, even if the child has already finished its own replay.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 1025,
+      "text": "// A child only sends current state after its own marker. Older agents",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 1026,
+      "text": "// may send historical snapshots instead, without a marker.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 1080,
+      "text": "// Log the actual error we're returning \u2014 otherwise agents that hit an",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 1081,
+      "text": "// error path (e.g. unknown session) would see only the generic internal",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 1082,
+      "text": "// error returned over the wire with no trace of why on the client side.",
+      "file": "agentserveracp/source_comments.v"
+    },
+    {
+      "source_line": 1301,
+      "text": "// Complete accepted notifications in queue order before disconnect cleanup can run.",
+      "file": "agentserveracp/source_comments.v"
+    }
+  ],
+  "trait_declarations": {
+    "FlattenAcpResult<T>": "FlattenAcpResult[T] with NestedAcpResult[T].flatten_acp; both nested error branches preserve the typed ACP chain.",
+    "ForegroundWorkItem": "ForegroundWorkItem.run/reject plus unique ForegroundWork envelopes which consume and destroy their boxed payload."
+  },
+  "ownership": {
+    "shared": "Actual sync.arc Arc/Weak owners represent Rc native entities, dispatch senders, configuration senders, and RefCell state. Native resources carry real release/destruction contracts; numeric ids only correlate entities or protocol requests.",
+    "borrows": "Entity.borrow and DispatchSender.borrow explicitly return lifetime-bound native references; generic shared state is accessed through live lock guards whose borrows cannot outlive them. Narrow mutability casts require an exclusive guard, with no await or reentrant native callback while a guard is held.",
+    "async": "ConnectJob, TerminalAuthJob, ExitDrainJob, QueueWaitJob and RequestJob own their source captures. Native operations own their future and cancel it on abandonment, release native handles once, and destroy dynamic payloads explicitly. Host.spawn transfers the complete local continuation to the missing executor.",
+    "callbacks": "Builder dispatchers and queue work retain actual callback payloads; rejection consumes request responders and acknowledges no successful delivery. Release observers hold only Weak session-store ownership and compare the captured entity identity before removing a session.",
+    "replay": "Each source replay scope is shared by actual owners. Per-session completion markers remain separate from the global finished flag; historical parent grants and child state are suppressed exactly at their respective boundaries."
+  },
+  "dependencies": [
+    {
+      "adapter": "Host",
+      "boundary": "Typed missing GPUI entity/application operations, imported thread methods, SDK transport/schema decoding and encoding, debug-log observations, command lookup and native future creation. All assigned orchestration and branching remain local."
+    },
+    {
+      "adapter": "NativePendingUpdates",
+      "boundary": "Missing session_updates.rs staging state; its typed contract consumes the notification, retains staged values and returns only the item to apply."
+    },
+    {
+      "adapter": "NativeDispatchQueue and NativeAcknowledgment",
+      "boundary": "Missing mpsc/oneshot primitives; actual owned work, receiver cancellation, ordering and native lifetime behavior are exercised by the deterministic test executor."
+    }
+  ],
+  "incidental_existing_overlap": [
+    {
+      "path": "acpv1/stdio.v",
+      "source_symbol": "exited_load_error_after_drain",
+      "note": "Earlier acpv1 translated the exit-drain helper behavior as an auxiliary reference. This source now has its own complete primary 56-function map; no prior primary port or source map existed."
+    }
+  ],
+  "native_lifetime_tests": [
+    "test_mcp_remote_filter_owns_selected_configuration_captures",
+    "test_connection_attempt_order_typed_failures_and_native_captures",
+    "test_abandoned_connect_and_auth_jobs_release_owned_parameters",
+    "test_recorded_initialize_result_overrides_sdk_race_without_erasing_error_type",
+    "test_exit_drain_timeout_and_abandonment_release_future_and_log_capture",
+    "test_terminal_auth_does_not_retain_installation_lease_after_result",
+    "test_shared_config_options_watch_retains_storage_and_closes_after_last_sender",
+    "test_subagent_replay_boundaries_shared_owners_and_release_callback",
+    "test_subagent_cycle_identity_guard_and_stale_observer_preserve_replacement",
+    "test_pending_routing_config_broadcast_and_info_updates_precede_application",
+    "test_undelivered_session_discards_pending_before_registered_check",
+    "test_complete_notification_and_disconnect_barrier_preserve_queue_order_and_cleanup",
+    "test_closed_dispatch_rejects_request_and_releases_acknowledgment_captures",
+    "test_permission_cancellation_error_and_success_release_native_request_owners",
+    "test_elicitation_scope_validation_cancellation_variants_and_completion",
+    "test_abandoned_request_future_cancels_and_releases_responder_without_retaining_thread",
+    "test_terminal_builder_preserves_unclaimed_connection_and_owns_callback_capture",
+    "test_ingress_builder_measures_payload_routes_requests_and_releases_shared_queue",
+    "test_ingress_decode_and_serialization_errors_release_native_error_payloads",
+    "test_session_drop_cancels_default_configuration_task_and_releases_native_payload"
+  ],
+  "validation": {
+    "required": "Latest unmodified V -ownership, all production declarations, meaningful behavior tests, native lifetime assertions, sanitizer runs and imported positive/negative ownership controls.",
+    "compiler_revision": "7f191cf"
+  },
+  "compiler_adaptations": [
+    "Lock-backed shared cells replace Rc<RefCell> with an owning guard API, retaining exclusive mutability and actual weak owners.",
+    "Zero-or-one owning arrays make cancellation and interface destruction explicit at native boundaries. All custom Drop bodies release their payloads and owned containers.",
+    "SDK serialization is a typed missing leaf; NotificationByteCounter counts the returned encoded UTF-8 bytes with usize-width saturation.",
+    "Explicit guard.drop() calls instantiate generic write-guard destruction; an initial generated-C probe emitted an empty drop_owned(WriteGuard[T]) block on this compiler. Live guards still own their Arc and unlock before releasing it.",
+    "Deferred guard release calls drop on the original guard; immediate release consumes the guard. Generic cells held in owning arrays are popped and explicitly released to instantiate their destructors.",
+    "PromptStart transfers its native future through a popped owning slot rather than an aliased aggregate field. Session ingress explicitly drops its connection on serialization failure.",
+    "SDK RPC data is serialized JSON, with local string data encoded as a JSON string. SDK error equality/session-not-found construction and native PathBuf equality/lossy conversion are explicit imported leaf contracts."
+  ]
+}

@@ -1,0 +1,40 @@
+module main
+import agentserveracp
+import sync.arc
+
+struct Native implements Drop {
+mut:
+	releases arc.Atomic[int]
+	payload_drops arc.Atomic[int]
+}
+fn (_ &Native) id() u64 { return 7 }
+fn (value &Native) release() { value.releases.add(1) }
+@[markused]
+fn (mut value Native) drop() {
+	value.payload_drops.add(1)
+	value.releases.drop()
+	value.payload_drops.drop()
+}
+fn borrowed_id(owner &agentserveracp.Entity) u64 {
+	borrow := owner.borrow()
+	return borrow.id()
+}
+fn main() {
+	mut releases := arc.new_atomic(0)
+	mut payload_drops := arc.new_atomic(0)
+	mut first := agentserveracp.entity(Native{ releases: releases.clone(), payload_drops: payload_drops.clone() })
+	mut second := first.clone()
+	mut weak := first.downgrade()
+	assert borrowed_id(&first) == 7
+	first.drop()
+	assert releases.load() == 0
+	mut upgraded := weak.upgrade() or { panic('retained owner lost') }
+	assert borrowed_id(&upgraded) == 7 && upgraded.strong_count() == 2
+	upgraded.drop()
+	second.drop()
+	assert releases.load() == 1 && payload_drops.load() == 1
+	assert weak.upgrade() == none
+	weak.drop()
+	releases.drop()
+	payload_drops.drop()
+}
