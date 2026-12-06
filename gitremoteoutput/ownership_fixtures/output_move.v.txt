@@ -1,0 +1,9 @@
+module main
+import gitremoteoutput
+fn main() {
+ action := gitremoteoutput.RemoteAction(gitremoteoutput.Fetch{})
+ mut log := gitremoteoutput.MessageLog{}
+ output := gitremoteoutput.RemoteCommandOutput{stderr:'owned'.to_owned()}
+ _ := gitremoteoutput.format_output(&action, output, mut log)
+ _ := gitremoteoutput.format_output(&action, output, mut log) // expected: use of moved value
+}

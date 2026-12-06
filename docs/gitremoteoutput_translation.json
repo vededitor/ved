@@ -1,0 +1,113 @@
+{
+  "rank": 780,
+  "module": "gitremoteoutput",
+  "source_path": "crates/git_ui/src/remote_output.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "fd53ef822a3a4308f4ce566c1b37174465effc0c",
+  "license": "GPL-3.0-or-later",
+  "status": "completed",
+  "validation_receipt": "docs/top800_after400_batch2_gitremoteoutput_validation.json",
+  "production_ranges": [
+    [
+      1,
+      252
+    ]
+  ],
+  "v_files": [
+    "gitremoteoutput/remote_output.v"
+  ],
+  "functions": [
+    {
+      "source_line": 56,
+      "rust": "name",
+      "file": "gitremoteoutput/remote_output.v",
+      "symbols": [
+        "RemoteAction.name"
+      ],
+      "rust_owner": "impl RemoteAction"
+    },
+    {
+      "source_line": 98,
+      "rust": "extract_pull_request_link",
+      "file": "gitremoteoutput/remote_output.v",
+      "symbols": [
+        "extract_pull_request_link"
+      ],
+      "rust_owner": "free"
+    },
+    {
+      "source_line": 128,
+      "rust": "extract_url",
+      "file": "gitremoteoutput/remote_output.v",
+      "symbols": [
+        "extract_url"
+      ],
+      "rust_owner": "free"
+    },
+    {
+      "source_line": 138,
+      "rust": "format_output",
+      "file": "gitremoteoutput/remote_output.v",
+      "symbols": [
+        "format_output"
+      ],
+      "rust_owner": "free"
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 7,
+      "text": "/// Whether a pull request link printed by the remote points at a page for"
+    },
+    {
+      "source_line": 8,
+      "text": "/// creating a new pull request or at an already existing one."
+    },
+    {
+      "source_line": 22,
+      "text": "// GitHub: \"Create a pull request for 'branch' on GitHub by visiting:\""
+    },
+    {
+      "source_line": 28,
+      "text": "// Bitbucket: \"Create pull request for branch:\""
+    },
+    {
+      "source_line": 34,
+      "text": "// GitLab: \"To create a merge request for branch, visit:\""
+    },
+    {
+      "source_line": 40,
+      "text": "// GitLab: \"View merge request for branch:\""
+    },
+    {
+      "source_line": 70,
+      "text": "/// The push created a branch for which a new pull request can be opened."
+    },
+    {
+      "source_line": 71,
+      "text": "/// The URL is built from the git hosting provider, the same way the"
+    },
+    {
+      "source_line": 72,
+      "text": "/// `git: create pull request` command does, and `fallback_url` (the link"
+    },
+    {
+      "source_line": 73,
+      "text": "/// printed by the remote) is only used if that fails."
+    },
+    {
+      "source_line": 78,
+      "text": "/// The push references an existing pull request, which can only be reached"
+    },
+    {
+      "source_line": 79,
+      "text": "/// via the link printed by the remote."
+    }
+  ],
+  "ownership": {
+    "RemoteAction": "Borrowed sum value with independently owned branch/remote names.",
+    "format_output": "Consumes RemoteCommandOutput, moves it into ToastWithLog only when retained, and owns returned message/link strings. Borrowed action remains reusable.",
+    "external_adapters": "Remote and RemoteCommandOutput are typed git-repository boundaries; MessageLog records util::ResultExt diagnostics. UI success styles preserve their original sum payloads.",
+    "text_semantics": "Rust LF/CRLF lines, Unicode whitespace, HTTPS-over-HTTP priority and u32 parsing bounds retained."
+  }
+}

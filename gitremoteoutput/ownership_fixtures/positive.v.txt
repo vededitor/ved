@@ -1,0 +1,11 @@
+module main
+import gitremoteoutput
+fn main() {
+ action := gitremoteoutput.RemoteAction(gitremoteoutput.Push{branch_name:'feature',remote:gitremoteoutput.Remote{name:'origin'}})
+ mut log := gitremoteoutput.MessageLog{}
+ output := gitremoteoutput.RemoteCommandOutput{stderr:'remote: View merge request https://example.com/1'.to_owned()}
+ message := gitremoteoutput.format_output(&action, output, mut log)
+ assert message.message == 'Pushed feature to origin'
+ if message.style is gitremoteoutput.OpenPullRequest { assert message.style.url == 'https://example.com/1' } else { assert false }
+ assert action.name() == 'push'
+}

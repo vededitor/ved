@@ -1,0 +1,10 @@
+module main
+import gitremoteoutput
+fn consume(message gitremoteoutput.SuccessMessage) { _ = message.message.len }
+fn main() {
+ action := gitremoteoutput.RemoteAction(gitremoteoutput.Fetch{})
+ mut log := gitremoteoutput.MessageLog{}
+ message := gitremoteoutput.format_output(&action, gitremoteoutput.RemoteCommandOutput{stderr:'owned'}, mut log)
+ consume(message)
+ consume(message) // expected: use of moved value
+}
