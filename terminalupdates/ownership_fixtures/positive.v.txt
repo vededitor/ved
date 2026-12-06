@@ -1,0 +1,29 @@
+module main
+import terminalupdates
+struct Session {
+mut:
+ bytes []u8
+}
+fn (s &Session) session_id() string { return 'session-1' }
+fn (mut s Session) upsert_display_terminal(id string, patch terminalupdates.DisplayTerminalPatch, mut cx terminalupdates.Context) ! {
+ _ = id
+ _ = patch
+ cx.notifications++
+}
+fn (mut s Session) append_display_terminal_output(id string, bytes &[]u8, mut cx terminalupdates.Context) ! {
+ assert id == 'terminal-1'
+ s.bytes << bytes
+ cx.notifications++
+}
+fn main() {
+ mut log := terminalupdates.WarningLog{}
+ input := terminalupdates.UpdateSessionNotification{session_id: 'session-1', kind: .terminal_output_chunk, chunk: terminalupdates.TerminalOutputChunk{terminal_id: 'terminal-1', data: '/wA='}}
+ outcome := terminalupdates.decode_terminal_notification(input, mut log) or { panic(err) }
+ assert outcome.present
+ mut session := Session{}
+ mut cx := terminalupdates.Context{}
+ notification := terminalupdates.into_notification(outcome) or { panic(err) }
+ terminalupdates.apply(notification, mut session, mut cx) or { panic(err) }
+ assert session.bytes == [u8(255), 0]
+ assert cx.notifications == 1
+}

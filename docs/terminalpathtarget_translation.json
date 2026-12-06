@@ -1,0 +1,91 @@
+{
+  "module": "terminalpathtarget",
+  "rank": 420,
+  "source_path": "crates/terminal_view/src/terminal_path_like_target.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "573041ee6a3229e98f91896c0309a6bd73188331",
+  "production_ranges": [
+    [
+      1,
+      157
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "hover_path_like_target",
+      "rust_owner": "free",
+      "source_line": 16,
+      "file": "terminalpathtarget/terminal_path_like_target.v",
+      "symbols": [
+        "hover_path_like_target"
+      ]
+    },
+    {
+      "rust": "possible_hover_target",
+      "rust_owner": "free",
+      "source_line": 38,
+      "file": "terminalpathtarget/terminal_path_like_target.v",
+      "symbols": [
+        "possible_hover_target"
+      ],
+      "additional_targets": [
+        {
+          "file": "terminalpathtarget/tasks.v",
+          "symbols": [
+            "run_hover"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "open_path_like_target",
+      "rust_owner": "free",
+      "source_line": 84,
+      "file": "terminalpathtarget/terminal_path_like_target.v",
+      "symbols": [
+        "open_path_like_target"
+      ]
+    },
+    {
+      "rust": "possibly_open_target",
+      "rust_owner": "free",
+      "source_line": 110,
+      "file": "terminalpathtarget/terminal_path_like_target.v",
+      "symbols": [
+        "possibly_open_target"
+      ],
+      "additional_targets": [
+        {
+          "file": "terminalpathtarget/tasks.v",
+          "symbols": [
+            "run_open"
+          ]
+        }
+      ]
+    }
+  ],
+  "comments": [],
+  "v_files": [
+    "terminalpathtarget/types.v",
+    "terminalpathtarget/tasks.v",
+    "terminalpathtarget/terminal_path_like_target.v"
+  ],
+  "status": "completed",
+  "ownership": {
+    "captures": "Owned task continuations retain cloned path arguments, weak workspace/view entities and shared host services; no borrowed Context escapes scheduling.",
+    "async_cancellation": "Typed join and operation interfaces own their concrete captures. Dropping unfinished task storage invokes concrete Drop; no V thread substitutes for Rust task cancellation.",
+    "borrows": "Short-lived borrows inspect owned results and input arguments; target() returns an independent copy. By-value work/task entry points consume ownership; borrowed Context never escapes scheduling.",
+    "compiler_boundary": "No public view into projected array storage is returned: this compiler does not reject all moves while result-wrapped projected references are alive. The adapter returns an owning copy and direct borrows remain checked."
+  },
+  "external_boundaries": [
+    "Host supplies workspace path resolution, editor opening and GPUI task scheduling. No successful placeholder is supplied.",
+    "Resolved native path lossiness and complete path metadata are supplied by the sibling path resolver.",
+    "Local Arc/Weak TerminalView storage represents the GPUI entity update boundary. Host tasks execute the translated continuations and own cancellation.",
+    "Native working-directory bytes and target path/Entry/position payloads are cloned and forwarded losslessly. TargetResult backing storage is private, preserving the source Option zero-or-one invariant."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "9631b42b5dff41be739e6666d33bdee515bc45b1",
+    "receipt": "docs/top800_after400_batch1_terminalpathtarget_validation.json"
+  }
+}

@@ -1,0 +1,13 @@
+module main
+import terminalpathtarget
+fn main() {
+	result := terminalpathtarget.resolved_target(terminalpathtarget.OpenTarget{kind: .worktree, display_path: '/work/雪.rs'.to_owned(), worktree_id: 7})
+	borrow := result.target() or { panic(err) }
+	assert borrow.display_path == '/work/雪.rs' && borrow.worktree_id == 7
+	assert result.found()
+	word := terminalpathtarget.HoveredWord{text: '雪.rs'.to_owned()}
+	copy := word.clone()
+	assert word.text == copy.text
+	view := terminalpathtarget.new_terminal()
+	assert !view.get().has_hover()
+}

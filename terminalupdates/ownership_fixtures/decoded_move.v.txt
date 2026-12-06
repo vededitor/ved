@@ -1,0 +1,8 @@
+module main
+import terminalupdates
+fn consume(notification terminalupdates.DecodedTerminalNotification) { _ = notification.session_id.len }
+fn main() {
+ notification := terminalupdates.DecodedTerminalNotification{session_id: 'owned'.to_owned()}
+ consume(notification)
+ consume(notification) // expected: use of moved value
+}

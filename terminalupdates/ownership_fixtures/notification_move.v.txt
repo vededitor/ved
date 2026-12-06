@@ -1,0 +1,8 @@
+module main
+import terminalupdates
+fn main() {
+ mut log := terminalupdates.WarningLog{}
+ notification := terminalupdates.UpdateSessionNotification{session_id: 'owned'.to_owned(), kind: .other}
+ _ := terminalupdates.decode_terminal_notification(notification, mut log) or { panic(err) }
+ _ := terminalupdates.decode_terminal_notification(notification, mut log) or { panic(err) } // expected: use of moved value
+}

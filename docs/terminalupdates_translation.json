@@ -1,0 +1,82 @@
+{
+  "rank": 730,
+  "module": "terminalupdates",
+  "source_path": "crates/agent_servers/src/acp/terminal_updates.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "3c048a98ef0ce529982c5ace3059c6e87dca50fc",
+  "status": "completed",
+  "license": "Apache-2.0",
+  "production_ranges": [
+    [
+      1,
+      110
+    ]
+  ],
+  "v_files": [
+    "terminalupdates/terminal_updates.v",
+    "terminalupdates/types.v"
+  ],
+  "functions": [
+    {
+      "source_line": 29,
+      "rust": "apply",
+      "file": "terminalupdates/terminal_updates.v",
+      "symbols": [
+        "apply"
+      ],
+      "rust_owner": "impl DecodedTerminalNotification"
+    },
+    {
+      "source_line": 47,
+      "rust": "parse_terminal_notification",
+      "file": "terminalupdates/terminal_updates.v",
+      "symbols": [
+        "parse_terminal_notification"
+      ],
+      "rust_owner": "free"
+    },
+    {
+      "source_line": 62,
+      "rust": "decode_terminal_notification",
+      "file": "terminalupdates/terminal_updates.v",
+      "symbols": [
+        "decode_terminal_notification"
+      ],
+      "rust_owner": "free"
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 29,
+      "text": "/// Applies a fully decoded update to its session. Envelope and chunk metadata"
+    },
+    {
+      "source_line": 30,
+      "text": "/// remain event-scoped and are not promoted to terminal or snapshot metadata."
+    },
+    {
+      "source_line": 50,
+      "text": "// SDK deserialization errors include the complete params, which its warning logger would print."
+    },
+    {
+      "source_line": 57,
+      "text": "// The SDK parses a malformed `output` snapshot as omitted, so the rest of the update still"
+    },
+    {
+      "source_line": 58,
+      "text": "// applies, the same as a snapshot with invalid base64."
+    },
+    {
+      "source_line": 75,
+      "text": "// Keep the bytes already shown and still apply the rest of the update."
+    }
+  ],
+  "ownership": {
+    "decode_terminal_notification": "Consumes the SDK notification. Result owns decoded binary data and independent cloned metadata/patch fields; no references into consumed input survive.",
+    "apply": "Consumes the decoded notification; patch ownership transfers into the external AcpThread adapter while output data is borrowed for the append call. Metadata remains in its original scope.",
+    "missing_modules": "NotificationParser is the typed SDK parse boundary; MissingNotificationParser fails explicitly. AcpThread is the typed display-terminal interface. WarningLog owns emitted diagnostics.",
+    "base64": "Implements strict standard alphabet, padding and trailing-bit validation to match Rust STANDARD rather than permissive V decoding.",
+    "into_notification": "Consumes the optional-result wrapper and returns an independently owned cloned payload, avoiding borrowed storage or nested-projection aliasing at the consuming apply call."
+  },
+  "validation_receipt": "docs/top800_after400_batch1_terminalupdates_validation.json"
+}

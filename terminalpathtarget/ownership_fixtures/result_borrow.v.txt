@@ -1,0 +1,9 @@
+module main
+import terminalpathtarget
+fn consume(value terminalpathtarget.TargetResult) { assert value.found() }
+fn main() {
+	result := terminalpathtarget.resolved_target(terminalpathtarget.OpenTarget{display_path: 'owned'.to_owned()})
+	borrow := &result
+	consume(result) // expected: cannot move `result` because it is borrowed
+	println(borrow.found())
+}
