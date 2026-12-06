@@ -1,10 +1,10 @@
 # Zed source files in V
 
 V translations using ownership mode for Zed production code. The
-[committed coverage snapshot](docs/top400_batch11_top800_coverage.json) records
-**443 of 800 ranked Rust sources (55.38%)**,
-including **385 of the first 400 (96.25%)**,
-**196 of the original first 200**, and **100 of 100 sources in
+[committed coverage snapshot](docs/top400_batch12_top800_coverage.json) records
+**491 of 800 ranked Rust sources (61.38%)**,
+including **395 of the first 400 (98.75%)**,
+**199 of the original first 200**, and **100 of 100 sources in
 ranks 301–400**. Each counted source has accepted primary function mappings,
 completion evidence and committed V production code.
 
@@ -23,7 +23,35 @@ the documented external-service integration.
 
 The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
 
-[top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+[top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **199 of 200 files (99.5% of the list)**. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+
+## Twelfth ten-file ownership batch within ranks 1–300
+
+This parallel batch adds `lspcore`, `waylandwindow`, `languagecore`, `fakegitrepo`,
+`worktreestore`, `workspaceitem`, `randomizedelementtreebench`, `windowswindow`,
+`agentserveracp` and `dapcommand` at ranks **101, 119, 134, 213, 216, 217, 218,
+222, 223 and 243**. Complete maps cover **1150 production
+functions and declarations**, **791 original comment tokens**
+and **18,001 production-section Rust lines**.
+
+Unmodified **V 0.5.3 7f191cf** passed all production builds in
+ownership mode, **196 behavior groups** normally and under
+**ASAN/UBSAN**, **20 intended ownership rejections**,
+and **10 positive controls** normally and sanitized.
+The combined executable passes both modes. Frozen source, map, dependency and
+compiler identities are rechecked; publication proof covers
+**281 files**, with **125 named native-lifetime groups**.
+
+Moves, explicit lifetimes, retained native owners, weak references and concrete
+Drop cleanup preserve ownership. Typed adapters cover missing native services.
+The full editor's native platform integration is outside these module tests.
+See the [report](docs/top400_batch12_validation.md),
+[aggregate receipt](docs/top400_batch12_validation.json),
+[publication proof](docs/top400_batch12_publication.json),
+[selection](docs/top400_batch12_selection.json),
+[combined example](examples/top400_batch12/main.v) and
+[coverage audit](docs/top400_batch12_coverage.json).
+Ports were pushed incrementally to `main`, preserving concurrent work.
 
 ## Eleventh ten-file ownership batch within ranks 1–300
 
