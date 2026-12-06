@@ -1,0 +1,10 @@
+// expect-error: use of moved value: `file`
+module main
+import remoteservercore
+
+fn transfer(file remoteservercore.FileOwner) {
+	owner := file
+	_ = file.borrow()
+	_ = owner.borrow()
+}
+fn main() {}

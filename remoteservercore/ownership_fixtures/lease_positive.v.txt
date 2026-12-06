@@ -1,0 +1,17 @@
+module main
+import remoteservercore
+
+__global (closed_count int)
+struct FixtureFile {}
+fn (_ FixtureFile) close() { closed_count++ }
+fn (_ FixtureFile) metadata() !remoteservercore.Metadata { return remoteservercore.Metadata{size: 7} }
+fn (_ FixtureFile) write_all(bytes &[]u8) ! {}
+fn (_ FixtureFile) flush() ! {}
+
+fn main() {
+	file := remoteservercore.own_file(FixtureFile{})
+	assert file.borrow().metadata()!.size == 7
+	mut owner := file
+	owner.drop()
+	assert closed_count == 1
+}

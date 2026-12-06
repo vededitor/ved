@@ -1,0 +1,92 @@
+{
+  "module": "remoteservercore",
+  "rank": 212,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "borrow_escape_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "file_move_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "lease_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "lease_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 40,
+    "comments": 20,
+    "source_blob": "5c740f3b3e1f66000c7ca0c516c4574ad91174f2"
+  },
+  "behavior_groups": 14,
+  "native_lifetime_tests": [
+    "test_rotating_log_exact_boundary_and_file_lease_replacement",
+    "test_listener_partial_failure_releases_previous_native_and_job_cancel_captures",
+    "test_server_idle_timeout_closes_listeners_and_requests_shutdown_before_quit",
+    "test_handle_io_releases_both_streams_on_read_failure",
+    "test_settings_watcher_cancellation_and_reusable_node_observer",
+    "test_weak_crash_handler_rejects_after_project_release",
+    "test_logger_callbacks_retain_owner_format_records_and_chain_panic_hook",
+    "test_connection_rpc_output_progresses_independently_of_stderr_and_cancels_tasks",
+    "test_application_initialization_retains_project_and_owned_settings_shell_channels"
+  ],
+  "sanitized_behavior_groups": 14,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 d2e47e4",
+  "compiler_revision": "d2e47e499b4ebf28bb09d06db79230c9e8dd38ac",
+  "files_sha256": {
+    "remoteservercore/behavior_test.v": "60398a11e378b9b60571ecca09db56ecc9c50b9dc27d5bd12f48dbad9c8e06e2",
+    "remoteservercore/command.v": "5205caa6b17b8c368ba882eed4ffe199fe3776bfd3d8dc099d26d54e4cffc3fc",
+    "remoteservercore/files.v": "e625c1550ade4198a854d0b3e5b9b30aea5fabfed9d9963fc5ae8a23675fbc53",
+    "remoteservercore/ownership_fixtures/borrow_escape_negative.v.txt": "9d45df02347c33a85ed5705ca305f10d6ffdfccfefb00736329264f23526fb87",
+    "remoteservercore/ownership_fixtures/file_move_negative.v.txt": "8a62293183159c5cc7be30eab9f752138551fb353099f5b451975065ffb7ec2c",
+    "remoteservercore/ownership_fixtures/lease_positive.v.txt": "1f85b31f9c83e2ad8bf3e080b56df8fef3ff52a1be768966c38db9d6989343ee",
+    "remoteservercore/semver.v": "5cab06aed72213dbcfddddf0fecafb9948df34e6971eda87115f8bee6ef42ff0",
+    "remoteservercore/server.v": "2e6f33b8a6bebb93400535293ae43ed7c65ea51171a509d831fd13c069559d50",
+    "remoteservercore/settings.v": "5221f7ad7ab75aa05731d03150b12deba013bd3fe2b06f8cc8e85c4fa0428957",
+    "remoteservercore/types.v": "e31434c5055df8e2eb7688e06310253352ea0b0deb2d39d2cbcd02387e8deda5"
+  },
+  "source_map_sha256": "bee7e4688bf1a4306ac2798368fa2688b0098d1adfc7c9097f7f90a431c83029",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch11.py": "8e1fe76ebda5fea8c412ce8a2f79b8d452137b9869db3de19517d23ec1dd33fb",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "ad650eff6e484bdcc03c1bb0acf4956c7ffdb0769fa475a52f7f2cdacee68992",
+  "compiler_source_unmodified": true
+}

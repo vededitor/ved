@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import remoteservercore
+
+fn escape(file remoteservercore.FileOwner) &remoteservercore.NativeFile {
+	return file.borrow()
+}
+fn main() {}

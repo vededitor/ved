@@ -1,0 +1,590 @@
+{
+  "rank": 212,
+  "source_path": "crates/remote_server/src/server.rs",
+  "source_bytes": 63838,
+  "source_lines": 1828,
+  "source_blob": "5c740f3b3e1f66000c7ca0c516c4574ad91174f2",
+  "status": "completed",
+  "production_lines": 1503,
+  "production_ranges": [
+    [
+      1,
+      1503
+    ]
+  ],
+  "production_functions": 40,
+  "production_comments": 20,
+  "module": "remoteservercore",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 102,
+      "rust": "run",
+      "rust_owner": "free",
+      "file": "remoteservercore/command.v",
+      "symbols": [
+        "run"
+      ]
+    },
+    {
+      "source_line": 175,
+      "rust": "execute_command",
+      "rust_owner": "free",
+      "file": "remoteservercore/command.v",
+      "symbols": [
+        "execute_command"
+      ]
+    },
+    {
+      "source_line": 195,
+      "rust": "exec_with_script_fallback",
+      "rust_owner": "free",
+      "file": "remoteservercore/command.v",
+      "symbols": [
+        "exec_with_script_fallback"
+      ]
+    },
+    {
+      "source_line": 236,
+      "rust": "script_candidates",
+      "rust_owner": "free",
+      "file": "remoteservercore/command.v",
+      "symbols": [
+        "script_candidates"
+      ]
+    },
+    {
+      "source_line": 258,
+      "rust": "exec_command",
+      "rust_owner": "free",
+      "file": "remoteservercore/command.v",
+      "symbols": [
+        "exec_command"
+      ]
+    },
+    {
+      "source_line": 273,
+      "rust": "init_logging_proxy",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "init_logging_proxy"
+      ],
+      "additional_targets": [
+        {
+          "file": "remoteservercore/types.v",
+          "symbols": [
+            "LogFormatter.format"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 295,
+      "rust": "open",
+      "rust_owner": "impl RotatingLogFile",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "open_rotating_log"
+      ]
+    },
+    {
+      "source_line": 317,
+      "rust": "rotate",
+      "rust_owner": "impl RotatingLogFile",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "RotatingLogFile.rotate"
+      ]
+    },
+    {
+      "source_line": 327,
+      "rust": "write",
+      "rust_owner": "impl Write for RotatingLogFile",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "RotatingLogFile.write"
+      ]
+    },
+    {
+      "source_line": 338,
+      "rust": "flush",
+      "rust_owner": "impl Write for RotatingLogFile",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "RotatingLogFile.flush"
+      ]
+    },
+    {
+      "source_line": 343,
+      "rust": "open_log_file",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "open_log_file"
+      ]
+    },
+    {
+      "source_line": 350,
+      "rust": "rotated_log_path",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "rotated_log_path"
+      ]
+    },
+    {
+      "source_line": 354,
+      "rust": "rotate_log_file",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "rotate_log_file"
+      ]
+    },
+    {
+      "source_line": 370,
+      "rust": "init_logging_server",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "init_logging_server"
+      ],
+      "additional_targets": [
+        {
+          "file": "remoteservercore/types.v",
+          "symbols": [
+            "LogFormatter.format",
+            "PanicHook.call"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 378,
+      "rust": "write",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "MultiWrite.write"
+      ]
+    },
+    {
+      "source_line": 384,
+      "rust": "flush",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "MultiWrite.flush"
+      ]
+    },
+    {
+      "source_line": 443,
+      "rust": "init_telemetry_forwarding",
+      "rust_owner": "free",
+      "file": "remoteservercore/server.v",
+      "symbols": [
+        "init_telemetry_forwarding"
+      ],
+      "additional_targets": [
+        {
+          "file": "remoteservercore/server.v",
+          "symbols": [
+            "run_telemetry"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 463,
+      "rust": "handle_crash_files_requests",
+      "rust_owner": "free",
+      "file": "remoteservercore/server.v",
+      "symbols": [
+        "handle_crash_files_requests"
+      ],
+      "additional_targets": [
+        {
+          "file": "remoteservercore/types.v",
+          "symbols": [
+            "CrashHandler.handle"
+          ]
+        },
+        {
+          "file": "remoteservercore/files.v",
+          "symbols": [
+            "collect_crash_files"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 523,
+      "rust": "new",
+      "rust_owner": "impl ServerListeners",
+      "file": "remoteservercore/server.v",
+      "symbols": [
+        "new_server_listeners"
+      ]
+    },
+    {
+      "source_line": 532,
+      "rust": "start_server",
+      "rust_owner": "free",
+      "file": "remoteservercore/server.v",
+      "symbols": [
+        "start_server"
+      ],
+      "additional_targets": [
+        {
+          "file": "remoteservercore/server.v",
+          "symbols": [
+            "run_server",
+            "run_input",
+            "run_logs"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 669,
+      "rust": "init_paths",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "init_paths"
+      ]
+    },
+    {
+      "source_line": 687,
+      "rust": "execute_run",
+      "rust_owner": "free",
+      "file": "remoteservercore/server.v",
+      "symbols": [
+        "execute_run"
+      ],
+      "additional_targets": [
+        {
+          "file": "remoteservercore/server.v",
+          "symbols": [
+            "run_application"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 899,
+      "rust": "new",
+      "rust_owner": "impl ServerPaths",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "server_paths_new"
+      ]
+    },
+    {
+      "source_line": 959,
+      "rust": "to_exit_code",
+      "rust_owner": "impl ExecuteProxyError",
+      "file": "remoteservercore/types.v",
+      "symbols": [
+        "ExecuteProxyError.to_exit_code"
+      ]
+    },
+    {
+      "source_line": 969,
+      "rust": "execute_proxy",
+      "rust_owner": "free",
+      "file": "remoteservercore/command.v",
+      "symbols": [
+        "execute_proxy"
+      ],
+      "additional_targets": [
+        {
+          "file": "remoteservercore/command.v",
+          "symbols": [
+            "run_proxy_job"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1117,
+      "rust": "kill_running_server",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "kill_running_server"
+      ]
+    },
+    {
+      "source_line": 1164,
+      "rust": "spawn_server",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "spawn_server"
+      ]
+    },
+    {
+      "source_line": 1211,
+      "rust": "spawn_server_windows",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "spawn_server_windows"
+      ]
+    },
+    {
+      "source_line": 1238,
+      "rust": "spawn_server_normal",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "spawn_server_normal"
+      ]
+    },
+    {
+      "source_line": 1270,
+      "rust": "check_server_running",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "check_server_running"
+      ]
+    },
+    {
+      "source_line": 1279,
+      "rust": "check_pid_file",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "check_pid_file"
+      ]
+    },
+    {
+      "source_line": 1306,
+      "rust": "write_pid_file",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "write_pid_file"
+      ]
+    },
+    {
+      "source_line": 1314,
+      "rust": "handle_io",
+      "rust_owner": "free",
+      "file": "remoteservercore/command.v",
+      "symbols": [
+        "handle_io"
+      ]
+    },
+    {
+      "source_line": 1334,
+      "rust": "initialize_settings",
+      "rust_owner": "free",
+      "file": "remoteservercore/settings.v",
+      "symbols": [
+        "initialize_settings"
+      ],
+      "additional_targets": [
+        {
+          "file": "remoteservercore/settings.v",
+          "symbols": [
+            "NodeObserver.changed",
+            "ServerSettingsChanged.changed"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1403,
+      "rust": "handle_settings_file_changes",
+      "rust_owner": "free",
+      "file": "remoteservercore/settings.v",
+      "symbols": [
+        "handle_settings_file_changes"
+      ],
+      "additional_targets": [
+        {
+          "file": "remoteservercore/settings.v",
+          "symbols": [
+            "run_settings"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1434,
+      "rust": "read_proxy_settings",
+      "rust_owner": "free",
+      "file": "remoteservercore/settings.v",
+      "symbols": [
+        "read_proxy_settings"
+      ]
+    },
+    {
+      "source_line": 1450,
+      "rust": "cleanup_old_binaries",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "cleanup_old_binaries"
+      ]
+    },
+    {
+      "source_line": 1473,
+      "rust": "cleanup_old_binaries_wsl",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "cleanup_old_binaries_wsl"
+      ]
+    },
+    {
+      "source_line": 1480,
+      "rust": "is_new_version",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "is_new_version"
+      ]
+    },
+    {
+      "source_line": 1487,
+      "rust": "is_file_in_use",
+      "rust_owner": "free",
+      "file": "remoteservercore/files.v",
+      "symbols": [
+        "is_file_in_use"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 435,
+      "text": "/// Initializes the telemetry queue on the remote server, forwarding every"
+    },
+    {
+      "source_line": 436,
+      "text": "/// emitted event to the connected client over the proto channel."
+    },
+    {
+      "source_line": 437,
+      "text": "///"
+    },
+    {
+      "source_line": 438,
+      "text": "/// The remote server cannot upload telemetry itself (it has no logged-in user,"
+    },
+    {
+      "source_line": 439,
+      "text": "/// no checksum seed, and no Telemetry instance), so without this its"
+    },
+    {
+      "source_line": 440,
+      "text": "/// `telemetry::event!` calls are silently dropped. The client attributes these"
+    },
+    {
+      "source_line": 441,
+      "text": "/// events to the remote host using the platform it already detected during"
+    },
+    {
+      "source_line": 442,
+      "text": "/// connection setup, so no OS metadata needs to be sent here."
+    },
+    {
+      "source_line": 538,
+      "text": "// This is the server idle timeout. If no connection comes in this timeout, the server will shut down."
+    },
+    {
+      "source_line": 575,
+      "text": "// TODO: This is a hack, because in a headless project, shutdown isn't executed"
+    },
+    {
+      "source_line": 576,
+      "text": "// when calling quit, but it should be."
+    },
+    {
+      "source_line": 719,
+      "text": "// we are running outside gpui"
+    },
+    {
+      "source_line": 769,
+      "text": "// cx.update(|cx| cx.set_global(CrashHandler(crash_handler)))"
+    },
+    {
+      "source_line": 786,
+      "text": "// See: https://learn.microsoft.com/en-us/windows/wsl/filesystems#disable-interoperability"
+    },
+    {
+      "source_line": 860,
+      "text": "// We do not reuse any of the state after unwinding, so we don't run risk of observing broken invariants."
+    },
+    {
+      "source_line": 994,
+      "text": "// we are running outside gpui"
+    },
+    {
+      "source_line": 1213,
+      "text": "// Detach from the console and break away from sshd's job so closing the SSH session doesn't kill the daemon."
+    },
+    {
+      "source_line": 1377,
+      "text": "// TODO: Implement this setting"
+    },
+    {
+      "source_line": 1471,
+      "text": "// Remove this once 223 goes stable, we only have this to clean up old binaries on WSL"
+    },
+    {
+      "source_line": 1472,
+      "text": "// we no longer download them into this folder, we use the same folder as other remote servers"
+    }
+  ],
+  "native_lifetime_tests": [
+    "test_rotating_log_exact_boundary_and_file_lease_replacement",
+    "test_listener_partial_failure_releases_previous_native_and_job_cancel_captures",
+    "test_server_idle_timeout_closes_listeners_and_requests_shutdown_before_quit",
+    "test_handle_io_releases_both_streams_on_read_failure",
+    "test_settings_watcher_cancellation_and_reusable_node_observer",
+    "test_weak_crash_handler_rejects_after_project_release",
+    "test_logger_callbacks_retain_owner_format_records_and_chain_panic_hook",
+    "test_connection_rpc_output_progresses_independently_of_stderr_and_cancels_tasks",
+    "test_application_initialization_retains_project_and_owned_settings_shell_channels"
+  ],
+  "ownership": {
+    "native_handles": "FileOwner, StreamOwner, ListenerOwner, ChannelOwner, TaskLease and ProjectOwner hold affine native interface payloads and release them once; borrowed accessors use named lifetimes.",
+    "jobs": "Job captures owning Arc handles, streams/listeners, task cancellation leases and settings callbacks; its consuming run always releases captures. Runtime is the missing GPUI/Smol executor and must honor select priority and task cancellation contracts.",
+    "callbacks": "Reusable NodeObserver retains previous settings; CrashHandler retains Weak<ProjectOwner>; logging and panic callbacks retain actual owner state.",
+    "external_boundaries": [
+      "FileSystem: std/smol fs primitives",
+      "ProcessHost: std/sysinfo commands/process information and RemoteCommand protocol",
+      "Runtime: GPUI, smol, settings/watch, logger/protocol/telemetry and native project bindings"
+    ]
+  },
+  "supporting_sources": [
+    {
+      "repository": "zed-industries/zed",
+      "path": "crates/remote/src/proxy.rs",
+      "revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "blob": "c27448306cf87943bff53b2a1eead87b98c990ac",
+      "purpose": "ServerNotRunning exit code 90"
+    },
+    {
+      "repository": "dtolnay/semver",
+      "path": "src/lib.rs",
+      "revision": "1.0.26",
+      "blob": "f96adb5e766e39ca20462439c8b4da4ec73d7a2e",
+      "purpose": "u64 core version and total ordering of Version"
+    },
+    {
+      "repository": "dtolnay/semver",
+      "path": "src/impls.rs",
+      "revision": "1.0.26",
+      "blob": "280c8020b97ff37070bdd6d87f0340d60957866c",
+      "purpose": "BuildMetadata total ordering"
+    }
+  ]
+}
