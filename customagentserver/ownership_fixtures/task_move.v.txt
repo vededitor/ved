@@ -1,0 +1,9 @@
+module main
+import customagentserver
+fn main() {
+	server := customagentserver.new('example'.to_owned())
+	runtime := customagentserver.new_runtime(customagentserver.UnavailableRuntime{})
+	task := server.set_default_mode('fast', runtime)
+	task.run() or {}
+	task.run() or {} // expected: use of moved value: `task`
+}

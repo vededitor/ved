@@ -1,0 +1,8 @@
+module main
+import customagentserver
+fn consume(value customagentserver.CustomAgentServer) { assert value.logo() == 'Terminal' }
+fn main() {
+	server := customagentserver.new('example'.to_owned())
+	consume(server)
+	println(server.agent_id()) // expected: use of moved value: `server`
+}

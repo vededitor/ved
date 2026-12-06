@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/customagentserver_translation.json": "d2096faf10d2e09a91b6805376ae602b5b2e7a2db8a20964abb46ed587b0e2f3"
+  },
+  "source_audit": {
+    "rank": 769,
+    "module": "customagentserver",
+    "source_path": "crates/agent_servers/src/custom.rs",
+    "source_blob": "f95c81cf91e4548b2ace64883e35b68961a67fc4",
+    "production_functions": 14,
+    "production_comment_tokens": 1,
+    "passed": true
+  },
+  "module": {
+    "rank": 769,
+    "module": "customagentserver",
+    "source_path": "crates/agent_servers/src/custom.rs",
+    "source_blob": "f95c81cf91e4548b2ace64883e35b68961a67fc4",
+    "production_functions": 14,
+    "production_comment_tokens": 1,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "customagentserver/custom_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "customagentserver/ownership_fixtures/scalar_config_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/customagentserver_scalar_config_move.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `customagentserver.ConfigValue`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "customagentserver/ownership_fixtures/server_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/customagentserver_server_move.v:7:10: error: use of moved value: `server`; move occurs because `server` has type `customagentserver.CustomAgentServer`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "customagentserver/ownership_fixtures/task_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch5/customagentserver_task_move.v:8:2: error: use of moved value: `task`; move occurs because `task` has type `customagentserver.SettingsUpdate`, which does not implement `Copy`; value moved into function `customagentserver.SettingsUpdate.run`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "customagentserver/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "customagentserver/custom.v": "a022719da0d7dcca81cd1e7cefcdda6f04944da87e1042bd22ab845a90e818ea",
+    "customagentserver/custom_test.v": "7c07a91236077837364ead6db289bdca8e2de969a1f0a4f2515b9f963abc0951",
+    "customagentserver/ownership_fixtures/positive.v.txt": "91c8db4c4cffbb48365819ca93b94dbaf4cb433eabfd4a2a8dc94596716a1b67",
+    "customagentserver/ownership_fixtures/scalar_config_move.v.txt": "c5a7765592a938ed30773bb0f812e0aaa71f7bfdb7470903d6856bebeef4f83a",
+    "customagentserver/ownership_fixtures/server_move.v.txt": "815554940e15817fecf38d967f9d44704b707ec94be46d5f1b6e3fcf5cabd967",
+    "customagentserver/ownership_fixtures/task_move.v.txt": "5dceed9948fc3c461c3b19f852e0cf62594acf89ce71522e3ff136693bcb6647"
+  }
+}

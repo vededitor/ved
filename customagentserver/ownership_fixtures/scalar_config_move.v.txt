@@ -1,0 +1,8 @@
+module main
+import customagentserver
+fn consume(value customagentserver.ConfigValue) { assert value.boolean }
+fn main() {
+	value := customagentserver.ConfigValue{kind: .boolean, boolean: true}
+	consume(value)
+	println(value.boolean) // expected: use of moved value: `value`
+}

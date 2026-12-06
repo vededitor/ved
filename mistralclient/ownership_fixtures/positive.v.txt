@@ -1,0 +1,15 @@
+module main
+import mistralclient
+fn main() {
+	model := mistralclient.Model{}
+	cloned := model.clone()
+	assert model.max_token_count() == cloned.max_token_count()
+	assert model.id() == 'codestral-latest'
+	request := mistralclient.Request{model: 'model', messages: [], stream: true}
+	encoded := mistralclient.encode_request(&request) or { panic(err) }
+	assert encoded.contains('"stream":true')
+	assert request.model == 'model'
+	role := mistralclient.Role.user
+	assert mistralclient.role_to_string(role) == 'user'
+	assert role == .user
+}

@@ -1,0 +1,8 @@
+module main
+import mistralclient
+fn consume(value mistralclient.Usage) { assert value.total_tokens == 3 }
+fn main() {
+	usage := mistralclient.Usage{prompt_tokens: 1, completion_tokens: 2, total_tokens: 3}
+	consume(usage)
+	println(usage.total_tokens) // expected: use of moved value: `usage`
+}

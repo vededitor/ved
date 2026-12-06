@@ -1,0 +1,9 @@
+module main
+import mistralclient
+fn consume(value mistralclient.Model) { assert value.max_token_count() > 0 }
+fn main() {
+	model := mistralclient.Model{}
+	view := &model
+	consume(model) // expected: cannot move `model` because it is borrowed by `view`
+	println(view.kind)
+}

@@ -1,0 +1,14 @@
+module main
+import customagentserver
+import sync.arc
+fn main() {
+	server := customagentserver.new('example'.to_owned())
+	assert server.agent_id() == 'example'
+	assert server.logo() == 'Terminal'
+	project := customagentserver.new_project('project'.to_owned())
+	copy := project.clone()
+	assert arc.ptr_eq(&project.owner, &copy.owner)
+	value := customagentserver.ConfigValue{kind: .boolean, boolean: true}
+	cloned := value.clone()
+	assert value.boolean && cloned.boolean
+}

@@ -1,0 +1,8 @@
+module main
+import mistralclient
+fn consume(value mistralclient.Model) { assert value.max_token_count() > 0 }
+fn main() {
+	model := mistralclient.Model{}
+	consume(model)
+	println(model.kind) // expected: use of moved value: `model`
+}
