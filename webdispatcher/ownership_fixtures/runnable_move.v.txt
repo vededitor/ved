@@ -1,0 +1,7 @@
+module main
+import webdispatcher
+fn main() {
+ runnable := webdispatcher.new_runnable(webdispatcher.EmptyAction{})
+ runnable.run()
+ runnable.run() // expected: use of moved value: `runnable`
+}

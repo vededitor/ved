@@ -1,0 +1,19 @@
+module main
+import webdispatcher
+fn main() {
+ window := webdispatcher.new_window(webdispatcher.UnavailableBrowser{})
+ assert !webdispatcher.shared_memory_supported(&window)
+ assert !webdispatcher.wait_async_supported(&window)
+ mut dispatcher := webdispatcher.new(window, false, webdispatcher.BuildOptions{})
+ defer { dispatcher.drop() }
+ assert dispatcher.is_main_thread() && !dispatcher.supports_threads
+ mut mailbox := webdispatcher.new_mailbox()
+ mut view := mailbox.signal_view()
+ mut other := view.clone()
+ mailbox.drop()
+ view.store(9)
+ view.drop()
+ assert other.load() == 9 && other.length() == 1
+ other.drop()
+ webdispatcher.new_runnable(webdispatcher.EmptyAction{}).run()
+}

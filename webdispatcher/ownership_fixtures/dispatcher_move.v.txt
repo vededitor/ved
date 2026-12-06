@@ -1,0 +1,8 @@
+module main
+import webdispatcher
+fn consume(dispatcher webdispatcher.WebDispatcher) { mut owned := dispatcher; owned.drop() }
+fn main() {
+ dispatcher := webdispatcher.new(webdispatcher.new_window(webdispatcher.UnavailableBrowser{}), false, webdispatcher.BuildOptions{})
+ consume(dispatcher)
+ println(dispatcher.is_main_thread()) // expected: use of moved value: `dispatcher`
+}

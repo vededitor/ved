@@ -1,0 +1,9 @@
+module main
+import webdispatcher
+fn consume(view webdispatcher.SignalView) { mut owned := view; owned.drop() }
+fn main() {
+ mailbox := webdispatcher.new_mailbox()
+ view := mailbox.signal_view()
+ consume(view)
+ println(view.load()) // expected: use of moved value: `view`
+}
