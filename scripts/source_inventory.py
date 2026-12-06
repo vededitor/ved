@@ -47,7 +47,7 @@ def mask_rust(text):
     return ''.join(chars),comments
 
 
-def inventory(path, include_production_suffix=False, include_const_fns=False, classify_nested_test_cfg=False, include_qualified_fns=False, classify_test_attributes=False):
+def inventory(path, include_production_suffix=False, include_const_fns=False, classify_nested_test_cfg=False, include_qualified_fns=False, classify_test_attributes=False, classify_multiline_test_attributes=False):
     original=Path(path).read_text()
     marker=re.search(r'^#\[cfg\(test\)\]\s*\n(?:pub(?:\([^)]*\))?\s+)?mod tests\b', original, re.M)
     production=original if include_production_suffix else (original[:marker.start()] if marker else original)
@@ -67,6 +67,10 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
         # A cfg guard still applies when another item attribute follows it,
         # e.g. block_map.rs has #[cfg(test)] then #[ztracing::instrument].
         test_cfg=r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\)|all\(test,[^\]]*\))\)\](?:\s*#\[[^\n]*\])*\s*$'
+    if classify_multiline_test_attributes:
+        # Attributes between cfg(test) and the item may span several lines,
+        # as in remote_server/tcp.rs. Keep this opt-in for historical inventories.
+        test_cfg=r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\)|all\(test,[^\]]*\))\)\](?:\s*#\[[^\]]*\])*\s*$'
     for m in re.finditer(r'^\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+\w+\s*\{',code,re.M):
         prefix=production[max(0,m.start()-200):m.start()]
         cfg_match=re.search(test_cfg,prefix)
@@ -140,6 +144,8 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
         result['includes_qualified_functions']=True
     if classify_test_attributes:
         result['classifies_test_attributes']=True
+    if classify_multiline_test_attributes:
+        result['classifies_multiline_test_attributes']=True
     if include_production_suffix:
         spans=[];cursor=0
         for begin,end in sorted(test_module_spans+test_function_spans):
@@ -163,5 +169,6 @@ if __name__=='__main__':
     parser.add_argument('--classify-nested-test-cfg',action='store_true',help='Recognize test-required cfg(all(test, ...)) guards without changing older inventories by default.')
     parser.add_argument('--include-qualified-fns',action='store_true',help='Also record unsafe and extern-ABI functions without changing older inventories by default.')
     parser.add_argument('--classify-test-attributes',action='store_true',help='Exclude standalone #[test] functions and their comments without changing older inventories by default.')
+    parser.add_argument('--classify-multiline-test-attributes',action='store_true',help='Recognize multiline attributes following cfg(test), without changing older inventories by default.')
     args=parser.parse_args()
-    print(json.dumps(inventory(args.path,args.include_production_suffix,args.include_const_fns,args.classify_nested_test_cfg,args.include_qualified_fns,args.classify_test_attributes),indent=2,ensure_ascii=False))
+    print(json.dumps(inventory(args.path,args.include_production_suffix,args.include_const_fns,args.classify_nested_test_cfg,args.include_qualified_fns,args.classify_test_attributes,args.classify_multiline_test_attributes),indent=2,ensure_ascii=False))
