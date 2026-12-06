@@ -1,0 +1,7 @@
+module main
+import dapadapterregistry
+fn escape() &string {
+	name := dapadapterregistry.name_from_string('owned'.to_owned())
+	return name.as_ref() // expected: cannot return a reference to local storage `name`
+}
+fn main() { println(*escape()) }

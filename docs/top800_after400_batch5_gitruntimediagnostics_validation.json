@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gitruntimediagnostics_translation.json": "d95c05b166615a878ee66e1267a2e5d304d2376746a627b6d7740e54d369a9ba"
+  },
+  "source_audit": {
+    "rank": 772,
+    "module": "gitruntimediagnostics",
+    "source_path": "crates/git_ui/src/git_runtime_diagnostics.rs",
+    "source_blob": "8377848fb221fe400aa63e53dac3b51262426e9f",
+    "production_functions": 9,
+    "production_comment_tokens": 42,
+    "passed": true
+  },
+  "module": {
+    "rank": 772,
+    "module": "gitruntimediagnostics",
+    "source_path": "crates/git_ui/src/git_runtime_diagnostics.rs",
+    "source_blob": "8377848fb221fe400aa63e53dac3b51262426e9f",
+    "production_functions": 9,
+    "production_comment_tokens": 42,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gitruntimediagnostics/diagnostics_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gitruntimediagnostics/ownership_fixtures/borrow_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/gitruntimediagnostics_borrow_move.v:7:13: error: cannot move `process` because it is borrowed by `view`",
+        "passed": true
+      },
+      {
+        "fixture": "gitruntimediagnostics/ownership_fixtures/process_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/gitruntimediagnostics_process_move.v:7:10: error: use of moved value: `process`; move occurs because `process` has type `gitruntimediagnostics.Process`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gitruntimediagnostics/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "gitruntimediagnostics/diagnostics.v": "fc14e111b4cb2a10bbd5db94a8918628f4b97a449990a9c0b78cc817c612880f",
+    "gitruntimediagnostics/diagnostics_test.v": "4f163fed3a45a19b039b290e036e60f248d65aafc16ebea8313c54b5bdf4c73c",
+    "gitruntimediagnostics/ownership_fixtures/borrow_move.v.txt": "1f1bcdbd22584f13d29f2a1524e022b2717f7065ae86ca8a7292a40300b9b1e3",
+    "gitruntimediagnostics/ownership_fixtures/positive.v.txt": "82174c1a444ae4bb969d61088375ebcf38ced3f4c9452ed3719d886fa5bfad73",
+    "gitruntimediagnostics/ownership_fixtures/process_move.v.txt": "ee35bf4227dbba285c200934b1dfde2bb7083729c994c13343523c82d2c39a8b"
+  }
+}

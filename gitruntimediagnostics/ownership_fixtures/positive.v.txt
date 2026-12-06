@@ -1,0 +1,11 @@
+module main
+import gitruntimediagnostics
+fn main() {
+	process := gitruntimediagnostics.Process{command: ['git'.to_owned()]}
+	view := &process.command
+	assert view.len == 1
+	copy := process.clone()
+	assert copy.command == ['git']
+	assert process.command == ['git']
+	assert gitruntimediagnostics.redact_env_var_entry('KEY=value'.to_owned()) == 'KEY=<redacted>'
+}

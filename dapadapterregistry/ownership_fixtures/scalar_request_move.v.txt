@@ -1,0 +1,8 @@
+module main
+import dapadapterregistry
+fn consume(request dapadapterregistry.StartDebuggingRequestArgumentsRequest) { assert request.kind == .launch }
+fn main() {
+	request := dapadapterregistry.StartDebuggingRequestArgumentsRequest{kind: .launch}
+	consume(request)
+	println(request.kind) // expected: use of moved value: `request`
+}

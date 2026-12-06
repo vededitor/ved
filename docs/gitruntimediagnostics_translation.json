@@ -1,0 +1,270 @@
+{
+  "module": "gitruntimediagnostics",
+  "rank": 772,
+  "source_path": "crates/git_ui/src/git_runtime_diagnostics.rs",
+  "source_blob": "8377848fb221fe400aa63e53dac3b51262426e9f",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      151
+    ],
+    [
+      236,
+      415
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "gather",
+      "rust_owner": "free",
+      "source_line": 26,
+      "file": "gitruntimediagnostics/diagnostics.v",
+      "symbols": [
+        "gather"
+      ]
+    },
+    {
+      "rust": "collect_process_tree",
+      "rust_owner": "free",
+      "source_line": 69,
+      "file": "gitruntimediagnostics/diagnostics.v",
+      "symbols": [
+        "collect_process_tree"
+      ]
+    },
+    {
+      "rust": "sanitize_cmd",
+      "rust_owner": "free",
+      "source_line": 114,
+      "file": "gitruntimediagnostics/diagnostics.v",
+      "symbols": [
+        "sanitize_cmd"
+      ]
+    },
+    {
+      "rust": "redact_env_var_entry",
+      "rust_owner": "free",
+      "source_line": 132,
+      "file": "gitruntimediagnostics/diagnostics.v",
+      "symbols": [
+        "redact_env_var_entry"
+      ]
+    },
+    {
+      "rust": "descendants_of",
+      "rust_owner": "free",
+      "source_line": 237,
+      "file": "gitruntimediagnostics/diagnostics.v",
+      "symbols": [
+        "descendants_of"
+      ]
+    },
+    {
+      "rust": "collect_linux_proc_info",
+      "rust_owner": "free",
+      "source_line": 259,
+      "file": "gitruntimediagnostics/diagnostics.v",
+      "symbols": [
+        "collect_linux_proc_info"
+      ]
+    },
+    {
+      "rust": "collect_macos_git_child_diagnostics",
+      "rust_owner": "free",
+      "source_line": 305,
+      "file": "gitruntimediagnostics/diagnostics.v",
+      "symbols": [
+        "collect_macos_git_child_diagnostics"
+      ]
+    },
+    {
+      "rust": "run_capturing",
+      "rust_owner": "free",
+      "source_line": 387,
+      "file": "gitruntimediagnostics/diagnostics.v",
+      "symbols": [
+        "run_capturing"
+      ]
+    },
+    {
+      "rust": "truncate",
+      "rust_owner": "free",
+      "source_line": 403,
+      "file": "gitruntimediagnostics/diagnostics.v",
+      "symbols": [
+        "truncate"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Best-effort runtime diagnostics gathered to accompany the git job queue"
+    },
+    {
+      "source_line": 2,
+      "text": "//! debug dump. Every individual step is fallible and any failure is logged at"
+    },
+    {
+      "source_line": 3,
+      "text": "//! `warn` level and silently omitted from the output. The dump itself must"
+    },
+    {
+      "source_line": 4,
+      "text": "//! never fail just because diagnostics couldn't be collected."
+    },
+    {
+      "source_line": 5,
+      "text": "//!"
+    },
+    {
+      "source_line": 6,
+      "text": "//! What we gather:"
+    },
+    {
+      "source_line": 7,
+      "text": "//! - All transitive descendant processes of the current Zed process"
+    },
+    {
+      "source_line": 8,
+      "text": "//!   (cross-platform via `sysinfo`)."
+    },
+    {
+      "source_line": 9,
+      "text": "//! - On Linux: each descendant's `/proc/<pid>/wchan` (kernel function the"
+    },
+    {
+      "source_line": 10,
+      "text": "//!   thread is currently sleeping in) and `State:` from `/proc/<pid>/status`."
+    },
+    {
+      "source_line": 11,
+      "text": "//! - On macOS: for any descendant whose executable name contains `git`, a"
+    },
+    {
+      "source_line": 12,
+      "text": "//!   short `sample`-based user-space stack and `lsof` output. Both require"
+    },
+    {
+      "source_line": 13,
+      "text": "//!   the corresponding system binaries; if they aren't present or the"
+    },
+    {
+      "source_line": 14,
+      "text": "//!   invocation fails we skip them."
+    },
+    {
+      "source_line": 15,
+      "text": "//! - On Windows: just the process tree (no portable way to grab another"
+    },
+    {
+      "source_line": 16,
+      "text": "//!   process's stack)."
+    },
+    {
+      "source_line": 17,
+      "text": "//!"
+    },
+    {
+      "source_line": 18,
+      "text": "//! The output is a `serde_json::Value`. Callers merge it into whatever larger"
+    },
+    {
+      "source_line": 19,
+      "text": "//! JSON payload they're producing."
+    },
+    {
+      "source_line": 20,
+      "text": "//!"
+    },
+    {
+      "source_line": 21,
+      "text": "//! This is invoked from a developer-only \"show git job queue\" action, so it"
+    },
+    {
+      "source_line": 22,
+      "text": "//! is acceptable for the macOS path to spend a few seconds sampling."
+    },
+    {
+      "source_line": 69,
+      "text": "/// Walk the descendant tree of the current process and return a JSON array"
+    },
+    {
+      "source_line": 70,
+      "text": "/// describing each descendant. Cross-platform; uses `sysinfo`."
+    },
+    {
+      "source_line": 114,
+      "text": "/// Scrub a process's reported argv to avoid leaking environment-variable"
+    },
+    {
+      "source_line": 115,
+      "text": "/// values. sysinfo's `Process::cmd()` on macOS goes through `KERN_PROCARGS2`"
+    },
+    {
+      "source_line": 116,
+      "text": "/// and can include envp in addition to argv for some processes, which means"
+    },
+    {
+      "source_line": 117,
+      "text": "/// the raw output can contain things like `ANTHROPIC_API_KEY=\u2026`. We replace"
+    },
+    {
+      "source_line": 118,
+      "text": "/// any entry that matches a conservative env-var pattern (uppercase"
+    },
+    {
+      "source_line": 119,
+      "text": "/// identifier ending in `=`) with `KEY=<redacted>`. If *every* entry got"
+    },
+    {
+      "source_line": 120,
+      "text": "/// redacted then sysinfo's data for this process is too garbled to trust as"
+    },
+    {
+      "source_line": 121,
+      "text": "/// argv, so we return `None` so the caller emits a JSON null rather than"
+    },
+    {
+      "source_line": 122,
+      "text": "/// something misleading."
+    },
+    {
+      "source_line": 133,
+      "text": "// Match `IDENT=...` where IDENT is at least two characters starting with"
+    },
+    {
+      "source_line": 134,
+      "text": "// an uppercase letter or underscore and otherwise uppercase/digit/under."
+    },
+    {
+      "source_line": 135,
+      "text": "// CLI flags (`--foo=bar`, `-x=y`, `/path=value`) don't match."
+    },
+    {
+      "source_line": 331,
+      "text": "// Limit ourselves to git-flavored descendants. We don't want to spend"
+    },
+    {
+      "source_line": 332,
+      "text": "// several seconds sampling unrelated children (terminals, language"
+    },
+    {
+      "source_line": 333,
+      "text": "// servers, etc.). Match by name containing \"git\" \u2014 covers `git`,"
+    },
+    {
+      "source_line": 334,
+      "text": "// `git-remote-https`, `git-credential-osxkeychain`, hook subprocesses"
+    },
+    {
+      "source_line": 335,
+      "text": "// named with `git` in them, etc."
+    },
+    {
+      "source_line": 407,
+      "text": "// Find a UTF-8 char boundary at or before `max_bytes`."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+module main
+import dapadapterregistry
+fn main() {
+	adapter := dapadapterregistry.new_adapter(dapadapterregistry.name_from_string('mock'.to_owned()), dapadapterregistry.AdapterHooks{})
+	json := '{"request":"launch"}'
+	assert (adapter.request_kind(&json) or { panic(err) }).kind == .launch
+	assert adapter.name().str() == 'mock'
+	delegate := dapadapterregistry.new_delegate('/work'.to_owned(), dapadapterregistry.Fs{}, dapadapterregistry.HttpClient{}, dapadapterregistry.DelegateHooks{})
+	assert *delegate.worktree_root_path() == '/work'
+}

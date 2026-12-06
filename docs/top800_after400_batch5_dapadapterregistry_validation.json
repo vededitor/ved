@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 7f191cf",
+    "launcher_version": "V 0.5.3 7f191cf",
+    "revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "7f191cf",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026",
+    "ownership_executable_sha256": "3dd4963117a8093afbae9121974f8322a64f82aa566c1fab6a49afca70265026"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch5.py": "b12896a9d42a0b5a67d1e081b4b210d4f8fbb8ed7e76930d6da529b44e32b8b3",
+    "scripts/audit_top800_after400_batch5.py": "597d400d0db542a6c3141ad2e60d7f5c3ceeccb5770a6238e7ff4224b9578559",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/dapadapterregistry_translation.json": "bc5316b85bb710a3d1fef19472a630655fc819c52fc5699243c31777485610e5"
+  },
+  "source_audit": {
+    "rank": 749,
+    "module": "dapadapterregistry",
+    "source_path": "crates/dap/src/adapters.rs",
+    "source_blob": "4ae22a11e1deb35371e1c80b9dae7085eec76103",
+    "production_functions": 36,
+    "production_comment_tokens": 21,
+    "passed": true
+  },
+  "module": {
+    "rank": 749,
+    "module": "dapadapterregistry",
+    "source_path": "crates/dap/src/adapters.rs",
+    "source_blob": "4ae22a11e1deb35371e1c80b9dae7085eec76103",
+    "production_functions": 36,
+    "production_comment_tokens": 21,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "dapadapterregistry/adapters_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "dapadapterregistry/ownership_fixtures/delegate_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch5/dapadapterregistry_delegate_escape.v:5:9: error: cannot return a reference to local storage `delegate`",
+        "passed": true
+      },
+      {
+        "fixture": "dapadapterregistry/ownership_fixtures/name_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch5/dapadapterregistry_name_escape.v:5:9: error: cannot return a reference to local storage `name`",
+        "passed": true
+      },
+      {
+        "fixture": "dapadapterregistry/ownership_fixtures/name_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/dapadapterregistry_name_move.v:7:10: error: use of moved value: `name`; move occurs because `name` has type `dapadapterregistry.DebugAdapterName`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "dapadapterregistry/ownership_fixtures/scalar_request_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch5/dapadapterregistry_scalar_request_move.v:7:10: error: use of moved value: `request`; move occurs because `request` has type `dapadapterregistry.StartDebuggingRequestArgumentsRequest`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "taskdebugformat": {
+        "taskdebugformat/ownership_fixtures/positive.v.txt": "c73ad0dcd7a1b397ee7b6186907bda8dde9d695c806f8c973ad3b4455d1e3fa7",
+        "taskdebugformat/ownership_fixtures/request_kind_move.v.txt": "70cb9eb411fd94e83e27850f710ca641675a3a50efdf7e5eeecfef8efc2cf167",
+        "taskdebugformat/ownership_fixtures/request_move.v.txt": "e8625551f0a15f4cb601c7bf23f1fd80f37512cf12b4876eebf771ddf9615f56",
+        "taskdebugformat/ownership_fixtures/scalar_attach_move.v.txt": "98270aa49b3984962b8bfa70f77a387ec800d2e913b5b80dd33597ea7c7f578b",
+        "taskdebugformat/ownership_fixtures/scalar_tcp_move.v.txt": "a88bfaeda34e3ef1f87ede87eaa6e0718acde32c9edba026cb7ac616b9f7ba02",
+        "taskdebugformat/requests.v": "4a206575c74f1ed648415459d308dc70efca54847a0983da85cfa1971aa89599",
+        "taskdebugformat/requests_test.v": "ce98970714f450e6f91b77480b77dbdc5dfa21c5ea47b9b50d7cb29652c26747",
+        "taskdebugformat/schema.v": "b00e814a6f8d098ef3a2e21914354f919c5c9183cbfc1f0b097497f2e5b20120",
+        "taskdebugformat/source_comments.v": "272e62f926560a790a0a566a1e8571a63b25c1aa5985908a7165ad2926c8601e"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "dapadapterregistry/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "dapadapterregistry/adapters.v": "cc95c33ebf29e0e9b70248aea69c6e062ea7cf2a1797de4a382e1c8aab0a3a78",
+    "dapadapterregistry/adapters_test.v": "21a50cc14f3897d7bf1e06f7967f4f49a11ea2115ef498b914d10d542431e63e",
+    "dapadapterregistry/download.v": "5773f2718e847349351616beaf7b1d37276b40ec6c3f17b1deddbd9d9c04f617",
+    "dapadapterregistry/ownership_fixtures/delegate_escape.v.txt": "d754ba01b9810f916514e95430945d77f75fb04f83977dae4669b6d2839f5c53",
+    "dapadapterregistry/ownership_fixtures/name_escape.v.txt": "8cedd43be71b59032980609d9308dd1da85a274c09cb27fcbc4c2f367e231177",
+    "dapadapterregistry/ownership_fixtures/name_move.v.txt": "9cdd5c432b654e71e2e82db12934524cc5217e6d4723811b339a8a830637aa6d",
+    "dapadapterregistry/ownership_fixtures/positive.v.txt": "edbcee39ba3e597f1d0475aada03ddefdcc76a26c087646cfc1a7f3fb7d6f8ae",
+    "dapadapterregistry/ownership_fixtures/scalar_request_move.v.txt": "fc8a5779472bd3d156cef32848cd61399bdd958340f0eb6029f01372960a94e2",
+    "dapadapterregistry/source_comments.v": "67d17ae4c62de96f622e7a46e5720df396eb5aac1b5c9b536a09d01ca4f26e09",
+    "dapadapterregistry/types.v": "280c874a85b12bf7036a27d436f92a92ffed0fed928b763e1eb864634a9c210f"
+  }
+}

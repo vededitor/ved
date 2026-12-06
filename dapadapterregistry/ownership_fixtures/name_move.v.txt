@@ -1,0 +1,8 @@
+module main
+import dapadapterregistry
+fn consume(name dapadapterregistry.DebugAdapterName) { assert name.str() == 'owned' }
+fn main() {
+	name := dapadapterregistry.name_from_string('owned'.to_owned())
+	consume(name)
+	println(name.str()) // expected: use of moved value: `name`
+}

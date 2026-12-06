@@ -1,0 +1,8 @@
+module main
+import gitruntimediagnostics
+fn consume(value gitruntimediagnostics.Process) { assert value.command.len == 1 }
+fn main() {
+	process := gitruntimediagnostics.Process{command: ['git'.to_owned()]}
+	consume(process)
+	println(process.command) // expected: use of moved value: `process`
+}

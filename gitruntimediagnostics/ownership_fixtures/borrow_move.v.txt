@@ -1,0 +1,9 @@
+module main
+import gitruntimediagnostics
+fn consume(value gitruntimediagnostics.Process) { assert value.command.len == 1 }
+fn main() {
+    process := gitruntimediagnostics.Process{command: ['git'.to_owned()]}
+    view := &process
+    consume(process) // expected: cannot move `process` because it is borrowed by `view`
+    println(view.command)
+}

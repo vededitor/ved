@@ -1,0 +1,7 @@
+module main
+import dapadapterregistry
+fn escape() &string {
+	delegate := dapadapterregistry.new_delegate('/work'.to_owned(), dapadapterregistry.Fs{}, dapadapterregistry.HttpClient{}, dapadapterregistry.DelegateHooks{})
+	return delegate.worktree_root_path() // expected: cannot return a reference to local storage `delegate`
+}
+fn main() { println(*escape()) }
