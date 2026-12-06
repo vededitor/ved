@@ -162,16 +162,16 @@ fn (mut work SearchWork) poll_plunder(mut delegate Delegate) bool {
 	if work.cancel.get().load() { return true }
 	mut picker := work.picker.upgrade() or { return true }
 	defer { picker.drop() }
-	length := work.runtime.get().api.existing_match_count(&work.view[0])
+	length := work.runtime.get().api().existing_match_count(&work.view[0])
 	if work.read >= length { return true }
 	end := min_int(work.read + 1000, length)
-	ranges := work.runtime.get().api.existing_match_chunk(&work.view[0], work.read, end - work.read)
+	ranges := work.runtime.get().api().existing_match_chunk(&work.view[0], work.read, end - work.read)
 	items := multibuffer_ranges_to_search_matches(&work.view[0], &ranges)
 	work.read = end
 	append_matches(mut delegate, items)
 	delegate.rebuild_entries()
-	work.runtime.get().api.notify(&picker)
-	work.runtime.get().api.yield_foreground()
+	work.runtime.get().api().notify(&picker)
+	work.runtime.get().api().yield_foreground()
 	return false
 }
 
@@ -181,7 +181,7 @@ fn (mut work SearchWork) clear_empty(mut delegate Delegate) {
 			delegate.clear_results()
 			delegate.prepend_selected_matches()
 			delegate.rebuild_entries()
-			work.runtime.get().api.notify(&picker)
+			work.runtime.get().api().notify(&picker)
 			picker.drop()
 		}
 	}
@@ -190,7 +190,7 @@ fn (mut work SearchWork) clear_empty(mut delegate Delegate) {
 pub fn (mut work SearchWork) poll(mut delegate Delegate) bool {
 	if work.done { return true }
 	if work.debounce {
-		if work.runtime.get().api.now_ms() < work.deadline_ms { return false }
+		if work.runtime.get().api().now_ms() < work.deadline_ms { return false }
 		work.debounce = false
 		if work.cancel.get().load() {
 			work.done = true
@@ -205,7 +205,7 @@ pub fn (mut work SearchWork) poll(mut delegate Delegate) bool {
 			return true
 		}
 	}
-	mut batch := work.runtime.get().api.poll_results(&work.results[0], search_results_batch_size)
+	mut batch := work.runtime.get().api().poll_results(&work.results[0], search_results_batch_size)
 	defer { batch.drop() }
 	if batch.pending { return false }
 	if batch.ended {
@@ -217,7 +217,7 @@ pub fn (mut work SearchWork) poll(mut delegate Delegate) bool {
 		work.done = true
 		return true
 	}
-	cap := work.runtime.get().api.max_search_result_ranges()
+	cap := work.runtime.get().api().max_search_result_ranges()
 	mut matches := []SearchMatch{}
 	mut limit_reached := false
 	for result in &batch.results {
@@ -247,7 +247,7 @@ pub fn (mut work SearchWork) poll(mut delegate Delegate) bool {
 		append_matches(mut delegate, matches)
 		delegate.prepend_selected_matches()
 		delegate.rebuild_entries()
-		work.runtime.get().api.notify(&picker)
+		work.runtime.get().api().notify(&picker)
 		picker.drop()
 	}
 	if limit_reached {
@@ -259,7 +259,7 @@ pub fn (mut work SearchWork) poll(mut delegate Delegate) bool {
 		work.done = true
 		return true
 	}
-	work.runtime.get().api.yield_foreground()
+	work.runtime.get().api().yield_foreground()
 	return false
 }
 
@@ -270,7 +270,7 @@ pub fn (mut delegate Delegate) hook_up_any_ongoing_search(picker arc.Weak[Entity
 	work.turning = delegate.turning_into_project_search.clone()
 	work.results = ongoing
 	delegate.in_progress_search.connected = [SearchTask{ work: [work] }]
-	delegate.runtime.get().api.schedule_picker(delegate.picker.clone())
+	delegate.runtime.get().api().schedule_picker(delegate.picker.clone())
 }
 
 pub fn (mut delegate Delegate) update_matches(query string) CompletionWaiter {
@@ -290,15 +290,15 @@ pub fn (mut delegate Delegate) update_matches(query string) CompletionWaiter {
 	}
 	search_query := parsed.pop()
 	delegate.active_query = [search_query.clone()]
-	results := delegate.runtime.get().api.search(&delegate.project_search_view, search_query)
+	results := delegate.runtime.get().api().search(&delegate.project_search_view, search_query)
 	mut work := stream_results_to_picker(delegate.cancel_flag.clone(), delegate.turning_into_project_search.clone(), delegate.picker.clone(), results, false)
 	work.debounce = true
-	work.deadline_ms = delegate.runtime.get().api.now_ms() + search_debounce_ms
+	work.deadline_ms = delegate.runtime.get().api().now_ms() + search_debounce_ms
 	signal := new_flag(false)
 	delegate.in_progress_search.drop()
 	delegate.in_progress_search.connected = [SearchTask{ work: [work], completion: [CompletionSender{ state: signal.clone() }] }]
 	delegate.notify()
-	delegate.runtime.get().api.schedule_picker(delegate.picker.clone())
+	delegate.runtime.get().api().schedule_picker(delegate.picker.clone())
 	return CompletionWaiter{ state: signal }
 }
 

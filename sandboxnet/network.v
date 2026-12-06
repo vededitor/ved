@@ -297,11 +297,16 @@ pub fn start(services &arc.Arc[Services], execution &arc.Arc[Execution], sockets
 		socket := values.pop()
 		kind := socket.kernel.get().api.get_option(socket.raw(), 1, 3) or { 0 }
 		watched := execution.get().network.watch(socket)
-		spawn_thread(services, 'zed-sandbox-dns', Job{ kind: if kind == sock_stream {
-			.dns_tcp
-		} else {
-			.dns_udp
-		}, services: [services.clone()], execution: [execution.clone()], sockets: [watched] })
+		spawn_thread(services, 'zed-sandbox-dns', Job{
+			kind:      if kind == sock_stream {
+				.dns_tcp
+			} else {
+				.dns_udp
+			}
+			services:  [services.clone()]
+			execution: [execution.clone()]
+			sockets:   [watched]
+		})
 	}
 	ensure_udp_ports(services, execution)
 }
@@ -351,14 +356,20 @@ pub fn connect_udp(services &arc.Arc[Services], execution &arc.Arc[Execution], d
 pub fn relay(services &arc.Arc[Services], inside OwnedFd, outside OwnedFd) {
 	inside_owner := arc.new(inside)
 	outside_owner := arc.new(outside)
-	spawn_thread(services, 'zed-sandbox-relay', Job{ kind: .relay, sockets: [
-		inside_owner.clone(),
-		outside_owner.clone(),
-	] })
-	spawn_thread(services, 'zed-sandbox-relay', Job{ kind: .relay, sockets: [
-		outside_owner,
-		inside_owner,
-	] })
+	spawn_thread(services, 'zed-sandbox-relay', Job{
+		kind:    .relay
+		sockets: [
+			inside_owner.clone(),
+			outside_owner.clone(),
+		]
+	})
+	spawn_thread(services, 'zed-sandbox-relay', Job{
+		kind:    .relay
+		sockets: [
+			outside_owner,
+			inside_owner,
+		]
+	})
 }
 
 fn splice_retry(kernel &arc.Arc[KernelHolder], from int, to int, length int) !int {
@@ -379,8 +390,9 @@ fn splice_retry(kernel &arc.Arc[KernelHolder], from int, to int, length int) !in
 // SAFETY: splice between descriptors we hold.
 pub fn splice_all(from &OwnedFd, to &OwnedFd) ! {
 	mut pipes := from.kernel.get().api.pipe(&from.kernel)!
-	defer { for mut pipe in pipes { pipe.drop() }
-	 }
+	defer {
+		for mut pipe in pipes { pipe.drop() }
+	}
 	if pipes.len != 2 { return errno(eproto) }
 	for {
 		read := splice_retry(&from.kernel, from.raw(), pipes[1].raw(), 1 << 16)!
@@ -427,14 +439,20 @@ pub fn (input Job) run() {
 			}
 			if validity.valid() {
 				outside := arc.new(upstream)
-				spawn_thread(&job.services[0], 'zed-sandbox-relay', Job{ kind: .relay, sockets: [
-					job.sockets[0].clone(),
-					outside.clone(),
-				] })
-				spawn_thread(&job.services[0], 'zed-sandbox-relay', Job{ kind: .relay, sockets: [
-					outside,
-					job.sockets[0].clone(),
-				] })
+				spawn_thread(&job.services[0], 'zed-sandbox-relay', Job{
+					kind:    .relay
+					sockets: [
+						job.sockets[0].clone(),
+						outside.clone(),
+					]
+				})
+				spawn_thread(&job.services[0], 'zed-sandbox-relay', Job{
+					kind:    .relay
+					sockets: [
+						outside,
+						job.sockets[0].clone(),
+					]
+				})
 			} else {
 				upstream.drop()
 				reset(job.sockets[0].get())

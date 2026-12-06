@@ -37,8 +37,9 @@ pub fn relay_datagram(services &arc.Arc[Services], execution &arc.Arc[Execution]
 		owners << flow
 	}
 	map_guard.drop()
-	defer { for mut owner in owners { owner.drop() }
-	 }
+	defer {
+		for mut owner in owners { owner.drop() }
+	}
 	owners[0].get().touch()
 	mut flow := unsafe { owners[0].get() }
 	mut guard := lock(&flow.mutex)
@@ -128,11 +129,13 @@ pub fn open_flow(services &Services, execution &Execution, source SocketAddress,
 	if permitted.len == 0 { return errno(eacces) }
 	address := permitted[0]
 	domain := if address.ip.family == .ipv4 { af_inet } else { af_inet6 }
-	local := SocketAddress{ ip: if address.ip.family == .ipv4 {
-		ipv4(0, 0, 0, 0)
-	} else {
-		ipv6([16]u8{})
-	} }
+	local := SocketAddress{
+		ip: if address.ip.family == .ipv4 {
+			ipv4(0, 0, 0, 0)
+		} else {
+			ipv6([16]u8{})
+		}
+	}
 	mut upstream := owned_fd(services.kernel.get().api.socket(domain, sock_dgram, 0)!, services.kernel.clone())
 	services.kernel.get().api.bind(upstream.raw(), encode_address(local)) or {
 		upstream.drop()

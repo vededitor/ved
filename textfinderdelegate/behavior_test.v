@@ -22,6 +22,7 @@ mut:
 	created                   []u64
 	released                  map[u64]int
 	runtime_releases          int
+	host_payload_releases     int
 	now                       i64 = 1000
 	notifications             int
 	dismissals                int
@@ -64,7 +65,30 @@ mut:
 
 __global tf_fixture = Fixture{}
 
-struct TestHost {}
+struct HostPayload implements Drop {
+mut:
+	text string
+}
+
+@[markused]
+fn (mut payload HostPayload) drop() {
+	payload.text = ''
+	tf_fixture.host_payload_releases++
+}
+
+struct TestHost implements Drop {
+mut:
+	payload []arc.Arc[HostPayload]
+}
+
+@[markused]
+fn (mut host TestHost) drop() {
+	for host.payload.len > 0 {
+		mut payload := host.payload.pop()
+		payload.drop()
+	}
+	host.payload = []arc.Arc[HostPayload]{}
+}
 
 struct TestContext implements Drop {
 mut:
@@ -87,7 +111,7 @@ fn entity(id u64) arc.Arc[Entity] {
 fn fixture(case_name string) TestContext {
 	reset_fixture()
 	tf_fixture.case_name = case_name
-	runtime := new_runtime(TestHost{})
+	runtime := new_runtime(TestHost{ payload: [arc.new(HostPayload{ text: 'owned host payload'.to_owned() })] })
 	kinds := [EntityKind.project_search, .project, .workspace, .picker, .focus, .buffer, .buffer,
 		.excerpts, .pane, .editor, .editor, .language]
 	for i, kind in kinds { tf_fixture.owners << tracked_entity(&runtime, u64(i + 1), kind) }
@@ -106,6 +130,7 @@ fn reset_fixture() {
 	tf_fixture.created = []u64{}
 	tf_fixture.released = map[u64]int{}
 	tf_fixture.runtime_releases = 0
+	tf_fixture.host_payload_releases = 0
 	tf_fixture.now = 1000
 	tf_fixture.notifications = 0
 	tf_fixture.dismissals = 0
@@ -163,6 +188,7 @@ fn (mut context TestContext) drop() {
 	assert missing.len == 0, '${tf_fixture.case_name}: native entities not released exactly once: ${missing}'
 	context.runtime.drop()
 	assert tf_fixture.runtime_releases == 1
+	assert tf_fixture.host_payload_releases == 1
 }
 
 fn (_ TestHost) release() { tf_fixture.runtime_releases++ }
@@ -476,8 +502,10 @@ fn test_stream_cap_status_empty_and_selected_reinsertion() {
 	ranges := [AnchorRange{ start: Anchor{ offset: 2 }, end: Anchor{ offset: 7 } },
 		AnchorRange{ start: Anchor{ offset: 8 }, end: Anchor{ offset: 12 } },
 		AnchorRange{ start: Anchor{ offset: 19 }, end: Anchor{ offset: 24 } }]
-	tf_fixture.batches << BatchPoll{ results: [SearchResult{ kind: .waiting_for_scan },
-		SearchResult{ kind: .buffer, buffer: [entity(6)], ranges: ranges }] }
+	tf_fixture.batches << BatchPoll{
+		results: [SearchResult{ kind: .waiting_for_scan },
+			SearchResult{ kind: .buffer, buffer: [entity(6)], ranges: ranges }]
+	}
 	work_result := fresh_results(&context.runtime)
 	mut work := stream_results_to_picker(new_flag(false), new_flag(false), context.delegate.picker.clone(), work_result, false)
 	assert work.poll(mut context.delegate)

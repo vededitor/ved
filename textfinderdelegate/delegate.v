@@ -60,14 +60,14 @@ pub fn (delegate &'a Delegate) project['a]() &'a arc.Arc[Entity] { return &deleg
 
 pub fn (delegate &Delegate) notify() {
 	if mut picker := delegate.picker.upgrade() {
-		delegate.runtime.get().api.notify(&picker)
+		delegate.runtime.get().api().notify(&picker)
 		picker.drop()
 	}
 }
 
 pub fn (delegate &Delegate) dismiss() {
 	if mut picker := delegate.picker.upgrade() {
-		delegate.runtime.get().api.dismiss(&picker)
+		delegate.runtime.get().api().dismiss(&picker)
 		picker.drop()
 	}
 }
@@ -215,7 +215,7 @@ pub fn (mut delegate Delegate) clear_results() {
 
 pub fn (delegate &Delegate) adjust_query_regex_language() {
 	if delegate.query_editor.len == 0 { return }
-	mut buffers := delegate.runtime.get().api.query_buffer(&delegate.query_editor[0])
+	mut buffers := delegate.runtime.get().api().query_buffer(&delegate.query_editor[0])
 	defer { buffers = []arc.Arc[Entity]{} }
 	if buffers.len == 0 { return }
 	assert buffers.len == 1
@@ -226,25 +226,25 @@ pub fn (delegate &Delegate) adjust_query_regex_language() {
 	} else {
 		[]arc.Arc[Entity]{}
 	}
-	delegate.runtime.get().api.set_language(&buffer, language)
+	delegate.runtime.get().api().set_language(&buffer, language)
 }
 
 pub fn toggle_search_option(mut delegate Delegate, options SearchOptions) {
 	delegate.search_options.toggle(options)
 	delegate.adjust_query_regex_language()
 	if mut picker := delegate.picker.upgrade() {
-		delegate.runtime.get().api.refresh(&picker)
+		delegate.runtime.get().api().refresh(&picker)
 		picker.drop()
 	}
 }
 
 pub fn (mut delegate Delegate) build_search_query(text &string) []SearchQuery {
 	if text.len == 0 { return []SearchQuery{} }
-	filters := delegate.runtime.get().api.file_path_filters(&delegate.project_search_view)
-	full_paths := delegate.runtime.get().api.visible_worktrees(&delegate.project_owner) > 1
-	query := delegate.runtime.get().api.build_query(text, &filters, full_paths, delegate.search_options) or {
+	filters := delegate.runtime.get().api().file_path_filters(&delegate.project_search_view)
+	full_paths := delegate.runtime.get().api().visible_worktrees(&delegate.project_owner) > 1
+	query := delegate.runtime.get().api().build_query(text, &filters, full_paths, delegate.search_options) or {
 		message := err.msg()
-		delegate.runtime.get().api.log_error(&message)
+		delegate.runtime.get().api().log_error(&message)
 		return []SearchQuery{}
 	}
 	return [query]
@@ -272,7 +272,7 @@ pub fn (delegate &Delegate) select_on_hover() bool { return false }
 
 pub fn (mut delegate Delegate) set_selected_index(index int) {
 	delegate.selected_index = index
-	delegate.last_selection_change_time = delegate.runtime.get().api.now_ms()
+	delegate.last_selection_change_time = delegate.runtime.get().api().now_ms()
 }
 
 pub fn (delegate &Delegate) supports_multi_select() bool { return true }

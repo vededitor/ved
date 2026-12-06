@@ -1202,12 +1202,14 @@
   "ownership": {
     "owned": "OwnedFd is affine and closes its descriptor on Drop; Network and queued Job captures retain explicit Arc owners. LockGuard retains and unlocks its native mutex; flow and socket state use distinct native locks.",
     "borrows": "Socket calls borrow OwnedFd; caller validity is a named-lifetime borrowed interface. Arc.get returns shared borrows; interior mutation is restricted to the corresponding lock or atomic closed flag.",
-    "external_boundaries": "Kernel is the typed missing libc/nix/sys/filesystem/factory-protocol boundary; SandboxPolicy, Authorizer, DnsServer and Executor are missing-module contracts. No networking policy or relay algorithm is delegated."
+    "external_boundaries": "Kernel is the typed missing libc/nix/sys/filesystem/factory-protocol boundary; SandboxPolicy, Authorizer, DnsServer and Executor are missing-module contracts. No networking policy or relay algorithm is delegated.",
+    "drop_data": "All eight custom Drop bodies were audited. NetworkState also releases its UDP-port registry map, and queued Job releases the owned domain-name payload after canceling native captures. A domain-connect plus UDP-registration regression checks queue cancellation, independent policy-name storage, and exactly-once descriptor release."
   },
   "native_lifetime_tests": [
     "test_fd_and_watched_owners_release_once",
     "test_closed_network_shutdowns_new_watch_and_mutex_guard_retains_native_lock",
     "test_relay_jobs_and_pipe_owners_release_after_both_directions",
-    "test_pending_udp_queue_limit_cancel_releases_captured_native_owners"
+    "test_pending_udp_queue_limit_cancel_releases_captured_native_owners",
+    "test_cancelled_domain_connect_and_udp_registry_release_all_captured_owners"
   ]
 }

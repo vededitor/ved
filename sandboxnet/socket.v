@@ -69,11 +69,15 @@ pub fn decode_address(bytes &[]u8) ?SocketAddress {
 			if bytes.len < 24 { return none }
 			mut octets := [16]u8{}
 			for index in 0 .. 16 { octets[index] = bytes[8 + index] }
-			return SocketAddress{ ip: ipv6(octets), port: port, scope_id: if bytes.len >= 28 {
-				ne32(bytes[24..28])
-			} else {
-				0
-			} }
+			return SocketAddress{
+				ip:       ipv6(octets)
+				port:     port
+				scope_id: if bytes.len >= 28 {
+					ne32(bytes[24..28])
+				} else {
+					0
+				}
+			}
 		}
 		else { return none }
 	}
@@ -295,11 +299,14 @@ pub fn serve_factory(input OwnedFd) {
 		mut response := FactoryResponse{ kind: .failed, native_errno: eio }
 		if request.kind == .create_socket {
 			created := create_socket(&socket.kernel, request.socket_kind, request.address) or {
-				response = FactoryResponse{ kind: .failed, native_errno: if err.code() != 0 {
-					err.code()
-				} else {
-					eio
-				} }
+				response = FactoryResponse{
+					kind:         .failed
+					native_errno: if err.code() != 0 {
+						err.code()
+					} else {
+						eio
+					}
+				}
 				socket.kernel.get().api.factory_send_response(socket.raw(), response, []int{}) or {
 					socket.kernel.get().api.log('zed sandbox: ${err}')
 					return
@@ -310,11 +317,14 @@ pub fn serve_factory(input OwnedFd) {
 			response = FactoryResponse{ kind: .created }
 		} else {
 			raw := socket.kernel.get().api.pidfd_getfd(request.pid, request.fd) or {
-				response = FactoryResponse{ kind: .failed, native_errno: if err.code() != 0 {
-					err.code()
-				} else {
-					eio
-				} }
+				response = FactoryResponse{
+					kind:         .failed
+					native_errno: if err.code() != 0 {
+						err.code()
+					} else {
+						eio
+					}
+				}
 				socket.kernel.get().api.factory_send_response(socket.raw(), response, []int{}) or {
 					socket.kernel.get().api.log('zed sandbox: ${err}')
 					return

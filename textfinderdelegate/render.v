@@ -58,8 +58,8 @@ pub struct Callback implements IClone, Drop {
 pub:
 	kind    CallbackKind
 	options SearchOptions
-	path    []ProjectPath
 pub mut:
+	path   []ProjectPath
 	owners []arc.Arc[Entity]
 	picker arc.Weak[Entity]
 	closed bool
@@ -86,6 +86,7 @@ pub fn (callback &Callback) invoke(mut delegate Delegate, alt bool) {
 pub fn (mut callback Callback) drop() {
 	if callback.closed { return }
 	callback.closed = true
+	callback.path = []ProjectPath{}
 	callback.owners = []arc.Arc[Entity]{}
 	callback.picker.drop()
 }
@@ -185,10 +186,10 @@ pub fn (delegate &Delegate) searchbar_trailer() Element {
 			kind:           .icon_button
 			id:             'text-finder-search-option'
 			index:          int(option)
-			icon:           delegate.runtime.get().api.option_icon(option)
+			icon:           delegate.runtime.get().api().option_icon(option)
 			styles:         ['icon-small']
 			selected:       delegate.search_options.contains(option)
-			tooltip:        delegate.runtime.get().api.option_label(option)
+			tooltip:        delegate.runtime.get().api().option_label(option)
 			tooltip_action: 'toggle-${option}'
 			callbacks:      [Callback{
 				kind:    .toggle_option
@@ -209,12 +210,15 @@ pub fn (delegate &Delegate) actions_menu() []MenuEntry {
 		MenuEntry{ kind: .button, label: 'Right', action: .split_right },
 		MenuEntry{ kind: .button, label: 'Up', action: .split_up },
 		MenuEntry{ kind: .button, label: 'Down', action: .split_down }, MenuEntry{ kind: .separator },
-		MenuEntry{ kind: .button, label: if delegate.selected_matches.len > 1 {
-			'Open Multiple'
-		} else {
-			'Open File'
-		}, action: .confirm },
-		MenuEntry{ kind: .button, label: 'Open as Tab', action: .to_project_search }]
+		MenuEntry{
+			kind:   .button
+			label:  if delegate.selected_matches.len > 1 {
+				'Open Multiple'
+			} else {
+				'Open File'
+			}
+			action: .confirm
+		}, MenuEntry{ kind: .button, label: 'Open as Tab', action: .to_project_search }]
 }
 
 pub fn (delegate &Delegate) render_match(index int, selected bool) Rendered {
@@ -233,7 +237,7 @@ pub fn (delegate &Delegate) render_match_impl(index int, selected bool, checkbox
 	}
 	if entry.kind == .header {
 		path := &entry.path[0]
-		display := delegate.runtime.get().api.file_display(path)
+		display := delegate.runtime.get().api().file_display(path)
 		separator := path.path.last_index('/') or { -1 }
 		file_name := path.path[separator + 1..].clone()
 		directory := if separator >= 0 {
@@ -249,20 +253,27 @@ pub fn (delegate &Delegate) render_match_impl(index int, selected bool, checkbox
 			expanded:       !collapsed
 			tooltip:        if collapsed { 'Unfold' } else { 'Fold' }
 			tooltip_action: if collapsed { 'unfold' } else { 'fold' }
-			tooltip_meta:   delegate.runtime.get().api.alt_click_text() + ' to toggle all'
+			tooltip_meta:   delegate.runtime.get().api().alt_click_text() + ' to toggle all'
 			owners:         [delegate.focus_handle.clone()]
 			callbacks:      [Callback{ kind: .fold_group, path: [path.clone()], picker: delegate.picker.clone() }]
 		}]
 		if display.show_file_icons && display.icon_paths.len > 0 {
-			fold << Element{ kind: .icon, icon: display.icon_paths[0].clone(), styles: [
-				'muted',
-				'small',
-			] }
+			fold << Element{
+				kind:   .icon
+				icon:   display.icon_paths[0].clone()
+				styles: [
+					'muted',
+					'small',
+				]
+			}
 		}
 		mut labels := [Element{ kind: .label, label: file_name, styles: ['small'] }]
 		if directory.len > 0 {
-			labels << Element{ kind: .label, label: directory, styles: ['small', 'muted',
-				'truncate-start'] }
+			labels << Element{
+				kind:   .label
+				label:  directory
+				styles: ['small', 'muted', 'truncate-start']
+			}
 		}
 		mut styles := ['w-full', 'min-w-0', 'p-1', 'gap-1p5', 'rounded-sm']
 		if selected { styles << 'bg-ghost-element-selected' }
@@ -312,10 +323,18 @@ pub fn (delegate &Delegate) render_match_impl(index int, selected bool, checkbox
 			},
 		]
 	}
-	return Rendered{ elements: [Element{ kind: .row, index: index, selected: selected, styles: [
-		'sparse',
-		'inset',
-	], children: children }] }
+	return Rendered{
+		elements: [Element{
+			kind:     .row
+			index:    index
+			selected: selected
+			styles:   [
+				'sparse',
+				'inset',
+			]
+			children: children
+		}]
+	}
 }
 
 fn clip_left(text &string, offset int) int {
@@ -346,7 +365,7 @@ fn rust_whitespace(value rune) bool {
 }
 
 pub fn render_matched_line(item &SearchMatch) StyledText {
-	api := &item.buffer.get().runtime.get().api
+	api := item.buffer.get().runtime.get().api()
 	mut style := api.text_style()
 	style.line_height = 1.0
 	mut match_style := api.search_highlight()

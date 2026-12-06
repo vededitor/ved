@@ -1,0 +1,24 @@
+module main
+import extensionsui
+import sync.arc
+fn main() {
+	mut manifest := arc.new(extensionsui.ExtensionManifest{ id: 'owned'.clone(), name: 'Owned'.clone(), version: '1'.clone() })
+	weak := manifest.downgrade()
+	borrowed := manifest.get()
+	assert borrowed.id == 'owned'
+	mut picker := extensionsui.new_dev_extension_rebuild_picker_delegate([manifest.clone()])
+	assert manifest.strong_count() == 2
+	manifest.drop()
+	assert picker.match_count() == 1
+	row := picker.render_match(0, true) or { panic('missing row') }
+	assert row.children[0].children[0].text == 'Owned'
+	mut placeholder := picker.placeholder_text()
+	weak_text := placeholder.downgrade()
+	mut shared := placeholder.clone()
+	placeholder.drop()
+	assert shared.get().text == 'Rebuild dev extension…'
+	shared.drop()
+	assert weak_text.upgrade() == none
+	picker.drop()
+	assert weak.upgrade() == none
+}

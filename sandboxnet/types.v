@@ -460,6 +460,7 @@ fn (mut state NetworkState) drop() {
 		flow.drop()
 	}
 	state.flows = map[string]arc.Arc[Flow]{}
+	state.udp_ports = map[u16]bool{}
 	for mut socket in state.diagnostics { socket.drop() }
 	state.diagnostics = []OwnedFd{}
 	state.factory_lock.drop()
@@ -596,10 +597,10 @@ pub:
 	kind        JobKind
 	port        u16
 	tid         int
-	host        NetHost
 	source      SocketAddress
 	destination SocketAddress
 pub mut:
+	host      NetHost
 	services  []arc.Arc[Services]
 	execution []arc.Arc[Execution]
 	sockets   []arc.Arc[OwnedFd]
@@ -619,4 +620,5 @@ pub fn (mut job Job) drop() {
 	job.execution = []arc.Arc[Execution]{}
 	for mut value in job.services { value.drop() }
 	job.services = []arc.Arc[Services]{}
+	job.host = NetHost{}
 }

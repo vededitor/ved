@@ -15,8 +15,8 @@ mut:
 
 pub fn get_ongoing_search(view &arc.Arc[Entity]) OngoingSearch {
 	runtime := &view.get().runtime
-	id := runtime.get().api.take_pending_search(view) or { return OngoingSearch{ done: true } }
-	runtime.get().api.set_project_turning(view, true)
+	id := runtime.get().api().take_pending_search(view) or { return OngoingSearch{ done: true } }
+	runtime.get().api().set_project_turning(view, true)
 	return OngoingSearch{
 		operations: [Operation{
 			runtime: runtime.clone()
@@ -65,14 +65,14 @@ pub fn new_from_project_search(view arc.Arc[Entity]) NewDelegateTask {
 }
 
 pub fn new(workspace &arc.Arc[Entity]) NewDelegateTask {
-	return new_from_project_search(workspace.get().runtime.get().api.create_project_search(workspace))
+	return new_from_project_search(workspace.get().runtime.get().api().create_project_search(workspace))
 }
 
 pub fn (mut task NewDelegateTask) poll() !NewDelegatePoll {
 	if task.done { return NewDelegatePoll{} }
 	if !task.ongoing[0].poll()! { return NewDelegatePoll{ pending: true } }
 	mut view := task.view.pop()
-	mut state := view.get().runtime.get().api.view_state(&view)
+	mut state := view.get().runtime.get().api().view_state(&view)
 	defer { state.drop() }
 	mut results := []SearchResults{}
 	if task.ongoing[0].results.len > 0 { results << task.ongoing[0].results.pop() }
@@ -83,7 +83,7 @@ pub fn (mut task NewDelegateTask) poll() !NewDelegatePoll {
 		project_owner:                state.project.clone()
 		workspace:                    state.workspace.clone()
 		picker:                       arc.Weak[Entity]{}
-		focus_handle:                 view.get().runtime.get().api.new_focus()
+		focus_handle:                 view.get().runtime.get().api().new_focus()
 		cancel_flag:                  new_flag(false)
 		turning_into_project_search:  new_flag(false)
 		search_options:               state.options
@@ -146,21 +146,21 @@ pub fn matches_to_multibuffer(view &arc.Arc[Entity], matches &[]SearchMatch) Pop
 			groups[index].ranges << item.anchor_range
 		}
 	}
-	excerpts := view.get().runtime.get().api.excerpts(view)
-	view.get().runtime.get().api.clear_excerpts(&excerpts)
-	search_id := view.get().runtime.get().api.clear_match_ranges(view)
+	excerpts := view.get().runtime.get().api().excerpts(view)
+	view.get().runtime.get().api().clear_excerpts(&excerpts)
+	search_id := view.get().runtime.get().api().clear_match_ranges(view)
 	return PopulationTask{
 		view:          view.clone()
 		excerpts:      excerpts
 		groups:        groups
 		search_id:     search_id
-		context_lines: view.get().runtime.get().api.context_lines()
+		context_lines: view.get().runtime.get().api().context_lines()
 	}
 }
 
 pub fn (mut task PopulationTask) poll() !PopulateProjectSearch {
 	if task.status != .pending { return task.status }
-	api := &task.view.get().runtime.get().api
+	api := task.view.get().runtime.get().api()
 	if api.search_id(&task.view) != task.search_id {
 		task.operations = []Operation{}
 		task.groups = []BufferGroup{}

@@ -25,14 +25,27 @@ pub enum EntityKind {
 }
 
 pub struct Runtime implements Drop {
-pub:
-	api Host @[required]
+mut:
+	hosts  []Host
+	closed bool
 }
 
-pub fn new_runtime(api Host) arc.Arc[Runtime] { return arc.new(Runtime{ api: api }) }
+pub fn new_runtime(api Host) arc.Arc[Runtime] { return arc.new(Runtime{ hosts: [api] }) }
+
+pub fn (runtime &'a Runtime) api['a]() &'a Host { return &runtime.hosts[0] }
 
 @[markused]
-pub fn (mut runtime Runtime) drop() { runtime.api.release() }
+pub fn (mut runtime Runtime) drop() {
+	if runtime.closed { return }
+	runtime.closed = true
+	if runtime.hosts.len > 0 {
+		api := runtime.hosts.pop()
+		api.release()
+		// Destroy the concrete interface payload after releasing its native state.
+		drop_owned(api)
+	}
+	runtime.hosts = []Host{}
+}
 
 pub struct Entity implements Drop {
 pub:
@@ -47,7 +60,7 @@ pub fn own_entity(runtime &arc.Arc[Runtime], id u64, kind EntityKind) arc.Arc[En
 
 @[markused]
 pub fn (mut entity Entity) drop() {
-	entity.runtime.get().api.release_entity(entity.kind, entity.id)
+	entity.runtime.get().api().release_entity(entity.kind, entity.id)
 	entity.runtime.drop()
 }
 
@@ -331,17 +344,17 @@ pub mut:
 }
 
 pub fn start_operation(runtime &arc.Arc[Runtime], request NativeRequest) !Operation {
-	id := runtime.get().api.start(&request)!
+	id := runtime.get().api().start(&request)!
 	return Operation{ runtime: runtime.clone(), id: id, request: [request] }
 }
 
 pub fn (operation &Operation) poll() !NativePoll {
-	return operation.runtime.get().api.poll(operation.id)
+	return operation.runtime.get().api().poll(operation.id)
 }
 
 pub fn (mut operation Operation) complete() {
 	if operation.id != 0 {
-		operation.runtime.get().api.release_operation(operation.id, false)
+		operation.runtime.get().api().release_operation(operation.id, false)
 		operation.id = 0
 	}
 	operation.request = []NativeRequest{}
@@ -350,7 +363,7 @@ pub fn (mut operation Operation) complete() {
 @[markused]
 pub fn (mut operation Operation) drop() {
 	if operation.id != 0 {
-		operation.runtime.get().api.release_operation(operation.id, true)
+		operation.runtime.get().api().release_operation(operation.id, true)
 		operation.id = 0
 	}
 	operation.request = []NativeRequest{}

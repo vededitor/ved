@@ -1,0 +1,12 @@
+module main
+import extensionsui
+import sync.arc
+// expect-error: use of moved value: `original`
+fn main() {
+	original := extensionsui.new_dev_extension_rebuild_picker_delegate([
+		arc.new(extensionsui.ExtensionManifest{ id: 'owned'.clone(), name: 'Owned'.clone() }),
+	])
+	moved := original
+	assert moved.match_count() == 1
+	println(original.match_count())
+}

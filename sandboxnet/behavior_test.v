@@ -215,11 +215,16 @@ fn (mock &MockKernel) factory_receive(fd int, request bool, owner &arc.Arc[Kerne
 		state.next_fd++
 		descriptors << owned_fd(state.next_fd, owner.clone())
 	}
-	return FactoryPacket{ response: FactoryResponse{ kind: if state.last_request.kind == .create_socket {
-		.created
-	} else {
-		.fetched
-	} }, fds: descriptors }
+	return FactoryPacket{
+		response: FactoryResponse{
+			kind: if state.last_request.kind == .create_socket {
+				.created
+			} else {
+				.fetched
+			}
+		}
+		fds:      descriptors
+	}
 }
 
 fn (mock &MockKernel) factory_send_request(fd int, request FactoryRequest) ! {
@@ -250,7 +255,7 @@ fn (policy &TestPolicy) is_fake(address IpAddress) bool { return address.octets[
 
 fn (policy &TestPolicy) name_for(address IpAddress) ?string {
 	if policy.name == '' { return none }
-	return policy.name
+	return policy.name.clone()
 }
 
 fn (policy &TestPolicy) classify(address IpAddress) AddressClass {
@@ -477,8 +482,11 @@ fn test_datagram_control_selection_and_spoofed_reply_source() {
 	socket := owned_fd(17, kernel.clone())
 	source := SocketAddress{ ip: ipv4(127, 0, 0, 1), port: 9000 }
 	data.received = [
-		ReceivedMessage{ payload: [u8(1), 2], source: encode_address(source), control: [PacketInfo{ address: ipv4(1, 1, 1, 1) },
-			PacketInfo{ address: ipv4(8, 8, 8, 8) }] },
+		ReceivedMessage{
+			payload: [u8(1), 2]
+			source:  encode_address(source)
+			control: [PacketInfo{ address: ipv4(1, 1, 1, 1) }, PacketInfo{ address: ipv4(8, 8, 8, 8) }]
+		},
 		ReceivedMessage{ payload: [u8(3)] },
 	]
 	mut buffer := []u8{len: 8}
@@ -538,4 +546,39 @@ fn test_denied_flow_expiry_and_successful_flow_queued_send_remove_current() {
 	assert execution.get().network.state.get().flows.len == 0
 	assert data.sent == [[u8(2), 3]]
 	assert 101 in data.closes
+}
+
+fn test_cancelled_domain_connect_and_udp_registry_release_all_captured_owners() {
+	state, kernel := mock_kernel()
+	mut data := unsafe { state.get() }
+	data.nonblocking = true
+	data.local = SocketAddress{ ip: ipv4(127, 0, 0, 1), port: 9000 }
+	data.accepted = [data.local]
+	queue := arc.new(Queue{})
+	mut services := make_services(&kernel, &queue, true)
+	mut execution := arc.new(Execution{ network: new_network(owned_fd(70, kernel.clone())), policy: TestPolicy{ name: 'relay.example.test'.clone(), ports: [u16(8080)] }, tree: ProcessTree{ helper: 7 } })
+	mut command := owned_fd(71, kernel.clone())
+	validity := Validity(AlwaysValid{})
+	caller := Caller{ tid: 7, still_valid: &validity }
+	target := SocketAddress{ ip: ipv4(240, 0, 0, 1), port: 443 }
+	assert connect_tcp(&services, &execution, &command, target, &caller)! == .relayed
+	assert queue.get().jobs.len == 1
+	assert queue.get().jobs[0].host.name == 'relay.example.test'
+	ensure_udp_port(&services, &execution, 8080)
+	ensure_udp_port(&services, &execution, 8080)
+	assert queue.get().jobs.len == 2
+	assert execution.get().network.state.get().udp_ports.len == 1
+	execution.get().network.close()
+	cancel_jobs(&queue)
+	assert execution.strong_count() == 1 && services.strong_count() == 1
+	retained_name := execution.get().policy.name_for(target.ip) or { panic('lost policy name') }
+	assert retained_name == 'relay.example.test'
+	execution.drop()
+	services.drop()
+	command.drop()
+	assert kernel.strong_count() == 1 && queue.strong_count() == 1
+	assert data.closes.len == 5
+	for fd in [70, 71, 101, 102, 103] {
+		assert data.closes.filter(it == fd).len == 1
+	}
 }

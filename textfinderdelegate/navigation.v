@@ -14,7 +14,7 @@ mut:
 fn open_work(runtime &arc.Arc[Runtime], request NativeRequest, point Point) ?OpenWork {
 	operation := start_operation(runtime, request) or {
 		message := err.msg()
-		runtime.get().api.log_error(&message)
+		runtime.get().api().log_error(&message)
 		return none
 	}
 	return OpenWork{ runtime: runtime.clone(), operations: [operation], point: point }
@@ -31,7 +31,7 @@ pub fn (mut work OpenWork) poll() bool {
 	if work.done { return true }
 	mut result := work.operations[0].poll() or {
 		message := err.msg()
-		work.runtime.get().api.log_error(&message)
+		work.runtime.get().api().log_error(&message)
 		work.operations[0].complete()
 		work.drop()
 		return true
@@ -42,7 +42,7 @@ pub fn (mut work OpenWork) poll() bool {
 		mut editor := result.item.pop()
 		weak := editor.downgrade()
 		if mut live := weak.upgrade() {
-			work.runtime.get().api.go_to_point(&live, work.point)
+			work.runtime.get().api().go_to_point(&live, work.point)
 			live.drop()
 		}
 		editor.drop()
@@ -57,7 +57,7 @@ pub fn (delegate &Delegate) open_match(item &SearchMatch, pane []arc.Weak[Entity
 	point := Point{ row: if item.line_number > 0 { item.line_number - 1 } else { 0 }, column: item.match_start_byte_column }
 	request := NativeRequest{ kind: .open_preview, owners: [workspace.clone()], path: [item.path.clone()], pane: pane, focus: focus }
 	work := open_work(&delegate.runtime, request, point) or { return }
-	delegate.runtime.get().api.schedule_open(work)
+	delegate.runtime.get().api().schedule_open(work)
 }
 
 fn (mut delegate Delegate) take_selected() []SelectedMatch {
@@ -73,7 +73,7 @@ pub fn (mut delegate Delegate) open_in_split(direction SplitDirection) {
 		defer { workspace.drop() }
 		mut selected := delegate.take_selected()
 		defer { selected = []SelectedMatch{} }
-		mut pane := delegate.runtime.get().api.split_pane(&workspace, direction)
+		mut pane := delegate.runtime.get().api().split_pane(&workspace, direction)
 		defer { pane.drop() }
 		for i, item in &selected {
 			delegate.open_match(&item.value, [pane.downgrade()], i + 1 == selected.len)
@@ -88,13 +88,13 @@ pub fn (mut delegate Delegate) open_in_split(direction SplitDirection) {
 	defer { workspace.drop() }
 	request := NativeRequest{ kind: .split_preview, owners: [workspace.clone()], path: [path], direction: direction }
 	if work := open_work(&delegate.runtime, request, point) {
-		delegate.runtime.get().api.schedule_open(work)
+		delegate.runtime.get().api().schedule_open(work)
 	}
 	delegate.dismiss()
 }
 
 pub fn (mut delegate Delegate) confirm(_ bool) {
-	now := delegate.runtime.get().api.now_ms()
+	now := delegate.runtime.get().api().now_ms()
 	is_click := if previous := delegate.last_selection_change_time {
 		now - previous < click_threshold_ms
 	} else {
@@ -109,7 +109,7 @@ pub fn (mut delegate Delegate) confirm(_ bool) {
 		delegate.last_click = Click{ index: delegate.selected_index, time_ms: now }
 		if !double_click {
 			if mut picker := delegate.picker.upgrade() {
-				delegate.runtime.get().api.focus_picker(&picker)
+				delegate.runtime.get().api().focus_picker(&picker)
 				picker.drop()
 			}
 			return
@@ -159,7 +159,7 @@ fn match_from_snapshot(buffer &arc.Arc[Entity], snapshot &BufferSnapshot, anchor
 
 pub fn process_search_result(buffer &arc.Arc[Entity], ranges &[]AnchorRange) []SearchMatch {
 	if ranges.len == 0 { return []SearchMatch{} }
-	snapshot := buffer.get().runtime.get().api.buffer_snapshot(buffer)
+	snapshot := buffer.get().runtime.get().api().buffer_snapshot(buffer)
 	mut matches := []SearchMatch{}
 	for range in ranges {
 		if item := match_from_snapshot(buffer, &snapshot, range) { matches << item }
@@ -170,7 +170,7 @@ pub fn process_search_result(buffer &arc.Arc[Entity], ranges &[]AnchorRange) []S
 pub fn multibuffer_ranges_to_search_matches(view &arc.Arc[Entity], ranges &[]MultiRange) []SearchMatch {
 	mut matches := []SearchMatch{}
 	for range in ranges {
-		if resolved := view.get().runtime.get().api.resolve_multibuffer_range(view, range) {
+		if resolved := view.get().runtime.get().api().resolve_multibuffer_range(view, range) {
 			if item := match_from_snapshot(&resolved.buffer, &resolved.snapshot, resolved.anchors) {
 				matches << item
 			}
