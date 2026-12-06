@@ -1,0 +1,273 @@
+{
+  "module": "remoteserverfilter",
+  "rank": 627,
+  "source_path": "crates/recent_projects/src/remote_servers/filter.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "4da5633ffe31f27b86c31d3ae6074dc5b3843504",
+  "production_ranges": [
+    [
+      1,
+      241
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "build",
+      "rust_owner": "impl FilterData",
+      "source_line": 71,
+      "file": "remoteserverfilter/filter.v",
+      "symbols": [
+        "build"
+      ]
+    },
+    {
+      "rust": "build_filter_results",
+      "rust_owner": "free",
+      "source_line": 114,
+      "file": "remoteserverfilter/filter.v",
+      "symbols": [
+        "build_filter_results"
+      ]
+    },
+    {
+      "rust": "group_matches_by_server",
+      "rust_owner": "free",
+      "source_line": 127,
+      "file": "remoteserverfilter/filter.v",
+      "symbols": [
+        "group_matches_by_server"
+      ]
+    },
+    {
+      "rust": "build_server_result",
+      "rust_owner": "free",
+      "source_line": 144,
+      "file": "remoteserverfilter/filter.v",
+      "symbols": [
+        "build_server_result"
+      ]
+    },
+    {
+      "rust": "match_options",
+      "rust_owner": "free",
+      "source_line": 204,
+      "file": "remoteserverfilter/filter.v",
+      "symbols": [
+        "match_options"
+      ]
+    },
+    {
+      "rust": "run_sync",
+      "rust_owner": "free",
+      "source_line": 211,
+      "file": "remoteserverfilter/filter.v",
+      "symbols": [
+        "run_sync"
+      ]
+    },
+    {
+      "rust": "run_async",
+      "rust_owner": "free",
+      "source_line": 218,
+      "file": "remoteserverfilter/filter.v",
+      "symbols": [
+        "run_async",
+        "run"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Fuzzy filtering for the remote-projects modal."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! At construction time we build [`FilterData`]: a flat list of"
+    },
+    {
+      "source_line": 4,
+      "text": "//! [`StringMatchCandidate`]s with one candidate per project for servers that"
+    },
+    {
+      "source_line": 5,
+      "text": "//! have projects, and one candidate per server (over the host name) for"
+    },
+    {
+      "source_line": 6,
+      "text": "//! project-less servers and SSH-config-only entries. Each candidate matches"
+    },
+    {
+      "source_line": 7,
+      "text": "//! against the displayed host plus any search-only alias (the real SSH host"
+    },
+    {
+      "source_line": 8,
+      "text": "//! when a nickname hides it), so a server stays findable by either name. Each"
+    },
+    {
+      "source_line": 9,
+      "text": "//! candidate is tagged with [`CandidateMeta`] recording which server (and"
+    },
+    {
+      "source_line": 10,
+      "text": "//! project, if any) it represents. This snapshot is reused for every"
+    },
+    {
+      "source_line": 11,
+      "text": "//! keystroke; we only rebuild it when the set of servers changes."
+    },
+    {
+      "source_line": 12,
+      "text": "//!"
+    },
+    {
+      "source_line": 13,
+      "text": "//! On each query, `fuzzy_nucleo::match_strings[_async]` returns matches sorted"
+    },
+    {
+      "source_line": 14,
+      "text": "//! by score. [`build_filter_results`] regroups those matches by server (a"
+    },
+    {
+      "source_line": 15,
+      "text": "//! server with N projects can contribute up to N matches) and folds each"
+    },
+    {
+      "source_line": 16,
+      "text": "//! bucket into a single [`FilteredServer`] carrying highlight positions and"
+    },
+    {
+      "source_line": 17,
+      "text": "//! the best score across its candidates."
+    },
+    {
+      "source_line": 18,
+      "text": "//!"
+    },
+    {
+      "source_line": 19,
+      "text": "//! Projects inside a [`FilteredServer`] are intentionally ordered by fuzzy"
+    },
+    {
+      "source_line": 20,
+      "text": "//! score, not by their position in the source list \u2014 when a query matches"
+    },
+    {
+      "source_line": 21,
+      "text": "//! only the host name, the server's projects come back ranked by how well"
+    },
+    {
+      "source_line": 22,
+      "text": "//! each one also matched."
+    },
+    {
+      "source_line": 23,
+      "text": "//!"
+    },
+    {
+      "source_line": 24,
+      "text": "//! The caller stores the resulting `Vec<FilteredServer>` in"
+    },
+    {
+      "source_line": 25,
+      "text": "//! [`DefaultState::filtered_servers`] and renders by looking up each"
+    },
+    {
+      "source_line": 26,
+      "text": "//! `server_index` / `project_index` against the unchanged source list."
+    },
+    {
+      "source_line": 46,
+      "text": "/// Byte length of the host text that is actually displayed (and thus"
+    },
+    {
+      "source_line": 47,
+      "text": "/// highlightable) as the server's primary label. Host match positions at"
+    },
+    {
+      "source_line": 48,
+      "text": "/// or beyond this are dropped \u2014 they fall inside the search-only alias."
+    },
+    {
+      "source_line": 50,
+      "text": "/// Byte length of the full searchable host text (display host plus any"
+    },
+    {
+      "source_line": 51,
+      "text": "/// alias), used to find where the project-path portion of the combined"
+    },
+    {
+      "source_line": 52,
+      "text": "/// candidate string begins."
+    },
+    {
+      "source_line": 156,
+      "text": "// `FilterData::build` emits either one host-only candidate or one"
+    },
+    {
+      "source_line": 157,
+      "text": "// candidate per project for a server, never a mix, so the `None` arm"
+    },
+    {
+      "source_line": 158,
+      "text": "// assigning `host_positions` can't clobber positions accumulated by"
+    },
+    {
+      "source_line": 159,
+      "text": "// the `Some` arm."
+    },
+    {
+      "source_line": 169,
+      "text": "// +1 accounts for the single-byte space separator in"
+    },
+    {
+      "source_line": 170,
+      "text": "// format!(\"{search_host} {paths}\") used by FilterData::build."
+    },
+    {
+      "source_line": 171,
+      "text": "// Positions inside the search-only host alias (between the"
+    },
+    {
+      "source_line": 172,
+      "text": "// displayed host and the separator) are dropped from both"
+    },
+    {
+      "source_line": 173,
+      "text": "// sides \u2014 they index into content that isn't shown anywhere."
+    }
+  ],
+  "v_files": [
+    "remoteserverfilter/filter.v",
+    "remoteserverfilter/source_comments.v",
+    "remoteserverfilter/types.v"
+  ],
+  "status": "completed",
+  "ownership": {
+    "values": "Candidates, snapshots, matches, and results own strings and arrays. Scalar metadata is copied from shared Rust metadata references; per-candidate matches are independently owned.",
+    "async": "The Rust future holds immutable borrows. FilterTask owns an immutable snapshot of candidate/meta arrays and query instead, and shares the matcher through Arc. This avoids a current compiler gap tracking projected loans through multi-argument returned futures. The cancellation clone retains the exact same AtomicBool allocation. The native executor and MatchOperation are owning one-shot slots; abandonment releases them and await consumes them exactly once.",
+    "memory_order": "arc.Atomic uses sequentially consistent operations, satisfying the Rust acquire cancellation check.",
+    "floating_point": "Host score folding follows Rust max NaN behavior; f64 integer total-order keys preserve signed zeros and NaN ordering. Server-index tie breaking reproduces the source stable sort."
+  },
+  "external_boundaries": [
+    "RemoteEntry is the typed sibling boundary carrying the displayed host, optional alias, project paths and variant.",
+    "Matcher and BackgroundExecutor are typed fuzzy_nucleo/gpui interfaces. Native matcher tasks must own their captures; the missing matcher panics explicitly, never fabricates matches."
+  ],
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch2_remoteserverfilter_validation.json",
+    "compiler_version": "V 0.5.3 144a9b6",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f",
+    "ownership": true,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "leak_detection": false
+  }
+}

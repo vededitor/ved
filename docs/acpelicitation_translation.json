@@ -1,0 +1,138 @@
+{
+  "module": "acpelicitation",
+  "rank": 644,
+  "source_path": "crates/acp_thread/src/elicitation.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "70ba366e6b82f9e7fa78e74df4466b58cf79d4b1",
+  "production_ranges": [
+    [
+      1,
+      237
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from",
+      "rust_owner": "impl From<v2::CreateElicitationRequest> for ElicitationRequest",
+      "source_line": 12,
+      "file": "acpelicitation/elicitation.v",
+      "symbols": [
+        "from_v2"
+      ]
+    },
+    {
+      "rust": "request_from_v1",
+      "rust_owner": "free",
+      "source_line": 20,
+      "file": "acpelicitation/elicitation.v",
+      "symbols": [
+        "request_from_v1"
+      ]
+    },
+    {
+      "rust": "response_to_v1",
+      "rust_owner": "free",
+      "source_line": 47,
+      "file": "acpelicitation/elicitation.v",
+      "symbols": [
+        "response_to_v1"
+      ]
+    },
+    {
+      "rust": "scope_from_v1",
+      "rust_owner": "free",
+      "source_line": 73,
+      "file": "acpelicitation/elicitation.v",
+      "symbols": [
+        "scope_from_v1"
+      ]
+    },
+    {
+      "rust": "request_id_from_v1",
+      "rust_owner": "free",
+      "source_line": 87,
+      "file": "acpelicitation/elicitation.v",
+      "symbols": [
+        "request_id_from_v1"
+      ]
+    },
+    {
+      "rust": "schema_from_v1",
+      "rust_owner": "free",
+      "source_line": 95,
+      "file": "acpelicitation/elicitation.v",
+      "symbols": [
+        "schema_from_v1"
+      ]
+    },
+    {
+      "rust": "property_from_v1",
+      "rust_owner": "free",
+      "source_line": 123,
+      "file": "acpelicitation/elicitation.v",
+      "symbols": [
+        "property_from_v1"
+      ]
+    },
+    {
+      "rust": "string_format_from_v1",
+      "rust_owner": "free",
+      "source_line": 191,
+      "file": "acpelicitation/elicitation.v",
+      "symbols": [
+        "string_format_from_v1"
+      ]
+    },
+    {
+      "rust": "enum_option_from_v1",
+      "rust_owner": "free",
+      "source_line": 201,
+      "file": "acpelicitation/elicitation.v",
+      "symbols": [
+        "enum_option_from_v1"
+      ]
+    },
+    {
+      "rust": "items_from_v1",
+      "rust_owner": "free",
+      "source_line": 207,
+      "file": "acpelicitation/elicitation.v",
+      "symbols": [
+        "items_from_v1"
+      ]
+    },
+    {
+      "rust": "content_value_to_v1",
+      "rust_owner": "free",
+      "source_line": 225,
+      "file": "acpelicitation/elicitation.v",
+      "symbols": [
+        "content_value_to_v1"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 7,
+      "text": "// v2 removed `pattern`, but Zed still validates it for v1 forms."
+    }
+  ],
+  "v_files": [
+    "acpelicitation/types.v",
+    "acpelicitation/elicitation.v"
+  ],
+  "status": "completed",
+  "ownership": {
+    "consuming_conversions": "Public V1 request and V2 response conversion APIs consume their arguments. Borrowed internal conversion helpers create independent output owners instead of unsafe partial aggregate moves in the current compiler. Session, tool-call, elicitation and string-request IDs retain actual Arc backing identity.",
+    "optional_shared_id": "The current compiler emits an Option[Arc] cloned-return use-after-free. A private zero-or-one owned Arc array represents optional tool-call IDs with explicit some/get/clone operations. ASAN and Weak-expiry controls cover shared owner cleanup.",
+    "map_conversion": "BTreeMap traversal uses sorted V map keys. Outputs own copied map projections; patterns are extracted into an independent map and are absent from the V2 string-property type."
+  },
+  "external_boundaries": [
+    "Typed SDK structs represent agent_client_protocol v1/v2 schema. JsonValue owns validated opaque JSON for metadata and extension fields; native SDK serialization/deserialization is external to this source."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f",
+    "receipt": "docs/top800_after400_batch2_acpelicitation_validation.json"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "module": "acpcontent",
+  "rank": 510,
+  "source_path": "crates/acp_thread/src/content.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "6952df8e7fe8b8001179eef79f4938c07bc077df",
+  "production_ranges": [
+    [
+      1,
+      234
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "validate_prompt_content_for_v1",
+      "source_line": 4,
+      "file": "acpcontent/content.v",
+      "symbols": [
+        "validate_prompt_content_for_v1"
+      ]
+    },
+    {
+      "rust": "prompt_to_v1",
+      "source_line": 11,
+      "file": "acpcontent/content.v",
+      "symbols": [
+        "prompt_to_v1"
+      ]
+    },
+    {
+      "rust": "from_v1",
+      "source_line": 23,
+      "file": "acpcontent/content.v",
+      "symbols": [
+        "from_v1"
+      ]
+    },
+    {
+      "rust": "to_v1",
+      "source_line": 79,
+      "file": "acpcontent/content.v",
+      "symbols": [
+        "to_v1"
+      ]
+    },
+    {
+      "rust": "can_convert_to_v1",
+      "source_line": 147,
+      "file": "acpcontent/content.v",
+      "symbols": [
+        "can_convert_to_v1"
+      ]
+    },
+    {
+      "rust": "annotations_from_v1",
+      "source_line": 178,
+      "file": "acpcontent/content.v",
+      "symbols": [
+        "annotations_from_v1"
+      ]
+    },
+    {
+      "rust": "annotations_to_v1",
+      "source_line": 205,
+      "file": "acpcontent/content.v",
+      "symbols": [
+        "annotations_to_v1"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 46,
+      "text": "// v2 sizes are byte counts, so a negative v1 size is unknown."
+    },
+    {
+      "source_line": 79,
+      "text": "/// An empty icon list normalizes to absence; other unrepresentable fields are rejected."
+    }
+  ],
+  "v_files": [
+    "acpcontent/content.v",
+    "acpcontent/types.v",
+    "acpcontent/source_comments.v"
+  ],
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch2_acpcontent_validation.json",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f"
+  },
+  "ownership_translation": "Owned protocol sums and requests are consumed at public boundaries and borrowed internally; retained strings, optional metadata, URI and annotations are cloned explicitly. SessionId shares Arc text identity across v2-to-v1 conversion, while v2 MediaType shares Arc text and produces owned v1 MIME strings. Optional MediaType uses a zero/one owned array with explicit clone/drop to preserve Option semantics without the current compiler Option<Drop> temporary cleanup bug. Dynamic optional fields, Arc ptr_eq and Weak expiry are tested, including optional MIME clones. Capability validation borrows its input.",
+  "external_adapters": [
+    "agent_client_protocol v1/v2 schema types are typed local adapters, including opaque JSON metadata, future/custom enum cases, signed/unsigned resource sizes and Arc-backed SDK IDs/MIME text. No external IO or success placeholder is used."
+  ]
+}

@@ -1,0 +1,10 @@
+module main
+import acpelicitation
+
+fn main() {
+	response := acpelicitation.V2Response{
+		action: acpelicitation.OtherAction{action: 'defer'.to_owned()}
+	}
+	_ = acpelicitation.response_to_v1(response) or { panic(err) }
+	_ = acpelicitation.response_to_v1(response) or { panic(err) } // expected: use of moved value: `response`
+}

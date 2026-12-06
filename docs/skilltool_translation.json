@@ -1,0 +1,323 @@
+{
+  "module": "skilltool",
+  "rank": 422,
+  "source_path": "crates/agent/src/tools/skill_tool.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "c284b4cb17f096df625e55cb3ee7718915da224c",
+  "production_ranges": [
+    [
+      1,
+      238
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "xml_escape",
+      "rust_owner": "free",
+      "source_line": 13,
+      "file": "skilltool/envelope.v",
+      "symbols": [
+        "xml_escape"
+      ]
+    },
+    {
+      "rust": "neutralize_envelope_tags",
+      "rust_owner": "free",
+      "source_line": 21,
+      "file": "skilltool/envelope.v",
+      "symbols": [
+        "neutralize_envelope_tags"
+      ]
+    },
+    {
+      "rust": "render_skill_envelope",
+      "rust_owner": "free",
+      "source_line": 34,
+      "file": "skilltool/envelope.v",
+      "symbols": [
+        "render_skill_envelope"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<SkillToolOutput> for LanguageModelToolResultContent",
+      "source_line": 102,
+      "file": "skilltool/types.v",
+      "symbols": [
+        "from"
+      ]
+    },
+    {
+      "rust": "with_body_resolver",
+      "rust_owner": "impl SkillTool",
+      "source_line": 126,
+      "file": "skilltool/types.v",
+      "symbols": [
+        "with_body_resolver"
+      ]
+    },
+    {
+      "rust": "kind",
+      "rust_owner": "impl AgentTool for SkillTool",
+      "source_line": 144,
+      "file": "skilltool/types.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "rust": "initial_title",
+      "rust_owner": "impl AgentTool for SkillTool",
+      "source_line": 152,
+      "file": "skilltool/types.v",
+      "symbols": [
+        "initial_title"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl AgentTool for SkillTool",
+      "source_line": 164,
+      "file": "skilltool/types.v",
+      "symbols": [
+        "run",
+        "execute"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 13,
+      "text": "/// XML-escape a string so a malicious skill author cannot break out of the"
+    },
+    {
+      "source_line": 14,
+      "text": "/// `<skill_content>` envelope (or the `<available_skills>` catalog) by"
+    },
+    {
+      "source_line": 15,
+      "text": "/// embedding closing tags or attribute terminators in their skill name,"
+    },
+    {
+      "source_line": 16,
+      "text": "/// description, body, or filenames."
+    },
+    {
+      "source_line": 21,
+      "text": "/// Neutralize attempts to break out of the `<skill_content>` envelope by"
+    },
+    {
+      "source_line": 22,
+      "text": "/// escaping any literal occurrences of the wrapper's tag in `input`. We"
+    },
+    {
+      "source_line": 23,
+      "text": "/// replace the leading `<` of `<skill_content` (matching both `<skill_content>`"
+    },
+    {
+      "source_line": 24,
+      "text": "/// and `<skill_content name=\"...\">`) and `</skill_content` (matching both"
+    },
+    {
+      "source_line": 25,
+      "text": "/// `</skill_content>` and `</skill_content   >`) with `&lt;`. Other markup"
+    },
+    {
+      "source_line": 26,
+      "text": "/// (e.g. `<details>`, `<summary>`, `<a href=\"...\">`) passes through verbatim,"
+    },
+    {
+      "source_line": 27,
+      "text": "/// so legitimate Markdown HTML in skill bodies isn't entity-mangled."
+    },
+    {
+      "source_line": 34,
+      "text": "/// Render a skill's body wrapped in the `<skill_content>` envelope."
+    },
+    {
+      "source_line": 35,
+      "text": "///"
+    },
+    {
+      "source_line": 36,
+      "text": "/// Used by both model-driven activation (the `skill` tool) and user-driven"
+    },
+    {
+      "source_line": 37,
+      "text": "/// activation (slash commands), so the model sees the same shape regardless"
+    },
+    {
+      "source_line": 38,
+      "text": "/// of who initiated the load. Every interpolated value is XML-escaped so a"
+    },
+    {
+      "source_line": 39,
+      "text": "/// hostile skill body cannot break out of the wrapper by embedding closing"
+    },
+    {
+      "source_line": 40,
+      "text": "/// tags."
+    },
+    {
+      "source_line": 41,
+      "text": "///"
+    },
+    {
+      "source_line": 42,
+      "text": "/// `body` is the SKILL.md body (read on demand via"
+    },
+    {
+      "source_line": 43,
+      "text": "/// `agent_skills::read_skill_body`). It's accepted as a parameter rather"
+    },
+    {
+      "source_line": 44,
+      "text": "/// than stored on `Skill` so that loading N skills costs O(total"
+    },
+    {
+      "source_line": 45,
+      "text": "/// frontmatter), not O(total file size)."
+    },
+    {
+      "source_line": 60,
+      "text": "// `write!`/`writeln!` into a `String` are infallible, so `.unwrap()` here"
+    },
+    {
+      "source_line": 61,
+      "text": "// matches the local precedent (see `list_directory_tool.rs`)."
+    },
+    {
+      "source_line": 80,
+      "text": "/// Retrieves the content and resources of a skill by name. Use this when a user's request matches a skill's description."
+    },
+    {
+      "source_line": 83,
+      "text": "/// The name of the skill to retrieve"
+    },
+    {
+      "source_line": 90,
+      "text": "/// Pre-rendered `<skill_content>` envelope. The wire format must match"
+    },
+    {
+      "source_line": 91,
+      "text": "/// what `render_skill_envelope` produces so model-driven and slash-"
+    },
+    {
+      "source_line": 92,
+      "text": "/// command activation are indistinguishable in the conversation."
+    },
+    {
+      "source_line": 112,
+      "text": "/// Resolves the set of currently-available skills for the project this"
+    },
+    {
+      "source_line": 113,
+      "text": "/// tool is registered against. Called at tool-invocation time (not at"
+    },
+    {
+      "source_line": 114,
+      "text": "/// thread-build time), so the model can invoke skills that were added to"
+    },
+    {
+      "source_line": 115,
+      "text": "/// the project after the thread was created."
+    },
+    {
+      "source_line": 145,
+      "text": "// The `Read` kind would map to a magnifying-glass icon in the UI,"
+    },
+    {
+      "source_line": 146,
+      "text": "// which reads as \"search\" \u2014 misleading for a skill activation."
+    },
+    {
+      "source_line": 147,
+      "text": "// `Other` maps to the hammer icon, the generic \"this is a tool\""
+    },
+    {
+      "source_line": 148,
+      "text": "// visual, which fits skill activations better."
+    },
+    {
+      "source_line": 175,
+      "text": "// Snapshot the current set of skills for this project. Doing"
+    },
+    {
+      "source_line": 176,
+      "text": "// this each time the tool runs (rather than at thread-build"
+    },
+    {
+      "source_line": 177,
+      "text": "// time) ensures the model can invoke skills that were added"
+    },
+    {
+      "source_line": 178,
+      "text": "// after the thread was created."
+    },
+    {
+      "source_line": 179,
+      "text": "//"
+    },
+    {
+      "source_line": 180,
+      "text": "// Capture the skill (cloned) and its SKILL.md path here so we"
+    },
+    {
+      "source_line": 181,
+      "text": "// can drop the snapshot borrow before suspending across the"
+    },
+    {
+      "source_line": 182,
+      "text": "// body read and authorization awaits."
+    },
+    {
+      "source_line": 206,
+      "text": "// For built-in skills the body is already in memory (compiled"
+    },
+    {
+      "source_line": 207,
+      "text": "// into the binary). For user skills, read on demand from disk."
+    },
+    {
+      "source_line": 219,
+      "text": "// Built-in skills ship with Zed and are trusted by default,"
+    },
+    {
+      "source_line": 220,
+      "text": "// so they skip the authorization prompt. User-installed skills"
+    },
+    {
+      "source_line": 221,
+      "text": "// go through the standard Allow-Once / Always-Allow UX."
+    }
+  ],
+  "v_files": [
+    "skilltool/envelope.v",
+    "skilltool/source_comments.v",
+    "skilltool/tasks.v",
+    "skilltool/types.v"
+  ],
+  "status": "completed",
+  "ownership": {
+    "resolvers": "SkillTool owns independent Arc allocations for the skills and body resolver interfaces, matching the two source Arc closures; cloning Arc<SkillTool> shares the same native resolver resources.",
+    "continuation": "Scheduler consumes RunWork containing an Arc tool owner, owned input task, event stream and Arc app context. All native task adapters own their captures and implement Drop where required. One-shot slots are consumed by pop, with operations released on both success and failure. Dropping unstarted work releases all captured resources.",
+    "snapshots": "Skill snapshot returns Arc<SkillSnapshot>. The chosen skill and lossy file path are independently cloned before body and authorization awaits. Embedded text is copied from optional owned storage; other skill fields retain the full sibling payload.",
+    "escaping": "XML entities match quick_xml escape; only envelope tags are neutralized in body HTML; Rust Unicode White_Space trimming is preserved."
+  },
+  "external_boundaries": [
+    "SkillsResolver, SkillBodyResolver, ToolCallEventStream, Scheduler and four typed task operation interfaces stand in for their external modules. All control flow, lookup, rendering, authorization decision and errors execute here.",
+    "NativePath carries a lossless native path plus the imported to_string_lossy display projection. AppContext owns native context data; adapters must retain any external handle through their own owning state."
+  ],
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch2_skilltool_validation.json",
+    "compiler_version": "V 0.5.3 144a9b6",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f",
+    "ownership": true,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "leak_detection": false
+  }
+}

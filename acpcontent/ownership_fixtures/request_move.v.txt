@@ -1,0 +1,8 @@
+module main
+import acpcontent
+fn main() {
+	request := acpcontent.PromptRequestV2{session_id:acpcontent.new_session_id('session'.to_owned()),prompt:[]acpcontent.ContentBlockV2{}}
+	result := acpcontent.prompt_to_v1(request) or { panic(err) }
+	println(request.session_id.as_string()) // expected: use of moved value
+	println(result.session_id.as_string())
+}

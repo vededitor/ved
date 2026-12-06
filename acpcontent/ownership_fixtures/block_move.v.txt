@@ -1,0 +1,8 @@
+module main
+import acpcontent
+fn main() {
+	block := acpcontent.ContentBlockV2(acpcontent.TextV2{text:'owned'.to_owned()})
+	result := acpcontent.to_v1(block) or { panic(err) }
+	println(acpcontent.can_convert_to_v1(&block)) // expected: use of moved value
+	println(result)
+}

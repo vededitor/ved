@@ -1,0 +1,19 @@
+module main
+import remoteserverfilter
+import sync.arc
+struct Executor {}
+fn (_ &Executor) identity() u64 { return 7 }
+fn main() {
+	servers := [remoteserverfilter.RemoteEntry{display_host: 'host'.to_owned()}]
+	data := remoteserverfilter.build(&servers)
+	query := 'host'.to_owned()
+	cancel := arc.new_atomic(false)
+	matcher := arc.new(remoteserverfilter.Matcher(remoteserverfilter.MissingMatcher{}))
+	task := remoteserverfilter.run_async(&data, &query, &cancel, Executor{}, &matcher)
+	assert task.candidate_count() == 1
+	assert data.candidates[0].text == 'host'
+	copy := data.clone()
+	assert copy.candidates[0].text == 'host'
+	results := remoteserverfilter.build_filter_results([remoteserverfilter.StringMatch{candidate_id: 0, score: 5, positions: [0, 2]}], &copy)
+	assert results[0].host_positions == [0, 2]
+}

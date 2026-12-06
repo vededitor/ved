@@ -1,0 +1,9 @@
+module main
+import skilltool
+fn consume(skill skilltool.Skill) { assert skill.name == 'a' }
+fn main() {
+	skill := skilltool.Skill{name: 'a'.to_owned()}
+	borrow := &skill
+	consume(skill) // expected: cannot move `skill` because it is borrowed
+	println(borrow.name)
+}

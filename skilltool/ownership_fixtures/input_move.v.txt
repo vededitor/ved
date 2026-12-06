@@ -1,0 +1,8 @@
+module main
+import skilltool
+fn consume(input skilltool.SkillToolInput) { assert input.name == 'a' }
+fn main() {
+	input := skilltool.SkillToolInput{name: 'a'.to_owned()}
+	consume(input)
+	println(input.name) // expected: use of moved value: `input.name`
+}

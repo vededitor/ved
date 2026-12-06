@@ -1,0 +1,13 @@
+module main
+import skilltool
+fn main() {
+	skill := skilltool.Skill{name: 'example'.to_owned(), source: .global, directory_path: skilltool.NativePath{display: '/skills/example'.to_owned()}}
+	body := 'content'.to_owned()
+	rendered := skilltool.render_skill_envelope(&skill, &body)
+	assert rendered.contains('<skill_content name="example">')
+	assert skill.name == 'example'
+	copy := skill.clone()
+	assert copy.directory_path.display == '/skills/example'
+	text := skilltool.from(skilltool.SkillToolOutput{text: rendered})
+	assert text.text.contains('\ncontent\n')
+}

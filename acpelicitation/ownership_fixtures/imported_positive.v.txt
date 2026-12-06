@@ -1,0 +1,21 @@
+module main
+import acpelicitation
+import sync.arc
+
+fn main() {
+	owner := arc.new('session'.to_owned())
+	request := acpelicitation.V1Request{
+		mode: acpelicitation.V1FormMode{
+			scope: acpelicitation.SessionScope{session_id: owner.clone()}
+			requested_schema: acpelicitation.V1Schema{
+				properties: {'name': acpelicitation.V1Property(acpelicitation.V1StringProperty{pattern: '^[a-z]+$'.to_owned()})}
+			}
+		}
+		message: 'Question'.to_owned()
+	}
+	converted := acpelicitation.request_from_v1(request) or { panic(err) }
+	assert converted.v1_string_patterns == {'name': '^[a-z]+$'}
+	assert *owner.get() == 'session'
+	response := acpelicitation.response_to_v1(acpelicitation.V2Response{action: acpelicitation.DeclineAction{}}) or { panic(err) }
+	assert response.action is acpelicitation.DeclineAction
+}

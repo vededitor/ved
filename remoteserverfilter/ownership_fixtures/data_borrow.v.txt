@@ -1,0 +1,10 @@
+module main
+import remoteserverfilter
+fn consume(data remoteserverfilter.FilterData) { assert data.server_count == 1 }
+fn main() {
+	servers := [remoteserverfilter.RemoteEntry{display_host: 'host'.to_owned()}]
+	data := remoteserverfilter.build(&servers)
+	borrow := &data
+	consume(data) // expected: cannot move `data` because it is borrowed
+	println(borrow.candidates.len)
+}

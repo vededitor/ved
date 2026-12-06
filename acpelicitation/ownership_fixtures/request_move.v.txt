@@ -1,0 +1,14 @@
+module main
+import acpelicitation
+
+fn main() {
+	request := acpelicitation.V1Request{
+		mode: acpelicitation.OtherMode{
+			mode: 'future'.to_owned()
+			scope: acpelicitation.RequestScope{request_id: acpelicitation.RequestNumber{value: 1}}
+		}
+		message: 'message'.to_owned()
+	}
+	_ = acpelicitation.request_from_v1(request) or { panic(err) }
+	_ = acpelicitation.request_from_v1(request) or { panic(err) } // expected: use of moved value: `request`
+}

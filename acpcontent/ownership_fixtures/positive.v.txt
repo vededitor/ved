@@ -1,0 +1,10 @@
+module main
+import acpcontent
+fn main() {
+	block := acpcontent.ContentBlockV2(acpcontent.TextV2{text:'owned'.to_owned()})
+	assert acpcontent.can_convert_to_v1(&block)
+	first := acpcontent.to_v1(acpcontent.clone_v2(&block)) or { panic(err) }
+	second := acpcontent.to_v1(block) or { panic(err) }
+	if first is acpcontent.TextV1 { assert first.text == 'owned' }
+	if second is acpcontent.TextV1 { assert second.text == 'owned' }
+}
