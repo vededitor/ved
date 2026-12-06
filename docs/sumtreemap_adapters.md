@@ -1,0 +1,7 @@
+# Ordered maps, sets and ownership
+
+All 42 production declarations in `crates/sum_tree/src/tree_map.rs` are translated. The sibling generic Rust `SumTree` is represented by an immutable ordered-vector storage adapter: reads use binary search; map cloning shares actual `sync.arc.Arc` storage, and mutations rebuild a new vector. Ordering, replacement, half-open range deletion, nearest-predecessor lookup, callback mutation/retention and insertion semantics are preserved. The adapter has linear write cost, unlike the persistent source tree's logarithmic structural updates; it can be replaced by a native generic V sum tree without changing the public behavior.
+
+Constructors and insertion consume keys and values. Explicit lifetime parameters tie borrowed lookups and iterators to their map owner. `clone()` shares storage; updates clone values as required by the source's `K: Clone, V: Clone` bounds. Generic scalar/string keys are supported directly; structured key/value types provide `.clone()` and key ordering. A `MapSeekTarget` holds the typed custom comparator used by range deletion. Empty/nonempty summary keys and borrowed key summaries preserve source seek ordering.
+
+The behavior tests instantiate map and set production APIs with owned strings and integer keys, including snapshot isolation, return values on replacement/removal, range boundaries, callback mutation, custom targets, summaries, and forward iteration. Ownership fixtures check consumed maps and escaped borrowed values.

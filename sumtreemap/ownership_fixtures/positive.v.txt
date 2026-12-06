@@ -1,0 +1,11 @@
+module main
+import sumtreemap
+fn main() {
+	mut table := sumtreemap.new_map[int, string]()
+	table.insert(1, 'one'.to_owned())
+	key := 1
+	value := table.get(&key) or { panic('missing') }
+	assert *value == 'one'
+	snapshot := table.clone()
+	assert snapshot.contains_key(&key)
+}

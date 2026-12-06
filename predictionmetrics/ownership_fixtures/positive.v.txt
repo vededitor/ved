@@ -1,0 +1,11 @@
+module main
+import predictionmetrics
+fn main() {
+	score := predictionmetrics.PredictionScore{delta_chr_f: 25}
+	input := predictionmetrics.summary_input(&score, none, none)
+	summary := predictionmetrics.compute_summary([input.clone(), input])
+	assert summary.total_examples == 2
+	assert score.delta_chr_f == 25
+	copy := summary.clone()
+	assert copy.avg_delta_chr_f == summary.avg_delta_chr_f
+}

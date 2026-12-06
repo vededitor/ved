@@ -1,0 +1,7 @@
+module main
+import languagediagnostic
+fn escape() &string {
+	message := languagediagnostic.plain('owned'.to_owned())
+	return message.as_str() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape()) }

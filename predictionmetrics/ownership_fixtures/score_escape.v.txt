@@ -1,0 +1,8 @@
+module main
+import predictionmetrics
+fn escape() &predictionmetrics.PredictionScore {
+    score := predictionmetrics.PredictionScore{}
+    input := predictionmetrics.summary_input(&score, none, none)
+    return input.score() // expected: cannot return a reference to local storage
+}
+fn main() { _ := escape() }

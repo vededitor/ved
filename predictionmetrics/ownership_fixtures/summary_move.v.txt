@@ -1,0 +1,8 @@
+module main
+import predictionmetrics
+fn consume(summary predictionmetrics.SummaryJson) { assert summary.total_examples == 0 }
+fn main() {
+	summary := predictionmetrics.compute_summary([]predictionmetrics.PredictionSummaryInput{})
+	consume(summary)
+	println(summary.total_examples) // expected: use of moved value
+}

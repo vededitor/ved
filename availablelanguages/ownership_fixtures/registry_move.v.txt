@@ -1,0 +1,8 @@
+module main
+import availablelanguages
+fn consume(languages availablelanguages.AvailableLanguages) { assert languages.unloaded_language_names().len==0 }
+fn main() {
+ languages:=availablelanguages.new_available_languages(availablelanguages.MatchServices{})
+ consume(languages)
+ println(languages.unloaded_language_names().len) // expected: use of moved value
+}

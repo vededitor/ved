@@ -1,0 +1,8 @@
+module main
+import languagediagnostic
+fn main() {
+	message := languagediagnostic.plain('owned'.to_owned())
+	moved := message
+	println(message.as_str()) // expected: use of moved value: `message`
+	println(moved.as_str())
+}

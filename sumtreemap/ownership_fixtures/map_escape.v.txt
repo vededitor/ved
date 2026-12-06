@@ -1,0 +1,9 @@
+module main
+import sumtreemap
+fn escape() &string {
+	mut table := sumtreemap.new_map[int, string]()
+	table.insert(1, 'owned'.to_owned())
+	key := 1
+	return table.get(&key) or { panic('missing') } // expected: cannot return a reference to local storage
+}
+fn main() { println(escape()) }

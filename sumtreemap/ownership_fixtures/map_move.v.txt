@@ -1,0 +1,8 @@
+module main
+import sumtreemap
+fn main() {
+	mut target := sumtreemap.new_map[int, string]()
+	source := sumtreemap.new_map[int, string]()
+	target.insert_tree(source)
+	println(source.is_empty()) // expected: use of moved value: `source`
+}

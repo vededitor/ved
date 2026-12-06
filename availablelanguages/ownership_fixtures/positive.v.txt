@@ -1,0 +1,8 @@
+module main
+import availablelanguages
+fn main() {
+ languages:=availablelanguages.new_available_languages(availablelanguages.MatchServices{})
+ assert languages.unloaded_language_names().len==0
+ name:='Rust'
+ assert languages.find_by_name(&name)==none
+}

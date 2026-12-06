@@ -1,0 +1,369 @@
+{
+  "module": "languagediagnostic",
+  "rank": 799,
+  "source_path": "crates/language/src/diagnostic.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "e689231a394dbdc1133f9d1e96774e4322192f38",
+  "production_ranges": [
+    [
+      1,
+      348
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "plain",
+      "rust_owner": "impl DiagnosticMessage",
+      "source_line": 30,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "plain"
+      ]
+    },
+    {
+      "rust": "plain_with_adapter_markdown",
+      "rust_owner": "impl DiagnosticMessage",
+      "source_line": 37,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "plain_with_adapter_markdown"
+      ]
+    },
+    {
+      "rust": "from_lsp_markup",
+      "rust_owner": "impl DiagnosticMessage",
+      "source_line": 52,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "from_lsp_markup"
+      ]
+    },
+    {
+      "rust": "as_str",
+      "rust_owner": "impl DiagnosticMessage",
+      "source_line": 71,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "DiagnosticMessage.as_str"
+      ]
+    },
+    {
+      "rust": "as_shared_string",
+      "rust_owner": "impl DiagnosticMessage",
+      "source_line": 75,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "DiagnosticMessage.as_shared_string"
+      ]
+    },
+    {
+      "rust": "markdown",
+      "rust_owner": "impl DiagnosticMessage",
+      "source_line": 79,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "DiagnosticMessage.markdown"
+      ]
+    },
+    {
+      "rust": "lsp_markup",
+      "rust_owner": "impl DiagnosticMessage",
+      "source_line": 94,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "DiagnosticMessage.lsp_markup"
+      ]
+    },
+    {
+      "rust": "has_lsp_markup",
+      "rust_owner": "impl DiagnosticMessage",
+      "source_line": 105,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "DiagnosticMessage.has_lsp_markup"
+      ]
+    },
+    {
+      "rust": "rendered_eq",
+      "rust_owner": "impl DiagnosticMessage",
+      "source_line": 109,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "DiagnosticMessage.rendered_eq"
+      ]
+    },
+    {
+      "rust": "to_lsp_message",
+      "rust_owner": "impl DiagnosticMessage",
+      "source_line": 113,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "DiagnosticMessage.to_lsp_message"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for DiagnosticMessage",
+      "source_line": 126,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "default_message"
+      ]
+    },
+    {
+      "rust": "as_ref",
+      "rust_owner": "impl AsRef<str> for DiagnosticMessage",
+      "source_line": 132,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "DiagnosticMessage.as_ref"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for DiagnosticMessage",
+      "source_line": 138,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "DiagnosticMessage.str"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<String> for DiagnosticMessage",
+      "source_line": 144,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "from_string"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<&str> for DiagnosticMessage",
+      "source_line": 150,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "from_borrowed"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<SharedString> for DiagnosticMessage",
+      "source_line": 156,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "from_shared"
+      ]
+    },
+    {
+      "rust": "serialize",
+      "rust_owner": "impl Serialize for DiagnosticMessage",
+      "source_line": 175,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "DiagnosticMessage.serialize"
+      ]
+    },
+    {
+      "rust": "deserialize",
+      "rust_owner": "impl<'de> Deserialize<'de> for DiagnosticMessage",
+      "source_line": 215,
+      "file": "languagediagnostic/message.v",
+      "symbols": [
+        "deserialize"
+      ]
+    },
+    {
+      "rust": "map_location",
+      "rust_owner": "impl<T: Clone> RelatedInformation<T>",
+      "source_line": 305,
+      "file": "languagediagnostic/types.v",
+      "symbols": [
+        "RelatedInformation.map_location"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for Diagnostic",
+      "source_line": 330,
+      "file": "languagediagnostic/types.v",
+      "symbols": [
+        "default_diagnostic"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 7,
+      "text": "/// A diagnostic's display text together with the information needed to render it and"
+    },
+    {
+      "source_line": 8,
+      "text": "/// round-trip server-provided markup."
+    },
+    {
+      "source_line": 9,
+      "text": "///"
+    },
+    {
+      "source_line": 10,
+      "text": "/// The text is shared so large Markdown messages do not need separate owned copies for"
+    },
+    {
+      "source_line": 11,
+      "text": "/// display and LSP requests."
+    },
+    {
+      "source_line": 24,
+      "text": "/// Kept only when trimming changes the display text."
+    },
+    {
+      "source_line": 238,
+      "text": "/// A diagnostic associated with a certain range of a buffer."
+    },
+    {
+      "source_line": 241,
+      "text": "/// The name of the service that produced this diagnostic."
+    },
+    {
+      "source_line": 243,
+      "text": "/// The ID provided by the dynamic registration that produced this diagnostic."
+    },
+    {
+      "source_line": 245,
+      "text": "/// A machine-readable code that identifies this diagnostic."
+    },
+    {
+      "source_line": 248,
+      "text": "/// Whether this diagnostic is a hint, warning, or error."
+    },
+    {
+      "source_line": 250,
+      "text": "/// The human-readable message associated with this diagnostic."
+    },
+    {
+      "source_line": 253,
+      "text": "/// An id that identifies the group to which this diagnostic belongs."
+    },
+    {
+      "source_line": 254,
+      "text": "///"
+    },
+    {
+      "source_line": 255,
+      "text": "/// When a language server produces a diagnostic with"
+    },
+    {
+      "source_line": 256,
+      "text": "/// one or more associated diagnostics, those diagnostics are all"
+    },
+    {
+      "source_line": 257,
+      "text": "/// assigned a single group ID."
+    },
+    {
+      "source_line": 259,
+      "text": "/// Whether this diagnostic is the primary diagnostic for its group."
+    },
+    {
+      "source_line": 260,
+      "text": "///"
+    },
+    {
+      "source_line": 261,
+      "text": "/// In a given group, the primary diagnostic is the top-level diagnostic"
+    },
+    {
+      "source_line": 262,
+      "text": "/// returned by the language server. The non-primary diagnostics are the"
+    },
+    {
+      "source_line": 263,
+      "text": "/// associated diagnostics."
+    },
+    {
+      "source_line": 265,
+      "text": "/// Whether this diagnostic is considered to originate from an analysis of"
+    },
+    {
+      "source_line": 266,
+      "text": "/// files on disk, as opposed to any unsaved buffer contents. This is a"
+    },
+    {
+      "source_line": 267,
+      "text": "/// property of a given diagnostic source, and is configured for a given"
+    },
+    {
+      "source_line": 268,
+      "text": "/// language server via the `LspAdapter::disk_based_diagnostic_sources` method"
+    },
+    {
+      "source_line": 269,
+      "text": "/// for the language server."
+    },
+    {
+      "source_line": 271,
+      "text": "/// Whether this diagnostic marks unnecessary code."
+    },
+    {
+      "source_line": 273,
+      "text": "/// Quick separation of diagnostics groups based by their source."
+    },
+    {
+      "source_line": 275,
+      "text": "/// Data from language server that produced this diagnostic. Passed back to the LS when we request code actions for this diagnostic."
+    },
+    {
+      "source_line": 277,
+      "text": "/// Whether to underline the corresponding text range in the editor."
+    },
+    {
+      "source_line": 281,
+      "text": "/// A location and message the language server attached to a diagnostic."
+    },
+    {
+      "source_line": 282,
+      "text": "///"
+    },
+    {
+      "source_line": 283,
+      "text": "/// Kept as the server sent it, since flattening it into non-primary entries is lossy,"
+    },
+    {
+      "source_line": 284,
+      "text": "/// and passed back to the LS when we request code actions for the diagnostic."
+    },
+    {
+      "source_line": 287,
+      "text": "/// The location the diagnostic points at."
+    },
+    {
+      "source_line": 289,
+      "text": "/// The message as the language server sent it."
+    },
+    {
+      "source_line": 293,
+      "text": "/// Where a [`RelatedInformation`] points."
+    },
+    {
+      "source_line": 296,
+      "text": "/// A range of the buffer the diagnostic belongs to, in the same coordinates as the"
+    },
+    {
+      "source_line": 297,
+      "text": "/// diagnostic's own range, so that it follows edits the same way."
+    },
+    {
+      "source_line": 299,
+      "text": "/// A location in another file, as the language server published it. There is"
+    },
+    {
+      "source_line": 300,
+      "text": "/// nothing in this buffer to anchor it to."
+    },
+    {
+      "source_line": 305,
+      "text": "/// Converts the coordinates of this related information to a different type."
+    }
+  ]
+}
