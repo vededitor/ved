@@ -1,0 +1,1261 @@
+{
+  "rank": 213,
+  "source_path": "crates/fs/src/fake_git_repo.rs",
+  "source_blob": "249d83874a94f2b62ffa4ad6b2090323d74432a0",
+  "module": "fakegitrepo",
+  "production_ranges": [
+    [
+      1,
+      1728
+    ]
+  ],
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "status": "completed",
+  "functions": [
+    {
+      "source_line": 94,
+      "rust": "new",
+      "file": "fakegitrepo/types.v",
+      "symbols": [
+        "new_state"
+      ]
+    },
+    {
+      "source_line": 145,
+      "rust": "wait",
+      "file": "fakegitrepo/gate.v",
+      "symbols": [
+        "FakeBlobReadGate.wait"
+      ]
+    },
+    {
+      "source_line": 167,
+      "rust": "peak_concurrent",
+      "file": "fakegitrepo/gate.v",
+      "symbols": [
+        "FakeBlobReadGate.peak_concurrent"
+      ]
+    },
+    {
+      "source_line": 171,
+      "rust": "waiting",
+      "file": "fakegitrepo/gate.v",
+      "symbols": [
+        "FakeBlobReadGate.waiting"
+      ]
+    },
+    {
+      "source_line": 175,
+      "rust": "is_waiting",
+      "file": "fakegitrepo/gate.v",
+      "symbols": [
+        "FakeBlobReadGate.is_waiting"
+      ]
+    },
+    {
+      "source_line": 179,
+      "rust": "release",
+      "file": "fakegitrepo/gate.v",
+      "symbols": [
+        "FakeBlobReadGate.release"
+      ]
+    },
+    {
+      "source_line": 190,
+      "rust": "open",
+      "file": "fakegitrepo/gate.v",
+      "symbols": [
+        "FakeBlobReadGate.open"
+      ]
+    },
+    {
+      "source_line": 208,
+      "rust": "drop",
+      "file": "fakegitrepo/gate.v",
+      "symbols": [
+        "WaiterGuard.drop"
+      ]
+    },
+    {
+      "source_line": 217,
+      "rust": "with_state_async",
+      "file": "fakegitrepo/tasks.v",
+      "symbols": [
+        "FakeGitRepository.with_state_async"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/tasks.v",
+          "symbols": [
+            "Task.poll",
+            "Task.drop",
+            "FakeGitRepository.execute"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 232,
+      "rust": "edit_ref",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.edit_ref"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 256,
+      "rust": "find_worktree_entry_dir_by_path",
+      "file": "fakegitrepo/worktrees.v",
+      "symbols": [
+        "FakeGitRepository.find_worktree_entry_dir_by_path"
+      ]
+    },
+    {
+      "source_line": 277,
+      "rust": "load_commit_template",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.load_commit_template"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 281,
+      "rust": "load_blob_content",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.load_blob_content"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/tasks.v",
+          "symbols": [
+            "Task.prepare_blob",
+            "Task.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 295,
+      "rust": "load_commit",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.load_commit"
+      ]
+    },
+    {
+      "source_line": 310,
+      "rust": "set_index_text",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.set_index_text"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 329,
+      "rust": "remote_urls",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.remote_urls"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 334,
+      "rust": "diff_tree",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.diff_tree"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        },
+        {
+          "file": "fakegitrepo/status.v",
+          "symbols": [
+            "tree_diff",
+            "FakeGitRepository.working_files"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 377,
+      "rust": "revparse_batch",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.revparse_batch"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 386,
+      "rust": "load_revisions",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.load_revisions"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        },
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "load_revision_values"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 425,
+      "rust": "show",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.show"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 447,
+      "rust": "reset",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.reset"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        },
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "reset_state"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 497,
+      "rust": "checkout_files",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.checkout_files"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        },
+        {
+          "file": "fakegitrepo/worktrees.v",
+          "symbols": [
+            "FakeGitRepository.checkout_files_ready"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 546,
+      "rust": "path",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.path"
+      ]
+    },
+    {
+      "source_line": 550,
+      "rust": "main_repository_path",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.main_repository_path"
+      ]
+    },
+    {
+      "source_line": 554,
+      "rust": "merge_message",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.merge_message"
+      ]
+    },
+    {
+      "source_line": 558,
+      "rust": "status",
+      "file": "fakegitrepo/status.v",
+      "symbols": [
+        "FakeGitRepository.status"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/status.v",
+          "symbols": [
+            "calculate_status",
+            "FakeGitRepository.working_files",
+            "FakeGitRepository.collect_working_files",
+            "IgnoreMatchers.drop"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 689,
+      "rust": "stash_entries",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.stash_entries"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 693,
+      "rust": "branches",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.branches"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        },
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "branch_snapshot"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 730,
+      "rust": "worktrees",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.worktrees"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/worktrees.v",
+          "symbols": [
+            "FakeGitRepository.worktrees_ready"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 809,
+      "rust": "worktree_created_at",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.worktree_created_at"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/worktrees.v",
+          "symbols": [
+            "FakeGitRepository.worktree_created_at_ready"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 840,
+      "rust": "create_worktree",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.create_worktree"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/worktrees.v",
+          "symbols": [
+            "FakeGitRepository.create_worktree_ready"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 974,
+      "rust": "remove_worktree",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.remove_worktree"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/worktrees.v",
+          "symbols": [
+            "FakeGitRepository.remove_worktree_ready"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1043,
+      "rust": "rename_worktree",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.rename_worktree"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/worktrees.v",
+          "symbols": [
+            "FakeGitRepository.rename_worktree_ready"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1099,
+      "rust": "checkout_branch_in_worktree",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.checkout_branch_in_worktree"
+      ]
+    },
+    {
+      "source_line": 1108,
+      "rust": "change_branch",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.change_branch"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1115,
+      "rust": "create_branch",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.create_branch"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1131,
+      "rust": "rename_branch",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.rename_branch"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1144,
+      "rust": "delete_branch",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.delete_branch"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1164,
+      "rust": "blame",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.blame"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1179,
+      "rust": "blame_at_revision",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.blame_at_revision"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1193,
+      "rust": "stage_paths",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.stage_paths"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        },
+        {
+          "file": "fakegitrepo/worktrees.v",
+          "symbols": [
+            "FakeGitRepository.stage_files"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1227,
+      "rust": "unstage_paths",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.unstage_paths"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1243,
+      "rust": "stash_paths",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.stash_paths"
+      ]
+    },
+    {
+      "source_line": 1252,
+      "rust": "stash_staged",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.stash_staged"
+      ]
+    },
+    {
+      "source_line": 1260,
+      "rust": "stash_pop",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.stash_pop"
+      ]
+    },
+    {
+      "source_line": 1268,
+      "rust": "stash_apply",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.stash_apply"
+      ]
+    },
+    {
+      "source_line": 1276,
+      "rust": "stash_drop",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.stash_drop"
+      ]
+    },
+    {
+      "source_line": 1284,
+      "rust": "commit",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.commit"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1314,
+      "rust": "run_hook",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.run_hook"
+      ]
+    },
+    {
+      "source_line": 1322,
+      "rust": "push",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.push"
+      ]
+    },
+    {
+      "source_line": 1335,
+      "rust": "pull",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.pull"
+      ]
+    },
+    {
+      "source_line": 1347,
+      "rust": "fetch",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.fetch"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1363,
+      "rust": "get_all_remotes",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.get_all_remotes"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1376,
+      "rust": "get_push_remote",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.get_push_remote"
+      ]
+    },
+    {
+      "source_line": 1380,
+      "rust": "get_branch_remote",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.get_branch_remote"
+      ]
+    },
+    {
+      "source_line": 1384,
+      "rust": "check_for_pushed_commit",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.check_for_pushed_commit"
+      ]
+    },
+    {
+      "source_line": 1388,
+      "rust": "diff",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.diff"
+      ]
+    },
+    {
+      "source_line": 1392,
+      "rust": "diff_stat",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.diff_stat"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        },
+        {
+          "file": "fakegitrepo/status.v",
+          "symbols": [
+            "diff_stat_snapshot",
+            "FakeGitRepository.working_files"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1397,
+      "rust": "count_lines",
+      "file": "fakegitrepo/status.v",
+      "symbols": [
+        "count_lines"
+      ]
+    },
+    {
+      "source_line": 1405,
+      "rust": "matches_prefixes",
+      "file": "fakegitrepo/status.v",
+      "symbols": [
+        "matches_prefixes"
+      ]
+    },
+    {
+      "source_line": 1513,
+      "rust": "create_archive_checkpoint",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.create_archive_checkpoint"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/worktrees.v",
+          "symbols": [
+            "FakeGitRepository.create_archive_checkpoint_ready"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1530,
+      "rust": "restore_archive_checkpoint",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.restore_archive_checkpoint"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/worktrees.v",
+          "symbols": [
+            "FakeGitRepository.restore_archive_checkpoint_ready"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1556,
+      "rust": "default_branch",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.default_branch"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1576,
+      "rust": "create_remote",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.create_remote"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1583,
+      "rust": "remove_remote",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.remove_remote"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1595,
+      "rust": "initial_graph_data",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.initial_graph_data"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        },
+        {
+          "file": "fakegitrepo/tasks.v",
+          "symbols": [
+            "Task.poll_stream"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1624,
+      "rust": "search_commits",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.search_commits"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "FakeGitRepository.execute_state",
+            "execute_request"
+          ]
+        },
+        {
+          "file": "fakegitrepo/state.v",
+          "symbols": [
+            "search_snapshot"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1675,
+      "rust": "file_history_changed_files",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.file_history_changed_files"
+      ]
+    },
+    {
+      "source_line": 1683,
+      "rust": "commit_data_reader",
+      "file": "fakegitrepo/worktrees.v",
+      "symbols": [
+        "FakeGitRepository.commit_data_reader"
+      ],
+      "additional_targets": [
+        {
+          "file": "fakegitrepo/worktrees.v",
+          "symbols": [
+            "CommitDataReader.read"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1704,
+      "rust": "create_ref",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.create_ref"
+      ]
+    },
+    {
+      "source_line": 1708,
+      "rust": "update_ref",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.update_ref"
+      ]
+    },
+    {
+      "source_line": 1712,
+      "rust": "delete_ref",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.delete_ref"
+      ]
+    },
+    {
+      "source_line": 1716,
+      "rust": "repair_worktrees",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.repair_worktrees"
+      ]
+    },
+    {
+      "source_line": 1720,
+      "rust": "set_trusted",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.set_trusted"
+      ]
+    },
+    {
+      "source_line": 1725,
+      "rust": "is_trusted",
+      "file": "fakegitrepo/repository.v",
+      "symbols": [
+        "FakeGitRepository.is_trusted"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 65,
+      "text": "// everything in commit contents is in oids",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 74,
+      "text": "/// List of remotes, keys are names and values are URLs",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 78,
+      "text": "/// Revisions that fail any `load_revisions` call that includes them.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "/// The revisions passed to each `load_revisions` call.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 253,
+      "text": "/// Scans `.git/worktrees/*/gitdir` to find the admin entry directory for a",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 254,
+      "text": "/// worktree at the given checkout path. Used when the working tree directory",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 255,
+      "text": "/// has already been deleted and we can't read its `.git` pointer file.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 392,
+      "text": "// Like `git cat-file --batch`, which reads one revision per line.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 429,
+      "text": "// Real git fails to show an unresolvable revision (e.g. HEAD on an",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 430,
+      "text": "// unborn branch), so only fall back to treating the input as a sha.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 561,
+      "text": "// Load gitignores",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 576,
+      "text": "// Load working copy files.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 582,
+      "text": "// TODO better simulate git status output in the case of submodules and worktrees",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 715,
+      "text": "// compute snapshot expects these to be sorted by ref_name",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 716,
+      "text": "// because that's what git itself does",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 832,
+      "text": "// FakeFs assigns directories a monotonically increasing mtime at",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 833,
+      "text": "// creation and never updates it afterwards, so a directory's",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 834,
+      "text": "// mtime doubles as its creation time.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 855,
+      "text": "// Check for simulated error and validate branch state before any side effects.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 911,
+      "text": "// Create the worktree checkout directory.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 914,
+      "text": "// Create .git/worktrees/<name>/ directory with HEAD, commondir, gitdir.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 946,
+      "text": "// Create .git file in the worktree checkout.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 953,
+      "text": "// Update git state for newly created branches.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 993,
+      "text": "// Try to read the worktree's .git file to find its entry",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 994,
+      "text": "// directory. If the working tree is already gone (e.g. the",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 995,
+      "text": "// caller deleted it before asking git to clean up), fall back",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 996,
+      "text": "// to scanning `.git/worktrees/*/gitdir` for a matching path,",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 997,
+      "text": "// mirroring real git's behavior with `--force`.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1011,
+      "text": "// Remove the worktree checkout directory if it still exists.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1021,
+      "text": "// Remove the .git/worktrees/<name>/ directory.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1031,
+      "text": "// Emit a git event on the main .git directory so the scanner",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1032,
+      "text": "// notices the change.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1050,
+      "text": "// Read the worktree's .git file to find its entry directory.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1062,
+      "text": "// Move the worktree checkout directory.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1074,
+      "text": "// Update the gitdir file in .git/worktrees/<name>/ to point to the",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1075,
+      "text": "// new location.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1083,
+      "text": "// Update the .git file in the moved worktree checkout.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1090,
+      "text": "// Emit a git event on the main .git directory so the scanner",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1091,
+      "text": "// notices the change.",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1532,
+      "text": "// The fake filesystem doesn't model a separate index, so only the",
+      "file": "fakegitrepo/source_comments.v"
+    },
+    {
+      "source_line": 1533,
+      "text": "// unstaged (full working directory) snapshot is restored.",
+      "file": "fakegitrepo/source_comments.v"
+    }
+  ],
+  "native_lifetime_tests": [
+    "test_status_diff_stats_and_ignore_matcher_lifetimes",
+    "test_blob_gate_cancellation_peak_open_and_snapshot",
+    "test_suspended_blob_read_keeps_fs_and_cancels_waiter",
+    "test_pending_delay_cancellation_and_error_release",
+    "test_checkpoint_snapshots_are_shared_and_released_at_last_repo_owner",
+    "test_graph_chunking_closed_search_and_sender_capture_release",
+    "test_blob_completion_captures_bytes_and_missing_oid_waits",
+    "test_pending_channel_cancellation_releases_sender_and_retained_graph",
+    "test_ready_and_suppressed_errors_keep_and_release_concrete_payloads"
+  ],
+  "ownership": [
+    "Shared fake filesystem, state mutexes, checkpoint snapshots, fetch logs, trust state and blob gates use real Arc owners. Clone explicitly adds an owner; guards bind borrowed values to their scope.",
+    "Cancelable pollable tasks own requests, captured repositories, scheduler leases and channel senders. WaiterGuard removes only its own queued blob read on cancellation.",
+    "Every custom Drop releases all owned payloads and containers; no raw owning copies or compiler patches are used.",
+    "Ready status tasks preserve the concrete owned error payload; cancellation drops it, polling transfers it, and intentionally suppressed errors release their payload immediately after completion."
+  ],
+  "typed_placeholders": [
+    "Host supplies the missing FakeFs filesystem primitives, completed native filesystem await results, scheduler random-delay futures, gitignore matcher, checkpoint entries and async channels. All Git state transformations are implemented locally.",
+    "Sibling Git value records are typed projections; inherently unsupported operations preserve the pinned fake repository unimplemented panic behavior."
+  ],
+  "behavior_notes": [
+    "Preserves error ordering, recorded revision calls, soft/mixed reset snapshots, exact pathspec validation before checkout writes, force-delete checks, worktree admin-file changes, sorted status/branch/diff-stat outputs and working-tree snapshot timing.",
+    "Preserves no-op and explicitly unimplemented Rust fake methods; graph delivery ignores closed-channel errors while commit search stops at the first failed send.",
+    "Random delays and stream backpressure are bounded pollable tasks. Stage file reads precede its state-write delay; checkpoint parse errors precede scheduler acquisition."
+  ]
+}

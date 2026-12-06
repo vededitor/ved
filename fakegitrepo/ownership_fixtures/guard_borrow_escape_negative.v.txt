@@ -1,0 +1,10 @@
+// expect-error: cannot return a reference to local storage
+module main
+import fakegitrepo
+
+fn escaped() &string {
+	cell := fakegitrepo.shared_cell('owned state'.to_owned())
+	guard := cell.lock()
+	return guard.get()
+}
+fn main() { println(escaped()) }

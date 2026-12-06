@@ -1,0 +1,23 @@
+module main
+import fakegitrepo
+
+fn consume(gate fakegitrepo.FakeBlobReadGate) { assert gate.waiting() == 0 }
+fn main() {
+	mut gate := fakegitrepo.new_blob_read_gate()
+	consume(gate.clone())
+	assert gate.waiting() == 0
+	id_text := 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+	id := fakegitrepo.parse_oid(&id_text)!
+	mut waiting := gate.wait(id)
+	assert !waiting.ready()
+	gate.open()
+	assert waiting.ready()
+	waiting.drop()
+	gate.drop()
+	mut cell := fakegitrepo.shared_cell('owned state'.to_owned())
+	mut guard := cell.lock()
+	assert *guard.get() == 'owned state'
+	guard.drop()
+	assert cell.strong_count() == 1
+	cell.drop()
+}

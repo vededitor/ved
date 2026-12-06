@@ -1,0 +1,10 @@
+// expect-error: use of moved value: `gate`
+module main
+import fakegitrepo
+
+fn consume(gate fakegitrepo.FakeBlobReadGate) { println(gate.waiting()) }
+fn main() {
+	gate := fakegitrepo.new_blob_read_gate()
+	consume(gate)
+	println(gate.waiting())
+}
