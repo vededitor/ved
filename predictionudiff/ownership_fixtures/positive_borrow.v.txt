@@ -1,0 +1,13 @@
+module main
+import predictionudiff
+import sync.arc
+fn main() {
+	opened := predictionudiff.opened_buffers({'file': arc.new(predictionudiff.BufferHandle{1})})
+	path := 'file'
+	first := opened.get(&path) or { panic('missing') }
+	mut iterator := opened.buffers()
+	second := iterator.next() or { panic('missing') }
+	assert arc.ptr_eq(first, second)
+	assert first.get().id == 1
+	assert iterator.next() == none
+}

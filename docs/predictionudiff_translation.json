@@ -1,0 +1,101 @@
+{
+  "module": "predictionudiff",
+  "rank": 463,
+  "source_path": "crates/edit_prediction/src/udiff.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "2a9a0704e52bde165c19e1f0fba78976e70214f0",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      398
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "get",
+      "rust_owner": "impl OpenedBuffers",
+      "source_line": 31,
+      "file": "predictionudiff/udiff.v",
+      "symbols": [
+        "OpenedBuffers.get"
+      ]
+    },
+    {
+      "rust": "buffers",
+      "rust_owner": "impl OpenedBuffers",
+      "source_line": 35,
+      "file": "predictionudiff/udiff.v",
+      "symbols": [
+        "OpenedBuffers.buffers"
+      ]
+    },
+    {
+      "rust": "prediction_edits_for_single_file_diff",
+      "rust_owner": "free",
+      "source_line": 40,
+      "file": "predictionudiff/udiff.v",
+      "symbols": [
+        "prediction_edits_for_single_file_diff"
+      ]
+    },
+    {
+      "rust": "apply_diff",
+      "rust_owner": "free",
+      "source_line": 136,
+      "file": "predictionudiff/udiff.v",
+      "symbols": [
+        "apply_diff"
+      ]
+    },
+    {
+      "rust": "refresh_worktree_entries",
+      "rust_owner": "free",
+      "source_line": 263,
+      "file": "predictionudiff/udiff.v",
+      "symbols": [
+        "refresh_worktree_entries"
+      ]
+    },
+    {
+      "rust": "edits_for_diff",
+      "rust_owner": "free",
+      "source_line": 295,
+      "file": "predictionudiff/udiff.v",
+      "symbols": [
+        "edits_for_diff"
+      ]
+    },
+    {
+      "rust": "resolve_hunk_edits_in_buffer",
+      "rust_owner": "free",
+      "source_line": 343,
+      "file": "predictionudiff/udiff.v",
+      "symbols": [
+        "resolve_hunk_edits_in_buffer"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 295,
+      "text": "/// Returns the individual edits that would be applied by a diff to the given content."
+    },
+    {
+      "source_line": 296,
+      "text": "/// Each edit is a tuple of (byte_range_in_content, replacement_text)."
+    },
+    {
+      "source_line": 297,
+      "text": "/// Uses sub-line diffing to find the precise character positions of changes."
+    },
+    {
+      "source_line": 298,
+      "text": "/// Returns an empty vec if the hunk context is not found or is ambiguous."
+    },
+    {
+      "source_line": 324,
+      "text": "// Use sub-line diffing to find precise edit positions"
+    }
+  ]
+}

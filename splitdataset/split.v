@@ -112,8 +112,9 @@ pub fn parse_split_spec(spec &string) !SplitSpec {
 		size = SplitSize{kind: .rest}
 	} else if size_text.ends_with('%') {
 		percentage_text := size_text.trim_right('%')
-		// Rust FromStr accepts a leading + and exponents, without whitespace.
-		if percentage_text.len == 0 || percentage_text.trim_space() != percentage_text {
+		// Rust FromStr accepts a leading + and exponents, without whitespace
+		// or the digit separators accepted by V's floating-point parser.
+		if percentage_text.len == 0 || percentage_text.trim_space() != percentage_text || percentage_text.contains('_') {
 			return error("invalid percentage '${percentage_text}' in '${*spec}'")
 		}
 		percentage := strconv.atof64(percentage_text.clone()) or {

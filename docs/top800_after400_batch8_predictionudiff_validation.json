@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 325230c",
+    "launcher_version": "V 0.5.3 325230c",
+    "revision": "325230cf47b32d3c5f76c079227d0c9e88d5dbc5",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "325230c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d",
+    "ownership_executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch8.py": "74105ea07f048445d7e57304ba5723ebcfab7e42f47fa4e61bd8b1ca083da24d",
+    "scripts/audit_top800_after400_batch8.py": "1d0b2d1051a32888930b39cf6606c04122ce4aa6421f0399d177a189f7300d65",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/predictionudiff_translation.json": "61cbc6db5fd08080076a4fac2ac9cbb072d29c29ceff3c173e8a0c2e0792063c"
+  },
+  "source_audit": {
+    "rank": 463,
+    "module": "predictionudiff",
+    "source_path": "crates/edit_prediction/src/udiff.rs",
+    "source_blob": "2a9a0704e52bde165c19e1f0fba78976e70214f0",
+    "production_functions": 7,
+    "production_comment_tokens": 5,
+    "passed": true
+  },
+  "module": {
+    "rank": 463,
+    "module": "predictionudiff",
+    "source_path": "crates/edit_prediction/src/udiff.rs",
+    "source_blob": "2a9a0704e52bde165c19e1f0fba78976e70214f0",
+    "production_functions": 7,
+    "production_comment_tokens": 5,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "predictionudiff/udiff_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "predictionudiff/ownership_fixtures/moved_opened_buffers.v.txt",
+        "line": 12,
+        "diagnostic": "build/top800_after400_batch8/predictionudiff/predictionudiff_moved_opened_buffers.v:12:10: error: use of moved value: `opened`; move occurs because `opened` has type `predictionudiff.OpenedBuffers`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "reorderpatch": {
+        "reorderpatch/ownership_fixtures/moved_patch.v.txt": "e27c2b9f3245c24fe07583a3c5ebdfa8e298dc3cedb2d1e47040617f37e56152",
+        "reorderpatch/patch.v": "043dcd3eb2317612cb8ec9b210e1b48a6d6c82d014108aca10426dd4c8855186",
+        "reorderpatch/patch_test.v": "f97b120fcb1a88369f4d82825f59c38fb67e2d5a192ef6a6623d3fb684b7ba02",
+        "reorderpatch/source_comments.v": "61c358196e9f1d4650eac6dcce567aa73710464efe3217245c7f4b03311f2221"
+      },
+      "unifieddiff": {
+        "unifieddiff/builder.v": "e41157480cbc87c0d4c51a564781739bf25a80731a8531f31ed7295acde94b29",
+        "unifieddiff/ownership_fixtures/borrow_escape.v.txt": "0a84de35766771a15a3a361a88647e9d038839fa2781a2b45b3c0e07b5475ea6",
+        "unifieddiff/ownership_fixtures/moved_builder.v.txt": "9d1729e33bfd4b68f37c22beca39e6af840d11a5d0d299d974af7c596f3e41c7",
+        "unifieddiff/ownership_fixtures/moved_hunk.v.txt": "14c724fbb32e0ba8f3c7ee543ca38c649a1f80550124bcf9e1aca50bb74d1cda",
+        "unifieddiff/parser.v": "58780f415c4c3ee32e1682ab031e3df9d61aeeb81abfb599a78ded6234393077",
+        "unifieddiff/patch.v": "0ca53e8b9b92384c7213234149ca5baa6949abf20ab232ed4b9a7ca59c1af11d",
+        "unifieddiff/patch_test.v": "f95b86e63692836e5dba9cdc2571ffbc2a670dc17c94ae9a88e67a717a750fac",
+        "unifieddiff/source_comments.v": "ed4aafce32af284566b78b7c6ae9fb2bc726b00177a7870e62797a51d19eec4a",
+        "unifieddiff/types.v": "a68bc9b73c8f1f0d25d47c415c433dbf9ffb63f55c41d8a2452fb1369ee71e1d"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "predictionudiff/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "predictionudiff/ownership_fixtures/moved_opened_buffers.v.txt": "7a95c8ee1e841bcdbc5a1c22bc4bf757064a6408682a29673de18e8b96d71162",
+    "predictionudiff/ownership_fixtures/positive_borrow.v.txt": "0372a039c195ffebd8ec8db7e56e307f50a6d8d4a8b4ad7141c95e7d656fb0b0",
+    "predictionudiff/source_comments.v": "c4c5e47316d98f2c7bf36e061e5f5e931824fabcc50c0abfd717e548de9541c2",
+    "predictionudiff/udiff.v": "7ef0e9ba07d92f8747f2a65ad5e3508c802645288c859b938f82f44a5b369836",
+    "predictionudiff/udiff_test.v": "d16a24cd34d995e03b424e614a7d23b8ec16668a7cf0afe22b867f24ce2e4b0e"
+  }
+}

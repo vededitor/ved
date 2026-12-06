@@ -13,7 +13,7 @@ fn test_split_spec_formats_and_last_separator() {
 	absolute := make_spec('count=+18446744073709551615')
 	assert absolute.size.count == u64(18446744073709551615)
 	assert make_spec('out=rest').size.kind == .rest
-	for text in ['bad', 'out=-1', 'out=101%', 'out=NaN%', 'out= 20%', 'out=18446744073709551616', 'out=1_0'] {
+	for text in ['bad', 'out=-1', 'out=101%', 'out=NaN%', 'out= 20%', 'out=18446744073709551616', 'out=1_0', 'out=1_0%', 'out=1e0_1%'] {
 		if _ := parse_split_spec(&text) { assert false, text }
 	}
 }
