@@ -1,0 +1,13 @@
+module main
+import gpuiqueue as q
+fn main() {
+	mut sender, mut receiver := q.new_priority_queue[string]()
+	mut clone := receiver.clone()
+	assert sender.send(.medium, 'a'.to_owned()) == none
+	assert sender.spin_send(.medium, 'b'.to_owned()) == none
+	sender.drop()
+	assert receiver.pop()! == 'a'
+	assert clone.pop()! == 'b'
+	assert receiver.try_pop().status == .disconnected
+	assert clone.spin_try_pop().status == .disconnected
+}

@@ -1,0 +1,9 @@
+module main
+import gpuiqueue as q
+fn main() {
+	sender, mut receiver := q.new_priority_queue[string]()
+	moved := sender
+	_ = sender.send(.medium, 'bad'.to_owned()) // expected: use of moved value
+	assert moved.send(.medium, 'good'.to_owned()) == none
+	assert receiver.pop()! == 'good'
+}

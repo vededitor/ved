@@ -1,0 +1,9 @@
+module main
+import gpuiqueue as q
+fn main() {
+	sender, receiver := q.new_priority_queue[int]()
+	mut iterator := receiver.try_iter()
+	println(receiver.len()) // expected: use of moved value
+	assert sender.send(.medium, 7) == none
+	assert iterator.next() != none
+}
