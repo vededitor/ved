@@ -1,0 +1,20 @@
+module main
+import sandboxnet
+
+fn use_borrow(socket &sandboxnet.OwnedFd) int {
+	return socket.borrow().raw()
+}
+
+fn transfer(socket sandboxnet.OwnedFd) int {
+	borrowed := use_borrow(&socket)
+	owner := socket
+	assert owner.raw() == borrowed
+	return borrowed
+}
+
+fn main() {
+	address := sandboxnet.SocketAddress{ip: sandboxnet.ipv4(127, 0, 0, 1), port: 8080}
+	encoded := sandboxnet.encode_address(address)
+	assert sandboxnet.decode_address(encoded) or { panic('address') } == address
+	assert sandboxnet.decode_address(encoded) or { panic('address') } == address
+}

@@ -1,0 +1,1213 @@
+{
+  "rank": 272,
+  "source_path": "crates/sandbox_linux/src/net.rs",
+  "source_bytes": 52785,
+  "source_lines": 1428,
+  "source_blob": "233fd2263faf3671de156879bcacb40debfd5bb9",
+  "status": "completed",
+  "production_lines": 1428,
+  "production_ranges": [
+    [
+      1,
+      1428
+    ]
+  ],
+  "production_functions": 54,
+  "production_comments": 173,
+  "module": "sandboxnet",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 65,
+      "rust": "lock",
+      "rust_owner": "free",
+      "file": "sandboxnet/types.v",
+      "symbols": [
+        "lock"
+      ]
+    },
+    {
+      "source_line": 72,
+      "rust": "spawn_thread",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "spawn_thread"
+      ]
+    },
+    {
+      "source_line": 83,
+      "rust": "encode_address",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "encode_address"
+      ]
+    },
+    {
+      "source_line": 103,
+      "rust": "decode_address",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "decode_address"
+      ]
+    },
+    {
+      "source_line": 128,
+      "rust": "socket_name",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "socket_name"
+      ]
+    },
+    {
+      "source_line": 151,
+      "rust": "connect_raw",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "connect_raw"
+      ]
+    },
+    {
+      "source_line": 165,
+      "rust": "connect_and_wait",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "connect_and_wait"
+      ]
+    },
+    {
+      "source_line": 183,
+      "rust": "canonical",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "canonical"
+      ]
+    },
+    {
+      "source_line": 200,
+      "rust": "create_socket",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "create_socket"
+      ]
+    },
+    {
+      "source_line": 258,
+      "rust": "configure_namespace",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "configure_namespace"
+      ]
+    },
+    {
+      "source_line": 270,
+      "rust": "create_dns_sockets",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "create_dns_sockets"
+      ]
+    },
+    {
+      "source_line": 287,
+      "rust": "ipv6_available",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "ipv6_available"
+      ]
+    },
+    {
+      "source_line": 294,
+      "rust": "loopback_index",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "loopback_index"
+      ]
+    },
+    {
+      "source_line": 305,
+      "rust": "netlink_request",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "netlink_request"
+      ]
+    },
+    {
+      "source_line": 318,
+      "rust": "add_loopback_address",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "add_loopback_address"
+      ]
+    },
+    {
+      "source_line": 335,
+      "rust": "add_local_route",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "add_local_route"
+      ]
+    },
+    {
+      "source_line": 361,
+      "rust": "send_netlink_request",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "send_netlink_request"
+      ]
+    },
+    {
+      "source_line": 409,
+      "rust": "serve_factory",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "serve_factory"
+      ]
+    },
+    {
+      "source_line": 475,
+      "rust": "new",
+      "rust_owner": "impl Network",
+      "file": "sandboxnet/types.v",
+      "symbols": [
+        "new_network"
+      ]
+    },
+    {
+      "source_line": 487,
+      "rust": "is_closed",
+      "rust_owner": "impl Network",
+      "file": "sandboxnet/types.v",
+      "symbols": [
+        "Network.is_closed"
+      ]
+    },
+    {
+      "source_line": 493,
+      "rust": "close",
+      "rust_owner": "impl Network",
+      "file": "sandboxnet/types.v",
+      "symbols": [
+        "Network.close"
+      ]
+    },
+    {
+      "source_line": 501,
+      "rust": "watch",
+      "rust_owner": "impl Network",
+      "file": "sandboxnet/types.v",
+      "symbols": [
+        "Network.watch"
+      ]
+    },
+    {
+      "source_line": 517,
+      "rust": "diagnose",
+      "rust_owner": "impl Network",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "Network.diagnose"
+      ]
+    },
+    {
+      "source_line": 602,
+      "rust": "create",
+      "rust_owner": "impl Network",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "Network.create"
+      ]
+    },
+    {
+      "source_line": 619,
+      "rust": "fetch_fd",
+      "rust_owner": "impl Network",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "Network.fetch_fd"
+      ]
+    },
+    {
+      "source_line": 633,
+      "rust": "bridge",
+      "rust_owner": "impl Network",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "Network.bridge"
+      ]
+    },
+    {
+      "source_line": 681,
+      "rust": "start",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "start"
+      ]
+    },
+    {
+      "source_line": 699,
+      "rust": "ensure_udp_ports",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "ensure_udp_ports"
+      ]
+    },
+    {
+      "source_line": 705,
+      "rust": "ensure_udp_port",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "ensure_udp_port"
+      ]
+    },
+    {
+      "source_line": 733,
+      "rust": "destination_host",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "destination_host"
+      ]
+    },
+    {
+      "source_line": 756,
+      "rust": "connect_tcp",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "connect_tcp"
+      ]
+    },
+    {
+      "source_line": 821,
+      "rust": "is_nonblocking",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "is_nonblocking"
+      ]
+    },
+    {
+      "source_line": 830,
+      "rust": "connect_host",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "connect_host"
+      ]
+    },
+    {
+      "source_line": 862,
+      "rust": "reset",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "reset"
+      ]
+    },
+    {
+      "source_line": 886,
+      "rust": "connect_udp",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "connect_udp"
+      ]
+    },
+    {
+      "source_line": 897,
+      "rust": "upstream_addresses",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "upstream_addresses"
+      ]
+    },
+    {
+      "source_line": 910,
+      "rust": "may_reach",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "may_reach"
+      ]
+    },
+    {
+      "source_line": 937,
+      "rust": "connect_upstream",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "connect_upstream"
+      ]
+    },
+    {
+      "source_line": 958,
+      "rust": "parse_diagnosed",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "parse_diagnosed"
+      ]
+    },
+    {
+      "source_line": 975,
+      "rust": "listening_in_sandbox",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "listening_in_sandbox"
+      ]
+    },
+    {
+      "source_line": 999,
+      "rust": "proc_sockets",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "proc_sockets"
+      ]
+    },
+    {
+      "source_line": 1015,
+      "rust": "parse_proc_socket",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "parse_proc_socket"
+      ]
+    },
+    {
+      "source_line": 1037,
+      "rust": "relay",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "relay"
+      ]
+    },
+    {
+      "source_line": 1060,
+      "rust": "splice_all",
+      "rust_owner": "free",
+      "file": "sandboxnet/network.v",
+      "symbols": [
+        "splice_all"
+      ]
+    },
+    {
+      "source_line": 1118,
+      "rust": "receive_datagram",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "receive_datagram"
+      ]
+    },
+    {
+      "source_line": 1154,
+      "rust": "storage_address",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "storage_address"
+      ]
+    },
+    {
+      "source_line": 1164,
+      "rust": "send_datagram",
+      "rust_owner": "free",
+      "file": "sandboxnet/socket.v",
+      "symbols": [
+        "send_datagram"
+      ]
+    },
+    {
+      "source_line": 1213,
+      "rust": "touch",
+      "rust_owner": "impl Flow",
+      "file": "sandboxnet/types.v",
+      "symbols": [
+        "Flow.touch"
+      ]
+    },
+    {
+      "source_line": 1217,
+      "rust": "idle",
+      "rust_owner": "impl Flow",
+      "file": "sandboxnet/types.v",
+      "symbols": [
+        "Flow.idle"
+      ]
+    },
+    {
+      "source_line": 1222,
+      "rust": "serve_udp_port",
+      "rust_owner": "free",
+      "file": "sandboxnet/udp.v",
+      "symbols": [
+        "serve_udp_port"
+      ]
+    },
+    {
+      "source_line": 1261,
+      "rust": "relay_datagram",
+      "rust_owner": "free",
+      "file": "sandboxnet/udp.v",
+      "symbols": [
+        "relay_datagram"
+      ]
+    },
+    {
+      "source_line": 1307,
+      "rust": "run_flow",
+      "rust_owner": "free",
+      "file": "sandboxnet/udp.v",
+      "symbols": [
+        "run_flow"
+      ]
+    },
+    {
+      "source_line": 1359,
+      "rust": "open_flow",
+      "rust_owner": "free",
+      "file": "sandboxnet/udp.v",
+      "symbols": [
+        "open_flow"
+      ]
+    },
+    {
+      "source_line": 1399,
+      "rust": "udp_sender",
+      "rust_owner": "free",
+      "file": "sandboxnet/udp.v",
+      "symbols": [
+        "udp_sender"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Network access from the sandbox."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Each execution has its own network namespace in which every address is"
+    },
+    {
+      "source_line": 4,
+      "text": "//! local (`local` routes for `0.0.0.0/0` and `::/0` on loopback) and none"
+    },
+    {
+      "source_line": 5,
+      "text": "//! leads out. A packet to any address arrives back in the namespace, where"
+    },
+    {
+      "source_line": 6,
+      "text": "//! the supervisor picks it up:"
+    },
+    {
+      "source_line": 7,
+      "text": "//!"
+    },
+    {
+      "source_line": 8,
+      "text": "//! - TCP: `connect` is trapped. For an allowed destination the helper"
+    },
+    {
+      "source_line": 9,
+      "text": "//!   listens at exactly the address the command asked for, and the"
+    },
+    {
+      "source_line": 10,
+      "text": "//!   supervisor connects the command's socket to that listener and relays"
+    },
+    {
+      "source_line": 11,
+      "text": "//!   to a host connection. Blocking sockets wait for the host first;"
+    },
+    {
+      "source_line": 12,
+      "text": "//!   non-blocking sockets connect locally first to avoid stalling the"
+    },
+    {
+      "source_line": 13,
+      "text": "//!   command's event loop, and are reset if the host connection fails."
+    },
+    {
+      "source_line": 14,
+      "text": "//! - UDP: the supervisor owns a wildcard socket in the namespace for each"
+    },
+    {
+      "source_line": 15,
+      "text": "//!   port a rule might allow, and relays each flow (source, destination)"
+    },
+    {
+      "source_line": 16,
+      "text": "//!   through a host socket of its own once the policy allows it. Ports are"
+    },
+    {
+      "source_line": 17,
+      "text": "//!   set up when the execution starts, when the policy changes, and when a"
+    },
+    {
+      "source_line": 18,
+      "text": "//!   UDP socket is connected; datagrams sent with `sendto` to any other"
+    },
+    {
+      "source_line": 19,
+      "text": "//!   port go nowhere."
+    },
+    {
+      "source_line": 20,
+      "text": "//! - DNS: wildcard sockets on port 53 answer every query ([`crate::dns`])."
+    },
+    {
+      "source_line": 21,
+      "text": "//!   Names map to fake addresses, so a connection says which name it's for."
+    },
+    {
+      "source_line": 22,
+      "text": "//!"
+    },
+    {
+      "source_line": 23,
+      "text": "//! Sockets in the namespace can only be created from inside it, so the"
+    },
+    {
+      "source_line": 24,
+      "text": "//! helper keeps serving [`FactoryRequest`]s on its attach socket."
+    },
+    {
+      "source_line": 54,
+      "text": "/// Connecting the command's socket to a listener in its own namespace."
+    },
+    {
+      "source_line": 57,
+      "text": "/// How long a denied UDP flow's datagrams are dropped before the policy is"
+    },
+    {
+      "source_line": 58,
+      "text": "/// checked (and maybe asked) again."
+    },
+    {
+      "source_line": 62,
+      "text": "/// `IPV6_FREEBIND` (Linux 4.15), missing from `libc`."
+    },
+    {
+      "source_line": 81,
+      "text": "// Socket addresses as the kernel lays them out."
+    },
+    {
+      "source_line": 129,
+      "text": "// SAFETY: plain old data, filled in by the kernel."
+    },
+    {
+      "source_line": 133,
+      "text": "// SAFETY: a sockaddr_storage-sized buffer with its length."
+    },
+    {
+      "source_line": 141,
+      "text": "// SAFETY: the kernel initialized the first `length` bytes."
+    },
+    {
+      "source_line": 153,
+      "text": "// SAFETY: a correctly laid out sockaddr with its length."
+    },
+    {
+      "source_line": 164,
+      "text": "/// `connect` that may complete asynchronously (non-blocking sockets)."
+    },
+    {
+      "source_line": 187,
+      "text": "// Creating sockets in the sandbox's namespace (the helper's side)."
+    },
+    {
+      "source_line": 192,
+      "text": "/// Reports each datagram's destination address."
+    },
+    {
+      "source_line": 194,
+      "text": "/// A `NETLINK_SOCK_DIAG` socket, for listing the namespace's sockets."
+    },
+    {
+      "source_line": 195,
+      "text": "/// Not bound: the address is ignored."
+    },
+    {
+      "source_line": 199,
+      "text": "/// A socket bound to `address`, which needn't belong to any interface."
+    },
+    {
+      "source_line": 217,
+      "text": "// Unlike IPv4, IPv6 only binds (and sends from) addresses an"
+    },
+    {
+      "source_line": 218,
+      "text": "// interface has, local route or not."
+    },
+    {
+      "source_line": 229,
+      "text": "// SAFETY: a correctly laid out sockaddr with its length."
+    },
+    {
+      "source_line": 238,
+      "text": "// SAFETY: plain listen."
+    },
+    {
+      "source_line": 244,
+      "text": "/// The address [`configure_namespace`] gives loopback besides `127.0.0.1`,"
+    },
+    {
+      "source_line": 245,
+      "text": "/// from TEST-NET-1 (RFC 5737), which no network routes and which is outside"
+    },
+    {
+      "source_line": 246,
+      "text": "/// the DNS's fake addresses."
+    },
+    {
+      "source_line": 249,
+      "text": "/// Route every address to loopback, and give loopback an address that isn't"
+    },
+    {
+      "source_line": 250,
+      "text": "/// a loopback one. Called by the helper in its new network namespace. (Ping"
+    },
+    {
+      "source_line": 251,
+      "text": "/// would now get replies from every address, so the seccomp filter refuses"
+    },
+    {
+      "source_line": 252,
+      "text": "/// ping sockets.)"
+    },
+    {
+      "source_line": 253,
+      "text": "///"
+    },
+    {
+      "source_line": 254,
+      "text": "/// Programs such as Nix decide they're offline when no interface has an"
+    },
+    {
+      "source_line": 255,
+      "text": "/// address outside loopback, and then never connect, so they would never"
+    },
+    {
+      "source_line": 256,
+      "text": "/// reach a rule that asks. The extra address changes nothing else: every"
+    },
+    {
+      "source_line": 257,
+      "text": "/// address already routes back into the namespace."
+    },
+    {
+      "source_line": 268,
+      "text": "/// The DNS sockets for a new namespace: UDP and TCP on port 53 of every"
+    },
+    {
+      "source_line": 269,
+      "text": "/// address."
+    },
+    {
+      "source_line": 291,
+      "text": "/// The size of a netlink message header, `struct nlmsghdr`."
+    },
+    {
+      "source_line": 295,
+      "text": "// SAFETY: valid NUL-terminated name."
+    },
+    {
+      "source_line": 303,
+      "text": "/// Starts a netlink request of `message_type` whose body is `body_len`"
+    },
+    {
+      "source_line": 304,
+      "text": "/// bytes long."
+    },
+    {
+      "source_line": 307,
+      "text": "// struct nlmsghdr"
+    },
+    {
+      "source_line": 317,
+      "text": "/// `ip address add <address>/32 dev lo`."
+    },
+    {
+      "source_line": 322,
+      "text": "// struct ifaddrmsg: one host address, scoped like a real interface's."
+    },
+    {
+      "source_line": 326,
+      "text": "// struct rtattr"
+    },
+    {
+      "source_line": 334,
+      "text": "/// `ip route add local <family's whole space> dev lo table local`."
+    },
+    {
+      "source_line": 340,
+      "text": "// struct rtmsg: no destination prefix bits, i.e. every address."
+    },
+    {
+      "source_line": 352,
+      "text": "// struct rtattr: RTA_OIF"
+    },
+    {
+      "source_line": 359,
+      "text": "/// Sends one request to the kernel's routing netlink and waits for its"
+    },
+    {
+      "source_line": 360,
+      "text": "/// acknowledgement."
+    },
+    {
+      "source_line": 363,
+      "text": "// SAFETY: sending a buffer we own; netlink addresses the kernel by"
+    },
+    {
+      "source_line": 364,
+      "text": "// default."
+    },
+    {
+      "source_line": 377,
+      "text": "// SAFETY: receiving into a buffer we own."
+    },
+    {
+      "source_line": 389,
+      "text": "// An NLMSG_ERROR acknowledgement: the header, then a negated errno."
+    },
+    {
+      "source_line": 407,
+      "text": "/// Serve the supervisor's [`FactoryRequest`]s until it hangs up (the"
+    },
+    {
+      "source_line": 408,
+      "text": "/// helper's side)."
+    },
+    {
+      "source_line": 450,
+      "text": "// The supervisor's side."
+    },
+    {
+      "source_line": 452,
+      "text": "/// One execution's network: its namespace's factory, and the relays."
+    },
+    {
+      "source_line": 455,
+      "text": "/// Held while connecting a command's socket to a temporary listener (and"
+    },
+    {
+      "source_line": 456,
+      "text": "/// while checking for the command's own listeners), so no two bridges"
+    },
+    {
+      "source_line": 457,
+      "text": "/// see each other's listeners."
+    },
+    {
+      "source_line": 459,
+      "text": "/// Sockets threads block on, shut down when the execution ends."
+    },
+    {
+      "source_line": 463,
+      "text": "/// A socket-diagnostics socket in the namespace, once created."
+    },
+    {
+      "source_line": 468,
+      "text": "/// A socket in the sandbox's namespace, as socket diagnostics report it."
+    },
+    {
+      "source_line": 491,
+      "text": "/// The execution has ended: stop serving its namespace. (Its sockets"
+    },
+    {
+      "source_line": 492,
+      "text": "/// would otherwise keep the namespace, and their threads, alive.)"
+    },
+    {
+      "source_line": 496,
+      "text": "// SAFETY: shutdown on a socket we own; wakes its readers."
+    },
+    {
+      "source_line": 505,
+      "text": "// SAFETY: as in `close`."
+    },
+    {
+      "source_line": 513,
+      "text": "/// The namespace's IPv4 and IPv6 sockets of `protocol` in any of"
+    },
+    {
+      "source_line": 514,
+      "text": "/// `states` (a bit per TCP state), from `NETLINK_SOCK_DIAG`. Unlike"
+    },
+    {
+      "source_line": 515,
+      "text": "/// `/proc/net/tcp`, which walks the whole host's connection table, a"
+    },
+    {
+      "source_line": 516,
+      "text": "/// listening-state query only walks listeners."
+    },
+    {
+      "source_line": 532,
+      "text": "// struct nlmsghdr, then struct inet_diag_req_v2 with a zeroed"
+    },
+    {
+      "source_line": 533,
+      "text": "// inet_diag_sockid: dump everything in `states`."
+    },
+    {
+      "source_line": 543,
+      "text": "// SAFETY: sending a buffer we own."
+    },
+    {
+      "source_line": 557,
+      "text": "// SAFETY: receiving into a buffer we own."
+    },
+    {
+      "source_line": 594,
+      "text": "// Messages are 4-byte aligned."
+    },
+    {
+      "source_line": 617,
+      "text": "/// A duplicate of process `pid`'s descriptor `fd`, fetched by the helper:"
+    },
+    {
+      "source_line": 618,
+      "text": "/// the supervisor may not fetch it itself (see [`FactoryRequest::FetchFd`])."
+    },
+    {
+      "source_line": 630,
+      "text": "/// Connect the command's `socket` to a temporary listener at"
+    },
+    {
+      "source_line": 631,
+      "text": "/// `destination` (where it asked to connect) and return the accepted"
+    },
+    {
+      "source_line": 632,
+      "text": "/// end."
+    },
+    {
+      "source_line": 637,
+      "text": "// Something in the sandbox holds that exact address; the command"
+    },
+    {
+      "source_line": 638,
+      "text": "// will see another port as its peer's."
+    },
+    {
+      "source_line": 645,
+      "text": "// In the command's own family (an IPv6 socket may have asked for an"
+    },
+    {
+      "source_line": 646,
+      "text": "// IPv4-mapped address)."
+    },
+    {
+      "source_line": 660,
+      "text": "// Something else raced to the listener (e.g. a TCP Fast Open"
+    },
+    {
+      "source_line": 661,
+      "text": "// `sendto`, which isn't trapped). Turn it away."
+    },
+    {
+      "source_line": 679,
+      "text": "/// Start serving a new execution's namespace: answer DNS on `dns_sockets`"
+    },
+    {
+      "source_line": 680,
+      "text": "/// and relay the UDP ports its policy names."
+    },
+    {
+      "source_line": 698,
+      "text": "/// Relay every UDP port the policy names explicitly."
+    },
+    {
+      "source_line": 731,
+      "text": "/// The host a connection to `address` in the sandbox is for. `None` for a"
+    },
+    {
+      "source_line": 732,
+      "text": "/// fake address no name was given."
+    },
+    {
+      "source_line": 742,
+      "text": "/// The thread a decision is made for, and whether it still waits for one."
+    },
+    {
+      "source_line": 749,
+      "text": "/// Let the kernel connect: the destination is in the sandbox."
+    },
+    {
+      "source_line": 751,
+      "text": "/// Connected and relayed."
+    },
+    {
+      "source_line": 755,
+      "text": "/// A trapped `connect` of the TCP socket `socket` to `destination`."
+    },
+    {
+      "source_line": 764,
+      "text": "// Served by the sandbox's own DNS listener."
+    },
+    {
+      "source_line": 790,
+      "text": "// Holding the syscall until the host answers would freeze the"
+    },
+    {
+      "source_line": 791,
+      "text": "// caller's event loop for a round trip per connection. Connect it"
+    },
+    {
+      "source_line": 792,
+      "text": "// now and the host in the background instead; if that fails, its"
+    },
+    {
+      "source_line": 793,
+      "text": "// connection is reset (rather than `connect` failing)."
+    },
+    {
+      "source_line": 822,
+      "text": "// SAFETY: F_GETFL on a valid descriptor. Our duplicate shares the"
+    },
+    {
+      "source_line": 823,
+      "text": "// target's open file description, and so its flags."
+    },
+    {
+      "source_line": 828,
+      "text": "/// Connect on the host to the first of `host`'s addresses that may be"
+    },
+    {
+      "source_line": 829,
+      "text": "/// reached and answers."
+    },
+    {
+      "source_line": 860,
+      "text": "/// Close `stream` with a reset, as a refused connection would look once"
+    },
+    {
+      "source_line": 861,
+      "text": "/// established."
+    },
+    {
+      "source_line": 867,
+      "text": "// SAFETY: a `linger` with its length. Closing with a zero linger time"
+    },
+    {
+      "source_line": 868,
+      "text": "// sends a reset."
+    },
+    {
+      "source_line": 879,
+      "text": "// A plain close still ends the connection."
+    },
+    {
+      "source_line": 884,
+      "text": "/// A trapped `connect` of a UDP socket: the kernel does it, but datagrams"
+    },
+    {
+      "source_line": 885,
+      "text": "/// to that port need a relay socket first."
+    },
+    {
+      "source_line": 907,
+      "text": "/// A name that resolves to a loopback or local-network address (e.g. by DNS"
+    },
+    {
+      "source_line": 908,
+      "text": "/// rebinding) only reaches it if the address is allowed too, or, for a"
+    },
+    {
+      "source_line": 909,
+      "text": "/// local-network address, the rule allowing the name says it may."
+    },
+    {
+      "source_line": 955,
+      "text": "/// `struct inet_diag_msg`: family, state, timer, retransmits, then"
+    },
+    {
+      "source_line": 956,
+      "text": "/// `inet_diag_sockid` (source port and address, in network order), ...,"
+    },
+    {
+      "source_line": 957,
+      "text": "/// and the inode at offset 68."
+    },
+    {
+      "source_line": 973,
+      "text": "/// Whether something in the sandbox listens where `target` (a loopback"
+    },
+    {
+      "source_line": 974,
+      "text": "/// address) points, so connecting there stays inside."
+    },
+    {
+      "source_line": 985,
+      "text": "// Socket diagnostics unavailable (no `inet_diag`): read `/proc`."
+    },
+    {
+      "source_line": 997,
+      "text": "/// The sockets in `pid`'s network namespace from `/proc/<pid>/net/<table>`"
+    },
+    {
+      "source_line": 998,
+      "text": "/// and its IPv6 counterpart, with canonical addresses."
+    },
+    {
+      "source_line": 1013,
+      "text": "/// One line of `/proc/net/{tcp,udp}{,6}`: addresses are hex words in host"
+    },
+    {
+      "source_line": 1014,
+      "text": "/// byte order."
+    },
+    {
+      "source_line": 1035,
+      "text": "/// Copy both ways between the sandbox's end of a connection and the host's"
+    },
+    {
+      "source_line": 1036,
+      "text": "/// until both sides have finished."
+    },
+    {
+      "source_line": 1043,
+      "text": "// Pass the end of the stream on; the other direction may"
+    },
+    {
+      "source_line": 1044,
+      "text": "// still be going."
+    },
+    {
+      "source_line": 1048,
+      "text": "// A reset (or worse): end both directions."
+    },
+    {
+      "source_line": 1058,
+      "text": "/// Move bytes from `from` to `to` through a pipe, without copying them"
+    },
+    {
+      "source_line": 1059,
+      "text": "/// through userspace, until `from` ends."
+    },
+    {
+      "source_line": 1062,
+      "text": "// SAFETY: pipe2 fills in two descriptors."
+    },
+    {
+      "source_line": 1064,
+      "text": "// SAFETY: fresh descriptors that nothing else owns."
+    },
+    {
+      "source_line": 1071,
+      "text": "// SAFETY: splice between descriptors we hold."
+    },
+    {
+      "source_line": 1107,
+      "text": "// UDP."
+    },
+    {
+      "source_line": 1112,
+      "text": "/// The address it was sent to (any address reaches a wildcard socket)."
+    },
+    {
+      "source_line": 1116,
+      "text": "/// Receive into `buffer` from a [`SocketKind::Udp`] socket. `None` for a"
+    },
+    {
+      "source_line": 1117,
+      "text": "/// datagram without addresses (as after shutting the socket down)."
+    },
+    {
+      "source_line": 1134,
+      "text": "// `s_addr` holds the address's bytes in network order."
+    },
+    {
+      "source_line": 1155,
+      "text": "// SAFETY: `as_ptr` and `len` describe the storage's initialized sockaddr."
+    },
+    {
+      "source_line": 1162,
+      "text": "/// Send `payload` to `to` from address `from` (which no interface needs to"
+    },
+    {
+      "source_line": 1163,
+      "text": "/// have: every address is local in the sandbox)."
+    },
+    {
+      "source_line": 1199,
+      "text": "/// A UDP flow from a socket in the sandbox to one destination."
+    },
+    {
+      "source_line": 1206,
+      "text": "/// Being decided; datagrams wait."
+    },
+    {
+      "source_line": 1234,
+      "text": "// A previous reply bounced (ICMP unreachable)."
+    },
+    {
+      "source_line": 1299,
+      "text": "// UDP is lossy: a failed send is a lost datagram."
+    },
+    {
+      "source_line": 1306,
+      "text": "/// Decide a new flow, then relay its replies until it goes idle."
+    },
+    {
+      "source_line": 1333,
+      "text": "// Replies come from where the command sent to."
+    },
+    {
+      "source_line": 1337,
+      "text": "// Timeouts, and ICMP errors from the far end."
+    },
+    {
+      "source_line": 1397,
+      "text": "/// The process that owns the sandbox socket bound to `source`, for prompts"
+    },
+    {
+      "source_line": 1398,
+      "text": "/// and denial reports; the helper if it can't be found."
+    }
+  ],
+  "ownership": {
+    "owned": "OwnedFd is affine and closes its descriptor on Drop; Network and queued Job captures retain explicit Arc owners. LockGuard retains and unlocks its native mutex; flow and socket state use distinct native locks.",
+    "borrows": "Socket calls borrow OwnedFd; caller validity is a named-lifetime borrowed interface. Arc.get returns shared borrows; interior mutation is restricted to the corresponding lock or atomic closed flag.",
+    "external_boundaries": "Kernel is the typed missing libc/nix/sys/filesystem/factory-protocol boundary; SandboxPolicy, Authorizer, DnsServer and Executor are missing-module contracts. No networking policy or relay algorithm is delegated."
+  },
+  "native_lifetime_tests": [
+    "test_fd_and_watched_owners_release_once",
+    "test_closed_network_shutdowns_new_watch_and_mutex_guard_retains_native_lock",
+    "test_relay_jobs_and_pipe_owners_release_after_both_directions",
+    "test_pending_udp_queue_limit_cancel_releases_captured_native_owners"
+  ]
+}

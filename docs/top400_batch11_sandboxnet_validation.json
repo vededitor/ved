@@ -1,0 +1,85 @@
+{
+  "module": "sandboxnet",
+  "rank": 272,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "borrow_escape_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "borrow_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "borrow_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "fd_move_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 54,
+    "comments": 173,
+    "source_blob": "233fd2263faf3671de156879bcacb40debfd5bb9"
+  },
+  "behavior_groups": 12,
+  "native_lifetime_tests": [
+    "test_fd_and_watched_owners_release_once",
+    "test_closed_network_shutdowns_new_watch_and_mutex_guard_retains_native_lock",
+    "test_relay_jobs_and_pipe_owners_release_after_both_directions",
+    "test_pending_udp_queue_limit_cancel_releases_captured_native_owners"
+  ],
+  "sanitized_behavior_groups": 12,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 d2e47e4",
+  "compiler_revision": "d2e47e499b4ebf28bb09d06db79230c9e8dd38ac",
+  "files_sha256": {
+    "sandboxnet/behavior_test.v": "5977d76461b60e601433d932fc78ceb731bf10df304ee1e0a2da739853085000",
+    "sandboxnet/network.v": "41d99342294943627d5edd5d5825b4f61cb234db160ab41278a82636f56f4e97",
+    "sandboxnet/ownership_fixtures/borrow_escape_negative.v.txt": "aaee924f04380bd24ad688e3b82b40e7ae0a0172968d3f7e2ac99340cc7e00c8",
+    "sandboxnet/ownership_fixtures/borrow_positive.v.txt": "cab6d17f942a3fc25cbbe6064863b016ba7c23e54e9dee76762bf405f6b6d0c8",
+    "sandboxnet/ownership_fixtures/fd_move_negative.v.txt": "615a6c6555fde99d122fbbd0318a90762fa797017d72ec6ca880cf89e2405cb7",
+    "sandboxnet/socket.v": "358fb2bdbdb6a5342f5e61fe77466cf5530185a08a41cc6465a3b9b5f8270aa4",
+    "sandboxnet/types.v": "f4c8a8bd863dc0d2c356603224e814122a9187e931467c250e1bbac194d34156",
+    "sandboxnet/udp.v": "4d3787c0635f423ea27119229781e2a055a6be76000837d0fbd7ea5bb4760bf8"
+  },
+  "source_map_sha256": "40fed3a9ca4714b9f8a7f1fbb939fda90d3e6ce3b030eb710020cc80f2bc758a",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch11.py": "8e1fe76ebda5fea8c412ce8a2f79b8d452137b9869db3de19517d23ec1dd33fb",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "ad9e49456ed02d2386a5da14270401c57c9db50cac00df6b25c294201b5d56cb",
+  "compiler_source_unmodified": true
+}

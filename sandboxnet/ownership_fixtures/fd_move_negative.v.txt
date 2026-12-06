@@ -1,0 +1,11 @@
+// expect-error: use of moved value: `socket`
+module main
+import sandboxnet
+
+fn transfer(socket sandboxnet.OwnedFd) {
+	owner := socket
+	println(socket.raw())
+	println(owner.raw())
+}
+
+fn main() {}
