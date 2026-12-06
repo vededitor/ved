@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 f9a823f",
+    "launcher_version": "V 0.5.3 f9a823f",
+    "revision": "f9a823fc87d0aaeb822ae0cb6bbb0303c3b9b770",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "f9a823f",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b",
+    "ownership_executable_sha256": "42d9e03a46398c2892323c86a2ac4c1bec07e0bfbbae19c63a93f06e18d83a2b"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch4.py": "c945883b45ad785cc4e310a12183f766d4f43545a48d7d8a2764510cab47accd",
+    "scripts/audit_top800_after400_batch4.py": "dd19bb23baa06675025d12abb63ee6d9bd09e120538c9fb612ec6fa8d4fb7a25",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/httpclientcore_translation.json": "6a58bcd46a2bb351daa6b023c7c5d2bd88f3ac1da7f0163c73d9009e19f5d362"
+  },
+  "source_audit": {
+    "rank": 785,
+    "module": "httpclientcore",
+    "source_path": "crates/http_client/src/http_client.rs",
+    "source_blob": "e78dee12fa6bba3764069b45f86eeb21c3f1d700",
+    "production_functions": 42,
+    "production_comment_tokens": 21,
+    "passed": true
+  },
+  "module": {
+    "rank": 785,
+    "module": "httpclientcore",
+    "source_path": "crates/http_client/src/http_client.rs",
+    "source_blob": "e78dee12fa6bba3764069b45f86eeb21c3f1d700",
+    "production_functions": 42,
+    "production_comment_tokens": 21,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "httpclientcore/behavior_test.v",
+        "behavior_groups": 3,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "httpclientcore/ownership_fixtures/move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch4/httpclientcore_move.v:8:2: error: use of moved value: `task`; move occurs because `task` has type `httpclientcore.ResponseTask`, which does not implement `Copy`; value moved into function `httpclientcore.ResponseTask.run`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "httpclientcore/ownership_fixtures/request_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch4/httpclientcore_request_move.v:7:10: error: use of moved value: `request`; move occurs because `request` has type `httpclientcore.Request`, which does not implement `Copy`; value moved into function `httpclientcore.Client.send`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "httpclientcore/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 3
+  },
+  "fingerprints": {
+    "httpclientcore/behavior_test.v": "347335a2a862ba293dca589655932321a76e790e778ec35224fd6338946e8a9b",
+    "httpclientcore/client.v": "7efd9a65e41207fe1aae8dc2a146592abfdc6f04761e91af7f4e95c12c27d882",
+    "httpclientcore/ownership_fixtures/move.v.txt": "60fdd7af17fe39e9b6067ff24eac6cb5b2f3fc4d62f44e33548fa021917e6b28",
+    "httpclientcore/ownership_fixtures/positive.v.txt": "65b9f63d56501c2819d1c29867a07ce85e9b8df671c5093c834f42446623bdf4",
+    "httpclientcore/ownership_fixtures/request_move.v.txt": "00f7fd15679faf2b3f9ce2b6734185925be45b239b45eedb364b6af314f36094",
+    "httpclientcore/source_comments.v": "696081cfcbf4e8aad4c7232caff3f6a05190d416cbc8e371e264d2048e37494b"
+  }
+}

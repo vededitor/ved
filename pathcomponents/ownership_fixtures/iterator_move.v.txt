@@ -1,0 +1,9 @@
+module main
+import pathcomponents
+fn main() {
+	path := '/owned'.to_owned()
+	parts := pathcomponents.new_components(.unix, &path)
+	moved := parts
+	println(parts.has_root()) // expected: use of moved value: `parts`
+	println(moved.has_root())
+}

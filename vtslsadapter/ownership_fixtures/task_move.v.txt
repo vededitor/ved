@@ -1,0 +1,10 @@
+module main
+import vtslsadapter
+import sync.arc
+fn consume(task vtslsadapter.InstallTask) {task.run() or {return}}
+fn main() {
+ adapter:=vtslsadapter.new_adapter(arc.new(vtslsadapter.NodeRuntime{}),arc.new(vtslsadapter.FileSystem{}))
+ task:=adapter.fetch_server_binary(vtslsadapter.Version{value:'1.0.0'},'container')
+ consume(task)
+ consume(task) // expected: use of moved value
+}

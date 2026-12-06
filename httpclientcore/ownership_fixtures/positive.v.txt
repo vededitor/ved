@@ -1,0 +1,12 @@
+module main
+import httpclientcore
+fn main() {
+ h := httpclientcore.new_custom_headers([httpclientcore.Header{name: 'x-test', value: 'v'}])
+ other := h.clone()
+ view := h.iter()
+ assert other.eq(&h) && view.len == 1
+ client := httpclientcore.new_client(httpclientcore.new_blocked())
+ url := 'https://example.test'
+ task := client.get(&url, httpclientcore.AsyncBody{}, false)
+ if _ := task.run() { panic('blocked request succeeded') }
+}

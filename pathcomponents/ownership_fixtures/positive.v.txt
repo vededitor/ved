@@ -1,0 +1,10 @@
+module main
+import pathcomponents
+fn main() {
+	path := '/one/two'.to_owned()
+	mut parts := pathcomponents.new_components(.unix, &path)
+	first := parts.next() or { panic('root') }
+	assert first.kind == .root_dir
+	assert *parts.as_path() == 'one/two'
+	assert path.len == 8
+}

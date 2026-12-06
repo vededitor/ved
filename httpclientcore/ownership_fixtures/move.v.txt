@@ -1,0 +1,9 @@
+module main
+import httpclientcore
+fn main() {
+ client := httpclientcore.new_client(httpclientcore.new_blocked())
+ url := 'https://example.test'
+ task := client.get(&url, httpclientcore.AsyncBody{}, false)
+ task.run() or {}
+ task.run() or {} // expected: use of moved value: `task`
+}

@@ -1,0 +1,9 @@
+module main
+import vtslsadapter
+import sync.arc
+fn main() {
+ adapter:=vtslsadapter.new_adapter(arc.new(vtslsadapter.NodeRuntime{}),arc.new(vtslsadapter.FileSystem{}))
+ message:="Type 'string'"
+ assert (adapter.diagnostic_message_to_markdown(&message) or {panic('message')})=='Type `string`'
+ assert adapter.name()=='vtsls'
+}

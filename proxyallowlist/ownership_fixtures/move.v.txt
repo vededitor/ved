@@ -1,0 +1,10 @@
+module main
+import proxyallowlist
+fn consume(list proxyallowlist.Allowlist) {}
+fn main() {
+ text := 'example.com'
+ pattern := proxyallowlist.parse(&text) or { panic(err) }
+ list := proxyallowlist.from_patterns([pattern])
+ consume(list)
+ println(list.is_deny_all()) // expected: use of moved value: `list`
+}

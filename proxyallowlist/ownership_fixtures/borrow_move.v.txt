@@ -1,0 +1,9 @@
+module main
+import proxyallowlist
+fn consume(list proxyallowlist.Allowlist) {}
+fn main() {
+ list := proxyallowlist.empty()
+ borrowed := &list
+ consume(list) // expected: cannot move `list` because it is borrowed
+ println(borrowed.is_deny_all())
+}

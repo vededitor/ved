@@ -1,0 +1,13 @@
+module main
+import proxyallowlist
+fn main() {
+ text := '*.example.com'.to_owned()
+ pattern := proxyallowlist.parse(&text) or { panic(err) }
+ list := proxyallowlist.from_patterns([pattern])
+ view := list.patterns()
+ assert view.len == 1
+ copy := list.clone()
+ host := 'a.example.com'
+ assert copy.allows(&host)
+ assert text.len > 0
+}

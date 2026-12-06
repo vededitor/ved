@@ -1,0 +1,8 @@
+module main
+import pathcomponents
+fn escape() &string {
+	path := '/owned'.to_owned()
+	parts := pathcomponents.new_components(.unix, &path)
+	return parts.as_path() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape()) }

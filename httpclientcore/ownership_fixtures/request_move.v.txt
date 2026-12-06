@@ -1,0 +1,9 @@
+module main
+import httpclientcore
+fn main() {
+ client := httpclientcore.new_client(httpclientcore.new_blocked())
+ request := httpclientcore.new_request().uri('https://example.test').body(httpclientcore.AsyncBody{}) or { panic(err) }
+ task := client.send(request)
+ println(request.uri) // expected: use of moved value: `request`
+ task.run() or {}
+}
