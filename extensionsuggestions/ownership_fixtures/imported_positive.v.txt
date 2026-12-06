@@ -1,0 +1,13 @@
+module main
+import extensionsuggestions
+import sync.arc
+fn main() {
+ owner := arc.new(extensionsuggestions.Buffer{id:42})
+ workspace := extensionsuggestions.Workspace{panes:[extensionsuggestions.Pane{active_item:extensionsuggestions.editor_item(owner.clone())}]}
+ assert extensionsuggestions.is_active_in_some_pane(&workspace, &owner)
+ id := 'rust'.to_owned()
+ key := extensionsuggestions.language_extension_key(&id)
+ notification := extensionsuggestions.notification_id(&id)
+ assert key == 'rust_extension_suggest'
+ assert notification.extension_id == 'rust' && id == 'rust'
+}

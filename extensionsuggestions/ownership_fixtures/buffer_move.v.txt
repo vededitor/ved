@@ -1,0 +1,10 @@
+module main
+import extensionsuggestions
+import sync.arc
+fn main() {
+ mut app := extensionsuggestions.App{services: extensionsuggestions.new_services(extensionsuggestions.Services{})}
+ mut workspace := extensionsuggestions.Workspace{}
+ owner := arc.new(extensionsuggestions.Buffer{id:1})
+ extensionsuggestions.suggest_for_buffer(mut workspace, owner, mut app)
+ _ = owner.get().id // expected: use of moved value: `owner`
+}

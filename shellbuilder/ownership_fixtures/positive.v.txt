@@ -1,0 +1,14 @@
+module main
+import shellbuilder
+import shellutil
+fn main() {
+ shell := shellutil.program_shell('sh'.to_owned())
+ runtime := shellutil.native_runtime()
+ builder := shellbuilder.new(&shell,false,&runtime).non_interactive().redirect_stdin_to_dev_null()
+ args := ['hello world'.to_owned()]
+ command := builder.build(shellbuilder.owned_command('echo'),&args)
+ assert command.program == 'sh'
+ assert command.args == ['-c',"exec </dev/null\necho 'hello world'"]
+ assert args[0] == 'hello world'
+ assert shell.program(&runtime) == 'sh'
+}

@@ -1,0 +1,10 @@
+module main
+import shellbuilder
+import shellutil
+fn main() {
+ shell := shellutil.program_shell('sh'.to_owned())
+ runtime := shellutil.native_runtime()
+ builder := shellbuilder.new(&shell,false,&runtime)
+ _ := builder.build(shellbuilder.owned_command('echo'),&[]string{})
+ _ := builder.build(shellbuilder.owned_command('again'),&[]string{}) // expected: use of moved value
+}

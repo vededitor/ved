@@ -1,0 +1,122 @@
+{
+  "module": "extensionsuggestions",
+  "rank": 413,
+  "source_path": "crates/extensions_ui/src/extension_suggestions.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "1404e88796155ca3c397d15292cac561b60470a1",
+  "production_ranges": [
+    [
+      1,
+      250
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 21,
+      "file": "extensionsuggestions/suggestions.v",
+      "symbols": [
+        "init",
+        "observe_new_workspace",
+        "dispatch_event"
+      ]
+    },
+    {
+      "rust": "language_extension_key",
+      "rust_owner": "free",
+      "source_line": 63,
+      "file": "extensionsuggestions/suggestions.v",
+      "symbols": [
+        "language_extension_key"
+      ]
+    },
+    {
+      "rust": "suggestion_dismissed",
+      "rust_owner": "free",
+      "source_line": 67,
+      "file": "extensionsuggestions/suggestions.v",
+      "symbols": [
+        "suggestion_dismissed"
+      ]
+    },
+    {
+      "rust": "dismiss_suggestion",
+      "rust_owner": "free",
+      "source_line": 74,
+      "file": "extensionsuggestions/suggestions.v",
+      "symbols": [
+        "dismiss_suggestion"
+      ]
+    },
+    {
+      "rust": "notification_id",
+      "rust_owner": "free",
+      "source_line": 97,
+      "file": "extensionsuggestions/suggestions.v",
+      "symbols": [
+        "notification_id"
+      ]
+    },
+    {
+      "rust": "suggest_for_buffer",
+      "rust_owner": "free",
+      "source_line": 101,
+      "file": "extensionsuggestions/suggestions.v",
+      "symbols": [
+        "suggest_for_buffer",
+        "MarkdownBuilder.build",
+        "FileBuilder.build"
+      ]
+    },
+    {
+      "rust": "is_active_in_some_pane",
+      "rust_owner": "free",
+      "source_line": 178,
+      "file": "extensionsuggestions/suggestions.v",
+      "symbols": [
+        "is_active_in_some_pane"
+      ]
+    },
+    {
+      "rust": "show_suggestion",
+      "rust_owner": "free",
+      "source_line": 189,
+      "file": "extensionsuggestions/suggestions.v",
+      "symbols": [
+        "show_suggestion",
+        "activate",
+        "render_markdown"
+      ]
+    },
+    {
+      "rust": "disable_extension_suggestions",
+      "rust_owner": "free",
+      "source_line": 244,
+      "file": "extensionsuggestions/suggestions.v",
+      "symbols": [
+        "disable_extension_suggestions"
+      ]
+    }
+  ],
+  "comments": [],
+  "v_files": [
+    "extensionsuggestions/types.v",
+    "extensionsuggestions/suggestions.v"
+  ],
+  "status": "completed",
+  "ownership": {
+    "entities": "Buffers, Markdown entities and button ID captures use actual Arc owners. Observer handlers receive a live borrowed workspace/context and capture no stack references.",
+    "tasks": "Queued KVP/settings work owns its key/value and a retained native service Arc; tasks can run after App scope exit or release on cancellation. Native Drop counters and Weak expiry verify exact cleanup.",
+    "builders": "Notification builder interfaces are consumed once, including early-guard cleanup; result strings and view entities own their storage."
+  },
+  "external_boundaries": [
+    "GPUI/workspace, registry, extension-store, KVP, settings-file and markdown-style operations are typed native adapters. Native adapters register the supplied observer callbacks. The typed Workspace facade owns notification entities pending native UI rendering.",
+    "Native I/O implementations remain external; missing required operations report errors or panic, optional suggestion lookups report absence."
+  ],
+  "validation": {
+    "status": "passed",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f",
+    "receipt": "docs/top800_after400_batch2_extensionsuggestions_validation.json"
+  }
+}

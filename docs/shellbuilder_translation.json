@@ -1,0 +1,204 @@
+{
+  "rank": 787,
+  "module": "shellbuilder",
+  "source_path": "crates/util/src/shell_builder.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "2859e9930ed63a1386d0c3fea0366c7e662955b6",
+  "license": "Apache-2.0",
+  "status": "completed",
+  "validation_receipt": "docs/top800_after400_batch2_shellbuilder_validation.json",
+  "production_ranges": [
+    [
+      1,
+      253
+    ]
+  ],
+  "v_files": [
+    "shellbuilder/shell_builder.v"
+  ],
+  "functions": [
+    {
+      "source_line": 20,
+      "rust": "new",
+      "file": "shellbuilder/shell_builder.v",
+      "symbols": [
+        "new"
+      ],
+      "rust_owner": "impl ShellBuilder"
+    },
+    {
+      "source_line": 38,
+      "rust": "non_interactive",
+      "file": "shellbuilder/shell_builder.v",
+      "symbols": [
+        "ShellBuilder.non_interactive"
+      ],
+      "rust_owner": "impl ShellBuilder"
+    },
+    {
+      "source_line": 43,
+      "rust": "literal_args",
+      "file": "shellbuilder/shell_builder.v",
+      "symbols": [
+        "ShellBuilder.literal_args"
+      ],
+      "rust_owner": "impl ShellBuilder"
+    },
+    {
+      "source_line": 48,
+      "rust": "command_label",
+      "file": "shellbuilder/shell_builder.v",
+      "symbols": [
+        "ShellBuilder.command_label"
+      ],
+      "rust_owner": "impl ShellBuilder"
+    },
+    {
+      "source_line": 78,
+      "rust": "redirect_stdin_to_dev_null",
+      "file": "shellbuilder/shell_builder.v",
+      "symbols": [
+        "ShellBuilder.redirect_stdin_to_dev_null"
+      ],
+      "rust_owner": "impl ShellBuilder"
+    },
+    {
+      "source_line": 83,
+      "rust": "build",
+      "file": "shellbuilder/shell_builder.v",
+      "symbols": [
+        "ShellBuilder.build"
+      ],
+      "rust_owner": "impl ShellBuilder"
+    },
+    {
+      "source_line": 153,
+      "rust": "build_no_quote",
+      "file": "shellbuilder/shell_builder.v",
+      "symbols": [
+        "ShellBuilder.build_no_quote"
+      ],
+      "rust_owner": "impl ShellBuilder"
+    },
+    {
+      "source_line": 199,
+      "rust": "build_smol_command",
+      "file": "shellbuilder/shell_builder.v",
+      "symbols": [
+        "ShellBuilder.build_smol_command"
+      ],
+      "rust_owner": "impl ShellBuilder"
+    },
+    {
+      "source_line": 211,
+      "rust": "build_std_command",
+      "file": "shellbuilder/shell_builder.v",
+      "symbols": [
+        "ShellBuilder.build_std_command"
+      ],
+      "rust_owner": "impl ShellBuilder"
+    },
+    {
+      "source_line": 249,
+      "rust": "kind",
+      "file": "shellbuilder/shell_builder.v",
+      "symbols": [
+        "ShellBuilder.kind"
+      ],
+      "rust_owner": "impl ShellBuilder"
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 6,
+      "text": "/// ShellBuilder is used to turn a user-requested task into a"
+    },
+    {
+      "source_line": 7,
+      "text": "/// program that can be executed by the shell."
+    },
+    {
+      "source_line": 9,
+      "text": "/// The shell to run"
+    },
+    {
+      "source_line": 13,
+      "text": "/// Whether to redirect stdin to /dev/null for the spawned command as a subshell."
+    },
+    {
+      "source_line": 20,
+      "text": "/// Create a new ShellBuilder as configured."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Returns the label to show in the terminal tab"
+    },
+    {
+      "source_line": 83,
+      "text": "/// Returns the program and arguments to run this task in a shell."
+    },
+    {
+      "source_line": 114,
+      "text": "// Perform the STDIN redirection prior to the actual"
+    },
+    {
+      "source_line": 115,
+      "text": "// command on a separate line, so that it is already"
+    },
+    {
+      "source_line": 116,
+      "text": "// active if the command contains a syntax error."
+    },
+    {
+      "source_line": 117,
+      "text": "// Otherwise, with -i, dash will fall back to an"
+    },
+    {
+      "source_line": 118,
+      "text": "// interactive shell in this case."
+    },
+    {
+      "source_line": 151,
+      "text": "// This should not exist, but our task infra is broken beyond repair right now"
+    },
+    {
+      "source_line": 199,
+      "text": "/// Builds a `smol::process::Command` with the given task command and arguments."
+    },
+    {
+      "source_line": 200,
+      "text": "///"
+    },
+    {
+      "source_line": 201,
+      "text": "/// Prefer this over manually constructing a command with the output of `Self::build`,"
+    },
+    {
+      "source_line": 202,
+      "text": "/// as this method handles `cmd` weirdness on windows correctly."
+    },
+    {
+      "source_line": 211,
+      "text": "/// Builds a `std::process::Command` with the given task command and arguments."
+    },
+    {
+      "source_line": 212,
+      "text": "///"
+    },
+    {
+      "source_line": 213,
+      "text": "/// Prefer this over manually constructing a command with the output of `Self::build`,"
+    },
+    {
+      "source_line": 214,
+      "text": "/// as this method handles `cmd` weirdness on windows correctly."
+    }
+  ],
+  "ownership": {
+    "builder": "Each chaining/build operation consumes ShellBuilder. Returned configurations own independent program/argument storage; borrowed task args and source Shell remain valid.",
+    "dependencies": "Uses the committed shellutil implementation for shell detection, variables, quoting and Cow results. Source descriptors retain cfg(windows) raw-argument semantics via explicit platform helper.",
+    "native_commands": "StandardCommand and SmolCommand are owned typed command descriptions for missing std/smol process adapters; no command is executed while constructing a description.",
+    "compatibility_fix": "Approved narrow shellutil/shell.v args_for_shell change clones combined_command separately into mutually exclusive returned-array branches. This fixes current upstream144a9b6 ownership inference while preserving consuming function boundary and exact argument text. No compiler modification or historical receipt changes."
+  },
+  "task_command_ownership": "All build APIs consume TaskCommand, a private zero/one string owner representing Rust Option<String>. owned_command transfers text; no_command preserves absence. A negative fixture confirms the original task command cannot be reused. Raw ?string parameters were inferred borrowed by the current compiler and are not exposed as these consuming APIs."
+}

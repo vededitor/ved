@@ -55,10 +55,10 @@ fn ascii_lower(text &string) string {
 
 pub fn (kind ShellKind) args_for_shell(interactive bool, combined_command string) []string {
 	return match kind {
-		.powershell, .pwsh { ['-C', combined_command] }
+		.powershell, .pwsh { ['-C', combined_command.clone()] }
 		.cmd { ['/S', '/C', '"${combined_command}"'] }
 		else {
-			if interactive { ['-i', '-c', combined_command] } else { ['-c', combined_command] }
+			if interactive { ['-i', '-c', combined_command.clone()] } else { ['-c', combined_command.clone()] }
 		}
 	}
 }

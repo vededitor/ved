@@ -1,0 +1,11 @@
+module main
+import shellbuilder
+import shellutil
+fn main() {
+ shell := shellutil.program_shell('sh'.to_owned())
+ runtime := shellutil.native_runtime()
+ task := shellbuilder.owned_command('echo'.to_owned())
+ first := shellbuilder.new(&shell,false,&runtime).build(task,&[]string{})
+ _ = shellbuilder.new(&shell,false,&runtime).build(task,&[]string{}) // expected: use of moved value: `task`
+ assert first.program == 'sh'
+}

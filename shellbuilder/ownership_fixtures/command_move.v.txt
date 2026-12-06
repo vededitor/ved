@@ -1,0 +1,11 @@
+module main
+import shellbuilder
+import shellutil
+fn main() {
+ shell := shellutil.program_shell('sh'.to_owned())
+ runtime := shellutil.native_runtime()
+ command := shellbuilder.new(&shell,false,&runtime).build_std_command(shellbuilder.owned_command('echo'),&[]string{})
+ smol := shellbuilder.SmolCommand{standard:command}
+ assert command.program == 'sh' // expected: use of moved value
+ assert smol.standard.program == 'sh'
+}

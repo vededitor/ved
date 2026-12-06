@@ -1,0 +1,7 @@
+module main
+import extensionsuggestions
+fn main() {
+ service := extensionsuggestions.Services{}
+ _ = extensionsuggestions.new_services(service)
+ _ = extensionsuggestions.new_services(service) // expected: use of moved value: `service`
+}
