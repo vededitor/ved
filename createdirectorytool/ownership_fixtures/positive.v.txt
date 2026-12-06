@@ -1,0 +1,12 @@
+module main
+import createdirectorytool as directory
+import sync.arc
+fn release(_ u64) {}
+fn main() {
+ tool := arc.new(directory.new(directory.project(1, release)))
+ input := directory.CreateDirectoryToolInput{path:'new'}
+ assert tool.get().initial_title(input.clone()) == 'Create directory `new`'
+ work := directory.run(tool, directory.ready_input(input), directory.event_stream(2, release))
+ drop_owned(work)
+ assert directory.kind() == .edit
+}

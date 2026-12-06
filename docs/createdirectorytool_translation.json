@@ -1,0 +1,268 @@
+{
+  "module": "createdirectorytool",
+  "rank": 452,
+  "source_path": "crates/agent/src/tools/create_directory_tool.rs",
+  "source_blob": "76dfdb27e8ffa156965e59ab8171217936f0fdac",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      345
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl CreateDirectoryTool",
+      "source_line": 79,
+      "file": "createdirectorytool/tool.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "kind",
+      "rust_owner": "impl AgentTool for CreateDirectoryTool",
+      "source_line": 90,
+      "file": "createdirectorytool/tool.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "rust": "initial_title",
+      "rust_owner": "impl AgentTool for CreateDirectoryTool",
+      "source_line": 94,
+      "file": "createdirectorytool/tool.v",
+      "symbols": [
+        "CreateDirectoryTool.initial_title"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl AgentTool for CreateDirectoryTool",
+      "source_line": 106,
+      "file": "createdirectorytool/tool.v",
+      "symbols": [
+        "run",
+        "execute"
+      ]
+    },
+    {
+      "rust": "create_out_of_project_directory",
+      "rust_owner": "free",
+      "source_line": 242,
+      "file": "createdirectorytool/tool.v",
+      "symbols": [
+        "create_out_of_project_directory"
+      ]
+    },
+    {
+      "rust": "resolve_absolute_path",
+      "rust_owner": "free",
+      "source_line": 324,
+      "file": "createdirectorytool/tool.v",
+      "symbols": [
+        "resolve_absolute_path"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 23,
+      "text": "/// Creates a new directory at the specified path, and all necessary parent directories. Returns confirmation that the directory was created."
+    },
+    {
+      "source_line": 24,
+      "text": "///"
+    },
+    {
+      "source_line": 25,
+      "text": "/// Use this whenever you need to create new directories. Paths inside the project are created directly."
+    },
+    {
+      "source_line": 26,
+      "text": "///"
+    },
+    {
+      "source_line": 43,
+      "text": "/// The path of the new directory."
+    },
+    {
+      "source_line": 44,
+      "text": "///"
+    },
+    {
+      "source_line": 45,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 46,
+      "text": "/// If the project has the following structure:"
+    },
+    {
+      "source_line": 47,
+      "text": "///"
+    },
+    {
+      "source_line": 48,
+      "text": "/// - directory1/"
+    },
+    {
+      "source_line": 49,
+      "text": "/// - directory2/"
+    },
+    {
+      "source_line": 50,
+      "text": "///"
+    },
+    {
+      "source_line": 51,
+      "text": "/// You can create a new directory by providing a path of \"directory1/new_directory\""
+    },
+    {
+      "source_line": 52,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 53,
+      "text": "///"
+    },
+    {
+      "source_line": 54,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 55,
+      "text": "/// To create a global agent skill directory, you may provide a path under `~/.agents/skills`, such as `~/.agents/skills/my-skill`."
+    },
+    {
+      "source_line": 56,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 118,
+      "text": "// Resolve where this directory lives. The global agent-skills dir is a"
+    },
+    {
+      "source_line": 119,
+      "text": "// special case allowed outside the project; anything else outside the"
+    },
+    {
+      "source_line": 120,
+      "text": "// project is handled as a narrow sandbox write grant below."
+    },
+    {
+      "source_line": 129,
+      "text": "// A path outside the project (and not the global skills dir) can only"
+    },
+    {
+      "source_line": 130,
+      "text": "// be created as a narrow sandbox write grant: create the directory and"
+    },
+    {
+      "source_line": 131,
+      "text": "// grant sandboxed terminal commands write access to exactly it. The"
+    },
+    {
+      "source_line": 132,
+      "text": "// sandbox approval prompt \u2014 which shows the real, canonicalized target"
+    },
+    {
+      "source_line": 133,
+      "text": "// \u2014 fully replaces the normal permission and symlink-escape prompts"
+    },
+    {
+      "source_line": 134,
+      "text": "// here."
+    },
+    {
+      "source_line": 169,
+      "text": "// Symlink escape authorization replaces (rather than supplements)"
+    },
+    {
+      "source_line": 170,
+      "text": "// the normal tool-permission prompt. The symlink prompt already"
+    },
+    {
+      "source_line": 171,
+      "text": "// requires explicit user approval with the canonical target shown,"
+    },
+    {
+      "source_line": 172,
+      "text": "// which is strictly more security-relevant than a generic confirm."
+    },
+    {
+      "source_line": 242,
+      "text": "/// Create a directory that lives **outside** the project by granting sandboxed"
+    },
+    {
+      "source_line": 243,
+      "text": "/// terminal commands write access to exactly it."
+    },
+    {
+      "source_line": 244,
+      "text": "///"
+    },
+    {
+      "source_line": 245,
+      "text": "/// The directory is created (Linux and Windows: eagerly; macOS: after"
+    },
+    {
+      "source_line": 246,
+      "text": "/// approval) and the user is shown the real, canonicalized target in the sandbox"
+    },
+    {
+      "source_line": 247,
+      "text": "/// approval prompt \u2014 which is what defends against a concurrent symlink swap: the"
+    },
+    {
+      "source_line": 248,
+      "text": "/// grant is always against the inode/path the user actually saw. On denial, only"
+    },
+    {
+      "source_line": 249,
+      "text": "/// the directories we created are removed."
+    },
+    {
+      "source_line": 256,
+      "text": "// Narrowing a grant to a brand-new directory only makes sense when the"
+    },
+    {
+      "source_line": 257,
+      "text": "// project's terminal commands are sandboxed, and only on platforms that can"
+    },
+    {
+      "source_line": 258,
+      "text": "// grant a not-yet-existing directory. Otherwise keep the historical"
+    },
+    {
+      "source_line": 259,
+      "text": "// \"outside the project\" rejection."
+    },
+    {
+      "source_line": 296,
+      "text": "// The directory was just created and its inode pinned, so persist the"
+    },
+    {
+      "source_line": 297,
+      "text": "// resolved canonical alongside the raw request: enforcement rebuilds the"
+    },
+    {
+      "source_line": 298,
+      "text": "// grant from the vetted canonical via a verifying reopen."
+    },
+    {
+      "source_line": 317,
+      "text": "// Roll back exactly what we created; leave the user no litter."
+    },
+    {
+      "source_line": 324,
+      "text": "/// Resolve a model-provided path to an absolute, lexically-normalized path."
+    },
+    {
+      "source_line": 325,
+      "text": "/// Relative paths are joined onto the first worktree root."
+    }
+  ]
+}
