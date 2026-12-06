@@ -1,0 +1,9 @@
+module main
+import vimdelete
+fn consume(value vimdelete.Selection) { assert value.id == 1 }
+fn main() {
+ value := vimdelete.Selection{id: 1}
+ borrow := &value
+ consume(value) // expected: cannot move `value` because it is borrowed
+ println(borrow.goal.native_payload)
+}

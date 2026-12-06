@@ -1,0 +1,8 @@
+module main
+import webrunreplacements
+fn consume_run(run webrunreplacements.ShapedRun) { assert run.glyph_count() == 1 }
+fn main() {
+	run := webrunreplacements.shaped_run(1,[webrunreplacements.ShapedGlyph{}])
+	consume_run(run)
+	println(run.glyph_count()) // expected: use of moved value
+}

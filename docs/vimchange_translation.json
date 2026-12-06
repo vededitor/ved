@@ -1,0 +1,108 @@
+{
+  "module": "vimchange",
+  "rank": 584,
+  "source_path": "crates/vim/src/normal/change.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "be5b26ec1d2b8da658ee72e19fa9bf2e915ca50c",
+  "production_ranges": [
+    [
+      1,
+      218
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "change_motion",
+      "rust_owner": "impl Vim",
+      "source_line": 16,
+      "file": "vimchange/change.v",
+      "symbols": [
+        "change_motion"
+      ]
+    },
+    {
+      "rust": "change_object",
+      "rust_owner": "impl Vim",
+      "source_line": 111,
+      "file": "vimchange/change.v",
+      "symbols": [
+        "change_object"
+      ]
+    },
+    {
+      "rust": "expand_changed_word_selection",
+      "rust_owner": "free",
+      "source_line": 155,
+      "file": "vimchange/change.v",
+      "symbols": [
+        "expand_changed_word_selection"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 24,
+      "text": "// Some motions ignore failure when switching to normal mode"
+    },
+    {
+      "source_line": 40,
+      "text": "// We are swapping to insert mode anyway. Just set the line end clipping behavior now"
+    },
+    {
+      "source_line": 121,
+      "text": "// We are swapping to insert mode anyway. Just set the line end clipping behavior now"
+    },
+    {
+      "source_line": 155,
+      "text": "// From the docs https://vimdoc.sourceforge.net/htmldoc/motion.html"
+    },
+    {
+      "source_line": 156,
+      "text": "// Special case: \"cw\" and \"cW\" are treated like \"ce\" and \"cE\" if the cursor is"
+    },
+    {
+      "source_line": 157,
+      "text": "// on a non-blank.  This is because \"cw\" is interpreted as change-word, and a"
+    },
+    {
+      "source_line": 158,
+      "text": "// word does not include the following white space.  {Vi: \"cw\" when on a blank"
+    },
+    {
+      "source_line": 159,
+      "text": "// followed by other blanks changes only the first blank; this is probably a"
+    },
+    {
+      "source_line": 160,
+      "text": "// bug, because \"dw\" deletes all the blanks}"
+    }
+  ],
+  "v_files": [
+    "vimchange/change.v",
+    "vimchange/source_comments.v",
+    "vimchange/types.v"
+  ],
+  "status": "completed",
+  "ownership": {
+    "adapters": "Context owns typed App, MotionService and ObjectService adapters. Each synchronous update obtains an owning Editor handle; snapshots independently retain their native backing storage. Editor release is explicit at the end of every update, including unsuccessful motion branches.",
+    "selections": "Selection, SelectionGoal, Motion, Object and Anchor retain owning native payload arrays. Selection changes consume their arrays. Borrowed calls retain access through & references; moved arrays and interface handles cannot be reused. Scalar display/buffer points remain copyable.",
+    "lifetimes": "The original scoped editor/update/transaction closures are synchronous calls within an owning editor-handle scope; no closure or borrowed reference escapes. Source transaction ordering and selection normalization boundaries remain explicit.",
+    "logic": "The native adapter only supplies imported editor, display, motion and object operations. All branches, cursor corrections, copy/delete decisions, iteration and mode switching in the selected Rust file execute in V."
+  },
+  "external_boundaries": [
+    "vimchange types provide the shared editor/gpui/language/multi_buffer/motion/object boundary. Native implementations own their handles and use Drop for resource release.",
+    "Point and DisplayPoint coordinates stay distinct. SelectionGoal preserves f64 horizontal positions/ranges and the u32/f32 wrapped variant, with an opaque extension payload."
+  ],
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch2_vimchange_validation.json",
+    "compiler_version": "V 0.5.3 144a9b6",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f",
+    "ownership": true,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "leak_detection": false
+  }
+}

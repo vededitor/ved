@@ -1,0 +1,8 @@
+module main
+import vimchange
+fn consume(value vimchange.Selection) { assert value.id == 1 }
+fn main() {
+ value := vimchange.Selection{id: 1, goal: vimchange.SelectionGoal{native_payload: [u8(9)]}}
+ consume(value)
+ println(value.goal.native_payload) // expected: use of moved value: `value.goal.native_payload`
+}

@@ -1,0 +1,8 @@
+module main
+import webrunreplacements
+fn main() {
+	mut layout := webrunreplacements.LineLayout{runs:[webrunreplacements.shaped_run(1,[webrunreplacements.ShapedGlyph{}])]}
+	replacements := [webrunreplacements.Replacement{glyph_range:webrunreplacements.Range{start:0,end:1},font_id:2}]
+	webrunreplacements.apply_replacements(mut layout,replacements)
+	println(replacements[0].font_id) // expected: use of moved value
+}

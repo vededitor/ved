@@ -1,0 +1,8 @@
+module main
+import webcanvasfallback
+fn consume_text(text string) { assert text.len > 0 }
+fn main() {
+	text := '漢'.to_owned()
+	consume_text(text)
+	println(webcanvasfallback.classify_canvas_fallback(&text)) // expected: use of moved value
+}

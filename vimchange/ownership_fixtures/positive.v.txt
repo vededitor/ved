@@ -1,0 +1,9 @@
+module main
+import vimchange
+fn main() {
+ original := vimchange.Selection{id: 1, start: vimchange.DisplayPoint{column: 2}, goal: vimchange.SelectionGoal{native_payload: [u8(9)]}}
+ mut copy := original.clone()
+ copy.collapse_to(vimchange.DisplayPoint{column: 3}, original.goal.clone())
+ assert original.start.column == 2 && copy.start.column == 3
+ assert original.goal.native_payload == [u8(9)]
+}

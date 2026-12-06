@@ -1,0 +1,9 @@
+module main
+import webcanvasfallback
+fn main() {
+	text := '👩🏽‍💻'.to_owned()
+	fallback := webcanvasfallback.classify_canvas_fallback(&text) or { panic('missing emoji') }
+	assert fallback.is_emoji && fallback.emoji_presentation
+	assert webcanvasfallback.grapheme_boundaries(&text) == [0,text.len]
+	assert text == '👩🏽‍💻'
+}

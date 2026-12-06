@@ -1,0 +1,122 @@
+{
+  "module": "vimconvert",
+  "rank": 679,
+  "source_path": "crates/vim/src/normal/convert.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "3fafd3439a78dba95683496f5fb5805fcbad2bb1",
+  "production_ranges": [
+    [
+      1,
+      264
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "convert_motion",
+      "rust_owner": "impl Vim",
+      "source_line": 24,
+      "file": "vimconvert/convert.v",
+      "symbols": [
+        "convert_motion"
+      ]
+    },
+    {
+      "rust": "convert_object",
+      "rust_owner": "impl Vim",
+      "source_line": 80,
+      "file": "vimconvert/convert.v",
+      "symbols": [
+        "convert_object"
+      ]
+    },
+    {
+      "rust": "change_case",
+      "rust_owner": "impl Vim",
+      "source_line": 131,
+      "file": "vimconvert/convert.v",
+      "symbols": [
+        "change_case"
+      ]
+    },
+    {
+      "rust": "convert_to_upper_case",
+      "rust_owner": "impl Vim",
+      "source_line": 141,
+      "file": "vimconvert/convert.v",
+      "symbols": [
+        "convert_to_upper_case"
+      ]
+    },
+    {
+      "rust": "convert_to_lower_case",
+      "rust_owner": "impl Vim",
+      "source_line": 150,
+      "file": "vimconvert/convert.v",
+      "symbols": [
+        "convert_to_lower_case"
+      ]
+    },
+    {
+      "rust": "convert_to_rot13",
+      "rust_owner": "impl Vim",
+      "source_line": 159,
+      "file": "vimconvert/convert.v",
+      "symbols": [
+        "convert_to_rot13"
+      ]
+    },
+    {
+      "rust": "convert_to_rot47",
+      "rust_owner": "impl Vim",
+      "source_line": 174,
+      "file": "vimconvert/convert.v",
+      "symbols": [
+        "convert_to_rot47"
+      ]
+    },
+    {
+      "rust": "manipulate_text",
+      "rust_owner": "impl Vim",
+      "source_line": 189,
+      "file": "vimconvert/convert.v",
+      "symbols": [
+        "manipulate_text"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 217,
+      "text": "// Handle empty selection by operating on single character"
+    }
+  ],
+  "v_files": [
+    "vimconvert/convert.v",
+    "vimconvert/source_comments.v"
+  ],
+  "status": "completed",
+  "ownership": {
+    "adapters": "Context owns typed App, MotionService and ObjectService adapters. Each synchronous update obtains an owning Editor handle; snapshots independently retain their native backing storage. Editor release is explicit at the end of every update, including unsuccessful motion branches.",
+    "selections": "Selection, SelectionGoal, Motion, Object and Anchor retain owning native payload arrays. Selection changes consume their arrays. Borrowed calls retain access through & references; moved arrays and interface handles cannot be reused. Scalar display/buffer points remain copyable.",
+    "lifetimes": "The original scoped editor/update/transaction closures are synchronous calls within an owning editor-handle scope; no closure or borrowed reference escapes. Source transaction ordering and selection normalization boundaries remain explicit.",
+    "logic": "The native adapter only supplies imported editor, display, motion and object operations. All branches, cursor corrections, copy/delete decisions, iteration and mode switching in the selected Rust file execute in V.",
+    "unicode": "UnicodeCase is a typed Rust std char adapter: is_lowercase and full scalar-to-sequence case conversion follow the source toolchain Unicode version. ASCII ROT13 and printable ASCII ROT47 execute directly here, preserving other scalars. CaseMapper is an explicit owning wrapper around Arc<UnicodeCase>, keeping the native Unicode context shared and alive throughout borrowed transforms."
+  },
+  "external_boundaries": [
+    "vimchange types provide the shared editor/gpui/language/multi_buffer/motion/object boundary. Native implementations own their handles and use Drop for resource release.",
+    "Point and DisplayPoint coordinates stay distinct. SelectionGoal preserves f64 horizontal positions/ranges and the u32/f32 wrapped variant, with an opaque extension payload.",
+    "UnicodeCase must implement full Unicode case conversion, including multi-scalar expansions. Tests exercise \u00df => SS and \u0130 => i plus combining dot; no production ASCII-only substitute is used."
+  ],
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch2_vimconvert_validation.json",
+    "compiler_version": "V 0.5.3 144a9b6",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f",
+    "ownership": true,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "leak_detection": false
+  }
+}

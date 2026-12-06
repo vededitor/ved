@@ -1,0 +1,8 @@
+module main
+import vimdelete
+fn main() {
+ selected := vimdelete.Selection{id: 3}
+ borrow := &selected
+ assert borrow.id == 3
+ assert selected.id == 3
+}

@@ -1,0 +1,10 @@
+module main
+import webcanvasfallback
+fn consume_text(text string) { assert text.len > 0 }
+fn main() {
+	text := 'a👩🏽‍💻漢'.to_owned()
+	boundaries := webcanvasfallback.grapheme_boundaries(&text)
+	consume_text(text)
+	println(webcanvasfallback.grapheme_boundaries(&text)) // expected: use of moved value
+	assert boundaries == [0,1,16,19]
+}

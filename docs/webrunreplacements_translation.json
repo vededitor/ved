@@ -1,0 +1,68 @@
+{
+  "module": "webrunreplacements",
+  "rank": 615,
+  "source_path": "crates/gpui_web/src/run_replacements.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "2a190a2489621537c83c0e86d9e9b309cd7e3a90",
+  "production_ranges": [
+    [
+      1,
+      202
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "collect_candidates",
+      "source_line": 26,
+      "file": "webrunreplacements/replacements.v",
+      "symbols": [
+        "collect_candidates"
+      ]
+    },
+    {
+      "rust": "apply_replacements",
+      "source_line": 111,
+      "file": "webrunreplacements/replacements.v",
+      "symbols": [
+        "apply_replacements"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 42,
+      "text": "// Paint-only run boundaries must not split a fallback grapheme."
+    },
+    {
+      "source_line": 111,
+      "text": "/// Ranges refer to the original flattened glyph stream and must be sorted,"
+    },
+    {
+      "source_line": 112,
+      "text": "/// non-overlapping, nonempty, and in bounds."
+    },
+    {
+      "source_line": 173,
+      "text": "// Every destination is at or after its source. Expanding from the right"
+    },
+    {
+      "source_line": 174,
+      "text": "// therefore cannot overwrite an original run that still needs processing."
+    }
+  ],
+  "v_files": [
+    "webrunreplacements/replacements.v",
+    "webrunreplacements/source_comments.v",
+    "webrunreplacements/types.v"
+  ],
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch2_webrunreplacements_validation.json",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f"
+  },
+  "ownership_translation": "Candidate collection borrows text/font runs/layout and returns owned candidates. Applying replacements consumes the Rust-owned replacement vector and mutably borrows layout. Each shaped run owns one glyph buffer; a private zero/one buffer slot transfers ownership via pop instead of cloning projected arrays. In-place retention, spare-buffer reuse, backward expansion and original allocations are preserved and tested across 3840 exhaustive streams.",
+  "external_adapters": [
+    "Typed GPUI FontRun, ShapedGlyph, ShapedRun, LineLayout and f32 pixel/point adapters preserve data semantics; SmallVec uses ordinary owned V arrays. Exact grapheme eligibility/segmentation comes from the fully translated webcanvasfallback module. No renderer or native service stub is used."
+  ]
+}

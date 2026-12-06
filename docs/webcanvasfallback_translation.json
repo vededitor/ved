@@ -1,0 +1,178 @@
+{
+  "module": "webcanvasfallback",
+  "rank": 756,
+  "source_path": "crates/gpui_web/src/canvas_fallback.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "c852cea272705b026bbaa7bf14ceae4f33a8610c",
+  "production_ranges": [
+    [
+      1,
+      228
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "allows",
+      "source_line": 31,
+      "file": "webcanvasfallback/fallback.v",
+      "symbols": [
+        "allows"
+      ]
+    },
+    {
+      "rust": "classify_canvas_fallback",
+      "source_line": 49,
+      "file": "webcanvasfallback/fallback.v",
+      "symbols": [
+        "classify_canvas_fallback"
+      ]
+    },
+    {
+      "rust": "is_cjk",
+      "source_line": 73,
+      "file": "webcanvasfallback/fallback.v",
+      "symbols": [
+        "is_cjk"
+      ]
+    },
+    {
+      "rust": "is_single_modern_trailing_jamo",
+      "source_line": 119,
+      "file": "webcanvasfallback/fallback.v",
+      "symbols": [
+        "is_single_modern_trailing_jamo"
+      ]
+    },
+    {
+      "rust": "classify_emoji",
+      "source_line": 124,
+      "file": "webcanvasfallback/fallback.v",
+      "symbols": [
+        "classify_emoji"
+      ]
+    },
+    {
+      "rust": "classify_emoji_unit",
+      "source_line": 156,
+      "file": "webcanvasfallback/fallback.v",
+      "symbols": [
+        "classify_emoji_unit"
+      ]
+    },
+    {
+      "rust": "is_supported_zwj_sequence",
+      "source_line": 188,
+      "file": "webcanvasfallback/fallback.v",
+      "symbols": [
+        "is_supported_zwj_sequence"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Eligibility only for independent, horizontal Canvas fallback of a complete"
+    },
+    {
+      "source_line": 2,
+      "text": "//! extended grapheme. Callers must still check whether bundled shaping supplies"
+    },
+    {
+      "source_line": 3,
+      "text": "//! the requested glyph and presentation; eligibility alone does not override it."
+    },
+    {
+      "source_line": 4,
+      "text": "//!"
+    },
+    {
+      "source_line": 5,
+      "text": "//! This is intentionally not a Unicode sequence validator or an RGI emoji database."
+    },
+    {
+      "source_line": 6,
+      "text": "//! Han variation selectors are checked structurally, not against the IVD registry."
+    },
+    {
+      "source_line": 7,
+      "text": "//! Emoji selectors are checked against the Emoji property, not the registered"
+    },
+    {
+      "source_line": 8,
+      "text": "//! variation-sequence list. Eligibility does not guarantee browser coverage."
+    },
+    {
+      "source_line": 9,
+      "text": "//! Flags accept two regional indicators, not only assigned country codes. ZWJ"
+    },
+    {
+      "source_line": 10,
+      "text": "//! support is limited to person/profession pairs and a small explicit allowlist;"
+    },
+    {
+      "source_line": 11,
+      "text": "//! tags are limited to the three subdivision flags. Other sequences stay on Cosmic."
+    },
+    {
+      "source_line": 17,
+      "text": "/// Controls browser-font fallback when loaded fonts lack a glyph or its emoji presentation."
+    },
+    {
+      "source_line": 20,
+      "text": "/// Use only fonts loaded into GPUI."
+    },
+    {
+      "source_line": 22,
+      "text": "/// Use Canvas for eligible emoji, including missing text-presentation symbols."
+    },
+    {
+      "source_line": 25,
+      "text": "/// Also allow approximate independent rendering of eligible horizontal CJK text."
+    },
+    {
+      "source_line": 40,
+      "text": "/// A supported grapheme assumed to be independently renderable."
+    },
+    {
+      "source_line": 43,
+      "text": "/// Whether this is an emoji-capable grapheme, independent of its presentation."
+    },
+    {
+      "source_line": 45,
+      "text": "/// Whether to request emoji presentation instead of ordinary text presentation."
+    },
+    {
+      "source_line": 49,
+      "text": "/// Returns a presentation only when `grapheme` is exactly one supported extended"
+    },
+    {
+      "source_line": 50,
+      "text": "/// grapheme cluster. No normalization, splitting, or font-coverage decision occurs."
+    },
+    {
+      "source_line": 80,
+      "text": "// The script/category checks exclude unassigned holes; the ranges exclude"
+    },
+    {
+      "source_line": 81,
+      "text": "// Han radicals, iteration marks, and other non-ideographic Han characters."
+    }
+  ],
+  "v_files": [
+    "webcanvasfallback/source_comments.v",
+    "webcanvasfallback/property_tables.v",
+    "webcanvasfallback/fallback.v",
+    "webcanvasfallback/grapheme_tables.v",
+    "webcanvasfallback/graphemes.v"
+  ],
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch2_webcanvasfallback_validation.json",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f"
+  },
+  "ownership_translation": "Pure classification borrows UTF-8 strings and returns copyable classification values. Grapheme boundaries and decoded rune arrays have owned storage with scope cleanup; callers retain the original input and explicitly move or clone owned arrays.",
+  "external_adapters": [
+    "Exact Cargo.lock unicode-properties 0.1.3 (Unicode16) and unicode-script 0.5.8 (Unicode17) tables are generated from SHA256-verified published crate archives. Pinned unicode-segmentation 1.13.3 extended grapheme logic is translated with Unicode17 data and the 766-case official test corpus. The deliberately different pinned Unicode versions, source hashes, and attribution are recorded under unicode_data. No font-coverage or browser decision is stubbed."
+  ]
+}

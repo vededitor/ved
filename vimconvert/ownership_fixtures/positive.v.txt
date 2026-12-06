@@ -1,0 +1,14 @@
+module main
+import vimconvert
+struct Cases { payload []u8 }
+fn (_ &Cases) is_lowercase(ch rune) bool { return ch == `a` }
+fn (_ &Cases) to_uppercase(ch rune) []rune { return [ch] }
+fn (_ &Cases) to_lowercase(ch rune) []rune { return [ch] }
+fn consume(value vimconvert.CaseMapper) { assert vimconvert.transform_character(`A`, .rot13, &value) == [`N`] }
+fn main() {
+ mapping := vimconvert.case_mapper(Cases{payload: [u8(1)]})
+ assert vimconvert.transform_character(`A`, .rot13, &mapping) == [`N`]
+ assert vimconvert.transform_character(`!`, .rot47, &mapping) == [`P`]
+ assert vimconvert.transform_character(`Z`, .rot13, &mapping) == [`M`]
+ consume(mapping)
+}

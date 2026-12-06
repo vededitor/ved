@@ -1,0 +1,144 @@
+{
+  "module": "vimdelete",
+  "rank": 550,
+  "source_path": "crates/vim/src/normal/delete.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "d025e27b91e259f1a096303b974f9e801bdef05f",
+  "production_ranges": [
+    [
+      1,
+      221
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "delete_motion",
+      "rust_owner": "impl Vim",
+      "source_line": 17,
+      "file": "vimdelete/delete.v",
+      "symbols": [
+        "delete_motion"
+      ]
+    },
+    {
+      "rust": "delete_object",
+      "rust_owner": "impl Vim",
+      "source_line": 98,
+      "file": "vimdelete/delete.v",
+      "symbols": [
+        "delete_object"
+      ]
+    },
+    {
+      "rust": "move_selection_end_to_next_line",
+      "rust_owner": "free",
+      "source_line": 213,
+      "file": "vimdelete/delete.v",
+      "symbols": [
+        "move_selection_end_to_next_line"
+      ]
+    },
+    {
+      "rust": "ends_at_eof",
+      "rust_owner": "free",
+      "source_line": 218,
+      "file": "vimdelete/delete.v",
+      "symbols": [
+        "ends_at_eof"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 47,
+      "text": "// When deleting line-wise, we always want to delete a newline."
+    },
+    {
+      "source_line": 48,
+      "text": "// If there is one after the current line, it goes; otherwise we"
+    },
+    {
+      "source_line": 49,
+      "text": "// pick the one before."
+    },
+    {
+      "source_line": 73,
+      "text": "// Fixup cursor position after the deletion"
+    },
+    {
+      "source_line": 110,
+      "text": "// Emulates behavior in vim where if we expanded backwards to include a newline"
+    },
+    {
+      "source_line": 111,
+      "text": "// the cursor gets set back to the start of the line"
+    },
+    {
+      "source_line": 114,
+      "text": "// Emulates behavior in vim where after deletion the cursor should try to move"
+    },
+    {
+      "source_line": 115,
+      "text": "// to the same column it was before deletion if the line is not empty or only"
+    },
+    {
+      "source_line": 116,
+      "text": "// contains whitespace"
+    },
+    {
+      "source_line": 151,
+      "text": "// If expanded range contains only newlines and"
+    },
+    {
+      "source_line": 152,
+      "text": "// the object is around or sentence, expand to include a newline"
+    },
+    {
+      "source_line": 153,
+      "text": "// at the end or start"
+    },
+    {
+      "source_line": 162,
+      "text": "// Does post-processing for the trailing newline and EOF"
+    },
+    {
+      "source_line": 163,
+      "text": "// when not cancelled."
+    },
+    {
+      "source_line": 166,
+      "text": "// EOF check should be done before including a trailing newline."
+    },
+    {
+      "source_line": 180,
+      "text": "// Fixup cursor position after the deletion"
+    }
+  ],
+  "v_files": [
+    "vimdelete/delete.v",
+    "vimdelete/source_comments.v"
+  ],
+  "status": "completed",
+  "ownership": {
+    "adapters": "Context owns typed App, MotionService and ObjectService adapters. Each synchronous update obtains an owning Editor handle; snapshots independently retain their native backing storage. Editor release is explicit at the end of every update, including unsuccessful motion branches.",
+    "selections": "Selection, SelectionGoal, Motion, Object and Anchor retain owning native payload arrays. Selection changes consume their arrays. Borrowed calls retain access through & references; moved arrays and interface handles cannot be reused. Scalar display/buffer points remain copyable.",
+    "lifetimes": "The original scoped editor/update/transaction closures are synchronous calls within an owning editor-handle scope; no closure or borrowed reference escapes. Source transaction ordering and selection normalization boundaries remain explicit.",
+    "logic": "The native adapter only supplies imported editor, display, motion and object operations. All branches, cursor corrections, copy/delete decisions, iteration and mode switching in the selected Rust file execute in V."
+  },
+  "external_boundaries": [
+    "vimchange types provide the shared editor/gpui/language/multi_buffer/motion/object boundary. Native implementations own their handles and use Drop for resource release.",
+    "Point and DisplayPoint coordinates stay distinct. SelectionGoal preserves f64 horizontal positions/ranges and the u32/f32 wrapped variant, with an opaque extension payload."
+  ],
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch2_vimdelete_validation.json",
+    "compiler_version": "V 0.5.3 144a9b6",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f",
+    "ownership": true,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "leak_detection": false
+  }
+}

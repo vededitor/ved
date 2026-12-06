@@ -1,0 +1,9 @@
+module main
+import vimchange
+fn consume(value vimchange.Motion) { assert value.native_payload.len == 1 }
+fn main() {
+ value := vimchange.Motion{native_payload: [u8(9)]}
+ borrow := &value
+ consume(value) // expected: cannot move `value` because it is borrowed
+ println(borrow.native_payload)
+}
