@@ -1,0 +1,144 @@
+{
+  "module": "watcherdiagnostics",
+  "rank": 783,
+  "source_path": "crates/fs/src/fs_watcher/diagnostics.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "93d710f0042e0c1226b2e57eb69055121a0792f6",
+  "production_ranges": [
+    [
+      1,
+      227
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl WatchDiagnosticEvent",
+      "source_line": 60,
+      "file": "watcherdiagnostics/types.v",
+      "symbols": [
+        "new_event"
+      ]
+    },
+    {
+      "rust": "from_notify_event",
+      "rust_owner": "impl WatchDiagnosticEvent",
+      "source_line": 81,
+      "file": "watcherdiagnostics/types.v",
+      "symbols": [
+        "from_notify_event"
+      ]
+    },
+    {
+      "rust": "record",
+      "rust_owner": "impl DiagnosticRecorder",
+      "source_line": 107,
+      "file": "watcherdiagnostics/storage.v",
+      "symbols": [
+        "DiagnosticRecorder.record"
+      ]
+    },
+    {
+      "rust": "record",
+      "rust_owner": "impl RescanHistory",
+      "source_line": 133,
+      "file": "watcherdiagnostics/types.v",
+      "symbols": [
+        "RescanHistory.record"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl WatchRecording",
+      "source_line": 159,
+      "file": "watcherdiagnostics/recording.v",
+      "symbols": [
+        "new_recording"
+      ]
+    },
+    {
+      "rust": "snapshot",
+      "rust_owner": "impl WatchRecording",
+      "source_line": 174,
+      "file": "watcherdiagnostics/recording.v",
+      "symbols": [
+        "WatchRecording.snapshot"
+      ]
+    },
+    {
+      "rust": "unix_millis",
+      "rust_owner": "free",
+      "source_line": 221,
+      "file": "watcherdiagnostics/types.v",
+      "symbols": [
+        "unix_millis"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 15,
+      "text": "/// An opt-in recording. Watchers hold only weak references to its buffer, so"
+    },
+    {
+      "source_line": 16,
+      "text": "/// dropping this value stops collection without changing any watches."
+    },
+    {
+      "source_line": 43,
+      "text": "/// Zero when the backend watch is retained only for covered descendants."
+    },
+    {
+      "source_line": 53,
+      "text": "/// Paths are displayed lossily so a non-UTF-8 filename cannot prevent export."
+    },
+    {
+      "source_line": 109,
+      "text": "// Formatting raw events and allocating paths must not happen when"
+    },
+    {
+      "source_line": 110,
+      "text": "// there is no debug window recording them."
+    },
+    {
+      "source_line": 135,
+      "text": "// Capture before inserting the rescan so the report includes all ten"
+    },
+    {
+      "source_line": 136,
+      "text": "// preceding paths, even when this is the start of an overflow burst."
+    }
+  ],
+  "v_files": [
+    "watcherdiagnostics/recording.v",
+    "watcherdiagnostics/serialization.v",
+    "watcherdiagnostics/source_comments.v",
+    "watcherdiagnostics/storage.v",
+    "watcherdiagnostics/types.v"
+  ],
+  "status": "completed",
+  "ownership": {
+    "recordings": "WatchRecording owns its Arc recording state and strong watcher entities. Each DiagnosticRecorder keeps only Weak recording states. Upgrades are scoped and explicitly released; dropping a recording immediately stops collection while watchers remain alive.",
+    "mutex": "Two private heap cells implement Mutex interior mutability. Each pointer has exactly one Drop owner, shared through Arc; mutation occurs only under its mutex and no mutable/storage reference escapes. Drop releases every retained Arc/Weak, destroys and frees the mutex, and frees the private cell. Unsafe blocks are confined to this owned storage and synchronization adapter.",
+    "lazy_events": "EventBuilder is an owning FnOnce boundary consumed exactly once. It is evaluated only after a live recording upgrades and while that recording mutex is held. All live recordings clone the same Arc event, verified by pointer identity and exact strong counts.",
+    "queues": "A fixed-capacity circular array preserves VecDeque event ordering and eviction with O(1) append. Overwriting a slot explicitly drops the old Arc. RescanHistory preserves ten preceding native paths and formats its report before inserting current paths.",
+    "time_and_serialization": "unsigned.Uint128 preserves full Rust u128 millisecond fields and cooldown arithmetic. JSON helpers emit decimal numbers and underlying Arc payloads, matching source serde serialization."
+  },
+  "external_boundaries": [
+    "NotifyEvent and NativePath carry typed imported notify/PathBuf data: lossless native payload plus exact to_string_lossy and Debug projections. No formatting or allocation occurs through EventBuilder without a live recording.",
+    "WatcherStateReader takes the sibling watch-state mutex while copying an owning coherent state snapshot. This module performs coverage filtering, root sorting, registration counting and checked cooldown computation.",
+    "Clock supplies typed SystemTime duration-since-epoch and monotonic Instant readings. A before-epoch/error duration becomes zero, and conversion retains subsecond precision to milliseconds."
+  ],
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch2_watcherdiagnostics_validation.json",
+    "compiler_version": "V 0.5.3 144a9b6",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f",
+    "ownership": true,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "leak_detection": false
+  }
+}

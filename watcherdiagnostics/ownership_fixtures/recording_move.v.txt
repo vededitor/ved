@@ -1,0 +1,12 @@
+module main
+import watcherdiagnostics
+struct Clock {}
+fn (_ &Clock) system_duration_since_epoch() ?watcherdiagnostics.Duration { return watcherdiagnostics.Duration{seconds: 1} }
+fn (_ &Clock) instant_now() watcherdiagnostics.Instant { return watcherdiagnostics.Instant{} }
+fn consume(value watcherdiagnostics.WatchRecording) {}
+fn main() {
+ clock := watcherdiagnostics.Clock(Clock{})
+ recording := watcherdiagnostics.new_recording([], &clock)
+ consume(recording)
+ println(recording.snapshot(&clock).capacity) // expected: use of moved value: `recording`
+}
