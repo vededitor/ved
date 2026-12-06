@@ -1,0 +1,626 @@
+{
+  "rank": 228,
+  "source_path": "crates/editor/src/completions.rs",
+  "source_bytes": 61710,
+  "source_lines": 1605,
+  "source_blob": "bfed8e4168b5eb17961bbd589cd5bfda9dc03ebd",
+  "status": "completed",
+  "production_lines": 1605,
+  "production_ranges": [
+    [
+      1,
+      1605
+    ]
+  ],
+  "production_functions": 36,
+  "production_comments": 53,
+  "module": "editorcompletions",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 4,
+      "rust": "set_completion_provider",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.set_completion_provider"
+      ]
+    },
+    {
+      "source_line": 8,
+      "rust": "set_show_completions_on_input",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.set_show_completions_on_input"
+      ]
+    },
+    {
+      "source_line": 12,
+      "rust": "text_layout_details",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.text_layout_details"
+      ]
+    },
+    {
+      "source_line": 23,
+      "rust": "show_word_completions",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.show_word_completions"
+      ]
+    },
+    {
+      "source_line": 40,
+      "rust": "show_completions",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.show_completions"
+      ]
+    },
+    {
+      "source_line": 49,
+      "rust": "confirm_completion",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.confirm_completion"
+      ]
+    },
+    {
+      "source_line": 61,
+      "rust": "confirm_completion_insert",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.confirm_completion_insert"
+      ]
+    },
+    {
+      "source_line": 73,
+      "rust": "confirm_completion_replace",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.confirm_completion_replace"
+      ]
+    },
+    {
+      "source_line": 85,
+      "rust": "compose_completion",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.compose_completion"
+      ]
+    },
+    {
+      "source_line": 94,
+      "rust": "has_visible_completions_menu",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.has_visible_completions_menu"
+      ]
+    },
+    {
+      "source_line": 101,
+      "rust": "trigger_completion_on_input",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.trigger_completion_on_input"
+      ]
+    },
+    {
+      "source_line": 139,
+      "rust": "is_lsp_relevant",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.is_lsp_relevant"
+      ]
+    },
+    {
+      "source_line": 159,
+      "rust": "visible_buffers",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.visible_buffers"
+      ]
+    },
+    {
+      "source_line": 172,
+      "rust": "visible_buffer_ranges",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.visible_buffer_ranges"
+      ]
+    },
+    {
+      "source_line": 193,
+      "rust": "trigger_on_type_formatting",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/formatting.v",
+      "symbols": [
+        "Editor.trigger_on_type_formatting"
+      ],
+      "additional_targets": [
+        {
+          "file": "editorcompletions/formatting.v",
+          "symbols": [
+            "FormatJob.run",
+            "FormatJob.pin_format_cursors",
+            "FormatJob.restore_format_cursors",
+            "format_pinned_cursor"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 332,
+      "rust": "open_or_update_completions_menu",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.open_or_update_completions_menu"
+      ],
+      "additional_targets": [
+        {
+          "file": "editorcompletions/menu_task.v",
+          "symbols": [
+            "MenuJob.run",
+            "retain_newer_tasks"
+          ]
+        },
+        {
+          "file": "editorcompletions/filter_task.v",
+          "symbols": [
+            "FilterJob.run"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 830,
+      "rust": "with_completions_menu_matching_id",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "Editor.with_completions_menu_matching_id"
+      ]
+    },
+    {
+      "source_line": 845,
+      "rust": "completion_query",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/editor.v",
+      "symbols": [
+        "completion_query"
+      ]
+    },
+    {
+      "source_line": 860,
+      "rust": "do_completion",
+      "rust_owner": "impl Editor",
+      "file": "editorcompletions/apply.v",
+      "symbols": [
+        "Editor.do_completion"
+      ],
+      "additional_targets": [
+        {
+          "file": "editorcompletions/completion_task.v",
+          "symbols": [
+            "CompletionJob.run"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1156,
+      "rust": "completions",
+      "rust_owner": "pub trait CompletionProvider",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "Provider.completions"
+      ]
+    },
+    {
+      "source_line": 1165,
+      "rust": "resolve_completions",
+      "rust_owner": "pub trait CompletionProvider",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "ProviderDefaults.resolve_completions"
+      ]
+    },
+    {
+      "source_line": 1175,
+      "rust": "apply_additional_edits_for_completion",
+      "rust_owner": "pub trait CompletionProvider",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "ProviderDefaults.apply_additional_edits_for_completion"
+      ]
+    },
+    {
+      "source_line": 1187,
+      "rust": "is_completion_trigger",
+      "rust_owner": "pub trait CompletionProvider",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "Provider.is_completion_trigger"
+      ]
+    },
+    {
+      "source_line": 1196,
+      "rust": "selection_changed",
+      "rust_owner": "pub trait CompletionProvider",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "ProviderDefaults.selection_changed"
+      ]
+    },
+    {
+      "source_line": 1198,
+      "rust": "sort_completions",
+      "rust_owner": "pub trait CompletionProvider",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "ProviderDefaults.sort_completions"
+      ]
+    },
+    {
+      "source_line": 1202,
+      "rust": "filter_completions",
+      "rust_owner": "pub trait CompletionProvider",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "ProviderDefaults.filter_completions"
+      ]
+    },
+    {
+      "source_line": 1206,
+      "rust": "show_snippets",
+      "rust_owner": "pub trait CompletionProvider",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "ProviderDefaults.show_snippets"
+      ]
+    },
+    {
+      "source_line": 1211,
+      "rust": "has_strong_snippet_prefix_match",
+      "rust_owner": "free",
+      "file": "editorcompletions/snippets.v",
+      "symbols": [
+        "has_strong_snippet_prefix_match"
+      ]
+    },
+    {
+      "source_line": 1238,
+      "rust": "snippet_completions",
+      "rust_owner": "free",
+      "file": "editorcompletions/snippets.v",
+      "symbols": [
+        "snippet_completions"
+      ],
+      "additional_targets": [
+        {
+          "file": "editorcompletions/snippet_task.v",
+          "symbols": [
+            "SnippetJob.run",
+            "snippet_completion_from_dto"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1474,
+      "rust": "completions",
+      "rust_owner": "impl CompletionProvider for Entity<Project>",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "ProjectProvider.completions"
+      ]
+    },
+    {
+      "source_line": 1488,
+      "rust": "resolve_completions",
+      "rust_owner": "impl CompletionProvider for Entity<Project>",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "ProjectProvider.resolve_completions"
+      ]
+    },
+    {
+      "source_line": 1502,
+      "rust": "apply_additional_edits_for_completion",
+      "rust_owner": "impl CompletionProvider for Entity<Project>",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "ProjectProvider.apply_additional_edits_for_completion"
+      ]
+    },
+    {
+      "source_line": 1525,
+      "rust": "is_completion_trigger",
+      "rust_owner": "impl CompletionProvider for Entity<Project>",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "ProjectProvider.is_completion_trigger"
+      ]
+    },
+    {
+      "source_line": 1555,
+      "rust": "show_snippets",
+      "rust_owner": "impl CompletionProvider for Entity<Project>",
+      "file": "editorcompletions/provider.v",
+      "symbols": [
+        "ProjectProvider.show_snippets"
+      ]
+    },
+    {
+      "source_line": 1560,
+      "rust": "split_words",
+      "rust_owner": "free",
+      "file": "editorcompletions/snippets.v",
+      "symbols": [
+        "split_words"
+      ]
+    },
+    {
+      "source_line": 1586,
+      "rust": "snippet_candidate_suffixes",
+      "rust_owner": "free",
+      "file": "editorcompletions/snippets.v",
+      "symbols": [
+        "snippet_candidate_suffixes"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 215,
+      "text": "// OnTypeFormatting returns a list of edits, no need to pass them between Zed instances,"
+    },
+    {
+      "source_line": 216,
+      "text": "// hence we do LSP request & edit on host side only — add formats to host's history."
+    },
+    {
+      "source_line": 218,
+      "text": "// If this is not the host, append its history with new edits."
+    },
+    {
+      "source_line": 231,
+      "text": "// Cursors are right-biased, so an edit inserting text at one drags it along. Pin a"
+    },
+    {
+      "source_line": 232,
+      "text": "// left-biased copy, keyed by the current anchor so cursors the user moves are skipped."
+    },
+    {
+      "source_line": 287,
+      "text": "// A gap in the formatter's edits means something else, such as a user edit"
+    },
+    {
+      "source_line": 288,
+      "text": "// while the request was in flight, moved the cursor."
+    },
+    {
+      "source_line": 362,
+      "text": "// Typically `start` == `end`, but with snippet tabstop choices the default choice is"
+    },
+    {
+      "source_line": 363,
+      "text": "// inserted and selected. To handle that case, the start of the selection is used so that"
+    },
+    {
+      "source_line": 364,
+      "text": "// the menu starts with all choices."
+    },
+    {
+      "source_line": 408,
+      "text": "// Hide the current completions menu when query is empty. Without this, cached"
+    },
+    {
+      "source_line": 409,
+      "text": "// completions from before the trigger char may be reused (#32774)."
+    },
+    {
+      "source_line": 452,
+      "text": "// When `is_incomplete` is false, no need to re-query completions when the current query"
+    },
+    {
+      "source_line": 453,
+      "text": "// is a suffix of the initial query."
+    },
+    {
+      "source_line": 456,
+      "text": "// If the new query is a suffix of the old query (typing more characters) and"
+    },
+    {
+      "source_line": 457,
+      "text": "// the previous result was complete, the existing completions can be filtered."
+    },
+    {
+      "source_line": 458,
+      "text": "//"
+    },
+    {
+      "source_line": 459,
+      "text": "// Note that snippet completions are always complete."
+    },
+    {
+      "source_line": 499,
+      "text": "// The document can be large, so stay in reasonable bounds when searching for words,"
+    },
+    {
+      "source_line": 500,
+      "text": "// otherwise completion pop-up might be slow to appear."
+    },
+    {
+      "source_line": 568,
+      "text": "// check whether word has at least `words_min_length` characters"
+    },
+    {
+      "source_line": 652,
+      "text": "// TODO: Ideally completions from different sources would be selectively re-queried, so"
+    },
+    {
+      "source_line": 653,
+      "text": "// that having one source with `is_incomplete: true` doesn't cause all to be re-queried."
+    },
+    {
+      "source_line": 758,
+      "text": "// Newer menu already set, so exit."
+    },
+    {
+      "source_line": 766,
+      "text": "// Only valid to take prev_menu because either the new menu is immediately set"
+    },
+    {
+      "source_line": 767,
+      "text": "// below, or the menu is hidden."
+    },
+    {
+      "source_line": 780,
+      "text": "// Preserve markdown cache before `set_filter_results` because it will"
+    },
+    {
+      "source_line": 781,
+      "text": "// try to populate the documentation cache."
+    },
+    {
+      "source_line": 815,
+      "text": "// If there are no more completion tasks and the last menu was empty, we should hide it."
+    },
+    {
+      "source_line": 817,
+      "text": "// If it was already hidden and we don't show edit predictions in the menu,"
+    },
+    {
+      "source_line": 818,
+      "text": "// we should also show the edit prediction when available."
+    },
+    {
+      "source_line": 950,
+      "text": "// if prefix is present, don't duplicate it"
+    },
+    {
+      "source_line": 956,
+      "text": "// if suffix is also present, mimic the newest cursor and replace it"
+    },
+    {
+      "source_line": 1083,
+      "text": "// After the code completion is finished, users often want to know what signatures are needed."
+    },
+    {
+      "source_line": 1084,
+      "text": "// so we should automatically call signature_help"
+    },
+    {
+      "source_line": 1088,
+      "text": "// After the code completion is finished, we should finalize the last transaction."
+    },
+    {
+      "source_line": 1089,
+      "text": "// This ensure vim/helix not group the edits together."
+    },
+    {
+      "source_line": 1297,
+      "text": "// Sort snippets by word count to match longer snippet prefixes first."
+    },
+    {
+      "source_line": 1316,
+      "text": "// Each prefix may be matched multiple times; the completion menu must filter out duplicates."
+    },
+    {
+      "source_line": 1328,
+      "text": "// Each match also remembers how many characters from the buffer it consumed"
+    },
+    {
+      "source_line": 1334,
+      "text": "// Increase `snippet_list_cutoff_index` until we have all of the"
+    },
+    {
+      "source_line": 1335,
+      "text": "// snippets with sufficiently many words."
+    },
+    {
+      "source_line": 1345,
+      "text": "// Take only the candidates with at least `word_count` many words"
+    },
+    {
+      "source_line": 1352,
+      "text": "// index in `sorted_snippet_candidates`"
+    },
+    {
+      "source_line": 1353,
+      "text": "// First char must match"
+    },
+    {
+      "source_line": 1377,
+      "text": "// always prioritize longer snippets"
+    },
+    {
+      "source_line": 1580,
+      "text": "/// Given a string of text immediately before the cursor, iterates over possible"
+    },
+    {
+      "source_line": 1581,
+      "text": "/// strings a snippet could match to. More precisely: returns an iterator over"
+    },
+    {
+      "source_line": 1582,
+      "text": "/// suffixes of `text` created by splitting at word boundaries (before & after"
+    },
+    {
+      "source_line": 1583,
+      "text": "/// every non-word character)."
+    },
+    {
+      "source_line": 1584,
+      "text": "///"
+    },
+    {
+      "source_line": 1585,
+      "text": "/// Shorter suffixes are returned first."
+    },
+    {
+      "source_line": 1601,
+      "text": "// go to end of string"
+    }
+  ],
+  "native_lifetime_tests": [
+    "test_provider_replacement_shares_one_captured_owner_until_last_release",
+    "test_editor_drop_cancels_future_captures_and_weak_editor_expires",
+    "test_format_future_keeps_buffer_alive_after_editor_drop_and_releases_on_error",
+    "test_completion_multicursor_prefix_suffix_command_and_transaction_merge_retain_callbacks",
+    "test_additional_edit_failure_releases_captured_completion_and_skips_command_and_merge",
+    "test_layout_visible_ranges_and_lsp_file_relevance_release_all_native_leases",
+    "test_project_provider_trigger_forwarding_and_default_owned_arguments",
+    "test_snippet_background_work_owns_exact_snapshot_and_preserves_cursor_anchor",
+    "test_transition_from_code_actions_retains_previous_scroll_owner_until_menu_drop",
+    "test_invalid_menu_entry_releases_detached_native_menu_and_callback",
+    "test_command_transaction_without_workspace_releases_owned_result_payload",
+    "test_menu_callback_consumes_capture_and_returns_typed_result_for_matching_id"
+  ],
+  "ownership": {
+    "providers": "Rust Rc callback holders use Arc-owned dynamic payloads. Clones share the captured owner and the final owner destroys the payload exactly once. The generic menu callback preserves FnOnce consumption and returns R.",
+    "editor": "The editor cell owns a native read/write lock. Guard-backed casts provide mutable access only while the exclusive lock is held; guards reject access after release. No future wait runs under a guard. WeakEditor is a real Weak owner and cannot retain the editor.",
+    "tasks": "Task owns its cancellation handle. Menu, filtering, formatting and completion jobs own their captures; snippets start as an independent background operation before the menu task. Each native future is consumed on await and cancelled on early drop. Concrete interface payloads and container allocations are destroyed explicitly.",
+    "snapshots": "Every snapshot is a real shared native lease. Snippet work owns the exact snapshot used for its text and retains the original cursor anchor identity/bias. UTF-8 byte offsets and UTF-16 points stay distinct.",
+    "external_boundaries": "Typed contracts cover only imported GPUI/project/text/buffer/menu/parser/Unicode/fuzzy/executor primitives. Source-local eligibility, caching, merging, cursor-pinning, transaction/command sequencing and snippet algorithms are implemented in V. Filter operations return entries, selection and visibility together; code-action scroll ownership survives the transition to a completion menu.",
+    "data": "Completion DTO clones preserve complete LSP snippet metadata and use current V uint (size_t) for Rust usize::MAX. Zero-or-one owned arrays represent the parsed-snippet option and native owners. Optional metadata is copied through owned record projection, avoiding destruction of borrowed optional aggregate fields.",
+    "scope_cleanup": "Owned values returned by borrowed interfaces, detached menus, native output aggregates and error payloads have explicit scope cleanup. Indexed borrowing avoids implicit owning loop copies. Native regression groups assert every lease is released exactly once and all captured mock Arcs return to the sole fixture owner."
+  }
+}

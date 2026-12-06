@@ -1,0 +1,24 @@
+module main
+import editorcompletions
+__global releases int
+struct Native {}
+fn (_ &Native) release() { releases++ }
+fn inspect(value &editorcompletions.Entity) { assert value.strong_count() > 0 }
+fn main() {
+ mut value := editorcompletions.entity(Native{})
+ mut shared := value.clone()
+ mut weak := value.downgrade()
+ inspect(&value)
+ value.drop()
+ assert releases == 0
+ if mut upgraded := weak.upgrade() { inspect(&upgraded); upgraded.drop() } else { assert false }
+ shared.drop()
+ assert releases == 1
+ assert weak.upgrade() == none
+ weak.drop()
+ mut cell := editorcompletions.shared_cell('owned text'.clone())
+ mut guard := editorcompletions.read_recover(&cell)
+ assert *guard.get() == 'owned text'
+ guard.drop()
+ cell.drop()
+}

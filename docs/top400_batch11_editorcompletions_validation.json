@@ -1,0 +1,111 @@
+{
+  "module": "editorcompletions",
+  "rank": 228,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "snippets_test.v",
+      "passed": true
+    },
+    {
+      "name": "snippets_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "borrow_escape_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "borrow_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "borrow_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "provider_move_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 36,
+    "comments": 53,
+    "source_blob": "bfed8e4168b5eb17961bbd589cd5bfda9dc03ebd"
+  },
+  "behavior_groups": 35,
+  "native_lifetime_tests": [
+    "test_provider_replacement_shares_one_captured_owner_until_last_release",
+    "test_editor_drop_cancels_future_captures_and_weak_editor_expires",
+    "test_format_future_keeps_buffer_alive_after_editor_drop_and_releases_on_error",
+    "test_completion_multicursor_prefix_suffix_command_and_transaction_merge_retain_callbacks",
+    "test_additional_edit_failure_releases_captured_completion_and_skips_command_and_merge",
+    "test_layout_visible_ranges_and_lsp_file_relevance_release_all_native_leases",
+    "test_project_provider_trigger_forwarding_and_default_owned_arguments",
+    "test_snippet_background_work_owns_exact_snapshot_and_preserves_cursor_anchor",
+    "test_transition_from_code_actions_retains_previous_scroll_owner_until_menu_drop",
+    "test_invalid_menu_entry_releases_detached_native_menu_and_callback",
+    "test_command_transaction_without_workspace_releases_owned_result_payload",
+    "test_menu_callback_consumes_capture_and_returns_typed_result_for_matching_id"
+  ],
+  "sanitized_behavior_groups": 35,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 d2e47e4",
+  "compiler_revision": "d2e47e499b4ebf28bb09d06db79230c9e8dd38ac",
+  "files_sha256": {
+    "editorcompletions/apply.v": "8663c90105d3863a446c8e1b6ce879e9a677b5706efac603e8e3b19e02abfd85",
+    "editorcompletions/behavior_test.v": "76526eb75bf6a39ed2757adbd4aa7b983144d77b065692e19a7fc5121f200f7a",
+    "editorcompletions/cells.v": "dd7fa62d5e1dfe93efede222306dbac795ea2e1f9b9b5e0133ce923cc5a02243",
+    "editorcompletions/completion_task.v": "c3749d8781edc0dc2766bfaee6af9d418a4cbf7da14f2fe28878933efb38a1e4",
+    "editorcompletions/contracts.v": "8107140652710df7202106df67fcaa183ec3cbe67a51816736766bbc7d3d9606",
+    "editorcompletions/editor.v": "18436bef92890003a444cfbec2cd5f70b77e12b921e13834af332a70357c27dc",
+    "editorcompletions/filter_task.v": "5f4d89e0dd350cbcf33a99ddbc4f7289e80ad346c9357f4fbdea536cd4e226f7",
+    "editorcompletions/formatting.v": "e66fec3d051e50fde5e415686120e24c8b633d010150556ef38a35b3dcc94507",
+    "editorcompletions/menu_task.v": "dc591be6d6127b1c99c92f690950d04d4d1cf70017c5b68c9d202bb3d9d7273c",
+    "editorcompletions/owners.v": "37ec4e421c18d48c1275b28f4c320ee0abdabf060742393f73f8b0fb77ac1a90",
+    "editorcompletions/ownership_fixtures/borrow_escape_negative.v.txt": "a5dd787450da541e89dc450b2ee7d783932397f314e1c86d1ad28b353858dcaa",
+    "editorcompletions/ownership_fixtures/borrow_positive.v.txt": "16909e8f558f96b4028cd63eb6eb0ebcb18dedbd2d42bd5199690096ba4174c1",
+    "editorcompletions/ownership_fixtures/provider_move_negative.v.txt": "864a928dc6d0b28bddd2e6f0d53ae6584ffbd8216f511971ffe8781343654d22",
+    "editorcompletions/provider.v": "679ba73bae6301d8f1d2eaa20ec41602cfbb75ce42ec57f9dc9fb543411258da",
+    "editorcompletions/snippet_task.v": "53584a17ef6c14916a252646fe17ea23db19b51724bce913ef01201587297812",
+    "editorcompletions/snippets.v": "dad9b7850c6e69819e327c9d7bda0d967a732fead617552fed4fd6a1d23abc24",
+    "editorcompletions/snippets_test.v": "518c61fd41370b2332843da3eb11f1d0c179fbb3030e0accfc8771af701402ff",
+    "editorcompletions/types.v": "d38186595501347e133f3844d10d8a0f0a00029a7db2492d6b4219df7e18f687"
+  },
+  "source_map_sha256": "9cd5225616596baf50d9e0db000ffb8283dcca00393b2115c2ac9dbe300f4320",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch11.py": "8e1fe76ebda5fea8c412ce8a2f79b8d452137b9869db3de19517d23ec1dd33fb",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "4fa7cec15f3dfb224041897b058b3f06716acc7680d022445acadd2aaf1f19a6",
+  "compiler_source_unmodified": true
+}

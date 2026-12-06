@@ -1,0 +1,9 @@
+// expect-error: use of moved value: `resource`
+module main
+import editorcompletions
+fn transfer(resource editorcompletions.Provider) {
+ owner := resource
+ println(resource.strong_count())
+ println(owner.strong_count())
+}
+fn main() {}

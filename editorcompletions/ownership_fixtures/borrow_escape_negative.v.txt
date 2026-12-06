@@ -1,0 +1,7 @@
+// expect-error: cannot return a reference to local storage
+module main
+import editorcompletions
+fn escape(resource editorcompletions.Entity) &editorcompletions.NativeEntity {
+ return resource.borrow()
+}
+fn main() {}
