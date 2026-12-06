@@ -1,9 +1,9 @@
 # Zed source files in V
 
 V translations using ownership mode for Zed production code. The
-[committed coverage snapshot](docs/top400_batch12_top800_coverage.json) records
-**491 of 800 ranked Rust sources (61.38%)**,
-including **395 of the first 400 (98.75%)**,
+[committed coverage snapshot](docs/top400_batch13_top800_coverage.json) records
+**513 of 800 ranked Rust sources (64.12%)**,
+including **399 of the first 400 (99.75%)**,
 **199 of the original first 200**, and **100 of 100 sources in
 ranks 301–400**. Each counted source has accepted primary function mappings,
 completion evidence and committed V production code.
@@ -24,6 +24,31 @@ the documented external-service integration.
 The first one hundred source files are split into ninety-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, `gitrepository`, `messageeditor`, `worktreepicker`, `hoverlinks`, `terminalcore`, `gpuidiv`, `textbuffer`, `branchpicker`, `settingsstore`, `agentserverstore`, `recentprojects`, `editorinput`, `editoritems`, `completionprovider`, `geometry`, `visualtestrunner`, `wgpurenderer`, and `remotessh`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 102–106 add the `inlaymap`, `filefinder`, `keymapfile`, `elicitation`, and `editoreditprediction` modules.
 
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **199 of 200 files (99.5% of the list)**. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
+
+## Remaining top400 ownership audit
+
+The confirmed remaining five entries within ranks 1–300 are handled by this
+batch. `autoupdate`, `vimsurround`, `greptool` and `writefiletool` now have complete
+source/comment audits and fresh ownership validation: **79
+functions/declarations**, **195 original comment tokens**,
+**57 behavior groups** normally and under ASAN/UBSAN,
+**9 intended ownership rejections**, and
+**4 positive controls** normally and sanitized.
+These finish and repair existing implementations; the prior ten-file batch is
+not counted again.
+
+Rank 128's `sandboxendtoend` is an explicitly **partial** harness translation,
+with operational bypass probes excluded. It passes its separate scoped tests
+but remains outside completed coverage. The combined five-module executable
+passes normally and sanitized using unmodified **V 0.5.3 a35accb**.
+Accepted top400 coverage is **399/400**; rank **128** remains incomplete.
+
+See the [report](docs/top400_batch13_validation.md),
+[aggregate receipt](docs/top400_batch13_validation.json),
+[publication proof](docs/top400_batch13_publication.json),
+[selection](docs/top400_batch13_selection.json), and
+[coverage audit](docs/top400_batch13_coverage.json). Native services use typed
+adapter contracts; full platform integration remains separate.
 
 ## Twelfth ten-file ownership batch within ranks 1–300
 
