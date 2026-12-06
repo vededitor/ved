@@ -134,6 +134,32 @@ See the [report](docs/top400_batch11_validation.md),
 Ports and reviewed corrections were pushed incrementally to `main`, preserving
 concurrent work.
 
+## Seventh ownership batch beyond rank 400
+
+Batch seven completes **20 previously untranslated sources**, all after rank 400,
+with **283 production functions or declarations**, **647 original
+production comment tokens** and **6,593 production-section Rust lines**.
+Immutable baseline proof checks prior maps, manifest claims and reservations;
+the first 400 ranked sources were excluded.
+
+Unmodified **V 0.5.3 a35accb** (`a35accb759f533730a9bc88cec2f921c88437d80`)
+passes all twenty production builds with `-ownership -gc none -no-skip-unused`,
+**163 behavior groups** normally and under **ASAN/UBSAN**,
+**22 intended ownership rejections**, **20 imported positive controls**,
+and the fresh combined executable normally and sanitized. Actual Arc/Weak owners,
+owned tasks, retained views and concrete cleanup preserve the covered lifetimes.
+Global leak scanning is disabled; targeted native-resource tests check release.
+Missing native/sibling dependencies have typed adapters.
+
+See the [source-by-source report](docs/top800_after400_batch7_validation.md),
+[aggregate receipt](docs/top800_after400_batch7_validation.json),
+[selection proof](docs/top800_after400_batch7_selection_proof.json),
+[publication proof](docs/top800_after400_batch7_publication.json),
+[completed selection](docs/top800_after400_batch7_selection.json) and
+[combined example](examples/top800_after400_batch7/main.v).
+Ports and reviewed corrections were pushed incrementally to `main`, preserving
+concurrent work. Native application integration remains documented per module.
+
 ## Sixth ownership batch beyond rank 400
 
 Batch six completes **20 previously untranslated sources**, all after rank 400,
