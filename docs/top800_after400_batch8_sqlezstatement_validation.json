@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 325230c",
+    "launcher_version": "V 0.5.3 325230c",
+    "revision": "325230cf47b32d3c5f76c079227d0c9e88d5dbc5",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "325230c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d",
+    "ownership_executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch8.py": "74105ea07f048445d7e57304ba5723ebcfab7e42f47fa4e61bd8b1ca083da24d",
+    "scripts/audit_top800_after400_batch8.py": "1d0b2d1051a32888930b39cf6606c04122ce4aa6421f0399d177a189f7300d65",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/sqlezstatement_translation.json": "cbf74c13cc7e1e8e2cb15cee808a3fd8e6170213266ada511fde4a504806b980"
+  },
+  "source_audit": {
+    "rank": 743,
+    "module": "sqlezstatement",
+    "source_path": "crates/sqlez/src/statement.rs",
+    "source_blob": "53d78b1b9bbe18e3f18f47812610a47f59c95590",
+    "production_functions": 33,
+    "production_comment_tokens": 6,
+    "passed": true
+  },
+  "module": {
+    "rank": 743,
+    "module": "sqlezstatement",
+    "source_path": "crates/sqlez/src/statement.rs",
+    "source_blob": "53d78b1b9bbe18e3f18f47812610a47f59c95590",
+    "production_functions": 33,
+    "production_comment_tokens": 6,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "sqlezstatement/statement_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "sqlezstatement/ownership_fixtures/moved_column_blob.v.txt",
+        "line": 11,
+        "diagnostic": "build/top800_after400_batch8/sqlezstatement/sqlezstatement_moved_column_blob.v:11:10: error: use of moved value: `bytes`; move occurs because `bytes` has type `sqlezstatement.ColumnSnapshot[[]u8]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "sqlezstatement/ownership_fixtures/moved_column_text.v.txt",
+        "line": 11,
+        "diagnostic": "build/top800_after400_batch8/sqlezstatement/sqlezstatement_moved_column_text.v:11:10: error: use of moved value: `text`; move occurs because `text` has type `sqlezstatement.ColumnSnapshot[string]`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "sqlezstatement/ownership_fixtures/moved_statement.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch8/sqlezstatement/sqlezstatement_moved_statement.v:9:10: error: use of moved value: `statement`; move occurs because `statement` has type `sqlezstatement.Statement`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "sqlezstatement/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      },
+      {
+        "fixture": "sqlezstatement/ownership_fixtures/positive_column_escape.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "sqlezstatement/ownership_fixtures/moved_column_blob.v.txt": "a7eb20d75f7fa028f9de9ecad814d179e691e9e16a3aaace8422c16142426836",
+    "sqlezstatement/ownership_fixtures/moved_column_text.v.txt": "7eb056d49e944f423e31d1c612781a7d2e1d388ef1409fe099742ad782991503",
+    "sqlezstatement/ownership_fixtures/moved_statement.v.txt": "0b01c5e2a299ca8cd7a8e40297c5b64c3a11852b46101dafbbd87e3832121d90",
+    "sqlezstatement/ownership_fixtures/positive_borrow.v.txt": "ec1aae242903d38fd2775e10a6d4ee659a15770c58344ff3e7c8917bbf3bc574",
+    "sqlezstatement/ownership_fixtures/positive_column_escape.v.txt": "a7c163010e3f1b78206c64a48edc82499c068038474ffaca99534a3960930ac5",
+    "sqlezstatement/source_comments.v": "917a87c5266a2d0f0234ef358472e91a428233623b9e2bf3566899284a16045e",
+    "sqlezstatement/sqlite_abi.h": "b2ea7cd56026bc2bf76848d5be65021ffed1f52a492671470eba74f73ce64598",
+    "sqlezstatement/statement.v": "6589533fc0d5fd9067e5e32032ec24c8ea854835b37af85d8aece26b3ae70376",
+    "sqlezstatement/statement_test.v": "89373d2f33a29db1aa0295ee879da023111c4cd1f6ee509535daf655dd2ba464"
+  }
+}

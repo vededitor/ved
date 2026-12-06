@@ -1,0 +1,10 @@
+module main
+import sqlezstatement
+fn consume(statement sqlezstatement.Statement) int { return statement.parameter_count() }
+fn main() {
+	connection := sqlezstatement.open_memory() or { panic(err) }
+	query := 'SELECT ?1'
+	statement := sqlezstatement.prepare(&connection, &query) or { panic(err) }
+	assert consume(statement) == 1
+	println(statement.parameter_count()) // expected: use of moved value
+}

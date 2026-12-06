@@ -1,0 +1,12 @@
+module main
+import sqlezstatement
+fn consume(text sqlezstatement.ColumnSnapshot[string]) int { return text.value.len }
+fn main() {
+	connection := sqlezstatement.open_memory() or { panic(err) }
+	query := "SELECT 'hello'"
+	mut statement := sqlezstatement.prepare(&connection, &query) or { panic(err) }
+	assert statement.step()! == .row
+	text := statement.column_text(0)!
+	assert consume(text) == 5
+	println(text) // expected: use of moved value
+}

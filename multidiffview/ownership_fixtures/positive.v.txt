@@ -1,0 +1,9 @@
+module main
+import multidiffview
+fn release(_ u64) {}
+fn consume(owner multidiffview.Resource) { assert owner.id() == 41 }
+fn main() {
+    owner := multidiffview.resource(41, release)
+    consume(owner.clone())
+    assert owner.id() == 41
+}

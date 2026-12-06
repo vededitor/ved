@@ -1,0 +1,12 @@
+module main
+import sqlezstatement
+fn consume(bytes sqlezstatement.ColumnSnapshot[[]u8]) int { return bytes.value.len }
+fn main() {
+	connection := sqlezstatement.open_memory() or { panic(err) }
+	query := "SELECT x'010203'"
+	mut statement := sqlezstatement.prepare(&connection, &query) or { panic(err) }
+	assert statement.step()! == .row
+	bytes := statement.column_blob(0)!
+	assert consume(bytes) == 3
+	println(bytes) // expected: use of moved value
+}

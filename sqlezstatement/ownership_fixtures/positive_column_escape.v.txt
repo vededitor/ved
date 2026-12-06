@@ -1,0 +1,22 @@
+module main
+import sqlezstatement
+fn retained_text() !sqlezstatement.ColumnSnapshot[string] {
+	connection := sqlezstatement.open_memory()!
+	query := "SELECT 'hello'"
+	mut statement := sqlezstatement.prepare(&connection, &query)!
+	assert statement.step()! == .row
+	return statement.column_text(0)
+}
+fn retained_blob() !sqlezstatement.ColumnSnapshot[[]u8] {
+	connection := sqlezstatement.open_memory()!
+	query := "SELECT x'010203'"
+	mut statement := sqlezstatement.prepare(&connection, &query)!
+	assert statement.step()! == .row
+	return statement.column_blob(0)
+}
+fn main() {
+	text := retained_text()!
+	bytes := retained_blob()!
+	assert text.value == 'hello'
+	assert bytes.value == [u8(1), 2, 3]
+}

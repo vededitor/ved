@@ -1,0 +1,12 @@
+module main
+import sqlezstatement
+fn main() {
+	connection := sqlezstatement.open_memory() or { panic(err) }
+	query := "SELECT 'hello'"
+	mut statement := sqlezstatement.prepare(&connection, &query) or { panic(err) }
+	assert statement.step()! == .row
+	text := sqlezstatement.into_column(statement.column_text(0)!)
+	assert statement.step()! == .done
+	assert text == 'hello'
+	assert connection.can_write()
+}

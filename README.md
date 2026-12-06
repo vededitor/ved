@@ -134,6 +134,37 @@ See the [report](docs/top400_batch11_validation.md),
 Ports and reviewed corrections were pushed incrementally to `main`, preserving
 concurrent work.
 
+## Eighth ownership batch beyond rank 400
+
+Batch eight completes **20 previously untranslated sources**, all after rank 400,
+with **256 production functions or declarations**,
+**474 original comment tokens** and
+**7,558 production-section Rust lines**. Immutable baseline
+proof checks prior source maps, claims and reservations; ranks 1–400 were excluded.
+
+Unmodified **V 0.5.3 325230c** (`325230cf47b32d3c5f76c079227d0c9e88d5dbc5`) passes all
+twenty production builds with `-ownership -gc none -no-skip-unused`,
+**104 behavior groups** normally and under **ASAN/UBSAN**,
+**23 expected ownership rejections**, and
+**21 positive ownership controls** normally and sanitized.
+The fresh combined executable imports all twenty modules and passes both modes.
+
+Owned inputs and tasks, named borrows, actual Arc/Weak owners, retained native
+values and concrete cleanup preserve the covered lifetimes. SQLite columns use
+owning snapshots to remain valid after stepping or native statement destruction.
+Global leak scanning is disabled; targeted lifetime checks cover native owners,
+subscriptions and callback guards. Missing native and sibling services have
+documented typed adapters.
+
+See the [source-by-source report](docs/top800_after400_batch8_validation.md),
+[aggregate receipt](docs/top800_after400_batch8_validation.json),
+[completed selection](docs/top800_after400_batch8_selection.json),
+[selection proof](docs/top800_after400_batch8_selection_proof.json),
+[publication proof](docs/top800_after400_batch8_publication.json) and
+[combined example](examples/top800_after400_batch8/main.v).
+Ports and reviewed corrections were pushed incrementally to `main`, preserving
+concurrent work. Full native application integration remains documented per module.
+
 ## Seventh ownership batch beyond rank 400
 
 Batch seven completes **20 previously untranslated sources**, all after rank 400,

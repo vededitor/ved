@@ -116,7 +116,10 @@ mut:
 pub fn (result &PredictionResult) is_none() bool { return result.items.len == 0 }
 pub fn (mut result PredictionResult) take() ?Prediction {
 	if result.items.len == 0 { return none }
-	return result.items.pop()
+	// Materialize the owned payload before wrapping it. An explicit option
+	// type also keeps array.pop's lowering independent of other imported types.
+	prediction := result.items.pop()
+	return ?Prediction(prediction)
 }
 
 pub fn prediction_edits_for_single_file_diff(diff &string, mut project Project, differ &Differ) !PredictionResult {
