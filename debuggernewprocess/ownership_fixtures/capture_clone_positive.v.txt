@@ -1,0 +1,23 @@
+module main
+import debuggernewprocess as process
+import sync.arc
+__global native_releases = 0
+__global future_releases = 0
+fn release(_ process.NativeKind, _ u64) { native_releases++ }
+fn release_future(_ u64, cancel bool) { assert cancel; future_releases++ }
+fn consume_context(contexts arc.Arc[process.TaskContexts]) { assert contexts.get().buffer.len == 1 }
+fn consume_work(work process.Work) { mut owned := work; owned.drop() }
+fn main() {
+	buffer := process.own_native(1, .buffer, release)
+	weak := buffer.downgrade()
+	context := arc.new(process.TaskContexts{ buffer: [buffer] })
+	mut shared := context.clone()
+	consume_context(context)
+	assert shared.get().buffer.len == 1
+	shared.drop()
+	assert weak.upgrade() == none
+	assert native_releases == 1
+	work := process.Work{ operation: [process.Operation{ id: 1, release: release_future }] }
+	consume_work(work)
+	assert future_releases == 1
+}

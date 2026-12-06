@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import debuggernewprocess as process
+fn main() {
+	request := process.DebugRequest{ program: 'owned program'.to_owned() }
+	config := process.ZedDebugConfig{ adapter: 'lldb', label: 'launch', request: request }
+	assert config.request.program.len > 0
+	println(request.program)
+}

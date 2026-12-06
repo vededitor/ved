@@ -200,12 +200,15 @@ fn test_scope_building_expansion_parent_refresh_and_width() {
 	notifications := cx.notifications
 	list.disabled(true, mut cx)
 	assert cx.notifications == notifications
-	mut filtered_host := TestHost{ scope_values: [
-		Scope{ name: 'Local empty', variables_reference: 1 },
-		Scope{ name: 'Only non-local', variables_reference: 2 },
-	], children: {
-		i64(2): [Variable{ name: 'hidden' }]
-	} }
+	mut filtered_host := TestHost{
+		scope_values: [
+			Scope{ name: 'Local empty', variables_reference: 1 },
+			Scope{ name: 'Only non-local', variables_reference: 2 },
+		]
+		children:     {
+			i64(2): [Variable{ name: 'hidden' }]
+		}
+	}
 	mut filtered := fixture_list(mut filtered_host)
 	filtered.selected_stack_frame_id = 1
 	filtered.build_entries(mut filtered_host, mut cx)
@@ -292,10 +295,15 @@ fn test_detached_copy_survives_view_and_cancels_native_future() {
 fn test_context_menu_capabilities_access_types_and_native_release() {
 	reset_native_fixture()
 	mut host := fixture_host()
-	host.information = [DataInfo{ has_data_id: true, data_id: 'data', has_access_types: true, access_types: [
-		.read,
-		.write,
-	] }]
+	host.information = [DataInfo{
+		has_data_id:      true
+		data_id:          'data'
+		has_access_types: true
+		access_types:     [
+			.read,
+			.write,
+		]
+	}]
 	mut list := fixture_list(mut host)
 	mut cx := UiContext{}
 	list.selected_stack_frame_id = 7
@@ -357,9 +365,12 @@ fn test_pending_menu_retains_focus_and_expired_targets_release_updates() {
 
 fn test_memory_expression_rules_deferred_weak_running_and_watchers() {
 	reset_native_fixture()
-	mut host := TestHost{ scope_values: [Scope{ name: 'Locals', variables_reference: 10 }], children: {
-		i64(10): [Variable{ name: 'ptr', value: '0x1', has_type_hint: true, type_hint: 'étoile *', memory_reference: 'mem', has_memory_reference: true, has_evaluate_name: true, evaluate_name: '/nat ptr' }]
-	} }
+	mut host := TestHost{
+		scope_values: [Scope{ name: 'Locals', variables_reference: 10 }]
+		children:     {
+			i64(10): [Variable{ name: 'ptr', value: '0x1', has_type_hint: true, type_hint: 'étoile *', memory_reference: 'mem', has_memory_reference: true, has_evaluate_name: true, evaluate_name: '/nat ptr' }]
+		}
+	}
 	mut running := native(6, .running)
 	mut list := new_variable_list(native(1, .view), native(2, .session), native(3, .stack_frames), native(4, .memory), running.downgrade(), mut host) or { panic(err) }
 	mut cx := UiContext{}
@@ -397,6 +408,8 @@ fn test_syntax_truncation_render_and_weak_callback_release() {
 	assert syntax_result('1.3e-9', '', false) == 'number'
 	assert syntax_result('-Infinity', '', false) == 'number'
 	assert syntax_result('1_000', '', false) == 'variable.special'
+	assert syntax_result('object', 'İnt', true) == 'variable.special'
+	assert syntax_result('İnf', '', false) == 'variable.special'
 	assert truncate_result('abcdefghij', 8) == 'abc...hij'
 	assert truncate_result('abcdefghij', 2) == 'abc'
 	assert truncate_result('a🙂bc🙂d🙂ef', 8) == 'a🙂...🙂ef'
@@ -406,10 +419,15 @@ fn test_syntax_truncation_render_and_weak_callback_release() {
 	list.selected_stack_frame_id = 1
 	list.build_entries(mut host, mut cx)
 	select_variable(mut list, 'alpha')
-	theme := Theme{ panel: Color{ h: 0.1 }, marked_active: Color{ h: 0.9 }, disabled: Color{ h: 0.5 }, syntax: {
-		'number':   Color{ h: 0.8 }
-		'variable': Color{ h: 0.6 }
-	} }
+	theme := Theme{
+		panel:         Color{ h: 0.1 }
+		marked_active: Color{ h: 0.9 }
+		disabled:      Color{ h: 0.5 }
+		syntax:        {
+			'number':   Color{ h: 0.8 }
+			'variable': Color{ h: 0.6 }
+		}
+	}
 	view := list.render(mut host, &theme, &cx)
 	assert view.actions.len == 15
 	assert view.children[0].children[1].border == ?Color(theme.marked_active)

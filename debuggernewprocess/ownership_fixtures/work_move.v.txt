@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import debuggernewprocess as process
+fn consume(work process.Work) { assert !work.done }
+fn main() {
+	work := process.Work{ text: 'command'.to_owned() }
+	consume(work)
+	assert !work.done
+}

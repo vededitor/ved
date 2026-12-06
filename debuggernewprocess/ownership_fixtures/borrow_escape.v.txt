@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import debuggernewprocess as process
+import sync.arc
+fn escape() &process.TaskContexts {
+	contexts := arc.new(process.TaskContexts{ active: [process.TaskContext{ cwd: ['/work'.to_owned()] }] })
+	return contexts.get()
+}
+fn main() { assert escape().active.len == 1 }

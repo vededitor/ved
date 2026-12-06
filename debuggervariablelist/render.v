@@ -14,7 +14,7 @@ fn trimmed(value &string) string {
 }
 
 fn number_literal(value &string) bool {
-	lower := value.to_lower()
+	lower := value.to_lower_ascii()
 	mut index := 0
 	if lower.len > 0 && lower[0] in [`+`, `-`] { index++ }
 	if lower[index..] in ['nan', 'inf', 'infinity'] { return true }
@@ -44,7 +44,7 @@ fn number_literal(value &string) bool {
 // pattern match by variable value as types are called different things
 pub fn syntax_token_for_value(value &string, type_hint &string, has_hint bool) string {
 	if has_hint {
-		hint := trimmed(type_hint).to_lower()
+		hint := trimmed(type_hint).to_lower_ascii()
 		if hint in ['bool', 'boolean'] { return 'boolean' }
 		if hint in ['nonetype', 'null', 'nil', 'none', 'undefined', 'void'] { return 'comment' }
 		if hint in ['str', 'string', 'char', '&str', 'string_view', 'std::string'] {
@@ -167,17 +167,27 @@ pub fn (list &VariableList) render_variable_value(entry &ListEntry, color &Varia
 			kind:     'h_flex'
 			styles:   ['min_w_0']
 			children: [
-				Ui{ kind: 'label', label: '=  ', color: theme.muted, styles: [
-					'single_line',
-					'Small',
-					'flex_shrink_0',
-				] },
-				Ui{ kind: 'label', label: value.clone(), color: color.value or { theme.muted }, styles: [
-					'single_line',
-					'truncate',
-					'Small',
-					'flex_1',
-				] },
+				Ui{
+					kind:   'label'
+					label:  '=  '
+					color:  theme.muted
+					styles: [
+						'single_line',
+						'Small',
+						'flex_shrink_0',
+					]
+				},
+				Ui{
+					kind:   'label'
+					label:  value.clone()
+					color:  color.value or { theme.muted }
+					styles: [
+						'single_line',
+						'truncate',
+						'Small',
+						'flex_1',
+					]
+				},
 			]
 		}]
 		element.tooltip = value
@@ -208,11 +218,15 @@ pub fn (list &VariableList) render_watcher(entry &ListEntry, state EntryState, c
 		kind:     'h_flex'
 		styles:   ['gap_1', 'text_ui_sm', 'w_full']
 		children: [
-			Ui{ kind: 'label', label: center_truncate_string(&watcher.expression, if width < 0 {
-				0
-			} else {
-				width
-			}), color: colors.name },
+			Ui{
+				kind:  'label'
+				label: center_truncate_string(&watcher.expression, if width < 0 {
+					0
+				} else {
+					width
+				})
+				color: colors.name
+			},
 			list.render_variable_value(entry, &colors, watcher.value.clone(), caps, theme),
 		]
 	}, Ui{
@@ -256,11 +270,16 @@ pub fn (list &VariableList) render_scope(entry &ListEntry, state EntryState, the
 			toggle:      state.is_expanded
 			styles:      ['selectable:false', 'always_show_disclosure_icon']
 			clicks:      [Click{ kind: .toggle, target: list.identity.downgrade(), path: entry.path.clone(), disabled: list.is_disabled }]
-			children:    [Ui{ kind: 'div', label: scope.name.clone(), color: if list.is_disabled {
-				?Color(theme.disabled)
-			} else {
-				none
-			}, styles: ['text_ui', 'w_full', 'truncate'] }]
+			children:    [Ui{
+				kind:   'div'
+				label:  scope.name.clone()
+				color:  if list.is_disabled {
+					?Color(theme.disabled)
+				} else {
+					none
+				}
+				styles: ['text_ui', 'w_full', 'truncate']
+			}]
 		}]
 	}
 }
@@ -319,19 +338,30 @@ pub fn (list &VariableList) render_entries(start int, end int, caps Capabilities
 
 pub fn (list &VariableList) render(mut host Host, theme &Theme, cx &UiContext) Ui {
 	caps := host.capabilities(&list.session)
-	mut children := [Ui{ kind: 'uniform_list', id: 'variable-list', width_index: list.max_width_index, styles: [
-		'track_scroll',
-		'sizing:Auto',
-		'horizontal:Unconstrained',
-		'gap_1_5',
-		'size_full',
-		'flex_grow_1',
-	], children: list.render_entries(0, list.entries.len, caps, theme, cx) }]
+	mut children := [Ui{
+		kind:        'uniform_list'
+		id:          'variable-list'
+		width_index: list.max_width_index
+		styles:      [
+			'track_scroll',
+			'sizing:Auto',
+			'horizontal:Unconstrained',
+			'gap_1_5',
+			'size_full',
+			'flex_grow_1',
+		]
+		children:    list.render_entries(0, list.entries.len, caps, theme, cx)
+	}]
 	if list.open_context_menu.len > 0 {
-		children << Ui{ kind: 'deferred_anchored', position: list.open_context_menu[0].position, retained: [list.open_context_menu[0].menu.clone()], styles: [
-			'TopLeft',
-			'priority:1',
-		] }
+		children << Ui{
+			kind:     'deferred_anchored'
+			position: list.open_context_menu[0].position
+			retained: [list.open_context_menu[0].menu.clone()]
+			styles:   [
+				'TopLeft',
+				'priority:1',
+			]
+		}
 	}
 	// .vertical_scrollbar_for(&self.list_handle, window, cx)
 	return Ui{
