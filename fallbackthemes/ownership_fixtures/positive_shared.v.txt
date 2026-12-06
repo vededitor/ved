@@ -1,0 +1,10 @@
+module main
+import fallbackthemes
+import sync.arc
+fn main() {
+	theme := fallbackthemes.zed_default_dark()
+	shared := theme.styles.syntax.clone()
+	assert arc.ptr_eq(&shared, &theme.styles.syntax)
+	assert shared.get().highlights.len == 43
+	assert theme.name == 'One Dark'
+}

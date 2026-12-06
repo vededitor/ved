@@ -1,0 +1,12 @@
+module main
+import languagerunnable
+fn main() {
+	capture := languagerunnable.RunnableMatchCapture{kind: .named, capture_name: 'suite'.to_owned()}
+	name := capture.name() or { panic('missing') }
+	assert *name == 'suite'
+	assert !capture.is_run()
+	buffer := languagerunnable.BufferSnapshot{text: 'text'.to_owned()}
+	mut iterator := languagerunnable.runnable_ranges(&buffer, languagerunnable.Range{0, 4})
+	assert iterator.next() == none
+	assert buffer.text == 'text'
+}

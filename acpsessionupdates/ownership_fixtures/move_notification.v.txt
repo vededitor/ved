@@ -1,0 +1,9 @@
+module main
+import acpsessionupdates
+fn main() {
+    mut pending := acpsessionupdates.PendingSessionUpdates{}
+    pending.begin(acpsessionupdates.RequestId{integer: 1})
+    notification := acpsessionupdates.InboundSessionNotification{session_id: 'session'.to_owned()}
+    _ = pending.stage(notification, 1)
+    println(notification.session_id) // expected: use of moved value
+}

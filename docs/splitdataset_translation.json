@@ -1,0 +1,227 @@
+{
+  "module": "splitdataset",
+  "rank": 573,
+  "source_path": "crates/edit_prediction_cli/src/split_dataset.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "d1cf602f1f47cea1c6c8873337891884c0315eaa",
+  "production_ranges": [
+    [
+      1,
+      366
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "parse_split_spec",
+      "rust_owner": "free",
+      "source_line": 122,
+      "file": "splitdataset/split.v",
+      "symbols": [
+        "parse_split_spec"
+      ]
+    },
+    {
+      "rust": "read_lines_from_input",
+      "rust_owner": "free",
+      "source_line": 151,
+      "file": "splitdataset/split.v",
+      "symbols": [
+        "read_lines_from_input"
+      ]
+    },
+    {
+      "rust": "compute_split_counts",
+      "rust_owner": "free",
+      "source_line": 169,
+      "file": "splitdataset/split.v",
+      "symbols": [
+        "compute_split_counts"
+      ]
+    },
+    {
+      "rust": "write_lines_to_file",
+      "rust_owner": "free",
+      "source_line": 201,
+      "file": "splitdataset/split.v",
+      "symbols": [
+        "write_lines_to_file"
+      ]
+    },
+    {
+      "rust": "run_split",
+      "rust_owner": "free",
+      "source_line": 225,
+      "file": "splitdataset/split.v",
+      "symbols": [
+        "run_split"
+      ]
+    },
+    {
+      "rust": "group_lines",
+      "rust_owner": "free",
+      "source_line": 322,
+      "file": "splitdataset/split.v",
+      "symbols": [
+        "group_lines"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! `ep split` implementation."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! This command splits a JSONL dataset into multiple files based on size specifications,"
+    },
+    {
+      "source_line": 4,
+      "text": "//! with optional stratification by a JSON field."
+    },
+    {
+      "source_line": 5,
+      "text": "//!"
+    },
+    {
+      "source_line": 6,
+      "text": "//! # Usage"
+    },
+    {
+      "source_line": 7,
+      "text": "//!"
+    },
+    {
+      "source_line": 8,
+      "text": "//! ```text"
+    },
+    {
+      "source_line": 9,
+      "text": "//! ep split [--stratify=<field>] [input.jsonl] <out1>=<size1> <out2>=<size2> ..."
+    },
+    {
+      "source_line": 10,
+      "text": "//! ```"
+    },
+    {
+      "source_line": 11,
+      "text": "//!"
+    },
+    {
+      "source_line": 12,
+      "text": "//! If `input.jsonl` is not provided or is `-`, reads from stdin."
+    },
+    {
+      "source_line": 13,
+      "text": "//!"
+    },
+    {
+      "source_line": 14,
+      "text": "//! # Size specifications"
+    },
+    {
+      "source_line": 15,
+      "text": "//!"
+    },
+    {
+      "source_line": 16,
+      "text": "//! - `80%` - percentage of total examples (lines)"
+    },
+    {
+      "source_line": 17,
+      "text": "//! - `100` - approximate absolute count of examples (lines)"
+    },
+    {
+      "source_line": 18,
+      "text": "//! - `rest` - all remaining items (only one split can use this)"
+    },
+    {
+      "source_line": 19,
+      "text": "//!"
+    },
+    {
+      "source_line": 20,
+      "text": "//! # Stratification"
+    },
+    {
+      "source_line": 21,
+      "text": "//!"
+    },
+    {
+      "source_line": 22,
+      "text": "//! The `--stratify` flag controls how examples are grouped before splitting:"
+    },
+    {
+      "source_line": 23,
+      "text": "//!"
+    },
+    {
+      "source_line": 24,
+      "text": "//! - `cursor-path` (default): group by the `cursor_path` JSON field"
+    },
+    {
+      "source_line": 25,
+      "text": "//! - `project`: group by the first component of the `cursor_path` JSON field"
+    },
+    {
+      "source_line": 26,
+      "text": "//! - `repo`: group by the `repository_url` JSON field"
+    },
+    {
+      "source_line": 27,
+      "text": "//! - `none`: no grouping, split individual examples"
+    },
+    {
+      "source_line": 28,
+      "text": "//!"
+    },
+    {
+      "source_line": 29,
+      "text": "//! When stratifying, the split ensures each output file contains examples from"
+    },
+    {
+      "source_line": 30,
+      "text": "//! non-overlapping groups. Size specifications always apply to the number of"
+    },
+    {
+      "source_line": 31,
+      "text": "//! examples (lines), with whole groups assigned greedily to meet the target."
+    },
+    {
+      "source_line": 32,
+      "text": "//! Examples missing the stratification field are treated as individual groups."
+    },
+    {
+      "source_line": 44,
+      "text": "/// `ep split` CLI args."
+    },
+    {
+      "source_line": 88,
+      "text": "/// Random seed for reproducibility"
+    },
+    {
+      "source_line": 92,
+      "text": "/// Stratification field for splitting the dataset"
+    },
+    {
+      "source_line": 322,
+      "text": "/// Groups lines by the specified stratification field."
+    },
+    {
+      "source_line": 323,
+      "text": "///"
+    },
+    {
+      "source_line": 324,
+      "text": "/// When `stratify` is `None`, each line becomes its own group."
+    },
+    {
+      "source_line": 325,
+      "text": "/// When a line is missing the stratification field, it is also placed in its own group."
+    }
+  ]
+}

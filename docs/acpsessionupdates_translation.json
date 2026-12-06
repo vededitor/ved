@@ -1,0 +1,146 @@
+{
+  "module": "acpsessionupdates",
+  "rank": 690,
+  "source_path": "crates/agent_servers/src/acp/session_updates.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "0c3f09ce8523d1615f701337141ba2137e6d0a38",
+  "source_license": "Apache-2.0",
+  "production_ranges": [
+    [
+      1,
+      393
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "begin",
+      "rust_owner": "impl PendingSessionUpdates",
+      "source_line": 38,
+      "file": "acpsessionupdates/session_updates.v",
+      "symbols": [
+        "begin"
+      ]
+    },
+    {
+      "rust": "stage",
+      "rust_owner": "impl PendingSessionUpdates",
+      "source_line": 52,
+      "file": "acpsessionupdates/session_updates.v",
+      "symbols": [
+        "stage"
+      ]
+    },
+    {
+      "rust": "take",
+      "rust_owner": "impl PendingSessionUpdates",
+      "source_line": 80,
+      "file": "acpsessionupdates/session_updates.v",
+      "symbols": [
+        "take"
+      ]
+    },
+    {
+      "rust": "finish",
+      "rust_owner": "impl PendingSessionUpdates",
+      "source_line": 117,
+      "file": "acpsessionupdates/session_updates.v",
+      "symbols": [
+        "finish"
+      ]
+    },
+    {
+      "rust": "discard_session",
+      "rust_owner": "impl PendingSessionUpdates",
+      "source_line": 122,
+      "file": "acpsessionupdates/session_updates.v",
+      "symbols": [
+        "discard_session"
+      ]
+    },
+    {
+      "rust": "clear",
+      "rust_owner": "impl PendingSessionUpdates",
+      "source_line": 128,
+      "file": "acpsessionupdates/session_updates.v",
+      "symbols": [
+        "clear"
+      ]
+    },
+    {
+      "rust": "prune",
+      "rust_owner": "impl PendingSessionUpdates",
+      "source_line": 134,
+      "file": "acpsessionupdates/session_updates.v",
+      "symbols": [
+        "prune"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<DecodedTerminalNotification> for InboundSessionNotification",
+      "source_line": 197,
+      "file": "acpsessionupdates/session_updates.v",
+      "symbols": [
+        "from_terminal"
+      ]
+    },
+    {
+      "rust": "try_from",
+      "rust_owner": "impl TryFrom<acp_v2::UpdateSessionNotification> for InboundSessionNotification",
+      "source_line": 209,
+      "file": "acpsessionupdates/session_updates.v",
+      "symbols": [
+        "try_from"
+      ]
+    },
+    {
+      "rust": "apply",
+      "rust_owner": "impl InboundSessionNotification",
+      "source_line": 299,
+      "file": "acpsessionupdates/session_updates.v",
+      "symbols": [
+        "apply"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 94,
+      "text": "// Session IDs correlate concurrent creations. The wire carries no request ID"
+    },
+    {
+      "source_line": 95,
+      "text": "// on these notifications, so provisional ID reuse by the agent remains ambiguous."
+    },
+    {
+      "source_line": 96,
+      "text": "// The new session's subagents, and theirs, are announced before their own traffic,"
+    },
+    {
+      "source_line": 97,
+      "text": "// so walking in order also collects that traffic, in the order it arrived."
+    },
+    {
+      "source_line": 191,
+      "text": "/// Creates or patches a subagent session, so the connection applies it rather than"
+    },
+    {
+      "source_line": 192,
+      "text": "/// the parent thread."
+    },
+    {
+      "source_line": 251,
+      "text": "// Zed can't render an unknown plan type, but it still replaces the plan with"
+    },
+    {
+      "source_line": 252,
+      "text": "// that ID."
+    },
+    {
+      "source_line": 309,
+      "text": "// Delivery metadata must not patch retained payload fields."
+    }
+  ],
+  "comment_archive": "acpsessionupdates/source_comments.v",
+  "status": "implemented_pending_validation"
+}

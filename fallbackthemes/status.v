@@ -1,0 +1,94 @@
+module fallbackthemes
+import defaultcolors
+
+pub struct StatusColors {
+pub:
+	conflict defaultcolors.Hsla
+	conflict_background defaultcolors.Hsla
+	conflict_border defaultcolors.Hsla
+	created defaultcolors.Hsla
+	created_background defaultcolors.Hsla
+	created_border defaultcolors.Hsla
+	deleted defaultcolors.Hsla
+	deleted_background defaultcolors.Hsla
+	deleted_border defaultcolors.Hsla
+	error defaultcolors.Hsla
+	error_background defaultcolors.Hsla
+	error_border defaultcolors.Hsla
+	hidden defaultcolors.Hsla
+	hidden_background defaultcolors.Hsla
+	hidden_border defaultcolors.Hsla
+	hint defaultcolors.Hsla
+	hint_background defaultcolors.Hsla
+	hint_border defaultcolors.Hsla
+	ignored defaultcolors.Hsla
+	ignored_background defaultcolors.Hsla
+	ignored_border defaultcolors.Hsla
+	info defaultcolors.Hsla
+	info_background defaultcolors.Hsla
+	info_border defaultcolors.Hsla
+	modified defaultcolors.Hsla
+	modified_background defaultcolors.Hsla
+	modified_border defaultcolors.Hsla
+	predictive defaultcolors.Hsla
+	predictive_background defaultcolors.Hsla
+	predictive_border defaultcolors.Hsla
+	renamed defaultcolors.Hsla
+	renamed_background defaultcolors.Hsla
+	renamed_border defaultcolors.Hsla
+	success defaultcolors.Hsla
+	success_background defaultcolors.Hsla
+	success_border defaultcolors.Hsla
+	unreachable defaultcolors.Hsla
+	unreachable_background defaultcolors.Hsla
+	unreachable_border defaultcolors.Hsla
+	warning defaultcolors.Hsla
+	warning_background defaultcolors.Hsla
+	warning_border defaultcolors.Hsla
+}
+
+pub struct StatusColorsRefinement {
+pub mut:
+	conflict ?defaultcolors.Hsla
+	conflict_background ?defaultcolors.Hsla
+	conflict_border ?defaultcolors.Hsla
+	created ?defaultcolors.Hsla
+	created_background ?defaultcolors.Hsla
+	created_border ?defaultcolors.Hsla
+	deleted ?defaultcolors.Hsla
+	deleted_background ?defaultcolors.Hsla
+	deleted_border ?defaultcolors.Hsla
+	error ?defaultcolors.Hsla
+	error_background ?defaultcolors.Hsla
+	error_border ?defaultcolors.Hsla
+	hidden ?defaultcolors.Hsla
+	hidden_background ?defaultcolors.Hsla
+	hidden_border ?defaultcolors.Hsla
+	hint ?defaultcolors.Hsla
+	hint_background ?defaultcolors.Hsla
+	hint_border ?defaultcolors.Hsla
+	ignored ?defaultcolors.Hsla
+	ignored_background ?defaultcolors.Hsla
+	ignored_border ?defaultcolors.Hsla
+	info ?defaultcolors.Hsla
+	info_background ?defaultcolors.Hsla
+	info_border ?defaultcolors.Hsla
+	modified ?defaultcolors.Hsla
+	modified_background ?defaultcolors.Hsla
+	modified_border ?defaultcolors.Hsla
+	predictive ?defaultcolors.Hsla
+	predictive_background ?defaultcolors.Hsla
+	predictive_border ?defaultcolors.Hsla
+	renamed ?defaultcolors.Hsla
+	renamed_background ?defaultcolors.Hsla
+	renamed_border ?defaultcolors.Hsla
+	success ?defaultcolors.Hsla
+	success_background ?defaultcolors.Hsla
+	success_border ?defaultcolors.Hsla
+	unreachable ?defaultcolors.Hsla
+	unreachable_background ?defaultcolors.Hsla
+	unreachable_border ?defaultcolors.Hsla
+	warning ?defaultcolors.Hsla
+	warning_background ?defaultcolors.Hsla
+	warning_border ?defaultcolors.Hsla
+}

@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 325230c",
+    "launcher_version": "V 0.5.3 325230c",
+    "revision": "325230cf47b32d3c5f76c079227d0c9e88d5dbc5",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "325230c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d",
+    "ownership_executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch8.py": "74105ea07f048445d7e57304ba5723ebcfab7e42f47fa4e61bd8b1ca083da24d",
+    "scripts/audit_top800_after400_batch8.py": "1d0b2d1051a32888930b39cf6606c04122ce4aa6421f0399d177a189f7300d65",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/languagerunnable_translation.json": "06f4390aab73fa6a79b27d689ffb29625a209e75a4f6f0846942f575ac08c856"
+  },
+  "source_audit": {
+    "rank": 540,
+    "module": "languagerunnable",
+    "source_path": "crates/language/src/runnable.rs",
+    "source_blob": "ff030227f3e80952d1145fd20e3c9af758022d58",
+    "production_functions": 10,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 540,
+    "module": "languagerunnable",
+    "source_path": "crates/language/src/runnable.rs",
+    "source_blob": "ff030227f3e80952d1145fd20e3c9af758022d58",
+    "production_functions": 10,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "languagerunnable/runnable_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "languagerunnable/ownership_fixtures/moved_language.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch8/languagerunnable/languagerunnable_moved_language.v:10:10: error: use of moved value: `language`; move occurs because `language` has type `arc.Arc[languagerunnable.Language]`, which does not implement `Copy`; value moved into function `languagerunnable.runnable_range_from_captures`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "languagerunnable/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "languagerunnable/ownership_fixtures/moved_language.v.txt": "451f5eeca723d26d2cdb440aba8f5e2381dfab7b346db7147e66d14823c31e86",
+    "languagerunnable/ownership_fixtures/positive_borrow.v.txt": "5901ce65a7bd32dbd5e17133da982328e92d295ba5dda1d54b4106d7119a88c8",
+    "languagerunnable/runnable.v": "fd0d20dfc5a2e1717760e3811379034ac297e7085dcae11a22a5c5861b87d699",
+    "languagerunnable/runnable_test.v": "3cd8872f6d75c054b38d48b4843ec8745d25e3e7f3125e06d23d34e62269ad57",
+    "languagerunnable/source_comments.v": "92b84c14c5792f0bbb98e5817bba4209211fe7a1b65a09ccf0d05ef4f3bf612c"
+  }
+}

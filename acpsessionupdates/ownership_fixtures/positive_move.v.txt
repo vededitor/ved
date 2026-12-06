@@ -1,0 +1,12 @@
+module main
+import acpsessionupdates
+fn main() {
+    mut pending := acpsessionupdates.PendingSessionUpdates{}
+    pending.begin(acpsessionupdates.RequestId{integer: 1})
+    notification := acpsessionupdates.InboundSessionNotification{session_id: 'session'.to_owned()}
+    assert pending.stage(notification, 1) == none
+    id := acpsessionupdates.RequestId{integer: 1}
+    session_id := 'session'
+    values := pending.take(&id, &session_id) or { panic(err) }
+    assert values.len == 1 && values[0].session_id == 'session'
+}

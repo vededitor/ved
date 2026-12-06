@@ -1,0 +1,9 @@
+# Runnable capture resolution
+
+All ten production functions/declarations are mapped. The port implements capture sorting with reversed end bounds, grouped-item transitions, shared captures, cursor/overlap filtering, provider resolution, local extra overrides, query-property tags, full-range union and the last-run capture rule. A multi-tag pattern yields one runnable. Source comments are retained in `source_comments.v`.
+
+Tree-sitter, BufferSnapshot and language context-provider APIs are sibling boundaries. The typed snapshot carries the query matches/configurations produced by that external query for the requested offset range, rather than fabricating parser results. Query captures carry byte ranges, query properties carry optional values, and the supplied resolver callback implements language-specific semantics. The local `RunnableResolver.resolve` wrapper calls that callback; no local capture algorithm is a placeholder. In an integrated editor, populate `syntax_matches` from the tree-sitter query for the same `offset_range` passed to `runnable_ranges`.
+
+`RunnableRanges['a]` is a lazy iterator with an explicit lifetime borrowing the snapshot; snapshot heap promotion keeps its stable address while ownership checking still constrains the borrow. Capture names return `?&'a string`. Returned runnable metadata owns its strings, maps and arrays. Language identities use actual `sync.arc.Arc[Language]`; sharing clones the Arc, and explicit data copies correspond to Rust cloning tags/shared extras. Consuming helper calls move their Arc argument. The provider callback is owned by the shared Language record.
+
+Tests cover unsorted/unknown captures, grouped selection and exclusive cursor end, shared-name overrides, absent providers/configs, multiple tags, final run selection, lazy flattening and real Arc pointer identity/counts. Imported ownership probes verify Arc moves and lifetime-backed capture/iterator borrows.

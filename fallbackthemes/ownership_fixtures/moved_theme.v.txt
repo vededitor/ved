@@ -1,0 +1,8 @@
+module main
+import fallbackthemes
+fn consume(value fallbackthemes.Theme) int { return value.name.len }
+fn main() {
+	theme := fallbackthemes.zed_default_dark()
+	assert consume(theme) == 8
+	println(theme.name) // expected: use of moved value: `theme.name`
+}

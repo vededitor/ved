@@ -1,0 +1,7 @@
+# Fallback themes
+
+Rank 648 translates all four production functions in `theme/src/fallback_themes.rs`, with every source color assignment, all 43 syntax entries, the seven-color accent order, and the original comments. Background defaults preserve explicit values, derive only the six source status backgrounds, and replace an opaque local-player selection alpha with 0.25 while retaining an already translucent alpha.
+
+The existing `defaultcolors` module supplies actual palette values, GPUI color scalar operations, system colors and the complete `ThemeColors` record. The port retains its owned color scales and copies scalar palette colors before their temporary owners leave scope. The small `PlayerColors::dark` dependency uses the source's eight-player palette order and steps. Theme, family, status/refinement and highlight records are typed compatibility shapes for the missing sibling theme APIs. Fields of external refinement/highlight types that this source never reads or sets are not implemented here; no native theme registry or renderer is claimed.
+
+Accent arrays and syntax entries use actual `sync.arc.Arc` ownership. Families own theme arrays, identifiers and color scales. Inspection borrows owners; color scalars remain copyable. Tests check family contents and representative source colors, alpha behavior, shared syntax identity/counts, and Weak expiration after the theme drops. Imported fixtures reject reuse of a consumed theme and accept an explicit shared-owner clone.

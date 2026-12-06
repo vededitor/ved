@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 325230c",
+    "launcher_version": "V 0.5.3 325230c",
+    "revision": "325230cf47b32d3c5f76c079227d0c9e88d5dbc5",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "325230c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d",
+    "ownership_executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch8.py": "74105ea07f048445d7e57304ba5723ebcfab7e42f47fa4e61bd8b1ca083da24d",
+    "scripts/audit_top800_after400_batch8.py": "1d0b2d1051a32888930b39cf6606c04122ce4aa6421f0399d177a189f7300d65",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/fallbackthemes_translation.json": "a6be2c664d046432803cf5f521114967d90a366b514327e5a195d0a230e2faca"
+  },
+  "source_audit": {
+    "rank": 648,
+    "module": "fallbackthemes",
+    "source_path": "crates/theme/src/fallback_themes.rs",
+    "source_blob": "c22a3e13ef7dd19778cad7c58d449d74831b181c",
+    "production_functions": 4,
+    "production_comment_tokens": 10,
+    "passed": true
+  },
+  "module": {
+    "rank": 648,
+    "module": "fallbackthemes",
+    "source_path": "crates/theme/src/fallback_themes.rs",
+    "source_blob": "c22a3e13ef7dd19778cad7c58d449d74831b181c",
+    "production_functions": 4,
+    "production_comment_tokens": 10,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "fallbackthemes/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "fallbackthemes/ownership_fixtures/moved_theme.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch8/fallbackthemes/fallbackthemes_moved_theme.v:7:10: error: use of moved value: `theme.name`; move occurs because `theme.name` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "defaultcolors": {
+        "defaultcolors/adapters.v": "36036e6c8f2db49c0e44b18e7e541ce13cf59d5982d54b2d8f5a5fbe6193999d",
+        "defaultcolors/behavior_test.v": "ce668c88575e0f1daf6f582b272569cac024f0d09027491d27558c3aafde775f",
+        "defaultcolors/conversion.v": "e056ff43e674a3848204554478a9b9463f34fceb5b744213cc08c90add1251f8",
+        "defaultcolors/defaults.v": "3b69bfe06496a89c2829b53bf7e197d18894cacb9b98a77ecd7e750fa47cdbc7",
+        "defaultcolors/palettes.v": "5fcdde9953eced9e9b930bfa72f21017cf1c9894b82e3006cb05213279645ec8",
+        "defaultcolors/types.v": "00977a86019ebbba1a322b908f612170d721aa808a7d199be73e82325dece499"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "fallbackthemes/ownership_fixtures/positive_shared.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "fallbackthemes/behavior_test.v": "8663636208ceb0113034e01c7f9d5a976ea79f9b0e531bae2ec04ab712cf6be5",
+    "fallbackthemes/fallback.v": "b3391005131b4b3b98634c17a82e960c8372e5efcf78ae927daaaebb9cd92625",
+    "fallbackthemes/ownership_fixtures/moved_theme.v.txt": "f5633e275f6eee14cc8799fa889196b0df206394bf522e0204c51fa52c4cf9fe",
+    "fallbackthemes/ownership_fixtures/positive_shared.v.txt": "5eb327f441211d2ca58d84f51c811581017dfae630835373d0ee656d38cb6a5d",
+    "fallbackthemes/status.v": "97506d4226c33c31b4b592e7db63699fc0bbef811e5907b7c96b1192a59112bf",
+    "fallbackthemes/types.v": "0d41e4d9427a1507e8f026e5a4a7897967e9b58ef2539abfb8fcd19d5b2e9603"
+  }
+}

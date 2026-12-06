@@ -1,0 +1,9 @@
+module main
+import splitdataset
+fn consume(value splitdataset.SplitSpec) int { return value.path.len }
+fn main() {
+	text := 'train=80%'
+	value := splitdataset.parse_split_spec(&text) or { panic(err) }
+	assert consume(value) == 5
+	println(value.path) // expected: use of moved value: `value.path`
+}

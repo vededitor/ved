@@ -1,0 +1,11 @@
+module main
+import languagerunnable
+import sync.arc
+fn main() {
+	buffer := languagerunnable.BufferSnapshot{text: 'text'}
+	captures := []languagerunnable.QueryCapture{}
+	config := languagerunnable.RunnableConfig{}
+	language := arc.new(languagerunnable.Language{name: 'Test'.to_owned()})
+	_ := languagerunnable.runnable_range_from_captures(&buffer, &captures, &config, 0, language)
+	println(language.strong_count()) // expected: use of moved value
+}

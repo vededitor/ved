@@ -1,0 +1,12 @@
+module main
+import splitdataset
+fn main() {
+	text := 'train=80%'
+	value := splitdataset.parse_split_spec(&text) or { panic(err) }
+	items := [value]
+	assert splitdataset.compute_split_counts(&items, 10) or { panic(err) } == [8]
+	assert items[0].path == 'train'
+	lines := ['a'.to_owned(), 'b'.to_owned()]
+	groups := splitdataset.group_lines(&lines, .none)
+	assert lines == ['a', 'b'] && groups.len == 2
+}
