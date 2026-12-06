@@ -1,0 +1,11 @@
+module main
+import debuggervariablelist as variables
+fn consume(path variables.EntryPath) { assert path.indices.get().names == ['Locals', 'counter'] }
+fn main() {
+	path := variables.for_scope('Locals'.to_owned()).with_child('Locals'.to_owned()).with_child('counter'.to_owned())
+	consume(path.clone())
+	assert path.indices.get().names == ['Locals', 'counter']
+	entry := variables.DapEntry{ kind: .variable, variable: variables.Variable{ name: 'counter'.to_owned() } }
+	borrowed := entry.as_variable() or { panic('variant') }
+	assert borrowed.name == 'counter'
+}

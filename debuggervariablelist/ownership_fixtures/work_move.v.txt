@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import debuggervariablelist as variables
+fn consume(work variables.Work) { assert !work.done }
+fn main() {
+	work := variables.Work{ fallback: 'owned fallback'.to_owned() }
+	consume(work)
+	assert !work.done
+}

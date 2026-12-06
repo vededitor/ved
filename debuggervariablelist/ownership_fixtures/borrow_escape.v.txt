@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import debuggervariablelist as variables
+fn escape() &variables.Variable {
+	entry := variables.DapEntry{ kind: .variable, variable: variables.Variable{ name: 'owned'.to_owned() } }
+	return entry.as_variable() or { panic('variant') }
+}
+fn main() { println(escape().name) }

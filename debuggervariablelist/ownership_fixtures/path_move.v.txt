@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import debuggervariablelist as variables
+fn consume(path variables.EntryPath) { assert path.leaf_name.len == 1 }
+fn main() {
+	path := variables.for_scope('Locals'.to_owned())
+	consume(path)
+	assert path.key().len > 0
+}
