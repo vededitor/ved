@@ -16,79 +16,89 @@
       "file": "vimsurround/pairs.v",
       "symbols": [
         "new"
-      ]
+      ],
+      "rust_owner": "impl SurroundPair"
     },
     {
       "source_line": 26,
       "rust": "to_bracket_pair",
       "file": "vimsurround/pairs.v",
       "symbols": [
-        "to_bracket_pair"
-      ]
+        "SurroundPair.to_bracket_pair"
+      ],
+      "rust_owner": "impl SurroundPair"
     },
     {
       "source_line": 36,
       "rust": "to_object",
       "file": "vimsurround/pairs.v",
       "symbols": [
-        "to_object"
-      ]
+        "SurroundPair.to_object"
+      ],
+      "rust_owner": "impl SurroundPair"
     },
     {
       "source_line": 86,
       "rust": "add_surrounds",
       "file": "vimsurround/surrounds.v",
       "symbols": [
-        "add_surrounds"
-      ]
+        "Vim.add_surrounds"
+      ],
+      "rust_owner": "impl Vim"
     },
     {
       "source_line": 181,
       "rust": "delete_surrounds",
       "file": "vimsurround/surrounds.v",
       "symbols": [
-        "delete_surrounds"
-      ]
+        "Vim.delete_surrounds"
+      ],
+      "rust_owner": "impl Vim"
     },
     {
       "source_line": 278,
       "rust": "change_surrounds",
       "file": "vimsurround/surrounds.v",
       "symbols": [
-        "change_surrounds"
-      ]
+        "Vim.change_surrounds"
+      ],
+      "rust_owner": "impl Vim"
     },
     {
       "source_line": 403,
       "rust": "prepare_and_move_to_valid_bracket_pair",
       "file": "vimsurround/surrounds.v",
       "symbols": [
-        "prepare_and_move_to_valid_bracket_pair"
-      ]
+        "Vim.prepare_and_move_to_valid_bracket_pair"
+      ],
+      "rust_owner": "impl Vim"
     },
     {
       "source_line": 471,
       "rust": "object_to_bracket_pair",
       "file": "vimsurround/surrounds.v",
       "symbols": [
-        "object_to_bracket_pair"
-      ]
+        "Vim.object_to_bracket_pair"
+      ],
+      "rust_owner": "impl Vim"
     },
     {
       "source_line": 488,
       "rust": "any_pair",
       "file": "vimsurround/surrounds.v",
       "symbols": [
-        "any_pair"
-      ]
+        "Vim.any_pair"
+      ],
+      "rust_owner": "impl Vim"
     },
     {
       "source_line": 552,
       "rust": "mini_pair",
       "file": "vimsurround/surrounds.v",
       "symbols": [
-        "mini_pair"
-      ]
+        "Vim.mini_pair"
+      ],
+      "rust_owner": "impl Vim"
     },
     {
       "source_line": 573,
@@ -96,7 +106,8 @@
       "file": "vimsurround/pairs.v",
       "symbols": [
         "object_to_surround_pair"
-      ]
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 588,
@@ -104,7 +115,8 @@
       "file": "vimsurround/pairs.v",
       "symbols": [
         "surround_alias"
-      ]
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 598,
@@ -112,7 +124,8 @@
       "file": "vimsurround/pairs.v",
       "symbols": [
         "literal_surround_pair"
-      ]
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 607,
@@ -120,7 +133,8 @@
       "file": "vimsurround/pairs.v",
       "symbols": [
         "surround_pair_for_char_vim"
-      ]
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 621,
@@ -128,7 +142,8 @@
       "file": "vimsurround/pairs.v",
       "symbols": [
         "bracket_pair_for_str_vim"
-      ]
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 637,
@@ -136,7 +151,8 @@
       "file": "vimsurround/pairs.v",
       "symbols": [
         "surround_pair_for_char_helix"
-      ]
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 645,
@@ -144,298 +160,387 @@
       "file": "vimsurround/pairs.v",
       "symbols": [
         "bracket_pair_for_str_helix"
-      ]
+      ],
+      "rust_owner": "free"
     }
   ],
   "comments": [
     {
       "source_line": 13,
-      "text": "/// A char-based surround pair definition."
+      "text": "/// A char-based surround pair definition.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 14,
-      "text": "/// Single source of truth for all supported surround pairs."
+      "text": "/// Single source of truth for all supported surround pairs.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 51,
-      "text": "/// All supported surround pairs - single source of truth."
+      "text": "/// All supported surround pairs - single source of truth.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 63,
-      "text": "/// Bracket-only pairs for AnyBrackets matching."
+      "text": "/// Bracket-only pairs for AnyBrackets matching.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 71,
-      "text": "/// Quote-only pairs for AnyQuotes matching."
+      "text": "/// Quote-only pairs for AnyQuotes matching.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 124,
-      "text": "// The Motion::CurrentLine operation will contain the newline of the current line and leading/trailing whitespace"
+      "text": "// The Motion::CurrentLine operation will contain the newline of the current line and leading/trailing whitespace",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 189,
-      "text": "// only legitimate surrounds can be removed"
+      "text": "// only legitimate surrounds can be removed",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 214,
-      "text": "// If the current parenthesis object is single-line,"
+      "text": "// If the current parenthesis object is single-line,",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 215,
-      "text": "// then we need to filter whether it is the current line or not"
+      "text": "// then we need to filter whether it is the current line or not",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 224,
-      "text": "// This is a bit cumbersome, and it is written to deal with some special cases, as shown below"
+      "text": "// This is a bit cumbersome, and it is written to deal with some special cases, as shown below",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 225,
-      "text": "// hello«ˇ  \"hello in a word\"  »again."
+      "text": "// hello«ˇ  \"hello in a word\"  »again.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 226,
-      "text": "// Sometimes the expand_selection will not be matched at both ends, and there will be extra spaces"
+      "text": "// Sometimes the expand_selection will not be matched at both ends, and there will be extra spaces",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 227,
-      "text": "// In order to be able to accurately match and replace in this case, some cumbersome methods are used"
+      "text": "// In order to be able to accurately match and replace in this case, some cumbersome methods are used",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 295,
-      "text": "// A single space should be added if the new surround is a"
+      "text": "// A single space should be added if the new surround is a",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 296,
-      "text": "// bracket and not a quote (pair.start != pair.end) and if"
+      "text": "// bracket and not a quote (pair.start != pair.end) and if",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 297,
-      "text": "// the bracket used is the opening bracket."
+      "text": "// the bracket used is the opening bracket.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 301,
-      "text": "// Space should be preserved if either the surrounding"
+      "text": "// Space should be preserved if either the surrounding",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 302,
-      "text": "// characters being updated are quotes"
+      "text": "// characters being updated are quotes",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 303,
-      "text": "// (will_replace_pair.start == will_replace_pair.end) or if"
+      "text": "// (will_replace_pair.start == will_replace_pair.end) or if",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 304,
-      "text": "// the bracket used in the command is not an opening"
+      "text": "// the bracket used in the command is not an opening",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 305,
-      "text": "// bracket."
+      "text": "// bracket.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 312,
-      "text": "// Collect (open_offset, close_offset) pairs to replace from the"
+      "text": "// Collect (open_offset, close_offset) pairs to replace from the",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 313,
-      "text": "// pre-computed anchors stored during check_and_move_to_valid_bracket_pair."
+      "text": "// pre-computed anchors stored during check_and_move_to_valid_bracket_pair.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 333,
-      "text": "// skip the bracket itself"
+      "text": "// skip the bracket itself",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 391,
-      "text": "/// **Only intended for use by the `cs` (change surrounds) operator.**"
+      "text": "/// **Only intended for use by the `cs` (change surrounds) operator.**",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 392,
-      "text": "///"
+      "text": "///",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 393,
-      "text": "/// For each cursor, checks whether it is surrounded by a valid bracket pair for the given"
+      "text": "/// For each cursor, checks whether it is surrounded by a valid bracket pair for the given",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 394,
-      "text": "/// object. Moves each cursor to the opening bracket of its found pair, and returns a"
+      "text": "/// object. Moves each cursor to the opening bracket of its found pair, and returns a",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 395,
-      "text": "/// `Vec<Option<(Anchor, Anchor)>>` with one entry per selection containing the pre-computed"
+      "text": "/// `Vec<Option<(Anchor, Anchor)>>` with one entry per selection containing the pre-computed",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 396,
-      "text": "/// open and close bracket positions."
+      "text": "/// open and close bracket positions.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 397,
-      "text": "///"
+      "text": "///",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 398,
-      "text": "/// Storing these anchors avoids re-running the bracket search from the moved cursor position,"
+      "text": "/// Storing these anchors avoids re-running the bracket search from the moved cursor position,",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 399,
-      "text": "/// which can misidentify the opening bracket for symmetric quote characters when the same"
+      "text": "/// which can misidentify the opening bracket for symmetric quote characters when the same",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 400,
-      "text": "/// character appears earlier on the line (e.g. `I'm 'good'`)."
+      "text": "/// character appears earlier on the line (e.g. `I'm 'good'`).",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 401,
-      "text": "///"
+      "text": "///",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 402,
-      "text": "/// Returns an empty `Vec` if no valid pair was found for any cursor."
+      "text": "/// Returns an empty `Vec` if no valid pair was found for any cursor.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 493,
-      "text": "// If we're dealing with `AnyBrackets`, which can map to multiple bracket"
+      "text": "// If we're dealing with `AnyBrackets`, which can map to multiple bracket",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 494,
-      "text": "// pairs, we'll need to first determine which `BracketPair` to target."
+      "text": "// pairs, we'll need to first determine which `BracketPair` to target.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 495,
-      "text": "// As such, we keep track of the smallest range size, so that in cases"
+      "text": "// As such, we keep track of the smallest range size, so that in cases",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 496,
-      "text": "// like `({ name: \"John\" })` if the cursor is inside the curly brackets,"
+      "text": "// like `({ name: \"John\" })` if the cursor is inside the curly brackets,",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 497,
-      "text": "// we target the curly brackets instead of the parentheses."
+      "text": "// we target the curly brackets instead of the parentheses.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 504,
-      "text": "// Even if there's multiple cursors, we'll simply rely on the first one"
+      "text": "// Even if there's multiple cursors, we'll simply rely on the first one",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 505,
-      "text": "// to understand what bracket pair to map to. I believe we could, if"
+      "text": "// to understand what bracket pair to map to. I believe we could, if",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 506,
-      "text": "// worth it, go one step above and have a `BracketPair` per selection, so"
+      "text": "// worth it, go one step above and have a `BracketPair` per selection, so",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 507,
-      "text": "// that `AnyBracket` could work in situations where the transformation"
+      "text": "// that `AnyBracket` could work in situations where the transformation",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 508,
-      "text": "// below could be done."
+      "text": "// below could be done.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 509,
-      "text": "//"
+      "text": "//",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 510,
-      "text": "// ```"
+      "text": "// ```",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 511,
-      "text": "// (< name:ˇ'Zed' >)"
+      "text": "// (< name:ˇ'Zed' >)",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 512,
-      "text": "// <[ name:ˇ'DeltaDB' ]>"
+      "text": "// <[ name:ˇ'DeltaDB' ]>",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 513,
-      "text": "// ```"
+      "text": "// ```",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 514,
-      "text": "//"
+      "text": "//",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 515,
-      "text": "// After using `csb{`:"
+      "text": "// After using `csb{`:",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 516,
-      "text": "//"
+      "text": "//",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 517,
-      "text": "// ```"
+      "text": "// ```",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 518,
-      "text": "// (ˇ{ name:'Zed' })"
+      "text": "// (ˇ{ name:'Zed' })",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 519,
-      "text": "// <ˇ{ name:'DeltaDB' }>"
+      "text": "// <ˇ{ name:'DeltaDB' }>",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 520,
-      "text": "// ```"
+      "text": "// ```",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 557,
-      "text": "// For now, only primary selection is used to select the bracket/quote pair. It might be weird"
+      "text": "// For now, only primary selection is used to select the bracket/quote pair. It might be weird",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 558,
-      "text": "// if multi-select resulted in different quote kinds being replaced for different selections."
+      "text": "// if multi-select resulted in different quote kinds being replaced for different selections.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 559,
-      "text": "// any_pair uses the same logic, so this should be consistent across {Any,Mini}{Quotes,Brackets}"
+      "text": "// any_pair uses the same logic, so this should be consistent across {Any,Mini}{Quotes,Brackets}",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 572,
-      "text": "/// Convert an Object to its corresponding SurroundPair."
+      "text": "/// Convert an Object to its corresponding SurroundPair.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 605,
-      "text": "/// Resolve a character (including Vim aliases) to its surround pair."
+      "text": "/// Resolve a character (including Vim aliases) to its surround pair.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 606,
-      "text": "/// Returns None for 'm' (match nearest) or unknown chars."
+      "text": "/// Returns None for 'm' (match nearest) or unknown chars.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 619,
-      "text": "/// Get a BracketPair for the given string, with fallback for unknown chars."
+      "text": "/// Get a BracketPair for the given string, with fallback for unknown chars.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 620,
-      "text": "/// For vim surround operations that accept any character as a surround."
+      "text": "/// For vim surround operations that accept any character as a surround.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 635,
-      "text": "/// Resolve a character to its surround pair using Helix semantics (no Vim aliases)."
+      "text": "/// Resolve a character to its surround pair using Helix semantics (no Vim aliases).",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 636,
-      "text": "/// Returns None only for 'm' (match nearest). Unknown chars map to symmetric pairs."
+      "text": "/// Returns None only for 'm' (match nearest). Unknown chars map to symmetric pairs.",
+      "file": "vimsurround/source_comments.v"
     },
     {
       "source_line": 644,
-      "text": "/// Get a BracketPair for the given string in Helix mode (literal, symmetric fallback)."
+      "text": "/// Get a BracketPair for the given string in Helix mode (literal, symmetric fallback).",
+      "file": "vimsurround/source_comments.v"
     }
   ],
   "license": "GPL-3.0-or-later",
   "license_source": "crates/vim/Cargo.toml",
-  "ownership": "The three surround operations consume Arc[string] inputs; add also owns its SurroundsType payload, including any native Motion Arc. Vim retains a Weak editor. Each synchronous editor update upgrades it for the operation and releases the temporary Arc. Layout and display snapshot leases have concrete Drop owners. Edits own their replacement strings and move to the native editor. Stable anchor and point data is copyable; bracket-pair strings are owned. Native hooks are stateless function pointers, with state stored in the correctly owned native resource.",
+  "ownership": "The three surround operations consume Arc[string] inputs; add also owns its SurroundsType payload, including any native Motion Arc. Vim retains a Weak editor. Each synchronous editor update upgrades it for the operation and releases the temporary Arc. Layout and display snapshot leases have concrete Drop owners. Edits own their replacement strings and move to the native editor. Stable anchor and point data is copyable; bracket-pair strings are owned. Native hooks are stateless function pointers, with state stored in the correctly owned native resource. DisplaySnapshot owns private backing text supplied through new_display_snapshot; borrowed_text exposes a named-lifetime borrow tied to its owning snapshot; the imported escaped-borrow fixture rejects returning it from a local snapshot.",
   "placeholders": "EditorServices, SnapshotServices and VimServices are typed missing sibling/native GPUI, editor, motion, object and Vim-state operations. They preserve entity update, transaction, selection adjustment, native stable-anchor, display coordinate, and motion/object lookup contracts. Every assigned surround algorithm, delimiter mapping, whitespace branch, search order, deduplication, cursor update and editing order is implemented in this module; missing services panic explicitly.",
   "compiler_adaptations": [
     "surround_alias borrows the input and returns an independent string for the identity branch rather than returning an escaping string view.",
     "Optional native function-pointer arguments explicitly use ?uint(none) to retain the declared option type through C generation.",
     "Explicit consuming drop_owned calls preserve native layout/snapshot/motion destruction where current inference omits cleanup; concrete Drop methods are marked used for ordinary builds and release their own storage."
   ],
-  "validation_status": "passed",
-  "validation": {
+  "module": "vimsurround",
+  "status": "completed",
+  "source_bytes": 62074,
+  "source_lines": 1854,
+  "production_functions": 17,
+  "production_comments": 69,
+  "production_lines": 658,
+  "native_lifetime_tests": [
+    "test_add_selection_spacing_alias_and_owned_input_release",
+    "test_add_visual_line_visual_block_and_missing_object_range",
+    "test_current_line_motion_trims_newline_and_retains_owned_motion",
+    "test_delete_filters_single_line_objects_and_removes_only_one_space",
+    "test_prepare_quote_anchors_survive_cursor_move_and_deduplicate_changes",
+    "test_change_space_preservation_trimming_and_no_crossing_in_empty_pair",
+    "test_any_pair_smallest_containing_primary_selection_and_stable_ties",
+    "test_mini_pair_uses_first_literal_character_and_prepare_retains_none_entries",
+    "test_same_offset_insert_order_and_expired_editor_branch",
+    "test_expired_editor_releases_owned_motion_capture_without_native_calls",
+    "test_missing_motion_range_releases_captures_layout_and_snapshot"
+  ],
+  "historical_validation": {
     "compiler_version": "V 0.5.2 5f62b50",
     "compiler_revision": "5f62b5079ebf2dea05773c4f9a606dced7345d60",
     "compiler_modified": false,
@@ -462,5 +567,12 @@
     "ownership_positive_fixtures": 1,
     "ownership_fixtures_passed": true,
     "source_and_comment_audit_passed": true
-  }
+  },
+  "validation": {
+    "behavior_groups": 12,
+    "negative_ownership_fixtures": 2,
+    "positive_ownership_fixtures": 1,
+    "required": "Complete source/comment audit, all production declarations, behavior groups and ownership controls in the current batch13 gate using the latest unmodified V compiler, normally and under ASAN/UBSAN."
+  },
+  "native_lifetime_evidence": "Native handle fixtures allocate memory payloads, read them while the corresponding owner is live, and free each payload exactly once. Success, failure, cancellation, weak expiry and nested ownership paths assert actual native release."
 }

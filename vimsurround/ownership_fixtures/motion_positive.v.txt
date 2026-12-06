@@ -17,4 +17,7 @@ fn main() {
 	assert pair.open == `(`
 	assert pair.to_bracket_pair().end == ')'
 	assert pair.close == `)`
+	snapshot := vimsurround.new_display_snapshot(0, 'owned snapshot'.to_owned(), vimsurround.SnapshotServices{})
+	assert *snapshot.borrowed_text() == 'owned snapshot'
+	drop_owned(snapshot)
 }

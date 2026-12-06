@@ -1,0 +1,13 @@
+// expect-error: cannot return a reference to local storage
+module main
+
+import vimsurround
+
+fn escaped_snapshot() &string {
+	snapshot := vimsurround.new_display_snapshot(0, 'snapshot-owned text'.to_owned(), vimsurround.SnapshotServices{})
+	return snapshot.borrowed_text()
+}
+
+fn main() {
+	println(*escaped_snapshot())
+}

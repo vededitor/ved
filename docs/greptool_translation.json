@@ -16,7 +16,8 @@
       "file": "greptool/grep_tool.v",
       "symbols": [
         "default_max_ancestor_lines"
-      ]
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 23,
@@ -24,15 +25,17 @@
       "file": "greptool/grep_tool.v",
       "symbols": [
         "default_context_lines"
-      ]
+      ],
+      "rust_owner": "free"
     },
     {
       "source_line": 84,
       "rust": "page",
       "file": "greptool/grep_tool.v",
       "symbols": [
-        "page"
-      ]
+        "Input.page"
+      ],
+      "rust_owner": "impl GrepToolInput"
     },
     {
       "source_line": 96,
@@ -40,7 +43,8 @@
       "file": "greptool/grep_tool.v",
       "symbols": [
         "new"
-      ]
+      ],
+      "rust_owner": "impl GrepTool"
     },
     {
       "source_line": 107,
@@ -48,15 +52,17 @@
       "file": "greptool/grep_tool.v",
       "symbols": [
         "kind"
-      ]
+      ],
+      "rust_owner": "impl AgentTool for GrepTool"
     },
     {
       "source_line": 111,
       "rust": "initial_title",
       "file": "greptool/grep_tool.v",
       "symbols": [
-        "initial_title"
-      ]
+        "GrepTool.initial_title"
+      ],
+      "rust_owner": "impl AgentTool for GrepTool"
     },
     {
       "source_line": 137,
@@ -64,7 +70,8 @@
       "file": "greptool/grep_tool.v",
       "symbols": [
         "run"
-      ]
+      ],
+      "rust_owner": "impl AgentTool for GrepTool"
     }
   ],
   "comments": [
@@ -284,8 +291,13 @@
       "license": "Apache-2.0"
     }
   ],
-  "validation_status": "passed",
-  "validation": {
+  "compiler_adaptations": [
+    "Native Arc owners have concrete Drop methods and explicit Arc.drop release points; search/result carriers destroy their dynamic payloads at the original Rust scopes.",
+    "The test SearchSource destructor uses markused so its dynamically dispatched Drop specialization remains reachable under ordinary compilation.",
+    "Nested copyable point fields are copied through borrowed accessor helpers. ContextRanges owns at most one mapped lookahead item, preserving Rust Peekable evaluation order and bounded context/symbol queries when pagination terminates.",
+    "Custom destructors explicitly free their uniquely owned drained array buffers and snapshot text; V custom Drop does not implicitly release all fields. These narrowly scoped frees occur only after the final borrow and dynamic payload destruction."
+  ],
+  "historical_validation": {
     "compiler_version": "V 0.5.2 5f62b50",
     "compiler_revision": "5f62b5079ebf2dea05773c4f9a606dced7345d60",
     "compiler_modified": false,
@@ -312,12 +324,23 @@
     "ownership_positive_fixtures": 1,
     "ownership_fixtures_passed": true,
     "source_and_comment_audit_passed": true,
-    "lazy_context_pagination_calls": true
+    "lazy_context_pagination_calls": true,
+    "status": "passed"
   },
-  "compiler_adaptations": [
-    "Native Arc owners have concrete Drop methods and explicit Arc.drop release points; search/result carriers destroy their dynamic payloads at the original Rust scopes.",
-    "The test SearchSource destructor uses markused so its dynamically dispatched Drop specialization remains reachable under ordinary compilation.",
-    "Nested copyable point fields are copied through borrowed accessor helpers. ContextRanges owns at most one mapped lookahead item, preserving Rust Peekable evaluation order and bounded context/symbol queries when pagination terminates.",
-    "Custom destructors explicitly free their uniquely owned drained array buffers and snapshot text; V custom Drop does not implicitly release all fields. These narrowly scoped frees occur only after the final borrow and dynamic payload destruction."
+  "status": "completed",
+  "native_lifetime_tests": [
+    "test_query_defaults_validation_and_exclusion_order",
+    "test_parse_wait_ancestor_cap_symbols_and_remaining_lines",
+    "test_pagination_stops_after_one_extra_match_and_drops_unread_buffers",
+    "test_same_buffer_pagination_maps_only_consumed_and_one_peeked_range",
+    "test_merged_context_peek_is_cached_and_pagination_drops_unread_ranges",
+    "test_user_cancellation_drops_task_captures_without_posting_partial_results",
+    "test_parse_error_and_invalid_query_release_owners",
+    "test_project_downgrade_and_input_transport_failure"
+  ],
+  "ownership_notes": [
+    "The owned input receiver and search producer retain concrete Arc payloads until their original Rust scopes finish. FD-backed payload tests prove native capture destruction and weak expiry on completion, pagination, cancellation and failures.",
+    "Buffer entities, native parse watches and immutable snapshots have explicit destruction boundaries. The source-local one-item lookahead preserves lazy context mapping and page-boundary ordering.",
+    "All production declarations and imported ownership controls are validated with the latest unmodified upstream compiler; historical validation below describes the previous port only."
   ]
 }

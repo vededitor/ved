@@ -1,0 +1,12 @@
+// expect-error: because it is borrowed
+module main
+import greptool
+
+fn consume(input greptool.Input) { assert input.regex.len > 0 }
+
+fn main() {
+	input := greptool.Input{ regex: 'pattern'.clone() }
+	view := &input
+	consume(input)
+	println(view.regex)
+}

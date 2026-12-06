@@ -4,6 +4,24 @@ module greptool
 
 import sync.arc
 
+#include <unistd.h>
+#include <fcntl.h>
+fn C.open(&char, int, ...) int
+fn C.close(int) int
+fn C.fcntl(int, int, ...) int
+
+struct NativeCapture implements Drop {
+	value int
+	fd int
+	payload string
+}
+
+@[markused]
+fn (mut capture NativeCapture) drop() {
+	assert C.close(capture.fd) == 0
+	unsafe { capture.payload.free() }
+}
+
 __global (
 	calls             []string
 	texts             map[u64]string
@@ -11,7 +29,8 @@ __global (
 	queued            []SearchResult
 	posted            []Content
 	posted_locations  []Location
-	capture_weaks     []arc.Weak[int]
+	capture_weaks     []arc.Weak[NativeCapture]
+	capture_fds       []int
 	parse_remaining   int
 	parse_failure     bool
 	fileless_id       u64
@@ -29,12 +48,13 @@ __global (
 struct FixtureInput implements Drop, InputSource {
 mut:
 	values  []Input
-	capture arc.Arc[int]
+	capture arc.Arc[NativeCapture]
 	fail    bool
 }
 
 fn (mut source FixtureInput) recv() !Input {
-	assert *source.capture.get() == 41
+	assert source.capture.get().value == 41
+	assert C.fcntl(source.capture.get().fd, 1) >= 0
 	if source.fail { return error('input channel closed') }
 	return source.values.pop()
 }
@@ -43,18 +63,19 @@ fn (mut source FixtureInput) drop() {
 	input_releases++
 	source.capture.drop()
 	for source.values.len > 0 { drop_owned(source.values.pop()) }
-	source.values.clear()
+	unsafe { source.values.free() }
 }
 
 struct FixtureSearch implements Drop, SearchSource {
 mut:
 	items   []SearchResult
-	capture arc.Arc[int]
+	capture arc.Arc[NativeCapture]
 }
 
 fn (mut source FixtureSearch) select_next(events &EventStream) !SearchResult {
 	assert events.id == 7
-	assert *source.capture.get() == 42
+	assert source.capture.get().value == 42
+	assert C.fcntl(source.capture.get().fd, 1) >= 0
 	calls << 'select'
 	if source.items.len == 0 { return EndOfStream{} }
 	return source.items.pop_left()
@@ -65,7 +86,7 @@ fn (mut source FixtureSearch) drop() {
 	search_releases++
 	source.capture.drop()
 	for source.items.len > 0 { drop_owned(source.items.pop()) }
-	source.items.clear()
+	unsafe { source.items.free() }
 }
 
 fn reset_fixture() {
@@ -78,6 +99,7 @@ fn reset_fixture() {
 	posted_locations = []Location{}
 	for capture_weaks.len > 0 { drop_owned(capture_weaks.pop()) }
 	capture_weaks.clear()
+	capture_fds = []int{}
 	parse_remaining = 0
 	parse_failure = false
 	fileless_id = 0
@@ -117,7 +139,7 @@ fn search_fixture(id u64, query SearchQuery) !SearchSource {
 	assert query.files_to_exclude.patterns == ['build/**', 'secret/**']
 	mut items := []SearchResult{}
 	for queued.len > 0 { items << queued.pop_left() }
-	capture := arc.new(42)
+	capture := capture_fixture(42)
 	capture_weaks << capture.downgrade()
 	return FixtureSearch{ items: items, capture: capture }
 }
@@ -221,9 +243,16 @@ fn hit_fixture(id u64) SearchResult {
 }
 
 fn input_fixture(input Input) InputSource {
-	capture := arc.new(41)
+	capture := capture_fixture(41)
 	capture_weaks << capture.downgrade()
 	return FixtureInput{ values: [input], capture: capture }
+}
+
+fn capture_fixture(value int) arc.Arc[NativeCapture] {
+	fd := C.open(c'/dev/null', 0)
+	assert fd >= 0
+	capture_fds << fd
+	return arc.new(NativeCapture{ value: value, fd: fd, payload: 'native callback payload'.clone() })
 }
 
 fn events_fixture() EventStream {
@@ -240,6 +269,7 @@ fn assert_captures_released() {
 	for weak in capture_weaks {
 		assert weak.upgrade() == none
 	}
+	for fd in capture_fds { assert C.fcntl(fd, 1) == -1 }
 }
 
 fn test_defaults_titles_and_unknown_scoping_fields() {
@@ -491,7 +521,7 @@ fn test_project_downgrade_and_input_transport_failure() {
 	assert posted.len == 1 && posted_locations.len == 0
 	assert_captures_released()
 	reset_fixture()
-	capture := arc.new(41)
+	capture := capture_fixture(41)
 	capture_weaks << capture.downgrade()
 	mut failed := false
 	run(arc.new(new(project_fixture())), FixtureInput{ capture: capture, fail: true }, events_fixture()) or {

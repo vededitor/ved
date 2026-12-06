@@ -209,10 +209,19 @@ pub:
 }
 
 pub struct DisplaySnapshot implements Owned, Drop {
+	text     string
 pub:
 	id       u64
-	text     string
 	services SnapshotServices
+}
+
+pub fn new_display_snapshot(id u64, text string, services SnapshotServices) DisplaySnapshot {
+	return DisplaySnapshot{ id: id, text: text, services: services }
+}
+
+// The native snapshot retains the backing text for this whole borrow.
+pub fn (snapshot &'a DisplaySnapshot) borrowed_text['a]() &'a string {
+	return &snapshot.text
 }
 
 @[markused]

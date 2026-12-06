@@ -1,0 +1,92 @@
+{
+  "module": "vimsurround",
+  "rank": 226,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "escaped_snapshot.v.txt",
+      "passed": true
+    },
+    {
+      "name": "motion_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "motion_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "pair_move.v.txt",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 17,
+    "comments": 69,
+    "source_blob": "e60500443ba38ef0698195e31ee83ae11d0d84bd"
+  },
+  "behavior_groups": 12,
+  "native_lifetime_tests": [
+    "test_add_selection_spacing_alias_and_owned_input_release",
+    "test_add_visual_line_visual_block_and_missing_object_range",
+    "test_current_line_motion_trims_newline_and_retains_owned_motion",
+    "test_delete_filters_single_line_objects_and_removes_only_one_space",
+    "test_prepare_quote_anchors_survive_cursor_move_and_deduplicate_changes",
+    "test_change_space_preservation_trimming_and_no_crossing_in_empty_pair",
+    "test_any_pair_smallest_containing_primary_selection_and_stable_ties",
+    "test_mini_pair_uses_first_literal_character_and_prepare_retains_none_entries",
+    "test_same_offset_insert_order_and_expired_editor_branch",
+    "test_expired_editor_releases_owned_motion_capture_without_native_calls",
+    "test_missing_motion_range_releases_captures_layout_and_snapshot"
+  ],
+  "sanitized_behavior_groups": 12,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 a35accb",
+  "compiler_revision": "a35accb759f533730a9bc88cec2f921c88437d80",
+  "files_sha256": {
+    "vimsurround/behavior_test.v": "dd4bbb0373c53131854f1b8cb7630d01c3b3359f4cdeaf35ba18626ed96c5b79",
+    "vimsurround/ownership_fixtures/escaped_snapshot.v.txt": "986621ed7dd3a616d29b342d49e1e94cd2fa1f4ecd077e7e785d40b6c4c3585b",
+    "vimsurround/ownership_fixtures/motion_positive.v.txt": "95c6011908df768f971b7080ac383f325b004c5efab239013008484afb80d34e",
+    "vimsurround/ownership_fixtures/pair_move.v.txt": "617e3f9031a17e4d0950ef2b1bf593f13c9fe36a839e1c43e234a3c585831465",
+    "vimsurround/pairs.v": "96ec64cedd5b4e8dbbc5637f13a3fb65f1a65b1ce2fea7315eb617949a51419d",
+    "vimsurround/source_comments.v": "d2ad8cdc7fbd24cad449fbf18163f06c14a107954d4fe292cf53265f1f0af810",
+    "vimsurround/surrounds.v": "dbf36ee6b1f9f02871d271b2eec3d199203ed4cfa47389564e33634ecf036555",
+    "vimsurround/types.v": "85664cfda214a02d6579078fd8623c92278937bb028d36b8c6ff75be8e547426"
+  },
+  "source_map_sha256": "078eb6854628d172e2b9e96b0bf5810684b7cf32bb6c8dca94d87c1d6ba2d228",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch13.py": "0a293afac631b90a0a14030b32cff5e19a6e300f59444e4dc1ad3d1514474a41",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "24b753bde506b3a90eb0c7003887b1b557cbeaba75d54296fd289c673ecc0e9e",
+  "compiler_source_unmodified": true
+}

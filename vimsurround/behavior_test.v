@@ -4,6 +4,9 @@ module vimsurround
 
 import sync.arc
 
+fn C.malloc(usize) voidptr
+fn C.free(voidptr)
+
 struct BufferText {
 mut:
 	text string
@@ -38,9 +41,42 @@ __global (
 	motion_releases   int
 	snapshot_releases int
 	layout_releases   int
+	native_payloads   map[u64]voidptr
 )
 
+fn allocate_native(kind u64, id u64) {
+	key := (kind << 56) | id
+	assert key !in native_payloads
+	unsafe {
+		mut payload := &u64(C.malloc(usize(2 * sizeof(u64))))
+		assert payload != nil
+		payload[0] = key
+		payload[1] = ~key
+		native_payloads[key] = voidptr(payload)
+	}
+}
+
+fn assert_native_alive(kind u64, id u64) {
+	key := (kind << 56) | id
+	raw := native_payloads[key] or { panic('native owner was already released: ${key}') }
+	unsafe {
+		payload := &u64(raw)
+		assert payload[0] == key && payload[1] == ~key
+	}
+}
+
+fn release_native(kind u64, id u64) {
+	key := (kind << 56) | id
+	assert_native_alive(kind, id)
+	raw := native_payloads[key] or { panic('missing native payload') }
+	native_payloads.delete(key)
+	unsafe { C.free(raw) }
+}
+
 fn reset_fixture(text string, selections []Selection) {
+	// An expired editor or a completed operation must release real native
+	// storage, including captured motions, layouts and snapshot allocations.
+	assert native_payloads.len == 0
 	buffer_state.text = text.clone()
 	selected = selections.clone()
 	object_ranges = map[u64]DisplayRange{}
@@ -158,13 +194,23 @@ fn mode_fixture(_ u64, mode Mode, preserve bool) {
 	events << 'mode:${mode}'
 }
 
-fn release_editor(_ u64) { editor_releases++ }
+fn release_editor(id u64) {
+	release_native(1, id)
+	editor_releases++
+}
 
-fn release_motion(_ u64) { motion_releases++ }
+fn release_motion(id u64) {
+	release_native(2, id)
+	motion_releases++
+}
 
-fn release_layout(_ u64) { layout_releases++ }
+fn release_layout(id u64) {
+	release_native(3, id)
+	layout_releases++
+}
 
 fn release_snapshot(id u64) {
+	release_native(4, id)
 	snapshot_releases++
 	snapshot_texts.delete(id)
 	snapshot_versions.delete(id)
@@ -172,12 +218,14 @@ fn release_snapshot(id u64) {
 
 fn layout_fixture(_ u64) LayoutDetails {
 	events << 'layout'
+	allocate_native(3, 77)
 	return LayoutDetails{ id: 77, release: release_layout }
 }
 
 fn snapshot_fixture(_ u64) DisplaySnapshot {
 	snapshot_serial++
 	id := snapshot_serial
+	allocate_native(4, id)
 	snapshot_texts[id] = buffer_state.text.clone()
 	snapshot_versions[id] = version
 	return DisplaySnapshot{
@@ -228,6 +276,8 @@ fn multiline_fixture(object Object) bool {
 
 fn motion_fixture(_ u64, motion &Motion, _ Selection, count ?uint, layout &LayoutDetails, forced ?ForcedMotion) ?DisplayRange {
 	assert motion.native.get().id == 33 && layout.id == 77
+	assert_native_alive(2, motion.native.get().id)
+	assert_native_alive(3, layout.id)
 	assert count == ?uint(3)
 	if force := forced {
 		assert force.id == 4
@@ -329,6 +379,7 @@ fn edit_fixture(_ u64, edits []Edit) {
 }
 
 fn editor_fixture() arc.Arc[Editor] {
+	allocate_native(1, 1)
 	return arc.new(Editor{
 		id:       1
 		services: EditorServices{
@@ -432,6 +483,7 @@ fn test_current_line_motion_trims_newline_and_retains_owned_motion() {
 	forced_value = ForcedMotion{ id: 4 }
 	mut editor := editor_fixture()
 	mut vim := vim_fixture(&editor, .normal)
+	allocate_native(2, 33)
 	motion_owner := arc.new(NativeMotion{ id: 33, release: release_motion })
 	weak := motion_owner.downgrade()
 	vim.add_surrounds(arc.new(')'.to_owned()), MotionTarget{ motion: Motion{ kind: .current_line, native: motion_owner } })
@@ -557,4 +609,40 @@ fn test_same_offset_insert_order_and_expired_editor_branch() {
 	assert weak.upgrade() == none && buffer_state.text == '()'
 	assert events == ['stop', 'count', 'forced', 'mode:normal']
 	assert vim.any_pair(&bracket_pairs) == none
+}
+
+fn test_expired_editor_releases_owned_motion_capture_without_native_calls() {
+	reset_fixture('word'.to_owned(), []Selection{})
+	mut editor := editor_fixture()
+	mut vim := vim_fixture(&editor, .normal)
+	editor.drop()
+	allocate_native(2, 33)
+	motion := arc.new(NativeMotion{ id: 33, release: release_motion })
+	weak_motion := motion.downgrade()
+	text := arc.new('('.to_owned())
+	weak_text := text.downgrade()
+	vim.add_surrounds(text, MotionTarget{ motion: Motion{ kind: .current_line, native: motion } })
+	assert weak_motion.upgrade() == none && weak_text.upgrade() == none
+	assert motion_releases == 1 && editor_releases == 1
+	assert layout_releases == 0 && snapshot_releases == 0
+	assert native_payloads.len == 0
+	assert events == ['stop', 'count', 'forced', 'mode:normal']
+}
+
+fn test_missing_motion_range_releases_captures_layout_and_snapshot() {
+	reset_fixture('word'.to_owned(), [Selection{ id: 1 }])
+	count_value = uint(3)
+	forced_value = ForcedMotion{ id: 4 }
+	mut editor := editor_fixture()
+	mut vim := vim_fixture(&editor, .normal)
+	allocate_native(2, 33)
+	motion := arc.new(NativeMotion{ id: 33, release: release_motion })
+	weak_motion := motion.downgrade()
+	vim.add_surrounds(arc.new(')'.to_owned()), MotionTarget{ motion: Motion{ kind: .current_line, native: motion } })
+	assert buffer_state.text == 'word' && last_edits.len == 0
+	assert weak_motion.upgrade() == none && motion_releases == 1
+	assert layout_releases == 1 && snapshot_releases == 1
+	assert editor.strong_count() == 1
+	editor.drop()
+	assert native_payloads.len == 0
 }

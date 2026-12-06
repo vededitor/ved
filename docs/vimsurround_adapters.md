@@ -8,6 +8,8 @@
 
 `Vim` retains a weak editor identity. An operation upgrades it while executing its synchronous editor update; an expired editor follows the source's unavailable-editor branch. `Editor`, `DisplaySnapshot`, `LayoutDetails`, and `NativeMotion` carry concrete destruction hooks. Integration code must invoke these operations on the UI executor that owns the native editor, preserving its exclusive entity-update contract.
 
+Construct snapshots with `new_display_snapshot(id, text, services)`, which consumes the owned text. The backing string is private; `borrowed_text['a]()` exposes a borrow tied to the snapshot's lifetime. Imported ownership controls verify that a caller can inspect the text while its snapshot lives and cannot return that borrow from a local snapshot.
+
 ## Typed native boundaries
 
 `VimServices` supplies the missing recording, count, forced-motion, and mode-change functions. `EditorServices` supplies transactions, clipping, snapshots, adjusted or ordinary display selections, edits, and offset/anchor selection updates. `SnapshotServices` supplies native display-coordinate conversions, persistent text-anchor conversions, object and motion ranges, whitespace movement, and surrounding-marker lookup. Their function pointers are stateless; captured state belongs to the associated native resource and its destruction hook. Missing operations fail explicitly.
@@ -28,4 +30,4 @@ Change uses only precomputed bracket anchors. It deduplicates equal resolved pai
 
 Preparation returns one optional anchor pair per selection when any pair matches, or an empty array when none matches. `AnyBrackets`, `AnyQuotes`, and mini objects use only the primary selection to select the delimiter type; nearest enclosing range selection preserves the allowed-pair order for ties. All literal, Vim-alias, Helix, unknown-character, Unicode, and empty-input fallback branches are implemented locally.
 
-Behavior regressions use a mutable native-adapter model that applies real text edits and transforms stable anchors. They verify resulting text, selection positions, transaction/event order, weak expiry, input/motion destruction, and snapshot/layout release. Separate ownership controls reject a moved owned bracket pair and accept borrowed input plus destruction of a consumed motion owner.
+Behavior regressions use a mutable native-adapter model that applies real text edits and transforms stable anchors. Editor, motion, layout and snapshot handles own actual native allocations; their release hooks validate and free those payloads exactly once. The tests verify resulting text, selection positions, transaction/event order, weak expiry, consumed motion destruction, missing-range cleanup, expired-editor capture cleanup and snapshot/layout release. Separate ownership controls reject a moved owned bracket pair and an escaped snapshot borrow, and accept borrowed input plus destruction of consumed motion and snapshot owners.
