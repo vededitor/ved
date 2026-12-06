@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Native editor integration over the ownership translation in textbuffer/.
+// This module is application glue, not another counted Rust source translation.
+module editorapp
+
+import textbuffer as tb
+
+// Positions exposed to the platform are zero-based Unicode scalar columns.
+// Document edits and selections always use UTF-8 byte offsets.
+pub struct Position implements Copy {
+pub:
+	row    int
+	column int
+}
+
+pub struct SelectionRange implements Copy {
+pub:
+	start int
+	end   int
+}
+
+struct SelectionState implements Copy {
+	cursor int
+	anchor int
+}
+
+struct SelectionHistory implements Copy {
+	before SelectionState
+	after  SelectionState
+}
+
+// The document uniquely owns the real translated text::Buffer. No renderer or
+// input adapter keeps a second mutable text string. Returned strings are owned
+// snapshots; callbacks must not retain borrowed pointers into this document.
+pub struct Document implements Owned {
+pub mut:
+	cursor           int
+	anchor           int
+	preferred_column int = -1
+	path             string
+	read_only        bool
+mut:
+	buffer            tb.Buffer
+	line_starts       []int
+	selection_history map[string]SelectionHistory
+	saved_text        string
+	disk_bytes        string
+	has_disk_snapshot bool
+	has_bom           bool
+}

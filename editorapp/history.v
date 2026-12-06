@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module editorapp
+
+import textbuffer as tb
+
+// Adapter for the selection-history part of Editor::{start_transaction_at,
+// end_transaction_at, undo, redo} in crates/editor/src/editor.rs, pinned at
+// 1ee5d079e0c70319134f3579db345be210b808bb. The translated textbuffer performs
+// the actual history operations. A scalar selection snapshot belongs to its
+// transaction, so UI selection restoration cannot drift from text history.
+fn (mut d Document) record_selection(id tb.Lamport, before SelectionState) {
+	key := id.key()
+	after := SelectionState{ cursor: d.cursor, anchor: d.anchor }
+	if previous := d.selection_history[key] {
+		// A grouped transaction retains its initial undo selection and the latest
+		// redo selection, exactly as an editor transaction group requires.
+		d.selection_history[key] = SelectionHistory{ before: previous.before, after: after }
+	} else {
+		d.selection_history[key] = SelectionHistory{ before: before, after: after }
+	}
+}
+
+pub fn (mut d Document) break_undo_group() {
+	d.buffer.finalize_last_transaction()
+}
+
+pub fn (mut d Document) undo() bool {
+	if d.read_only { return false }
+	d.break_undo_group()
+	transaction := d.buffer.undo() or { return false }
+	if selection := d.selection_history[transaction.id.key()] {
+		d.cursor = selection.before.cursor
+		d.anchor = selection.before.anchor
+	}
+	d.refresh_index()
+	return true
+}
+
+pub fn (mut d Document) redo() bool {
+	if d.read_only { return false }
+	transaction := d.buffer.redo() or { return false }
+	if selection := d.selection_history[transaction.id.key()] {
+		d.cursor = selection.after.cursor
+		d.anchor = selection.after.anchor
+	}
+	d.refresh_index()
+	d.break_undo_group()
+	return true
+}

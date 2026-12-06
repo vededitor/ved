@@ -1,0 +1,216 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// vtest vflags: -ownership -enable-globals
+module editorapp
+
+import os
+import time
+
+fn document_test_directory() string {
+	path := os.join_path(os.temp_dir(), 'zed-v-document-${os.getpid()}-${time.sys_mono_now()}')
+	os.mkdir(path) or { panic(err) }
+	return path
+}
+
+fn test_unicode_coordinates_and_vertical_selection() {
+	mut document := new_document('a\r\né🙂\r\nz') or { panic(err) }
+	assert document.text() == 'a\né🙂\nz'
+	assert document.line_count() == 3
+	assert document.line(1) == 'é🙂'
+	assert document.line_start(1) == 2
+	assert document.line_end(1) == 8
+	assert document.offset_at(1, 2) == 8
+	assert document.position(8) == Position{ row: 1, column: 2 }
+	assert document.clip_offset(5) == 4
+	document.set_cursor(8, false)
+	document.move_up(true)
+	assert document.cursor == 1
+	assert document.anchor == 8
+	document.move_down(true)
+	assert document.cursor == 8
+	document.move_down(false)
+	assert document.position(document.cursor) == Position{ row: 2, column: 1 }
+	document.move_home(false)
+	assert document.cursor == 9
+	document.move_left(false)
+	assert document.cursor == 8
+	document.move_left(false)
+	assert document.cursor == 4
+	document.delete_forward() or { panic(err) }
+	assert document.text() == 'a\né\nz'
+	assert document.undo()
+	assert document.text() == 'a\né🙂\nz'
+}
+
+fn test_edit_history_restores_selections_and_groups_typing() {
+	mut document := new_document('alpha βeta') or { panic(err) }
+	document.select_range(6, document.len())
+	document.insert('🙂') or { panic(err) }
+	assert document.text() == 'alpha 🙂'
+	assert document.cursor == 10 && document.anchor == 10
+	assert document.undo()
+	assert document.text() == 'alpha βeta'
+	assert document.selected_text() == 'βeta'
+	assert document.redo()
+	assert document.text() == 'alpha 🙂'
+	assert !document.has_selection()
+	document.break_undo_group()
+	document.buffer.set_group_interval(60_000_000_000)
+	document.insert('x') or { panic(err) }
+	document.insert('y') or { panic(err) }
+	assert document.undo()
+	assert document.text() == 'alpha 🙂'
+	assert document.cursor == 10
+	assert document.redo()
+	assert document.text() == 'alpha 🙂xy'
+	assert document.cursor == 12
+}
+
+fn test_invalid_input_and_noop_edits_leave_history_unchanged() {
+	mut document := new_document('é') or { panic(err) }
+	document.replace_range(1, 2, 'x') or {
+		assert err.msg().contains('UTF-8')
+		assert document.text() == 'é'
+	}
+	document.insert('\x00') or { assert err.msg().contains('NUL') }
+	assert document.text() == 'é'
+	assert !document.undo()
+	document.set_cursor(0, false)
+	document.backspace() or { panic(err) }
+	assert !document.undo()
+	document.set_cursor(document.len(), false)
+	document.delete_forward() or { panic(err) }
+	assert !document.undo()
+	invalid := [u8(0xff)].bytestr()
+	if _ := new_document(invalid) {
+		assert false, 'Malformed UTF-8 must be rejected.'
+	}
+	document.read_only = true
+	mut readonly_rejected := false
+	document.insert('x') or { readonly_rejected = true }
+	assert readonly_rejected, 'Read-only edit unexpectedly succeeded.'
+	assert document.text() == 'é'
+}
+
+fn test_literal_find_replace_wraps_and_is_one_undo_transaction() {
+	mut document := new_document('🙂 café café\ncafé') or { panic(err) }
+	query := 'café'.to_owned()
+	replacement := '茶'.to_owned()
+	assert document.find_next(&query, false)
+	assert document.selection_range() == SelectionRange{ start: 5, end: 10 }
+	assert document.find_next(&query, true)
+	assert document.position(document.anchor).row == 1
+	assert document.find_next(&query, false)
+	assert document.anchor == 5
+	empty := ''.to_owned()
+	assert !document.find_next(&empty, false)
+	assert document.replace_all(&query, &replacement) or { panic(err) } == 3
+	assert document.text() == '🙂 茶 茶\n茶'
+	assert document.undo()
+	assert document.text() == '🙂 café café\ncafé'
+	assert document.selected_text() == 'café'
+	assert document.redo()
+	assert document.text() == '🙂 茶 茶\n茶'
+	assert document.replace_all(&empty, &replacement) or { panic(err) } == 0
+	assert document.replace_next(&replacement, &query) or { panic(err) }
+	assert document.text().contains('café')
+}
+
+fn test_open_save_roundtrip_preserves_bom_line_endings_and_mode() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'example.txt')
+	os.write_file(path, '\xef\xbb\xbfПривет\r\n🙂\r\n') or { panic(err) }
+	os.chmod(path, 0o640) or { panic(err) }
+	mut document := open_document(path.clone()) or { panic(err) }
+	assert !document.is_dirty()
+	assert document.line_ending_label() == 'CRLF'
+	document.set_cursor(document.len(), false)
+	document.insert('tail\n') or { panic(err) }
+	assert document.is_dirty()
+	document.save() or { panic(err) }
+	assert !document.is_dirty()
+	assert os.read_file(path) or { panic(err) } == '\xef\xbb\xbfПривет\r\n🙂\r\ntail\r\n'
+	assert (os.stat(path) or { panic(err) }).mode & 0o777 == 0o640
+	assert document.undo()
+	assert document.is_dirty()
+	assert document.redo()
+	assert !document.is_dirty()
+	reopened := open_document(path.clone()) or { panic(err) }
+	assert reopened.text() == document.text()
+	assert !reopened.is_dirty()
+	assert (os.ls(directory) or { panic(err) }) == ['example.txt']
+}
+
+fn test_save_as_undo_and_failed_save_preserve_the_saved_baseline() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'created.txt')
+	mut document := new_untitled()
+	assert !document.is_dirty()
+	document.insert('hello') or { panic(err) }
+	document.save_as(path.clone()) or { panic(err) }
+	assert !document.is_dirty()
+	assert document.undo()
+	assert document.text() == ''
+	assert document.is_dirty()
+	assert document.redo()
+	assert !document.is_dirty()
+	document.insert('!') or { panic(err) }
+	bad_path := os.join_path(directory, 'missing', 'cannot-save.txt')
+	mut missing_rejected := false
+	document.save_as(bad_path) or { missing_rejected = true }
+	assert missing_rejected, 'Saving into a missing directory unexpectedly succeeded.'
+	assert document.path == path
+	assert document.is_dirty()
+	assert os.read_file(path) or { panic(err) } == 'hello'
+	assert (os.ls(directory) or { panic(err) }) == ['created.txt']
+}
+
+fn test_external_modification_and_readonly_errors_preserve_disk_bytes() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'external.txt')
+	os.write_file(path, 'original') or { panic(err) }
+	mut document := open_document(path.clone()) or { panic(err) }
+	document.insert('our ') or { panic(err) }
+	os.write_file(path, 'external change') or { panic(err) }
+	mut external_rejected := false
+	document.save() or { external_rejected = true }
+	assert external_rejected, 'External changes were overwritten.'
+	assert document.is_dirty()
+	assert os.read_file(path) or { panic(err) } == 'external change'
+	os.write_file(path, 'original') or { panic(err) }
+	os.chmod(path, 0o444) or { panic(err) }
+	mut readonly_rejected := false
+	document.save() or { readonly_rejected = true }
+	assert readonly_rejected, 'Read-only file was overwritten.'
+	assert os.read_file(path) or { panic(err) } == 'original'
+	assert document.is_dirty()
+}
+
+fn test_symlink_open_preserves_link_and_save_as_rejects_link_replacement() {
+	// Keep owning locals at function scope. The latest upstream ownership
+	// backend otherwise emits their cleanup inside a non-returning error
+	// handler nested in a compile-time block (see the save failure assertions).
+	$if windows {
+		return
+	}
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'real.txt')
+	link := os.join_path(directory, 'link.txt')
+	os.write_file(path, 'before') or { panic(err) }
+	os.symlink(path, link) or { panic(err) }
+	mut document := open_document(link.clone()) or { panic(err) }
+	document.select_all()
+	document.insert('after') or { panic(err) }
+	document.save() or { panic(err) }
+	assert os.is_link(link)
+	assert os.read_file(path) or { panic(err) } == 'after'
+	document.insert('!') or { panic(err) }
+	mut link_rejected := false
+	document.save_as(link.clone()) or { link_rejected = true }
+	assert link_rejected, 'A symlink was replaced.'
+	assert os.is_link(link)
+	assert document.is_dirty()
+}
