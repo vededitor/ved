@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import waylandwindow
+fn escape() &waylandwindow.NativeProxy {
+	owner := waylandwindow.shared(waylandwindow.NativeProxy{native:waylandwindow.NativeResource{},id:9,version:3})
+	return owner.get()
+}
+fn main() {println(escape().id)}

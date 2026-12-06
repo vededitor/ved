@@ -1,0 +1,20 @@
+module main
+import waylandwindow
+__global (released int)
+fn release_native(pointer voidptr) {released++;unsafe{free(pointer)}}
+fn main() {
+	pointer:=unsafe{malloc(8)}
+	mut owner:=waylandwindow.shared(waylandwindow.NativeProxy{native:waylandwindow.native_resource(pointer,release_native),id:9,version:3})
+	mut weak:=owner.downgrade()
+	mut retained:=owner.clone()
+	owner.drop()
+	assert retained.get().id==9 && released==0
+	retained.drop()
+	assert released==1 && weak.upgrade()==none
+	weak.drop()
+	mut cell:=waylandwindow.cell([1,2,3])
+	mut guard:=cell.read()
+	cell.drop()
+	assert *guard.get()==[1,2,3]
+	guard.drop()
+}

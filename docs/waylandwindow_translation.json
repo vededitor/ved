@@ -1,0 +1,1841 @@
+{
+  "rank": 119,
+  "module": "waylandwindow",
+  "source_path": "crates/gpui_linux/src/linux/wayland/window.rs",
+  "source_bytes": 92869,
+  "source_lines": 2627,
+  "source_blob": "df2476dfbc667e7e1676aff64c0cd6dd7a754b78",
+  "production_ranges": [
+    [
+      1,
+      720
+    ],
+    [
+      753,
+      2399
+    ],
+    [
+      2464,
+      2627
+    ]
+  ],
+  "production_lines": 2531,
+  "production_functions": 145,
+  "production_comments": 115,
+  "status": "completed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 79,
+      "rust": "window_handle",
+      "rust_owner": "impl rwh::HasWindowHandle for RawWindow",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "RawWindow.window_handle"
+      ]
+    },
+    {
+      "source_line": 86,
+      "rust": "display_handle",
+      "rust_owner": "impl rwh::HasDisplayHandle for RawWindow",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "RawWindow.display_handle"
+      ]
+    },
+    {
+      "source_line": 155,
+      "rust": "new",
+      "rust_owner": "impl WaylandSurfaceState",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "new_surface_state"
+      ]
+    },
+    {
+      "source_line": 327,
+      "rust": "build_popup_positioner",
+      "rust_owner": "free",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "build_popup_positioner"
+      ]
+    },
+    {
+      "source_line": 379,
+      "rust": "ack_configure",
+      "rust_owner": "impl WaylandSurfaceState",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "WaylandSurfaceState.ack_configure"
+      ]
+    },
+    {
+      "source_line": 393,
+      "rust": "decoration",
+      "rust_owner": "impl WaylandSurfaceState",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "WaylandSurfaceState.decoration"
+      ]
+    },
+    {
+      "source_line": 401,
+      "rust": "toplevel",
+      "rust_owner": "impl WaylandSurfaceState",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "WaylandSurfaceState.toplevel"
+      ]
+    },
+    {
+      "source_line": 409,
+      "rust": "xdg_surface",
+      "rust_owner": "impl WaylandSurfaceState",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "WaylandSurfaceState.xdg_surface"
+      ]
+    },
+    {
+      "source_line": 421,
+      "rust": "layer_surface",
+      "rust_owner": "impl WaylandSurfaceState",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "WaylandSurfaceState.layer_surface"
+      ]
+    },
+    {
+      "source_line": 431,
+      "rust": "set_geometry",
+      "rust_owner": "impl WaylandSurfaceState",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "WaylandSurfaceState.set_geometry"
+      ]
+    },
+    {
+      "source_line": 448,
+      "rust": "reposition_popup",
+      "rust_owner": "impl WaylandSurfaceState",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "WaylandSurfaceState.reposition_popup"
+      ]
+    },
+    {
+      "source_line": 471,
+      "rust": "set_exclusive_zone",
+      "rust_owner": "impl WaylandSurfaceState",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "WaylandSurfaceState.set_exclusive_zone"
+      ]
+    },
+    {
+      "source_line": 485,
+      "rust": "apply_exclusive_edge",
+      "rust_owner": "impl WaylandSurfaceState",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "apply_exclusive_edge"
+      ]
+    },
+    {
+      "source_line": 501,
+      "rust": "set_exclusive_edge",
+      "rust_owner": "impl WaylandSurfaceState",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "WaylandSurfaceState.set_exclusive_edge"
+      ]
+    },
+    {
+      "source_line": 514,
+      "rust": "destroy",
+      "rust_owner": "impl WaylandSurfaceState",
+      "file": "waylandwindow/surface.v",
+      "symbols": [
+        "WaylandSurfaceState.destroy"
+      ]
+    },
+    {
+      "source_line": 557,
+      "rust": "new",
+      "rust_owner": "impl WaylandWindowState",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "new_window_state"
+      ]
+    },
+    {
+      "source_line": 650,
+      "rust": "is_transparent",
+      "rust_owner": "impl WaylandWindowState",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowState.is_transparent"
+      ]
+    },
+    {
+      "source_line": 655,
+      "rust": "update_subpixel_layout",
+      "rust_owner": "impl WaylandWindowState",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowState.update_subpixel_layout"
+      ]
+    },
+    {
+      "source_line": 667,
+      "rust": "primary_output_scale",
+      "rust_owner": "impl WaylandWindowState",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowState.primary_output_scale"
+      ]
+    },
+    {
+      "source_line": 689,
+      "rust": "inset",
+      "rust_owner": "impl WaylandWindowState",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowState.inset"
+      ]
+    },
+    {
+      "source_line": 706,
+      "rust": "requires_presentation",
+      "rust_owner": "impl PresentationState",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "PresentationState.requires_presentation"
+      ]
+    },
+    {
+      "source_line": 713,
+      "rust": "failed",
+      "rust_owner": "impl PresentationState",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "PresentationState.failed"
+      ]
+    },
+    {
+      "source_line": 775,
+      "rust": "drop",
+      "rust_owner": "impl Drop for WaylandWindow",
+      "file": "waylandwindow/lifecycle.v",
+      "symbols": [
+        "WaylandWindow.drop"
+      ]
+    },
+    {
+      "source_line": 832,
+      "rust": "borrow",
+      "rust_owner": "impl WaylandWindow",
+      "file": "waylandwindow/lifecycle.v",
+      "symbols": [
+        "WaylandWindow.borrow"
+      ]
+    },
+    {
+      "source_line": 836,
+      "rust": "borrow_mut",
+      "rust_owner": "impl WaylandWindow",
+      "file": "waylandwindow/lifecycle.v",
+      "symbols": [
+        "WaylandWindow.borrow_mut"
+      ]
+    },
+    {
+      "source_line": 840,
+      "rust": "new",
+      "rust_owner": "impl WaylandWindow",
+      "file": "waylandwindow/lifecycle.v",
+      "symbols": [
+        "new_window"
+      ]
+    },
+    {
+      "source_line": 899,
+      "rust": "handle",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowStatePtr.handle"
+      ]
+    },
+    {
+      "source_line": 903,
+      "rust": "surface",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowStatePtr.surface"
+      ]
+    },
+    {
+      "source_line": 907,
+      "rust": "toplevel",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowStatePtr.toplevel"
+      ]
+    },
+    {
+      "source_line": 912,
+      "rust": "xdg_surface",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowStatePtr.xdg_surface"
+      ]
+    },
+    {
+      "source_line": 917,
+      "rust": "layer_surface",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowStatePtr.layer_surface"
+      ]
+    },
+    {
+      "source_line": 923,
+      "rust": "window_geometry",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowStatePtr.window_geometry"
+      ]
+    },
+    {
+      "source_line": 932,
+      "rust": "ptr_eq",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowStatePtr.ptr_eq"
+      ]
+    },
+    {
+      "source_line": 936,
+      "rust": "add_child",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowStatePtr.add_child"
+      ]
+    },
+    {
+      "source_line": 941,
+      "rust": "is_blocked",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowStatePtr.is_blocked"
+      ]
+    },
+    {
+      "source_line": 946,
+      "rust": "frame",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/frame.v",
+      "symbols": [
+        "WaylandWindowStatePtr.frame"
+      ]
+    },
+    {
+      "source_line": 973,
+      "rust": "complete_frame",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/frame.v",
+      "symbols": [
+        "WaylandWindowStatePtr.complete_frame"
+      ]
+    },
+    {
+      "source_line": 1017,
+      "rust": "frame_callback_fired",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/frame.v",
+      "symbols": [
+        "WaylandWindowStatePtr.frame_callback_fired"
+      ]
+    },
+    {
+      "source_line": 1026,
+      "rust": "scheduled_frame_fired",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/frame.v",
+      "symbols": [
+        "WaylandWindowStatePtr.scheduled_frame_fired"
+      ]
+    },
+    {
+      "source_line": 1039,
+      "rust": "retry_timer_fired",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/frame.v",
+      "symbols": [
+        "WaylandWindowStatePtr.retry_timer_fired"
+      ]
+    },
+    {
+      "source_line": 1048,
+      "rust": "is_configured",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/frame.v",
+      "symbols": [
+        "WaylandWindowStatePtr.is_configured"
+      ]
+    },
+    {
+      "source_line": 1052,
+      "rust": "schedule_frame",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/frame.v",
+      "symbols": [
+        "WaylandWindowStatePtr.schedule_frame"
+      ]
+    },
+    {
+      "source_line": 1067,
+      "rust": "request_redraw",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/frame.v",
+      "symbols": [
+        "WaylandWindowStatePtr.request_redraw"
+      ]
+    },
+    {
+      "source_line": 1072,
+      "rust": "update_ime_enabled",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/input.v",
+      "symbols": [
+        "WaylandWindowStatePtr.update_ime_enabled"
+      ]
+    },
+    {
+      "source_line": 1098,
+      "rust": "handle_xdg_surface_event",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/events.v",
+      "symbols": [
+        "WaylandWindowStatePtr.handle_xdg_surface_event"
+      ]
+    },
+    {
+      "source_line": 1198,
+      "rust": "handle_toplevel_decoration_event",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/events.v",
+      "symbols": [
+        "WaylandWindowStatePtr.handle_toplevel_decoration_event"
+      ]
+    },
+    {
+      "source_line": 1232,
+      "rust": "handle_fractional_scale_event",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/events.v",
+      "symbols": [
+        "WaylandWindowStatePtr.handle_fractional_scale_event"
+      ]
+    },
+    {
+      "source_line": 1239,
+      "rust": "handle_toplevel_event",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/events.v",
+      "symbols": [
+        "WaylandWindowStatePtr.handle_toplevel_event"
+      ]
+    },
+    {
+      "source_line": 1354,
+      "rust": "handle_layersurface_event",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/events.v",
+      "symbols": [
+        "WaylandWindowStatePtr.handle_layersurface_event"
+      ]
+    },
+    {
+      "source_line": 1392,
+      "rust": "handle_popup_event",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/events.v",
+      "symbols": [
+        "WaylandWindowStatePtr.handle_popup_event"
+      ]
+    },
+    {
+      "source_line": 1422,
+      "rust": "handle_surface_event",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/events.v",
+      "symbols": [
+        "WaylandWindowStatePtr.handle_surface_event"
+      ]
+    },
+    {
+      "source_line": 1493,
+      "rust": "handle_ime",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/input.v",
+      "symbols": [
+        "WaylandWindowStatePtr.handle_ime"
+      ]
+    },
+    {
+      "source_line": 1520,
+      "rust": "get_ime_area",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/input.v",
+      "symbols": [
+        "WaylandWindowStatePtr.get_ime_area"
+      ]
+    },
+    {
+      "source_line": 1531,
+      "rust": "set_size_and_scale",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/resize.v",
+      "symbols": [
+        "WaylandWindowStatePtr.set_size_and_scale"
+      ]
+    },
+    {
+      "source_line": 1565,
+      "rust": "notify_resize",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/resize.v",
+      "symbols": [
+        "WaylandWindowStatePtr.notify_resize"
+      ]
+    },
+    {
+      "source_line": 1577,
+      "rust": "resize",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/resize.v",
+      "symbols": [
+        "WaylandWindowStatePtr.resize"
+      ]
+    },
+    {
+      "source_line": 1581,
+      "rust": "rescale",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/resize.v",
+      "symbols": [
+        "WaylandWindowStatePtr.rescale"
+      ]
+    },
+    {
+      "source_line": 1585,
+      "rust": "close",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/input.v",
+      "symbols": [
+        "WaylandWindowStatePtr.close"
+      ]
+    },
+    {
+      "source_line": 1610,
+      "rust": "handle_input",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/input.v",
+      "symbols": [
+        "WaylandWindowStatePtr.handle_input"
+      ]
+    },
+    {
+      "source_line": 1635,
+      "rust": "set_focused",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/input.v",
+      "symbols": [
+        "WaylandWindowStatePtr.set_focused"
+      ]
+    },
+    {
+      "source_line": 1647,
+      "rust": "set_hovered",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/input.v",
+      "symbols": [
+        "WaylandWindowStatePtr.set_hovered"
+      ]
+    },
+    {
+      "source_line": 1655,
+      "rust": "report_display_changed",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/input.v",
+      "symbols": [
+        "WaylandWindowStatePtr.report_display_changed"
+      ]
+    },
+    {
+      "source_line": 1665,
+      "rust": "handle_output_changed",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/events.v",
+      "symbols": [
+        "WaylandWindowStatePtr.handle_output_changed"
+      ]
+    },
+    {
+      "source_line": 1678,
+      "rust": "report_visibility",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/input.v",
+      "symbols": [
+        "WaylandWindowStatePtr.report_visibility"
+      ]
+    },
+    {
+      "source_line": 1686,
+      "rust": "set_appearance",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/input.v",
+      "symbols": [
+        "WaylandWindowStatePtr.set_appearance"
+      ]
+    },
+    {
+      "source_line": 1696,
+      "rust": "set_button_layout",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/input.v",
+      "symbols": [
+        "WaylandWindowStatePtr.set_button_layout"
+      ]
+    },
+    {
+      "source_line": 1704,
+      "rust": "primary_output_scale",
+      "rust_owner": "impl WaylandWindowStatePtr",
+      "file": "waylandwindow/state.v",
+      "symbols": [
+        "WaylandWindowStatePtr.primary_output_scale"
+      ]
+    },
+    {
+      "source_line": 1709,
+      "rust": "extract_states",
+      "rust_owner": "free",
+      "file": "waylandwindow/geometry.v",
+      "symbols": [
+        "extract_states"
+      ]
+    },
+    {
+      "source_line": 1721,
+      "rust": "window_handle",
+      "rust_owner": "impl rwh::HasWindowHandle for WaylandWindow",
+      "file": "waylandwindow/lifecycle.v",
+      "symbols": [
+        "WaylandWindow.window_handle"
+      ]
+    },
+    {
+      "source_line": 1731,
+      "rust": "display_handle",
+      "rust_owner": "impl rwh::HasDisplayHandle for WaylandWindow",
+      "file": "waylandwindow/lifecycle.v",
+      "symbols": [
+        "WaylandWindow.display_handle"
+      ]
+    },
+    {
+      "source_line": 1748,
+      "rust": "bounds",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.bounds"
+      ]
+    },
+    {
+      "source_line": 1752,
+      "rust": "is_maximized",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.is_maximized"
+      ]
+    },
+    {
+      "source_line": 1756,
+      "rust": "window_bounds",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.window_bounds"
+      ]
+    },
+    {
+      "source_line": 1768,
+      "rust": "inner_window_bounds",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.inner_window_bounds"
+      ]
+    },
+    {
+      "source_line": 1781,
+      "rust": "content_size",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.content_size"
+      ]
+    },
+    {
+      "source_line": 1785,
+      "rust": "resize",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/resize.v",
+      "symbols": [
+        "WaylandWindow.resize"
+      ]
+    },
+    {
+      "source_line": 1834,
+      "rust": "scale_factor",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.scale_factor"
+      ]
+    },
+    {
+      "source_line": 1838,
+      "rust": "appearance",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.appearance"
+      ]
+    },
+    {
+      "source_line": 1842,
+      "rust": "display",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.display"
+      ]
+    },
+    {
+      "source_line": 1858,
+      "rust": "mouse_position",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.mouse_position"
+      ]
+    },
+    {
+      "source_line": 1867,
+      "rust": "modifiers",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.modifiers"
+      ]
+    },
+    {
+      "source_line": 1871,
+      "rust": "capslock",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.capslock"
+      ]
+    },
+    {
+      "source_line": 1875,
+      "rust": "set_input_handler",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.set_input_handler"
+      ]
+    },
+    {
+      "source_line": 1879,
+      "rust": "take_input_handler",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.take_input_handler"
+      ]
+    },
+    {
+      "source_line": 1883,
+      "rust": "prompt",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.prompt"
+      ]
+    },
+    {
+      "source_line": 1893,
+      "rust": "activate",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.activate"
+      ]
+    },
+    {
+      "source_line": 1915,
+      "rust": "request_attention",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.request_attention"
+      ]
+    },
+    {
+      "source_line": 1917,
+      "rust": "is_active",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.is_active"
+      ]
+    },
+    {
+      "source_line": 1921,
+      "rust": "visibility",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.visibility"
+      ]
+    },
+    {
+      "source_line": 1925,
+      "rust": "is_hovered",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.is_hovered"
+      ]
+    },
+    {
+      "source_line": 1929,
+      "rust": "set_title",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.set_title"
+      ]
+    },
+    {
+      "source_line": 1935,
+      "rust": "set_app_id",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.set_app_id"
+      ]
+    },
+    {
+      "source_line": 1943,
+      "rust": "set_background_appearance",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.set_background_appearance"
+      ]
+    },
+    {
+      "source_line": 1953,
+      "rust": "background_appearance",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.background_appearance"
+      ]
+    },
+    {
+      "source_line": 1957,
+      "rust": "is_subpixel_rendering_supported",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.is_subpixel_rendering_supported"
+      ]
+    },
+    {
+      "source_line": 1967,
+      "rust": "minimize",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.minimize"
+      ]
+    },
+    {
+      "source_line": 1973,
+      "rust": "zoom",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.zoom"
+      ]
+    },
+    {
+      "source_line": 1984,
+      "rust": "toggle_fullscreen",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.toggle_fullscreen"
+      ]
+    },
+    {
+      "source_line": 1995,
+      "rust": "is_fullscreen",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.is_fullscreen"
+      ]
+    },
+    {
+      "source_line": 1999,
+      "rust": "on_request_frame",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_request_frame"
+      ]
+    },
+    {
+      "source_line": 2003,
+      "rust": "on_input",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_input"
+      ]
+    },
+    {
+      "source_line": 2007,
+      "rust": "on_active_status_change",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_active_status_change"
+      ]
+    },
+    {
+      "source_line": 2011,
+      "rust": "on_visibility_change",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_visibility_change"
+      ]
+    },
+    {
+      "source_line": 2015,
+      "rust": "on_hover_status_change",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_hover_status_change"
+      ]
+    },
+    {
+      "source_line": 2019,
+      "rust": "on_resize",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_resize"
+      ]
+    },
+    {
+      "source_line": 2023,
+      "rust": "on_moved",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_moved"
+      ]
+    },
+    {
+      "source_line": 2027,
+      "rust": "on_display_changed",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_display_changed"
+      ]
+    },
+    {
+      "source_line": 2031,
+      "rust": "on_should_close",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_should_close"
+      ]
+    },
+    {
+      "source_line": 2035,
+      "rust": "on_close",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_close"
+      ]
+    },
+    {
+      "source_line": 2039,
+      "rust": "on_hit_test_window_control",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_hit_test_window_control"
+      ]
+    },
+    {
+      "source_line": 2042,
+      "rust": "on_appearance_changed",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_appearance_changed"
+      ]
+    },
+    {
+      "source_line": 2046,
+      "rust": "on_button_layout_changed",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/callback_dispatch.v",
+      "symbols": [
+        "WaylandWindow.on_button_layout_changed"
+      ]
+    },
+    {
+      "source_line": 2050,
+      "rust": "draw",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/frame.v",
+      "symbols": [
+        "WaylandWindow.draw"
+      ]
+    },
+    {
+      "source_line": 2098,
+      "rust": "schedule_frame",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/frame.v",
+      "symbols": [
+        "WaylandWindow.schedule_frame"
+      ]
+    },
+    {
+      "source_line": 2102,
+      "rust": "sprite_atlas",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.sprite_atlas"
+      ]
+    },
+    {
+      "source_line": 2111,
+      "rust": "show_window_menu",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.show_window_menu"
+      ]
+    },
+    {
+      "source_line": 2124,
+      "rust": "start_window_move",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.start_window_move"
+      ]
+    },
+    {
+      "source_line": 2132,
+      "rust": "can_start_external_drag",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.can_start_external_drag"
+      ]
+    },
+    {
+      "source_line": 2136,
+      "rust": "start_external_drag",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.start_external_drag"
+      ]
+    },
+    {
+      "source_line": 2141,
+      "rust": "start_window_resize",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.start_window_resize"
+      ]
+    },
+    {
+      "source_line": 2152,
+      "rust": "set_exclusive_zone",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.set_exclusive_zone"
+      ]
+    },
+    {
+      "source_line": 2164,
+      "rust": "set_exclusive_edge",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.set_exclusive_edge"
+      ]
+    },
+    {
+      "source_line": 2173,
+      "rust": "set_input_region",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.set_input_region"
+      ]
+    },
+    {
+      "source_line": 2205,
+      "rust": "window_decorations",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.window_decorations"
+      ]
+    },
+    {
+      "source_line": 2215,
+      "rust": "request_decorations",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.request_decorations"
+      ]
+    },
+    {
+      "source_line": 2236,
+      "rust": "window_controls",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.window_controls"
+      ]
+    },
+    {
+      "source_line": 2240,
+      "rust": "set_client_inset",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.set_client_inset"
+      ]
+    },
+    {
+      "source_line": 2249,
+      "rust": "set_client_corner_radii",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.set_client_corner_radii"
+      ]
+    },
+    {
+      "source_line": 2258,
+      "rust": "update_ime_position",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.update_ime_position"
+      ]
+    },
+    {
+      "source_line": 2266,
+      "rust": "gpu_specs",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.gpu_specs"
+      ]
+    },
+    {
+      "source_line": 2270,
+      "rust": "play_system_bell",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.play_system_bell"
+      ]
+    },
+    {
+      "source_line": 2282,
+      "rust": "a11y_init",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.a11y_init"
+      ]
+    },
+    {
+      "source_line": 2297,
+      "rust": "a11y_tree_update",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.a11y_tree_update"
+      ]
+    },
+    {
+      "source_line": 2304,
+      "rust": "a11y_update_window_bounds",
+      "rust_owner": "impl PlatformWindow for WaylandWindow",
+      "file": "waylandwindow/platform.v",
+      "symbols": [
+        "WaylandWindow.a11y_update_window_bounds"
+      ]
+    },
+    {
+      "source_line": 2314,
+      "rust": "request_initial_tree",
+      "rust_owner": "impl accesskit::ActivationHandler for TrivialActivationHandler",
+      "file": "waylandwindow/callbacks.v",
+      "symbols": [
+        "TrivialActivationHandler.request_initial_tree"
+      ]
+    },
+    {
+      "source_line": 2322,
+      "rust": "do_action",
+      "rust_owner": "impl accesskit::ActionHandler for TrivialActionHandler",
+      "file": "waylandwindow/callbacks.v",
+      "symbols": [
+        "TrivialActionHandler.do_action"
+      ]
+    },
+    {
+      "source_line": 2332,
+      "rust": "deactivate_accessibility",
+      "rust_owner": "impl accesskit::DeactivationHandler for TrivialDeactivationHandler",
+      "file": "waylandwindow/callbacks.v",
+      "symbols": [
+        "TrivialDeactivationHandler.deactivate_accessibility"
+      ]
+    },
+    {
+      "source_line": 2337,
+      "rust": "add_rounded_rect",
+      "rust_owner": "free",
+      "file": "waylandwindow/geometry.v",
+      "symbols": [
+        "add_rounded_rect"
+      ]
+    },
+    {
+      "source_line": 2465,
+      "rust": "update_window",
+      "rust_owner": "free",
+      "file": "waylandwindow/background.v",
+      "symbols": [
+        "update_window"
+      ]
+    },
+    {
+      "source_line": 2553,
+      "rust": "to_xdg",
+      "rust_owner": "pub(crate) trait WindowDecorationsExt",
+      "file": "waylandwindow/geometry.v",
+      "symbols": [
+        "decorations_to_xdg"
+      ]
+    },
+    {
+      "source_line": 2557,
+      "rust": "to_xdg",
+      "rust_owner": "impl WindowDecorationsExt for WindowDecorations",
+      "file": "waylandwindow/geometry.v",
+      "symbols": [
+        "WindowDecorations.to_xdg"
+      ]
+    },
+    {
+      "source_line": 2566,
+      "rust": "to_xdg",
+      "rust_owner": "pub(crate) trait ResizeEdgeWaylandExt",
+      "file": "waylandwindow/geometry.v",
+      "symbols": [
+        "resize_edge_to_xdg"
+      ]
+    },
+    {
+      "source_line": 2570,
+      "rust": "to_xdg",
+      "rust_owner": "impl ResizeEdgeWaylandExt for ResizeEdge",
+      "file": "waylandwindow/geometry.v",
+      "symbols": [
+        "ResizeEdge.to_xdg"
+      ]
+    },
+    {
+      "source_line": 2587,
+      "rust": "compute_outer_size",
+      "rust_owner": "free",
+      "file": "waylandwindow/geometry.v",
+      "symbols": [
+        "compute_outer_size"
+      ]
+    },
+    {
+      "source_line": 2610,
+      "rust": "inset_by_tiling",
+      "rust_owner": "free",
+      "file": "waylandwindow/geometry.v",
+      "symbols": [
+        "inset_by_tiling"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 72,
+      "text": "// Safety: The raw pointers in RawWindow point to Wayland surface/display"
+    },
+    {
+      "source_line": 73,
+      "text": "// which are valid for the window's lifetime. These are used only for"
+    },
+    {
+      "source_line": 74,
+      "text": "// passing to wgpu which needs Send+Sync for surface creation."
+    },
+    {
+      "source_line": 106,
+      "text": "/// Child surfaces mapped to whether they block this window's input (dialogs"
+    },
+    {
+      "source_line": 107,
+      "text": "/// block, popups don't). Children are closed before this window closes."
+    },
+    {
+      "source_line": 118,
+      "text": "/// Taken when the window is dropped. Its GPU objects use the Wayland connection, so they"
+    },
+    {
+      "source_line": 119,
+      "text": "/// mustn't outlive the window, which a display mode switch relies on."
+    },
+    {
+      "source_line": 128,
+      "text": "/// `Hidden` while the `xdg_toplevel` `suspended` state (xdg-shell v6) is set."
+    },
+    {
+      "source_line": 163,
+      "text": "// For layer_shell windows, create a layer surface instead of an xdg surface"
+    },
+    {
+      "source_line": 226,
+      "text": "// A layer-shell parent takes a null xdg parent and is attached via the layer"
+    },
+    {
+      "source_line": 227,
+      "text": "// surface. Every other surface kind has an xdg_surface to parent to directly."
+    },
+    {
+      "source_line": 246,
+      "text": "// Non-blocking: the parent keeps its input so it can dismiss the popup on"
+    },
+    {
+      "source_line": 247,
+      "text": "// clicks in its own window."
+    },
+    {
+      "source_line": 258,
+      "text": "// All other WindowKinds result in a regular xdg surface"
+    },
+    {
+      "source_line": 290,
+      "text": "// Attempt to set up window decorations based on the requested configuration"
+    },
+    {
+      "source_line": 322,
+      "text": "// Kept so the popup can be re-anchored via `xdg_popup.reposition` when resized."
+    },
+    {
+      "source_line": 334,
+      "text": "// A zero or negative size is a protocol error."
+    },
+    {
+      "source_line": 340,
+      "text": "// The protocol wants the anchor rect relative to the parent's window geometry, while"
+    },
+    {
+      "source_line": 341,
+      "text": "// `options.anchor_rect` is in gpui window coordinates (surface-local). A rect extending"
+    },
+    {
+      "source_line": 342,
+      "text": "// outside the geometry or with a zero size is a protocol error, so translate, then clamp"
+    },
+    {
+      "source_line": 343,
+      "text": "// to at least one pixel inside the geometry, pulling the origin inward at the edges."
+    },
+    {
+      "source_line": 437,
+      "text": "// cannot set window position of a layer surface"
+    },
+    {
+      "source_line": 446,
+      "text": "// Re-anchors a mapped popup at a new size via `xdg_popup.reposition`. Repositioning an"
+    },
+    {
+      "source_line": 447,
+      "text": "// unmapped popup (before the first configure) is a protocol error."
+    },
+    {
+      "source_line": 482,
+      "text": "/// An exclusive edge must be a single edge that the surface is anchored to,"
+    },
+    {
+      "source_line": 483,
+      "text": "/// otherwise the compositor raises a fatal `invalid_exclusive_edge` protocol"
+    },
+    {
+      "source_line": 484,
+      "text": "/// error. An invalid edge is logged and ignored. Returns whether it applied."
+    },
+    {
+      "source_line": 522,
+      "text": "// drop the dialog before toplevel so compositor can explicitly unapply it's effects"
+    },
+    {
+      "source_line": 527,
+      "text": "// The role object (toplevel) must always be destroyed before the xdg_surface."
+    },
+    {
+      "source_line": 528,
+      "text": "// See https://wayland.app/protocols/xdg-shell#xdg_surface:request:destroy"
+    },
+    {
+      "source_line": 540,
+      "text": "// Role object before its xdg_surface, as with the toplevel above."
+    },
+    {
+      "source_line": 586,
+      "text": "// Prefer Mailbox to avoid blocking. Falls back to FIFO if Mailbox is unsupported."
+    },
+    {
+      "source_line": 601,
+      "text": "// Set max window size based on the GPU's maximum texture dimension."
+    },
+    {
+      "source_line": 602,
+      "text": "// This prevents the window from being resized larger than what the GPU can render."
+    },
+    {
+      "source_line": 669,
+      "text": "// Keep the display the surface last left only while it is on no"
+    },
+    {
+      "source_line": 670,
+      "text": "// other output."
+    },
+    {
+      "source_line": 789,
+      "text": "// Destroy blur first, this has no dependencies."
+    },
+    {
+      "source_line": 794,
+      "text": "// Destroy background effects, this has no dependencies."
+    },
+    {
+      "source_line": 799,
+      "text": "// Decorations must be destroyed before the xdg state."
+    },
+    {
+      "source_line": 800,
+      "text": "// See https://wayland.app/protocols/xdg-decoration-unstable-v1#zxdg_toplevel_decoration_v1"
+    },
+    {
+      "source_line": 805,
+      "text": "// Surface state might contain xdg_toplevel/xdg_surface which can be destroyed now that"
+    },
+    {
+      "source_line": 806,
+      "text": "// decorations are gone. layer_surface has no dependencies."
+    },
+    {
+      "source_line": 809,
+      "text": "// Viewport must be destroyed before the wl_surface."
+    },
+    {
+      "source_line": 810,
+      "text": "// See https://wayland.app/protocols/viewporter#wp_viewport"
+    },
+    {
+      "source_line": 815,
+      "text": "// The wl_surface itself should always be destroyed last."
+    },
+    {
+      "source_line": 891,
+      "text": "// Kick things off"
+    },
+    {
+      "source_line": 911,
+      "text": "/// The `xdg_surface` backing this window, if it has one. Used to anchor child popups."
+    },
+    {
+      "source_line": 916,
+      "text": "/// The layer-shell surface backing this window, if it is one. Used to anchor child popups."
+    },
+    {
+      "source_line": 921,
+      "text": "/// This window's xdg window geometry in surface-local coordinates. Child popup anchor"
+    },
+    {
+      "source_line": 922,
+      "text": "/// rectangles are relative to it, while gpui coordinates are surface-local."
+    },
+    {
+      "source_line": 950,
+      "text": "// GPUI may throttle this tick without calling draw, so leave the request"
+    },
+    {
+      "source_line": 951,
+      "text": "// latched until a draw actually reaches the renderer."
+    },
+    {
+      "source_line": 982,
+      "text": "// Before the first present, or when throttling skipped draw, a"
+    },
+    {
+      "source_line": 983,
+      "text": "// callback may never arrive. Otherwise let the compositor pace"
+    },
+    {
+      "source_line": 984,
+      "text": "// retries so an occluded window does not keep polling."
+    },
+    {
+      "source_line": 1018,
+      "text": "// Another wl_surface commit may have carried this callback while a retry"
+    },
+    {
+      "source_line": 1019,
+      "text": "// timer owned the render-loop wakeup."
+    },
+    {
+      "source_line": 1028,
+      "text": "// Stamped when the frame turn starts rather than when it was"
+    },
+    {
+      "source_line": 1029,
+      "text": "// scheduled, as display-driven signals are on other platforms:"
+    },
+    {
+      "source_line": 1030,
+      "text": "// input dispatched before then isn't the frame's work. The wait"
+    },
+    {
+      "source_line": 1031,
+      "text": "// from the first invalidation is journaled as the pending frame."
+    },
+    {
+      "source_line": 1061,
+      "text": "// A wake is already armed: a ping or retry timer is in flight, or a"
+    },
+    {
+      "source_line": 1062,
+      "text": "// presented buffer guarantees a compositor frame callback."
+    },
+    {
+      "source_line": 1124,
+      "text": "// Limit interactive resizes to once per vblank"
+    },
+    {
+      "source_line": 1160,
+      "text": "// Same-size mode changes skip the resize callback, so report them as a move."
+    },
+    {
+      "source_line": 1211,
+      "text": "// Update background to be transparent"
+    },
+    {
+      "source_line": 1283,
+      "text": "// noop"
+    },
+    {
+      "source_line": 1378,
+      "text": "// just do the same thing we'd do as an xdg_surface"
+    },
+    {
+      "source_line": 1384,
+      "text": "// unlike xdg, we don't have a choice here: the surface is closing."
+    },
+    {
+      "source_line": 1391,
+      "text": "// Returns `true` if the popup should be closed."
+    },
+    {
+      "source_line": 1394,
+      "text": "// Only the size is needed, the position is the compositor's. The following"
+    },
+    {
+      "source_line": 1395,
+      "text": "// xdg_surface.configure applies the change."
+    },
+    {
+      "source_line": 1415,
+      "text": "// Precedes the reposition's Configure, which does the work. The token is not needed."
+    },
+    {
+      "source_line": 1445,
+      "text": "// We use `PreferredBufferScale` instead to set the scale if it's available"
+    },
+    {
+      "source_line": 1467,
+      "text": "// We use `PreferredBufferScale` instead to set the scale if it's available"
+    },
+    {
+      "source_line": 1481,
+      "text": "// We use `WpFractionalScale` instead to set the scale if it's available"
+    },
+    {
+      "source_line": 1587,
+      "text": "// Closing is deferred to a task, which can run after the client is dropped by a switch to"
+    },
+    {
+      "source_line": 1588,
+      "text": "// headless mode. The client's window map, and so any child window, is gone with it."
+    },
+    {
+      "source_line": 1663,
+      "text": "/// Updates the window's copy of an output it is on after the compositor"
+    },
+    {
+      "source_line": 1664,
+      "text": "/// changes the output's properties, such as its mode."
+    },
+    {
+      "source_line": 1789,
+      "text": "// A popup's placement is the compositor's, so a resize re-runs the positioner and the"
+    },
+    {
+      "source_line": 1790,
+      "text": "// configure reply drives the buffer resize. Before the first configure the popup is"
+    },
+    {
+      "source_line": 1791,
+      "text": "// unmapped and cannot reposition, but the initial positioner already carries the size."
+    },
+    {
+      "source_line": 1806,
+      "text": "// Keep window geometry consistent with configure handling. On Wayland, window geometry is"
+    },
+    {
+      "source_line": 1807,
+      "text": "// surface-local: resizing should not attempt to translate the window; the compositor"
+    },
+    {
+      "source_line": 1808,
+      "text": "// controls placement. We also account for client-side decoration insets and tiling."
+    },
+    {
+      "source_line": 1844,
+      "text": "// The compositor only names the window's output after mapping it. With"
+    },
+    {
+      "source_line": 1845,
+      "text": "// one output the window can only be there, so don't wait for `enter`."
+    },
+    {
+      "source_line": 1902,
+      "text": "// Without a recent press the compositor won't grant focus, but still request a"
+    },
+    {
+      "source_line": 1903,
+      "text": "// token: KWin and Mutter mark the window as demanding attention and end their"
+    },
+    {
+      "source_line": 1904,
+      "text": "// launch feedback once the token is passed to `activate`."
+    },
+    {
+      "source_line": 2079,
+      "text": "// Surface state changed during this GPUI tick is included in this presentation."
+    },
+    {
+      "source_line": 2158,
+      "text": "// Commit to apply it immediately, otherwise it only takes effect"
+    },
+    {
+      "source_line": 2159,
+      "text": "// on the next frame."
+    },
+    {
+      "source_line": 2167,
+      "text": "// Commit to apply it immediately, otherwise it only takes effect"
+    },
+    {
+      "source_line": 2168,
+      "text": "// on the next frame."
+    },
+    {
+      "source_line": 2176,
+      "text": "// No region means the whole surface receives input."
+    },
+    {
+      "source_line": 2178,
+      "text": "// A region restricts input to its rectangles. An empty region"
+    },
+    {
+      "source_line": 2179,
+      "text": "// receives no input at all."
+    },
+    {
+      "source_line": 2199,
+      "text": "// Commit so the new input region applies immediately. Otherwise it"
+    },
+    {
+      "source_line": 2200,
+      "text": "// waits for the next frame, which could be the very click we want to"
+    },
+    {
+      "source_line": 2201,
+      "text": "// allow passing through."
+    },
+    {
+      "source_line": 2305,
+      "text": "// Wayland doesn't expose window position, so this is a no-op"
+    },
+    {
+      "source_line": 2485,
+      "text": "// Client decorations include transparent shadows and antialiased corners,"
+    },
+    {
+      "source_line": 2486,
+      "text": "// so don't promise the compositor an opaque region."
+    },
+    {
+      "source_line": 2497,
+      "text": "// Promise the compositor that this region of the window surface"
+    },
+    {
+      "source_line": 2498,
+      "text": "// contains no transparent pixels. This allows the compositor to skip"
+    },
+    {
+      "source_line": 2499,
+      "text": "// updating whatever is behind the surface for better performance."
+    },
+    {
+      "source_line": 2505,
+      "text": "// Prefer the ext-background-effect protocol, as it is DE agnostic and"
+    },
+    {
+      "source_line": 2506,
+      "text": "// replaces the deprecated kde-blur protocol, which is no longer supported"
+    },
+    {
+      "source_line": 2507,
+      "text": "// since KDE Plasma 6.7."
+    },
+    {
+      "source_line": 2508,
+      "text": "// https://invent.kde.org/plasma/kwin/-/commit/7f9e0aa1cd2c2ab4fea1097800893b6f780089eb"
+    },
+    {
+      "source_line": 2584,
+      "text": "/// The configuration event is in terms of the window geometry, which we are constantly"
+    },
+    {
+      "source_line": 2585,
+      "text": "/// updating to account for the client decorations. But that's not the area we want to render"
+    },
+    {
+      "source_line": 2586,
+      "text": "/// to, due to our intrusize CSD. So, here we calculate the 'actual' size, by adding back in the insets"
+    }
+  ],
+  "native_lifetime_tests": [
+    "test_constructor_heap_strings_protocol_configuration_and_native_destruction_order",
+    "test_renderer_construction_error_releases_all_native_owners_and_error",
+    "test_unsupported_layer_and_missing_popup_parent_release_new_surface_on_error",
+    "test_cancelled_deferred_close_releases_native_state_and_callback_without_invoking",
+    "test_deferred_close_after_client_teardown_invokes_once_and_releases_native_capture",
+    "test_device_loss_recovery_error_releases_native_error_and_preserves_redraw_request",
+    "test_reentrant_callback_owners_replacement_and_reschedule_without_draw",
+    "test_popup_positioner_clamps_anchor_and_size_and_destroys_native_positioner",
+    "test_ime_reentrant_native_handler_blocked_input_propagation_and_owned_take",
+    "test_background_effect_protocol_preference_rounded_region_and_native_replacement",
+    "test_platform_forwarders_raw_handles_and_atlas_owner_survive_renderer_release",
+    "test_accessibility_owned_callbacks_forward_and_release_after_replacement",
+    "test_popup_grab_borrows_seat_only_during_creation_and_releases_owned_grab",
+    "test_deferred_resize_retains_state_until_cancellation_and_native_cleanup"
+  ],
+  "ownership_notes": [
+    "Owned WaylandWindow has an explicit destructor. Renderer/GPU resources are released before decoration, dialog, role, viewport and wl_surface protocol destruction; proxy allocations remain retained until the last shared state or callback task is released.",
+    "Rc/RefCell state and callbacks use real Arc allocations with checked read/write guards. Native borrow-counter mutexes protect exclusivity; returned state references are tied to guard lifetimes. Reentrant callback paths release and reacquire guards at the source boundaries.",
+    "Native proxy handles have explicit retained clones and actual destructor callbacks. Surface roles are typed records and protocol methods take the corresponding typed handles. Native creation cannot succeed through the unbound default API.",
+    "Client references and callback observer handles use real Weak allocations. Closing deferred tasks still invokes the owned close callback after the client has gone; tasks retain their window state until execution or cancellation.",
+    "One-shot close callbacks and detached close/resize jobs are owned values. Concrete Drop methods release all captures after completion, early error, replacement or cancellation.",
+    "Raw native window/display views retain explicit apostrophe-lifetime borrows of their WaylandWindow owner. Pointer-sized addresses are copied native handle values, while the owner borrow controls view validity.",
+    "Typed Protocol, Renderer, Client, InputHandler, Accessibility and Executor interfaces represent only imported native/sibling operations. All selected-source event decoding, geometry, frame-state decisions, drawing/recovery orchestration, close traversal and defaults are implemented locally.",
+    "Construction failure additionally performs ordered role/viewport/surface protocol cleanup before releasing their native proxy allocations. Successful construction preserves heap-owned title and app ID through borrowed configuration helpers.",
+    "Temporary popup positioners are consumed after their native destroy request. Parent proxies use scoped borrowed views of retained owners and release those owners after get_popup returns.",
+    "Renderer recovery returns a concrete owned Result payload so native error objects survive dispatch and are explicitly released after logging. Tests exercise actual native error destruction."
+  ],
+  "external_dependencies": [
+    {
+      "name": "Wayland protocol/client/backend globals",
+      "file": "waylandwindow/native.v",
+      "boundary": "Distinct typed native requests for wl_surface, xdg/layer roles, positioning, decorations, blur, activation, seat and output objects."
+    },
+    {
+      "name": "WgpuRenderer, GPUI input/accessibility and UI executor",
+      "file": "waylandwindow/native.v",
+      "boundary": "Owned renderer/input/accessibility interfaces and an executor that consumes DeferredJob, runs it on a later UI turn, or drops it on cancellation."
+    }
+  ],
+  "supplemental_sources": [
+    "crates/gpui/src/geometry.rs",
+    "crates/gpui/src/platform.rs"
+  ]
+}

@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import waylandwindow
+fn main() {
+	owner := waylandwindow.Surface{proxy:waylandwindow.proxy(waylandwindow.NativeResource{},1,1)}
+	moved := owner
+	println(moved.id())
+	println(owner.id())
+}

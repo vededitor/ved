@@ -1,0 +1,108 @@
+{
+  "module": "waylandwindow",
+  "rank": 119,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "borrow_escape_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "moved_surface_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "retained_native_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "retained_native_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 145,
+    "comments": 115,
+    "source_blob": "df2476dfbc667e7e1676aff64c0cd6dd7a754b78"
+  },
+  "behavior_groups": 25,
+  "native_lifetime_tests": [
+    "test_constructor_heap_strings_protocol_configuration_and_native_destruction_order",
+    "test_renderer_construction_error_releases_all_native_owners_and_error",
+    "test_unsupported_layer_and_missing_popup_parent_release_new_surface_on_error",
+    "test_cancelled_deferred_close_releases_native_state_and_callback_without_invoking",
+    "test_deferred_close_after_client_teardown_invokes_once_and_releases_native_capture",
+    "test_device_loss_recovery_error_releases_native_error_and_preserves_redraw_request",
+    "test_reentrant_callback_owners_replacement_and_reschedule_without_draw",
+    "test_popup_positioner_clamps_anchor_and_size_and_destroys_native_positioner",
+    "test_ime_reentrant_native_handler_blocked_input_propagation_and_owned_take",
+    "test_background_effect_protocol_preference_rounded_region_and_native_replacement",
+    "test_platform_forwarders_raw_handles_and_atlas_owner_survive_renderer_release",
+    "test_accessibility_owned_callbacks_forward_and_release_after_replacement",
+    "test_popup_grab_borrows_seat_only_during_creation_and_releases_owned_grab",
+    "test_deferred_resize_retains_state_until_cancellation_and_native_cleanup"
+  ],
+  "sanitized_behavior_groups": 25,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 7f191cf",
+  "compiler_revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+  "files_sha256": {
+    "waylandwindow/background.v": "48339f9f9ad015bf574e098e511b941115ad56666ada12399ada37534ac843c8",
+    "waylandwindow/behavior_test.v": "c44baf6ac66c063f80fd8c0a75cddb1eee1e526f752264c735d141062065cf15",
+    "waylandwindow/callback_dispatch.v": "21a9b8f2315ab67bf75ccfb56020db4275112a42496954978127506757d8c97c",
+    "waylandwindow/callbacks.v": "ac82b4638b83d57e6b0a25f8ca0d5eea9e58f87a24bdabd01df500305152820b",
+    "waylandwindow/events.v": "fa4340e217257c6cf81c83e37c459d44c37e13853e4a3373080c2e30a3f4f286",
+    "waylandwindow/frame.v": "20b81286c86409dbde5e6a979eb89ee1b3f799e719ec5912f8784f1ffec24e41",
+    "waylandwindow/geometry.v": "f3aa2fe4a028479dd2c31506220e28768b4a41475b6b3f231b2cad49aa89e421",
+    "waylandwindow/handles.v": "b2daed506531d0ff9bfbadb5457f08810650c1426888aec68739b67e9d180b55",
+    "waylandwindow/input.v": "0e0ef2c5d94c979f3c07e82e558740107c89073264e0d63d42c5e3924840c07e",
+    "waylandwindow/lifecycle.v": "9d929c23f3709a7d18b2f58d8341c00802ab303ecc507390283764f2698305d9",
+    "waylandwindow/native.v": "9338634c9b3831c7f846ee16ec4b5e2c4579f89901eeb3486b1e53f9759415c4",
+    "waylandwindow/ownership.v": "66c2d8e0190957182237b2a596e86775e9488ab20ffc7948001bf015db539352",
+    "waylandwindow/ownership_fixtures/borrow_escape_negative.v.txt": "526d1bc1fcf03e9b483aa2742c0d8d514a9dce78455beec526e74f2d0c9264d7",
+    "waylandwindow/ownership_fixtures/moved_surface_negative.v.txt": "33baf926740184f6860f56ad7318a7183aeff01fd3fb7bf3a73e3ea77c44b523",
+    "waylandwindow/ownership_fixtures/retained_native_positive.v.txt": "1c18dcea57d545591fe341df7c6b3c125834d4ef39253bedb72376085c2813a6",
+    "waylandwindow/platform.v": "b68c1ad85e0fc23740f92ff0d0c1951995057cd8599fadaa4366df62766c3fc8",
+    "waylandwindow/resize.v": "eaaa192341afa04197ddf18666068168dd42f22f999cd26b5709ffb19241b982",
+    "waylandwindow/source_comments.v": "1fb9503578feafddf1474d3d5110ff6b42e85db318a1c4f10d6cffc4d39889e0",
+    "waylandwindow/state.v": "38a14b4b8b5af78d088402eaa909abc0d02bd05155ce146bbc3bf5ce2c9ee00f",
+    "waylandwindow/surface.v": "b3e88c9f93a0e65f23e7e4a7053e2a15f8cd8dbfbebcaa3cf0a8ade3d0fc07dc",
+    "waylandwindow/types.v": "3e1470fc58fe208fec34a79e6f8f8207a6727808856360b1274c3828fe854c62"
+  },
+  "source_map_sha256": "359e3640aab2364b0c5fd4571cc2dd4441fafa565df6fe831f8d27af5f208669",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch12.py": "c8749f043a3fe8fa6c4a4fc6e128c2a5f562c2c8da401abb5816ca51f1ae3d12",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "5163889c542a1be00dd4b15737e656efaf436e932a29e0da92abaaf048590ed2",
+  "compiler_source_unmodified": true
+}
