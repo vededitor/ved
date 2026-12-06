@@ -1,0 +1,15 @@
+module main
+import forgejohost
+import sync.arc
+fn main() {
+	provider := forgejohost.public_instance()
+	owner := 'owner'.to_owned()
+	repo := 'repo'.to_owned()
+	client := arc.new(forgejohost.HttpClient{})
+	task := provider.commit_author_avatar_url(&owner, &repo, 'abc'.to_owned(), none, client.clone())
+	assert client.strong_count() == 2
+	assert provider.name() == 'Codeberg'
+	assert owner == 'owner' && repo == 'repo'
+	_ := task.run() or { forgejohost.AvatarResult{} }
+	assert client.strong_count() == 1
+}

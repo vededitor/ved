@@ -1,0 +1,11 @@
+module main
+import customhighlights as h
+fn release_snapshot(snapshot h.MultiBufferSnapshot) { assert snapshot.chunk_count() == 1 }
+fn main() {
+	snapshot := h.new_snapshot([h.source_chunk(0, 'abc'.to_owned(), none, h.ChunkMetadata{})], []h.BufferSpan{})
+	mut chunks := snapshot.new_chunks(h.ByteRange{0, 3}, h.LanguageAwareStyling{}, none, none, h.StyleHost{})
+	moved := snapshot
+	release_snapshot(moved)
+	chunk := chunks.next() or { panic('missing') }
+	assert chunk.text.copy_value() == 'abc'
+}

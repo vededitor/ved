@@ -1,0 +1,7 @@
+module main
+import customhighlights as h
+fn escape['a]() h.CustomHighlightsChunks['a] {
+	snapshot := h.new_snapshot([h.source_chunk(0, 'abc'.to_owned(), none, h.ChunkMetadata{})], []h.BufferSpan{})
+	return snapshot.new_chunks(h.ByteRange{0, 3}, h.LanguageAwareStyling{}, none, none, h.StyleHost{}) // expected: cannot return a reference to local storage
+}
+fn main() { mut chunks := escape(); assert chunks.next() != none }

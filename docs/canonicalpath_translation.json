@@ -1,0 +1,544 @@
+{
+  "module": "canonicalpath",
+  "rank": 760,
+  "source_path": "crates/sandbox/src/util/canonical_path.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "2b759d0b9e6416f72ef3562c7b41cb0328ccc0c5",
+  "production_ranges": [
+    [
+      1,
+      315
+    ],
+    [
+      337,
+      337
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "resolve",
+      "rust_owner": "impl CanonicalPathBuf",
+      "source_line": 46,
+      "file": "canonicalpath/path.v",
+      "symbols": [
+        "resolve",
+        "resolve_with_services"
+      ]
+    },
+    {
+      "rust": "from_canonical",
+      "rust_owner": "impl CanonicalPathBuf",
+      "source_line": 106,
+      "file": "canonicalpath/path.v",
+      "symbols": [
+        "from_canonical",
+        "from_canonical_with_services"
+      ]
+    },
+    {
+      "rust": "path",
+      "rust_owner": "impl CanonicalPathBuf",
+      "source_line": 206,
+      "file": "canonicalpath/path.v",
+      "symbols": [
+        "CanonicalPathBuf.path"
+      ]
+    },
+    {
+      "rust": "into_path",
+      "rust_owner": "impl CanonicalPathBuf",
+      "source_line": 211,
+      "file": "canonicalpath/path.v",
+      "symbols": [
+        "CanonicalPathBuf.into_path",
+        "release_descriptor"
+      ]
+    },
+    {
+      "rust": "fd",
+      "rust_owner": "impl CanonicalPathBuf",
+      "source_line": 219,
+      "file": "canonicalpath/path.v",
+      "symbols": [
+        "CanonicalPathBuf.fd"
+      ]
+    },
+    {
+      "rust": "dup_fd",
+      "rust_owner": "impl CanonicalPathBuf",
+      "source_line": 227,
+      "file": "canonicalpath/path.v",
+      "symbols": [
+        "CanonicalPathBuf.dup_fd"
+      ]
+    },
+    {
+      "rust": "require_absolute",
+      "rust_owner": "free",
+      "source_line": 236,
+      "file": "canonicalpath/path.v",
+      "symbols": [
+        "require_absolute"
+      ]
+    },
+    {
+      "rust": "require_windows_grant_shape",
+      "rust_owner": "free",
+      "source_line": 252,
+      "file": "canonicalpath/path.v",
+      "symbols": [
+        "require_windows_grant_shape"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for CanonicalPathBuf",
+      "source_line": 271,
+      "file": "canonicalpath/path.v",
+      "symbols": [
+        "CanonicalPathBuf.equals"
+      ]
+    },
+    {
+      "rust": "linux_fd_identity",
+      "rust_owner": "free",
+      "source_line": 311,
+      "file": "canonicalpath/path.v",
+      "symbols": [
+        "linux_fd_identity"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The [`CanonicalPathBuf`] primitive: a symlink-free canonical path that, on"
+    },
+    {
+      "source_line": 2,
+      "text": "//! Linux, is backed by a **live `O_PATH` handle pinning the exact inode** it"
+    },
+    {
+      "source_line": 3,
+      "text": "//! names — not merely a path string."
+    },
+    {
+      "source_line": 13,
+      "text": "/// A canonical, symlink-free filesystem path."
+    },
+    {
+      "source_line": 14,
+      "text": "///"
+    },
+    {
+      "source_line": 15,
+      "text": "/// On **Linux** this is not merely a path string: it also owns a live `O_PATH`"
+    },
+    {
+      "source_line": 16,
+      "text": "/// file descriptor pinning the exact inode the path named at construction time."
+    },
+    {
+      "source_line": 17,
+      "text": "/// The descriptor — not the text — is the security-relevant identity, so"
+    },
+    {
+      "source_line": 18,
+      "text": "/// enforcement can prove the object living at the path *now* is still the one"
+    },
+    {
+      "source_line": 19,
+      "text": "/// that was captured, closing the classic time-of-check-to-time-of-use hole"
+    },
+    {
+      "source_line": 20,
+      "text": "/// where a verified path is swapped for a symlink before it is actually used."
+    },
+    {
+      "source_line": 21,
+      "text": "/// On **Windows** it is a plain path string, but constrained by construction to"
+    },
+    {
+      "source_line": 22,
+      "text": "/// a Windows drive path (`C:\\...`). UNC paths (including `\\\\wsl.localhost\\...`)"
+    },
+    {
+      "source_line": 23,
+      "text": "/// and relative paths are rejected: a sandboxed project is always local, and"
+    },
+    {
+      "source_line": 24,
+      "text": "/// sandbox grants only cover local drives."
+    },
+    {
+      "source_line": 25,
+      "text": "/// On other platforms it is a plain canonical path (see the constructors for the"
+    },
+    {
+      "source_line": 26,
+      "text": "/// per-platform rationale)."
+    },
+    {
+      "source_line": 27,
+      "text": "///"
+    },
+    {
+      "source_line": 28,
+      "text": "/// Invariant: [`path`](Self::path) is an **absolute**, symlink-free realpath; on"
+    },
+    {
+      "source_line": 29,
+      "text": "/// Linux this is *proven* at construction (`resolve` reads it back from"
+    },
+    {
+      "source_line": 30,
+      "text": "/// `/proc/self/fd`, `from_canonical` re-verifies a claimed value against the"
+    },
+    {
+      "source_line": 31,
+      "text": "/// reopened fd). Both constructors reject a non-absolute input on the platforms"
+    },
+    {
+      "source_line": 32,
+      "text": "/// that resolve paths themselves (Linux/macOS): a relative path would otherwise"
+    },
+    {
+      "source_line": 33,
+      "text": "/// be resolved against Zed's *own* process working directory, silently pinning"
+    },
+    {
+      "source_line": 34,
+      "text": "/// an unpredictable location."
+    },
+    {
+      "source_line": 38,
+      "text": "/// An `O_PATH` descriptor pinning the inode of the canonical target. Wrapped"
+    },
+    {
+      "source_line": 39,
+      "text": "/// in an `Arc` only so the surrounding policy types can stay `Clone`;"
+    },
+    {
+      "source_line": 40,
+      "text": "/// cloning shares the same underlying descriptor."
+    },
+    {
+      "source_line": 46,
+      "text": "/// Resolve `path` to its canonical target, **following** symlinks to"
+    },
+    {
+      "source_line": 47,
+      "text": "/// discover the real object it names."
+    },
+    {
+      "source_line": 48,
+      "text": "///"
+    },
+    {
+      "source_line": 49,
+      "text": "/// Following symlinks is intentional: the goal is to find the true target so"
+    },
+    {
+      "source_line": 50,
+      "text": "/// it can be shown, persisted, and pinned. Protection against a *later* swap"
+    },
+    {
+      "source_line": 51,
+      "text": "/// comes from persisting the resolved path and rebuilding with"
+    },
+    {
+      "source_line": 52,
+      "text": "/// [`Self::from_canonical`], which verifies it."
+    },
+    {
+      "source_line": 55,
+      "text": "// A relative path would be resolved against Zed's own process working"
+    },
+    {
+      "source_line": 56,
+      "text": "// directory by the `open`/`canonicalize` below, silently pinning an"
+    },
+    {
+      "source_line": 57,
+      "text": "// unpredictable location. Every grant flows through this constructor, so"
+    },
+    {
+      "source_line": 58,
+      "text": "// rejecting here fails closed for all of them at once."
+    },
+    {
+      "source_line": 66,
+      "text": "// `canonicalize_allowing_missing_leaf` resolves through the existing"
+    },
+    {
+      "source_line": 67,
+      "text": "// parent so a not-yet-created leaf still yields the real path"
+    },
+    {
+      "source_line": 68,
+      "text": "// Seatbelt will match against."
+    },
+    {
+      "source_line": 76,
+      "text": "// `O_PATH` opens a handle that refers to the inode without granting"
+    },
+    {
+      "source_line": 77,
+      "text": "// read/write on its contents, which is exactly what a bind source"
+    },
+    {
+      "source_line": 78,
+      "text": "// needs. Symlinks are followed (no `O_NOFOLLOW`) so the fd pins the"
+    },
+    {
+      "source_line": 79,
+      "text": "// real target; its canonical path is then read back from"
+    },
+    {
+      "source_line": 80,
+      "text": "// `/proc/self/fd`."
+    },
+    {
+      "source_line": 106,
+      "text": "/// Verify a *claimed* canonical `path`, proving the object now living there"
+    },
+    {
+      "source_line": 107,
+      "text": "/// is the one that was approved."
+    },
+    {
+      "source_line": 108,
+      "text": "///"
+    },
+    {
+      "source_line": 109,
+      "text": "/// This is the load-bearing reconstruction for user-approved write grants,"
+    },
+    {
+      "source_line": 110,
+      "text": "/// which must survive process restarts and therefore can't keep the"
+    },
+    {
+      "source_line": 111,
+      "text": "/// approval-time fd alive."
+    },
+    {
+      "source_line": 112,
+      "text": "///"
+    },
+    {
+      "source_line": 113,
+      "text": "/// On **Linux** this opens an `O_PATH` fd with `O_NOFOLLOW`, rejects a"
+    },
+    {
+      "source_line": 114,
+      "text": "/// symlink leaf (`S_IFLNK` check, [`io::ErrorKind::PermissionDenied`]), and"
+    },
+    {
+      "source_line": 115,
+      "text": "/// requires the fd's real path to still equal `path` (also"
+    },
+    {
+      "source_line": 116,
+      "text": "/// `PermissionDenied` otherwise) — so any component swapped for a symlink"
+    },
+    {
+      "source_line": 117,
+      "text": "/// after approval fails closed. On **Windows** the claimed path must still"
+    },
+    {
+      "source_line": 118,
+      "text": "/// canonicalize to itself (also `PermissionDenied` otherwise), so a component"
+    },
+    {
+      "source_line": 119,
+      "text": "/// that became a junction or symlink after approval fails closed. On"
+    },
+    {
+      "source_line": 120,
+      "text": "/// **macOS/other** the claimed path is trusted verbatim: Seatbelt re-resolves"
+    },
+    {
+      "source_line": 121,
+      "text": "/// the access path at syscall time, so a later swap is denied, not"
+    },
+    {
+      "source_line": 122,
+      "text": "/// redirected."
+    },
+    {
+      "source_line": 124,
+      "text": "// Same absolute-path requirement as `resolve`: a persisted or"
+    },
+    {
+      "source_line": 125,
+      "text": "// hand-authored relative grant must never be resolved against Zed's own"
+    },
+    {
+      "source_line": 126,
+      "text": "// working directory (Linux) or emitted as a relative Seatbelt literal"
+    },
+    {
+      "source_line": 127,
+      "text": "// (macOS)."
+    },
+    {
+      "source_line": 140,
+      "text": "// `O_NOFOLLOW` makes a symlink *leaf* open the symlink itself"
+    },
+    {
+      "source_line": 141,
+      "text": "// (harmless with `O_PATH`) rather than its target, so we can detect"
+    },
+    {
+      "source_line": 142,
+      "text": "// and reject it below; intermediate components are still traversed"
+    },
+    {
+      "source_line": 143,
+      "text": "// and caught by the canonical-path comparison."
+    },
+    {
+      "source_line": 150,
+      "text": "// Reject a symlink leaf outright: a grant must name a real directory,"
+    },
+    {
+      "source_line": 151,
+      "text": "// and `readlink` of an `O_PATH|O_NOFOLLOW` fd on a symlink returns"
+    },
+    {
+      "source_line": 152,
+      "text": "// the symlink's *own* path (equal to `path`), so the comparison"
+    },
+    {
+      "source_line": 153,
+      "text": "// below wouldn't catch it."
+    },
+    {
+      "source_line": 165,
+      "text": "// Load-bearing: the pinned inode's real path must still be exactly"
+    },
+    {
+      "source_line": 166,
+      "text": "// the approved canonical path. If any component became a symlink"
+    },
+    {
+      "source_line": 167,
+      "text": "// after approval, the fd resolves elsewhere and this diverges."
+    },
+    {
+      "source_line": 206,
+      "text": "/// The canonical, symlink-free path."
+    },
+    {
+      "source_line": 211,
+      "text": "/// Consume this value, returning the canonical path."
+    },
+    {
+      "source_line": 216,
+      "text": "/// Linux: a borrowed handle to the pinned inode, for `fstat`-based identity"
+    },
+    {
+      "source_line": 217,
+      "text": "/// checks."
+    },
+    {
+      "source_line": 223,
+      "text": "/// Linux: an independent `O_PATH` descriptor to the same pinned inode,"
+    },
+    {
+      "source_line": 224,
+      "text": "/// duplicated (with `O_CLOEXEC`) so a validation server can own and send it"
+    },
+    {
+      "source_line": 225,
+      "text": "/// over `SCM_RIGHTS` without affecting this value's descriptor."
+    },
+    {
+      "source_line": 232,
+      "text": "/// Reject a non-absolute grant path. Gated to the platforms whose constructors"
+    },
+    {
+      "source_line": 233,
+      "text": "/// resolve paths against the process working directory. Windows checks the"
+    },
+    {
+      "source_line": 234,
+      "text": "/// path's shape instead (see `require_windows_grant_shape`)."
+    },
+    {
+      "source_line": 247,
+      "text": "/// Windows: enforce that a stored grant path is a Windows drive path (`C:\\...`"
+    },
+    {
+      "source_line": 248,
+      "text": "/// or `\\\\?\\C:\\...`). Everything else (UNC paths such as `\\\\wsl.localhost\\...`,"
+    },
+    {
+      "source_line": 249,
+      "text": "/// and relative paths) is rejected, so an invalid grant shape can't be"
+    },
+    {
+      "source_line": 250,
+      "text": "/// represented as a [`CanonicalPathBuf`]."
+    },
+    {
+      "source_line": 271,
+      "text": "/// Two values are equal when they refer to the **same filesystem object**:"
+    },
+    {
+      "source_line": 272,
+      "text": "/// the inode behind the `O_PATH` fd on Linux, the canonical path on"
+    },
+    {
+      "source_line": 273,
+      "text": "/// macOS/other — never merely equal path text where an fd is available. This"
+    },
+    {
+      "source_line": 274,
+      "text": "/// is what lets policy bookkeeping dedupe \"the same location named two"
+    },
+    {
+      "source_line": 275,
+      "text": "/// different ways\" and refuse to treat \"two different objects that happen to"
+    },
+    {
+      "source_line": 276,
+      "text": "/// share a path string\" as one."
+    },
+    {
+      "source_line": 285,
+      "text": "// An `fstat` on an `O_PATH` fd we own should never fail; if it"
+    },
+    {
+      "source_line": 286,
+      "text": "// somehow does we can't prove identity, so report \"not equal\""
+    },
+    {
+      "source_line": 287,
+      "text": "// (the safe answer) and leave a trace."
+    },
+    {
+      "source_line": 298,
+      "text": "// Canonicalization is a bijection on real paths, so equal canonical"
+    },
+    {
+      "source_line": 299,
+      "text": "// paths mean the same directory/file."
+    },
+    {
+      "source_line": 307,
+      "text": "/// The `(device, inode)` pair behind an `O_PATH` descriptor, used to decide"
+    },
+    {
+      "source_line": 308,
+      "text": "/// whether two [`CanonicalPathBuf`]s (or their parents) refer to the same"
+    },
+    {
+      "source_line": 309,
+      "text": "/// filesystem object."
+    }
+  ],
+  "status": "completed",
+  "ownership": "Native OwnedFd implements Drop; CanonicalPathBuf clones real sync.arc.Arc owners; fd borrows with explicit apostrophe lifetime; dup_fd creates an independent CLOEXEC OwnedFd; into_path consumes the string and releases its remaining descriptor owner explicitly. path() returns an owned snapshot to avoid unchecked string-reference escapes."
+}

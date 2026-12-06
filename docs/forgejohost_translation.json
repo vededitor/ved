@@ -1,0 +1,171 @@
+{
+  "module": "forgejohost",
+  "rank": 765,
+  "source_path": "crates/git_hosting_providers/src/providers/forgejo.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "c118579540503a3b049eb5a586c28f305d0d88a6",
+  "production_ranges": [
+    [
+      1,
+      281
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl Forgejo",
+      "source_line": 78,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "public_instance",
+      "rust_owner": "impl Forgejo",
+      "source_line": 85,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "public_instance"
+      ]
+    },
+    {
+      "rust": "from_remote_url",
+      "rust_owner": "impl Forgejo",
+      "source_line": 89,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "from_remote_url"
+      ]
+    },
+    {
+      "rust": "fetch_forgejo_commit_author",
+      "rust_owner": "impl Forgejo",
+      "source_line": 108,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "Forgejo.fetch_forgejo_commit_author"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl GitHostingProvider for Forgejo",
+      "source_line": 160,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "Forgejo.name"
+      ]
+    },
+    {
+      "rust": "base_url",
+      "rust_owner": "impl GitHostingProvider for Forgejo",
+      "source_line": 164,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "Forgejo.base_url"
+      ]
+    },
+    {
+      "rust": "supports_avatars",
+      "rust_owner": "impl GitHostingProvider for Forgejo",
+      "source_line": 168,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "Forgejo.supports_avatars"
+      ]
+    },
+    {
+      "rust": "format_line_number",
+      "rust_owner": "impl GitHostingProvider for Forgejo",
+      "source_line": 172,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "Forgejo.format_line_number"
+      ]
+    },
+    {
+      "rust": "format_line_numbers",
+      "rust_owner": "impl GitHostingProvider for Forgejo",
+      "source_line": 176,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "Forgejo.format_line_numbers"
+      ]
+    },
+    {
+      "rust": "parse_remote_url",
+      "rust_owner": "impl GitHostingProvider for Forgejo",
+      "source_line": 180,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "Forgejo.parse_remote_url"
+      ]
+    },
+    {
+      "rust": "build_commit_permalink",
+      "rust_owner": "impl GitHostingProvider for Forgejo",
+      "source_line": 198,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "Forgejo.build_commit_permalink"
+      ]
+    },
+    {
+      "rust": "build_permalink",
+      "rust_owner": "impl GitHostingProvider for Forgejo",
+      "source_line": 211,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "Forgejo.build_permalink"
+      ]
+    },
+    {
+      "rust": "build_create_pull_request_url",
+      "rust_owner": "impl GitHostingProvider for Forgejo",
+      "source_line": 231,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "Forgejo.build_create_pull_request_url"
+      ]
+    },
+    {
+      "rust": "commit_author_avatar_url",
+      "rust_owner": "impl GitHostingProvider for Forgejo",
+      "source_line": 246,
+      "file": "forgejohost/forgejo.v",
+      "symbols": [
+        "Forgejo.commit_author_avatar_url",
+        "AvatarTask.run",
+        "run_task"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 95,
+      "text": "// TODO: detecting self hosted instances by checking whether \"forgejo\" is in the url or not"
+    },
+    {
+      "source_line": 96,
+      "text": "// is not very reliable. See https://github.com/zed-industries/zed/issues/26393 for more"
+    },
+    {
+      "source_line": 97,
+      "text": "// information."
+    },
+    {
+      "source_line": 126,
+      "text": "// TODO: not renamed yet for compatibility reasons, may require a refactor later"
+    },
+    {
+      "source_line": 127,
+      "text": "// see https://github.com/zed-industries/zed/issues/11043#issuecomment-3480446231"
+    },
+    {
+      "source_line": 268,
+      "text": "// This parameter exists on Codeberg but does not seem to take effect. setting it anyway"
+    }
+  ],
+  "status": "completed",
+  "ownership": "Owned providers, URLs, request/result strings and consumed permalink parameters; borrowed read receivers; pending AvatarTask owns immutable captures and a real sync.arc.Arc[HttpClient]; consuming run releases client ownership and cancellation drops it."
+}

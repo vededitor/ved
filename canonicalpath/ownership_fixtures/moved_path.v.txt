@@ -1,0 +1,9 @@
+module main
+import canonicalpath
+fn main() {
+	text := '/'.to_owned()
+	path := canonicalpath.resolve(&text) or { panic(err) }
+	owned := path.into_path()
+	assert owned == '/'
+	println(path.path()) // expected: use of moved value
+}

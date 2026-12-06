@@ -1,0 +1,12 @@
+module main
+import canonicalpath
+fn main() {
+	text := '/'.to_owned()
+	path := canonicalpath.resolve(&text) or { panic(err) }
+	shared_path := path.clone()
+	duplicate := path.dup_fd() or { panic(err) }
+	assert path.equals(&shared_path)
+	assert canonicalpath.linux_fd_identity(&duplicate) == canonicalpath.linux_fd_identity(path.fd())
+	assert path.path() == text
+	assert shared_path.into_path() == text
+}

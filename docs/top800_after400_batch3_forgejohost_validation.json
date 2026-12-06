@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d2e47e4",
+    "launcher_version": "V 0.5.3 d2e47e4",
+    "revision": "d2e47e499b4ebf28bb09d06db79230c9e8dd38ac",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "d2e47e4",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "4ce9b2691c47e0a90c49a2afa75dda32ad337ba8dd9c53eaa9a3908c175d1e71",
+    "ownership_executable_sha256": "4ce9b2691c47e0a90c49a2afa75dda32ad337ba8dd9c53eaa9a3908c175d1e71"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch3.py": "1280aa3851075ea2e1c518bf2a8cf54d99b3f9b3a9a9738c52aee7a2f9b9776e",
+    "scripts/audit_top800_after400_batch3.py": "60ee647a1adc7804de105a0f1cb6acaf76a36e707bcff51386f9fb2721460469",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/forgejohost_translation.json": "4d1121f480e942f83cb990c53221a6c1546be55fc67900f90e1697288b33d89e"
+  },
+  "source_audit": {
+    "rank": 765,
+    "module": "forgejohost",
+    "source_path": "crates/git_hosting_providers/src/providers/forgejo.rs",
+    "source_blob": "c118579540503a3b049eb5a586c28f305d0d88a6",
+    "production_functions": 14,
+    "production_comment_tokens": 6,
+    "passed": true
+  },
+  "module": {
+    "rank": 765,
+    "module": "forgejohost",
+    "source_path": "crates/git_hosting_providers/src/providers/forgejo.rs",
+    "source_blob": "c118579540503a3b049eb5a586c28f305d0d88a6",
+    "production_functions": 14,
+    "production_comment_tokens": 6,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "forgejohost/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "forgejohost/ownership_fixtures/moved_client.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch3/forgejohost_moved_client.v:10:10: error: use of moved value: `client`; move occurs because `client` has type `arc.Arc[forgejohost.HttpClient]`, which does not implement `Copy`; value moved into function `forgejohost.Forgejo.commit_author_avatar_url`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "forgejohost/ownership_fixtures/moved_task.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch3/forgejohost_moved_task.v:10:7: error: use of moved value: `task`; move occurs because `task` has type `forgejohost.AvatarTask`, which does not implement `Copy`; value moved into function `forgejohost.AvatarTask.run`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "forgejohost/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "forgejohost/adapters.v": "e4cbe0e13f5262ae84197e30faf7eb49cbd96a8eded6a0272f41f82ffaa1c80c",
+    "forgejohost/behavior_test.v": "bae419d58cae47ff0eaa7ab59704637f8e90ae9ec2ebb2b38588f0cbe93a94f2",
+    "forgejohost/forgejo.v": "74b43e1c25e45a9eed187ee7febdb619d30c45fa6570f8fe4dff7a12a7393140",
+    "forgejohost/ownership_fixtures/moved_client.v.txt": "645e9c67dee67e530e77c5af05aece8ac65cd69f99b3d99f12cdf6eeb9278a99",
+    "forgejohost/ownership_fixtures/moved_task.v.txt": "6bfdad5a2a1e106df36c31b6374ea05cd3c8f3147b02ae6c6a3b8864f98475cc",
+    "forgejohost/ownership_fixtures/positive.v.txt": "4a278a096878ffaa2504a4910927581557dc457a7142045cc7daacf057a746c8",
+    "forgejohost/source_comments.v": "6fcc9173190c10883e370975856fc405669fd05d63a531ab4609ea9a3e5cab21"
+  }
+}

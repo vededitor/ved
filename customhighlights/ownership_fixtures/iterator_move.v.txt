@@ -1,0 +1,9 @@
+module main
+import customhighlights as h
+fn main() {
+	snapshot := h.new_snapshot([h.source_chunk(0, 'abc'.to_owned(), none, h.ChunkMetadata{})], []h.BufferSpan{})
+	mut chunks := snapshot.new_chunks(h.ByteRange{0, 3}, h.LanguageAwareStyling{}, none, none, h.StyleHost{})
+	mut moved := chunks
+	_ = chunks.next() // expected: use of moved value
+	assert moved.next() != none
+}

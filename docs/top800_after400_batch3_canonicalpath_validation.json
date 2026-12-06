@@ -1,0 +1,125 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d2e47e4",
+    "launcher_version": "V 0.5.3 d2e47e4",
+    "revision": "d2e47e499b4ebf28bb09d06db79230c9e8dd38ac",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "d2e47e4",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "4ce9b2691c47e0a90c49a2afa75dda32ad337ba8dd9c53eaa9a3908c175d1e71",
+    "ownership_executable_sha256": "4ce9b2691c47e0a90c49a2afa75dda32ad337ba8dd9c53eaa9a3908c175d1e71"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch3.py": "1280aa3851075ea2e1c518bf2a8cf54d99b3f9b3a9a9738c52aee7a2f9b9776e",
+    "scripts/audit_top800_after400_batch3.py": "60ee647a1adc7804de105a0f1cb6acaf76a36e707bcff51386f9fb2721460469",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/canonicalpath_translation.json": "b57bac50fce8a8276a57a64ebb5fe3f14ad788e6981f2b7edf86ef3c5856b179"
+  },
+  "source_audit": {
+    "rank": 760,
+    "module": "canonicalpath",
+    "source_path": "crates/sandbox/src/util/canonical_path.rs",
+    "source_blob": "2b759d0b9e6416f72ef3562c7b41cb0328ccc0c5",
+    "production_functions": 10,
+    "production_comment_tokens": 107,
+    "passed": true
+  },
+  "module": {
+    "rank": 760,
+    "module": "canonicalpath",
+    "source_path": "crates/sandbox/src/util/canonical_path.rs",
+    "source_blob": "2b759d0b9e6416f72ef3562c7b41cb0328ccc0c5",
+    "production_functions": 10,
+    "production_comment_tokens": 107,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "canonicalpath/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "canonicalpath/ownership_fixtures/escaped_descriptor.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch3/canonicalpath_escaped_descriptor.v:6:9: error: cannot return a reference to local storage `path`",
+        "passed": true
+      },
+      {
+        "fixture": "canonicalpath/ownership_fixtures/moved_path.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch3/canonicalpath_moved_path.v:8:10: error: use of moved value: `path`; move occurs because `path` has type `canonicalpath.CanonicalPathBuf`, which does not implement `Copy`; value moved into function `canonicalpath.CanonicalPathBuf.into_path`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "canonicalpath/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "canonicalpath/behavior_test.v": "425894123a2f8ed64eaab73a9f179f9b4111359ede40da906e8fb39aaf4e7323",
+    "canonicalpath/native.h": "d7c48d223c4e598433417ba30cd80be8a395349d79a9b4fc0f991b85d617b349",
+    "canonicalpath/ownership_fixtures/escaped_descriptor.v.txt": "afe44eaca17870207e960599117b6b5b1d6d456eb135e605d73ea6ecdec74227",
+    "canonicalpath/ownership_fixtures/moved_path.v.txt": "082705afac861684fef89455ae2f7dc7be513435855c59159de869754a690510",
+    "canonicalpath/ownership_fixtures/positive.v.txt": "e02999c084cc4f7e7154090053b8f0e6e27be2e14e7c1a62ada71f9f8fa227f9",
+    "canonicalpath/path.v": "94e12d514949b9dc8bdf7fe44b8b966e625bcad489bf51ed43fe58651c61cf27",
+    "canonicalpath/source_comments.v": "97dea30db7ab0a883fb4cc31bba90604278de866d1c75b9d7963cf47dad8f4da"
+  }
+}

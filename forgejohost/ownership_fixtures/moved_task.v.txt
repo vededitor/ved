@@ -1,0 +1,11 @@
+module main
+import forgejohost
+import sync.arc
+fn main() {
+	provider := forgejohost.public_instance()
+	owner := 'owner'
+	repo := 'repo'
+	task := provider.commit_author_avatar_url(&owner, &repo, 'abc', none, arc.new(forgejohost.HttpClient{}))
+	_ := task.run() or { forgejohost.AvatarResult{} }
+	_ := task.run() or { forgejohost.AvatarResult{} } // expected: use of moved value
+}

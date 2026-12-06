@@ -1,0 +1,8 @@
+module main
+import canonicalpath
+fn leak() &canonicalpath.OwnedFd {
+	text := '/'
+	path := canonicalpath.resolve(&text) or { panic(err) }
+	return path.fd() // expected: cannot return a reference to local storage
+}
+fn main() { println(leak().raw_fd()) }
