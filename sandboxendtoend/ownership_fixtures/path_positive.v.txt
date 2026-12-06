@@ -1,0 +1,36 @@
+module main
+import sandboxendtoend
+import sync.arc
+
+struct Native implements Drop {
+mut:
+	released arc.Atomic[int]
+	dropped arc.Atomic[int]
+}
+fn (_ &Native) run(_ &sandboxendtoend.OperationRequest, _ &string) !sandboxendtoend.Output {
+	return sandboxendtoend.Output{}
+}
+fn (_ &Native) denials() []sandboxendtoend.RequestedAccess { return []sandboxendtoend.RequestedAccess{} }
+fn (native &Native) release() { native.released.add(1) }
+@[markused]
+fn (mut native Native) drop() { native.dropped.add(1); native.released.drop(); native.dropped.drop() }
+fn inspect(owner &sandboxendtoend.Sandbox) bool { return owner.borrow().denials().len == 0 }
+
+fn consume(path sandboxendtoend.RelativePath) string { return path.str() }
+fn main() {
+	path := sandboxendtoend.relative_path('fixture/data.txt') or { panic(err) }
+	view := path.text()
+	assert *view == 'fixture/data.txt'
+	owned := path.clone()
+	assert consume(owned) == 'fixture/data.txt'
+	assert *view == 'fixture/data.txt'
+	released := arc.new_atomic(0)
+	dropped := arc.new_atomic(0)
+	mut owner := sandboxendtoend.sandbox(Native{ released: released.clone(), dropped: dropped.clone() })
+	mut retained := owner.clone()
+	assert inspect(&owner) && inspect(&retained)
+	owner.drop()
+	assert released.load() == 0
+	retained.drop()
+	assert released.load() == 1 && dropped.load() == 1
+}

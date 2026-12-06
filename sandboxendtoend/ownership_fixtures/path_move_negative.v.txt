@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import sandboxendtoend
+
+fn main() {
+	path := sandboxendtoend.relative_path('fixture/data.txt') or { panic(err) }
+	owner := path
+	println(path.str())
+	println(owner.str())
+}

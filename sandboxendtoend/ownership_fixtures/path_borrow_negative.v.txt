@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import sandboxendtoend
+fn escaped() &string {
+	path := sandboxendtoend.relative_path('fixture/data.txt') or { panic(err) }
+	return path.text()
+}
+fn main() {}

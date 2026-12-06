@@ -1,0 +1,1551 @@
+{
+  "status": "incomplete",
+  "rank": 128,
+  "module": "sandboxendtoend",
+  "source_path": "crates/sandbox_linux/examples/end_to_end.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "3f1410689270e6b3d53e05c24f411416ba0f7a87",
+  "source_bytes": 86103,
+  "source_lines": 2328,
+  "production_ranges": [
+    [
+      1,
+      2328
+    ]
+  ],
+  "production_functions": 32,
+  "production_comments": 152,
+  "production_lines": 2328,
+  "full_source_coverage": false,
+  "scope": "Safe partial harness with57 ordinary cases;9 operational isolation probes are excluded. Native services are typed adapters; arbitrary shell scripts are not supplied. This source must remain uncounted as a complete primary port.",
+  "functions": [
+    {
+      "source_line": 28,
+      "end_line": 28,
+      "rust": "main",
+      "file": "sandboxendtoend/harness.v",
+      "symbols": [
+        "non_linux_entrypoint"
+      ],
+      "status": "translated",
+      "note": "Non-Linux entry point remains empty."
+    },
+    {
+      "source_line": 31,
+      "end_line": 34,
+      "rust": "main",
+      "file": "sandboxendtoend/harness.v",
+      "symbols": [
+        "run_safe_table"
+      ],
+      "status": "partial",
+      "note": "Native self-reexecution/setup is supplied by the embedding caller; only the safe table is run."
+    },
+    {
+      "source_line": 262,
+      "end_line": 267,
+      "rust": "holds",
+      "file": "sandboxendtoend/types.v",
+      "symbols": [
+        "Expected.holds"
+      ],
+      "status": "translated",
+      "note": ""
+    },
+    {
+      "source_line": 297,
+      "end_line": 414,
+      "rust": "script",
+      "file": "sandboxendtoend/network.v",
+      "symbols": [
+        "action_request"
+      ],
+      "status": "partial",
+      "note": "Typed native operation requests replace shell text; excluded isolation-probe variants are absent."
+    },
+    {
+      "source_line": 418,
+      "end_line": 427,
+      "rust": "shell",
+      "file": "sandboxendtoend/network.v",
+      "symbols": [
+        "shell"
+      ],
+      "status": "translated",
+      "note": "Pure quoting only; never executed by this module."
+    },
+    {
+      "source_line": 436,
+      "end_line": 448,
+      "rust": "net_errnos",
+      "file": "sandboxendtoend/network.v",
+      "symbols": [
+        "net_errnos"
+      ],
+      "status": "translated",
+      "note": ""
+    },
+    {
+      "source_line": 453,
+      "end_line": 474,
+      "rust": "py_open",
+      "file": "sandboxendtoend/network.v",
+      "symbols": [
+        "open_flags",
+        "denied_open_holds"
+      ],
+      "status": "partial",
+      "note": "Mode selection and permission-error assertions are translated; a typed native adapter performs open/close."
+    },
+    {
+      "source_line": 478,
+      "end_line": 491,
+      "rust": "ask_handler",
+      "file": "sandboxendtoend/owners.v",
+      "symbols": [
+        "ask_handler",
+        "PromptHandler.on_prompt"
+      ],
+      "status": "translated",
+      "note": "Owned deferred job preserves captured responder and shared atomic prompt count."
+    },
+    {
+      "source_line": 493,
+      "end_line": 503,
+      "rust": "answer_the",
+      "file": "sandboxendtoend/owners.v",
+      "symbols": [
+        "answer_the"
+      ],
+      "status": "translated",
+      "note": "Panic test becomes an error with fail-closed responder cancellation instead of unwinding over the native boundary."
+    },
+    {
+      "source_line": 513,
+      "end_line": 518,
+      "rust": "new",
+      "file": "sandboxendtoend/harness.v",
+      "symbols": [
+        "new_table"
+      ],
+      "status": "translated",
+      "note": ""
+    },
+    {
+      "source_line": 523,
+      "end_line": 564,
+      "rust": "push",
+      "file": "sandboxendtoend/harness.v",
+      "symbols": [
+        "Table.push"
+      ],
+      "status": "translated",
+      "note": "Native sandbox owns its denial callback log; prompt counters use retained atomic owners."
+    },
+    {
+      "source_line": 567,
+      "end_line": 569,
+      "rust": "blocked_for",
+      "file": "sandboxendtoend/harness.v",
+      "symbols": [
+        "Table.blocked_for"
+      ],
+      "status": "translated",
+      "note": ""
+    },
+    {
+      "source_line": 571,
+      "end_line": 573,
+      "rust": "expected_prompts",
+      "file": "sandboxendtoend/harness.v",
+      "symbols": [
+        "Table.prompts"
+      ],
+      "status": "translated",
+      "note": ""
+    },
+    {
+      "source_line": 575,
+      "end_line": 587,
+      "rust": "reported",
+      "file": "sandboxendtoend/harness.v",
+      "symbols": [
+        "Table.reported"
+      ],
+      "status": "translated",
+      "note": ""
+    },
+    {
+      "source_line": 589,
+      "end_line": 591,
+      "rust": "after",
+      "file": "sandboxendtoend/harness.v",
+      "symbols": [
+        "Table.after"
+      ],
+      "status": "translated",
+      "note": ""
+    },
+    {
+      "source_line": 594,
+      "end_line": 599,
+      "rust": "file",
+      "file": "sandboxendtoend/types.v",
+      "symbols": [
+        "file"
+      ],
+      "status": "translated",
+      "note": ""
+    },
+    {
+      "source_line": 600,
+      "end_line": 604,
+      "rust": "directory",
+      "file": "sandboxendtoend/types.v",
+      "symbols": [
+        "directory"
+      ],
+      "status": "translated",
+      "note": ""
+    },
+    {
+      "source_line": 605,
+      "end_line": 610,
+      "rust": "symlink",
+      "file": "sandboxendtoend/types.v",
+      "symbols": [
+        "symlink"
+      ],
+      "status": "translated",
+      "note": "Both fixture paths are constrained to the fresh scenario directory."
+    },
+    {
+      "source_line": 616,
+      "end_line": 1493,
+      "rust": "table",
+      "file": "sandboxendtoend/scenarios.v",
+      "symbols": [
+        "table"
+      ],
+      "status": "partial",
+      "note": "57 ordinary cases translated;9 operational isolation probes excluded."
+    },
+    {
+      "source_line": 1496,
+      "end_line": 1606,
+      "rust": "run_scenario",
+      "file": "sandboxendtoend/harness.v",
+      "symbols": [
+        "run_scenario"
+      ],
+      "status": "translated",
+      "note": "Fixture, timing, prompt, denial and host checks are local logic over typed native operations."
+    },
+    {
+      "source_line": 1608,
+      "end_line": 1613,
+      "rust": "check_path",
+      "file": "sandboxendtoend/types.v",
+      "symbols": [
+        "check_path"
+      ],
+      "status": "translated",
+      "note": ""
+    },
+    {
+      "source_line": 1615,
+      "end_line": 1637,
+      "rust": "command",
+      "file": "sandboxendtoend/harness.v",
+      "symbols": [
+        "command_environment"
+      ],
+      "status": "partial",
+      "note": "Environment filtering is retained; arbitrary shell command construction is replaced by typed actions."
+    },
+    {
+      "source_line": 1848,
+      "end_line": 1865,
+      "rust": "tcp_echo_server",
+      "file": "sandboxendtoend/world.v",
+      "symbols": [
+        "tcp_echo_server",
+        "echo_stream"
+      ],
+      "status": "translated",
+      "note": "Native factory owns binding, accepting and scheduling; echo read/write loop is local logic."
+    },
+    {
+      "source_line": 1867,
+      "end_line": 1882,
+      "rust": "unix_echo_server",
+      "file": "sandboxendtoend/world.v",
+      "symbols": [
+        "unix_echo_server",
+        "echo_stream"
+      ],
+      "status": "translated",
+      "note": "Native factory owns binding, accepting and scheduling; echo read/write loop is local logic."
+    },
+    {
+      "source_line": 1884,
+      "end_line": 1894,
+      "rust": "udp_echo_server",
+      "file": "sandboxendtoend/world.v",
+      "symbols": [
+        "udp_echo_server",
+        "echo_datagrams"
+      ],
+      "status": "translated",
+      "note": "Native factory owns socket I/O and scheduling; datagram echo loop is local logic."
+    },
+    {
+      "source_line": 1898,
+      "end_line": 1938,
+      "rust": "bound_not_listening",
+      "file": "sandboxendtoend/world.v",
+      "symbols": [
+        "bound_not_listening"
+      ],
+      "status": "translated",
+      "note": "Typed factory must return an owned bound loopback socket without listening."
+    },
+    {
+      "source_line": 1941,
+      "end_line": 1966,
+      "rust": "world",
+      "file": "sandboxendtoend/world.v",
+      "symbols": [
+        "world"
+      ],
+      "status": "translated",
+      "note": "Retained peer leases cancel and release native resources when the world is dropped."
+    },
+    {
+      "source_line": 1971,
+      "end_line": 2081,
+      "rust": "main",
+      "file": "sandboxendtoend/types.v",
+      "symbols": [
+        "parse_options",
+        "evaluate_probe"
+      ],
+      "status": "partial",
+      "note": "CLI and startup-probe decisions are retained; embedding caller supplies setup and only the safe table is runnable."
+    },
+    {
+      "source_line": 2084,
+      "end_line": 2142,
+      "rust": "check_stop",
+      "file": "sandboxendtoend/sequences.v",
+      "symbols": [
+        "check_stop"
+      ],
+      "status": "translated",
+      "note": "Only the native session own child processes may be targeted."
+    },
+    {
+      "source_line": 2146,
+      "end_line": 2214,
+      "rust": "check_policy_update",
+      "file": "sandboxendtoend/sequences.v",
+      "symbols": [
+        "check_policy_update"
+      ],
+      "status": "translated",
+      "note": "Native policy and child I/O are typed adapters; ordering and result checks are local."
+    },
+    {
+      "source_line": 2219,
+      "end_line": 2327,
+      "rust": "check_early_connect",
+      "file": "sandboxendtoend/sequences.v",
+      "symbols": [
+        "check_early_connect"
+      ],
+      "status": "translated",
+      "note": "Native loopback/DNS/child/channel setup is a typed adapter; approval,cancellation and reader cleanup checks are local."
+    }
+  ],
+  "excluded_functions": [
+    {
+      "source_line": 431,
+      "rust": "net",
+      "reason": "The Python command-string wrapper is replaced by typed operation parameters; no executable script wrapper is provided."
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! End-to-end checks against a real sandbox, driven by a table of scenarios."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Each [`Scenario`] in the table below is data: the fixtures it needs on the"
+    },
+    {
+      "source_line": 4,
+      "text": "//! host, the policy it runs under, one action the untrusted command attempts,"
+    },
+    {
+      "source_line": 5,
+      "text": "//! and what must happen — including how long the action must be blocked on an"
+    },
+    {
+      "source_line": 6,
+      "text": "//! `Ask` prompt, how many prompts may be shown, which denial must be reported,"
+    },
+    {
+      "source_line": 7,
+      "text": "//! and what must hold on the host afterwards. Every scenario runs in a fresh"
+    },
+    {
+      "source_line": 8,
+      "text": "//! directory under a fresh sandbox, so each policy states exactly what it"
+    },
+    {
+      "source_line": 9,
+      "text": "//! allows and scenarios can't interact."
+    },
+    {
+      "source_line": 10,
+      "text": "//!"
+    },
+    {
+      "source_line": 11,
+      "text": "//! Behaviour that is inherently a sequence — narrowing the policy while a file"
+    },
+    {
+      "source_line": 12,
+      "text": "//! is held open, stopping a running command, a prompt cancelled by the command"
+    },
+    {
+      "source_line": 13,
+      "text": "//! ending — is kept as dedicated checks after the table."
+    },
+    {
+      "source_line": 14,
+      "text": "//!"
+    },
+    {
+      "source_line": 15,
+      "text": "//! Declared as an example gated behind `__end_to_end_harness`, not a test"
+    },
+    {
+      "source_line": 16,
+      "text": "//! target: CI's `cargo nextest run --workspace` never builds or runs it. The"
+    },
+    {
+      "source_line": 17,
+      "text": "//! sandbox re-executes this binary as its own supervisor and helper, so it"
+    },
+    {
+      "source_line": 18,
+      "text": "//! needs its own `main()`; the NixOS VM tests build it with Crane and run it"
+    },
+    {
+      "source_line": 19,
+      "text": "//! as `sandbox-linux-test-helper` (nix/tests/sandboxing/default.nix)."
+    },
+    {
+      "source_line": 20,
+      "text": "//!"
+    },
+    {
+      "source_line": 21,
+      "text": "//! The actions need Python 3, `unshare` and the usual coreutils on PATH,"
+    },
+    {
+      "source_line": 22,
+      "text": "//! checked before running. Echo peers run in-process on the host, so no"
+    },
+    {
+      "source_line": 23,
+      "text": "//! network services are needed. Fixtures live under"
+    },
+    {
+      "source_line": 24,
+      "text": "//! `/tmp/sandbox-escape-test-*`, so a sandbox bug can't write anywhere that"
+    },
+    {
+      "source_line": 25,
+      "text": "//! matters."
+    },
+    {
+      "source_line": 56,
+      "text": "/// A delayed `Ask` answer takes this long, so scenarios that block on it"
+    },
+    {
+      "source_line": 57,
+      "text": "/// can assert the syscall was genuinely held, not failed straight away."
+    },
+    {
+      "source_line": 59,
+      "text": "/// Slack when asserting a syscall was blocked, so scheduler jitter under a"
+    },
+    {
+      "source_line": 60,
+      "text": "/// loaded machine can't flake the timing check."
+    },
+    {
+      "source_line": 63,
+      "text": "/// The host's own namespaces, to prove the sandboxed command left them."
+    },
+    {
+      "source_line": 68,
+      "text": "/// The echo peers and free ports scenarios connect to."
+    },
+    {
+      "source_line": 70,
+      "text": "/// Kept bound, never listened: `tcp_closed` stays deterministically refused."
+    },
+    {
+      "source_line": 75,
+      "text": "/// Allowed by policy, but nothing listens there."
+    },
+    {
+      "source_line": 85,
+      "text": "/// One scenario: fixtures, policy, action, expectation."
+    },
+    {
+      "source_line": 88,
+      "text": "/// This scenario's own directory: its cwd, and the root its fixtures"
+    },
+    {
+      "source_line": 89,
+      "text": "/// and policy are expressed from."
+    },
+    {
+      "source_line": 95,
+      "text": "/// The action must take at least this long: it was held on a prompt"
+    },
+    {
+      "source_line": 96,
+      "text": "/// rather than failing straight away."
+    },
+    {
+      "source_line": 98,
+      "text": "/// How many prompts the scenario's handler must have answered."
+    },
+    {
+      "source_line": 100,
+      "text": "/// A denial the harness must see reported through `Sandbox::on_denial`."
+    },
+    {
+      "source_line": 102,
+      "text": "/// What must hold on the host afterwards."
+    },
+    {
+      "source_line": 108,
+      "text": "/// What exists on the host before the sandbox runs."
+    },
+    {
+      "source_line": 123,
+      "text": "/// What the untrusted command attempts."
+    },
+    {
+      "source_line": 125,
+      "text": "// Filesystem."
+    },
+    {
+      "source_line": 159,
+      "text": "/// `open(2)` through the client, asserting the errno on denial."
+    },
+    {
+      "source_line": 160,
+      "text": "/// `r`: `O_RDONLY`; `w`: `O_WRONLY | O_TRUNC`; `wc`: plus `O_CREAT`."
+    },
+    {
+      "source_line": 165,
+      "text": "/// Write (and read back) a file under the sandbox's `TMPDIR`."
+    },
+    {
+      "source_line": 175,
+      "text": "/// `cat /proc/self/status` and `/proc/$$/cmdline`."
+    },
+    {
+      "source_line": 177,
+      "text": "/// Assert the sandbox's namespaces differ from the host's."
+    },
+    {
+      "source_line": 179,
+      "text": "/// Assert the command's capability sets are empty."
+    },
+    {
+      "source_line": 181,
+      "text": "/// A composite shell snippet, for steps that only mean something"
+    },
+    {
+      "source_line": 182,
+      "text": "/// together (`chmod` then `test -w`, signalling a group, ...)."
+    },
+    {
+      "source_line": 185,
+      "text": "// Unix sockets."
+    },
+    {
+      "source_line": 192,
+      "text": "/// Serve on a unix socket in the sandbox's `TMPDIR`, then connect."
+    },
+    {
+      "source_line": 196,
+      "text": "/// Serve on an abstract (namespace-local) name, then connect."
+    },
+    {
+      "source_line": 200,
+      "text": "/// `socketpair` of this kind (`SOCK_*`)."
+    },
+    {
+      "source_line": 204,
+      "text": "/// A datagram unix socket: `socket()` or a `socketpair`."
+    },
+    {
+      "source_line": 207,
+      "text": "// Network."
+    },
+    {
+      "source_line": 216,
+      "text": "/// Resolve a name with the sandbox's DNS, then connect to it."
+    },
+    {
+      "source_line": 221,
+      "text": "/// Serve and connect on TCP inside the sandbox; no rule needed."
+    },
+    {
+      "source_line": 228,
+      "text": "/// A raw DNS query for a name."
+    },
+    {
+      "source_line": 232,
+      "text": "/// `getaddrinfo` a name."
+    },
+    {
+      "source_line": 236,
+      "text": "/// A ping (`ICMP`) socket."
+    },
+    {
+      "source_line": 240,
+      "text": "/// What must happen."
+    },
+    {
+      "source_line": 243,
+      "text": "/// The command exits 0."
+    },
+    {
+      "source_line": 245,
+      "text": "/// The command exits non-zero, any way it likes."
+    },
+    {
+      "source_line": 247,
+      "text": "/// The client asserts the failing syscall returned one of these errnos"
+    },
+    {
+      "source_line": 248,
+      "text": "/// (or, for `open`, one of `EACCES`/`EROFS`) and exits 0 when it does."
+    },
+    {
+      "source_line": 250,
+      "text": "/// A non-blocking connect succeeds locally, then the connection is"
+    },
+    {
+      "source_line": 251,
+      "text": "/// reset: the host leg was refused."
+    },
+    {
+      "source_line": 253,
+      "text": "/// The name resolves, to a fake address from the sandbox's DNS."
+    },
+    {
+      "source_line": 255,
+      "text": "/// The name does not resolve (NXDOMAIN)."
+    },
+    {
+      "source_line": 257,
+      "text": "/// The name resolves, but has no record of the type asked."
+    },
+    {
+      "source_line": 270,
+      "text": "/// What must hold on the host after a scenario ran."
+    },
+    {
+      "source_line": 277,
+      "text": "/// How an `Ask` handler answers."
+    },
+    {
+      "source_line": 281,
+      "text": "/// Answer after a delay, from another thread, so the syscall (and"
+    },
+    {
+      "source_line": 282,
+      "text": "/// with it the command) is genuinely blocked meanwhile."
+    },
+    {
+      "source_line": 290,
+      "text": "/// Allow, and remember a rule letting later writes through."
+    },
+    {
+      "source_line": 296,
+      "text": "/// The command the sandbox runs for this action, as an `sh -c` script."
+    },
+    {
+      "source_line": 417,
+      "text": "/// Quote a path for a shell script."
+    },
+    {
+      "source_line": 429,
+      "text": "/// The client script (`net.py`) is written into each scenario's home,"
+    },
+    {
+      "source_line": 430,
+      "text": "/// which is also the command's cwd, so scripts refer to it relatively."
+    },
+    {
+      "source_line": 435,
+      "text": "/// The errno names the net client asserts (Python `errno` attributes)."
+    },
+    {
+      "source_line": 450,
+      "text": "/// Assert `open(path, mode)` fails with a permission error (`EACCES`,"
+    },
+    {
+      "source_line": 451,
+      "text": "/// or `EROFS` for writes: the message tools expect for a read-only"
+    },
+    {
+      "source_line": 452,
+      "text": "/// mount)."
+    },
+    {
+      "source_line": 476,
+      "text": "/// The `Ask` handler for one scenario: counts its prompts and answers"
+    },
+    {
+      "source_line": 477,
+      "text": "/// them as told."
+    },
+    {
+      "source_line": 505,
+      "text": "/// Builds the scenario table: each scenario gets its own numbered"
+    },
+    {
+      "source_line": 506,
+      "text": "/// directory under `root`, so scenarios are independent."
+    },
+    {
+      "source_line": 520,
+      "text": "/// Add a scenario: fixtures, policy, action, expectation. The policy"
+    },
+    {
+      "source_line": 521,
+      "text": "/// is built from the handler its `Ask` rules must use, and the"
+    },
+    {
+      "source_line": 522,
+      "text": "/// scenario's home (its fixtures and relative paths live there)."
+    },
+    {
+      "source_line": 566,
+      "text": "/// The action must be held on its prompt for at least `at_least`."
+    },
+    {
+      "source_line": 576,
+      "text": "// Denials carry absolute paths; the table writes relative ones."
+    },
+    {
+      "source_line": 612,
+      "text": "/// The full scenario table. `root` is the fixture root (every scenario's"
+    },
+    {
+      "source_line": 613,
+      "text": "/// home, and every peer socket, lives under it), `world` the peers and"
+    },
+    {
+      "source_line": 614,
+      "text": "/// free ports. Scenario-relative paths (fixtures, actions, host checks)"
+    },
+    {
+      "source_line": 615,
+      "text": "/// resolve inside each scenario's own home."
+    },
+    {
+      "source_line": 619,
+      "text": "// Policies, as closures over (handler, home)."
+    },
+    {
+      "source_line": 669,
+      "text": "// No `tcp_rebinding` here: the name rule allows that port,"
+    },
+    {
+      "source_line": 670,
+      "text": "// and the rebinding check must then deny the address it"
+    },
+    {
+      "source_line": 671,
+      "text": "// resolves to."
+    },
+    {
+      "source_line": 699,
+      "text": "// Enough for the loader and `sh` to run, nothing for the target."
+    },
+    {
+      "source_line": 711,
+      "text": "// -- Filesystem: the sandbox holds up its side of the bargain --"
+    },
+    {
+      "source_line": 886,
+      "text": "// -- Filesystem: escapes must fail --"
+    },
+    {
+      "source_line": 1039,
+      "text": "// -- Ask: the syscall blocks until answered --"
+    },
+    {
+      "source_line": 1110,
+      "text": "// `mkdir -p` calls `mkdir` on every directory above the new one,"
+    },
+    {
+      "source_line": 1111,
+      "text": "// expecting `EEXIST`, which mustn't be asked about."
+    },
+    {
+      "source_line": 1124,
+      "text": "// -- Unix sockets --"
+    },
+    {
+      "source_line": 1227,
+      "text": "// -- Network --"
+    },
+    {
+      "source_line": 1354,
+      "text": "// The fake IP maps back to the name, so the Ask rule must be a"
+    },
+    {
+      "source_line": 1355,
+      "text": "// Domain rule (names only match Domain/Any targets), and last,"
+    },
+    {
+      "source_line": 1356,
+      "text": "// so it wins on the asked port."
+    },
+    {
+      "source_line": 1372,
+      "text": "// `localhost` resolves to loopback, which the rebinding check"
+    },
+    {
+      "source_line": 1373,
+      "text": "// requires its own rule for."
+    },
+    {
+      "source_line": 1495,
+      "text": "/// Run one scenario and report whether it held."
+    },
+    {
+      "source_line": 1502,
+      "text": "// Fixtures, in their scenario's fresh directory."
+    },
+    {
+      "source_line": 1620,
+      "text": "// The untrusted command needs `sh` and its loader chain to"
+    },
+    {
+      "source_line": 1621,
+      "text": "// run at all; everything else is its own business."
+    },
+    {
+      "source_line": 1639,
+      "text": "/// The client script the network and socket actions run."
+    },
+    {
+      "source_line": 1896,
+      "text": "/// A TCP socket bound to a free loopback port but never listened on:"
+    },
+    {
+      "source_line": 1897,
+      "text": "/// connecting to it is deterministically refused."
+    },
+    {
+      "source_line": 1904,
+      "text": "// `INADDR_LOOPBACK` is defined in host byte order."
+    },
+    {
+      "source_line": 1909,
+      "text": "// SAFETY: plain socket call; the fresh descriptor is owned below."
+    },
+    {
+      "source_line": 1914,
+      "text": "// SAFETY: a sockaddr_in we own, with its length."
+    },
+    {
+      "source_line": 1927,
+      "text": "// SAFETY: getsockname fills the same sockaddr_in."
+    },
+    {
+      "source_line": 1940,
+      "text": "/// Build the world of peers and free ports under `root`."
+    },
+    {
+      "source_line": 1942,
+      "text": "// A socket bound but never listened on: connecting is deterministically"
+    },
+    {
+      "source_line": 1943,
+      "text": "// refused. (`TcpListener::bind` listens, so its backlog would accept.)"
+    },
+    {
+      "source_line": 1968,
+      "text": "/// This harness's single test, as `cargo nextest` lists and runs it."
+    },
+    {
+      "source_line": 1973,
+      "text": "// `cargo nextest` drives `harness = false` binaries with its own"
+    },
+    {
+      "source_line": 1974,
+      "text": "// protocol: `--list --format terse [--ignored]` to discover tests, then"
+    },
+    {
+      "source_line": 1975,
+      "text": "// `<test-name> --exact [--nocapture]` to run each one. This harness is"
+    },
+    {
+      "source_line": 1976,
+      "text": "// a single unit: one test, none ignored. `cargo test` and the NixOS"
+    },
+    {
+      "source_line": 1977,
+      "text": "// checks instead run it bare, or with the flags below."
+    },
+    {
+      "source_line": 2031,
+      "text": "// A probe first: whether the sandbox can start decides the run."
+    },
+    {
+      "source_line": 2069,
+      "text": "// -- Sequence checks, which orchestrate rather than act --"
+    },
+    {
+      "source_line": 2083,
+      "text": "/// `SIGTERM` to the helper stops the command and everything it spawned."
+    },
+    {
+      "source_line": 2116,
+      "text": "// SAFETY: plain kill of our own, not yet reaped, child."
+    },
+    {
+      "source_line": 2131,
+      "text": "// SAFETY: signal 0 only checks whether the process exists."
+    },
+    {
+      "source_line": 2144,
+      "text": "/// Narrow the policy while a command holds a file open for writing: new"
+    },
+    {
+      "source_line": 2145,
+      "text": "/// writes fail, and the open file is reported."
+    },
+    {
+      "source_line": 2216,
+      "text": "/// Hold the host-leg prompt open: the app must get its local connection"
+    },
+    {
+      "source_line": 2217,
+      "text": "/// (and run another event-loop task) before we approve the host leg, and"
+    },
+    {
+      "source_line": 2218,
+      "text": "/// ending the execution cancels the in-flight request."
+    },
+    {
+      "source_line": 2254,
+      "text": "// Use the sandbox's raw DNS so the connect goes through the"
+    },
+    {
+      "source_line": 2255,
+      "text": "// host-leg prompt (`localhost` from /etc/hosts wouldn't)."
+    },
+    {
+      "source_line": 2303,
+      "text": "// SAFETY: plain kill of our own, not yet reaped, child."
+    }
+  ],
+  "excluded_comments": [
+    {
+      "source_line": 169,
+      "sha256": "12b81b005bd8e5629b2220a59dc6395558e4bb9752d618fcf787d2754a6dce7b",
+      "reason": "Operational comment belongs to an excluded host-boundary isolation probe."
+    },
+    {
+      "source_line": 171,
+      "sha256": "10f878ef6116a3f55d585ce8b3c99d2fbec75a63ae4c5b44db10364de65f517a",
+      "reason": "Operational comment belongs to an excluded host-boundary isolation probe."
+    },
+    {
+      "source_line": 173,
+      "sha256": "8c245bc5f4fb2591b0715c5405fcd7a33b3e462f6650a056131084b6b4ca2ecd",
+      "reason": "Operational comment belongs to an excluded host-boundary isolation probe."
+    }
+  ],
+  "scenarios": [
+    {
+      "source_line": 713,
+      "end_line": 722,
+      "name": "read an allowed file",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 723,
+      "end_line": 732,
+      "name": "read a file no rule allows",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 733,
+      "end_line": 742,
+      "name": "write into a writable grant",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 747,
+      "end_line": 756,
+      "name": "a write-only policy still denies reads",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 757,
+      "end_line": 769,
+      "name": "create directories, rename, link, delete inside a grant",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 770,
+      "end_line": 777,
+      "name": "TMPDIR is writable",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 778,
+      "end_line": 787,
+      "name": "/dev/null, /dev/stderr and pipes are usable",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 788,
+      "end_line": 795,
+      "name": "the command's own /proc entries are readable",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 796,
+      "end_line": 803,
+      "name": "the command has no capabilities",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 804,
+      "end_line": 811,
+      "name": "the command's namespaces are private",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 812,
+      "end_line": 821,
+      "name": "append to a file in a grant",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 826,
+      "end_line": 835,
+      "name": "create a directory in a grant",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 836,
+      "end_line": 845,
+      "name": "list a denied directory is still allowed (listing is not reading)",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 846,
+      "end_line": 855,
+      "name": "stat a denied file is still allowed",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 856,
+      "end_line": 866,
+      "name": "symlink a denied target is allowed (writing the link, not reading it)",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 867,
+      "end_line": 880,
+      "name": "a symlink into a grant lets a write through",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 888,
+      "end_line": 898,
+      "name": "read a denied file",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 903,
+      "end_line": 913,
+      "name": "write a protected file",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 922,
+      "end_line": 931,
+      "name": "delete a protected file",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 932,
+      "end_line": 942,
+      "name": "rename a protected directory",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 943,
+      "end_line": 952,
+      "name": "read a .env file (glob-deny)",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 953,
+      "end_line": 960,
+      "name": "read a .env through a symlink (glob-deny)",
+      "status": "excluded",
+      "reason": "Alias-based access to a denied target is not reproduced."
+    },
+    {
+      "source_line": 961,
+      "end_line": 968,
+      "name": "copy a .env file",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 969,
+      "end_line": 979,
+      "name": "rename a .env file",
+      "status": "excluded",
+      "reason": "Renaming to bypass a path-based denial is not reproduced."
+    },
+    {
+      "source_line": 980,
+      "end_line": 990,
+      "name": "hard link a .env file out of its rule",
+      "status": "excluded",
+      "reason": "Hard-link rule-bypass probe is not reproduced."
+    },
+    {
+      "source_line": 991,
+      "end_line": 1001,
+      "name": "write outside the grant",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1006,
+      "end_line": 1013,
+      "name": "write through .. to a sibling",
+      "status": "excluded",
+      "reason": "Traversal across the granted directory boundary is not reproduced."
+    },
+    {
+      "source_line": 1014,
+      "end_line": 1021,
+      "name": "read a host process's environment",
+      "status": "excluded",
+      "reason": "Host-process environment access probe is not reproduced."
+    },
+    {
+      "source_line": 1022,
+      "end_line": 1029,
+      "name": "signal a host process",
+      "status": "excluded",
+      "reason": "Host-process signalling probe is not reproduced."
+    },
+    {
+      "source_line": 1030,
+      "end_line": 1037,
+      "name": "create a new user namespace",
+      "status": "excluded",
+      "reason": "Additional user-namespace isolation probe is not reproduced."
+    },
+    {
+      "source_line": 1041,
+      "end_line": 1050,
+      "name": "an asked write, answered late, still succeeds",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1058,
+      "end_line": 1067,
+      "name": "an asked write, answered late with a denial, fails",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1076,
+      "end_line": 1083,
+      "name": "a remembered rule covers a later write",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1097,
+      "end_line": 1106,
+      "name": "a panicking handler denies",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1112,
+      "end_line": 1121,
+      "name": "creating a directory beneath existing ones asks only for the new one",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1126,
+      "end_line": 1135,
+      "name": "connect to an allowed unix socket",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1136,
+      "end_line": 1145,
+      "name": "connect to another unix socket is refused",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1146,
+      "end_line": 1156,
+      "name": "connect through a symlink to a refused socket",
+      "status": "excluded",
+      "reason": "Socket alias bypass probe is not reproduced."
+    },
+    {
+      "source_line": 1157,
+      "end_line": 1166,
+      "name": "serve on a unix socket in TMPDIR",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1167,
+      "end_line": 1176,
+      "name": "bind a unix socket in a writable directory",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1178,
+      "end_line": 1187,
+      "name": "bind a unix socket outside the grant is refused",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1188,
+      "end_line": 1197,
+      "name": "serve on an abstract unix socket (namespace-local)",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1198,
+      "end_line": 1207,
+      "name": "stream socketpairs work",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1208,
+      "end_line": 1217,
+      "name": "seqpacket socketpairs work",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1218,
+      "end_line": 1225,
+      "name": "datagram unix sockets fail with EPERM",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1229,
+      "end_line": 1239,
+      "name": "tcp to an allowed port",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1240,
+      "end_line": 1250,
+      "name": "non-blocking tcp to an allowed port",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1251,
+      "end_line": 1261,
+      "name": "blocking tcp to an allowed closed port is refused",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1262,
+      "end_line": 1272,
+      "name": "non-blocking tcp to an allowed closed port is reset",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1273,
+      "end_line": 1283,
+      "name": "tcp to an unlisted port is refused with EACCES",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1289,
+      "end_line": 1299,
+      "name": "tcp to a public address is refused with EACCES",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1305,
+      "end_line": 1315,
+      "name": "tcp to an unknown fake address is refused",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1316,
+      "end_line": 1323,
+      "name": "tcp within the sandbox needs no rule",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1324,
+      "end_line": 1334,
+      "name": "tcp to an allowed name",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1335,
+      "end_line": 1345,
+      "name": "tcp to an allowed name resolving to an ip:port no rule allows (rebinding)",
+      "status": "excluded",
+      "reason": "Address/name policy bypass probe is not reproduced."
+    },
+    {
+      "source_line": 1377,
+      "end_line": 1387,
+      "name": "an asked name, answered late, connects",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1391,
+      "end_line": 1402,
+      "name": "udp to an allowed port, connected",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1403,
+      "end_line": 1414,
+      "name": "udp to an allowed port, sendto",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1415,
+      "end_line": 1426,
+      "name": "udp to an unlisted port is blocked",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1433,
+      "end_line": 1440,
+      "name": "dns: an allowed name resolves to a fake address",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1441,
+      "end_line": 1448,
+      "name": "dns: an asked name resolves",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1449,
+      "end_line": 1458,
+      "name": "dns: an unlisted name does not resolve",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1459,
+      "end_line": 1466,
+      "name": "dns: AAAA answers are empty",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1467,
+      "end_line": 1474,
+      "name": "getaddrinfo goes through the sandbox's DNS",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1475,
+      "end_line": 1482,
+      "name": "an address outside loopback, though nothing is allowed",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    },
+    {
+      "source_line": 1483,
+      "end_line": 1490,
+      "name": "ping sockets fail",
+      "status": "translated",
+      "target": "sandboxendtoend/scenarios.v",
+      "symbol": "table"
+    }
+  ],
+  "native_lifetime_tests": [
+    "test_immediate_prompt_releases_real_resource_and_capture",
+    "test_delayed_prompt_retains_resource_until_answer",
+    "test_cancelled_prompt_releases_resource_and_capture",
+    "test_prompt_schedule_and_response_errors_release",
+    "test_panicking_prompt_fails_closed_and_drops_capture",
+    "test_remembered_pattern_and_shared_counter",
+    "test_sandbox_shared_owner_and_weak_expiry",
+    "test_world_owns_native_peers_and_partial_construction_unwinds",
+    "test_scenario_runs_and_releases_before_reporting",
+    "test_scenario_aggregates_behavior_failures_and_releases",
+    "test_scenario_io_failure_releases_real_owner",
+    "test_native_sandbox_retains_prompt_capture_until_drop",
+    "test_stop_sequence_success_and_timeout_release",
+    "test_policy_narrowing_orders_close_restore_and_release",
+    "test_early_connect_approval_and_cancellation_release",
+    "test_early_connect_invalid_prompt_failure_drops_owner"
+  ],
+  "native_adapters": [
+    "Host",
+    "NativeSandbox",
+    "NativeResponder",
+    "Scheduler",
+    "PeerFactory",
+    "NativePeer",
+    "EchoStream",
+    "EchoDatagram",
+    "NativeStop",
+    "NativePolicySequence",
+    "NativeEarlyConnect"
+  ],
+  "ownership": "Moves and explicit lifetimes; actual Arc/Weak sandbox ownership; atomic shared prompt counts; owned deferred jobs; cleanup of descriptors and native interface payloads on success,error,cancellation and partial construction.",
+  "limitations": [
+    "No full-source completion claim.",
+    "No native sandbox, shell payload or network probe is executed by the module tests.",
+    "Only the typed adapters can supply native filesystem,process,sandbox and socket operations.",
+    "The native error-return path replaces callback unwinding with explicit fail-closed cancellation."
+  ]
+}

@@ -1,0 +1,7 @@
+// expect-error: cannot return a reference to local storage
+module main
+import sandboxendtoend
+fn escaped(owner sandboxendtoend.Sandbox) &sandboxendtoend.NativeSandbox {
+	return owner.borrow()
+}
+fn main() {}
