@@ -1,0 +1,7 @@
+module main
+import utilarchive
+fn escape() &utilarchive.ArchiveServices {
+ services := utilarchive.new_services(utilarchive.MissingArchiveBackend{})
+ return services.get() // expected: cannot return a reference to local storage `services`
+}
+fn main() { _ := escape() }

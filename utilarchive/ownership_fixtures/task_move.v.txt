@@ -1,0 +1,9 @@
+module main
+import utilarchive
+fn main() {
+ services := utilarchive.new_services(utilarchive.MissingArchiveBackend{})
+ destination := 'out'.to_owned()
+ task := utilarchive.extract_zip(&destination, utilarchive.Resource{}, &services, .unix)
+ utilarchive.run(task) or {}
+ utilarchive.run(task) or {} // expected: use of moved value
+}

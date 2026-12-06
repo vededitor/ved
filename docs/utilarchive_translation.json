@@ -1,0 +1,109 @@
+{
+  "rank": 790,
+  "module": "utilarchive",
+  "source_path": "crates/util/src/archive.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "7fe43a25c37afa0fa2487374c89a13945e54fc6c",
+  "status": "completed",
+  "license": "Apache-2.0",
+  "production_ranges": [
+    [
+      1,
+      145
+    ]
+  ],
+  "v_files": [
+    "utilarchive/archive.v",
+    "utilarchive/adapters.v",
+    "utilarchive/missing_backend.v"
+  ],
+  "functions": [
+    {
+      "source_line": 10,
+      "rust": "archive_path_is_normal",
+      "file": "utilarchive/archive.v",
+      "symbols": [
+        "archive_path_is_normal"
+      ],
+      "rust_owner": "free"
+    },
+    {
+      "source_line": 20,
+      "rust": "extract_zip",
+      "file": "utilarchive/archive.v",
+      "symbols": [
+        "extract_zip",
+        "run",
+        "extract_windows",
+        "extract_seekable"
+      ],
+      "rust_owner": "free"
+    },
+    {
+      "source_line": 69,
+      "rust": "extract_zip",
+      "file": "utilarchive/archive.v",
+      "symbols": [
+        "extract_zip",
+        "run",
+        "extract_windows",
+        "extract_seekable"
+      ],
+      "rust_owner": "free"
+    },
+    {
+      "source_line": 86,
+      "rust": "extract_seekable_zip",
+      "file": "utilarchive/archive.v",
+      "symbols": [
+        "extract_seekable_zip",
+        "extract_seekable"
+      ],
+      "rust_owner": "free"
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 70,
+      "text": "// Unix needs file permissions copied when extracting."
+    },
+    {
+      "source_line": 71,
+      "text": "// This is only possible to do when a reader impls `AsyncSeek` and `seek::ZipFileReader` is used."
+    },
+    {
+      "source_line": 72,
+      "text": "// `stream::ZipFileReader` also has the `unix_permissions` method, but it will always return `Some(0)`."
+    },
+    {
+      "source_line": 73,
+      "text": "//"
+    },
+    {
+      "source_line": 74,
+      "text": "// A typical `reader` comes from a streaming network response, so cannot be sought right away,"
+    },
+    {
+      "source_line": 75,
+      "text": "// and reading the entire archive into the memory seems wasteful."
+    },
+    {
+      "source_line": 76,
+      "text": "//"
+    },
+    {
+      "source_line": 77,
+      "text": "// So, save the stream into a temporary file first and then get it read with a seeking reader."
+    }
+  ],
+  "ownership": {
+    "reader": "Resource is explicitly Owned and Drop; one native pointer and its close function transfer into ExtractionTask. All downstream I/O borrows handles.",
+    "async_capture": "ExtractionTask owns its reader, a cloned destination string, and an Arc[ArchiveServices] clone. Constructors borrow caller inputs only while cloning. A pending task can safely outlive or survive replacement of either caller variable. run consumes the task; Drop releases input, captured path and strong adapter lease. Native event-loop suspension is the external awaited-operation adapter boundary.",
+    "native_cleanup": "Input, temporary file, decoder, output files and entry readers are separately owned and drop on success and every early error. Native malloc/free fixture tests exact acquisition/release equality. The Unix streaming input closes immediately after the stream-to-temp copy, matching the temporary BufReader destruction boundary; the handle is cleared so later automatic Drop cannot close it twice.",
+    "external_adapters": "ArchiveBackend supplies awaited async_zip/tempfile/filesystem operations. MissingArchiveBackend always fails explicitly; actual ZIP parsing and OS I/O are external dependency placeholders.",
+    "platform_logic": "Both Windows streaming extraction and Unix temporary/seekable extraction are present and exercised on host-independent fixtures, including path filtering, error context, skip order, and nonzero Unix permissions. Parent paths remove the last normalized component, including trailing separators and non-leading CurDir, while preserving remaining component spelling and Windows prefixes. A bare Windows drive prefix joins drive-relatively (C: plus file becomes C:file).",
+    "compiler_compatibility": "Unmodified upstream V9631b42 rejected service escape but accepted replacement of destination and service variables through an earlier returned generic borrower. The production API therefore exposes no such task borrow: it uses an owned path and Arc lease. Tests prove captured path independence, backend survival after caller scope/replacement, Weak expiration and exactly-once backend destruction after completion/cancellation. No compiler patch or ownership bypass is used.",
+    "backend": "ArchiveServices is owned inside sync.arc.Arc. The task holds a strong clone; the last strong release destroys the concrete ArchiveBackend implementation. Returning Arc.get() from the owning scope is a checked negative fixture."
+  },
+  "validation_receipt": "docs/top800_after400_batch1_utilarchive_validation.json"
+}

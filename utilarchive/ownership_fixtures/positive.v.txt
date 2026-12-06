@@ -1,0 +1,18 @@
+module main
+import utilarchive
+#include <stdlib.h>
+fn C.malloc(uint) voidptr
+fn C.free(voidptr)
+fn close_resource(handle voidptr) { unsafe { C.free(handle) } }
+fn main() {
+ services := utilarchive.new_services(utilarchive.MissingArchiveBackend{})
+ handle := unsafe { C.malloc(1) }
+ destination := 'out'.to_owned()
+ reader := utilarchive.native_resource(handle, close_resource)
+ task := utilarchive.extract_zip(&destination, reader, &services, .unix)
+ utilarchive.run(task) or {
+  assert err.msg() == 'creating a temporary file: temporary-file adapter is not connected'
+  return
+ }
+ assert false
+}

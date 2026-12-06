@@ -1,0 +1,10 @@
+module main
+import utilarchive
+fn main() {
+ services := utilarchive.new_services(utilarchive.MissingArchiveBackend{})
+ destination := 'out'.to_owned()
+ reader := utilarchive.Resource{}
+ task := utilarchive.extract_zip(&destination, reader, &services, .unix)
+ _ = &task
+ _ := utilarchive.extract_zip(&destination, reader, &services, .unix) // expected: use of moved value
+}
