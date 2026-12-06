@@ -1,0 +1,8 @@
+module main
+import gitlabhost
+fn consume(provider gitlabhost.Gitlab) {}
+fn main() {
+ provider := gitlabhost.public_instance()
+ consume(provider)
+ println(provider.name()) // expected: use of moved value: `provider`
+}

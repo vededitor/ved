@@ -1,0 +1,9 @@
+module main
+import tabulardatapreview as p
+import sync.arc
+fn main() {
+ view := p.EditorView{editor:arc.new(p.EditorToken{1})}
+ moved := view
+ assert moved.editor.get().id == 1
+ println(view) // expected: use of moved value
+}

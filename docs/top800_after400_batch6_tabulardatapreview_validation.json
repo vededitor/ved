@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/tabulardatapreview_translation.json": "12059180f1767899136237525094a45fc4094f1a20424ddb85a409d1990c8797"
+  },
+  "source_audit": {
+    "rank": 634,
+    "module": "tabulardatapreview",
+    "source_path": "crates/tabular_data_preview/src/tabular_data_preview.rs",
+    "source_blob": "ad51169ff033288d2367561604de72d96db0548c",
+    "production_functions": 14,
+    "production_comment_tokens": 9,
+    "passed": true
+  },
+  "module": {
+    "rank": 634,
+    "module": "tabulardatapreview",
+    "source_path": "crates/tabular_data_preview/src/tabular_data_preview.rs",
+    "source_blob": "ad51169ff033288d2367561604de72d96db0548c",
+    "production_functions": 14,
+    "production_comment_tokens": 9,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "tabulardatapreview/preview_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "tabulardatapreview/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch6/tabulardatapreview/tabulardatapreview_move.v:7:10: error: use of moved value: `task`; move occurs because `task` has type `tabulardatapreview.ParseTask`, which does not implement `Copy`; value moved to `other`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "tabulardatapreview/ownership_fixtures/view_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch6/tabulardatapreview/tabulardatapreview_view_move.v:8:10: error: use of moved value: `view`; move occurs because `view` has type `tabulardatapreview.EditorView`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "tabulardatapreview/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "tabulardatapreview/ownership_fixtures/move.v.txt": "f0c37905cd0c10db78a7bb5bb328197d2634e9d4aef9f18d754d4f220b68af33",
+    "tabulardatapreview/ownership_fixtures/positive.v.txt": "8e458289693feab660684b54fe8b484897bf6f7e5065a7d91a5dd368c3cce43f",
+    "tabulardatapreview/ownership_fixtures/view_move.v.txt": "b8d0fb45cd34413ade242157931845013d1e435e75cedd3bc2c50f5dd97d84f1",
+    "tabulardatapreview/preview.v": "0d4d0c0d0df4413fe93cedb7bff49f6a39ea952bf747fe2480d47fb7a8d6c059",
+    "tabulardatapreview/preview_test.v": "60ca164c48cbe138916a20f4d885b5dd91f37b99ad470371acdc7d04c8c870c5"
+  }
+}

@@ -278,13 +278,25 @@ pub fn (style PathStyle) collect_components(components []pathcomponents.Componen
 // general absolute path normalizer it rejects traversal above its relative root.
 pub fn to_rel_path_buf(path &string, style PathStyle) !PathBuffer {
 	if !utf8.validate_str(*path) { return error('non utf-8 path') }
-	if style.has_root(path) { return error('absolute path not allowed: ${path}') }
-	normalized := if style == .windows { path.replace('\\', '/') } else { path.clone() }
+	// RelPath::new removes leading current-directory components and trailing
+	// separators before checking the root. A final separator is retained so
+	// roots such as '/' cannot become empty relative paths.
+	mut start := 0
+	for start + 1 < path.len && (*path)[start] == `.` && style.is_sep_byte((*path)[start + 1]) {
+		start += 2
+	}
+	mut end := path.len
+	for end - start > 1 && style.is_sep_byte((*path)[end - 1]) {
+		end--
+	}
+	trimmed := path[start..end]
+	if style.has_root(&trimmed) { return error('absolute path not allowed: ${trimmed}') }
+	normalized := if style == .windows { trimmed.replace('\\', '/') } else { trimmed.clone() }
 	mut parts := []string{}
 	for part in normalized.split('/') {
 		if part.len == 0 || part == '.' { continue }
 		if part == '..' {
-			if parts.len == 0 { return error('path is not relative: ${path}') }
+			if parts.len == 0 { return error('path is not relative: ${normalized}') }
 			parts.delete_last()
 		} else {
 			parts << part.clone()

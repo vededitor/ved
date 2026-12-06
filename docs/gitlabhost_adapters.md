@@ -1,0 +1,5 @@
+# GitLab provider dependencies
+
+URL and remote parsing reuse the same typed adapter design as the existing Forgejo port, backed by net.urllib. The HTTP client is a callback owned by sync.arc.Arc; its default returns an explicit not-connected error. AvatarTask is a consuming one-shot async boundary which captures the provider and inputs and retains the Arc until run or cancellation. Local logic performs both commit and avatar requests, checks statuses and UTF-8/JSON errors, rewrites image-size queries, formats links and extracts merge request references. No network responses are fabricated.
+
+Merge request extraction preserves the Rust regex's leftmost match and greedy project-token capture. Its `\d` class uses the Unicode 16.0.0 `Decimal_Number` ranges from the pinned regex-syntax 0.8.11 dependency, with source URL and digest in `unicode_decimal.v`. The complete captured run is then parsed as an ASCII `u32`: Unicode digits cause that first match to fail rather than being truncated or skipped in favor of a later reference. Internal slice views are borrowed only while their input owner is alive and never escape.

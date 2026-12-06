@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/gitlabhost_translation.json": "47af295843ea7b626c183724aa2b67e23a1fc5253c4b3b1c035d116d75b2a183"
+  },
+  "source_audit": {
+    "rank": 661,
+    "module": "gitlabhost",
+    "source_path": "crates/git_hosting_providers/src/providers/gitlab.rs",
+    "source_blob": "2d4e71aace01cc9f434daa637497fa345798e88a",
+    "production_functions": 16,
+    "production_comment_tokens": 8,
+    "passed": true
+  },
+  "module": {
+    "rank": 661,
+    "module": "gitlabhost",
+    "source_path": "crates/git_hosting_providers/src/providers/gitlab.rs",
+    "source_blob": "2d4e71aace01cc9f434daa637497fa345798e88a",
+    "production_functions": 16,
+    "production_comment_tokens": 8,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "gitlabhost/behavior_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "gitlabhost/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch6/gitlabhost/gitlabhost_move.v:7:10: error: use of moved value: `provider`; move occurs because `provider` has type `gitlabhost.Gitlab`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "gitlabhost/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "gitlabhost/adapters.v": "26422609bb3795b00a3da6241c482dce097be116781582125e9e888f9b3e6318",
+    "gitlabhost/behavior_test.v": "a3e7ac7911f39e3c0bbd00c7905d3d1602ddcfb97ff4afa30cfa104c6591ef18",
+    "gitlabhost/gitlab.v": "d9458292375bbf1964ab5b3a3be4cd85c0e52b4705a4e4cd5a1bc44aafc59847",
+    "gitlabhost/ownership_fixtures/move.v.txt": "5211f30c17932ad750bc5785261548bd2a9649e7dabf68c97e702f805dc5f5d6",
+    "gitlabhost/ownership_fixtures/positive.v.txt": "18f36bf1a5b6f00c105f0fdd9311446560692b9fdce0f2494ff9e6cf6d7367f0",
+    "gitlabhost/source_comments.v": "9b9cb7a87354b144c6715c772f982a8082f0b012e990194a6e290b8d9bf38bed",
+    "gitlabhost/unicode_decimal.v": "cd86ba7324e007f7117a082d6edfc1c31441c6b7ec833185b24d8c4c70db00d6"
+  }
+}

@@ -1,0 +1,14 @@
+module main
+import tabulardatapreview as p
+import sync.arc
+fn subscribe(id u64, _ bool) !p.Subscription { return p.new_subscription(id,p.noop_cancel) }
+fn table() !arc.Arc[p.TableToken] { return arc.new(p.TableToken{2,3}) }
+fn parse(id u64, _ bool) !p.ParseTask { return p.new_parse_task(id,p.noop_cancel) }
+fn main() {
+ editor := arc.new(p.EditorToken{1})
+ host := p.Host{subscribe:subscribe,create_table:table,parse:parse}
+ preview := p.new_preview(&editor,&host)!
+ state := preview.editor_state()
+ assert state.editor.get().id == 1
+ assert preview.focus_handle() == 3
+}

@@ -342,5 +342,5 @@
       "text": "/// component, std lib is buggy here (rust-lang/rust#164467)"
     }
   ],
-  "ownership": "Path components use existing Arc-retained component adapter; returned file-name, parent, prefix, stem and extension views borrow the original caller path with explicit lifetimes. Byte views borrow the original array. Owned PathBuffer is explicitly cloneable."
+  "ownership": "Path components use the existing Arc-retained component adapter. PathBuffer, PathView, ByteBuffer and BytesPath retain immutable source storage with real sync.arc owners and concrete Drop cleanup. Returned path and byte views own retained handles; text()/as_bytes() return independent copies. This extends source borrowed lifetimes safely because the current unmodified compiler does not enforce every optional getter loan. Owned buffers/views clone explicitly."
 }

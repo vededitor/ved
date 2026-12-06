@@ -1,0 +1,8 @@
+module main
+import tabulardatapreview as p
+fn main() {
+ task := p.new_parse_task(1,p.noop_cancel)
+ other := task
+ println(other)
+ println(task) // expected: use of moved value
+}

@@ -85,7 +85,11 @@ fn test_retained_views_keep_and_release_original_storage() {
 	assert owner.storage.strong_count() == 2
 	consume_path(owner)
 	assert view.text() == 'file.txt'
-	if strong := weak.upgrade() { assert strong.strong_count() == 2 } else { assert false }
+	if strong := weak.upgrade() {
+		assert strong.strong_count() == 2
+	} else {
+		assert false
+	}
 	consume_path_view(view)
 	assert weak.upgrade() == none
 	bytes := new_bytes([u8(0xff), `a`])

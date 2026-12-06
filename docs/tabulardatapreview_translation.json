@@ -1,0 +1,180 @@
+{
+  "module": "tabulardatapreview",
+  "rank": 634,
+  "source_path": "crates/tabular_data_preview/src/tabular_data_preview.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "ad51169ff033288d2367561604de72d96db0548c",
+  "production_ranges": [
+    [
+      1,
+      266
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 79,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "register_application"
+      ]
+    },
+    {
+      "rust": "register",
+      "rust_owner": "impl TabularDataPreviewPane",
+      "source_line": 87,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "register",
+        "dispatch"
+      ]
+    },
+    {
+      "rust": "open_preview_in_pane",
+      "rust_owner": "impl TabularDataPreviewPane",
+      "source_line": 110,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "open_preview_in_pane"
+      ]
+    },
+    {
+      "rust": "open_preview_to_the_side_of_pane",
+      "rust_owner": "impl TabularDataPreviewPane",
+      "source_line": 119,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "open_preview_to_the_side_of_pane"
+      ]
+    },
+    {
+      "rust": "activate_or_add_preview",
+      "rust_owner": "impl TabularDataPreviewPane",
+      "source_line": 131,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "activate_or_add_preview"
+      ]
+    },
+    {
+      "rust": "find_existing_preview_item_idx",
+      "rust_owner": "impl TabularDataPreviewPane",
+      "source_line": 152,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "find_existing_preview_item_idx"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl TabularDataPreviewPane",
+      "source_line": 162,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "new_preview"
+      ]
+    },
+    {
+      "rust": "editor_state",
+      "rust_owner": "impl TabularDataPreviewPane",
+      "source_line": 197,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "Preview.editor_state"
+      ]
+    },
+    {
+      "rust": "resolve_active_item_as_tabular_data_editor",
+      "rust_owner": "impl TabularDataPreviewPane",
+      "source_line": 201,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "resolve_active_item_as_tabular_data_editor"
+      ]
+    },
+    {
+      "rust": "is_tabular_data_file",
+      "rust_owner": "impl TabularDataPreviewPane",
+      "source_line": 211,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "is_tabular_data_file"
+      ]
+    },
+    {
+      "rust": "focus_handle",
+      "rust_owner": "impl Focusable for TabularDataPreviewPane",
+      "source_line": 217,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "Preview.focus_handle"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for TabularDataPreviewPane",
+      "source_line": 223,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "Preview.render"
+      ]
+    },
+    {
+      "rust": "tab_icon",
+      "rust_owner": "impl Item for TabularDataPreviewPane",
+      "source_line": 244,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "Preview.tab_icon"
+      ]
+    },
+    {
+      "rust": "tab_content_text",
+      "rust_owner": "impl Item for TabularDataPreviewPane",
+      "source_line": 248,
+      "file": "tabulardatapreview/preview.v",
+      "symbols": [
+        "Preview.tab_content_text"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 38,
+      "text": "/// Move one cell. Default when `unit` is omitted in JSON keybindings."
+    },
+    {
+      "source_line": 41,
+      "text": "/// Move by one visible page (vertical only; horizontal degrades to `Cell`)."
+    },
+    {
+      "source_line": 43,
+      "text": "/// Jump to the first or last cell on the axis."
+    },
+    {
+      "source_line": 63,
+      "text": "/// Editor-backed adapter: watches an [`Editor`], parses its buffer into a [`crate::types::TableLikeContent`],"
+    },
+    {
+      "source_line": 64,
+      "text": "/// and feeds the result to an embedded [`TableView`] that owns all grid rendering."
+    },
+    {
+      "source_line": 66,
+      "text": "/// The reusable tabular viewer this adapter drives."
+    },
+    {
+      "source_line": 72,
+      "text": "/// Time when the last parsing operation ended, used for smart debouncing"
+    },
+    {
+      "source_line": 74,
+      "text": "/// Forwards the table's notifications so observers of this pane (e.g. `cx.condition` in"
+    },
+    {
+      "source_line": 75,
+      "text": "/// tests, or anything watching for the mapping/list-state to settle) see them too."
+    }
+  ]
+}

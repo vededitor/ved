@@ -1,0 +1,9 @@
+module main
+import gitlabhost
+fn main() {
+ provider := gitlabhost.public_instance()
+ copy := provider.clone()
+ assert provider.name() == copy.name()
+ remote := 'git@gitlab.com:group/repo.git'
+ assert provider.parse_remote_url(&remote) != none
+}

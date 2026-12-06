@@ -1,0 +1,194 @@
+{
+  "module": "gitlabhost",
+  "rank": 661,
+  "source_path": "crates/git_hosting_providers/src/providers/gitlab.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "2d4e71aace01cc9f434daa637497fa345798e88a",
+  "production_ranges": [
+    [
+      1,
+      299
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "merge_request_number_regex",
+      "rust_owner": "free",
+      "source_line": 19,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "merge_request_number_regex"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Gitlab",
+      "source_line": 48,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "public_instance",
+      "rust_owner": "impl Gitlab",
+      "source_line": 55,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "public_instance"
+      ]
+    },
+    {
+      "rust": "from_remote_url",
+      "rust_owner": "impl Gitlab",
+      "source_line": 59,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "from_remote_url"
+      ]
+    },
+    {
+      "rust": "fetch_gitlab_commit_author",
+      "rust_owner": "impl Gitlab",
+      "source_line": 78,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "Gitlab.fetch_gitlab_commit_author"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl GitHostingProvider for Gitlab",
+      "source_line": 151,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "Gitlab.name"
+      ]
+    },
+    {
+      "rust": "base_url",
+      "rust_owner": "impl GitHostingProvider for Gitlab",
+      "source_line": 155,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "Gitlab.base_url"
+      ]
+    },
+    {
+      "rust": "supports_avatars",
+      "rust_owner": "impl GitHostingProvider for Gitlab",
+      "source_line": 159,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "Gitlab.supports_avatars"
+      ]
+    },
+    {
+      "rust": "format_line_number",
+      "rust_owner": "impl GitHostingProvider for Gitlab",
+      "source_line": 163,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "Gitlab.format_line_number"
+      ]
+    },
+    {
+      "rust": "format_line_numbers",
+      "rust_owner": "impl GitHostingProvider for Gitlab",
+      "source_line": 167,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "Gitlab.format_line_numbers"
+      ]
+    },
+    {
+      "rust": "parse_remote_url",
+      "rust_owner": "impl GitHostingProvider for Gitlab",
+      "source_line": 171,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "Gitlab.parse_remote_url"
+      ]
+    },
+    {
+      "rust": "build_commit_permalink",
+      "rust_owner": "impl GitHostingProvider for Gitlab",
+      "source_line": 189,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "Gitlab.build_commit_permalink"
+      ]
+    },
+    {
+      "rust": "build_permalink",
+      "rust_owner": "impl GitHostingProvider for Gitlab",
+      "source_line": 202,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "Gitlab.build_permalink"
+      ]
+    },
+    {
+      "rust": "build_create_pull_request_url",
+      "rust_owner": "impl GitHostingProvider for Gitlab",
+      "source_line": 225,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "Gitlab.build_create_pull_request_url"
+      ]
+    },
+    {
+      "rust": "extract_pull_request",
+      "rust_owner": "impl GitHostingProvider for Gitlab",
+      "source_line": 244,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "Gitlab.extract_pull_request"
+      ]
+    },
+    {
+      "rust": "commit_author_avatar_url",
+      "rust_owner": "impl GitHostingProvider for Gitlab",
+      "source_line": 265,
+      "file": "gitlabhost/gitlab.v",
+      "symbols": [
+        "Gitlab.commit_author_avatar_url"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 21,
+      "text": "// Matches GitLab MR references:"
+    },
+    {
+      "source_line": 22,
+      "text": "// - \"(!123)\" at the end of line (squash merge pattern)"
+    },
+    {
+      "source_line": 23,
+      "text": "// - \"See merge request group/project!123\" (standard merge commit)"
+    },
+    {
+      "source_line": 65,
+      "text": "// TODO: detecting self hosted instances by checking whether \"gitlab\" is in the url or not"
+    },
+    {
+      "source_line": 66,
+      "text": "// is not very reliable. See https://github.com/zed-industries/zed/issues/26393 for more"
+    },
+    {
+      "source_line": 67,
+      "text": "// information."
+    },
+    {
+      "source_line": 245,
+      "text": "// Check commit message for GitLab MR references"
+    },
+    {
+      "source_line": 247,
+      "text": "// The regex has two capture groups - one for \"(!123)\" pattern, one for \"See merge request\" pattern"
+    }
+  ],
+  "ownership": "Provider, URL, remote and task inputs own strings. Readers borrow; explicit IClone retains independent copies. AvatarTask moves into run and retains the actual Arc HTTP client until execution or cancellation."
+}
