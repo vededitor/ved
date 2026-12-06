@@ -1,0 +1,8 @@
+module main
+import containeroci
+fn main() {
+ request := containeroci.Request{url:'https://registry'.to_owned()}
+ client := containeroci.MissingHttpClient{}
+ _ := client.start_send(request) or { containeroci.Resource{} }
+ assert request.url.len > 0 // expected: use of moved value
+}

@@ -1,0 +1,35 @@
+module main
+import containeroci
+import sync.arc
+#include <stdlib.h>
+fn C.malloc(uint) voidptr
+fn C.free(voidptr)
+fn close_native(pointer voidptr) { unsafe { C.free(pointer) } }
+struct Client {}
+fn (client &Client) build_get(url &string,token &string,accept &string) !containeroci.Request {
+ return containeroci.Request{url:url.clone(),authorization:'Bearer ${*token}',accept:accept.clone()}
+}
+fn (client &Client) start_send(request containeroci.Request) !containeroci.Resource {
+ assert request.url == 'https://registry/token?service=registry&scope=repository:org/repo:pull'
+ return containeroci.native_resource(C.malloc(1),close_native)
+}
+fn (client &Client) poll_send(operation &containeroci.Resource) !containeroci.SendPoll {
+ assert operation.native_handle() != unsafe { nil }
+ return containeroci.SendPoll{ready:true,response:arc.new(containeroci.HttpResponse{status:200,body:containeroci.native_resource(C.malloc(1),close_native)})}
+}
+fn (client &Client) poll_read_to_string(response &containeroci.HttpResponse) !containeroci.ReadPoll {
+ assert response.body.native_handle() != unsafe { nil }
+ return containeroci.ReadPoll{ready:true,output:'{"token":"secret"}'.to_owned()}
+}
+fn main() {
+ client := containeroci.http_services(Client{})
+ registry := 'registry'.to_owned(); repo := 'org/repo'.to_owned()
+ mut task := containeroci.get_oci_token(&registry,&repo,&client)
+ result := task.poll() or { panic(err) }
+ response := result.value or { panic('pending') }
+ assert result.ready && response.token == 'secret'
+ assert registry == 'registry' && repo == 'org/repo'
+ assert client.strong_count() == 2
+ task.drop()
+ assert client.strong_count() == 1
+}

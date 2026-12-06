@@ -1,0 +1,8 @@
+module main
+import containeroci
+fn main() {
+ response := containeroci.TokenResponse{token:'secret'.to_owned()}
+ moved := response
+ assert response.token.len > 0 // expected: use of moved value
+ assert moved.token == 'secret'
+}

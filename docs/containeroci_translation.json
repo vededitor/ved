@@ -1,0 +1,110 @@
+{
+  "rank": 742,
+  "module": "containeroci",
+  "source_path": "crates/dev_container/src/oci.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a0ecd492585c68a5031681bf8ab95909e3a1e366",
+  "license": "The pinned dev_container Cargo.toml does not declare a per-crate license; original source comments retained.",
+  "status": "completed",
+  "validation_receipt": "docs/top800_after400_batch2_containeroci_validation.json",
+  "production_ranges": [
+    [
+      1,
+      195
+    ]
+  ],
+  "v_files": [
+    "containeroci/adapters.v",
+    "containeroci/oci.v",
+    "containeroci/json_fields.v"
+  ],
+  "functions": [
+    {
+      "source_line": 29,
+      "rust": "get_oci_token",
+      "rust_owner": "free",
+      "file": "containeroci/oci.v",
+      "symbols": [
+        "get_oci_token"
+      ]
+    },
+    {
+      "source_line": 52,
+      "rust": "get_latest_oci_manifest",
+      "rust_owner": "free",
+      "file": "containeroci/oci.v",
+      "symbols": [
+        "get_latest_oci_manifest"
+      ]
+    },
+    {
+      "source_line": 62,
+      "rust": "get_oci_manifest",
+      "rust_owner": "free",
+      "file": "containeroci/oci.v",
+      "symbols": [
+        "get_oci_manifest"
+      ]
+    },
+    {
+      "source_line": 78,
+      "rust": "get_deserializable_oci_blob",
+      "rust_owner": "free",
+      "file": "containeroci/oci.v",
+      "symbols": [
+        "get_deserializable_oci_blob"
+      ]
+    },
+    {
+      "source_line": 92,
+      "rust": "download_oci_tarball",
+      "rust_owner": "free",
+      "file": "containeroci/oci.v",
+      "symbols": [
+        "download_oci_tarball"
+      ]
+    },
+    {
+      "source_line": 146,
+      "rust": "get_deserialized_response",
+      "rust_owner": "free",
+      "file": "containeroci/oci.v",
+      "symbols": [
+        "get_deserialized_response"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 29,
+      "text": "/// Gets a bearer token for pulling from a container registry repository."
+    },
+    {
+      "source_line": 30,
+      "text": "///"
+    },
+    {
+      "source_line": 31,
+      "text": "/// This uses the registry's `/token` endpoint directly, which works for"
+    },
+    {
+      "source_line": 32,
+      "text": "/// `ghcr.io` and other registries that follow the same convention.  For"
+    },
+    {
+      "source_line": 33,
+      "text": "/// registries that require a full `WWW-Authenticate` negotiation flow this"
+    },
+    {
+      "source_line": 34,
+      "text": "/// would need to be extended."
+    }
+  ],
+  "ownership": {
+    "inputs": "Each lazy future owns copies of borrowed token, URL, registry/repository-derived URL, accept header and destination, plus cloned Arc service owners. Caller input and service variables can be replaced/dropped without invalidating suspended IO.",
+    "async": "ResponseTask polls initial/request/send/read/decode states; TarballTask polls initial/request/send/extract states. Constructors perform no IO/logging. Every nonblocking adapter poll preserves Pending and resumes without restarting. Dropping unpolled, pending send, pending body read or pending extraction tasks cancels and closes native captures.",
+    "resources": "Native Resource is a noncopyable single owner with idempotent Drop. Task destruction releases extraction before its shared response body and services. Ready send wrappers release their extra Arc explicitly; generic convenience test driver releases its task explicitly to avoid current upstream generic-return cleanup inference. Malloc/free-backed counters and Weak expiry cover exact native release on success/error/cancellation.",
+    "adapters": "Request construction, nonblocking native HTTP send/body read and filesystem tar extraction use typed external adapters. Missing implementations error. The extraction operation owns an Arc response lease to preserve the source pinned borrowed tar body through suspension; source response remains alive until extraction completes/cancels. Logging uses a typed sink.",
+    "json": "Deserialization retains strict field typing/required fields, ignores unknown properties, rejects duplicate recognized struct fields (including escaped names and nested array structs), and preprocesses only comments and trailing commas after a preceding value. Empty or doubled trailing commas are rejected. Rust byte500 UTF-8 slice boundary behavior is retained. Native serde trait integration remains represented by the V generic json2 decoder boundary."
+  }
+}

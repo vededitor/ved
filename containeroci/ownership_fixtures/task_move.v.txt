@@ -1,0 +1,11 @@
+module main
+import containeroci
+fn main() {
+ client := containeroci.http_services(containeroci.MissingHttpClient{})
+ token := ''.to_owned(); url := 'https://registry'.to_owned()
+ task := containeroci.get_deserialized_response[containeroci.TokenResponse](&token,&url,&client)
+ mut moved := task
+ mut again := task // expected: use of moved value
+ _ := moved.poll() or { containeroci.ResponsePoll[containeroci.TokenResponse]{} }
+ _ := again.poll() or { containeroci.ResponsePoll[containeroci.TokenResponse]{} }
+}
