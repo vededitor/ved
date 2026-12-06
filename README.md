@@ -26,6 +26,32 @@ The first one hundred source files are split into ninety-nine modules: `acpthrea
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
 
 
+
+## Twenty ownership ports beyond rank 400
+
+This parallel batch completes **20 previously untranslated sources** at ranks
+**660, 664, 670, 678, 688, 709, 712, 746, 748, 754, 763, 774, 777, 785,
+789, 791, 792, 795, 799, and 800**. Ranks 1–400 were excluded. Exact source maps
+cover **395 production functions or required declarations**, **542 original
+production comment tokens**, and **7,835 production-section Rust lines**.
+
+Unmodified **V 0.5.3 f9a823f** (`f9a823fc87d0aaeb822ae0cb6bbb0303c3b9b770`) passes all twenty
+production builds with `-ownership -gc none -no-skip-unused`, **126 behavior groups**
+normally and under **ASAN/UBSAN**, **50 exact-line ownership rejections**,
+**20 positive ownership controls**, and a fresh combined twenty-module executable
+normally and sanitized. Actual Arc/Weak ownership, checked borrowed getters,
+non-Copy scalar markers, and explicit generic cleanup preserve the reviewed
+ownership paths. Typed adapters document missing native/editor services.
+
+See the [source-by-source report](docs/top800_after400_batch4_validation.md),
+[aggregate receipt](docs/top800_after400_batch4_validation.json),
+[publication proof](docs/top800_after400_batch4_publication.json),
+[completed selection](docs/top800_after400_batch4_selection.json), and
+[combined example](examples/top800_after400_batch4/main.v).
+The report records the six Apache-2.0 source modules and fourteen GPL-3.0-or-later
+source modules. Completed ports and review corrections were pushed incrementally
+to `main`, preserving concurrent work.
+
 ## Third ownership batch beyond rank 400
 
 This parallel batch adds `vscodethemeconverter`, `filterlanguages`, `gpuiqueue`,

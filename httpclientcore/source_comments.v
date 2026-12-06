@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Original production comments retained with their source positions.
 module httpclientcore
 

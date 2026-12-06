@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Port of crates/http_client/src/http_client.rs at 1ee5d079e0c70319134f3579db345be210b808bb.
 module httpclientcore
 
