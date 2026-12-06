@@ -1,0 +1,88 @@
+{
+  "module": "acppatch",
+  "rank": 734,
+  "source_path": "crates/acp_thread/src/diff/patch.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "34c39bbc0a51c74254d73655ec762e9943ed7fd9",
+  "production_ranges": [
+    [
+      1,
+      204
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "parse_patch",
+      "source_line": 22,
+      "file": "acppatch/patch.v",
+      "symbols": [
+        "parse_patch"
+      ]
+    },
+    {
+      "rust": "normalize_quoted_paths",
+      "source_line": 91,
+      "file": "acppatch/patch.v",
+      "symbols": [
+        "normalize_quoted_paths"
+      ]
+    },
+    {
+      "rust": "patch_path",
+      "source_line": 173,
+      "file": "acppatch/patch.v",
+      "symbols": [
+        "patch_path"
+      ]
+    },
+    {
+      "rust": "check_coordinate_bounds",
+      "source_line": 187,
+      "file": "acppatch/patch.v",
+      "symbols": [
+        "check_coordinate_bounds"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 41,
+      "text": "// File operations, including binary and rename-only changes, come from ACP's"
+    },
+    {
+      "source_line": 42,
+      "text": "// structured changes. They do not need to be inferred from Git's preamble."
+    },
+    {
+      "source_line": 103,
+      "text": "// diffy understands escaped quotes, backslashes and whitespace, but not Git's"
+    },
+    {
+      "source_line": 104,
+      "text": "// octal byte escapes or \\a, \\b, \\f and \\v. Normalize only filename headers."
+    },
+    {
+      "source_line": 188,
+      "text": "// diffy adds usize coordinates while checking hunk ordering. Bound them before"
+    },
+    {
+      "source_line": 189,
+      "text": "// parsing so an untrusted header cannot overflow there, even in a debug build."
+    }
+  ],
+  "v_files": [
+    "acppatch/diffy_adapter.v",
+    "acppatch/patch.v",
+    "acppatch/source_comments.v"
+  ],
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch2_acppatch_validation.json",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f"
+  },
+  "ownership_translation": "parse_patch borrows the source and returns fully owned file paths, hunk vectors and text. Header normalization preserves a borrowed Cow branch and allocates one owned replacement only for quoted headers. Temporary string slicing/escape parsing is isolated in borrowed decoder helpers to avoid current upstream branch cleanup issues; dynamic output-outlives-input tests verify the resulting ownership. Public file values move or explicitly clone through IClone; ownership negatives test input reuse after move and parsed-file reuse after consumption.",
+  "external_adapters": [
+    "The exact Cargo.lock diffy0.4.2 UTF-8 patch parser is functionally translated as a dependency adapter, including preamble/header rules, byte escapes, no-newline marker state, hunk length and ordering checks. SHA256-verified crate provenance/source hashes and MIT/Apache attribution are stored in diffy_data. Source u32 coordinate bounds run before parsing. No parser success placeholder is used."
+  ]
+}

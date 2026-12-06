@@ -1,0 +1,171 @@
+{
+  "module": "deletepathtool",
+  "rank": 528,
+  "source_path": "crates/agent/src/tools/delete_path_tool.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "5df0d99a90a30fcd55faa31b45ee5b4aa9177135",
+  "production_ranges": [
+    [
+      1,
+      259
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl DeletePathTool",
+      "source_line": 48,
+      "file": "deletepathtool/types.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "kind",
+      "rust_owner": "impl AgentTool for DeletePathTool",
+      "source_line": 62,
+      "file": "deletepathtool/types.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "rust": "initial_title",
+      "rust_owner": "impl AgentTool for DeletePathTool",
+      "source_line": 66,
+      "file": "deletepathtool/types.v",
+      "symbols": [
+        "initial_title"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl AgentTool for DeletePathTool",
+      "source_line": 78,
+      "file": "deletepathtool/types.v",
+      "symbols": [
+        "run"
+      ],
+      "additional_targets": [
+        {
+          "file": "deletepathtool/delete_path.v",
+          "symbols": [
+            "execute"
+          ]
+        },
+        {
+          "file": "deletepathtool/channel.v",
+          "symbols": [
+            "execute_traversal"
+          ]
+        }
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 23,
+      "text": "/// Deletes the file or directory (and the directory's contents, recursively) at the specified path in the project, and returns confirmation of the deletion."
+    },
+    {
+      "source_line": 24,
+      "text": "///"
+    },
+    {
+      "source_line": 25,
+      "text": "/// The only supported paths outside the project are descendants of `~/.agents/skills`, for global agent skills."
+    },
+    {
+      "source_line": 28,
+      "text": "/// The path of the file or directory to delete."
+    },
+    {
+      "source_line": 29,
+      "text": "///"
+    },
+    {
+      "source_line": 30,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 31,
+      "text": "/// If the project has the following files:"
+    },
+    {
+      "source_line": 32,
+      "text": "///"
+    },
+    {
+      "source_line": 33,
+      "text": "/// - directory1/a/something.txt"
+    },
+    {
+      "source_line": 34,
+      "text": "/// - directory2/a/things.txt"
+    },
+    {
+      "source_line": 35,
+      "text": "/// - directory3/a/other.txt"
+    },
+    {
+      "source_line": 36,
+      "text": "///"
+    },
+    {
+      "source_line": 37,
+      "text": "/// You can delete the first file by providing a path of \"directory1/a/something.txt\""
+    },
+    {
+      "source_line": 38,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 134,
+      "text": "// Symlink escape authorization replaces (rather than supplements)"
+    },
+    {
+      "source_line": 135,
+      "text": "// the normal tool-permission prompt. The symlink prompt already"
+    },
+    {
+      "source_line": 136,
+      "text": "// requires explicit user approval with the canonical target shown,"
+    },
+    {
+      "source_line": 137,
+      "text": "// which is strictly more security-relevant than a generic confirm."
+    }
+  ],
+  "v_files": [
+    "deletepathtool/channel.v",
+    "deletepathtool/delete_path.v",
+    "deletepathtool/source_comments.v",
+    "deletepathtool/tasks.v",
+    "deletepathtool/types.v"
+  ],
+  "status": "completed",
+  "ownership": {
+    "entities": "DeletePathTool owns Arc project/action-log entities; run clones these into a scheduled owning continuation, retains the event stream and runtime through Arc, and consumes the input task. BufferOwner makes the action-log Entity<Buffer> clone an explicit Drop owner.",
+    "tasks": "Every imported future is an owning one-shot operation slot. Await consumes the operation and releases it on both success and error. Abandoning the scheduled task releases all captures before starting input or I/O.",
+    "races": "Runtime select_delete consumes both futures and must drop the loser; select_path borrows its receiver and consumes a fresh cancellation future. Private zero-or-one owned arrays represent optional race paths/errors to prevent duplicated cleanup of projected Option payloads in the current compiler.",
+    "traversal": "A detached owning TraversalWork holds the worktree snapshot, cloned ProjectPath Arc and bounded-channel sender. V performs prefix testing, break, per-entry path construction and awaited sends. The receiver is released on normal end, cancellation and errors.",
+    "paths": "RelativePath carries the normalized Unix representation supplied by the sibling path module and preserves component-boundary prefix checks. Native canonical paths retain lossless payload and display projection. The selected input path is explicitly cloned from the received owning input to avoid a compiler partial-field cleanup gap."
+  },
+  "external_boundaries": [
+    "Typed Project, FileSystem, ActionLog, GlobalSkillFiles, permission, native scheduler/channel and futures-select adapters replace missing external modules. No authorization or deletion operation reports synthetic success.",
+    "Permission decisions, sensitive-setting escalation, symlink-prompt precedence, protected skills-root rejection, global/project routing, pre-delete buffer logging, cancellation and all original errors execute in this V module.",
+    "The narrow MarkdownInlineCode adapter preserves Unicode whitespace normalization, dynamic backtick delimiter length, and required padding from the pinned sibling implementation."
+  ],
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch2_deletepathtool_validation.json",
+    "compiler_version": "V 0.5.3 144a9b6",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f",
+    "ownership": true,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "leak_detection": false
+  }
+}

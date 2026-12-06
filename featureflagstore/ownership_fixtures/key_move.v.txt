@@ -1,0 +1,23 @@
+module main
+import featureflagstore
+fn destroy(_ voidptr) {}
+fn observe(owner &featureflagstore.NativeHandle, observer featureflagstore.SettingsObserver) featureflagstore.Subscription {
+	return featureflagstore.Subscription{token:owner.clone(),observer:observer}
+}
+fn update(_ &featureflagstore.NativeHandle, edit featureflagstore.SettingsEdit) {
+	mut content := featureflagstore.SettingsContent{}
+	edit.apply(mut content)
+	assert content.has_feature_flags
+}
+fn touch(_ &featureflagstore.NativeHandle) {}
+fn application() featureflagstore.App {
+	return featureflagstore.new_app(featureflagstore.SettingsSnapshot{overrides:{'demo'.to_owned():'on'.to_owned()}},featureflagstore.RuntimePolicy{debug_assertions:true},featureflagstore.AppBackend{owner:featureflagstore.native_handle(unsafe{nil},destroy),observe_settings:observe,update_settings_file:update,touch_store:touch})
+}
+fn main() {
+	app := application()
+	fs := featureflagstore.native_handle(unsafe{nil},destroy)
+	name := 'demo'
+	key := 'on'.to_owned()
+	featureflagstore.set_override(&name,key,fs,&app)
+	println(key) // expected: use of moved value
+}

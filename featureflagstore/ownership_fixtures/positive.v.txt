@@ -1,0 +1,28 @@
+module main
+import featureflagstore
+fn destroy(_ voidptr) {}
+fn observe(owner &featureflagstore.NativeHandle, observer featureflagstore.SettingsObserver) featureflagstore.Subscription {
+	return featureflagstore.Subscription{token:owner.clone(),observer:observer}
+}
+fn update(_ &featureflagstore.NativeHandle, edit featureflagstore.SettingsEdit) {
+	mut content := featureflagstore.SettingsContent{}
+	edit.apply(mut content)
+	assert content.has_feature_flags
+}
+fn touch(_ &featureflagstore.NativeHandle) {}
+fn application() featureflagstore.App {
+	return featureflagstore.new_app(featureflagstore.SettingsSnapshot{overrides:{'demo'.to_owned():'on'.to_owned()}},featureflagstore.RuntimePolicy{debug_assertions:true},featureflagstore.AppBackend{owner:featureflagstore.native_handle(unsafe{nil},destroy),observe_settings:observe,update_settings_file:update,touch_store:touch})
+}
+fn main() {
+	mut app := application()
+	featureflagstore.init(mut app)
+	name := 'demo'.to_owned()
+	lookup := featureflagstore.override_for(&name,&app)
+	assert lookup.value() or { panic('missing setting') } == 'on'
+	fs := featureflagstore.native_handle(unsafe{nil},destroy)
+	featureflagstore.set_override(&name,'off'.to_owned(),fs,&app)
+	assert name == 'demo'
+	assert !app.store.server_flags_received()
+	app.store.update_server_flags(true,['demo'.to_owned()])
+	assert app.store.is_staff() && app.store.server_flags_received()
+}

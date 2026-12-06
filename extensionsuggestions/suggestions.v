@@ -177,3 +177,9 @@ pub fn render_markdown(notification &Notification, window Window, app &App) !Mar
 pub fn disable_extension_suggestions(mut app App) {
 	app.pending_settings << SettingsTask{services: app.services.clone()}
 }
+
+pub fn activate_menu(action SuggestionMenuAction, mut app App) {
+	match action {
+		.disable_suggestions { disable_extension_suggestions(mut app) }
+	}
+}

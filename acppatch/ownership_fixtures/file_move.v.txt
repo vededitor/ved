@@ -1,0 +1,10 @@
+module main
+import acppatch
+fn consume(file acppatch.PatchFile) { assert file.hunks.len == 1 }
+fn main() {
+	input := '@@ -1 +1 @@\n-old\n+new\n'.to_owned()
+	mut files := acppatch.parse_patch(&input) or { panic(err) }
+	file := files.pop()
+	consume(file)
+	println(file.hunks[0].old_text) // expected: use of moved value
+}

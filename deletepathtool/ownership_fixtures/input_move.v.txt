@@ -1,0 +1,8 @@
+module main
+import deletepathtool
+fn consume(input deletepathtool.DeletePathToolInput) { assert input.path == 'dir' }
+fn main() {
+ input := deletepathtool.DeletePathToolInput{path: 'dir'.to_owned()}
+ consume(input)
+ println(input.path) // expected: use of moved value: `input.path`
+}

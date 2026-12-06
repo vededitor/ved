@@ -251,3 +251,15 @@ fn test_notification_cancellation_releases_button_captures() {
  if owner:=weak.upgrade(){_=owner;assert false}
  assert C.zed_es_count(f.id,0)==1
 }
+
+fn test_notification_menu_dispatches_deferred_disable_action() {
+ f:=fixture()
+ mut app:=App{services:services(f.id)}
+ a:=buffer(1,'index.html'.to_owned(),Language{name:'HTML'.to_owned()})
+ mut w:=active(&a)
+ suggest_for_buffer(mut w,a.clone(),mut app)
+ activate_menu(w.notifications[0].secondary_menu_action,mut app)
+ assert app.pending_settings.len==1 && C.zed_es_count(f.id,12)==0
+ run_pending_settings(mut app)
+ assert app.pending_settings.len==0 && C.zed_es_count(f.id,12)==1 && app.errors.len==0
+}

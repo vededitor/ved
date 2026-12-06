@@ -1,0 +1,312 @@
+{
+  "module": "featureflagstore",
+  "rank": 773,
+  "source_path": "crates/feature_flags/src/store.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "552d025f01e274a74af5ad7a826995088b4e181b",
+  "production_ranges": [
+    [
+      1,
+      262
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "source_line": 79,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "known_flags",
+      "source_line": 90,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "known_flags"
+      ]
+    },
+    {
+      "rust": "is_staff",
+      "source_line": 95,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "is_staff"
+      ]
+    },
+    {
+      "rust": "overrides_enabled",
+      "source_line": 99,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "overrides_enabled"
+      ]
+    },
+    {
+      "rust": "server_flags_received",
+      "source_line": 109,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "server_flags_received"
+      ]
+    },
+    {
+      "rust": "set_staff",
+      "source_line": 113,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "set_staff"
+      ]
+    },
+    {
+      "rust": "update_server_flags",
+      "source_line": 117,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "update_server_flags"
+      ]
+    },
+    {
+      "rust": "override_for",
+      "source_line": 126,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "override_for"
+      ]
+    },
+    {
+      "rust": "set_override",
+      "source_line": 135,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "set_override"
+      ]
+    },
+    {
+      "rust": "clear_override",
+      "source_line": 149,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "clear_override"
+      ]
+    },
+    {
+      "rust": "try_flag_value",
+      "source_line": 161,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "try_flag_value"
+      ]
+    },
+    {
+      "rust": "has_flag",
+      "source_line": 192,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "has_flag"
+      ]
+    },
+    {
+      "rust": "resolved_key",
+      "source_line": 200,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "resolved_key"
+      ]
+    },
+    {
+      "rust": "is_forced_on",
+      "source_line": 240,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "is_forced_on"
+      ]
+    },
+    {
+      "rust": "has_flag_default",
+      "source_line": 246,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "has_flag_default"
+      ]
+    },
+    {
+      "rust": "variant_from_key",
+      "source_line": 256,
+      "file": "featureflagstore/store.v",
+      "symbols": [
+        "variant_from_key"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 34,
+      "text": "/// Submits a [`FeatureFlagDescriptor`] for this flag so it shows up in the"
+    },
+    {
+      "source_line": 35,
+      "text": "/// configuration UI and in `FeatureFlagStore::known_flags()`."
+    },
+    {
+      "source_line": 81,
+      "text": "// Touch the global so anything observing `FeatureFlagStore` re-runs"
+    },
+    {
+      "source_line": 99,
+      "text": "/// Whether feature flag overrides from settings should be honored."
+    },
+    {
+      "source_line": 100,
+      "text": "///"
+    },
+    {
+      "source_line": 101,
+      "text": "/// Overrides are a staff-only affordance, so non-staff users in release"
+    },
+    {
+      "source_line": 102,
+      "text": "/// builds can't flip flags through `settings.json` or the settings UI."
+    },
+    {
+      "source_line": 103,
+      "text": "/// Debug builds are always treated as staff, and `ZED_DISABLE_STAFF`"
+    },
+    {
+      "source_line": 104,
+      "text": "/// forces the user to be treated as non-staff for testing."
+    },
+    {
+      "source_line": 126,
+      "text": "/// The user's override key for this flag, read directly from"
+    },
+    {
+      "source_line": 127,
+      "text": "/// [`FeatureFlagsSettings`]."
+    },
+    {
+      "source_line": 135,
+      "text": "/// Applies an override by writing to `settings.json`. The store's own"
+    },
+    {
+      "source_line": 136,
+      "text": "/// `overrides` field will be updated when the settings-store observer"
+    },
+    {
+      "source_line": 137,
+      "text": "/// fires. Pass the [`FeatureFlagValue::override_key`] of the variant"
+    },
+    {
+      "source_line": 138,
+      "text": "/// you want forced."
+    },
+    {
+      "source_line": 149,
+      "text": "/// Removes any override for the given flag from `settings.json`. Leaves"
+    },
+    {
+      "source_line": 150,
+      "text": "/// an empty `\"feature_flags\"` object rather than removing the key"
+    },
+    {
+      "source_line": 151,
+      "text": "/// entirely so the user can see it's still a meaningful settings surface."
+    },
+    {
+      "source_line": 161,
+      "text": "/// The resolved value of the flag for the current user, taking overrides,"
+    },
+    {
+      "source_line": 162,
+      "text": "/// `enabled_for_all`, staff rules, and server flags into account in that"
+    },
+    {
+      "source_line": 163,
+      "text": "/// order of precedence. Overrides are read directly from"
+    },
+    {
+      "source_line": 164,
+      "text": "/// [`FeatureFlagsSettings`]."
+    },
+    {
+      "source_line": 166,
+      "text": "// `enabled_for_all` always wins, including over user overrides."
+    },
+    {
+      "source_line": 171,
+      "text": "// Only apply overrides when they are specifically enabled."
+    },
+    {
+      "source_line": 179,
+      "text": "// Staff default: resolve to the enabled variant."
+    },
+    {
+      "source_line": 184,
+      "text": "// Server-delivered flag."
+    },
+    {
+      "source_line": 192,
+      "text": "/// Whether the flag resolves to its \"on\" value. Best for presence-style"
+    },
+    {
+      "source_line": 193,
+      "text": "/// flags. For enum flags with meaningful non-default variants, prefer"
+    },
+    {
+      "source_line": 194,
+      "text": "/// [`crate::FeatureFlagAppExt::flag_value`]."
+    },
+    {
+      "source_line": 200,
+      "text": "/// Mirrors the resolution order of [`Self::try_flag_value`], but falls"
+    },
+    {
+      "source_line": 201,
+      "text": "/// back to the [`Default`] variant when no rule applies so the UI always"
+    },
+    {
+      "source_line": 202,
+      "text": "/// shows *something* selected — matching what"
+    },
+    {
+      "source_line": 203,
+      "text": "/// [`crate::FeatureFlagAppExt::flag_value`] would return."
+    },
+    {
+      "source_line": 211,
+      "text": "// Only apply overrides when they are specifically enabled."
+    },
+    {
+      "source_line": 240,
+      "text": "/// Whether this flag is forced on by `enabled_for_all` and therefore not"
+    },
+    {
+      "source_line": 241,
+      "text": "/// user-overridable. The UI uses this to render the row as disabled."
+    },
+    {
+      "source_line": 246,
+      "text": "/// Fallback used when the store isn't installed as a global yet (e.g. very"
+    },
+    {
+      "source_line": 247,
+      "text": "/// early in startup). Matches the pre-existing default behavior."
+    }
+  ],
+  "v_files": [
+    "featureflagstore/source_comments.v",
+    "featureflagstore/store.v",
+    "featureflagstore/types.v"
+  ],
+  "status": "completed",
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch2_featureflagstore_validation.json",
+    "compiler_revision": "144a9b65caf213e4b2f9201a353fc118131fcf5f"
+  },
+  "ownership_translation": "Store maps and server updates own their strings. Settings writes consume override keys and Fs Arc handles into owned deferred edit captures, with cancellation/drop and last-owner Weak expiry tests. The native subscription retains its callback and is cancelled on replacement/destruction. Override lookup strengthens Rust Option<&str> to an owned Arc snapshot with an explicit presence bit, because upstream V144a9b6 accepts an escaping Option-wrapped projected borrow; no unchecked reference escapes. Lookup snapshots are shared by identity, remain valid across App destruction/settings replacement and are released with their last owner.",
+  "external_adapters": [
+    "FeatureFlag/FeatureFlagValue are typed function tables with value tags preserving equality and dynamic on/default/staff/all/from-wire behavior. An explicit registration inventory replaces Rust inventory/macro submission and deduplicates TypeId while preserving order. GPUI/Fs/settings are required typed callbacks with real Arc-backed handles, owned observer and write captures; RuntimePolicy supplies debug_assertions and ZED_DISABLE_STAFF. The optional feature_flags map retains an explicit absence discriminator. No external operation is implemented as an unconditional success stub."
+  ]
+}

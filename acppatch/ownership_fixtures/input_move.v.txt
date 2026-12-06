@@ -1,0 +1,10 @@
+module main
+import acppatch
+fn consume(text string) { assert text.len > 0 }
+fn main() {
+	input := '@@ -1 +1 @@\n-old\n+new\n'.to_owned()
+	files := acppatch.parse_patch(&input) or { panic(err) }
+	consume(input)
+	acppatch.parse_patch(&input) or { panic(err) } // expected: use of moved value
+	assert files.len == 1
+}

@@ -1,0 +1,15 @@
+module main
+import acppatch
+fn parsed_owned() []acppatch.PatchFile {
+	input := '--- a/été.rs\n+++ b/新.rs\n@@ -1 +1 @@\n-old 🦀\n+new 🦀\n'.to_owned()
+	files := acppatch.parse_patch(&input) or { panic(err) }
+	assert input.starts_with('--- a/été.rs')
+	return files
+}
+fn main() {
+	files := parsed_owned()
+	assert files[0].old_path or { panic('old path') } == 'été.rs'
+	assert files[0].new_path or { panic('new path') } == '新.rs'
+	assert files[0].hunks[0].old_text == 'old 🦀\n'
+	assert files[0].hunks[0].new_text == 'new 🦀\n'
+}

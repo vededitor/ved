@@ -14,7 +14,7 @@ pub:
 
 pub enum ItemKind { other editor }
 
-// Zero-or-one buffer storage is private: a non-singleton editor has no entry.
+// A singleton editor has exactly one stored buffer; other items have no entry.
 pub struct Item {
 pub:
 	kind ItemKind
@@ -85,6 +85,8 @@ pub:
 	dismiss bool
 }
 
+pub enum SuggestionMenuAction { disable_suggestions }
+
 pub struct Notification {
 pub:
 	id NotificationId
@@ -94,6 +96,7 @@ pub:
 	secondary_icon string = 'Close'
 	secondary_icon_color string = 'Error'
 	secondary_menu_entry string = 'Disable Suggestions'
+	secondary_menu_action SuggestionMenuAction = .disable_suggestions
 	primary ExtensionAction
 	secondary ExtensionAction
 }

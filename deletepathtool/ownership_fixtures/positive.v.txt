@@ -1,0 +1,16 @@
+module main
+import deletepathtool
+import sync.arc
+struct Buffer {}
+fn (_ &Buffer) identity() u64 { return 7 }
+fn main() {
+ path := 'dir/sub'.to_owned()
+ assert deletepathtool.initial_title(deletepathtool.DeletePathToolInput{path: path.clone()}) == 'Delete “`dir/sub`”'
+ assert deletepathtool.markdown_inline_code(&path) == '`dir/sub`'
+ assert deletepathtool.RelativePath{unix: path}.starts_with(&deletepathtool.RelativePath{unix: 'dir'})
+ buffer := arc.new(deletepathtool.Buffer(Buffer{}))
+ owner := deletepathtool.buffer_owner(buffer.clone())
+ assert owner.identity() == 7 && buffer.strong_count() == 2
+ drop_owned(owner)
+ assert buffer.strong_count() == 1
+}
