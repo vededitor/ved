@@ -194,9 +194,9 @@ pub fn install_release_linux(directory &InstallerDir, downloaded string, channel
 	config := host.config()
 	home := clone_string_option(config.home) or { return error('no HOME env var set') }
 	extracted := join_path(directory.path(), 'zed')
-	host.create_dir(extracted.clone(), true) or { return error('failed to create directory into which to extract update: ${err.msg()}') }
+	host.create_dir(extracted.clone(), true) or { return contextual(err, 'failed to create directory into which to extract update') }
 	extract := Command{'tar', ['-xzf', downloaded.clone(), '-C', extracted.clone()]}
-	output := host.command(&extract) or { return error('failed to extract: {cmd}: ${err.msg()}') }
+	output := host.command(&extract) or { return contextual(err, 'failed to extract: {cmd}') }
 	if !output.success {
 		return error('failed to extract ${downloaded} to ${extracted}: ${output.stderr}')
 	}
@@ -209,7 +209,7 @@ pub fn install_release_linux(directory &InstallerDir, downloaded string, channel
 		to = running_app[..running_app.len - expected_suffix.len].clone()
 	}
 	copy_command := Command{'rsync', ['-av', '--delete', from.clone(), to.clone()]}
-	copied := host.command(&copy_command) or { return error('failed to rsync: {cmd}: ${err.msg()}') }
+	copied := host.command(&copy_command) or { return contextual(err, 'failed to rsync: {cmd}') }
 	if !copied.success {
 		return error('failed to copy Zed update from ${from} to ${to}: ${copied.stderr}')
 	}
@@ -222,18 +222,24 @@ pub fn install_release_macos(directory &InstallerDir, downloaded string, running
 	mounted_app := join_path(mount_path.clone(), filename) + '/'
 	mount := Command{'hdiutil', ['attach', '-nobrowse', downloaded.clone(), '-mountroot',
 		directory.path().clone()]}
-	output := host.command(&mount) or { return error('failed to mount: {cmd}: ${err.msg()}') }
+	output := host.command(&mount) or { return contextual(err, 'failed to mount: {cmd}') }
 	if !output.success { return error('failed to mount: ${output.stderr}') }
 	unmounter := new_unmounter(mount_path.clone(), executor)
 	copy_command := Command{'rsync', ['-av', '--delete', '--exclude', 'Icon?', mounted_app.clone(),
 		running_app.clone()]}
-	mut rsync_error := ''
+	mut rsync_errors := []SharedError{}
 	mut copied := CommandOutput{}
-	if result := host.command(&copy_command) { copied = result } else { rsync_error = err.msg() }
+	if result := host.command(&copy_command) {
+		copied = result
+	} else {
+		rsync_errors << shared_error(err)
+	}
 	// Await the unmount (even if rsync failed) so that the installer temp dir
 	// can be deleted once this function returns.
 	unmounter.unmount(mut host)
-	if rsync_error.len > 0 { return error('failed to rsync: {cmd}: ${rsync_error}') }
+	if rsync_errors.len > 0 {
+		return context_from_shared(rsync_errors.pop(), 'failed to rsync: {cmd}')
+	}
 	if !copied.success { return error('failed to copy app: ${copied.stderr}') }
 	return OptionalString{}
 }

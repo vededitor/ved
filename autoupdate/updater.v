@@ -98,7 +98,7 @@ pub fn (mut updater AutoUpdater) step(mut host Host) {
 	if updater.pending_poll.len == 0 { return }
 	mut task := updater.pending_poll.pop()
 	completed := task.step(mut updater, mut host) or {
-		updater.finish_error(task.check_type, err.msg(), err is MissingDependencyError, mut host)
+		updater.finish_error(task.check_type, err, mut host)
 		host.task_completed(task.lease.id)
 		drop_owned(task)
 		return
@@ -111,17 +111,20 @@ pub fn (mut updater AutoUpdater) step(mut host Host) {
 	}
 }
 
-fn (mut updater AutoUpdater) finish_error(check_type UpdateCheckType, message string, missing_dependency bool, mut host Host) {
+fn (mut updater AutoUpdater) finish_error(check_type UpdateCheckType, failure IError, mut host Host) {
+	missing_dependency := failure is MissingDependencyError
+	message := failure.msg()
 	if check_type == .automatic && missing_dependency {
 		host.log(.warning, 'auto-update: ${message}')
-		updater.status_value = error_status(message.clone())
+		updater.status_value = error_status_from_error(failure)
 	} else if check_type == .automatic {
 		// Be quiet if the check was automated (e.g. when offline)
 		host.log(.info, 'auto-update check failed: error:${message}')
 		updater.status_value = status(.idle, Version{}, none)
+		drop_owned(failure)
 	} else {
 		host.log(.error, 'auto-update failed: error:${message}')
-		updater.status_value = error_status(message.clone())
+		updater.status_value = error_status_from_error(failure)
 	}
 	host.notify(updater.entity.id())
 }
@@ -211,15 +214,15 @@ pub fn (mut task UpdateTask) step(mut updater AutoUpdater, mut host Host) !bool 
 			}
 			updater.status_value = status(.downloading, task.newer.clone(), none)
 			host.notify(updater.entity.id())
-			directory := new_installer_dir(mut host) or { return error('Failed to create installer dir: ${err.msg()}') }
+			directory := new_installer_dir(mut host) or { return contextual(err, 'Failed to create installer dir') }
 			task.target = target_path(&directory, config.os)!
 			task.installer << directory
-			task.downloads << new_download_task(task.target, &release, &task.client, mut host) or { return error('Failed to download update to ${task.target}: ${err.msg()}') }
+			task.downloads << new_download_task(task.target, &release, &task.client, mut host) or { return contextual(err, 'Failed to download update to ${task.target}') }
 			task.phase = .download
 			return false
 		}
 		.download {
-			tick := task.downloads[0].step(mut host) or { return error('Failed to download update to ${task.target}: ${err.msg()}') }
+			tick := task.downloads[0].step(mut host) or { return contextual(err, 'Failed to download update to ${task.target}') }
 			for progress in tick.progress {
 				if updater.status_value.kind == .downloading {
 					updater.status_value.progress = progress
@@ -238,7 +241,7 @@ pub fn (mut task UpdateTask) step(mut updater AutoUpdater, mut host Host) !bool 
 			if config.app_path_error.len > 0 { return error(config.app_path_error) }
 			directory := task.installer.pop()
 			executor := host.background_executor()
-			installed := install_release(directory, task.target.clone(), config.running_app_path.clone(), config.channel.dev_name(), executor, mut host) or { return error('Failed to install update at: ${task.target}: ${err.msg()}') }
+			installed := install_release(directory, task.target.clone(), config.running_app_path.clone(), config.channel.dev_name(), executor, mut host) or { return contextual(err, 'Failed to install update at: ${task.target}') }
 			if path := installed.value { host.set_restart_path(path) }
 			notification := updater.set_should_show_update_notification(true, mut host)
 			host.spawn_notification(notification)

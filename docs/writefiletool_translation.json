@@ -16,15 +16,17 @@
       "file": "writefiletool/write_file_tool.v",
       "symbols": [
         "new"
-      ]
+      ],
+      "rust_owner": "impl WriteFileTool"
     },
     {
       "source_line": 85,
       "rust": "process_streaming_writes",
       "file": "writefiletool/write_file_tool.v",
       "symbols": [
-        "process_streaming_writes"
-      ]
+        "WriteFileTool.process_streaming_writes"
+      ],
+      "rust_owner": "impl WriteFileTool"
     },
     {
       "source_line": 208,
@@ -32,7 +34,8 @@
       "file": "writefiletool/write_file_tool.v",
       "symbols": [
         "supports_input_streaming"
-      ]
+      ],
+      "rust_owner": "impl AgentTool for WriteFileTool"
     },
     {
       "source_line": 212,
@@ -40,15 +43,17 @@
       "file": "writefiletool/write_file_tool.v",
       "symbols": [
         "kind"
-      ]
+      ],
+      "rust_owner": "impl AgentTool for WriteFileTool"
     },
     {
       "source_line": 216,
       "rust": "initial_title",
       "file": "writefiletool/write_file_tool.v",
       "symbols": [
-        "initial_title"
-      ]
+        "WriteFileTool.initial_title"
+      ],
+      "rust_owner": "impl AgentTool for WriteFileTool"
     },
     {
       "source_line": 236,
@@ -56,15 +61,17 @@
       "file": "writefiletool/write_file_tool.v",
       "symbols": [
         "run"
-      ]
+      ],
+      "rust_owner": "impl AgentTool for WriteFileTool"
     },
     {
       "source_line": 253,
       "rust": "replay",
       "file": "writefiletool/write_file_tool.v",
       "symbols": [
-        "replay"
-      ]
+        "WriteFileTool.replay"
+      ],
+      "rust_owner": "impl AgentTool for WriteFileTool"
     }
   ],
   "comments": [
@@ -187,7 +194,7 @@
   ],
   "license": "GPL-3.0-or-later",
   "license_source": "crates/agent/Cargo.toml",
-  "ownership": "Actual sync.arc.Arc owners represent the session context and shared GPUI handles, while the thread handle is Weak. Native EditSession is a non-copyable Drop owner released exactly once on all success/failure/cancellation paths. run consumes its task Arc, input receiver, and event stream. Transient path/content/title parameters are immutable borrows; stable-path history explicitly clones the Rust-owned strings.",
+  "ownership": "Actual Arc owners retain the edit-session context and shared Project, ActionLog and LanguageRegistry entities, while the thread is Weak. Concrete Drop methods release nested owners, native handles, receiver captures and owned path storage exactly once. run consumes its task, input receiver and event stream. Borrowed path views carry an explicit apostrophe lifetime tied to EditSession. Partial-path history clones owned strings; returned SessionResult moves the native session into the finisher.",
   "placeholders": "InputSource.select_next is the missing asynchronous select(input.next,cancelled_by_user) leaf. SessionServices provides missing edit-session create/process/finalize/finish/replay native operations. Missing operations return explicit errors. The host may spawn run; no input buffering substitutes for the cancellation race.",
   "supplemental_sources": [
     {
@@ -199,8 +206,11 @@
       "license": "GPL-3.0-or-later"
     }
   ],
-  "validation_status": "passed",
-  "validation": {
+  "compiler_adaptations": [
+    "json2.decode replaces the removed json module.",
+    "The optional borrowed content callback is represented by a presence bool plus &string, preserving None versus Some(empty), because the unmodified compiler generates an incompatible C type for a bare none argument to a ?&string function-pointer parameter."
+  ],
+  "historical_validation": {
     "compiler_version": "V 0.5.2 d2f35cf",
     "compiler_revision": "d2f35cf92381fa807eb2fb89546d975ba4397d34",
     "compiler_modified": false,
@@ -226,10 +236,25 @@
     "ownership_negative_fixtures": 1,
     "ownership_positive_fixtures": 1,
     "ownership_fixtures_passed": true,
-    "source_and_comment_audit_passed": true
+    "source_and_comment_audit_passed": true,
+    "status": "passed"
   },
-  "compiler_adaptations": [
-    "json2.decode replaces the removed json module.",
-    "The optional borrowed content callback is represented by a presence bool plus &string, preserving None versus Some(empty), because the unmodified compiler generates an incompatible C type for a bare none argument to a ?&string function-pointer parameter."
+  "status": "completed",
+  "native_lifetime_tests": [
+    "test_session_retains_native_context_after_tool_drop_and_releases_it_with_result",
+    "test_run_releases_native_receiver_and_context_on_success_and_finisher_error",
+    "test_cancellation_after_partial_write_releases_native_session_and_input_capture",
+    "test_transport_and_create_errors_release_native_context_without_a_session",
+    "test_terminal_invalid_json_releases_retained_native_session",
+    "test_replay_consumes_shared_output_and_native_events_even_on_error",
+    "test_failed_result_without_a_session_does_not_retain_native_context"
+  ],
+  "ownership_notes": [
+    "An EditSession custom destructor releases both its native session and its retained context/path. The context explicitly releases each shared/weak field after the native session no longer needs them.",
+    "InputOwner consumes the dynamic input-source implementation and its captured payload on every continuation exit. Native EventStream owners release their handle after the finisher/replay borrow ends.",
+    "FD-backed regression tests retain a session result beyond the tool, verify weak-thread expiry, and assert resource closure on completion, cancellation, transport/create/finisher failures, invalid JSON and replay errors.",
+    "The current receipt is generated by the batch13 validator; the historical validation below is retained as provenance only.",
+    "replay explicitly consumes the intentionally ignored input and defers event-stream destruction until the native replay borrow ends, including propagated errors.",
+    "The inactive session has an empty owner slot, matching Rust Option::None. A context clone is acquired only when creating a session; an explicit temporary owner releases it if native creation fails, and successful creation transfers it into the session."
   ]
 }

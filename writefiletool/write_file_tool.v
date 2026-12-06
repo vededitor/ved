@@ -26,30 +26,49 @@ struct PartialInput {
 
 // Typed missing GPUI entities. Arc/Weak preserve actual shared/weak ownership;
 // id is the host entity identity, not a stand-in reference counter.
-pub struct Project {
+pub struct Project implements Drop {
 pub:
 	id u64
+	release fn (u64) = release_unconnected
 }
 
-pub struct ThreadState {
+@[markused]
+fn (mut project Project) drop() { project.release(project.id) }
+
+pub struct ThreadState implements Drop {
 pub:
 	id u64
+	release fn (u64) = release_unconnected
 }
 
-pub struct ActionLog {
+@[markused]
+fn (mut state ThreadState) drop() { state.release(state.id) }
+
+pub struct ActionLog implements Drop {
 pub:
 	id u64
+	release fn (u64) = release_unconnected
 }
 
-pub struct LanguageRegistry {
+@[markused]
+fn (mut action_log ActionLog) drop() { action_log.release(action_log.id) }
+
+pub struct LanguageRegistry implements Drop {
 pub:
 	id u64
+	release fn (u64) = release_unconnected
 }
 
-pub struct EventStream implements Owned {
+@[markused]
+fn (mut registry LanguageRegistry) drop() { registry.release(registry.id) }
+
+pub struct EventStream implements Drop {
 pub:
 	id u64
+	release fn (u64) = release_unconnected
 }
+
+fn (mut events EventStream) drop() { events.release(events.id) }
 
 pub struct PartialJson {
 pub:
@@ -77,6 +96,19 @@ pub type TitleInput = FullInput | PartialJson
 pub interface InputSource {
 mut:
 	select_next(&EventStream) !InputEvent
+	drop()
+}
+
+// The task owns the input receiver and its concrete captures. A one-slot owner
+// explicitly destroys the dynamic payload at every exit from the continuation.
+struct InputOwner implements Drop {
+mut:
+	sources []InputSource
+}
+
+fn (mut owner InputOwner) drop() {
+	for owner.sources.len > 0 { drop_owned(owner.sources.pop()) }
+	unsafe { owner.sources.free() }
 }
 
 pub struct EditSessionOutput {
@@ -112,7 +144,7 @@ pub:
 	log_error      fn (&string) = log_error
 }
 
-pub struct EditSessionContext {
+pub struct EditSessionContext implements Drop {
 pub:
 	project           arc.Arc[Project]
 	thread            arc.Weak[ThreadState]
@@ -121,18 +153,29 @@ pub:
 	services          SessionServices
 }
 
-pub struct WriteFileTool {
+@[markused]
+fn (mut context EditSessionContext) drop() {
+	context.project.drop()
+	context.thread.drop()
+	context.action_log.drop()
+	context.language_registry.drop()
+}
+
+pub struct WriteFileTool implements Drop {
 pub:
 	session_context arc.Arc[EditSessionContext]
 }
 
+@[markused]
+fn (mut tool WriteFileTool) drop() { tool.session_context.drop() }
+
 // An active native edit session has one owner. Moving SessionResult moves the
 // session; Drop releases the native handle before releasing its shared context.
-// inactive represents Rust Option::None without an invalid default Arc.
+// inactive represents Rust Option::None: its context owner slot stays empty
+// until creation succeeds, so a failed result retains no shared resources.
 pub struct EditSession implements Drop {
-pub:
-	context arc.Arc[EditSessionContext]
 mut:
+	contexts   []arc.Arc[EditSessionContext]
 	active     bool
 	native_id  u64
 	input_path string
@@ -140,9 +183,12 @@ mut:
 
 fn (mut session EditSession) drop() {
 	if session.active {
-		session.context.get().services.release(session.native_id)
+		session.contexts[0].get().services.release(session.native_id)
 		session.active = false
 	}
+	for session.contexts.len > 0 { drop_owned(session.contexts.pop()) }
+	unsafe { session.contexts.free() }
+	unsafe { session.input_path.free() }
 }
 
 pub fn new(project arc.Arc[Project], weak_thread arc.Weak[ThreadState], action_log arc.Arc[ActionLog], language_registry arc.Arc[LanguageRegistry], services SessionServices) WriteFileTool {
@@ -157,8 +203,11 @@ pub fn new(project arc.Arc[Project], weak_thread arc.Weak[ThreadState], action_l
 	}
 }
 
-fn (mut session EditSession) create(path &string, events &EventStream) ! {
-	id := session.context.get().services.create(path, session.context.get(), events)!
+fn (mut session EditSession) create(path &string, context arc.Arc[EditSessionContext], events &EventStream) ! {
+	mut context_owners := [context]
+	defer { drop_owned(context_owners) }
+	id := context_owners[0].get().services.create(path, context_owners[0].get(), events)!
+	session.contexts << context_owners.pop()
 	session.native_id = id
 	session.input_path = path.clone()
 	session.active = true
@@ -177,7 +226,7 @@ fn log_failure(context &EditSessionContext, prefix string, message &string) {
 }
 
 pub fn (tool &WriteFileTool) process_streaming_writes(mut input InputSource, event_stream &EventStream) SessionResult {
-	mut session := EditSession{ context: tool.session_context.clone() }
+	mut session := EditSession{}
 	mut last_path := ?string(none)
 	for {
 		event := input.select_next(event_stream) or {
@@ -200,7 +249,7 @@ pub fn (tool &WriteFileTool) process_streaming_writes(mut input InputSource, eve
 				}
 				if !session.active && path_complete {
 					if path := parsed.path {
-						session.create(&path, event_stream) or {
+						session.create(&path, tool.session_context.clone(), event_stream) or {
 							message := err.msg()
 							log_failure(tool.session_context.get(), 'Failed to create edit session: ', &message)
 							return failed(message, session)
@@ -209,14 +258,14 @@ pub fn (tool &WriteFileTool) process_streaming_writes(mut input InputSource, eve
 				}
 				if session.active {
 					if content := parsed.content {
-						session.context.get().services.process_write(session.native_id, true, &content) or {
+						session.contexts[0].get().services.process_write(session.native_id, true, &content) or {
 							message := err.msg()
 							log_failure(tool.session_context.get(), 'Failed to process write: ', &message)
 							return failed(message, session)
 						}
 					} else {
 						empty_content := ''
-						session.context.get().services.process_write(session.native_id, false, &empty_content) or {
+						session.contexts[0].get().services.process_write(session.native_id, false, &empty_content) or {
 							message := err.msg()
 							log_failure(tool.session_context.get(), 'Failed to process write: ', &message)
 							return failed(message, session)
@@ -226,13 +275,13 @@ pub fn (tool &WriteFileTool) process_streaming_writes(mut input InputSource, eve
 			}
 			FullInput {
 				if !session.active {
-					session.create(&event.input.path, event_stream) or {
+					session.create(&event.input.path, tool.session_context.clone(), event_stream) or {
 						message := err.msg()
 						log_failure(tool.session_context.get(), 'Failed to create edit session: ', &message)
 						return failed(message, session)
 					}
 				}
-				session.context.get().services.finalize_write(session.native_id, &event.input.content) or {
+				session.contexts[0].get().services.finalize_write(session.native_id, &event.input.content) or {
 					message := err.msg()
 					log_failure(tool.session_context.get(), 'Failed to finalize write: ', &message)
 					return failed(message, session)
@@ -258,7 +307,7 @@ pub fn (session &EditSession) id() u64 {
 	return session.native_id
 }
 
-pub fn (session &EditSession) path() &string {
+pub fn (session &'a EditSession) path['a]() &'a string {
 	return &session.input_path
 }
 
@@ -293,14 +342,15 @@ pub fn (tool &WriteFileTool) initial_title(input &TitleInput) string {
 // cancellation race and session outcome are preserved by the InputSource and
 // SessionServices boundaries instead of pretending GPUI already exists in V.
 pub fn run(tool arc.Arc[WriteFileTool], input_source InputSource, event_stream EventStream) !EditSessionOutput {
-	mut input := input_source
-	result := tool.get().process_streaming_writes(mut input, &event_stream)
+	mut input := InputOwner{ sources: [input_source] }
+	result := tool.get().process_streaming_writes(mut input.sources[0], &event_stream)
 	return tool.get().session_context.get().services.finish(result, &event_stream)
 }
 
 pub fn (tool &WriteFileTool) replay(input Input, output EditSessionOutput, event_stream EventStream) ! {
 	// Rust intentionally ignores the original input: replay uses recorded output.
-	_ = input
+	drop_owned(input)
+	defer { drop_owned(event_stream) }
 	tool.session_context.get().services.replay(output, &event_stream)!
 }
 

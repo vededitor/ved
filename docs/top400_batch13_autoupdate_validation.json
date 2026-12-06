@@ -1,0 +1,107 @@
+{
+  "module": "autoupdate",
+  "rank": 219,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "escaped_handle.v.txt",
+      "passed": true
+    },
+    {
+      "name": "escaped_unmounter.v.txt",
+      "passed": true
+    },
+    {
+      "name": "moved_callback.v.txt",
+      "passed": true
+    },
+    {
+      "name": "ownership_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "ownership_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 48,
+    "comments": 47,
+    "source_blob": "38324d5348152b7bd1bd68fa063a3228f9f1b8e6"
+  },
+  "behavior_groups": 20,
+  "native_lifetime_tests": [
+    "test_status_equality_dismissal_and_shared_error",
+    "test_dependency_hints_and_error_classification",
+    "test_init_settings_release_notes_and_package_manager_prompt",
+    "test_asset_query_telemetry_and_response_failures",
+    "test_complete_update_and_native_release",
+    "test_manual_escalation_and_original_error_policy",
+    "test_wake_cancels_network_resources_but_preserves_install",
+    "test_download_progress_throttling_unknown_size_and_errors",
+    "test_remote_download_cache_callback_and_cleanup_order",
+    "test_macos_unmount_before_temp_cleanup_and_cancellation",
+    "test_linux_install_paths_and_windows_lifecycle",
+    "test_stale_directory_age_and_polling_intervals",
+    "test_notification_jobs_and_abandoned_owner_cleanup",
+    "test_download_failure_and_cancelled_remote_ownership",
+    "test_release_asset_schema_rejects_missing_or_coerced_fields",
+    "test_native_error_payload_survives_status_clones_and_quiet_failures",
+    "test_contextual_download_error_retains_native_cause_until_last_status",
+    "test_macos_rsync_error_owner_survives_until_unmount_finishes"
+  ],
+  "sanitized_behavior_groups": 20,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 3,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 a35accb",
+  "compiler_revision": "a35accb759f533730a9bc88cec2f921c88437d80",
+  "files_sha256": {
+    "autoupdate/application.v": "c1042881924578d2b37abf6d0a6d5b874de00bb8e7697c670278bbd1cd57f50c",
+    "autoupdate/behavior_test.v": "ab89bdc1659fe97fb568dad0d78f6332272916f2413240bbeb8b8152a27fed01",
+    "autoupdate/install.v": "7eeabf173cfd4c90de94b55722e5d272048652947b086343e1cba6acf31de05d",
+    "autoupdate/network.v": "4856278c7d33b8af12639d99c59d454a02610f2cbc9f34a2f04a0c69eb3cb3e3",
+    "autoupdate/ownership_fixtures/escaped_handle.v.txt": "a13c93e7892820c3d299eabc91f31c34b607c52f1f4a4307a69d660eeb9a7348",
+    "autoupdate/ownership_fixtures/escaped_unmounter.v.txt": "4a10e19658e660fd880a25e9b7d7efd658d71e3bf25742ac5be1a2a30684cf8f",
+    "autoupdate/ownership_fixtures/moved_callback.v.txt": "40530824d1746f0241a6daf94cd0df8cc0fa913029c6a0fd9a8c0960e5e10367",
+    "autoupdate/ownership_fixtures/ownership_positive.v.txt": "76fbda553cf2f080ecf1c7282ecd5bbe72587f6ccc9cacde518af1744abb3fa5",
+    "autoupdate/source_comments.v": "db142447c5bb579f237a994a23c463a947e88c3b13d26d12430113ca6cb1fe4c",
+    "autoupdate/types.v": "dea67707e6a2bf792fc3a457cc7ff592bd7470bb7c40258c308c908e72961151",
+    "autoupdate/updater.v": "0d6b471ecd65e0ce2c1547be4436d728d1af05a0e9c4860751b74a6b21f61b10",
+    "autoupdate/version.v": "414414cf880a910c9ee692cd31322482073c0c6fa223ea473c561d8892737c76"
+  },
+  "source_map_sha256": "f84336a21535014530cd22bf1376f87cd3687d08d5d75ef56617481fedcbf80b",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch13.py": "0a293afac631b90a0a14030b32cff5e19a6e300f59444e4dc1ad3d1514474a41",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "40723e8d4611feeb512c495d438fbe1ed24a5317a1618f46067ecc3f34884c4e",
+  "compiler_source_unmodified": true
+}

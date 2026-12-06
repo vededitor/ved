@@ -1,5 +1,8 @@
 module autoupdate
 
+fn C.malloc(usize) voidptr
+fn C.free(voidptr)
+
 __global (
 	native_next       u64
 	native_allocated  []u64
@@ -9,18 +12,40 @@ __global (
 	reported_progress []f32
 	reported_status   []string
 	detached_unmounts []UnmountTask
+	native_payloads   map[u64]voidptr
 )
 
 fn resource_id(label string) u64 {
 	native_next++
 	native_allocated << native_next
 	native_labels[native_next] = label
+	// Each native handle owns an actual allocation. Destruction checks its
+	// payload before releasing the allocation, including callback captures.
+	unsafe {
+		mut payload := &u64(C.malloc(usize(2 * sizeof(u64))))
+		assert payload != nil
+		payload[0] = native_next
+		payload[1] = ~native_next
+		native_payloads[native_next] = voidptr(payload)
+	}
 	return native_next
+}
+
+fn assert_native_alive(id u64) {
+	raw := native_payloads[id] or { panic('native payload already released: ${id}') }
+	unsafe {
+		payload := &u64(raw)
+		assert payload[0] == id && payload[1] == ~id
+	}
 }
 
 fn release_native(id u64) {
 	native_released[id] = (native_released[id] or { 0 }) + 1
 	assert native_released[id] == 1, 'double release: ${native_labels[id]} (${id})'
+	assert_native_alive(id)
+	raw := native_payloads[id] or { panic('missing native payload') }
+	native_payloads.delete(id)
+	unsafe { C.free(raw) }
 	native_events << 'release:${native_labels[id]}'
 }
 
@@ -29,17 +54,17 @@ fn native_lease(label string) NativeLease { return NativeLease{resource_id(label
 fn client_handle() Handle { return new_handle(resource_id('client'), .client, release_native) }
 
 fn executor_enqueue(id u64, task UnmountTask) {
-	assert id > 0
+	assert_native_alive(id)
 	detached_unmounts << task
 }
 
 fn collect_progress(id u64, value ?f32) {
-	assert id > 0
+	assert_native_alive(id)
 	if fraction := value { reported_progress << fraction }
 }
 
 fn collect_status(id u64, value string) {
-	assert id > 0
+	assert_native_alive(id)
 	reported_status << value.clone()
 }
 
@@ -53,7 +78,40 @@ fn clear_records() {
 fn assert_released_since(start int) {
 	for id in native_allocated[start..] {
 		assert (native_released[id] or { 0 }) == 1, 'unreleased ${native_labels[id]} (${id})'
+		assert id !in native_payloads
 	}
+}
+
+struct NativeFailure implements IError, Owned, Drop {
+mut:
+	message string
+	capture NativeLease
+}
+
+fn (failure &NativeFailure) msg() string {
+	assert_native_alive(failure.capture.id)
+	return failure.message.clone()
+}
+
+fn (failure &NativeFailure) code() int { return 73 }
+
+@[markused]
+fn (mut failure NativeFailure) drop() {
+	failure.capture.drop()
+	failure.message = ''
+}
+
+fn native_failure(message string) IError {
+	return shared_error(NativeFailure{ message: message.clone(), capture: native_lease('error:${message}') })
+}
+
+fn last_resource(label string) u64 {
+	mut found := u64(0)
+	for id in native_allocated {
+		if native_labels[id] == label { found = id }
+	}
+	assert found > 0
+	return found
 }
 
 struct ResponseSpec implements IClone {
@@ -63,6 +121,7 @@ struct ResponseSpec implements IClone {
 	chunk_size   int = 8192
 	error        string
 	read_error   string
+	native_error bool
 	url_fragment string
 }
 
@@ -88,6 +147,7 @@ struct CommandSpec implements IClone {
 	success bool = true
 	stderr  string
 	error   string
+	native_error bool
 }
 
 struct TestHost {
@@ -195,7 +255,10 @@ fn (mut host TestHost) get(client &Handle, url string) !HttpResponse {
 	if host.responses.len == 0 { return error('unexpected HTTP request: ' + url) }
 	spec := host.responses[0].clone()
 	host.responses.delete(0)
-	if spec.error.len > 0 { return error(spec.error) }
+	if spec.error.len > 0 {
+		if spec.native_error { return native_failure(spec.error.clone()) }
+		return error(spec.error)
+	}
 	if spec.url_fragment.len > 0 {
 		assert url.contains(spec.url_fragment)
 	}
@@ -211,7 +274,10 @@ fn (mut host TestHost) read(response &HttpResponse, max_bytes int) ![]u8 {
 	assert max_bytes == 8192
 	for mut body in host.bodies {
 		if body.id != response.lease.id { continue }
-		if body.spec.read_error.len > 0 { return error(body.spec.read_error) }
+		if body.spec.read_error.len > 0 {
+			if body.spec.native_error { return native_failure(body.spec.read_error.clone()) }
+			return error(body.spec.read_error)
+		}
 		remaining := body.spec.data.len - body.offset
 		amount := if remaining < body.spec.chunk_size { remaining } else { body.spec.chunk_size }
 		end := body.offset + if amount < max_bytes { amount } else { max_bytes }
@@ -289,7 +355,10 @@ fn (mut host TestHost) command(command &Command) !CommandOutput {
 	if spec.program.len > 0 {
 		assert command.program == spec.program
 	}
-	if spec.error.len > 0 { return error(spec.error) }
+	if spec.error.len > 0 {
+		if spec.native_error { return native_failure(spec.error.clone()) }
+		return error(spec.error)
+	}
 	return CommandOutput{ success: spec.success, stderr: spec.stderr.clone() }
 }
 
@@ -810,6 +879,92 @@ fn test_release_asset_schema_rejects_missing_or_coerced_fields() {
 			assert false, 'accepted invalid release: ' + malformed
 		}
 		drop_owned(updater)
+	}
+	assert_released_since(start)
+}
+
+fn test_native_error_payload_survives_status_clones_and_quiet_failures() {
+	clear_records()
+	start := native_allocated.len
+	{
+		mut host := base_host()
+		mut updater := new_auto_updater(Version{ major: 1 }, client_handle(), mut host)
+		host.responses << ResponseSpec{ error: 'native fetch failure', native_error: true }
+		updater.poll(.manual, mut host)
+		finish(mut updater, mut host)
+		assert updater.status_value.kind == .errored
+		retained := updater.status()
+		id := last_resource('error:native fetch failure')
+		assert retained.error_message() == 'native fetch failure'
+		assert retained.errors[0].code() == 73
+		assert_native_alive(id)
+		assert updater.dismiss(mut host)
+		drop_owned(updater)
+		assert_native_alive(id)
+		assert retained.error_message() == 'native fetch failure'
+		drop_owned(retained)
+		assert native_released[id] == 1 && id !in native_payloads
+
+		mut quiet_host := base_host()
+		mut quiet := new_auto_updater(Version{ major: 1 }, client_handle(), mut quiet_host)
+		quiet_host.responses << ResponseSpec{ error: 'quiet native failure', native_error: true }
+		quiet.poll(.automatic, mut quiet_host)
+		finish(mut quiet, mut quiet_host)
+		quiet_id := last_resource('error:quiet native failure')
+		assert quiet.status_value.kind == .idle
+		assert native_released[quiet_id] == 1 && quiet_id !in native_payloads
+		drop_owned(quiet)
+	}
+	assert_released_since(start)
+}
+
+fn test_contextual_download_error_retains_native_cause_until_last_status() {
+	clear_records()
+	start := native_allocated.len
+	{
+		mut host := base_host()
+		mut updater := new_auto_updater(Version{ major: 1 }, client_handle(), mut host)
+		host.responses << queued_release('2.0.0')
+		host.responses << ResponseSpec{ data: 'payload', read_error: 'native body failure', native_error: true }
+		updater.poll(.manual, mut host)
+		finish(mut updater, mut host)
+		retained := updater.status()
+		assert retained.kind == .errored
+		assert retained.error_message().contains('Failed to download update to')
+		assert retained.error_message().contains('native body failure')
+		assert retained.errors[0].code() == 73
+		id := last_resource('error:native body failure')
+		drop_owned(updater)
+		assert_native_alive(id)
+		assert retained.error_message().contains('native body failure')
+		drop_owned(retained)
+		assert native_released[id] == 1 && id !in native_payloads
+	}
+	assert_released_since(start)
+}
+
+fn test_macos_rsync_error_owner_survives_until_unmount_finishes() {
+	clear_records()
+	start := native_allocated.len
+	{
+		mut host := base_host()
+		host.cfg = Config{ ...host.cfg, os: 'macos', running_app_path: '/Applications/Zed.app' }
+		directory := new_installer_dir(mut host) or { panic(err) }
+		executor := host.background_executor()
+		host.command_specs << CommandSpec{ program: 'hdiutil' }
+		host.command_specs << CommandSpec{ program: 'rsync', error: 'native rsync failure', native_error: true }
+		host.command_specs << CommandSpec{ program: 'hdiutil' }
+		if _ := install_release(directory, '/download/Zed.dmg', '/Applications/Zed.app', 'stable', executor, mut host) {
+			assert false, 'expected rsync failure'
+		} else {
+			id := last_resource('error:native rsync failure')
+			assert_native_alive(id)
+			assert err.code() == 73 && err.msg().contains('native rsync failure')
+			assert native_events.any(it.starts_with('command:hdiutil:detach,-force,'))
+			drop_owned(err)
+			assert native_released[id] == 1 && id !in native_payloads
+			assert native_events.index('release:error:native rsync failure') > native_events.index('command:hdiutil:detach,-force,/tmp/zed-auto-update-test/Zed')
+		}
 	}
 	assert_released_since(start)
 }

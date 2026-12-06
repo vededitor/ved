@@ -46,8 +46,8 @@ pub fn (mut request AssetRequest) step(mut host Host) !bool {
 	}
 	text := request.body.bytestr()
 	if !request.responses[0].is_success() { return error('failed to fetch release: ${text}') }
-	asset := json2.decode_standard[ReleaseAsset](text, strict: true) or { return error('error deserializing release ${text}: ${err.msg()}') }
-	reject_duplicate_release_fields(&text) or { return error('error deserializing release ${text}: ${err.msg()}') }
+	asset := json2.decode_standard[ReleaseAsset](text, strict: true) or { return contextual(err, 'error deserializing release ${text}') }
+	reject_duplicate_release_fields(&text) or { return contextual(err, 'error deserializing release ${text}') }
 	request.assets << asset
 	request.done = true
 	return true

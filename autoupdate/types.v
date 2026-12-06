@@ -257,25 +257,70 @@ fn (callback &StatusCallback) report(message string) { callback.invoke(callback.
 @[markused]
 pub fn (mut callback StatusCallback) drop() { callback.lease.drop() }
 
-pub struct SharedError implements Drop {
-	owner arc.Arc[ErrorText] @[required]
+pub struct SharedError implements IError, Owned, IClone, Drop {
+	owner arc.Arc[ErrorPayload] @[required]
 }
 
-struct ErrorText implements Drop {
+// Arc<anyhow::Error> owns the original failure, including its native captures
+// and any preceding context. A textual snapshot would release them too early.
+struct ErrorPayload implements Drop {
 mut:
-	text string
+	causes []IError
 }
 
-fn (mut value ErrorText) drop() { value.text = '' }
+@[markused]
+fn (mut value ErrorPayload) drop() {
+	if value.causes.len > 0 {
+		failure := value.causes.pop()
+		drop_owned(failure)
+	}
+	value.causes = []IError{}
+}
 
-fn shared_error(text string) SharedError { return SharedError{arc.new(ErrorText{text})} }
+// Host adapters can return this clonable envelope from Result APIs. Result
+// error borrows may retain another Arc without cloning the original payload.
+pub fn shared_error(failure IError) SharedError {
+	return SharedError{arc.new(ErrorPayload{ causes: [failure] })}
+}
 
-fn (value &SharedError) clone() SharedError { return SharedError{value.owner.clone()} }
+pub fn (value &SharedError) clone() SharedError { return SharedError{value.owner.clone()} }
 
-fn (value &SharedError) message() string { return value.owner.get().text.clone() }
+pub fn (value &SharedError) msg() string { return value.owner.get().causes[0].msg() }
+
+fn (value &SharedError) message() string { return value.msg() }
+
+pub fn (value &SharedError) code() int { return value.owner.get().causes[0].code() }
 
 @[markused]
 pub fn (mut value SharedError) drop() { value.owner.drop() }
+
+struct ContextError implements IError, Owned, Drop {
+mut:
+	prefix string
+	source SharedError
+}
+
+fn (value &ContextError) msg() string { return '${value.prefix}: ${value.source.message()}' }
+
+fn (value &ContextError) code() int { return value.source.code() }
+
+fn (value &ContextError) clone() ContextError {
+	return ContextError{ prefix: value.prefix.clone(), source: value.source.clone() }
+}
+
+@[markused]
+fn (mut value ContextError) drop() {
+	value.source.drop()
+	value.prefix = ''
+}
+
+fn contextual(failure IError, prefix string) IError {
+	return context_from_shared(shared_error(failure), prefix)
+}
+
+fn context_from_shared(failure SharedError, prefix string) IError {
+	return ContextError{ prefix: prefix, source: failure }
+}
 
 pub struct AutoUpdateStatus implements Drop {
 pub:
@@ -292,7 +337,11 @@ pub fn status(kind StatusKind, version Version, progress ?f32) AutoUpdateStatus 
 }
 
 pub fn error_status(message string) AutoUpdateStatus {
-	return AutoUpdateStatus{ kind: .errored, errors: [shared_error(message)] }
+	return error_status_from_error(error(message))
+}
+
+pub fn error_status_from_error(failure IError) AutoUpdateStatus {
+	return AutoUpdateStatus{ kind: .errored, errors: [shared_error(failure)] }
 }
 
 pub fn (value &AutoUpdateStatus) clone() AutoUpdateStatus {
@@ -335,6 +384,10 @@ pub:
 pub fn (missing MissingDependencyError) msg() string { return missing.details.clone() }
 
 pub fn (missing &MissingDependencyError) fmt() string { return missing.details.clone() }
+
+pub fn (missing &MissingDependencyError) clone() MissingDependencyError {
+	return MissingDependencyError{ details: missing.details.clone() }
+}
 
 pub struct AssetQuery['a] {
 pub:
@@ -446,6 +499,8 @@ pub:
 // decisions. Futures below own their captures and expose local step/run bodies.
 // Calls finish one native I/O await point; an executor may drive step() between
 // completed awaits. Registration must dispatch the corresponding local method.
+// Native Result errors that own resources should be returned through
+// shared_error(), allowing a catch borrow to retain the original payload.
 pub interface Host {
 	config() Config
 	telemetry(client &Handle) Telemetry

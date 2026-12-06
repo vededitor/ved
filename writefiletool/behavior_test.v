@@ -12,9 +12,15 @@ __global (
 	released      int
 )
 
-struct SequenceSource {
+struct SequenceSource implements Drop {
 mut:
 	events []InputEvent
+}
+
+@[markused]
+fn (mut source SequenceSource) drop() {
+	for source.events.len > 0 { drop_owned(source.events.pop()) }
+	unsafe { source.events.free() }
 }
 
 fn (mut source SequenceSource) select_next(_ &EventStream) !InputEvent {
@@ -117,6 +123,7 @@ fn test_streaming_waits_for_repeated_path_then_finalizes_existing_session() {
 			]
 		})
 		events := EventStream{}
+		defer { drop_owned(source) }
 		result := tool.process_streaming_writes(mut source, &events)
 		assert result.completed
 		assert result.session.is_active()
@@ -140,6 +147,7 @@ fn test_invalid_partial_is_ignored_and_absent_path_resets_stability() {
 		]
 	})
 	events := EventStream{}
+	defer { drop_owned(source) }
 	result := tool.process_streaming_writes(mut source, &events)
 	assert !result.completed
 	assert !result.session.is_active()
@@ -173,6 +181,7 @@ fn test_failure_retains_existing_session_and_creation_failure_has_none() {
 			]
 		})
 		events := EventStream{}
+		defer { drop_owned(source) }
 		result := tool.process_streaming_writes(mut source, &events)
 		assert !result.session.is_active()
 		assert result.error_message == 'create failed'
@@ -189,6 +198,7 @@ fn test_failure_retains_existing_session_and_creation_failure_has_none() {
 			]
 		})
 		events := EventStream{}
+		defer { drop_owned(source) }
 		result := tool.process_streaming_writes(mut source, &events)
 		assert result.session.is_active()
 		assert result.error_message == 'process failed'
@@ -204,6 +214,7 @@ fn test_failure_retains_existing_session_and_creation_failure_has_none() {
 			]
 		})
 		events := EventStream{}
+		defer { drop_owned(source) }
 		result := tool.process_streaming_writes(mut source, &events)
 		assert result.session.is_active()
 		assert result.error_message == 'finalize failed'
@@ -220,9 +231,11 @@ fn test_invalid_json_transport_cancellation_and_titles() {
 		]
 	})
 	events := EventStream{}
+	defer { drop_owned(invalid) }
 	result := tool.process_streaming_writes(mut invalid, &events)
 	assert result.error_message == 'invalid input'
 	mut ended := InputSource(SequenceSource{})
+	defer { drop_owned(ended) }
 	transport := tool.process_streaming_writes(mut ended, &events)
 	assert transport.error_message == 'transport ended'
 	title := TitleInput(PartialJson{ json: '{"path":"  repo/a  "}' })

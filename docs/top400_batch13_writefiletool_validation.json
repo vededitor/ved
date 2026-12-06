@@ -1,0 +1,95 @@
+{
+  "module": "writefiletool",
+  "rank": 250,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "lifetime_test.v",
+      "passed": true
+    },
+    {
+      "name": "lifetime_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "borrow_arc_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "borrow_arc_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "input_move.v.txt",
+      "passed": true
+    },
+    {
+      "name": "session_view_escape.v.txt",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 7,
+    "comments": 29,
+    "source_blob": "619168930026116246d37645b0246ae1e8b48697"
+  },
+  "behavior_groups": 12,
+  "native_lifetime_tests": [
+    "test_session_retains_native_context_after_tool_drop_and_releases_it_with_result",
+    "test_run_releases_native_receiver_and_context_on_success_and_finisher_error",
+    "test_cancellation_after_partial_write_releases_native_session_and_input_capture",
+    "test_transport_and_create_errors_release_native_context_without_a_session",
+    "test_terminal_invalid_json_releases_retained_native_session",
+    "test_replay_consumes_shared_output_and_native_events_even_on_error",
+    "test_failed_result_without_a_session_does_not_retain_native_context"
+  ],
+  "sanitized_behavior_groups": 12,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 a35accb",
+  "compiler_revision": "a35accb759f533730a9bc88cec2f921c88437d80",
+  "files_sha256": {
+    "writefiletool/behavior_test.v": "acd2b4450cfa67e9cb4c2daabc459fbd16568bd21d8420d0f55da4c850fb86b4",
+    "writefiletool/lifetime_test.v": "93650999edfc20df2155b051bbc0017c0f62bd08a611dd57dbb01b715a6f42be",
+    "writefiletool/ownership_fixtures/borrow_arc_positive.v.txt": "286af878813dcbe46e14e0751c20acb26e54bb5e93dac6ec069d3ee95b594b9a",
+    "writefiletool/ownership_fixtures/input_move.v.txt": "99819bcaa9c1778075dbe714869383bd4032baaa41e146c1480d35e012753d79",
+    "writefiletool/ownership_fixtures/session_view_escape.v.txt": "a086b2dfae443888f23b9bb9ec059ea3d975f9b34371cf31537fae3255aac977",
+    "writefiletool/source_comments.v": "659fc80cfdb68eac5ae5e6bf4e7ff628bc99bff2cda344092ea6fd6618843b9e",
+    "writefiletool/write_file_tool.v": "6c0e24c82deacff43403acbbfd08aad107d78a2c0288dbc17b56061382c0cc85"
+  },
+  "source_map_sha256": "c53be6c583e67b58f40da150e3113c4ba823a5cebdeb88b5af8f735f7f933f92",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch13.py": "0a293afac631b90a0a14030b32cff5e19a6e300f59444e4dc1ad3d1514474a41",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "6b12165127bc9934d143be38bb10009b1ceb6e58458afde06567f7add9385062",
+  "compiler_source_unmodified": true
+}

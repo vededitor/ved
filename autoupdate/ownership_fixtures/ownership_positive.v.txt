@@ -6,6 +6,25 @@ __global (released int queued int)
 fn release(id u64) {assert id>0;released++}
 fn enqueue(id u64,task a.UnmountTask) {assert id==2;queued++;drop_owned(task)}
 fn take(file a.NativeFile) a.NativeFile {return file}
+struct CapturedFailure implements IError, Owned, Drop {
+mut:
+ capture a.Handle
+}
+fn (failure &CapturedFailure) msg() string {
+ assert failure.capture.id()==4
+ return 'captured native failure'
+}
+fn (_ &CapturedFailure) code() int {return 73}
+@[markused]
+fn (mut failure CapturedFailure) drop() {failure.capture.drop()}
+fn failed_native_result() !int {
+ return a.shared_error(CapturedFailure{capture:a.new_handle(4,.client,release)})
+}
+fn retained_failure_status() a.AutoUpdateStatus {
+ if _ := failed_native_result() {panic('expected error')} else {
+  return a.error_status_from_error(err)
+ }
+}
 fn main() {
  owner:=a.new_handle(1,.client,release)
  weak:=owner.downgrade()
@@ -29,4 +48,11 @@ fn main() {
  assert *path=='/download'
  drop_owned(file)
  assert released==3
+ status:=retained_failure_status()
+ retained:=status.clone()
+ drop_owned(status)
+ assert released==3
+ assert retained.error_message()=='captured native failure'
+ drop_owned(retained)
+ assert released==4
 }

@@ -1,0 +1,10 @@
+// expect-error: cannot return a reference
+module main
+import writefiletool
+
+fn escape() &string {
+	session := writefiletool.EditSession{}
+	return session.path()
+}
+
+fn main() { println(*escape()) }

@@ -19,7 +19,7 @@
       "rust_owner": "impl std::fmt::Display for MissingDependencyError",
       "file": "autoupdate/types.v",
       "symbols": [
-        "fmt"
+        "MissingDependencyError.fmt"
       ]
     },
     {
@@ -37,7 +37,7 @@
       "rust_owner": "impl PartialEq for AutoUpdateStatus",
       "file": "autoupdate/types.v",
       "symbols": [
-        "eq"
+        "AutoUpdateStatus.eq"
       ]
     },
     {
@@ -46,7 +46,7 @@
       "rust_owner": "impl AutoUpdateStatus",
       "file": "autoupdate/types.v",
       "symbols": [
-        "is_updated"
+        "AutoUpdateStatus.is_updated"
       ]
     },
     {
@@ -55,7 +55,7 @@
       "rust_owner": "impl MacOsUnmounter<'_>",
       "file": "autoupdate/install.v",
       "symbols": [
-        "unmount"
+        "MacOsUnmounter.unmount"
       ]
     },
     {
@@ -64,7 +64,7 @@
       "rust_owner": "impl Drop for MacOsUnmounter<'_>",
       "file": "autoupdate/install.v",
       "symbols": [
-        "drop"
+        "MacOsUnmounter.drop"
       ]
     },
     {
@@ -97,13 +97,13 @@
         {
           "file": "autoupdate/application.v",
           "symbols": [
-            "workspace_created"
+            "Application.workspace_created"
           ]
         },
         {
           "file": "autoupdate/application.v",
           "symbols": [
-            "settings_changed"
+            "Application.settings_changed"
           ]
         }
       ]
@@ -150,7 +150,7 @@
       "rust_owner": "impl InstallerDir",
       "file": "autoupdate/install.v",
       "symbols": [
-        "path_posix"
+        "InstallerDir.path_posix"
       ]
     },
     {
@@ -168,7 +168,7 @@
       "rust_owner": "impl InstallerDir",
       "file": "autoupdate/install.v",
       "symbols": [
-        "path_windows"
+        "InstallerDir.path_windows"
       ]
     },
     {
@@ -177,7 +177,7 @@
       "rust_owner": "impl UpdateCheckType",
       "file": "autoupdate/types.v",
       "symbols": [
-        "is_manual"
+        "UpdateCheckType.is_manual"
       ]
     },
     {
@@ -201,13 +201,13 @@
         {
           "file": "autoupdate/updater.v",
           "symbols": [
-            "on_app_restart"
+            "AutoUpdater.on_app_restart"
           ]
         },
         {
           "file": "autoupdate/updater.v",
           "symbols": [
-            "on_system_wake"
+            "AutoUpdater.on_system_wake"
           ]
         }
       ]
@@ -218,7 +218,7 @@
       "rust_owner": "impl AutoUpdater",
       "file": "autoupdate/updater.v",
       "symbols": [
-        "restart_after_wake"
+        "AutoUpdater.restart_after_wake"
       ]
     },
     {
@@ -227,9 +227,9 @@
       "rust_owner": "impl AutoUpdater",
       "file": "autoupdate/updater.v",
       "symbols": [
-        "start_polling"
+        "AutoUpdater.start_polling"
       ],
-      "supporting_implementation": "Owned local continuations in updater.v and network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
+      "supporting_implementation": "Owned local continuations in autoupdate/updater.v and autoupdate/network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
       "additional_targets": [
         {
           "file": "autoupdate/updater.v",
@@ -251,7 +251,7 @@
       "rust_owner": "impl AutoUpdater",
       "file": "autoupdate/updater.v",
       "symbols": [
-        "update_check_type"
+        "AutoUpdater.update_check_type"
       ]
     },
     {
@@ -260,9 +260,9 @@
       "rust_owner": "impl AutoUpdater",
       "file": "autoupdate/updater.v",
       "symbols": [
-        "poll"
+        "AutoUpdater.poll"
       ],
-      "supporting_implementation": "Owned local continuations in updater.v and network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
+      "supporting_implementation": "Owned local continuations in autoupdate/updater.v and autoupdate/network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
       "additional_targets": [
         {
           "file": "autoupdate/updater.v",
@@ -273,7 +273,16 @@
         {
           "file": "autoupdate/updater.v",
           "symbols": [
-            "finish_error"
+            "AutoUpdater.finish_error"
+          ]
+        },
+        {
+          "file": "autoupdate/types.v",
+          "symbols": [
+            "error_status_from_error",
+            "ErrorPayload.drop",
+            "ContextError.drop",
+            "contextual"
           ]
         }
       ]
@@ -284,7 +293,7 @@
       "rust_owner": "impl AutoUpdater",
       "file": "autoupdate/updater.v",
       "symbols": [
-        "current_version"
+        "AutoUpdater.current_version"
       ]
     },
     {
@@ -293,7 +302,7 @@
       "rust_owner": "impl AutoUpdater",
       "file": "autoupdate/updater.v",
       "symbols": [
-        "status"
+        "AutoUpdater.status"
       ]
     },
     {
@@ -302,7 +311,7 @@
       "rust_owner": "impl AutoUpdater",
       "file": "autoupdate/updater.v",
       "symbols": [
-        "dismissed_status"
+        "AutoUpdater.dismissed_status"
       ]
     },
     {
@@ -311,7 +320,7 @@
       "rust_owner": "impl AutoUpdater",
       "file": "autoupdate/updater.v",
       "symbols": [
-        "dismiss_status"
+        "AutoUpdater.dismiss_status"
       ]
     },
     {
@@ -320,7 +329,7 @@
       "rust_owner": "impl AutoUpdater",
       "file": "autoupdate/updater.v",
       "symbols": [
-        "dismiss"
+        "AutoUpdater.dismiss"
       ]
     },
     {
@@ -331,7 +340,7 @@
       "symbols": [
         "download_remote_server_release"
       ],
-      "supporting_implementation": "Owned local continuations in updater.v and network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
+      "supporting_implementation": "Owned local continuations in autoupdate/updater.v and autoupdate/network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
       "additional_targets": [
         {
           "file": "autoupdate/network.v",
@@ -364,7 +373,7 @@
       "symbols": [
         "get_release_asset"
       ],
-      "supporting_implementation": "Owned local continuations in updater.v and network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
+      "supporting_implementation": "Owned local continuations in autoupdate/updater.v and autoupdate/network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
       "additional_targets": [
         {
           "file": "autoupdate/network.v",
@@ -394,7 +403,7 @@
       "symbols": [
         "update"
       ],
-      "supporting_implementation": "Owned local continuations in updater.v and network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
+      "supporting_implementation": "Owned local continuations in autoupdate/updater.v and autoupdate/network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
       "additional_targets": [
         {
           "file": "autoupdate/updater.v",
@@ -455,9 +464,9 @@
       "rust_owner": "impl AutoUpdater",
       "file": "autoupdate/network.v",
       "symbols": [
-        "set_should_show_update_notification"
+        "AutoUpdater.set_should_show_update_notification"
       ],
-      "supporting_implementation": "Owned local continuations in updater.v and network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
+      "supporting_implementation": "Owned local continuations in autoupdate/updater.v and autoupdate/network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
       "additional_targets": [
         {
           "file": "autoupdate/network.v",
@@ -479,9 +488,9 @@
       "rust_owner": "impl AutoUpdater",
       "file": "autoupdate/network.v",
       "symbols": [
-        "should_show_update_notification"
+        "AutoUpdater.should_show_update_notification"
       ],
-      "supporting_implementation": "Owned local continuations in updater.v and network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
+      "supporting_implementation": "Owned local continuations in autoupdate/updater.v and autoupdate/network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
       "additional_targets": [
         {
           "file": "autoupdate/network.v",
@@ -523,7 +532,7 @@
       "symbols": [
         "download_release"
       ],
-      "supporting_implementation": "Owned local continuations in updater.v and network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
+      "supporting_implementation": "Owned local continuations in autoupdate/updater.v and autoupdate/network.v implement all transitions, I/O sequencing and completion/error policy; native Host calls provide individual dependency primitives only.",
       "additional_targets": [
         {
           "file": "autoupdate/network.v",
@@ -845,24 +854,55 @@
     {
       "adapter": "Executor / NativeLease / Handle",
       "boundary": "Owned native lifetime callbacks and detached queue for the complete local UnmountTask. The integrator supplies actual GPUI/OS services; tests supply deterministic primitives."
+    },
+    {
+      "adapter": "shared_error / SharedError",
+      "boundary": "Native Host Result errors with owning payloads use the public clonable Arc envelope. Current V may retain a borrowed Result error by cloning the envelope; the original native error remains owned once and is destroyed after the final status or context owner."
     }
   ],
   "ownership": {
-    "shared": "sync.arc Arc/Weak keeps clients, entity identity, background executor and key-value-store owners alive. Error statuses explicitly clone an Arc error record. Unique leases cancel tasks/subscriptions and close files/responses; native destruction is counted in tests.",
+    "shared": "sync.arc Arc/Weak keeps clients, entity identity, background executor and key-value-store owners alive. Error statuses share the actual original IError through an Arc cell; contextual failures retain that same native payload and code until the final shared status is dropped. Unique leases cancel tasks/subscriptions and close files/responses; native destruction is tested with actual allocated payloads.",
     "borrowed": "Explicit apostrophe lifetimes on AssetQuery text fields, InstallerDir.path, Handle.native and AutoUpdater.borrowed_version; MacOsUnmounter borrows its executor for its whole lifetime.",
     "futures": "UpdateTask and AssetRequest/DownloadTask own captures and expose local steps between native await completions. The foreground executor drives them with an exclusive mutable updater borrow. RemoteDownload and NotificationTask are deferred owning jobs with complete local run bodies. Wake only cancels checking/downloading; installing stays intact.",
     "native_boundary": "Host operation methods complete one native I/O await. Installing commands and cache enumeration are driven in order by local code. A real application must connect the required native dispatch and resource capabilities.",
     "text": "Native text-argument adapters consume explicit copies; deferred work owns copies of all source borrowed text. AssetQuery retains explicit borrowed asset/os/arch lifetime fields while its optional telemetry snapshots are owned. Timestamp preserves seconds plus nanoseconds for cache order and exact stale-age comparisons."
   },
   "validation": {
-    "behavior_groups": 17,
+    "behavior_groups": 20,
     "negative_ownership_fixtures": 3,
     "positive_ownership_fixtures": 1,
-    "required": "All production declarations and all behavior/ownership controls pass the shared batch9 sanitizer gate on latest unmodified V."
+    "required": "Complete source/comment audit, all production declarations, behavior groups and ownership controls in the current batch13 gate using the latest unmodified V compiler, normally and under ASAN/UBSAN."
   },
   "compiler_adaptations": [
     "Concrete Drop wrappers instantiate native release callbacks, including values stored inside owning arrays. Custom destructors replace owned collections with empty values to destroy the actual stored owners rather than drop a borrowed-field clone.",
     "The void Result callback wrapper explicitly moves its callback into drop_owned on success and failure; generated C otherwise duplicates deferred and implicit cleanup on the error edge. Consuming Result<T> job wrappers borrow their body while a single outer drop owns cleanup.",
-    "No unsafe ownership bypass or compiler modifications. Native resource counters and sanitizer executions test source behavior, cancellation, callback lifetime and all installer platforms. Explicit final drops are used in complex test scopes where current V omits automatic cleanup."
-  ]
+    "No unsafe ownership bypass or compiler modifications. Native resource counters and sanitizer executions test source behavior, cancellation, callback lifetime and all installer platforms. Explicit final drops are used in complex test scopes where current V omits automatic cleanup.",
+    "ErrorPayload explicitly consumes the stored IError on final Arc destruction; concrete native and context Drop implementations are retained. The macOS rsync failure remains owned while unmount completes, and context wrapping preserves the original error payload rather than retaining only its message."
+  ],
+  "source_bytes": 62617,
+  "source_lines": 1887,
+  "production_functions": 48,
+  "production_comments": 47,
+  "production_lines": 1358,
+  "native_lifetime_tests": [
+    "test_status_equality_dismissal_and_shared_error",
+    "test_dependency_hints_and_error_classification",
+    "test_init_settings_release_notes_and_package_manager_prompt",
+    "test_asset_query_telemetry_and_response_failures",
+    "test_complete_update_and_native_release",
+    "test_manual_escalation_and_original_error_policy",
+    "test_wake_cancels_network_resources_but_preserves_install",
+    "test_download_progress_throttling_unknown_size_and_errors",
+    "test_remote_download_cache_callback_and_cleanup_order",
+    "test_macos_unmount_before_temp_cleanup_and_cancellation",
+    "test_linux_install_paths_and_windows_lifecycle",
+    "test_stale_directory_age_and_polling_intervals",
+    "test_notification_jobs_and_abandoned_owner_cleanup",
+    "test_download_failure_and_cancelled_remote_ownership",
+    "test_release_asset_schema_rejects_missing_or_coerced_fields",
+    "test_native_error_payload_survives_status_clones_and_quiet_failures",
+    "test_contextual_download_error_retains_native_cause_until_last_status",
+    "test_macos_rsync_error_owner_survives_until_unmount_finishes"
+  ],
+  "native_lifetime_evidence": "Native handle fixtures allocate memory payloads, read them while the corresponding owner is live, and free each payload exactly once. Success, failure, cancellation, weak expiry and nested ownership paths assert actual native release."
 }
