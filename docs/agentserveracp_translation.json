@@ -818,6 +818,7 @@
     "Explicit guard.drop() calls instantiate generic write-guard destruction; an initial generated-C probe emitted an empty drop_owned(WriteGuard[T]) block on this compiler. Live guards still own their Arc and unlock before releasing it.",
     "Deferred guard release calls drop on the original guard; immediate release consumes the guard. Generic cells held in owning arrays are popped and explicitly released to instantiate their destructors.",
     "PromptStart transfers its native future through a popped owning slot rather than an aliased aggregate field. Session ingress explicitly drops its connection on serialization failure.",
-    "SDK RPC data is serialized JSON, with local string data encoded as a JSON string. SDK error equality/session-not-found construction and native PathBuf equality/lossy conversion are explicit imported leaf contracts."
+    "SDK RPC data is serialized JSON, with local string data encoded as a JSON string. SDK error equality/session-not-found construction and native PathBuf equality/lossy conversion are explicit imported leaf contracts.",
+    "Numeric-token bookkeeping fields use json2 skip attributes: its scalar hooks otherwise allow legacy object decoding. Regression inputs reject object-valued requested and supported protocol versions."
   ]
 }

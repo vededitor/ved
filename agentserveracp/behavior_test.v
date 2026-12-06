@@ -336,9 +336,16 @@ fn (native &MockCommand) wait() !ResolvedCommand {
 	failed := guard.get().command_wait_error
 	release_guard(guard)
 	if failed { return TrackedFailure{ capture: fixture_entity(&native.state, 'command_error') } }
-	return ResolvedCommand{ command: Command{ path: '/agent'.to_owned(), args: ['login'.to_owned()], env: {
-		'AUTH': '1'.to_owned()
-	} }, installation_leases: [fixture_entity(&native.state, 'installation')] }
+	return ResolvedCommand{
+		command:             Command{
+			path: '/agent'.to_owned()
+			args: ['login'.to_owned()]
+			env:  {
+				'AUTH': '1'.to_owned()
+			}
+		}
+		installation_leases: [fixture_entity(&native.state, 'installation')]
+	}
 }
 
 fn (native &MockCommand) cancel() { event(&native.state, 'command:cancel') }
@@ -560,11 +567,14 @@ mut:
 }
 
 fn fixture_host(state &SharedCell[Records]) MockHost {
-	return MockHost{ state: state.clone(), base: [
-		fixture_entity(state, 'base_connection'),
-		fixture_entity(state, 'base_project'),
-		fixture_entity(state, 'base_action_log'),
-	] }
+	return MockHost{
+		state: state.clone()
+		base:  [
+			fixture_entity(state, 'base_connection'),
+			fixture_entity(state, 'base_project'),
+			fixture_entity(state, 'base_action_log'),
+		]
+	}
 }
 
 @[markused]
@@ -790,11 +800,14 @@ fn (mut host MockHost) create_thread(construction ThreadConstruction) Entity {
 	mut state := unsafe { guard.get() }
 	state.session_names[child.id] = construction.session_id.clone()
 	release_guard(guard)
-	fixture_dependencies << OwnedDependencies{ identity: child.id, owners: [
-		construction.connection,
-		construction.project,
-		construction.action_log,
-	] }
+	fixture_dependencies << OwnedDependencies{
+		identity: child.id
+		owners:   [
+			construction.connection,
+			construction.project,
+			construction.action_log,
+		]
+	}
 	return child
 }
 
@@ -958,12 +971,14 @@ fn test_protocol_mismatch_is_strict_and_typed_fallback_error_survives() {
 		error := acp_error(-32022, 'version mismatch', text.clone())
 		assert v1_only_mismatch(&error)
 	}
-	invalid := ['{}', '[]', 'null', '{"requested":2,"supported":[]}',
-		'{"requested":2,"supported":[1,2]}', '{"requested":2,"supported":[0,1]}',
-		'{"requested":2,"supported":[-1,1]}', '{"requested":2,"supported":[1,1.5]}',
-		'{"requested":2.0,"supported":[1]}', '{"requested":2,"supported":["1"]}',
-		'{"requested":"2","supported":[1]}', '{"requested":1,"supported":[1]}',
-		'{"requested":2,"supported":[true,1]}']
+	invalid := ['{"requested":{"present":true,"value":2},"supported":[1]}',
+		'{"requested":2,"supported":[{"present":true,"value":1}]}',
+		'{"requested":{"present":true,"value":2},"supported":[{"present":true,"value":1}]}', '{}',
+		'[]', 'null', '{"requested":2,"supported":[]}', '{"requested":2,"supported":[1,2]}',
+		'{"requested":2,"supported":[0,1]}', '{"requested":2,"supported":[-1,1]}',
+		'{"requested":2,"supported":[1,1.5]}', '{"requested":2.0,"supported":[1]}',
+		'{"requested":2,"supported":["1"]}', '{"requested":"2","supported":[1]}',
+		'{"requested":1,"supported":[1]}', '{"requested":2,"supported":[true,1]}']
 	for text in invalid {
 		error := acp_error(-32022, 'version mismatch', text.clone())
 		assert !v1_only_mismatch(&error), text
@@ -983,9 +998,16 @@ fn test_protocol_mismatch_is_strict_and_typed_fallback_error_survives() {
 }
 
 fn arguments(state &SharedCell[Records], store &Entity) ConnectParameters {
-	return ConnectParameters{ agent_id: 'test-agent'.to_owned(), project: fixture_entity(state, 'project'), command: ResolvedCommand{ command: Command{ path: '/agent'.to_owned(), args: ['--stdio'.to_owned()] }, installation_leases: [fixture_entity(state, 'installation')] }, agent_server_store: store.downgrade(), default_mode: 'ask'.to_owned(), default_config_options: {
-		'mode': 'ask'.to_owned()
-	} }
+	return ConnectParameters{
+		agent_id:               'test-agent'.to_owned()
+		project:                fixture_entity(state, 'project')
+		command:                ResolvedCommand{ command: Command{ path: '/agent'.to_owned(), args: ['--stdio'.to_owned()] }, installation_leases: [fixture_entity(state, 'installation')] }
+		agent_server_store:     store.downgrade()
+		default_mode:           'ask'.to_owned()
+		default_config_options: {
+			'mode': 'ask'.to_owned()
+		}
+	}
 }
 
 fn test_connection_attempt_order_typed_failures_and_native_captures() {
@@ -1119,10 +1141,15 @@ fn test_terminal_auth_does_not_retain_installation_lease_after_result() {
 		records.resolve_error = mode == 2
 		records.command_wait_error = mode == 3
 		release_guard(guard)
-		mut job := first_class_terminal_auth_task('agent'.to_owned(), store.downgrade(), TerminalAuthMethod{ method_id: 'login'.to_owned(), name: 'Log in'.to_owned(), args: ['requested'.to_owned()], env: [
-			EnvironmentVariable{ name: 'A', value: 'first' },
-			EnvironmentVariable{ name: 'A', value: 'last' },
-		] })
+		mut job := first_class_terminal_auth_task('agent'.to_owned(), store.downgrade(), TerminalAuthMethod{
+			method_id: 'login'.to_owned()
+			name:      'Log in'.to_owned()
+			args:      ['requested'.to_owned()]
+			env:       [
+				EnvironmentVariable{ name: 'A', value: 'first' },
+				EnvironmentVariable{ name: 'A', value: 'last' },
+			]
+		})
 		if terminal := job.run(mut host) {
 			assert mode == 0
 			assert terminal.id == 'external-agent-agent-login-login'
@@ -1435,11 +1462,14 @@ fn test_elicitation_scope_validation_cancellation_variants_and_completion() {
 		} else if mode == 3 {
 			ElicitationScope{ kind: .unknown }
 		} else {
-			ElicitationScope{ kind: .request, request_id: if mode == 2 {
-				'inactive'
-			} else {
-				'active'
-			} }
+			ElicitationScope{
+				kind:       .request
+				request_id: if mode == 2 {
+					'inactive'
+				} else {
+					'active'
+				}
+			}
 		}
 		handle_elicitation(Request{ kind: .elicitation, scope: scope }, fixture_responder(&state), mode != 5, mut host, &context)
 		if mode in [4, 5] {

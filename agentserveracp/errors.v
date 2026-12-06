@@ -127,10 +127,12 @@ struct VersionMismatchData {
 
 struct JsonUnsigned {
 mut:
-	present bool
-	value   u64
+	present bool @[skip]
+	value   u64  @[skip]
 }
 
+// Numeric hooks retain exact tokens. Bookkeeping fields are skipped by the
+// legacy object decoder, so objects cannot impersonate numeric JSON values.
 // serde_json::Value::as_u64 rejects floating-point spellings, negative values,
 // booleans and strings. json2.Any prefers f64, so retain the number token here.
 pub fn (mut number JsonUnsigned) from_json_number(raw string) ! {
