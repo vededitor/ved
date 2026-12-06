@@ -1,0 +1,11 @@
+module main
+import markdownselection
+fn main() {
+	source := 'hello'.to_owned()
+	events := []markdownselection.Event{}
+	starts := []int{}
+	result := markdownselection.rebalanced_markdown_for_selection(&source, &events, &starts, markdownselection.Range{0,5})
+	other := result
+	println(other)
+	println(result) // expected: use of moved value
+}

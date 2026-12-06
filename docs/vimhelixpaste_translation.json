@@ -1,0 +1,103 @@
+{
+  "module": "vimhelixpaste",
+  "rank": 705,
+  "source_path": "crates/vim/src/helix/paste.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "82cd81f43f90ed320c0c886f54c5f2ebfd36a763",
+  "production_ranges": [
+    [
+      1,
+      148
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "replacement_texts",
+      "rust_owner": "free",
+      "source_line": 20,
+      "file": "vimhelixpaste/paste.v",
+      "symbols": [
+        "replacement_texts"
+      ]
+    },
+    {
+      "rust": "helix_paste",
+      "rust_owner": "impl Vim",
+      "source_line": 51,
+      "file": "vimhelixpaste/paste.v",
+      "symbols": [
+        "Vim.helix_paste"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 11,
+      "text": "/// Pastes text from the specified register at the cursor position."
+    },
+    {
+      "source_line": 60,
+      "text": "// TODO: vim paste calls take_forced_motion here, but I don't know what that does"
+    },
+    {
+      "source_line": 61,
+      "text": "// (none of the other helix_ methods call it)"
+    },
+    {
+      "source_line": 83,
+      "text": "// The clipboard can have multiple selections, and there can"
+    },
+    {
+      "source_line": 84,
+      "text": "// be multiple selections. Helix zips them together, so the first"
+    },
+    {
+      "source_line": 85,
+      "text": "// clipboard entry gets pasted at the first selection, the second"
+    },
+    {
+      "source_line": 86,
+      "text": "// entry gets pasted at the second selection, and so on. If there"
+    },
+    {
+      "source_line": 87,
+      "text": "// are more clipboard selections than selections, the extra ones"
+    },
+    {
+      "source_line": 88,
+      "text": "// don't get pasted anywhere. If there are more selections than"
+    },
+    {
+      "source_line": 89,
+      "text": "// clipboard selections, the last clipboard selection gets"
+    },
+    {
+      "source_line": 90,
+      "text": "// pasted at all remaining selections."
+    },
+    {
+      "source_line": 99,
+      "text": "// Helix doesn't care about the head/tail of the selection."
+    },
+    {
+      "source_line": 100,
+      "text": "// Pasting before means pasting before the whole selection."
+    },
+    {
+      "source_line": 117,
+      "text": "// In Helix, a single-point cursor is \"on top\" of a"
+    },
+    {
+      "source_line": 118,
+      "text": "// character, and pasting after means after that character."
+    },
+    {
+      "source_line": 119,
+      "text": "// At line end this means the next line. But on an empty"
+    },
+    {
+      "source_line": 120,
+      "text": "// line there is no character, so paste at the cursor."
+    }
+  ]
+}

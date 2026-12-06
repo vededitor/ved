@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/markdownselection_translation.json": "f759a7d1f9d7442a8a2b437984385a5112f46b2a4f3958bffb521add90eeb82f"
+  },
+  "source_audit": {
+    "rank": 621,
+    "module": "markdownselection",
+    "source_path": "crates/markdown/src/selection.rs",
+    "source_blob": "9e7851b549bcd50ddc418e4724a36a820f7a9b70",
+    "production_functions": 15,
+    "production_comment_tokens": 16,
+    "passed": true
+  },
+  "module": {
+    "rank": 621,
+    "module": "markdownselection",
+    "source_path": "crates/markdown/src/selection.rs",
+    "source_blob": "9e7851b549bcd50ddc418e4724a36a820f7a9b70",
+    "production_functions": 15,
+    "production_comment_tokens": 16,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "markdownselection/selection_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "markdownselection/ownership_fixtures/borrow_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch6/cursorexcerpt_markdownselection_proxyhandshake/markdownselection_borrow_escape.v:6:9: error: cannot return a reference to local storage `source`",
+        "passed": true
+      },
+      {
+        "fixture": "markdownselection/ownership_fixtures/move.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch6/cursorexcerpt_markdownselection_proxyhandshake/markdownselection_move.v:10:10: error: use of moved value: `result`; move occurs because `result` has type `string`, which does not implement `Copy`; value moved to `other`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "markdownselection/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 5
+  },
+  "fingerprints": {
+    "markdownselection/ownership_fixtures/borrow_escape.v.txt": "988c37c94ba686467e0f7f5318960c064428889a6732b0fb321586595e02f990",
+    "markdownselection/ownership_fixtures/move.v.txt": "50bfc86f515e8b0e099f6d3050bdffea25635c29459b3b5f8a0c498fb2ad9b1e",
+    "markdownselection/ownership_fixtures/positive.v.txt": "b5ce13d512cec3e66b070a062c1f14c311fcbd6577101039d8f90ffc411dbb30",
+    "markdownselection/selection.v": "6a4df1722c7c7de0cca2eb335752d5e4b2a0830f00027e25050673a495afd176",
+    "markdownselection/selection_test.v": "4f1a149e98bb43a7d3ee66f797345d720d37e975de06cae38f053377eef9abb6"
+  }
+}

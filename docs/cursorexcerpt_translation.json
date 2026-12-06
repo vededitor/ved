@@ -1,0 +1,195 @@
+{
+  "module": "cursorexcerpt",
+  "rank": 593,
+  "source_path": "crates/edit_prediction/src/cursor_excerpt.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "743095eab920a88f4429c8adc02b1ca7497dc76c",
+  "production_ranges": [
+    [
+      1,
+      301
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "compute_cursor_excerpt",
+      "rust_owner": "free",
+      "source_line": 7,
+      "file": "cursorexcerpt/excerpt.v",
+      "symbols": [
+        "compute_cursor_excerpt"
+      ]
+    },
+    {
+      "rust": "fixed_line_window_around_cursor",
+      "rust_owner": "free",
+      "source_line": 30,
+      "file": "cursorexcerpt/excerpt.v",
+      "symbols": [
+        "fixed_line_window_around_cursor"
+      ]
+    },
+    {
+      "rust": "expand_symmetric_from_cursor",
+      "rust_owner": "free",
+      "source_line": 41,
+      "file": "cursorexcerpt/excerpt.v",
+      "symbols": [
+        "expand_symmetric_from_cursor"
+      ]
+    },
+    {
+      "rust": "guess_token_count",
+      "rust_owner": "free",
+      "source_line": 92,
+      "file": "cursorexcerpt/excerpt.v",
+      "symbols": [
+        "guess_token_count"
+      ]
+    },
+    {
+      "rust": "line_token_count",
+      "rust_owner": "free",
+      "source_line": 96,
+      "file": "cursorexcerpt/excerpt.v",
+      "symbols": [
+        "line_token_count"
+      ]
+    },
+    {
+      "rust": "compute_syntax_ranges",
+      "rust_owner": "free",
+      "source_line": 100,
+      "file": "cursorexcerpt/excerpt.v",
+      "symbols": [
+        "compute_syntax_ranges"
+      ]
+    },
+    {
+      "rust": "expand_context_syntactically_then_linewise",
+      "rust_owner": "free",
+      "source_line": 136,
+      "file": "cursorexcerpt/excerpt.v",
+      "symbols": [
+        "expand_context_syntactically_then_linewise"
+      ]
+    },
+    {
+      "rust": "containing_syntax_boundaries",
+      "rust_owner": "free",
+      "source_line": 189,
+      "file": "cursorexcerpt/excerpt.v",
+      "symbols": [
+        "containing_syntax_boundaries"
+      ]
+    },
+    {
+      "rust": "expand_linewise_biased",
+      "rust_owner": "free",
+      "source_line": 225,
+      "file": "cursorexcerpt/excerpt.v",
+      "symbols": [
+        "expand_linewise_biased"
+      ]
+    },
+    {
+      "rust": "estimate_tokens_for_rows",
+      "rust_owner": "free",
+      "source_line": 293,
+      "file": "cursorexcerpt/excerpt.v",
+      "symbols": [
+        "estimate_tokens_for_rows"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 7,
+      "text": "/// Computes a cursor excerpt as the largest linewise symmetric region around"
+    },
+    {
+      "source_line": 8,
+      "text": "/// the cursor that fits within an 8192-token budget. Returns the point range,"
+    },
+    {
+      "source_line": 9,
+      "text": "/// byte offset range, and the cursor offset relative to the excerpt start."
+    },
+    {
+      "source_line": 41,
+      "text": "/// Expands symmetrically from cursor, one line at a time, alternating down then up."
+    },
+    {
+      "source_line": 42,
+      "text": "/// Returns (start_row, end_row, remaining_tokens)."
+    },
+    {
+      "source_line": 88,
+      "text": "/// Typical number of string bytes per token for the purposes of limiting model input. This is"
+    },
+    {
+      "source_line": 89,
+      "text": "/// intentionally low to err on the side of underestimating limits."
+    },
+    {
+      "source_line": 100,
+      "text": "/// Computes the byte offset ranges of all syntax nodes containing the cursor,"
+    },
+    {
+      "source_line": 101,
+      "text": "/// ordered from innermost to outermost. The offsets are relative to"
+    },
+    {
+      "source_line": 102,
+      "text": "/// `excerpt_offset_range.start`."
+    },
+    {
+      "source_line": 136,
+      "text": "/// Expands context by first trying to reach syntax boundaries,"
+    },
+    {
+      "source_line": 137,
+      "text": "/// then expanding line-wise only if no syntax expansion occurred."
+    },
+    {
+      "source_line": 148,
+      "text": "// Phase 1: Try to expand to containing syntax boundaries, picking the largest that fits."
+    },
+    {
+      "source_line": 178,
+      "text": "// Phase 2: Only expand line-wise if no syntax expansion occurred."
+    },
+    {
+      "source_line": 189,
+      "text": "/// Returns an iterator of (start_row, end_row) for successively larger syntax nodes"
+    },
+    {
+      "source_line": 190,
+      "text": "/// containing the given row range. Smallest containing node first."
+    },
+    {
+      "source_line": 208,
+      "text": "// Skip nodes that don't extend beyond our range."
+    },
+    {
+      "source_line": 213,
+      "text": "// Skip if same as last returned (some nodes have same span)."
+    },
+    {
+      "source_line": 225,
+      "text": "/// Expands line-wise with a bias toward one direction."
+    },
+    {
+      "source_line": 226,
+      "text": "/// Returns (start_row, end_row, remaining_tokens)."
+    },
+    {
+      "source_line": 244,
+      "text": "// Try preferred direction first."
+    },
+    {
+      "source_line": 293,
+      "text": "/// Estimates token count for rows in range [start_row, end_row)."
+    }
+  ]
+}

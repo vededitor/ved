@@ -1,0 +1,10 @@
+module main
+import vimhelixpaste
+fn main() {
+	texts := vimhelixpaste.replacement_texts(vimhelixpaste.Register{text: 'x'.to_owned()}, 2)
+	assert texts == ['x', 'x']
+	mut vim := vimhelixpaste.Vim{editor: vimhelixpaste.Editor{text: 'abc'.to_owned()}}
+	mut registers := vimhelixpaste.UnavailableRegisters{}
+	vim.helix_paste(&vimhelixpaste.HelixPaste{}, mut registers)
+	assert vim.mode == .helix_normal
+}

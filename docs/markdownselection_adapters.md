@@ -1,0 +1,7 @@
+# Markdown selection translation
+
+The complete production algorithm in `crates/markdown/src/selection.rs` is translated. `Event`, `EventKind`, and `Tag` are the typed boundary for the sibling Markdown parser: callers provide its byte-offset events; this module does not substitute a parser. Inline span collection, UTF-8 boundary adjustment, delimiter snapping, root-block selection, code-only selections, nested ordering and delimiter reconstruction execute in V.
+
+Source text and event arrays are borrowed. `Source.opening` and `closing` implement the Rust InlineSpan getters with the text owner as their V receiver. `Source` owns its string and implements Drop, so the current compiler enforces that returned delimiter views cannot outlive that owner. The core reconstruction borrows its caller string and creates a short-lived source copy for those views. Plain string-reference returns were accepted by the current compiler in an escape probe despite an explicit lifetime; the owner wrapper avoids that unchecked API. Root-block helpers return indices into the caller-owned event array; the caller takes independent scalar event slices and borrows those snapshots. The returned Markdown string is owned. Scalar ranges and event descriptors have value semantics.
+
+The test suite covers nested emphasis, links, UTF-8, code spans, delimiter boundaries, root-block selection and invalid ranges. The production module has no unimplemented functions or native services.

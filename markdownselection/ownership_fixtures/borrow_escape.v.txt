@@ -1,0 +1,8 @@
+module main
+import markdownselection
+fn leak() &string {
+ source := markdownselection.new_source('**word**'.to_owned())
+ span := markdownselection.InlineSpan{range: markdownselection.Range{0, 8}, content: markdownselection.Range{2, 6}}
+ return source.opening(span) // expected: cannot return a reference to local storage
+}
+fn main() { println(leak()) }

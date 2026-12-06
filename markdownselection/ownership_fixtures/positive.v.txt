@@ -1,0 +1,10 @@
+module main
+import markdownselection
+fn main() {
+	source := 'hello'.to_owned()
+	events := []markdownselection.Event{}
+	starts := []int{}
+	result := markdownselection.rebalanced_markdown_for_selection(&source, &events, &starts, markdownselection.Range{0,5})
+	assert result == 'hello'
+	assert source == 'hello'
+}

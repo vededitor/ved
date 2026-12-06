@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/vimhelixpaste_translation.json": "bfa3936887354f56f3a56afe010c339de5e31e82b7eea0492716406a0022cabd"
+  },
+  "source_audit": {
+    "rank": 705,
+    "module": "vimhelixpaste",
+    "source_path": "crates/vim/src/helix/paste.rs",
+    "source_blob": "82cd81f43f90ed320c0c886f54c5f2ebfd36a763",
+    "production_functions": 2,
+    "production_comment_tokens": 17,
+    "passed": true
+  },
+  "module": {
+    "rank": 705,
+    "module": "vimhelixpaste",
+    "source_path": "crates/vim/src/helix/paste.rs",
+    "source_blob": "82cd81f43f90ed320c0c886f54c5f2ebfd36a763",
+    "production_functions": 2,
+    "production_comment_tokens": 17,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "vimhelixpaste/paste_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "vimhelixpaste/ownership_fixtures/moved_register.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch6/vimhelixpaste/vimhelixpaste_moved_register.v:7:10: error: use of moved value: `register.text`; move occurs because `register.text` has type `string`, which does not implement `Copy`; value moved into function `vimhelixpaste.replacement_texts`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "vimhelixpaste/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "vimhelixpaste/ownership_fixtures/moved_register.v.txt": "85112aa20c974e989e0ea00caafef939cf5e46a1f13cd10839a7875c9e125e1b",
+    "vimhelixpaste/ownership_fixtures/positive.v.txt": "e70b8167d84a8ce4f1fa0788215225678e8a2a93d18cea2ab2ac6c04ebf57a16",
+    "vimhelixpaste/paste.v": "853f704625458666fe14804ab7561e73e031445f6b000b74ef65d9a47beca46d",
+    "vimhelixpaste/paste_test.v": "cf5be5f0dc2ccfcc629140bf53f53277697c7975f70b7164241397b0037836ca",
+    "vimhelixpaste/source_comments.v": "1466164df81d371d3b6e0ad01d53f59bf157c8983ab7fffe78882d991d66fefb"
+  }
+}

@@ -1,0 +1,8 @@
+module main
+import vimhelixpaste
+fn main() {
+	register := vimhelixpaste.Register{text: 'x'.to_owned()}
+	texts := vimhelixpaste.replacement_texts(register, 1)
+	println(texts)
+	println(register.text) // expected: use of moved value
+}

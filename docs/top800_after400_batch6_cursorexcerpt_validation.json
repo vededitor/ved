@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/cursorexcerpt_translation.json": "35c19895db758b860de641448df0551c8a8af3b94f4027bb28cc66996a95023c"
+  },
+  "source_audit": {
+    "rank": 593,
+    "module": "cursorexcerpt",
+    "source_path": "crates/edit_prediction/src/cursor_excerpt.rs",
+    "source_blob": "743095eab920a88f4429c8adc02b1ca7497dc76c",
+    "production_functions": 10,
+    "production_comment_tokens": 22,
+    "passed": true
+  },
+  "module": {
+    "rank": 593,
+    "module": "cursorexcerpt",
+    "source_path": "crates/edit_prediction/src/cursor_excerpt.rs",
+    "source_blob": "743095eab920a88f4429c8adc02b1ca7497dc76c",
+    "production_functions": 10,
+    "production_comment_tokens": 22,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "cursorexcerpt/excerpt_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "cursorexcerpt/ownership_fixtures/borrow_escape.v.txt",
+        "line": 5,
+        "diagnostic": "build/top800_after400_batch6/cursorexcerpt_markdownselection_proxyhandshake/cursorexcerpt_borrow_escape.v:5:9: error: cannot return a reference to local storage `snapshot`",
+        "passed": true
+      },
+      {
+        "fixture": "cursorexcerpt/ownership_fixtures/moved_snapshot.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch6/cursorexcerpt_markdownselection_proxyhandshake/cursorexcerpt_moved_snapshot.v:7:10: error: use of moved value: `snapshot`; move occurs because `snapshot` has type `cursorexcerpt.Snapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "cursorexcerpt/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "cursorexcerpt/excerpt.v": "281055c9ac476eff4c02c788c74519f8a9549ebd6c6d026c83869b607397107e",
+    "cursorexcerpt/excerpt_test.v": "d972bf0bc7f500c13acec415a025ee98bab80213b53a83565e756dc618b793f6",
+    "cursorexcerpt/ownership_fixtures/borrow_escape.v.txt": "4381f01b6273fa827e85b4ca0f1bd91eb9ae993c359ae2400a5b2d91fe3748c0",
+    "cursorexcerpt/ownership_fixtures/moved_snapshot.v.txt": "0f4fe21aa4f727d21dd7105866878dcf42f4ef5d207b729b75a8a6e85f833271",
+    "cursorexcerpt/ownership_fixtures/positive.v.txt": "8e86a2fe2bfaae6778bc9de84d6b871655ff7488ee002f4fed215ea8ecedb476",
+    "cursorexcerpt/source_comments.v": "9d8949f298dfe7191938f21f931ec480eb1ba8ba338199468f25d8a84df81ae9"
+  }
+}

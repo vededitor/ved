@@ -1,0 +1,216 @@
+{
+  "module": "markdownselection",
+  "rank": 621,
+  "source_path": "crates/markdown/src/selection.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "9e7851b549bcd50ddc418e4724a36a820f7a9b70",
+  "production_ranges": [
+    [
+      1,
+      275
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "opening",
+      "rust_owner": "impl InlineSpan",
+      "source_line": 11,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "Source.opening"
+      ]
+    },
+    {
+      "rust": "closing",
+      "rust_owner": "impl InlineSpan",
+      "source_line": 17,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "Source.closing"
+      ]
+    },
+    {
+      "rust": "is_inline_span_tag",
+      "rust_owner": "free",
+      "source_line": 22,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "is_inline_span_tag"
+      ]
+    },
+    {
+      "rust": "is_inline_span_tag_end",
+      "rust_owner": "free",
+      "source_line": 34,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "is_inline_span_tag_end"
+      ]
+    },
+    {
+      "rust": "inline_code_full_range",
+      "rust_owner": "free",
+      "source_line": 46,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "inline_code_full_range"
+      ]
+    },
+    {
+      "rust": "collect_inline_spans",
+      "rust_owner": "free",
+      "source_line": 60,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "collect_inline_spans"
+      ]
+    },
+    {
+      "rust": "note_child",
+      "rust_owner": "free",
+      "source_line": 61,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "note_child"
+      ]
+    },
+    {
+      "rust": "rebalanced_markdown_for_selection",
+      "rust_owner": "free",
+      "source_line": 104,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "rebalanced_markdown_for_selection"
+      ]
+    },
+    {
+      "rust": "boundary_block_events",
+      "rust_owner": "free",
+      "source_line": 129,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "boundary_block_events"
+      ]
+    },
+    {
+      "rust": "root_block_index",
+      "rust_owner": "free",
+      "source_line": 155,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "root_block_index"
+      ]
+    },
+    {
+      "rust": "root_block_events",
+      "rust_owner": "free",
+      "source_line": 161,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "root_block_events"
+      ]
+    },
+    {
+      "rust": "snap_to_char_boundaries",
+      "rust_owner": "free",
+      "source_line": 179,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "snap_to_char_boundaries"
+      ]
+    },
+    {
+      "rust": "snap_out_of_delimiters",
+      "rust_owner": "free",
+      "source_line": 194,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "snap_out_of_delimiters"
+      ]
+    },
+    {
+      "rust": "selection_is_only_inside_code_spans",
+      "rust_owner": "free",
+      "source_line": 230,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "selection_is_only_inside_code_spans"
+      ]
+    },
+    {
+      "rust": "rebalance_delimiters",
+      "rust_owner": "free",
+      "source_line": 238,
+      "file": "markdownselection/selection.v",
+      "symbols": [
+        "rebalance_delimiters"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 129,
+      "text": "/// Returns the events of the root blocks containing each selection boundary."
+    },
+    {
+      "source_line": 130,
+      "text": "/// The second slice is empty when both boundaries share a block."
+    },
+    {
+      "source_line": 194,
+      "text": "/// Shrinks selection boundaries that fall inside delimiter syntax (`**`,"
+    },
+    {
+      "source_line": 195,
+      "text": "/// etc.) so no delimiter is left half-selected:"
+    },
+    {
+      "source_line": 196,
+      "text": "///"
+    },
+    {
+      "source_line": 197,
+      "text": "/// - an end in `**bold*|*` snaps back to `**bold|**`"
+    },
+    {
+      "source_line": 198,
+      "text": "/// - a start in `*|*bold**` snaps forward to `**|bold**`"
+    },
+    {
+      "source_line": 199,
+      "text": "///"
+    },
+    {
+      "source_line": 200,
+      "text": "/// This repeats until stable, since snapping can land inside a nested span's"
+    },
+    {
+      "source_line": 201,
+      "text": "/// delimiter. Returns `None` if the selection becomes empty."
+    },
+    {
+      "source_line": 238,
+      "text": "/// Re-adds delimiters cut off by the selection so the result is well-formed"
+    },
+    {
+      "source_line": 239,
+      "text": "/// markdown:"
+    },
+    {
+      "source_line": 240,
+      "text": "///"
+    },
+    {
+      "source_line": 241,
+      "text": "/// - selecting `old te` in `**bold text**` yields `**old te**`"
+    },
+    {
+      "source_line": 242,
+      "text": "/// - nested spans are reopened outermost first: selecting `alic` in"
+    },
+    {
+      "source_line": 243,
+      "text": "///   `**bold _italic_**` yields `**_alic_**`"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+module main
+import cursorexcerpt
+fn consume(snapshot cursorexcerpt.Snapshot) { println(snapshot.max_row()) }
+fn main() {
+	snapshot := cursorexcerpt.new_snapshot('one\ntwo'.to_owned(), []cursorexcerpt.SyntaxNode{})
+	consume(snapshot)
+	consume(snapshot) // expected: use of moved value
+}

@@ -1,0 +1,8 @@
+module main
+import cursorexcerpt
+fn main() {
+	snapshot := cursorexcerpt.new_snapshot('one\ntwo'.to_owned(), []cursorexcerpt.SyntaxNode{})
+	assert *snapshot.text_view() == 'one\ntwo'
+	assert cursorexcerpt.compute_cursor_excerpt(&snapshot, 5).cursor_offset == 5
+	assert snapshot.max_row() == 1
+}
