@@ -1,0 +1,8 @@
+module main
+import bitbucketprovider
+fn consume(provider bitbucketprovider.Bitbucket) { assert provider.name().len > 0 }
+fn main() {
+    provider := bitbucketprovider.public_instance()
+    consume(provider)
+    println(provider.name()) // expected: use of moved value: `provider`
+}

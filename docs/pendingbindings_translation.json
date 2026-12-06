@@ -1,0 +1,150 @@
+{
+  "module": "pendingbindings",
+  "rank": 471,
+  "source_path": "crates/which_key/src/pending_bindings.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "37f9cb84462a572ede287dd0339030654092d71f",
+  "production_ranges": [
+    [
+      1,
+      320
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "prepare_pending_bindings",
+      "rust_owner": "free",
+      "source_line": 20,
+      "file": "pendingbindings/bindings.v",
+      "symbols": [
+        "prepare_pending_bindings"
+      ]
+    },
+    {
+      "rust": "group_bindings",
+      "rust_owner": "free",
+      "source_line": 44,
+      "file": "pendingbindings/bindings.v",
+      "symbols": [
+        "group_bindings"
+      ]
+    },
+    {
+      "rust": "binding_row",
+      "rust_owner": "free",
+      "source_line": 106,
+      "file": "pendingbindings/bindings.v",
+      "symbols": [
+        "binding_row"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl PendingBindings",
+      "source_line": 129,
+      "file": "pendingbindings/bindings.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "keybinding",
+      "rust_owner": "impl PendingBindings",
+      "source_line": 147,
+      "file": "pendingbindings/bindings.v",
+      "symbols": [
+        "keybinding"
+      ]
+    },
+    {
+      "rust": "keybinding_width",
+      "rust_owner": "impl PendingBindings",
+      "source_line": 151,
+      "file": "pendingbindings/bindings.v",
+      "symbols": [
+        "keybinding_width"
+      ]
+    },
+    {
+      "rust": "label_width",
+      "rust_owner": "impl PendingBindings",
+      "source_line": 166,
+      "file": "pendingbindings/bindings.v",
+      "symbols": [
+        "label_width"
+      ]
+    },
+    {
+      "rust": "key_cell",
+      "rust_owner": "impl PendingBindings",
+      "source_line": 179,
+      "file": "pendingbindings/bindings.v",
+      "symbols": [
+        "key_cell"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl RenderOnce for PendingBindings",
+      "source_line": 201,
+      "file": "pendingbindings/bindings.v",
+      "symbols": [
+        "render"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 57,
+      "text": "// Candidates come in precedence order, so the first binding for a sequence is the one"
+    },
+    {
+      "source_line": 58,
+      "text": "// dispatch tries first. Dispatch only moves on to the next binding when nothing on the"
+    },
+    {
+      "source_line": 59,
+      "text": "// focus path handles the first action. Like GPUI's shortcut display, the popup treats the"
+    },
+    {
+      "source_line": 60,
+      "text": "// later bindings as shadowed and shows only the first. Bindings for the same sequence"
+    },
+    {
+      "source_line": 61,
+      "text": "// share a first keystroke, so checking the group is enough."
+    },
+    {
+      "source_line": 73,
+      "text": "// A group row would hide what the next keystroke runs, so a binding that completes on it"
+    },
+    {
+      "source_line": 74,
+      "text": "// gets its own row and only the longer bindings collapse. Sorting moves the group row"
+    },
+    {
+      "source_line": 75,
+      "text": "// down with the other groups, away from that row."
+    },
+    {
+      "source_line": 204,
+      "text": "// Measure the actual key components so the fixed header and scrolling rows"
+    },
+    {
+      "source_line": 205,
+      "text": "// share a column width. Labels get their full width first and the key column takes"
+    },
+    {
+      "source_line": 206,
+      "text": "// what's left of the panel, so a long sequence fades out instead of cropping labels."
+    },
+    {
+      "source_line": 221,
+      "text": "// `px_2` on both sides, the `gap_2` between columns, and the panel's 1px borders."
+    },
+    {
+      "source_line": 274,
+      "text": "// Title section"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# GitHub provider translation boundaries
+
+The module translates all 19 production functions in `crates/git_hosting_providers/src/providers/github.rs` at `1ee5d079e0c70319134f3579db345be210b808bb`. It retains GPL-3.0-or-later licensing and every production comment. The Unicode decimal table retains its separate upstream MIT OR Apache-2.0 attribution.
+
+`Url`, Git remote parsing, selection parameters, and HTTP request/response records are typed adapters for sibling modules. URL parsing and joining use V's `net.urllib`; URL snapshots own their strings. The HTTP client is an `Arc` with injectable static send and environment functions. Its default send reports the missing runtime integration. `AvatarTask` preserves lazy execution, consumes its commit/email inputs, clones borrowed provider/owner/repository values, retains the HTTP client, and explicitly releases its consumed Arc on every completion path. Native I/O scheduling belongs to the injected client.
+
+The source-local provider logic remains here: enterprise detection; remote host and owner/repository validation; all permalink, line-fragment and branch encoding rules; first-line pull-request extraction with Unicode `Nd` regex matching followed by ASCII u32 conversion; author-email normalization and bot fallback; request headers/token lookup; client status, UTF-8 and required JSON-field validation; and avatar query rewriting. The normalized email accessor returns an owned snapshot instead of a borrowed string whose loan might not be enforced after return by the current ownership compiler.
+
+Tests cover URL and branch escaping, CRLF and first-line matching, overflow and Unicode captures, CDN/bot paths, token headers, schema/status/UTF-8 failures, nullable authors, lazy request avoidance and retained-client release. Imported fixtures check independent snapshots, moves and consumed task reuse. These adapters do not establish a live GitHub network connection during validation.

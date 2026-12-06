@@ -1,0 +1,12 @@
+module main
+import githubprovider
+fn main() {
+    provider := githubprovider.public_instance()
+    copy := provider.clone()
+    snapshot := provider.base_url()
+    assert copy.name() == provider.name()
+    assert snapshot.text == 'https://github.com/'
+    email := '<a@b>'.to_owned()
+    normalized := githubprovider.normalize_author_email(&email)
+    assert email == '<a@b>' && normalized == 'a@b'
+}

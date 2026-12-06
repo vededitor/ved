@@ -1,0 +1,13 @@
+module main
+import pendingbindings as p
+import sync.arc
+fn release(_ u64) {}
+fn main() {
+ rows := p.group_bindings([p.PendingBinding{remaining_keystrokes:[p.Keystroke{key:'g'},p.Keystroke{key:'h'}],action_name:'first'},p.PendingBinding{remaining_keystrokes:[p.Keystroke{key:'g'},p.Keystroke{key:'j'}],action_name:'second'}])
+ assert rows.len == 1 && rows[0].is_group
+ assert *rows[0].action_name.get() == '+2 keybinds'
+ panel := p.new('panel'.to_owned(),arc.new([]p.Keystroke{}),arc.new(rows),p.scroll_handle(1,release),400,200)
+ mut runtime := p.UnavailableRuntime{}
+ panel.render(mut runtime) or { assert err.msg().contains('unavailable'); return }
+ assert false
+}

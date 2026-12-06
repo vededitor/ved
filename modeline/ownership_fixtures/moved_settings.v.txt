@@ -1,0 +1,8 @@
+module main
+import modeline
+fn consume(value modeline.ModelineSettings) { assert value.has_settings() }
+fn main() {
+	settings := modeline.parse_modeline(&['vim:ft=rust'], &[]string{}) or { panic('settings') }
+	consume(settings)
+	println(settings.has_settings()) // expected: use of moved value:
+}

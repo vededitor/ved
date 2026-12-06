@@ -1,0 +1,206 @@
+{
+  "module": "bitbucketprovider",
+  "rank": 626,
+  "source_path": "crates/git_hosting_providers/src/providers/bitbucket.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "0e1fc8fb9e0f1f04ba03b6ae5ddd9e2b54fd3dee",
+  "production_ranges": [
+    [
+      1,
+      326
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "pull_request_regex",
+      "rust_owner": "free",
+      "source_line": 22,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "pull_request_regex"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Bitbucket",
+      "source_line": 72,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "public_instance",
+      "rust_owner": "impl Bitbucket",
+      "source_line": 79,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "public_instance"
+      ]
+    },
+    {
+      "rust": "from_remote_url",
+      "rust_owner": "impl Bitbucket",
+      "source_line": 83,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "from_remote_url"
+      ]
+    },
+    {
+      "rust": "is_self_hosted",
+      "rust_owner": "impl Bitbucket",
+      "source_line": 102,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.is_self_hosted"
+      ]
+    },
+    {
+      "rust": "fetch_bitbucket_commit_author",
+      "rust_owner": "impl Bitbucket",
+      "source_line": 108,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.fetch_bitbucket_commit_author"
+      ]
+    },
+    {
+      "rust": "name",
+      "rust_owner": "impl GitHostingProvider for Bitbucket",
+      "source_line": 162,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.name"
+      ]
+    },
+    {
+      "rust": "base_url",
+      "rust_owner": "impl GitHostingProvider for Bitbucket",
+      "source_line": 166,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.base_url"
+      ]
+    },
+    {
+      "rust": "supports_avatars",
+      "rust_owner": "impl GitHostingProvider for Bitbucket",
+      "source_line": 170,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.supports_avatars"
+      ]
+    },
+    {
+      "rust": "format_line_number",
+      "rust_owner": "impl GitHostingProvider for Bitbucket",
+      "source_line": 174,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.format_line_number"
+      ]
+    },
+    {
+      "rust": "format_line_numbers",
+      "rust_owner": "impl GitHostingProvider for Bitbucket",
+      "source_line": 181,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.format_line_numbers"
+      ]
+    },
+    {
+      "rust": "parse_remote_url",
+      "rust_owner": "impl GitHostingProvider for Bitbucket",
+      "source_line": 188,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.parse_remote_url"
+      ]
+    },
+    {
+      "rust": "build_commit_permalink",
+      "rust_owner": "impl GitHostingProvider for Bitbucket",
+      "source_line": 213,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.build_commit_permalink"
+      ]
+    },
+    {
+      "rust": "build_permalink",
+      "rust_owner": "impl GitHostingProvider for Bitbucket",
+      "source_line": 231,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.build_permalink"
+      ]
+    },
+    {
+      "rust": "build_create_pull_request_url",
+      "rust_owner": "impl GitHostingProvider for Bitbucket",
+      "source_line": 259,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.build_create_pull_request_url"
+      ]
+    },
+    {
+      "rust": "extract_pull_request",
+      "rust_owner": "impl GitHostingProvider for Bitbucket",
+      "source_line": 286,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.extract_pull_request"
+      ]
+    },
+    {
+      "rust": "commit_author_avatar_url",
+      "rust_owner": "impl GitHostingProvider for Bitbucket",
+      "source_line": 309,
+      "file": "bitbucketprovider/bitbucket.v",
+      "symbols": [
+        "Bitbucket.commit_author_avatar_url"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 24,
+      "text": "// This matches Bitbucket PR reference pattern: (pull request #xxx)"
+    },
+    {
+      "source_line": 89,
+      "text": "// TODO: detecting self hosted instances by checking whether \"bitbucket\" is in the url or not"
+    },
+    {
+      "source_line": 90,
+      "text": "// is not very reliable. See https://github.com/zed-industries/zed/issues/26393 for more"
+    },
+    {
+      "source_line": 91,
+      "text": "// information."
+    },
+    {
+      "source_line": 200,
+      "text": "// Skip the \"scm\" segment if it's not the only segment"
+    },
+    {
+      "source_line": 201,
+      "text": "// https://github.com/gitkraken/vscode-gitlens/blob/a6e3c6fbb255116507eaabaa9940c192ed7bb0e1/src/git/remotes/bitbucket-server.ts#L72-L74"
+    },
+    {
+      "source_line": 287,
+      "text": "// Check first line of commit message for PR references"
+    },
+    {
+      "source_line": 290,
+      "text": "// Try to match against our PR patterns"
+    },
+    {
+      "source_line": 294,
+      "text": "// Construct the PR URL in Bitbucket format"
+    }
+  ]
+}

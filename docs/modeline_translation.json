@@ -1,0 +1,331 @@
+{
+  "module": "modeline",
+  "rank": 495,
+  "source_path": "crates/language/src/modeline.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "4a44b1bc704adc11e82b087be61b2bc52eae745e",
+  "production_ranges": [
+    [
+      1,
+      326
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "has_settings",
+      "rust_owner": "impl ModelineSettings",
+      "source_line": 40,
+      "file": "modeline/modeline.v",
+      "symbols": [
+        "ModelineSettings.has_settings"
+      ]
+    },
+    {
+      "rust": "parse_modeline",
+      "rust_owner": "free",
+      "source_line": 45,
+      "file": "modeline/modeline.v",
+      "symbols": [
+        "parse_modeline"
+      ]
+    },
+    {
+      "rust": "parse_modelines",
+      "rust_owner": "free",
+      "source_line": 66,
+      "file": "modeline/modeline.v",
+      "symbols": [
+        "parse_modelines"
+      ]
+    },
+    {
+      "rust": "parse_emacs_modeline",
+      "rust_owner": "free",
+      "source_line": 81,
+      "file": "modeline/modeline.v",
+      "symbols": [
+        "parse_emacs_modeline"
+      ]
+    },
+    {
+      "rust": "parse_emacs_local_variables",
+      "rust_owner": "free",
+      "source_line": 96,
+      "file": "modeline/modeline.v",
+      "symbols": [
+        "parse_emacs_local_variables"
+      ]
+    },
+    {
+      "rust": "parse_emacs_key_value",
+      "rust_owner": "free",
+      "source_line": 151,
+      "file": "modeline/modeline.v",
+      "symbols": [
+        "parse_emacs_key_value"
+      ]
+    },
+    {
+      "rust": "parse_vim_modelines",
+      "rust_owner": "free",
+      "source_line": 202,
+      "file": "modeline/modeline.v",
+      "symbols": [
+        "parse_vim_modelines"
+      ]
+    },
+    {
+      "rust": "parse_vim_modeline",
+      "rust_owner": "free",
+      "source_line": 224,
+      "file": "modeline/modeline.v",
+      "symbols": [
+        "parse_vim_modeline"
+      ]
+    },
+    {
+      "rust": "parse_vim_settings",
+      "rust_owner": "free",
+      "source_line": 239,
+      "file": "modeline/modeline.v",
+      "symbols": [
+        "parse_vim_settings"
+      ]
+    },
+    {
+      "rust": "split_colon_unescape",
+      "rust_owner": "free",
+      "source_line": 240,
+      "file": "modeline/modeline.v",
+      "symbols": [
+        "split_colon_unescape"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 4,
+      "text": "/// The settings extracted from an emacs/vim modelines."
+    },
+    {
+      "source_line": 5,
+      "text": "///"
+    },
+    {
+      "source_line": 6,
+      "text": "/// The parsing tries to best match the modeline directives and"
+    },
+    {
+      "source_line": 7,
+      "text": "/// variables to Zed, matching LanguageSettings fields."
+    },
+    {
+      "source_line": 8,
+      "text": "/// The mode mapping is done later thanks to the LanguageRegistry."
+    },
+    {
+      "source_line": 9,
+      "text": "///"
+    },
+    {
+      "source_line": 10,
+      "text": "/// It is not exhaustive, but covers the most common settings."
+    },
+    {
+      "source_line": 13,
+      "text": "/// The emacs mode or vim filetype."
+    },
+    {
+      "source_line": 15,
+      "text": "/// How many columns a tab should occupy."
+    },
+    {
+      "source_line": 17,
+      "text": "/// Whether to indent lines using tab characters, as opposed to multiple"
+    },
+    {
+      "source_line": 18,
+      "text": "/// spaces."
+    },
+    {
+      "source_line": 20,
+      "text": "/// The number of bytes that comprise the indentation."
+    },
+    {
+      "source_line": 22,
+      "text": "/// Whether to auto-indent lines."
+    },
+    {
+      "source_line": 24,
+      "text": "/// The column at which to soft-wrap lines."
+    },
+    {
+      "source_line": 26,
+      "text": "/// Whether to ensure a final newline at the end of the file."
+    },
+    {
+      "source_line": 28,
+      "text": "/// Whether to show trailing whitespace on the editor."
+    },
+    {
+      "source_line": 31,
+      "text": "/// Emacs modeline variables that were parsed but not mapped to Zed settings."
+    },
+    {
+      "source_line": 32,
+      "text": "/// Stored as (variable-name, value) pairs."
+    },
+    {
+      "source_line": 34,
+      "text": "/// Vim modeline options that were parsed but not mapped to Zed settings."
+    },
+    {
+      "source_line": 35,
+      "text": "/// Stored as (option-name, value) pairs."
+    },
+    {
+      "source_line": 45,
+      "text": "/// Parse modelines from file content."
+    },
+    {
+      "source_line": 46,
+      "text": "///"
+    },
+    {
+      "source_line": 47,
+      "text": "/// Supports:"
+    },
+    {
+      "source_line": 48,
+      "text": "/// - Emacs modelines: -*- mode: rust; tab-width: 4; indent-tabs-mode: nil; -*- and \"Local Variables\""
+    },
+    {
+      "source_line": 49,
+      "text": "/// - Vim modelines: vim: set ft=rust ts=4 sw=4 et:"
+    },
+    {
+      "source_line": 55,
+      "text": "// Parse Emacs Local Variables in last lines"
+    },
+    {
+      "source_line": 58,
+      "text": "// Also check for vim modelines in last lines if we don't have settings yet"
+    },
+    {
+      "source_line": 69,
+      "text": "// if emacs is set, do not check for vim modelines"
+    },
+    {
+      "source_line": 81,
+      "text": "/// Parse Emacs-style modelines"
+    },
+    {
+      "source_line": 82,
+      "text": "/// Format: -*- mode: rust; tab-width: 4; indent-tabs-mode: nil; -*-"
+    },
+    {
+      "source_line": 83,
+      "text": "/// See Emacs (set-auto-mode)"
+    },
+    {
+      "source_line": 96,
+      "text": "/// Parse Emacs-style Local Variables block"
+    },
+    {
+      "source_line": 97,
+      "text": "///"
+    },
+    {
+      "source_line": 98,
+      "text": "/// Emacs supports a \"Local Variables\" block at the end of files:"
+    },
+    {
+      "source_line": 99,
+      "text": "/// ```text"
+    },
+    {
+      "source_line": 100,
+      "text": "/// /* Local Variables: */"
+    },
+    {
+      "source_line": 101,
+      "text": "/// /* mode: c */"
+    },
+    {
+      "source_line": 102,
+      "text": "/// /* tab-width: 4 */"
+    },
+    {
+      "source_line": 103,
+      "text": "/// /* End: */"
+    },
+    {
+      "source_line": 104,
+      "text": "/// ```"
+    },
+    {
+      "source_line": 105,
+      "text": "///"
+    },
+    {
+      "source_line": 106,
+      "text": "/// Emacs related code is hack-local-variables--find-variables in"
+    },
+    {
+      "source_line": 107,
+      "text": "/// https://cgit.git.savannah.gnu.org/cgit/emacs.git/tree/lisp/files.el#n4346"
+    },
+    {
+      "source_line": 197,
+      "text": "// Handle bare mode specification (e.g., -*- rust -*-)"
+    },
+    {
+      "source_line": 208,
+      "text": "// Vim requires whitespace before the `{vi:|vim:|ex:}` marker. As an exception,"
+    },
+    {
+      "source_line": 209,
+      "text": "// `vi:` and `vim:` may also appear at the start of a line, but `ex:` may not as"
+    },
+    {
+      "source_line": 210,
+      "text": "// Vim ignores a leading `ex:` since it could be short for `example:`."
+    },
+    {
+      "source_line": 213,
+      "text": "// Second form: [text{white}]{vi:|vim:|Vim:|ex:}[white]se[t] {options}:[text]"
+    },
+    {
+      "source_line": 214,
+      "text": "// Allow escaped colons in options: match non-colon chars or backslash followed by any char"
+    },
+    {
+      "source_line": 216,
+      "text": "// First form: [text{white}]{vi:|vim:|ex:}[white]{options}"
+    },
+    {
+      "source_line": 224,
+      "text": "/// Parse Vim-style modelines"
+    },
+    {
+      "source_line": 225,
+      "text": "/// Supports both forms:"
+    },
+    {
+      "source_line": 226,
+      "text": "/// 1. First form: vi:noai:sw=3 ts=6"
+    },
+    {
+      "source_line": 227,
+      "text": "/// 2. Second form: vim: set ft=rust ts=4 sw=4 et:"
+    },
+    {
+      "source_line": 267,
+      "text": "// Each colon part might contain space-separated options"
+    },
+    {
+      "source_line": 316,
+      "text": "// Ignore the \"set\" keyword itself"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+module main
+import bitbucketprovider
+fn main() {
+    provider := bitbucketprovider.public_instance()
+    copy := provider.clone()
+    base := provider.base_url()
+    assert provider.name() == copy.name()
+    assert base.text == 'https://bitbucket.org/'
+    remote := 'git@bitbucket.org:team/repo'.to_owned()
+    parsed := provider.parse_remote_url(&remote) or { panic('remote') }
+    assert remote.len > 0 && parsed.repo == 'repo'
+}

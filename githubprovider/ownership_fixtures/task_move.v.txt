@@ -1,0 +1,12 @@
+module main
+import githubprovider
+fn main() {
+    provider := githubprovider.public_instance()
+    owner := 'o'
+    repo := 'r'
+    client := githubprovider.new_http_client(send)
+    task := provider.commit_author_avatar_url(&owner, &repo, 'abc', 'a@b', client)
+    task.run() or { panic(err) }
+    task.run() or { panic(err) } // expected: use of moved value: `task`
+}
+fn send(_ &githubprovider.HttpRequest) !githubprovider.HttpResponse { return error('unused') }

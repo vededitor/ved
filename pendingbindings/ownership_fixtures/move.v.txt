@@ -1,0 +1,10 @@
+module main
+import pendingbindings as p
+import sync.arc
+fn release(_ u64) {}
+fn main() {
+ panel := p.new('panel'.to_owned(),arc.new([]p.Keystroke{}),arc.new([]p.PendingBindingRow{}),p.scroll_handle(1,release),400,200)
+ mut runtime := p.UnavailableRuntime{}
+ panel.render(mut runtime) or { }
+ println(panel) // expected: use of moved value
+}

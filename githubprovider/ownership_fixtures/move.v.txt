@@ -1,0 +1,8 @@
+module main
+import githubprovider
+fn consume(provider githubprovider.Github) { assert provider.name().len > 0 }
+fn main() {
+    provider := githubprovider.public_instance()
+    consume(provider)
+    println(provider.name()) // expected: use of moved value: `provider`
+}

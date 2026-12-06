@@ -1,0 +1,10 @@
+module main
+import modeline
+fn main() {
+	lines := ['vim:ft=rust:ts=4']
+	settings := modeline.parse_modeline(&lines, &[]string{}) or { panic('settings') }
+	copy := settings.clone()
+	assert lines[0] == 'vim:ft=rust:ts=4'
+	assert settings.mode or { '' } == 'rust'
+	assert copy.tab_size or { 0 } == 4
+}
