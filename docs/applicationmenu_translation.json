@@ -1,0 +1,233 @@
+{
+  "module": "applicationmenu",
+  "rank": 640,
+  "source_path": "crates/title_bar/src/application_menu.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "bde4ff6f2b55cfc6baa0dc4f3ec26ea052fe2115",
+  "production_ranges": [
+    [
+      1,
+      375
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl ApplicationMenu",
+      "source_line": 54,
+      "file": "applicationmenu/menu.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "build_entries",
+      "rust_owner": "impl ApplicationMenu",
+      "source_line": 82,
+      "file": "applicationmenu/menu.v",
+      "symbols": [
+        "build_entries"
+      ]
+    },
+    {
+      "rust": "sanitize_menu_items",
+      "rust_owner": "impl ApplicationMenu",
+      "source_line": 92,
+      "file": "applicationmenu/menu.v",
+      "symbols": [
+        "sanitize_menu_items"
+      ]
+    },
+    {
+      "rust": "build_menu_from_items",
+      "rust_owner": "impl ApplicationMenu",
+      "source_line": 126,
+      "file": "applicationmenu/menu.v",
+      "symbols": [
+        "build_menu_from_items"
+      ]
+    },
+    {
+      "rust": "render_application_menu",
+      "rust_owner": "impl ApplicationMenu",
+      "source_line": 176,
+      "file": "applicationmenu/menu.v",
+      "symbols": [
+        "ApplicationMenu.render_application_menu"
+      ]
+    },
+    {
+      "rust": "render_standard_menu",
+      "rust_owner": "impl ApplicationMenu",
+      "source_line": 206,
+      "file": "applicationmenu/menu.v",
+      "symbols": [
+        "ApplicationMenu.render_standard_menu"
+      ]
+    },
+    {
+      "rust": "open_menu",
+      "rust_owner": "impl ApplicationMenu",
+      "source_line": 253,
+      "file": "applicationmenu/menu.v",
+      "symbols": [
+        "ApplicationMenu.open_menu"
+      ]
+    },
+    {
+      "rust": "navigate_menus_in_direction",
+      "rust_owner": "impl ApplicationMenu",
+      "source_line": 263,
+      "file": "applicationmenu/menu.v",
+      "symbols": [
+        "ApplicationMenu.navigate_menus_in_direction"
+      ]
+    },
+    {
+      "rust": "all_menus_shown",
+      "rust_owner": "impl ApplicationMenu",
+      "source_line": 307,
+      "file": "applicationmenu/menu.v",
+      "symbols": [
+        "ApplicationMenu.all_menus_shown"
+      ]
+    },
+    {
+      "rust": "show_menus",
+      "rust_owner": "free",
+      "source_line": 317,
+      "file": "applicationmenu/menu.v",
+      "symbols": [
+        "show_menus"
+      ]
+    },
+    {
+      "rust": "open_menus_on_hover",
+      "rust_owner": "free",
+      "source_line": 322,
+      "file": "applicationmenu/menu.v",
+      "symbols": [
+        "open_menus_on_hover"
+      ]
+    },
+    {
+      "rust": "render",
+      "rust_owner": "impl Render for ApplicationMenu",
+      "source_line": 327,
+      "file": "applicationmenu/menu.v",
+      "symbols": [
+        "ApplicationMenu.render"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 17,
+      "text": "/// Activates the menu on the right in the client-side application menu."
+    },
+    {
+      "source_line": 18,
+      "text": "///"
+    },
+    {
+      "source_line": 19,
+      "text": "/// Does not apply to platform menu bars (e.g. on macOS)."
+    },
+    {
+      "source_line": 21,
+      "text": "/// Activates the menu on the left in the client-side application menu."
+    },
+    {
+      "source_line": 22,
+      "text": "///"
+    },
+    {
+      "source_line": 23,
+      "text": "/// Does not apply to platform menu bars (e.g. on macOS)."
+    },
+    {
+      "source_line": 28,
+      "text": "/// Opens the named menu in the client-side application menu."
+    },
+    {
+      "source_line": 29,
+      "text": "///"
+    },
+    {
+      "source_line": 30,
+      "text": "/// Does not apply to platform menu bars (e.g. on macOS)."
+    },
+    {
+      "source_line": 105,
+      "text": "// Skip empty submenus"
+    },
+    {
+      "source_line": 118,
+      "text": "// Remove trailing separator"
+    },
+    {
+      "source_line": 132,
+      "text": "// Grab current focus handle so menu can shown items in context with the focused element"
+    },
+    {
+      "source_line": 163,
+      "text": "// A system menu doesn't make sense in this context, so ignore it"
+    },
+    {
+      "source_line": 169,
+      "text": "// A system menu doesn't make sense in this context, so ignore it"
+    },
+    {
+      "source_line": 182,
+      "text": "// Application menu must have same ids as first menu item in standard menu"
+    },
+    {
+      "source_line": 245,
+      "text": "// We need to defer this so that this menu handle can take focus from the previous menu"
+    },
+    {
+      "source_line": 274,
+      "text": "// No menu is open, so there is nothing to switch between. Let the"
+    },
+    {
+      "source_line": 275,
+      "text": "// arrow key continue to the title bar's toolbar navigation so it"
+    },
+    {
+      "source_line": 276,
+      "text": "// can move focus between title bar controls. Without this, the"
+    },
+    {
+      "source_line": 277,
+      "text": "// `left`/`right` bindings in the `ApplicationMenu` context would"
+    },
+    {
+      "source_line": 278,
+      "text": "// silently swallow the key as a no-op."
+    },
+    {
+      "source_line": 302,
+      "text": "// We need to defer this so that this menu handle can take focus from the previous menu"
+    },
+    {
+      "source_line": 311,
+      "text": "// In accessible mode, keep the full menu bar expanded so every menu"
+    },
+    {
+      "source_line": 312,
+      "text": "// is individually reachable and labeled for assistive technology."
+    },
+    {
+      "source_line": 345,
+      "text": "// We need to wait for the next frame to show all menus first,"
+    },
+    {
+      "source_line": 346,
+      "text": "// before we can handle show/hide operations"
+    },
+    {
+      "source_line": 352,
+      "text": "// Since menus are already shown, we can directly handle show/hide operations"
+    }
+  ]
+}

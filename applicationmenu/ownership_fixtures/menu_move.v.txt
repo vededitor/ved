@@ -1,0 +1,9 @@
+module main
+import applicationmenu
+fn release(_ u64) {}
+fn consume(entry applicationmenu.MenuEntry) { assert entry.menu.name == 'owned' }
+fn main() {
+    entry := applicationmenu.MenuEntry{menu:applicationmenu.Menu{name:'owned'.to_owned()},handle:applicationmenu.handle(1,release)}
+    consume(entry)
+    println(entry.menu.name) // expected: use of moved value
+}

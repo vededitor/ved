@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 325230c",
+    "launcher_version": "V 0.5.3 325230c",
+    "revision": "325230cf47b32d3c5f76c079227d0c9e88d5dbc5",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "325230c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d",
+    "ownership_executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch8.py": "74105ea07f048445d7e57304ba5723ebcfab7e42f47fa4e61bd8b1ca083da24d",
+    "scripts/audit_top800_after400_batch8.py": "1d0b2d1051a32888930b39cf6606c04122ce4aa6421f0399d177a189f7300d65",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/applicationmenu_translation.json": "3690b319439ee0e4d56ecc32ad301c8c7e65f77aa7e94847deddc53f076261b0"
+  },
+  "source_audit": {
+    "rank": 640,
+    "module": "applicationmenu",
+    "source_path": "crates/title_bar/src/application_menu.rs",
+    "source_blob": "bde4ff6f2b55cfc6baa0dc4f3ec26ea052fe2115",
+    "production_functions": 12,
+    "production_comment_tokens": 27,
+    "passed": true
+  },
+  "module": {
+    "rank": 640,
+    "module": "applicationmenu",
+    "source_path": "crates/title_bar/src/application_menu.rs",
+    "source_blob": "bde4ff6f2b55cfc6baa0dc4f3ec26ea052fe2115",
+    "production_functions": 12,
+    "production_comment_tokens": 27,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "applicationmenu/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "applicationmenu/ownership_fixtures/menu_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch8/applicationmenu/applicationmenu_menu_move.v:8:13: error: use of moved value: `entry.menu.name`; move occurs because `entry.menu.name` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "applicationmenu/ownership_fixtures/owner_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch8/applicationmenu/applicationmenu_owner_move.v:8:13: error: use of moved value: `owner`; move occurs because `owner` has type `applicationmenu.Handle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "applicationmenu/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "applicationmenu/behavior_test.v": "ca384fc402a50c919b3f5ffe2daa77434d9ed75feaf643048771feb6e1789d4d",
+    "applicationmenu/menu.v": "d2aa48e27ade744e8c7211600ccd49b74bb179dc7fa97b20a26386ffb1d846b7",
+    "applicationmenu/ownership_fixtures/menu_move.v.txt": "41901a764668f2786695d65f4dd0f68aba2c1c481c84914ea839b01d27328c8e",
+    "applicationmenu/ownership_fixtures/owner_move.v.txt": "a657ac3384169a7a166e97cdce2060fcf63b9d9400bb433d81f8b40d04f39653",
+    "applicationmenu/ownership_fixtures/positive.v.txt": "9b0c36b09f0708c65c43d447e50fd47a4b5bf1402818d0ddf52b3140c8c48e3c"
+  }
+}
