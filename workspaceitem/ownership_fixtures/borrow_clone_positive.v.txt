@@ -1,0 +1,15 @@
+module main
+import workspaceitem
+fn payload_type['a](value &'a workspaceitem.Event) u64 { return value.payload().type_id() }
+fn main() {
+	mut owned := workspaceitem.event(workspaceitem.BytePayload{id: 9, bytes: [u8(1), 2]})
+	mut shared := owned.clone()
+	assert payload_type(&owned) == 9
+	owned.drop()
+	assert payload_type(&shared) == 9
+	shared.drop()
+	mut task := workspaceitem.ready_task([]workspaceitem.ItemHandle{})
+	result := task.poll() or { panic(err) }
+	assert !result.pending && result.items.len == 0
+	task.drop()
+}

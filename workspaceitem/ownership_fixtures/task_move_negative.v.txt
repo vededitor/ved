@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import workspaceitem
+fn consume(value workspaceitem.Task) { drop_owned(value) }
+fn main() {
+	mut task := workspaceitem.ready_task([]workspaceitem.ItemHandle{})
+	consume(task)
+	task.poll() or { panic(err) }
+}

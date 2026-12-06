@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import workspaceitem
+fn escaped() &workspaceitem.EventPayload {
+	owned := workspaceitem.event(workspaceitem.BytePayload{id: 9, bytes: [u8(1)]})
+	return owned.payload()
+}
+fn main() { println(escaped().type_id()) }
