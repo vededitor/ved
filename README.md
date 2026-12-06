@@ -53,6 +53,30 @@ See the [report](docs/top400_batch11_validation.md),
 Ports and reviewed corrections were pushed incrementally to `main`, preserving
 concurrent work.
 
+## Twenty more ownership ports beyond rank 400
+
+Batch five completes **20 previously untranslated sources** at ranks
+**745, 749, 750, 752, 753, 755, 758, 761, 762, 764, 768, 769, 771, 772, 775, 776, 778, 784, 797, 798**. Ranks 1–400 were excluded. Exact source maps cover
+**418 production functions or required declarations**, **274 original
+production comment tokens**, and **8,257 production-section Rust lines**.
+
+Unmodified **V 0.5.3 7f191cf** (`7f191cfec4a8ec331110b5d2b7d513b8bd8f893f`) passes all twenty
+production builds with `-ownership -gc none -no-skip-unused`, **160 behavior groups**
+normally and under **ASAN/UBSAN**, **54 exact-line ownership rejections**,
+**20 positive ownership controls**, and a fresh combined twenty-module executable
+normally and sanitized. Actual Arc/Weak owners, explicit borrowed lifetimes,
+owned deferred tasks, and concrete cleanup preserve the reviewed ownership paths.
+Typed adapters document missing native/editor services.
+
+See the [source-by-source report](docs/top800_after400_batch5_validation.md),
+[aggregate receipt](docs/top800_after400_batch5_validation.json),
+[publication proof](docs/top800_after400_batch5_publication.json),
+[completed selection](docs/top800_after400_batch5_selection.json), and
+[combined example](examples/top800_after400_batch5/main.v).
+The report records two Apache-2.0 source modules and eighteen GPL-3.0-or-later
+source modules. Completed ports and review fixes were pushed incrementally
+to `main`, preserving concurrent work.
+
 ## Twenty ownership ports beyond rank 400
 
 This parallel batch completes **20 previously untranslated sources** at ranks
