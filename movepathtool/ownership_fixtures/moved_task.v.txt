@@ -1,0 +1,10 @@
+module main
+import movepathtool
+import sync.arc
+fn main() {
+	tool := arc.new(movepathtool.new(arc.new(movepathtool.Project{})))
+	work := movepathtool.run(tool, movepathtool.failed_input('closed'.to_owned()), movepathtool.EventStream{})
+	mut runtime := movepathtool.UnavailableRuntime{}
+	movepathtool.execute(work, mut runtime) or {}
+	movepathtool.execute(work, mut runtime) or {} // expected: use of moved value
+}

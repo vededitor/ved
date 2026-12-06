@@ -1,0 +1,9 @@
+module main
+import vimhelixsurround
+fn consume(edge vimhelixsurround.SurroundedEdge) { println(edge.skip) }
+fn main() {
+	snapshot := vimhelixsurround.Snapshot{}
+	edge := vimhelixsurround.new_edge(&snapshot, 0, 0)
+	consume(edge)
+	consume(edge) // expected: use of moved value
+}

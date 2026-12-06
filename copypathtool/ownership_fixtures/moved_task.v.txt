@@ -1,0 +1,10 @@
+module main
+import copypathtool
+import sync.arc
+fn main() {
+	tool := arc.new(copypathtool.new(arc.new(copypathtool.Project{})))
+	work := copypathtool.run(tool, copypathtool.failed_input('closed'.to_owned()), copypathtool.EventStream{})
+	mut runtime := copypathtool.UnavailableRuntime{}
+	copypathtool.execute(work, mut runtime) or {}
+	copypathtool.execute(work, mut runtime) or {} // expected: use of moved value
+}

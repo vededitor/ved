@@ -1,0 +1,9 @@
+module main
+import remotetcp
+fn consume(task remotetcp.ProxyTask) {}
+fn main() {
+ command := []string{}
+ task := remotetcp.proxy('localhost:1', 100, &command)
+ consume(task)
+ println(task.finished()) // expected: use of moved value: `task`
+}

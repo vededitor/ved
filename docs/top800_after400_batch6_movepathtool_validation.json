@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/movepathtool_translation.json": "98384e049c232af760168be2bf1762d2b79ea105f1e961e088338b403e4b7562"
+  },
+  "source_audit": {
+    "rank": 522,
+    "module": "movepathtool",
+    "source_path": "crates/agent/src/tools/move_path_tool.rs",
+    "source_blob": "dcd408ca2d8127bea10cad624a8acf2a6638f027",
+    "production_functions": 4,
+    "production_comment_tokens": 30,
+    "passed": true
+  },
+  "module": {
+    "rank": 522,
+    "module": "movepathtool",
+    "source_path": "crates/agent/src/tools/move_path_tool.rs",
+    "source_blob": "dcd408ca2d8127bea10cad624a8acf2a6638f027",
+    "production_functions": 4,
+    "production_comment_tokens": 30,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "movepathtool/tool_test.v",
+        "behavior_groups": 14,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "movepathtool/ownership_fixtures/moved_task.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch6/movepathtool/movepathtool_moved_task.v:9:23: error: use of moved value: `work`; move occurs because `work` has type `movepathtool.RunTask`, which does not implement `Copy`; value moved into function `movepathtool.execute`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "utilmarkdown": {
+        "utilmarkdown/behavior_test.v": "d71e41ba79ba4f344ff1f80a8cc5bf0f69d80a17b63a2ad9bc1b10c4ff569fb8",
+        "utilmarkdown/markdown.v": "832980c4bcfcde9802fed524d2e3e422391ba89804a749e39dde1a9ac7799e99",
+        "utilmarkdown/ownership_fixtures/borrowed_owner_move.v.txt": "8d39cc19759d374fb084662876b92b7e750c048c6fee947be337728622c405fc",
+        "utilmarkdown/ownership_fixtures/moved_markdown.v.txt": "eb1eb8c096ec6f5e70a7d6a84a4e1f30b20a885481d68609317c175e5743da51",
+        "utilmarkdown/ownership_fixtures/positive.v.txt": "641be8fcf03d6c31a2f284caff3cfb05723d0bbc5f8a0da1641f469ade6c43c7",
+        "utilmarkdown/source_comments.v": "a20739424e5a169f103ead5d801d3b28811abc215b6ba9a158226f2ea7a3a14f",
+        "utilmarkdown/unicode.v": "d411680d621eea5329eff005987b81a5198df75781a8631a43336e0d41ec2949"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "movepathtool/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 14
+  },
+  "fingerprints": {
+    "movepathtool/ownership_fixtures/moved_task.v.txt": "9002af946acb9a618a69970e9d86db7cc10f649bd27573b6156247bde214e153",
+    "movepathtool/ownership_fixtures/positive.v.txt": "e8b0deb3b5c4ef8d1992836cd8458fc130c1fa2665e2fcfc2238ddab17080eb5",
+    "movepathtool/source_comments.v": "2312fbc613b58aaeadbe3df3a14345b0917f7275b002580476ee100b5fae6d99",
+    "movepathtool/tool.v": "598849b21dd55edd06a89782587d5924b12a16633fec7ea3a1d7acb85cd4ccdd",
+    "movepathtool/tool_test.v": "c4e8d7941126bea5a6ad3b6d54753c68baa6d8d308a05f0b425eda53439214f3"
+  }
+}

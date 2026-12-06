@@ -1,0 +1,13 @@
+module main
+import vimhelixsurround
+fn main() {
+	mut vim := vimhelixsurround.Vim{}
+	mut host := vimhelixsurround.UnavailableHost{}
+	text := '('
+	vim.helix_surround_add(&text, mut host) or {
+		assert err.msg() == 'native editor snapshot unavailable'
+		assert !vim.recording
+		return
+	}
+	assert false
+}

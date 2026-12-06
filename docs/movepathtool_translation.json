@@ -1,0 +1,174 @@
+{
+  "module": "movepathtool",
+  "rank": 522,
+  "source_path": "crates/agent/src/tools/move_path_tool.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "dcd408ca2d8127bea10cad624a8acf2a6638f027",
+  "production_ranges": [
+    [
+      1,
+      299
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl MovePathTool",
+      "source_line": 60,
+      "file": "movepathtool/tool.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "kind",
+      "rust_owner": "impl AgentTool for MovePathTool",
+      "source_line": 71,
+      "file": "movepathtool/tool.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "rust": "initial_title",
+      "rust_owner": "impl AgentTool for MovePathTool",
+      "source_line": 75,
+      "file": "movepathtool/tool.v",
+      "symbols": [
+        "MovePathTool.initial_title"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl AgentTool for MovePathTool",
+      "source_line": 101,
+      "file": "movepathtool/tool.v",
+      "symbols": [
+        "run",
+        "execute"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 24,
+      "text": "/// Moves or rename a file or directory in the project, and returns confirmation that the move succeeded."
+    },
+    {
+      "source_line": 25,
+      "text": "///"
+    },
+    {
+      "source_line": 26,
+      "text": "/// If the source and destination directories are the same, but the filename is different, this performs a rename. Otherwise, it performs a move."
+    },
+    {
+      "source_line": 27,
+      "text": "///"
+    },
+    {
+      "source_line": 28,
+      "text": "/// This tool should be used when it's desirable to move or rename a file or directory without changing its contents at all."
+    },
+    {
+      "source_line": 29,
+      "text": "/// The only supported paths outside the project are descendants of `~/.agents/skills`, for global agent skills."
+    },
+    {
+      "source_line": 32,
+      "text": "/// The source path of the file or directory to move/rename."
+    },
+    {
+      "source_line": 33,
+      "text": "///"
+    },
+    {
+      "source_line": 34,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 35,
+      "text": "/// If the project has the following files:"
+    },
+    {
+      "source_line": 36,
+      "text": "///"
+    },
+    {
+      "source_line": 37,
+      "text": "/// - directory1/a/something.txt"
+    },
+    {
+      "source_line": 38,
+      "text": "/// - directory2/a/things.txt"
+    },
+    {
+      "source_line": 39,
+      "text": "/// - directory3/a/other.txt"
+    },
+    {
+      "source_line": 40,
+      "text": "///"
+    },
+    {
+      "source_line": 41,
+      "text": "/// You can move the first file by providing a source_path of \"directory1/a/something.txt\""
+    },
+    {
+      "source_line": 42,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 45,
+      "text": "/// The destination path where the file or directory should be moved/renamed to."
+    },
+    {
+      "source_line": 46,
+      "text": "/// If the paths are the same except for the filename, then this will be a rename."
+    },
+    {
+      "source_line": 47,
+      "text": "///"
+    },
+    {
+      "source_line": 48,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 49,
+      "text": "/// To move \"directory1/a/something.txt\" to \"directory2/b/renamed.txt\","
+    },
+    {
+      "source_line": 50,
+      "text": "/// provide a destination_path of \"directory2/b/renamed.txt\""
+    },
+    {
+      "source_line": 51,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 178,
+      "text": "// Symlink escape authorization replaces (rather than supplements)"
+    },
+    {
+      "source_line": 179,
+      "text": "// the normal tool-permission prompt. The symlink prompt already"
+    },
+    {
+      "source_line": 180,
+      "text": "// requires explicit user approval with the canonical target shown,"
+    },
+    {
+      "source_line": 181,
+      "text": "// which is strictly more security-relevant than a generic confirm."
+    },
+    {
+      "source_line": 211,
+      "text": "// A global skill path is resolved again where the operation is"
+    },
+    {
+      "source_line": 212,
+      "text": "// applied, so it's passed as the agent wrote it."
+    }
+  ]
+}

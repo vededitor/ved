@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a5b2a54",
+    "launcher_version": "V 0.5.3 a5b2a54",
+    "revision": "a5b2a54c070d4ff25ba55bb79d3db2d30cd965e0",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a5b2a54",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e",
+    "ownership_executable_sha256": "d994bea478f6e41b20c31edf3c55bc9088d77cdeb9bff27389d22f83e5f9835e"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch6.py": "6d1964b082cbc5d84a6129189900c4a59d87d6d51531cc7ec3f0e6592bffa11d",
+    "scripts/audit_top800_after400_batch6.py": "0f4fce8a3482fb27fc092b653f79627f3de75b059fb2a2bdcc446392d98ddb0f",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/vimreplace_translation.json": "832c16e9e0642c4dcb076f8ab1d5642920663c31c8d44ce8bd0a755ede374c76"
+  },
+  "source_audit": {
+    "rank": 622,
+    "module": "vimreplace",
+    "source_path": "crates/vim/src/replace.rs",
+    "source_blob": "338cf9bfe985654172d690518240879c84e9e2ae",
+    "production_functions": 9,
+    "production_comment_tokens": 7,
+    "passed": true
+  },
+  "module": {
+    "rank": 622,
+    "module": "vimreplace",
+    "source_path": "crates/vim/src/replace.rs",
+    "source_blob": "338cf9bfe985654172d690518240879c84e9e2ae",
+    "production_functions": 9,
+    "production_comment_tokens": 7,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "vimreplace/replace_test.v",
+        "behavior_groups": 11,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "vimreplace/ownership_fixtures/moved_text.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch6/vimreplace/vimreplace_moved_text.v:9:10: error: use of moved value: `text`; move occurs because `text` has type `arc.Arc[string]`, which does not implement `Copy`; value moved into function `vimreplace.Vim.multi_replace`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "vimreplace/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 11
+  },
+  "fingerprints": {
+    "vimreplace/ownership_fixtures/moved_text.v.txt": "c0faec3a232488fc63a51b6eaf7ccbb673177cbafd60f49173f617515e44369b",
+    "vimreplace/ownership_fixtures/positive.v.txt": "b4d0ce254e1cbfe347c170739b3fe62054509734c028f5093cfa753865bb6f1e",
+    "vimreplace/replace.v": "7106db1a4007442b2110e67a88055c2029cd9b34bf3fb7e96c706d903d30c032",
+    "vimreplace/replace_test.v": "720d950f4ea35d064edeb2640e35760e8f2f548f7d9298af70452db1b2067d6d",
+    "vimreplace/source_comments.v": "0da7b295261fe2ec674a905eb0de00a97eee68bb97b68b5f35e246dc32419ea3",
+    "vimreplace/types.v": "18424ec33b5c34381c922c44791b61fd3f1b4f8154637ca29f46fea9d6c74a8d"
+  }
+}

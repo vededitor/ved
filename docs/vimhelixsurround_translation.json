@@ -1,0 +1,223 @@
+{
+  "module": "vimhelixsurround",
+  "rank": 504,
+  "source_path": "crates/vim/src/helix/surround.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "2062a2c1cb4caf6c7cff7cf62561d400e637744e",
+  "production_ranges": [
+    [
+      1,
+      268
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "surrounding_markers_containing_cursor",
+      "rust_owner": "free",
+      "source_line": 12,
+      "file": "vimhelixsurround/types.v",
+      "symbols": [
+        "surrounding_markers_containing_cursor"
+      ]
+    },
+    {
+      "rust": "surrounding_pair_ranges",
+      "rust_owner": "free",
+      "source_line": 30,
+      "file": "vimhelixsurround/types.v",
+      "symbols": [
+        "surrounding_pair_ranges"
+      ]
+    },
+    {
+      "rust": "selection_cursor",
+      "rust_owner": "free",
+      "source_line": 58,
+      "file": "vimhelixsurround/types.v",
+      "symbols": [
+        "selection_cursor"
+      ]
+    },
+    {
+      "rust": "preserved_selection_anchors",
+      "rust_owner": "free",
+      "source_line": 66,
+      "file": "vimhelixsurround/types.v",
+      "symbols": [
+        "preserved_selection_anchors"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl SurroundedEdge",
+      "source_line": 97,
+      "file": "vimhelixsurround/types.v",
+      "symbols": [
+        "new_edge"
+      ]
+    },
+    {
+      "rust": "resolve",
+      "rust_owner": "impl SurroundedEdge",
+      "source_line": 105,
+      "file": "vimhelixsurround/types.v",
+      "symbols": [
+        "SurroundedEdge.resolve"
+      ]
+    },
+    {
+      "rust": "apply_helix_surround_edits",
+      "rust_owner": "free",
+      "source_line": 120,
+      "file": "vimhelixsurround/surround.v",
+      "symbols": [
+        "apply_helix_surround_edits"
+      ]
+    },
+    {
+      "rust": "helix_surround_add",
+      "rust_owner": "impl Vim",
+      "source_line": 156,
+      "file": "vimhelixsurround/surround.v",
+      "symbols": [
+        "Vim.helix_surround_add"
+      ]
+    },
+    {
+      "rust": "helix_surround_replace",
+      "rust_owner": "impl Vim",
+      "source_line": 210,
+      "file": "vimhelixsurround/surround.v",
+      "symbols": [
+        "Vim.helix_surround_replace"
+      ]
+    },
+    {
+      "rust": "helix_surround_delete",
+      "rust_owner": "impl Vim",
+      "source_line": 241,
+      "file": "vimhelixsurround/surround.v",
+      "symbols": [
+        "Vim.helix_surround_delete"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 30,
+      "text": "/// The delimiter ranges of the pair surrounding the cursor: a literal search"
+    },
+    {
+      "source_line": 31,
+      "text": "/// for an explicit pair character, or the tree-sitter based closest pair for"
+    },
+    {
+      "source_line": 32,
+      "text": "/// 'm', matching `mim`/`mam`."
+    },
+    {
+      "source_line": 66,
+      "text": "/// Anchor a pre-edit selection so it survives the surround edits with its"
+    },
+    {
+      "source_line": 67,
+      "text": "/// direction intact, the way Helix maps selections through a transaction."
+    },
+    {
+      "source_line": 85,
+      "text": "/// One end of a selection that `ms` surrounds, resolved after the edit."
+    },
+    {
+      "source_line": 87,
+      "text": "/// Anchors around the pre-edit offset: everything inserted there ends up"
+    },
+    {
+      "source_line": 88,
+      "text": "/// between them."
+    },
+    {
+      "source_line": 91,
+      "text": "/// The length of the text requested at this offset that belongs before"
+    },
+    {
+      "source_line": 92,
+      "text": "/// the edge."
+    },
+    {
+      "source_line": 108,
+      "text": "// The multi buffer does not always grow by the requested amount: the"
+    },
+    {
+      "source_line": 109,
+      "text": "// editor can be read-only, or an excerpt can end at the insertion"
+    },
+    {
+      "source_line": 110,
+      "text": "// point. Only move over text that was actually inserted."
+    },
+    {
+      "source_line": 136,
+      "text": "// The sort is stable, so insertions at the same offset keep the"
+    },
+    {
+      "source_line": 137,
+      "text": "// order they were pushed in."
+    },
+    {
+      "source_line": 156,
+      "text": "/// ms - Add surrounding characters around selection."
+    },
+    {
+      "source_line": 166,
+      "text": "// The length of the text requested so far at each insertion"
+    },
+    {
+      "source_line": 167,
+      "text": "// point. Keyed by the position in the source buffer: offsets on"
+    },
+    {
+      "source_line": 168,
+      "text": "// both sides of an excerpt boundary can map to the same source"
+    },
+    {
+      "source_line": 169,
+      "text": "// position, and the multi buffer coalesces their insertions."
+    },
+    {
+      "source_line": 177,
+      "text": "// Like Helix, the new selection covers the surrounded text"
+    },
+    {
+      "source_line": 178,
+      "text": "// including the added delimiters, so that surrounds compose and"
+    },
+    {
+      "source_line": 179,
+      "text": "// `i`/`a` land outside the pair. When two selections touch, the"
+    },
+    {
+      "source_line": 180,
+      "text": "// closing delimiter of the first and the opening delimiter of the"
+    },
+    {
+      "source_line": 181,
+      "text": "// second are inserted at the same offset, so no anchor can end up"
+    },
+    {
+      "source_line": 182,
+      "text": "// between them. Instead, each edge records how much of the text"
+    },
+    {
+      "source_line": 183,
+      "text": "// requested at its offset was pushed before it."
+    },
+    {
+      "source_line": 210,
+      "text": "/// mr - Replace innermost surrounding pair containing the cursor."
+    },
+    {
+      "source_line": 241,
+      "text": "/// md - Delete innermost surrounding pair containing the cursor."
+    }
+  ]
+}

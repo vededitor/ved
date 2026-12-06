@@ -1,0 +1,170 @@
+{
+  "module": "copypathtool",
+  "rank": 539,
+  "source_path": "crates/agent/src/tools/copy_path_tool.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "8997def926694ae751b91497587554d6e1ced014",
+  "production_ranges": [
+    [
+      1,
+      273
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl CopyPathTool",
+      "source_line": 56,
+      "file": "copypathtool/tool.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "kind",
+      "rust_owner": "impl AgentTool for CopyPathTool",
+      "source_line": 67,
+      "file": "copypathtool/tool.v",
+      "symbols": [
+        "kind"
+      ]
+    },
+    {
+      "rust": "initial_title",
+      "rust_owner": "impl AgentTool for CopyPathTool",
+      "source_line": 71,
+      "file": "copypathtool/tool.v",
+      "symbols": [
+        "CopyPathTool.initial_title"
+      ]
+    },
+    {
+      "rust": "run",
+      "rust_owner": "impl AgentTool for CopyPathTool",
+      "source_line": 85,
+      "file": "copypathtool/tool.v",
+      "symbols": [
+        "run",
+        "execute"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 22,
+      "text": "/// Copies a file or directory in the project, and returns confirmation that the copy succeeded."
+    },
+    {
+      "source_line": 23,
+      "text": "/// Directory contents will be copied recursively."
+    },
+    {
+      "source_line": 24,
+      "text": "///"
+    },
+    {
+      "source_line": 25,
+      "text": "/// This tool should be used when it's desirable to create a copy of a file or directory without modifying the original."
+    },
+    {
+      "source_line": 26,
+      "text": "/// It's much more efficient than doing this by separately reading and then writing the file or directory's contents, so this tool should be preferred over that approach whenever copying is the goal."
+    },
+    {
+      "source_line": 27,
+      "text": "/// The only supported paths outside the project are descendants of `~/.agents/skills`, for global agent skills."
+    },
+    {
+      "source_line": 30,
+      "text": "/// The source path of the file or directory to copy."
+    },
+    {
+      "source_line": 31,
+      "text": "/// If a directory is specified, its contents will be copied recursively."
+    },
+    {
+      "source_line": 32,
+      "text": "///"
+    },
+    {
+      "source_line": 33,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 34,
+      "text": "/// If the project has the following files:"
+    },
+    {
+      "source_line": 35,
+      "text": "///"
+    },
+    {
+      "source_line": 36,
+      "text": "/// - directory1/a/something.txt"
+    },
+    {
+      "source_line": 37,
+      "text": "/// - directory2/a/things.txt"
+    },
+    {
+      "source_line": 38,
+      "text": "/// - directory3/a/other.txt"
+    },
+    {
+      "source_line": 39,
+      "text": "///"
+    },
+    {
+      "source_line": 40,
+      "text": "/// You can copy the first file by providing a source_path of \"directory1/a/something.txt\""
+    },
+    {
+      "source_line": 41,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 43,
+      "text": "/// The destination path where the file or directory should be copied to."
+    },
+    {
+      "source_line": 44,
+      "text": "///"
+    },
+    {
+      "source_line": 45,
+      "text": "/// <example>"
+    },
+    {
+      "source_line": 46,
+      "text": "/// To copy \"directory1/a/something.txt\" to \"directory2/b/copy.txt\", provide a destination_path of \"directory2/b/copy.txt\""
+    },
+    {
+      "source_line": 47,
+      "text": "/// </example>"
+    },
+    {
+      "source_line": 146,
+      "text": "// Symlink escape authorization replaces (rather than supplements)"
+    },
+    {
+      "source_line": 147,
+      "text": "// the normal tool-permission prompt. The symlink prompt already"
+    },
+    {
+      "source_line": 148,
+      "text": "// requires explicit user approval with the canonical target shown,"
+    },
+    {
+      "source_line": 149,
+      "text": "// which is strictly more security-relevant than a generic confirm."
+    },
+    {
+      "source_line": 179,
+      "text": "// A global skill path is resolved again where the operation is"
+    },
+    {
+      "source_line": 180,
+      "text": "// applied, so it's passed as the agent wrote it."
+    }
+  ]
+}

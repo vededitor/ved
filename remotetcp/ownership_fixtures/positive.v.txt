@@ -1,0 +1,8 @@
+module main
+import remotetcp
+fn main() {
+ command := ['adapter'.to_owned()]
+ task := remotetcp.proxy('localhost:1', 100, &command)
+ assert command[0] == 'adapter'
+ assert !task.finished()
+}

@@ -1,0 +1,71 @@
+{
+  "module": "remotetcp",
+  "rank": 689,
+  "source_path": "crates/remote_server/src/tcp.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "56d778e4fe16e257e779cb8cec333273b3053c47",
+  "production_ranges": [
+    [
+      1,
+      179
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "proxy",
+      "rust_owner": "free",
+      "source_line": 15,
+      "file": "remotetcp/proxy.v",
+      "symbols": [
+        "proxy"
+      ]
+    },
+    {
+      "rust": "stdin_closed",
+      "rust_owner": "free",
+      "source_line": 120,
+      "file": "remotetcp/proxy.v",
+      "symbols": [
+        "stdin_closed"
+      ]
+    },
+    {
+      "rust": "input_closed",
+      "rust_owner": "free",
+      "source_line": 134,
+      "file": "remotetcp/proxy.v",
+      "symbols": [
+        "input_closed"
+      ]
+    },
+    {
+      "rust": "forward",
+      "rust_owner": "free",
+      "source_line": 155,
+      "file": "remotetcp/proxy.v",
+      "symbols": [
+        "forward"
+      ]
+    },
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for AdapterProcess",
+      "source_line": 173,
+      "file": "remotetcp/proxy.v",
+      "symbols": [
+        "AdapterProcess.drop"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 34,
+      "text": "// Adapter logs must not be mixed with the DAP messages on stdout."
+    },
+    {
+      "source_line": 87,
+      "text": "// A leading newline separates the status even if adapter logs lack a newline."
+    }
+  ],
+  "ownership": "ProxyTask uniquely owns buffered input, forwarding state and child process. Process Drop cancels native process through retained Arc hooks. Mutable driver borrows exist only while polled. Reaping disables fallback cancellation after kill/wait completion. Borrowed command arrays are explicitly cloned into the future."
+}

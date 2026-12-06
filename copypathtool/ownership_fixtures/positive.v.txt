@@ -1,0 +1,17 @@
+module main
+import copypathtool
+import sync.arc
+fn main() {
+	project := arc.new(copypathtool.Project{id: 1})
+	weak := project.downgrade()
+	tool := arc.new(copypathtool.new(project))
+	work := copypathtool.run(tool, copypathtool.failed_input('closed'.to_owned()), copypathtool.EventStream{})
+	if mut alive := weak.upgrade() { alive.drop() } else { assert false }
+	mut runtime := copypathtool.UnavailableRuntime{}
+	copypathtool.execute(work, mut runtime) or {
+		assert err.msg() == 'closed'
+		assert weak.upgrade() == none
+		return
+	}
+	assert false
+}

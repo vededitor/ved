@@ -1,0 +1,17 @@
+module main
+import movepathtool
+import sync.arc
+fn main() {
+	project := arc.new(movepathtool.Project{id: 1})
+	weak := project.downgrade()
+	tool := arc.new(movepathtool.new(project))
+	work := movepathtool.run(tool, movepathtool.failed_input('closed'.to_owned()), movepathtool.EventStream{})
+	if mut alive := weak.upgrade() { alive.drop() } else { assert false }
+	mut runtime := movepathtool.UnavailableRuntime{}
+	movepathtool.execute(work, mut runtime) or {
+		assert err.msg() == 'closed'
+		assert weak.upgrade() == none
+		return
+	}
+	assert false
+}

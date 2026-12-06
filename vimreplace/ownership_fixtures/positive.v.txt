@@ -1,0 +1,15 @@
+module main
+import vimreplace
+import sync.arc
+fn main() {
+	mut vim := vimreplace.Vim{}
+	mut host := vimreplace.UnavailableHost{}
+	text := arc.new('x'.to_owned())
+	weak := text.downgrade()
+	vim.multi_replace(text, mut host) or {
+		assert err.msg() == 'native editor snapshot unavailable'
+		assert weak.upgrade() == none
+		return
+	}
+	assert false
+}
