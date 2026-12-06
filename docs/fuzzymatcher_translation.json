@@ -1,0 +1,124 @@
+{
+  "module": "fuzzymatcher",
+  "rank": 603,
+  "source_path": "crates/fuzzy/src/matcher.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "44f467f15bed5057f82a7b2690ae0ebf81dd9b5c",
+  "production_ranges": [
+    [
+      1,
+      322
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "has_chars",
+      "rust_owner": "pub trait MatchCandidate",
+      "source_line": 28,
+      "file": "fuzzymatcher/matcher.v",
+      "symbols": [
+        "StringCandidate.has_chars"
+      ]
+    },
+    {
+      "rust": "candidate_chars",
+      "rust_owner": "pub trait MatchCandidate",
+      "source_line": 29,
+      "file": "fuzzymatcher/matcher.v",
+      "symbols": [
+        "StringCandidate.candidate_chars"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<'a> Matcher<'a>",
+      "source_line": 33,
+      "file": "fuzzymatcher/matcher.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "match_candidates",
+      "rust_owner": "impl<'a> Matcher<'a>",
+      "source_line": 54,
+      "file": "fuzzymatcher/matcher.v",
+      "symbols": [
+        "Matcher.match_candidates"
+      ]
+    },
+    {
+      "rust": "find_last_positions",
+      "rust_owner": "impl<'a> Matcher<'a>",
+      "source_line": 116,
+      "file": "fuzzymatcher/matcher.v",
+      "symbols": [
+        "Matcher.find_last_positions"
+      ]
+    },
+    {
+      "rust": "score_match",
+      "rust_owner": "impl<'a> Matcher<'a>",
+      "source_line": 135,
+      "file": "fuzzymatcher/matcher.v",
+      "symbols": [
+        "Matcher.score_match"
+      ]
+    },
+    {
+      "rust": "recursive_score_match",
+      "rust_owner": "impl<'a> Matcher<'a>",
+      "source_line": 185,
+      "file": "fuzzymatcher/matcher.v",
+      "symbols": [
+        "Matcher.recursive_score_match"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 12,
+      "text": "// TODO:"
+    },
+    {
+      "source_line": 13,
+      "text": "// Use `Path` instead of `&str` for paths."
+    },
+    {
+      "source_line": 54,
+      "text": "/// Filter and score fuzzy match candidates. Results are returned unsorted, in the same order as"
+    },
+    {
+      "source_line": 55,
+      "text": "/// the input candidates."
+    },
+    {
+      "source_line": 266,
+      "text": "// Apply a severe penalty if the case doesn't match."
+    },
+    {
+      "source_line": 267,
+      "text": "// This will make the exact matches have higher score than the case-insensitive and the"
+    },
+    {
+      "source_line": 268,
+      "text": "// path insensitive matches."
+    },
+    {
+      "source_line": 275,
+      "text": "// Scale the score based on how deep within the path we found the match."
+    },
+    {
+      "source_line": 283,
+      "text": "// Scores only decrease. If we can't pass the previous best, bail"
+    },
+    {
+      "source_line": 285,
+      "text": "// Ensure that score is non-zero so we use it in the memo table."
+    },
+    {
+      "source_line": 306,
+      "text": "// Optimization: can't score better than 1."
+    }
+  ]
+}

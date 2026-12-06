@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a35accb",
+    "launcher_version": "V 0.5.3 a35accb",
+    "revision": "a35accb759f533730a9bc88cec2f921c88437d80",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a35accb",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd",
+    "ownership_executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch7.py": "bfb61a4a45289108e65641291b03d38991474015c4890a7005e0f1116321d141",
+    "scripts/audit_top800_after400_batch7.py": "737997830e8540353873514124c64c8b6a21d1b22f98e07ff80b0a7b30b886a8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/systemnotifications_translation.json": "3596cfcf7348b88137c3b056cbbd37363ea0e75b2fc97a5f61afc5d524a35746"
+  },
+  "source_audit": {
+    "rank": 736,
+    "module": "systemnotifications",
+    "source_path": "crates/gpui_macos/src/system_notifications.rs",
+    "source_blob": "8c1df527776585f86850c447db43b929f29245ad",
+    "production_functions": 12,
+    "production_comment_tokens": 46,
+    "passed": true
+  },
+  "module": {
+    "rank": 736,
+    "module": "systemnotifications",
+    "source_path": "crates/gpui_macos/src/system_notifications.rs",
+    "source_blob": "8c1df527776585f86850c447db43b929f29245ad",
+    "production_functions": 12,
+    "production_comment_tokens": 46,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "systemnotifications/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "systemnotifications/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch7/systemnotifications/systemnotifications_move.v:7:10: error: use of moved value: `state`; move occurs because `state` has type `systemnotifications.SystemNotificationState`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "systemnotifications/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "systemnotifications/behavior_test.v": "b9a37b7cd1a83209db50668dd6d2eb9357926a3869b0a719fbbd74d92832ec9b",
+    "systemnotifications/notifications.v": "57ca3f39f2f013d2c3a075c3ab6613ced1eb969d235ceafa4bc7fd0b3c3d539f",
+    "systemnotifications/ownership_fixtures/move.v.txt": "63ae3101f4b7a4c9de2a3e8f7cfbc3ff48a307670555bb6639565f942c187435",
+    "systemnotifications/ownership_fixtures/positive.v.txt": "e795728795723e5b76b8e8b087578965622a8dd820f8c8fa2f482b70c48f852f",
+    "systemnotifications/source_comments.v": "cac69a6af06b160ac30165c88134e2f4cb8adbff7d2b982c9abbb9a97c0e3f10"
+  }
+}

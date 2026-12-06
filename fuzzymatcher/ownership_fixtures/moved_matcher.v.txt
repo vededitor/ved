@@ -1,0 +1,9 @@
+module main
+import fuzzymatcher
+fn consume(value fuzzymatcher.Matcher) {}
+fn main() {
+	query := 'abc'
+	matcher := fuzzymatcher.from_query(&query,false,true)
+	consume(matcher)
+	consume(matcher) // expected: use of moved value:
+}

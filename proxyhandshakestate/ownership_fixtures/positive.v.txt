@@ -1,0 +1,16 @@
+module main
+import proxyhandshake
+import proxyhandshakestate
+fn main() {
+	spec := proxyhandshake.ProxySpec{scheme:.socks5}
+	target := proxyhandshakestate.domain('example.com',443)
+	mut handshake := proxyhandshakestate.new(&spec,&target) or {panic(err)}
+	greeting := handshake.advance(&[]u8{}) or {panic(err)}
+	assert greeting.bytes==[u8(5),1,0]
+	connect := handshake.advance(&[u8(5),0]) or {panic(err)}
+	assert connect.kind==.send
+	done := handshake.advance(&[u8(5),0,0,1,0,0,0,0,0,0,9]) or {panic(err)}
+	assert done.kind==.done
+	assert done.bytes==[u8(9)]
+	assert target.host=='example.com'
+}

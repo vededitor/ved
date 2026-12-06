@@ -1,0 +1,10 @@
+module main
+import languageselector as l
+fn release(_ u64) {}
+fn main() {
+ owner := l.resource(1,release)
+ retained := owner.clone()
+ assert owner.id()==1 && retained.id()==1
+ assert l.name()=='language selector'
+ assert l.placeholder_text()=='Select a language…'
+}

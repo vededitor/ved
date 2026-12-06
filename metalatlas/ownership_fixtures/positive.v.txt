@@ -1,0 +1,13 @@
+module main
+import metalatlas
+fn release(_ u64) {}
+fn main() {
+    device := metalatlas.native_handle(1, release)
+    atlas := metalatlas.new(device, true, metalatlas.TextureApi{})
+    retained := atlas.clone()
+    id := metalatlas.TextureId{}
+    assert atlas.metal_texture(id) == none && retained.metal_texture(id) == none
+    bytes := [u8(1), 2, 3, 4]
+    upload := metalatlas.new_upload(.monochrome, metalatlas.Size{width: 2, height: 2}, &bytes) or { panic(err) }
+    assert bytes.len == upload.bytes.len
+}

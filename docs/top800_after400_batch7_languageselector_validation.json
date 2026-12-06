@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a35accb",
+    "launcher_version": "V 0.5.3 a35accb",
+    "revision": "a35accb759f533730a9bc88cec2f921c88437d80",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a35accb",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd",
+    "ownership_executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch7.py": "bfb61a4a45289108e65641291b03d38991474015c4890a7005e0f1116321d141",
+    "scripts/audit_top800_after400_batch7.py": "737997830e8540353873514124c64c8b6a21d1b22f98e07ff80b0a7b30b886a8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/languageselector_translation.json": "2b33c8ab0f36513a6acb9b8ea016facdea111ae367d0e695abfa1d32a8fd7d90"
+  },
+  "source_audit": {
+    "rank": 566,
+    "module": "languageselector",
+    "source_path": "crates/language_selector/src/language_selector.rs",
+    "source_blob": "084a2ce71ebb6e22bf9094a6e031dd96d2c8fea8",
+    "production_functions": 18,
+    "production_comment_tokens": 1,
+    "passed": true
+  },
+  "module": {
+    "rank": 566,
+    "module": "languageselector",
+    "source_path": "crates/language_selector/src/language_selector.rs",
+    "source_blob": "084a2ce71ebb6e22bf9094a6e031dd96d2c8fea8",
+    "production_functions": 18,
+    "production_comment_tokens": 1,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "languageselector/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "languageselector/ownership_fixtures/move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch7/languageselector/languageselector_move.v:8:10: error: use of moved value: `owner`; move occurs because `owner` has type `languageselector.Resource`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "languageselector/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "languageselector/behavior_test.v": "2277c747d6915dfdb02e97c3e177689d3dafd1bd1101de635fe45e816062adcf",
+    "languageselector/ownership_fixtures/move.v.txt": "bc4668046e7558bc2f29348090561d751e5c3b9c57999c6c97e90e79497b4c61",
+    "languageselector/ownership_fixtures/positive.v.txt": "ea55f4fc1c87396bb60494a8e765571c13b35a95c7b549369544d9cb7dc4bdef",
+    "languageselector/selector.v": "81cfd0ec36f8ea584c267b72cad3fa7e8243cee931d538d08be14f66bb7a9f6e",
+    "languageselector/source_comments.v": "d0dc6c1965ba2ffb59cbca580dece71a158a6f85bf5016dae74ee39d0e1e1815"
+  }
+}

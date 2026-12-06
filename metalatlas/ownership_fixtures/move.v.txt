@@ -1,0 +1,9 @@
+module main
+import metalatlas
+fn release(_ u64) {}
+fn main() {
+    device := metalatlas.native_handle(1, release)
+    atlas := metalatlas.new(device, true, metalatlas.TextureApi{})
+    other := metalatlas.new(device, false, metalatlas.TextureApi{}) // expected: use of moved value: `device`
+    assert atlas.metal_texture(metalatlas.TextureId{}) == none && other.metal_texture(metalatlas.TextureId{}) == none
+}

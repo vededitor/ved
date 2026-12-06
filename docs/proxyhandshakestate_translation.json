@@ -1,0 +1,265 @@
+{
+  "module": "proxyhandshakestate",
+  "rank": 509,
+  "source_path": "crates/proxy_handshake/src/handshake.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "233e420d9c90f0860784771625acc78c940bc350",
+  "production_ranges": [
+    [
+      1,
+      345
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl Handshake",
+      "source_line": 59,
+      "file": "proxyhandshakestate/handshake.v",
+      "symbols": [
+        "new_with_parser"
+      ]
+    },
+    {
+      "rust": "advance",
+      "rust_owner": "impl Handshake",
+      "source_line": 120,
+      "file": "proxyhandshakestate/handshake.v",
+      "symbols": [
+        "Handshake.advance"
+      ]
+    },
+    {
+      "rust": "try_parse",
+      "rust_owner": "free",
+      "source_line": 151,
+      "file": "proxyhandshakestate/handshake.v",
+      "symbols": [
+        "try_parse"
+      ]
+    },
+    {
+      "rust": "parse_http_response_head",
+      "rust_owner": "free",
+      "source_line": 217,
+      "file": "proxyhandshakestate/handshake.v",
+      "symbols": [
+        "parse_http_response_head"
+      ]
+    },
+    {
+      "rust": "http_connect_request",
+      "rust_owner": "free",
+      "source_line": 247,
+      "file": "proxyhandshakestate/handshake.v",
+      "symbols": [
+        "http_connect_request"
+      ]
+    },
+    {
+      "rust": "socks5_auth_request",
+      "rust_owner": "free",
+      "source_line": 264,
+      "file": "proxyhandshakestate/handshake.v",
+      "symbols": [
+        "socks5_auth_request"
+      ]
+    },
+    {
+      "rust": "socks5_connect_request",
+      "rust_owner": "free",
+      "source_line": 280,
+      "file": "proxyhandshakestate/handshake.v",
+      "symbols": [
+        "socks5_connect_request"
+      ]
+    },
+    {
+      "rust": "socks4_connect_request",
+      "rust_owner": "free",
+      "source_line": 311,
+      "file": "proxyhandshakestate/handshake.v",
+      "symbols": [
+        "socks4_connect_request"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The sans-IO proxy handshake state machine."
+    },
+    {
+      "source_line": 22,
+      "text": "/// A proxy handshake in progress."
+    },
+    {
+      "source_line": 23,
+      "text": "///"
+    },
+    {
+      "source_line": 24,
+      "text": "/// Sans-IO: the handshake never performs I/O itself. Drive it by calling"
+    },
+    {
+      "source_line": 25,
+      "text": "/// [`advance`](Self::advance) with bytes received from the proxy and acting"
+    },
+    {
+      "source_line": 26,
+      "text": "/// on the returned [`Step`]s until it reports [`Step::Done`]."
+    },
+    {
+      "source_line": 32,
+      "text": "/// What the caller must do next to make progress on the handshake."
+    },
+    {
+      "source_line": 35,
+      "text": "/// Write these bytes to the proxy."
+    },
+    {
+      "source_line": 37,
+      "text": "/// Read more bytes from the proxy and pass them to the next `advance`."
+    },
+    {
+      "source_line": 39,
+      "text": "/// The tunnel is established. `leftover` holds any bytes the proxy sent"
+    },
+    {
+      "source_line": 40,
+      "text": "/// past the end of the handshake; they belong to the tunneled stream and"
+    },
+    {
+      "source_line": 41,
+      "text": "/// must be consumed before reading from the transport again."
+    },
+    {
+      "source_line": 59,
+      "text": "/// Plans the handshake for tunneling to `target` through the proxy"
+    },
+    {
+      "source_line": 60,
+      "text": "/// described by `spec`."
+    },
+    {
+      "source_line": 61,
+      "text": "///"
+    },
+    {
+      "source_line": 62,
+      "text": "/// Passing a [`Target::Domain`] delegates DNS resolution to the proxy"
+    },
+    {
+      "source_line": 63,
+      "text": "/// regardless of scheme (SOCKS4 proxies are sent the 4a extension);"
+    },
+    {
+      "source_line": 64,
+      "text": "/// resolve the host locally and pass a [`Target::Address`] when"
+    },
+    {
+      "source_line": 65,
+      "text": "/// [`ProxySpec::remote_dns`] is false, to follow the proxy URL's intent."
+    },
+    {
+      "source_line": 67,
+      "text": "// The domain is spliced into protocol messages (the CONNECT request"
+    },
+    {
+      "source_line": 68,
+      "text": "// line, NUL-terminated SOCKS4a fields), so control bytes would let a"
+    },
+    {
+      "source_line": 69,
+      "text": "// hostile target string forge protocol structure. No valid host name"
+    },
+    {
+      "source_line": 70,
+      "text": "// contains them; fail closed rather than trusting the caller to have"
+    },
+    {
+      "source_line": 71,
+      "text": "// validated."
+    },
+    {
+      "source_line": 120,
+      "text": "/// Advances the state machine with bytes newly received from the proxy"
+    },
+    {
+      "source_line": 121,
+      "text": "/// (empty on the first call, and whenever there is nothing new to feed)."
+    },
+    {
+      "source_line": 122,
+      "text": "///"
+    },
+    {
+      "source_line": 123,
+      "text": "/// Callers must not feed the same bytes twice: partial input is buffered"
+    },
+    {
+      "source_line": 124,
+      "text": "/// internally until it can be parsed."
+    },
+    {
+      "source_line": 151,
+      "text": "/// Attempts to parse one expected proxy message from the buffered input."
+    },
+    {
+      "source_line": 152,
+      "text": "/// Returns the number of bytes consumed, or `None` when more input is needed."
+    },
+    {
+      "source_line": 172,
+      "text": "// RFC 1929: any non-zero status is failure."
+    },
+    {
+      "source_line": 197,
+      "text": "// The reply's bound address and port only matter for BIND, so"
+    },
+    {
+      "source_line": 198,
+      "text": "// they are consumed and discarded."
+    },
+    {
+      "source_line": 222,
+      "text": "// The cap applies to complete heads too: a driver that reads in"
+    },
+    {
+      "source_line": 223,
+      "text": "// large chunks could otherwise hand a well-formed multi-megabyte"
+    },
+    {
+      "source_line": 224,
+      "text": "// head to a single `advance` and have it accepted."
+    },
+    {
+      "source_line": 250,
+      "text": "// `SocketAddr`'s `Display` brackets IPv6 addresses, matching the"
+    },
+    {
+      "source_line": 251,
+      "text": "// `host:port` form CONNECT requires."
+    },
+    {
+      "source_line": 271,
+      "text": "// RFC 1929 subnegotiation version."
+    },
+    {
+      "source_line": 318,
+      "text": "// The user id field is NUL-terminated on the wire, so an embedded NUL"
+    },
+    {
+      "source_line": 319,
+      "text": "// would truncate it and shift the fields that follow."
+    },
+    {
+      "source_line": 333,
+      "text": "// SOCKS4a: the invalid destination address 0.0.0.1 signals that"
+    },
+    {
+      "source_line": 334,
+      "text": "// a host name follows the user id."
+    }
+  ]
+}

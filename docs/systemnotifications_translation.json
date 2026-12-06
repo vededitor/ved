@@ -1,0 +1,309 @@
+{
+  "module": "systemnotifications",
+  "rank": 736,
+  "source_path": "crates/gpui_macos/src/system_notifications.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "8c1df527776585f86850c447db43b929f29245ad",
+  "production_ranges": [
+    [
+      1,
+      354
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl SystemNotificationState",
+      "source_line": 55,
+      "file": "systemnotifications/notifications.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "send",
+      "rust_owner": "impl SystemNotificationState",
+      "source_line": 65,
+      "file": "systemnotifications/notifications.v",
+      "symbols": [
+        "SystemNotificationState.send"
+      ]
+    },
+    {
+      "rust": "on_response",
+      "rust_owner": "impl SystemNotificationState",
+      "source_line": 89,
+      "file": "systemnotifications/notifications.v",
+      "symbols": [
+        "SystemNotificationState.on_response"
+      ]
+    },
+    {
+      "rust": "initialize",
+      "rust_owner": "impl SystemNotificationState",
+      "source_line": 98,
+      "file": "systemnotifications/notifications.v",
+      "symbols": [
+        "SystemNotificationState.initialize"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl NotificationCenter",
+      "source_line": 173,
+      "file": "systemnotifications/notifications.v",
+      "symbols": [
+        "new_center"
+      ]
+    },
+    {
+      "rust": "request_authorization",
+      "rust_owner": "impl NotificationCenter",
+      "source_line": 181,
+      "file": "systemnotifications/notifications.v",
+      "symbols": [
+        "NotificationCenter.request_authorization"
+      ]
+    },
+    {
+      "rust": "show",
+      "rust_owner": "impl NotificationCenter",
+      "source_line": 205,
+      "file": "systemnotifications/notifications.v",
+      "symbols": [
+        "NotificationCenter.show"
+      ]
+    },
+    {
+      "rust": "register_category",
+      "rust_owner": "impl NotificationCenter",
+      "source_line": 238,
+      "file": "systemnotifications/notifications.v",
+      "symbols": [
+        "NotificationCenter.register_category"
+      ]
+    },
+    {
+      "rust": "dismiss",
+      "rust_owner": "impl NotificationCenter",
+      "source_line": 277,
+      "file": "systemnotifications/notifications.v",
+      "symbols": [
+        "NotificationCenter.dismiss"
+      ]
+    },
+    {
+      "rust": "did_receive_notification_response",
+      "rust_owner": "free",
+      "source_line": 304,
+      "file": "systemnotifications/notifications.v",
+      "symbols": [
+        "ResponseDelegate.did_receive_notification_response"
+      ]
+    },
+    {
+      "rust": "will_present_notification",
+      "rust_owner": "free",
+      "source_line": 334,
+      "file": "systemnotifications/notifications.v",
+      "symbols": [
+        "will_present_notification"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl NotificationResponseDelegate",
+      "source_line": 348,
+      "file": "systemnotifications/notifications.v",
+      "symbols": [
+        "new_response_delegate"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! System notifications through the `UNUserNotificationCenter` API."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! Everything here runs lazily: nothing touches the notification center (and"
+    },
+    {
+      "source_line": 4,
+      "text": "//! so nothing can trigger the authorization prompt or the framework's"
+    },
+    {
+      "source_line": 5,
+      "text": "//! not-in-a-bundle abort) until the application posts a notification or"
+    },
+    {
+      "source_line": 6,
+      "text": "//! registers a response callback."
+    },
+    {
+      "source_line": 7,
+      "text": "//!"
+    },
+    {
+      "source_line": 8,
+      "text": "//! Notification-center calls can synchronously wait for the macOS service."
+    },
+    {
+      "source_line": 9,
+      "text": "//! A single worker owns the center so those waits never block the UI, while"
+    },
+    {
+      "source_line": 10,
+      "text": "//! preserving the order of posting and dismissing notifications."
+    },
+    {
+      "source_line": 48,
+      "text": "/// The center's `delegate` property is weak; keeping the delegate retained"
+    },
+    {
+      "source_line": 49,
+      "text": "/// here keeps response handling alive for the app's lifetime."
+    },
+    {
+      "source_line": 104,
+      "text": "// UserNotifications aborts outside an app bundle. Checking the bundle"
+    },
+    {
+      "source_line": 105,
+      "text": "// does not contact the notification service."
+    },
+    {
+      "source_line": 112,
+      "text": "// Install the delegate before returning so a response delivered right"
+    },
+    {
+      "source_line": 113,
+      "text": "// after registration (e.g. the click that launched the app) has"
+    },
+    {
+      "source_line": 114,
+      "text": "// somewhere to go. Setting the delegate doesn't wait on the"
+    },
+    {
+      "source_line": 115,
+      "text": "// notification service, unlike the calls handled by the worker."
+    },
+    {
+      "source_line": 134,
+      "text": "// The caller may stop waiting without cancelling the operation."
+    },
+    {
+      "source_line": 144,
+      "text": "// Responses arrive from the delegate on an arbitrary thread; this task"
+    },
+    {
+      "source_line": 145,
+      "text": "// hands them to the registered callback on the main thread."
+    },
+    {
+      "source_line": 149,
+      "text": "// Take the callback out for the call: it may re-enter the"
+    },
+    {
+      "source_line": 150,
+      "text": "// platform (e.g. to dismiss the notification it was told"
+    },
+    {
+      "source_line": 151,
+      "text": "// about) or replace itself."
+    },
+    {
+      "source_line": 164,
+      "text": "/// The union of every action set registered so far. Categories are shared"
+    },
+    {
+      "source_line": 165,
+      "text": "/// by notifications with identical actions because macOS replaces the"
+    },
+    {
+      "source_line": 166,
+      "text": "/// entire registered set whenever a category is added."
+    },
+    {
+      "source_line": 187,
+      "text": "// SAFETY: when non-null, `error` is a valid `NSError` for the"
+    },
+    {
+      "source_line": 188,
+      "text": "// duration of the callback."
+    },
+    {
+      "source_line": 216,
+      "text": "// A nil trigger delivers immediately. Reusing the tag as the request"
+    },
+    {
+      "source_line": 217,
+      "text": "// identifier makes a newer notification for the same tag replace the"
+    },
+    {
+      "source_line": 218,
+      "text": "// older one."
+    },
+    {
+      "source_line": 225,
+      "text": "// SAFETY: when non-null, `error` is a valid `NSError` for the"
+    },
+    {
+      "source_line": 226,
+      "text": "// duration of the callback."
+    },
+    {
+      "source_line": 291,
+      "text": "// SAFETY: `NSObject` has no subclassing requirements and"
+    },
+    {
+      "source_line": 292,
+      "text": "// `NotificationResponseDelegate` does not implement `Drop`."
+    },
+    {
+      "source_line": 300,
+      "text": "// Called when the user activates a delivered notification, possibly on"
+    },
+    {
+      "source_line": 301,
+      "text": "// a non-main thread; the channel hop hands the response to the"
+    },
+    {
+      "source_line": 302,
+      "text": "// foreground task holding the receiver."
+    },
+    {
+      "source_line": 312,
+      "text": "// The other well-known identifier, `UNNotificationDismissActionIdentifier`,"
+    },
+    {
+      "source_line": 313,
+      "text": "// is only delivered for categories opting into dismiss callbacks,"
+    },
+    {
+      "source_line": 314,
+      "text": "// which we never request."
+    },
+    {
+      "source_line": 330,
+      "text": "// Without this, macOS suppresses banners while the app is frontmost."
+    },
+    {
+      "source_line": 331,
+      "text": "// Posting is the application's decision; whether the app is focused is"
+    },
+    {
+      "source_line": 332,
+      "text": "// its criterion to apply, not the platform's."
+    },
+    {
+      "source_line": 350,
+      "text": "// SAFETY: `NSObject`'s `init` is its designated initializer."
+    }
+  ]
+}

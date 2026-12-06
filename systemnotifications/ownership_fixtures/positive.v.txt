@@ -1,0 +1,14 @@
+module main
+import systemnotifications as s
+fn release(_ u64) {}
+fn respond(_ u64,_ &s.CallbackHandle,_ s.Response) {}
+fn present(options s.PresentationOptions) { assert options.banner && options.list }
+fn main() {
+ state := s.new()
+ moved := state
+ callback := s.response_callback(0,release,respond)
+ moved_callback := callback
+ assert moved_callback.str().len > 0
+ assert moved.str().len > 0
+ s.will_present_notification(present)
+}

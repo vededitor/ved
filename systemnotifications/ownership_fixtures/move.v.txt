@@ -1,0 +1,8 @@
+module main
+import systemnotifications as s
+fn consume(state s.SystemNotificationState) { mut owner := state; owner.drop() }
+fn main() {
+ state := s.new()
+ consume(state)
+ println(state) // expected: use of moved value
+}

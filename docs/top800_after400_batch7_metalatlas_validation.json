@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a35accb",
+    "launcher_version": "V 0.5.3 a35accb",
+    "revision": "a35accb759f533730a9bc88cec2f921c88437d80",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a35accb",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd",
+    "ownership_executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch7.py": "bfb61a4a45289108e65641291b03d38991474015c4890a7005e0f1116321d141",
+    "scripts/audit_top800_after400_batch7.py": "737997830e8540353873514124c64c8b6a21d1b22f98e07ff80b0a7b30b886a8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/metalatlas_translation.json": "9d8ef07ea74fc66f1cc793bb4fa9f8f0926154b93bbd8c512f1cae1349a72915"
+  },
+  "source_audit": {
+    "rank": 646,
+    "module": "metalatlas",
+    "source_path": "crates/gpui_apple/src/metal_atlas.rs",
+    "source_blob": "8bb14d607951c63fd3a67d9994366d59d1b33f44",
+    "production_functions": 16,
+    "production_comment_tokens": 10,
+    "passed": true
+  },
+  "module": {
+    "rank": 646,
+    "module": "metalatlas",
+    "source_path": "crates/gpui_apple/src/metal_atlas.rs",
+    "source_blob": "8bb14d607951c63fd3a67d9994366d59d1b33f44",
+    "production_functions": 16,
+    "production_comment_tokens": 10,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "metalatlas/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "metalatlas/ownership_fixtures/move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch7/metalatlas/metalatlas_move.v:7:29: error: use of moved value: `device`; move occurs because `device` has type `metalatlas.NativeHandle`, which does not implement `Copy`; value moved into function `metalatlas.new`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "metalatlas/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "metalatlas/atlas.v": "a788e3befd40caca5d375321ab60f72ac831435d13fe60227af9c810f21566aa",
+    "metalatlas/behavior_test.v": "40955626081bbff6de5d22a41ccb7ede41f72a5337bfe3f3ba91a95c9859eb83",
+    "metalatlas/ownership_fixtures/move.v.txt": "5f46b45969f18c0a454e736bec29fcab21f8a90a881263a874ce9f122ab1359d",
+    "metalatlas/ownership_fixtures/positive.v.txt": "f609fc3bc2de60fdd331af04dcb36e1b799dd50fbc10e4ed5525def26cd8707d",
+    "metalatlas/source_comments.v": "76b13e720e8eda42e59230b8773dbd7da48f721057935bfe057b4e53fb4e58c5"
+  }
+}

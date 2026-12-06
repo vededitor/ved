@@ -1,0 +1,16 @@
+module main
+import fuzzymatcher
+import sync.arc
+struct Found { score f64; positions []int }
+fn build_result(_ &fuzzymatcher.StringCandidate,score f64,positions &[]int) Found { return Found{score,positions.clone()} }
+fn main() {
+	query := 'ab'
+	mut matcher := fuzzymatcher.from_query(&query,false,true)
+	candidates := [fuzzymatcher.string_candidate(1,'abc')]
+	flag := arc.new_atomic(false)
+	mut results := []Found{}
+	matcher.match_candidates[fuzzymatcher.StringCandidate,Found](&[]rune{},&[]rune{},&candidates,mut results,&flag,build_result)
+	assert results[0].positions==[0,1]
+	assert candidates[0].text=='abc'
+	assert query=='ab'
+}

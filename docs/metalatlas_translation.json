@@ -1,0 +1,201 @@
+{
+  "module": "metalatlas",
+  "rank": 646,
+  "source_path": "crates/gpui_apple/src/metal_atlas.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "8bb14d607951c63fd3a67d9994366d59d1b33f44",
+  "production_ranges": [
+    [
+      1,
+      339
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl MetalAtlas",
+      "source_line": 18,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "metal_texture",
+      "rust_owner": "impl MetalAtlas",
+      "source_line": 30,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "MetalAtlas.metal_texture"
+      ]
+    },
+    {
+      "rust": "get_or_insert_with",
+      "rust_owner": "impl PlatformAtlas for MetalAtlas",
+      "source_line": 50,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "MetalAtlas.get_or_insert_with"
+      ]
+    },
+    {
+      "rust": "remove",
+      "rust_owner": "impl PlatformAtlas for MetalAtlas",
+      "source_line": 58,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "MetalAtlas.remove"
+      ]
+    },
+    {
+      "rust": "insert",
+      "rust_owner": "impl AtlasBackend for MetalAtlasTextures",
+      "source_line": 64,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "MetalAtlasTextures.insert"
+      ]
+    },
+    {
+      "rust": "remove",
+      "rust_owner": "impl AtlasBackend for MetalAtlasTextures",
+      "source_line": 79,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "MetalAtlasTextures.remove"
+      ]
+    },
+    {
+      "rust": "allocate",
+      "rust_owner": "impl MetalAtlasTextures",
+      "source_line": 109,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "MetalAtlasTextures.allocate"
+      ]
+    },
+    {
+      "rust": "push_texture",
+      "rust_owner": "impl MetalAtlasTextures",
+      "source_line": 134,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "MetalAtlasTextures.push_texture"
+      ]
+    },
+    {
+      "rust": "texture",
+      "rust_owner": "impl MetalAtlasTextures",
+      "source_line": 207,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "MetalAtlasTextures.texture"
+      ]
+    },
+    {
+      "rust": "allocate",
+      "rust_owner": "impl MetalAtlasTexture",
+      "source_line": 225,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "MetalAtlasTexture.allocate"
+      ]
+    },
+    {
+      "rust": "upload",
+      "rust_owner": "impl MetalAtlasTexture",
+      "source_line": 240,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "MetalAtlasTexture.upload"
+      ]
+    },
+    {
+      "rust": "decrement_ref_count",
+      "rust_owner": "impl MetalAtlasTexture",
+      "source_line": 282,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "MetalAtlasTexture.decrement_ref_count"
+      ]
+    },
+    {
+      "rust": "is_unreferenced",
+      "rust_owner": "impl MetalAtlasTexture",
+      "source_line": 286,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "MetalAtlasTexture.is_unreferenced"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl<'a> AtlasUpload<'a>",
+      "source_line": 299,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "new_upload"
+      ]
+    },
+    {
+      "rust": "size_to_etagere",
+      "rust_owner": "free",
+      "source_line": 329,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "size_to_etagere"
+      ]
+    },
+    {
+      "rust": "point_from_etagere",
+      "rust_owner": "free",
+      "source_line": 333,
+      "file": "metalatlas/atlas.v",
+      "symbols": [
+        "point_from_etagere"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 30,
+      "text": "/// Returns the GPU texture backing `id`, or `None` once every tile in it"
+    },
+    {
+      "source_line": 31,
+      "text": "/// has been removed. A scene can still reference such a texture when a"
+    },
+    {
+      "source_line": 32,
+      "text": "/// cached view replays a paint from before the image was dropped, so"
+    },
+    {
+      "source_line": 33,
+      "text": "/// callers must skip those sprites rather than assume the texture exists."
+    },
+    {
+      "source_line": 143,
+      "text": "// Max texture size on all modern Apple GPUs. Anything bigger than that crashes in validateWithDevice."
+    },
+    {
+      "source_line": 150,
+      "text": "// SAFETY: Both dimensions are clamped to the existing 1024..=16384 atlas size limits."
+    },
+    {
+      "source_line": 170,
+      "text": "// Shared memory mode can be used only on Apple GPU families"
+    },
+    {
+      "source_line": 171,
+      "text": "// https://developer.apple.com/documentation/metal/mtlresourceoptions/storagemodeshared"
+    },
+    {
+      "source_line": 268,
+      "text": "// SAFETY: Validated bytes cover every row of the checked region in this CPU-accessible texture."
+    },
+    {
+      "source_line": 269,
+      "text": "// The borrowed bytes remain live for the copy; GPU ordering is a separate caller requirement."
+    }
+  ]
+}

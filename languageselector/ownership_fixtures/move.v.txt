@@ -1,0 +1,9 @@
+module main
+import languageselector as l
+fn release(_ u64) {}
+fn main() {
+ owner := l.resource(1,release)
+ moved := owner
+ assert moved.id()==1
+ println(owner) // expected: use of moved value
+}

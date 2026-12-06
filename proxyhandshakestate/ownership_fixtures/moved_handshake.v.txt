@@ -1,0 +1,11 @@
+module main
+import proxyhandshake
+import proxyhandshakestate
+fn consume(value proxyhandshakestate.Handshake) {}
+fn main() {
+	spec := proxyhandshake.ProxySpec{scheme:.socks5}
+	target := proxyhandshakestate.domain('example.com',443)
+	handshake := proxyhandshakestate.new(&spec,&target) or {panic(err)}
+	consume(handshake)
+	consume(handshake) // expected: use of moved value:
+}
