@@ -1,0 +1,8 @@
+module main
+import utilmarkdown
+fn consume(value utilmarkdown.MarkdownString) { assert value.str() == 'owned' }
+fn main() {
+	value := utilmarkdown.MarkdownString{text: 'owned'.to_owned()}
+	consume(value)
+	println(value.str()) // expected: use of moved value
+}

@@ -1,0 +1,9 @@
+module main
+import excerptranges
+fn main() {
+	text := 'aaa\nbbb'.to_owned()
+	ranges := [excerptranges.ByteRange{start: 0, end: 7}]
+	moved := ranges
+	_ = excerptranges.compute_legacy_excerpt_ranges(&text, 0, &ranges) // expected: use of moved value
+	println(moved.len)
+}

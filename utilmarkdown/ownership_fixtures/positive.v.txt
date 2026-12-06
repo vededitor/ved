@@ -1,0 +1,12 @@
+module main
+import utilmarkdown
+fn consume(value utilmarkdown.MarkdownString) string { return value.str() }
+fn main() {
+	text := '<value>'.to_owned()
+	borrowed := utilmarkdown.new_escaped(&text)
+	assert borrowed.str() == '&lt;value&gt;'
+	assert text == '<value>'
+	value := utilmarkdown.MarkdownString{text: 'owned'.to_owned()}
+	assert consume(value.clone()) == 'owned'
+	assert consume(value) == 'owned'
+}

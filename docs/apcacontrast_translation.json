@@ -1,0 +1,286 @@
+{
+  "module": "apcacontrast",
+  "rank": 786,
+  "source_path": "crates/ui/src/utils/apca_contrast.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "341b44670d867072ef7f7ac10fba098128cdc8af",
+  "production_ranges": [
+    [
+      1,
+      292
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for APCAConstants",
+      "source_line": 33,
+      "file": "apcacontrast/apca.v",
+      "symbols": [
+        "default_constants"
+      ]
+    },
+    {
+      "rust": "apca_contrast",
+      "rust_owner": "free",
+      "source_line": 55,
+      "file": "apcacontrast/apca.v",
+      "symbols": [
+        "apca_contrast"
+      ]
+    },
+    {
+      "rust": "srgb_to_y",
+      "rust_owner": "free",
+      "source_line": 130,
+      "file": "apcacontrast/apca.v",
+      "symbols": [
+        "srgb_to_y"
+      ]
+    },
+    {
+      "rust": "ensure_minimum_contrast",
+      "rust_owner": "free",
+      "source_line": 142,
+      "file": "apcacontrast/apca.v",
+      "symbols": [
+        "ensure_minimum_contrast"
+      ]
+    },
+    {
+      "rust": "adjust_lightness_for_contrast",
+      "rust_owner": "free",
+      "source_line": 204,
+      "file": "apcacontrast/apca.v",
+      "symbols": [
+        "adjust_lightness_for_contrast"
+      ]
+    },
+    {
+      "rust": "adjust_lightness_and_saturation_for_contrast",
+      "rust_owner": "free",
+      "source_line": 259,
+      "file": "apcacontrast/apca.v",
+      "symbols": [
+        "adjust_lightness_and_saturation_for_contrast"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 3,
+      "text": "/// APCA (Accessible Perceptual Contrast Algorithm) constants"
+    },
+    {
+      "source_line": 4,
+      "text": "/// Based on APCA 0.0.98G-4g W3 compatible constants"
+    },
+    {
+      "source_line": 5,
+      "text": "/// https://github.com/Myndex/apca-w3"
+    },
+    {
+      "source_line": 7,
+      "text": "// Main TRC exponent for monitor perception"
+    },
+    {
+      "source_line": 10,
+      "text": "// sRGB coefficients"
+    },
+    {
+      "source_line": 15,
+      "text": "// G-4g constants for use with 2.4 exponent"
+    },
+    {
+      "source_line": 21,
+      "text": "// G-4g Clamps and Scalers"
+    },
+    {
+      "source_line": 55,
+      "text": "/// Calculates the perceptual lightness contrast using APCA."
+    },
+    {
+      "source_line": 56,
+      "text": "/// Returns a value between approximately -108 and 106."
+    },
+    {
+      "source_line": 57,
+      "text": "/// Negative values indicate light text on dark background."
+    },
+    {
+      "source_line": 58,
+      "text": "/// Positive values indicate dark text on light background."
+    },
+    {
+      "source_line": 59,
+      "text": "///"
+    },
+    {
+      "source_line": 60,
+      "text": "/// The APCA algorithm is more perceptually accurate than WCAG 2.x,"
+    },
+    {
+      "source_line": 61,
+      "text": "/// especially for dark mode interfaces. Key improvements include:"
+    },
+    {
+      "source_line": 62,
+      "text": "/// - Better accuracy for dark backgrounds"
+    },
+    {
+      "source_line": 63,
+      "text": "/// - Polarity-aware (direction matters)"
+    },
+    {
+      "source_line": 64,
+      "text": "/// - Perceptually uniform across the range"
+    },
+    {
+      "source_line": 65,
+      "text": "///"
+    },
+    {
+      "source_line": 66,
+      "text": "/// Common APCA Lc thresholds per ARC Bronze Simple Mode:"
+    },
+    {
+      "source_line": 67,
+      "text": "/// https://readtech.org/ARC/tests/bronze-simple-mode/"
+    },
+    {
+      "source_line": 68,
+      "text": "/// - Lc 45: Minimum for large fluent text (36px+)"
+    },
+    {
+      "source_line": 69,
+      "text": "/// - Lc 60: Minimum for other content text"
+    },
+    {
+      "source_line": 70,
+      "text": "/// - Lc 75: Minimum for body text"
+    },
+    {
+      "source_line": 71,
+      "text": "/// - Lc 90: Preferred for body text"
+    },
+    {
+      "source_line": 72,
+      "text": "///"
+    },
+    {
+      "source_line": 73,
+      "text": "/// Most terminal themes use colors with APCA values of 40-70."
+    },
+    {
+      "source_line": 74,
+      "text": "///"
+    },
+    {
+      "source_line": 75,
+      "text": "/// https://github.com/Myndex/apca-w3"
+    },
+    {
+      "source_line": 82,
+      "text": "// Apply soft clamp to near-black colors"
+    },
+    {
+      "source_line": 95,
+      "text": "// Return 0 for extremely low delta Y"
+    },
+    {
+      "source_line": 104,
+      "text": "// Normal polarity: dark text on light background"
+    },
+    {
+      "source_line": 108,
+      "text": "// Low contrast smooth rollout to prevent polarity reversal"
+    },
+    {
+      "source_line": 115,
+      "text": "// Reverse polarity: light text on dark background"
+    },
+    {
+      "source_line": 126,
+      "text": "// Return Lc (lightness contrast) scaled to percentage"
+    },
+    {
+      "source_line": 130,
+      "text": "/// Converts sRGB color to Y (luminance) for APCA calculation"
+    },
+    {
+      "source_line": 134,
+      "text": "// Linearize and apply coefficients"
+    },
+    {
+      "source_line": 142,
+      "text": "/// Adjusts the foreground color to meet the minimum APCA contrast against the background."
+    },
+    {
+      "source_line": 143,
+      "text": "/// The minimum_apca_contrast should be an absolute value (e.g., 75 for Lc 75)."
+    },
+    {
+      "source_line": 144,
+      "text": "///"
+    },
+    {
+      "source_line": 145,
+      "text": "/// This implementation gradually adjusts the lightness while preserving the hue and"
+    },
+    {
+      "source_line": 146,
+      "text": "/// saturation as much as possible, only falling back to black/white when necessary."
+    },
+    {
+      "source_line": 162,
+      "text": "// First, try to adjust lightness while preserving hue and saturation"
+    },
+    {
+      "source_line": 170,
+      "text": "// If that's not enough, gradually reduce saturation while adjusting lightness"
+    },
+    {
+      "source_line": 179,
+      "text": "// Last resort: use black or white"
+    },
+    {
+      "source_line": 204,
+      "text": "/// Adjusts only the lightness to meet the minimum contrast, preserving hue and saturation"
+    },
+    {
+      "source_line": 210,
+      "text": "// Determine if we need to go lighter or darker"
+    },
+    {
+      "source_line": 214,
+      "text": "// Binary search for the optimal lightness"
+    },
+    {
+      "source_line": 232,
+      "text": "// Try to get closer to the minimum"
+    },
+    {
+      "source_line": 244,
+      "text": "// If we're close enough to the target, stop"
+    },
+    {
+      "source_line": 259,
+      "text": "/// Adjusts both lightness and saturation to meet the minimum contrast"
+    },
+    {
+      "source_line": 265,
+      "text": "// Try different saturation levels"
+    },
+    {
+      "source_line": 284,
+      "text": "// If we get here, even grayscale didn't work, so return the grayscale attempt"
+    }
+  ],
+  "ownership": {
+    "copy": "Hsla/Rgba use Copy as in GPUI",
+    "owned": "Private ApcaConstants uses Owned to retain Rust non-Copy scalar ownership",
+    "borrows": "srgb_to_y takes &ApcaConstants"
+  },
+  "adapter_documentation": "docs/apcacontrast_adapters.md",
+  "status": "completed"
+}

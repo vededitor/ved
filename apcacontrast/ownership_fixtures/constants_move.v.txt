@@ -1,0 +1,10 @@
+// fixture-context: module
+module apcacontrast
+fn consume_constants(value ApcaConstants) f32 {
+	return value.main_trc
+}
+fn check_constants_move() {
+	constants := default_constants()
+	_ = consume_constants(constants)
+	_ = srgb_to_y(Hsla{}, &constants) // expected: use of moved value
+}

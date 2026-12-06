@@ -1,0 +1,9 @@
+module main
+import utilmarkdown
+fn consume(value utilmarkdown.MarkdownString) { assert value.str() == 'owned' }
+fn main() {
+ value := utilmarkdown.MarkdownString{text: 'owned'.to_owned()}
+ borrowed := &value
+ consume(value) // expected: cannot move `value` because it is borrowed
+ println(borrowed.str())
+}

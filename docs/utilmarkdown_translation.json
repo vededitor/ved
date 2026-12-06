@@ -1,0 +1,336 @@
+{
+  "module": "utilmarkdown",
+  "rank": 794,
+  "source_path": "crates/util/src/markdown.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "0d7b7196d74d2692d2c13565be3085a1888f8d50",
+  "production_ranges": [
+    [
+      1,
+      254
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "generate_heading_slug",
+      "rust_owner": "free",
+      "source_line": 3,
+      "file": "utilmarkdown/markdown.v",
+      "symbols": [
+        "generate_heading_slug"
+      ]
+    },
+    {
+      "rust": "has_uri_scheme",
+      "rust_owner": "free",
+      "source_line": 19,
+      "file": "utilmarkdown/markdown.v",
+      "symbols": [
+        "has_uri_scheme"
+      ]
+    },
+    {
+      "rust": "split_local_url_fragment",
+      "rust_owner": "free",
+      "source_line": 37,
+      "file": "utilmarkdown/markdown.v",
+      "symbols": [
+        "split_local_url_fragment"
+      ]
+    },
+    {
+      "rust": "source_position_from_fragment",
+      "rust_owner": "free",
+      "source_line": 60,
+      "file": "utilmarkdown/markdown.v",
+      "symbols": [
+        "source_position_from_fragment"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for MarkdownString",
+      "source_line": 82,
+      "file": "utilmarkdown/markdown.v",
+      "symbols": [
+        "MarkdownString.str"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for MarkdownEscaped<'_>",
+      "source_line": 123,
+      "file": "utilmarkdown/markdown.v",
+      "symbols": [
+        "MarkdownEscaped.str"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for MarkdownInlineCode<'_>",
+      "source_line": 183,
+      "file": "utilmarkdown/markdown.v",
+      "symbols": [
+        "MarkdownInlineCode.str"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for MarkdownCodeBlock<'_>",
+      "source_line": 226,
+      "file": "utilmarkdown/markdown.v",
+      "symbols": [
+        "MarkdownCodeBlock.str"
+      ]
+    },
+    {
+      "rust": "count_max_consecutive_chars",
+      "rust_owner": "free",
+      "source_line": 234,
+      "file": "utilmarkdown/markdown.v",
+      "symbols": [
+        "count_max_consecutive_chars"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 3,
+      "text": "/// Generates a URL-friendly slug from heading text (e.g. \"Hello World\" → \"hello-world\")."
+    },
+    {
+      "source_line": 19,
+      "text": "/// Returns true if the URL starts with a URI scheme (RFC 3986 §3.1)."
+    },
+    {
+      "source_line": 37,
+      "text": "/// Splits a relative URL into its path and `#fragment` parts."
+    },
+    {
+      "source_line": 38,
+      "text": "/// Absolute URLs are returned as-is with no fragment."
+    },
+    {
+      "source_line": 77,
+      "text": "/// Indicates that the wrapped `String` is markdown text."
+    },
+    {
+      "source_line": 87,
+      "text": "/// Escapes markdown special characters in markdown text blocks. Markdown code blocks follow"
+    },
+    {
+      "source_line": 88,
+      "text": "/// different rules and `MarkdownInlineCode` or `MarkdownCodeBlock` should be used in that case."
+    },
+    {
+      "source_line": 89,
+      "text": "///"
+    },
+    {
+      "source_line": 90,
+      "text": "/// Also escapes the following markdown extensions:"
+    },
+    {
+      "source_line": 91,
+      "text": "///"
+    },
+    {
+      "source_line": 92,
+      "text": "/// * `^` for superscripts"
+    },
+    {
+      "source_line": 93,
+      "text": "/// * `$` for inline math"
+    },
+    {
+      "source_line": 94,
+      "text": "/// * `~` for strikethrough"
+    },
+    {
+      "source_line": 95,
+      "text": "///"
+    },
+    {
+      "source_line": 96,
+      "text": "/// Escape of some characters is unnecessary, because while they are involved in markdown syntax,"
+    },
+    {
+      "source_line": 97,
+      "text": "/// the other characters involved are escaped:"
+    },
+    {
+      "source_line": 98,
+      "text": "///"
+    },
+    {
+      "source_line": 99,
+      "text": "/// * `!`, `]`, `(`, and `)` are used in link syntax, but `[` is escaped so these are parsed as"
+    },
+    {
+      "source_line": 100,
+      "text": "///   plaintext."
+    },
+    {
+      "source_line": 101,
+      "text": "///"
+    },
+    {
+      "source_line": 102,
+      "text": "/// * `;` is used in HTML entity syntax, but `&` is escaped, so they are parsed as plaintext."
+    },
+    {
+      "source_line": 103,
+      "text": "///"
+    },
+    {
+      "source_line": 104,
+      "text": "/// TODO: There is one escape this doesn't do currently. Period after numbers at the start of the"
+    },
+    {
+      "source_line": 105,
+      "text": "/// line (`[0-9]*\\.`) should also be escaped to avoid it being interpreted as a list item."
+    },
+    {
+      "source_line": 108,
+      "text": "/// Implements `Display` to format markdown inline code (wrapped in backticks), handling code that"
+    },
+    {
+      "source_line": 109,
+      "text": "/// contains backticks and spaces. All whitespace is treated as a single space character. For text"
+    },
+    {
+      "source_line": 110,
+      "text": "/// that does not contain whitespace other than ' ', this escaping roundtrips through"
+    },
+    {
+      "source_line": 111,
+      "text": "/// pulldown-cmark."
+    },
+    {
+      "source_line": 112,
+      "text": "///"
+    },
+    {
+      "source_line": 113,
+      "text": "/// When used in tables, `|` should be escaped like `\\|` in the text provided to this function."
+    },
+    {
+      "source_line": 116,
+      "text": "/// Implements `Display` to format markdown code blocks, wrapped in 3 or more backticks as needed."
+    },
+    {
+      "source_line": 127,
+      "text": "// Always escaped."
+    },
+    {
+      "source_line": 129,
+      "text": "// TODO: these only need to be escaped when they are the first non-whitespace"
+    },
+    {
+      "source_line": 130,
+      "text": "// character of the line of a block. There should probably be both an `escape_block`"
+    },
+    {
+      "source_line": 131,
+      "text": "// which does this and an `escape_inline` method which does not escape these."
+    },
+    {
+      "source_line": 140,
+      "text": "// Can include this char in the \"unescaped\" text since a"
+    },
+    {
+      "source_line": 141,
+      "text": "// backslash was just emitted."
+    },
+    {
+      "source_line": 144,
+      "text": "// Escaped since `<` is used in opening HTML tags. `&lt;` is used since Markdown"
+    },
+    {
+      "source_line": 145,
+      "text": "// supports HTML entities, and this allows the text to be used directly in HTML."
+    },
+    {
+      "source_line": 156,
+      "text": "// Escaped since `>` is used for blockquotes. `&gt;` is used since Markdown supports"
+    },
+    {
+      "source_line": 157,
+      "text": "// HTML entities, and this allows the text to be used directly in HTML."
+    },
+    {
+      "source_line": 184,
+      "text": "// Apache License 2.0, same as this crate."
+    },
+    {
+      "source_line": 185,
+      "text": "//"
+    },
+    {
+      "source_line": 186,
+      "text": "// Copied from `pulldown-cmark-to-cmark-20.0.0` with modifications:"
+    },
+    {
+      "source_line": 187,
+      "text": "//"
+    },
+    {
+      "source_line": 188,
+      "text": "// * Handling of all whitespace. pulldown-cmark-to-cmark is anticipating"
+    },
+    {
+      "source_line": 189,
+      "text": "// `Code` events parsed by pulldown-cmark."
+    },
+    {
+      "source_line": 190,
+      "text": "//"
+    },
+    {
+      "source_line": 191,
+      "text": "// https://github.com/Byron/pulldown-cmark-to-cmark/blob/3c850de2d3d1d79f19ca5f375e1089a653cf3ff7/src/lib.rs#L290"
+    },
+    {
+      "source_line": 207,
+      "text": "// When inline code has leading and trailing ' ' characters, additional space is needed"
+    },
+    {
+      "source_line": 208,
+      "text": "// to escape it, unless all characters are space."
+    },
+    {
+      "source_line": 212,
+      "text": "// More backticks are needed to delimit the inline code than the maximum number of"
+    },
+    {
+      "source_line": 213,
+      "text": "// backticks in a consecutive run."
+    },
+    {
+      "source_line": 216,
+      "text": "// Space needed to separate backtick."
+    },
+    {
+      "source_line": 217,
+      "text": "// Space needed to escape inner space."
+    },
+    {
+      "source_line": 218,
+      "text": "// No space needed."
+    },
+    {
+      "source_line": 234,
+      "text": "// Copied from `pulldown-cmark-to-cmark-20.0.0` with changed names."
+    },
+    {
+      "source_line": 235,
+      "text": "// https://github.com/Byron/pulldown-cmark-to-cmark/blob/3c850de2d3d1d79f19ca5f375e1089a653cf3ff7/src/lib.rs#L1063"
+    },
+    {
+      "source_line": 236,
+      "text": "// Apache License 2.0, same as this code."
+    }
+  ],
+  "ownership": "Immediate parameters and formatter receivers borrow. MarkdownString, retained formatter inputs, URL snapshots and returned strings own their storage. Retained Rust string borrows use documented owned snapshots because current V accepts unsafe escaped reference fields.",
+  "status": "completed"
+}

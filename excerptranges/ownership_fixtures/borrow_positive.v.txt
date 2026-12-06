@@ -1,0 +1,10 @@
+module main
+import excerptranges
+fn main() {
+	text := 'aaa\nbbb'.to_owned()
+	ranges := [excerptranges.ByteRange{start: 0, end: 7}]
+	first := excerptranges.compute_legacy_excerpt_ranges(&text, 0, &ranges)
+	second := excerptranges.compute_legacy_excerpt_ranges(&text, 4, &ranges)
+	assert first.editable_150.start == 0 && second.editable_150.end == 7
+	assert text == 'aaa\nbbb' && ranges.len == 1
+}

@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d2e47e4",
+    "launcher_version": "V 0.5.3 d2e47e4",
+    "revision": "d2e47e499b4ebf28bb09d06db79230c9e8dd38ac",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "d2e47e4",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "4ce9b2691c47e0a90c49a2afa75dda32ad337ba8dd9c53eaa9a3908c175d1e71",
+    "ownership_executable_sha256": "4ce9b2691c47e0a90c49a2afa75dda32ad337ba8dd9c53eaa9a3908c175d1e71"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch3.py": "1280aa3851075ea2e1c518bf2a8cf54d99b3f9b3a9a9738c52aee7a2f9b9776e",
+    "scripts/audit_top800_after400_batch3.py": "60ee647a1adc7804de105a0f1cb6acaf76a36e707bcff51386f9fb2721460469",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/apcacontrast_translation.json": "8680263f59534252a10b3e300ecf1c5f468eb4020f557e24bed6cfc28e9f3380"
+  },
+  "source_audit": {
+    "rank": 786,
+    "module": "apcacontrast",
+    "source_path": "crates/ui/src/utils/apca_contrast.rs",
+    "source_blob": "341b44670d867072ef7f7ac10fba098128cdc8af",
+    "production_functions": 6,
+    "production_comment_tokens": 52,
+    "passed": true
+  },
+  "module": {
+    "rank": 786,
+    "module": "apcacontrast",
+    "source_path": "crates/ui/src/utils/apca_contrast.rs",
+    "source_blob": "341b44670d867072ef7f7ac10fba098128cdc8af",
+    "production_functions": 6,
+    "production_comment_tokens": 52,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "apcacontrast/behavior_test.v",
+        "behavior_groups": 10,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "apcacontrast/ownership_fixtures/constants_borrow_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch3/apcacontrast_constants_borrow_move_module/case.v:9:24: error: cannot move `constants` because it is borrowed by `borrowed`",
+        "passed": true
+      },
+      {
+        "fixture": "apcacontrast/ownership_fixtures/constants_move.v.txt",
+        "line": 9,
+        "diagnostic": "build/top800_after400_batch3/apcacontrast_constants_move_module/case.v:9:25: error: use of moved value: `constants`; move occurs because `constants` has type `apcacontrast.ApcaConstants`, which does not implement `Copy`; value moved into function `apcacontrast.consume_constants`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "apcacontrast/ownership_fixtures/native_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 10
+  },
+  "fingerprints": {
+    "apcacontrast/apca.v": "62e6780b64e59c19067ab34bc3ea41fb54ba2d73f82839174d9f8906722ec2bf",
+    "apcacontrast/behavior_test.v": "2a8013852314d0334ad6bec0857386aef483a37aeb49aeef3fcbc89d7c48cb17",
+    "apcacontrast/color.v": "94ccd4d2d883d04bc3fba21d142d50aa864f6e8db24a46b69bd2f00a82b2b53d",
+    "apcacontrast/ownership_fixtures/constants_borrow_move.v.txt": "146a1dba21be1847ba4dd789492d4ed031667f36d21089f485751bdf7a4c0301",
+    "apcacontrast/ownership_fixtures/constants_move.v.txt": "aec18b19c8e85c8ec4110b1e0220373ea9ab9a3ef6017e75cfafee0aafa3d292",
+    "apcacontrast/ownership_fixtures/native_positive.v.txt": "ca3d7bfd75e11140bcaa112d4320163fad8450b22eb01d1d84befef47d9f0583"
+  }
+}

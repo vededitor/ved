@@ -1,0 +1,9 @@
+module main
+import apcacontrast
+fn main() {
+	color := apcacontrast.Hsla{h: 0.25, s: 0.5, l: 0.5, a: 0.7}
+	copy := color
+	_ = apcacontrast.apca_contrast(color, copy)
+	_ = apcacontrast.ensure_minimum_contrast(color, copy, 45)
+	assert color == copy && color.a == f32(0.7)
+}

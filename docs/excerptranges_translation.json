@@ -1,0 +1,259 @@
+{
+  "module": "excerptranges",
+  "rank": 781,
+  "source_path": "crates/zeta_prompt/src/excerpt_ranges.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "40621fe98a13bfa9195293ad29ba549240532a2e",
+  "production_ranges": [
+    [
+      1,
+      443
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "compute_legacy_excerpt_ranges",
+      "rust_owner": "free",
+      "source_line": 32,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "compute_legacy_excerpt_ranges"
+      ]
+    },
+    {
+      "rust": "compute_editable_and_context_ranges",
+      "rust_owner": "free",
+      "source_line": 74,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "compute_editable_and_context_ranges"
+      ]
+    },
+    {
+      "rust": "compute_line_starts",
+      "rust_owner": "free",
+      "source_line": 113,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "compute_line_starts"
+      ]
+    },
+    {
+      "rust": "offset_to_row",
+      "rust_owner": "free",
+      "source_line": 123,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "offset_to_row"
+      ]
+    },
+    {
+      "rust": "row_start_offset",
+      "rust_owner": "free",
+      "source_line": 130,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "row_start_offset"
+      ]
+    },
+    {
+      "rust": "row_end_offset",
+      "rust_owner": "free",
+      "source_line": 134,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "row_end_offset"
+      ]
+    },
+    {
+      "rust": "row_range_to_byte_range",
+      "rust_owner": "free",
+      "source_line": 143,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "row_range_to_byte_range"
+      ]
+    },
+    {
+      "rust": "estimate_tokens_for_row_range",
+      "rust_owner": "free",
+      "source_line": 154,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "estimate_tokens_for_row_range"
+      ]
+    },
+    {
+      "rust": "line_token_count_from_text",
+      "rust_owner": "free",
+      "source_line": 169,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "line_token_count_from_text"
+      ]
+    },
+    {
+      "rust": "containing_syntax_boundaries_from_ranges",
+      "rust_owner": "free",
+      "source_line": 175,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "containing_syntax_boundaries_from_ranges"
+      ]
+    },
+    {
+      "rust": "compute_editable_range_from_text",
+      "rust_owner": "free",
+      "source_line": 208,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "compute_editable_range_from_text"
+      ]
+    },
+    {
+      "rust": "expand_context_from_text",
+      "rust_owner": "free",
+      "source_line": 273,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "expand_context_from_text"
+      ]
+    },
+    {
+      "rust": "expand_symmetric",
+      "rust_owner": "free",
+      "source_line": 331,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "expand_symmetric"
+      ]
+    },
+    {
+      "rust": "expand_linewise",
+      "rust_owner": "free",
+      "source_line": 378,
+      "file": "excerptranges/ranges.v",
+      "symbols": [
+        "expand_linewise"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 7,
+      "text": "/// Pre-computed byte offset ranges within `cursor_excerpt` for different"
+    },
+    {
+      "source_line": 8,
+      "text": "/// editable and context token budgets. Allows the server to select the"
+    },
+    {
+      "source_line": 9,
+      "text": "/// appropriate ranges for whichever model it uses."
+    },
+    {
+      "source_line": 12,
+      "text": "/// Editable region computed with a 150-token budget."
+    },
+    {
+      "source_line": 14,
+      "text": "/// Editable region computed with a 180-token budget."
+    },
+    {
+      "source_line": 16,
+      "text": "/// Editable region computed with a 350-token budget."
+    },
+    {
+      "source_line": 18,
+      "text": "/// Editable region computed with a 350-token budget."
+    },
+    {
+      "source_line": 20,
+      "text": "/// Context boundary when using editable_150 with 350 tokens of additional context."
+    },
+    {
+      "source_line": 22,
+      "text": "/// Context boundary when using editable_180 with 350 tokens of additional context."
+    },
+    {
+      "source_line": 24,
+      "text": "/// Context boundary when using editable_350 with 150 tokens of additional context."
+    },
+    {
+      "source_line": 32,
+      "text": "/// Builds an `ExcerptRanges` by computing editable and context ranges for each"
+    },
+    {
+      "source_line": 33,
+      "text": "/// budget combination, using the syntax-aware logic in"
+    },
+    {
+      "source_line": 34,
+      "text": "/// `compute_editable_and_context_ranges`."
+    },
+    {
+      "source_line": 74,
+      "text": "/// Given the cursor excerpt text, cursor offset, and the syntax node ranges"
+    },
+    {
+      "source_line": 75,
+      "text": "/// containing the cursor (innermost to outermost), compute the editable range"
+    },
+    {
+      "source_line": 76,
+      "text": "/// and context range as byte offset ranges within `cursor_excerpt`."
+    },
+    {
+      "source_line": 77,
+      "text": "///"
+    },
+    {
+      "source_line": 78,
+      "text": "/// This is the server-side equivalent of `compute_excerpt_ranges` in"
+    },
+    {
+      "source_line": 79,
+      "text": "/// `edit_prediction::cursor_excerpt`, but operates on plain text with"
+    },
+    {
+      "source_line": 80,
+      "text": "/// pre-computed syntax boundaries instead of a `BufferSnapshot`."
+    },
+    {
+      "source_line": 136,
+      "text": "// End before the newline of this row."
+    },
+    {
+      "source_line": 175,
+      "text": "/// Returns syntax boundaries (as row ranges) that contain the given row range"
+    },
+    {
+      "source_line": 176,
+      "text": "/// and extend beyond it, ordered from smallest to largest."
+    },
+    {
+      "source_line": 186,
+      "text": "// syntax_ranges is innermost to outermost, so iterate in order."
+    },
+    {
+      "source_line": 191,
+      "text": "// Skip nodes that don't extend beyond the current range."
+    },
+    {
+      "source_line": 216,
+      "text": "// Phase 1: Expand symmetrically from cursor using 75% of budget."
+    },
+    {
+      "source_line": 226,
+      "text": "// Phase 2: Expand to syntax boundaries that fit within budget."
+    },
+    {
+      "source_line": 255,
+      "text": "// Phase 3: Continue line-wise in the direction we expanded least."
+    },
+    {
+      "source_line": 315,
+      "text": "// Only expand line-wise if no syntax expansion occurred."
+    }
+  ]
+}
