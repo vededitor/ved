@@ -1,0 +1,80 @@
+{
+  "compiler_path": "/workspace/scratch/8bad472dc967/zed.v/build/toolchain/v/v",
+  "compiler_version": "V 0.5.3 d2e47e4",
+  "compiler_revision": "d2e47e499b4ebf28bb09d06db79230c9e8dd38ac",
+  "previous_revision": "9631b42b5dff41be739e6666d33bdee515bc45b1",
+  "source_tree_clean": true,
+  "update_command": "TMPDIR=$PWD/build/tmp bash scripts/update_v.sh",
+  "ownership_document_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190",
+  "ownership_document_unchanged": true,
+  "changed_upstream_paths": [
+    "vlib/v/compiler_tests/missing_import_diagnostics_test.v",
+    "vlib/v/compiler_tests/native_literal_output_test.v",
+    "vlib/v/driver/module_resolution_test.v",
+    "vlib/v/gen/c/headerless_program_test.v",
+    "vlib/v/gen/c/literal_output_test.v",
+    "vlib/v/gen/c/no_main_cache_init_test.v",
+    "vlib/v/gen/fastc/backend_value_lifetime_test.v",
+    "vlib/v/gen/fastc/borrowed_callback_test.v",
+    "vlib/v/gen/fastc/channel_runtime_test.v",
+    "vlib/v/gen/fastc/generated_c_runtime_test.v",
+    "vlib/v/gen/fastc/generic_mut_argument_test.v",
+    "vlib/v/gen/fastc/int_width_test.v",
+    "vlib/v/gen/fastc/integer_types_test.v",
+    "vlib/v/gen/fastc/integer_variant_and_option_test.v",
+    "vlib/v/gen/fastc/miscompile_regressions_test.v",
+    "vlib/v/gen/fastc/optimized_runtime_test.v",
+    "vlib/v/gen/fastc/runtime_values_test.v",
+    "vlib/v/gen/fastc/self_build_regressions_test.v",
+    "vlib/v/gen/fastc/storage_flow_runtime_test.v",
+    "vlib/v/gen/fastc/strict_native_runtime_test.v",
+    "vlib/v/gen/fastc/target_checked_division_test.v",
+    "vlib/v/gen/fastc/value_flow_runtime_test.v",
+    "vlib/v/gen/fastc/vox_review_test.v",
+    "vlib/v/gen/fastc/workers_pool_gc_test.v",
+    "vlib/v/parser/translated_expressions_test.v",
+    "vlib/v/tests/cached_declarations_test.v",
+    "vlib/v/tests/compiler_processes/cache_restart_cleanup_test.v",
+    "vlib/v/tests/compiler_processes/checker_diagnostic_batch_test.v",
+    "vlib/v/tests/compiler_processes/for_post_assignment_test.v",
+    "vlib/v/tests/debugger_reserved_arg_name_test.v",
+    "vlib/v/tests/debugger_type_names_test.v",
+    "vlib/v/tests/failing_tests_test.v",
+    "vlib/v/tests/gnu_make_tcc_fallback_test.v",
+    "vlib/v/tests/local_module_submodules_test.v",
+    "vlib/v/tests/module_cache_reuse_test.v",
+    "vlib/v/tests/options/option_result_pruned_generic_pointer_test.v",
+    "vlib/v/tests/program_executable_cache_test.v",
+    "vlib/v/tests/projects_that_should_compile_test.v",
+    "vlib/v/tests/shared_library_new_compiler_visibility_test.v",
+    "vlib/v/tests/testdata/failure_diagnostics_test.v",
+    "vlib/v/tests/usecache_interface_index_symbol_test.v",
+    "vlib/v/tests/vmodules_package_compile_regression_test.v",
+    "vlib/v/types/implicit_main_script_test.v"
+  ],
+  "changed_upstream_paths_are_tests": true,
+  "ownership_smoke": {
+    "compiled": true,
+    "exit_code": 0,
+    "covered": [
+      "value moves",
+      "borrowed reads",
+      "explicit independent clone",
+      "automatic last-owner Drop",
+      "weak expiration"
+    ]
+  },
+  "negative_controls": [
+    {
+      "file": "ownership_move_negative.v",
+      "exit_code": 1,
+      "matched_diagnostic": "use of moved value"
+    },
+    {
+      "file": "ownership_borrow_negative.v",
+      "exit_code": 1,
+      "matched_diagnostic": "cannot return a reference to local storage"
+    }
+  ],
+  "passed": true
+}
