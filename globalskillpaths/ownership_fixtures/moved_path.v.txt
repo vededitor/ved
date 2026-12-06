@@ -1,0 +1,7 @@
+module main
+import globalskillpaths
+fn main() {
+	path := globalskillpaths.GlobalSkillPath{path: '/skills/a'.to_owned()}
+	_ := globalskillpaths.into_descendant(path)
+	println(path.path) // expected: use of moved value
+}

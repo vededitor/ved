@@ -1,0 +1,10 @@
+module main
+import globalskillpaths
+fn main() {
+	scope := globalskillpaths.Scope{home: '/home/test'.to_owned()}
+	path := '~/.agents/skills/a'.to_owned()
+	resolved := scope.resolve_lexical_global_skill_path(&path) or { panic('missing') }
+	assert resolved == '/home/test/.agents/skills/a'
+	assert path == '~/.agents/skills/a'
+	assert scope.global_skills_dir() == '/home/test/.agents/skills'
+}

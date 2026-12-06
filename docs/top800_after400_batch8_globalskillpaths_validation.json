@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 325230c",
+    "launcher_version": "V 0.5.3 325230c",
+    "revision": "325230cf47b32d3c5f76c079227d0c9e88d5dbc5",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "325230c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d",
+    "ownership_executable_sha256": "ad09b60115d301004fd3cc175d6e2e3733b306670a81b17352218ab7bedecd3d"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch8.py": "74105ea07f048445d7e57304ba5723ebcfab7e42f47fa4e61bd8b1ca083da24d",
+    "scripts/audit_top800_after400_batch8.py": "1d0b2d1051a32888930b39cf6606c04122ce4aa6421f0399d177a189f7300d65",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/globalskillpaths_translation.json": "6cb45c0ba00aa6f6846572a21550a9d8628ca539dfb872925b27bc9b64317abd"
+  },
+  "source_audit": {
+    "rank": 530,
+    "module": "globalskillpaths",
+    "source_path": "crates/agent_skills/global_skill_paths.rs",
+    "source_blob": "ab519ff894f7d916574a9139131baa4144f1e935",
+    "production_functions": 16,
+    "production_comment_tokens": 63,
+    "passed": true
+  },
+  "module": {
+    "rank": 530,
+    "module": "globalskillpaths",
+    "source_path": "crates/agent_skills/global_skill_paths.rs",
+    "source_blob": "ab519ff894f7d916574a9139131baa4144f1e935",
+    "production_functions": 16,
+    "production_comment_tokens": 63,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "globalskillpaths/paths_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "globalskillpaths/ownership_fixtures/moved_path.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch8/globalskillpaths/globalskillpaths_moved_path.v:6:10: error: use of moved value: `path.path`; move occurs because `path.path` has type `string`, which does not implement `Copy`; value moved into function `globalskillpaths.into_descendant`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "globalskillpaths/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 4
+  },
+  "fingerprints": {
+    "globalskillpaths/ownership_fixtures/moved_path.v.txt": "566241b71ab717b5734764e6d1b2e508c80a2f50b53cecf9584fc3165c5c0207",
+    "globalskillpaths/ownership_fixtures/positive_borrow.v.txt": "493f3f370ae4bce07b83f87d43e442d9799c333e5c35d7c170c8884807878529",
+    "globalskillpaths/paths.v": "3f65ebd184d60ab465619c3e438b2d979c6c4fd6540048d7faaa39e59a6e7ea6",
+    "globalskillpaths/paths_test.v": "f244c90c7a0b07322095b4a3a5ad486a1cbe6699cda7641fffc81c46d8b40e39",
+    "globalskillpaths/source_comments.v": "1102f5bf90fec262b7461d8573259be0e2e0bc49d3b55063600fe906de3547ae"
+  }
+}

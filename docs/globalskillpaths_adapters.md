@@ -1,0 +1,9 @@
+# Global skill path translation
+
+The port retains all sixteen production functions, canonical ancestor walking, lexical prefix checks before canonicalization, separately admitted linked immediate skill directories, fail-closed writes, destructive-operation root rejection, endpoint validation, protocol conversion and all operation dispatch branches. Path prefix comparisons use component boundaries. Source comments are retained in `source_comments.v`.
+
+`Scope.home` supplies the missing `paths::home_dir` service. `Fs` is a typed interface for the missing local/remote filesystem module; its methods execute in call order and propagate errors. The asynchronous Rust I/O boundary becomes synchronous adapter calls so an embedding scheduler can await them externally. `Metadata.exists` represents Rust's `Option<Metadata>` because V does not accept a combined `!?Metadata` signature. `ProtoOperation` represents generated protocol messages; no serialization transport is claimed. Filesystem operations are never silently successful placeholders: implementations are required by the interface.
+
+Owned paths are `string` values. All inspections borrow `&string` and `&Scope`; filesystem operations use a mutable interface borrow to represent the Rust service's interior mutation. `into_descendant` and `from_proto` consume their owning inputs, while `to_proto` independently copies borrowed protocol payloads as Rust does. The normalizer uses the host platform's V path operations, matching Rust `std::path` platform semantics.
+
+Tests cover ancestor reattachment, lexical `..` escape, sibling prefixes, linked reads, nested symlink escapes, rejected linked writes, root protection, create/delete/copy/move dispatch, external absolute endpoints, and protobuf roundtrips. Imported ownership fixtures check consuming paths and continued use after a borrowed path lookup.

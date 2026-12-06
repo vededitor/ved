@@ -1,0 +1,413 @@
+{
+  "module": "globalskillpaths",
+  "rank": 530,
+  "source_path": "crates/agent_skills/global_skill_paths.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "ab519ff894f7d916574a9139131baa4144f1e935",
+  "production_ranges": [
+    [
+      1,
+      396
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "canonicalize_with_ancestors",
+      "rust_owner": "free",
+      "source_line": 12,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "canonicalize_with_ancestors"
+      ]
+    },
+    {
+      "rust": "canonical_global_skills_dir",
+      "rust_owner": "free",
+      "source_line": 48,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "Scope.canonical_global_skills_dir"
+      ]
+    },
+    {
+      "rust": "resolve_global_skill_path",
+      "rust_owner": "free",
+      "source_line": 60,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "Scope.resolve_global_skill_path"
+      ]
+    },
+    {
+      "rust": "is_in_linked_global_skill_dir",
+      "rust_owner": "free",
+      "source_line": 96,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "Scope.is_in_linked_global_skill_dir"
+      ]
+    },
+    {
+      "rust": "expand_home_prefix",
+      "rust_owner": "free",
+      "source_line": 120,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "Scope.expand_home_prefix"
+      ]
+    },
+    {
+      "rust": "expand_and_normalize_absolute_path",
+      "rust_owner": "free",
+      "source_line": 143,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "Scope.expand_and_normalize_absolute_path"
+      ]
+    },
+    {
+      "rust": "resolve_lexical_global_skill_path",
+      "rust_owner": "free",
+      "source_line": 149,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "Scope.resolve_lexical_global_skill_path"
+      ]
+    },
+    {
+      "rust": "resolve_creatable_global_skill_path",
+      "rust_owner": "free",
+      "source_line": 158,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "Scope.resolve_creatable_global_skill_path"
+      ]
+    },
+    {
+      "rust": "into_descendant",
+      "rust_owner": "impl GlobalSkillPath",
+      "source_line": 192,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "into_descendant"
+      ]
+    },
+    {
+      "rust": "locate_global_skill_path",
+      "rust_owner": "free",
+      "source_line": 198,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "Scope.locate_global_skill_path"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl GlobalSkillFileOperation",
+      "source_line": 243,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl GlobalSkillFileOperation",
+      "source_line": 275,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "from_proto"
+      ]
+    },
+    {
+      "rust": "apply_global_skill_file_operation",
+      "rust_owner": "free",
+      "source_line": 297,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "Scope.apply_global_skill_file_operation"
+      ]
+    },
+    {
+      "rust": "not_a_global_skill_path",
+      "rust_owner": "free",
+      "source_line": 352,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "not_a_global_skill_path"
+      ]
+    },
+    {
+      "rust": "locate_skill_descendant",
+      "rust_owner": "free",
+      "source_line": 356,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "Scope.locate_skill_descendant"
+      ]
+    },
+    {
+      "rust": "locate_copy_or_move",
+      "rust_owner": "free",
+      "source_line": 364,
+      "file": "globalskillpaths/paths.v",
+      "symbols": [
+        "Scope.locate_copy_or_move"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Decides which paths count as part of the global skills directory"
+    },
+    {
+      "source_line": 2,
+      "text": "//! (`~/.agents/skills`), and performs file operations on them. This runs on"
+    },
+    {
+      "source_line": 3,
+      "text": "//! the machine the skills are on: locally, or on the remote server for a"
+    },
+    {
+      "source_line": 4,
+      "text": "//! remote project."
+    },
+    {
+      "source_line": 12,
+      "text": "/// Walks up ancestors of `path` to find the deepest one that exists on disk and"
+    },
+    {
+      "source_line": 13,
+      "text": "/// can be canonicalized, then reattaches the remaining suffix components."
+    },
+    {
+      "source_line": 14,
+      "text": "///"
+    },
+    {
+      "source_line": 15,
+      "text": "/// This is needed for paths where the leaf (or intermediate directories) don't"
+    },
+    {
+      "source_line": 16,
+      "text": "/// exist yet but an ancestor may be a symlink. For example, when creating"
+    },
+    {
+      "source_line": 17,
+      "text": "/// `.zed/settings.json` where `.zed` is a symlink to an external directory."
+    },
+    {
+      "source_line": 18,
+      "text": "///"
+    },
+    {
+      "source_line": 19,
+      "text": "/// Note: intermediate directories *can* be symlinks (not just leaf entries),"
+    },
+    {
+      "source_line": 20,
+      "text": "/// so we must walk the full ancestor chain. For example:"
+    },
+    {
+      "source_line": 21,
+      "text": "///   `ln -s /external/config /project/.zed`"
+    },
+    {
+      "source_line": 22,
+      "text": "/// makes `.zed` an intermediate symlink directory."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Returns the canonicalized global agent skills directory"
+    },
+    {
+      "source_line": 49,
+      "text": "/// (`~/.agents/skills`)."
+    },
+    {
+      "source_line": 50,
+      "text": "///"
+    },
+    {
+      "source_line": 51,
+      "text": "/// Recomputed on every call rather than cached: the underlying"
+    },
+    {
+      "source_line": 52,
+      "text": "/// `canonicalize_with_ancestors` is a few `stat` syscalls (which the OS"
+    },
+    {
+      "source_line": 53,
+      "text": "/// page cache already handles), and a process-wide cache would either go"
+    },
+    {
+      "source_line": 54,
+      "text": "/// stale if the user moved `~/.agents/skills`, or pollute across tests"
+    },
+    {
+      "source_line": 55,
+      "text": "/// using different `FakeFs` instances."
+    },
+    {
+      "source_line": 60,
+      "text": "/// If `path` names `~/.agents/skills` or one of its descendants, return the"
+    },
+    {
+      "source_line": 61,
+      "text": "/// canonicalized absolute path. Returns `None` for any path that resolves"
+    },
+    {
+      "source_line": 62,
+      "text": "/// outside the global skills tree, for relative paths that don't start with"
+    },
+    {
+      "source_line": 63,
+      "text": "/// `~`, or if the skills directory itself can't be canonicalized (fail closed"
+    },
+    {
+      "source_line": 64,
+      "text": "/// \u2014 better to refuse access than to compare against a non-canonical path)."
+    },
+    {
+      "source_line": 65,
+      "text": "///"
+    },
+    {
+      "source_line": 66,
+      "text": "/// This is the gate that lets `read_file` / `list_directory` reach into the"
+    },
+    {
+      "source_line": 67,
+      "text": "/// global skills directory \u2014 which lives outside any worktree \u2014 without"
+    },
+    {
+      "source_line": 68,
+      "text": "/// also opening up arbitrary external paths."
+    },
+    {
+      "source_line": 72,
+      "text": "// Canonicalize both sides so symlinks can't sneak the path out of the"
+    },
+    {
+      "source_line": 73,
+      "text": "// skills tree (and so different but equivalent path representations"
+    },
+    {
+      "source_line": 74,
+      "text": "// match). The lexical check above intentionally runs first, so a"
+    },
+    {
+      "source_line": 75,
+      "text": "// symlinked `~/.agents/skills` root can't broaden the allowlist to every"
+    },
+    {
+      "source_line": 76,
+      "text": "// path under the symlink target. A linked immediate skill directory is"
+    },
+    {
+      "source_line": 77,
+      "text": "// allowed separately, but only for paths that stay under that skill target."
+    },
+    {
+      "source_line": 158,
+      "text": "/// If `path` names `~/.agents/skills` or one of its descendants, return a"
+    },
+    {
+      "source_line": 159,
+      "text": "/// canonical absolute path for it. Unlike [`resolve_global_skill_path`], the"
+    },
+    {
+      "source_line": 160,
+      "text": "/// target path may or may not exist on disk yet \u2014 the caller decides whether"
+    },
+    {
+      "source_line": 161,
+      "text": "/// to read, write, or create it. Returns `None` for any other path, including"
+    },
+    {
+      "source_line": 162,
+      "text": "/// siblings of the global skills tree or paths that would escape it with `..`"
+    },
+    {
+      "source_line": 163,
+      "text": "/// or symlinks."
+    },
+    {
+      "source_line": 176,
+      "text": "/// A path [`locate_global_skill_path`] found to be part of the global skills"
+    },
+    {
+      "source_line": 177,
+      "text": "/// directory."
+    },
+    {
+      "source_line": 180,
+      "text": "/// The canonical absolute path."
+    },
+    {
+      "source_line": 182,
+      "text": "/// Whether this is `~/.agents/skills` itself, which destructive tools"
+    },
+    {
+      "source_line": 183,
+      "text": "/// refuse to act on."
+    },
+    {
+      "source_line": 185,
+      "text": "/// Whether the path is in a skill directory that links elsewhere, so on"
+    },
+    {
+      "source_line": 186,
+      "text": "/// disk it's outside `~/.agents/skills`. Tools read these, but don't"
+    },
+    {
+      "source_line": 187,
+      "text": "/// copy, move, or delete them."
+    },
+    {
+      "source_line": 192,
+      "text": "/// The path, if it's strictly inside `~/.agents/skills` on disk."
+    },
+    {
+      "source_line": 198,
+      "text": "/// Resolves `path` with [`resolve_creatable_global_skill_path`] if it"
+    },
+    {
+      "source_line": 199,
+      "text": "/// `may_not_exist`, or with [`resolve_global_skill_path`] otherwise."
+    },
+    {
+      "source_line": 218,
+      "text": "/// A change an agent tool makes to files in the global skills directory."
+    },
+    {
+      "source_line": 219,
+      "text": "///"
+    },
+    {
+      "source_line": 220,
+      "text": "/// A path here is one the agent named. It is resolved again where the"
+    },
+    {
+      "source_line": 221,
+      "text": "/// operation is applied, so nothing outside the skills directory is created"
+    },
+    {
+      "source_line": 222,
+      "text": "/// or deleted. A copy or move can have its other end outside the skills"
+    },
+    {
+      "source_line": 223,
+      "text": "/// directory (in the project, say), and that end must be an absolute path."
+    },
+    {
+      "source_line": 356,
+      "text": "/// Like [`locate_global_skill_path`], but only for a path strictly inside"
+    },
+    {
+      "source_line": 357,
+      "text": "/// `~/.agents/skills` on disk."
+    }
+  ]
+}
