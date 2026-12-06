@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import gpuistylemacros
+fn consume(method gpuistylemacros.Method) { println(method.name) }
+fn main() {
+	method := gpuistylemacros.Method{ name: 'width'.to_owned(), fields: ['size.width'] }
+	consume(method)
+	println(method.name)
+}

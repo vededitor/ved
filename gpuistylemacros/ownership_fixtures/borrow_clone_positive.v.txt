@@ -1,0 +1,13 @@
+module main
+import gpuistylemacros
+fn consume(method gpuistylemacros.Method) { assert method.fields.len == 1 }
+fn main() {
+	method := gpuistylemacros.Method{ name: 'width'.to_owned(), fields: ['size.width'] }
+	consume(method.clone())
+	fields := method.field_names()
+	assert (*fields)[0] == 'size.width'
+	assert method.name == 'width'
+	mut style := gpuistylemacros.Style{}
+	method.apply(mut style, gpuistylemacros.SetterValue{}) or { panic(err) }
+	assert style.lengths.len == 1
+}

@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import gpuistylemacros
+fn invalid() &[]string {
+	method := gpuistylemacros.Method{ name: 'width'.to_owned(), fields: ['size.width'] }
+	return method.field_names()
+}
+fn main() { println(invalid().len) }
