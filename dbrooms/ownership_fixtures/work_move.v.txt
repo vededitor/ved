@@ -1,0 +1,6 @@
+module main
+import dbrooms
+// expect-error: use of moved value
+fn release(_ u64){}
+fn consume(_ dbrooms.Work){}
+fn main(){db:=dbrooms.new_database(1,release);work:=db.incoming_call_for_user(1);consume(work);println(work.user_id)}

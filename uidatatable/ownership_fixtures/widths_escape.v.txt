@@ -1,0 +1,5 @@
+module main
+import uidatatable
+// expect-error: cannot return a reference to local storage
+fn leak() &[]uidatatable.ResizeBehavior {state:=uidatatable.new_resizable_columns(1,[uidatatable.pixels(10)],[uidatatable.ResizeBehavior{}]);return state.resize_behavior()}
+fn main(){println(leak().len)}

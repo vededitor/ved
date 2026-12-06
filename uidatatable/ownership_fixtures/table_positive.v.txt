@@ -1,0 +1,3 @@
+module main
+import uidatatable
+fn main(){state:=uidatatable.new_resizable_columns(1,[uidatatable.pixels(10)],[uidatatable.ResizeBehavior{}]);assert state.cols()==1;assert state.resize_behavior().len==1;copy:=state.clone();assert state.cols()==copy.cols();rendered:=uidatatable.new_table(1).row([uidatatable.text('a')]).render(16);assert rendered.render_range(0,1).len==1}

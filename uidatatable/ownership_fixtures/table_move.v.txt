@@ -1,0 +1,4 @@
+module main
+import uidatatable
+// expect-error: use of moved value
+fn main(){table:=uidatatable.new_table(1);rendered:=table.row([uidatatable.text('a')]).render(16);println(rendered.element.kind);println(table.cols)}
