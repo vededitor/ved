@@ -1,0 +1,7 @@
+module main
+import terminalkeys
+fn main() {
+	stroke := terminalkeys.Keystroke{key: 'left'.to_owned()}
+	assert terminalkeys.consume_keystroke(stroke) == 4
+	println(stroke.key) // expected: use of moved value
+}

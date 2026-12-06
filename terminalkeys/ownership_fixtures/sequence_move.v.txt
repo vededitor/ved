@@ -1,0 +1,8 @@
+module main
+import terminalkeys
+fn main() {
+	stroke := terminalkeys.Keystroke{key: 'up', modifiers: terminalkeys.Modifiers{control: true}}
+	sequence := terminalkeys.to_esc_str(&stroke, terminalkeys.Modes{}, true) or { panic('missing sequence') }
+	assert terminalkeys.consume_sequence(sequence) > 0
+	println(sequence.value) // expected: use of moved value
+}
