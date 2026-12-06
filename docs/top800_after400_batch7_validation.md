@@ -91,3 +91,5 @@ V_COMPILER="$PWD/build/toolchain/v/v_ownership" \
 `record_top800_after400_batch7.py` records completed module gates. `finalize_top800_after400_batch7.py` verifies frozen receipts and freshly executes the combined example. Changed module/dependency bytes or a different compiler require new receipts.
 
 Completed ports and reviewed corrections were pushed incrementally to `main`, preserving concurrent work through non-forced expected-head updates. The [publication proof](top800_after400_batch7_publication.json) checks complete committed module/dependency file sets and all recorded validation-input hashes against an immutable published tree. Its source commit identifies the exact validated snapshot.
+
+The publication check passed for source snapshot `ba108b60b070f58467b2bbb3c058c3366c7fec7a`: **225 source and validation files**, with exact file-set checks across **25 module/dependency directories**. The final publication commit adds this proof and report text; all validated source and receipt hashes remain unchanged.
