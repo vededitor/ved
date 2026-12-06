@@ -1,0 +1,15 @@
+// expect-error: use of moved value
+module main
+
+import panegroup
+
+fn release(_ panegroup.NativeKind, _ u64) {}
+
+fn main() {
+	pane := panegroup.own_native(1, .pane, release)
+	workspace := panegroup.own_native(2, .workspace, release)
+	weak := workspace.downgrade()
+	active := panegroup.new_active_decorator(&pane, &weak)
+	decorator := active.into_decorator()
+	assert active.active_pane().get().id == decorator.active_pane().get().id
+}

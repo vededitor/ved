@@ -1,0 +1,10 @@
+// expect-error: cannot return a reference to local storage
+module main
+import panegroup
+import sync.arc
+fn release(_ panegroup.NativeKind, _ u64) {}
+fn escape() &arc.Arc[panegroup.Native] {
+	group := panegroup.new(panegroup.own_native(1, .pane, release))
+	return group.find_pane_at_border(.right) or { panic('pane') }
+}
+fn main() { assert escape().get().id == 1 }

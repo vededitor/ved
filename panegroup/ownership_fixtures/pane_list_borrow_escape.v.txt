@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import panegroup
+fn release(_ panegroup.NativeKind, _ u64) {}
+fn escape['a]() panegroup.PaneList['a] {
+	group := panegroup.new(panegroup.own_native(1, .pane, release))
+	return group.panes()
+}
+fn main() { panes := escape(); assert panes.at(0).get().id == 1 }

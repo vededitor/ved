@@ -1,0 +1,16 @@
+// expect-error: cannot return a reference to local storage
+module main
+import panegroup
+import sync.arc
+fn release(_ panegroup.NativeKind, _ u64) {}
+fn escape['a]() panegroup.PaneRenderContext['a] {
+	active := panegroup.own_native(1, .pane, release)
+	project := panegroup.own_native(2, .project, release)
+	workspace := panegroup.own_native(3, .workspace, release)
+	app_state := panegroup.own_native(4, .app_state, release)
+	followers := []panegroup.FollowerState{}
+	active_call := []arc.Arc[panegroup.Native]{}
+	weak := workspace.downgrade()
+	return panegroup.new_pane_render_context(&project, &followers, &active_call, &active, &app_state, &weak)
+}
+fn main() { context := escape(); assert context.active_pane().get().id == 1 }

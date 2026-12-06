@@ -1,0 +1,40 @@
+module main
+import panegroup
+import sync.arc
+__global releases = 0
+fn release(_ panegroup.NativeKind, _ u64) { releases++ }
+fn inspect(group &panegroup.PaneGroup) { panes := group.panes(); assert panes.len == 1; assert panes.at(0).get().id == 1 }
+fn main() {
+	mut owner := panegroup.own_native(1, .pane, release)
+	weak := owner.downgrade()
+	mut group := panegroup.new(owner.clone())
+	mut cloned := group.clone()
+	owner.drop()
+	inspect(&group)
+	group.drop()
+	inspect(&cloned)
+	assert releases == 0
+	cloned.drop()
+	assert weak.upgrade() == none
+	assert releases == 1
+	releases = 0
+	{
+		pane := panegroup.own_native(10, .pane, release)
+		workspace := panegroup.own_native(11, .workspace, release)
+		project := panegroup.own_native(12, .project, release)
+		app_state := panegroup.own_native(13, .app_state, release)
+		workspace_weak := workspace.downgrade()
+		followers := []panegroup.FollowerState{}
+		calls := []arc.Arc[panegroup.Native]{}
+		context := panegroup.new_pane_render_context(&project, &followers, &calls, &pane, &app_state, &workspace_weak)
+		decorator := context.as_decorator()
+		assert decorator.active_pane().get().id == 10
+		active := panegroup.new_active_decorator(&pane, &workspace_weak)
+		assert active.active_pane().get().id == 10
+		assert pane.strong_count() == 3
+		assert workspace.strong_count() == 1
+		assert project.strong_count() == 2
+		assert app_state.strong_count() == 2
+	}
+	assert releases == 4
+}

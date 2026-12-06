@@ -1,0 +1,11 @@
+// expect-error: cannot return a reference to local storage
+module main
+import panegroup
+fn release(_ panegroup.NativeKind, _ u64) {}
+fn escape['a]() panegroup.ActivePaneDecorator['a] {
+	active := panegroup.own_native(1, .pane, release)
+	workspace := panegroup.own_native(2, .workspace, release)
+	weak := workspace.downgrade()
+	return panegroup.new_active_decorator(&active, &weak)
+}
+fn main() { decorator := escape(); assert decorator.active_pane().get().id == 1 }

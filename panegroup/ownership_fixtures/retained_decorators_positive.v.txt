@@ -1,0 +1,82 @@
+module main
+
+import panegroup
+import sync.arc
+
+__global releases = 0
+
+fn release(_ panegroup.NativeKind, _ u64) { releases++ }
+fn consume(owner arc.Arc[panegroup.Native]) { drop_owned(owner) }
+fn live(weak &arc.Weak[panegroup.Native]) bool {
+	mut owner := weak.upgrade() or { return false }
+	owner.drop()
+	return true
+}
+
+fn main() {
+	{
+		pane := panegroup.own_native(1, .pane, release)
+		mut workspace := panegroup.own_native(2, .workspace, release)
+		pane_weak := pane.downgrade()
+		workspace_weak := workspace.downgrade()
+		mut active := panegroup.new_active_decorator(&pane, &workspace_weak)
+		mut decorator := active.as_decorator()
+		// Each render wrapper retains the native storage used by its accessors.
+		consume(pane)
+		active.drop()
+		workspace.drop()
+		assert decorator.active_pane().get().id == 1
+		assert !live(decorator.workspace())
+		assert live(&pane_weak)
+		decorator.drop()
+		assert !live(&pane_weak)
+	}
+	assert releases == 2
+	{
+		mut pane := panegroup.own_native(3, .pane, release)
+		mut project := panegroup.own_native(4, .project, release)
+		mut app := panegroup.own_native(5, .app_state, release)
+		mut workspace := panegroup.own_native(6, .workspace, release)
+		workspace_weak := workspace.downgrade()
+		project_weak := project.downgrade()
+		app_weak := app.downgrade()
+		mut followers := [panegroup.FollowerState{center_pane: pane.clone()}]
+		mut calls := [panegroup.own_native(7, .active_call, release)]
+		mut context := panegroup.new_pane_render_context(&project, &followers, &calls, &pane, &app, &workspace_weak)
+		mut decorator := context.as_decorator()
+		context.drop()
+		followers = []panegroup.FollowerState{}
+		for calls.len > 0 { mut call := calls.pop(); call.drop() }
+		calls = []arc.Arc[panegroup.Native]{}
+		pane.drop()
+		project.drop()
+		app.drop()
+		workspace.drop()
+		assert decorator.active_pane().get().id == 3
+		assert !live(decorator.workspace())
+		assert live(&project_weak) && live(&app_weak)
+		decorator.drop()
+		assert !live(&project_weak) && !live(&app_weak)
+	}
+	assert releases == 7
+	{
+		mut pane := panegroup.own_native(8, .pane, release)
+		mut project := panegroup.own_native(9, .project, release)
+		mut app := panegroup.own_native(10, .app_state, release)
+		mut workspace := panegroup.own_native(11, .workspace, release)
+		weak := workspace.downgrade()
+		followers := []panegroup.FollowerState{}
+		calls := []arc.Arc[panegroup.Native]{}
+		mut decorator := panegroup.new_pane_render_context(&project, &followers, &calls, &pane, &app, &weak).into_decorator()
+		assert pane.strong_count() == 2
+		assert project.strong_count() == 2 && app.strong_count() == 2
+		pane.drop()
+		project.drop()
+		app.drop()
+		workspace.drop()
+		assert decorator.active_pane().get().id == 8
+		assert !live(decorator.workspace())
+		decorator.drop()
+	}
+	assert releases == 11
+}

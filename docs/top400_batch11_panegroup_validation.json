@@ -1,0 +1,133 @@
+{
+  "module": "panegroup",
+  "rank": 268,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "tree_test.v",
+      "passed": true
+    },
+    {
+      "name": "tree_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "context_borrow_escape.v.txt",
+      "passed": true
+    },
+    {
+      "name": "decorator_borrow_escape.v.txt",
+      "passed": true
+    },
+    {
+      "name": "decorator_move.v.txt",
+      "passed": true
+    },
+    {
+      "name": "group_move.v.txt",
+      "passed": true
+    },
+    {
+      "name": "pane_borrow_escape.v.txt",
+      "passed": true
+    },
+    {
+      "name": "pane_list_borrow_escape.v.txt",
+      "passed": true
+    },
+    {
+      "name": "retained_decorators_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "retained_decorators_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "tree_clone_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "tree_clone_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 69,
+    "comments": 36,
+    "source_blob": "ebbb1236b4f05f8236817d39ee2c8a541ee6bd39"
+  },
+  "behavior_groups": 23,
+  "native_lifetime_tests": [
+    "test_active_decorator_borrows_and_render_retains_panes",
+    "test_peer_decoration_status_and_join_capture_lifetime",
+    "test_event_captures_survive_frame_and_release_native_hitboxes",
+    "test_tree_split_fallback_nested_order_and_last_native_owners",
+    "test_tree_swap_invert_and_clone_share_flex_and_boxes",
+    "test_tree_pane_list_retains_snapshot_through_split_swap_and_cleanup",
+    "test_tree_pane_list_scope_drop_releases_snapshot_guard",
+    "test_tree_replacing_root_releases_old_variant_and_collapsed_axis",
+    "test_drag_buckets_minimum_size_and_serialize_errors"
+  ],
+  "sanitized_behavior_groups": 23,
+  "positive_ownership_fixtures": 2,
+  "negative_ownership_fixtures": 6,
+  "sanitized_positive_ownership_fixtures": 2,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 d2e47e4",
+  "compiler_revision": "d2e47e499b4ebf28bb09d06db79230c9e8dd38ac",
+  "files_sha256": {
+    "panegroup/adapters.v": "0d5f543d6e8c388927fccc06c0d86dfa5f6c64259187ff3e6b63c83de32c0c76",
+    "panegroup/behavior_test.v": "f2de1d0433cfaa3f4c2b7594b2de2dfb41610c50a9c1c3112951a18f6837dd3b",
+    "panegroup/decoration.v": "ae1d0ed28b05a242eccff221d31b7dbf67864b8f6e7612210b10ef96c45bd388",
+    "panegroup/geometry.v": "9ee393d5327d50641cbbff3a98ae4cacb66da41bf1d9392ab9245c4d1b8c3add",
+    "panegroup/layout.v": "4770941dd80d488600c3a624f1ee8ac059d615558113b09dbca08a1ab5993a9e",
+    "panegroup/ownership_fixtures/context_borrow_escape.v.txt": "788fe0d7412f491dc476d470f34de98a27d7c0962fd26e4b3e9015a90b958f63",
+    "panegroup/ownership_fixtures/decorator_borrow_escape.v.txt": "f0d18bfedd79066d1ff2a35a5aa4fdfc8fdb2c15db004ceca5f4dee96d2e7d40",
+    "panegroup/ownership_fixtures/decorator_move.v.txt": "c9f20a39e1f40cf0d71cc1f2c586a4dd92f7c96f5848a689dd89493e524c31b8",
+    "panegroup/ownership_fixtures/group_move.v.txt": "ec01835a01e10922bdc60ccf9bae2233178d07ced22b1a6812332773a1ce9be7",
+    "panegroup/ownership_fixtures/pane_borrow_escape.v.txt": "c126382ffdf6e315461ccf513346066d18ab04557d31f1dd8e4578220aa40240",
+    "panegroup/ownership_fixtures/pane_list_borrow_escape.v.txt": "13fc914d5aeaa02fff60616115ad3d8a575d7e007a58ecba9284c7ef8732d241",
+    "panegroup/ownership_fixtures/retained_decorators_positive.v.txt": "53c99d1cb414f3a1c2029a7a7aebf343f44cf3eb56726a61edee3c2cbb5e301c",
+    "panegroup/ownership_fixtures/tree_clone_positive.v.txt": "a2ac9d11121acda1c2d3330cce2a547bd48a3454a31a76b52f7d824727c8fdb5",
+    "panegroup/placeholders.v": "cbab6a4eaf12c0911ae5d133778e8e693c2c9f4ca5f2c2cc840c962a5b742136",
+    "panegroup/render.v": "d6f2204b6452237b10cc34377548049de351a8cb667822d44d17dba4712bc460",
+    "panegroup/source_comments.v": "c13dbf79af80ebf0d4f2024b2d5b8c97f8b2e651f0d12e499a65a44d6d4f96af",
+    "panegroup/tree.v": "fcabbf389a9f009719805c48231921129253372ebf92a5be413ef68b3da3700d",
+    "panegroup/tree_test.v": "4222ff5e4e28984a8325886762cc4c53ebc509478b31f6a0e15b81a81db663bb",
+    "panegroup/types.v": "b1eb73f186d9054786f184bc1ced5c548e63680d614942f98c7b0e71bf87171e"
+  },
+  "source_map_sha256": "1a9b03dd0023c4958e2cc689c83d8dc8f6db2c02df30fb19aad37240017f1190",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch11.py": "8e1fe76ebda5fea8c412ce8a2f79b8d452137b9869db3de19517d23ec1dd33fb",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "f682c57ae30ba9f411e02e4458c68f3dc0e311b961e1af467771eb3e0a7b1956",
+  "compiler_source_unmodified": true
+}

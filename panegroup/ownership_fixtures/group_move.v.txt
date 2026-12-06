@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import panegroup
+fn release(_ panegroup.NativeKind, _ u64) {}
+fn consume(group panegroup.PaneGroup) { assert group.full_height_column_count() == 1 }
+fn main() {
+	group := panegroup.new(panegroup.own_native(1, .pane, release))
+	consume(group)
+	assert group.full_height_column_count() == 1
+}
