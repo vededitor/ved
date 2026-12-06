@@ -26,6 +26,38 @@ The first one hundred source files are split into ninety-nine modules: `acpthrea
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
 
 
+## Third ownership batch beyond rank 400
+
+This parallel batch adds `vscodethemeconverter`, `filterlanguages`, `gpuiqueue`,
+`customhighlights`, `canonicalpath`, `forgejohost`, `excerptranges`, `apcacontrast`,
+`utilmarkdown`, and `mermaidaccentcolors` at ranks **714, 715, 724, 741, 760, 765,
+781, 786, 794, and 796**. All ten were previously untranslated and unreserved;
+the first 400 ranked sources are outside this batch. Maps cover **121 production
+functions**, **380 original production comment tokens**, and **3,672 production-section Rust lines**.
+
+Unmodified **V 0.5.3 d2e47e4**
+(`d2e47e499b4ebf28bb09d06db79230c9e8dd38ac`) passed all ten complete production
+builds with `-ownership -gc none -no-skip-unused`, **99 behavior groups** normally
+and under **ASAN/UBSAN**, **24 intended ownership rejections**, and **11 positive
+ownership controls** normally and sanitized. Exact source, map, fixture, compiler
+and dependency hashes are rechecked before fresh combined normal/sanitized runs.
+The combined executable exercises all ten public APIs together.
+
+Moves, explicit borrows/lifetimes, actual Arc/Weak owners and native Drop cleanup
+preserve the translated ownership paths. Resource checks cover descriptor
+closure, final queue release, payload destruction and task cancellation.
+Retained immutable storage handles current compiler borrow-checking gaps.
+Typed adapters document missing native/editor services. Linux native behavior
+is validated; other native targets remain documented integration boundaries.
+
+See the [source-by-source report](docs/top800_after400_batch3_validation.md),
+[aggregate receipt](docs/top800_after400_batch3_validation.json),
+[publication proof](docs/top800_after400_batch3_publication.json),
+[completed selection](docs/top800_after400_batch3_selection.json), and
+[combined example](examples/top800_after400_batch3/main.v).
+Completed modules were pushed incrementally to `main`, preserving concurrent work.
+
+
 ## Tenth ten-file ownership batch within ranks 1–300
 
 This parallel batch adds `ratepredictionmodal`, `webevents`, `lsplogview`,
