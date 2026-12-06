@@ -1,0 +1,9 @@
+module main
+import icontheme
+import sync.arc
+fn consume(theme arc.Arc[icontheme.IconTheme]) { assert theme.get().id == 'zed' }
+fn main() {
+	theme := icontheme.default_icon_theme()
+	consume(theme)
+	println(theme.get().id) // expected: use of moved value
+}

@@ -1,0 +1,10 @@
+module main
+import icontheme
+import sync.arc
+fn main() {
+	first := icontheme.default_icon_theme()
+	second := first.clone()
+	assert arc.ptr_eq(&first, &second)
+	assert first.get().id == 'zed'
+	assert second.get().file_stems['Dockerfile'] == 'docker'
+}
