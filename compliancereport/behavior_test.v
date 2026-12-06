@@ -41,3 +41,12 @@ fn test_empty_report_and_escape_order() {
  text:='a\\|[b]\r\nc'
  assert escape_markdown_link_text(&text)==r'a\\\|\[b\]<br>c'
 }
+fn test_failed_write_error_preserves_path_text() {
+ report:=new_report()
+ path:=''
+ report.write_markdown(&path) or {
+  assert err.msg().starts_with('Failed to create markdown report at :')
+  return
+ }
+ assert false
+}

@@ -1,0 +1,8 @@
+module main
+import aisettingitem
+fn main() {
+ item:=aisettingitem.new_item('id','Server',.running,.extension)
+ rendered:=item.render()
+ println(item.render().id) // expected: use of moved value
+ println(rendered.id)
+}

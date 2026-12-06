@@ -150,10 +150,10 @@ pub fn (report &Report) summary() ReportSummary { return summary_from_entries(&r
 pub fn (report Report) write_markdown(path &string) ! {
  parent := os.dir(*path)
  if parent != '' && parent != '.' {
-  os.mkdir_all(parent) or { return error('Failed to create parent directory for markdown report at ${path}: ${err}') }
+  os.mkdir_all(parent) or { return error('Failed to create parent directory for markdown report at ${*path}: ${err}') }
  }
  text := report.markdown()
- mut file := os.create(*path) or { return error('Failed to create markdown report at ${path}: ${err}') }
+ mut file := os.create(*path) or { return error('Failed to create markdown report at ${*path}: ${err}') }
  defer { file.close() }
  file.write_string(text)!
  file.flush()
