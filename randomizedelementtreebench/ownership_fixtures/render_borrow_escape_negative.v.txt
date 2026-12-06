@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import randomizedelementtreebench as bench
+fn borrowed_text['a](value &'a bench.Element) &'a string { return &value.text }
+fn invalid() &string {
+	value := bench.Element{text: 'owned render storage'.clone()}
+	return borrowed_text(&value)
+}
+fn main() { println(invalid()) }

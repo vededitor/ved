@@ -1,0 +1,127 @@
+{
+  "module": "randomizedelementtreebench",
+  "rank": 218,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "borrow_clone_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "borrow_clone_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "render_borrow_escape_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "rng_move_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 78,
+    "comments": 174,
+    "source_blob": "56c1423239a78a7afd7afeabfeb38c467529c8dc"
+  },
+  "behavior_groups": 16,
+  "native_lifetime_tests": [
+    "test_family_sampling_hash_ranges_and_rng_native_lifetimes",
+    "test_native_clone_weak_and_runtime_outlive_context",
+    "test_prepared_measurement_warmup_interval_stats_and_callback_drop",
+    "test_tree_entrypoints_forward_all_inputs_and_mutations",
+    "test_mixed_batched_setup_and_teardown_outside_timing",
+    "test_text_render_values_two_updates_and_retained_children",
+    "test_churn_replacement_snapshot_ownership_and_render_shapes",
+    "test_first_population_description_once_and_guard_error_payload_release",
+    "test_platform_font_gates_and_native_font_system_release",
+    "test_scroll_virtual_range_boundaries_handles_and_warmup",
+    "test_sibling_renderer_copies_styles_without_consuming_snapshot"
+  ],
+  "sanitized_behavior_groups": 16,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 7f191cf",
+  "compiler_revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+  "files_sha256": {
+    "randomizedelementtreebench/adapters.v": "df47a2528b92dfc4c7f94c81260065f09a52782d2dc515adaceacb7b1a210194",
+    "randomizedelementtreebench/behavior_test.v": "b00bc8ef0bffd373dc3ad31c57ca3c45a725d89d1895a783975c0d7b04f3606f",
+    "randomizedelementtreebench/elements.v": "8e33f259072ced7fad8418495e234bc9b1829a4471cf1711e1bbf57fe371f9e1",
+    "randomizedelementtreebench/families.v": "cd111f9869bc25d0ddb625b0fa0531c699081aff634eec1cc5f9d47315d712b2",
+    "randomizedelementtreebench/measure.v": "3c4c69ef1dcd3c83bdfb384b66ee4ff06328bb4f2cb184e0d5453016c454154c",
+    "randomizedelementtreebench/metrics.v": "36116757e75adac03b2daf87bcadcd6c259c146a2bac8c8c577c0bac06b31ced",
+    "randomizedelementtreebench/mixed.v": "ff6a40bd90884a92319ad8cabb99d0b913e6d0abfd203204bb7af4a6cdb768f8",
+    "randomizedelementtreebench/ownership_fixtures/borrow_clone_positive.v.txt": "ec07e68ccd94126df2efd0a65018fed9ec0d355f778e42d0d39f78fdb767d2d1",
+    "randomizedelementtreebench/ownership_fixtures/render_borrow_escape_negative.v.txt": "34873086913b25d1feaba7ac73124324c1d0c6c41c9184016cdb73102235ec93",
+    "randomizedelementtreebench/ownership_fixtures/rng_move_negative.v.txt": "ece8e53ce4bce22e87e6bafc04a74db19c4455155fc67ae7d4185228f78524a9",
+    "randomizedelementtreebench/registration.v": "ca1b353491bc8cce4772bc05ca2b2e34470190125bcf5ea4c564354b7cdb8e9b",
+    "randomizedelementtreebench/scroll.v": "82def92528ef274ee7103808b19a88e794d3b6c1be17c80856e650949dc83076",
+    "randomizedelementtreebench/source_comments.v": "9558848217210a4a17f0d00e60af3f5188f7f221210d726cb2f12fb94544e410",
+    "randomizedelementtreebench/text.v": "c7c5f5066575d6b15a68cf476406628d4d51051cac2fc015cf7832884f1a7c8b",
+    "randomizedelementtreebench/workloads.v": "8b66da748e0e3e2928459ffbffa6c99845d36146bb037b40a70e2fa5f562a5c7"
+  },
+  "source_map_sha256": "1227a0b96e953366b9f0520b4904c71c6532d0e5c3735d200d6309eb82f39252",
+  "source_map_completed": true,
+  "local_dependencies": [
+    "randomizedelementtree"
+  ],
+  "local_dependency_files_sha256": {
+    "randomizedelementtree/behavior_test.v": "ed0e5bb40395d8e63a90b8f913fa7d448dc712d3c278a73baf1259925fc2d675",
+    "randomizedelementtree/config.v": "6d9f86729dde25d28e56d4e24e3c0619753ebdb3e002474b6660e6807ebd4b5d",
+    "randomizedelementtree/debug.v": "129f932c638418aa85a605f15bd932c988e28696b8a8d52aa1cbb9803c405ecb",
+    "randomizedelementtree/element.v": "f65cb0977ef58da428496fa17f337574fd2370164af57eacb50c049eda76f5a6",
+    "randomizedelementtree/entities.v": "c0768631513a96b4f2fb8e5d8b7c63919400156dd2e3420d68a39e5722590e69",
+    "randomizedelementtree/example.v": "fb11c820e049b3b2be277cf29b857f9c99cd7fbba374bb15eb7cca3dc1eae683",
+    "randomizedelementtree/measured.v": "5962e159ab9cc0dc5b424beb1eba23411af7504b5a68c1d6164096213fb10319",
+    "randomizedelementtree/ownership.v": "86ce6f7b60e118ec7471dcd43988f552102c105fcb42af1f96fcf764be805edf",
+    "randomizedelementtree/ownership_fixtures/bounds_builder_move.v.txt": "53e8700fc3363013894de98e757bbf448a0a888404021e07874493aa10bab0f9",
+    "randomizedelementtree/ownership_fixtures/entity_move.v.txt": "bb91e27f5b107f278e650cb06d5bc8a61037b2ecf6d907b5dc71dca27f1d2072",
+    "randomizedelementtree/ownership_fixtures/live_borrow.v.txt": "d6a1589e42e34e0a0968504e2751f89f09a853e845a5df1dfd9e7508c2bf954c",
+    "randomizedelementtree/ownership_fixtures/native_move.v.txt": "94f2b09b850cc41f1199d688eebbb3389d15d6a82cc97cd39d53fcb4d4707ce6",
+    "randomizedelementtree/ownership_fixtures/plan_move.v.txt": "151aa127e282f07701a0a49e479f5c11fe5a4cb939ff5b98bc86106890db9282",
+    "randomizedelementtree/ownership_fixtures/positive.v.txt": "f254884cf9e5a049bc6594f211fa7b2d76c37b579cc336106f8268b7f9a0439e",
+    "randomizedelementtree/ownership_fixtures/reassign_borrow.v.txt": "b6f5820effc12d2032dfc061b237c39443e2dfc2a14daf6010c019cdbf99dcd7",
+    "randomizedelementtree/ownership_fixtures/rng_move.v.txt": "a7416530ee00b28240582fd90f1b80059d0800f3171055fa6b74a24c569e979a",
+    "randomizedelementtree/ownership_fixtures/snapshot_move.v.txt": "e9abbfed681603999146e5a8237eee54ae471ef92089175e758aec321b5aa199",
+    "randomizedelementtree/render.v": "ac3642943106e7ff3c2b45e0b276124cace59c928eca6ba9c5912441d02cee81",
+    "randomizedelementtree/render_types.v": "d9ca03ec04fb7e43ec09353fc307060ac23a03df46b3a8ff81221c4581e7414c",
+    "randomizedelementtree/source_comments.v": "813f9afbabafad430d06a14312486bcae9ccc78498d66e91556e74c02b467d29",
+    "randomizedelementtree/styles.v": "684b61c5e0dd5f6ccdba0b57a729809dcedacf4e91987f55b2a368f8a5dc7653",
+    "randomizedelementtree/topology.v": "996991b0f16c911f73be13e6e38040c86a2209962a2e0f968a18fdaf2b942787",
+    "randomizedelementtree/traits.v": "f33698560ddcf0e45bf1a1a94104e216abe245f068287c38fa2eff67d99b194c",
+    "randomizedelementtree/tree.v": "382cc63b94d89b11e91efe9fb4b28e17b41792bfc72aae698f7d31ffb1b7f23b",
+    "randomizedelementtree/types.v": "5634fdc08ed5a49c3328938eb689c177d53910ac192fe08883f621910c60b140"
+  },
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch12.py": "c8749f043a3fe8fa6c4a4fc6e128c2a5f562c2c8da401abb5816ca51f1ae3d12",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "11e46ce2424e13478a99a6eaaafaf9cedc30d9d14f2a1160a7e9d6d2b56dbc19",
+  "compiler_source_unmodified": true
+}

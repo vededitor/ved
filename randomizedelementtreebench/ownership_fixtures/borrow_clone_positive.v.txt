@@ -1,0 +1,16 @@
+module main
+import randomizedelementtreebench as bench
+fn borrowed(value &bench.TreeInput) string { return value.family.clone() }
+fn borrowed_text['a](value &'a bench.Element) &'a string { return &value.text }
+fn main() {
+	value := bench.TreeInput{family: 'owned family'.clone()}
+	copy := value.clone()
+	assert borrowed(&value) == borrowed(&copy)
+	mut element := bench.Element{text: 'owned render payload'.clone(), children: [bench.Element{text: 'child'.clone()}]}
+	mut duplicate := element.clone()
+	assert *borrowed_text(&element) == 'owned render payload'
+	element.drop()
+	assert *borrowed_text(&duplicate) == 'owned render payload'
+	assert duplicate.children[0].text == 'child'
+	duplicate.drop()
+}

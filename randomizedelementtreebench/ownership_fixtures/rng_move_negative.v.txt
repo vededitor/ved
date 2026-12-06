@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import randomizedelementtreebench as bench
+fn consume(value bench.Rng) { drop_owned(value) }
+fn invalid(value bench.Rng) {
+	consume(value)
+	drop_owned(value)
+}
+fn main() {}
