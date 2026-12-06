@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import mentionset
+fn consume(task mentionset.MentionTask) { assert !task.peek().pending }
+fn main() {
+	task := mentionset.ready_mention(mentionset.link_mention())
+	consume(task)
+	assert !task.peek().pending
+}

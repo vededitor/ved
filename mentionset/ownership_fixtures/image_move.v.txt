@@ -1,0 +1,9 @@
+// expect-error: use of moved value
+module main
+import mentionset
+fn consume(image mentionset.Mention) { assert image.kind == .image }
+fn main() {
+	image := mentionset.image_mention('encoded pixels'.to_owned(), .png)
+	consume(image)
+	assert image.image[0].data.get().text == 'encoded pixels'
+}

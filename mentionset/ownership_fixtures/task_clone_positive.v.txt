@@ -1,0 +1,17 @@
+module main
+import mentionset
+fn inspect(task &mentionset.MentionTask) bool { return !task.peek().pending }
+fn consume(task mentionset.MentionTask) { assert inspect(&task) }
+fn main() {
+	task := mentionset.ready_mention(mentionset.text_mention('shared result'.to_owned(), []))
+	assert inspect(&task)
+	assert task.strong_count() == 1
+	{
+		other := task.clone()
+		assert task.strong_count() == 2
+		assert other.peek().value[0].content == 'shared result'
+		consume(other)
+	}
+	assert task.strong_count() == 1
+	assert task.peek().value[0].content == 'shared result'
+}
