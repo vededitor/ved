@@ -1,5 +1,33 @@
 # Zed source files in V
 
+## Run the basic desktop editor
+
+A runnable Linux X11/XWayland text editor now connects the translated
+`textbuffer` engine to actual native input, Cairo/Pango rendering and local-file
+operations. Build with the latest unmodified V compiler and ownership checking:
+
+```sh
+bash scripts/build_editor.sh
+./build/zed-editor path/to/file.txt
+```
+
+It supports Unicode typing and grapheme movement, mouse/keyboard selection,
+scrolling, copy/cut/paste, undo/redo, open/new/save/Save As, overwrite and
+unsaved-change prompts, and literal Find/Replace. Runtime libraries, keyboard
+shortcuts, ownership boundaries, tests and remaining platform limitations are
+documented in [the desktop editor guide](docs/editor_app.md).
+
+The root module demonstration also compiles, links and runs with ownership
+enabled; use [the staged native build](docs/native_demo_build.md) on hosts with
+limited memory. The interactive application has a separate `cmd/editor` entry
+point and [live desktop CI](.github/workflows/editor.yml).
+
+These concrete application attachments reuse the existing translated Rust logic
+and comments. They do not increase the complete Rust-file coverage counts below
+or claim that every Zed/GPUI service has been attached to the desktop target.
+
+## Translation coverage
+
 V translations using ownership mode for Zed production code. The
 [committed coverage snapshot](docs/top400_batch13_top800_coverage.json) records
 **513 of 800 ranked Rust sources (64.12%)**,

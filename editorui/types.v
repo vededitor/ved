@@ -177,6 +177,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		}
 		.mouse_move {
 			if editor.dragging && editor.prompt == .none {
+				editor.cancel_paste()
 				if event.y < 48 { editor.scroll_row = imax(0, editor.scroll_row - 1) }
 				if event.y >= editor.height - 28 {
 					editor.scroll_row = imin(editor.document.line_count() - 1, editor.scroll_row + 1)

@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+
+import editorapp
+import editorplatform
+import editorui
+
+fn main() {
+	document := editorapp.new_untitled()
+	window := editorplatform.headless(64, 64) or { panic(err) }
+	editor := editorui.new_editor(document, window, 64, 64) or { panic(err) }
+	assert editor.window.is_headless()
+	println(window.is_headless()) // expect-error: use of moved value: `window`
+}

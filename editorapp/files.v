@@ -63,6 +63,9 @@ pub fn open_document(path string) !Document {
 
 pub fn (mut d Document) save() ! {
 	if d.path.len == 0 { return error('Untitled documents require Save As.') }
+	if !d.has_disk_snapshot && os.exists(d.path) {
+		return error('The file appeared on disk after this document was created; use Save As to confirm replacement.')
+	}
 	d.save_as(d.path.clone())!
 }
 

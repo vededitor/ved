@@ -188,6 +188,38 @@ fn test_external_modification_and_readonly_errors_preserve_disk_bytes() {
 	assert document.is_dirty()
 }
 
+fn test_first_save_rejects_an_appeared_file_until_explicit_save_as() {
+	directory := document_test_directory()
+	defer { os.rmdir_all(directory) or {} }
+	path := os.join_path(directory, 'new.txt')
+	assert !os.exists(path)
+	mut document := new_untitled()
+	// Match the CLI's new-file flow: the path exists in the document before
+	// there is a file or a saved baseline on disk.
+	document.path = path.clone()
+	document.insert('our unsaved text') or { panic(err) }
+	assert !document.has_saved_file()
+	os.write_file(path, 'created by another process') or { panic(err) }
+	mut rejected := false
+	document.save() or {
+		rejected = true
+		assert err.msg().contains('appeared on disk')
+	}
+	assert rejected, 'First Save overwrote a file that appeared after document creation.'
+	assert os.read_file(path) or { panic(err) } == 'created by another process'
+	assert document.text() == 'our unsaved text'
+	assert document.path == path
+	assert document.is_dirty()
+	assert !document.has_saved_file()
+	// The UI obtains overwrite confirmation before invoking explicit Save As.
+	document.save_as(path.clone()) or { panic(err) }
+	assert os.read_file(path) or { panic(err) } == 'our unsaved text'
+	assert document.path == path
+	assert !document.is_dirty()
+	assert document.has_saved_file()
+	assert (os.ls(directory) or { panic(err) }) == ['new.txt']
+}
+
 fn test_symlink_open_preserves_link_and_save_as_rejects_link_replacement() {
 	// Keep owning locals at function scope. The latest upstream ownership
 	// backend otherwise emits their cleanup inside a non-returning error

@@ -205,7 +205,7 @@ fn (mut editor Editor) submit_prompt(all bool) {
 				return
 			}
 			target := os.abs_path(text)
-			if target != editor.document.path && os.exists(target) && !os.is_link(target) {
+			if (target != editor.document.path || !editor.document.has_saved_file()) && os.exists(target) && !os.is_link(target) {
 				editor.pending_save_path = target
 				editor.prompt = .confirm_overwrite
 				editor.needs_redraw = true

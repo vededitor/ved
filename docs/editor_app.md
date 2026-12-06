@@ -84,9 +84,11 @@ preserves an existing file's owner/group/mode, then atomically renames it and
 syncs its parent directory. The saved baseline and document path change only
 after the operation succeeds. Comparing disk bytes with the opening/last-save
 snapshot detects an externally modified file before a normal save. This is not
-a cross-process lock: another writer can still race the check. ACLs and extended
-attributes are not copied. The Windows atomic-replacement attachment remains an
-explicit error-returning placeholder.
+a cross-process lock: another writer can still race the check. A first Save also
+rejects a destination that appeared after starting a new file; explicit Save As
+obtains confirmation before replacing it. ACLs and extended attributes are not
+copied. The Windows atomic-replacement attachment remains an explicit
+error-returning placeholder.
 
 ## Ownership and source provenance
 
@@ -122,6 +124,7 @@ Run the focused application suite after refreshing the compiler:
 
 ```sh
 V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/test_editor_app.sh
+V_COMPILER="$PWD/build/toolchain/v/v" bash scripts/test_editor_app_asan.sh
 ```
 
 This compiles and runs document regressions, dispatches edits through the actual
@@ -130,6 +133,11 @@ Unicode grapheme deletion, overwrite and dirty-close decisions, recoverable
 input errors, mouse selection and actual raster output. The platform probe also
 checks text geometry, hit testing, clipping, resize and native-resource release.
 `build/editor-integration.png` records the rendered application.
+
+The suite first verifies a positive ownership control and two strict compile-only
+rejections through the real `new_editor` constructor. Using either the document
+or window after moving it into the editor must fail at the marked source line
+with the intended moved-value diagnostic. No rejection fixture is executed.
 
 For actual OS-window and clipboard coverage, install `xvfb`, `xdotool`, and
 `xclip`, then run:
@@ -156,6 +164,12 @@ regressions and headless rendering passed. The full application integration also
 passed AddressSanitizer and UndefinedBehaviorSanitizer with `-ownership -gc none`;
 leak scanning was disabled for process-wide native library caches. These results
 record the tested compiler and are not a version pin.
+
+Live X11 execution is a separate CI gate. The local host could load the rendering
+libraries, but its packaged Xvfb could not initialize because its compiled XKB
+output path requires `/tmp`, which is absent in this restricted environment.
+The live CI result must be checked separately; headless success does not prove
+a tested interactive desktop session.
 
 ## Scope
 

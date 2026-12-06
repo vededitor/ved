@@ -64,6 +64,10 @@ pub fn (d &Document) is_dirty() bool {
 	return d.buffer.snapshot_value.visible_text != d.saved_text
 }
 
+// A path assigned to a new document is only a proposed destination. Reading
+// or successfully saving a file establishes the disk baseline used by Save.
+pub fn (d &Document) has_saved_file() bool { return d.has_disk_snapshot }
+
 pub fn (d &Document) line_ending_label() string {
 	return d.buffer.snapshot_value.line_ending().label()
 }
