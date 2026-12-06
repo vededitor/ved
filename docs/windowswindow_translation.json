@@ -1,0 +1,1250 @@
+{
+  "rank": 222,
+  "module": "windowswindow",
+  "source_path": "crates/gpui_windows/src/window.rs",
+  "source_bytes": 62430,
+  "source_lines": 1760,
+  "source_blob": "34181383bc3016ccfb3c05441581c12fcb00f7a7",
+  "status": "completed",
+  "production_lines": 1705,
+  "production_ranges": [
+    [
+      1,
+      1705
+    ]
+  ],
+  "production_functions": 90,
+  "production_comments": 83,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 40,
+      "rust": "deref",
+      "rust_owner": "impl std::ops::Deref for WindowsWindow",
+      "file": "windowswindow/owners.v",
+      "symbols": [
+        "WindowsWindow.deref"
+      ]
+    },
+    {
+      "source_line": 115,
+      "rust": "new",
+      "rust_owner": "impl WindowsWindowState",
+      "file": "windowswindow/state.v",
+      "symbols": [
+        "new_window_state"
+      ]
+    },
+    {
+      "source_line": 200,
+      "rust": "is_fullscreen",
+      "rust_owner": "impl WindowsWindowState",
+      "file": "windowswindow/state.v",
+      "symbols": [
+        "WindowsWindowState.is_fullscreen"
+      ]
+    },
+    {
+      "source_line": 204,
+      "rust": "is_maximized",
+      "rust_owner": "impl WindowsWindowState",
+      "file": "windowswindow/state.v",
+      "symbols": [
+        "WindowsWindowState.is_maximized"
+      ]
+    },
+    {
+      "source_line": 208,
+      "rust": "bounds",
+      "rust_owner": "impl WindowsWindowState",
+      "file": "windowswindow/state.v",
+      "symbols": [
+        "WindowsWindowState.bounds"
+      ]
+    },
+    {
+      "source_line": 216,
+      "rust": "calculate_window_bounds",
+      "rust_owner": "impl WindowsWindowState",
+      "file": "windowswindow/state.v",
+      "symbols": [
+        "WindowsWindowState.calculate_window_bounds"
+      ]
+    },
+    {
+      "source_line": 237,
+      "rust": "window_bounds",
+      "rust_owner": "impl WindowsWindowState",
+      "file": "windowswindow/state.v",
+      "symbols": [
+        "WindowsWindowState.window_bounds"
+      ]
+    },
+    {
+      "source_line": 253,
+      "rust": "content_size",
+      "rust_owner": "impl WindowsWindowState",
+      "file": "windowswindow/state.v",
+      "symbols": [
+        "WindowsWindowState.content_size"
+      ]
+    },
+    {
+      "source_line": 262,
+      "rust": "visibility",
+      "rust_owner": "impl WindowsWindowInner",
+      "file": "windowswindow/state.v",
+      "symbols": [
+        "WindowsWindowInner.visibility"
+      ]
+    },
+    {
+      "source_line": 270,
+      "rust": "new",
+      "rust_owner": "impl WindowsWindowInner",
+      "file": "windowswindow/state.v",
+      "symbols": [
+        "new_window_inner"
+      ]
+    },
+    {
+      "source_line": 304,
+      "rust": "toggle_fullscreen",
+      "rust_owner": "impl WindowsWindowInner",
+      "file": "windowswindow/state.v",
+      "symbols": [
+        "WindowLease.toggle_fullscreen"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowswindow/tasks.v",
+          "symbols": [
+            "Job.run_fullscreen"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 367,
+      "rust": "set_window_placement",
+      "rust_owner": "impl WindowsWindowInner",
+      "file": "windowswindow/state.v",
+      "symbols": [
+        "WindowLease.set_window_placement"
+      ]
+    },
+    {
+      "source_line": 392,
+      "rust": "system_settings",
+      "rust_owner": "impl WindowsWindowInner",
+      "file": "windowswindow/state.v",
+      "symbols": [
+        "WindowLease.system_settings"
+      ]
+    },
+    {
+      "source_line": 438,
+      "rust": "new",
+      "rust_owner": "impl WindowsWindow",
+      "file": "windowswindow/lifecycle.v",
+      "symbols": [
+        "new_window"
+      ]
+    },
+    {
+      "source_line": 596,
+      "rust": "window_handle",
+      "rust_owner": "impl rwh::HasWindowHandle for WindowsWindow",
+      "file": "windowswindow/owners.v",
+      "symbols": [
+        "WindowsWindow.window_handle"
+      ]
+    },
+    {
+      "source_line": 606,
+      "rust": "display_handle",
+      "rust_owner": "impl rwh::HasDisplayHandle for WindowsWindow",
+      "file": "windowswindow/owners.v",
+      "symbols": [
+        "WindowsWindow.display_handle"
+      ]
+    },
+    {
+      "source_line": 612,
+      "rust": "drop",
+      "rust_owner": "impl Drop for WindowsWindow",
+      "file": "windowswindow/lifecycle.v",
+      "symbols": [
+        "WindowsWindow.drop"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowswindow/tasks.v",
+          "symbols": [
+            "Job.run"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 635,
+      "rust": "bounds",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.bounds"
+      ]
+    },
+    {
+      "source_line": 639,
+      "rust": "is_maximized",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.is_maximized"
+      ]
+    },
+    {
+      "source_line": 643,
+      "rust": "window_bounds",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.window_bounds"
+      ]
+    },
+    {
+      "source_line": 651,
+      "rust": "content_size",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.content_size"
+      ]
+    },
+    {
+      "source_line": 655,
+      "rust": "resize",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.resize"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowswindow/tasks.v",
+          "symbols": [
+            "Job.run"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 680,
+      "rust": "scale_factor",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.scale_factor"
+      ]
+    },
+    {
+      "source_line": 684,
+      "rust": "appearance",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.appearance"
+      ]
+    },
+    {
+      "source_line": 688,
+      "rust": "display",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.display"
+      ]
+    },
+    {
+      "source_line": 692,
+      "rust": "mouse_position",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.mouse_position"
+      ]
+    },
+    {
+      "source_line": 705,
+      "rust": "modifiers",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.modifiers"
+      ]
+    },
+    {
+      "source_line": 709,
+      "rust": "capslock",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.capslock"
+      ]
+    },
+    {
+      "source_line": 713,
+      "rust": "set_input_handler",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.set_input_handler"
+      ]
+    },
+    {
+      "source_line": 717,
+      "rust": "take_input_handler",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.take_input_handler"
+      ]
+    },
+    {
+      "source_line": 721,
+      "rust": "prompt",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.prompt"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowswindow/tasks.v",
+          "symbols": [
+            "Job.run"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 815,
+      "rust": "activate",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.activate"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowswindow/tasks.v",
+          "symbols": [
+            "Job.run"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 869,
+      "rust": "request_attention",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.request_attention"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowswindow/tasks.v",
+          "symbols": [
+            "Job.run"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 890,
+      "rust": "is_active",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.is_active"
+      ]
+    },
+    {
+      "source_line": 894,
+      "rust": "visibility",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.visibility"
+      ]
+    },
+    {
+      "source_line": 898,
+      "rust": "is_hovered",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.is_hovered"
+      ]
+    },
+    {
+      "source_line": 902,
+      "rust": "background_appearance",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.background_appearance"
+      ]
+    },
+    {
+      "source_line": 906,
+      "rust": "is_subpixel_rendering_supported",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.is_subpixel_rendering_supported"
+      ]
+    },
+    {
+      "source_line": 910,
+      "rust": "set_title",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.set_title"
+      ]
+    },
+    {
+      "source_line": 916,
+      "rust": "set_background_appearance",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.set_background_appearance"
+      ]
+    },
+    {
+      "source_line": 943,
+      "rust": "minimize",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.minimize"
+      ]
+    },
+    {
+      "source_line": 947,
+      "rust": "zoom",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.zoom"
+      ]
+    },
+    {
+      "source_line": 958,
+      "rust": "toggle_fullscreen",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.toggle_fullscreen"
+      ]
+    },
+    {
+      "source_line": 967,
+      "rust": "is_fullscreen",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.is_fullscreen"
+      ]
+    },
+    {
+      "source_line": 971,
+      "rust": "on_request_frame",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.on_request_frame"
+      ]
+    },
+    {
+      "source_line": 975,
+      "rust": "on_input",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.on_input"
+      ]
+    },
+    {
+      "source_line": 979,
+      "rust": "on_active_status_change",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.on_active_status_change"
+      ]
+    },
+    {
+      "source_line": 987,
+      "rust": "on_visibility_change",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.on_visibility_change"
+      ]
+    },
+    {
+      "source_line": 992,
+      "rust": "on_hover_status_change",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.on_hover_status_change"
+      ]
+    },
+    {
+      "source_line": 1000,
+      "rust": "on_resize",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.on_resize"
+      ]
+    },
+    {
+      "source_line": 1004,
+      "rust": "on_display_changed",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.on_display_changed"
+      ]
+    },
+    {
+      "source_line": 1008,
+      "rust": "on_moved",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.on_moved"
+      ]
+    },
+    {
+      "source_line": 1012,
+      "rust": "on_should_close",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.on_should_close"
+      ]
+    },
+    {
+      "source_line": 1016,
+      "rust": "on_close",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.on_close"
+      ]
+    },
+    {
+      "source_line": 1020,
+      "rust": "on_hit_test_window_control",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.on_hit_test_window_control"
+      ]
+    },
+    {
+      "source_line": 1028,
+      "rust": "on_appearance_changed",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.on_appearance_changed"
+      ]
+    },
+    {
+      "source_line": 1036,
+      "rust": "draw",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.draw"
+      ]
+    },
+    {
+      "source_line": 1052,
+      "rust": "sprite_atlas",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.sprite_atlas"
+      ]
+    },
+    {
+      "source_line": 1056,
+      "rust": "get_raw_handle",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.get_raw_handle"
+      ]
+    },
+    {
+      "source_line": 1060,
+      "rust": "gpu_specs",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.gpu_specs"
+      ]
+    },
+    {
+      "source_line": 1064,
+      "rust": "update_ime_position",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.update_ime_position"
+      ]
+    },
+    {
+      "source_line": 1075,
+      "rust": "play_system_bell",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.play_system_bell"
+      ]
+    },
+    {
+      "source_line": 1080,
+      "rust": "a11y_init",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.a11y_init"
+      ]
+    },
+    {
+      "source_line": 1100,
+      "rust": "a11y_tree_update",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.a11y_tree_update"
+      ]
+    },
+    {
+      "source_line": 1116,
+      "rust": "a11y_update_window_bounds",
+      "rust_owner": "impl PlatformWindow for WindowsWindow",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "WindowsWindow.a11y_update_window_bounds"
+      ]
+    },
+    {
+      "source_line": 1131,
+      "rust": "request_initial_tree",
+      "rust_owner": "impl accesskit::ActivationHandler for A11yActivationHandler",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "A11yActivationHandler.request_initial_tree"
+      ]
+    },
+    {
+      "source_line": 1139,
+      "rust": "do_action",
+      "rust_owner": "impl accesskit::ActionHandler for A11yActionHandler",
+      "file": "windowswindow/platform.v",
+      "symbols": [
+        "A11yActionHandler.do_action"
+      ]
+    },
+    {
+      "source_line": 1148,
+      "rust": "handle_drag_drop",
+      "rust_owner": "impl WindowsDragDropHandler",
+      "file": "windowswindow/dragdrop.v",
+      "symbols": [
+        "WindowsDragDropHandler.handle_drag_drop"
+      ]
+    },
+    {
+      "source_line": 1158,
+      "rust": "DragEnter",
+      "rust_owner": "impl IDropTarget_Impl for WindowsDragDropHandler_Impl",
+      "file": "windowswindow/dragdrop.v",
+      "symbols": [
+        "WindowsDragDropHandler.drag_enter"
+      ]
+    },
+    {
+      "source_line": 1216,
+      "rust": "DragOver",
+      "rust_owner": "impl IDropTarget_Impl for WindowsDragDropHandler_Impl",
+      "file": "windowswindow/dragdrop.v",
+      "symbols": [
+        "WindowsDragDropHandler.drag_over"
+      ]
+    },
+    {
+      "source_line": 1246,
+      "rust": "DragLeave",
+      "rust_owner": "impl IDropTarget_Impl for WindowsDragDropHandler_Impl",
+      "file": "windowswindow/dragdrop.v",
+      "symbols": [
+        "WindowsDragDropHandler.drag_leave"
+      ]
+    },
+    {
+      "source_line": 1256,
+      "rust": "Drop",
+      "rust_owner": "impl IDropTarget_Impl for WindowsDragDropHandler_Impl",
+      "file": "windowswindow/dragdrop.v",
+      "symbols": [
+        "WindowsDragDropHandler.drag_drop"
+      ]
+    },
+    {
+      "source_line": 1301,
+      "rust": "new",
+      "rust_owner": "impl ClickState",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "new_click_state"
+      ]
+    },
+    {
+      "source_line": 1318,
+      "rust": "update",
+      "rust_owner": "impl ClickState",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "ClickState.update"
+      ]
+    },
+    {
+      "source_line": 1331,
+      "rust": "system_update",
+      "rust_owner": "impl ClickState",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "ClickState.system_update"
+      ]
+    },
+    {
+      "source_line": 1350,
+      "rust": "is_double_click",
+      "rust_owner": "impl ClickState",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "ClickState.is_double_click"
+      ]
+    },
+    {
+      "source_line": 1392,
+      "rust": "update",
+      "rust_owner": "impl WindowBorderOffset",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "WindowBorderOffset.update"
+      ]
+    },
+    {
+      "source_line": 1426,
+      "rust": "register_window_class",
+      "rust_owner": "free",
+      "file": "windowswindow/lifecycle.v",
+      "symbols": [
+        "register_window_class"
+      ]
+    },
+    {
+      "source_line": 1442,
+      "rust": "window_procedure",
+      "rust_owner": "free",
+      "file": "windowswindow/lifecycle.v",
+      "symbols": [
+        "window_procedure"
+      ],
+      "additional_targets": [
+        {
+          "file": "windowswindow/lifecycle.v",
+          "symbols": [
+            "window_procedure_create"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1488,
+      "rust": "window_from_hwnd",
+      "rust_owner": "free",
+      "file": "windowswindow/lifecycle.v",
+      "symbols": [
+        "window_from_hwnd"
+      ]
+    },
+    {
+      "source_line": 1502,
+      "rust": "get_module_handle",
+      "rust_owner": "free",
+      "file": "windowswindow/lifecycle.v",
+      "symbols": [
+        "get_module_handle"
+      ]
+    },
+    {
+      "source_line": 1516,
+      "rust": "register_drag_drop",
+      "rust_owner": "free",
+      "file": "windowswindow/lifecycle.v",
+      "symbols": [
+        "register_drag_drop"
+      ]
+    },
+    {
+      "source_line": 1530,
+      "rust": "calculate_window_rect",
+      "rust_owner": "free",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "calculate_window_rect"
+      ]
+    },
+    {
+      "source_line": 1555,
+      "rust": "calculate_client_rect",
+      "rust_owner": "free",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "calculate_client_rect"
+      ]
+    },
+    {
+      "source_line": 1575,
+      "rust": "retrieve_window_placement",
+      "rust_owner": "free",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "retrieve_window_placement"
+      ]
+    },
+    {
+      "source_line": 1604,
+      "rust": "dwm_set_window_composition_attribute",
+      "rust_owner": "free",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "dwm_set_window_composition_attribute"
+      ]
+    },
+    {
+      "source_line": 1628,
+      "rust": "set_window_composition_attribute",
+      "rust_owner": "free",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "set_window_composition_attribute"
+      ]
+    },
+    {
+      "source_line": 1678,
+      "rust": "set_non_rude_hwnd",
+      "rust_owner": "free",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "set_non_rude_hwnd"
+      ]
+    },
+    {
+      "source_line": 1689,
+      "rust": "is_window_presentable",
+      "rust_owner": "free",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "is_window_presentable"
+      ]
+    },
+    {
+      "source_line": 1693,
+      "rust": "is_cloaked",
+      "rust_owner": "free",
+      "file": "windowswindow/geometry.v",
+      "symbols": [
+        "is_cloaked"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 68,
+      "text": "/// Set when the next `draw_window` call must be treated as a forced"
+    },
+    {
+      "source_line": 69,
+      "text": "/// render. Used after a GPU device-lost recovery, where the next frame"
+    },
+    {
+      "source_line": 70,
+      "text": "/// must both re-enable drawing (via `mark_drawable`) and bypass the GPUI"
+    },
+    {
+      "source_line": 71,
+      "text": "/// view cache (which would otherwise replay stale atlas tile references"
+    },
+    {
+      "source_line": 72,
+      "text": "/// from the previous frame and panic in `DirectXAtlasTextures::texture`),"
+    },
+    {
+      "source_line": 73,
+      "text": "/// and when a forced render was requested while another draw was in"
+    },
+    {
+      "source_line": 74,
+      "text": "/// progress and had to be deferred."
+    },
+    {
+      "source_line": 79,
+      "text": "/// Shared with [`WindowsPlatformState::cursor_visible`]."
+    },
+    {
+      "source_line": 84,
+      "text": "/// Flag to instruct the `VSyncProvider` thread to invalidate the directx devices"
+    },
+    {
+      "source_line": 85,
+      "text": "/// as resizing them has failed, causing us to have lost at least the render target."
+    },
+    {
+      "source_line": 87,
+      "text": "/// Shared with [`WindowsPlatformState::draw_coordinator`] and every other window."
+    },
+    {
+      "source_line": 215,
+      "text": "// Calculate the bounds used for saving and whether the window is maximized."
+    },
+    {
+      "source_line": 249,
+      "text": "/// get the logical size of the app's drawable area."
+    },
+    {
+      "source_line": 250,
+      "text": "///"
+    },
+    {
+      "source_line": 251,
+      "text": "/// Currently, GPUI uses the logical size of the app to handle mouse interactions (such as"
+    },
+    {
+      "source_line": 252,
+      "text": "/// whether the mouse collides with other elements of GPUI)."
+    },
+    {
+      "source_line": 259,
+      "text": "/// Whether the window is being presented: shown and not minimized. Windows"
+    },
+    {
+      "source_line": 260,
+      "text": "/// has no notification for a window fully covered by other windows, so"
+    },
+    {
+      "source_line": 261,
+      "text": "/// that case reports `Visible`."
+    },
+    {
+      "source_line": 443,
+      "text": "// Native popups are not implemented on Windows yet. Rejecting lets callers fall back to"
+    },
+    {
+      "source_line": 444,
+      "text": "// gpui's in-window popovers."
+    },
+    {
+      "source_line": 469,
+      "text": "// Disable the parent window to make this dialog modal"
+    },
+    {
+      "source_line": 566,
+      "text": "// Failure to create a `WindowsWindowState` can cause window creation to fail,"
+    },
+    {
+      "source_line": 567,
+      "text": "// so check the inner result first."
+    },
+    {
+      "source_line": 615,
+      "text": "// `DestroyWindow` below sends `WM_SHOWWINDOW`; without a callback the"
+    },
+    {
+      "source_line": 616,
+      "text": "// resulting visibility report has nothing to notify."
+    },
+    {
+      "source_line": 618,
+      "text": "// clone this `Rc` to prevent early release of the pointer"
+    },
+    {
+      "source_line": 647,
+      "text": "/// get the logical size of the app's drawable area."
+    },
+    {
+      "source_line": 648,
+      "text": "///"
+    },
+    {
+      "source_line": 649,
+      "text": "/// Currently, GPUI uses the logical size of the app to handle mouse interactions (such as"
+    },
+    {
+      "source_line": 650,
+      "text": "/// whether the mouse collides with other elements of GPUI)."
+    },
+    {
+      "source_line": 774,
+      "text": "// the first few low integer values are reserved for known buttons"
+    },
+    {
+      "source_line": 775,
+      "text": "// so for simplicity we just go backwards from -1"
+    },
+    {
+      "source_line": 824,
+      "text": "// If the window is minimized, restore it."
+    },
+    {
+      "source_line": 833,
+      "text": "// premium ragebait by windows, this is needed because the window"
+    },
+    {
+      "source_line": 834,
+      "text": "// must have received an input event to be able to set itself to foreground"
+    },
+    {
+      "source_line": 835,
+      "text": "// so let's just simulate user input as that seems to be the most reliable way"
+    },
+    {
+      "source_line": 836,
+      "text": "// some more info: https://gist.github.com/Aetopia/1581b40f00cc0cadc93a0e8ccb65dc8c"
+    },
+    {
+      "source_line": 837,
+      "text": "// bonus: this bug also doesn't manifest if you have vs attached to the process"
+    },
+    {
+      "source_line": 862,
+      "text": "// todo(windows)"
+    },
+    {
+      "source_line": 863,
+      "text": "// crate `windows 0.56` reports true as Err"
+    },
+    {
+      "source_line": 920,
+      "text": "// using Dwm APIs for Mica and MicaAlt backdrops."
+    },
+    {
+      "source_line": 921,
+      "text": "// others follow the set_window_composition_attribute approach"
+    },
+    {
+      "source_line": 933,
+      "text": "// DWMSBT_MAINWINDOW => MicaBase"
+    },
+    {
+      "source_line": 937,
+      "text": "// DWMSBT_TABBEDWINDOW => MicaAlt"
+    },
+    {
+      "source_line": 1076,
+      "text": "// MB_OK: The sound specified as the Windows Default Beep sound."
+    },
+    {
+      "source_line": 1106,
+      "text": "// The borrow must be dropped before raising events, because"
+    },
+    {
+      "source_line": 1107,
+      "text": "// `events.raise()` calls `UiaRaiseAutomationPropertyChangedEvent`"
+    },
+    {
+      "source_line": 1108,
+      "text": "// which may send a nested `WM_GETOBJECT` back into this window"
+    },
+    {
+      "source_line": 1109,
+      "text": "// procedure, re-entering `handle_wm_getobject` which also borrows"
+    },
+    {
+      "source_line": 1110,
+      "text": "// `self.state.a11y`."
+    },
+    {
+      "source_line": 1117,
+      "text": "// Windows UIA handles window bounds tracking automatically."
+    },
+    {
+      "source_line": 1317,
+      "text": "/// update self and return the needed click count"
+    },
+    {
+      "source_line": 1333,
+      "text": "// SPI_SETDOUBLECLKWIDTH"
+    },
+    {
+      "source_line": 1337,
+      "text": "// SPI_SETDOUBLECLKHEIGHT"
+    },
+    {
+      "source_line": 1341,
+      "text": "// SPI_SETDOUBLECLICKTIME"
+    },
+    {
+      "source_line": 1510,
+      "text": "// this should never fail"
+    },
+    {
+      "source_line": 1519,
+      "text": "// The lifetime of `IDropTarget` is handled by Windows, it won't release until"
+    },
+    {
+      "source_line": 1520,
+      "text": "// we call `RevokeDragDrop`."
+    },
+    {
+      "source_line": 1521,
+      "text": "// So, it's safe to drop it here."
+    },
+    {
+      "source_line": 1531,
+      "text": "// NOTE:"
+    },
+    {
+      "source_line": 1532,
+      "text": "// The reason we're not using `AdjustWindowRectEx()` here is"
+    },
+    {
+      "source_line": 1533,
+      "text": "// that the size reported by this function is incorrect."
+    },
+    {
+      "source_line": 1534,
+      "text": "// You can test it, and there are similar discussions online."
+    },
+    {
+      "source_line": 1535,
+      "text": "// See: https://stackoverflow.com/questions/12423584/how-to-set-exact-client-size-for-overlapped-window-winapi"
+    },
+    {
+      "source_line": 1536,
+      "text": "//"
+    },
+    {
+      "source_line": 1537,
+      "text": "// So we manually calculate these values here."
+    },
+    {
+      "source_line": 1586,
+      "text": "// the bounds may be not inside the display"
+    },
+    {
+      "source_line": 1592,
+      "text": "// `bounds` is expressed in logical pixels for `display`, so it must be converted"
+    },
+    {
+      "source_line": 1593,
+      "text": "// to device pixels using that display's own scale factor. The window's current"
+    },
+    {
+      "source_line": 1594,
+      "text": "// scale factor can't be used here: `CreateWindowExW` was called with"
+    },
+    {
+      "source_line": 1595,
+      "text": "// `CW_USEDEFAULT`, so at this point the window may still be sitting on whichever"
+    },
+    {
+      "source_line": 1596,
+      "text": "// monitor Windows picked by default, which can have a different DPI than `display`"
+    },
+    {
+      "source_line": 1597,
+      "text": "// and would otherwise throw off the physical position (e.g. leaving the window"
+    },
+    {
+      "source_line": 1598,
+      "text": "// partially off-screen when moved to a monitor with a different scale factor)."
+    },
+    {
+      "source_line": 1608,
+      "text": "// DWMWA_SYSTEMBACKDROP_TYPE is available only on version 22621 or later"
+    },
+    {
+      "source_line": 1609,
+      "text": "// using SetWindowCompositionAttributeType as a fallback"
+    },
+    {
+      "source_line": 1675,
+      "text": "// When the platform title bar is hidden, Windows may think that our application is meant to appear 'fullscreen'"
+    },
+    {
+      "source_line": 1676,
+      "text": "// and will stop the taskbar from appearing on top of our window. Prevent this."
+    },
+    {
+      "source_line": 1677,
+      "text": "// https://devblogs.microsoft.com/oldnewthing/20250522-00/?p=111211"
+    },
+    {
+      "source_line": 1686,
+      "text": "/// Whether the window's contents can reach the screen: it's shown, not"
+    },
+    {
+      "source_line": 1687,
+      "text": "/// minimized, and not cloaked by DWM, which hides windows on other virtual"
+    },
+    {
+      "source_line": 1688,
+      "text": "/// desktops without changing their visible state."
+    }
+  ],
+  "native_lifetime_tests": [
+    "test_native_resource_owner_releases_fd_payload_on_last_clone_and_weak_expires",
+    "test_window_creation_uses_selected_monitor_dpi_and_retains_borrowed_native_state",
+    "test_constructor_errors_drop_captured_creation_resources_and_error_payloads",
+    "test_unsupported_popup_consumes_owned_creation_payload_before_native_creation",
+    "test_callback_replacement_input_transfer_and_cancelled_job_release_captures",
+    "test_prompt_button_mapping_completion_cancellation_and_owned_channels",
+    "test_renderer_atlas_gpu_ime_and_background_build_thresholds",
+    "test_accessibility_native_reentry_and_adapter_callback_release",
+    "test_drag_drop_paths_coordinates_medium_cleanup_and_early_return",
+    "test_userdata_weak_native_destroy_and_unknown_handles"
+  ],
+  "ownership_notes": [
+    "Rust Rc window ownership becomes retained V Arc leases, with real Weak userdata registrations and explicit final native destruction.",
+    "NativeResource owns a concrete release payload, not an integer-only lifetime model. Resource and Api leases clone explicitly; borrowed native resources and window handles carry apostrophe lifetimes.",
+    "Unique callback slots, prompt channel endpoints and queued jobs consume their payloads. Cancellation releases captures; detached destroy jobs retain the window until dialog shutdown and COM deregistration finish.",
+    "The state cell owns its native lock and data. Concrete inner-window destruction explicitly releases the generic cell. Guards are released before accessibility events and input callbacks can re-enter window code.",
+    "Win32 calls, DirectX rendering, Direct Manipulation, native dialogs, display services and sibling message dispatch are typed integration contracts. Source-local styles, state transitions, geometry, prompt mapping and drag-drop logic remain implemented in this module.",
+    "Logical placement uses the selected display scale; cloak query errors follow Rust is_ok_and(false); background build thresholds and acrylic alpha handling follow the source.",
+    "Original logic comments are retained beside their V functions, with state-field comments in source_comments.v. Rust Rc references describe the corresponding retained V Arc lease."
+  ],
+  "external_dependencies": [
+    {
+      "name": "Win32 / DirectX / Direct Manipulation / accesskit / native dialog / sibling platform services",
+      "file": "windowswindow/contracts.v",
+      "boundary": "Required typed NativeApi and NativeResource adapters; native creation calls window_procedure_create synchronously, owns userdata Weak handles and COM drag-drop handlers, and consumes queued jobs and accessibility actions."
+    }
+  ]
+}

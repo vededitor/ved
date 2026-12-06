@@ -1,0 +1,11 @@
+// expect-error: cannot return a reference to local storage
+module main
+import windowswindow
+struct Handle implements Owned { value u64 }
+fn (value &Handle) id() u64 { return value.value }
+fn (_ &Handle) release() {}
+fn escape() &windowswindow.NativeResource {
+ owner := windowswindow.resource(Handle{ value: 7 })
+ return owner.borrow()
+}
+fn main() { println(escape().id()) }

@@ -1,0 +1,98 @@
+{
+  "module": "windowswindow",
+  "rank": 222,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "borrow_escape_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "moved_owner_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "retained_owner_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "retained_owner_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 90,
+    "comments": 83,
+    "source_blob": "34181383bc3016ccfb3c05441581c12fcb00f7a7"
+  },
+  "behavior_groups": 15,
+  "native_lifetime_tests": [
+    "test_native_resource_owner_releases_fd_payload_on_last_clone_and_weak_expires",
+    "test_window_creation_uses_selected_monitor_dpi_and_retains_borrowed_native_state",
+    "test_constructor_errors_drop_captured_creation_resources_and_error_payloads",
+    "test_unsupported_popup_consumes_owned_creation_payload_before_native_creation",
+    "test_callback_replacement_input_transfer_and_cancelled_job_release_captures",
+    "test_prompt_button_mapping_completion_cancellation_and_owned_channels",
+    "test_renderer_atlas_gpu_ime_and_background_build_thresholds",
+    "test_accessibility_native_reentry_and_adapter_callback_release",
+    "test_drag_drop_paths_coordinates_medium_cleanup_and_early_return",
+    "test_userdata_weak_native_destroy_and_unknown_handles"
+  ],
+  "sanitized_behavior_groups": 15,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 7f191cf",
+  "compiler_revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+  "files_sha256": {
+    "windowswindow/behavior_test.v": "e5b357301fa75b2c50b5a5099eeb4b730685f5fad99ae90ebd916e31743c302f",
+    "windowswindow/cells.v": "a4ddb7edcbd51a2e939a46e6ad4fe0694b62de57ea2b8ba40b66b4287cdd59ba",
+    "windowswindow/contracts.v": "963203a625c343f89f9f5020832c18a2d760045746793db25541aea1e1a181a6",
+    "windowswindow/dragdrop.v": "30d8e911b2cc6ad5abbdd6c765cb395fca8934a5cb4017faf6456ee51480f299",
+    "windowswindow/geometry.v": "ea4e36412430f8aec36166d13f1e8d718e973c4a07e64173f90321dced103b18",
+    "windowswindow/lifecycle.v": "ab574a1913a90176edd7b7b2585274eb1dc8c462c8aef0a23baac858b1c579f8",
+    "windowswindow/owners.v": "cde34297e07cb794ee529a7b91265ec950f1cc7bc15d4f92ce1d41a6c211f71d",
+    "windowswindow/ownership_fixtures/borrow_escape_negative.v.txt": "9a1e752bbc88349220e305998e224347d87c1557f191d7b3bfd09c4439fa1900",
+    "windowswindow/ownership_fixtures/moved_owner_negative.v.txt": "739df76f552e32882f961a972b197d03ac1774fdd89792e1d832498124280536",
+    "windowswindow/ownership_fixtures/retained_owner_positive.v.txt": "165ec98c55edc24583e2c1ed6057a7046c74c84172d89e905114d30053ee58b5",
+    "windowswindow/platform.v": "6b965076c31775cc20e470d66f8ef34a6c875bab1c0600de2144c304aa04f73e",
+    "windowswindow/source_comments.v": "1b9a68290b465103ea9960ebf4991acf7debfdf5b3716c61e256685703f69d10",
+    "windowswindow/state.v": "157575a0e64f28f759299ed306e9e15641bbd8e21c1bc5be543df413f7e914f0",
+    "windowswindow/tasks.v": "e13ac255cd1d97459d6b743a08d1fa736ad17c2dbc39d758c483f646a02be3fe",
+    "windowswindow/types.v": "15324053fd390ffadceba08164521f05e4d577e7815378fbc1cf589b050e7a9b"
+  },
+  "source_map_sha256": "f643dfadc2704c219b28a1579387190e84b7f7f52a0e47750a0f3f52ed5213c2",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch12.py": "c8749f043a3fe8fa6c4a4fc6e128c2a5f562c2c8da401abb5816ca51f1ae3d12",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "a562c41a1d27003e89c69f450bc3ab13dc59cadf4437bbd5339026c89b35333f",
+  "compiler_source_unmodified": true
+}

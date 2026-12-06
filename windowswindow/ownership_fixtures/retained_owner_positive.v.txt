@@ -1,0 +1,22 @@
+module main
+import windowswindow
+struct Handle implements Owned { value u64 payload string }
+fn (value &Handle) id() u64 { return value.value }
+fn (_ &Handle) release() {}
+fn main() {
+ mut first := windowswindow.resource(Handle{ value: 17, payload: 'retained native payload'.clone() })
+ mut weak := first.downgrade()
+ mut second := first.clone()
+ assert first.borrow().id() == 17 && first.strong_count() == 2
+ first.drop()
+ assert second.borrow().id() == 17
+ second.drop()
+ alive := if mut retained := weak.upgrade() { retained.drop(); true } else { false }
+ assert !alive
+ weak.drop()
+ mut display := windowswindow.display_lease(windowswindow.Display{ id: 9, scale: 2 })
+ mut retained := display.clone()
+ display.drop()
+ assert retained.borrow().id == 9 && retained.borrow().scale == 2
+ retained.drop()
+}
