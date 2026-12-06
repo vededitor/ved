@@ -1,0 +1,16 @@
+module main
+import textfinderdelegate
+
+fn main() {
+	mut flag := textfinderdelegate.new_flag(false)
+	mut second := flag.clone()
+	weak := flag.downgrade()
+	flag.get().store(true)
+	assert second.get().load()
+	flag.drop()
+	if mut live := weak.upgrade() { assert live.get().load(); live.drop() } else { assert false }
+	second.drop()
+	mut expired := true
+	if mut live := weak.upgrade() { expired = false; live.drop() }
+	assert expired
+}

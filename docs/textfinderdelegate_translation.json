@@ -1,0 +1,1000 @@
+{
+  "rank": 224,
+  "source_path": "crates/search/src/text_finder/delegate.rs",
+  "source_bytes": 62206,
+  "source_lines": 1688,
+  "source_blob": "0f3c38801447ebee586796b83470d478fbac5715",
+  "status": "completed",
+  "production_lines": 1515,
+  "production_ranges": [
+    [
+      1,
+      1515
+    ]
+  ],
+  "production_functions": 52,
+  "production_comments": 103,
+  "module": "textfinderdelegate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 100,
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for SelectedMatch",
+      "file": "textfinderdelegate/types.v",
+      "symbols": [
+        "SelectedMatch.equals"
+      ]
+    },
+    {
+      "source_line": 108,
+      "rust": "eq",
+      "rust_owner": "impl PartialEq<SearchMatch> for SelectedMatch",
+      "file": "textfinderdelegate/types.v",
+      "symbols": [
+        "SelectedMatch.equals_match"
+      ]
+    },
+    {
+      "source_line": 119,
+      "rust": "get_ongoing_search",
+      "rust_owner": "free",
+      "file": "textfinderdelegate/construction.v",
+      "symbols": [
+        "get_ongoing_search"
+      ],
+      "additional_targets": [
+        {
+          "file": "textfinderdelegate/construction.v",
+          "symbols": [
+            "OngoingSearch.poll",
+            "OngoingSearch.drop"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 136,
+      "rust": "multibuffer_ranges_to_search_matches",
+      "rust_owner": "free",
+      "file": "textfinderdelegate/navigation.v",
+      "symbols": [
+        "multibuffer_ranges_to_search_matches"
+      ]
+    },
+    {
+      "source_line": 170,
+      "rust": "stream_plunder_to_picker",
+      "rust_owner": "free",
+      "file": "textfinderdelegate/search_tasks.v",
+      "symbols": [
+        "stream_plunder_to_picker"
+      ],
+      "additional_targets": [
+        {
+          "file": "textfinderdelegate/search_tasks.v",
+          "symbols": [
+            "SearchWork.poll_plunder",
+            "SearchWork.poll"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 230,
+      "rust": "take_disconnected",
+      "rust_owner": "impl InProgressSearch",
+      "file": "textfinderdelegate/search_tasks.v",
+      "symbols": [
+        "InProgressSearch.take_disconnected"
+      ]
+    },
+    {
+      "source_line": 245,
+      "rust": "take_connected",
+      "rust_owner": "impl InProgressSearch",
+      "file": "textfinderdelegate/search_tasks.v",
+      "symbols": [
+        "InProgressSearch.take_connected"
+      ]
+    },
+    {
+      "source_line": 258,
+      "rust": "hook_up_any_ongoing_search",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/search_tasks.v",
+      "symbols": [
+        "Delegate.hook_up_any_ongoing_search"
+      ]
+    },
+    {
+      "source_line": 288,
+      "rust": "new_from_project_search",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/construction.v",
+      "symbols": [
+        "new_from_project_search"
+      ],
+      "additional_targets": [
+        {
+          "file": "textfinderdelegate/construction.v",
+          "symbols": [
+            "NewDelegateTask.poll",
+            "NewDelegateTask.drop"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 340,
+      "rust": "new",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/construction.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "source_line": 359,
+      "rust": "project",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.project"
+      ]
+    },
+    {
+      "source_line": 370,
+      "rust": "rebuild_entries",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.rebuild_entries"
+      ]
+    },
+    {
+      "source_line": 408,
+      "rust": "first_selectable_index",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.first_selectable_index"
+      ]
+    },
+    {
+      "source_line": 414,
+      "rust": "toggle_group_collapsed",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.toggle_group_collapsed"
+      ]
+    },
+    {
+      "source_line": 421,
+      "rust": "set_selected_group_collapsed",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.set_selected_group_collapsed"
+      ]
+    },
+    {
+      "source_line": 459,
+      "rust": "toggle_all_collapsed",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.toggle_all_collapsed"
+      ]
+    },
+    {
+      "source_line": 473,
+      "rust": "selected_search_match",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.selected_search_match"
+      ]
+    },
+    {
+      "source_line": 477,
+      "rust": "search_match_for_entry",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.search_match_for_entry"
+      ]
+    },
+    {
+      "source_line": 484,
+      "rust": "prepend_selected_matches",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.prepend_selected_matches"
+      ]
+    },
+    {
+      "source_line": 501,
+      "rust": "open_match",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/navigation.v",
+      "symbols": [
+        "Delegate.open_match"
+      ],
+      "additional_targets": [
+        {
+          "file": "textfinderdelegate/navigation.v",
+          "symbols": [
+            "OpenWork.poll",
+            "OpenWork.drop"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 540,
+      "rust": "open_in_split",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/navigation.v",
+      "symbols": [
+        "Delegate.open_in_split"
+      ]
+    },
+    {
+      "source_line": 601,
+      "rust": "adjust_query_regex_language",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.adjust_query_regex_language"
+      ]
+    },
+    {
+      "source_line": 619,
+      "rust": "clear_results",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.clear_results"
+      ]
+    },
+    {
+      "source_line": 628,
+      "rust": "toggle_search_option",
+      "rust_owner": "free",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "toggle_search_option"
+      ]
+    },
+    {
+      "source_line": 646,
+      "rust": "matches_to_multibuffer",
+      "rust_owner": "free",
+      "file": "textfinderdelegate/construction.v",
+      "symbols": [
+        "matches_to_multibuffer"
+      ],
+      "additional_targets": [
+        {
+          "file": "textfinderdelegate/construction.v",
+          "symbols": [
+            "PopulationTask.poll",
+            "PopulationTask.drop"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 733,
+      "rust": "name",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "name"
+      ]
+    },
+    {
+      "source_line": 737,
+      "rust": "placeholder_text",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.placeholder_text"
+      ]
+    },
+    {
+      "source_line": 741,
+      "rust": "searchbar_trailer",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/render.v",
+      "symbols": [
+        "Delegate.searchbar_trailer"
+      ]
+    },
+    {
+      "source_line": 792,
+      "rust": "actions_menu",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/render.v",
+      "symbols": [
+        "Delegate.actions_menu"
+      ]
+    },
+    {
+      "source_line": 826,
+      "rust": "match_count",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.match_count"
+      ]
+    },
+    {
+      "source_line": 830,
+      "rust": "can_select",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.can_select"
+      ]
+    },
+    {
+      "source_line": 838,
+      "rust": "selected_index",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.selected_index"
+      ]
+    },
+    {
+      "source_line": 842,
+      "rust": "select_on_hover",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.select_on_hover"
+      ]
+    },
+    {
+      "source_line": 846,
+      "rust": "set_selected_index",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.set_selected_index"
+      ]
+    },
+    {
+      "source_line": 856,
+      "rust": "update_matches",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/search_tasks.v",
+      "symbols": [
+        "Delegate.update_matches"
+      ],
+      "additional_targets": [
+        {
+          "file": "textfinderdelegate/search_tasks.v",
+          "symbols": [
+            "SearchTask.poll",
+            "SearchTask.drop",
+            "CompletionSender.drop"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 934,
+      "rust": "confirm",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/navigation.v",
+      "symbols": [
+        "Delegate.confirm"
+      ]
+    },
+    {
+      "source_line": 966,
+      "rust": "supports_multi_select",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.supports_multi_select"
+      ]
+    },
+    {
+      "source_line": 970,
+      "rust": "is_item_selected",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.is_item_selected"
+      ]
+    },
+    {
+      "source_line": 979,
+      "rust": "toggle_item_selected",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.toggle_item_selected"
+      ]
+    },
+    {
+      "source_line": 1002,
+      "rust": "selected_item_count",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.selected_item_count"
+      ]
+    },
+    {
+      "source_line": 1006,
+      "rust": "clear_selection",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.clear_selection"
+      ]
+    },
+    {
+      "source_line": 1010,
+      "rust": "confirm_multi",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/navigation.v",
+      "symbols": [
+        "Delegate.confirm_multi"
+      ]
+    },
+    {
+      "source_line": 1028,
+      "rust": "dismissed",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.dismissed"
+      ]
+    },
+    {
+      "source_line": 1032,
+      "rust": "try_get_preview_data_for_match",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.try_get_preview_data_for_match"
+      ]
+    },
+    {
+      "source_line": 1043,
+      "rust": "render_match",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/render.v",
+      "symbols": [
+        "Delegate.render_match"
+      ]
+    },
+    {
+      "source_line": 1053,
+      "rust": "render_match_with_checkbox",
+      "rust_owner": "impl PickerDelegate for Delegate",
+      "file": "textfinderdelegate/render.v",
+      "symbols": [
+        "Delegate.render_match_with_checkbox"
+      ]
+    },
+    {
+      "source_line": 1066,
+      "rust": "render_match_impl",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/render.v",
+      "symbols": [
+        "Delegate.render_match_impl"
+      ],
+      "additional_targets": [
+        {
+          "file": "textfinderdelegate/render.v",
+          "symbols": [
+            "Callback.invoke",
+            "Callback.drop",
+            "Element.drop",
+            "Rendered.drop"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1232,
+      "rust": "stream_results_to_picker",
+      "rust_owner": "free",
+      "file": "textfinderdelegate/search_tasks.v",
+      "symbols": [
+        "stream_results_to_picker"
+      ],
+      "additional_targets": [
+        {
+          "file": "textfinderdelegate/search_tasks.v",
+          "symbols": [
+            "SearchWork.poll",
+            "SearchWork.clear_empty",
+            "SearchWork.drop"
+          ]
+        }
+      ]
+    },
+    {
+      "source_line": 1335,
+      "rust": "matched_line_window",
+      "rust_owner": "free",
+      "file": "textfinderdelegate/render.v",
+      "symbols": [
+        "matched_line_window"
+      ]
+    },
+    {
+      "source_line": 1359,
+      "rust": "render_matched_line",
+      "rust_owner": "free",
+      "file": "textfinderdelegate/render.v",
+      "symbols": [
+        "render_matched_line"
+      ]
+    },
+    {
+      "source_line": 1446,
+      "rust": "build_search_query",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/delegate.v",
+      "symbols": [
+        "Delegate.build_search_query"
+      ]
+    },
+    {
+      "source_line": 1479,
+      "rust": "process_search_result",
+      "rust_owner": "impl Delegate",
+      "file": "textfinderdelegate/navigation.v",
+      "symbols": [
+        "process_search_result"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! The text_finder is a minimal modal interface to the project_search. It is"
+    },
+    {
+      "source_line": 2,
+      "text": "//! targeted towards search for exploration. It can also be used as a filter"
+    },
+    {
+      "source_line": 3,
+      "text": "//! step to the project_search."
+    },
+    {
+      "source_line": 4,
+      "text": "//!"
+    },
+    {
+      "source_line": 5,
+      "text": "//! Basic interaction:"
+    },
+    {
+      "source_line": 6,
+      "text": "//!"
+    },
+    {
+      "source_line": 7,
+      "text": "//! ```txt"
+    },
+    {
+      "source_line": 8,
+      "text": "//! Open text finder --- Open file ---> File tab"
+    },
+    {
+      "source_line": 9,
+      "text": "//!"
+    },
+    {
+      "source_line": 10,
+      "text": "//!                     (text_finder action)"
+    },
+    {
+      "source_line": 11,
+      "text": "//! Open text finder --- ToProjectSearch ---> Project search tab"
+    },
+    {
+      "source_line": 12,
+      "text": "//!"
+    },
+    {
+      "source_line": 13,
+      "text": "//! Can also have a little loop where the user uses the ProjectSearch filters etc"
+    },
+    {
+      "source_line": 14,
+      "text": "//! to refine the search:"
+    },
+    {
+      "source_line": 15,
+      "text": "//!"
+    },
+    {
+      "source_line": 16,
+      "text": "//!                     (project search tab)"
+    },
+    {
+      "source_line": 17,
+      "text": "//!                  (removes tab, opens modal)"
+    },
+    {
+      "source_line": 18,
+      "text": "//! Project search tab --- ToTextFinder ---> Text finder modal"
+    },
+    {
+      "source_line": 19,
+      "text": "//!                             ^                  |"
+    },
+    {
+      "source_line": 20,
+      "text": "//!                             |             ToProjectSearch (adds tab,"
+    },
+    {
+      "source_line": 21,
+      "text": "//!                             |                  |          closes modal)"
+    },
+    {
+      "source_line": 22,
+      "text": "//!                             |                  V"
+    },
+    {
+      "source_line": 23,
+      "text": "//!                             . --------  Project search tab"
+    },
+    {
+      "source_line": 24,
+      "text": "//! ```"
+    },
+    {
+      "source_line": 64,
+      "text": "/// Flat list of every match, in result order. This is the canonical list"
+    },
+    {
+      "source_line": 65,
+      "text": "/// handed off to the project search; [`Self::entries`] is a grouped view"
+    },
+    {
+      "source_line": 66,
+      "text": "/// derived from it for rendering."
+    },
+    {
+      "source_line": 68,
+      "text": "/// Display rows derived from [`Self::matches`]: a non-selectable header per"
+    },
+    {
+      "source_line": 69,
+      "text": "/// file, its matches, and separators between groups. Rebuilt via"
+    },
+    {
+      "source_line": 70,
+      "text": "/// [`Delegate::rebuild_entries`] whenever `matches` changes. `selected_index`"
+    },
+    {
+      "source_line": 71,
+      "text": "/// indexes into this list."
+    },
+    {
+      "source_line": 79,
+      "text": "/// Kept around for switching to project search"
+    },
+    {
+      "source_line": 82,
+      "text": "/// When `is_ready` there is not a search in progress"
+    },
+    {
+      "source_line": 85,
+      "text": "/// Largest line number across [`Self::matches`], used to size the line-number"
+    },
+    {
+      "source_line": 86,
+      "text": "/// column so every row's number right-aligns to the widest one. Recomputed in"
+    },
+    {
+      "source_line": 87,
+      "text": "/// [`Delegate::rebuild_entries`]."
+    },
+    {
+      "source_line": 95,
+      "text": "/// Wrapper with Eq is path + range equality"
+    },
+    {
+      "source_line": 168,
+      "text": "/// Stream the matches already sitting in the project search's multibuffer into"
+    },
+    {
+      "source_line": 169,
+      "text": "/// the picker, a chunk at a time. Inverse of [`matches_to_multibuffer`]."
+    },
+    {
+      "source_line": 181,
+      "text": "// user cancelled or changed the query"
+    },
+    {
+      "source_line": 217,
+      "text": "// Critical or the search transformation will hold the background thread for too long"
+    },
+    {
+      "source_line": 229,
+      "text": "/// If this is in disconnected state set it to None and return the search results"
+    },
+    {
+      "source_line": 243,
+      "text": "/// If a search is currently streaming into the picker, take its task so it"
+    },
+    {
+      "source_line": 244,
+      "text": "/// can be awaited to recover the underlying result stream."
+    },
+    {
+      "source_line": 363,
+      "text": "/// Rebuilds the grouped [`Self::entries`] display list from the flat"
+    },
+    {
+      "source_line": 364,
+      "text": "/// [`Self::matches`]. Matches arrive grouped per file (one search result"
+    },
+    {
+      "source_line": 365,
+      "text": "/// per buffer), so consecutive matches share a path; we emit one header per"
+    },
+    {
+      "source_line": 366,
+      "text": "/// group and a separator before every group after the first."
+    },
+    {
+      "source_line": 367,
+      "text": "///"
+    },
+    {
+      "source_line": 368,
+      "text": "/// Selection is preserved across rebuilds: if a match was selected it stays"
+    },
+    {
+      "source_line": 369,
+      "text": "/// selected at its new row, otherwise we snap to the first selectable row."
+    },
+    {
+      "source_line": 537,
+      "text": "/// Opens the selected match in a new split in `direction`, then dismisses."
+    },
+    {
+      "source_line": 538,
+      "text": "/// With a multi-selection, every selected match opens as a tab in a"
+    },
+    {
+      "source_line": 539,
+      "text": "/// single new split."
+    },
+    {
+      "source_line": 644,
+      "text": "/// Convert the picker's list of matches into multibuffer. Inverse of"
+    },
+    {
+      "source_line": 645,
+      "text": "/// [`plunder_multibuffer`]."
+    },
+    {
+      "source_line": 669,
+      "text": "// Every await point is a place where the user could type a search"
+    },
+    {
+      "source_line": 670,
+      "text": "// query in which case we gotta abort. Store the search id so we"
+    },
+    {
+      "source_line": 671,
+      "text": "// can check if that happened."
+    },
+    {
+      "source_line": 714,
+      "text": "// Adding items to the multibuffer can take time. Be sure to not hold"
+    },
+    {
+      "source_line": 715,
+      "text": "// the foreground hostage."
+    },
+    {
+      "source_line": 870,
+      "text": "// The picker runs `update_matches(\"\")` once on open. When the text"
+    },
+    {
+      "source_line": 871,
+      "text": "// finder was opened from an existing project search, the query editor is"
+    },
+    {
+      "source_line": 872,
+      "text": "// empty but we have already plundered that search's matches. Preserve"
+    },
+    {
+      "source_line": 873,
+      "text": "// them on that first call, otherwise the modal would show up empty."
+    },
+    {
+      "source_line": 889,
+      "text": "// Remember the exact query we are running so that a later switch to the"
+    },
+    {
+      "source_line": 890,
+      "text": "// project search hands over a query consistent with the results."
+    },
+    {
+      "source_line": 918,
+      "text": "// We must own the search task so we can take out the search"
+    },
+    {
+      "source_line": 919,
+      "text": "// result stream in case we are transforming into project"
+    },
+    {
+      "source_line": 920,
+      "text": "// search. The picker relies on the task returned"
+    },
+    {
+      "source_line": 921,
+      "text": "// `PickerDelegate::update_matches` to detect when we are done"
+    },
+    {
+      "source_line": 922,
+      "text": "// updating. So we have a placeholder task that completes when"
+    },
+    {
+      "source_line": 923,
+      "text": "// this signal is send."
+    },
+    {
+      "source_line": 935,
+      "text": "// Clicks (set_selected_index called immediately before confirm) require double-click."
+    },
+    {
+      "source_line": 936,
+      "text": "// Enter key proceeds immediately."
+    },
+    {
+      "source_line": 985,
+      "text": "// Headers and separators cannot participate in multi-selection."
+    },
+    {
+      "source_line": 1247,
+      "text": "// Project search enforces its ranges cap per file,"
+    },
+    {
+      "source_line": 1248,
+      "text": "// so one minified line slips through uncapped; cap it here."
+    },
+    {
+      "source_line": 1296,
+      "text": "// Rebuild the grouped view and resnap the selection onto a"
+    },
+    {
+      "source_line": 1297,
+      "text": "// selectable row (the header/separator rows are not selectable)."
+    },
+    {
+      "source_line": 1308,
+      "text": "// Note the difference with the cancel flag. We need the results to be"
+    },
+    {
+      "source_line": 1309,
+      "text": "// processed before taking out the search result stream. The cancel flag"
+    },
+    {
+      "source_line": 1310,
+      "text": "// just needs to stop the search."
+    },
+    {
+      "source_line": 1318,
+      "text": "// An empty stream never enters the loop above, leaving the previous results"
+    },
+    {
+      "source_line": 1319,
+      "text": "// visible. Clear them unless this search was cancelled."
+    },
+    {
+      "source_line": 1334,
+      "text": "/// Byte range around the match to render: a bounded slice of the matched line so rendering never scales with line length."
+    },
+    {
+      "source_line": 1357,
+      "text": "/// Renders the matched source line with syntax highlighting, overlaying the"
+    },
+    {
+      "source_line": 1358,
+      "text": "/// search match with a highlighted background and bold weight."
+    },
+    {
+      "source_line": 1379,
+      "text": "// Render a bounded window around the match, not the whole line,"
+    },
+    {
+      "source_line": 1380,
+      "text": "// so a minified single-line file stays cheap."
+    },
+    {
+      "source_line": 1392,
+      "text": "// Trim leading indentation only when the window starts at the line start;"
+    },
+    {
+      "source_line": 1393,
+      "text": "// a mid-line window already begins on content."
+    },
+    {
+      "source_line": 1403,
+      "text": "// Syntax highlights for the visible (trimmed) portion of the line, with"
+    },
+    {
+      "source_line": 1404,
+      "text": "// ranges relative to the start of the rendered text."
+    },
+    {
+      "source_line": 1425,
+      "text": "// The search match range, clamped to the visible area and made relative to"
+    },
+    {
+      "source_line": 1426,
+      "text": "// the start of the rendered text."
+    },
+    {
+      "source_line": 1455,
+      "text": "// Reuse the include/exclude filters configured on the shared project"
+    },
+    {
+      "source_line": 1456,
+      "text": "// search view so the text finder respects them too."
+    },
+    {
+      "source_line": 1460,
+      "text": "// If the project contains multiple visible worktrees, we match the"
+    },
+    {
+      "source_line": 1461,
+      "text": "// include/exclude patterns against full paths to allow them to be"
+    },
+    {
+      "source_line": 1462,
+      "text": "// disambiguated. For single worktree projects we use worktree relative"
+    },
+    {
+      "source_line": 1463,
+      "text": "// paths for convenience."
+    },
+    {
+      "source_line": 1478,
+      "text": "/// Create things from MB"
+    }
+  ],
+  "ownership_translation": {
+    "owned_values": "V -ownership moves strings, arrays, render descriptions, search streams and unique foreground tasks. Transfer points use pop/drain rather than copying resource-bearing aggregate fields.",
+    "borrows": "Explicit apostrophe lifetimes tie the project and match accessors to their Delegate owner.",
+    "shared_owners": "sync.arc.Arc owns Runtime, native entities, completion flags and cancellation flags. Entity.Drop releases the native handle; real Weak owners are used for workspace and picker callbacks.",
+    "async": "Owned pollable task state machines retain captures across native awaits, cancel on drop, debounce, yield and transfer the original results stream during search-mode changes.",
+    "optional_owners": "Owned result slots and render results use zero-or-one arrays with move-out methods and Drop wrappers. Constructors, temporary native snapshots, ready-chunk batches, selections and render nodes explicitly release their captured owners; native lifetime assertions exercise these paths."
+  },
+  "placeholders": [
+    "Host is the typed boundary for unported project, GPUI, syntax-theme and executor services. PlaceholderHost fails explicitly when a missing service is invoked; translated algorithms do not report fabricated success.",
+    "Render descriptions preserve node layout, text, styles, actions and callback owners for the missing GPUI renderer."
+  ],
+  "native_lifetime_tests": [
+    "test_stream_handoff_and_cancel_release_native_results",
+    "test_constructor_awaits_native_search_and_transfers_owners",
+    "test_population_cancellation_and_cooperative_yield",
+    "test_double_click_open_split_and_native_operation_lifetime",
+    "test_multi_selection_pinning_and_preview_owners",
+    "test_regex_language_toolbar_captures_and_menu"
+  ],
+  "validation_behavior": "14 behavior groups, including cancellation, handoff, debounce, bounded UTF-8 rendering, multi-selection, opening/splitting, plunder chunking, excerpt supersession and exact native handle release. Negative fixtures reject task reuse and escaping owner borrows; the positive fixture exercises shared flags and weak expiry."
+}

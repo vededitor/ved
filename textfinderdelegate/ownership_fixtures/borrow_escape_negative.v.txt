@@ -1,0 +1,9 @@
+// expect-error: cannot return a reference to local storage
+module main
+import textfinderdelegate
+import sync.arc
+
+fn escape(delegate textfinderdelegate.Delegate) &arc.Arc[textfinderdelegate.Entity] {
+	return delegate.project()
+}
+fn main() {}

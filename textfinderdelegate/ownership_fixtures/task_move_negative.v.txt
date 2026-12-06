@@ -1,0 +1,10 @@
+// expect-error: use of moved value
+module main
+import textfinderdelegate
+
+fn consume(task textfinderdelegate.NewDelegateTask) { println(task) }
+fn reuse(task textfinderdelegate.NewDelegateTask) {
+	consume(task)
+	println(task)
+}
+fn main() {}
