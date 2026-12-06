@@ -1,0 +1,8 @@
+module main
+import vscodetasks
+fn main() {
+	command := vscodetasks.Command{kind: .shell, text: 'cargo build'.to_owned(), args: ['--release'.to_owned()]}
+	definition := vscodetasks.VsCodeTaskDefinition{label: 'build'.to_owned(), command: command}
+	println(command.text) // expected: use of moved value
+	println(definition.label)
+}

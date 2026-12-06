@@ -1,0 +1,7 @@
+module main
+import platformscheduler
+fn main() {
+	scheduler := platformscheduler.new(platformscheduler.PlatformDispatcher{owner: platformscheduler.empty_handle()}, platformscheduler.SchedulerServices{owner: platformscheduler.empty_handle()}, false)
+	assert platformscheduler.consume_scheduler(scheduler) == 0
+	println(scheduler.next_session_id()) // expected: use of moved value
+}

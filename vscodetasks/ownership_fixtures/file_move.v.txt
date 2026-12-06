@@ -1,0 +1,9 @@
+module main
+import vscodetasks
+fn main() {
+	input := '{"tasks":[]}'
+	file := vscodetasks.decode(&input) or { panic(err) }
+	result := vscodetasks.try_from(file)
+	println(file.tasks.len) // expected: use of moved value
+	println(result.templates.len)
+}

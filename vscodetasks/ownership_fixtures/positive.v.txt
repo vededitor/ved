@@ -1,0 +1,9 @@
+module main
+import vscodetasks
+fn main() {
+	input := '{"tasks":[{"type":"shell","command":"echo hello"}]}'
+	file := vscodetasks.decode(&input) or { panic(err) }
+	result := vscodetasks.try_from(file)
+	assert result.templates[0].command == 'echo hello'
+	assert input.len > 0
+}

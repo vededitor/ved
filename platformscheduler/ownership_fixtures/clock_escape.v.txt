@@ -1,0 +1,8 @@
+module main
+import platformscheduler
+fn escape() &platformscheduler.PlatformClock {
+	scheduler := platformscheduler.new(platformscheduler.PlatformDispatcher{owner: platformscheduler.empty_handle()}, platformscheduler.SchedulerServices{owner: platformscheduler.empty_handle()}, false)
+	clock := scheduler.clock()
+	return clock.get() // expected: cannot return a reference to local storage
+}
+fn main() { println(escape().dispatcher.strong_count()) }

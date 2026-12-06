@@ -1,0 +1,96 @@
+{
+  "module": "vscodetasks",
+  "rank": 610,
+  "source_path": "crates/task/src/vscode_format.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "e8941f0efcc88a3a7afcd2e746baee99111b5ff4",
+  "production_ranges": [
+    [
+      1,
+      175
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "deserialize",
+      "rust_owner": "",
+      "source_line": 25,
+      "file": "vscodetasks/adapters.v",
+      "symbols": [
+        "deserialize"
+      ]
+    },
+    {
+      "rust": "generate_label",
+      "rust_owner": "",
+      "source_line": 74,
+      "file": "vscodetasks/tasks.v",
+      "symbols": [
+        "generate_label"
+      ]
+    },
+    {
+      "rust": "into_zed_format",
+      "rust_owner": "",
+      "source_line": 90,
+      "file": "vscodetasks/tasks.v",
+      "symbols": [
+        "VsCodeTaskDefinition.into_zed_format"
+      ]
+    },
+    {
+      "rust": "try_from",
+      "rust_owner": "",
+      "source_line": 149,
+      "file": "vscodetasks/tasks.v",
+      "symbols": [
+        "try_from"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 101,
+      "text": "// `type` might not be set in e.g. tasks that use `dependsOn`; we still want to deserialize the whole object though (hence command is an Option),"
+    },
+    {
+      "source_line": 102,
+      "text": "// as that way we can provide more specific description of why deserialization failed."
+    },
+    {
+      "source_line": 103,
+      "text": "// E.g. if the command is missing due to `dependsOn` presence, we can check other_attributes first before doing this (and provide nice error message)"
+    },
+    {
+      "source_line": 104,
+      "text": "// catch-all if on value.command presence."
+    },
+    {
+      "source_line": 120,
+      "text": "// Per VSC docs, only `command`, `args` and `options` support variable substitution."
+    },
+    {
+      "source_line": 140,
+      "text": "/// [`VsCodeTaskFile`] is a superset of Code's task definition format."
+    }
+  ],
+  "status": "completed",
+  "v_files": [
+    "vscodetasks/tasks.v",
+    "vscodetasks/adapters.v",
+    "vscodetasks/source_comments.v"
+  ],
+  "ownership_translation": "Owned deserialized task graphs transfer into conversion. Label generation borrows its command synchronously and returns an independent owned string. Strings, arrays, maps, options and nested task storage are independently owned; input and replacer are borrowed; retained conversion results own their data. Negative fixtures reject reusing a consumed task file and reusing a Command moved into its task option.",
+  "external_adapters": [
+    "serde_json_lenient uses json2 at the input boundary; unknown attributes retain opaque serialized JSON values.",
+    "task::EnvVariableReplacer and TaskTemplate are typed local adapters; errors and warnings are returned to the host logger. Task launching is outside this source."
+  ],
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch1_vscodetasks_validation.json",
+    "compiler_revision": "9631b42b5dff41be739e6666d33bdee515bc45b1"
+  },
+  "ownership_notes": [
+    "decode_templates provides a consuming-temporary convenience boundary for current V: consuming a named decoded task file and then inspecting nested result maps/errors can cause a spurious duplicate-move diagnostic at the sole consuming call. The consuming try_from API remains available and its move rejection is validated."
+  ]
+}

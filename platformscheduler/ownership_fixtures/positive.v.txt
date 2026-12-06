@@ -1,0 +1,11 @@
+module main
+import platformscheduler
+fn main() {
+	scheduler := platformscheduler.new(platformscheduler.PlatformDispatcher{owner: platformscheduler.empty_handle()}, platformscheduler.SchedulerServices{owner: platformscheduler.empty_handle()}, true)
+	copy := scheduler.clone()
+	first := copy.foreground_executor()
+	assert first.session_id == 0
+	assert scheduler.next_session_id() == 1
+	assert scheduler.foreground_runnable_counter().load() == 0
+	assert scheduler.as_test() == none
+}

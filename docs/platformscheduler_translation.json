@@ -1,0 +1,192 @@
+{
+  "module": "platformscheduler",
+  "rank": 726,
+  "source_path": "crates/gpui/src/platform_scheduler.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "a555a5a36a5fbaa5a463f9037172ea20316e4df4",
+  "production_ranges": [
+    [
+      1,
+      191
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "",
+      "source_line": 36,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "foreground_executor",
+      "rust_owner": "",
+      "source_line": 46,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformScheduler.foreground_executor"
+      ]
+    },
+    {
+      "rust": "next_session_id",
+      "rust_owner": "",
+      "source_line": 56,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformScheduler.next_session_id"
+      ]
+    },
+    {
+      "rust": "foreground_runnable_counter",
+      "rust_owner": "",
+      "source_line": 61,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformScheduler.foreground_runnable_counter"
+      ]
+    },
+    {
+      "rust": "block",
+      "rust_owner": "",
+      "source_line": 70,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformScheduler.block"
+      ]
+    },
+    {
+      "rust": "schedule_local",
+      "rust_owner": "",
+      "source_line": 109,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformScheduler.schedule_local"
+      ]
+    },
+    {
+      "rust": "schedule_background_with_priority",
+      "rust_owner": "",
+      "source_line": 116,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformScheduler.schedule_background_with_priority"
+      ]
+    },
+    {
+      "rust": "spawn_realtime",
+      "rust_owner": "",
+      "source_line": 124,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformScheduler.spawn_realtime"
+      ]
+    },
+    {
+      "rust": "timer",
+      "rust_owner": "",
+      "source_line": 129,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformScheduler.timer"
+      ]
+    },
+    {
+      "rust": "clock",
+      "rust_owner": "",
+      "source_line": 153,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformScheduler.clock"
+      ]
+    },
+    {
+      "rust": "spawn_dedicated",
+      "rust_owner": "",
+      "source_line": 157,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformScheduler.spawn_dedicated"
+      ]
+    },
+    {
+      "rust": "as_test",
+      "rust_owner": "",
+      "source_line": 172,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformScheduler.as_test"
+      ]
+    },
+    {
+      "rust": "utc_now",
+      "rust_owner": "",
+      "source_line": 183,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformClock.utc_now"
+      ]
+    },
+    {
+      "rust": "now",
+      "rust_owner": "",
+      "source_line": 187,
+      "file": "platformscheduler/scheduler.v",
+      "symbols": [
+        "PlatformClock.now"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 23,
+      "text": "/// A production implementation of [`Scheduler`] that wraps a [`PlatformDispatcher`]."
+    },
+    {
+      "source_line": 24,
+      "text": "///"
+    },
+    {
+      "source_line": 25,
+      "text": "/// This allows GPUI to use the scheduler crate's executor types with the platform's"
+    },
+    {
+      "source_line": 26,
+      "text": "/// native dispatch mechanisms (e.g., Grand Central Dispatch on macOS)."
+    },
+    {
+      "source_line": 89,
+      "text": "// Timer expirations are only delivered every ~15.6 milliseconds by default on Windows."
+    },
+    {
+      "source_line": 90,
+      "text": "// We increase the resolution during this wait so that short timeouts stay reasonably short."
+    },
+    {
+      "source_line": 133,
+      "text": "// Create a runnable that will send the completion signal"
+    },
+    {
+      "source_line": 177,
+      "text": "/// A production clock that uses the platform dispatcher's time."
+    }
+  ],
+  "status": "completed",
+  "v_files": [
+    "platformscheduler/scheduler.v",
+    "platformscheduler/adapters.v",
+    "platformscheduler/source_comments.v"
+  ],
+  "ownership_translation": "Atomic Arc scheduler, dispatcher and clock sharing; LocalExecutor keeps a strong scheduler and its scheduling closure keeps a Weak. Owned runnable/realtime/dedicated captures retain native destructors; timer sender closure retains dispatcher and oneshot state. RAII timer resolution guard drops after each timed park. Block exclusively borrows the pinned native future through a mut parameter; dedicated spawn consumes self and callback.",
+  "external_adapters": [
+    "PlatformDispatcher, parker/waker, pinned future and scheduler thread runtime are typed native adapters with explicit Arc-backed destructor ownership. Unconnected native operations panic.",
+    "Native callback glue uses narrow voidptr boundaries; scheduler control flow, deadlines, session IDs, priority/profiler routing, signal state and ownership remain implemented in V.",
+    "UTC DateTime uses signed Unix seconds plus u32 nanoseconds without precision loss; monotonic instants use signed nanoseconds from a single backend epoch, independently of UTC. Durations are nonnegative nanoseconds."
+  ],
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch1_platformscheduler_validation.json",
+    "compiler_revision": "9631b42b5dff41be739e6666d33bdee515bc45b1"
+  }
+}
