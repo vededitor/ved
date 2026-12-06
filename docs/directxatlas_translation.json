@@ -1,0 +1,213 @@
+{
+  "module": "directxatlas",
+  "rank": 793,
+  "source_path": "crates/gpui_windows/src/directx_atlas.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "622c1cb6040ae6817692fc9f4ffb89dcc43f142e",
+  "production_ranges": [
+    [
+      1,
+      341
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "new",
+      "rust_owner": "impl DirectXAtlas",
+      "source_line": 36,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "get_texture_view",
+      "rust_owner": "impl DirectXAtlas",
+      "source_line": 46,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlas.get_texture_view"
+      ]
+    },
+    {
+      "rust": "handle_device_lost",
+      "rust_owner": "impl DirectXAtlas",
+      "source_line": 59,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlas.handle_device_lost"
+      ]
+    },
+    {
+      "rust": "get_or_insert_with",
+      "rust_owner": "impl PlatformAtlas for DirectXAtlas",
+      "source_line": 76,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlas.get_or_insert_with"
+      ]
+    },
+    {
+      "rust": "remove",
+      "rust_owner": "impl PlatformAtlas for DirectXAtlas",
+      "source_line": 86,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlas.remove"
+      ]
+    },
+    {
+      "rust": "insert",
+      "rust_owner": "impl AtlasBackend for DirectXAtlasTextures",
+      "source_line": 92,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlasTextures.insert"
+      ]
+    },
+    {
+      "rust": "remove",
+      "rust_owner": "impl AtlasBackend for DirectXAtlasTextures",
+      "source_line": 108,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlasTextures.remove"
+      ]
+    },
+    {
+      "rust": "allocate",
+      "rust_owner": "impl DirectXAtlasTextures",
+      "source_line": 134,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlasTextures.allocate"
+      ]
+    },
+    {
+      "rust": "push_texture",
+      "rust_owner": "impl DirectXAtlasTextures",
+      "source_line": 159,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlasTextures.push_texture"
+      ]
+    },
+    {
+      "rust": "texture",
+      "rust_owner": "impl DirectXAtlasTextures",
+      "source_line": 253,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlasTextures.texture"
+      ]
+    },
+    {
+      "rust": "allocate",
+      "rust_owner": "impl DirectXAtlasTexture",
+      "source_line": 264,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlasTexture.allocate"
+      ]
+    },
+    {
+      "rust": "upload",
+      "rust_owner": "impl DirectXAtlasTexture",
+      "source_line": 279,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlasTexture.upload"
+      ]
+    },
+    {
+      "rust": "decrement_ref_count",
+      "rust_owner": "impl DirectXAtlasTexture",
+      "source_line": 322,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlasTexture.decrement_ref_count"
+      ]
+    },
+    {
+      "rust": "is_unreferenced",
+      "rust_owner": "impl DirectXAtlasTexture",
+      "source_line": 326,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "DirectXAtlasTexture.is_unreferenced"
+      ]
+    },
+    {
+      "rust": "device_size_to_etagere",
+      "rust_owner": "free",
+      "source_line": 331,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "device_size_to_etagere"
+      ]
+    },
+    {
+      "rust": "etagere_point_to_device",
+      "rust_owner": "free",
+      "source_line": 335,
+      "file": "directxatlas/atlas.v",
+      "symbols": [
+        "etagere_point_to_device"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 46,
+      "text": "/// Returns the view backing `id`, or `None` once every tile in it has been"
+    },
+    {
+      "source_line": 47,
+      "text": "/// removed. A scene can still reference such a texture when a cached view"
+    },
+    {
+      "source_line": 48,
+      "text": "/// replays a paint from before the image was dropped, so callers must skip"
+    },
+    {
+      "source_line": 49,
+      "text": "/// those sprites rather than assume the texture exists."
+    },
+    {
+      "source_line": 168,
+      "text": "// Max texture size for DirectX. See:"
+    },
+    {
+      "source_line": 169,
+      "text": "// https://learn.microsoft.com/en-us/windows/win32/direct3d11/overviews-direct3d-11-resources-limits"
+    },
+    {
+      "source_line": 212,
+      "text": "// This only returns None if the device is lost, which we will recreate later."
+    },
+    {
+      "source_line": 213,
+      "text": "// So it's ok to return None here."
+    },
+    {
+      "source_line": 285,
+      "text": "// `UpdateSubresource` reads `row_pitch * height` bytes from `bytes` based on the"
+    },
+    {
+      "source_line": 286,
+      "text": "// `D3D11_BOX` below. If the caller hands us a slice shorter than that, the driver would"
+    },
+    {
+      "source_line": 287,
+      "text": "// over-read past the end of the source buffer (potentially by multiple megabytes), so bail"
+    },
+    {
+      "source_line": 288,
+      "text": "// out instead. This is a first-insert path rather than a per-frame one, so the check is"
+    },
+    {
+      "source_line": 289,
+      "text": "// effectively free."
+    }
+  ]
+}

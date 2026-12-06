@@ -1,0 +1,15 @@
+module main
+import fuzzynucleostrings
+fn main() {
+	factory:=fuzzynucleostrings.new_factory(fuzzynucleostrings.UnavailableRuntime{})
+	options:=fuzzynucleostrings.default_options()
+	query:=''
+	candidates:=[fuzzynucleostrings.new(0,'alpha')]
+	matches:=fuzzynucleostrings.match_strings_async(&candidates,&query,&options,fuzzynucleostrings.BackgroundExecutor{4},&factory) or {panic(err)}
+	snapshot:=matches.get(0)
+	owned:=matches
+	value:=owned.get(0)
+	assert *snapshot.string.get()=='alpha'
+	assert *value.string.get()=='alpha'
+	assert *candidates[0].string.get()=='alpha'
+}

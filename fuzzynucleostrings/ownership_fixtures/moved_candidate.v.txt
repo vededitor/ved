@@ -1,0 +1,8 @@
+module main
+import fuzzynucleostrings
+fn consume(candidate fuzzynucleostrings.StringMatchCandidate) {}
+fn main() {
+	candidate:=fuzzynucleostrings.new(0,'alpha')
+	consume(candidate)
+	consume(candidate) // expected: use of moved value:
+}

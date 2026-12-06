@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a35accb",
+    "launcher_version": "V 0.5.3 a35accb",
+    "revision": "a35accb759f533730a9bc88cec2f921c88437d80",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a35accb",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd",
+    "ownership_executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch7.py": "bfb61a4a45289108e65641291b03d38991474015c4890a7005e0f1116321d141",
+    "scripts/audit_top800_after400_batch7.py": "737997830e8540353873514124c64c8b6a21d1b22f98e07ff80b0a7b30b886a8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/projectsymbols_translation.json": "06df147aaded83c36ef9c01a21420f342ca258080848feee0e0d4901695bc3e8"
+  },
+  "source_audit": {
+    "rank": 553,
+    "module": "projectsymbols",
+    "source_path": "crates/project_symbols/src/project_symbols.rs",
+    "source_blob": "1afe1217cc07d1f31399ac8d203026b3f390df17",
+    "production_functions": 13,
+    "production_comment_tokens": 5,
+    "passed": true
+  },
+  "module": {
+    "rank": 553,
+    "module": "projectsymbols",
+    "source_path": "crates/project_symbols/src/project_symbols.rs",
+    "source_blob": "1afe1217cc07d1f31399ac8d203026b3f390df17",
+    "production_functions": 13,
+    "production_comment_tokens": 5,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "projectsymbols/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "projectsymbols/ownership_fixtures/move.v.txt",
+        "line": 10,
+        "diagnostic": "build/top800_after400_batch7/projectsymbols/projectsymbols_move.v:10:10: error: use of moved value: `delegate`; move occurs because `delegate` has type `projectsymbols.Delegate`, which does not implement `Copy`; value moved to `moved`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "projectsymbols/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "projectsymbols/behavior_test.v": "042341881561287874e88ebd5f1a7196496fffee8222cb0241cc6bfd9a9a4625",
+    "projectsymbols/ownership_fixtures/move.v.txt": "1cf35165ecf2662c6e85455b59b0c3f0959bb66dc69b49517e8e0b6ef0729bb6",
+    "projectsymbols/ownership_fixtures/positive.v.txt": "c8d1b2b15ffd5686b3c507243e2992e7ee5c24b8fbe54205c584d99163400057",
+    "projectsymbols/source_comments.v": "8269835368b3d93592c8ef164eb58ebc70b3e691322270b55003ed7cf3d93484",
+    "projectsymbols/symbols.v": "d5f209c737914f7ede94d1674224000ffe58b96031bfcd8af5f4156256cdea27"
+  }
+}

@@ -1,0 +1,18 @@
+module main
+import reqwestclient
+fn release(_ u64) {}
+fn eof(_ u64, mut bytes []u8) !reqwestclient.ReadPoll { return reqwestclient.ReadPoll{state: .ready} }
+fn main() {
+    reader := reqwestclient.async_reader(reqwestclient.native_handle(1, release), eof)
+    mut stream := reqwestclient.new_stream_reader(reader)
+    assert (stream.poll_next() or { panic(err) }).state == .eof
+    assert (stream.poll_next() or { panic(err) }).state == .eof
+    text := 'https://example.test/?monkey=secret&key=&key=value'.to_owned()
+    url := reqwestclient.parse_url(&text) or { panic(err) }
+    source := reqwestclient.HttpError{message: 'failed', url: url}
+    redacted := reqwestclient.redact_error(&source)
+    assert (redacted.url or { panic('url') }).text.ends_with('monkey=REDACTED&key=&key=REDACTED')
+    assert source.msg().contains('secret') && text.contains('secret')
+    config := reqwestclient.builder(reqwestclient.Duration{seconds: 90})
+    assert config.connect_timeout.seconds == 10 && (config.read_timeout or { panic('timeout') }).seconds == 90
+}

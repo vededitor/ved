@@ -1,0 +1,13 @@
+module main
+import projectsymbols as p
+import sync.arc
+fn release(_ u64) {}
+fn main() {
+ workspace:=arc.new(p.Workspace{native:p.resource(1,release)})
+ delegate:=p.new(workspace.downgrade(),arc.new(p.Project{native:p.resource(2,release)}))
+ assert delegate.match_count()==0 && delegate.try_get_preview_data_for_match()==none
+ query:='module::name'.to_owned()
+ assert p.query_filter(&query)=='name' && query=='module::name'
+ text:='café'
+ assert p.ceil_char_boundary(&text,4)==5
+}

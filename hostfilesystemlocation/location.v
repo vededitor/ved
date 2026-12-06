@@ -20,7 +20,7 @@ pub struct DisplayPath implements IClone {
 	text string
 }
 
-pub fn (path &DisplayPath) str() string { return path.text.clone() }
+pub fn (path &DisplayPath) str() string { return rust_path_display(&path.text) }
 
 pub struct HostFilesystemLocationDisplay {
 pub:
@@ -189,7 +189,8 @@ fn normalize_borrowed(locations &[]HostFilesystemLocation) []HostFilesystemLocat
 
 pub fn (location &HostFilesystemLocation) str() string {
 	// Only the display path is shown; the trusted identity stays opaque.
-	return 'HostFilesystemLocation { untrusted_raw_path: ${location.untrusted_raw_path_value}, .. }'
+	path := rust_path_debug(&location.untrusted_raw_path_value)
+	return 'HostFilesystemLocation { untrusted_raw_path: ${path}, .. }'
 }
 
 pub fn (location &HostFilesystemLocation) equals(other &HostFilesystemLocation) bool {

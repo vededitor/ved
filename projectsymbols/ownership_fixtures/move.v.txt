@@ -1,0 +1,11 @@
+module main
+import projectsymbols as p
+import sync.arc
+fn release(_ u64) {}
+fn main() {
+ workspace:=arc.new(p.Workspace{native:p.resource(1,release)})
+ delegate:=p.new(workspace.downgrade(),arc.new(p.Project{native:p.resource(2,release)}))
+ moved:=delegate
+ assert moved.match_count()==0
+ println(delegate) // expected: use of moved value
+}

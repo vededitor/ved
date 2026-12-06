@@ -1,0 +1,296 @@
+{
+  "module": "reqwestclient",
+  "rank": 659,
+  "source_path": "crates/reqwest_client/src/reqwest_client.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "436ec60fe1f12f0a8fa02f1314a028c4b573f5c7",
+  "production_ranges": [
+    [
+      1,
+      322
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "builder",
+      "rust_owner": "impl ReqwestClient",
+      "source_line": 29,
+      "file": "reqwestclient/client.v",
+      "symbols": [
+        "builder"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl ReqwestClient",
+      "source_line": 52,
+      "file": "reqwestclient/client.v",
+      "symbols": [
+        "new"
+      ]
+    },
+    {
+      "rust": "user_agent",
+      "rust_owner": "impl ReqwestClient",
+      "source_line": 59,
+      "file": "reqwestclient/client.v",
+      "symbols": [
+        "user_agent"
+      ]
+    },
+    {
+      "rust": "proxy_and_user_agent",
+      "rust_owner": "impl ReqwestClient",
+      "source_line": 66,
+      "file": "reqwestclient/client.v",
+      "symbols": [
+        "proxy_and_user_agent"
+      ]
+    },
+    {
+      "rust": "proxy_user_agent_and_read_timeout",
+      "rust_owner": "impl ReqwestClient",
+      "source_line": 70,
+      "file": "reqwestclient/client.v",
+      "symbols": [
+        "proxy_user_agent_and_read_timeout"
+      ]
+    },
+    {
+      "rust": "runtime",
+      "rust_owner": "free",
+      "source_line": 123,
+      "file": "reqwestclient/runtime.v",
+      "symbols": [
+        "runtime"
+      ]
+    },
+    {
+      "rust": "from",
+      "rust_owner": "impl From<reqwest::Client> for ReqwestClient",
+      "source_line": 135,
+      "file": "reqwestclient/client.v",
+      "symbols": [
+        "from_client"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl StreamReader",
+      "source_line": 159,
+      "file": "reqwestclient/stream.v",
+      "symbols": [
+        "new_stream_reader"
+      ]
+    },
+    {
+      "rust": "poll_next",
+      "rust_owner": "impl futures::Stream for StreamReader",
+      "source_line": 171,
+      "file": "reqwestclient/stream.v",
+      "symbols": [
+        "StreamReader.poll_next"
+      ]
+    },
+    {
+      "rust": "poll_read_buf",
+      "rust_owner": "free",
+      "source_line": 211,
+      "file": "reqwestclient/stream.v",
+      "symbols": [
+        "poll_read_buf"
+      ]
+    },
+    {
+      "rust": "redact_error",
+      "rust_owner": "free",
+      "source_line": 249,
+      "file": "reqwestclient/client.v",
+      "symbols": [
+        "redact_error"
+      ]
+    },
+    {
+      "rust": "proxy",
+      "rust_owner": "impl http_client::HttpClient for ReqwestClient",
+      "source_line": 260,
+      "file": "reqwestclient/client.v",
+      "symbols": [
+        "ReqwestClient.proxy"
+      ]
+    },
+    {
+      "rust": "user_agent",
+      "rust_owner": "impl http_client::HttpClient for ReqwestClient",
+      "source_line": 264,
+      "file": "reqwestclient/client.v",
+      "symbols": [
+        "ReqwestClient.user_agent"
+      ]
+    },
+    {
+      "rust": "send",
+      "rust_owner": "impl http_client::HttpClient for ReqwestClient",
+      "source_line": 268,
+      "file": "reqwestclient/transport.v",
+      "symbols": [
+        "ReqwestClient.send",
+        "SendTask.poll"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 29,
+      "text": "/// Shared connection-management configuration for every client this type"
+    },
+    {
+      "source_line": 30,
+      "text": "/// builds. `read_timeout` sets an idle timeout on each body read (see"
+    },
+    {
+      "source_line": 31,
+      "text": "/// [`ReqwestClient::proxy_user_agent_and_read_timeout`]); `None` leaves"
+    },
+    {
+      "source_line": 32,
+      "text": "/// reads without a timeout."
+    },
+    {
+      "source_line": 37,
+      "text": "// Detect and drop connections that have silently gone bad on a"
+    },
+    {
+      "source_line": 38,
+      "text": "// flaky path (NAT timeouts, resets) instead of reusing them. A"
+    },
+    {
+      "source_line": 39,
+      "text": "// stale reused HTTP/2 connection is a common source of"
+    },
+    {
+      "source_line": 40,
+      "text": "// `BadRecordMac` TLS errors against long-lived endpoints."
+    },
+    {
+      "source_line": 70,
+      "text": "/// Like [`ReqwestClient::proxy_and_user_agent`], but also applies a"
+    },
+    {
+      "source_line": 71,
+      "text": "/// per-read idle timeout. `read_timeout` fires only after that long with no"
+    },
+    {
+      "source_line": 72,
+      "text": "/// bytes received on a response body and resets on every chunk, so it"
+    },
+    {
+      "source_line": 73,
+      "text": "/// aborts a silently stalled stream without disturbing a healthy one that"
+    },
+    {
+      "source_line": 74,
+      "text": "/// merely goes quiet between chunks. Callers streaming long-lived responses"
+    },
+    {
+      "source_line": 75,
+      "text": "/// (e.g. LLM completions, which can pause for tens of seconds during"
+    },
+    {
+      "source_line": 76,
+      "text": "/// provider-side reasoning while keep-alive bytes still flow) should size"
+    },
+    {
+      "source_line": 77,
+      "text": "/// it comfortably above the provider's keep-alive interval."
+    },
+    {
+      "source_line": 78,
+      "text": "///"
+    },
+    {
+      "source_line": 79,
+      "text": "/// Note: on macOS the timeout is measured against a monotonic clock that"
+    },
+    {
+      "source_line": 80,
+      "text": "/// pauses during system sleep, so it does not fire from a suspend alone;"
+    },
+    {
+      "source_line": 81,
+      "text": "/// callers that need prompt detection of a connection killed while"
+    },
+    {
+      "source_line": 82,
+      "text": "/// suspended must re-validate the stream on wake themselves."
+    },
+    {
+      "source_line": 106,
+      "text": "// Respect NO_PROXY env var"
+    },
+    {
+      "source_line": 126,
+      "text": "// Since we now have two executors, let's try to keep our footprint small"
+    },
+    {
+      "source_line": 149,
+      "text": "// This struct is essentially a re-implementation of"
+    },
+    {
+      "source_line": 150,
+      "text": "// https://docs.rs/tokio-util/0.7.12/tokio_util/io/struct.ReaderStream.html"
+    },
+    {
+      "source_line": 151,
+      "text": "// except outside of Tokio's aegis"
+    },
+    {
+      "source_line": 211,
+      "text": "/// Implementation from <https://docs.rs/tokio-util/0.7.12/src/tokio_util/util/poll_buf.rs.html>"
+    },
+    {
+      "source_line": 212,
+      "text": "/// Specialized for this use case"
+    },
+    {
+      "source_line": 225,
+      "text": "// Safety: `chunk_mut()` returns a `&mut UninitSlice`, and `UninitSlice` is a"
+    },
+    {
+      "source_line": 226,
+      "text": "// transparent wrapper around `[std::mem::MaybeUninit<u8>]`."
+    },
+    {
+      "source_line": 230,
+      "text": "// SAFETY: Pin projection"
+    },
+    {
+      "source_line": 232,
+      "text": "// `futures::AsyncRead` reports the byte count as the poll's return"
+    },
+    {
+      "source_line": 233,
+      "text": "// value; `read_buf.filled()` stays empty because the reader writes"
+    },
+    {
+      "source_line": 234,
+      "text": "// through the initialized slice without advancing the `ReadBuf`."
+    },
+    {
+      "source_line": 238,
+      "text": "// Safety: `initialize_unfilled()` zero-initialized the entire spare"
+    },
+    {
+      "source_line": 239,
+      "text": "// capacity, so the first `n` bytes are initialized no matter how many the"
+    },
+    {
+      "source_line": 240,
+      "text": "// reader actually wrote, and `advance_mut` panics rather than exceeding"
+    },
+    {
+      "source_line": 241,
+      "text": "// the capacity if `n` overstates the slice length."
+    }
+  ]
+}

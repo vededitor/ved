@@ -1,0 +1,11 @@
+module main
+import directxatlas
+fn release(_ u64) {}
+fn consume(atlas directxatlas.DirectXAtlas) { assert atlas.get_texture_view(directxatlas.TextureId{}) == none }
+fn main() {
+    device := directxatlas.native_handle(1, release)
+    context := directxatlas.native_handle(2, release)
+    atlas := directxatlas.new(&device, &context, directxatlas.TextureApi{})
+    consume(atlas)
+    println(atlas.get_texture_view(directxatlas.TextureId{})) // expected: use of moved value: `atlas`
+}

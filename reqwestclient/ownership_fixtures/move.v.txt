@@ -1,0 +1,11 @@
+module main
+import reqwestclient
+fn release(_ u64) {}
+fn eof(_ u64, mut bytes []u8) !reqwestclient.ReadPoll { return reqwestclient.ReadPoll{state: .ready} }
+fn main() {
+    reader := reqwestclient.async_reader(reqwestclient.native_handle(1, release), eof)
+    first := reqwestclient.new_stream_reader(reader)
+    second := reqwestclient.new_stream_reader(reader) // expected: use of moved value: `reader`
+    println(first)
+    println(second)
+}

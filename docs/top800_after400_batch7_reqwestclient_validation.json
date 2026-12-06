@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a35accb",
+    "launcher_version": "V 0.5.3 a35accb",
+    "revision": "a35accb759f533730a9bc88cec2f921c88437d80",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a35accb",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd",
+    "ownership_executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch7.py": "bfb61a4a45289108e65641291b03d38991474015c4890a7005e0f1116321d141",
+    "scripts/audit_top800_after400_batch7.py": "737997830e8540353873514124c64c8b6a21d1b22f98e07ff80b0a7b30b886a8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/reqwestclient_translation.json": "a8f850bad7b06398074cdee8c4981d8aa37653acc26982e8159e8570b7ddd789"
+  },
+  "source_audit": {
+    "rank": 659,
+    "module": "reqwestclient",
+    "source_path": "crates/reqwest_client/src/reqwest_client.rs",
+    "source_blob": "436ec60fe1f12f0a8fa02f1314a028c4b573f5c7",
+    "production_functions": 14,
+    "production_comment_tokens": 38,
+    "passed": true
+  },
+  "module": {
+    "rank": 659,
+    "module": "reqwestclient",
+    "source_path": "crates/reqwest_client/src/reqwest_client.rs",
+    "source_blob": "436ec60fe1f12f0a8fa02f1314a028c4b573f5c7",
+    "production_functions": 14,
+    "production_comment_tokens": 38,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "reqwestclient/behavior_test.v",
+        "behavior_groups": 11,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "reqwestclient/ownership_fixtures/move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch7/reqwestclient/reqwestclient_move.v:8:47: error: use of moved value: `reader`; move occurs because `reader` has type `reqwestclient.AsyncReader`, which does not implement `Copy`; value moved into function `reqwestclient.new_stream_reader`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "reqwestclient/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 11
+  },
+  "fingerprints": {
+    "reqwestclient/behavior_test.v": "89028ef6d08809361626474317395156207711043418860d7effb8ac423a083c",
+    "reqwestclient/client.v": "c482847d1153cc4cb21404eb8767ffeaf627b98684166a2d2f6c6a8782f731ec",
+    "reqwestclient/native.v": "eca8e088adf5aa5d0de2dfc884df411222db33c3f84f27a962ffd4fdd0e4ffd9",
+    "reqwestclient/ownership_fixtures/move.v.txt": "658ef7b0b341e2e7d2faefca32576475a016db97cc2ee6b56c3b42c85bb74f95",
+    "reqwestclient/ownership_fixtures/positive.v.txt": "051de0ea873c2c058ae16594a85af672222d910a9cc2b3c8c107097b6319c209",
+    "reqwestclient/runtime.v": "784948d5a1084f82a81072bec5f80ba5c3e28ad60c568bc69916b069e047a9d2",
+    "reqwestclient/source_comments.v": "7b022e60fbda7d70bbe72de6665e24d1c91a522b8efab7b936afd40a24681a79",
+    "reqwestclient/stream.v": "4f5528af121d09485b5bbda86d8035b92f04f51408d9154e9fdde7e1e8e17810",
+    "reqwestclient/transport.v": "4b7da0679110927be09dc41c5478d4a0b5031d61ec3e02a1e8bf031752bcf6e4"
+  }
+}

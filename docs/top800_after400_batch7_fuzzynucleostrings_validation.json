@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a35accb",
+    "launcher_version": "V 0.5.3 a35accb",
+    "revision": "a35accb759f533730a9bc88cec2f921c88437d80",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a35accb",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd",
+    "ownership_executable_sha256": "2cf75a9b6cca5d5068de806c62aab43507899e878c7accefd5abfb11f1cef1dd"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch7.py": "bfb61a4a45289108e65641291b03d38991474015c4890a7005e0f1116321d141",
+    "scripts/audit_top800_after400_batch7.py": "737997830e8540353873514124c64c8b6a21d1b22f98e07ff80b0a7b30b886a8",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/fuzzynucleostrings_translation.json": "b13daaac77b5d2a2a0d57f07bd53a3ca800e3f2e7ff7d7596fb7524a952289a3"
+  },
+  "source_audit": {
+    "rank": 586,
+    "module": "fuzzynucleostrings",
+    "source_path": "crates/fuzzy_nucleo/src/strings.rs",
+    "source_blob": "bc43085a0a2b6c0c67c0f114922fd41640448d4d",
+    "production_functions": 13,
+    "production_comment_tokens": 5,
+    "passed": true
+  },
+  "module": {
+    "rank": 586,
+    "module": "fuzzynucleostrings",
+    "source_path": "crates/fuzzy_nucleo/src/strings.rs",
+    "source_blob": "bc43085a0a2b6c0c67c0f114922fd41640448d4d",
+    "production_functions": 13,
+    "production_comment_tokens": 5,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "fuzzynucleostrings/behavior_test.v",
+        "behavior_groups": 13,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "fuzzynucleostrings/ownership_fixtures/moved_candidate.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch7/fuzzynucleostrings/fuzzynucleostrings_moved_candidate.v:7:10: error: use of moved value: `candidate`; move occurs because `candidate` has type `fuzzynucleostrings.StringMatchCandidate`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "fuzzynucleostrings/ownership_fixtures/moved_matches.v.txt",
+        "line": 11,
+        "diagnostic": "build/top800_after400_batch7/fuzzynucleostrings/fuzzynucleostrings_moved_matches.v:11:10: error: use of moved value: `matches`; move occurs because `matches` has type `fuzzynucleostrings.Matches`, which does not implement `Copy`; value moved to `owned`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {
+      "fuzzymatcher": {
+        "fuzzymatcher/behavior_test.v": "c1ebdfa4b55c8a843626dfd7c3acbd5dbdaaf969efab3c09eb6bf6692bc3f1a3",
+        "fuzzymatcher/generate_unicode.py": "912b666a0c8ba75268cd7735a4944d0f1615f782bdaac64751eeb977e5b02c50",
+        "fuzzymatcher/matcher.v": "49b70a3724db3a80d1a70d595428b5ab5225f1af67e7745fd9dd55facace7c6f",
+        "fuzzymatcher/ownership_fixtures/moved_matcher.v.txt": "25f6d6715eaf427ff186df00a27ae08918b7b06088fef0ca2f72dd73418250e8",
+        "fuzzymatcher/ownership_fixtures/positive.v.txt": "dc407924be2a4351715d4bda51682b1289e72d918880ffd11064683e5e04c0e8",
+        "fuzzymatcher/source_comments.v": "336e6c4ce212047d2156988e3eb1ddf192b85f6f563985acc94ebd0fd8fdd60f",
+        "fuzzymatcher/unicode_properties.v": "dd4df1260a15bd3d43a2626cd379ad84013e8b34727977adccd3e9d8c9a77fa7"
+      }
+    },
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "fuzzynucleostrings/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 13
+  },
+  "fingerprints": {
+    "fuzzynucleostrings/behavior_test.v": "b21331ac2f180c6fdd36d67b0838324c4df96829e4b3d700ce7c23581a995ce5",
+    "fuzzynucleostrings/ownership_fixtures/moved_candidate.v.txt": "df7e189595131c8bbb154f610b1612e689164a40dd4ad1c840ddf0136dfa824d",
+    "fuzzynucleostrings/ownership_fixtures/moved_matches.v.txt": "9af3af2f36c5aa9ddc95f0a86823ef4bf47ae406ace20647cf94cbb4d7ec8372",
+    "fuzzynucleostrings/ownership_fixtures/positive.v.txt": "8faaf3513b1780d9598f067ae2e528b9481c4e6c79ec78464487757b062da71e",
+    "fuzzynucleostrings/source_comments.v": "de443b8947c3b6bfbcd66ec94943888331728cc765e67e2f41130c3589f40c5f",
+    "fuzzynucleostrings/strings.v": "d7af4e6880360e0a6492ac42c49bbdf2325543ae27ac60b47852d3b357ae5085"
+  }
+}

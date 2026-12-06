@@ -1,0 +1,12 @@
+module main
+import fuzzynucleostrings
+fn main() {
+	factory:=fuzzynucleostrings.new_factory(fuzzynucleostrings.UnavailableRuntime{})
+	options:=fuzzynucleostrings.default_options()
+	query:=''
+	candidates:=[fuzzynucleostrings.new(0,'alpha')]
+	matches:=fuzzynucleostrings.match_strings(&candidates,&query,&options,&factory) or {panic(err)}
+	owned:=matches
+	assert owned.len()==1
+	println(matches.len()) // expected: use of moved value:
+}
