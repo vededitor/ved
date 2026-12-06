@@ -1,9 +1,9 @@
 # Zed source files in V
 
 V translations using ownership mode for Zed production code. The
-[committed coverage snapshot](docs/top400_batch10_top800_coverage.json) records
-**385 of 800 ranked Rust sources (48.13%)**,
-including **375 of the first 400 (93.75%)**,
+[committed coverage snapshot](docs/top400_batch11_top800_coverage.json) records
+**443 of 800 ranked Rust sources (55.38%)**,
+including **385 of the first 400 (96.25%)**,
 **196 of the original first 200**, and **100 of 100 sources in
 ranks 301–400**. Each counted source has accepted primary function mappings,
 completion evidence and committed V production code.
@@ -25,7 +25,33 @@ The first one hundred source files are split into ninety-nine modules: `acpthrea
 
 [top 200.txt](<top 200.txt>) records the **200 largest eligible Rust source files**, including byte sizes, line counts, and the pinned source revision. It replaces `top50.txt` and preserves the original first 100 ranks. The current coverage ledger records **196 of 200 files (98.0% of the list)**. Rank 101 is being handled separately and is not included in this addition. Regenerate it from a full or sparse checkout with `python3 scripts/rank_rust_sources.py /path/to/zed --revision 1ee5d079e0c70319134f3579db345be210b808bb --limit 200 > "top 200.txt"`.
 
+## Eleventh ten-file ownership batch within ranks 1–300
 
+This parallel batch adds `extensionsui`, `remoteservercore`, `debuggernewprocess`,
+`textfinderdelegate`, `debuggervariablelist`, `editorcompletions`, `headlessproject`,
+`panegroup`, `sandboxnet` and `settingscontent` at ranks **211, 212, 215, 224, 227,
+228, 241, 268, 272 and 281**. Complete maps cover **449 production functions**,
+**921 original comment tokens** and **15,869 production-section Rust lines**.
+
+Unmodified **V 0.5.3 d2e47e4** passed all production builds in
+ownership mode, **157 behavior groups** normally and under
+**ASAN/UBSAN**, **26 intended ownership rejections**,
+and **11 positive controls** normally and sanitized.
+The combined executable passes both modes. Frozen source, map, dependency and
+compiler identities are rechecked; publication proof covers
+**209 files**, with **74 named native-lifetime groups**.
+
+Moves, explicit lifetimes, real Arc/Weak owners and custom Drop cleanup preserve
+ownership. Stable snapshots and retained render guards handle documented
+aggregate-borrow limitations. Typed adapters cover missing native services.
+See the [report](docs/top400_batch11_validation.md),
+[aggregate receipt](docs/top400_batch11_validation.json),
+[publication proof](docs/top400_batch11_publication.json),
+[selection](docs/top400_batch11_selection.json),
+[combined example](examples/top400_batch11/main.v) and
+[coverage audit](docs/top400_batch11_coverage.json).
+Ports and reviewed corrections were pushed incrementally to `main`, preserving
+concurrent work.
 
 ## Twenty ownership ports beyond rank 400
 
