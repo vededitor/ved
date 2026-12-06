@@ -1,0 +1,7 @@
+module main
+import vscodethemeconverter
+fn main() {
+ theme := vscodethemeconverter.VsCodeTheme{colors: {'foreground': '#fff'}}
+ _ := vscodethemeconverter.new(theme, vscodethemeconverter.ThemeMetadata{}, map[string][]string{})
+ println(theme.colors.len) // expected: use of moved value
+}

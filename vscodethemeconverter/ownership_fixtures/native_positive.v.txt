@@ -1,0 +1,13 @@
+module main
+import vscodethemeconverter
+fn main() {
+ source := vscodethemeconverter.VsCodeTheme{colors: {'editor.background': '#123'}}
+ converter := vscodethemeconverter.new(source.clone(), vscodethemeconverter.ThemeMetadata{name: 'owned'}, map[string][]string{})
+ first := converter.convert_theme_colors() or { panic(err) }
+ second := converter.convert_theme_colors() or { panic(err) }
+ assert first.editor_background? == '#123'
+ assert second.editor_background? == '#123'
+ assert source.colors['editor.background'] == '#123'
+ content := converter.convert() or { panic(err) }
+ assert content.name == 'owned'
+}

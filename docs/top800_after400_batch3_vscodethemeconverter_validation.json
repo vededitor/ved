@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 d2e47e4",
+    "launcher_version": "V 0.5.3 d2e47e4",
+    "revision": "d2e47e499b4ebf28bb09d06db79230c9e8dd38ac",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "d2e47e4",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "4ce9b2691c47e0a90c49a2afa75dda32ad337ba8dd9c53eaa9a3908c175d1e71",
+    "ownership_executable_sha256": "4ce9b2691c47e0a90c49a2afa75dda32ad337ba8dd9c53eaa9a3908c175d1e71"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch3.py": "1280aa3851075ea2e1c518bf2a8cf54d99b3f9b3a9a9738c52aee7a2f9b9776e",
+    "scripts/audit_top800_after400_batch3.py": "60ee647a1adc7804de105a0f1cb6acaf76a36e707bcff51386f9fb2721460469",
+    "scripts/source_inventory.py": "34504af2084839046ad68491659de9df5de37fd33c3f02462f46015c73764b86",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/vscodethemeconverter_translation.json": "126e9b88151d497906ef574b73fab4caafef7a13ee74871df9d5e20ee3727fcb"
+  },
+  "source_audit": {
+    "rank": 714,
+    "module": "vscodethemeconverter",
+    "source_path": "crates/theme_importer/src/vscode/converter.rs",
+    "source_blob": "cc7005847adeffdd7c89e4e03fdf21ff25761497",
+    "production_functions": 7,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 714,
+    "module": "vscodethemeconverter",
+    "source_path": "crates/theme_importer/src/vscode/converter.rs",
+    "source_blob": "cc7005847adeffdd7c89e4e03fdf21ff25761497",
+    "production_functions": 7,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "vscodethemeconverter/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "vscodethemeconverter/ownership_fixtures/converter_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch3/vscodethemeconverter_converter_move.v:6:7: error: use of moved value: `converter`; move occurs because `converter` has type `vscodethemeconverter.VsCodeThemeConverter`, which does not implement `Copy`; value moved into function `vscodethemeconverter.VsCodeThemeConverter.convert`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "vscodethemeconverter/ownership_fixtures/input_move.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch3/vscodethemeconverter_input_move.v:6:10: error: use of moved value: `theme`; move occurs because `theme` has type `vscodethemeconverter.VsCodeTheme`, which does not implement `Copy`; value moved into function `vscodethemeconverter.new`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "vscodethemeconverter/ownership_fixtures/native_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "vscodethemeconverter/behavior_test.v": "d85a0df4103b2feb6cd735fa36e19ed33c8a0275e0a40f99d0e686382b2e6f61",
+    "vscodethemeconverter/colors.v": "1ca25a5e7b008990fee6598209d15ab19777c91394f5fa73cea9900da5134de9",
+    "vscodethemeconverter/converter.v": "08bc3fca0652ff8e2b84ae891306eb33efdaccc5fd63657efc2474c829ca979e",
+    "vscodethemeconverter/ownership_fixtures/converter_move.v.txt": "2fab5726b4c9f754941c31e35bb2550cbcb09e9b7d6c7736ae04344c5cb07f85",
+    "vscodethemeconverter/ownership_fixtures/input_move.v.txt": "00bdd4f80b8cc460bf7692adcce712f177aab5a6ce8994d928157f4048b4c928",
+    "vscodethemeconverter/ownership_fixtures/native_positive.v.txt": "b82016edeb902b547bcfe53d9745ccab5b8e582dc19f83d1a5999a50309a2547",
+    "vscodethemeconverter/source_comments.v": "9bdcfee1c57e8f3f85fcc80572ae86d867471d41a31c4cd9d57ace88c4871b21",
+    "vscodethemeconverter/syntax_adapter.v": "cb9b9520965f62499c80ee90f003c253d93b9b999b8181eb5a8ec783887e1900",
+    "vscodethemeconverter/types.v": "92c9995831a8c7536b87983e505a0733c29edd3a6a42c92786f2faf9bb7548c0"
+  }
+}

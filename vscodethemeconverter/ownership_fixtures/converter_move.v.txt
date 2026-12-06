@@ -1,0 +1,7 @@
+module main
+import vscodethemeconverter
+fn main() {
+ converter := vscodethemeconverter.new(vscodethemeconverter.VsCodeTheme{}, vscodethemeconverter.ThemeMetadata{name: 'owned'}, map[string][]string{})
+ _ := converter.convert() or { panic(err) }
+ _ := converter.convert() or { panic(err) } // expected: use of moved value
+}

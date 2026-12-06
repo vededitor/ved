@@ -1,0 +1,102 @@
+module vscodethemeconverter
+
+// Supporting adapter for vscode/syntax.rs at the same pinned Rust revision.
+// This supplies its 39-token order, exact matching weights and fallback table.
+struct SyntaxToken {
+	name      string
+	scopes    []string
+	fallbacks []string
+}
+
+fn syntax_catalog() []SyntaxToken {
+	return [
+		SyntaxToken{ name: 'attribute', scopes: ['entity.other.attribute-name'], fallbacks: []string{} },
+		SyntaxToken{ name: 'boolean', scopes: ['constant.language'], fallbacks: []string{} },
+		SyntaxToken{ name: 'comment', scopes: ['comment'], fallbacks: []string{} },
+		SyntaxToken{ name: 'comment.doc', scopes: ['comment.block.documentation'], fallbacks: ['comment'] },
+		SyntaxToken{ name: 'constant', scopes: ['constant', 'constant.language', 'constant.character'], fallbacks: []string{} },
+		SyntaxToken{ name: 'constructor', scopes: ['entity.name.tag',
+			'entity.name.function.definition.special.constructor'], fallbacks: []string{} },
+		SyntaxToken{ name: 'embedded', scopes: ['meta.embedded'], fallbacks: []string{} },
+		SyntaxToken{ name: 'emphasis', scopes: ['markup.italic'], fallbacks: []string{} },
+		SyntaxToken{ name: 'emphasis.strong', scopes: ['markup.bold', 'markup.italic markup.bold',
+			'markup.bold markup.italic'], fallbacks: []string{} },
+		SyntaxToken{ name: 'enum', scopes: ['support.type.enum'], fallbacks: []string{} },
+		SyntaxToken{ name: 'function', scopes: ['entity.function', 'entity.name.function',
+			'variable.function'], fallbacks: []string{} },
+		SyntaxToken{ name: 'hint', scopes: []string{}, fallbacks: []string{} },
+		SyntaxToken{ name: 'keyword', scopes: ['keyword', 'keyword.other.fn.rust', 'keyword.control',
+			'keyword.control.fun', 'keyword.control.class', 'punctuation.accessor', 'entity.name.tag'], fallbacks: []string{} },
+		SyntaxToken{ name: 'label', scopes: ['label', 'entity.name', 'entity.name.import',
+			'entity.name.package'], fallbacks: []string{} },
+		SyntaxToken{ name: 'link_text', scopes: ['markup.underline.link', 'string.other.link'], fallbacks: []string{} },
+		SyntaxToken{ name: 'link_uri', scopes: ['markup.underline.link', 'string.other.link'], fallbacks: []string{} },
+		SyntaxToken{ name: 'number', scopes: ['constant.numeric', 'number'], fallbacks: ['constant'] },
+		SyntaxToken{ name: 'operator', scopes: ['operator', 'keyword.operator'], fallbacks: []string{} },
+		SyntaxToken{ name: 'predictive', scopes: []string{}, fallbacks: []string{} },
+		SyntaxToken{ name: 'preproc', scopes: ['preproc', 'meta.preprocessor',
+			'punctuation.definition.preprocessor'], fallbacks: []string{} },
+		SyntaxToken{ name: 'primary', scopes: []string{}, fallbacks: []string{} },
+		SyntaxToken{ name: 'property', scopes: ['variable.member', 'support.type.property-name',
+			'variable.object.property', 'variable.other.field'], fallbacks: []string{} },
+		SyntaxToken{ name: 'punctuation', scopes: ['punctuation', 'punctuation.section',
+			'punctuation.accessor', 'punctuation.separator', 'punctuation.definition.tag'], fallbacks: []string{} },
+		SyntaxToken{ name: 'punctuation.bracket', scopes: ['punctuation.bracket',
+			'punctuation.definition.tag.begin', 'punctuation.definition.tag.end'], fallbacks: ['punctuation'] },
+		SyntaxToken{ name: 'punctuation.delimiter', scopes: ['punctuation.delimiter',
+			'punctuation.separator', 'punctuation.terminator'], fallbacks: ['punctuation'] },
+		SyntaxToken{ name: 'punctuation.list_marker', scopes: ['markup.list punctuation.definition.list.begin'], fallbacks: ['punctuation'] },
+		SyntaxToken{ name: 'punctuation.special', scopes: ['punctuation.special'], fallbacks: ['punctuation'] },
+		SyntaxToken{ name: 'string', scopes: ['string'], fallbacks: []string{} },
+		SyntaxToken{ name: 'string.escape', scopes: ['string.escape', 'constant.character',
+			'constant.other'], fallbacks: ['string'] },
+		SyntaxToken{ name: 'string.regex', scopes: ['string.regex'], fallbacks: ['string'] },
+		SyntaxToken{ name: 'string.special', scopes: ['string.special', 'constant.other.symbol'], fallbacks: ['string'] },
+		SyntaxToken{ name: 'string.special.symbol', scopes: ['string.special.symbol',
+			'constant.other.symbol'], fallbacks: ['string'] },
+		SyntaxToken{ name: 'tag', scopes: ['tag', 'entity.name.tag', 'meta.tag.sgml'], fallbacks: []string{} },
+		SyntaxToken{ name: 'text.literal', scopes: ['text.literal', 'string'], fallbacks: []string{} },
+		SyntaxToken{ name: 'title', scopes: ['title', 'entity.name'], fallbacks: []string{} },
+		SyntaxToken{ name: 'type', scopes: ['entity.name.type', 'entity.name.type.primitive',
+			'entity.name.type.numeric', 'keyword.type', 'support.type', 'support.type.primitive',
+			'support.class'], fallbacks: []string{} },
+		SyntaxToken{ name: 'variable', scopes: ['variable', 'variable.language', 'variable.member',
+			'variable.parameter', 'variable.parameter.function-call'], fallbacks: []string{} },
+		SyntaxToken{ name: 'variable.special', scopes: ['variable.special', 'variable.member',
+			'variable.annotation', 'variable.language'], fallbacks: ['variable'] },
+		SyntaxToken{ name: 'variant', scopes: ['variant'], fallbacks: []string{} },
+	]
+}
+
+fn syntax_by_name(name &string) ?SyntaxToken {
+	for token in syntax_catalog() {
+		if token.name == *name { return token }
+	}
+	return none
+}
+
+fn find_best_token_color_match(syntax &SyntaxToken, tokens &[]TokenColor) int {
+	mut best_index := -1
+	mut best_rank := 0
+	for index in 0 .. tokens.len {
+		token := tokens[index].clone()
+		if token.settings.foreground == none { continue }
+		scope := token.scope or { continue }
+		mut rank := 0
+		for scope_index in 0 .. syntax.scopes.len {
+			mut matched := false
+			for candidate in scope.values {
+				for part in candidate.split(',') {
+					if part.trim_space() == syntax.scopes[scope_index] { matched = true }
+				}
+			}
+			if matched { rank += 1 + syntax.scopes.len - scope_index }
+		}
+		// Rust max_by_key selects the last entry when ranks tie.
+		if rank > 0 && rank >= best_rank {
+			best_rank = rank
+			best_index = index
+		}
+	}
+	return best_index
+}
