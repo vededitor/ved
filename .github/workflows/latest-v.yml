@@ -64,6 +64,6 @@ jobs:
           "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -cc gcc -o build/native_build_regressions tests/native_build_regressions
           timeout 60s ./build/native_build_regressions
       - name: Compile and link the combined application
-        run: '"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -cc gcc -o build/zed_acp_thread .'
+        run: bash scripts/build_native_demo.sh
       - name: Run the console integration demonstration
         run: timeout 60s ./build/zed_acp_thread
