@@ -1,0 +1,8 @@
+module main
+import gpuicrategraph
+fn consume(graph gpuicrategraph.PackageGraph) { _ = graph.packages.len }
+fn main() {
+ graph := gpuicrategraph.PackageGraph{packages: [gpuicrategraph.Package{name: 'gpui', workspace: true}]}
+ consume(graph)
+ consume(graph) // expected: use of moved value
+}

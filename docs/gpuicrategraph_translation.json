@@ -1,0 +1,85 @@
+{
+  "rank": 699,
+  "module": "gpuicrategraph",
+  "source_path": "tooling/xtask/src/tasks/gpui/crate_graph.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "289ac915322e0e14d8f1cbe0038e158cb5e692f8",
+  "status": "completed",
+  "license": "Apache-2.0",
+  "production_ranges": [
+    [
+      1,
+      84
+    ]
+  ],
+  "v_files": [
+    "gpuicrategraph/crate_graph.v"
+  ],
+  "functions": [
+    {
+      "source_line": 11,
+      "rust": "load_workspace_graph",
+      "file": "gpuicrategraph/crate_graph.v",
+      "symbols": [
+        "load_workspace_graph"
+      ],
+      "rust_owner": "free"
+    },
+    {
+      "source_line": 17,
+      "rust": "is_gpui_root",
+      "file": "gpuicrategraph/crate_graph.v",
+      "symbols": [
+        "is_gpui_root"
+      ],
+      "rust_owner": "free"
+    },
+    {
+      "source_line": 21,
+      "rust": "gpui_crates",
+      "file": "gpuicrategraph/crate_graph.v",
+      "symbols": [
+        "gpui_crates"
+      ],
+      "rust_owner": "free"
+    },
+    {
+      "source_line": 44,
+      "rust": "explain_crate",
+      "file": "gpuicrategraph/crate_graph.v",
+      "symbols": [
+        "explain_crate"
+      ],
+      "rust_owner": "free"
+    },
+    {
+      "source_line": 67,
+      "rust": "is_zed_fork",
+      "file": "gpuicrategraph/crate_graph.v",
+      "symbols": [
+        "is_zed_fork"
+      ],
+      "rust_owner": "free"
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 21,
+      "text": "/// Returns all GPUI crates in the current workspace"
+    },
+    {
+      "source_line": 33,
+      "text": "// we do not need dev dependencies for releases"
+    },
+    {
+      "source_line": 36,
+      "text": "// Keep all workspace crates and Zed forks"
+    }
+  ],
+  "ownership": {
+    "PackageGraph": "Owned package metadata and links; explicit Drop releases both arrays.",
+    "PackageSet": "Explicit graph lifetime borrows original graph. No cloning or ownership escape.",
+    "external_adapters": "MetadataCommand abstracts Cargo/Guppy loading. PackageSource carries parsed external repository identity; V urllib supplies URL parsing. Graph queries preserve non-dev transitive paths and release dependency order. URL matching additionally normalizes WHATWG special-scheme separators and literal/percent-encoded dot segments, keeps escaped owner/path segments, and rejects out-of-range ports."
+  },
+  "validation_receipt": "docs/top800_after400_batch1_gpuicrategraph_validation.json"
+}

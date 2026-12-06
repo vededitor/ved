@@ -1,0 +1,292 @@
+{
+  "module": "patternextraction",
+  "rank": 738,
+  "source_path": "crates/agent/src/pattern_extraction.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "3b1b93c64511a8fa642b37a5809eff5955c88392",
+  "production_ranges": [
+    [
+      1,
+      192
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "escape_for_pattern",
+      "rust_owner": "free",
+      "source_line": 6,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "escape_for_pattern"
+      ]
+    },
+    {
+      "rust": "normalize_separators",
+      "rust_owner": "free",
+      "source_line": 15,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "normalize_separators"
+      ]
+    },
+    {
+      "rust": "is_plain_command_token",
+      "rust_owner": "free",
+      "source_line": 20,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "is_plain_command_token"
+      ]
+    },
+    {
+      "rust": "extract_command_prefix",
+      "rust_owner": "free",
+      "source_line": 35,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "extract_command_prefix"
+      ]
+    },
+    {
+      "rust": "extract_terminal_permission_pattern",
+      "rust_owner": "free",
+      "source_line": 55,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "extract_terminal_permission_pattern"
+      ]
+    },
+    {
+      "rust": "extract_terminal_pattern",
+      "rust_owner": "free",
+      "source_line": 70,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "extract_terminal_pattern"
+      ]
+    },
+    {
+      "rust": "extract_terminal_pattern_display",
+      "rust_owner": "free",
+      "source_line": 88,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "extract_terminal_pattern_display"
+      ]
+    },
+    {
+      "rust": "extract_all_terminal_patterns",
+      "rust_owner": "free",
+      "source_line": 93,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "extract_all_terminal_patterns"
+      ]
+    },
+    {
+      "rust": "extract_path_pattern",
+      "rust_owner": "free",
+      "source_line": 122,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "extract_path_pattern"
+      ]
+    },
+    {
+      "rust": "extract_path_pattern_display",
+      "rust_owner": "free",
+      "source_line": 131,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "extract_path_pattern_display"
+      ]
+    },
+    {
+      "rust": "common_parent_dir",
+      "rust_owner": "free",
+      "source_line": 140,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "common_parent_dir"
+      ]
+    },
+    {
+      "rust": "extract_copy_move_pattern",
+      "rust_owner": "free",
+      "source_line": 161,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "extract_copy_move_pattern"
+      ]
+    },
+    {
+      "rust": "extract_copy_move_pattern_display",
+      "rust_owner": "free",
+      "source_line": 171,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "extract_copy_move_pattern_display"
+      ]
+    },
+    {
+      "rust": "extract_url_pattern",
+      "rust_owner": "free",
+      "source_line": 181,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "extract_url_pattern"
+      ]
+    },
+    {
+      "rust": "extract_url_pattern_display",
+      "rust_owner": "free",
+      "source_line": 187,
+      "file": "patternextraction/patterns.v",
+      "symbols": [
+        "extract_url_pattern_display"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 6,
+      "text": "/// Escapes a string for use in a regex pattern, but leaves dashes unescaped."
+    },
+    {
+      "source_line": 7,
+      "text": "///"
+    },
+    {
+      "source_line": 8,
+      "text": "/// `regex::escape()` escapes dashes, but they are only special inside `[]`"
+    },
+    {
+      "source_line": 9,
+      "text": "/// character classes. Leaving them unescaped produces cleaner patterns"
+    },
+    {
+      "source_line": 10,
+      "text": "/// (e.g. `^git-lfs\\s+pull` instead of `^git\\-lfs\\s+pull`)."
+    },
+    {
+      "source_line": 15,
+      "text": "/// Normalize path separators to forward slashes for consistent cross-platform patterns."
+    },
+    {
+      "source_line": 20,
+      "text": "/// Returns true if the token looks like a command name or subcommand \u2014 i.e. it"
+    },
+    {
+      "source_line": 21,
+      "text": "/// contains only alphanumeric characters, hyphens, and underscores, and does not"
+    },
+    {
+      "source_line": 22,
+      "text": "/// start with a hyphen (which would make it a flag)."
+    },
+    {
+      "source_line": 35,
+      "text": "/// Extracts the command name and optional subcommand from a shell command using"
+    },
+    {
+      "source_line": 36,
+      "text": "/// the shell parser."
+    },
+    {
+      "source_line": 37,
+      "text": "///"
+    },
+    {
+      "source_line": 38,
+      "text": "/// This parses the command properly to extract the command name and optional"
+    },
+    {
+      "source_line": 39,
+      "text": "/// subcommand (e.g. \"cargo\" and \"test\" from \"cargo test -p search\"), handling shell"
+    },
+    {
+      "source_line": 40,
+      "text": "/// syntax correctly. Returns `None` if parsing fails or if the command name"
+    },
+    {
+      "source_line": 41,
+      "text": "/// contains path separators (for security reasons)."
+    },
+    {
+      "source_line": 55,
+      "text": "/// Extracts a regex pattern and display name from a terminal command."
+    },
+    {
+      "source_line": 56,
+      "text": "///"
+    },
+    {
+      "source_line": 57,
+      "text": "/// Returns `None` for commands starting with `./`, `/`, or other path-like prefixes."
+    },
+    {
+      "source_line": 58,
+      "text": "/// This is a deliberate security decision: we only allow pattern-based \"always allow\""
+    },
+    {
+      "source_line": 59,
+      "text": "/// rules for well-known command names (like `cargo`, `npm`, `git`), not for arbitrary"
+    },
+    {
+      "source_line": 60,
+      "text": "/// scripts or absolute paths which could be manipulated by an attacker."
+    },
+    {
+      "source_line": 93,
+      "text": "/// Extracts patterns for ALL commands in a pipeline, not just the first one."
+    },
+    {
+      "source_line": 94,
+      "text": "///"
+    },
+    {
+      "source_line": 95,
+      "text": "/// For a command like `\"cargo test 2>&1 | tail\"`, this returns patterns for"
+    },
+    {
+      "source_line": 96,
+      "text": "/// both `cargo` and `tail`. Path-based commands (e.g. `./script.sh`) are"
+    },
+    {
+      "source_line": 97,
+      "text": "/// filtered out, and duplicate command names are deduplicated while preserving"
+    },
+    {
+      "source_line": 98,
+      "text": "/// order."
+    }
+  ],
+  "v_files": [
+    "patternextraction/patterns.v",
+    "patternextraction/adapters.v"
+  ],
+  "status": "completed",
+  "ownership": {
+    "input": "Every input string and host is borrowed; returned patterns own their strings",
+    "prefix": "Parsed token and display allocations move into CommandPrefix and into returned results",
+    "paths": "Typed PathComponent values preserve platform component identities; shared parent slices are cloned only for independent collection",
+    "results": "PermissionPattern values move into the output array; explicit IClone creates independent snapshots"
+  },
+  "external_boundaries": [
+    "shell_command_parser prefix/command extraction is supplied through typed callbacks; absent parsers return none",
+    "std::path parent/component collection supplies platform-specific prefix/root/current/parent/normal components and fallible UTF-8 views",
+    "url::Url parsing supplies its normalized optional host; URL scheme, IDNA, IPv6 and parsing policy remain at that external library boundary",
+    "Rust Unicode is_alphanumeric is supplied as a typed rune predicate rather than approximated with ASCII or Unicode Letter alone"
+  ],
+  "validation": {
+    "status": "passed",
+    "receipt": "docs/top800_after400_batch1_patternextraction_validation.json",
+    "compiler_version": "V 0.5.3 9631b42",
+    "compiler_revision": "9631b42b5dff41be739e6666d33bdee515bc45b1",
+    "mode": "-ownership",
+    "production_compile": "all declarations",
+    "behavior_groups": 7,
+    "ownership_rejections": 2,
+    "asan_ubsan": "behavior and imported positive controls"
+  }
+}

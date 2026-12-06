@@ -1,0 +1,9 @@
+module main
+import patternextraction
+fn consume(value patternextraction.PermissionPattern) { assert value.display_name == 'cargo' }
+fn main() {
+	pattern := patternextraction.PermissionPattern{pattern: '^cargo'.to_owned(), display_name: 'cargo'.to_owned()}
+	borrow := &pattern
+	consume(pattern) // expected: cannot move `pattern` because it is borrowed
+	println(borrow.pattern)
+}

@@ -1,0 +1,9 @@
+module main
+import gpuicrategraph
+fn main() {
+ graph := gpuicrategraph.PackageGraph{packages: [gpuicrategraph.Package{name: 'gpui', workspace: true}]}
+ crates := gpuicrategraph.gpui_crates(&graph) or { panic(err) }
+ assert crates.len() == 1
+ assert crates.package(0).name == 'gpui'
+ assert crates.names(.reverse) == ['gpui']
+}

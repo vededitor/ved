@@ -1,0 +1,7 @@
+module main
+import gpuicrategraph
+fn escaped() !gpuicrategraph.PackageSet['a] {
+ graph := gpuicrategraph.PackageGraph{packages: [gpuicrategraph.Package{name: 'gpui', workspace: true}]}
+ return gpuicrategraph.gpui_crates(&graph) // expected: cannot return
+}
+fn main() { _ := escaped() or { panic(err) } }

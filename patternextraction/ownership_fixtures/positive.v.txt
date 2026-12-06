@@ -1,0 +1,18 @@
+module main
+import patternextraction
+fn prefix(command &string) ?patternextraction.TerminalCommandPrefix {
+	assert *command == 'cargo test'
+	return patternextraction.TerminalCommandPrefix{command: 'cargo'.to_owned(), tokens: ['cargo'.to_owned(), 'test'.to_owned()], display: command.clone()}
+}
+fn alphanumeric(character rune) bool { return character >= `a` && character <= `z` }
+fn inspect(value &patternextraction.PermissionPattern) int { return value.display_name.len }
+fn main() {
+	host := patternextraction.Host{extract_terminal_command_prefix: prefix, is_alphanumeric: alphanumeric}
+	command := 'cargo test'.to_owned()
+	pattern := patternextraction.extract_terminal_permission_pattern(&command, &host) or { panic('missing pattern') }
+	assert inspect(&pattern) == 10
+	copy := pattern.clone()
+	assert pattern.pattern == r'^cargo\s+test(\s|$)'
+	assert copy.display_name == 'cargo test'
+	assert command == 'cargo test'
+}
