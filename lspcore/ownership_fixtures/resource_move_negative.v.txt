@@ -1,0 +1,12 @@
+// expect-error: use of moved value
+module main
+import lspcore
+
+struct Native {}
+fn (_ Native) release() {}
+fn consume(owner lspcore.Resource) { drop_owned(owner) }
+fn main() {
+ owner := lspcore.resource(Native{})
+ consume(owner)
+ println(owner.strong_count())
+}

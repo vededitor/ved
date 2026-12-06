@@ -1,0 +1,111 @@
+{
+  "module": "lspcore",
+  "rank": 101,
+  "passed": true,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v",
+      "passed": true
+    },
+    {
+      "name": "behavior_test.v:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "borrow_escape_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "borrow_positive.v.txt",
+      "passed": true
+    },
+    {
+      "name": "borrow_positive.v.txt:asan_ubsan",
+      "passed": true
+    },
+    {
+      "name": "resource_move_negative.v.txt",
+      "passed": true
+    },
+    {
+      "name": "unchanged_validation_inputs",
+      "passed": true
+    },
+    {
+      "name": "unchanged_unmodified_compiler",
+      "passed": true
+    }
+  ],
+  "audit": {
+    "functions": 70,
+    "comments": 109,
+    "source_blob": "248c853f6208e913949f9cd01993124aab1e9074"
+  },
+  "behavior_groups": 24,
+  "native_lifetime_tests": [
+    "test_retrigger_default_and_json_cancellation_data",
+    "test_unit_deserialization_ignores_spurious_wire_parameters_and_retains_decoder",
+    "test_deferred_serialization_and_weak_sender_release_captured_native_owners",
+    "test_subscription_detach_and_drop_release_callback_captures_and_expire_weak_tables",
+    "test_custom_request_response_success_error_and_native_future_cancellation",
+    "test_request_parse_failure_sends_typed_error_and_ignores_missing_id",
+    "test_request_success_decoding_and_typed_rpc_failure_release_oneshot_owners",
+    "test_timeout_sends_cancel_removes_handler_and_abandonment_keeps_weak_sender_weak",
+    "test_request_reset_startup_errors_and_disabled_timeouts",
+    "test_workspace_folders_preserve_pinned_asymmetric_capability_checks_and_sorted_differences",
+    "test_metadata_configuration_redaction_and_buffer_notifications",
+    "test_default_initialize_parameters_keep_complete_capability_shapes_and_switches",
+    "test_initialize_owns_server_until_result_and_installs_capabilities_configuration_version",
+    "test_incoming_dispatch_cancel_unhandled_requests_and_eof_release_native_stream",
+    "test_stderr_validates_utf8_notifies_io_appends_capture_and_yields",
+    "test_outgoing_framing_uses_utf8_byte_length_flushes_and_closes_barrier",
+    "test_outgoing_error_releases_inflight_write_and_clears_response_handlers",
+    "test_new_server_pipeline_and_drop_shutdown_release_all_native_process_io_and_jobs",
+    "test_shutdown_response_drains_output_before_cancelling_io_and_killing_child",
+    "test_shutdown_outer_timeout_and_native_kill_failure_release_error_payload",
+    "test_spawn_failure_and_non_directory_working_dir_release_owned_arguments"
+  ],
+  "sanitized_behavior_groups": 24,
+  "positive_ownership_fixtures": 1,
+  "negative_ownership_fixtures": 2,
+  "sanitized_positive_ownership_fixtures": 1,
+  "runtime_ownership_guards": 0,
+  "compiler_version": "V 0.5.3 7f191cf",
+  "compiler_revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f",
+  "files_sha256": {
+    "lspcore/behavior_test.v": "b386a687694f8db03784bfb41504c4391cd0559439b125919682a0435de84631",
+    "lspcore/callbacks.v": "7f5a4ac14e76d87587a6b99a5d6fcaba20e84bbfbeaf2cbe574ea5c205967a46",
+    "lspcore/cells.v": "08635a3f434c82e83d3e6d92d56657bcf697fc80079983113f1fff28c367dcfa",
+    "lspcore/channels.v": "5fcf2fd6f0735dcf0c1731d9c814dd37d0eeb218774b0bf8181e2f4b2b0d8948",
+    "lspcore/defaults.v": "4617b3a6151ebf941c3cf0a6b21de637895c73132f5bb85ed001338289cb6da0",
+    "lspcore/io.v": "ed6f5c3c39692d9d8b9a5f0cecb25036afeec937446f9cacc605b5338137bc05",
+    "lspcore/owners.v": "08198cb9b1fe50a8e81af3115ab5ced4dea3663285af376262c9921b24666dd9",
+    "lspcore/ownership_fixtures/borrow_escape_negative.v.txt": "fe07fe6e8593f12b102382b9088aad176a7edf0c2694c5b8b1bdfed7f5aecc25",
+    "lspcore/ownership_fixtures/borrow_positive.v.txt": "74687031b005019669d81baffa02f8c44da95be4f1201b5572f03aea61f382bc",
+    "lspcore/ownership_fixtures/resource_move_negative.v.txt": "273fbc56b401c24951168b0bbd7f980d8dfb42090f4ea43893c0b133ac50bdce",
+    "lspcore/responses.v": "8f3ece1de7baff610351818d6205e83c99655bb6618772eed9d66a4e8c54ae42",
+    "lspcore/runtime.v": "01fc4aac6c5c44cae6fc2768d09de2330c4b5da579aa115b631af12d62cf3e7c",
+    "lspcore/server.v": "2e82df60cbe6376e239c78d7f720aa0fd9f914ddca390c4de1f268ef99bc3e51",
+    "lspcore/shutdown.v": "d97ef8bde23919d6e7ab4e3e04366cae7e44ef6355df5ea3e371f7d63b9b8eee",
+    "lspcore/source_comments.v": "6db8aec57984eaeaf64aa8efbc0e6ac45365ddb6612a283e4f7ded47751fe071",
+    "lspcore/types.v": "9726a486ea28590959badcc359e9d7f27d31ad16b9e98804cd23547b34a96638",
+    "lspcore/workspaces.v": "8103728765b6a90cdfabecf464c15cb19f29c055287fd672456ae08c0877c853"
+  },
+  "source_map_sha256": "3c660a9082e334c55953225cf0a231531b62087e355bcf0d63138e75e8a0fca0",
+  "source_map_completed": true,
+  "local_dependencies": [],
+  "local_dependency_files_sha256": {},
+  "validation_support_sha256": {
+    "scripts/validate_top400_batch12.py": "c8749f043a3fe8fa6c4a4fc6e128c2a5f562c2c8da401abb5816ca51f1ae3d12",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "scripts/audit_top400_after300_batch9.py": "9c21d936f1343200eab8952ee49fc4057ce3fa276e0515e2334401139cd32b81",
+    "top400.txt": "757cddb574ea75aab394f5b1c31c20eac7214255639c2c85f7f1f34bf1af6a62",
+    "v.mod": "5df772d4928989e71b08489c05561e7960ba1ef04b686bb3a4e3a99df19e5b3a"
+  },
+  "selection_identity_sha256": "d4b3c8dc169319d367c4c5ea9e496ab8a8327d0587b65d09458482be064c6e15",
+  "compiler_source_unmodified": true
+}

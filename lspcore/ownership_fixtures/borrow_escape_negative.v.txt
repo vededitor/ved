@@ -1,0 +1,8 @@
+// expect-error: cannot return a reference to local storage
+module main
+import lspcore
+
+fn escape(owner lspcore.Resource) &lspcore.NativeResource {
+ return owner.borrow()
+}
+fn main() {}

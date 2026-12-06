@@ -1,0 +1,30 @@
+module main
+import lspcore
+import sync.arc
+
+struct Native implements Drop {
+mut:
+ releases arc.Atomic[int]
+ payload_drops arc.Atomic[int]
+}
+fn (native &Native) release() { native.releases.add(1) }
+@[markused]
+fn (mut native Native) drop() { native.payload_drops.add(1); native.releases.drop(); native.payload_drops.drop() }
+fn inspect(owner &lspcore.Resource) u64 {
+ borrowed := owner.borrow()
+ _ = borrowed
+ return owner.strong_count()
+}
+fn main() {
+ mut releases := arc.new_atomic(0)
+ mut payload_drops := arc.new_atomic(0)
+ mut first := lspcore.resource(Native{ releases: releases.clone(), payload_drops: payload_drops.clone() })
+ mut second := first.clone()
+ assert inspect(&first) == 2
+ first.drop()
+ assert releases.load() == 0 && inspect(&second) == 1
+ second.drop()
+ assert releases.load() == 1 && payload_drops.load() == 1
+ releases.drop()
+ payload_drops.drop()
+}

@@ -1,0 +1,1260 @@
+{
+  "rank": 101,
+  "module": "lspcore",
+  "source_path": "crates/lsp/src/lsp.rs",
+  "source_bytes": 103815,
+  "source_lines": 2725,
+  "source_blob": "248c853f6208e913949f9cd01993124aab1e9074",
+  "production_lines": 2162,
+  "production_ranges": [
+    [
+      1,
+      2162
+    ]
+  ],
+  "production_functions": 70,
+  "production_comments": 109,
+  "status": "completed",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "functions": [
+    {
+      "source_line": 60,
+      "rust": "workspace_folder_for_uri",
+      "rust_owner": "free",
+      "file": "lspcore/runtime.v",
+      "symbols": [
+        "workspace_folder_for_uri"
+      ]
+    },
+    {
+      "source_line": 158,
+      "rust": "from_proto",
+      "rust_owner": "impl LanguageServerId",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "language_server_id_from_proto"
+      ]
+    },
+    {
+      "source_line": 162,
+      "rust": "to_proto",
+      "rust_owner": "impl LanguageServerId",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "LanguageServerId.to_proto"
+      ]
+    },
+    {
+      "source_line": 175,
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for LanguageServerName",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "LanguageServerName.str"
+      ]
+    },
+    {
+      "source_line": 181,
+      "rust": "as_ref",
+      "rust_owner": "impl AsRef<str> for LanguageServerName",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "LanguageServerName.as_ref"
+      ]
+    },
+    {
+      "source_line": 187,
+      "rust": "as_ref",
+      "rust_owner": "impl AsRef<OsStr> for LanguageServerName",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "LanguageServerName.as_os_str"
+      ]
+    },
+    {
+      "source_line": 193,
+      "rust": "new_static",
+      "rust_owner": "impl LanguageServerName",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "language_server_name_static"
+      ]
+    },
+    {
+      "source_line": 197,
+      "rust": "from_proto",
+      "rust_owner": "impl LanguageServerName",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "language_server_name_from_proto"
+      ]
+    },
+    {
+      "source_line": 203,
+      "rust": "from",
+      "rust_owner": "impl<'a> From<&'a str> for LanguageServerName",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "language_server_name_from"
+      ]
+    },
+    {
+      "source_line": 209,
+      "rust": "eq",
+      "rust_owner": "impl PartialEq<str> for LanguageServerName",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "LanguageServerName.equals"
+      ]
+    },
+    {
+      "source_line": 236,
+      "rust": "is_unit",
+      "rust_owner": "free",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "is_unit"
+      ]
+    },
+    {
+      "source_line": 240,
+      "rust": "deserialize_params",
+      "rust_owner": "free",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "deserialize_params"
+      ]
+    },
+    {
+      "source_line": 248,
+      "rust": "deserialize_result",
+      "rust_owner": "free",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "deserialize_result"
+      ]
+    },
+    {
+      "source_line": 338,
+      "rust": "from",
+      "rust_owner": "impl From<i64> for ResponseErrorCode",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "response_error_code_from"
+      ]
+    },
+    {
+      "source_line": 351,
+      "rust": "from",
+      "rust_owner": "impl From<ResponseErrorCode> for i64",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "ResponseErrorCode.to_i64"
+      ]
+    },
+    {
+      "source_line": 372,
+      "rust": "new",
+      "rust_owner": "impl ResponseError",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "response_error_new"
+      ]
+    },
+    {
+      "source_line": 380,
+      "rust": "server_cancelled",
+      "rust_owner": "impl ResponseError",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "server_cancelled"
+      ]
+    },
+    {
+      "source_line": 387,
+      "rust": "method_not_found",
+      "rust_owner": "impl ResponseError",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "method_not_found"
+      ]
+    },
+    {
+      "source_line": 394,
+      "rust": "is_request_denied",
+      "rust_owner": "impl ResponseError",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "ResponseError.is_request_denied"
+      ]
+    },
+    {
+      "source_line": 399,
+      "rust": "should_retrigger",
+      "rust_owner": "impl ResponseError",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "ResponseError.should_retrigger"
+      ]
+    },
+    {
+      "source_line": 412,
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for ResponseError",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "ResponseError.str"
+      ]
+    },
+    {
+      "source_line": 420,
+      "rust": "id",
+      "rust_owner": "pub trait LspRequestFuture<O>: Future<Output = ConnectionResult<O>>",
+      "file": "lspcore/responses.v",
+      "symbols": [
+        "LspRequest.id"
+      ]
+    },
+    {
+      "source_line": 429,
+      "rust": "new",
+      "rust_owner": "impl<F> LspRequest<F>",
+      "file": "lspcore/responses.v",
+      "symbols": [
+        "lsp_request_new"
+      ]
+    },
+    {
+      "source_line": 437,
+      "rust": "poll",
+      "rust_owner": "impl<F: Future> Future for LspRequest<F>",
+      "file": "lspcore/responses.v",
+      "symbols": [
+        "LspRequest.poll"
+      ]
+    },
+    {
+      "source_line": 448,
+      "rust": "id",
+      "rust_owner": "impl<F, O> LspRequestFuture<O> for LspRequest<F>\nwhere\n    F: Future<Output = ConnectionResult<O>>,",
+      "file": "lspcore/responses.v",
+      "symbols": [
+        "LspRequest.id"
+      ]
+    },
+    {
+      "source_line": 515,
+      "rust": "new",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "new_server"
+      ]
+    },
+    {
+      "source_line": 583,
+      "rust": "new_internal",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "new_internal"
+      ]
+    },
+    {
+      "source_line": 726,
+      "rust": "code_action_kinds",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.code_action_kinds"
+      ]
+    },
+    {
+      "source_line": 730,
+      "rust": "handle_incoming_messages",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/io.v",
+      "symbols": [
+        "handle_incoming_messages"
+      ]
+    },
+    {
+      "source_line": 790,
+      "rust": "handle_stderr",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/io.v",
+      "symbols": [
+        "handle_stderr"
+      ]
+    },
+    {
+      "source_line": 825,
+      "rust": "handle_outgoing_messages",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/io.v",
+      "symbols": [
+        "handle_outgoing_messages"
+      ]
+    },
+    {
+      "source_line": 861,
+      "rust": "default_initialize_params",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/defaults.v",
+      "symbols": [
+        "LanguageServer.default_initialize_params"
+      ]
+    },
+    {
+      "source_line": 1172,
+      "rust": "initialize",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.initialize"
+      ]
+    },
+    {
+      "source_line": 1204,
+      "rust": "shutdown",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/shutdown.v",
+      "symbols": [
+        "LanguageServer.shutdown"
+      ]
+    },
+    {
+      "source_line": 1277,
+      "rust": "on_notification",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.on_notification"
+      ]
+    },
+    {
+      "source_line": 1289,
+      "rust": "on_request",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.on_request"
+      ]
+    },
+    {
+      "source_line": 1301,
+      "rust": "on_io",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.on_io"
+      ]
+    },
+    {
+      "source_line": 1314,
+      "rust": "remove_request_handler",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.remove_request_handler"
+      ]
+    },
+    {
+      "source_line": 1319,
+      "rust": "remove_notification_handler",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.remove_notification_handler"
+      ]
+    },
+    {
+      "source_line": 1324,
+      "rust": "on_custom_notification",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.on_custom_notification"
+      ]
+    },
+    {
+      "source_line": 1348,
+      "rust": "on_custom_request",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.on_custom_request"
+      ]
+    },
+    {
+      "source_line": 1434,
+      "rust": "name",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.name"
+      ]
+    },
+    {
+      "source_line": 1439,
+      "rust": "version",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.version"
+      ]
+    },
+    {
+      "source_line": 1444,
+      "rust": "readable_version",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.readable_version"
+      ]
+    },
+    {
+      "source_line": 1467,
+      "rust": "process_name",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.process_name"
+      ]
+    },
+    {
+      "source_line": 1472,
+      "rust": "capabilities",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.capabilities"
+      ]
+    },
+    {
+      "source_line": 1477,
+      "rust": "update_capabilities",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.update_capabilities"
+      ]
+    },
+    {
+      "source_line": 1483,
+      "rust": "configuration",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.configuration"
+      ]
+    },
+    {
+      "source_line": 1488,
+      "rust": "server_id",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.server_id"
+      ]
+    },
+    {
+      "source_line": 1493,
+      "rust": "process_id",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.process_id"
+      ]
+    },
+    {
+      "source_line": 1498,
+      "rust": "binary",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.binary"
+      ]
+    },
+    {
+      "source_line": 1505,
+      "rust": "request",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.request"
+      ]
+    },
+    {
+      "source_line": 1523,
+      "rust": "request_internal_with_timer",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/responses.v",
+      "symbols": [
+        "request_internal_with_timer"
+      ]
+    },
+    {
+      "source_line": 1632,
+      "rust": "request_internal",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/responses.v",
+      "symbols": [
+        "request_internal"
+      ]
+    },
+    {
+      "source_line": 1656,
+      "rust": "request_timeout_future",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/responses.v",
+      "symbols": [
+        "request_timeout_future"
+      ]
+    },
+    {
+      "source_line": 1672,
+      "rust": "request_timer",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.request_timer"
+      ]
+    },
+    {
+      "source_line": 1679,
+      "rust": "notify",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.notify"
+      ]
+    },
+    {
+      "source_line": 1683,
+      "rust": "notify_internal",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/responses.v",
+      "symbols": [
+        "notify_internal"
+      ]
+    },
+    {
+      "source_line": 1701,
+      "rust": "add_workspace_folder",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/workspaces.v",
+      "symbols": [
+        "LanguageServer.add_workspace_folder"
+      ]
+    },
+    {
+      "source_line": 1733,
+      "rust": "remove_workspace_folder",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/workspaces.v",
+      "symbols": [
+        "LanguageServer.remove_workspace_folder"
+      ]
+    },
+    {
+      "source_line": 1762,
+      "rust": "set_workspace_folders",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/workspaces.v",
+      "symbols": [
+        "LanguageServer.set_workspace_folders"
+      ]
+    },
+    {
+      "source_line": 1791,
+      "rust": "workspace_folders",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/workspaces.v",
+      "symbols": [
+        "LanguageServer.workspace_folders"
+      ]
+    },
+    {
+      "source_line": 1798,
+      "rust": "register_buffer",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/workspaces.v",
+      "symbols": [
+        "LanguageServer.register_buffer"
+      ]
+    },
+    {
+      "source_line": 1811,
+      "rust": "unregister_buffer",
+      "rust_owner": "impl LanguageServer",
+      "file": "lspcore/workspaces.v",
+      "symbols": [
+        "LanguageServer.unregister_buffer"
+      ]
+    },
+    {
+      "source_line": 1820,
+      "rust": "drop",
+      "rust_owner": "impl Drop for LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.drop"
+      ]
+    },
+    {
+      "source_line": 1829,
+      "rust": "detach",
+      "rust_owner": "impl Subscription",
+      "file": "lspcore/callbacks.v",
+      "symbols": [
+        "Subscription.detach"
+      ]
+    },
+    {
+      "source_line": 1841,
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Display for LanguageServerId",
+      "file": "lspcore/types.v",
+      "symbols": [
+        "LanguageServerId.str"
+      ]
+    },
+    {
+      "source_line": 1847,
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Debug for LanguageServer",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServer.str"
+      ]
+    },
+    {
+      "source_line": 1856,
+      "rust": "fmt",
+      "rust_owner": "impl fmt::Debug for LanguageServerBinary",
+      "file": "lspcore/server.v",
+      "symbols": [
+        "LanguageServerBinary.debug"
+      ]
+    },
+    {
+      "source_line": 1883,
+      "rust": "drop",
+      "rust_owner": "impl Drop for Subscription",
+      "file": "lspcore/callbacks.v",
+      "symbols": [
+        "Subscription.drop"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 47,
+      "text": "/// The default amount of time to wait while initializing or fetching LSP servers, in seconds.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "text": "///",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "text": "/// Should not be used (in favor of DEFAULT_LSP_REQUEST_TIMEOUT) and is exported solely for use inside ProjectSettings defaults.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "text": "/// A timeout representing the value of [DEFAULT_LSP_REQUEST_TIMEOUT_SECS].",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "text": "///",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "text": "/// Should **only be used** in tests and as a fallback when a corresponding config value cannot be obtained!",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "text": "/// The shutdown timeout for LSP servers (including Prettier/Copilot).",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 84,
+      "text": "/// Kind of language server stdio given to an IO handler.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 92,
+      "text": "/// Represents a launchable language server. This can either be a standalone binary or the path",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 93,
+      "text": "/// to a runtime with arguments to instruct it to launch the actual language server file.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 101,
+      "text": "/// Configures the search (and installation) of language servers.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "/// Whether the adapter should look at the users system",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "/// Whether the adapter should download its own version",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "text": "/// Whether the adapter should download a pre-release version",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 117,
+      "text": "/// A running language server process.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 127,
+      "text": "/// Configuration sent to the server, stored for display in the language server logs",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 128,
+      "text": "/// buffer. This is represented as the message sent to the LSP in order to avoid cloning it (can",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 129,
+      "text": "/// be large in cases like sending schemas to the json server).",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 134,
+      "text": "/// Tasks spawned by `on_custom_request` to compute responses. Tracked so that",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "text": "/// incoming `$/cancelRequest` notifications can cancel them by dropping the task.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 152,
+      "text": "/// Identifies a running language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 167,
+      "text": "/// A name of a language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 214,
+      "text": "/// Handle to a language server RPC activity subscription.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 226,
+      "text": "/// Language server protocol RPC request message ID.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 227,
+      "text": "///",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 228,
+      "text": "/// [LSP Specification](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#requestMessage)",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 256,
+      "text": "/// Language server protocol RPC request message.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 257,
+      "text": "///",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 258,
+      "text": "/// [LSP Specification](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#requestMessage)",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 271,
+      "text": "/// Language server protocol RPC request response message before it is deserialized into a concrete type.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 282,
+      "text": "/// Language server protocol RPC request response message.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 283,
+      "text": "///",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 284,
+      "text": "/// [LSP Specification](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#responseMessage)",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 301,
+      "text": "/// Language server protocol RPC notification message.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 302,
+      "text": "///",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 303,
+      "text": "/// [LSP Specification](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notificationMessage)",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 316,
+      "text": "/// Language server RPC notification message before it is deserialized into a concrete type.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 438,
+      "text": "// SAFETY: This is standard pin projection, we're pinned so our fields must be pinned.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 453,
+      "text": "/// Combined capabilities of the server and the adapter.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 456,
+      "text": "// Reported capabilities by the server",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 458,
+      "text": "// List of code actions supported by the LspAdapter matching the server",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 462,
+      "text": "// See the VSCode docs [1] and the LSP Spec [2]",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 463,
+      "text": "//",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 464,
+      "text": "// [1]: https://code.visualstudio.com/api/language-extensions/semantic-highlight-guide#standard-token-types-and-modifiers",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 465,
+      "text": "// [2]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#semanticTokenTypes",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 482,
+      "text": "// Not in the spec, but in the docs.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 489,
+      "text": "// Only in the spec, not in the docs.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 490,
+      "text": "// Language specific things below.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 491,
+      "text": "// C#",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 493,
+      "text": "// Rust",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 507,
+      "text": "// Language specific things below.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 508,
+      "text": "// Rust",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 513,
+      "text": "/// Starts a language server process.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 514,
+      "text": "/// A request_timeout of zero or Duration::MAX indicates an indefinite timeout.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 725,
+      "text": "/// List of code action kinds this language server reports being able to emit.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 784,
+      "text": "// Don't starve the main thread when receiving lots of notifications at once.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 820,
+      "text": "// Don't starve the main thread when receiving lots of messages at once.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 987,
+      "text": "// NB: Do not have this resolved, otherwise Zed becomes slow to complete things",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 988,
+      "text": "// \"textEdit\".to_string(),",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1168,
+      "text": "/// Initializes a language server by sending the `Initialize` request.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1169,
+      "text": "/// Note that `options` is used directly to construct [`InitializeParams`], which is why it is owned.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1170,
+      "text": "///",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1171,
+      "text": "/// [LSP Specification](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#initialize)",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1203,
+      "text": "/// Sends a shutdown request to the language server process and prepares the [`LanguageServer`] to be dropped.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1273,
+      "text": "/// Register a handler to handle incoming LSP notifications.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1274,
+      "text": "///",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1275,
+      "text": "/// [LSP Specification](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notificationMessage)",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1285,
+      "text": "/// Register a handler to handle incoming LSP requests.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1286,
+      "text": "///",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1287,
+      "text": "/// [LSP Specification](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#requestMessage)",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1299,
+      "text": "/// Registers a handler to inspect all language server process stdio.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1313,
+      "text": "/// Removes a request handler registers via [`Self::on_request`].",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1318,
+      "text": "/// Removes a notification handler registers via [`Self::on_notification`].",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1433,
+      "text": "/// Get the name of the running language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1438,
+      "text": "/// Get the version of the running language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1443,
+      "text": "/// Get the readable version of the running language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1447,
+      "text": "// Gopls returns a detailed JSON object as its version string; we must parse it to extract the semantic version.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1448,
+      "text": "// Example: `{\"GoVersion\":\"go1.26.0\",\"Path\":\"golang.org/x/tools/gopls\",\"Main\":{},\"Deps\":[],\"Settings\":[],\"Version\":\"v0.21.1\"}`",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1466,
+      "text": "/// Get the process name of the running language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1471,
+      "text": "/// Get the reported capabilities of the running language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1476,
+      "text": "/// Update the capabilities of the running language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1481,
+      "text": "/// Get the individual configuration settings for the running language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1482,
+      "text": "/// Does not include globally applied settings (which are stored in ProjectSettings::GlobalLspSettings).",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1487,
+      "text": "/// Get the ID of the running language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1492,
+      "text": "/// Get the process ID of the running language server, if available.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1497,
+      "text": "/// Get the binary information of the running language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1502,
+      "text": "/// Send a RPC request to the language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1503,
+      "text": "///",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1504,
+      "text": "/// [LSP Specification](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#requestMessage)",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1654,
+      "text": "/// Internal function to return a Future from a configured timeout duration.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1655,
+      "text": "/// If the duration is zero or `Duration::MAX`, the returned future never completes.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1671,
+      "text": "/// Obtain a request timer for the LSP.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1676,
+      "text": "/// Sends a RPC notification to the language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1677,
+      "text": "///",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1678,
+      "text": "/// [LSP Specification](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#notificationMessage)",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1700,
+      "text": "/// Add new workspace folder to the list.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1732,
+      "text": "/// Remove existing workspace folder from the list.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1828,
+      "text": "/// Detaching a subscription handle prevents it from unsubscribing on drop.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1902,
+      "text": "/// Mock language server for use in tests.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 1913,
+      "text": "/// Construct a fake language server.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 2027,
+      "text": "/// See [`LanguageServer::notify`].",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 2032,
+      "text": "/// See [`LanguageServer::request`].",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 2045,
+      "text": "/// Attempts [`Self::try_receive_notification`], unwrapping if it has not received the specified type yet.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 2050,
+      "text": "/// Consumes the notification channel until it finds a notification for the specified type.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 2064,
+      "text": "/// Registers a handler for a specific kind of request. Removes any existing handler for specified request type.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 2097,
+      "text": "/// Registers a handler for a specific kind of notification. Removes any existing handler for specified notification type.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 2118,
+      "text": "/// Removes any existing handler for specified notification type.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 2126,
+      "text": "/// Simulate that the server has started work and notifies about its progress with the specified token.",
+      "file": "lspcore/source_comments.v"
+    },
+    {
+      "source_line": 2154,
+      "text": "/// Simulate that the server has completed work and notifies about that with the specified token.",
+      "file": "lspcore/source_comments.v"
+    }
+  ],
+  "ownership_model": [
+    "LanguageServer is uniquely owned until initialization returns a real Arc-backed SharedServer; names, configuration, executor and native resources use shared owning references.",
+    "Subscriptions and request cancellation retain actual Weak references; dropping a task cancels its native operation and destroys the actual callback/payload.",
+    "Owned request continuations hold oneshot receivers, native timers and shared handler tables. Registered callbacks own decoder and callback captures; detached work is transferred to the native executor.",
+    "Lock guards own their Arc and enforce exclusive mutable access. Every mutability cast is under a live exclusive guard; no guard survives asynchronous polling."
+  ],
+  "missing_dependencies": [
+    {
+      "adapter": "NativePlatform",
+      "boundary": "Imported OS path/URI, process creation, lsp_types/serde decoders, release-channel/app metadata and the sibling input_handler.rs stdout parser. Local protocol orchestration, callback dispatch, request/response state, framing and defaults are implemented."
+    },
+    {
+      "adapter": "NativeExecutor / NativeTask / NativeTimer",
+      "boundary": "GPUI executor scheduling, timers and native pollable task handles. Each scheduled local Job owns the complete translated continuation; cancellation releases actual captures."
+    },
+    {
+      "adapter": "NativeReader / NativeWriter / NativeWriteFuture / NativeProcess",
+      "boundary": "Async stdio and process primitive operations. Future adapters own stable native allocations and release/cancel them; native process release obeys kill_on_drop from SpawnSpec."
+    },
+    {
+      "adapter": "NativeDecoder / NativeNotificationCallback / NativeRequestCallback / NativeResponseFuture / NativeIoCallback / NativeUnhandledCallback",
+      "boundary": "Typed serde model conversions and user-supplied boxed closures/futures. Payload retains complete serialized JSON plus real native capture owners; source type-erased ABI preserves unit versus JSON payload semantics."
+    }
+  ],
+  "compiler_adaptations": [
+    "V ownership is enabled throughout; unique owning arrays transfer optional native futures and interface values by pop. Generic shared cells use direct drop instantiation.",
+    "Native futures expose polling through stable native adapters; moving a V owning handle does not move its pinned native allocation.",
+    "The pinned source has asymmetric add/remove workspace capability predicates; both are preserved deliberately.",
+    "LspRequest embeds its owned RequestState as one moved aggregate; constructor input owners are cloned and explicitly dropped by ServerArguments to avoid partial aggregate cleanup aliases.",
+    "Explicit consuming cleanup releases borrowed serialization payloads, initialization failures and popped child processes; native counters detected omitted automatic cleanup in generated C before these corrections.",
+    "Cancellation IDs retain raw JSON tokens to reject wrong scalar variants and legacy object decoding, and decode escaped strings through the JSON string decoder. Integer parsing enables strict i32 overflow errors.",
+    "The test executor owns real queued Job values in a shared guarded registry; native task handles hold actual progress owners and cancel/drop the queued captures. IDs only select the already owned native work.",
+    "Derived LanguageServerName equality and ordering compare shared text, and transparent JSON codecs/schema retain its string representation."
+  ],
+  "native_lifetime_tests": [
+    "test_retrigger_default_and_json_cancellation_data",
+    "test_unit_deserialization_ignores_spurious_wire_parameters_and_retains_decoder",
+    "test_deferred_serialization_and_weak_sender_release_captured_native_owners",
+    "test_subscription_detach_and_drop_release_callback_captures_and_expire_weak_tables",
+    "test_custom_request_response_success_error_and_native_future_cancellation",
+    "test_request_parse_failure_sends_typed_error_and_ignores_missing_id",
+    "test_request_success_decoding_and_typed_rpc_failure_release_oneshot_owners",
+    "test_timeout_sends_cancel_removes_handler_and_abandonment_keeps_weak_sender_weak",
+    "test_request_reset_startup_errors_and_disabled_timeouts",
+    "test_workspace_folders_preserve_pinned_asymmetric_capability_checks_and_sorted_differences",
+    "test_metadata_configuration_redaction_and_buffer_notifications",
+    "test_default_initialize_parameters_keep_complete_capability_shapes_and_switches",
+    "test_initialize_owns_server_until_result_and_installs_capabilities_configuration_version",
+    "test_incoming_dispatch_cancel_unhandled_requests_and_eof_release_native_stream",
+    "test_stderr_validates_utf8_notifies_io_appends_capture_and_yields",
+    "test_outgoing_framing_uses_utf8_byte_length_flushes_and_closes_barrier",
+    "test_outgoing_error_releases_inflight_write_and_clears_response_handlers",
+    "test_new_server_pipeline_and_drop_shutdown_release_all_native_process_io_and_jobs",
+    "test_shutdown_response_drains_output_before_cancelling_io_and_killing_child",
+    "test_shutdown_outer_timeout_and_native_kill_failure_release_error_payload",
+    "test_spawn_failure_and_non_directory_working_dir_release_owned_arguments"
+  ],
+  "validation": {
+    "required": "Latest unmodified V -ownership, all production declarations, behavior/native lifetime tests, ASAN/UBSAN and positive/negative ownership controls.",
+    "compiler_revision": "7f191cfec4a8ec331110b5d2b7d513b8bd8f893f"
+  }
+}
