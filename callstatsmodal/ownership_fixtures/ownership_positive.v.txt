@@ -1,0 +1,9 @@
+module main
+import callstatsmodal
+fn main() {
+ audio := callstatsmodal.RemoteAudioDiagnostics{participant_id: 'owned'.to_owned(), concealment_events: 2}
+ copy := audio.clone()
+ assert callstatsmodal.audio_issue_score(&audio) == 2
+ assert copy.participant_id == audio.participant_id
+ assert callstatsmodal.format_audio_duration(0.5) == '<1ms'
+}

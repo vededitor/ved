@@ -1,0 +1,8 @@
+module main
+import callstatsmodal
+fn consume(audio callstatsmodal.RemoteAudioDiagnostics) { assert audio.participant_id.len > 0 }
+fn main() {
+ audio := callstatsmodal.RemoteAudioDiagnostics{participant_id: 'owned'.to_owned()}
+ consume(audio)
+ println(audio.participant_id) // expected: use of moved value
+}
