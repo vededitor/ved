@@ -127,3 +127,34 @@ pub fn (mut d Document) move_home(extend bool) {
 pub fn (mut d Document) move_end(extend bool) {
 	d.set_cursor(d.line_end(d.position(d.cursor).row), extend)
 }
+
+pub fn (mut d Document) move_paragraph(forward bool, extend bool) {
+	d.set_cursor(d.paragraph_boundary(forward), extend)
+}
+
+// `editormovement` treats a paragraph as a run of nonblank logical lines.
+// From a separator, skip blank lines before crossing the next run.
+fn (d &Document) paragraph_boundary(forward bool) int {
+	direction := if forward { 1 } else { -1 }
+	mut row := d.position(d.cursor).row
+	mut found_text := false
+	for row >= 0 && row < d.line_count() {
+		blank := d.is_blank_line(row)
+		if blank && found_text { return d.line_start(row) }
+		found_text = found_text || !blank
+		row += direction
+	}
+	return if forward { d.len() } else { 0 }
+}
+
+fn (d &Document) is_blank_line(row int) bool {
+	text := &d.buffer.snapshot_value.visible_text
+	end := d.line_end(row)
+	mut offset := d.line_start(row)
+	for offset < end {
+		ch, size := utf8.decode_rune_at(*text, offset)
+		if !unicode.unicode_whitespace(ch) { return false }
+		offset += size
+	}
+	return true
+}

@@ -69,6 +69,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Move between the first non-whitespace character and column zero | Home |
 | Toggle soft wrap in the active tab | Ctrl+Alt+Z |
 | Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
+| Move or extend a selection by paragraph | Ctrl+Up/Down. Hold Shift to extend. |
 | Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
 | Start / end of document | Ctrl+Home / Ctrl+End |
 | Jump to the matching bracket | `Ctrl+Shift+\` |
@@ -214,6 +215,11 @@ Home toggles between the first non-whitespace character and column zero on an
 indented line. On whitespace-only lines and wrapped continuations, it goes to
 the start of the current display row. Shift+Home extends the selection to
 the same stops, and Ctrl+Home jumps to the start of the document.
+
+Ctrl+Up and Ctrl+Down move to the blank line before or after the current
+paragraph. A paragraph is a run of nonblank logical lines. Blank lines can
+contain whitespace, and soft wrapping stays within the same paragraph. Repeat
+to cross another paragraph, or hold Shift to extend a selection.
 
 Enter copies the leading whitespace before the cursor or selection. If the
 cursor is between matching brackets with only spaces or tabs inside, Enter
@@ -824,6 +830,12 @@ The integration suites covered mixed indentation, blank lines, soft wraps,
 and document history. The macOS suite, ownership checks, and ASan/UBSan passed
 with unmodified upstream **V 0.5.3 dab15f0** at source revision
 `dab15f0c07ca55925335431014673d80680c4dd5`.
+
+Paragraph movement and selection passed live macOS AppKit and Linux arm64
+X11 shortcut checks. The integration suites covered consecutive blank lines,
+Unicode whitespace, document boundaries, soft wraps, and palette dispatch.
+The macOS suite, ownership checks, and ASan/UBSan passed with unmodified upstream
+**V 0.5.3 dab15f0** at source revision `dab15f0c07ca55925335431014673d80680c4dd5`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

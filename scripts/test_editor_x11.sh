@@ -570,6 +570,18 @@ xdotool key --clearmodifiers ctrl+End Home shift+End ctrl+c
 wait_for_clipboard 'converted'
 xdotool key --clearmodifiers ctrl+End Home shift+Home ctrl+c
 wait_for_clipboard '        '
+xdotool key --clearmodifiers ctrl+a
+xdotool type --clearmodifiers --delay 15 'first'
+xdotool key --clearmodifiers Return Return
+xdotool type --clearmodifiers --delay 15 'second'
+xdotool key --clearmodifiers Return Return
+xdotool type --clearmodifiers --delay 15 'last'
+xdotool key --clearmodifiers ctrl+Home ctrl+Down ctrl+shift+Down ctrl+c
+wait_for_clipboard $'\nsecond'
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard $'first\n\nsecond\n\nlast'
+xdotool key --clearmodifiers ctrl+End ctrl+Up ctrl+shift+Up ctrl+c
+wait_for_clipboard $'\nsecond'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi

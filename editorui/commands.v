@@ -37,6 +37,10 @@ enum EditorCommand {
 	find_project
 	replace
 	go_to_line
+	move_to_start_of_paragraph
+	move_to_end_of_paragraph
+	select_to_start_of_paragraph
+	select_to_end_of_paragraph
 	line_ending
 	toggle_project
 	reveal_project_file
@@ -97,6 +101,12 @@ fn shortcut_command(key u64, shift bool) ?EditorCommand {
 		`l` { if shift { EditorCommand.line_ending } else { EditorCommand.go_to_line } }
 		`/` { .toggle_comment }
 		editorplatform.key_enter { if shift { EditorCommand.newline_above } else { EditorCommand.newline_below } }
+		editorplatform.key_up {
+			if shift { EditorCommand.select_to_start_of_paragraph } else { EditorCommand.move_to_start_of_paragraph }
+		}
+		editorplatform.key_down {
+			if shift { EditorCommand.select_to_end_of_paragraph } else { EditorCommand.move_to_end_of_paragraph }
+		}
 		`k` { if shift { ?EditorCommand(.delete_lines) } else { none } }
 		`j` { if !shift { ?EditorCommand(.join_lines) } else { none } }
 		`\\`, `|` { if shift { ?EditorCommand(.jump_to_bracket) } else { none } }
@@ -210,6 +220,11 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			cursor := editor.tabs[active].document.position(editor.tabs[active].document.cursor)
 			editor.begin_prompt(.go_to_line, '${cursor.row + 1}:${cursor.column + 1}')
 			return
+		}
+		.move_to_start_of_paragraph, .move_to_end_of_paragraph, .select_to_start_of_paragraph, .select_to_end_of_paragraph {
+			forward := command in [.move_to_end_of_paragraph, .select_to_end_of_paragraph]
+			extend := command in [.select_to_start_of_paragraph, .select_to_end_of_paragraph]
+			editor.tabs[active].document.move_paragraph(forward, extend)
 		}
 		.line_ending {
 			editor.open_line_ending_menu()

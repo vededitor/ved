@@ -44,3 +44,39 @@ fn check_line_navigation(root &string) ! {
 	assert editor.document().text() == original
 	println('editor integration: positioned open, Unicode columns, canceled jump, clamping, and tab reuse passed')
 }
+
+fn check_paragraph_navigation() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(260, 280)!, 260, 280)!
+	wrapped := 'wrapped '.repeat(20)
+	text := 'first\nβeta\n \t\n\u2003\nmiddle\n${wrapped}\n\nlast\n尾巴'
+	send(mut editor, 0, 0, text.clone())
+	revision := editor.document().revision()
+	control := platform.mod_control
+	extend := control | platform.mod_shift
+	send(mut editor, `z`, control | platform.mod_alt, '')
+	assert editor.status == 'Soft wrap on'
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, platform.key_down, control, '')
+	assert editor.document().cursor == editor.document().line_start(2)
+	send(mut editor, platform.key_down, control, '')
+	assert editor.document().cursor == editor.document().line_start(6)
+	send(mut editor, platform.key_down, extend, '')
+	assert editor.document().cursor == editor.document().len()
+	assert editor.document().selected_text() == '\nlast\n尾巴'
+
+	send(mut editor, platform.key_up, control, '')
+	assert editor.document().cursor == editor.document().line_start(6) && !editor.document().has_selection()
+	send(mut editor, platform.key_up, control, '')
+	assert editor.document().cursor == editor.document().line_start(3)
+	send(mut editor, platform.key_up, extend, '')
+	assert editor.document().cursor == 0 && editor.document().selected_text() == 'first\nβeta\n \t\n'
+
+	editor.go_to_location(editorapp.FileLocation{ line: 6, column: 90 })
+	anchor := editor.document().cursor
+	open_command_palette(mut editor, 'select to start of paragraph')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().cursor == editor.document().line_start(3)
+	assert editor.document().anchor == anchor && editor.document().text() == text
+	assert editor.document().revision() == revision
+	println('editor integration: paragraph movement and selection use blank logical lines across soft wraps')
+}
