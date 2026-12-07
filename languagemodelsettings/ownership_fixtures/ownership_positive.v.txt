@@ -1,0 +1,9 @@
+module main
+import languagemodelsettings as settings
+fn main() {
+ original := settings.OpenAiAvailableModel{name:'owned'.to_owned(),max_tokens:1}
+ copy := original.clone()
+ assert copy.name == original.name
+ defaults := settings.compatible_capabilities_default()
+ assert defaults.tools
+}

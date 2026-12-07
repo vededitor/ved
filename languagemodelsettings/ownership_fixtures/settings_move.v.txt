@@ -1,0 +1,8 @@
+module main
+import languagemodelsettings as settings
+fn consume(value settings.OpenAiAvailableModel) { assert value.name.len > 0 }
+fn main() {
+ model := settings.OpenAiAvailableModel{name:'owned'.to_owned(),max_tokens:1}
+ consume(model)
+ println(model.name) // expected: use of moved value
+}

@@ -1,0 +1,371 @@
+{
+  "module": "languagemodelsettings",
+  "rank": 537,
+  "source_path": "crates/settings_content/src/language_model.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "437042a34444f6275cb270eb4521389953a0ce55",
+  "source_license": "GPL-3.0-or-later",
+  "production_ranges": [
+    [
+      1,
+      664
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for AnthropicCompatibleModelCapabilities",
+      "source_line": 82,
+      "file": "languagemodelsettings/settings.v",
+      "symbols": [
+        "anthropic_capabilities_default"
+      ]
+    },
+    {
+      "rust": "indefinite",
+      "rust_owner": "impl KeepAlive",
+      "source_line": 250,
+      "file": "languagemodelsettings/settings.v",
+      "symbols": [
+        "keep_alive_indefinite"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for KeepAlive",
+      "source_line": 257,
+      "file": "languagemodelsettings/settings.v",
+      "symbols": [
+        "keep_alive_default"
+      ]
+    },
+    {
+      "rust": "merge_from",
+      "rust_owner": "impl MergeFrom for OpenAiReasoningEffort",
+      "source_line": 424,
+      "file": "languagemodelsettings/settings.v",
+      "symbols": [
+        "ReasoningEffort.merge_from"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for OpenAiModelCapabilities",
+      "source_line": 447,
+      "file": "languagemodelsettings/settings.v",
+      "symbols": [
+        "openai_capabilities_default"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for OpenAiCompatibleModelCapabilities",
+      "source_line": 484,
+      "file": "languagemodelsettings/settings.v",
+      "symbols": [
+        "compatible_capabilities_default"
+      ]
+    },
+    {
+      "rust": "default_true",
+      "rust_owner": "free",
+      "source_line": 645,
+      "file": "languagemodelsettings/settings.v",
+      "symbols": [
+        "default_true"
+      ]
+    },
+    {
+      "rust": "merge_from",
+      "rust_owner": "impl MergeFrom for ModelMode",
+      "source_line": 661,
+      "file": "languagemodelsettings/settings.v",
+      "symbols": [
+        "ModelMode.merge_from"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 52,
+      "text": "/// The model's name in the provider's API. e.g. claude-3-5-sonnet-latest"
+    },
+    {
+      "source_line": 54,
+      "text": "/// The model's name in Zed's UI, such as in the model selector dropdown menu in the assistant panel."
+    },
+    {
+      "source_line": 56,
+      "text": "/// The model's context window size."
+    },
+    {
+      "source_line": 58,
+      "text": "/// A model `name` to substitute when calling tools, in case the primary model doesn't support tool calling."
+    },
+    {
+      "source_line": 65,
+      "text": "/// The model's mode (e.g. thinking)"
+    },
+    {
+      "source_line": 76,
+      "text": "/// Whether to send explicit `cache_control` breakpoints for prompt caching."
+    },
+    {
+      "source_line": 77,
+      "text": "/// Leave disabled if the provider rejects requests containing them."
+    },
+    {
+      "source_line": 94,
+      "text": "/// The model's name in the Anthropic API. e.g. claude-3-5-sonnet-latest, claude-3-opus-20240229, etc"
+    },
+    {
+      "source_line": 96,
+      "text": "/// The model's name in Zed's UI, such as in the model selector dropdown menu in the agent panel."
+    },
+    {
+      "source_line": 98,
+      "text": "/// The model's context window size."
+    },
+    {
+      "source_line": 100,
+      "text": "/// A model `name` to substitute when calling tools, in case the primary model doesn't support tool calling."
+    },
+    {
+      "source_line": 102,
+      "text": "/// Configuration of Anthropic's caching API."
+    },
+    {
+      "source_line": 109,
+      "text": "/// Whether Anthropic's fast mode is available for this model."
+    },
+    {
+      "source_line": 111,
+      "text": "/// The model's mode (e.g. thinking)"
+    },
+    {
+      "source_line": 118,
+      "text": "/// Custom Converse models. Names are sent exactly as written. Omitted"
+    },
+    {
+      "source_line": 119,
+      "text": "/// capabilities are inherited from discovery or the models.dev catalog when known."
+    },
+    {
+      "source_line": 121,
+      "text": "/// Custom models served through the `bedrock-mantle` endpoint's"
+    },
+    {
+      "source_line": 122,
+      "text": "/// OpenAI-compatible APIs. Zed does not include built-in Mantle models."
+    },
+    {
+      "source_line": 125,
+      "text": "/// A custom Converse endpoint. When nonempty, Zed skips AWS model listing"
+    },
+    {
+      "source_line": 126,
+      "text": "/// and offers models.dev profiles for the Region plus custom models."
+    },
+    {
+      "source_line": 127,
+      "text": "/// Does not change the endpoint for Mantle models."
+    },
+    {
+      "source_line": 132,
+      "text": "/// Prefer global inference profiles over geographic profiles. Defaults to"
+    },
+    {
+      "source_line": 133,
+      "text": "/// false, but a model without a matching geographic profile still uses its"
+    },
+    {
+      "source_line": 134,
+      "text": "/// global profile. Does not change pinned custom or application profiles."
+    },
+    {
+      "source_line": 136,
+      "text": "/// The guardrail identifier (ARN or ID) to apply to Converse inference requests."
+    },
+    {
+      "source_line": 138,
+      "text": "/// The guardrail version to use. Defaults to \"DRAFT\" if not specified."
+    },
+    {
+      "source_line": 175,
+      "text": "/// The model id as expected in Bedrock Mantle request bodies, e.g. `openai.gpt-5.5`."
+    },
+    {
+      "source_line": 180,
+      "text": "/// The OpenAI-compatible API this model must be called through."
+    },
+    {
+      "source_line": 184,
+      "text": "/// Whether this custom Mantle model supports OpenAI reasoning effort parameters."
+    },
+    {
+      "source_line": 190,
+      "text": "/// The OpenAI Chat Completions API (`/chat/completions`)."
+    },
+    {
+      "source_line": 193,
+      "text": "/// The OpenAI Responses API (`/responses`)."
+    },
+    {
+      "source_line": 206,
+      "text": "/// IMDSv2, PodIdentity, env vars, etc."
+    },
+    {
+      "source_line": 224,
+      "text": "/// The model name in the Ollama API (e.g. \"llama3.2:latest\")"
+    },
+    {
+      "source_line": 226,
+      "text": "/// The model's name in Zed's UI, such as in the model selector dropdown menu in the agent panel."
+    },
+    {
+      "source_line": 228,
+      "text": "/// The Context Length parameter to the model (aka num_ctx or n_ctx)"
+    },
+    {
+      "source_line": 230,
+      "text": "/// The number of seconds to keep the connection open after the last request"
+    },
+    {
+      "source_line": 232,
+      "text": "/// Whether the model supports tools"
+    },
+    {
+      "source_line": 234,
+      "text": "/// Whether the model supports vision"
+    },
+    {
+      "source_line": 236,
+      "text": "/// Whether to enable think mode"
+    },
+    {
+      "source_line": 243,
+      "text": "/// Keep model alive for N seconds"
+    },
+    {
+      "source_line": 245,
+      "text": "/// Keep model alive for a fixed duration. Accepts durations like \"5m\", \"10m\", \"1h\", \"1d\", etc."
+    },
+    {
+      "source_line": 250,
+      "text": "/// Keep model alive until a new model is loaded or until Ollama shuts down"
+    },
+    {
+      "source_line": 268,
+      "text": "/// Whether to show OpenCode Zen models. Defaults to true."
+    },
+    {
+      "source_line": 270,
+      "text": "/// Whether to show OpenCode Go models. Defaults to true."
+    },
+    {
+      "source_line": 300,
+      "text": "/// The API protocol to use for this model: \"anthropic\", \"openai_responses\", \"openai_chat\", or \"google\". Defaults to \"openai_chat\"."
+    },
+    {
+      "source_line": 302,
+      "text": "/// The subscription for this model: \"zen\" or \"go\". Defaults to Zen."
+    },
+    {
+      "source_line": 304,
+      "text": "/// Custom Model API URL to use for this model."
+    },
+    {
+      "source_line": 306,
+      "text": "/// Supported reasoning effort levels, for example `[\"low\", \"medium\", \"high\"]."
+    },
+    {
+      "source_line": 308,
+      "text": "/// When using OpenAiChat protocol, whether thinking tokens are sent as a dedicated `reasoning_content` field or inline in message text."
+    },
+    {
+      "source_line": 336,
+      "text": "/// Whether to automatically discover models served by the llama.cpp server."
+    },
+    {
+      "source_line": 337,
+      "text": "/// Defaults to true."
+    },
+    {
+      "source_line": 340,
+      "text": "/// Overrides the context length reported for every llama.cpp model."
+    },
+    {
+      "source_line": 348,
+      "text": "/// The model id reported by the llama.cpp server (its `--alias` or the model file path)."
+    },
+    {
+      "source_line": 350,
+      "text": "/// The model's name in Zed's UI, such as in the model selector dropdown menu in the agent panel."
+    },
+    {
+      "source_line": 352,
+      "text": "/// The Context Length parameter to the model (aka n_ctx)."
+    },
+    {
+      "source_line": 354,
+      "text": "/// Whether the model supports tools."
+    },
+    {
+      "source_line": 356,
+      "text": "/// Whether the model supports vision."
+    },
+    {
+      "source_line": 358,
+      "text": "/// Whether the model emits reasoning/thinking content."
+    },
+    {
+      "source_line": 564,
+      "text": "/// The provider of the language model."
+    },
+    {
+      "source_line": 566,
+      "text": "/// The model's name in the provider's API. e.g. claude-3-5-sonnet-20240620"
+    },
+    {
+      "source_line": 568,
+      "text": "/// The name displayed in the UI, such as in the agent panel model dropdown menu."
+    },
+    {
+      "source_line": 570,
+      "text": "/// The size of the context window, indicating the maximum number of tokens the model can process."
+    },
+    {
+      "source_line": 572,
+      "text": "/// The maximum number of output tokens allowed by the model."
+    },
+    {
+      "source_line": 574,
+      "text": "/// The maximum number of completion tokens allowed by the model (o1-* only)"
+    },
+    {
+      "source_line": 576,
+      "text": "/// Override this model with a different Anthropic model for tool calls."
+    },
+    {
+      "source_line": 578,
+      "text": "/// Indicates whether this custom model supports caching."
+    },
+    {
+      "source_line": 580,
+      "text": "/// The default temperature to use for this model."
+    },
+    {
+      "source_line": 583,
+      "text": "/// Any extra beta headers to provide when using the model."
+    },
+    {
+      "source_line": 586,
+      "text": "/// The model's mode (e.g. thinking)"
+    },
+    {
+      "source_line": 649,
+      "text": "/// Configuration for caching language model messages."
+    }
+  ],
+  "ownership": "Owned values move through consuming APIs; shared and weak native owners use sync.arc; read-only projections borrow with explicit lifetimes where exposed. Missing native modules use typed callbacks that report errors rather than inventing successful results."
+}

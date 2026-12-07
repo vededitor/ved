@@ -1,0 +1,8 @@
+module main
+import telemetrylog as log
+fn consume(value log.EventWrapper){assert value.event_type.len>0}
+fn main(){
+ event:=log.EventWrapper{event_type:'owned'.to_owned()}
+ consume(event)
+ println(event.event_type) // expected: use of moved value
+}

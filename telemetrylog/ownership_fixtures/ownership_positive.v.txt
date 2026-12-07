@@ -1,0 +1,7 @@
+module main
+import telemetrylog as log
+fn read(value &log.EventWrapper) int{return value.event_type.len}
+fn main(){
+ event:=log.EventWrapper{event_type:'owned'.to_owned()}
+ assert read(&event)==5&&event.event_type=='owned'
+}
