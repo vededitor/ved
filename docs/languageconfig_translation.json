@@ -1,0 +1,632 @@
+{
+  "rank": 611,
+  "module": "languageconfig",
+  "source_path": "crates/language_core/src/language_config.rs",
+  "source_bytes": 21225,
+  "source_lines": 530,
+  "source_blob": "9d88afd1dc6e7f297c45f76a82f9ed597a5d4ba5",
+  "production_lines": 530,
+  "status": "reserved",
+  "translation_map": "docs/languageconfig_translation.json",
+  "existing_primary_map": false,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      530
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "from_toml",
+      "rust_owner": "impl LanguageConfig",
+      "source_line": 154,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "from_toml"
+      ]
+    },
+    {
+      "rust": "load",
+      "rust_owner": "impl LanguageConfig",
+      "source_line": 158,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "load"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl Default for LanguageConfig",
+      "source_line": 165,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "default_config"
+      ]
+    },
+    {
+      "rust": "cmp",
+      "rust_owner": "impl Ord for LanguageMatcher",
+      "source_line": 252,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "LanguageMatcher.cmp"
+      ]
+    },
+    {
+      "rust": "partial_cmp",
+      "rust_owner": "impl PartialOrd for LanguageMatcher",
+      "source_line": 266,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "LanguageMatcher.partial_cmp"
+      ]
+    },
+    {
+      "rust": "eq",
+      "rust_owner": "impl PartialEq for LanguageMatcher",
+      "source_line": 274,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "LanguageMatcher.eq"
+      ]
+    },
+    {
+      "rust": "deserialize",
+      "rust_owner": "impl<'de> Deserialize<'de> for BlockCommentConfig",
+      "source_line": 330,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "deserialize_block_comment"
+      ]
+    },
+    {
+      "rust": "default",
+      "rust_owner": "impl<T> Default for Override<T>",
+      "source_line": 396,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "default_override"
+      ]
+    },
+    {
+      "rust": "as_option",
+      "rust_owner": "impl<T> Override<T>",
+      "source_line": 402,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "override_as_option"
+      ]
+    },
+    {
+      "rust": "is_closing_brace",
+      "rust_owner": "impl BracketPairConfig",
+      "source_line": 426,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "BracketPairConfig.is_closing_brace"
+      ]
+    },
+    {
+      "rust": "deserialize",
+      "rust_owner": "impl<'de> Deserialize<'de> for BracketPairConfig",
+      "source_line": 440,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "deserialize_brackets"
+      ]
+    },
+    {
+      "rust": "default_true",
+      "rust_owner": "free",
+      "source_line": 487,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "default_true"
+      ]
+    },
+    {
+      "rust": "deserialize_regex",
+      "rust_owner": "free",
+      "source_line": 491,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "deserialize_regex"
+      ]
+    },
+    {
+      "rust": "regex_json_schema",
+      "rust_owner": "free",
+      "source_line": 500,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "regex_json_schema"
+      ]
+    },
+    {
+      "rust": "serialize_regex",
+      "rust_owner": "free",
+      "source_line": 506,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "serialize_regex"
+      ]
+    },
+    {
+      "rust": "deserialize_regex_vec",
+      "rust_owner": "free",
+      "source_line": 516,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "deserialize_regex_vec"
+      ]
+    },
+    {
+      "rust": "regex_vec_json_schema",
+      "rust_owner": "free",
+      "source_line": 525,
+      "file": "languageconfig/config.v",
+      "symbols": [
+        "regex_vec_json_schema"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 9,
+      "text": "/// Controls the soft-wrapping behavior in the editor."
+    },
+    {
+      "source_line": 13,
+      "text": "/// Prefer a single line generally, unless an overly long line is encountered."
+    },
+    {
+      "source_line": 15,
+      "text": "/// Deprecated: use None instead. Left to avoid breaking existing users' configs."
+    },
+    {
+      "source_line": 16,
+      "text": "/// Prefer a single line generally, unless an overly long line is encountered."
+    },
+    {
+      "source_line": 18,
+      "text": "/// Soft wrap lines that exceed the editor width."
+    },
+    {
+      "source_line": 20,
+      "text": "/// Soft wrap line at the preferred line length or the editor width (whichever is smaller)."
+    },
+    {
+      "source_line": 25,
+      "text": "/// Top-level configuration for a language, typically loaded from a `config.toml`"
+    },
+    {
+      "source_line": 26,
+      "text": "/// shipped alongside the grammar."
+    },
+    {
+      "source_line": 29,
+      "text": "/// Human-readable name of the language."
+    },
+    {
+      "source_line": 31,
+      "text": "/// The name of this language for a Markdown code fence block"
+    },
+    {
+      "source_line": 33,
+      "text": "/// Alternative language names that Jupyter kernels may report for this language."
+    },
+    {
+      "source_line": 34,
+      "text": "/// Used when a kernel's `language` field differs from Zed's language name."
+    },
+    {
+      "source_line": 35,
+      "text": "/// For example, the Nu extension would set this to `[\"nushell\"]`."
+    },
+    {
+      "source_line": 38,
+      "text": "// The name of the grammar in a WASM bundle (experimental)."
+    },
+    {
+      "source_line": 40,
+      "text": "/// The criteria for matching this language to a given file."
+    },
+    {
+      "source_line": 43,
+      "text": "/// List of bracket types in a language."
+    },
+    {
+      "source_line": 46,
+      "text": "/// If set to true, auto indentation uses last non empty line to determine"
+    },
+    {
+      "source_line": 47,
+      "text": "/// the indentation level for a new line."
+    },
+    {
+      "source_line": 50,
+      "text": "// Whether indentation of pasted content should be adjusted based on the context."
+    },
+    {
+      "source_line": 53,
+      "text": "/// A regex that is used to determine whether the indentation level should be"
+    },
+    {
+      "source_line": 54,
+      "text": "/// increased in the following line."
+    },
+    {
+      "source_line": 58,
+      "text": "/// A regex that is used to determine whether the indentation level should be"
+    },
+    {
+      "source_line": 59,
+      "text": "/// decreased in the following line."
+    },
+    {
+      "source_line": 63,
+      "text": "/// A list of rules for decreasing indentation. Each rule pairs a regex with a set of valid"
+    },
+    {
+      "source_line": 64,
+      "text": "/// \"block-starting\" tokens. When a line matches a pattern, its indentation is aligned with"
+    },
+    {
+      "source_line": 65,
+      "text": "/// the most recent line that began with a corresponding token. This enables context-aware"
+    },
+    {
+      "source_line": 66,
+      "text": "/// outdenting, like aligning an `else` with its `if`."
+    },
+    {
+      "source_line": 69,
+      "text": "/// A list of characters that trigger the automatic insertion of a closing"
+    },
+    {
+      "source_line": 70,
+      "text": "/// bracket when they immediately precede the point where an opening"
+    },
+    {
+      "source_line": 71,
+      "text": "/// bracket is inserted."
+    },
+    {
+      "source_line": 74,
+      "text": "/// A placeholder used internally by Semantic Index."
+    },
+    {
+      "source_line": 77,
+      "text": "/// A line comment string that is inserted in e.g. `toggle comments` action."
+    },
+    {
+      "source_line": 78,
+      "text": "/// A language can have multiple flavours of line comments. All of the provided line comments are"
+    },
+    {
+      "source_line": 79,
+      "text": "/// used for comment continuations on the next line, but only the first one is used for Editor::ToggleComments."
+    },
+    {
+      "source_line": 82,
+      "text": "/// Delimiters and configuration for recognizing and formatting block comments."
+    },
+    {
+      "source_line": 85,
+      "text": "/// Delimiters and configuration for recognizing and formatting documentation comments."
+    },
+    {
+      "source_line": 88,
+      "text": "/// List markers that are inserted unchanged on newline (e.g., `- `, `* `, `+ `)."
+    },
+    {
+      "source_line": 91,
+      "text": "/// Configuration for ordered lists with auto-incrementing numbers on newline (e.g., `1. ` becomes `2. `)."
+    },
+    {
+      "source_line": 94,
+      "text": "/// Configuration for task lists where multiple markers map to a single continuation prefix (e.g., `- [x] ` continues as `- [ ] `)."
+    },
+    {
+      "source_line": 97,
+      "text": "/// A list of additional regex patterns that should be treated as prefixes"
+    },
+    {
+      "source_line": 98,
+      "text": "/// for creating boundaries during rewrapping, ensuring content from one"
+    },
+    {
+      "source_line": 99,
+      "text": "/// prefixed section doesn't merge with another (e.g., markdown list items)."
+    },
+    {
+      "source_line": 100,
+      "text": "/// By default, Zed treats as paragraph and comment prefixes as boundaries."
+    },
+    {
+      "source_line": 104,
+      "text": "/// A list of language servers that are allowed to run on subranges of a given language."
+    },
+    {
+      "source_line": 109,
+      "text": "/// A list of characters that Zed should treat as word characters for the"
+    },
+    {
+      "source_line": 110,
+      "text": "/// purpose of features that operate on word boundaries, like 'move to next word end'"
+    },
+    {
+      "source_line": 111,
+      "text": "/// or a whole-word search in buffer search."
+    },
+    {
+      "source_line": 114,
+      "text": "/// Whether to indent lines using tab characters, as opposed to multiple"
+    },
+    {
+      "source_line": 115,
+      "text": "/// spaces."
+    },
+    {
+      "source_line": 118,
+      "text": "/// How many columns a tab should occupy."
+    },
+    {
+      "source_line": 122,
+      "text": "/// How to soft-wrap long lines of text."
+    },
+    {
+      "source_line": 125,
+      "text": "/// When set, selections can be wrapped using prefix/suffix pairs on both sides."
+    },
+    {
+      "source_line": 128,
+      "text": "/// The name of a Prettier parser that will be used for this language when no file path is available."
+    },
+    {
+      "source_line": 129,
+      "text": "/// If there's a parser name in the language settings, that will be used instead."
+    },
+    {
+      "source_line": 132,
+      "text": "/// If true, this language is only for syntax highlighting via an injection into other"
+    },
+    {
+      "source_line": 133,
+      "text": "/// languages, but should not appear to the user as a distinct language."
+    },
+    {
+      "source_line": 136,
+      "text": "/// If configured, this language contains JSX style tags, and should support auto-closing of those tags."
+    },
+    {
+      "source_line": 139,
+      "text": "/// A list of characters that Zed should treat as word characters for completion queries."
+    },
+    {
+      "source_line": 142,
+      "text": "/// A list of characters that Zed should treat as word characters for linked edit operations."
+    },
+    {
+      "source_line": 145,
+      "text": "/// A list of preferred debuggers for this language."
+    },
+    {
+      "source_line": 213,
+      "text": "/// Configuration for continuing ordered lists with auto-incrementing numbers."
+    },
+    {
+      "source_line": 216,
+      "text": "/// A regex pattern with a capture group for the number portion (e.g., `(\\\\d+)\\\\. `)."
+    },
+    {
+      "source_line": 218,
+      "text": "/// A format string where `{1}` is replaced with the incremented number (e.g., `{1}. `)."
+    },
+    {
+      "source_line": 222,
+      "text": "/// Configuration for continuing task lists on newline."
+    },
+    {
+      "source_line": 225,
+      "text": "/// The list markers to match (e.g., `- [ ] `, `- [x] `)."
+    },
+    {
+      "source_line": 227,
+      "text": "/// The marker to insert when continuing the list on a new line (e.g., `- [ ] `)."
+    },
+    {
+      "source_line": 233,
+      "text": "/// Given a list of `LanguageConfig`'s, the language of a file can be determined based on the path extension matching any of the `path_suffixes`."
+    },
+    {
+      "source_line": 236,
+      "text": "/// A regex pattern that determines whether the language should be assigned to a file or not."
+    },
+    {
+      "source_line": 244,
+      "text": "/// Alternative names for this language used in vim/emacs modelines."
+    },
+    {
+      "source_line": 245,
+      "text": "/// These are matched case-insensitively against the `mode` (emacs) or"
+    },
+    {
+      "source_line": 246,
+      "text": "/// `filetype`/`ft` (vim) specified in the modeline."
+    },
+    {
+      "source_line": 282,
+      "text": "/// The configuration for JSX tag auto-closing."
+    },
+    {
+      "source_line": 285,
+      "text": "/// The name of the node for a opening tag"
+    },
+    {
+      "source_line": 287,
+      "text": "/// The name of the node for an closing tag"
+    },
+    {
+      "source_line": 289,
+      "text": "/// The name of the node for a complete element with children for open and close tags"
+    },
+    {
+      "source_line": 291,
+      "text": "/// The name of the node found within both opening and closing"
+    },
+    {
+      "source_line": 292,
+      "text": "/// tags that describes the tag name"
+    },
+    {
+      "source_line": 294,
+      "text": "/// Alternate Node names for tag names."
+    },
+    {
+      "source_line": 295,
+      "text": "/// Specifically needed as TSX represents the name in `<Foo.Bar>`"
+    },
+    {
+      "source_line": 296,
+      "text": "/// as `member_expression` rather than `identifier` as usual"
+    },
+    {
+      "source_line": 299,
+      "text": "/// Some grammars are smart enough to detect a closing tag"
+    },
+    {
+      "source_line": 300,
+      "text": "/// that is not valid i.e. doesn't match it's corresponding"
+    },
+    {
+      "source_line": 301,
+      "text": "/// opening tag or does not have a corresponding opening tag"
+    },
+    {
+      "source_line": 302,
+      "text": "/// This should be set to the name of the node for invalid"
+    },
+    {
+      "source_line": 303,
+      "text": "/// closing tags if the grammar contains such a node, otherwise"
+    },
+    {
+      "source_line": 304,
+      "text": "/// detecting already closed tags will not work properly"
+    },
+    {
+      "source_line": 307,
+      "text": "/// See above for erroneous_close_tag_node_name for details"
+    },
+    {
+      "source_line": 308,
+      "text": "/// This should be set if the node used for the tag name"
+    },
+    {
+      "source_line": 309,
+      "text": "/// within erroneous closing tags is different from the"
+    },
+    {
+      "source_line": 310,
+      "text": "/// normal tag name node name"
+    },
+    {
+      "source_line": 315,
+      "text": "/// The configuration for block comments for this language."
+    },
+    {
+      "source_line": 318,
+      "text": "/// A start tag of block comment."
+    },
+    {
+      "source_line": 320,
+      "text": "/// A end tag of block comment."
+    },
+    {
+      "source_line": 322,
+      "text": "/// A character to add as a prefix when a new line is added to a block comment."
+    },
+    {
+      "source_line": 324,
+      "text": "/// A indent to add for prefix and end line upon new line."
+    },
+    {
+      "source_line": 411,
+      "text": "/// Configuration of handling bracket pairs for a given language."
+    },
+    {
+      "source_line": 412,
+      "text": "///"
+    },
+    {
+      "source_line": 413,
+      "text": "/// This struct includes settings for defining which pairs of characters are considered brackets and"
+    },
+    {
+      "source_line": 414,
+      "text": "/// also specifies any language-specific scopes where these pairs should be ignored for bracket matching purposes."
+    },
+    {
+      "source_line": 418,
+      "text": "/// A list of character pairs that should be treated as brackets in the context of a given language."
+    },
+    {
+      "source_line": 420,
+      "text": "/// A list of tree-sitter scopes for which a given bracket should not be active."
+    },
+    {
+      "source_line": 421,
+      "text": "/// N-th entry in `[Self::disabled_scopes_by_bracket_ix]` contains a list of disabled scopes for an n-th entry in `[Self::pairs]`"
+    },
+    {
+      "source_line": 457,
+      "text": "/// Describes a single bracket pair and how an editor should react to e.g. inserting"
+    },
+    {
+      "source_line": 458,
+      "text": "/// an opening bracket or to a newline character insertion in between `start` and `end` characters."
+    },
+    {
+      "source_line": 461,
+      "text": "/// Starting substring for a bracket."
+    },
+    {
+      "source_line": 463,
+      "text": "/// Ending substring for a bracket."
+    },
+    {
+      "source_line": 465,
+      "text": "/// True if `end` should be automatically inserted right after `start` characters."
+    },
+    {
+      "source_line": 467,
+      "text": "/// True if selected text should be surrounded by `start` and `end` characters."
+    },
+    {
+      "source_line": 470,
+      "text": "/// True if an extra newline should be inserted while the cursor is in the middle"
+    },
+    {
+      "source_line": 471,
+      "text": "/// of that bracket pair."
+    },
+    {
+      "source_line": 477,
+      "text": "/// Opening token split into a prefix and suffix. The first caret goes"
+    },
+    {
+      "source_line": 478,
+      "text": "/// after the prefix (i.e., between prefix and suffix)."
+    },
+    {
+      "source_line": 481,
+      "text": "/// Closing token split into a prefix and suffix. The second caret goes"
+    },
+    {
+      "source_line": 482,
+      "text": "/// after the prefix (i.e., between prefix and suffix)."
+    }
+  ]
+}

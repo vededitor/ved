@@ -1,0 +1,8 @@
+module main
+import languageconfig
+fn consume(config languageconfig.LanguageConfig) { assert config.auto_indent_using_last_non_empty_line }
+fn main() {
+	config := languageconfig.default_config()
+	consume(config)
+	println(config.name) // expected: use of moved value
+}

@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c",
+    "ownership_executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch11.py": "b4e85768033d65a4d860189f59bcc9fc807c2b66ea6e44db6be40f62eaad9b91",
+    "scripts/audit_top800_after400_batch11.py": "0f8bf55d1de17beaabd4a2e917951ee7530756d749ab1295625c4930d851bdfb",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/languageconfig_translation.json": "208d5e7ccccbf60b8c871146424d901e9b30d618123578cca2fd70256047b378"
+  },
+  "source_audit": {
+    "rank": 611,
+    "module": "languageconfig",
+    "source_path": "crates/language_core/src/language_config.rs",
+    "source_blob": "9d88afd1dc6e7f297c45f76a82f9ed597a5d4ba5",
+    "production_functions": 17,
+    "production_comment_tokens": 114,
+    "passed": true
+  },
+  "module": {
+    "rank": 611,
+    "module": "languageconfig",
+    "source_path": "crates/language_core/src/language_config.rs",
+    "source_blob": "9d88afd1dc6e7f297c45f76a82f9ed597a5d4ba5",
+    "production_functions": 17,
+    "production_comment_tokens": 114,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "languageconfig/behavior_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "languageconfig/ownership_fixtures/moved_config.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch11/languageconfig/languageconfig_moved_config.v:7:10: error: use of moved value: `config`; move occurs because `config` has type `languageconfig.LanguageConfig`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "languageconfig/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "languageconfig/behavior_test.v": "55e0c5464e88898c3adc10d544464ec0c31134cfda769212bd65bde6dad8a68c",
+    "languageconfig/compiler_probes/README.md": "9057215db7fa5b4782a26db410c4c8dec584e1cca9c86c73eab7941599ef34ce",
+    "languageconfig/compiler_probes/borrow_escape.v.txt": "d8be185dc2834399ec5bf3bae24a2f6190e05dd523e4ed4f45a8c203db980651",
+    "languageconfig/config.v": "7a1aeed1d75e2deafe329d800c186d5fcc1f43e89fdd9da47057dafc6463fdc3",
+    "languageconfig/ownership_fixtures/moved_config.v.txt": "308d21f9eb93d0fba28da98b64a926d3699ba3954d35264d2a0ca3e0b5a3468c",
+    "languageconfig/ownership_fixtures/positive.v.txt": "30d0898a585d20a30c070a538a7c022f1d82a80e4d716e88977a823e06d4d3b1",
+    "languageconfig/source_comments.v": "6503b7639fdadc77294564e44200e964414b9dbd30c310e324f40db5b12ad21a"
+  }
+}

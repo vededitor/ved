@@ -1,0 +1,11 @@
+module main
+struct GenericOwner[T] { values []T }
+fn unchecked_borrow[T, 'a](owner &'a GenericOwner[T]) ?&'a T {
+ if owner.values.len == 0 { return none }
+ return &owner.values[0]
+}
+fn invalid() &string {
+ value := GenericOwner[string]{values: ['owned'.to_owned()]}
+ return unchecked_borrow[string](&value) or { panic('missing') }
+}
+fn main() { println(*invalid()) }

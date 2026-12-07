@@ -1,0 +1,13 @@
+module main
+import languageconfig
+import sync.arc
+fn main() {
+	config := languageconfig.default_config()
+	other := config.clone()
+	assert arc.ptr_eq(&config.matcher, &other.matcher)
+	original := 'original'.to_owned()
+	override := languageconfig.set_override('configured'.to_owned())
+	snapshot := languageconfig.override_as_option[string](&override, &original) or { panic('missing') }
+	assert snapshot == 'configured'
+	assert override.values[0] == 'configured'
+}
