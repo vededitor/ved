@@ -1,0 +1,13 @@
+module main
+import debuggeruicore
+fn main() {
+	filter := debuggeruicore.TaskFilter{kind: .tag, text: 'debug'.to_owned()}
+	task := debuggeruicore.TaskSpec{label: 'check', tags: ['debug']}
+	assert filter.matches(&task)
+	assert task.label == 'check' && filter.text == 'debug'
+	session := debuggeruicore.debug_session(9, debuggeruicore.MissingServices{})
+	other := session.clone()
+	assert session.strong_count() == 2
+	assert other.get().running_state.get().id == 9
+	assert debuggeruicore.action_definitions().len == 28
+}

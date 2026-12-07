@@ -1,0 +1,8 @@
+module main
+import lspdocumentcolors
+fn consume(color lspdocumentcolors.DocumentColor) {println(color.resolved)}
+fn main() {
+	color:=lspdocumentcolors.DocumentColor{}
+	consume(color)
+	println(color.resolved) // expected: use of moved value
+}

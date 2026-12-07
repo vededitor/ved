@@ -1,0 +1,10 @@
+import ollamaclient
+
+fn main() {
+	name := 'qwen:latest'.to_owned()
+	model := ollamaclient.new_model(&name, none, none, none, none, none)
+	assert *model.id() == name
+	assert *model.display_name() == 'qwen'
+	assert model.max_token_count() == 4096
+	assert name == 'qwen:latest'
+}

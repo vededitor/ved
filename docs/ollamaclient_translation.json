@@ -1,0 +1,175 @@
+{
+  "rank": 442,
+  "source_path": "crates/ollama/src/ollama.rs",
+  "source_bytes": 31801,
+  "source_lines": 912,
+  "source_blob": "212ee0137cfc0218098cc25033d4c42d04330336",
+  "status": "reserved",
+  "production_lines": 420,
+  "module": "ollamaclient",
+  "translation_map": "docs/ollamaclient_translation.json",
+  "existing_primary_map": false,
+  "source_license": "GPL-3.0-or-later",
+  "source_license_manifest": "crates/ollama/Cargo.toml",
+  "source_license_manifest_blob": "f70245caeac473a1cb9f28f6eda2514763b1431a",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      420
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "get_max_tokens",
+      "rust_owner": "free",
+      "source_line": 28,
+      "file": "ollamaclient/types.v",
+      "symbols": [
+        "get_max_tokens"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Model",
+      "source_line": 34,
+      "file": "ollamaclient/types.v",
+      "symbols": [
+        "new_model"
+      ]
+    },
+    {
+      "rust": "new_disabled",
+      "rust_owner": "impl Model",
+      "source_line": 55,
+      "file": "ollamaclient/types.v",
+      "symbols": [
+        "new_disabled"
+      ]
+    },
+    {
+      "rust": "id",
+      "rust_owner": "impl Model",
+      "source_line": 69,
+      "file": "ollamaclient/types.v",
+      "symbols": [
+        "Model.id"
+      ]
+    },
+    {
+      "rust": "display_name",
+      "rust_owner": "impl Model",
+      "source_line": 73,
+      "file": "ollamaclient/types.v",
+      "symbols": [
+        "Model.display_name"
+      ]
+    },
+    {
+      "rust": "max_token_count",
+      "rust_owner": "impl Model",
+      "source_line": 77,
+      "file": "ollamaclient/types.v",
+      "symbols": [
+        "Model.max_token_count"
+      ]
+    },
+    {
+      "rust": "deserialize",
+      "rust_owner": "impl<'de> Deserialize<'de> for ModelShow",
+      "source_line": 217,
+      "file": "ollamaclient/json.v",
+      "symbols": [
+        "decode_model_show"
+      ]
+    },
+    {
+      "rust": "expecting",
+      "rust_owner": "impl<'de> Deserialize<'de> for ModelShow",
+      "source_line": 229,
+      "file": "ollamaclient/json.v",
+      "symbols": [
+        "model_show_expecting"
+      ]
+    },
+    {
+      "rust": "visit_map",
+      "rust_owner": "impl<'de> Deserialize<'de> for ModelShow",
+      "source_line": 233,
+      "file": "ollamaclient/json.v",
+      "symbols": [
+        "visit_model_show"
+      ]
+    },
+    {
+      "rust": "supports_tools",
+      "rust_owner": "impl ModelShow",
+      "source_line": 299,
+      "file": "ollamaclient/types.v",
+      "symbols": [
+        "ModelShow.supports_tools"
+      ]
+    },
+    {
+      "rust": "supports_vision",
+      "rust_owner": "impl ModelShow",
+      "source_line": 304,
+      "file": "ollamaclient/types.v",
+      "symbols": [
+        "ModelShow.supports_vision"
+      ]
+    },
+    {
+      "rust": "supports_thinking",
+      "rust_owner": "impl ModelShow",
+      "source_line": 308,
+      "file": "ollamaclient/types.v",
+      "symbols": [
+        "ModelShow.supports_thinking"
+      ]
+    },
+    {
+      "rust": "stream_chat_completion",
+      "rust_owner": "free",
+      "source_line": 313,
+      "file": "ollamaclient/http.v",
+      "symbols": [
+        "stream_chat_completion"
+      ]
+    },
+    {
+      "rust": "get_models",
+      "rust_owner": "free",
+      "source_line": 353,
+      "file": "ollamaclient/http.v",
+      "symbols": [
+        "get_models"
+      ]
+    },
+    {
+      "rust": "show_model",
+      "rust_owner": "free",
+      "source_line": 386,
+      "file": "ollamaclient/http.v",
+      "symbols": [
+        "show_model"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 159,
+      "text": "// https://github.com/ollama/ollama/blob/main/docs/modelfile.md#valid-parameters-and-values"
+    },
+    {
+      "source_line": 300,
+      "text": "// .contains expects &String, which would require an additional allocation"
+    },
+    {
+      "source_line": 386,
+      "text": "/// Fetch details of a model, used to determine model capabilities"
+    }
+  ],
+  "ownership": "Owned requests and response readers; lifetime-tied model names; borrowed HTTP clients, URLs, credentials, and headers. Custom stream destructor releases its interface and pending bytes; tests assert actual reader release and shared owner counts.",
+  "adapters": "docs/ollamaclient.md"
+}

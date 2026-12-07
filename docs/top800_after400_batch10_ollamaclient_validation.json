@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/ollamaclient_translation.json": "57f1d42e6211fc94c793233be757c00bccc12e82f249f9d477109b3e847308aa"
+  },
+  "source_audit": {
+    "rank": 442,
+    "module": "ollamaclient",
+    "source_path": "crates/ollama/src/ollama.rs",
+    "source_blob": "212ee0137cfc0218098cc25033d4c42d04330336",
+    "production_functions": 15,
+    "production_comment_tokens": 3,
+    "passed": true
+  },
+  "module": {
+    "rank": 442,
+    "module": "ollamaclient",
+    "source_path": "crates/ollama/src/ollama.rs",
+    "source_blob": "212ee0137cfc0218098cc25033d4c42d04330336",
+    "production_functions": 15,
+    "production_comment_tokens": 3,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "ollamaclient/client_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "ollamaclient/ownership_fixtures/request_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch10/ollamaclient/ollamaclient_request_move.v:8:10: error: use of moved value: `request.model`; move occurs because `request.model` has type `string`, which does not implement `Copy`; value moved into function `ollamaclient.stream_chat_completion`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "ollamaclient/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "ollamaclient/client_test.v": "5551b92cc64b396cfbba2c77713cbfcdf9693e73eb9be31acf49c33df22d666b",
+    "ollamaclient/http.v": "5b4c4ae34c26f0f99008460573340749489788b45f4af7321df4be9c11308821",
+    "ollamaclient/json.v": "dda1e376648149932cbdd0685f20ef65a2743078ee80412b05e99e32b1792f4a",
+    "ollamaclient/ownership_fixtures/positive_borrow.v.txt": "5bc02541d7e67a44cc4ead331a5402e4433ec6f3de93344badfd69aad42e9771",
+    "ollamaclient/ownership_fixtures/request_move.v.txt": "c086c9f1beffca7ce66281a5f6819c26cf4d85428d8c73fe8c9b06cd9de021cb",
+    "ollamaclient/source_comments.v": "484f56deb08d9301955aab00a7b9b488c836fd878203b567302a997a22052bad",
+    "ollamaclient/types.v": "7586ee75f2da7151763d0b0aaa978f683ed0a8aee54609b5d9d70cb0c8f0007f"
+  }
+}

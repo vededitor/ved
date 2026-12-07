@@ -1,0 +1,9 @@
+import ollamaclient
+
+fn main() {
+	client := ollamaclient.MissingHttpClient{}
+	url := 'local'
+	request := ollamaclient.ChatRequest{ model: 'owned'.to_owned() }
+	if _ := ollamaclient.stream_chat_completion(&client, &url, none, request, &[]ollamaclient.Header{}) {}
+	println(request.model) // expected: use of moved value:
+}

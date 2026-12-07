@@ -1,0 +1,8 @@
+module main
+import debuggeruicore
+fn consume(lease debuggeruicore.NativeLease) { assert lease.id == 1 }
+fn main() {
+	lease := debuggeruicore.native_lease(1, debuggeruicore.MissingServices{})
+	consume(lease)
+	println(lease.id) // expected: use of moved value
+}

@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/lspdocumentcolors_translation.json": "ea884e89fac483f8f23c508208e190373f165a6bd7b6d58399b391cf7aac8b5b"
+  },
+  "source_audit": {
+    "rank": 647,
+    "module": "lspdocumentcolors",
+    "source_path": "crates/project/src/lsp_store/document_colors.rs",
+    "source_blob": "f87a14edd418b950c766ead7c45418eb7b6f2af2",
+    "production_functions": 8,
+    "production_comment_tokens": 0,
+    "passed": true
+  },
+  "module": {
+    "rank": 647,
+    "module": "lspdocumentcolors",
+    "source_path": "crates/project/src/lsp_store/document_colors.rs",
+    "source_blob": "f87a14edd418b950c766ead7c45418eb7b6f2af2",
+    "production_functions": 8,
+    "production_comment_tokens": 0,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "lspdocumentcolors/colors_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "lspdocumentcolors/ownership_fixtures/moved_color.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/lspdocumentcolors/lspdocumentcolors_moved_color.v:7:10: error: use of moved value: `color`; move occurs because `color` has type `lspdocumentcolors.DocumentColor`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "lspdocumentcolors/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "lspdocumentcolors/colors.v": "7877166626a21c74b1577fc33d4348423ae7f1df8c5fd69c32c3a744a417609a",
+    "lspdocumentcolors/colors_test.v": "587b91266ac3dd8ca9c9c4a1234e0d89b3c21936142f6c5e55c57a611764213e",
+    "lspdocumentcolors/lease_probe.h": "9257cd4cc733f2c390e1e1008582cc51a918b706e654bc93824df274e730e8c0",
+    "lspdocumentcolors/ownership_fixtures/moved_color.v.txt": "17cf69a22e469d9f60eb94cfc2cf37a6699792e3a55b5bdc3d573c0189b64014",
+    "lspdocumentcolors/ownership_fixtures/positive_borrow.v.txt": "aad7f09d97348a39c8e5699337d7c32cf6b2b9d889938d980a06d521c9e54774",
+    "lspdocumentcolors/source_comments.v": "a7fc241ffdb9e25df0e975ce57b61d05ee43ffdc8f20676af4e058d92526c92c"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/debuggeruicore_translation.json": "0f27b13ca2c3a3fb49a521688f07033fa5331cde6aed853cd2739048701e1ee5"
+  },
+  "source_audit": {
+    "rank": 665,
+    "module": "debuggeruicore",
+    "source_path": "crates/debugger_ui/src/debugger_ui.rs",
+    "source_blob": "35096898def6d0eefd12fa4803ff9cc49534f76e",
+    "production_functions": 2,
+    "production_comment_tokens": 35,
+    "passed": true
+  },
+  "module": {
+    "rank": 665,
+    "module": "debuggeruicore",
+    "source_path": "crates/debugger_ui/src/debugger_ui.rs",
+    "source_blob": "35096898def6d0eefd12fa4803ff9cc49534f76e",
+    "production_functions": 2,
+    "production_comment_tokens": 35,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "debuggeruicore/debugger_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "debuggeruicore/ownership_fixtures/moved_native_lease.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/debuggeruicore/debuggeruicore_moved_native_lease.v:7:10: error: use of moved value: `lease`; move occurs because `lease` has type `debuggeruicore.NativeLease`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "debuggeruicore/ownership_fixtures/positive_shared_session.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "debuggeruicore/actions.v": "a2f5dea81738afc574ca9ec010a29f34070516dc432122b4c1f611f23296649b",
+    "debuggeruicore/adapters.v": "147227c9dbac43a103747965950b73c9a7b1e2ed2cdecefaa11d7f9ccf35f97f",
+    "debuggeruicore/debugger.v": "407a72667c05e4a17dc8846d443df4a3516fae30d9ae6b91fc550dc51fed24c0",
+    "debuggeruicore/debugger_test.v": "e915e68589dfb8ba37a748617d879557f9dda5878af29d54c694917eb149b83a",
+    "debuggeruicore/ownership_fixtures/moved_native_lease.v.txt": "c872d6943f43af7567e4f15429b09b1b32f59284ae64034b720323b03e8f035e",
+    "debuggeruicore/ownership_fixtures/positive_shared_session.v.txt": "f4b7263f24d7422cd5b19708daf732d03d0e5790c23299d8928af73353abc0e0",
+    "debuggeruicore/source_comments.v": "12c8ac1afefd49a7e9436a38a1da9d8fdcf6009b03d2c3379923087b4337c8e1"
+  }
+}

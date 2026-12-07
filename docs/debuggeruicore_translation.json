@@ -1,0 +1,186 @@
+{
+  "module": "debuggeruicore",
+  "rank": 665,
+  "source_path": "crates/debugger_ui/src/debugger_ui.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "35096898def6d0eefd12fa4803ff9cc49534f76e",
+  "production_ranges": [
+    [
+      1,
+      459
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 111,
+      "file": "debuggeruicore/debugger.v",
+      "symbols": [
+        "init",
+        "register_workspace",
+        "register_editor",
+        "WorkspaceBindings.dispatch",
+        "WorkspaceBindings.spawn",
+        "render_workspace_actions",
+        "SessionActionHandler.invoke",
+        "render_editor_actions",
+        "EditorActionHandler.invoke"
+      ]
+    },
+    {
+      "rust": "spawn_task_or_modal",
+      "rust_owner": "free",
+      "source_line": 416,
+      "file": "debuggeruicore/debugger.v",
+      "symbols": [
+        "spawn_task_or_modal"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 28,
+      "text": "// Let's see the diff-test in action."
+    },
+    {
+      "source_line": 32,
+      "text": "/// Starts a new debugging session."
+    },
+    {
+      "source_line": 34,
+      "text": "/// Continues all threads until the next breakpoint."
+    },
+    {
+      "source_line": 36,
+      "text": "/// Continues the selected thread until the next breakpoint."
+    },
+    {
+      "source_line": 38,
+      "text": "/// Detaches the debugger from the running process."
+    },
+    {
+      "source_line": 40,
+      "text": "/// Pauses the currently running program."
+    },
+    {
+      "source_line": 42,
+      "text": "/// Restarts the current debugging session."
+    },
+    {
+      "source_line": 44,
+      "text": "/// Reruns the current debugging session with the same configuration."
+    },
+    {
+      "source_line": 46,
+      "text": "/// Steps into the next function call."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Steps over the current line."
+    },
+    {
+      "source_line": 50,
+      "text": "/// Steps out of the current function."
+    },
+    {
+      "source_line": 52,
+      "text": "/// Steps back to the previous statement."
+    },
+    {
+      "source_line": 54,
+      "text": "/// Stops the debugging session."
+    },
+    {
+      "source_line": 56,
+      "text": "/// Toggles whether to ignore all breakpoints."
+    },
+    {
+      "source_line": 58,
+      "text": "/// Clears all breakpoints in the project."
+    },
+    {
+      "source_line": 60,
+      "text": "/// Focuses on the debugger console panel."
+    },
+    {
+      "source_line": 62,
+      "text": "/// Focuses on the variables panel."
+    },
+    {
+      "source_line": 64,
+      "text": "/// Focuses on the breakpoint list panel."
+    },
+    {
+      "source_line": 66,
+      "text": "/// Focuses on the call stack frames panel."
+    },
+    {
+      "source_line": 68,
+      "text": "/// Focuses on the loaded modules panel."
+    },
+    {
+      "source_line": 70,
+      "text": "/// Focuses on the loaded sources panel."
+    },
+    {
+      "source_line": 72,
+      "text": "/// Focuses on the terminal panel."
+    },
+    {
+      "source_line": 74,
+      "text": "/// Toggles the thread picker dropdown."
+    },
+    {
+      "source_line": 76,
+      "text": "/// Toggles the session picker dropdown."
+    },
+    {
+      "source_line": 78,
+      "text": "/// Reruns the last debugging session."
+    },
+    {
+      "source_line": 81,
+      "text": "/// Toggles expansion of the selected item in the debugger UI."
+    },
+    {
+      "source_line": 83,
+      "text": "/// Toggle the user frame filter in the stack frame list"
+    },
+    {
+      "source_line": 84,
+      "text": "/// When toggled on, only frames from the user's code are shown"
+    },
+    {
+      "source_line": 85,
+      "text": "/// When toggled off, all frames are shown"
+    },
+    {
+      "source_line": 90,
+      "text": "/// Set a data breakpoint on the selected variable or memory region."
+    },
+    {
+      "source_line": 95,
+      "text": "/// The type of data breakpoint"
+    },
+    {
+      "source_line": 96,
+      "text": "/// Read & Write"
+    },
+    {
+      "source_line": 97,
+      "text": "/// Read"
+    },
+    {
+      "source_line": 98,
+      "text": "/// Write"
+    },
+    {
+      "source_line": 106,
+      "text": "/// Copies debug adapter launch arguments to clipboard."
+    }
+  ],
+  "ownership": "Real Arc session/workspace/editor owners, weak action captures, consuming native lease detach and concrete cancellation/release.",
+  "adapters": "docs/debuggeruicore.md",
+  "source_license": "GPL-3.0-or-later"
+}
