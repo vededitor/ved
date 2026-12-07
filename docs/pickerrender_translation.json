@@ -1,0 +1,148 @@
+{
+  "module": "pickerrender",
+  "rank": 691,
+  "source_path": "crates/picker/src/render.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "1fb3be207a5797f8c7bc1f0728502be068e7d3e7",
+  "production_ranges": [
+    [
+      1,
+      453
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "render",
+      "rust_owner": "impl<D: PickerDelegate> Render for Picker<D>",
+      "source_line": 28,
+      "file": "pickerrender/render.v",
+      "symbols": [
+        "Picker.render"
+      ]
+    },
+    {
+      "rust": "render_editor",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "source_line": 96,
+      "file": "pickerrender/render.v",
+      "symbols": [
+        "Picker.render_editor"
+      ]
+    },
+    {
+      "rust": "render_multi_select_toggle",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "source_line": 128,
+      "file": "pickerrender/render.v",
+      "symbols": [
+        "Picker.render_multi_select_toggle"
+      ],
+      "additional_targets": [
+        {
+          "file": "pickerrender/picker.v",
+          "symbols": [
+            "TooltipSpec.render",
+            "ActionHandler.invoke"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "render_results",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "source_line": 144,
+      "file": "pickerrender/render.v",
+      "symbols": [
+        "Picker.render_results",
+        "render_aside"
+      ],
+      "additional_targets": [
+        {
+          "file": "pickerrender/picker.v",
+          "symbols": [
+            "BoundsCallback.prepaint",
+            "BoundsCallback.paint",
+            "ActionHandler.invoke",
+            "picker_actions"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "render_with_preview_below",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "source_line": 342,
+      "file": "pickerrender/render.v",
+      "symbols": [
+        "Picker.render_with_preview_below"
+      ]
+    },
+    {
+      "rust": "render_with_preview_right",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "source_line": 386,
+      "file": "pickerrender/render.v",
+      "symbols": [
+        "Picker.render_with_preview_right"
+      ]
+    },
+    {
+      "rust": "finish_any_completed_resize",
+      "rust_owner": "impl<D: PickerDelegate> Picker<D>",
+      "source_line": 430,
+      "file": "pickerrender/render.v",
+      "symbols": [
+        "Picker.finish_any_completed_resize"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 30,
+      "text": "// toggle between BelowForced and Right based on whether it'd clamp if"
+    },
+    {
+      "source_line": 31,
+      "text": "// horizontal"
+    },
+    {
+      "source_line": 42,
+      "text": "// render sideways based on bounds"
+    },
+    {
+      "source_line": 66,
+      "text": "// The border, background and rounding wrap the whole picker (results and"
+    },
+    {
+      "source_line": 67,
+      "text": "// preview together). When there's a preview, clip the contents so its"
+    },
+    {
+      "source_line": 68,
+      "text": "// corners follow the rounded border. Avoid clipping otherwise, so a"
+    },
+    {
+      "source_line": 69,
+      "text": "// documentation aside (which is positioned outside the picker) isn't cut"
+    },
+    {
+      "source_line": 70,
+      "text": "// off."
+    },
+    {
+      "source_line": 128,
+      "text": "/// The multi-select toggle is picker-owned so it can reflect the mode,"
+    },
+    {
+      "source_line": 129,
+      "text": "/// which delegates don't know about."
+    },
+    {
+      "source_line": 316,
+      "text": "// Only render the aside once we have bounds to avoid flicker"
+    }
+  ],
+  "ownership": "Shared owned element trees and native focus/list resources, weak picker action captures, real retained bounds callbacks, owned interface contexts, and apostrophe-lifetime element views.",
+  "adapters": "docs/pickerrender.md",
+  "source_license": "GPL-3.0-or-later"
+}

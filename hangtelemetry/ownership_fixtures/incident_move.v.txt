@@ -1,0 +1,9 @@
+import hangtelemetry
+import hangdetector
+
+fn main() {
+	mut reporter := hangtelemetry.new_reporter(0)
+	incident := hangdetector.SerializedHangIncident{ phase: 'steady'.to_owned(), stall_ms: 15 }
+	reporter.add(incident)
+	println(incident.phase) // expected: use of moved value:
+}

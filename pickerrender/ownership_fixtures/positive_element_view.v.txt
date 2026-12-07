@@ -1,0 +1,11 @@
+module main
+import pickerrender
+fn consume(value pickerrender.Element) { assert value.read().id == 'shared' }
+fn main() {
+	value := pickerrender.native_element('shared', pickerrender.EmptyPayload{})
+	view := value.read()
+	other := value.clone()
+	consume(other)
+	assert view.id == 'shared' && value.read().kind == .native_element
+	assert pickerrender.picker_actions().len == 20
+}

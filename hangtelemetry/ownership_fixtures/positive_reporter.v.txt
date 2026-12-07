@@ -1,0 +1,9 @@
+import hangtelemetry
+
+fn main() {
+	mut reporter := hangtelemetry.new_reporter(0)
+	first := reporter.take_event(2_000_000_000)
+	assert first.report_window_seconds == 2
+	assert first.incidents.len == 0
+	assert reporter.take_event(3_000_000_000).report_window_seconds == 1
+}

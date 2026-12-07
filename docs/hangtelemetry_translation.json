@@ -1,0 +1,435 @@
+{
+  "rank": 507,
+  "source_path": "crates/hang_telemetry/src/hang_telemetry.rs",
+  "source_bytes": 26946,
+  "source_lines": 719,
+  "source_blob": "f659580f694696cbf588413ce445b09e38c79e10",
+  "status": "reserved",
+  "production_lines": 399,
+  "module": "hangtelemetry",
+  "translation_map": "docs/hangtelemetry_translation.json",
+  "existing_primary_map": false,
+  "source_license": "GPL-3.0-or-later",
+  "source_license_manifest": "crates/hang_telemetry/Cargo.toml",
+  "source_license_manifest_blob": "1cebb2ba63aa3e165172601655c56ad71ed425bb",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      399
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "hang_threshold",
+      "rust_owner": "free",
+      "source_line": 55,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "hang_threshold"
+      ]
+    },
+    {
+      "rust": "frame_budget",
+      "rust_owner": "free",
+      "source_line": 70,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "frame_budget"
+      ]
+    },
+    {
+      "rust": "monitor_config",
+      "rust_owner": "free",
+      "source_line": 83,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "monitor_config"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl HangTelemetry",
+      "source_line": 105,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "new_telemetry"
+      ]
+    },
+    {
+      "rust": "with_incident_observer",
+      "rust_owner": "impl HangTelemetry",
+      "source_line": 117,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "with_incident_observer"
+      ]
+    },
+    {
+      "rust": "start",
+      "rust_owner": "impl HangTelemetry",
+      "source_line": 127,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "HangTelemetry.start"
+      ]
+    },
+    {
+      "rust": "handle_poll",
+      "rust_owner": "impl HangTelemetry",
+      "source_line": 137,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "HangTelemetry.handle_poll"
+      ]
+    },
+    {
+      "rust": "serialize_incidents",
+      "rust_owner": "free",
+      "source_line": 159,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "serialize_incidents"
+      ]
+    },
+    {
+      "rust": "contributor_name",
+      "rust_owner": "free",
+      "source_line": 203,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "contributor_name"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl Reporter",
+      "source_line": 220,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "new_reporter"
+      ]
+    },
+    {
+      "rust": "add_contributors",
+      "rust_owner": "impl Reporter",
+      "source_line": 233,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "Reporter.add_contributors"
+      ]
+    },
+    {
+      "rust": "add",
+      "rust_owner": "impl Reporter",
+      "source_line": 262,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "Reporter.add"
+      ]
+    },
+    {
+      "rust": "take_event",
+      "rust_owner": "impl Reporter",
+      "source_line": 281,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "Reporter.take_event"
+      ]
+    },
+    {
+      "rust": "into_flexible_event",
+      "rust_owner": "impl HangIncidentsEvent",
+      "source_line": 334,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "HangIncidentsEvent.into_flexible_event"
+      ]
+    },
+    {
+      "rust": "to_value",
+      "rust_owner": "free",
+      "source_line": 390,
+      "file": "hangtelemetry/telemetry.v",
+      "symbols": [
+        "to_value"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! Turns GPUI foreground hang incidents into batched \"Hang Incidents\" telemetry."
+    },
+    {
+      "source_line": 2,
+      "text": "//!"
+    },
+    {
+      "source_line": 3,
+      "text": "//! [`HangTelemetry`] consumes the polls of GPUI's hang monitor"
+    },
+    {
+      "source_line": 4,
+      "text": "//! ([`gpui::App::start_hang_monitor`]), serializes each incident, and batches"
+    },
+    {
+      "source_line": 5,
+      "text": "//! incidents into periodic telemetry events. Applications own delivery by"
+    },
+    {
+      "source_line": 6,
+      "text": "//! supplying a sink for the resulting [`FlexibleEvent`]s, so every GPUI app"
+    },
+    {
+      "source_line": 7,
+      "text": "//! that uses this crate reports hangs with the same thresholds and wire"
+    },
+    {
+      "source_line": 8,
+      "text": "//! schema."
+    },
+    {
+      "source_line": 27,
+      "text": "/// Cap on incidents per telemetry event. When more accrue between sends, the"
+    },
+    {
+      "source_line": 28,
+      "text": "/// ones with the largest stalls are kept and the incident counts still cover"
+    },
+    {
+      "source_line": 29,
+      "text": "/// them all."
+    },
+    {
+      "source_line": 32,
+      "text": "/// Cap on the contributors summed across every incident in an event, kept by"
+    },
+    {
+      "source_line": 33,
+      "text": "/// total duration, so frequent causes show up even when no single incident"
+    },
+    {
+      "source_line": 34,
+      "text": "/// they're in is among the largest."
+    },
+    {
+      "source_line": 37,
+      "text": "/// Cap on the distinct contributors tracked between sends, bounding memory"
+    },
+    {
+      "source_line": 38,
+      "text": "/// for sessions with many distinct slow tasks."
+    },
+    {
+      "source_line": 41,
+      "text": "// A long interval keeps hang telemetry a small fraction of event volume even"
+    },
+    {
+      "source_line": 42,
+      "text": "// for pathologically hang-prone sessions; the on-quit flush covers short ones."
+    },
+    {
+      "source_line": 47,
+      "text": "/// Upper bounds, in milliseconds, of the stall buckets each event reports."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Each bucket counts stalls up to and including its bound; a final bucket"
+    },
+    {
+      "source_line": 49,
+      "text": "/// counts longer ones."
+    },
+    {
+      "source_line": 52,
+      "text": "/// Counts per [`STALL_BUCKETS_MS`] bucket, plus the final unbounded one."
+    },
+    {
+      "source_line": 55,
+      "text": "/// Duration at which a single piece of foreground work counts as a hang."
+    },
+    {
+      "source_line": 59,
+      "text": "// Windows debug builds are especially slow."
+    },
+    {
+      "source_line": 65,
+      "text": "// Will be lowered over time or turned into a setting."
+    },
+    {
+      "source_line": 70,
+      "text": "/// Duration at which a single piece of foreground work counts as blocking"
+    },
+    {
+      "source_line": 71,
+      "text": "/// work when no frame's work was measured (see [`HangTrigger::BlockingWork`])."
+    },
+    {
+      "source_line": 74,
+      "text": "// Unoptimized builds routinely spend more than a release frame budget"
+    },
+    {
+      "source_line": 75,
+      "text": "// on ordinary work; keep dev builds from reporting constantly."
+    },
+    {
+      "source_line": 78,
+      "text": "// Long enough to delay a frame even at 60 Hz."
+    },
+    {
+      "source_line": 83,
+      "text": "/// The monitor configuration every app using this crate reports with."
+    },
+    {
+      "source_line": 92,
+      "text": "/// Serializes and batches hang incidents into \"Hang Incidents\" events."
+    },
+    {
+      "source_line": 93,
+      "text": "///"
+    },
+    {
+      "source_line": 94,
+      "text": "/// Every 30 minutes, and when the app quits, the current batch is passed to"
+    },
+    {
+      "source_line": 95,
+      "text": "/// the event sink, including empty batches, whose `report_window_seconds`"
+    },
+    {
+      "source_line": 96,
+      "text": "/// still counts toward observed time."
+    },
+    {
+      "source_line": 105,
+      "text": "/// Creates telemetry that reports incident timestamps relative to"
+    },
+    {
+      "source_line": 106,
+      "text": "/// `startup` and delivers events through `send_event`, which is called on"
+    },
+    {
+      "source_line": 107,
+      "text": "/// the monitor thread and must not block."
+    },
+    {
+      "source_line": 117,
+      "text": "/// Also passes each poll's serialized incidents to `observer` on the"
+    },
+    {
+      "source_line": 118,
+      "text": "/// monitor thread, e.g. to attach recent hangs to feedback reports."
+    },
+    {
+      "source_line": 127,
+      "text": "/// Starts `cx`'s hang monitor with [`monitor_config`], reporting its"
+    },
+    {
+      "source_line": 128,
+      "text": "/// polls through this telemetry."
+    },
+    {
+      "source_line": 129,
+      "text": "///"
+    },
+    {
+      "source_line": 130,
+      "text": "/// # Errors"
+    },
+    {
+      "source_line": 131,
+      "text": "///"
+    },
+    {
+      "source_line": 132,
+      "text": "/// See [`App::start_hang_monitor`]."
+    },
+    {
+      "source_line": 177,
+      "text": "/// Every incident's stall, bucketed by [`STALL_BUCKETS_MS`]; `pending`"
+    },
+    {
+      "source_line": 178,
+      "text": "/// keeps only the largest incidents."
+    },
+    {
+      "source_line": 181,
+      "text": "/// See [`gpui::profiler::hang::HangDetector::take_active_time`]."
+    },
+    {
+      "source_line": 187,
+      "text": "/// Incidents and those during active use, by trigger."
+    },
+    {
+      "source_line": 190,
+      "text": "/// One contributor's share of every incident since the last send."
+    },
+    {
+      "source_line": 193,
+      "text": "/// See [`contributor_name`]."
+    },
+    {
+      "source_line": 195,
+      "text": "/// Incidents it contributed to."
+    },
+    {
+      "source_line": 197,
+      "text": "/// Its total duration across those incidents, in milliseconds. Nested"
+    },
+    {
+      "source_line": 198,
+      "text": "/// work, such as a draw inside an input dispatch, counts toward both,"
+    },
+    {
+      "source_line": 199,
+      "text": "/// except that views count only their own work, excluding nested views."
+    },
+    {
+      "source_line": 203,
+      "text": "/// What a contributor was, without timing: the action's name, where the task"
+    },
+    {
+      "source_line": 204,
+      "text": "/// was spawned, or the kind of input or frame work."
+    },
+    {
+      "source_line": 316,
+      "text": "/// Reported as `total_incidents`, `{trigger}_incidents`, and"
+    },
+    {
+      "source_line": 317,
+      "text": "/// `active_{trigger}_incidents` (those during active use)."
+    },
+    {
+      "source_line": 322,
+      "text": "/// Of `report_window_seconds`, how long the user was actively using the"
+    },
+    {
+      "source_line": 323,
+      "text": "/// app (within a minute of a key press, click, or scroll), for rates such"
+    },
+    {
+      "source_line": 324,
+      "text": "/// as hangs per active hour."
+    },
+    {
+      "source_line": 326,
+      "text": "/// Contributors summed across every incident, not only the reported ones,"
+    },
+    {
+      "source_line": 327,
+      "text": "/// longest total first."
+    },
+    {
+      "source_line": 329,
+      "text": "/// Contributors left out of `contributor_totals` by its cap, or untracked."
+    },
+    {
+      "source_line": 371,
+      "text": "// Predates the split by trigger; existing queries key on it."
+    }
+  ],
+  "ownership": "Telemetry, callback interfaces, monitor polls, and reported incidents move to their next owner; observers borrow serialized slices. Existing journal/detector modules perform real incident serialization. Arc/Atomic test owners prove sink/observer cleanup after monitor disposal.",
+  "adapters": "docs/hangtelemetry.md"
+}

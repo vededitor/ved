@@ -1,0 +1,8 @@
+module main
+import tabulartable
+fn consume(resource tabulartable.NativeResource) { assert resource.id == 1 }
+fn main() {
+	resource := tabulartable.native_resource(1, .list, tabulartable.MissingServices{})
+	consume(resource)
+	println(resource.id) // expected: use of moved value
+}

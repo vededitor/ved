@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/lspinlayhints_translation.json": "dd3814f0a024d74ec7c3516c23d1edaa8f21dd74f8719ffe6fc2e683a4c31cbc"
+  },
+  "source_audit": {
+    "rank": 680,
+    "module": "lspinlayhints",
+    "source_path": "crates/project/src/lsp_store/inlay_hints.rs",
+    "source_blob": "3ceb317caf503f4bb92a51a55eb2adbb5664c850",
+    "production_functions": 23,
+    "production_comment_tokens": 29,
+    "passed": true
+  },
+  "module": {
+    "rank": 680,
+    "module": "lspinlayhints",
+    "source_path": "crates/project/src/lsp_store/inlay_hints.rs",
+    "source_blob": "3ceb317caf503f4bb92a51a55eb2adbb5664c850",
+    "production_functions": 23,
+    "production_comment_tokens": 29,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "lspinlayhints/hints_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "lspinlayhints/ownership_fixtures/escaping_hint.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/lspinlayhints/lspinlayhints_escaping_hint.v:7:9: error: cannot return a reference to local storage `data`",
+        "passed": true
+      },
+      {
+        "fixture": "lspinlayhints/ownership_fixtures/moved_hint.v.txt",
+        "line": 8,
+        "diagnostic": "build/top800_after400_batch10/lspinlayhints/lspinlayhints_moved_hint.v:8:10: error: use of moved value: `hint`; move occurs because `hint` has type `lspinlayhints.InlayHint`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "lspinlayhints/ownership_fixtures/positive_borrow.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "lspinlayhints/hints.v": "6bbc1da0e1804192af8a2e046cdb21897548c182b274ca4f6ea0d7f7c707e276",
+    "lspinlayhints/hints_test.v": "66f31622eef42302ec52da42570709d882925c30859d0e3dd5b57207d20b5a13",
+    "lspinlayhints/lease_probe.h": "117cb96addea33ee336df963dc88e5df612a8931336d5a4ba28135c3994a7abb",
+    "lspinlayhints/ownership_fixtures/escaping_hint.v.txt": "f9fff2e75c602b78145643aaf7c91c39a876108b436ce28b65e5c480174664d2",
+    "lspinlayhints/ownership_fixtures/moved_hint.v.txt": "13ff190e49999bbb298d27ca45e849661da9a129627e0edc8278fe346b435ba5",
+    "lspinlayhints/ownership_fixtures/positive_borrow.v.txt": "a5c36fc8ec73074513ecfcd336a748dbc067cea8f3991c8f2cf09d0465e46a13",
+    "lspinlayhints/source_comments.v": "371705d9024e193809e1109fd86c3188e1046f910f88719e7c47daa6b45e3e7c"
+  }
+}

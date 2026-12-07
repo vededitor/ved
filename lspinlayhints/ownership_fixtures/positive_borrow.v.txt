@@ -1,0 +1,13 @@
+module main
+import lspinlayhints
+import sync.arc
+fn main() {
+	mut data:=lspinlayhints.BufferInlayHints{chunks:[lspinlayhints.RowChunk{id:0}],hints_by_chunks:[]lspinlayhints.ChunkCache{len:1},fetches_by_chunks:[]lspinlayhints.FetchSlot{len:1}}
+	data.insert_new_hints(lspinlayhints.RowChunk{id:0},1,[lspinlayhints.HintEntry{9,lspinlayhints.InlayHint{position:lspinlayhints.Anchor{5},data:arc.new(lspinlayhints.HintData{})}}])
+	{
+		hint:=data.cached_hint(9) or {panic('missing hint')}
+		assert hint.get().position.id==5
+	}
+	data.clear()
+	assert data.cached_hint(9)==none
+}

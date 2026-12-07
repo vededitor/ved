@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/tabulartable_translation.json": "75ff771c6f3d0ded1b98e8769d9176853d99cbe540ff2b08115cd5d34364dd3e"
+  },
+  "source_audit": {
+    "rank": 558,
+    "module": "tabulartable",
+    "source_path": "crates/tabular_data_preview/src/table_view.rs",
+    "source_blob": "513fe1d99b94440465e1a856750a80526be7bccc",
+    "production_functions": 22,
+    "production_comment_tokens": 41,
+    "passed": true
+  },
+  "module": {
+    "rank": 558,
+    "module": "tabulartable",
+    "source_path": "crates/tabular_data_preview/src/table_view.rs",
+    "source_blob": "513fe1d99b94440465e1a856750a80526be7bccc",
+    "production_functions": 22,
+    "production_comment_tokens": 41,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "tabulartable/table_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "tabulartable/ownership_fixtures/moved_resource.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/tabulartable/tabulartable_moved_resource.v:7:10: error: use of moved value: `resource`; move occurs because `resource` has type `tabulartable.NativeResource`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "tabulartable/ownership_fixtures/positive_shared_content.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "tabulartable/adapters.v": "74b59a36f9d729cdc6b6a76534bc4adb5b892953d235d14775ce44fbfc963d3a",
+    "tabulartable/metrics.v": "45eea186f656dcf4c2e8d2b5fd8f56156e7468dd19a96a02e6ca2026e4bf7420",
+    "tabulartable/ownership_fixtures/moved_resource.v.txt": "ea77b83ef4b08a8d3f74e2974246c95fb0329d6c5b367a1ba8cfcf32d0e1998b",
+    "tabulartable/ownership_fixtures/positive_shared_content.v.txt": "c7dacd18d31c44f62f45e02e646dc064ee64106e5c27e55a1f8f0b9d2b722746",
+    "tabulartable/selection.v": "d43c1662a2e4703dafe287969e3d6dd76e3aff37f41247d3cdaa25518f5b97a3",
+    "tabulartable/source_comments.v": "4c290c502b3238251568712a66505f1550df7db1fef4d50068ff9b1b57fc3272",
+    "tabulartable/table.v": "5c78a0d5bd4111a17f4c6c1d5e13e5add5414d59e6f063f8c5e436ce66560c05",
+    "tabulartable/table_test.v": "b6a0cb0cf6bf182a27fac1cb149f40f5accbdaf6433246fb300efe0167ec8376"
+  }
+}

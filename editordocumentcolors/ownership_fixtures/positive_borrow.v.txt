@@ -1,0 +1,9 @@
+module main
+import editordocumentcolors
+fn count(data &editordocumentcolors.LspColorData) int {return data.buffer_colors.len}
+fn main() {
+	mut data:=editordocumentcolors.LspColorData{}
+	assert !data.set_colors(1,[])
+	assert count(&data)==1
+	assert data.buffer_colors.len==1
+}

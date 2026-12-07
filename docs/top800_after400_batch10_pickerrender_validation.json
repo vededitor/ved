@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 e34fe25",
+    "launcher_version": "V 0.5.3 e34fe25",
+    "revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "e34fe25",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52",
+    "ownership_executable_sha256": "f6fe09a0772c61245f7f418dbed06fc4b58f2c574afcf8620e11927e1b1d1e52"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch10.py": "90d0375f1c58f751990c06719565c64802c3c9ab5df8333ed684a3e9a0cfb21b",
+    "scripts/audit_top800_after400_batch10.py": "f70da23e69801a8e82e7311c33b60da86446f0051f90e377b458f9d08dc7b03c",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/pickerrender_translation.json": "39e1a86cdad23f5946ea80c96e2ac7907660604a321b9c303b42a3e46500107f"
+  },
+  "source_audit": {
+    "rank": 691,
+    "module": "pickerrender",
+    "source_path": "crates/picker/src/render.rs",
+    "source_blob": "1fb3be207a5797f8c7bc1f0728502be068e7d3e7",
+    "production_functions": 7,
+    "production_comment_tokens": 11,
+    "passed": true
+  },
+  "module": {
+    "rank": 691,
+    "module": "pickerrender",
+    "source_path": "crates/picker/src/render.rs",
+    "source_blob": "1fb3be207a5797f8c7bc1f0728502be068e7d3e7",
+    "production_functions": 7,
+    "production_comment_tokens": 11,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "pickerrender/render_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "pickerrender/ownership_fixtures/moved_element.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch10/pickerrender/pickerrender_moved_element.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `pickerrender.Element`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "pickerrender/ownership_fixtures/positive_element_view.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "pickerrender/adapters.v": "f4732ae6955de2b63cb654da6f0109c08a616d0cab272680913bea6636be8d94",
+    "pickerrender/elements.v": "7911889cd7152e979e74a3b5f4e50a009f4bd56bc4955c416e985a467c93158c",
+    "pickerrender/ownership_fixtures/moved_element.v.txt": "8fc7301d0125e2084e6ae4f779e31ffa5d8d78e2497d0644bca02547a3c28670",
+    "pickerrender/ownership_fixtures/positive_element_view.v.txt": "406590e3d5043452c0bf58a59653294fef9617dd06ddaf36e4fb0aca861a05de",
+    "pickerrender/picker.v": "47f5c8c5fa6c47e582326b14a88e5903878c299f18c444fda874cd2d4e9f6447",
+    "pickerrender/render.v": "a5e76b41fc6718680929fc32faa5d353cd23ac3e978743de2a4b7fc6095d911c",
+    "pickerrender/render_test.v": "e746d915632b60793635c5821d83a73b5b451c4b5577a9c044f85d474a94b8c8",
+    "pickerrender/source_comments.v": "743ed3fbdb413bad5ef0caba2bc5e28c00716fe5fe78e2a4b69e2b01b5c40fb5"
+  }
+}

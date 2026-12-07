@@ -1,0 +1,9 @@
+module main
+import editordocumentcolors
+fn consume(data editordocumentcolors.LspColorData) int {return data.buffer_colors.len}
+fn main() {
+	mut data:=editordocumentcolors.LspColorData{}
+	data.set_colors(1,[])
+	assert consume(data)==1
+	println(data.buffer_colors.len) // expected: use of moved value
+}

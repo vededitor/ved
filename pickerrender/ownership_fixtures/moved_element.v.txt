@@ -1,0 +1,8 @@
+module main
+import pickerrender
+fn consume(value pickerrender.Element) { assert value.read().id == 'owned' }
+fn main() {
+	value := pickerrender.native_element('owned', pickerrender.EmptyPayload{})
+	consume(value)
+	println(value.read().id) // expected: use of moved value
+}
