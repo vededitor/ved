@@ -1,0 +1,462 @@
+{
+  "module": "dapprotoconversions",
+  "rank": 636,
+  "status": "completed",
+  "source_path": "crates/dap/src/proto_conversions.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "051f1c21cb3ec1acb4ce6341b289c951b91906b3",
+  "production_ranges": [
+    [
+      1,
+      578
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "to_proto",
+      "rust_owner": "pub trait ProtoConversion",
+      "source_line": 12,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "pub trait ProtoConversion",
+      "source_line": 13,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl<T> ProtoConversion for Vec<T>\nwhere\n    T: ProtoConversion<Output = T>,",
+      "source_line": 23,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "vec_to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl<T> ProtoConversion for Vec<T>\nwhere\n    T: ProtoConversion<Output = T>,",
+      "source_line": 27,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "vec_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::Scope",
+      "source_line": 39,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "Scope.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::Scope",
+      "source_line": 55,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "scope_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::Variable",
+      "source_line": 79,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "Variable.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::Variable",
+      "source_line": 92,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "variable_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::ScopePresentationHint",
+      "source_line": 113,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "ScopePresentationHint.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::ScopePresentationHint",
+      "source_line": 124,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "scope_presentation_hint_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::SourcePresentationHint",
+      "source_line": 139,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "SourcePresentationHint.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::SourcePresentationHint",
+      "source_line": 148,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "source_presentation_hint_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::Checksum",
+      "source_line": 162,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "Checksum.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::Checksum",
+      "source_line": 169,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "checksum_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::ChecksumAlgorithm",
+      "source_line": 181,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "ChecksumAlgorithm.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::ChecksumAlgorithm",
+      "source_line": 190,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "checksum_algorithm_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::Source",
+      "source_line": 205,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "Source.to_proto"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapprotoconversions/conversion.v",
+          "symbols": [
+            "source_to_proto",
+            "source_borrow_to_proto"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::Source",
+      "source_line": 218,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "source_from_proto"
+      ],
+      "additional_targets": [
+        {
+          "file": "dapprotoconversions/conversion.v",
+          "symbols": [
+            "source_borrow_from_proto"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::StackFrame",
+      "source_line": 239,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "StackFrame.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::StackFrame",
+      "source_line": 255,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "stack_frame_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::ModuleId",
+      "source_line": 276,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "ModuleId.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::ModuleId",
+      "source_line": 283,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "module_id_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::Module",
+      "source_line": 295,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "Module.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::Module",
+      "source_line": 312,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "module_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::SteppingGranularity",
+      "source_line": 342,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "SteppingGranularity.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::SteppingGranularity",
+      "source_line": 350,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "stepping_granularity_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::OutputEventCategory",
+      "source_line": 363,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "OutputEventCategory.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::OutputEventCategory",
+      "source_line": 373,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "output_event_category_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::OutputEvent",
+      "source_line": 388,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "OutputEvent.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::OutputEvent",
+      "source_line": 400,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "output_event_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::OutputEventGroup",
+      "source_line": 425,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "OutputEventGroup.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::OutputEventGroup",
+      "source_line": 433,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "output_event_group_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::CompletionItem",
+      "source_line": 446,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "CompletionItem.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::CompletionItem",
+      "source_line": 463,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "completion_item_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::EvaluateArgumentsContext",
+      "source_line": 484,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "EvaluateArgumentsContext.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::EvaluateArgumentsContext",
+      "source_line": 496,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "evaluate_arguments_context_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::CompletionItemType",
+      "source_line": 512,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "CompletionItemType.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::CompletionItemType",
+      "source_line": 536,
+      "file": "dapprotoconversions/enums.v",
+      "symbols": [
+        "completion_item_type_from_proto"
+      ]
+    },
+    {
+      "rust": "to_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::Thread",
+      "source_line": 565,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "Thread.to_proto"
+      ]
+    },
+    {
+      "rust": "from_proto",
+      "rust_owner": "impl ProtoConversion for dap_types::Thread",
+      "source_line": 572,
+      "file": "dapprotoconversions/conversion.v",
+      "symbols": [
+        "thread_from_proto"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 98,
+      "text": "// TODO Debugger Collab Add this",
+      "file": "dapprotoconversions/conversion.v"
+    },
+    {
+      "source_line": 103,
+      "text": "// TODO",
+      "file": "dapprotoconversions/conversion.v"
+    },
+    {
+      "source_line": 104,
+      "text": "// TODO",
+      "file": "dapprotoconversions/conversion.v"
+    },
+    {
+      "source_line": 213,
+      "text": "// TODO Debugger Collab",
+      "file": "dapprotoconversions/conversion.v"
+    },
+    {
+      "source_line": 230,
+      "text": "// TODO Debugger Collab",
+      "file": "dapprotoconversions/conversion.v"
+    },
+    {
+      "source_line": 250,
+      "text": "// TODO Debugger Collab",
+      "file": "dapprotoconversions/conversion.v"
+    },
+    {
+      "source_line": 251,
+      "text": "// TODO Debugger Collab",
+      "file": "dapprotoconversions/conversion.v"
+    },
+    {
+      "source_line": 266,
+      "text": "// TODO Debugger Collab",
+      "file": "dapprotoconversions/conversion.v"
+    },
+    {
+      "source_line": 267,
+      "text": "// TODO Debugger Collab",
+      "file": "dapprotoconversions/conversion.v"
+    },
+    {
+      "source_line": 464,
+      "text": "// todo(debugger): This might be a potential issue/bug because it defaults to a type when it's None",
+      "file": "dapprotoconversions/conversion.v"
+    }
+  ],
+  "supporting_type_sources": [
+    {
+      "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/proto/proto/debugger.proto",
+      "sha256": "d666b5c587cbaccbc17bec28fe7119cf3bd63612f4ccc077c60e42278a6031a1",
+      "git_blob": "bf29411f96a45a26265650727d1529e9351245d2"
+    },
+    {
+      "url": "https://github.com/zed-industries/dap-types/blob/1b461b310481d01e02b2603c16d7144b926339f8/dap-types/src/types.rs",
+      "sha256": "f65b74999fd1b4668e56469417eb7dbf2f48efa26f4df5cf616c6e0dc3348c2b",
+      "git_blob": "e1f86fee9990c2b78607fcafa4def242b4e6ae36"
+    }
+  ],
+  "ownership": "Records and vectors are consumed. Recursive Source conversions consume and drop the input owner, constructing an independent result through named/scoped borrows and explicit string copies to avoid the current compiler duplicate moved-child diagnostic. Generic vector payloads move in forward order. All public conversion results own their storage; internal borrows and converter callbacks are synchronous and never retained.",
+  "external_boundaries": [
+    "Local typed stand-ins for dap-types and generated protobuf records; the protobuf wire codec remains external.",
+    "Discarded serde_json::Value and VariablePresentationHint metadata is represented by an owned opaque JSON spelling; source-local conversion never inspects it."
+  ]
+}

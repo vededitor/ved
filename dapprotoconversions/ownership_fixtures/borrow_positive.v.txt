@@ -1,0 +1,13 @@
+module main
+import dapprotoconversions as dap
+fn check_name(value &dap.Thread) { assert value.name == 'kept' }
+fn main() {
+ value := dap.Thread{id: -7, name: 'kept'.to_owned()}
+ check_name(&value)
+ wire := value.to_proto()
+ assert wire.id == -7 && wire.name == 'kept'
+ result := dap.thread_from_proto(wire)
+ check_name(&result)
+ converted := dap.vec_to_proto[dap.Thread,dap.DapThread]([dap.Thread{name: 'one'.to_owned()}, dap.Thread{name: 'two'.to_owned()}], dap.thread_to_wire)
+ assert converted[0].name == 'one' && converted[1].name == 'two'
+}

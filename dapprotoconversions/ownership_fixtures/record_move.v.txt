@@ -1,0 +1,8 @@
+module main
+import dapprotoconversions as dap
+fn main() {
+ value := dap.Thread{id: 7, name: 'owned'.to_owned()}
+ wire := value.to_proto()
+ println(wire.name)
+ println(value.name) // expected: use of moved value: `value`
+}

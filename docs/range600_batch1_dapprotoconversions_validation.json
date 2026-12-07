@@ -1,0 +1,134 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce",
+    "ownership_executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_range600_batch1.py": "fb87ccfa7c45df1c4e629848f7e80cbc2968de4449703db6de3065321773942a",
+    "scripts/audit_range600_batch1.py": "166f10892613f450234fad5db6429a9931c305778d8901b9003905bb3d68cd90",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/dapprotoconversions_translation.json": "5a286b81922d0a2b482d63cc5a8cabcfeb56e27bc5b6096d0f9ddc9cf2fea1b2"
+  },
+  "source_audit": {
+    "rank": 636,
+    "module": "dapprotoconversions",
+    "source_path": "crates/dap/src/proto_conversions.rs",
+    "source_blob": "051f1c21cb3ec1acb4ce6341b289c951b91906b3",
+    "production_functions": 40,
+    "production_comment_tokens": 10,
+    "passed": true
+  },
+  "module": {
+    "rank": 636,
+    "module": "dapprotoconversions",
+    "source_path": "crates/dap/src/proto_conversions.rs",
+    "source_blob": "051f1c21cb3ec1acb4ce6341b289c951b91906b3",
+    "production_functions": 40,
+    "production_comment_tokens": 10,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "dapprotoconversions/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "dapprotoconversions/ownership_fixtures/record_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/range600_batch1/dapprotoconversions/dapprotoconversions_record_move.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `dapprotoconversions.Thread`, which does not implement `Copy`; value moved into function `dapprotoconversions.Thread.to_proto`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "dapprotoconversions/ownership_fixtures/source_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/range600_batch1/dapprotoconversions/dapprotoconversions_source_move.v:7:10: error: use of moved value: `value`; move occurs because `value` has type `dapprotoconversions.Source`, which does not implement `Copy`; value moved into function `dapprotoconversions.Source.to_proto`; consider cloning the value",
+        "passed": true
+      },
+      {
+        "fixture": "dapprotoconversions/ownership_fixtures/vector_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/range600_batch1/dapprotoconversions/dapprotoconversions_vector_move.v:7:10: error: use of moved value: `values`; move occurs because `values` has type `[]dapprotoconversions.Thread`, which does not implement `Copy`; value moved into function `dapprotoconversions.vec_to_proto`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "dapprotoconversions/ownership_fixtures/borrow_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 9
+  },
+  "fingerprints": {
+    "dapprotoconversions/behavior_test.v": "e2ece7a39d8b0d93af9bc4a0c46016ee5a55e6ad95f70fb61fbe670b098b6014",
+    "dapprotoconversions/conversion.v": "2ebbdc87e9b248a4b81b66ebe99511ceb98cd48607262b7a6d37eb767d237497",
+    "dapprotoconversions/enums.v": "d0117ee9c6f3b522ad5cef380eba1df1e281176a7202422a9792d85b08a3ff33",
+    "dapprotoconversions/ownership_fixtures/borrow_positive.v.txt": "e117fd9deab2ba842e8abb148f9163a060666e6dac24c5063228717f6f59afa6",
+    "dapprotoconversions/ownership_fixtures/record_move.v.txt": "a64253fc7f1003265861d941a7ed25892b133c5b2849101eef064d3302097fa2",
+    "dapprotoconversions/ownership_fixtures/source_move.v.txt": "7230d480989b5f9d6e6edea3ec10432ef8c564387190f5e23335335fef49a099",
+    "dapprotoconversions/ownership_fixtures/vector_move.v.txt": "756cdc588399b388896897151e309fd960d6d842afbfa4e3c8bd73b00f3abf18",
+    "dapprotoconversions/test_support.h": "093d6a56f0a13ed81d90139ed5df53a4363ccad53437d5a9337cd0d76fc91901",
+    "dapprotoconversions/types.v": "082a9c7bcc179e0288d962d42b732eedcf7dae9a9d3d1a1df5cf022f3865f08f"
+  }
+}

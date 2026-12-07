@@ -1,0 +1,8 @@
+module main
+import dapprotoconversions as dap
+fn main() {
+ value := dap.Source{name: 'root'.to_owned(), sources: [dap.Source{name: 'child'.to_owned()}]}
+ wire := value.to_proto()
+ println(wire.sources.len)
+ println(value.name) // expected: use of moved value: `value`
+}
