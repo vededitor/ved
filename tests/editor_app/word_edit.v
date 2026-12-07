@@ -70,3 +70,42 @@ fn check_word_edit_keys() ! {
 	assert editor.document().text() == '\uFEFF'
 	println('editor integration: word movement, selection, deletion, graphemes, and undo passed')
 }
+
+fn check_subword_navigation() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	accented := 'cafe\u0301'
+	prefix := accented + 'Case__βeta'
+	sample := prefix + 'Value\ntail'
+	send(mut editor, 0, 0, sample.clone())
+	control := platform.mod_control
+	modifier := control | platform.mod_alt
+	selection_modifier := modifier | platform.mod_shift
+	send(mut editor, platform.key_home, control, '')
+	send(mut editor, platform.key_right, modifier, '')
+	assert editor.document().cursor == accented.len
+	send(mut editor, platform.key_right, selection_modifier, '')
+	assert editor.document().selected_text() == 'Case'
+	send(mut editor, platform.key_right, modifier, '')
+	assert !editor.document().has_selection() && editor.document().cursor == accented.len + 4
+	send(mut editor, platform.key_right, modifier, '')
+	assert editor.document().cursor == accented.len + 6
+	send(mut editor, platform.key_right, modifier, '')
+	assert editor.document().cursor == prefix.len
+
+	open_command_palette(mut editor, 'delete to next subword end')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == prefix + '\ntail'
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == sample && editor.document().cursor == prefix.len
+	open_command_palette(mut editor, 'delete to previous subword start')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().text() == accented + 'Case__Value\ntail'
+	send(mut editor, `z`, control, '')
+	assert editor.document().text() == sample && editor.document().cursor == prefix.len
+
+	send(mut editor, platform.key_left, selection_modifier, '')
+	assert editor.document().selected_text() == 'βeta'
+	send(mut editor, platform.key_left, selection_modifier, '')
+	assert editor.document().selected_text() == '__βeta'
+	println('editor integration: subword movement, Unicode graphemes, deletion, and undo passed')
+}

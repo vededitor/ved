@@ -28,9 +28,16 @@ fn word_kind(text &string, at int) WordKind {
 	return .punctuation
 }
 
+fn is_subword_boundary(text &string, left_at int, right_at int) bool {
+	left, _ := utf8.decode_rune_at(*text, left_at)
+	right, _ := utf8.decode_rune_at(*text, right_at)
+	return (left == `_`) != (right == `_`)
+		|| (unicode.unicode_lowercase(left) && unicode.unicode_uppercase(right))
+}
+
 // Use the default translated Zed word classes on native grapheme stops.
 // Skip whitespace, then traverse one run of word or punctuation graphemes.
-fn (mut editor Editor) word_target(direction int) !int {
+fn (mut editor Editor) word_target(direction int, subword bool) !int {
 	active := editor.active_tab
 	offset := editor.tabs[active].document.cursor
 	row := editor.tabs[active].document.position(offset).row
@@ -55,32 +62,36 @@ fn (mut editor Editor) word_target(direction int) !int {
 	for index != limit {
 		next := index + direction
 		kind := word_kind(&line, int(stops[imin(index, next)]))
-		if run != .whitespace && kind != run { break }
+		if run != .whitespace {
+			if kind != run || (subword && is_subword_boundary(&line, int(stops[index - 1]), int(stops[index]))) {
+				break
+			}
+		}
 		run = kind
 		index = next
 	}
 	return start + int(stops[index])
 }
 
-fn (mut editor Editor) move_word(direction int, extend bool) ! {
+fn (mut editor Editor) move_word(direction int, extend bool, subword bool) ! {
 	active := editor.active_tab
 	target := if editor.tabs[active].document.has_selection() && !extend {
 		range := editor.tabs[active].document.selection_range()
 		if direction < 0 { range.start } else { range.end }
 	} else {
-		editor.word_target(direction)!
+		editor.word_target(direction, subword)!
 	}
 	editor.tabs[active].document.set_cursor(target, extend)
 	editor.tabs[active].preferred_x = -1
 }
 
-fn (mut editor Editor) delete_word(direction int) ! {
+fn (mut editor Editor) delete_word(direction int, subword bool) ! {
 	active := editor.active_tab
 	range := editor.tabs[active].document.selection_range()
 	mut start := range.start
 	mut end := range.end
 	if start == end {
-		target := editor.word_target(direction)!
+		target := editor.word_target(direction, subword)!
 		start = imin(target, start)
 		end = imax(target, end)
 	}

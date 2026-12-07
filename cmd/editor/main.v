@@ -36,6 +36,7 @@ fn start() ! {
 				'Ctrl+Shift+F find in the project.\n' +
 				'Ctrl+L go to line. Open a file at a position with path:line[:column].\n' +
 				'Ctrl+Up/Down moves by paragraph. Add Shift to select.\n' +
+				'Ctrl+Alt+Left/Right moves by subword. Add Shift to select.\n' +
 				'Ctrl+Shift+L changes line endings (LF or CRLF).\n' +
 				'Ctrl+Alt+Z toggles soft wrap in the current tab.\n' +
 				'Ctrl+Shift+\\ jumps to the matching bracket.\n' +

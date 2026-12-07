@@ -69,6 +69,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Move between the first non-whitespace character and column zero | Home |
 | Toggle soft wrap in the active tab | Ctrl+Alt+Z |
 | Move or extend a selection by word | Ctrl+Left/Right on Linux, Option+Left/Right on macOS. Hold Shift to extend. |
+| Move or extend a selection by subword | Ctrl+Alt+Left/Right. Hold Shift to extend. |
 | Move or extend a selection by paragraph | Ctrl+Up/Down. Hold Shift to extend. |
 | Delete by word | Ctrl+Backspace/Delete on Linux, Option+Backspace/Delete on macOS |
 | Start / end of document | Ctrl+Home / Ctrl+End |
@@ -220,6 +221,13 @@ Ctrl+Up and Ctrl+Down move to the blank line before or after the current
 paragraph. A paragraph is a run of nonblank logical lines. Blank lines can
 contain whitespace, and soft wrapping stays within the same paragraph. Repeat
 to cross another paragraph, or hold Shift to extend a selection.
+
+Subword movement stops at lowercase-to-uppercase transitions and at either
+side of a run of underscores. For example, the stops in `camelCase__tail`
+separate `camel`, `Case`, `__`, and `tail`. The Command Palette also has
+**Delete to Previous Subword Start** and **Delete to Next Subword End**.
+Each deletes an existing selection or uses the corresponding movement boundary
+as the deletion endpoint when there’s only a caret.
 
 Enter copies the leading whitespace before the cursor or selection. If the
 cursor is between matching brackets with only spaces or tabs inside, Enter
@@ -836,6 +844,12 @@ X11 shortcut checks. The integration suites covered consecutive blank lines,
 Unicode whitespace, document boundaries, soft wraps, and palette dispatch.
 The macOS suite, ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 dab15f0** at source revision `dab15f0c07ca55925335431014673d80680c4dd5`.
+
+Subword movement and selection passed live macOS AppKit and Linux arm64 X11
+shortcut checks. Tests covered Unicode grapheme boundaries, underscore runs,
+Command Palette deletion, and undo. The macOS suite, ownership checks, and
+ASan/UBSan passed with unmodified upstream **V 0.5.3 3f4b875** at source
+revision `3f4b8756954189e7130f0cfe0482d4bdc3752915`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

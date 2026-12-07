@@ -37,6 +37,12 @@ enum EditorCommand {
 	find_project
 	replace
 	go_to_line
+	move_to_previous_subword_start
+	move_to_next_subword_end
+	select_to_previous_subword_start
+	select_to_next_subword_end
+	delete_to_previous_subword_start
+	delete_to_next_subword_end
 	move_to_start_of_paragraph
 	move_to_end_of_paragraph
 	select_to_start_of_paragraph
@@ -221,6 +227,15 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			editor.begin_prompt(.go_to_line, '${cursor.row + 1}:${cursor.column + 1}')
 			return
 		}
+		.move_to_previous_subword_start, .move_to_next_subword_end, .select_to_previous_subword_start, .select_to_next_subword_end {
+			direction := if command in [.move_to_next_subword_end, .select_to_next_subword_end] { 1 } else { -1 }
+			extend := command in [.select_to_previous_subword_start, .select_to_next_subword_end]
+			editor.move_word(direction, extend, true)!
+		}
+		.delete_to_previous_subword_start, .delete_to_next_subword_end {
+			direction := if command == .delete_to_next_subword_end { 1 } else { -1 }
+			editor.delete_word(direction, true)!
+		}
 		.move_to_start_of_paragraph, .move_to_end_of_paragraph, .select_to_start_of_paragraph, .select_to_end_of_paragraph {
 			forward := command in [.move_to_end_of_paragraph, .select_to_end_of_paragraph]
 			extend := command in [.select_to_start_of_paragraph, .select_to_end_of_paragraph]
@@ -331,4 +346,9 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 	editor.tabs[editor.active_tab].preferred_x = -1
 	editor.tabs[editor.active_tab].caret_at_wrap_end = false
 	editor.changed()
+}
+
+fn subword_move_command(forward bool, extend bool) EditorCommand {
+	if forward { return if extend { .select_to_next_subword_end } else { .move_to_next_subword_end } }
+	return if extend { .select_to_previous_subword_start } else { .move_to_previous_subword_start }
 }

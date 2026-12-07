@@ -61,6 +61,10 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editor.project_key(key)
 		return
 	}
+	if control && alt && key in [editorplatform.key_left, editorplatform.key_right] {
+		editor.run_command(subword_move_command(key == editorplatform.key_right, shift))!
+		return
+	}
 	if control && !alt && key == editorplatform.key_tab {
 		editor.run_command(if shift { .previous_tab } else { .next_tab })!
 		return
@@ -75,9 +79,9 @@ fn (mut editor Editor) key_down(event &editorplatform.Event) ! {
 		editorplatform.key_right, editorplatform.key_backspace, editorplatform.key_delete] {
 		direction := if key in [editorplatform.key_left, editorplatform.key_backspace] { -1 } else { 1 }
 		if key in [editorplatform.key_backspace, editorplatform.key_delete] {
-			editor.delete_word(direction)!
+			editor.delete_word(direction, false)!
 		} else {
-			editor.move_word(direction, shift)!
+			editor.move_word(direction, shift, false)!
 		}
 		editor.changed()
 		return
