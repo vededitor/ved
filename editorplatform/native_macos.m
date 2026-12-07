@@ -128,6 +128,7 @@ static uint64_t key_code(NSEvent *event) {
         case NSF2FunctionKey: return 0xffbf;
         case NSF3FunctionKey: return 0xffc0;
         case NSF5FunctionKey: return 0xffc2;
+        case NSF10FunctionKey: return 0xffc7;
         default: return key < 0x80 ? key : 0;
     }
 }
@@ -240,7 +241,8 @@ static uint64_t key_code(NSEvent *event) {
 
 - (void)queuePointer:(NSEvent *)event kind:(int)kind {
     NSPoint point = [self convertPoint:event.locationInWindow fromView:nil];
-    [self.host queue:(zp_event){.kind = kind, .button = (int)event.buttonNumber + 1,
+    int button = event.type == NSEventTypeRightMouseDown || event.type == NSEventTypeRightMouseUp ? 3 : 1;
+    [self.host queue:(zp_event){.kind = kind, .button = button,
         .click_count = kind == ZP_MOUSE_DOWN ? (int)event.clickCount : 0,
         .modifiers = modifiers(event), .x = point.x, .y = NSHeight(self.bounds) - point.y} text:nil];
 }
@@ -251,6 +253,11 @@ static uint64_t key_code(NSEvent *event) {
 }
 - (void)mouseDragged:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_MOVE]; }
 - (void)mouseUp:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_UP]; }
+- (void)rightMouseDown:(NSEvent *)event {
+    [self.inputContext discardMarkedText];
+    [self queuePointer:event kind:ZP_MOUSE_DOWN];
+}
+- (void)rightMouseUp:(NSEvent *)event { [self queuePointer:event kind:ZP_MOUSE_UP]; }
 
 - (void)scrollWheel:(NSEvent *)event {
     // The editor consumes wheel steps. Preserve trackpad movement below one

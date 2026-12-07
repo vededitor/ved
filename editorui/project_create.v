@@ -15,12 +15,12 @@ fn (editor &Editor) project_creation_prefix() string {
 	return parent[prefix_length..] + '/'
 }
 
-fn (mut editor Editor) begin_project_create(folder bool) {
+fn (mut editor Editor) begin_project_create(folder bool, use_selection bool) {
 	if editor.project.tree.root.len == 0 {
 		editor.report('Open a project folder first.')
 		return
 	}
-	prefix := editor.project_creation_prefix()
+	prefix := if use_selection { editor.project_creation_prefix() } else { ''.to_owned() }
 	editor.begin_prompt(if folder { .new_project_folder } else { .new_project_file }, prefix)
 	editor.prompt_selected = false
 }

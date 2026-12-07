@@ -238,3 +238,54 @@ fn check_project_rename(root &string) ! {
 	assert editor.document().path == os.real_path(os.join_path(project, 'updated', 'notes.txt'))
 	println('editor integration: project renames preserve open edits, undo and redo, and closed-tab paths')
 }
+
+fn check_project_menu(root &string) ! {
+	project := os.join_path(*root, 'menu-project')
+	os.mkdir_all(os.join_path(project, 'a'))!
+	second := os.join_path(project, 'b')
+	os.mkdir(second)!
+	target := os.join_path(second, 'target.txt')
+	os.write_file(target, 'contents')!
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(680, 300)!, 680, 300)!
+	send(mut editor, 0, 0, 'unsaved')
+	editor.open_path(project.clone())!
+	enter := platform.key_enter
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 34, y: 74 })!
+	assert editor.prompt == .project_menu && editor.document().text() == 'unsaved'
+	editor.frame()!
+	project_click(mut editor, 45, 117)
+	assert editor.prompt == .new_project_folder
+	send(mut editor, 0, 0, 'child')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && os.is_dir(os.join_path(second, 'child'))
+	assert !os.exists(os.join_path(project, 'a', 'child'))
+
+	file_click := platform.Event{ kind: .mouse_down, button: 3, x: 34, y: 120 }
+	editor.handle_event(&file_click)!
+	project_click(mut editor, 330, 130)
+	assert editor.prompt == .none && editor.document().text() == 'unsaved'
+	editor.handle_event(&file_click)!
+	send(mut editor, platform.key_end, 0, '')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .rename_project_entry
+	send(mut editor, 0, 0, 'renamed.txt')
+	send(mut editor, enter, 0, '')
+	assert editor.prompt == .none && !os.exists(target)
+	assert os.read_file(os.join_path(second, 'renamed.txt'))! == 'contents'
+
+	// A click near the lower edge opens a root menu within the window.
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 34, y: 270 })!
+	editor.frame()!
+	project_click(mut editor, 45, 249)
+	assert editor.prompt == .new_project_file
+	send(mut editor, 0, 0, 'root.txt')
+	send(mut editor, enter, 0, '')
+	assert editor.document().path == os.real_path(os.join_path(project, 'root.txt'))
+	assert os.exists(editor.document().path) && !os.exists(os.join_path(second, 'root.txt'))
+	send(mut editor, `e`, platform.mod_control | platform.mod_shift, '')
+	send(mut editor, platform.key_f10, platform.mod_shift, '')
+	assert editor.prompt == .project_menu
+	editor.handle_event(&platform.Event{ kind: .focus, focused: false })!
+	assert editor.prompt == .none
+	println('editor integration: sidebar context menu targets clicked entries and the project root, supports keyboard input, and dismisses safely')
+}

@@ -53,7 +53,7 @@ fn (mut editor Editor) finish_pending() {
 
 fn (mut editor Editor) cancel_prompt() {
 	preserve_scroll := editor.prompt in [.go_to_line, .project_search, .confirm_reload, .line_ending,
-		.command_palette, .new_project_file, .new_project_folder, .rename_project_entry]
+		.command_palette, .new_project_file, .new_project_folder, .rename_project_entry, .project_menu]
 	editor.dismiss_prompt()
 	editor.pending = .none
 	editor.pending_save_path = ''
@@ -172,6 +172,10 @@ fn (mut editor Editor) prompt_key(event &editorplatform.Event, control bool, shi
 	}
 	if editor.prompt == .line_ending {
 		editor.line_ending_key(event, key)
+		return
+	}
+	if editor.prompt == .project_menu {
+		editor.project_menu_key(key)!
 		return
 	}
 	if editor.prompt == .confirm_overwrite {

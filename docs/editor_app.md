@@ -200,16 +200,21 @@ and collapse its subfolders. The tree skips Git metadata, directory symlinks,
 special files, and entries with invalid UTF-8 names. Open tabs stay available
 when you change the project root.
 
-Use **New File in Project** or **New Folder in Project** from the Command
-Palette. Enter a path relative to the project root. When the sidebar has focus,
-the prompt starts in the selected folder or the selected file's parent folder.
+Right-click a sidebar entry, or press Shift+F10 while the sidebar has focus, to
+open its context menu. On macOS, Control-click also opens the menu. The sidebar
+heading and empty space offer creation at the project root.
+
+Choose **New File** or **New Folder** from the sidebar menu, or run **New File
+in Project** or **New Folder in Project** from the Command Palette. Enter a
+path relative to the project root. The prompt starts in the selected folder
+or the selected file's parent folder when acting on a sidebar entry.
 The parent folder must already exist. New files open in a tab, and new folders
 are selected in the sidebar. Existing files and folders are protected from
 replacement. Creation paths cannot pass through directory symlinks.
 
-Select a file or folder in the sidebar and press F2 or run **Rename Project
-Entry** from the Command Palette. Enter the new name to rename it in its current
-folder. An existing entry cannot be replaced. Open tabs follow the renamed
+Choose **Rename** from the sidebar menu, press F2 on a selected entry, or run
+**Rename Project Entry** from the Command Palette. The entry stays in its
+current folder. An existing entry cannot be replaced. Open tabs follow the renamed
 paths and keep their unsaved edits and undo history. Recently closed tabs also
 follow the new paths.
 
@@ -458,6 +463,11 @@ Project file and folder renames passed document and application tests on macOS
 and Linux arm64, including the live X11 rename shortcut. The macOS AppKit suite,
 ownership checks, and ASan/UBSan passed with unmodified upstream
 **V 0.5.3 f6b4601** at source revision `f6b4601dc001e7c457757ae762630512e8d6ba59`.
+
+The project context menu passed application tests, live AppKit and Linux arm64
+X11 pointer and keyboard checks, and the X11 rename clipboard test. Ownership
+checks and ASan/UBSan passed with unmodified upstream **V 0.5.3 bfe80c4** at
+source revision `bfe80c4a08c835b3c7cc09a741cc26126705b636`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

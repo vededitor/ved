@@ -90,7 +90,7 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			return
 		}
 		.new_project_file, .new_project_folder {
-			editor.begin_project_create(command == .new_project_folder)
+			editor.begin_project_create(command == .new_project_folder, true)
 			return
 		}
 		.rename_project_entry {

@@ -12,6 +12,7 @@ import time
 
 fn C.zp_test_post_key(&char, u32, int) int
 fn C.zp_test_post_click(f64, f64, int, int) int
+fn C.zp_test_post_right_click(f64, f64) int
 fn C.zp_test_request_close() int
 
 fn pump_appkit(mut editor editorui.Editor, kind platform.EventKind) {
@@ -272,11 +273,34 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c'z', 6, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == initial && editor.document().is_dirty()
+	project := os.join_path(os.dir(*path), 'appkit-project')
+	source := os.join_path(project, 'src')
+	os.mkdir_all(source) or { panic(err) }
+	editor.open_path(project.clone()) or { panic(err) }
+	assert C.zp_test_post_right_click(32, 50) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .project_menu && editor.document().is_dirty()
+	assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .new_project_folder
+	assert C.zp_test_post_key(c'a', 0, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && os.is_dir(os.join_path(source, 'a'))
+	assert C.zp_test_post_key(c'\uf70d', 109, 2) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .project_menu
+	assert C.zp_test_post_key(c'\x1b', 53, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none
 	assert C.zp_test_request_close() != 0
 	pump_appkit(mut editor, .close)
 	assert editor.running && editor.prompt == .confirm_discard
 	assert C.zp_test_post_key(c'd', 2, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert !editor.running
-	println('editor integration: live AppKit input, edit, save, undo, and dirty close passed')
+	println('editor integration: live AppKit input, edit, save, undo, project context menu, and dirty close passed')
 }

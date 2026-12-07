@@ -139,15 +139,25 @@ fn (editor &Editor) project_row_for_path(path &string, fallback int) int {
 	return if ancestor >= 0 { ancestor } else { imax(0, imin(fallback, editor.project.tree.entries.len - 1)) }
 }
 
+fn (editor &Editor) project_contains(x f64, y f64) bool {
+	return x >= 0 && x < editor.project_width() && y >= 0 && y < editor.height - 27
+}
+
+fn (editor &Editor) project_row_at(y f64) ?int {
+	if y < tab_bar_height { return none }
+	row := int(y - tab_bar_height) / project_row_height
+	index := editor.project.scroll + row
+	if row >= editor.project_rows() || index >= editor.project.tree.entries.len { return none }
+	return index
+}
+
 fn (mut editor Editor) click_project(x f64, y f64) {
 	editor.focus_project()
 	if y < tab_bar_height {
 		if x >= editor.project_width() - project_refresh_width { editor.refresh_project() }
 		return
 	}
-	row := int(y - tab_bar_height) / project_row_height
-	index := editor.project.scroll + row
-	if row < editor.project_rows() && index < editor.project.tree.entries.len {
+	if index := editor.project_row_at(y) {
 		editor.project.selected = index
 		editor.activate_project_entry()
 	}

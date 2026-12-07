@@ -26,13 +26,13 @@ int zp_test_post_key(const char *characters, unsigned int virtual_key, int flags
     }
 }
 
-int zp_test_post_click(double x, double y, int count, int pressed) {
+static int post_pointer(double x, double y, int count, NSEventType type) {
     @autoreleasepool {
         NSWindow *window = NSApp.windows.firstObject;
         if (!window) return 0;
         NSView *view = window.contentView;
         NSPoint location = [view convertPoint:NSMakePoint(x, NSHeight(view.bounds) - y) toView:nil];
-        NSEvent *event = [NSEvent mouseEventWithType:pressed ? NSEventTypeLeftMouseDown : NSEventTypeLeftMouseUp
+        NSEvent *event = [NSEvent mouseEventWithType:type
                          location:location
                          modifierFlags:0
                          timestamp:NSProcessInfo.processInfo.systemUptime
@@ -40,10 +40,18 @@ int zp_test_post_click(double x, double y, int count, int pressed) {
                          context:nil
                          eventNumber:0
                          clickCount:count
-                         pressure:pressed ? 1 : 0];
+                         pressure:type == NSEventTypeLeftMouseUp ? 0 : 1];
         [NSApp postEvent:event atStart:NO];
         return 1;
     }
+}
+
+int zp_test_post_click(double x, double y, int count, int pressed) {
+    return post_pointer(x, y, count, pressed ? NSEventTypeLeftMouseDown : NSEventTypeLeftMouseUp);
+}
+
+int zp_test_post_right_click(double x, double y) {
+    return post_pointer(x, y, 1, NSEventTypeRightMouseDown);
 }
 
 int zp_test_request_close(void) {

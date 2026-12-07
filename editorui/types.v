@@ -13,6 +13,7 @@ pub enum PromptKind {
 	new_project_file
 	new_project_folder
 	rename_project_entry
+	project_menu
 	command_palette
 	file_picker
 	project_search
@@ -63,6 +64,7 @@ mut:
 	closed_tabs       []ClosedFileTab
 	active_tab        int
 	project           ProjectSidebar
+	project_menu      ProjectMenu
 	commands          DesktopCommandPalette
 	file_picker       FilePicker
 	project_search    ProjectTextSearch
@@ -173,6 +175,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		.focus {
 			editor.focused = event.focused
 			editor.mouse_selection = MouseSelection{}
+			if !event.focused && editor.prompt == .project_menu { editor.cancel_prompt() }
 			editor.changed()
 		}
 		.key_down { editor.key_down(event)! }
@@ -189,7 +192,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			editor.paste_valid = false
 			if !accepted { return }
 			if editor.is_picker_prompt() || editor.prompt in [.open, .save_as, .find, .go_to_line,
-				.replace_query, .replace_value, .new_project_file, .new_project_folder] {
+				.replace_query, .replace_value, .new_project_file, .new_project_folder, .rename_project_entry] {
 				editor.prompt_insert(event.text.clone())
 			} else if editor.prompt == .none && !editor.project.focused {
 				editor.tabs[active].document.break_undo_group()
@@ -206,6 +209,19 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 		.mouse_down {
 			editor.cancel_paste()
 			if event.button == 1 { editor.mouse_selection = MouseSelection{} }
+			secondary := project_secondary_click(event)
+			if editor.prompt == .project_menu {
+				if !secondary {
+					if event.button == 1 { editor.click_project_menu(event.x, event.y)! }
+					return
+				}
+				editor.cancel_prompt()
+				if !editor.project_contains(event.x, event.y) { return }
+			}
+			if editor.prompt == .none && secondary && editor.project_contains(event.x, event.y) {
+				editor.open_project_menu(event.x, event.y, editor.project_row_at(event.y))
+				return
+			}
 			if event.button == 1 && editor.prompt == .line_ending {
 				editor.click_line_ending_menu(event.x, event.y)
 				return
@@ -227,8 +243,7 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 				editor.click_project_match(event.x, event.y)
 				return
 			}
-			if editor.prompt == .none && event.button == 1 && event.x >= 0
-				&& event.x < editor.project_width() && event.y >= 0 && event.y < editor.height - 27 {
+			if editor.prompt == .none && event.button == 1 && editor.project_contains(event.x, event.y) {
 				editor.click_project(event.x, event.y)
 				return
 			}
@@ -251,13 +266,12 @@ pub fn (mut editor Editor) handle_event(event &editorplatform.Event) ! {
 			}
 		}
 		.scroll {
-			if editor.prompt == .line_ending { return }
+			if editor.prompt in [.line_ending, .project_menu] { return }
 			if editor.is_picker_prompt() {
 				editor.move_prompt_result(int(event.wheel_y * 3))
 				return
 			}
-			if editor.prompt == .none && event.x >= 0 && event.x < editor.project_width()
-				&& event.y >= 0 && event.y < editor.height - 27 {
+			if editor.prompt == .none && editor.project_contains(event.x, event.y) {
 				editor.scroll_project(int(event.wheel_y * 3))
 				return
 			}
