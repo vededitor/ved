@@ -1,0 +1,12 @@
+module main
+import popovermenu
+fn main() {
+	popover := popovermenu.new('borrowed popover').anchor(.bottom_right)
+	assert popover.id() == 'borrowed popover'
+	assert popover.resolved_attach() == .top_right
+	assert popover.resolved_offset(16).x == 5
+	assert popover.id() == 'borrowed popover'
+	handle := popovermenu.default_handle()
+	clone := handle.clone()
+	assert !handle.is_deployed() && !clone.is_deployed()
+}

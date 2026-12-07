@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c",
+    "ownership_executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch11.py": "b4e85768033d65a4d860189f59bcc9fc807c2b66ea6e44db6be40f62eaad9b91",
+    "scripts/audit_top800_after400_batch11.py": "0f8bf55d1de17beaabd4a2e917951ee7530756d749ab1295625c4930d851bdfb",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/popovermenu_translation.json": "3038d7c14354cb40ff301a096c8b8f03e535ef917fef0ee03361e2fc61c7ed32"
+  },
+  "source_audit": {
+    "rank": 632,
+    "module": "popovermenu",
+    "source_path": "crates/ui/src/components/popover_menu.rs",
+    "source_blob": "c1c078d6dba6c500400e6a515c343fe0707671c4",
+    "production_functions": 31,
+    "production_comment_tokens": 19,
+    "passed": true
+  },
+  "module": {
+    "rank": 632,
+    "module": "popovermenu",
+    "source_path": "crates/ui/src/components/popover_menu.rs",
+    "source_blob": "c1c078d6dba6c500400e6a515c343fe0707671c4",
+    "production_functions": 31,
+    "production_comment_tokens": 19,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "popovermenu/behavior_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "popovermenu/ownership_fixtures/popover_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch11/popovermenu/popovermenu_popover_move.v:7:10: error: use of moved value: `popover`; move occurs because `popover` has type `popovermenu.PopoverMenu`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "popovermenu/ownership_fixtures/ownership_positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "popovermenu/behavior_test.v": "42b8c6db2b7b076b6f1c0a1586a6e96f5bb62418b5f767110056df6174f00533",
+    "popovermenu/ownership_fixtures/ownership_positive.v.txt": "f03c26dfca29484e5edf97b3afc82b41009b949c6d83349ba7dbf8803c5a8d60",
+    "popovermenu/ownership_fixtures/popover_move.v.txt": "98c82119dc0b55f305036cd00a99786559ca624f860a181bfc49579e45177854",
+    "popovermenu/popover.v": "80e595162543a74f4499cae17e78e7f78e40c778a32328dfa99dc3b70d463972",
+    "popovermenu/source_comments.v": "d743794e32d8f2bc6260078d36fb94564bc4c7b85e6addbfc8da6178555be855"
+  }
+}
