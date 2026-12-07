@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c",
+    "ownership_executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch11.py": "b4e85768033d65a4d860189f59bcc9fc807c2b66ea6e44db6be40f62eaad9b91",
+    "scripts/audit_top800_after400_batch11.py": "0f8bf55d1de17beaabd4a2e917951ee7530756d749ab1295625c4930d851bdfb",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/simulatedcrates_translation.json": "43ede8aaf356f2b83f4fa1ecd18b48c83da3f165537f3ab9155ab55830126042"
+  },
+  "source_audit": {
+    "rank": 695,
+    "module": "simulatedcrates",
+    "source_path": "tooling/crates_io_client/src/simulated_crates_io_client.rs",
+    "source_blob": "df26d397a8a774e415da2c2bc286a9a3ea85c294",
+    "production_functions": 31,
+    "production_comment_tokens": 12,
+    "passed": true
+  },
+  "module": {
+    "rank": 695,
+    "module": "simulatedcrates",
+    "source_path": "tooling/crates_io_client/src/simulated_crates_io_client.rs",
+    "source_blob": "df26d397a8a774e415da2c2bc286a9a3ea85c294",
+    "production_functions": 31,
+    "production_comment_tokens": 12,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "simulatedcrates/behavior_test.v",
+        "behavior_groups": 8,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "simulatedcrates/ownership_fixtures/moved_client.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch11/simulatedcrates/simulatedcrates_moved_client.v:7:10: error: use of moved value: `client`; move occurs because `client` has type `simulatedcrates.SimulatedCratesIoClient`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "simulatedcrates/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 8
+  },
+  "fingerprints": {
+    "simulatedcrates/behavior_test.v": "85bccbc9b95c600093c043e9c14c39d50eabde1162acd0d5b0d904b4e5c62dc1",
+    "simulatedcrates/ownership_fixtures/moved_client.v.txt": "8e9160e82917fc4ded4cdffee18479621424bdfadffff7935c2e2ee75b70ed15",
+    "simulatedcrates/ownership_fixtures/positive.v.txt": "e93951b20b6f382a422401aefe4eff777a33d1784e7eed21c59cf1e133431184",
+    "simulatedcrates/registry.v": "bc38fe1952ce6b475e15b9a627157002e6f7ad573a9aec987b8e874a828cc04e",
+    "simulatedcrates/source_comments.v": "720551ad0d1a425dcec920e764139c1a55211dbd0e09479a1a5eeb0c76604c7c"
+  }
+}

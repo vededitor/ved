@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c",
+    "ownership_executable_sha256": "6d914cde777d1276c20058803aebf81badb8143c2c73c8679fce1ece102e837c"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch11.py": "b4e85768033d65a4d860189f59bcc9fc807c2b66ea6e44db6be40f62eaad9b91",
+    "scripts/audit_top800_after400_batch11.py": "0f8bf55d1de17beaabd4a2e917951ee7530756d749ab1295625c4930d851bdfb",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/zedreliability_translation.json": "16be40f9ace69bdfeca92b4e31cd95a39d1c6059e6025eadc1c943b2c3652c5b"
+  },
+  "source_audit": {
+    "rank": 656,
+    "module": "zedreliability",
+    "source_path": "crates/zed/src/reliability.rs",
+    "source_blob": "17b697956a042e83998f2d1810ce9075b0f7aaac",
+    "production_functions": 8,
+    "production_comment_tokens": 14,
+    "passed": true
+  },
+  "module": {
+    "rank": 656,
+    "module": "zedreliability",
+    "source_path": "crates/zed/src/reliability.rs",
+    "source_blob": "17b697956a042e83998f2d1810ce9075b0f7aaac",
+    "production_functions": 8,
+    "production_comment_tokens": 14,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "zedreliability/reliability_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "zedreliability/ownership_fixtures/form_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch11/zedreliability/zedreliability_form_move.v:7:7: error: use of moved value: `form`; move occurs because `form` has type `zedreliability.Form`, which does not implement `Copy`; value moved into function `zedreliability.Form.text_if_some`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "zedreliability/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "zedreliability/missing_host.v": "7394bfeace4d1d49b08669e9255ebb735422953c499fccb00726cfadd61bbc16",
+    "zedreliability/ownership_fixtures/form_move.v.txt": "6a7160517d97e756b28d22b365b3c39a72e505e77defbf62e7add6dcd0bd6d1d",
+    "zedreliability/ownership_fixtures/positive.v.txt": "057f65797ed489b33fc5d318b71816f06582068c98d182e3b54f6ff0ba3131d6",
+    "zedreliability/reliability.v": "d09c3f47f4aeda40f01c5ed301c7049f17584f1b888a5d3ca840048b5207e068",
+    "zedreliability/reliability_test.v": "193ce6cd515a1ebcc38c164a92d126b854d81602948b14264da18efb28517d2e",
+    "zedreliability/source_comments.v": "8e7cfbd5d0eafa25565c1b316c106dec1b49095c8585b6e264e6e92d0a3df5b0"
+  }
+}

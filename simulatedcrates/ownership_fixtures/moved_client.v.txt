@@ -1,0 +1,8 @@
+module main
+import simulatedcrates
+fn consume(client simulatedcrates.SimulatedCratesIoClient) { assert client.token_user() == 1 }
+fn main() {
+	client := simulatedcrates.new_client()
+	consume(client)
+	println(client.token_user()) // expected: use of moved value
+}

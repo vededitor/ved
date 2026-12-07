@@ -1,0 +1,153 @@
+{
+  "rank": 656,
+  "module": "zedreliability",
+  "source_path": "crates/zed/src/reliability.rs",
+  "source_bytes": 19537,
+  "source_lines": 543,
+  "source_blob": "17b697956a042e83998f2d1810ce9075b0f7aaac",
+  "production_lines": 543,
+  "status": "translated",
+  "translation_map": "docs/zedreliability_translation.json",
+  "existing_primary_map": false,
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_ranges": [
+    [
+      1,
+      543
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 32,
+      "file": "zedreliability/reliability.v",
+      "symbols": [
+        "init"
+      ]
+    },
+    {
+      "rust": "start_memory_usage_logging",
+      "rust_owner": "free",
+      "source_line": 103,
+      "file": "zedreliability/reliability.v",
+      "symbols": [
+        "start_memory_usage_logging"
+      ]
+    },
+    {
+      "rust": "log_worktree_diagnostics",
+      "rust_owner": "free",
+      "source_line": 170,
+      "file": "zedreliability/reliability.v",
+      "symbols": [
+        "log_worktree_diagnostics"
+      ]
+    },
+    {
+      "rust": "upload_previous_minidumps",
+      "rust_owner": "free",
+      "source_line": 259,
+      "file": "zedreliability/reliability.v",
+      "symbols": [
+        "upload_previous_minidumps"
+      ]
+    },
+    {
+      "rust": "upload_minidump",
+      "rust_owner": "free",
+      "source_line": 300,
+      "file": "zedreliability/reliability.v",
+      "symbols": [
+        "upload_minidump"
+      ]
+    },
+    {
+      "rust": "upload_build_timings",
+      "rust_owner": "free",
+      "source_line": 459,
+      "file": "zedreliability/reliability.v",
+      "symbols": [
+        "upload_build_timings"
+      ]
+    },
+    {
+      "rust": "text_if_some",
+      "rust_owner": "free",
+      "source_line": 525,
+      "file": "zedreliability/reliability.v",
+      "symbols": [
+        "text_if_some"
+      ]
+    },
+    {
+      "rust": "text_if_some",
+      "rust_owner": "free",
+      "source_line": 533,
+      "file": "zedreliability/reliability.v",
+      "symbols": [
+        "text_if_some"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 103,
+      "text": "/// Periodically logs this process' memory usage, so that gradual memory growth can be"
+    },
+    {
+      "source_line": 104,
+      "text": "///"
+    },
+    {
+      "source_line": 105,
+      "text": "/// Logs on a fixed heartbeat, and additionally whenever resident memory changed"
+    },
+    {
+      "source_line": 106,
+      "text": "/// significantly since the last logged value, so that bursts of growth are timestamped"
+    },
+    {
+      "source_line": 107,
+      "text": "/// against the surrounding log entries."
+    },
+    {
+      "source_line": 336,
+      "text": "// Sentry tag values are limited to 200 characters on a single line, so"
+    },
+    {
+      "source_line": 337,
+      "text": "// put a searchable prefix in the tag (which grouping rules also match"
+    },
+    {
+      "source_line": 338,
+      "text": "// on) and the full message in a context."
+    },
+    {
+      "source_line": 422,
+      "text": "// TODO: feature-flag-context, and more of device-context like screen resolution, available ram, device model, etc"
+    },
+    {
+      "source_line": 459,
+      "text": "// NOTE: this is a bit of a hack. We want to be able to have internal"
+    },
+    {
+      "source_line": 460,
+      "text": "// metrics around build times, but we don't have an easy way to authenticate"
+    },
+    {
+      "source_line": 461,
+      "text": "// users - except - we know internal users use Zed."
+    },
+    {
+      "source_line": 462,
+      "text": "// So, we have it upload the timings on their behalf, it'd be better to do"
+    },
+    {
+      "source_line": 463,
+      "text": "// this more directly in ./script/cargo-timing-info.js."
+    }
+  ],
+  "ownership": "Owning aggregates move, immutable receivers borrow, mutable receivers retain exclusive mutation, explicit clones preserve Rust clones. See adapters for native shared ownership boundaries.",
+  "adapters": "docs/zedreliability_adapters.md"
+}

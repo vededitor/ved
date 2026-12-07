@@ -1,0 +1,7 @@
+# Reliability adapters
+
+All source-local job registration and callback gating, memory thresholds/heartbeat, workspace/project/store diagnostics, local/remote dump iteration, metadata/form construction, installation-ID fallback, GPU contexts, multipart requests, status handling, and build-timing telemetry/deletion are translated. `Form.text_if_some` consumes and returns its owner like the Rust extension method.
+
+`Host` is the typed boundary for hang detection, filesystem, HTTP, process/system readings, logs, telemetry and the remote protocol. `MissingHost` fails explicitly until a native host is installed. The module sends no network traffic itself. Executor suspension is represented by owned `Job` records and `run_next_job`; memory timer turns are driven by `poll_memory(now_ms)`, and foreground diagnostics by `drain_diagnostics`. Native scheduling must invoke those methods on their appropriate executors. Queued jobs retain real `sync.arc.Arc[Client]` owners. The registry keeps actual `Weak[Project]` references and discards expired projects; workspace and store snapshots carry shared owners.
+
+`Runtime` uses exclusive V mutation for scheduler/registry state in place of Rust's Rc<RefCell> callbacks. The host supplies fresh process/workspace/store snapshots as its entities change. Build dates are parsed and normalized to UTC RFC3339, preserving available fractional precision. The wire-level Sentry `platform` tag remains `rust`, matching the Rust crash metadata source; changing it requires a deliberate protocol decision outside this translation.

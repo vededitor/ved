@@ -1,0 +1,11 @@
+module main
+import simulatedcrates
+fn main() {
+	client := simulatedcrates.new_client()
+	copy := client.clone()
+	name := 'persistent'.to_owned()
+	_ = client.test_crate(&name, client.token_user())
+	details := copy.get_crate(&name) or { panic(err) }
+	assert details.krate.name == name
+	assert client.token_user() == 1
+}

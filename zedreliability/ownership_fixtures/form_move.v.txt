@@ -1,0 +1,8 @@
+module main
+import zedreliability
+fn main() {
+ form := zedreliability.Form{boundary: 'test'.to_owned()}
+ next := form.text_if_some('name'.to_owned(), 'value'.to_owned())
+ assert next.serialize().len > 0
+ _ := form.serialize() // expected: use of moved value: `form`
+}
