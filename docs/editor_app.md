@@ -328,6 +328,10 @@ editing, navigation or changing document/prompt cancels its destination. The
 response is drained before another request can start, so delayed text cannot
 silently arrive in a different document or field.
 
+When the editor has no selection, **Copy** and **Cut** use the current line.
+Clipboard text includes the line break when present. Cut removes the line
+after the clipboard write succeeds, and Undo brings it back.
+
 ## File behavior
 
 Opening and reloading validate UTF-8 and reject NUL-containing binary input.
@@ -642,6 +646,11 @@ checks covered wrapped and blank lines, extending forward and backward, and
 preserving undo history. Ownership and ASan/UBSan checks passed with
 unmodified upstream **V 0.5.3 8c3ca26** at source revision
 `8c3ca2693c4ec803e8c5e89494f81c56a9ed32be`.
+
+Line copy and cut passed live Linux arm64 X11 clipboard checks for terminated
+and unterminated lines and for undo. The macOS suite, ownership checks, and
+ASan/UBSan checks passed with unmodified upstream **V 0.5.3 8c92520** at source
+revision `8c92520b618a98f9d74f7020c78bace327242fa6`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

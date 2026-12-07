@@ -239,14 +239,28 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			return
 		}
 		.copy, .cut {
-			text := editor.tabs[active].document.selected_text()
+			has_selection := editor.tabs[active].document.has_selection()
+			text := if has_selection {
+				editor.tabs[active].document.selected_text()
+			} else if editor.project.focused {
+				''.to_owned()
+			} else {
+				document := &editor.tabs[active].document
+				row := document.position(document.cursor).row
+				document.text_range(document.line_start(row), document.line_start(row + 1))
+			}
+			defer { drop_owned(text) }
 			if text.len > 0 {
 				editor.window.set_clipboard(&text) or {
 					editor.report(err.msg())
 					return
 				}
 				if command == .cut {
-					editor.tabs[active].document.insert(''.to_owned()) or { editor.report(err.msg()) }
+					if has_selection {
+						editor.tabs[active].document.insert(''.to_owned()) or { editor.report(err.msg()) }
+					} else {
+						editor.tabs[active].document.delete_lines() or { editor.report(err.msg()) }
+					}
 				}
 			}
 		}

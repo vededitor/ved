@@ -67,3 +67,17 @@ fn check_select_line() ! {
 	assert editor.document().text() == ''
 	println('editor integration: Select Line expands across wrapped and blank lines in both directions and preserves undo')
 }
+
+fn check_cut_line_without_clipboard() ! {
+	mut editor := editorui.new_editor(editorapp.new_untitled(), platform.headless(480, 320)!, 480, 320)!
+	control := platform.mod_control
+	text := 'first\nsecond'
+	send(mut editor, 0, 0, text.clone())
+	send(mut editor, platform.key_home, control, '')
+	revision := editor.document().revision()
+	send(mut editor, `x`, control, '')
+	assert editor.status.contains('OS clipboard')
+	assert editor.document().text() == text && editor.document().revision() == revision
+	assert editor.document().cursor == 0 && !editor.document().has_selection()
+	println('editor integration: a failed clipboard write preserves the line and caret')
+}

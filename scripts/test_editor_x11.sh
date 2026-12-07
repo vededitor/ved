@@ -427,6 +427,19 @@ xdotool key --clearmodifiers ctrl+Home ctrl+i ctrl+c
 wait_for_clipboard 'alpha beta'
 xdotool key --clearmodifiers ctrl+i ctrl+c
 wait_for_clipboard $'alpha beta\nsecond'
+xdotool key --clearmodifiers ctrl+Home ctrl+c
+wait_for_clipboard 'alpha beta'
+timeout 1s xclip -selection clipboard -out | cmp - <(printf 'alpha beta\n')
+xdotool key --clearmodifiers ctrl+x ctrl+a ctrl+c
+wait_for_clipboard second
+xdotool key --clearmodifiers ctrl+z ctrl+End ctrl+x
+wait_for_clipboard second
+timeout 1s xclip -selection clipboard -out | cmp - <(printf '%s' 'second')
+xdotool key --clearmodifiers ctrl+a ctrl+c
+wait_for_clipboard 'alpha beta'
+timeout 1s xclip -selection clipboard -out | cmp - <(printf '%s' 'alpha beta')
+xdotool key --clearmodifiers ctrl+z ctrl+a ctrl+c
+wait_for_clipboard $'alpha beta\nsecond'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
