@@ -12,8 +12,9 @@ enum MouseSelectionMode {
 }
 
 struct MouseSelection implements Copy {
-	mode   MouseSelectionMode
-	origin editorapp.SelectionRange
+	mode        MouseSelectionMode
+	origin      editorapp.SelectionRange
+	from_gutter bool
 }
 
 struct MouseHit implements Copy {
@@ -24,12 +25,14 @@ struct MouseHit implements Copy {
 fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
 	active := editor.active_tab
 	extend := event.modifiers & editorplatform.mod_shift != 0
-	mode := if extend || event.click_count < 2 {
-		MouseSelectionMode.character
-	} else if event.click_count == 2 {
+	gutter_x := editor.project_width()
+	from_gutter := !extend && event.x >= gutter_x && event.x < gutter_x + editor_gutter_width
+	mode := if from_gutter || (!extend && event.click_count >= 3) {
+		MouseSelectionMode.line
+	} else if !extend && event.click_count == 2 {
 		MouseSelectionMode.word
 	} else {
-		MouseSelectionMode.line
+		MouseSelectionMode.character
 	}
 	hit := editor.mouse_hit(event.x, event.y, mode)!
 	range := hit.range
@@ -38,10 +41,12 @@ fn (mut editor Editor) begin_mouse_selection(event &editorplatform.Event) ! {
 	} else {
 		editor.tabs[active].document.select_range(range.start, range.end)
 	}
-	editor.mouse_selection = MouseSelection{ mode: mode, origin: range }
+	editor.mouse_selection = MouseSelection{ mode: mode, origin: range, from_gutter: from_gutter }
 	editor.tabs[active].preferred_x = -1
 	editor.tabs[active].caret_at_wrap_end = hit.at_wrap_end
 	editor.changed()
+	// Selecting a wrapped line can put the caret below the visible rows.
+	if from_gutter { editor.follow_cursor = false }
 }
 
 fn (mut editor Editor) update_mouse_selection(event &editorplatform.Event) ! {
@@ -61,6 +66,7 @@ fn (mut editor Editor) update_mouse_selection(event &editorplatform.Event) ! {
 	}
 	editor.tabs[active].caret_at_wrap_end = hit.at_wrap_end
 	editor.changed()
+	if gesture.from_gutter { editor.follow_cursor = false }
 }
 
 fn (mut editor Editor) mouse_hit(x f64, y f64, mode MouseSelectionMode) !MouseHit {
@@ -73,7 +79,7 @@ fn (mut editor Editor) mouse_hit(x f64, y f64, mode MouseSelectionMode) !MouseHi
 	}
 	text := editor.display_text(line)
 	defer { drop_owned(text) }
-	local_x := fmax(0, x - editor.project_width() - 64 + editor.tabs[active].scroll_x)
+	local_x := fmax(0, x - editor.project_width() - editor_gutter_width + editor.tabs[active].scroll_x)
 	mut index := editor.window.hit_test(&text, editor.font_size, local_x)!
 	if mode == .word {
 		// A click on the trailing half of a grapheme can resolve to the next

@@ -57,6 +57,18 @@ fn check_mouse_selection() ! {
 	anchor := editor.document().cursor
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 1, modifiers: platform.mod_shift, x: word_x, y: 52 })!
 	assert editor.document().anchor == anchor && editor.document().selected_text().ends_with(word)
+
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 1, x: 40, y: 52 + line_height })!
+	assert editor.document().selected_text() == 'second line\n'
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 100, y: 52 })!
+	assert editor.document().selected_text() == line + '\nsecond line\n' && editor.document().cursor == 0
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 100, y: 52 + line_height * 3 })!
+	assert editor.document().selected_text() == 'second line\n\nlast'
+	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 100, y: 52 })!
+	assert editor.document().selected_text() == 'second line\n\nlast'
+	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 1, click_count: 1, x: 40, y: 52 + line_height * 2 })!
+	assert editor.document().selected_text() == '\n'
 	assert editor.document().text() == text
-	println('editor integration: mouse word and line selection, drag direction, and Unicode graphemes passed')
+	println('editor integration: mouse word and line selection, gutter dragging, and Unicode graphemes passed')
 }

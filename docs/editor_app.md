@@ -77,6 +77,7 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Join the current line with the next line, or join selected lines | Ctrl+J |
 | Toggle line comments | Ctrl+/ |
 | Mouse selection | Click, drag, Shift+click, double-click for a word, or triple-click for a line |
+| Select whole lines | Click or drag in the line-number gutter |
 | Scroll | Wheel or horizontal wheel |
 | Increase / decrease / reset editor font size | Ctrl+plus / Ctrl+minus / Ctrl+0 |
 | Quit | Ctrl+Q or the window close button |
@@ -161,6 +162,8 @@ symbols. Line breaks form their own stops. Each word deletion is undoable.
 Vertical movement and mouse hit testing use the same shaped text geometry as
 drawing. Double-click and drag selects whole words, punctuation runs, or
 whitespace runs. Triple-click and drag selects whole lines and their line breaks.
+Click or drag in the gutter to select whole lines, including their line breaks.
+Clicking beside a wrapped row selects the full document line.
 
 Soft wrap fits long lines to the viewport without editing the file. Up, Down,
 Page Up/Down, Home, and End use the displayed rows. The gutter and Go to Line
@@ -623,6 +626,12 @@ Integration checks covered restoring the default wrapped layout and preserving
 selection and undo history. Ownership and ASan/UBSan checks passed with
 unmodified upstream **V 0.5.3 279f2a2** at source revision
 `279f2a28309880d87f4c5ee79d2a61b623ed212c`.
+
+Gutter selection passed the macOS AppKit and Linux arm64 X11 suites.
+Integration checks covered dragging in both directions, blank lines, an
+unterminated final line, and selection across wrapped rows. Ownership and
+ASan/UBSan checks passed with unmodified upstream **V 0.5.3 eaebe0a** at source
+revision `eaebe0a515fd10be08881635ecee4006bb768ca5`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

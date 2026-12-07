@@ -156,6 +156,18 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_click(81, 54, 3, 0) != 0
 	pump_appkit(mut editor, .mouse_up)
 
+	line_probe := 'Mg'
+	line_metrics := editor.window.measure_text(&line_probe, 16) or { panic(err) }
+	gutter_y := 58 + line_metrics.height
+	assert C.zp_test_post_click(36, gutter_y, 2, 1) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.document().selected_text() == 'Second line\n'
+	assert C.zp_test_post_drag(100, 54) != 0
+	pump_appkit(mut editor, .mouse_move)
+	assert editor.document().selected_text() == initial && editor.document().cursor == 0
+	assert C.zp_test_post_click(100, 54, 2, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+
 	assert C.zp_test_post_key(c'n', 45, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == ''

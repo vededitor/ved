@@ -23,7 +23,7 @@ fn (line DisplayLine) precedes(other DisplayLine) bool {
 }
 
 fn (editor &Editor) text_view_width() f64 {
-	return fmax(1, f64(editor.width - editor.project_width() - 72))
+	return fmax(1, f64(editor.width - editor.project_width() - editor_gutter_width - 8))
 }
 
 fn (mut editor Editor) display_line(row int, column int) !DisplayLine {

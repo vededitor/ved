@@ -5,6 +5,8 @@ module editorui
 import editorapp
 import editorplatform
 
+const editor_gutter_width = 64
+
 const background = editorplatform.Color{ r: 0.075, g: 0.085, b: 0.11 }
 const panel = editorplatform.Color{ r: 0.115, g: 0.13, b: 0.165 }
 const foreground = editorplatform.Color{ r: 0.88, g: 0.9, b: 0.94 }
@@ -25,7 +27,7 @@ pub fn (mut editor Editor) frame() ! {
 	editor.draw_tabs()!
 	editor.draw_project()!
 	left := editor.project_width()
-	viewport := editorplatform.Rect{ x: left + 64, y: 48, width: editor.text_view_width(), height: fmax(1, f64(editor.height) - 82) }
+	viewport := editorplatform.Rect{ x: left + editor_gutter_width, y: 48, width: editor.text_view_width(), height: fmax(1, f64(editor.height) - 82) }
 	lines := editor.visible_display_lines()!
 	defer { drop_owned(lines) }
 	editor.window.push_clip(viewport)!
@@ -149,7 +151,7 @@ fn (mut editor Editor) draw_range(text &string, start int, end int, y f64, color
 		b - a
 	}))
 	editor.window.fill_rect(editorplatform.Rect{
-		x:      editor.project_width() + 64 + fmin(a, b) - editor.tabs[editor.active_tab].scroll_x
+		x:      editor.project_width() + editor_gutter_width + fmin(a, b) - editor.tabs[editor.active_tab].scroll_x
 		y:      y
 		width:  width
 		height: editor.line_height

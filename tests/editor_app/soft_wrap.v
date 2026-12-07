@@ -44,7 +44,10 @@ fn check_soft_wrap(root &string) ! {
 	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 122, y: second_y, button: 1, click_count: 2 })!
 	assert editor.document().selected_text() == word
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
-	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 65, y: second_y, button: 1, click_count: 3 })!
+	editor.handle_event(&platform.Event{ kind: .mouse_down, x: 40, y: second_y, button: 1, click_count: 1 })!
+	assert editor.document().selected_text() == line + '\n'
+	editor.frame()!
+	editor.handle_event(&platform.Event{ kind: .mouse_move, x: 100, y: second_y + line_height })!
 	assert editor.document().selected_text() == line + '\n'
 	editor.handle_event(&platform.Event{ kind: .mouse_up, button: 1 })!
 	send(mut editor, platform.key_home, platform.mod_control, '')

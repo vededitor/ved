@@ -417,6 +417,12 @@ xdotool key --clearmodifiers ctrl+0
 xdotool mousemove --window "$window_id" 386 60 click --repeat 2 --delay 70 1
 xdotool key --clearmodifiers ctrl+c
 wait_for_clipboard beta
+xdotool key --clearmodifiers ctrl+End Return
+xdotool type --clearmodifiers --delay 15 'second'
+xdotool mousemove --window "$window_id" 272 60 mousedown 1
+xdotool mousemove --window "$window_id" 272 82 mouseup 1
+xdotool key --clearmodifiers ctrl+c
+wait_for_clipboard $'alpha beta\nsecond'
 xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
