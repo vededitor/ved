@@ -1,0 +1,17 @@
+module main
+
+import writefileeval
+
+fn consume(input writefileeval.EvalInput) int {
+	return input.conversation.len
+}
+
+fn main() {
+	input := writefileeval.new_input([writefileeval.message(.user, [writefileeval.text('write'.to_owned())])], 'root/a'.to_owned(), none, 'done'.to_owned())
+	assert consume(input.clone()) == 1
+	assert input.expected_output_content == 'done'
+	path := writefileeval.input_absolute_path(&input.input_file_path)
+	assert path == '/root/a'
+	output := writefileeval.WriteEvalOutput{tool_input: writefileeval.WriteFileInput{path: input.input_file_path.clone(), content: 'done'.to_owned()}, text_after: 'done'.to_owned()}
+	assert output.str().contains('Text After:\ndone\n')
+}
