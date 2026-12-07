@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "module": "editorrenderbench",
+  "compiler_revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+  "compiler_executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe",
+  "compiler_unmodified": true,
+  "execution_model": "fresh_execution",
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused",
+    "-keepc",
+    "-d",
+    "track_heap"
+  ],
+  "source_fingerprints": {
+    "editorrenderbench/behavior_test.v": "ebe7d4b583a23e54eff42607c43c86a2847e07b962e361f21485d71a186168fc",
+    "editorrenderbench/benchmarks.v": "ef80fd3e66fc7e9a6176648c503b8ae684235b8dced998a8c8c410d05111971d",
+    "editorrenderbench/cleanup_test.v": "de4c7fae6e9e4a3a09c0e349772e8562db273e291d8e249434b95e962a52c2c7",
+    "editorrenderbench/content.v": "17bb23d1fbbdbe0562e9e5c45e102cc52ec8e9e0839f7e627b11e14851396959",
+    "editorrenderbench/ownership.v": "2d3640f1a19b2a6f55c2721e1b0734ba6abc41cb453582b87b4f59d112ce3b57",
+    "editorrenderbench/ownership_checks/heap_checks.h": "473581e5f77176d23e2bbc84c6ed9c1ace6759c60dc9c483cc62bb1e02f8774e",
+    "editorrenderbench/ownership_fixtures/file_move.v.txt": "de6c70891bdd72c205fc8fcc0e7fc8a221e8c258e2269871407ddebbae51ab12",
+    "editorrenderbench/ownership_fixtures/native_boundary.v.txt": "04738f97400550964f7c8e5d44cb8dfb9ea5b354b8f3d1c12c4781dfecf6c6ef",
+    "editorrenderbench/ownership_fixtures/path_escape.v.txt": "251ee8f63bfcab90e4aba4a345b2e208331feb0366040d7e1429f88680af94e5",
+    "editorrenderbench/ownership_fixtures/path_positive.v.txt": "e276acacd86453e4a040a3bfda36f3a000453939c799bac03eff482f069e2cac",
+    "editorrenderbench/types.v": "7f334539dbad1b2d2a33a727e041fc2e768b8b33eefa9e1fbde7e99e42e4a182",
+    "docs/editorrenderbench_translation.json": "be88f1be87d9e9b8c4d5ff46edd8deff8bfa62b2ab58852bef136a1db163fc51",
+    "docs/editorrenderbench.md": "66e09a7d7effc772ba6366a1dcfafd34796f888c15df6fd5715b70cfada22f38"
+  },
+  "tests": [
+    {
+      "label": "normal_compile",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/toolchain/v/v3_ownership",
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused",
+        "-keepc",
+        "-d",
+        "track_heap",
+        "-o",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/editorrenderbench/normal",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/editorrenderbench/cleanup_test.v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "normal_run",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/editorrenderbench/normal"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "sanitized_compile",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/toolchain/v/v3_ownership",
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused",
+        "-keepc",
+        "-d",
+        "track_heap",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/editorrenderbench/sanitized",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/editorrenderbench/cleanup_test.v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "sanitized_run",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/editorrenderbench/sanitized"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "validation_script_sha256": "bc5fd2e6908bf0c5c39b5b30a7589490a4e1a965ed35146338e4d52e810d0647",
+  "heap_release_checks": "every measured scope performed allocations and returned to zero live tracked allocations",
+  "sanitizers": "ASan/UBSan passed; LSAN disabled, explicit per-scope release tracking enabled",
+  "elapsed_seconds": 21.494
+}

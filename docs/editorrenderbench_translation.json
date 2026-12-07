@@ -197,7 +197,8 @@
   "ownership": [
     "BenchFile shares its immutable relative path with sync.arc; path and file_name expose named lifetime borrows.",
     "Native owns an Arc with a native release adapter. Iteration and Renderer own their callback captures; native creation consumes buffer/text inputs.",
-    "Borrow-only host arguments stay valid only during the call unless the adapter explicitly clones their native owners."
+    "Borrow-only host arguments stay valid only during the call unless the adapter explicitly clones their native owners.",
+    "OwnedLines consumes the generated line array and explicitly frees its strings and buffer after joining. Focused -d track_heap checks verify release of allocated Unicode, empty, and single-line inputs and their joined outputs."
   ],
   "external_boundaries": [
     "Host declares missing GPUI, editor, buffer, settings, language, random generator, and benchmarking harness methods. Source-local orchestration, generated content, callback bodies, toggles, assertions, options, and registration metadata remain implemented here.",

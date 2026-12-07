@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "module": "maplookuplint",
+  "compiler_revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+  "compiler_executable_sha256": "c680d20c86b198b3fc2129b5fe3d94d3a1423c217e363db09878e853928deffe",
+  "compiler_unmodified": true,
+  "execution_model": "fresh_execution",
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused",
+    "-keepc",
+    "-d",
+    "track_heap"
+  ],
+  "source_fingerprints": {
+    "maplookuplint/behavior_test.v": "624aa3aac91d524d3d123355554eb41599244a6b169331805c1fdc3dcfd14825",
+    "maplookuplint/cleanup_test.v": "d1c28e859982c1bd56d4546844d51eb94fb202e86f24f5576b492e473f50c389",
+    "maplookuplint/fixtures.v": "a8124bd11d3cbb318b3f85c16903a71dd62004d24171bf2a21d95d6f8888be3b",
+    "maplookuplint/ownership.v": "d094b5c114ee484b39f589ff44cba05dcf4d3c3264cdb71d9236fb4900e7a0aa",
+    "maplookuplint/ownership_checks/heap_checks.h": "473581e5f77176d23e2bbc84c6ed9c1ace6759c60dc9c483cc62bb1e02f8774e",
+    "maplookuplint/ownership_fixtures/borrow_positive.v.txt": "472e8ca1d1b7eda19ec9499b325c4898e67841ed4d766d981d5bdf676643645e",
+    "maplookuplint/ownership_fixtures/encoded_key_move.v.txt": "d1fb21c72e0096fb51e7d4bda1e3ecf1e620ca969fd192487b561ab4562b27e7",
+    "maplookuplint/ownership_fixtures/raw_string_move.v.txt": "791845dfde7565bf95c9f0760c86d0a27b748c47304fea2d061f05c09372c1a7",
+    "maplookuplint/ownership_fixtures/scalar_key_move.v.txt": "44acdb8d3fc33de4305e0c90ca0e89e3fe28816d89b958776ee3a5661046620c",
+    "maplookuplint/ownership_fixtures/string_move.v.txt": "93b629babb9e966ae6c927e3bb195970a70e4caeabba23dba6f22f23cb70a61b",
+    "maplookuplint/source_comments.v": "587579fefb9b0d204e5a2f201bcc95047f0498cea78e025813b928c0007b66b1",
+    "docs/maplookuplint_translation.json": "4fd15e0f12683071298a9f5bd783a5497c5a3e249b2af43806e75fdc48c90680",
+    "docs/maplookuplint.md": "654c43bc4f1e3425aadee3802516333f42c487be6733bca818b2b3d31943efc9"
+  },
+  "tests": [
+    {
+      "label": "normal_compile",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/toolchain/v/v3_ownership",
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused",
+        "-keepc",
+        "-d",
+        "track_heap",
+        "-o",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/maplookuplint/normal",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/maplookuplint/cleanup_test.v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "normal_run",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/maplookuplint/normal"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "sanitized_compile",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/toolchain/v/v3_ownership",
+        "-ownership",
+        "-nocache",
+        "-b",
+        "c",
+        "-cc",
+        "gcc",
+        "-gc",
+        "none",
+        "-no-parallel",
+        "-W",
+        "-no-skip-unused",
+        "-keepc",
+        "-d",
+        "track_heap",
+        "-cflags",
+        "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-ldflags",
+        "-fsanitize=address,undefined",
+        "-o",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/maplookuplint/sanitized",
+        "/workspace/scratch/3f9fadb88f2d/zed-v/maplookuplint/cleanup_test.v"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "sanitized_run",
+      "command": [
+        "/workspace/scratch/3f9fadb88f2d/zed-v/build/cleanup_validation/maplookuplint/sanitized"
+      ],
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "validation_script_sha256": "bc5fd2e6908bf0c5c39b5b30a7589490a4e1a965ed35146338e4d52e810d0647",
+  "heap_release_checks": "every measured scope performed allocations and returned to zero live tracked allocations",
+  "sanitizers": "ASan/UBSan passed; LSAN disabled, explicit per-scope release tracking enabled",
+  "elapsed_seconds": 16.927
+}

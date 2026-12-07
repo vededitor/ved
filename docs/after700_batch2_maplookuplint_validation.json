@@ -48,7 +48,7 @@
     "scripts/audit_after700_batch2.py": "c20be892b914f6d217ebba5885251ed527b0c1fbb5f0e87f79a4efa922c1c9ff",
     "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
     "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
-    "docs/maplookuplint_translation.json": "bd1a57fb7d9cf1b41848d1613b9909ae2c58403cce42966f93eac6e248e1cbc1"
+    "docs/maplookuplint_translation.json": "4fd15e0f12683071298a9f5bd783a5497c5a3e249b2af43806e75fdc48c90680"
   },
   "source_audit": {
     "rank": 767,
@@ -75,9 +75,22 @@
         "compile": "passed",
         "run": "passed",
         "asan_ubsan": "passed"
+      },
+      {
+        "file": "maplookuplint/cleanup_test.v",
+        "behavior_groups": 4,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
       }
     ],
     "ownership_rejections": [
+      {
+        "fixture": "maplookuplint/ownership_fixtures/encoded_key_move.v.txt",
+        "line": 8,
+        "diagnostic": "build/after700_batch2/maplookuplint/maplookuplint_encoded_key_move.v:8:10: error: use of moved value: `key`; move occurs because `key` has type `maplookuplint.OwnedString`, which does not implement `Copy`; value moved into function `maplookuplint.hash_map_if_let`; consider cloning the value",
+        "passed": true
+      },
       {
         "fixture": "maplookuplint/ownership_fixtures/raw_string_move.v.txt",
         "line": 7,
@@ -118,12 +131,16 @@
         "asan_ubsan": "passed"
       }
     ],
-    "behavior_groups": 12
+    "behavior_groups": 16
   },
   "fingerprints": {
-    "maplookuplint/behavior_test.v": "c2f7327b036b9c20195d7bce04609538e4394046240d317b0f374188ca2fcaf6",
-    "maplookuplint/fixtures.v": "812f1de62e2df5a85bd3d1a947b27981c1a0ecadb2c22acf8c6b8a50e79e2178",
-    "maplookuplint/ownership_fixtures/borrow_positive.v.txt": "3502bec886caa49c76f4ab26f4823d645c6ca3af4e442d80a116451aba68a39e",
+    "maplookuplint/behavior_test.v": "624aa3aac91d524d3d123355554eb41599244a6b169331805c1fdc3dcfd14825",
+    "maplookuplint/cleanup_test.v": "d1c28e859982c1bd56d4546844d51eb94fb202e86f24f5576b492e473f50c389",
+    "maplookuplint/fixtures.v": "a8124bd11d3cbb318b3f85c16903a71dd62004d24171bf2a21d95d6f8888be3b",
+    "maplookuplint/ownership.v": "d094b5c114ee484b39f589ff44cba05dcf4d3c3264cdb71d9236fb4900e7a0aa",
+    "maplookuplint/ownership_checks/heap_checks.h": "473581e5f77176d23e2bbc84c6ed9c1ace6759c60dc9c483cc62bb1e02f8774e",
+    "maplookuplint/ownership_fixtures/borrow_positive.v.txt": "472e8ca1d1b7eda19ec9499b325c4898e67841ed4d766d981d5bdf676643645e",
+    "maplookuplint/ownership_fixtures/encoded_key_move.v.txt": "d1fb21c72e0096fb51e7d4bda1e3ecf1e620ca969fd192487b561ab4562b27e7",
     "maplookuplint/ownership_fixtures/raw_string_move.v.txt": "791845dfde7565bf95c9f0760c86d0a27b748c47304fea2d061f05c09372c1a7",
     "maplookuplint/ownership_fixtures/scalar_key_move.v.txt": "44acdb8d3fc33de4305e0c90ca0e89e3fe28816d89b958776ee3a5661046620c",
     "maplookuplint/ownership_fixtures/string_move.v.txt": "93b629babb9e966ae6c927e3bb195970a70e4caeabba23dba6f22f23cb70a61b",

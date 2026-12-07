@@ -2,9 +2,8 @@
 module maplookuplint
 
 fn test_lookup_branches_preserve_existing_values_and_insert_missing_keys() {
-	cases := [hash_map_if_let, hash_map_match, hash_map_get_key_value,
-		btree_map_match, btree_map_if_let, btree_map_get_key_value,
-		btree_map_let_else, hash_map_let_else]
+	cases := [hash_map_if_let, hash_map_match, hash_map_get_key_value, btree_map_match,
+		btree_map_if_let, btree_map_get_key_value, btree_map_let_else, hash_map_let_else]
 	for call in cases {
 		mut values := map[string]u64{}
 		key := 'dynamic'.repeat(7)
@@ -16,8 +15,8 @@ fn test_lookup_branches_preserve_existing_values_and_insert_missing_keys() {
 }
 
 fn test_mutable_lookup_and_entry_modification_share_source_behavior() {
-	cases := [hash_map_get_mut, btree_map_get_mut,
-		already_uses_entry_and_modify, btree_already_uses_entry_and_modify]
+	cases := [hash_map_get_mut, btree_map_get_mut, already_uses_entry_and_modify,
+		btree_already_uses_entry_and_modify]
 	for call in cases {
 		mut values := map[string]u64{}
 		call(mut values, owned_key('key'.to_owned()))
@@ -81,10 +80,9 @@ fn test_lazy_default_factories_and_entry_key_length() {
 }
 
 fn test_membership_and_standard_map_aliases() {
-	for call in [custom_hasher_alias, clippy_handles_contains_key,
-		clippy_handles_hash_map_get_is_none, clippy_handles_btree_map_get_is_none,
-		already_uses_entry_or_insert, btree_already_uses_entry_or_insert,
-		insert_clones_the_key_ufcs, insert_through_alias] {
+	for call in [custom_hasher_alias, clippy_handles_contains_key, clippy_handles_hash_map_get_is_none,
+		clippy_handles_btree_map_get_is_none, already_uses_entry_or_insert,
+		btree_already_uses_entry_or_insert, insert_clones_the_key_ufcs, insert_through_alias] {
 		mut values := map[string]u64{}
 		call(mut values, owned_key('key'.to_owned()))
 		assert values['key'] == 1
@@ -177,18 +175,18 @@ fn test_distinct_keys_maps_and_mutated_aliases_stay_distinct() {
 }
 
 fn test_inherent_methods_do_not_become_identity_clones() {
-	key := DisguisedKey{value: 7}
+	key := DisguisedKey{ value: 7 }
 	assert key.clone().value == 8 && key.to_owned().value == 14
 	assert key.trait_clone().value == 7
 	mut values := map[u64]u64{}
-	inherent_clone_is_a_different_key(mut values, DisguisedKey{value: 7})
-	inherent_to_owned_is_a_different_key(mut values, DisguisedKey{value: 7})
+	inherent_clone_is_a_different_key(mut values, DisguisedKey{ value: 7 })
+	inherent_to_owned_is_a_different_key(mut values, DisguisedKey{ value: 7 })
 	assert 7 !in values && values[8] == 1 && values[14] == 1
 	values[7] = 3
 	values.delete(8)
 	values.delete(14)
-	inherent_clone_is_a_different_key(mut values, DisguisedKey{value: 7})
-	inherent_to_owned_is_a_different_key(mut values, DisguisedKey{value: 7})
+	inherent_clone_is_a_different_key(mut values, DisguisedKey{ value: 7 })
+	inherent_to_owned_is_a_different_key(mut values, DisguisedKey{ value: 7 })
 	assert 8 !in values && 14 !in values
 }
 

@@ -16,4 +16,8 @@ fn main() {
 	original := [u8(0), 255, 17]
 	assert binary.get(&original) or { 0 } == 1
 	assert binary.get(&bytes) == none
+	encoded := maplookuplint.byte_key(&original)
+	assert encoded.value == '00ff11'
+	maplookuplint.hash_map_if_let(mut values, encoded)
+	assert values['00ff11'] == 1
 }

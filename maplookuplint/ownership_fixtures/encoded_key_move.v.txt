@@ -1,0 +1,9 @@
+module main
+import maplookuplint
+fn main() {
+	bytes := [u8(0), 255, 17]
+	key := maplookuplint.byte_key(&bytes)
+	mut values := map[string]u64{}
+	maplookuplint.hash_map_if_let(mut values, key)
+	println(key.value) // expected: use of moved value
+}

@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "compiler_revision": "e34fe25f53d38cdd1174b562bc70da33b4e2824b",
+  "modules": {
+    "maplookuplint": {
+      "generated_c": "build/after700_batch2/maplookuplint/maplookuplint.so.c",
+      "generated_c_sha256": "ac651843cb1ec7be44a38b770d3b3cbba682dbedb7936a84a01518fa65a75623",
+      "checks": {
+        "ByteScratch__drop": {
+          "status": "passed",
+          "generated_body_sha256": "b878f3c849db3acb9b209ad17290074e2002cb78193aeef5baa0fade2b0ab4a9",
+          "required_cleanup": [
+            "array__free(&scratch->values)"
+          ]
+        },
+        "byte_key": {
+          "status": "passed",
+          "generated_body_sha256": "6751826749e0594bed280a9ff4f50fb8f3543c7e00798ec2945aedf39e003a39",
+          "required_cleanup": [
+            "maplookuplint__OwnedString",
+            "maplookuplint__ByteScratch__text(encoded)",
+            "maplookuplint__ByteScratch__drop",
+            "v_free(encoded)"
+          ]
+        },
+        "BytesMap__get": {
+          "status": "passed",
+          "generated_body_sha256": "efca62316f44ee6041f46afa0812c08896c822b2ca5e50436f251a098e57baae",
+          "required_cleanup": [
+            "maplookuplint__OwnedString encoded = maplookuplint__byte_key(key)",
+            "maplookuplint__OwnedString__drop"
+          ]
+        },
+        "insert_key_to_vec": {
+          "status": "passed",
+          "generated_body_sha256": "20d30130d9225528f83e42d782210084c8d8c98808c1727cecc23be325f6634b",
+          "required_cleanup": [
+            "maplookuplint__OwnedString encoded = maplookuplint__byte_key(key)",
+            "maplookuplint__OwnedString__drop"
+          ]
+        },
+        "DeferredInsertion__drop": {
+          "status": "passed",
+          "generated_body_sha256": "3939cb595e19904215d91603a7b8ff4a1d44661a96be2f52325c93fe18d78959",
+          "required_cleanup": [
+            "maplookuplint__OwnedString__drop(&insertion->key)"
+          ]
+        },
+        "insertion_in_deferred_closure": {
+          "status": "passed",
+          "generated_body_sha256": "5653eafd5b4e2ab6ef2372b6f86c86e9ec1fc79494dd3cb05fe2f95874bd724a",
+          "required_cleanup": [
+            "maplookuplint__DeferredInsertion__drop",
+            "maplookuplint__OwnedString__drop"
+          ]
+        },
+        "mutated_alias": {
+          "status": "passed",
+          "generated_body_sha256": "fc3f8a50bd1baf572994d62be41d36948d2963e83744412c5fd88754fa594b58",
+          "required_cleanup": [
+            "string__plus(owned.value",
+            "string__free(",
+            "owned.value = __drop_assign_0",
+            "maplookuplint__OwnedString__drop"
+          ]
+        },
+        "to_string_of_non_string_key": {
+          "status": "passed",
+          "generated_body_sha256": "2d1c828d900a27217eb72de74e73ac23f8531cb3ba8eaa2066b0ea90257299ef",
+          "required_cleanup": [
+            ".value = u32__str(id)",
+            "maplookuplint__OwnedString__drop"
+          ]
+        },
+        "side_effecting_key": {
+          "status": "passed",
+          "generated_body_sha256": "77a66bbf503772b143952f74dfacf6d69c2ed4d163dcb2ee03032f5de6b85c6e",
+          "required_cleanup": [
+            "maplookuplint__OwnedString second = maplookuplint__next_key()",
+            "maplookuplint__OwnedString__drop"
+          ]
+        }
+      }
+    },
+    "editorrenderbench": {
+      "generated_c": "build/after700_batch2/editorrenderbench/editorrenderbench.so.c",
+      "generated_c_sha256": "681c2f7029aeb469ad7e709e4250b4bcd4164741e87df10b11684d75fa8551ea",
+      "checks": {
+        "OwnedLines__drop": {
+          "status": "passed",
+          "generated_body_sha256": "9c885ca67c8d902b877944bc55f5b8e2ad60635654799f02c9bc2be444391f13",
+          "required_cleanup": [
+            "Array_string__free(&lines->values)"
+          ]
+        },
+        "join_owned_lines": {
+          "status": "passed",
+          "generated_body_sha256": "d8d3cbef80e6f6b76a27116852668ab60adb5c5f828aca929e4d37b30641781b",
+          "required_cleanup": [
+            "Array_string__join(owner.values",
+            "editorrenderbench__OwnedLines__drop"
+          ]
+        },
+        "render_highlighted_editor": {
+          "status": "passed",
+          "generated_body_sha256": "189b8fbef56aa04a22529802e06b322520ea42b6fe6217fce287fa6dbac242e4",
+          "required_cleanup": [
+            "editorrenderbench__join_owned_lines(editorrenderbench__Host__random_rust_file"
+          ]
+        },
+        "array_string_cleanup": {
+          "status": "passed",
+          "generated_body_sha256": "670130231cf220c44ac10fca392d087cdc1f4c3305e7bda649888c53e689c863",
+          "checks": [
+            "each string freed",
+            "array buffer freed"
+          ]
+        }
+      }
+    }
+  }
+}

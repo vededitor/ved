@@ -856,7 +856,9 @@
   "ownership": [
     "Rust String arguments use an explicit OwnedString wrapper, forcing moves even where V infers a plain string borrow. Mutable collection arguments remain borrowed; map key storage is independent.",
     "Mutable collection arguments borrow the caller collection, and borrowed string/byte keys preserve caller ownership. DisguisedKey is explicitly Owned even though its field is scalar.",
-    "The deferred insertion closure captures its key and mutable collection but is dropped without invocation, matching the Rust fixture."
+    "The unused Rust insertion closure has a closed owning DeferredInsertion capture. Its run method retains the insertion body and borrows the map only when invoked; the source fixture discards the owned key without invoking it.",
+    "ByteScratch explicitly releases its byte buffer after copying the encoded result. byte_key returns OwnedString, preserving owned return metadata through callers. Formatted and mutated keys use explicit owners, and mutation releases the replaced string.",
+    "Focused -d track_heap tests count real heap allocations and releases for closed captures, binary-key conversion and lookup, formatted/generated keys, and mutated/cloned aliases. Standard gates also execute these behavioral cases without instrumentation."
   ],
   "external_boundaries": [
     "No sibling-module dependency is needed. EntryMap/CustomMap empty getters and no-op insertions are source-defined fixtures. EntryMap.entry and global_map retain the original unimplemented panic.",

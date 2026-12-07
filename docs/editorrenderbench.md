@@ -63,7 +63,7 @@ The compiler itself is unmodified.
 ## Validation
 
 The per-module receipt records the actual latest upstream compiler revision,
-production declaration build, seven behavioral groups, three rejected ownership
+production declaration build, eight behavioral groups, three rejected ownership
 fixtures (use after move, escaping a file-name borrow, and an unmarked unsafe
 native factory call), and an imported
 positive control. Behavior and positive-control programs also run under ASan and
@@ -76,4 +76,25 @@ V_COMPILER="$PWD/build/toolchain/v/v3_ownership" \
 python3 scripts/validate_after700_batch2.py build/upstream \
   --module editorrenderbench --sanitizers \
   --output build/editorrenderbench_validation.json
+```
+
+## Generated text cleanup
+
+`join_owned_lines` takes ownership of the generated line array through
+`OwnedLines`. Its destructor explicitly releases each string and the array
+buffer after the join has copied the text. This closes a cleanup omission in the
+current compiler's inference for a plain array passed to `join`.
+
+`cleanup_test.v` verifies empty, single-line, and Unicode joins with allocated
+input strings. With `-d track_heap`, the official allocation hooks count every
+allocation and release inside this focused operation; the scope must finish
+with zero live allocations. The fixed-storage tracker does not change allocator
+behavior. Both the ordinary and ASan/UBSan instrumented runs check these release
+counts, alongside the existing native-handle counters.
+
+```sh
+V_SKIP_VVMRC=1 build/toolchain/v/v3_ownership -ownership -nocache -b c \
+  -cc gcc -gc none -no-parallel -W -no-skip-unused -d track_heap \
+  -o build/editorrenderbench_cleanup_heap editorrenderbench/cleanup_test.v
+build/editorrenderbench_cleanup_heap
 ```
