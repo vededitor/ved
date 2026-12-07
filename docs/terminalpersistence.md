@@ -26,6 +26,8 @@ The missing derived Serde implementation is an explicit `SerdeAdapter` boundary.
 
 The current compiler rejects some transfers of recursive array payloads as already moved. The restoration implementation therefore borrows returned recursive results, builds independent member trees, and explicitly clones their shared native owners. It does not add an unsafe lifetime escape or disable the ownership checker.
 
+Completed work uses explicit owner scopes as well as cancellation cleanup. `PanelRestore.run` and `DbWrite.run` release their captured runtime and native leases on success and error; the database job lease is also released after its await. UI update guards finish before their owning panel/pane leases are released. Private `NativeOwners` and `RestoredBatch` owners drain their arrays and release the backing storage, while the panel-finishing helper borrows the recursive result for its call. Indexed traversal clones directly from the owning collections, avoiding the compiler's extra retained copies of owning foreach variables. These changes preserve the source's operation and notification order.
+
 ## Safe integration
 
 The model API works without a native runtime:
@@ -61,7 +63,7 @@ The previously translated `terminalpanel` sibling has native `serialize_pane_gro
 
 ## Validation
 
-The focused validator builds every production declaration with unmodified V `0.5.3 a941386`, `-ownership`, `-gc none`, and `-no-skip-unused`. The behavior suite covers the restoration branches above, SQL binding/null/error behavior, and exact final release of runtime, strong/weak leases, and unrun task captures. Imported positive controls and intentional moved-owner failures exercise the public APIs. Behavior tests and positive controls also run under AddressSanitizer and UndefinedBehaviorSanitizer. Leak detection is disabled by the shared validator, so the receipt is not a whole-program leak-free claim.
+The focused validator builds every production declaration with unmodified V `0.5.3 a941386`, `-ownership`, `-gc none`, and `-no-skip-unused`. Fifteen behavior groups cover the restoration branches above, SQL binding/null/error behavior, and exact final release of runtime, strong/weak leases, and task captures. Completed-restore counters cover legacy items, multi-child split trees, focused interim panes, failed upgrades/updates, failed item restores and shell fallbacks. Completed database writes check runtime, connection and job release on both success and error. The recording adapter also releases its temporary pane clones after inspecting their IDs. Four moved-owner rejection fixtures, including both restoration and database-write tasks, and an imported positive control exercise the public APIs. Behavior tests and the positive control also run under AddressSanitizer and UndefinedBehaviorSanitizer. Leak detection is disabled by the shared validator, so the receipt is not a whole-program leak-free claim.
 
 `terminalpersistence/sqlite_test.py` independently executes the actual migration and query literals from `database.v` against SQLite. Its checks include preserved legacy data, the removed global uniqueness constraint, path backfill, non-UTF-8 BLOB preservation, title upserts that leave paths intact, NULL titles, workspace moves, and foreign-key cascading deletion. The separate receipt includes hashes of the production SQL file and the test.
 

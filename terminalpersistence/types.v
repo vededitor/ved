@@ -1,11 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module terminalpersistence
 
-pub enum Axis { horizontal vertical }
-pub struct SerializedAxis { pub: axis Axis }
+pub enum Axis {
+	horizontal
+	vertical
+}
+
+pub struct SerializedAxis {
+pub:
+	axis Axis
+}
 
 pub fn (value SerializedAxis) serialize() string {
-	return match value.axis { .horizontal { 'horizontal' } .vertical { 'vertical' } }
+	return match value.axis {
+		.horizontal { 'horizontal' }
+		.vertical { 'vertical' }
+	}
 }
 
 pub fn deserialize_axis(value string) !SerializedAxis {
@@ -16,13 +26,16 @@ pub fn deserialize_axis(value string) !SerializedAxis {
 	}
 }
 
-pub enum GroupKind { pane group }
+pub enum GroupKind {
+	pane
+	group
+}
 
 pub struct SerializedPane implements Owned, IClone {
 pub:
-	active bool
-	children []u64
-	active_item ?u64
+	active       bool
+	children     []u64
+	active_item  ?u64
 	pinned_count uint
 }
 
@@ -30,19 +43,19 @@ pub:
 // enum. Constructors keep the inactive alternative empty.
 pub struct SerializedPaneGroup implements Owned {
 pub:
-	kind GroupKind
-	pane SerializedPane
-	axis SerializedAxis
-	flexes ?[]f32
+	kind     GroupKind
+	pane     SerializedPane
+	axis     SerializedAxis
+	flexes   ?[]f32
 	children []SerializedPaneGroup
 }
 
 pub fn pane_group(pane SerializedPane) SerializedPaneGroup {
-	return SerializedPaneGroup{kind: .pane, pane: pane}
+	return SerializedPaneGroup{ kind: .pane, pane: pane }
 }
 
 pub fn split_group(axis Axis, children []SerializedPaneGroup, flexes ?[]f32) SerializedPaneGroup {
-	return SerializedPaneGroup{kind: .group, axis: SerializedAxis{axis}, children: children, flexes: flexes}
+	return SerializedPaneGroup{ kind: .group, axis: SerializedAxis{axis}, children: children, flexes: flexes }
 }
 
 fn copy_flexes(value &SerializedPaneGroup) ?[]f32 {
@@ -52,19 +65,27 @@ fn copy_flexes(value &SerializedPaneGroup) ?[]f32 {
 
 pub fn (value &SerializedPaneGroup) clone() SerializedPaneGroup {
 	mut children := []SerializedPaneGroup{cap: value.children.len}
-	for child in value.children { children << child.clone() }
-	return SerializedPaneGroup{kind: value.kind, pane: value.pane.clone(), axis: value.axis,
-		flexes: copy_flexes(value), children: children}
+	for i in 0 .. value.children.len { children << value.children[i].clone() }
+	return SerializedPaneGroup{
+		kind:     value.kind
+		pane:     value.pane.clone()
+		axis:     value.axis
+		flexes:   copy_flexes(value)
+		children: children
+	}
 }
 
-pub enum ItemsKind { no_splits with_splits }
+pub enum ItemsKind {
+	no_splits
+	with_splits
+}
 
 pub struct SerializedItems implements Owned {
 pub:
 	kind ItemsKind
 	// The data stored before terminal splits were introduced.
 	item_ids []u64
-	group SerializedPaneGroup
+	group    SerializedPaneGroup
 }
 
 pub struct SerializedTerminalPanel implements Owned {
@@ -75,73 +96,81 @@ pub:
 }
 
 pub fn legacy_panel(item_ids []u64, active_item_id ?u64) SerializedTerminalPanel {
-	return SerializedTerminalPanel{items: SerializedItems{kind: .no_splits, item_ids: item_ids},
-		active_item_id: active_item_id}
+	return SerializedTerminalPanel{
+		items:          SerializedItems{ kind: .no_splits, item_ids: item_ids }
+		active_item_id: active_item_id
+	}
 }
 
 pub fn split_panel(group SerializedPaneGroup) SerializedTerminalPanel {
-	return SerializedTerminalPanel{items: SerializedItems{kind: .with_splits, group: group}}
+	return SerializedTerminalPanel{ items: SerializedItems{ kind: .with_splits, group: group } }
 }
 
 pub struct ItemSnapshot {
 pub:
-	item_id u64
+	item_id     u64
 	is_terminal bool
-	is_task bool
+	is_task     bool
 }
 
 pub struct PaneSnapshot implements Owned, IClone {
 pub:
-	items []ItemSnapshot
-	active_item ?u64
+	items        []ItemSnapshot
+	active_item  ?u64
 	pinned_count uint
-	zoomed bool
-	focused bool
+	zoomed       bool
+	focused      bool
 }
 
 // Owned stand-in for a native PathBuf. `bytes` is its lossless database encoding;
 // `display` is Path::to_string_lossy, supplied by the platform path adapter.
 pub struct NativePath implements Owned, IClone {
 pub:
-	bytes []u8
+	bytes   []u8
 	display string
 }
 
-pub struct Paths implements Owned, IClone { pub: values []NativePath }
+pub struct Paths implements Owned, IClone {
+pub:
+	values []NativePath
+}
 
 pub struct Member implements Owned {
 pub:
-	kind GroupKind
-	axis Axis
-	panes []Native
-	flexes ?[]f32
+	kind    GroupKind
+	axis    Axis
+	panes   []Native
+	flexes  ?[]f32
 	members []Member
 }
 
 pub fn member_pane(pane Native) Member {
-	return Member{kind: .pane, panes: [pane]}
+	return Member{ kind: .pane, panes: [pane] }
 }
 
 pub fn member_axis(axis Axis, members []Member, flexes ?[]f32) Member {
-	return Member{kind: .group, axis: axis, members: members, flexes: flexes}
+	return Member{ kind: .group, axis: axis, members: members, flexes: flexes }
 }
 
 pub fn (member &Member) clone() Member {
 	mut panes := []Native{}
-	for pane in member.panes { panes << pane.clone() }
+	for i in 0 .. member.panes.len { panes << member.panes[i].clone() }
 	mut members := []Member{}
-	for child in member.members { members << child.clone() }
+	for i in 0 .. member.members.len { members << member.members[i].clone() }
 	mut flexes := ?[]f32(none)
 	if values := member.flexes { flexes = values.clone() }
-	return Member{kind: member.kind, axis: member.axis, panes: panes, members: members, flexes: flexes}
+	return Member{ kind: member.kind, axis: member.axis, panes: panes, members: members, flexes: flexes }
 }
 
 fn (member &Member) collect_panes(mut panes []Native) {
 	if member.kind == .pane {
-		for pane in member.panes { panes << pane.clone() }
+		for i in 0 .. member.panes.len { panes << member.panes[i].clone() }
 	} else {
-		for child in member.members { child.collect_panes(mut panes) }
+		for i in 0 .. member.members.len { member.members[i].collect_panes(mut panes) }
 	}
 }
 
-pub struct PaneGroup implements Owned { pub: root Member }
+pub struct PaneGroup implements Owned {
+pub:
+	root Member
+}

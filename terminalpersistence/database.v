@@ -87,9 +87,11 @@ pub struct DbWrite implements Owned {
 }
 
 pub fn (task DbWrite) run() ! {
+	defer { drop_owned(task) }
 	if task.debug.len > 0 { task.runtime.api().log_debug(&task.debug) }
 	id := task.runtime.api().start_write(task.connection.id(), &task.query)
 	job := adopt(&task.runtime, .job, id)
+	defer { drop_owned(job) }
 	task.runtime.api().await_write(job.id())!
 }
 

@@ -1,0 +1,11 @@
+module main
+import etwtracing
+
+fn escape() &string {
+	note := etwtracing.notification('local notification'.to_owned())
+	return note.text() // expected: cannot return a reference to local storage
+}
+
+fn main() {
+	println(*escape())
+}

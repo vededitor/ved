@@ -1,0 +1,17 @@
+module main
+import etwtracing
+
+fn main() {
+	xml := etwtracing.heap_tracing_profile(?u32(17))
+	assert xml.contains('<HeapProcessId Value="17"/>')
+	assert etwtracing.heap_tracing_profile(none).contains('FileCompression Value="true"')
+	note := etwtracing.notification('owned notification'.to_owned())
+	{
+		view := note.text()
+		assert *view == 'owned notification'
+	}
+	moved := note
+	assert *moved.text() == 'owned notification'
+	assert moved.primary_label() == none
+	drop_owned(moved)
+}

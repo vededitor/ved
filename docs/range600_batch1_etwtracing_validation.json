@@ -1,0 +1,147 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 a941386",
+    "launcher_version": "V 0.5.3 a941386",
+    "revision": "a941386592e1b408545ec158177e374dc485da0e",
+    "upstream_modified": false,
+    "entrypoint": "v3_ownership",
+    "ownership_entrypoint": "v3_ownership",
+    "embedded_revision": "a941386",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce",
+    "ownership_executable_sha256": "5c8ba3966ebccb6402caf608819677ef11772aff6188201330b9da1441bf10ce"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_range600_batch1.py": "fb87ccfa7c45df1c4e629848f7e80cbc2968de4449703db6de3065321773942a",
+    "scripts/audit_range600_batch1.py": "166f10892613f450234fad5db6429a9931c305778d8901b9003905bb3d68cd90",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/etwtracing_translation.json": "ed949a4c62b5931bc6dfcf9b5871880e8d5e5deff7dce51331693cec61412d97"
+  },
+  "source_audit": {
+    "rank": 633,
+    "module": "etwtracing",
+    "source_path": "crates/etw_tracing/etw_tracing.rs",
+    "source_blob": "c276f65ea1b5b164ebb1e40931fd677ebab4c81f",
+    "production_functions": 21,
+    "production_comment_tokens": 6,
+    "passed": true
+  },
+  "module": {
+    "rank": 633,
+    "module": "etwtracing",
+    "source_path": "crates/etw_tracing/etw_tracing.rs",
+    "source_blob": "c276f65ea1b5b164ebb1e40931fd677ebab4c81f",
+    "production_functions": 21,
+    "production_comment_tokens": 6,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "etwtracing/behavior_test.v",
+        "behavior_groups": 9,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      },
+      {
+        "file": "etwtracing/wpr_test.v",
+        "behavior_groups": 5,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "etwtracing/ownership_fixtures/native_admission.v.txt",
+        "line": 5,
+        "diagnostic": "build/range600_batch1/etwtracing/etwtracing_native_admission.v:5:9: error: function `etwtracing.native_runtime` must be called from an `unsafe` block",
+        "passed": true
+      },
+      {
+        "fixture": "etwtracing/ownership_fixtures/notification_escape.v.txt",
+        "line": 6,
+        "diagnostic": "build/range600_batch1/etwtracing/etwtracing_notification_escape.v:6:9: error: cannot return a reference to local storage `note`",
+        "passed": true
+      },
+      {
+        "fixture": "etwtracing/ownership_fixtures/notification_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/range600_batch1/etwtracing/etwtracing_notification_move.v:7:11: error: use of moved value: `note`; move occurs because `note` has type `etwtracing.Notification`, which does not implement `Copy`; value moved into function `drop_owned`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "etwtracing/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 14
+  },
+  "fingerprints": {
+    "etwtracing/behavior_test.v": "b829ad194609957447c5f0a63ea0d4b6179ee9fb5e1c7d573ea561fb6fc4562d",
+    "etwtracing/native.v": "a2b499b43136b848aa493f53856c5ef4b3f64146d27928930936d541ac737b9a",
+    "etwtracing/ownership_checks/flow_counters.h": "7a25d927e652e2b38018e90482273b0c0031ed319087b7afe8b4386ac247d1df",
+    "etwtracing/ownership_checks/wpr_counters.h": "a06142d790f63d5af3f320e5609811b4edc2af035f083d193b9930c16d7c41e0",
+    "etwtracing/ownership_fixtures/native_admission.v.txt": "344d49fd93718fd9d151fba9ae64f4b07c81df243cf93c201acb84015feefee3",
+    "etwtracing/ownership_fixtures/notification_escape.v.txt": "6b177dd6d43e00c2312084e291a7560ad2657fc121d176d1696000395577f127",
+    "etwtracing/ownership_fixtures/notification_move.v.txt": "184ecc12d7082197facc065f275818461433ed78011bd6d9e956dc8af36bfc54",
+    "etwtracing/ownership_fixtures/positive.v.txt": "11cdcca3618598ee6bef65b17bf5b9665800bfc63ff6c06de475cc2140918613",
+    "etwtracing/profile.v": "dd362e6a41bc30f60f9a8a5ef8c2fc77cef7d71375170c40b0032f543e9d0c3e",
+    "etwtracing/session.v": "35f41e1f739f83144b8371881e25ecb0e1c6c890f395c8183f2f376f77592a11",
+    "etwtracing/types.v": "670724a57f821b77c6ef5494d3659b51743799a48696230c2f6ec724b2d96529",
+    "etwtracing/ui.v": "a2faa3c4bfb7a856829edcc6dc91df5b2fb74bd3cc78227537edce8202300cfe",
+    "etwtracing/wire.v": "b9ba0177bf98ff251d91c52f352f52e2fc096db1f7a32bd5da8d75bd1b1b27e8",
+    "etwtracing/wpr.v": "4350b022207cbfaa7475a8cea672d88cd36ef4355226a6766bc85d13060ae5d4",
+    "etwtracing/wpr_test.v": "e19a4e90f2c681da8a207aeff1536230714582cb7865ca74721c9c6d9ccf27f7"
+  }
+}

@@ -1,0 +1,7 @@
+module main
+import terminalpersistence as persistence
+fn consume(task persistence.DbWrite) {
+	task.run() or {}
+	task.run() or {} // expected: use of moved value: `task`
+}
+fn main() {}

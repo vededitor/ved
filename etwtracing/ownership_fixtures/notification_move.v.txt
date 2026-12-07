@@ -1,0 +1,8 @@
+module main
+import etwtracing
+
+fn main() {
+	note := etwtracing.notification('owned notification'.to_owned())
+	drop_owned(note)
+	println(*note.text()) // expected: use of moved value
+}

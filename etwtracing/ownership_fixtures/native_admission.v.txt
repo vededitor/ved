@@ -1,0 +1,8 @@
+module main
+import etwtracing
+
+fn admit(api etwtracing.NativeApi) etwtracing.Runtime {
+	return etwtracing.native_runtime(api) // expected: must be called from an `unsafe` block
+}
+
+fn main() {}

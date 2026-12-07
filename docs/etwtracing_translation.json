@@ -1,0 +1,243 @@
+{
+  "module": "etwtracing",
+  "rank": 633,
+  "source_path": "crates/etw_tracing/etw_tracing.rs",
+  "source_blob": "c276f65ea1b5b164ebb1e40931fd677ebab4c81f",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "status": "completed",
+  "production_ranges": [
+    [
+      1,
+      627
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "drop",
+      "rust_owner": "impl Drop for EtwSessionHandle",
+      "source_line": 46,
+      "file": "etwtracing/session.v",
+      "symbols": [
+        "EtwSessionHandle.drop"
+      ]
+    },
+    {
+      "rust": "show_etw_notification",
+      "rust_owner": "free",
+      "source_line": 55,
+      "file": "etwtracing/ui.v",
+      "symbols": [
+        "show_etw_notification"
+      ]
+    },
+    {
+      "rust": "show_etw_status_notification",
+      "rust_owner": "free",
+      "source_line": 62,
+      "file": "etwtracing/ui.v",
+      "symbols": [
+        "show_etw_status_notification",
+        "Notification.click"
+      ]
+    },
+    {
+      "rust": "init",
+      "rust_owner": "free",
+      "source_line": 94,
+      "file": "etwtracing/ui.v",
+      "symbols": [
+        "init",
+        "dispatch_action"
+      ]
+    },
+    {
+      "rust": "prompt_for_etw_output_path",
+      "rust_owner": "free",
+      "source_line": 114,
+      "file": "etwtracing/ui.v",
+      "symbols": [
+        "prompt_for_etw_output_path",
+        "SaveDialogJob.complete"
+      ]
+    },
+    {
+      "rust": "save_etw_recording",
+      "rust_owner": "free",
+      "source_line": 148,
+      "file": "etwtracing/ui.v",
+      "symbols": [
+        "save_etw_recording"
+      ]
+    },
+    {
+      "rust": "resume_etw_recording",
+      "rust_owner": "free",
+      "source_line": 169,
+      "file": "etwtracing/ui.v",
+      "symbols": [
+        "resume_etw_recording"
+      ]
+    },
+    {
+      "rust": "cancel_etw_recording",
+      "rust_owner": "free",
+      "source_line": 178,
+      "file": "etwtracing/ui.v",
+      "symbols": [
+        "cancel_etw_recording"
+      ]
+    },
+    {
+      "rust": "start_etw_recording",
+      "rust_owner": "free",
+      "source_line": 200,
+      "file": "etwtracing/ui.v",
+      "symbols": [
+        "start_etw_recording"
+      ],
+      "additional_targets": [
+        {
+          "file": "etwtracing/session.v",
+          "symbols": [
+            "StartJob.execute",
+            "MonitorJob.execute"
+          ]
+        }
+      ]
+    },
+    {
+      "rust": "heap_tracing_profile",
+      "rust_owner": "free",
+      "source_line": 247,
+      "file": "etwtracing/profile.v",
+      "symbols": [
+        "heap_tracing_profile"
+      ]
+    },
+    {
+      "rust": "wpr_error_context",
+      "rust_owner": "free",
+      "source_line": 291,
+      "file": "etwtracing/wpr.v",
+      "symbols": [
+        "wpr_error_context"
+      ]
+    },
+    {
+      "rust": "append_control_chain",
+      "rust_owner": "free",
+      "source_line": 341,
+      "file": "etwtracing/wpr.v",
+      "symbols": [
+        "append_control_chain"
+      ]
+    },
+    {
+      "rust": "wpr_context",
+      "rust_owner": "trait WprContext<T>",
+      "source_line": 388,
+      "file": "etwtracing/wpr.v",
+      "symbols": [
+        "wpr_context"
+      ]
+    },
+    {
+      "rust": "wpr_context",
+      "rust_owner": "impl<T> WprContext<T> for windows_core::Result<T>",
+      "source_line": 392,
+      "file": "etwtracing/wpr.v",
+      "symbols": [
+        "wpr_context"
+      ]
+    },
+    {
+      "rust": "create_wpr",
+      "rust_owner": "free",
+      "source_line": 401,
+      "file": "etwtracing/wpr.v",
+      "symbols": [
+        "create_wpr"
+      ]
+    },
+    {
+      "rust": "build_profile_collection",
+      "rust_owner": "free",
+      "source_line": 413,
+      "file": "etwtracing/wpr.v",
+      "symbols": [
+        "build_profile_collection"
+      ]
+    },
+    {
+      "rust": "record_etw_trace",
+      "rust_owner": "free",
+      "source_line": 446,
+      "file": "etwtracing/wpr.v",
+      "symbols": [
+        "record_etw_trace"
+      ]
+    },
+    {
+      "rust": "record_etw_trace_inner",
+      "rust_owner": "free",
+      "source_line": 470,
+      "file": "etwtracing/wpr.v",
+      "symbols": [
+        "record_etw_trace_inner"
+      ]
+    },
+    {
+      "rust": "launch_etw_recording",
+      "rust_owner": "free",
+      "source_line": 536,
+      "file": "etwtracing/session.v",
+      "symbols": [
+        "launch_etw_recording"
+      ]
+    },
+    {
+      "rust": "send_json",
+      "rust_owner": "free",
+      "source_line": 613,
+      "file": "etwtracing/wire.v",
+      "symbols": [
+        "send_json"
+      ]
+    },
+    {
+      "rust": "recv_json",
+      "rust_owner": "free",
+      "source_line": 620,
+      "file": "etwtracing/wire.v",
+      "symbols": [
+        "recv_json"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 19,
+      "text": "/// Starts recording an ETW (Event Tracing for Windows) trace."
+    },
+    {
+      "source_line": 21,
+      "text": "/// Starts recording an ETW (Event Tracing for Windows) trace with heap tracing."
+    },
+    {
+      "source_line": 23,
+      "text": "/// Saves an in-progress ETW trace to disk."
+    },
+    {
+      "source_line": 25,
+      "text": "/// Cancels an in-progress ETW trace without saving."
+    },
+    {
+      "source_line": 474,
+      "text": "// Cancel any leftover sessions with the same name that might exist"
+    },
+    {
+      "source_line": 486,
+      "text": "// We must call Save or Cancel before returning or we'll leak the kernel buffers used to record the ETW session."
+    }
+  ]
+}

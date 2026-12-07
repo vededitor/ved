@@ -46,7 +46,8 @@
       "file": "terminalpersistence/restore.v",
       "symbols": [
         "deserialize_terminal_panel",
-        "PanelRestore.run"
+        "PanelRestore.run",
+        "finish_panel_restore"
       ]
     },
     {
@@ -184,6 +185,7 @@
   ],
   "validation_notes": [
     "sqlite_test.py executes actual production SQL literals using Python SQLite and records a separate reproducible report.",
-    "run() consumes the task and delegates cooperative waiting to the native executor adapter; this standalone module does not provide a GPUI event loop, poll scheduler, or live database connection."
+    "run() consumes the task and delegates cooperative waiting to the native executor adapter; this standalone module does not provide a GPUI event loop, poll scheduler, or live database connection.",
+    "Completed restoration and database-write runners explicitly release captures and native jobs on success and error. Private array owners and indexed borrowed traversal avoid omitted cleanup of recursive results, guard-captured native leases and temporary foreach clones. Exact final-release counters cover completed legacy/split restoration, interim panes and failure paths."
   ]
 }
