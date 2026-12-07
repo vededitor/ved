@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/platformkeystroke_translation.json": "f049fecc42ecccb887183d20f5b0e104dbb29cb0090caa5f62712e9df5caf41f"
+  },
+  "source_audit": {
+    "rank": 541,
+    "module": "platformkeystroke",
+    "source_path": "crates/gpui/src/platform/keystroke.rs",
+    "source_blob": "b995508cc3f554e82bf3990708e248671b5c90aa",
+    "production_functions": 51,
+    "production_comment_tokens": 98,
+    "passed": true
+  },
+  "module": {
+    "rank": 541,
+    "module": "platformkeystroke",
+    "source_path": "crates/gpui/src/platform/keystroke.rs",
+    "source_blob": "b995508cc3f554e82bf3990708e248671b5c90aa",
+    "production_functions": 51,
+    "production_comment_tokens": 98,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "platformkeystroke/keystroke_test.v",
+        "behavior_groups": 7,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "platformkeystroke/ownership_fixtures/moved_event.v.txt",
+        "line": 6,
+        "diagnostic": "build/top800_after400_batch12/platformkeystroke/platformkeystroke_moved_event.v:6:10: error: use of moved value: `stroke.key`; move occurs because `stroke.key` has type `string`, which does not implement `Copy`; value moved into function `platformkeystroke.from_keystroke`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "platformkeystroke/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 7
+  },
+  "fingerprints": {
+    "platformkeystroke/compiler_gaps/escaped_display.v.txt": "b07f93916e20085d7f7e854b10eb4d62a3279b176cb4064ef55278a3cbff321b",
+    "platformkeystroke/compiler_gaps/move_while_display_live.v.txt": "881a256e40accdbf5c93ebb507efd6f3c7c99b26e12c7b2b5e6b1cf79a798bea",
+    "platformkeystroke/keystroke.v": "d25d31a30b146ceb5be221a6feee4caa1bb8dd9fb7fb173dcfa56ea4d969f11d",
+    "platformkeystroke/keystroke_test.v": "acba39232dab7709e557ac9d8debb28107e68f00d69685b618b80a4d504598d5",
+    "platformkeystroke/ownership_fixtures/moved_event.v.txt": "69026e5514bc2d0924625f2e7d8ef83aeaf51bb35cd581d4f5201512d83d6c9f",
+    "platformkeystroke/ownership_fixtures/positive.v.txt": "f6fe9dff3e23a4eabbb09c71a294108ac4f39b14694e05ccd1201ab4691bfc4d",
+    "platformkeystroke/source_comments.v": "3f22eb411aa762cf8098115c8e3ddf5a7d3ecb0e760e087383e48a674b2bd566",
+    "platformkeystroke/unicode_case.v": "ddbf1307fef9ea3abd3aaa4d886725d0cc281e33dd61a84b198b0eb9f6cdb817"
+  }
+}

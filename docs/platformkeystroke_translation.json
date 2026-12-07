@@ -1,0 +1,882 @@
+{
+  "rank": 541,
+  "module": "platformkeystroke",
+  "source_path": "crates/gpui/src/platform/keystroke.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_blob": "b995508cc3f554e82bf3990708e248671b5c90aa",
+  "status": "implemented_pending_validation",
+  "production_ranges": [
+    [
+      1,
+      813
+    ]
+  ],
+  "functions": [
+    {
+      "rust": "as_keystroke",
+      "rust_owner": "pub trait AsKeystroke",
+      "source_line": 12,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "as_keystroke_ref"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl Display for InvalidKeystrokeError",
+      "source_line": 59,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "InvalidKeystrokeError.msg"
+      ]
+    },
+    {
+      "rust": "should_match",
+      "rust_owner": "impl Keystroke",
+      "source_line": 74,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Keystroke.should_match"
+      ]
+    },
+    {
+      "rust": "parse",
+      "rust_owner": "impl Keystroke",
+      "source_line": 115,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "parse"
+      ]
+    },
+    {
+      "rust": "parse_with_os",
+      "rust_owner": "impl Keystroke",
+      "source_line": 124,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "parse_with_os"
+      ]
+    },
+    {
+      "rust": "parse_internal",
+      "rust_owner": "impl Keystroke",
+      "source_line": 132,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "parse_internal"
+      ]
+    },
+    {
+      "rust": "unparse",
+      "rust_owner": "impl Keystroke",
+      "source_line": 240,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Keystroke.unparse"
+      ]
+    },
+    {
+      "rust": "display",
+      "rust_owner": "impl Keystroke",
+      "source_line": 245,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Keystroke.display"
+      ]
+    },
+    {
+      "rust": "is_ime_in_progress",
+      "rust_owner": "impl Keystroke",
+      "source_line": 254,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Keystroke.is_ime_in_progress"
+      ]
+    },
+    {
+      "rust": "with_simulated_ime",
+      "rust_owner": "impl Keystroke",
+      "source_line": 265,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Keystroke.with_simulated_ime"
+      ]
+    },
+    {
+      "rust": "is_modifier_key",
+      "rust_owner": "impl Keystroke",
+      "source_line": 292,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Keystroke.is_modifier_key"
+      ]
+    },
+    {
+      "rust": "display",
+      "rust_owner": "impl KeybindingKeystroke",
+      "source_line": 302,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "KeybindingKeystroke.display"
+      ]
+    },
+    {
+      "rust": "new",
+      "rust_owner": "impl KeybindingKeystroke",
+      "source_line": 313,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "new_keybinding"
+      ]
+    },
+    {
+      "rust": "new_with_mapper",
+      "rust_owner": "impl KeybindingKeystroke",
+      "source_line": 321,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "new_with_mapper"
+      ]
+    },
+    {
+      "rust": "from_keystroke",
+      "rust_owner": "impl KeybindingKeystroke",
+      "source_line": 330,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "from_keystroke"
+      ]
+    },
+    {
+      "rust": "inner",
+      "rust_owner": "impl KeybindingKeystroke",
+      "source_line": 348,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "KeybindingKeystroke.inner"
+      ]
+    },
+    {
+      "rust": "modifiers",
+      "rust_owner": "impl KeybindingKeystroke",
+      "source_line": 353,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "KeybindingKeystroke.modifiers"
+      ]
+    },
+    {
+      "rust": "key",
+      "rust_owner": "impl KeybindingKeystroke",
+      "source_line": 370,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "KeybindingKeystroke.key"
+      ]
+    },
+    {
+      "rust": "set_modifiers",
+      "rust_owner": "impl KeybindingKeystroke",
+      "source_line": 386,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "KeybindingKeystroke.set_modifiers"
+      ]
+    },
+    {
+      "rust": "set_key",
+      "rust_owner": "impl KeybindingKeystroke",
+      "source_line": 395,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "KeybindingKeystroke.set_key"
+      ]
+    },
+    {
+      "rust": "unparse",
+      "rust_owner": "impl KeybindingKeystroke",
+      "source_line": 404,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "KeybindingKeystroke.unparse"
+      ]
+    },
+    {
+      "rust": "remove_key_char",
+      "rust_owner": "impl KeybindingKeystroke",
+      "source_line": 416,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "KeybindingKeystroke.remove_key_char"
+      ]
+    },
+    {
+      "rust": "is_printable_key",
+      "rust_owner": "free",
+      "source_line": 422,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "is_printable_key"
+      ]
+    },
+    {
+      "rust": "fmt",
+      "rust_owner": "impl std::fmt::Display for KeystrokeDisplay<'_>",
+      "source_line": 484,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "KeystrokeDisplay.str"
+      ]
+    },
+    {
+      "rust": "modified",
+      "rust_owner": "impl Modifiers",
+      "source_line": 518,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Modifiers.modified"
+      ]
+    },
+    {
+      "rust": "secondary",
+      "rust_owner": "impl Modifiers",
+      "source_line": 523,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Modifiers.secondary"
+      ]
+    },
+    {
+      "rust": "number_of_modifiers",
+      "rust_owner": "impl Modifiers",
+      "source_line": 535,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Modifiers.number_of_modifiers"
+      ]
+    },
+    {
+      "rust": "none",
+      "rust_owner": "impl Modifiers",
+      "source_line": 544,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "modifiers_none"
+      ]
+    },
+    {
+      "rust": "command",
+      "rust_owner": "impl Modifiers",
+      "source_line": 549,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "modifiers_command"
+      ]
+    },
+    {
+      "rust": "secondary_key",
+      "rust_owner": "impl Modifiers",
+      "source_line": 557,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "modifiers_secondary_key"
+      ]
+    },
+    {
+      "rust": "windows",
+      "rust_owner": "impl Modifiers",
+      "source_line": 572,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "modifiers_windows"
+      ]
+    },
+    {
+      "rust": "super_key",
+      "rust_owner": "impl Modifiers",
+      "source_line": 580,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "modifiers_super_key"
+      ]
+    },
+    {
+      "rust": "control",
+      "rust_owner": "impl Modifiers",
+      "source_line": 588,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "modifiers_control"
+      ]
+    },
+    {
+      "rust": "alt",
+      "rust_owner": "impl Modifiers",
+      "source_line": 596,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "modifiers_alt"
+      ]
+    },
+    {
+      "rust": "shift",
+      "rust_owner": "impl Modifiers",
+      "source_line": 604,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "modifiers_shift"
+      ]
+    },
+    {
+      "rust": "function",
+      "rust_owner": "impl Modifiers",
+      "source_line": 612,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "modifiers_function"
+      ]
+    },
+    {
+      "rust": "command_shift",
+      "rust_owner": "impl Modifiers",
+      "source_line": 620,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "modifiers_command_shift"
+      ]
+    },
+    {
+      "rust": "control_shift",
+      "rust_owner": "impl Modifiers",
+      "source_line": 629,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "modifiers_control_shift"
+      ]
+    },
+    {
+      "rust": "is_subset_of",
+      "rust_owner": "impl Modifiers",
+      "source_line": 638,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Modifiers.is_subset_of"
+      ]
+    },
+    {
+      "rust": "bitor",
+      "rust_owner": "impl std::ops::BitOr for Modifiers",
+      "source_line": 647,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Modifiers.bitor"
+      ]
+    },
+    {
+      "rust": "bitor_assign",
+      "rust_owner": "impl std::ops::BitOrAssign for Modifiers",
+      "source_line": 654,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Modifiers.bitor_assign"
+      ]
+    },
+    {
+      "rust": "bitxor",
+      "rust_owner": "impl std::ops::BitXor for Modifiers",
+      "source_line": 665,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Modifiers.bitxor"
+      ]
+    },
+    {
+      "rust": "bitxor_assign",
+      "rust_owner": "impl std::ops::BitXorAssign for Modifiers",
+      "source_line": 672,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Modifiers.bitxor_assign"
+      ]
+    },
+    {
+      "rust": "bitand",
+      "rust_owner": "impl std::ops::BitAnd for Modifiers",
+      "source_line": 683,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Modifiers.bitand"
+      ]
+    },
+    {
+      "rust": "bitand_assign",
+      "rust_owner": "impl std::ops::BitAndAssign for Modifiers",
+      "source_line": 690,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Modifiers.bitand_assign"
+      ]
+    },
+    {
+      "rust": "as_keystroke",
+      "rust_owner": "impl AsKeystroke for Keystroke",
+      "source_line": 708,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "Keystroke.as_keystroke"
+      ]
+    },
+    {
+      "rust": "as_keystroke",
+      "rust_owner": "impl AsKeystroke for KeybindingKeystroke",
+      "source_line": 714,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "KeybindingKeystroke.as_keystroke"
+      ]
+    },
+    {
+      "rust": "as_keystroke",
+      "rust_owner": "impl<T: AsKeystroke + ?Sized> AsKeystroke for &T",
+      "source_line": 720,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "as_keystroke_ref"
+      ]
+    },
+    {
+      "rust": "display_modifiers",
+      "rust_owner": "free",
+      "source_line": 725,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "display_modifiers"
+      ]
+    },
+    {
+      "rust": "display_key",
+      "rust_owner": "free",
+      "source_line": 762,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "display_key"
+      ]
+    },
+    {
+      "rust": "unparse",
+      "rust_owner": "free",
+      "source_line": 787,
+      "file": "platformkeystroke/keystroke.v",
+      "symbols": [
+        "unparse"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 10,
+      "text": "/// This is a helper trait so that we can simplify the implementation of some functions"
+    },
+    {
+      "source_line": 12,
+      "text": "/// Returns the GPUI representation of the keystroke."
+    },
+    {
+      "source_line": 16,
+      "text": "/// A keystroke and associated metadata generated by the platform"
+    },
+    {
+      "source_line": 19,
+      "text": "/// the state of the modifier keys at the time the keystroke was generated"
+    },
+    {
+      "source_line": 22,
+      "text": "/// key is the character printed on the key that was pressed"
+    },
+    {
+      "source_line": 23,
+      "text": "/// e.g. for option-s, key is \"s\""
+    },
+    {
+      "source_line": 24,
+      "text": "/// On layouts that do not have ascii keys (e.g. Thai)"
+    },
+    {
+      "source_line": 25,
+      "text": "/// this will be the ASCII-equivalent character (q instead of \u0e46),"
+    },
+    {
+      "source_line": 26,
+      "text": "/// and the typed character will be present in key_char."
+    },
+    {
+      "source_line": 29,
+      "text": "/// key_char is the character that could have been typed when"
+    },
+    {
+      "source_line": 30,
+      "text": "/// this binding was pressed."
+    },
+    {
+      "source_line": 31,
+      "text": "/// e.g. for s this is \"s\", for option-s \"\u00df\", and cmd-s None"
+    },
+    {
+      "source_line": 35,
+      "text": "/// Represents a keystroke that can be used in keybindings and displayed to the user."
+    },
+    {
+      "source_line": 38,
+      "text": "/// The GPUI representation of the keystroke."
+    },
+    {
+      "source_line": 40,
+      "text": "/// The modifiers to display."
+    },
+    {
+      "source_line": 43,
+      "text": "/// The key to display."
+    },
+    {
+      "source_line": 48,
+      "text": "/// Error type for `Keystroke::parse`. This is used instead of `anyhow::Error` so that Zed can use"
+    },
+    {
+      "source_line": 49,
+      "text": "/// markdown to display it."
+    },
+    {
+      "source_line": 52,
+      "text": "/// The invalid keystroke."
+    },
+    {
+      "source_line": 68,
+      "text": "/// Sentence explaining what keystroke parser expects, starting with \"Expected ...\""
+    },
+    {
+      "source_line": 74,
+      "text": "/// When matching a key we cannot know whether the user intended to type"
+    },
+    {
+      "source_line": 75,
+      "text": "/// the key_char or the key itself. On some non-US keyboards keys we use in our"
+    },
+    {
+      "source_line": 76,
+      "text": "/// bindings are behind option (for example `$` is typed `alt-\u00e7` on a Czech keyboard),"
+    },
+    {
+      "source_line": 77,
+      "text": "/// and on some keyboards the IME handler converts a sequence of keys into a"
+    },
+    {
+      "source_line": 78,
+      "text": "/// specific character (for example `\"` is typed as `\" space` on a brazilian keyboard)."
+    },
+    {
+      "source_line": 79,
+      "text": "///"
+    },
+    {
+      "source_line": 80,
+      "text": "/// This method assumes that `self` was typed and `target' is in the keymap, and checks"
+    },
+    {
+      "source_line": 81,
+      "text": "/// both possibilities for self against the target."
+    },
+    {
+      "source_line": 106,
+      "text": "// On Windows, if key_char is set, then the typed keystroke produced the key_char"
+    },
+    {
+      "source_line": 115,
+      "text": "/// Parses a static keystroke with explicit, platform-independent modifiers."
+    },
+    {
+      "source_line": 116,
+      "text": "///"
+    },
+    {
+      "source_line": 117,
+      "text": "/// Syntax: `[ctrl-][alt-][shift-][cmd-][fn-]key[->key_char]`."
+    },
+    {
+      "source_line": 118,
+      "text": "/// The `key_char` suffix is used for generating test events."
+    },
+    {
+      "source_line": 119,
+      "text": "/// Use [`Self::parse_with_os`] for dynamic input or the `secondary-` alias."
+    },
+    {
+      "source_line": 124,
+      "text": "/// Parses a keystroke, resolving `secondary-` using the supplied host OS."
+    },
+    {
+      "source_line": 198,
+      "text": "// Convert to shift + lowercase char"
+    },
+    {
+      "source_line": 202,
+      "text": "// convert ascii chars to lowercase so that named keys like \"tab\" and \"enter\""
+    },
+    {
+      "source_line": 203,
+      "text": "// are accepted case insensitively and stored how we expect so they are matched properly"
+    },
+    {
+      "source_line": 209,
+      "text": "// Allow for the user to specify a keystroke modifier as the key itself"
+    },
+    {
+      "source_line": 210,
+      "text": "// This sets the `key` to the modifier, and disables the modifier"
+    },
+    {
+      "source_line": 213,
+      "text": "// std::mem::take clears bool incase its true"
+    },
+    {
+      "source_line": 240,
+      "text": "/// Serializes this keystroke with the supplied host OS's modifier spelling."
+    },
+    {
+      "source_line": 245,
+      "text": "/// Formats this keystroke using the supplied host OS's key labels."
+    },
+    {
+      "source_line": 254,
+      "text": "/// Returns true if this keystroke left"
+    },
+    {
+      "source_line": 255,
+      "text": "/// the ime system in an incomplete state."
+    },
+    {
+      "source_line": 265,
+      "text": "/// Returns a new keystroke with the key_char filled."
+    },
+    {
+      "source_line": 266,
+      "text": "/// This is used for dispatch_keystroke where we want users to"
+    },
+    {
+      "source_line": 267,
+      "text": "/// be able to simulate typing \"space\", etc."
+    },
+    {
+      "source_line": 292,
+      "text": "/// Returns whether the key itself is a modifier"
+    },
+    {
+      "source_line": 302,
+      "text": "/// Formats this binding using the supplied host OS's key labels."
+    },
+    {
+      "source_line": 321,
+      "text": "/// Create a new keybinding keystroke from the given keystroke using the given keyboard mapper."
+    },
+    {
+      "source_line": 330,
+      "text": "/// Create a new keybinding keystroke from the given keystroke, without any platform-specific mapping."
+    },
+    {
+      "source_line": 348,
+      "text": "/// Returns the GPUI representation of the keystroke."
+    },
+    {
+      "source_line": 353,
+      "text": "/// Returns the modifiers."
+    },
+    {
+      "source_line": 354,
+      "text": "///"
+    },
+    {
+      "source_line": 355,
+      "text": "/// Platform-specific behavior:"
+    },
+    {
+      "source_line": 356,
+      "text": "/// - On macOS and Linux, this modifiers is the same as `inner.modifiers`, which is the GPUI representation of the keystroke."
+    },
+    {
+      "source_line": 357,
+      "text": "/// - On Windows, this modifiers is the display modifiers, for example, a `ctrl-@` keystroke will have `inner.modifiers` as"
+    },
+    {
+      "source_line": 358,
+      "text": "/// `Modifiers::control()` and `display_modifiers` as `Modifiers::control_shift()`."
+    },
+    {
+      "source_line": 370,
+      "text": "/// Returns the key."
+    },
+    {
+      "source_line": 371,
+      "text": "///"
+    },
+    {
+      "source_line": 372,
+      "text": "/// Platform-specific behavior:"
+    },
+    {
+      "source_line": 373,
+      "text": "/// - On macOS and Linux, this key is the same as `inner.key`, which is the GPUI representation of the keystroke."
+    },
+    {
+      "source_line": 374,
+      "text": "/// - On Windows, this key is the display key, for example, a `ctrl-@` keystroke will have `inner.key` as `@` and `display_key` as `2`."
+    },
+    {
+      "source_line": 386,
+      "text": "/// Sets the modifiers. On Windows this modifies both `inner.modifiers` and `display_modifiers`."
+    },
+    {
+      "source_line": 395,
+      "text": "/// Sets the key. On Windows this modifies both `inner.key` and `display_key`."
+    },
+    {
+      "source_line": 404,
+      "text": "/// Serializes this binding with the supplied host OS's modifier spelling."
+    },
+    {
+      "source_line": 416,
+      "text": "/// Removes the key_char"
+    },
+    {
+      "source_line": 476,
+      "text": "/// A keystroke formatted with an explicit host operating system."
+    },
+    {
+      "source_line": 490,
+      "text": "/// The state of the modifier keys at some point in time"
+    },
+    {
+      "source_line": 493,
+      "text": "/// The control key"
+    },
+    {
+      "source_line": 497,
+      "text": "/// The alt key"
+    },
+    {
+      "source_line": 498,
+      "text": "/// Sometimes also known as the 'meta' key"
+    },
+    {
+      "source_line": 502,
+      "text": "/// The shift key"
+    },
+    {
+      "source_line": 506,
+      "text": "/// The command key, on macos"
+    },
+    {
+      "source_line": 507,
+      "text": "/// the windows key, on windows"
+    },
+    {
+      "source_line": 508,
+      "text": "/// the super key, on linux"
+    },
+    {
+      "source_line": 512,
+      "text": "/// The function key"
+    },
+    {
+      "source_line": 518,
+      "text": "/// Returns whether any modifier key is pressed."
+    },
+    {
+      "source_line": 523,
+      "text": "/// Whether the semantically 'secondary' modifier key is pressed."
+    },
+    {
+      "source_line": 524,
+      "text": "///"
+    },
+    {
+      "source_line": 525,
+      "text": "/// On macOS, this is the command key."
+    },
+    {
+      "source_line": 526,
+      "text": "/// On Linux and Windows, this is the control key."
+    },
+    {
+      "source_line": 535,
+      "text": "/// Returns how many modifier keys are pressed."
+    },
+    {
+      "source_line": 544,
+      "text": "/// Returns [`Modifiers`] with no modifiers."
+    },
+    {
+      "source_line": 549,
+      "text": "/// Returns [`Modifiers`] with just the command key."
+    },
+    {
+      "source_line": 557,
+      "text": "/// Returns [`Modifiers`] with just the secondary key pressed."
+    },
+    {
+      "source_line": 572,
+      "text": "/// Returns [`Modifiers`] with just the windows key."
+    },
+    {
+      "source_line": 580,
+      "text": "/// Returns [`Modifiers`] with just the super key."
+    },
+    {
+      "source_line": 588,
+      "text": "/// Returns [`Modifiers`] with just control."
+    },
+    {
+      "source_line": 596,
+      "text": "/// Returns [`Modifiers`] with just alt."
+    },
+    {
+      "source_line": 604,
+      "text": "/// Returns [`Modifiers`] with just shift."
+    },
+    {
+      "source_line": 612,
+      "text": "/// Returns [`Modifiers`] with just function."
+    },
+    {
+      "source_line": 620,
+      "text": "/// Returns [`Modifiers`] with command + shift."
+    },
+    {
+      "source_line": 629,
+      "text": "/// Returns [`Modifiers`] with command + shift."
+    },
+    {
+      "source_line": 638,
+      "text": "/// Checks if this [`Modifiers`] is a subset of another [`Modifiers`]."
+    },
+    {
+      "source_line": 699,
+      "text": "/// The state of the capslock key at some point in time"
+    },
+    {
+      "source_line": 702,
+      "text": "/// The capslock key is on"
+    }
+  ],
+  "ownership": "By-value owning values move; borrowed queries take references; explicit lifetimes preserve returned borrowed displays/views. External boundaries are typed and documented in source.",
+  "compiler_limitations": [
+    {
+      "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+      "description": "Upstream ownership checker accepts escaping KeystrokeDisplay references to a local owner and moving an owner while its returned display remains live. The implementation preserves explicit Rust-equivalent lifetime borrows; callers must obey those lifetimes. Compile-only probes are recorded but never run.",
+      "probes": [
+        "platformkeystroke/compiler_gaps/escaped_display.v.txt",
+        "platformkeystroke/compiler_gaps/move_while_display_live.v.txt"
+      ],
+      "observed": "accepted unexpectedly",
+      "executed": false
+    }
+  ]
+}

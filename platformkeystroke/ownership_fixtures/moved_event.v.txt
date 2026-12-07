@@ -1,0 +1,8 @@
+module main
+import platformkeystroke
+fn main() {
+	stroke := platformkeystroke.Keystroke{key:'a'.to_owned()}
+	binding := platformkeystroke.from_keystroke(stroke)
+	println(stroke.key) // expected: use of moved value
+	println(binding.inner().key)
+}

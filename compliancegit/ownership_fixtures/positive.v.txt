@@ -1,0 +1,8 @@
+module main
+import compliancegit
+fn main() {
+	sha := compliancegit.new_commit_sha('abcdef1234'.to_owned())
+	view := sha.short()
+	assert *view == 'abcdef12'
+	assert sha.value == 'abcdef1234'
+}

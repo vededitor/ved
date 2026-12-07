@@ -1,0 +1,11 @@
+// Accepted by unmodified V 572b19c despite the named slice lifetime. Compile only;
+// never execute this probe because the moved owner can invalidate the view.
+module main
+import compliancegit
+fn consume(sha compliancegit.CommitSha) { assert sha.value.len > 0 }
+fn main() {
+	sha := compliancegit.new_commit_sha('abcdef1234'.to_owned())
+	view := sha.short()
+	consume(sha)
+	println(*view)
+}

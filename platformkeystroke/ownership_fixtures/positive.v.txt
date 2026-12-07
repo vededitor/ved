@@ -1,0 +1,12 @@
+module main
+import platformkeystroke
+fn main() {
+	source := 'ctrl-x'.to_owned()
+	stroke := platformkeystroke.parse(&source) or { panic(err) }
+	view := stroke.display(.linux)
+	assert view.str() == 'ctrl-X'
+	assert source == 'ctrl-x'
+	copy := stroke.clone()
+	binding := platformkeystroke.from_keystroke(copy)
+	assert binding.inner().key == stroke.key
+}

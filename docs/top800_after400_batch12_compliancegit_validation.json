@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "execution_model": "completed_module_gate",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.3 572b19c",
+    "launcher_version": "V 0.5.3 572b19c",
+    "revision": "572b19c8c86a7cdea3bbc14466c45541123ada20",
+    "upstream_modified": false,
+    "entrypoint": "v_ownership",
+    "embedded_revision": "572b19c",
+    "bootstrap_revision": "ccf8a58f0bcd6d889391ca1b275d7c1aad5999b1",
+    "version_source": "launcher -version with internal compiler @VCURRENTHASH verification",
+    "executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293",
+    "ownership_executable_sha256": "fa5885b8b1635913e43cda81d947344f3b5b3eb9589617b338431362e9f7b293"
+  },
+  "flags": [
+    "-ownership",
+    "-nocache",
+    "-b",
+    "c",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-gc",
+    "none",
+    "-no-parallel",
+    "-W",
+    "-no-skip-unused"
+  ],
+  "normalized_environment": {
+    "VFLAGS": "",
+    "VCFLAGS": "",
+    "CFLAGS": "",
+    "CPPFLAGS": "",
+    "LDFLAGS": "",
+    "VTEST_ONLY_FN": "",
+    "VTEST_SHOW_ASSERTS": "",
+    "V_CHECK_INSTANCES_IN_BUILD": "",
+    "V_CHECK_SELECTED_FILES_ONLY": "",
+    "V_DIAGNOSTICS_SERVER": "",
+    "V_SKIP_VVMRC": "1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "validation_input_fingerprints": {
+    "scripts/validate_top800_after400_batch12.py": "23979fa4e785673838a7eaca053b7af0e3c3053194e1ad4932d4e6c9991314ee",
+    "scripts/audit_top800_after400_batch12.py": "806b7684c8e0a3fe439d3f2354ad45fd8d1f552e796b154ea47f1f373d02baa0",
+    "scripts/source_inventory.py": "bebf05e3830196d92d8fbb60db41eb5bc91b763fedc0bb444c4aa14f81852d42",
+    "top800.txt": "6c2001453b47638c97e3ac29fff10ac1d3da661e92b3577fab6c7079d7826de1",
+    "docs/compliancegit_translation.json": "493ebb56a656ae86e5f328d04bb67fa3af5908ca2b2db1f340eb731cbb15b158"
+  },
+  "source_audit": {
+    "rank": 562,
+    "module": "compliancegit",
+    "source_path": "tooling/compliance/src/git.rs",
+    "source_blob": "dc8c8926e2e5a52721f7f0947d9c8ef6c118d057",
+    "production_functions": 36,
+    "production_comment_tokens": 4,
+    "passed": true
+  },
+  "module": {
+    "rank": 562,
+    "module": "compliancegit",
+    "source_path": "tooling/compliance/src/git.rs",
+    "source_blob": "dc8c8926e2e5a52721f7f0947d9c8ef6c118d057",
+    "production_functions": 36,
+    "production_comment_tokens": 4,
+    "passed": true,
+    "production_compile": "passed",
+    "tests": [
+      {
+        "file": "compliancegit/git_test.v",
+        "behavior_groups": 6,
+        "compile": "passed",
+        "run": "passed",
+        "asan_ubsan": "passed"
+      }
+    ],
+    "ownership_rejections": [
+      {
+        "fixture": "compliancegit/ownership_fixtures/sha_borrow.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/compliancegit/compliancegit_sha_borrow.v:7:10: error: cannot move `sha` because it is borrowed by `view`",
+        "passed": true
+      },
+      {
+        "fixture": "compliancegit/ownership_fixtures/sha_move.v.txt",
+        "line": 7,
+        "diagnostic": "build/top800_after400_batch12/compliancegit/compliancegit_sha_move.v:7:10: error: use of moved value: `sha.value`; move occurs because `sha.value` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value",
+        "passed": true
+      }
+    ],
+    "local_dependency_fingerprints": {},
+    "test_flags": [
+      "-ownership",
+      "-nocache",
+      "-b",
+      "c",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-gc",
+      "none",
+      "-no-parallel",
+      "-W",
+      "-no-skip-unused"
+    ],
+    "ownership_positive_controls": [
+      {
+        "fixture": "compliancegit/ownership_fixtures/positive.v.txt",
+        "passed": true,
+        "asan_ubsan": "passed"
+      }
+    ],
+    "behavior_groups": 6
+  },
+  "fingerprints": {
+    "compliancegit/compiler_gaps/returned_slice_borrow.v.txt": "98a6fdf0f3cf80e6c0fc5eb122ed523e1030751d74ad781e47fb3d6a62e7cfd5",
+    "compliancegit/git.v": "08a1474e15b612c67ec060178e8541956a24294813bd8f01bba88a8699a783fb",
+    "compliancegit/git_test.v": "c145d11ac60c2cd69ffd15046b9cbba365689f98b060c39b9ff2dec6ada6dfce",
+    "compliancegit/ownership_fixtures/positive.v.txt": "9168bd635c7ae45850ae0f55ad96eeb4a6ae6b9d5d8c28c9d125732cdc2a955e",
+    "compliancegit/ownership_fixtures/sha_borrow.v.txt": "a573cc5b34d087e5185ac5e52a16faebdd3f2bce619d9c91cfeb483096255ca5",
+    "compliancegit/ownership_fixtures/sha_move.v.txt": "17989e00e13b8ecc509ae8b187e74993c5143bff3d3b537fdd04c7ee19b01e3e"
+  }
+}

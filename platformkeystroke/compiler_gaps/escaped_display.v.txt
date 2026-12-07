@@ -1,0 +1,7 @@
+module main
+import platformkeystroke
+fn escaped['a]() platformkeystroke.KeystrokeDisplay['a] {
+	stroke := platformkeystroke.Keystroke{key:'a'.to_owned()}
+	return stroke.display(.mac) // expected: cannot return
+}
+fn main() { println(escaped().str()) }

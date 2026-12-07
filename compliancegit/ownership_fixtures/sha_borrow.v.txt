@@ -1,0 +1,9 @@
+module main
+import compliancegit
+fn consume(sha compliancegit.CommitSha) { assert sha.value.len > 0 }
+fn main() {
+	sha := compliancegit.new_commit_sha('abcdef1234'.to_owned())
+	view := &sha
+	consume(sha) // expected: cannot move `sha` because it is borrowed by `view`
+	println(view.value)
+}
