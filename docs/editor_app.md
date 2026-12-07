@@ -77,7 +77,8 @@ Tab switching uses the physical Ctrl key on both platforms.
 | Join the current line with the next line, or join selected lines | Ctrl+J |
 | Toggle line comments | Ctrl+/ |
 | Mouse selection | Click, drag, Shift+click, double-click for a word, or triple-click for a line |
-| Scroll / font size | Wheel or horizontal wheel / Ctrl+plus or Ctrl+minus |
+| Scroll | Wheel or horizontal wheel |
+| Increase / decrease / reset editor font size | Ctrl+plus / Ctrl+minus / Ctrl+0 |
 | Quit | Ctrl+Q or the window close button |
 
 File and search prompts are keyboard-operated single-line fields. Enter submits
@@ -616,6 +617,12 @@ suites. Integration checks covered scrolling in both directions, preserving
 unsaved edits, and canceling a drop over an arrow. Ownership and ASan/UBSan
 checks passed with unmodified upstream **V 0.5.3 763264a** at source revision
 `763264a8b765b06908148570ca00964c555d0819`.
+
+Reset Font Size passed the macOS AppKit and Linux arm64 X11 suites.
+Integration checks covered restoring the default wrapped layout and preserving
+selection and undo history. Ownership and ASan/UBSan checks passed with
+unmodified upstream **V 0.5.3 279f2a2** at source revision
+`279f2a28309880d87f4c5ee79d2a61b623ed212c`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

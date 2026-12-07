@@ -125,6 +125,26 @@ fn check_live_macos(path &string) {
 	assert editor.document().text() == initial
 	os.rm(other) or { panic(err) }
 
+	probe := 'First l'
+	default_metrics := editor.window.measure_text(&probe, 16) or { panic(err) }
+	zoom_click_x := 64 + default_metrics.width
+	for _ in 0 .. 12 {
+		assert C.zp_test_post_key(c'=', 24, 1) != 0
+		pump_appkit(mut editor, .key_down)
+	}
+	assert C.zp_test_post_click(zoom_click_x, 54, 2, 1) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.document().selected_text() == 'First'
+	assert C.zp_test_post_click(zoom_click_x, 54, 2, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+	assert C.zp_test_post_key(c'0', 29, 1) != 0
+	pump_appkit(mut editor, .key_down)
+	assert C.zp_test_post_click(zoom_click_x, 54, 2, 1) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.document().selected_text() == 'line'
+	assert C.zp_test_post_click(zoom_click_x, 54, 2, 0) != 0
+	pump_appkit(mut editor, .mouse_up)
+
 	assert C.zp_test_post_click(81, 54, 2, 1) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.document().selected_text() == 'First'

@@ -57,6 +57,7 @@ enum EditorCommand {
 	paste
 	increase_font
 	decrease_font
+	reset_font
 }
 
 fn shortcut_command(key u64, shift bool) ?EditorCommand {
@@ -85,6 +86,7 @@ fn shortcut_command(key u64, shift bool) ?EditorCommand {
 		`v` { .paste }
 		`=`, `+` { .increase_font }
 		`-` { .decrease_font }
+		`0` { if !shift { ?EditorCommand(.reset_font) } else { none } }
 		else { none }
 	}
 }
@@ -246,14 +248,9 @@ fn (mut editor Editor) run_command(command EditorCommand) ! {
 			}
 		}
 		.paste { editor.request_paste() }
-		.increase_font {
-			editor.font_size = fmin(36, editor.font_size + 1)
-			editor.update_metrics()!
-		}
-		.decrease_font {
-			editor.font_size = fmax(10, editor.font_size - 1)
-			editor.update_metrics()!
-		}
+		.increase_font { editor.set_font_size(fmin(36, editor.font_size + 1))! }
+		.decrease_font { editor.set_font_size(fmax(10, editor.font_size - 1))! }
+		.reset_font { editor.set_font_size(default_editor_font_size)! }
 	}
 	editor.focus_document()
 	editor.tabs[editor.active_tab].preferred_x = -1

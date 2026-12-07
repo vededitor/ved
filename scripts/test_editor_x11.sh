@@ -408,7 +408,16 @@ wait_for_tab roundtrip.txt
 xdotool mousemove --window "$window_id" 270 16 click 3
 xdotool key --clearmodifiers Down Down Down Down Return
 wait_for_tab Untitled
-xdotool key --clearmodifiers ctrl+q
+xdotool type --clearmodifiers --delay 15 'alpha beta'
+xdotool key --clearmodifiers --repeat 20 --delay 5 ctrl+equal
+xdotool mousemove --window "$window_id" 372 60 click --repeat 2 --delay 70 1
+xdotool key --clearmodifiers ctrl+c
+wait_for_clipboard alpha
+xdotool key --clearmodifiers ctrl+0
+xdotool mousemove --window "$window_id" 386 60 click --repeat 2 --delay 70 1
+xdotool key --clearmodifiers ctrl+c
+wait_for_clipboard beta
+xdotool key --clearmodifiers ctrl+q d
 for attempt in $(seq 1 100); do
     if ! kill -0 "$editor_pid" 2>/dev/null; then break; fi
     sleep 0.05

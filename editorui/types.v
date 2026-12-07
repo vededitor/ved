@@ -7,6 +7,8 @@ import editorapp
 import editorplatform
 import time
 
+const default_editor_font_size = 16.0
+
 pub enum PromptKind {
 	none
 	open
@@ -94,7 +96,7 @@ mut:
 	paste_target      PromptKind
 	width             int
 	height            int
-	font_size         f64 = 16
+	font_size         f64 = default_editor_font_size
 	line_height       f64 = 24
 	mouse_selection   MouseSelection
 	focused           bool = true
@@ -110,7 +112,7 @@ pub fn new_editor(document editorapp.Document, window editorplatform.Window, wid
 		$compile_error('The desktop editor requires V -ownership')
 	}
 	mut editor := Editor{ tabs: [Tab{ document: document }], window: window, width: width, height: height }
-	editor.update_metrics()!
+	editor.set_font_size(default_editor_font_size)!
 	editor.last_blink = time.sys_mono_now() / 1_000_000
 	editor.last_disk_check = editor.last_blink
 	return editor
@@ -135,10 +137,25 @@ pub fn (mut editor Editor) run() ! {
 	}
 }
 
-fn (mut editor Editor) update_metrics() ! {
+fn (mut editor Editor) set_font_size(size f64) ! {
 	probe := 'Mg'
-	metrics := editor.window.measure_text(&probe, editor.font_size)!
+	metrics := editor.window.measure_text(&probe, size)!
 	if metrics.height <= 0 { return error('Invalid font line height.') }
+	if size != editor.font_size {
+		// Pixel offsets belong to the old font size. Wrap caches use the font
+		// size as a key and rebuild when each tab is next displayed.
+		scale := size / editor.font_size
+		for index in 0 .. editor.tabs.len {
+			editor.tabs[index].scroll_x *= scale
+			editor.tabs[index].preferred_x = -1
+			editor.tabs[index].caret_at_wrap_end = false
+		}
+		for index in 0 .. editor.closed_tabs.len {
+			editor.closed_tabs[index].scroll_x *= scale
+			editor.closed_tabs[index].caret_at_wrap_end = false
+		}
+	}
+	editor.font_size = size
 	editor.line_height = metrics.height + 4
 }
 

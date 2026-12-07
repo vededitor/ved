@@ -66,6 +66,7 @@ const command_specs = [
 	CommandSpec{ .paste, 'Paste', 'Ctrl+V' },
 	CommandSpec{ .increase_font, 'Increase Font Size', 'Ctrl+Plus' },
 	CommandSpec{ .decrease_font, 'Decrease Font Size', 'Ctrl+Minus' },
+	CommandSpec{ .reset_font, 'Reset Font Size', 'Ctrl+0' },
 ]
 
 struct PickerMatch implements Copy {
