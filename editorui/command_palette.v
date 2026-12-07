@@ -27,6 +27,7 @@ const command_specs = [
 	CommandSpec{ .close_tab, 'Close Tab', 'Ctrl+W' },
 	CommandSpec{ .close_other_tabs, 'Close Other Tabs', '' },
 	CommandSpec{ .close_tabs_to_right, 'Close Tabs to the Right', '' },
+	CommandSpec{ .close_tabs_to_left, 'Close Tabs to the Left', '' },
 	CommandSpec{ .close_all_tabs, 'Close All Tabs', '' },
 	CommandSpec{ .reopen_tab, 'Reopen Closed Tab', 'Ctrl+Shift+T' },
 	CommandSpec{ .switch_tab, 'Switch Tab', '' },

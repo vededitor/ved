@@ -24,6 +24,7 @@ const tab_menu_items = [
 	ContextMenuItem{ .close_tab, 'Close Tab' },
 	ContextMenuItem{ .close_other_tabs, 'Close Other Tabs' },
 	ContextMenuItem{ .close_tabs_to_right, 'Close Tabs to the Right' },
+	ContextMenuItem{ .close_tabs_to_left, 'Close Tabs to the Left' },
 	ContextMenuItem{ .close_all_tabs, 'Close All Tabs' },
 	ContextMenuItem{ .move_tab_left, 'Move Tab Left' },
 	ContextMenuItem{ .move_tab_right, 'Move Tab Right' },
@@ -81,7 +82,7 @@ fn (editor &Editor) context_menu_count() int {
 }
 
 fn (editor &Editor) context_menu_bounds() editorplatform.Rect {
-	width := fmin(180, f64(editor.width))
+	width := fmin(if editor.prompt == .tab_menu { 208.0 } else { 180.0 }, f64(editor.width))
 	height := f64(context_menu_padding * 2 + editor.context_menu_count() * context_menu_row_height)
 	return editorplatform.Rect{
 		x: fmax(0, fmin(editor.context_menu.x, f64(editor.width) - width))
@@ -155,6 +156,7 @@ fn (mut editor Editor) run_context_menu_item(index int) ! {
 			.close_tab { editor.close_tab(target) }
 			.close_other_tabs { editor.close_other_tabs(target) }
 			.close_tabs_to_right { editor.close_tabs_to_right(target) }
+			.close_tabs_to_left { editor.close_tabs_to_left(target) }
 			.move_tab_left, .move_tab_right { editor.move_tab(target, command == .move_tab_left) }
 			else { editor.run_command(command)! }
 		}

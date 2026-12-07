@@ -95,6 +95,20 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c't', 17, 3) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == 'Reopen sample\n'
+	assert C.zp_test_post_right_click(205, 16) != 0
+	pump_appkit(mut editor, .mouse_down)
+	assert editor.prompt == .tab_menu
+	for _ in 0 .. 3 {
+		assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
+		pump_appkit(mut editor, .key_down)
+	}
+	assert C.zp_test_post_key(c'\r', 36, 0) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.prompt == .none && editor.document().text() == 'Reopen sample\n'
+	assert C.zp_test_post_key(c't', 17, 3) != 0
+	pump_appkit(mut editor, .key_down)
+	assert editor.document().text() == initial
+	editor.open_path(other.clone()) or { panic(err) }
 	assert C.zp_test_post_key(c'w', 13, 1) != 0
 	pump_appkit(mut editor, .key_down)
 	assert editor.document().text() == initial
@@ -344,7 +358,7 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_right_click(250, 16) != 0
 	pump_appkit(mut editor, .mouse_down)
 	assert editor.prompt == .tab_menu
-	for _ in 0 .. 3 {
+	for _ in 0 .. 4 {
 		assert C.zp_test_post_key(c'\uf701', 125, 0) != 0
 		pump_appkit(mut editor, .key_down)
 	}
@@ -366,5 +380,5 @@ fn check_live_macos(path &string) {
 	assert C.zp_test_post_key(c'd', 2, 0) != 0
 	pump_appkit(mut editor, .key_down)
 	assert !editor.running
-	println('editor integration: live AppKit input, edit, Save and Save All, undo, tab dragging and switching, context menus, middle-click close, Close All Tabs, and dirty close passed')
+	println('editor integration: live AppKit input, editing, saving, undo, tab dragging and switching, tab close commands, and context menus passed')
 }

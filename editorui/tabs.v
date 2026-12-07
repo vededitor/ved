@@ -151,6 +151,14 @@ fn (mut editor Editor) close_tabs_to_right(keep int) {
 	editor.begin_close_tabs(.close_tabs_to_right, keep)
 }
 
+fn (mut editor Editor) close_tabs_to_left(keep int) {
+	if keep == 0 {
+		editor.report('No tabs to the left.')
+		return
+	}
+	editor.begin_close_tabs(.close_tabs_to_left, keep)
+}
+
 fn (mut editor Editor) begin_close_tabs(action PendingAction, keep int) {
 	editor.pending = action
 	editor.tab_to_keep = keep
@@ -159,6 +167,8 @@ fn (mut editor Editor) begin_close_tabs(action PendingAction, keep int) {
 	if action == .close_tabs_to_right {
 		editor.next_close_tab = keep + 1
 		editor.tab_after_close = imin(editor.active_tab, keep)
+	} else if action == .close_tabs_to_left {
+		editor.tab_after_close = imax(editor.active_tab, keep)
 	}
 	editor.finish_pending()
 }
@@ -173,8 +183,9 @@ fn (mut editor Editor) advance_close_tabs() {
 	action := editor.pending
 	keep := if action == .quit { -1 } else { editor.tab_to_keep }
 	first := if action == .close_tabs_to_right { keep + 1 } else { 0 }
+	end := if action == .close_tabs_to_left { keep } else { editor.tabs.len }
 	// Defer removal until every dirty tab is resolved so Cancel keeps all buffers.
-	for index in editor.next_close_tab .. editor.tabs.len {
+	for index in editor.next_close_tab .. end {
 		if index == keep || !editor.tabs[index].document.is_dirty() { continue }
 		editor.next_close_tab = index + 1
 		editor.confirm_tab_close(index)
@@ -185,7 +196,6 @@ fn (mut editor Editor) advance_close_tabs() {
 		editor.running = false
 		return
 	}
-	last := editor.tabs.len - 1
 	if action == .close_all_tabs {
 		// Install the replacement before removing the existing tabs.
 		editor.add_tab(editorapp.new_untitled())
@@ -193,7 +203,7 @@ fn (mut editor Editor) advance_close_tabs() {
 		editor.activate_tab(editor.tab_after_close)
 	}
 	// Removing from the right preserves the positions used by Reopen Closed Tab.
-	for index := last; index >= first; index-- {
+	for index := end - 1; index >= first; index-- {
 		if index != keep { editor.remove_tab(index) }
 	}
 }

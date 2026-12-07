@@ -99,13 +99,15 @@ tabs open, including any unsaved edits you had chosen to discard earlier in
 the sequence. Any saves made before canceling stay on disk.
 
 Right-click a tab for **Close Tab**, **Close Other Tabs**, **Close Tabs to the
-Right**, **Close All Tabs**, and **Reopen Closed Tab**. A macOS Control-click
-also opens the menu. Press Shift+F10 from the editor to open the active tab's
-menu with the keyboard.
+Right**, **Close Tabs to the Left**, **Close All Tabs**, and **Reopen Closed
+Tab**. A macOS Control-click also opens the menu. Press Shift+F10 from the
+editor to open the active tab's menu with the keyboard.
 
-**Close Tabs to the Right** closes only the tabs after the clicked tab, or
-after the active tab when run from the Command Palette. The active tab stays
-active if it is kept. Cancel from an unsaved-change prompt keeps all tabs open.
+**Close Tabs to the Right** and **Close Tabs to the Left** close tabs on the
+chosen side of the clicked tab. In the Command Palette they use the active tab
+as the reference. The active tab keeps focus if it stays open. If it closes,
+the clicked tab takes focus. Cancel from an unsaved-change prompt keeps all
+tabs open.
 
 Run **Close All Tabs** from the tab menu or Command Palette to close every open
 tab and start with a fresh untitled buffer in the same window. The command
@@ -585,6 +587,11 @@ Middle-click tab closing passed the macOS AppKit and Linux arm64 X11 suites.
 Integration checks covered overflow, canceling a dirty close, and reopening a
 closed tab. Ownership and ASan/UBSan checks passed with unmodified upstream
 **V 0.5.3 dcb0299** at source revision `dcb029955f29495f183295068bef640c627244a0`.
+
+Close Tabs to the Left passed the macOS AppKit and Linux arm64 X11 suites.
+Integration checks covered canceling Save As, keeping focus on a surviving tab,
+and reopening saved files. Ownership and ASan/UBSan checks passed with unmodified
+upstream **V 0.5.3 a7c50b8** at source revision `a7c50b874c41ec6bb93032c9a63619e35b6051ce`.
 
 Line movement and duplication passed live macOS AppKit, ownership, and
 ASan/UBSan checks with **V 0.5.3 c8ea997** at source revision

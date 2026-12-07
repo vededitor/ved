@@ -250,6 +250,70 @@ fn check_close_tabs_to_right(root &string) ! {
 	println('editor integration: Close Tabs to the Right keeps earlier edits and active tabs, supports cancel, and preserves reopen order')
 }
 
+fn check_close_tabs_to_left(root &string) ! {
+	first := os.join_path(*root, 'close-left-first.txt')
+	scratch := os.join_path(*root, 'close-left-scratch.txt')
+	anchor := os.join_path(*root, 'close-left-anchor.txt')
+	right := os.join_path(*root, 'close-left-right.txt')
+	os.write_file(first, 'first')!
+	os.write_file(anchor, 'anchor')!
+	os.write_file(right, 'right')!
+	mut editor := editorui.new_editor(editorapp.open_document(first.clone())!, platform.headless(820, 320)!, 820, 320)!
+	control := platform.mod_control
+	reopen := control | platform.mod_shift
+	open_command_palette(mut editor, 'close tabs to the left')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.status == 'No tabs to the left.'
+	send(mut editor, 0, 0, 'edit ')
+	send(mut editor, `n`, control, '')
+	send(mut editor, 0, 0, 'scratch edit')
+	editor.open_path(anchor.clone())!
+	send(mut editor, 0, 0, 'edit ')
+	editor.open_path(right.clone())!
+	send(mut editor, 0, 0, 'edit ')
+	send(mut editor, `a`, control, '')
+
+	editor.open_path(anchor.clone())!
+	open_command_palette(mut editor, 'close tabs to the left')
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'edit first'
+	send(mut editor, `d`, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'scratch edit'
+	send(mut editor, `s`, 0, '')
+	assert editor.prompt == .save_as
+	send(mut editor, platform.key_escape, 0, '')
+	assert editor.prompt == .none && editor.status == 'Close Tabs to the Left canceled.'
+	assert editor.document().text() == 'scratch edit' && editor.document().is_dirty()
+	editor.open_path(first.clone())!
+	assert editor.document().text() == 'edit first' && editor.document().is_dirty()
+
+	editor.open_path(right.clone())!
+	anchor_click := platform.Event{ kind: .mouse_down, button: 3, x: 392, y: 16 }
+	editor.handle_event(&anchor_click)!
+	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'edit first'
+	send(mut editor, `s`, 0, '')
+	assert editor.prompt == .confirm_discard && editor.document().text() == 'scratch edit'
+	send(mut editor, `s`, 0, '')
+	submit_save_path(mut editor, &scratch)
+	assert editor.prompt == .none && editor.document().path == os.real_path(right)
+	assert editor.document().selected_text() == 'edit right' && editor.document().is_dirty()
+	send(mut editor, platform.key_tab, control, '')
+	assert editor.document().path == os.real_path(anchor) && editor.document().is_dirty()
+
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().path == os.real_path(first) && editor.document().text() == 'edit first'
+	send(mut editor, `t`, reopen, '')
+	assert editor.document().path == os.real_path(scratch) && editor.document().text() == 'scratch edit'
+	editor.handle_event(&anchor_click)!
+	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+	send(mut editor, platform.key_enter, 0, '')
+	assert editor.prompt == .none && editor.document().path == os.real_path(anchor)
+	assert editor.document().text() == 'edit anchor'
+	println('editor integration: Close Tabs to the Left preserves edits on cancel, restores closed tabs, and selects a surviving tab')
+}
+
 fn check_close_all_tabs(root &string) ! {
 	first := os.join_path(*root, 'close-all-first.txt')
 	second := os.join_path(*root, 'close-all-second.txt')
@@ -287,7 +351,7 @@ fn check_close_all_tabs(root &string) ! {
 
 	editor.handle_event(&platform.Event{ kind: .mouse_down, button: 3, x: 36, y: 16 })!
 	assert editor.prompt == .tab_menu
-	for _ in 0 .. 3 { send(mut editor, platform.key_down, 0, '') }
+	for _ in 0 .. 4 { send(mut editor, platform.key_down, 0, '') }
 	send(mut editor, platform.key_enter, 0, '')
 	assert editor.prompt == .confirm_discard && editor.document().path == os.real_path(first)
 	send(mut editor, `d`, 0, '')
